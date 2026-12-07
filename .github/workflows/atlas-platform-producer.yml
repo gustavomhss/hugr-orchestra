@@ -9,22 +9,40 @@ on:
       version: { type: string, required: true }
       models_sha256: { type: string, required: true }
       signing_mode: { type: string, required: true }
+    secrets:
+      APPLE_CERTIFICATE_P12_BASE64: { required: false }
+      APPLE_CERTIFICATE_PASSWORD: { required: false }
+      APPLE_TEAM_ID: { required: false }
+      APPLE_API_KEY_P8_BASE64: { required: false }
+      APPLE_API_KEY_ID: { required: false }
+      APPLE_API_ISSUER: { required: false }
+      APPLE_ID: { required: false }
+      APPLE_APP_SPECIFIC_PASSWORD: { required: false }
+      AZURE_CLIENT_ID: { required: false }
+      AZURE_TENANT_ID: { required: false }
+      AZURE_SUBSCRIPTION_ID: { required: false }
+      AZURE_TRUSTED_SIGNING_ENDPOINT: { required: false }
+      AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: { required: false }
+      AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: { required: false }
 
 permissions:
   contents: read
   actions: read
-  id-token: write
 
 jobs:
   build:
+    if: ${{ !startsWith(inputs.target, 'win32-') }}
     name: Beta installer producer (${{ inputs.target }})
     runs-on: ${{ fromJSON('{"linux-x64":"ubuntu-24.04","darwin-x64":"macos-15-intel","darwin-arm64":"macos-15","win32-x64":"windows-2022","win32-arm64":"windows-11-arm"}')[inputs.target] }}
     environment: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' && 'release' || '' }}
     timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
     defaults:
       run:
         shell: bash
-    env:
+    env: &producer_environment
       CI: "true"
       ATLAS_DELIVERY_SOURCE: ${{ inputs.source }}
       ATLAS_NATIVE_TREE: ${{ inputs.tree }}
@@ -40,7 +58,7 @@ jobs:
       CSC_IDENTITY_AUTO_DISCOVERY: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' && 'true' || 'false' }}
       ORCHESTRA_REQUIRE_SIGNING: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' && '1' || '' }}
       ELECTRON_BUILDER_7Z_FILTER: ${{ inputs.target == 'win32-arm64' && 'BCJ' || '' }}
-    steps:
+    steps: &producer_steps
       - name: Preserve Git source LF on Windows
         if: runner.os == 'Windows'
         run: git config --global core.autocrlf false
@@ -68,15 +86,15 @@ jobs:
       - name: Require existing protected signing configuration
         if: env.SIGN_BUILD == 'true'
         env:
-          APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT }}
-          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
-          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE }}
+          APPLE_CERTIFICATE_P12_BASE64: ${{ runner.os == 'macOS' && secrets.APPLE_CERTIFICATE_P12_BASE64 || '' }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ runner.os == 'macOS' && secrets.APPLE_CERTIFICATE_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && secrets.APPLE_TEAM_ID || '' }}
+          AZURE_CLIENT_ID: ${{ runner.os == 'Windows' && secrets.AZURE_CLIENT_ID || '' }}
+          AZURE_TENANT_ID: ${{ runner.os == 'Windows' && secrets.AZURE_TENANT_ID || '' }}
+          AZURE_SUBSCRIPTION_ID: ${{ runner.os == 'Windows' && secrets.AZURE_SUBSCRIPTION_ID || '' }}
+          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ runner.os == 'Windows' && secrets.AZURE_TRUSTED_SIGNING_ENDPOINT || '' }}
+          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ runner.os == 'Windows' && secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME || '' }}
+          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: ${{ runner.os == 'Windows' && secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE || '' }}
         run: |
           set -euo pipefail
           case "$RUNNER_OS" in
@@ -277,3 +295,19 @@ jobs:
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 30
+
+  build-windows:
+    if: startsWith(inputs.target, 'win32-')
+    name: Beta installer producer (${{ inputs.target }})
+    runs-on: ${{ inputs.target == 'win32-arm64' && 'windows-11-arm' || 'windows-2022' }}
+    environment: ${{ inputs.signing_mode == 'signed' && 'release' || '' }}
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+      id-token: write # Existing Azure Artifact Signing OIDC, confined to the Windows producer job.
+    defaults:
+      run:
+        shell: bash
+    env: *producer_environment
+    steps: *producer_steps

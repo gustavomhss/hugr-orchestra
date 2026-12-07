@@ -2,7 +2,16 @@ name: atlas-runtime-checks
 
 on:
   push:
-    branches: [atlas-platform-delivery]
+    branches: [atlas-platform-delivery, dev]
+    # A reviewed merge and later edits to this delivery factory receive their own source-bound checks.
+    paths:
+      - .github/workflows/atlas-runtime-checks.yml
+      - .github/workflows/atlas-platform-delivery.yml
+      - .github/workflows/atlas-platform-producer.yml
+      - .github/workflows/atlas-platform-consumer.yml
+      - apps/desktop/test/atlas-delivery/**
+      - apps/desktop/test/atlas-platform-delivery/**
+      - docs/specs/atlas-2/execution/NATIVE-DELIVERY.md
 
 permissions:
   contents: read
@@ -37,6 +46,7 @@ jobs:
       ORCHESTRA_OMNI_CONTROL: declared
       EXPECT_PLATFORM: ${{ matrix.platform }}
       EXPECT_ARCH: ${{ matrix.arch }}
+      ATLAS_GUARD_BASE: ${{ github.ref == 'refs/heads/dev' && github.event.before || 'origin/dev' }}
     steps:
       - name: Preserve Git source bytes
         run: git config --global core.autocrlf false
@@ -48,6 +58,15 @@ jobs:
       - name: Retain source identity
         run: |
           set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/heads/atlas-platform-delivery|refs/heads/dev) ;;
+            *) echo 'Unexpected runtime-check ref'; exit 1 ;;
+          esac
+          if [ "$GITHUB_REF" = refs/heads/dev ]; then
+            [[ "$ATLAS_GUARD_BASE" =~ ^[0-9a-f]{40}$ ]]
+            test "$ATLAS_GUARD_BASE" != "$GITHUB_SHA"
+          fi
+          git cat-file -e "$ATLAS_GUARD_BASE^{commit}"
           node --input-type=module <<'NODE'
           import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
           import { join } from 'node:path'
@@ -56,6 +75,7 @@ jobs:
           appendFileSync(process.env.GITHUB_ENV, `ATLAS_RUNTIME_EVIDENCE=${evidence}\n`)
           writeFileSync(join(evidence, 'request.json'), JSON.stringify({
             source: process.env.GITHUB_SHA, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            guardBase: process.env.ATLAS_GUARD_BASE,
             expected: { platform: process.env.EXPECT_PLATFORM, arch: process.env.EXPECT_ARCH },
             scope: 'Focused product regression; not installed Desktop qualification', automaticTestRetries: 0,
           }, null, 2) + '\n')
@@ -63,6 +83,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/atlas-runtime-evidence/source.txt"
+          git rev-parse "$ATLAS_GUARD_BASE" > "$RUNNER_TEMP/atlas-runtime-evidence/guard-base.txt"
       - id: dependencies
         uses: ./.github/actions/setup-bun
         with:
@@ -84,7 +105,8 @@ jobs:
           files=(./test/atlas-node-runtime.test.ts)
           if [ "$RUNNER_OS" = Linux ]; then
             files+=(./test/capability-runtime.test.ts ./test/capability-runtime-metadata.test.ts
-              ./test/backend-toolkit-target.test.ts ./test/backend-toolkit-packs.test.ts ./test/backend-toolkit-floors.test.ts)
+              ./test/backend-toolkit-target.test.ts ./test/backend-toolkit-packs.test.ts ./test/backend-toolkit-floors.test.ts
+              ../../apps/desktop/test/atlas-delivery/launch.process.test.ts)
           fi
           printf '%s\n' "${files[@]}" > "$ATLAS_RUNTIME_EVIDENCE/selected-tests.txt"
           GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL_NONCE="$nonce" bun test --timeout 30000 "${files[@]}" 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/tests.log"
@@ -102,7 +124,7 @@ jobs:
         if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
         run: |
           set -euo pipefail
-          bun run check:guards --base origin/dev 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/guards.log"
+          bun run check:guards --base "$ATLAS_GUARD_BASE" 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/guards.log"
       - name: Preserve every result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

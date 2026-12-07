@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { readFile, readlink } from "node:fs/promises"
 import { join } from "node:path"
 import { machine } from "node:os"
@@ -7,7 +8,12 @@ import { command } from "./launch.command"
 
 export type Identity = {
   pid: number; ppid: number; startTicks: string; state: string; executable: string;
-  flags: { available: boolean; noSandbox?: boolean; recognized?: string[] };
+  flags: { available: boolean; noSandbox?: boolean; recognized?: string[]; observation?: {
+    source: "procfs-cmdline"; bytes: number; sha256: string; nulTerminated: boolean; nulCount: number;
+    nonemptySegments: number; compactExecutablePrefixMatches: boolean;
+    representation: "nul-separated-arguments" | "chromium-space-joined-process-title" | "unrecognized";
+    boundaryScope: string;
+  } };
 }
 type NativeRow = Identity | { pid: number; unknown: true; reason?: string; errno?: number }
 
@@ -31,7 +37,7 @@ export async function identity(pid: number): Promise<Identity | undefined> {
   if (fields[19] !== now[19]) throw new Error("PROCESS_CHANGED_DURING_OBSERVATION")
   if (!fields[19] || !/^\d+$/.test(fields[19])) throw new Error("PROCESS_BIRTH_UNREADABLE")
   return { pid, ppid: Number(now[1]), startTicks: now[19]!, state: now[0]!, executable,
-    flags: argumentsBytes ? safeFlags(argumentsBytes.toString("utf8").split("\0").filter(Boolean)) : { available: false } }
+    flags: argumentsBytes ? linuxFlags(argumentsBytes, executable) : { available: false } }
 }
 
 export async function observe(known: Map<string, Identity>, root: Identity) {
@@ -187,10 +193,31 @@ function windowsHelper() {
   return join(import.meta.dirname, "launch.windows.ps1")
 }
 
-function safeFlags(args: string[]) {
-  return { available: true, noSandbox: args.some((value) => value === "--no-sandbox" || value.startsWith("--no-sandbox=") ||
-    value === "--disable-sandbox" || value === "--disable-setuid-sandbox"),
-    recognized: args.filter((value) => ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"].includes(value)) }
+export function linuxFlags(bytes: Buffer, executable: string): Identity["flags"] {
+  const text = bytes.toString("utf8")
+  const fields = text.split("\0")
+  const segments = fields.filter(Boolean)
+  const nulTerminated = bytes.length > 0 && bytes.at(-1) === 0
+  const compactExecutablePrefixMatches = executable.length > 0 && text.startsWith(executable + " ")
+  // Chromium 148's SetProcessTitleFromCommandLine joins argv with spaces on Linux.
+  // That title is observable, but its original argument boundaries cannot be reconstructed.
+  const representation = !nulTerminated || segments.length === 0 ? "unrecognized"
+    : segments.length === 1 && compactExecutablePrefixMatches ? "chromium-space-joined-process-title"
+    : executable.length > 0 && fields[0] === executable ? "nul-separated-arguments"
+    : "unrecognized"
+  const switchWords = representation === "chromium-space-joined-process-title"
+    ? segments[0]!.slice(executable.length + 1).split(" ") : representation === "nul-separated-arguments" ? segments : []
+  // Refuse disabling switches conservatively even in unknown or compacted input.
+  const forbidden = /(?:^|[\0\s])--(?:no-sandbox|disable-sandbox|disable-setuid-sandbox)(?:[=\0\s]|$)/.test(text)
+  return { available: representation !== "unrecognized",
+    noSandbox: forbidden ? true : representation === "unrecognized" ? undefined : false,
+    recognized: ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"]
+      .filter((value) => switchWords.includes(value)),
+    observation: { source: "procfs-cmdline", bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex"),
+      nulTerminated, nulCount: fields.length - 1, nonemptySegments: segments.length, compactExecutablePrefixMatches,
+      representation, boundaryScope: representation === "chromium-space-joined-process-title"
+        ? "Only complete space-delimited switch words observed; original argv boundaries unavailable"
+        : representation === "nul-separated-arguments" ? "NUL-separated fields observed" : "Argument representation unavailable" } }
 }
 
 function missing(error: unknown): undefined {

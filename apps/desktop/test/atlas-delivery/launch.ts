@@ -128,8 +128,9 @@ export async function launch(input: {
       return state.endpoint
     })
     await sample()
-    const main = await identity(root.pid)
-    assert.ok(main && main.startTicks === root.startTicks, "The launched identity must be the actual Electron main process")
+    const observedMain = await identity(root.pid)
+    assert.ok(observedMain && observedMain.startTicks === root.startTicks, "The launched identity must be the actual Electron main process")
+    const main: Identity = observedMain
     assert.equal(main.pid, app.pid)
     assert.equal(main.flags.available, true, "Actual main arguments must be observable")
     assert.equal(main.flags.noSandbox, false, "The delivered app must retain its production sandbox")

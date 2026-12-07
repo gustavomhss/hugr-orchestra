@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { appendFile, chmod, copyFile, cp, mkdir, readFile } from "node:fs/promises"
+import { appendFile, chmod, copyFile, cp, mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { command, git } from "./build"
 import { fileReceipt, inside, inventory, verifyFile, writeJSON } from "./package.manifest"
@@ -12,15 +12,37 @@ async function restore(directory: string, name: string) {
   const receipt: Input = JSON.parse(await readFile(path.join(directory, name), "utf8"))
   assert.equal(receipt.source, required("ATLAS_DELIVERY_SOURCE"))
   assert.equal(receipt.tree, git("rev-parse", "HEAD^{tree}"))
-  for (const entry of receipt.files) {
+  const windowsNativeCopy = name === "INPUT-RECEIPT.json" && receipt.platform === "win32" && process.platform === "linux"
+  const expected = receipt.files.map((entry) => {
+    if (!windowsNativeCopy) return entry
+    assert.equal(entry.mode, 0o666, `Unexpected NTFS input mode: ${entry.path}`)
+    // Transport policy for a Linux build copy, not a claim of equivalent NTFS permissions.
+    return { ...entry, mode: entry.kind === "directory" ? 0o755 : 0o644 }
+  })
+  for (const entry of expected) {
     assert.ok(entry.kind !== "symlink", "Native inputs must contain regular files/directories")
     if (entry.kind === "file") await verifyFile({ ...entry, path: inside(directory, entry.path) })
     if (process.platform !== "win32") await chmod(inside(directory, entry.path), entry.mode)
   }
   const actual = (await inventory(directory)).filter((entry) => entry.path !== name)
-  // NTFS does not express Unix executable modes; retain those in the receipt and enforce them on Unix hosts.
+  // NTFS cannot enforce Unix modes. Unix hosts require the original or explicitly declared transport modes above.
   const portable = (entries: Entry[]) => entries.map((entry) => ({ ...entry, mode: process.platform === "win32" ? 0 : entry.mode }))
-  assert.deepEqual(portable(actual), portable(receipt.files))
+  assert.deepEqual(portable(actual), portable(expected))
+  if (windowsNativeCopy) {
+    const evidence = path.join(required("RUNNER_TEMP"), "atlas-native-input-restoration")
+    await mkdir(evidence, { recursive: true })
+    await writeFile(path.join(evidence, `${path.basename(directory)}.INPUT-RECEIPT.json`), await readFile(path.join(directory, name)), { flag: "wx" })
+    await writeJSON(path.join(evidence, `${path.basename(directory)}.RESTORE-RECEIPT.json`), {
+      schemaVersion: 1,
+      source: receipt.source, tree: receipt.tree, inputPlatform: receipt.platform, inputArch: receipt.arch,
+      hostPlatform: process.platform, hostArch: process.arch,
+      originalReceipt: await fileReceipt(path.join(directory, name)),
+      policy: { name: "native-windows-input-copy-on-linux", originalMode: 0o666, directoryMode: 0o755, fileMode: 0o644, windowsPermissionEquivalence: false },
+      originalInventory: receipt.files,
+      restoredInventory: actual,
+      bytesAndInventoryVerified: true,
+    })
+  }
   return receipt
 }
 
