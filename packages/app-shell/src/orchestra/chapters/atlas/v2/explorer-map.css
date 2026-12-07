@@ -449,14 +449,10 @@ html[data-color-scheme="dark"] .atv-explorer {
   stroke-width: var(--atmap-wire-active-width);
 }
 .atv-explorer[data-presentation="map"] .atv-connectors:has(g[data-selected="true"]) g:not([data-selected="true"]) .atv-relation-line {
-  opacity: 0.18;
+  stroke-width: 1.25px;
 }
 .atv-explorer[data-presentation="map"] .atv-connectors:has(g:hover) g:not(:hover):not([data-selected="true"]) .atv-relation-line {
-  opacity: 0.3;
-}
-.atv-explorer[data-presentation="map"] .atv-connectors g[data-selected="true"] .atv-relation-line,
-.atv-explorer[data-presentation="map"] .atv-connectors g:hover .atv-relation-line {
-  opacity: 1;
+  stroke-width: 1.5px;
 }
 .atv-explorer .atv-origin-swatch {
   display: inline-block;
