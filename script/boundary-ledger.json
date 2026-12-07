@@ -140,26 +140,8 @@
     },
     {
       "rule": "R7",
-      "file": "packages/server/src/handlers/agent.ts",
-      "specifier": "@orchestra/core/config/agent-file",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "packages/server/src/handlers/project-copy.ts",
       "specifier": "@orchestra/core/project/copy",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "packages/server/src/handlers/pty.ts",
-      "specifier": "@orchestra/core/pty/ticket",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "packages/server/src/routes.ts",
-      "specifier": "@orchestra/core/pty/ticket",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"
     },
     {

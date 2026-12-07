@@ -1,4 +1,5 @@
 export * as Pty from "./pty"
+export { PtyTicket } from "./pty/ticket"
 
 import { makeLocationNode } from "./effect/app-node"
 import type { Disp, Proc } from "#pty"
