@@ -1,0 +1,285 @@
+name: Modular type and TAP recovery
+'on':
+  push:
+    branches:
+    - qualification-type-tap-*
+permissions:
+  contents: read
+env:
+  QUAL_PRODUCT_SHA: 23fb4498f8221a8e9c45dfcb6bc2bd93f7bca98e
+  QUAL_PRODUCT_TREE: 6753513ebbbf061ef0cd7a276534c2fff867f41d
+  QUAL_BASE_SHA: c73a3e02d1e444a2cac4ff3506c5b71dc263d15f
+defaults:
+  run:
+    shell: bash
+jobs:
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: "set -euo pipefail\npython3 <<'PY'\nimport json, os, pathlib, re, subprocess\nevidence = pathlib.Path(os.environ[\"\
+        RUNNER_TEMP\"]) / \"modular-owner-evidence\"\nevidence.mkdir(parents=True, exist_ok=True)\ndef git(*args):\n    return\
+        \ subprocess.check_output([\"git\", \"--no-replace-objects\", *args], text=True).strip()\nexpected = {\"product\"\
+        : os.environ[\"QUAL_PRODUCT_SHA\"], \"tree\": os.environ[\"QUAL_PRODUCT_TREE\"], \"base\": os.environ[\"QUAL_BASE_SHA\"\
+        ]}\nobserved = {\"product\": git(\"rev-parse\", \"HEAD\"), \"tree\": git(\"rev-parse\", \"HEAD^{tree}\"),\n      \
+        \      \"liveDev\": git(\"rev-parse\", \"origin/dev\"), \"snapshot\": os.environ[\"GITHUB_SHA\"],\n            \"\
+        snapshotParents\": git(\"show\", \"-s\", \"--format=%P\", os.environ[\"GITHUB_SHA\"]).split(),\n            \"snapshotTree\"\
+        : git(\"rev-parse\", os.environ[\"GITHUB_SHA\"] + \"^{tree}\"),\n            \"snapshotDelta\": git(\"diff\", \"--name-only\"\
+        , expected[\"product\"], os.environ[\"GITHUB_SHA\"]).splitlines(),\n            \"mergeBase\": git(\"merge-base\"\
+        , \"HEAD\", \"origin/dev\"),\n            \"trackedStatus\": git(\"status\", \"--porcelain=v1\", \"--untracked-files=no\"\
+        )}\nreceipt = {\"expected\": expected, \"observed\": observed, \"runnerOS\": os.environ[\"RUNNER_OS\"],\n        \
+        \   \"runnerArch\": os.environ[\"RUNNER_ARCH\"], \"runID\": os.environ[\"GITHUB_RUN_ID\"],\n           \"runAttempt\"\
+        : os.environ[\"GITHUB_RUN_ATTEMPT\"]}\n(evidence / \"source-admission.json\").write_text(json.dumps(receipt, indent=2)\
+        \ + \"\\n\")\nprint(json.dumps(receipt, indent=2))\nassert os.environ[\"RUNNER_OS\"] == \"Linux\" and os.environ[\"\
+        RUNNER_ARCH\"] == \"X64\"\nassert os.environ[\"GITHUB_ACTIONS\"] == \"true\" and os.environ[\"CI\"] == \"true\"\n\
+        assert not os.environ.get(\"GUARDRAIL_APPROVED\") and not os.environ.get(\"ORCHESTRA_LOCAL_TESTS\")\nassert all(re.fullmatch(r\"\
+        [a-f0-9]{40}\", value) for value in expected.values())\nassert re.fullmatch(r\"[a-f0-9]{40}\", observed[\"snapshot\"\
+        ])\nassert observed[\"product\"] == expected[\"product\"], \"Product HEAD differs from pin\"\nassert observed[\"tree\"\
+        ] == expected[\"tree\"], \"Product tree differs from pin\"\nassert observed[\"liveDev\"] == expected[\"base\"], \"\
+        Live dev changed: reread and repin\"\nassert observed[\"mergeBase\"] == expected[\"base\"], \"Product does not contain\
+        \ the pinned dev baseline\"\nassert observed[\"snapshotParents\"] == [expected[\"product\"]], \"Snapshot must be one\
+        \ child of P\"\nassert observed[\"snapshotDelta\"] == [\".github/workflows/modular-type-tap-qualification.yml\"]\n\
+        assert observed[\"trackedStatus\"] == \"\", \"Tracked product is dirty before execution\"\nsubprocess.run([\"git\"\
+        , \"diff\", \"--exit-code\"], check=True)\nsubprocess.run([\"git\", \"diff\", \"--cached\", \"--exit-code\"], check=True)\n\
+        PY\n"
+    - name: Materialize modular-run-canonical.sh outside the product
+      id: materialize_modular_run_canonical_sh
+      run: "set -euo pipefail\ncat > \"$RUNNER_TEMP/modular-run-canonical.sh\" <<'MODULAR_MODULAR_RUN_CANONICAL_SH'\n#!/usr/bin/env\
+        \ bash\nset -euo pipefail\nname=\"$1\"\nrelative=\"$2\"\nshift 2\n[[ \"$name\" =~ ^[a-z0-9-]+$ ]]\ndirectory=\"$(realpath\
+        \ \"$GITHUB_WORKSPACE/$relative\")\"\n[[ \"$directory\" == \"$GITHUB_WORKSPACE\" || \"$directory\" == \"$GITHUB_WORKSPACE/\"\
+        * ]]\nevidence=\"$RUNNER_TEMP/modular-owner-evidence/commands\"\nmkdir -p \"$evidence\"\nstarted=\"$(date -u +%FT%TZ)\"\
+        \nset +e\n(cd \"$directory\" && \"$@\") > \"$evidence/$name.stdout\" 2> \"$evidence/$name.stderr\"\nstatus=\"$?\"\n\
+        set -e\nfinished=\"$(date -u +%FT%TZ)\"\npython3 - \"$name\" \"$relative\" \"$status\" \"$started\" \"$finished\"\
+        \ \"$@\" <<'PY'\nimport hashlib, json, os, pathlib, sys\nname, relative, status, started, finished, *argv = sys.argv[1:]\n\
+        directory = pathlib.Path(os.environ[\"RUNNER_TEMP\"]) / \"modular-owner-evidence\" / \"commands\"\ndef output(stream):\n\
+        \    target = directory / (name + \".\" + stream)\n    data = target.read_bytes()\n    return {\"path\": str(target),\
+        \ \"bytes\": len(data), \"sha256\": hashlib.sha256(data).hexdigest()}\nreceipt = {\"name\": name, \"product\": os.environ[\"\
+        QUAL_PRODUCT_SHA\"], \"productTree\": os.environ[\"QUAL_PRODUCT_TREE\"],\n           \"snapshot\": os.environ[\"GITHUB_SHA\"\
+        ], \"cwd\": str(pathlib.Path(os.environ[\"GITHUB_WORKSPACE\"]) / relative),\n           \"argv\": argv, \"started\"\
+        : started, \"finished\": finished, \"exitCode\": int(status),\n           \"stdout\": output(\"stdout\"), \"stderr\"\
+        : output(\"stderr\")}\n(directory / (name + \".json\")).write_text(json.dumps(receipt, indent=2) + \"\\n\")\nprint(json.dumps({\"\
+        event\": \"canonical-command\", \"name\": name, \"exitCode\": int(status), \"argv\": argv}))\nPY\ncat \"$evidence/$name.stdout\"\
+        \ncat \"$evidence/$name.stderr\" >&2\nexit \"$status\"\nMODULAR_MODULAR_RUN_CANONICAL_SH\n"
+    - name: Materialize exact Deno version controls
+      id: probe
+      run: "set -euo pipefail\ncat > \"$RUNNER_TEMP/deno-version-controls.mjs\" <<'DENO_VERSION_CONTROLS'\nimport assert from\
+        \ \"node:assert/strict\"\nimport { createHash } from \"node:crypto\"\nimport { readFile, writeFile } from \"node:fs/promises\"\
+        \nimport path from \"node:path\"\nimport { pathToFileURL } from \"node:url\"\nassert.equal(process.platform, \"linux\"\
+        )\nassert.equal(process.env.GITHUB_ACTIONS, \"true\")\nconst root = process.env.GITHUB_WORKSPACE\nconst file = path.join(root,\
+        \ \"packages/script/src/distribution-deno.ts\")\nconst bytes = await readFile(file)\nconst sourceBlob = createHash(\"\
+        sha1\").update(\"blob \" + bytes.length + \"\\0\").update(bytes).digest(\"hex\")\nassert.equal(sourceBlob, \"a489081e0ec29d3d50229f41389a4b453e0c3180\"\
+        )\nconst canonical = await import(pathToFileURL(file).href)\nconst facade = await import(pathToFileURL(path.join(root,\
+        \ \"script/distribution-deno.ts\")).href)\nassert.equal(facade.requireDistributionDenoVersion, canonical.requireDistributionDenoVersion)\n\
+        assert.equal(canonical.distributionDenoVersion, \"2.9.7\")\nconst accepted = [\"deno 2.9.7\", \"deno 2.9.7\\n\", \"\
+        deno 2.9.7\\r\\nv8 15\", \"deno 2.9.7 (stable, release, x86_64-unknown-linux-gnu)\\n\"]\nconst rejected = [\"\", \"\
+        \\n\", \"deno 2.9.6\", \"deno 2.9.70\", \"deno 2.9.7-extra\", \"v2.9.7\", \"prefix deno 2.9.7\", \"deno 2.9.7 (unterminated\"\
+        ]\nfor (const value of accepted) assert.doesNotThrow(() => canonical.requireDistributionDenoVersion(value))\nfor (const\
+        \ value of rejected) assert.throws(() => canonical.requireDistributionDenoVersion(value), /DENO_RUNTIME_VERSION_MISMATCH/)\n\
+        const receipt = { product: process.env.QUAL_PRODUCT_SHA, tree: process.env.QUAL_PRODUCT_TREE,\n  snapshot: process.env.GITHUB_SHA,\
+        \ sourceBlob, publicFacadeIdentity: true,\n  accepted: accepted.length, rejected: rejected.length, pass: true }\n\
+        await writeFile(path.join(process.env.RUNNER_TEMP, \"modular-owner-evidence/deno-version-controls.json\"), JSON.stringify(receipt,\
+        \ null, 2) + \"\\n\")\nconsole.log(JSON.stringify(receipt))\nDENO_VERSION_CONTROLS\n"
+    - name: Install canonical pinned Bun and frozen dependencies with Node 24
+      id: setup
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+    - name: Record and verify canonical installed toolchain
+      id: runtime
+      run: 'set -euo pipefail
+
+        python3 <<''PY''
+
+        import json, os, pathlib, subprocess
+
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+
+        expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+
+        bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+
+        node = subprocess.check_output(["node", "--version"], text=True).strip()
+
+        receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-owner-evidence/toolchain.json").write_text(json.dumps(receipt,
+        indent=2) + "\n")
+
+        print(json.dumps(receipt))
+
+        assert bun == expected and node == "v24.15.0"
+
+        assert not os.environ.get("NODE_OPTIONS")
+
+        PY
+
+        '
+    - name: Run canonical App, Script and UI typechecks
+      id: types
+      continue-on-error: true
+      run: "set -uo pipefail\nfailed=0\nfor item in app:packages/app-shell script:packages/script ui:packages/ui; do\n  name=\"\
+        ${item%%:*}\"\n  directory=\"${item#*:}\"\n  if bash \"$RUNNER_TEMP/modular-run-canonical.sh\" \"typecheck-$name\"\
+        \ \"$directory\" bun run typecheck; then\n    :\n  else\n    failed=1\n  fi\ndone\nexit \"$failed\"\n"
+    - name: Qualify pinned, wrong and empty Deno versions
+      id: versions
+      if: always() && steps.runtime.outcome == 'success'
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-run-canonical.sh" deno-versions . bun --no-install "$RUNNER_TEMP/deno-version-controls.mjs"
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: '{"checkout":"${{ steps.checkout.outcome }}","pins":"${{ steps.pins.outcome }}","setup":"${{ steps.setup.outcome
+          }}","runtime":"${{ steps.runtime.outcome }}","types":"${{ steps.types.outcome }}","versions":"${{ steps.versions.outcome
+          }}"}'
+      run: "set -euo pipefail\npython3 <<'PY'\nimport json, os, pathlib, subprocess, sys\ndirectory = pathlib.Path(os.environ[\"\
+        RUNNER_TEMP\"]) / \"modular-owner-evidence\"\ndirectory.mkdir(parents=True, exist_ok=True)\noutcomes = json.loads(os.environ[\"\
+        QUAL_OUTCOMES\"])\nif os.environ.get(\"QUAL_NODE_VERSION\") == \"24.15.0\" and \"QUAL_DESKTOP_BUILD\" in os.environ:\n\
+        \    outcomes[\"native\"] = os.environ[\"QUAL_NATIVE\"]\n    outcomes[\"native_layout\"] = os.environ[\"QUAL_NATIVE_LAYOUT\"\
+        ]\n    outcomes[\"desktop_build\"] = os.environ[\"QUAL_DESKTOP_BUILD\"]\n    outcomes[\"worker_witness\"] = os.environ[\"\
+        QUAL_WORKER_WITNESS\"]\ndef git(*args):\n    return subprocess.check_output([\"git\", \"--no-replace-objects\", *args],\
+        \ text=True).strip()\nsource = {\"product\": git(\"rev-parse\", \"HEAD\"), \"tree\": git(\"rev-parse\", \"HEAD^{tree}\"\
+        ),\n          \"trackedStatus\": git(\"status\", \"--porcelain=v1\", \"--untracked-files=no\")}\nreceipt = {\"outcomes\"\
+        : outcomes, \"source\": source, \"allRequiredSucceeded\": all(value == \"success\" for value in outcomes.values())}\n\
+        (directory / \"final-outcomes.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\nprint(json.dumps(receipt,\
+        \ indent=2))\nassert source[\"product\"] == os.environ[\"QUAL_PRODUCT_SHA\"]\nassert source[\"tree\"] == os.environ[\"\
+        QUAL_PRODUCT_TREE\"]\nassert not source[\"trackedStatus\"], \"Tracked product changed during qualification\"\nsubprocess.run([\"\
+        git\", \"diff\", \"--exit-code\"], check=True)\nsubprocess.run([\"git\", \"diff\", \"--cached\", \"--exit-code\"],\
+        \ check=True)\nassert receipt[\"allRequiredSucceeded\"], \"At least one required command failed, timed out or did\
+        \ not run\"\nPY\n"
+    - name: Preserve type and version receipts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-type-recovery-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/modular-owner-evidence/
+        if-no-files-found: error
+  bootstrap:
+    name: workspace bootstrap Node ${{ matrix.node }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+        - 20.19.0
+        - 24.15.0
+    steps:
+    - name: Select bootstrap consumers
+      id: scope
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      run: "set -euo pipefail\nif [ -z \"$PACKAGES\" ]; then\n  echo \"selected=true\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\n\
+        wanted=$(tr ', ' '\\n\\n' <<< \"$PACKAGES\" | sed '/^$/d' | sort -u)\nif printf '%s\\n' \"$wanted\" | grep -qxE '@orchestra/(script|desktop)';\
+        \ then\n  echo \"selected=true\" >> \"$GITHUB_OUTPUT\"\nelse\n  echo \"selected=false\" >> \"$GITHUB_OUTPUT\"\nfi\n"
+    - name: Checkout repository
+      if: steps.scope.outputs.selected == 'true'
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      id: checkout
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: "set -euo pipefail\npython3 <<'PY'\nimport json, os, pathlib, re, subprocess\nevidence = pathlib.Path(os.environ[\"\
+        RUNNER_TEMP\"]) / \"modular-owner-evidence\"\nevidence.mkdir(parents=True, exist_ok=True)\ndef git(*args):\n    return\
+        \ subprocess.check_output([\"git\", \"--no-replace-objects\", *args], text=True).strip()\nexpected = {\"product\"\
+        : os.environ[\"QUAL_PRODUCT_SHA\"], \"tree\": os.environ[\"QUAL_PRODUCT_TREE\"], \"base\": os.environ[\"QUAL_BASE_SHA\"\
+        ]}\nobserved = {\"product\": git(\"rev-parse\", \"HEAD\"), \"tree\": git(\"rev-parse\", \"HEAD^{tree}\"),\n      \
+        \      \"liveDev\": git(\"rev-parse\", \"origin/dev\"), \"snapshot\": os.environ[\"GITHUB_SHA\"],\n            \"\
+        snapshotParents\": git(\"show\", \"-s\", \"--format=%P\", os.environ[\"GITHUB_SHA\"]).split(),\n            \"snapshotTree\"\
+        : git(\"rev-parse\", os.environ[\"GITHUB_SHA\"] + \"^{tree}\"),\n            \"snapshotDelta\": git(\"diff\", \"--name-only\"\
+        , expected[\"product\"], os.environ[\"GITHUB_SHA\"]).splitlines(),\n            \"mergeBase\": git(\"merge-base\"\
+        , \"HEAD\", \"origin/dev\"),\n            \"trackedStatus\": git(\"status\", \"--porcelain=v1\", \"--untracked-files=no\"\
+        )}\nreceipt = {\"expected\": expected, \"observed\": observed, \"runnerOS\": os.environ[\"RUNNER_OS\"],\n        \
+        \   \"runnerArch\": os.environ[\"RUNNER_ARCH\"], \"runID\": os.environ[\"GITHUB_RUN_ID\"],\n           \"runAttempt\"\
+        : os.environ[\"GITHUB_RUN_ATTEMPT\"]}\n(evidence / \"source-admission.json\").write_text(json.dumps(receipt, indent=2)\
+        \ + \"\\n\")\nprint(json.dumps(receipt, indent=2))\nassert os.environ[\"RUNNER_OS\"] == \"Linux\" and os.environ[\"\
+        RUNNER_ARCH\"] == \"X64\"\nassert os.environ[\"GITHUB_ACTIONS\"] == \"true\" and os.environ[\"CI\"] == \"true\"\n\
+        assert not os.environ.get(\"GUARDRAIL_APPROVED\") and not os.environ.get(\"ORCHESTRA_LOCAL_TESTS\")\nassert all(re.fullmatch(r\"\
+        [a-f0-9]{40}\", value) for value in expected.values())\nassert re.fullmatch(r\"[a-f0-9]{40}\", observed[\"snapshot\"\
+        ])\nassert observed[\"product\"] == expected[\"product\"], \"Product HEAD differs from pin\"\nassert observed[\"tree\"\
+        ] == expected[\"tree\"], \"Product tree differs from pin\"\nassert observed[\"liveDev\"] == expected[\"base\"], \"\
+        Live dev changed: reread and repin\"\nassert observed[\"mergeBase\"] == expected[\"base\"], \"Product does not contain\
+        \ the pinned dev baseline\"\nassert observed[\"snapshotParents\"] == [expected[\"product\"]], \"Snapshot must be one\
+        \ child of P\"\nassert observed[\"snapshotDelta\"] == [\".github/workflows/modular-type-tap-qualification.yml\"]\n\
+        assert observed[\"trackedStatus\"] == \"\", \"Tracked product is dirty before execution\"\nsubprocess.run([\"git\"\
+        , \"diff\", \"--exit-code\"], check=True)\nsubprocess.run([\"git\", \"diff\", \"--cached\", \"--exit-code\"], check=True)\n\
+        PY\n"
+    - name: Setup Node
+      if: steps.scope.outputs.selected == 'true'
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: ${{ matrix.node }}
+      id: node
+    - name: Prove the public bootstrap without installed dependencies
+      if: steps.scope.outputs.selected == 'true'
+      shell: bash
+      run: 'set -euo pipefail
+
+        test ! -e node_modules
+
+        test ! -e packages/script/node_modules
+
+        node --version
+
+        git rev-parse HEAD
+
+        git hash-object packages/script/generated/workspace-paths/workspace-paths.js packages/script/generated/workspace-paths/module-catalog.js
+        packages/script/generated/workspace-paths/module-resolver.js
+
+        node --test --test-reporter=tap packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log
+
+        grep -Fx ''# tests 6'' workspace-bootstrap-node.log
+
+        grep -Fx ''# pass 6'' workspace-bootstrap-node.log
+
+        grep -Fx ''# fail 0'' workspace-bootstrap-node.log
+
+        grep -Fx ''# cancelled 0'' workspace-bootstrap-node.log
+
+        grep -Fx ''# skipped 0'' workspace-bootstrap-node.log
+
+        '
+      id: bootstrap
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: '{"scope":"${{ steps.scope.outcome }}","checkout":"${{ steps.checkout.outcome }}","pins":"${{ steps.pins.outcome
+          }}","node":"${{ steps.node.outcome }}","bootstrap":"${{ steps.bootstrap.outcome }}"}'
+      run: "set -euo pipefail\npython3 <<'PY'\nimport json, os, pathlib, subprocess, sys\ndirectory = pathlib.Path(os.environ[\"\
+        RUNNER_TEMP\"]) / \"modular-owner-evidence\"\ndirectory.mkdir(parents=True, exist_ok=True)\noutcomes = json.loads(os.environ[\"\
+        QUAL_OUTCOMES\"])\nif os.environ.get(\"QUAL_NODE_VERSION\") == \"24.15.0\" and \"QUAL_DESKTOP_BUILD\" in os.environ:\n\
+        \    outcomes[\"native\"] = os.environ[\"QUAL_NATIVE\"]\n    outcomes[\"native_layout\"] = os.environ[\"QUAL_NATIVE_LAYOUT\"\
+        ]\n    outcomes[\"desktop_build\"] = os.environ[\"QUAL_DESKTOP_BUILD\"]\n    outcomes[\"worker_witness\"] = os.environ[\"\
+        QUAL_WORKER_WITNESS\"]\ndef git(*args):\n    return subprocess.check_output([\"git\", \"--no-replace-objects\", *args],\
+        \ text=True).strip()\nsource = {\"product\": git(\"rev-parse\", \"HEAD\"), \"tree\": git(\"rev-parse\", \"HEAD^{tree}\"\
+        ),\n          \"trackedStatus\": git(\"status\", \"--porcelain=v1\", \"--untracked-files=no\")}\nreceipt = {\"outcomes\"\
+        : outcomes, \"source\": source, \"allRequiredSucceeded\": all(value == \"success\" for value in outcomes.values())}\n\
+        (directory / \"final-outcomes.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\nprint(json.dumps(receipt,\
+        \ indent=2))\nassert source[\"product\"] == os.environ[\"QUAL_PRODUCT_SHA\"]\nassert source[\"tree\"] == os.environ[\"\
+        QUAL_PRODUCT_TREE\"]\nassert not source[\"trackedStatus\"], \"Tracked product changed during qualification\"\nsubprocess.run([\"\
+        git\", \"diff\", \"--exit-code\"], check=True)\nsubprocess.run([\"git\", \"diff\", \"--cached\", \"--exit-code\"],\
+        \ check=True)\nassert receipt[\"allRequiredSucceeded\"], \"At least one required command failed, timed out or did\
+        \ not run\"\nPY\n"
+    - name: Preserve exact TAP output and source receipt
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-tap-node-${{ matrix.node }}-${{ github.run_attempt }}
+        path: 'workspace-bootstrap-node.log
+
+          ${{ runner.temp }}/modular-owner-evidence/'
+        if-no-files-found: error
