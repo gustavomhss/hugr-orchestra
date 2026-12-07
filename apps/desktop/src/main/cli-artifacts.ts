@@ -1,7 +1,7 @@
 import { cp, lstat, readlink } from "node:fs/promises"
 import { join } from "node:path"
 import { copyTreeSitter, requireTreeSitterBundle, treeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
-import { RipgrepBundle } from "@orchestra/core/ripgrep/bundle"
+import { RipgrepBundle } from "@orchestra/core/installation/ripgrep"
 import { verifyCliArtifact } from "./cli-artifact-integrity"
 import { ripgrepSigning } from "@orchestra/script/cli-artifact-signature"
 

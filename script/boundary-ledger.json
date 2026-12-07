@@ -38,24 +38,6 @@
     },
     {
       "rule": "R7",
-      "file": "apps/desktop/src/main/cli-artifacts.ts",
-      "specifier": "@orchestra/core/ripgrep/bundle",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "apps/desktop/src/main/cli-install.ts",
-      "specifier": "@orchestra/core/ripgrep/bundle",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
-      "file": "apps/desktop/src/main/wsl/artifact.ts",
-      "specifier": "@orchestra/core/ripgrep/release",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "packages/server/src/handlers/project-copy.ts",
       "specifier": "@orchestra/core/project/copy",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"

@@ -307,6 +307,7 @@
         { "path": "src/host", "kind": "collection" },
         { "path": "src/id", "kind": "collection" },
         { "path": "src/installation", "kind": "collection" },
+        { "path": "src/installation/ripgrep", "kind": "cohesive", "entries": ["src/installation/ripgrep.ts"] },
         { "path": "src/inbox", "kind": "collection" },
         { "path": "src/oauth", "kind": "collection" },
         { "path": "src/research", "kind": "collection" },

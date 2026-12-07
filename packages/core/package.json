@@ -553,7 +553,8 @@
     "./test/actions/assembly-fixture": "./test/actions/assembly-fixture.ts",
     "./test/actions/gitlab-command-fixture": "./test/actions/gitlab-command-fixture.ts",
     "./test/fixture/location": "./test/fixture/location.ts",
-    "./atlas-query": "./src/atlas-query.ts"
+    "./atlas-query": "./src/atlas-query.ts",
+    "./installation/ripgrep": "./src/installation/ripgrep.ts"
   },
   "imports": {
     "#sqlite": {
