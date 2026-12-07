@@ -1,0 +1,55 @@
+name: atlas-contrast-followup
+
+on:
+  push:
+    branches:
+      - maintenance-atlas-contrast-fix
+    paths:
+      - .github/workflows/atlas-contrast-followup.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: atlas-map-cold-review-fixes
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Preserve wire contrast while isolating focus
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css')
+          text = path.read_text()
+          old = '''.atv-explorer[data-presentation="map"] .atv-connectors:has(g[data-selected="true"]) g:not([data-selected="true"]) .atv-relation-line {
+            opacity: 0.18;
+          }
+          .atv-explorer[data-presentation="map"] .atv-connectors:has(g:hover) g:not(:hover):not([data-selected="true"]) .atv-relation-line {
+            opacity: 0.3;
+          }
+          .atv-explorer[data-presentation="map"] .atv-connectors g[data-selected="true"] .atv-relation-line,
+          .atv-explorer[data-presentation="map"] .atv-connectors g:hover .atv-relation-line {
+            opacity: 1;
+          }'''.replace('          ', '')
+          new = '''.atv-explorer[data-presentation="map"] .atv-connectors:has(g[data-selected="true"]) g:not([data-selected="true"]) .atv-relation-line {
+            stroke-width: 1.25px;
+          }
+          .atv-explorer[data-presentation="map"] .atv-connectors:has(g:hover) g:not(:hover):not([data-selected="true"]) .atv-relation-line {
+            stroke-width: 1.5px;
+          }'''.replace('          ', '')
+          if text.count(old) != 1:
+              raise SystemExit('focus-isolation block not found exactly once')
+          path.write_text(text.replace(old, new))
+          PY
+          git diff --check
+      - name: Commit the contrast correction
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css
+          git commit -m "fix(atlas): preserve connector contrast during focus"
+          git push origin HEAD:atlas-map-cold-review-fixes
