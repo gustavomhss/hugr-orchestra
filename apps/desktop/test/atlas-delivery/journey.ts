@@ -227,6 +227,13 @@ export async function explore(page: Page, corpus: Corpus, evidence: Evidence, bi
   for (const [name, control] of [["map-fit-object", "Fit graph"], ["map-zoom-out-object", "Zoom out (−)"]] as const) {
     const previousK = frames[frames.length - 1]!.k
     await mapNavigation.getByRole("button", { name: control, exact: true }).click()
+    if (name === "map-fit-object") {
+      // The first Fit reveals Return to reading; fit again against that now-expanded native bar.
+      await expect(explorer.locator('.atv-map-restore-reading')).toBeVisible()
+      evidence.json("1-map-initial-fit-camera.json", { frame: await observeFrame(),
+        cameraBar: await explorer.locator('.atv-map-camera').boundingBox(), corpus: corpusBinding })
+      await mapNavigation.getByRole("button", { name: "Fit graph", exact: true }).click()
+    }
     await expect.poll(async () => Number(await viewport.getAttribute("data-camera-k"))).toBeLessThan(previousK)
     await expect(viewport).toHaveAttribute("data-ready", "true")
     const frame = await observeFrame()
@@ -234,7 +241,27 @@ export async function explore(page: Page, corpus: Corpus, evidence: Evidence, bi
     assert.ok(Number.isFinite(k) && k > 0 && k < previousK && k < originalK)
     assert.deepEqual(actual, unchanged, "Map reframing must preserve window, chrome, selection, nodes and relations")
     if (name === "map-zoom-out-object") assert.ok(Math.abs(k - previousK / 1.2) < 1e-9)
-    evidence.json(`1-${name}-camera.json`, { control, frame, corpus: corpusBinding })
+    const coverage = await viewport.evaluate((map) => {
+      const area = map.getBoundingClientRect()
+      const covers = ['.atv-explorer-bar', '.atv-map-camera', '.atv-map-footer', '[data-atlas-v2="inspector"]'].map((selector) => {
+        const element = document.querySelector(selector)
+        if (!element) throw new Error(`Missing native map boundary: ${selector}`)
+        return { selector, rect: element.getBoundingClientRect() }
+      })
+      return [...map.querySelectorAll('article[data-node-id]')].map((node) => {
+        const rect = node.getBoundingClientRect()
+        return {
+          id: node.getAttribute("data-node-id"),
+          insideViewport: rect.left >= area.left && rect.right <= area.right && rect.top >= area.top && rect.bottom <= area.bottom,
+          coveredBy: covers.filter(({ rect: cover }) => Math.min(rect.right, cover.right) > Math.max(rect.left, cover.left) &&
+            Math.min(rect.bottom, cover.bottom) > Math.max(rect.top, cover.top)).map((cover) => cover.selector),
+        }
+      })
+    })
+    evidence.json(`1-${name}-camera.json`, { control, frame, corpus: corpusBinding, coverage })
+    assert.equal(coverage.length, before.nodes.length)
+    assert.ok(coverage.every((node) => node.insideViewport && node.coveredBy.length === 0),
+      `Every map card must be fully visible and uncovered: ${JSON.stringify(coverage)}`)
     await evidence.capture(page, name, 1)
     frames.push(frame)
   }
