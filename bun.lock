@@ -492,7 +492,6 @@
         "@orchestra/atlas-boundary": "workspace:*",
         "@orchestra/codemode": "workspace:*",
         "@orchestra/effect-drizzle-sqlite": "workspace:*",
-        "@orchestra/effect-sqlite-node": "workspace:*",
         "@orchestra/llm": "workspace:*",
         "@orchestra/maestro-arsenal": "workspace:*",
         "@orchestra/plugin": "workspace:*",
@@ -583,18 +582,6 @@
         "@effect/sql-sqlite-bun": "catalog:",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
-        "@typescript/native-preview": "catalog:",
-      },
-    },
-    "packages/effect-sqlite-node": {
-      "name": "@orchestra/effect-sqlite-node",
-      "version": "1.18.27",
-      "dependencies": {
-        "effect": "catalog:",
-      },
-      "devDependencies": {
-        "@tsconfig/bun": "catalog:",
-        "@types/node": "catalog:",
         "@typescript/native-preview": "catalog:",
       },
     },
@@ -1569,8 +1556,6 @@
     "@orchestra/desktop": ["@orchestra/desktop@workspace:apps/desktop"],
 
     "@orchestra/effect-drizzle-sqlite": ["@orchestra/effect-drizzle-sqlite@workspace:packages/effect-drizzle-sqlite"],
-
-    "@orchestra/effect-sqlite-node": ["@orchestra/effect-sqlite-node@workspace:packages/effect-sqlite-node"],
 
     "@orchestra/engine-claude-code": ["@orchestra/engine-claude-code@workspace:modules/engine-adapters/claude-code"],
 
