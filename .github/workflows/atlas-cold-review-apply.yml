@@ -1,0 +1,38 @@
+name: atlas-cold-review-apply
+
+on:
+  push:
+    branches:
+      - atlas-map-cold-review-fixes
+    paths:
+      - .github/workflows/atlas-cold-review-apply.yml
+      - tools/atlas-cold-review-patch.py
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: atlas-map-cold-review-fixes
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Apply the reviewed corrective patch
+        run: python3 tools/atlas-cold-review-patch.py
+      - name: Verify the generated diff
+        run: |
+          set -euo pipefail
+          git diff --check
+          git status --short
+          test -n "$(git status --short -- docs packages)"
+      - name: Commit the product changes
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add docs packages
+          git commit -m "fix(atlas): close map routing cold-review findings"
+          git push origin HEAD:atlas-map-cold-review-fixes
