@@ -736,7 +736,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                           markerHeight="6"
                           orient="auto-start-reverse"
                         >
-                          <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="context-stroke" stroke-width="1.25" />
+                          <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="context-stroke" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
                         </marker>
                       </defs>
                       <For each={map.view.paths}>
@@ -755,6 +755,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                             }}
                           >
                             <path class="atv-relation-hit" d={edge.path} style={{ "stroke-width": `${24 / map.view.camera.k}px` }} />
+                            <path class="atv-relation-underlay" d={edge.path} aria-hidden="true" />
                             <path
                               class="atv-relation-line"
                               d={edge.path}
@@ -806,14 +807,14 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       <Icon name="expand" />
                       <span>{language.t("orchestra.atlas.exploration.canvas.fit")}</span>
                     </button>
+                    <button type="button" onClick={map.fitSelection} disabled={!selectedNode() && !selectedEdge()} aria-label={language.t("orchestra.atlas.exploration.canvas.focus")} title={language.t("orchestra.atlas.exploration.canvas.focus")}>
+                      <Icon name="pin" />
+                    </button>
                     <Show when={map.view.camera.k < 1}>
                       <button type="button" class="atv-map-restore-reading" onClick={map.restoreReading}>
                         {language.t("orchestra.atlas.exploration.canvas.restoreReading")}
                       </button>
                     </Show>
-                    <button type="button" onClick={map.fitSelection} disabled={!selectedNode() && !selectedEdge()} aria-label={language.t("orchestra.atlas.exploration.canvas.focus")} title={language.t("orchestra.atlas.exploration.canvas.focus")}>
-                      <Icon name="pin" />
-                    </button>
                   </div>
                 </Show>
                 <footer class="atv-map-footer">

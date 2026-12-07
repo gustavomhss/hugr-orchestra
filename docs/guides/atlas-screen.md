@@ -112,6 +112,8 @@ A governing-decision dialog retains the statement you opened and the reason you 
 
 Edited forms ask before discarding changes. A submitted operation stays protected while its outcome is pending, and closing a contextual panel returns focus to its originating control when that control is still present.
 
+Native Atlas forms provide a **Close** action in the header. Close, Cancel and Escape respect the same draft and pending-operation protections. The discard question is brought into view, and **Keep editing** returns to the control you were using. Long forms scroll within the dialog while keeping their title and actions available; in a very short viewport the complete dialog scrolls. Fields and context details stack in narrow windows. Closing with **Done** also returns focus to the control that opened the dialog.
+
 ## Start from a screen, a path or a proposal
 
 **Tools → By screen** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.

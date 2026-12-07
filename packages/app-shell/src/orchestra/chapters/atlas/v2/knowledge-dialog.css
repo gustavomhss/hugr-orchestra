@@ -1,49 +1,89 @@
 /* Native dialogs retain their authoritative action handlers and browser focus trap. */
-.atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog {
-  inline-size: min(580px, calc(100vw - 48px));
-  max-block-size: calc(100dvh - 64px);
+.atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog[data-atlas-dialog] {
+  --atk-dialog-height: calc(100dvh - 48px);
+  inline-size: min(620px, calc(100vw - 48px));
+  max-block-size: var(--atk-dialog-height);
   padding: 0;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xl);
   background: var(--mx-modal);
-  box-shadow:
-    0 24px 80px color-mix(in srgb, var(--mx-strong) 15%, transparent),
-    0 3px 12px color-mix(in srgb, var(--mx-strong) 8%, transparent);
+  box-shadow: var(--mx-shadow), var(--mx-card-shadow);
   color: var(--mx-strong);
-  overflow: auto;
+  overflow: hidden;
   font: 400 var(--orchestra-font-size-lg) / 1.65 var(--mx-sans);
 }
-.atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog.wide {
+.atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog[data-atlas-dialog].wide {
   inline-size: min(780px, calc(100vw - 48px));
 }
-.atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog::backdrop {
-  background: color-mix(in srgb, var(--mx-strong) 26%, transparent);
-  backdrop-filter: blur(6px);
+.atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog[data-atlas-dialog]::backdrop {
+  background: var(--mx-backdrop);
+  -webkit-backdrop-filter: var(--orchestra-scrim-filter);
+  backdrop-filter: var(--orchestra-scrim-filter);
+}
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] > form {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  max-block-size: calc(var(--atk-dialog-height) - 2px);
 }
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog-head {
-  padding: 28px 30px 22px;
+  flex: none;
+  gap: 16px;
+  padding: 24px 28px 20px;
   border-block-end: 1px solid var(--mx-line);
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog-head > div {
+  min-inline-size: 0;
 }
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog-head h2 {
   margin: 0;
   font: 550 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
   letter-spacing: -0.015em;
 }
-.atlas-workbench[data-atlas-experience="2"] .mx-dialog-head p {
-  margin: 12px 0 0;
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .atk-dialog-intro {
+  margin: 0 0 24px;
   max-inline-size: 60ch;
   color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-md);
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  margin: -4px -8px 0 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-md);
+  background: transparent;
+  color: var(--mx-dim);
+  cursor: pointer;
+}
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close:hover {
+  border-color: var(--mx-line);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close .wf-ic {
+  inline-size: 16px;
+  block-size: 16px;
+}
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog-body {
-  padding: 24px 30px;
+  min-block-size: 0;
+  padding: 24px 28px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 20px;
 }
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog-foot {
   display: flex;
   align-items: center;
+  flex: none;
   gap: 10px;
-  padding: 20px 30px;
+  padding: 16px 28px;
   border-block-start: 1px solid var(--mx-line);
   background: var(--mx-soft);
 }
@@ -51,6 +91,14 @@
   flex: 1;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog-foot .at-foot-note:empty {
+  display: none;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .mx-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
 }
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog .mx-field {
   display: grid;
@@ -69,18 +117,25 @@
   padding: 10px 12px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
-  background: var(--mx-modal);
+  background: var(--mx-raised);
   color: var(--mx-strong);
   font: inherit;
   line-height: 1.65;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog :is(input, textarea, select):disabled {
+  background: var(--mx-soft);
+  color: var(--mx-dim);
 }
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog textarea {
   resize: vertical;
   min-block-size: 110px;
 }
-.atlas-workbench[data-atlas-experience="2"] .mx-dialog :is(input, textarea, select, button, summary):focus-visible {
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog :is(input, textarea, select, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 3px;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog :is(input, textarea, select, button, summary, [tabindex]) {
+  scroll-margin-block: 8px;
 }
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog .mx-btn {
   min-block-size: 40px;
@@ -94,11 +149,96 @@
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.8;
 }
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .atk-writing-as {
+  gap: 16px;
+  margin-block: 20px;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .atk-writing-as .mx-field {
+  margin: 0;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 16px 0;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.6;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static:hover {
+  background: transparent;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static > .wf-ic {
+  inline-size: 16px;
+  block-size: 16px;
+  margin-block-start: 3px;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static b {
+  font-weight: 550;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static small {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static > .grow {
+  display: none;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .ins-tech summary {
+  min-block-size: 32px;
+  font-size: var(--orchestra-font-size-sm);
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .ins-tech .at-kv {
+  font-size: var(--orchestra-font-size-sm);
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-gen-iv-picked {
+  gap: 0;
+  max-block-size: none;
+  padding: 0;
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  overflow: visible;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-gen-iv-picked > b {
+  padding: 12px 16px;
+  border-block-end: 1px solid var(--mx-line);
+  font-size: var(--orchestra-font-size-md);
+  font-weight: 550;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-gen-iv-picked > span {
+  display: block;
+  padding: 12px 16px;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-gen-iv-picked > span + span {
+  border-block-start: 1px solid var(--mx-line);
+}
+.atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-gen-iv-picked code {
+  display: block;
+  margin-block-end: 6px;
+  font-size: var(--orchestra-font-size-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .atk-dialog-context {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin: 0 0 20px;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
 }
 .atk-dialog-context dt {
   color: var(--mx-dim);
@@ -136,10 +276,10 @@
 }
 
 @media (max-width: 640px) {
-  .atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog,
-  .atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog.wide {
+  .atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog[data-atlas-dialog],
+  .atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog[data-atlas-dialog].wide {
+    --atk-dialog-height: calc(100dvh - 24px);
     inline-size: calc(100vw - 24px);
-    max-block-size: calc(100dvh - 24px);
   }
   .atlas-workbench[data-atlas-experience="2"] .mx-dialog-head,
   .atlas-workbench[data-atlas-experience="2"] .mx-dialog-body,
@@ -151,6 +291,42 @@
   }
   .atlas-workbench[data-atlas-experience="2"] .mx-dialog-foot .at-foot-note {
     flex-basis: 100%;
+  }
+  .atlas-workbench[data-atlas-experience="2"] .mx-dialog .mx-fields,
+  .atk-dialog-context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-workbench[data-atlas-experience="2"] .mx-dialog .mx-fields {
+    row-gap: 0;
+  }
+  .atlas-workbench[data-atlas-experience="2"] .mx-dialog .atk-writing-as {
+    gap: 16px;
+  }
+  .atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .atlas-workbench[data-atlas-experience="2"] .mx-dialog .at-linkrow.static > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* Short viewports need one scroll flow so the header and actions cannot squeeze
+   the editable body out of view. Native focus reveals the next control. */
+@media (max-height: 480px) {
+  .atlas-workbench[data-atlas-experience="2"] dialog.mx-dialog[data-atlas-dialog] {
+    --atk-dialog-height: calc(100dvh - 24px);
+    overflow: auto;
+    scroll-padding-block: 12px;
+  }
+  .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] > form {
+    flex: none;
+    max-block-size: none;
+  }
+  .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .mx-dialog-body {
+    flex: none;
+    overflow: visible;
   }
 }
 

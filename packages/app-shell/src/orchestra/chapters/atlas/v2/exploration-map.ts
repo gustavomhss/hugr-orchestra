@@ -420,6 +420,8 @@ export function createExplorerMap(input: {
       ? edge.id === input.selectedRelation() : edge.from === input.selection() || edge.to === input.selection()
     const paths = layout.paths.toSorted((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id)).slice(0, 64)
       .map((edge) => ({ id: edge.id, path: edge.path, selected: selected(edge) }))
+      // Retain selected relations within the rendering cap, then paint them over crossings.
+      .sort((a, b) => Number(a.selected) - Number(b.selected) || a.id.localeCompare(b.id))
     setView("paths", reconcile(paths, { key: "id" }))
     if (heights.size < new Set(input.nodes().map((node) => node.id)).size) return
     if (pendingRestore?.camera) {
