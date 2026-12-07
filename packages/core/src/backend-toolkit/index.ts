@@ -120,7 +120,9 @@ export const prepare = Effect.fn("BackendToolkit.prepare")(function* (command: s
     )
   const env = {
     BACKEND_TOOLKIT_BIN: path.join(root, "bin"),
-    ...(named.some((id) => manifest[id].dependencies?.length)
+    // Naming an engine puts its bin on PATH so the sandbox can read its install prefix and private runtime.
+    // Commands that name no engine add no PATH entry; existing deny roots still apply.
+    ...(named.length > 0
       ? { PATH: [path.join(root, "bin"), callerEnv.PATH ?? callerEnv.Path ?? ""].join(path.delimiter) }
       : {}),
   }
