@@ -57,7 +57,23 @@ Candidata de produto e instrumentos: `428bf28a2af2c5719c7ef9258ba109051a902ccc`,
 | Formulários e Mapa | [47924946755](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924946755) | `7fe038776c3f26526eb5a9ee127ae046f3e31623` |
 | Assistência e tipos | [47924850838](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924850838) | `428bf28a2af2c5719c7ef9258ba109051a902ccc` |
 
-Os três snapshots UI diferem da candidata apenas pela solicitação .ci-run.json. A aceitação corretiva depende dos resultados terminais, originais e checagens de integração; a publicação dos requests não antecipa PASS. A [PR #1927](https://github.com/gustavomhss/hugr-orchestra/pull/1927) é a trilha corrente. As provas sintéticas e assistivas não equivalem a uma nova avaliação de agentes nem a uma nova execução dos instaladores nativos.
+Os três snapshots UI diferem da candidata apenas pela solicitação .ci-run.json. A [PR #1927](https://github.com/gustavomhss/hugr-orchestra/pull/1927) é a trilha corrente.
+
+### Resultado corretivo — qualificação funcional
+
+| Grupo | Resultado terminal | Evidência |
+| --- | --- | --- |
+| Leitura | 44/44 | [47924900894](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924900894) |
+| Governança | 21/22 na primeira correção, 1/1 no caso restante | [47924919627](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924919627) e [47925803398](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47925803398) |
+| Formulários e Mapa | 42/42 (18 formulários + 24 Mapa/canvas) | [47924946755](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924946755) |
+| Assistência e tipos | 7/7 e typechecks app/E2E aprovados | [47924850838](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924850838) |
+| Unidades | 42/42, 1.926 asserções | [47924962162](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924962162) |
+
+Total **108/108 cenários únicos de UI de produção**, incluindo os 84 casos adicionais e os 24 de Mapa. A prova de governança é composta: o negativo remanescente foi uma expectativa antiga de disclosure fechada após reabrir uma prévia recusada. A alteração final `ad54d62e7727e80f1607b090f99e4d3cabdbb06d` em relação à candidata `428bf28a` toca somente três documentos e esse único teste de feedback; o teste agora verifica que a prévia está expandida, que o conteúdo original permanece integral e que a recusa e a tentativa explícita mantêm a identidade da operação. A rodada negativa permanece disponível; não há alegação de 108/108 em uma única execução.
+
+Revisão solo dos originais positivos do run 47924900894 (artefato 16106722308): a primeira regra de Ownership está completamente visível em 390 × 900, sem rolagem inicial; a origem permanece acessível por sua disclosure. Em 1024 × 600 o botão atlas-route.ts está inteiramente exposto acima do dock depois do retorno do inspector, com zoom 100%, foco retido, zero rolagem nativa e posições dos nós invariáveis. O instrumento testa também a conservação exata da câmera no retorno anterior, quando o botão já estava exposto. O resultado geométrico de compacidade de #1926 não foi alterado.
+
+Não há nova avaliação de agentes, nova execução dos instaladores nativos ou certificação universal de usabilidade. O fechamento funcional acima não substitui as condições de trust de distribuição nem a decisão sobre performance.
 
 ## Limites preservados
 
