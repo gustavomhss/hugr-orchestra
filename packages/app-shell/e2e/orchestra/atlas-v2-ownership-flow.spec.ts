@@ -134,7 +134,7 @@ test("Atlas 2 exposes ownership actions without retargeting the investigation @p
     await expect(publication).toBeEnabled()
     await expect(territory).toBeEnabled()
 
-    const reopen = h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true })
+    const reopen = h.workspace.getByRole("button", { name: "Continuar prévia de atlas-route.ts", exact: true })
     await expect(reopen).toHaveCount(1)
     await reopen.click()
     await expect(preview.locator(".ath-target-path")).toHaveText(SYNTHETIC.anchor)

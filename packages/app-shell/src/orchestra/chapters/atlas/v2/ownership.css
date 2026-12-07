@@ -333,6 +333,18 @@
     padding: var(--ato-padding);
   }
 
+  .atv-ownership-page .atv-document-title {
+    padding-block-end: var(--ato-small);
+  }
+
+  .atv-ownership-page .atv-document-origin {
+    margin-block: var(--ato-small);
+  }
+
+  .atv-ownership-page .atv-document-origin + .atv-document-section {
+    margin-block-start: var(--ato-gap);
+  }
+
   .atlas-v2.atv-ownership-page .atv-document-title h2 {
     font-size: var(--orchestra-font-size-xl);
   }

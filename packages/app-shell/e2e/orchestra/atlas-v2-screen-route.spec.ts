@@ -54,7 +54,7 @@ test("Atlas 2 section code preserves the analysed object and refuses a filename-
     await expect(scope).not.toHaveAttribute("open", "")
     await h.capture("ownership-compact-document", ownership)
 
-    const inspect = ownership.getByRole("button", { name: "Código desta seção", exact: true })
+    const inspect = ownership.getByRole("button", { name: "Código desta tela do Atlas", exact: true })
     await inspect.focus()
     await inspect.press("Enter")
     await expect(page).toHaveURL((url) => url.pathname === "/orchestra/atlas/explore" &&
