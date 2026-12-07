@@ -254,6 +254,8 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [atlasRuntimeWorkflow, "  runtime:\n", "  runtime:\n    continue-on-error: true\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
     [atlasRuntimeWorkflow, "        shell: bash\n", "        shell: pwsh\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
     [atlasRuntimeWorkflow, "files=(./test/atlas-node-runtime.test.ts ./test/npm-entrypoint.test.ts)", "files=(./test/atlas-node-runtime.test.ts ./test/npm-entrypoint.test.ts ./test/other.test.ts)", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "          files+=(../../apps/desktop/test/atlas-platform-delivery/signing.test.ts)\n", "", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "          files+=(../../apps/desktop/test/atlas-platform-delivery/signing.test.ts)\n", "          files+=(../../apps/desktop/test/atlas-platform-delivery/other.test.ts)\n", "OMNI_ATLAS_RUNTIME_COMMAND"],
     [atlasRuntimeWorkflow, "          nonce=$(node -p 'require(\"node:crypto\").randomBytes(16).toString(\"hex\")')\n", "", "OMNI_ATLAS_RUNTIME_COMMAND"],
     [atlasRuntimeWorkflow, "ORCHESTRA_OMNI_CONTROL_NONCE=\"$nonce\" bun test", "ORCHESTRA_OMNI_CONTROL_NONCE=\"different\" bun test", "OMNI_ATLAS_RUNTIME_COMMAND"],
     [atlasRuntimeWorkflow, "          if ! grep -E \"^omni positive control \\[$nonce\\]: (pass|not applicable)\" \"$ATLAS_RUNTIME_EVIDENCE/tests.log\"; then\n", "          if false; then\n", "OMNI_ATLAS_RUNTIME_COMMAND"],
@@ -419,9 +421,9 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
       runtimeStep["continue-on-error"] === undefined && runtimeStep.shell === undefined && typeof runtimeStep.run === "string",
     `OMNI_ATLAS_RUNTIME_SCOPE: ${atlasRuntimeWorkflow}`,
   )
-  // Reviewed 11a76d7 body: exact test selection, nonce, pipefail, captured log and nonce-bound failure check.
+  // Reviewed 7ed64a9 body: exact test selection, nonce, pipefail, captured log and nonce-bound failure check.
   requireScope(createHash("sha256").update(runtimeStep.run.replaceAll("\r\n", "\n")).digest("hex") ===
-    "d7f2c601e9dc2cfd2a6a1fce02e9f4287e65cdfbf7f4e536586745ad580e6d47", `OMNI_ATLAS_RUNTIME_COMMAND: ${atlasRuntimeWorkflow}`)
+    "5d841f7d17e2ffc880577c457d5860e9a848a5fecd670000791f74fcc7424024", `OMNI_ATLAS_RUNTIME_COMMAND: ${atlasRuntimeWorkflow}`)
   const workflow = ".github/workflows/distribution-bundle.yml"
   const bundle = YAML.parse(sources[workflow]) as {
     jobs?: { qualification?: { env?: Record<string, unknown>; steps?: { name?: string; run?: string }[] } }
