@@ -1,0 +1,403 @@
+name: Modular unused SQLite lock generation
+'on':
+  push:
+    branches:
+    - qualification-sqlite-lock-recovery
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  QUAL_PRODUCT_SHA: 7617f8ec473929a1af6a587d38c2ff9b048a1db7
+  QUAL_PRODUCT_TREE: d188d186aefc3f319414f84c4e84d4dc155724b6
+  QUAL_FREEZE_SHA: f6f284d63bdf706caa5b52f2ad36619b825140e0
+  QUAL_FREEZE_TREE: 8f85cc88300cdf5da214b417466bd3015c3299b3
+  QUAL_BASE_SHA: 8d520c484cbf943f764bc599fc19b422667c5874
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+    - name: Checkout the reviewed eight-file product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Admit exact P F Q trees, source pins and unchanged manifests
+      id: admission
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import hashlib, json, os, pathlib, subprocess
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-sqlite-lock"
+        evidence.mkdir()
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"],
+                    "freeze": os.environ["QUAL_FREEZE_SHA"], "freezeTree": os.environ["QUAL_FREEZE_TREE"],
+                    "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "parents": git("show", "-s", "--format=%P", "HEAD").split(),
+                    "snapshot": os.environ["GITHUB_SHA"], "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "sourceDelta": git("diff", "--name-status", expected["freeze"], "HEAD").splitlines(),
+                    "snapshotDelta": git("diff", "--name-status", "HEAD", os.environ["GITHUB_SHA"]).splitlines(),
+                    "liveDev": git("rev-parse", "origin/dev"), "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        deleted = {
+            "packages/effect-sqlite-node/README.md": "5b1aa3d802989d35580a1f9fc970d9a3b3958892",
+            "packages/effect-sqlite-node/package.json": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+            "packages/effect-sqlite-node/src/index.ts": "fe8d67b91b7c8a9fc977eba61f14de94db22fabf",
+            "packages/effect-sqlite-node/tsconfig.json": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+        }
+        modified = {
+            "packages/core/package.json": "fe476022b6a30e3177ee9a08073b087271af0e08",
+            "script/module-registry.json": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+            "script/module-architecture.json": "6f476695b6ed14e8cbd8662f433e64cf318543fd",
+            "modules/maestro/coordination/playbooks/maestro-orchestra/start/architecture/SKILL.md": "8bc5cd691a2448996cd4b7596c86a8ec3958d9ce",
+        }
+        pins = {**modified,
+            "package.json": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+            "docs/architecture/modularity-contracts.md": "47aeb94e1b410219003461b55eddcdd768053039",
+            ".github/actions/setup-bun/action.yml": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+            "packages/script/src/ci-install-lock.ts": "d271739d54eb95453b384e3b8cd1f6f136261184",
+            "script/module-readme.ts": "3751e06303e8044ae6bdaa35005173f00d135857",
+            "script/check-module-boundaries.ts": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+            "packages/script/src/check-module-boundaries.ts": "5857e899631867ca58dbc97f288fa5982208eb92",
+            "packages/core/README.md": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+            "packages/core/src/database/sqlite.node.ts": "53635360ab14b0fe93bf8d388e7811e65b0552fc",
+            "packages/core/src/database/sqlite.bun.ts": "b2bc802d3215ff3d6276544240169adaf1663a98",
+            "packages/core/src/database/sqlite.ts": "4ff24e50b7fa4c7ee1ecfdb7c371823710efd71d",
+        }
+        receipt = {"expected": expected, "observed": observed, "deleted": deleted,
+                   "pinnedSources": [], "manifests": [], "run": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        target = evidence / "source-admission.json"
+        target.write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps({"expected": expected, "observed": observed}))
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert observed["product"] == expected["product"] and observed["tree"] == expected["tree"]
+        assert observed["parents"] == [expected["freeze"]]
+        assert git("rev-parse", expected["freeze"] + "^{tree}") == expected["freezeTree"]
+        assert observed["snapshotParents"] == [expected["product"]]
+        assert observed["snapshotDelta"] == ["A\t.github/workflows/modular-sqlite-lock.yml"]
+        delta = ["D\t" + p for p in deleted] + ["M\t" + p for p in modified]
+        assert observed["sourceDelta"] == sorted(delta, key=lambda value: value.split("\t", 1)[1])
+        assert observed["liveDev"] == expected["base"] and observed["mergeBase"] == expected["base"], "Dev changed: reread and repin rather than weakening admission"
+        assert observed["trackedStatus"] == ""
+        assert not (root / "node_modules").exists()
+        assert not (root / "packages/effect-sqlite-node").exists()
+        for name, pin in deleted.items():
+            assert git("rev-parse", expected["freeze"] + ":" + name) == pin
+        def file_receipt(name):
+            source = root / name
+            assert source.is_file() and not source.is_symlink()
+            data = source.read_bytes()
+            digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+            return {"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "gitBlob": digest}
+        for name, pin in pins.items():
+            entry = file_receipt(name)
+            assert entry["gitBlob"] == pin and git("rev-parse", "HEAD:" + name) == pin, name
+            receipt["pinnedSources"].append(entry)
+        manifests = subprocess.check_output(["git", "--no-replace-objects", "ls-files", "-z", "--", "package.json", ":(glob)**/package.json"]).decode().split("\0")
+        for name in sorted(set(filter(None, manifests))):
+            entry = file_receipt(name)
+            assert entry["gitBlob"] == git("rev-parse", "HEAD:" + name)
+            receipt["manifests"].append(entry)
+        assert receipt["manifests"]
+        lock = file_receipt("bun.lock")
+        assert lock["gitBlob"] == "5c32b20707d94637fe3cc0867d403975b82afbbd"
+        assert git("rev-parse", "HEAD:bun.lock") == lock["gitBlob"]
+        receipt["originalLock"] = lock
+        (evidence / "original.bun.lock").write_bytes((root / "bun.lock").read_bytes())
+        assert json.loads((root / "package.json").read_text())["packageManager"] == "bun@1.3.14"
+        assert len(json.loads((root / "packages/core/package.json").read_text())["exports"]) == 545
+        receipt["status"] = "passed"
+        target.write_text(json.dumps(receipt, indent=2) + "\n")
+        PY
+    - name: Materialize modular-sqlite-command.sh outside the product
+      id: command_helper
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-sqlite-command.sh" <<'SQLITE_MODULAR_SQLITE_COMMAND_SH'
+        #!/usr/bin/env bash
+        set -euo pipefail
+        name="$1"
+        relative="$2"
+        shift 2
+        [[ "$name" =~ ^[a-z0-9-]+$ ]]
+        directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+        [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+        evidence="$RUNNER_TEMP/modular-sqlite-lock/commands"
+        mkdir -p "$evidence"
+        started="$(date -u +%FT%TZ)"
+        set +e
+        (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+        status="$?"
+        set -e
+        finished="$(date -u +%FT%TZ)"
+        python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+        import hashlib, json, os, pathlib, sys
+        name, relative, status, started, finished, *argv = sys.argv[1:]
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-sqlite-lock" / "commands"
+        def output(stream):
+            target = directory / (name + "." + stream)
+            data = target.read_bytes()
+            return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                   "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                   "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                   "stdout": output("stdout"), "stderr": output("stderr")}
+        (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+        PY
+        cat "$evidence/$name.stdout"
+        cat "$evidence/$name.stderr" >&2
+        exit "$status"
+        SQLITE_MODULAR_SQLITE_COMMAND_SH
+    - name: Materialize modular-sqlite-verify.mjs outside the product
+      id: semantic_helper
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-sqlite-verify.mjs" <<'SQLITE_MODULAR_SQLITE_VERIFY_MJS'
+        // Qualification only. Bun executes this helper on Linux Actions after real lock generation.
+        import assert from "node:assert/strict"
+        import { execFileSync } from "node:child_process"
+        import { createHash } from "node:crypto"
+        import { existsSync, lstatSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
+        import path from "node:path"
+        import { fileURLToPath } from "node:url"
+
+        const root = realpathSync(process.env.GITHUB_WORKSPACE)
+        const temporary = realpathSync(process.env.RUNNER_TEMP)
+        const output = path.join(temporary, "modular-sqlite-lock")
+        const phase = process.argv[2]
+        assert(["initial", "final"].includes(phase))
+        assert.equal(process.argv.length, 3)
+        const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex")
+        const blob = (bytes) => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+        const git = (...args) => execFileSync("git", ["--no-replace-objects", ...args], { cwd: root, encoding: "utf8" }).trim()
+        const admission = JSON.parse(readFileSync(path.join(output, "source-admission.json"), "utf8"))
+        const receipt = {
+          phase, product: process.env.QUAL_PRODUCT_SHA, tree: process.env.QUAL_PRODUCT_TREE, snapshot: process.env.GITHUB_SHA,
+          freeze: process.env.QUAL_FREEZE_SHA, base: process.env.QUAL_BASE_SHA,
+          startedAt: new Date().toISOString(), status: "running",
+        }
+
+        try {
+          assert.equal(process.platform, "linux")
+          assert.equal(process.arch, "x64")
+          assert.equal(process.env.GITHUB_ACTIONS, "true")
+          assert.equal(process.env.CI, "true")
+          assert(!process.env.GUARDRAIL_APPROVED && !process.env.ORCHESTRA_LOCAL_TESTS)
+          const helper = realpathSync(fileURLToPath(import.meta.url))
+          assert(helper.startsWith(temporary + path.sep) && !helper.startsWith(root + path.sep))
+          assert.equal(Bun.version, "1.3.14")
+          const expectedBun = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).packageManager
+          assert.equal(expectedBun, "bun@" + Bun.version)
+          const node = execFileSync("node", ["--version"], { encoding: "utf8" }).trim()
+          assert.equal(node, "v24.15.0")
+          assert.equal(git("rev-parse", "HEAD"), receipt.product)
+          assert.equal(git("rev-parse", "HEAD^{tree}"), receipt.tree)
+          assert.equal(git("show", "-s", "--format=%P", receipt.product), receipt.freeze)
+          assert.equal(git("show", "-s", "--format=%P", receipt.snapshot), receipt.product)
+          assert.equal(git("diff", "--name-status", receipt.product, receipt.snapshot), "A\t.github/workflows/modular-sqlite-lock.yml")
+          assert.equal(admission.observed.product, receipt.product)
+          assert.equal(admission.observed.tree, receipt.tree)
+          assert.equal(admission.observed.snapshot, receipt.snapshot)
+          assert.equal(admission.observed.liveDev, receipt.base)
+          assert.equal(git("diff", "--name-status"), "M\tbun.lock", "Only the generated root lock may differ")
+          assert.equal(git("diff", "--cached"), "")
+          assert.equal(git("diff", "--summary"), "", "No tracked file mode change")
+          for (const item of [...admission.manifests, ...admission.pinnedSources]) {
+            const file = path.join(root, item.path)
+            assert(lstatSync(file).isFile() && !lstatSync(file).isSymbolicLink())
+            const bytes = readFileSync(file)
+            assert.equal(bytes.length, item.bytes, "Source size changed: " + item.path)
+            assert.equal(sha256(bytes), item.sha256, "Source bytes changed: " + item.path)
+            assert.equal(blob(bytes), item.gitBlob, "Source blob changed: " + item.path)
+          }
+          assert(!existsSync(path.join(root, "packages/effect-sqlite-node")))
+          const originalBytes = readFileSync(path.join(output, "original.bun.lock"))
+          assert.equal(blob(originalBytes), "5c32b20707d94637fe3cc0867d403975b82afbbd")
+          assert.equal(git("rev-parse", "HEAD:bun.lock"), blob(originalBytes))
+          const expected = Bun.JSONC.parse(originalBytes.toString("utf8"))
+          assert.equal(expected.lockfileVersion, 1)
+          const workspace = "packages/effect-sqlite-node"
+          const name = "@orchestra/effect-sqlite-node"
+          assert(Object.hasOwn(expected.workspaces, workspace))
+          assert.equal(expected.workspaces[workspace].name, name)
+          assert.equal(expected.workspaces["packages/core"].dependencies[name], "workspace:*")
+          assert(Object.hasOwn(expected.packages, name))
+          assert(Array.isArray(expected.packages[name]))
+          assert.equal(expected.packages[name][0], name + "@workspace:" + workspace)
+          const beforeCounts = { workspaces: Object.keys(expected.workspaces).length, packages: Object.keys(expected.packages).length }
+          const removals = [
+            { path: ["workspaces", workspace], value: expected.workspaces[workspace] },
+            { path: ["workspaces", "packages/core", "dependencies", name], value: expected.workspaces["packages/core"].dependencies[name] },
+            { path: ["packages", name], value: expected.packages[name] },
+          ]
+          delete expected.workspaces[workspace]
+          delete expected.workspaces["packages/core"].dependencies[name]
+          delete expected.packages[name]
+          const bytes = readFileSync(path.join(root, "bun.lock"))
+          const actual = Bun.JSONC.parse(bytes.toString("utf8"))
+          assert.deepEqual(actual, expected, "Real Bun generation changed something besides the three authorized deletions")
+          assert.notEqual(blob(bytes), blob(originalBytes))
+          assert.equal(Object.keys(actual.workspaces).length, beforeCounts.workspaces - 1)
+          assert.equal(Object.keys(actual.packages).length, beforeCounts.packages - 1)
+          const saved = path.join(output, "bun.lock")
+          if (phase === "initial") {
+            assert(!existsSync(path.join(root, "node_modules")), "The first lock-only generation must not install a tree")
+            writeFileSync(saved, bytes, { flag: "wx" })
+          } else {
+            assert(lstatSync(path.join(root, "node_modules")).isDirectory(), "The frozen install must have run")
+            assert(readFileSync(saved).equals(bytes), "Frozen install or second generation changed the first generated bytes")
+            const initial = JSON.parse(readFileSync(path.join(output, "initial-generation.json"), "utf8"))
+            assert.equal(initial.status, "passed")
+            assert.equal(initial.generatedLock.sha256, sha256(bytes))
+            assert.equal(initial.generatedLock.gitBlob, blob(bytes))
+            assert.equal(initial.product, receipt.product)
+            assert.equal(initial.snapshot, receipt.snapshot)
+          }
+          assert(readFileSync(saved).equals(bytes))
+          receipt.bun = Bun.version
+          receipt.node = node
+          receipt.originalLock = { bytes: originalBytes.length, gitBlob: blob(originalBytes), sha256: sha256(originalBytes) }
+          receipt.generatedLock = { bytes: bytes.length, gitBlob: blob(bytes), sha256: sha256(bytes) }
+          receipt.semanticDeletions = removals
+          receipt.otherSemanticChanges = []
+          receipt.unchangedManifests = admission.manifests
+          receipt.unchangedSourcePins = admission.pinnedSources
+          receipt.coreExportCount = Object.keys(JSON.parse(readFileSync(path.join(root, "packages/core/package.json"), "utf8")).exports).length
+          assert.equal(receipt.coreExportCount, 545)
+          receipt.status = "passed"
+        } catch (error) {
+          receipt.status = "failed"
+          receipt.error = String(error.stack ?? error)
+          process.exitCode = 1
+        } finally {
+          receipt.completedAt = new Date().toISOString()
+          writeFileSync(path.join(output, phase + "-generation.json"), JSON.stringify(receipt, null, 2) + "\n")
+          console.log(JSON.stringify({
+            phase, status: receipt.status, product: receipt.product, tree: receipt.tree, snapshot: receipt.snapshot,
+            generatedLock: receipt.generatedLock, semanticDeletions: receipt.semanticDeletions?.map((entry) => entry.path),
+            coreExportCount: receipt.coreExportCount, error: receipt.error ?? null,
+          }, null, 2))
+        }
+        SQLITE_MODULAR_SQLITE_VERIFY_MJS
+    - name: Generate with pinned Bun using only lockfile-only and ignore-scripts
+      id: generate
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+        allow-lockfile-update: 'true'
+        install-flags: --lockfile-only --ignore-scripts
+    - name: Require exactly the three authorized semantic deletions
+      id: initial
+      run: bash "$RUNNER_TEMP/modular-sqlite-command.sh" initial-lock . bun --no-install "$RUNNER_TEMP/modular-sqlite-verify.mjs"
+        initial
+    - name: Run the real lock validator before a frozen install
+      id: validator
+      run: |
+        set -euo pipefail
+        bash "$RUNNER_TEMP/modular-sqlite-command.sh" validator-before . bun --no-install ./packages/script/src/ci-install-lock.ts --fingerprint
+        cp "$RUNNER_TEMP/modular-sqlite-lock/commands/validator-before.stdout" "$RUNNER_TEMP/modular-sqlite-lock/install-fingerprint-before.txt"
+        git --no-replace-objects diff -- bun.lock > "$RUNNER_TEMP/modular-sqlite-lock/lock.diff"
+    - name: Perform real frozen install and repeat lock generation byte-for-byte
+      id: roundtrip
+      run: |
+        set -euo pipefail
+        bash "$RUNNER_TEMP/modular-sqlite-command.sh" frozen-install . bun install --frozen-lockfile
+        cmp bun.lock "$RUNNER_TEMP/modular-sqlite-lock/bun.lock"
+        bash "$RUNNER_TEMP/modular-sqlite-command.sh" second-generation . bun install --lockfile-only --ignore-scripts
+        cmp bun.lock "$RUNNER_TEMP/modular-sqlite-lock/bun.lock"
+        bash "$RUNNER_TEMP/modular-sqlite-command.sh" validator-after . bun --no-install ./packages/script/src/ci-install-lock.ts --fingerprint
+        cmp "$RUNNER_TEMP/modular-sqlite-lock/install-fingerprint-before.txt" "$RUNNER_TEMP/modular-sqlite-lock/commands/validator-after.stdout"
+    - name: Check Core and actual remaining scaffold package READMEs
+      id: readmes
+      if: always() && steps.roundtrip.outcome == 'success'
+      continue-on-error: true
+      timeout-minutes: 5
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-sqlite-lock"
+        registry = json.loads((root / "script/module-registry.json").read_text())["modules"]
+        scaffold = json.loads((root / "script/module-architecture.json").read_text())["scaffoldReadmes"]
+        by_readme = {entry["path"] + "/README.md": entry["alias"] for entry in registry}
+        aliases = list(dict.fromkeys(["core", *[by_readme[name] for name in scaffold if name in by_readme]]))
+        assert len(aliases) > 1 and "effect-sqlite-node" not in aliases
+        assert all(any(member["alias"] == alias for member in registry) for alias in aliases)
+        (evidence / "readme-aliases.txt").write_text("".join(alias + "\n" for alias in aliases))
+        receipt = {"aliases": aliases, "source": "Current registry and scaffoldReadmes plus Core",
+                   "domainReadmesCheckedByBoundaryGate": [name for name in scaffold if name not in by_readme]}
+        (evidence / "readme-selection.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        PY
+        mapfile -t aliases < "$RUNNER_TEMP/modular-sqlite-lock/readme-aliases.txt"
+        bash "$RUNNER_TEMP/modular-sqlite-command.sh" readmes . bun run script/module-readme.ts "${aliases[@]}" --check
+    - name: Run the full canonical module boundary gate
+      id: boundaries
+      if: always() && steps.roundtrip.outcome == 'success'
+      continue-on-error: true
+      timeout-minutes: 5
+      run: bash "$RUNNER_TEMP/modular-sqlite-command.sh" boundaries . bun run check:boundaries --base origin/dev
+    - name: Run the canonical Core typecheck
+      id: core_typecheck
+      if: always() && steps.roundtrip.outcome == 'success'
+      continue-on-error: true
+      timeout-minutes: 5
+      run: bash "$RUNNER_TEMP/modular-sqlite-command.sh" core-typecheck packages/core bun typecheck
+    - name: Recheck all generated bytes and preserved source manifests
+      id: final_semantics
+      if: always() && steps.roundtrip.outcome == 'success'
+      run: bash "$RUNNER_TEMP/modular-sqlite-command.sh" final-lock . bun --no-install "$RUNNER_TEMP/modular-sqlite-verify.mjs"
+        final
+    - name: Require every real outcome and preserve the final decision
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: '{"checkout": "${{ steps.checkout.outcome }}", "admission": "${{ steps.admission.outcome }}", "command_helper":
+          "${{ steps.command_helper.outcome }}", "semantic_helper": "${{ steps.semantic_helper.outcome }}", "generate": "${{
+          steps.generate.outcome }}", "initial": "${{ steps.initial.outcome }}", "validator": "${{ steps.validator.outcome
+          }}", "roundtrip": "${{ steps.roundtrip.outcome }}", "readmes": "${{ steps.readmes.outcome }}", "boundaries": "${{
+          steps.boundaries.outcome }}", "core_typecheck": "${{ steps.core_typecheck.outcome }}", "final_semantics": "${{ steps.final_semantics.outcome
+          }}"}'
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-sqlite-lock"
+        directory.mkdir(exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "diff": git("diff", "--name-status"), "stagedDiff": git("diff", "--cached")}
+        passed = all(value == "success" for value in outcomes.values())
+        receipt = {"outcomes": outcomes, "observed": observed, "allRequiredSucceeded": passed,
+                   "snapshot": os.environ["GITHUB_SHA"], "sourceLockStatus": "Generated in working tree; parent must review and integrate the exact retained bytes",
+                   "remainingQualification": ["Existing SQLite/preparation tests and native Node database smoke", "Post-removal reader inventory", "Full cold Linux and fresh installed Linux"]}
+        (directory / "qualification.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert observed["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert observed["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert observed["diff"] == "M\tbun.lock" and observed["stagedDiff"] == ""
+        assert passed, "A required generation, validator, install, gate or byte comparison failed or did not run"
+        PY
+    - name: Retain generated lock, original bytes, semantic receipts and complete logs
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-sqlite-lock-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/modular-sqlite-lock/
+        if-no-files-found: error
+        retention-days: 7
