@@ -1238,3 +1238,41 @@ Independently verify exact source reversal, the two export resolutions, declared
 Run canonical Core, Relay and Server package `bun typecheck`; normal frozen-lock setup and lock/manifest validation must remain clean despite the export-only manifest delta. Run unchanged full boundary/architecture, spawn, Godfile and guards checks on the composed candidate. Retain first failures and corrections. A test fixture export does not establish installed SDK/distribution behavior; those require their own evidence.
 
 Each pair of manifest/consumer changes is independently reversible; no persistent data or migration is involved. Record source pins, actual request/command/results and the final qualified tree in the existing modularity evidence packet.
+
+## A28 — Config file and PTY ticket contracts through their existing domain entries
+
+Frozen before authorship against the inspected Core/Server source retained in product `c4f45a82a95de06a1b8b93896a80ef520e9a3734`, tree `8c98ac9cb055f5aeae5989b6674d8977512fdf1e`. Root owns composition; independent review and Linux Actions qualification precede integration.
+
+### Responsibility, source identity, and closed changes
+
+Publish the existing Config agent-file operations and process-global PTY ticket service through the already public Config and PTY domain entries. This is a binding-preserving facade addition, not a new service implementation or a service acquisition. Keep every existing package exports key, including compatibility leaf entries, unchanged.
+
+| Path | Original Git blob | Only permitted source change |
+| --- | --- | --- |
+| `packages/core/src/config.ts` | `0a81d660f69dc5c4c8dadc547c1f20f247a2f6cc` | Add `export { ConfigAgentFile } from "./config/agent-file"` after the existing self export |
+| `packages/core/src/pty.ts` | `9fe455611e736ba3961b254f0269b042a243dcf6` | Add `export { PtyTicket } from "./pty/ticket"` after the existing self export |
+| `packages/server/src/handlers/agent.ts` | `672d2fd280c0c86ea8fb7bbe8e2976b7b2952cf1` | One specifier `@orchestra/core/config/agent-file` to `@orchestra/core/config` |
+| `packages/server/src/handlers/pty.ts` | `645a7974a2526ef26b870a7e71b3333e9970510f` | One specifier `@orchestra/core/pty/ticket` to `@orchestra/core/pty` |
+| `packages/server/src/routes.ts` | `969e0dbf69071d0ad90d4e9259e2d2413409fd4f` | The same single PTY specifier substitution |
+
+The sixth product path is `script/boundary-ledger.json`: remove only the three corresponding R7 tuples, preserving every other row and its order. Other amendments may have independently changed that ledger; report actual composed counts. No manifest, dependency, lock, schema, Protocol, Client, generated file, route body, service node, test, workflow, policy or timeout change belongs to this cut.
+
+The original leaf implementations remain byte-identical: Config agent-file `8a17f3a90007eafad4adaecb43cf72a1c050e9cc`, PTY ticket `aaa22ac97bb5577b4379127dabe39c8fff747ee8`. Reversing the two added export declarations and three literals must reproduce the original five blobs, or a specifically reviewed later composition.
+
+### Lifetime and graph constraints
+
+ConfigAgentFile keeps its actual revision/conflict/protected-path checks, FSUtil service, flock lifetime, Markdown serialization, filesystem confinement and error constructors. Its Agent dependency is the existing lightweight Agent service declaration, not a new import from the Config facade. The Config facade already closes over FSUtil, Location and global configuration; no claim of a smaller startup graph or performance improvement is made.
+
+PtyTicket retains its single Service tag, process-global LayerNode, deferred Cache.make, 60-second TTL, capacity 10,000, random token generation, scoped matching and atomic consume. Exporting a namespace may not call make(), acquire a layer, create a second cache, change ticket invalidation or move the service to Location lifetime. The Server composition keeps the same node object and service requirements.
+
+Inspect the actual value-import closure of each leaf before publication, including Agent/State/Flock/Markdown and Workspace/schema/app-node. Reject any new return path through the public facade. The existing ProjectCopy and SessionExecutionLocal composition problems are outside this closed cut and require their own contracts; do not hide those debts in A28.
+
+### Acceptance
+
+Independently verify the exact source reversals, leaf blobs, three ledger identities and existing public export resolution. A disposable Linux qualification witness compares public and existing leaf namespace/functions, Service and node bindings by strict identity; it must also inspect the Core/Server module graph without substituting a test implementation.
+
+Use the unchanged canonical Core selections `./test/config/agent-file.test.ts`, `./test/config/config.test.ts`, `./test/pty/ticket.test.ts`, `./test/pty/protocol.test.ts`; and Server `./test/agent-file-http.test.ts`, `./test/pty-origin-http.test.ts`, `./test/pty-outbox.test.ts`. These paths were verified in GitHub's directory listing at the inspected product, rather than inferred from an empty code-search result. Preserve all cases, assertions, preloads, nonce requirements and native/process reach. Record any expected negative child separately from the parent result.
+
+Run canonical Core and Server `bun typecheck`, full unchanged boundary/spawn/Godfile/guard gates, and the final cold Linux suite on the composed source. Keep first failures and correct actual causes. Focused tests and namespace identity do not prove every platform's installed PTY behavior; final installed Linux evidence remains separately source-bound. No waiver, extra exception or policy relaxation is authorized.
+
+Rollback removes only the two exports, reverses three consumer literals and restores the three exact ledger rows; it requires no data migration.
