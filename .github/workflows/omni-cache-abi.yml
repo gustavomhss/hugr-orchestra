@@ -1,0 +1,292 @@
+name: omni-cache-abi
+
+# Branch-scoped regression for cache ABI selection and native loading on the host.
+# No workspace install, provider credentials, models, sandbox claims or kernel changes.
+on:
+  push:
+    branches: [fix-omni-cache]
+    paths:
+      - .github/actions/omni-binaries/action.yml
+      - .github/workflows/omni-cache-abi.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omni-cache-abi-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/fix-omni-cache' && github.run_attempt == 1
+    name: native cache (${{ matrix.host }})
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      OMNI_ABI_HOST: ${{ matrix.host }}
+      OMNI_ABI_EVIDENCE: ${{ runner.temp }}/omni-cache-abi
+    steps:
+      - name: Record the actual host and prepare the native probe
+        id: host
+        run: |
+          set -euo pipefail
+          mkdir -p "$OMNI_ABI_EVIDENCE"
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, platform, subprocess
+          target = pathlib.Path(os.environ["OMNI_ABI_EVIDENCE"]) / "host.json"
+          receipt = {
+              "status": "started", "timestampUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "host": os.environ["OMNI_ABI_HOST"], "kernel": platform.release(),
+              "imageOS": os.environ.get("ImageOS", ""), "imageVersion": os.environ.get("ImageVersion", ""),
+              "sourceSHA": os.environ["GITHUB_SHA"], "runID": os.environ["GITHUB_RUN_ID"],
+              "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"], "runnerArch": os.environ["RUNNER_ARCH"],
+              "scope": "native ABI, exact cache restore and host process; no sandbox or model qualification",
+          }
+          target.write_text(json.dumps(receipt, indent=2) + "\n")
+          try:
+              receipt["osRelease"] = dict(line.split("=", 1) for line in pathlib.Path("/etc/os-release").read_text().splitlines() if "=" in line)
+              receipt["glibc"] = subprocess.check_output(["getconf", "GNU_LIBC_VERSION"], text=True, timeout=5).strip()
+              assert receipt["osRelease"]["ID"].strip('"') == "ubuntu"
+              assert receipt["osRelease"]["VERSION_ID"].strip('"') == receipt["host"].removeprefix("ubuntu-")
+              assert receipt["imageOS"] and receipt["imageVersion"]
+              receipt["status"] = "passed"
+          except Exception as error:
+              receipt.update(status="failed", error=str(error))
+              raise
+          finally:
+              target.write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          cat > "$RUNNER_TEMP/omni-cache-probe.cjs" <<'JS'
+          const assert = require("node:assert/strict");
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+          const phase = process.argv[2];
+          const target = path.join(process.env.OMNI_ABI_EVIDENCE, `${phase}.json`);
+          const receipt = {
+            status: "started", phase, timestampUTC: new Date().toISOString(), node: process.version,
+            key: process.env.OMNI_CACHE_KEY, abi: process.env.OMNI_CACHE_ABI,
+            cacheHit: process.env.OMNI_CACHE_HIT,
+          };
+          const started = process.hrtime.bigint();
+          fs.writeFileSync(target, JSON.stringify(receipt, null, 2) + "\n");
+          (async () => {
+            try {
+              assert.ok(phase === "first" || phase === "restored");
+              const host = JSON.parse(fs.readFileSync(path.join(process.env.OMNI_ABI_EVIDENCE, "host.json"), "utf8"));
+              receipt.glibcRuntime = process.report.getReport().header.glibcVersionRuntime;
+              assert.equal(host.glibc, `glibc ${receipt.glibcRuntime}`);
+              assert.equal(receipt.abi, `${host.imageOS}-glibc-${receipt.glibcRuntime}`);
+              const prefix = `omni-bin-v3-Linux-${host.runnerArch}-${receipt.abi}-`;
+              assert.ok(receipt.key.startsWith(prefix));
+              assert.match(receipt.key.slice(prefix.length), /^[a-f0-9]{64}$/);
+              const binaries = {
+                addon: process.env.HUGR_OMNI_ADDON,
+                supervisor: process.env.HUGR_OMNI_SUPERVISOR,
+              };
+              receipt.hashes = Object.fromEntries(Object.entries(binaries).map(([name, file]) => [
+                name, crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
+              ]));
+              if (phase === "restored") {
+                const first = JSON.parse(fs.readFileSync(path.join(process.env.OMNI_ABI_EVIDENCE, "first.json"), "utf8"));
+                assert.equal(first.status, "passed");
+                assert.equal(receipt.cacheHit, "true");
+                assert.equal(receipt.key, first.key);
+                assert.deepEqual(receipt.hashes, first.hashes);
+              }
+              // This is the binding owner's loader: configure performs process.dlopen now.
+              const omni = require(path.join(process.env.GITHUB_WORKSPACE, "native/omni/bindings/node/index.js"));
+              omni.configure(binaries);
+              const marker = `omni-cache-${phase}`;
+              receipt.result = await omni.run("/usr/bin/printf", ["%s", marker], {
+                inheritEnv: false, env: {}, timeoutMs: 5000, maxOutputBytes: 4096,
+              });
+              assert.equal(receipt.result.success, true);
+              assert.equal(receipt.result.exitCode, 0);
+              assert.equal(receipt.result.signal, null);
+              assert.equal(receipt.result.reason, "exit");
+              assert.equal(receipt.result.stdout, marker);
+              assert.equal(receipt.result.stderr, "");
+              receipt.status = "passed";
+            } catch (error) {
+              receipt.status = "failed";
+              receipt.error = { name: error.name, message: error.message };
+              process.exitCode = 1;
+            } finally {
+              receipt.durationMs = Number(process.hrtime.bigint() - started) / 1e6;
+              fs.writeFileSync(target, JSON.stringify(receipt, null, 2) + "\n");
+              console.log(JSON.stringify(receipt));
+            }
+          })();
+          JS
+
+      - name: Checkout the exact push
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Setup standalone Node
+        id: node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Build or restore the host-compatible binaries
+        id: first_native
+        uses: ./.github/actions/omni-binaries
+        with:
+          # Explicit branch-local regression writer; production cache-warm cadence is unchanged.
+          save: "true"
+
+      - name: Load the addon and execute its supervisor
+        id: first_probe
+        env:
+          OMNI_CACHE_KEY: ${{ steps.first_native.outputs.cache-key }}
+          OMNI_CACHE_ABI: ${{ steps.first_native.outputs.cache-abi }}
+          OMNI_CACHE_HIT: ${{ steps.first_native.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=5s 20s node "$RUNNER_TEMP/omni-cache-probe.cjs" first 2>&1 | tee "$OMNI_ABI_EVIDENCE/first.log"
+
+      - name: Remove only the two generated binaries before restoring
+        id: remove
+        run: |
+          set -euo pipefail
+          test "$HUGR_OMNI_ADDON" = "$GITHUB_WORKSPACE/native/omni/target/release/libhugr_omni_node.so"
+          test "$HUGR_OMNI_SUPERVISOR" = "$GITHUB_WORKSPACE/native/omni/target/release/hugr-omni-supervisor"
+          rm -- "$HUGR_OMNI_ADDON" "$HUGR_OMNI_SUPERVISOR"
+          test ! -e "$HUGR_OMNI_ADDON"
+          test ! -e "$HUGR_OMNI_SUPERVISOR"
+          printf '{"status":"passed","addonAbsent":true,"supervisorAbsent":true}\n' > "$OMNI_ABI_EVIDENCE/removed.json"
+
+      - name: Restore the exact host cache after removing the binaries
+        id: restored_native
+        uses: ./.github/actions/omni-binaries
+
+      - name: Require a real cache hit, identical bytes and native execution
+        id: restored_probe
+        env:
+          OMNI_CACHE_KEY: ${{ steps.restored_native.outputs.cache-key }}
+          OMNI_CACHE_ABI: ${{ steps.restored_native.outputs.cache-abi }}
+          OMNI_CACHE_HIT: ${{ steps.restored_native.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=5s 20s node "$RUNNER_TEMP/omni-cache-probe.cjs" restored 2>&1 | tee "$OMNI_ABI_EVIDENCE/restored.log"
+
+      - name: Verify source and lockfiles stayed unchanged
+        id: unchanged
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > "$OMNI_ABI_EVIDENCE/source-sha.txt"
+          test "$(cat "$OMNI_ABI_EVIDENCE/source-sha.txt")" = "$GITHUB_SHA"
+          git diff --exit-code HEAD --
+
+      - name: Record all outcomes, including failed preparation or probe
+        if: always()
+        env:
+          OUTCOME_HOST: ${{ steps.host.outcome }}
+          OUTCOME_CHECKOUT: ${{ steps.checkout.outcome }}
+          OUTCOME_NODE: ${{ steps.node.outcome }}
+          OUTCOME_FIRST_NATIVE: ${{ steps.first_native.outcome }}
+          OUTCOME_FIRST_PROBE: ${{ steps.first_probe.outcome }}
+          OUTCOME_REMOVE: ${{ steps.remove.outcome }}
+          OUTCOME_RESTORED_NATIVE: ${{ steps.restored_native.outcome }}
+          OUTCOME_RESTORED_PROBE: ${{ steps.restored_probe.outcome }}
+          OUTCOME_UNCHANGED: ${{ steps.unchanged.outcome }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib
+          folder = pathlib.Path(os.environ["OMNI_ABI_EVIDENCE"])
+          folder.mkdir(parents=True, exist_ok=True)
+          names = ("HOST", "CHECKOUT", "NODE", "FIRST_NATIVE", "FIRST_PROBE", "REMOVE", "RESTORED_NATIVE", "RESTORED_PROBE", "UNCHANGED")
+          outcomes = {name.lower(): os.environ.get("OUTCOME_" + name, "") for name in names}
+          receipt = {
+              "status": "passed" if all(value == "success" for value in outcomes.values()) else "failed",
+              "timestampUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "host": os.environ["OMNI_ABI_HOST"], "sourceSHA": os.environ["GITHUB_SHA"], "outcomes": outcomes,
+          }
+          (folder / "summary.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          assert receipt["status"] == "passed", "native cache regression did not complete"
+          PY
+
+      - name: Retain host evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: omni-cache-abi-${{ matrix.host }}
+          path: ${{ runner.temp }}/omni-cache-abi/
+          if-no-files-found: error
+          retention-days: 30
+
+  compare:
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/fix-omni-cache' && github.run_attempt == 1
+    needs: native
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Download both host receipts without merging filenames
+        id: download
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: omni-cache-abi-ubuntu-*
+          path: ${{ runner.temp }}/omni-cache-hosts
+          merge-multiple: false
+
+      - name: Require both real restores and distinct observed ABI keys
+        if: always()
+        env:
+          NATIVE_RESULT: ${{ needs.native.result }}
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          target = root / "omni-cache-comparison.json"
+          receipt = {"status": "started", "timestampUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(), "hosts": []}
+          target.write_text(json.dumps(receipt, indent=2) + "\n")
+          try:
+              assert os.environ["NATIVE_RESULT"] == "success", "a native matrix job failed"
+              assert os.environ["DOWNLOAD_OUTCOME"] == "success", "host evidence download failed"
+              for expected in ("ubuntu-22.04", "ubuntu-24.04"):
+                  folder = root / "omni-cache-hosts" / ("omni-cache-abi-" + expected)
+                  summary, host, first, restored, removed = [json.loads((folder / (name + ".json")).read_text()) for name in ("summary", "host", "first", "restored", "removed")]
+                  assert all(item["status"] == "passed" for item in (summary, host, first, restored, removed))
+                  assert summary["host"] == host["host"] == expected
+                  assert summary["sourceSHA"] == host["sourceSHA"] == os.environ["GITHUB_SHA"]
+                  assert host["runID"] == os.environ["GITHUB_RUN_ID"] and host["runAttempt"] == "1"
+                  assert (folder / "source-sha.txt").read_text().strip() == os.environ["GITHUB_SHA"]
+                  assert removed["addonAbsent"] is True and removed["supervisorAbsent"] is True
+                  assert restored["cacheHit"] == "true" and first["key"] == restored["key"]
+                  assert first["hashes"] == restored["hashes"]
+                  assert first["glibcRuntime"] == restored["glibcRuntime"]
+                  receipt["hosts"].append({"host": host, "first": first, "restored": restored})
+              assert len({item["first"]["key"] for item in receipt["hosts"]}) == 2, "Linux images shared a cache key"
+              assert len({item["first"]["abi"] for item in receipt["hosts"]}) == 2, "observed Linux ABI identities collided"
+              assert len({item["host"]["glibc"] for item in receipt["hosts"]}) == 2, "the matrix did not exercise different glibc versions"
+              receipt["status"] = "passed"
+          except Exception as error:
+              receipt.update(status="failed", error=str(error))
+              raise
+          finally:
+              target.write_text(json.dumps(receipt, indent=2) + "\n")
+              print(json.dumps(receipt))
+          PY
+
+      - name: Retain the comparison even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: omni-cache-abi-comparison
+          path: ${{ runner.temp }}/omni-cache-comparison.json
+          if-no-files-found: error
+          retention-days: 30
