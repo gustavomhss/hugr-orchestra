@@ -416,6 +416,10 @@
 .atk-resume .atk-actions {
   gap: var(--atm-space-sm);
 }
+/* Keep the focus ring clear when keyboard scrolling at high magnification. */
+.atk-resume .atk-actions > button {
+  scroll-margin-block: var(--atm-space-sm);
+}
 .atlas-v2 .atk-record-fold {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
