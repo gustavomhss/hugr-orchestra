@@ -1,0 +1,110 @@
+name: build modular test admission fix
+
+on:
+  push:
+    branches:
+      - "build-modular-admission-snapshot-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Add missing plugin Turbo test admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PRODUCT_SHA: "3b46198248d30f20354dfc10e3a14e7c0f927875"
+      PRODUCT_TREE: "8506ac66ef08b05d479cd3a218456790ea05da66"
+      SOURCE_PATH: "turbo.json"
+      SOURCE_BLOB: "a8ac01d33c5ae040505d544bc93309985518b44a"
+      TARGET_BRANCH: "modular-closure-candidate-r2"
+    steps:
+      - name: Checkout exact product
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Admit source and workflow-only snapshot
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" == "$PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P "$GITHUB_SHA")" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" "$GITHUB_SHA")" == .github/workflows/build-modular-admission-fix.yml ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA:$SOURCE_PATH")" == "$SOURCE_BLOB" ]]
+          test -z "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH")"
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Add the effective plugin test task
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("turbo.json")
+          text = path.read_text()
+          needle = '    "@orchestra/engine-claude-code#test": {\n'
+          task = (
+              '    "@orchestra/plugin#test": {\n'
+              '      "dependsOn": ["transit"],\n'
+              '      "outputs": []\n'
+              '    },\n'
+          )
+          assert text.count(needle) == 1, "Turbo task insertion anchor changed"
+          assert '"@orchestra/plugin#test"' not in text, "plugin test task already exists"
+          path.write_text(text.replace(needle, task + needle))
+          PY
+          [[ "$(git diff --numstat -- "$SOURCE_PATH")" == $'4\t0\t'"$SOURCE_PATH" ]]
+          [[ "$(git diff --name-only)" == "$SOURCE_PATH" ]]
+          git diff --check
+          grep -F '"@orchestra/plugin#test": {' "$SOURCE_PATH"
+          grep -A3 -F '"@orchestra/plugin#test": {' "$SOURCE_PATH" | grep -F '"dependsOn": ["transit"]'
+          grep -A3 -F '"@orchestra/plugin#test": {' "$SOURCE_PATH" | grep -F '"outputs": []'
+
+      - name: Commit and publish combined product candidate
+        run: |
+          set -euo pipefail
+          git config user.name "Qualification builder"
+          git config user.email "qualification@example.invalid"
+          git add -- "$SOURCE_PATH"
+          git commit -m "fix(modularity): admit plugin tests through Turbo"
+          candidate=$(git --no-replace-objects rev-parse HEAD)
+          tree=$(git --no-replace-objects rev-parse 'HEAD^{tree}')
+          [[ "$(git --no-replace-objects show -s --format=%P HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" HEAD)" == "$SOURCE_PATH" ]]
+          mkdir -p modular-admission-build
+          printf '%s\n' "$candidate" > modular-admission-build/candidate-sha.txt
+          printf '%s\n' "$tree" > modular-admission-build/candidate-tree.txt
+          git --no-replace-objects show --stat --oneline HEAD > modular-admission-build/commit.txt
+          git --no-replace-objects diff --binary "$PRODUCT_SHA" HEAD > modular-admission-build/product.patch
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["SOURCE_PATH"])
+          receipt = {
+              "parent": os.environ["PRODUCT_SHA"],
+              "parentTree": os.environ["PRODUCT_TREE"],
+              "candidate": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "candidateTree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "source": os.environ["SOURCE_PATH"],
+              "sourceSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+              "delta": {"insertions": 4, "deletions": 0},
+              "task": "@orchestra/plugin#test",
+              "dependsOn": ["transit"],
+          }
+          pathlib.Path("modular-admission-build/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          [[ "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)" == "$candidate" ]]
+
+      - name: Upload product-construction receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-admission-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: modular-admission-build/
+          if-no-files-found: warn
+          retention-days: 14
