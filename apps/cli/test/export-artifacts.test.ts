@@ -16,7 +16,7 @@ import {
 } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, parse, resolve, sep } from "node:path"
-import { verifyCliArtifact } from "../../desktop/src/main/cli-artifacts"
+import { verifyCliArtifact } from "@orchestra/script/cli-artifact-integrity"
 import { namedTargets } from "../script/targets"
 import { artifactNative } from "../script/artifact-fs"
 

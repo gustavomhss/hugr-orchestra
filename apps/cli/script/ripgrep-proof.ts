@@ -21,7 +21,7 @@ import { delimiter, join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { RipgrepBundle } from "@orchestra/core/ripgrep/bundle"
 import { RipgrepRelease } from "@orchestra/core/ripgrep/release"
-import { signatureCheck } from "../../desktop/src/main/cli-artifacts"
+import { signatureCheck } from "@orchestra/script/cli-artifact-signature"
 import { namedTargets } from "./targets"
 
 const args = parseArgs({

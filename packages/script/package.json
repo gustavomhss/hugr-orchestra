@@ -44,6 +44,8 @@
     "./workspace-paths/bootstrap": {
       "types": "./src/workspace-paths.ts",
       "default": "./generated/workspace-paths/workspace-paths.js"
-    }
+    },
+    "./cli-artifact-integrity": "./src/cli-artifact-integrity.ts",
+    "./cli-artifact-signature": "./src/cli-artifact-signature.ts"
   }
 }

@@ -2,30 +2,6 @@
   "entries": [
     {
       "rule": "R5",
-      "file": "apps/cli/script/ripgrep-proof.ts",
-      "specifier": "../../desktop/src/main/cli-artifacts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "apps/cli/script/runtime-proof.ts",
-      "specifier": "../../desktop/src/main/cli-artifacts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "apps/cli/test/artifact-fs.test.ts",
-      "specifier": "../../desktop/src/main/cli-artifacts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "apps/cli/test/export-artifacts.test.ts",
-      "specifier": "../../desktop/src/main/cli-artifacts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/src/plugin/sdk-package.ts",
       "specifier": "../../../plugin/package.json",
       "reason": "D8: relative import across a package root; retargets are deferred"
