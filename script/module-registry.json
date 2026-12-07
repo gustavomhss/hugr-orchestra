@@ -12,7 +12,6 @@
     { "alias": "core", "kind": "bun", "scope": ".", "name": "@orchestra/core", "path": "packages/core" },
     { "alias": "desktop", "kind": "bun", "scope": ".", "name": "@orchestra/desktop", "path": "apps/desktop" },
     { "alias": "effect-drizzle-sqlite", "kind": "bun", "scope": ".", "name": "@orchestra/effect-drizzle-sqlite", "path": "packages/effect-drizzle-sqlite" },
-    { "alias": "effect-sqlite-node", "kind": "bun", "scope": ".", "name": "@orchestra/effect-sqlite-node", "path": "packages/effect-sqlite-node" },
     { "alias": "engine-claude-code", "kind": "bun", "scope": ".", "name": "@orchestra/engine-claude-code", "path": "modules/engine-adapters/claude-code" },
     { "alias": "http-recorder", "kind": "bun", "scope": ".", "name": "@orchestra/http-recorder", "path": "tooling/http-recorder" },
     { "alias": "httpapi-codegen", "kind": "bun", "scope": ".", "name": "@orchestra/httpapi-codegen", "path": "tooling/httpapi-codegen" },

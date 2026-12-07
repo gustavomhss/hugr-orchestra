@@ -639,7 +639,6 @@
     "@orchestra/atlas-boundary": "workspace:*",
     "@orchestra/codemode": "workspace:*",
     "@orchestra/effect-drizzle-sqlite": "workspace:*",
-    "@orchestra/effect-sqlite-node": "workspace:*",
     "@orchestra/llm": "workspace:*",
     "@orchestra/maestro-arsenal": "workspace:*",
     "@orchestra/plugin": "workspace:*",

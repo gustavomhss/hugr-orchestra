@@ -4,7 +4,7 @@ description: How Orchestra's packages fit together and in which direction they m
 internal: true
 when: The owner asks how the code is organised, what core, server, protocol, schema, client or the SDK do, where data is stored, or how plugins and confined code execution work.
 not-when: The question is which app to use (open orchestra) or how a seat or tool behaves.
-covers: [packages/core, packages/server, packages/protocol, packages/schema, packages/client, packages/sdk-next, packages/effect-drizzle-sqlite, packages/effect-sqlite-node, packages/plugin, packages/script, packages/codemode]
+covers: [packages/core, packages/server, packages/protocol, packages/schema, packages/client, packages/sdk-next, packages/effect-drizzle-sqlite, packages/plugin, packages/script, packages/codemode]
 ---
 
 # Architecture
@@ -58,10 +58,6 @@ listener. Nothing else in the workspace imports it yet.
 ## `packages/effect-drizzle-sqlite`
 Lets Drizzle SQLite queries run as Effects. It opens no database; the host supplies a SQLite client. Core is its
 only user, for the Orchestra database.
-
-## `packages/effect-sqlite-node`
-An Effect SQLite client over `node:sqlite`. Nothing imports it; core opens its Node database through its own
-`database/sqlite.node.ts`.
 
 ## `packages/plugin`
 Authoring contracts for plugins: the `tool()` helper, TUI plugin types and V2 server plugins (`define`, Effect or

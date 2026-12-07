@@ -87,13 +87,6 @@
       "summary": "Effect adapter for the Drizzle SQLite query builders.",
       "exportsPolicy": "none"
     },
-    "effect-sqlite-node": {
-      "layer": "library",
-      "status": "unused",
-      "owner": "persistence maintainer",
-      "summary": "Effect SQLite client for Node runtimes that nothing in the repository imports.",
-      "exportsPolicy": "none"
-    },
     "script": {
       "layer": "tooling",
       "status": "canonical",
@@ -622,12 +615,6 @@
       "status": "vendored",
       "reason": "vendored third-party provider code",
       "decision": "D14"
-    },
-    {
-      "path": "packages/effect-sqlite-node",
-      "status": "unused",
-      "reason": "declared by core but imported by nothing; removal needs a lockfile change",
-      "decision": "D14"
     }
   ],
   "productEdges": [],
@@ -661,7 +648,6 @@
   ],
   "scaffoldReadmes": [
     "modules/atlas/boundary/README.md",
-    "packages/effect-sqlite-node/README.md",
     "packages/script/README.md",
     "packages/session-ui/README.md",
     "apps/storybook/README.md",
