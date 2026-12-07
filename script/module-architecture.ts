@@ -218,6 +218,8 @@ export function specifiersOf(file: string, text: string) {
     else if (["dynamic", "require", "resolve", "glob"].includes(kind)) unknown(node, kind)
   }
   const visit = (node: ts.Node, parent?: ts.Node, grandparent?: ts.Node): void => {
+    if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression) && ["module", "globalThis"].includes(node.expression.text) &&
+      ts.isStringLiteralLike(node.argumentExpression) && node.argumentExpression.text === "require") unknown(node, "loader-alias")
     if (ts.isIdentifier(node) && node.text === "require") {
       const call = parent && ts.isCallExpression(parent) && parent.expression === node
       const resolve = parent && ts.isPropertyAccessExpression(parent) && parent.expression === node && parent.name.text === "resolve" &&

@@ -667,6 +667,8 @@ describe("module-boundary gate", () => {
       'const load = require; export const value = load("../session")',
       'const load = require.bind(null); export const value = load("../session")',
       'const loads = [require]; export const value = loads[0]("../session")',
+      'export const value = module["require"]("../session")',
+      'export const value = globalThis["require"]("../session")',
       'import { createRequire as make } from "node:module"; export const value = make(import.meta.url)("../session")',
       'import { createRequire } from "node:module"; const load = createRequire(import.meta.url); export const value = load("../session")',
     ]
