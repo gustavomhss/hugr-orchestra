@@ -985,3 +985,106 @@ After composition, run the unchanged full boundary and dependency checks, Godfil
 
 Temporary CI wrappers/request files have a single identified product parent and stay outside product commits. A qualification-only source inventory may record active imports/selectors, test helper consumers, validators and historical receipts separately using exact paths and source pins. It must not broadly exempt docs or suppress unclassified readers. Evidence/docs receipts are coordinated by the lead in the existing qualification packet; any final documentary-only delta is stated explicitly.
 
+
+## A26 — restore the nine recurring Atlas browser behaviors on the current V2 interface
+
+Frozen on 7 December 2026 before implementation. The lead accepts the explicit current-UX mappings and coverage limits below. The two test-owned paths are released only after this amendment is committed; independent source review and actual Linux qualification remain required.
+
+### Source and baseline
+
+The inspected product is `e269fcfce8e58a49b215470b30b8a56d2817d79a`, tree `6a80d44dffd27ec90890c75172b406b42e9d04f0`. The current source of `packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts` is Git blob `822182e1eed3640bc0e6b906b6a1cd20196adc02`.
+
+The fresh baseline is [run 47857112519 / job 146760945093](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47857112519/job/146760945093): **1 pass, 8 failures, nine unique cases, zero retries, 4.8 minutes**. Its snapshot is `24bcaf63f90694fd5778c1b4799dc68883b22326`, tree `589bb34df3a55a6f3d6639c4d9b240e9a24d26a5`, sole parent the product above. The sole added path is `.ci-run.json`. Artifact `16077575619` has ZIP SHA-256 `bd8a85d1490bfad1cbb0586c7e813fd9f238343d2445e9b79b2d74e6ae452365`. Preserve that failure and the original log; do not replace it with a later result.
+
+This is a **production bundle** baseline admitted by `test-ci`; it is not a reproduction of the canonical default/dev-server configuration. The earlier full Linux failure remains separately source-bound.
+
+### Why the old renderer is not a recovery route
+
+[Atlas MIGRATION.md](https://github.com/gustavomhss/hugr-orchestra/blob/e269fcfce8e58a49b215470b30b8a56d2817d79a/docs/specs/atlas-2/execution/MIGRATION.md), blob `04bc697f019a86798d666c382916a73aec7701fe`, explicitly records R2 removal of the duplicate renderer and old-URL compatibility. R1 remains historical old-interface evidence. R2 source `4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9` is recorded there; the integrated campaign is [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836).
+
+The current `v2/navigation-transition.ts` blob `b49f2b702d4871a0a37149d8c72dd62123d34086` normalizes `experience=1` to 2. Root entry now resolves to `/orchestra/atlas/explore?experience=2&surface=knowledge&corpus=genesis`. `atlas.tsx` blob `20711e4e9f36fea599cd251b4e382cae13dc0584` renders one V2 frame. An `experience=1` test would exercise URL compatibility, not the removed renderer.
+
+Migration explicitly maps History/Genesis to Operations/discovery, Architecture to source-backed explanatory flows, How to the fact-to-context explanatory flow, review to current governance tabs, territory declaration to Ownership, and reconcile to Operations/maintenance. Changes below are declared UI migrations, not claims that obsolete labels still exist.
+
+### Authorized write set
+
+Exactly two test-owned paths:
+
+1. Modify `packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts`.
+2. Add private helper `packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts`.
+
+The private helper may reuse `atlas-v2-synthetic.fixture.ts` and `atlas-v2-synthetic.data.ts` read-only, and add scenario-specific typed data and HTTP overrides. It must remain private to this spec. No production source, shared fixture, route, locale, generated file, schema, export, dependency, ledger, workflow, CI validator, timeout, retry setting or quarantine list is in the implementation write set. Keep both authored files under the existing 500-line threshold without compressed statements or a waiver. Contract/evidence additions are separately owned by the lead.
+
+The nine existing titles remain the stable behavior IDs below. No `skip`, `fixme`, `only`, blanket exception handling, production-channel tag, or exclusion may make them disappear from canonical default discovery. The shared synthetic fixture is admitted as synthetic UI data, never as a real native catalog/index verification receipt.
+
+### Required behavior matrix
+
+| ID and existing title | Required current-UX assertions | Disposition |
+| --- | --- | --- |
+| A26.1 — every Atlas view renders the store | Current V2 navigation, directory-bound snapshot/review, review cohorts and exact fact identity, blocking merge check, activity, discovery selection and unavailable-model behavior, explanatory source/step, Ownership, memory proposal/unbound state, keyboard shortcut, encoded unit and fact entry. Detailed submatrix follows. | Migrate each subscenario through the documented destination. Do not reduce this to nonempty-route checks. |
+| A26.2 — Atlas looping animations and smooth scrolling stop under reduced motion | Preserve all three injected CSS probes: skeleton, building spinner, travel arrow; reduced-motion animation-name none and scrolling auto; positive no-preference control restores exact animation names and smooth scrolling. Wait for the current rendered store rather than the deleted context rail. | Same CSS invariant, new readiness witness only. |
+| A26.3 — the Atlas review tabs move with the arrow keys | Four actual tabs Changed/Mined/Ratify/Held; one tab stop; ArrowRight/Left update focus, selection and URL; End selects Held, wrap reaches first/last, Home returns first. | Held is now the real last tab. Preserve automatic activation and roving tabindex; do not retain the obsolete three-tab assumption. |
+| A26.4 — the command palette input is a combobox and announces its empty state | Focused combobox; expanded=true and matching aria-controls while listbox exists; impossible query produces the exact live status, removes listbox and sets expanded=false. | Preserve original assertions; fixture/startup changes only. |
+| A26.5 — Enter in an Atlas sheet field confirms the sheet | Ownership opens the existing TerritorySheet. Enter while the primary action is disabled leaves the dialog open and performs zero Atlas POSTs. Supplying the required owner enables Enter and emits exactly one territory POST with the selected scope/globs. | Preserve browser form submission. No forced click or direct handler invocation. |
+| A26.6 — a server without the atlas routes says so | An explicitly unsupported project Atlas API yields the current unavailable state on Map/project surface. Snapshot and review each read once; revisiting/refreshing the project surface does not retry these unsupported routes. Record Genesis requests separately. | Default entry is the independent Genesis library; lack of project Atlas must not be misrepresented as lack of Genesis. Assert each channel honestly. |
+| A26.7 — Genesis Home preserves facts and Explore reads the approved body and review | Current Home/current-reading displays the fixture's known fact count; facts remain reachable under their exact key/content. Navigate the knowledge library, search a phrase present in the approved body, open the matching document and read the original reviewer provenance. | Replace obsolete “Atlas knows” and aggregate link with current Home/library UI. Do not claim native Genesis verification from the mocked payload. |
+| A26.8 — Genesis refresh supersedes an in-flight generation and shows verification failure | Hold first request A; issue B through the real current Refresh control while A is still pending; accept/render B; release A after B and prove A never replaces it; fail a subsequent read and verify the error replaces B rather than leaving old content. Retain ordered request evidence. | This must remain an actual in-flight supersession race. A sequential refresh test is not equivalent. |
+| A26.9 — a failed reasoning read says so and offers a retry | Open the actual fact with its reasoning ID. A failed read shows the error state and Retry, distinct from “no stored reasoning”; record exact requested ID. Retry can be exercised with a controlled successful response if it fits this same behavior. | Current fact-detail/reasoning component; never replace failure with missing data or swallow the request failure. |
+
+#### A26.1 subscenario preservation
+
+| Old subscenario | Current path and assertion | Authority and explicit limit |
+| --- | --- | --- |
+| Project rail and read identity | Current V2 frame/manifest/project witness; first project snapshot uses the exact selected directory, and review is read. Assert parsed request URLs, not just visible text. | Root entry is now Genesis library. Snapshot/review remains the project projection contract. |
+| Explore store | Current exploration surface renders the declared native-shaped fixture with known scope/object identity and no unbuilt placeholder. | Synthetic UI witness only. |
+| Changed/mined/ratify | Show the fixture's drifted fact and commit, candidate and proposal/empty state appropriate to the exact private fixture. Bind displayed item keys to fixture identities. Include Held in the independent keyboard case. | `v2/review-workspace.tsx` blob `9b6921344e57438e0e96374c6bd17ba5aa906`. |
+| Merge check and Escape | Navigate Operations → maintenance; open `reconcile`; assert one drifted fact blocks the merge; Escape closes the dialog. Use a fixture with exactly one state=drifted fact; do not count a merely stale/no-diff fact as drift. | `operations-workspace.tsx` `3755aa93e0a6fbe78579bfa14c0603ed233879a5`; `sheets/host.tsx` `8c1cc4fa95e933a100f373ba8375f4e6e998d636`; `sheets/review-sheets.tsx` `2f247014e604843f828d8825703b43eb6a57a960`; model `0355ec7d67b7afb6c590d8380634fd5b19af8439`. The dialog computes `model().reconcile()` from the supplied projection. This does **not** execute native backend reconcile; the original test did not establish that either. |
+| Activity empty/read and changed code | Current Activity renders the declared empty recorded-actions state; select the actual Code filter and assert the fixture commit SHA, subject and one affected fact. The code row navigates to review with that commit retained. | `v2/activity-workspace.tsx` blob `0bf62f4dbcb6b4f675bc81bea4c9d344bd244454` still has the Code filter and `model.codeChanges()` rendering. No replacement with the unrelated impact/Changes workspace is needed. |
+| Interview/delegation | Operations discovery renders the exact question. Delegate is disabled without selection; selecting it enables a one-question dialog; question text persists, no connected model is explicit and Draft remains disabled; Escape closes it. | `discovery-workspace.tsx` `a67b67c75937457b625560e18fdd007a3fd37425`; `sheets/delegate-sheet.tsx` `daa208775d347e61dfad406b4650adea0f103c63`. Disabled-before-selection replaces the obsolete toast but preserves the prerequisite. |
+| Architecture/Store explanation | Open the current explanatory flows and preserve source path, manifest identity and step navigation. Check actual CAS/reference health counts in Operations when asserting store quantities. | MIGRATION expressly moves Architecture to explanatory implementation paths. Old chapter=store/“5 objects” presentation was removed; explanatory text is not native execution. Do not assert the old label or fabricate a second renderer. |
+| Ownership and declaration | Current Ownership displays the exact scope, owner/skill content and declaration action; dialog is initially disabled without owner. | `ownership-document.tsx` `f74a1e9ce3ac89bc879be9a79d5c66affd7ea41c`; `more-sheets.tsx` `ff390929b0f73d6ffac3cb974e223cf9bdee3ff7`. |
+| Follow one fact/checked step | Current `flow=fact-to-context` advances from the first governed-emission source step to the next governed-promotion source step, retaining manifest and step in URL; the fixture's actual fact remains reachable by its full key. | `flow-data.ts` `fd08e6670e631f2423a5eb0012ebdce7670b172a`; `flow-workspace.tsx` `6e2a9c4daa6a57b98c9efc332c1cc2ca3d5464b9`. This is explanatory progression, not a claim that the removed “Well-formed” animation performed validation. |
+| Backend proposed rule and unbound member | Backend project memory shows the exact pending rule and proposer; a deliberately unbound known member reports unbound, with complete read-manifest availability so it cannot accidentally test unknown/unreadable instead. | `memory-workspace.tsx` `d3cdf1e3c7d3799e65c786c7909b3c8698655e7e`. Private review fixture supplies the proposal. |
+| g,r shortcut | Focus a noneditable Atlas region and press g then r; current review route selected, query-aware URL assertion. | Existing `atlas-palette.tsx` handler; no synthetic click substitution. |
+| Encoded unit and fact routes | Direct encoded unit entry preserves scope in normalized V2 route and exposes its exact known fact; current Ownership gives the territory action. Direct fact entry preserves key, content and fact-detail view. | R2 route compatibility; no legacy-renderer claim. |
+
+#### Lifetime, fixtures, and assertions
+
+- Use the current synthetic fixture with English locale explicitly selected; avoid relying on stale language-storage keys.
+- Add only local controlled responses for interview/proposal, territory POST, unsupported project reads, reasoning failure, and the Genesis race. Validate payload shapes with existing public types; no type disguise or new export.
+- The base synthetic fixture's unknown endpoint remains a failure. Every locally overridden request has its own exact path/method/request ledger. Do not silently turn unknown API calls into success.
+- The shared synthetic fixture's hold helper does not absorb an aborted route fulfilment. The race helper may handle **only the expected abort of the superseded request**, retain that disposition, and rethrow other errors.
+- Release every held response in finally; close the page before disposing the fixture's SSE server; await disposal. No fixed sleeps to manufacture request ordering.
+- For A26.8, Operations Refresh is the current real control: it is disabled for project loading/health loading, not for Genesis-only pending. Wait for the independent project/health readiness, then prove A is still held before issuing B. Do not remount Atlas to manufacture the supersession, because that would test cleanup rather than same-owner refresh.
+- If a declared equivalent cannot be implemented using this source's real interface, report that specific remaining behavior before source approval. Do not remove it, replace it with an unrelated assertion, or repair product code under this test-only contract.
+
+### Qualification and acceptance
+
+1. Independent source review before publication: exactly two authorized paths; nine stable tests discovered; complete submatrix; no product/config/timeout changes; both files under policy; typed fixture contracts; real same-owner in-flight ordering and cleanup.
+2. Focused Actions request, same bundle/channel scope as the new baseline:
+
+```json
+{
+  "package": "app",
+  "directory": "packages/app-shell",
+  "runner": "playwright",
+  "args": ["e2e/orchestra/chapter-atlas.spec.ts"],
+  "env": {},
+  "config": "e2e/playwright.production.config.ts"
+}
+```
+
+The existing validator forces one worker, zero retries and one repeat for this request. Accept only nine actual unique passed cases, zero failures/skips/retries/flakes, original job log and retained Playwright report. Any failed trial remains in the receipt.
+
+3. Canonical App package typecheck, including `packages/app-shell/e2e/tsconfig.json` blob `8a79accf370a0ffd3531e16575ebefee0af53511`, whose `./orchestra/**/*.ts` include covers this spec and private fixture. Do not reuse A18's excluded test-browser coverage claim.
+4. After all cohorts compose, run the full cold Linux driver on exact final product P. All nine must occur in the canonical default/dev-server discovery and execute there. No config substitution, exclusion, arbitrary shard-number pin or timeout increase. Record actual dynamic shard count and every selected unique case.
+5. Full gates, artifact identity and installed Linux receipts remain separate deliverables with their own source pins. A synthetic Atlas browser PASS does not qualify native indexing, real store writes, installed desktop or platform trust.
+
+### Parallel Atlas work
+
+Open #1769 and #1779 also contain the legacy spec; their branch contents are not inputs. #1784 and current Atlas map/modal experiments are separate sources. This change uses only the inspected dev source and a private helper. Do not edit shared synthetic data, V2 navigation/layout, modal behavior or other session files. Before publication/landing, recheck the target/base and the exact two paths for concurrent updates and reconcile explicitly if they changed.
+
+### Source disposition
+
+The merge-check gap is **resolved at source level**: the feature is still present at its documented current destination. The old renderer is intentionally removed; using `experience=1` cannot recover it. The remaining work is authoring and real Actions qualification of the matrix above. This document does not claim those runtime assertions have passed.
+
