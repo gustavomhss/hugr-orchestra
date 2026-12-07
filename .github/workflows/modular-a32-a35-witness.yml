@@ -1,0 +1,609 @@
+name: modular A32 A35 Linux witness
+
+on:
+  push:
+    branches:
+      - "qualification-a32-a35-*"
+
+permissions:
+  contents: read
+
+jobs:
+  witness:
+    name: A32 A35 product witness (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      QUAL_PRODUCT_SHA: "340f6f47ecee68ee4b874fabef9aaf5414d703e6"
+      QUAL_PRODUCT_TREE: "1f2316d4df785c2c8fe5d4b5ce3b764c1f6dad43"
+      QUAL_BASE_SHA: "25ff44988d773c4074381c3a872b7131a783902d"
+    steps:
+      - name: Checkout the exact product, not the snapshot
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.QUAL_PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Admit product and workflow-only snapshot pins
+        id: pins
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$QUAL_PRODUCT_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$QUAL_PRODUCT_TREE" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$QUAL_BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "${GUARDRAIL_APPROVED:-}" == "" ]]
+          [[ "${ORCHESTRA_LOCAL_TESTS:-}" == "" ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$QUAL_PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" == "$QUAL_PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects rev-parse origin/dev)" == "$QUAL_BASE_SHA" ]]
+          [[ "$(git --no-replace-objects merge-base HEAD origin/dev)" == "$QUAL_BASE_SHA" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P "$GITHUB_SHA")" == "$QUAL_PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$QUAL_PRODUCT_SHA" "$GITHUB_SHA")" == .github/workflows/modular-a32-a35-witness.yml ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+          mkdir -p "$RUNNER_TEMP/modular-a32-a35-evidence"
+          git --no-replace-objects show --no-patch --format=raw "$QUAL_PRODUCT_SHA" > "$RUNNER_TEMP/modular-a32-a35-evidence/product-commit.txt"
+          git --no-replace-objects show --no-patch --format=raw "$GITHUB_SHA" > "$RUNNER_TEMP/modular-a32-a35-evidence/snapshot-commit.txt"
+          git --no-replace-objects diff --raw "$QUAL_PRODUCT_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/modular-a32-a35-evidence/snapshot-delta.txt"
+
+      - name: Materialize the snapshot witness outside the product
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/modular-a32-a35-witness.mjs" <<'A32_A35_WITNESS'
+          // Snapshot-only Linux witness. This file must remain outside the product checkout.
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { appendFile, chmod, cp, lstat, mkdir, mkdtemp, readFile, readlink, readdir, realpath, symlink, writeFile } from "node:fs/promises"
+          import path from "node:path"
+          import { fileURLToPath, pathToFileURL } from "node:url"
+          
+          const phase = process.argv[2]
+          assert.ok(["preinstall", "qualification", "summary"].includes(phase), "Unknown witness phase")
+          assert.equal(process.platform, "linux", "Linux only")
+          assert.equal(process.env.GITHUB_ACTIONS, "true", "Real GitHub Actions execution required")
+          assert.equal(process.env.CI, "true", "Real CI admission required")
+          assert.equal(process.env.GUARDRAIL_APPROVED ?? "", "", "This witness cannot grant guard approval")
+          assert.equal(process.env.ORCHESTRA_LOCAL_TESTS ?? "", "", "Local-test override is forbidden")
+          const root = await realpath(process.env.GITHUB_WORKSPACE)
+          const temporary = await realpath(process.env.RUNNER_TEMP)
+          const evidence = path.join(temporary, "modular-a32-a35-evidence")
+          const P = process.env.QUAL_PRODUCT_SHA
+          const tree = process.env.QUAL_PRODUCT_TREE
+          const base = process.env.QUAL_BASE_SHA
+          const snapshot = process.env.GITHUB_SHA
+          const workflow = ".github/workflows/modular-a32-a35-witness.yml"
+          for (const [name, value] of Object.entries({ P, tree, base, snapshot })) assert.match(value ?? "", /^[a-f0-9]{40}$/, `Unresolved ${name} pin`)
+          assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep), "Witness must not be in the product tree")
+          await mkdir(path.join(evidence, "commands"), { recursive: true })
+          await mkdir(path.join(evidence, "cases"), { recursive: true })
+          const cases = []
+          const commands = []
+          const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex")
+          const blobID = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex")
+          const importProduct = (file) => import(pathToFileURL(path.join(root, file)).href)
+          const json = (name, value) => writeFile(path.join(evidence, name), JSON.stringify(value, null, 2) + "\n")
+          
+          function git(args, cwd = root) {
+            const result = Bun.spawnSync(["git", "--no-replace-objects", "-C", cwd, ...args], { stdout: "pipe", stderr: "pipe" })
+            assert.equal(result.exitCode, 0, `git ${args.join(" ")}: ${result.stderr.toString()}`)
+            return result.stdout
+          }
+          
+          function status() {
+            return {
+              head: git(["rev-parse", "HEAD"]).toString().trim(),
+              tree: git(["rev-parse", "HEAD^{tree}"]).toString().trim(),
+              tracked: git(["status", "--porcelain=v1", "--untracked-files=no"]).toString(),
+              unstagedDiffSha256: sha256(git(["diff", "--no-ext-diff", "--binary"])),
+              stagedDiffSha256: sha256(git(["diff", "--cached", "--no-ext-diff", "--binary"])),
+            }
+          }
+          
+          function clean(value) {
+            assert.equal(value.head, P)
+            assert.equal(value.tree, tree)
+            assert.equal(value.tracked, "", "Product tracked files changed")
+            assert.equal(value.unstagedDiffSha256, sha256(Buffer.alloc(0)))
+            assert.equal(value.stagedDiffSha256, sha256(Buffer.alloc(0)))
+          }
+          
+          async function identity(file) {
+            const bytes = await readFile(path.join(root, file))
+            const blob = git(["rev-parse", `${P}:${file}`]).toString().trim()
+            assert.equal(blobID(bytes), blob, `${file}: working bytes differ from P`)
+            return { path: file, blob, bytes: bytes.length, sha256: sha256(bytes) }
+          }
+          
+          async function command(id, argv, options = {}) {
+            const cwd = options.cwd ?? root
+            const before = status()
+            clean(before)
+            const started = new Date().toISOString()
+            const child = Bun.spawn(argv, { cwd, stdout: "pipe", stderr: "pipe", stdin: "ignore" })
+            let timedOut = false
+            const timer = setTimeout(() => { timedOut = true; child.kill("SIGKILL") }, 15 * 60 * 1000)
+            const [stdout, stderr, exitCode] = await Promise.all([
+              new Response(child.stdout).arrayBuffer(), new Response(child.stderr).arrayBuffer(), child.exited,
+            ]).finally(() => clearTimeout(timer))
+            const out = Buffer.from(stdout)
+            const err = Buffer.from(stderr)
+            const after = status()
+            const prefix = `commands/${phase}-${id}`
+            await writeFile(path.join(evidence, prefix + ".stdout"), out)
+            await writeFile(path.join(evidence, prefix + ".stderr"), err)
+            const receipt = { id, phase, argv, cwd, started, finished: new Date().toISOString(), exitCode, timedOut,
+              stdout: { path: prefix + ".stdout", bytes: out.length, sha256: sha256(out) },
+              stderr: { path: prefix + ".stderr", bytes: err.length, sha256: sha256(err) }, before, after }
+            commands.push(receipt)
+            await json(prefix + ".json", receipt)
+            console.log(`command ${id}: exit=${exitCode} timeout=${timedOut}; stdout=${out.length}B stderr=${err.length}B`)
+            clean(after)
+            assert.equal(timedOut, false, `${id}: timed out`)
+            if (options.reject) assert.notEqual(exitCode, 0, `${id}: expected real rejection`)
+            else if (!options.observe) assert.equal(exitCode, 0, `${id}: command failed; see ${prefix}.stderr and .stdout`)
+            for (const needle of options.contains ?? []) assert.ok(Buffer.concat([out, err]).includes(Buffer.from(needle)), `${id}: missing diagnostic ${needle}`)
+            return { ...receipt, stdoutText: out.toString(), stderrText: err.toString() }
+          }
+          
+          async function check(id, body) {
+            const result = { id, phase, started: new Date().toISOString(), pass: false }
+            try { result.detail = await body(); result.pass = true }
+            catch (error) { result.error = { name: error?.name, message: String(error?.message ?? error), stack: error?.stack } }
+            result.finished = new Date().toISOString()
+            cases.push(result)
+            await json(`cases/${phase}-${id}.json`, result)
+            console.log(`${result.pass ? "PASS" : "FAIL"} ${id}${result.error ? ": " + result.error.message : ""}`)
+          }
+          
+          async function rejects(body, message) {
+            const observed = await body().then(() => undefined, (error) => error)
+            assert.ok(observed instanceof Error, "Expected a real implementation rejection")
+            assert.ok(observed.message.includes(message), `${message}: observed ${observed.message}`)
+            return { name: observed.name, message: observed.message }
+          }
+          
+          async function admit() {
+            const initial = status()
+            clean(initial)
+            assert.equal(git(["rev-parse", "origin/dev"]).toString().trim(), base, "Live dev changed: reread and repin")
+            assert.equal(git(["merge-base", P, "origin/dev"]).toString().trim(), base, "Pinned dev must be an ancestor of P")
+            assert.deepEqual(git(["show", "-s", "--format=%P", snapshot]).toString().trim().split(" "), [P], "Snapshot must be one child of P")
+            assert.deepEqual(git(["diff", "--name-only", "-z", P, snapshot]).toString().split("\0").filter(Boolean), [workflow])
+            const request = {
+              product: { sha: P, tree }, base: { ref: "origin/dev", sha: base, mergeBase: base },
+              snapshot: { sha: snapshot, parent: P, workflow, workflowBlob: git(["rev-parse", `${snapshot}:${workflow}`]).toString().trim() },
+              runtime: { bun: Bun.version, node: process.versions.node, platform: process.platform, arch: process.arch,
+                runnerOS: process.env.RUNNER_OS, runnerArch: process.env.RUNNER_ARCH, runID: process.env.GITHUB_RUN_ID,
+                runAttempt: process.env.GITHUB_RUN_ATTEMPT, githubActions: process.env.GITHUB_ACTIONS, ci: process.env.CI },
+              witness: { path: fileURLToPath(import.meta.url), sha256: sha256(await readFile(fileURLToPath(import.meta.url))) },
+              guardApproval: null, testHarness: "standalone witness; no bun:test or Omni-coverage claim", initial,
+            }
+            assert.equal(Bun.version, JSON.parse(await readFile(path.join(root, "package.json"), "utf8")).packageManager.split("@")[1])
+            await json(`${phase}-admission.json`, request)
+            return request
+          }
+          
+          async function bootstrap() {
+            assert.equal(await lstat(path.join(root, "node_modules")).then(() => true, () => false), false, "A32 must run before dependency installation")
+            const scratch = await mkdtemp(path.join(temporary, "a32-bootstrap-"))
+            const original = await importProduct("nix/scripts/workspace-config.ts")
+            const canonical = await importProduct("packages/script/src/workspace-config.ts")
+            const ledgerShim = await importProduct("nix/scripts/control-ledger.ts")
+            const ledger = await importProduct("packages/script/src/control-ledger.ts")
+            assert.equal(original.workspaceConfig, canonical.workspaceConfig)
+            assert.equal(original.sourceModule, canonical.sourceModule)
+            assert.equal(ledgerShim.controlLedger, ledger.controlLedger)
+            const registry = JSON.parse(await readFile(path.join(root, "script/module-registry.json"), "utf8"))
+            const entries = ["script", "core"].map((alias) => registry.modules.find((entry) => entry.alias === alias))
+            assert.ok(entries.every(Boolean))
+            const out = path.join(scratch, "actual-config.json")
+            await command("a32-root-cli", [process.execPath, "--bun", "--no-install", "nix/scripts/workspace-config.ts", "--source", root, "--out", out])
+            const expected = { compilerOptions: { baseUrl: root, paths: Object.fromEntries(entries.map((entry) => [`${entry.name}/*`, [`${entry.path}/src/*.ts`]])) } }
+            assert.equal(await readFile(out, "utf8"), JSON.stringify(expected, null, 2) + "\n")
+            const owners = []
+            for (const entry of entries) {
+              const observed = await canonical.sourceModule(root, entry.alias)
+              assert.equal(observed, await realpath(path.join(root, entry.path)))
+              owners.push({ alias: entry.alias, name: entry.name, path: observed })
+            }
+            const sourceAlias = path.join(scratch, "source-alias")
+            await symlink(root, sourceAlias, "dir")
+            const aliasOut = path.join(scratch, "alias-config.json")
+            await command("a32-realpath-cli", [process.execPath, "--bun", "--no-install", "nix/scripts/workspace-config.ts", "--source", sourceAlias, "--out", aliasOut])
+            assert.equal(await readFile(aliasOut, "utf8"), await readFile(out, "utf8"))
+            await command("a32-missing-arguments", [process.execPath, "--bun", "--no-install", "nix/scripts/workspace-config.ts"], { reject: true, contains: ["WORKSPACE_CONFIG_ARGUMENTS_REQUIRED"] })
+            const bad = path.join(scratch, "wrong-owner")
+            await mkdir(path.join(bad, "script"), { recursive: true })
+            await writeFile(path.join(bad, "script/module-registry.json"), JSON.stringify({ format: 1, modules: entries }))
+            for (const entry of entries) {
+              await mkdir(path.join(bad, entry.path), { recursive: true })
+              await writeFile(path.join(bad, entry.path, "package.json"), JSON.stringify({ name: entry.alias === "core" ? "wrong-owner" : entry.name }))
+            }
+            const rejectedOut = path.join(scratch, "must-not-exist.json")
+            await command("a32-manifest-owner-rejection", [process.execPath, "--bun", "--no-install", "nix/scripts/workspace-config.ts", "--source", bad, "--out", rejectedOut], { reject: true, contains: ["WORKSPACE_CONFIG_MANIFEST_IDENTITY:core"] })
+            assert.equal(await lstat(rejectedOut).then(() => true, () => false), false)
+            const probe = await readFile(path.join(root, "nix/scripts/probe-distribution.ts"), "utf8")
+            const controls = ledgerShim.controlLedger(probe)
+            assert.ok(Object.keys(controls).length > 0)
+            assert.ok(Object.isFrozen(controls))
+            assert.deepEqual(controls, ledger.controlLedger(probe))
+            return { beforeInstall: true, noInstall: true, facadeIdentities: 3, owners, config: expected, controls,
+              files: await Promise.all(["nix/scripts/workspace-config.ts", "nix/scripts/control-ledger.ts", "packages/script/src/workspace-config.ts", "packages/script/src/control-ledger.ts", "nix/scripts/probe-distribution.ts"].map(identity)) }
+          }
+          
+          async function capability() {
+            const canonical = "packages/script/src/godfile.ts"
+            const previous = "script/godfile.ts"
+            const allowlistText = await readFile(path.join(root, "script/spawn-allowlist.json"), "utf8")
+            const allowlist = JSON.parse(allowlistText)
+            assert.equal(allowlistText.split(JSON.stringify(canonical)).length - 1, 1)
+            assert.deepEqual(allowlist.sites[canonical], ["child_process"])
+            assert.equal(allowlist.sites[previous], undefined)
+            const scanner = await importProduct("packages/script/src/spawn-imports.ts")
+            assert.deepEqual(scanner.hits(canonical, await readFile(path.join(root, canonical), "utf8")), ["child_process"])
+            assert.deepEqual(scanner.hits(previous, await readFile(path.join(root, previous), "utf8")), [])
+            const scratch = await mkdtemp(path.join(temporary, "a33-capability-"))
+            const clone = path.join(scratch, "product")
+            await command("capability-clone", ["git", "clone", "--shared", "--no-checkout", "--no-tags", root, clone], { cwd: scratch })
+            await command("capability-checkout", ["git", "-C", clone, "checkout", "--detach", P], { cwd: scratch })
+            assert.equal(git(["rev-parse", "HEAD^{tree}"], clone).toString().trim(), tree)
+            await symlink(path.join(root, "node_modules"), path.join(clone, "node_modules"), "dir")
+            const file = path.join(clone, "script/spawn-allowlist.json")
+            const original = await readFile(file)
+            await command("capability-positive", [process.execPath, "run", "check:spawn-imports"], { cwd: clone })
+            const omitted = structuredClone(allowlist)
+            delete omitted.sites[canonical]
+            await writeFile(file, JSON.stringify(omitted, null, 2) + "\n")
+            const missing = await command("capability-omitted", [process.execPath, "run", "check:spawn-imports"], { cwd: clone, reject: true, contains: [`${canonical}: child_process outside the spawn allow-list`] })
+            const wrong = structuredClone(omitted)
+            wrong.sites[previous] = ["child_process"]
+            await writeFile(file, JSON.stringify(wrong, null, 2) + "\n")
+            const displaced = await command("capability-old-owner", [process.execPath, "run", "check:spawn-imports"], { cwd: clone, reject: true, contains: [`${canonical}: child_process outside the spawn allow-list`, `stale entry ${previous}: child_process`] })
+            await writeFile(file, original)
+            assert.equal(git(["status", "--porcelain=v1", "--untracked-files=no"], clone).toString(), "")
+            return { canonical, capability: "child_process", allowanceOccurrences: Object.keys(allowlist.sites).filter((file) => file === canonical).length,
+              omittedExit: missing.exitCode, wrongOwnerExit: displaced.exitCode, temporaryClone: clone,
+              policy: await identity("script/spawn-allowlist.json"), scanner: await identity("script/check-spawn-imports.ts") }
+          }
+          
+          async function protectedPaths() {
+            const rules = await importProduct("script/guards/rule.ts")
+            const engine = await importProduct("script/guards/engine.ts")
+            const config = Bun.TOML.parse(await readFile(path.join(root, "script/guards/config.toml"), "utf8"))
+            const paths = ["godfile", "rename-ledger", "module-architecture", "check-module-boundaries", "check-module-admission", "check-module-dependencies"].map((name) => `packages/script/src/${name}.ts`)
+            const rule = rules.parseRule("protected-paths.toml", await readFile(path.join(root, "script/guards/rules/protected-paths.toml"), "utf8"))
+            assert.equal(typeof rule, "object")
+            assert.equal(rule.id, "protected-paths")
+            assert.equal(rule.on, "changed-paths")
+            assert.equal(rule.severity, "gate")
+            assert.deepEqual(rule.exclude, [])
+            const evaluate = (rule, file) => engine.evaluate({ rules: [rule], config, approved: [], diff: {
+              changes: [{ path: file, status: "M", from: undefined, added: [{ line: 1, text: "witness-change" }] }], removed: new Map(),
+            } })
+            const protectedCases = paths.map((file) => {
+              assert.equal(rule.paths.filter((pattern) => pattern === file).length, 1)
+              const found = evaluate(rule, file)
+              assert.equal(found.length, 1)
+              assert.equal(found[0].rule, "protected-paths")
+              assert.equal(found[0].severity, "gate")
+              const omitted = { ...rule, paths: rule.paths.filter((pattern) => pattern !== file) }
+              assert.deepEqual(evaluate(omitted, file), [], `A broad path unexpectedly covers ${file}`)
+              return { file, unapproved: found, exactEntryOmissionFindings: 0 }
+            })
+            const outside = ["packages/script/src/godfile-other.ts", "packages/script/src/unrelated.ts", "README.md", "script/format.ts"]
+            for (const file of outside) assert.deepEqual(evaluate(rule, file), [])
+            const files = git(["ls-files", "-z", "--", "script/guards/rules"]).toString().split("\0").filter((file) => file.endsWith(".toml"))
+            assert.ok(files.length > 0)
+            const selfChecks = []
+            for (const file of files) {
+              const parsed = rules.parseRule(path.basename(file), await readFile(path.join(root, file), "utf8"))
+              assert.equal(typeof parsed, "object", `${file}: rule parse failed`)
+              const expanded = rules.expandSets(parsed, config.sets)
+              assert.equal(typeof expanded, "object", `${file}: named-set expansion failed`)
+              const errors = rules.selfCheck(expanded)
+              selfChecks.push({ file, id: expanded.id, positive: expanded.positive.length, negative: expanded.negative.length, errors })
+            }
+            await json("a33-candidate-rule-self-checks.json", selfChecks)
+            assert.ok(selfChecks.reduce((sum, item) => sum + item.positive + item.negative, 0) > 0)
+            assert.deepEqual(selfChecks.flatMap((item) => item.errors), [])
+            return { policy: await identity("script/guards/rules/protected-paths.toml"), protectedCases, outside, selfChecks,
+              approvalsSupplied: [], approvalClaim: "none; actual product gate and ordinary approval remain separate" }
+          }
+          
+          async function producer() {
+            const canonical = await identity("packages/script/src/monolith-inventory.ts")
+            const adapter = await identity("script/monolith-inventory.ts")
+            assert.equal(canonical.blob, "7a590f6d8840547446ba60231fdea339e547d1dc")
+            const result = await command("a34-root-cli", [process.execPath, "--bun", "--no-install", "script/monolith-inventory.ts", root, P])
+            const emitted = JSON.parse(result.stdoutText)
+            assert.equal(emitted.inventory.producerHash, canonical.sha256)
+            assert.notEqual(emitted.inventory.producerHash, adapter.sha256)
+            assert.deepEqual(emitted.inventory.source, { mode: "git", revision: P, tree })
+            assert.equal(emitted.inventory.qualification, "syntax-and-declaration-shape-only")
+            assert.ok(emitted.inventory.modules.length > 0)
+            assert.ok(emitted.inventory.inputs.length > 0)
+            assert.equal(emitted.runtime.bun, Bun.version)
+            assert.equal(emitted.runtime.platform, "linux")
+            return { canonical, adapter, emittedProducerHash: emitted.inventory.producerHash, source: emitted.inventory.source,
+              fingerprint: emitted.inventory.fingerprint, modules: emitted.inventory.modules.length, assets: emitted.inventory.assets.length,
+              inputs: emitted.inventory.inputs.length, qualification: emitted.inventory.qualification, commandReceipt: result.id }
+          }
+          
+          async function defaultArchive() {
+            const module = await importProduct("packages/script/src/archive-inventory.ts")
+            const policy = await identity("script/archive-scopes.json")
+            assert.equal(policy.blob, "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6")
+            const scopes = JSON.parse(await readFile(path.join(root, policy.path), "utf8"))
+            const actual = await module.archiveInventory(root, P)
+            assert.deepEqual(actual.source, { revision: P, tree })
+            assert.deepEqual(actual.scopes.map(({ files, ...scope }) => scope), scopes)
+            for (const scope of actual.scopes) {
+              assert.ok(scope.files.length > 0)
+              for (const file of scope.files) {
+                assert.equal(git(["rev-parse", `${P}:${file.path}`]).toString().trim(), file.blob)
+                assert.equal(Number(git(["cat-file", "-s", file.blob]).toString().trim()), file.bytes)
+              }
+            }
+            await json("a35-default-inventory.json", actual)
+            return { policy, invocation: "archiveInventory(productRoot, productSHA); third argument omitted",
+              source: actual.source, scopes: actual.scopes.map((scope) => ({ path: scope.path, members: scope.files.length })) }
+          }
+          
+          async function archiveFixture() {
+            const scratch = await mkdtemp(path.join(temporary, "a35-archive-"))
+            const repo = path.join(scratch, "repository")
+            await mkdir(repo)
+            git(["init", "--initial-branch=fixture"], repo)
+            const scopes = JSON.parse(await readFile(path.join(root, "script/archive-scopes.json"), "utf8"))
+            const members = []
+            for (const [index, scope] of scopes.entries()) {
+              const relative = `${scope.path}/witness-${index}.txt`
+              const file = path.join(repo, relative)
+              const bytes = Buffer.from(`A35 committed fixture ${index}\n${scope.path}\n`)
+              await mkdir(path.dirname(file), { recursive: true })
+              await writeFile(file, bytes)
+              await chmod(file, index === 0 ? 0o755 : 0o644)
+              members.push({ path: relative, mode: index === 0 ? "100755" : "100644", blob: blobID(bytes), bytes: bytes.length, sha256: sha256(bytes) })
+            }
+            await mkdir(path.join(repo, "script"))
+            await writeFile(path.join(repo, "script/archive-scopes.json"), "[]\n")
+            git(["add", "."], repo)
+            git(["-c", "user.name=Qualification witness", "-c", "user.email=qualification@example.invalid", "-c", "commit.gpgsign=false", "commit", "-m", "A35 controlled recovery source"], repo)
+            const revision = git(["rev-parse", "HEAD"], repo).toString().trim()
+            const fixtureTree = git(["rev-parse", "HEAD^{tree}"], repo).toString().trim()
+            const archive = await importProduct("packages/script/src/archive-inventory.ts")
+            const archiveRoot = await importProduct("script/archive-inventory.ts")
+            const bundle = await importProduct("packages/script/src/recovery-bundle.ts")
+            const bundleRoot = await importProduct("script/recovery-bundle.ts")
+            const publication = await importProduct("packages/script/src/recovery-publication.ts")
+            const publicationRoot = await importProduct("script/recovery-publication.ts")
+            assert.equal(archiveRoot.archiveInventory, archive.archiveInventory)
+            assert.equal(bundleRoot.createRecoveryBundle, bundle.createRecoveryBundle)
+            assert.equal(bundleRoot.restoreRecoveryBundle, bundle.restoreRecoveryBundle)
+            assert.equal(publicationRoot.moveRecoveryEntry, publication.moveRecoveryEntry)
+            const result = await command("a35-root-cli-fixture", [process.execPath, "--bun", "--no-install", "script/archive-inventory.ts", repo, revision])
+            const inventory = JSON.parse(result.stdoutText)
+            assert.deepEqual(inventory, await archive.archiveInventory(repo, revision))
+            assert.deepEqual(inventory.source, { revision, tree: fixtureTree })
+            assert.deepEqual(inventory.scopes.map(({ files, ...scope }) => scope), scopes)
+            assert.deepEqual(inventory.scopes.flatMap((scope) => scope.files), members.map(({ sha256, ...member }) => member))
+            const destination = path.join(scratch, "bundle")
+            const manifest = await bundleRoot.createRecoveryBundle(repo, revision, destination)
+            assert.deepEqual(manifest.source, inventory.source)
+            assert.deepEqual(manifest.scopes, scopes)
+            assert.deepEqual(manifest.files, members.map(({ blob, ...member }) => ({ ...member, gitBlob: blob })))
+            const restored = path.join(scratch, "restored")
+            const restoredManifest = await bundleRoot.restoreRecoveryBundle(destination, restored)
+            assert.deepEqual(restoredManifest, manifest)
+            for (const member of members) {
+              const file = path.join(restored, member.path)
+              assert.equal(sha256(await readFile(file)), member.sha256)
+              assert.equal((await lstat(file)).mode & 0o777, member.mode === "100755" ? 0o755 : 0o644)
+            }
+            const collision = await rejects(() => bundleRoot.restoreRecoveryBundle(destination, restored), "RECOVERY_DESTINATION_NOT_EMPTY")
+            const tampered = path.join(scratch, "tampered")
+            await cp(destination, tampered, { recursive: true })
+            await appendFile(path.join(tampered, "blobs", members[0].sha256), "tamper")
+            const rejected = path.join(scratch, "must-not-be-created")
+            const corrupt = await rejects(() => bundleRoot.restoreRecoveryBundle(tampered, rejected), "RECOVERY_BLOB_INVALID")
+            assert.equal(await lstat(rejected).then(() => true, () => false), false)
+            assert.equal(git(["status", "--porcelain=v1", "--untracked-files=all"], repo).toString(), "")
+            await json("a35-fixture-manifest.json", manifest)
+            return { repository: repo, source: inventory.source, targetPolicy: "[] deliberately ignored", facadeIdentities: 4,
+              members, collision, corrupt, scopeArgument: "omitted in CLI, inventory and createRecoveryBundle",
+              limitation: "Observed Linux runner only; not the separate glibc/musl native lane" }
+          }
+          
+          async function inventory() {
+            const basenames = ["control-ledger", "workspace-config", "godfile", "rename-ledger", "module-architecture", "check-module-boundaries", "check-module-admission", "check-module-dependencies", "monolith-inventory", "archive-inventory", "recovery-bundle", "recovery-publication", "artifact-elf"]
+            const producers = basenames.map((name) => `packages/script/src/${name}.ts`)
+            const symbolSet = new Set()
+            for (const file of producers) {
+              const text = await readFile(path.join(root, file), "utf8")
+              for (const match of text.matchAll(/^export\s+(?:async\s+)?(?:function|const|class|type|interface)\s+([A-Za-z_$][\w$]*)/gm)) symbolSet.add(match[1])
+            }
+            const literals = [...basenames, ...producers, "producerHash", "archive-scopes.json", "spawn-allowlist.json", "protected-paths", "CONTROL_LEDGER_BEGIN", "GUARDRAIL_APPROVED"]
+            const patterns = [...new Set(literals)].map((term) => ({ term, kind: "literal" }))
+              .concat([...symbolSet].filter((term) => !literals.includes(term)).map((term) => ({ term, kind: "exported-symbol" })))
+            const records = git(["ls-tree", "-r", "-z", P]).toString().split("\0").filter(Boolean)
+            const entries = []
+            const matchesFile = path.join(evidence, "reader-matches.jsonl")
+            await writeFile(matchesFile, "")
+            let matches = 0
+            let matchingFiles = 0
+            let binaryFiles = 0
+            for (const record of records) {
+              const split = record.indexOf("\t")
+              assert.ok(split > 0)
+              const [mode, kind, blob] = record.slice(0, split).split(" ")
+              const file = record.slice(split + 1)
+              if (kind === "commit") { entries.push({ path: file, mode, kind, blob, reach: "gitlink entry only; nested repository is not part of P" }); continue }
+              assert.equal(kind, "blob")
+              const bytes = mode === "120000" ? Buffer.from(await readlink(path.join(root, file))) : await readFile(path.join(root, file))
+              assert.equal(blobID(bytes), blob, `Inventory source drift: ${file}`)
+              let text
+              let binary = bytes.includes(0)
+              try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes) }
+              catch { binary = true; text = bytes.toString("latin1") }
+              if (binary) binaryFiles++
+              const present = patterns.filter(({ term, kind }) => kind === "literal" ? text.includes(term) : new RegExp(`(^|[^A-Za-z0-9_$])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z0-9_$]|$)`).test(text))
+              const entry = { path: file, mode, kind, blob, bytes: bytes.length, sha256: sha256(bytes), binary, terms: present.map((item) => item.term) }
+              entries.push(entry)
+              if (!present.length) continue
+              matchingFiles++
+              const output = []
+              const lines = text.split("\n")
+              for (const [index, line] of lines.entries()) {
+                const terms = present.filter(({ term, kind }) => kind === "literal" ? line.includes(term) : new RegExp(`(^|[^A-Za-z0-9_$])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z0-9_$]|$)`).test(line)).map((item) => item.term)
+                if (!terms.length) continue
+                const hint = /\b(?:readFile|Bun\.file|cat-file|read_text|git show)\b/.test(line) ? "source-reader candidate"
+                  : /\b(?:import|export|require)\b/.test(line) ? "import/export candidate"
+                  : /(?:package\.json$|\.ya?ml$|\.toml$)/.test(file) ? "configuration/selector candidate" : "unreviewed reference"
+                output.push(JSON.stringify({ path: file, blob, sha256: entry.sha256, line: index + 1, terms, hint, binary,
+                  lineSha256: sha256(Buffer.from(line)), excerpt: line.slice(0, 1000), excerptTruncated: line.length > 1000,
+                  classification: "pending review; no historical exemption inferred" }))
+                matches++
+              }
+              await appendFile(matchesFile, output.join("\n") + "\n")
+            }
+            assert.ok(entries.length > 0 && matchingFiles > 0 && matches > 0)
+            for (const producer of producers) assert.ok(entries.some((entry) => entry.path === producer))
+            await json("reader-tree.json", { product: P, tree, entries })
+            await json("reader-query.json", { patterns, reach: "All recursive Git-tree entries; no directory exclusions, binary blobs included; symlink payloads read without following", classification: "Hints only; every observed reference requires review" })
+            return { trackedEntries: entries.length, matchingFiles, matchRecords: matches, binaryFiles, patterns: patterns.length,
+              files: ["reader-tree.json", "reader-query.json", "reader-matches.jsonl"], closureReview: "pending independent classification; this scan does not certify historical exceptions" }
+          }
+          
+          async function aggregate() {
+            const phaseFiles = ["preinstall-results.json", "qualification-results.json"]
+            const phases = []
+            for (const file of phaseFiles) phases.push(await readFile(path.join(evidence, file), "utf8").then(JSON.parse, () => ({ phase: file, missing: true, cases: [] })))
+            const finalStatus = status()
+            const cleanProduct = finalStatus.head === P && finalStatus.tree === tree && finalStatus.tracked === "" &&
+              finalStatus.unstagedDiffSha256 === sha256(Buffer.alloc(0)) && finalStatus.stagedDiffSha256 === sha256(Buffer.alloc(0))
+            const pass = cleanProduct && phases.every((phase) => !phase.missing && phase.cases.length > 0 && phase.cases.every((item) => item.pass))
+            const result = { product: P, tree, base, snapshot, pass, finalStatus, phases,
+              readerClosure: "Inventory is complete only if its case passes; semantic reader classification is still a review obligation",
+              approvals: "none supplied", qualificationLimits: ["No bun:test counts", "No full Nix build", "A31 Deno separate", "Native ELF glibc/musl separate", "Linux observed architecture only"] }
+            await json("summary.json", result)
+            const artifacts = []
+            async function walk(directory, prefix = "") {
+              for (const entry of await readdir(directory, { withFileTypes: true })) {
+                const relative = prefix + entry.name
+                if (entry.isDirectory()) await walk(path.join(directory, entry.name), relative + "/")
+                else if (relative !== "artifact-manifest.json") {
+                  const bytes = await readFile(path.join(directory, entry.name))
+                  artifacts.push({ path: relative, bytes: bytes.length, sha256: sha256(bytes) })
+                }
+              }
+            }
+            await walk(evidence)
+            await json("artifact-manifest.json", { product: P, tree, snapshot, files: artifacts.sort((a, b) => a.path.localeCompare(b.path)) })
+            console.log(JSON.stringify({ pass, cases: phases.flatMap((phase) => phase.cases).map(({ id, pass }) => ({ id, pass })), cleanProduct }))
+            process.exitCode = pass ? 0 : 1
+          }
+          
+          if (phase === "summary") await aggregate()
+          else {
+            await admit()
+            if (phase === "preinstall") await check("a32-preinstall-bootstrap", bootstrap)
+            if (phase === "qualification") {
+              await check("product-boundaries", async () => {
+                const result = await command("boundaries", [process.execPath, "run", "check:boundaries", "--base", "origin/dev"])
+                const count = result.stdoutText.match(/module-boundaries: (\d+) files parsed, (\d+) cross-package edges/)
+                assert.ok(count && Number(count[1]) > 0 && Number(count[2]) > 0)
+                return { parsedFiles: Number(count[1]), edges: Number(count[2]), receipt: result.id }
+              })
+              await check("product-spawn", async () => {
+                const result = await command("spawn", [process.execPath, "run", "check:spawn-imports"])
+                const count = result.stdoutText.match(/spawn-imports: (\d+) files checked, (\d+) allow-listed sites/)
+                assert.ok(count && Number(count[1]) > 0 && Number(count[2]) > 0)
+                return { files: Number(count[1]), sites: Number(count[2]), receipt: result.id }
+              })
+              await check("product-godfile", async () => {
+                const result = await command("godfile", [process.execPath, "run", "check:godfile", "--base", "origin/dev"])
+                const count = result.stdoutText.match(/Godfile: (\d+) source files, (\d+) warnings, (\d+) errors/)
+                assert.ok(count && Number(count[1]) > 0)
+                return { files: Number(count[1]), warnings: Number(count[2]), errors: Number(count[3]), receipt: result.id }
+              })
+              await check("product-guards", async () => {
+                const result = await command("guards", [process.execPath, "run", "check:guards", "--base", "origin/dev", "--json"], { observe: true })
+                const report = JSON.parse(result.stdoutText)
+                await json("product-guards-report.json", { exitCode: result.exitCode, report })
+                assert.equal(report.base, base)
+                assert.equal(report.bootstrap, false)
+                assert.ok(report.rules > 0 && report.files > 0)
+                assert.deepEqual(report.approved, [])
+                assert.deepEqual(report.errors, [])
+                assert.equal(result.exitCode, 0, "Actual product guard failed; no approval was supplied; see product-guards-report.json")
+                return report
+              })
+              await check("a33-capability-controls", capability)
+              await check("a33-protected-path-controls", protectedPaths)
+              await check("a34-canonical-producer", producer)
+              await check("a35-default-policy-on-product", defaultArchive)
+              await check("a35-root-cli-and-recovery-fixture", archiveFixture)
+              await check("complete-tracked-reader-inventory", inventory)
+            }
+            await check("clean-product", async () => { const result = status(); clean(result); return result })
+            await json(`${phase}-results.json`, { phase, product: P, tree, base, snapshot, cases, commands })
+            process.exitCode = cases.every((item) => item.pass) ? 0 : 1
+          }
+          A32_A35_WITNESS
+          [[ "$(sha256sum "$RUNNER_TEMP/modular-a32-a35-witness.mjs" | cut -d ' ' -f 1)" == 50b79832ecf19436049f89737cc0504b7b4531b49fd9e55e10a629e810fe9d5f ]]
+
+      - name: Setup bootstrap Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Read the canonical Linux baseline Bun version
+        id: bun-url
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const version = JSON.parse(readFileSync('package.json', 'utf8')).packageManager
+          if (!/^bun@[0-9]+\.[0-9]+\.[0-9]+$/.test(version)) throw new Error('Invalid pinned Bun toolchain')
+          appendFileSync(process.env.GITHUB_OUTPUT, `url=https://github.com/oven-sh/bun/releases/download/bun-v${version.slice(4)}/bun-linux-x64-baseline.zip\n`)
+          NODE
+
+      - name: Setup Bun without installing workspace packages
+        id: bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-download-url: ${{ steps.bun-url.outputs.url }}
+
+      - name: A32 real preinstall bootstrap and rejection controls
+        id: preinstall
+        continue-on-error: true
+        run: bun "$RUNNER_TEMP/modular-a32-a35-witness.mjs" preinstall
+
+      - name: Canonical frozen dependency installation from P
+        id: install
+        uses: ./.github/actions/setup-bun
+
+      - name: Product gates and A33 A34 A35 witnesses
+        id: qualify
+        continue-on-error: true
+        run: bun "$RUNNER_TEMP/modular-a32-a35-witness.mjs" qualification
+
+      - name: Require all real receipts and unchanged product
+        if: always() && steps.bun.outcome == 'success' && steps.pins.outcome == 'success'
+        run: bun "$RUNNER_TEMP/modular-a32-a35-witness.mjs" summary
+
+      - name: Upload every outcome including failed gates
+        if: always() && steps.pins.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-a32-a35-${{ github.run_id }}-${{ github.run_attempt }}-${{ env.QUAL_PRODUCT_SHA }}
+          path: ${{ runner.temp }}/modular-a32-a35-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
