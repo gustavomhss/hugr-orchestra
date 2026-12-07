@@ -1,0 +1,1162 @@
+name: Modular artifact qualification
+'on':
+  push:
+    branches:
+    - qualification-artifacts-*
+permissions:
+  contents: read
+env:
+  QUAL_PRODUCT_SHA: 94fd7da087729bf0eafa57314fbb37223cf9041a
+  QUAL_PRODUCT_TREE: dbe3f9df91dbe544686b3923310bfa4b7100faa7
+  QUAL_BASE_SHA: 8d520c484cbf943f764bc599fc19b422667c5874
+  TARGET: linux-x64-baseline
+defaults:
+  run:
+    shell: bash
+jobs:
+  ownership:
+    name: A43 A44 ownership, readers and published pins
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: '0'
+        persist-credentials: 'false'
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, re, subprocess
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                    "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                    "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                   "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+        assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+        assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+        assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+        assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+        assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+        assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+        assert observed["snapshotDelta"] == [".github/workflows/modular-artifact-qualification.yml"]
+        assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        PY
+    - name: Materialize modular-artifact-command.sh outside the product
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-artifact-command.sh" <<'MODULAR_MODULAR_ARTIFACT_COMMAND_SH'
+        #!/usr/bin/env bash
+        set -euo pipefail
+        name="$1"
+        relative="$2"
+        shift 2
+        [[ "$name" =~ ^[a-z0-9-]+$ ]]
+        directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+        [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+        evidence="$RUNNER_TEMP/modular-artifact-evidence/commands"
+        mkdir -p "$evidence"
+        started="$(date -u +%FT%TZ)"
+        set +e
+        (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+        status="$?"
+        set -e
+        finished="$(date -u +%FT%TZ)"
+        python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+        import hashlib, json, os, pathlib, sys
+        name, relative, status, started, finished, *argv = sys.argv[1:]
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence" / "commands"
+        def output(stream):
+            target = directory / (name + "." + stream)
+            data = target.read_bytes()
+            return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                   "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                   "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                   "stdout": output("stdout"), "stderr": output("stderr")}
+        (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+        PY
+        cat "$evidence/$name.stdout"
+        cat "$evidence/$name.stderr" >&2
+        exit "$status"
+        MODULAR_MODULAR_ARTIFACT_COMMAND_SH
+    - name: Install canonical pinned Bun and frozen dependencies with Node 24
+      id: setup
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+    - name: Record and verify canonical installed toolchain
+      id: runtime
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+        bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+        node = subprocess.check_output(["node", "--version"], text=True).strip()
+        receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        assert bun == expected and node == "v24.15.0"
+        assert not os.environ.get("NODE_OPTIONS")
+        PY
+    - name: Materialize modular-artifact-bindings.mjs outside the product
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-artifact-bindings.mjs" <<'MODULAR_MODULAR_ARTIFACT_BINDINGS_MJS'
+        // Qualification-only Linux witness. Materialize under RUNNER_TEMP, outside the product.
+        import assert from "node:assert/strict"
+        import { createHash } from "node:crypto"
+        import { builtinModules } from "node:module"
+        import { mkdir, mkdtemp, readFile, realpath, symlink, writeFile } from "node:fs/promises"
+        import path from "node:path"
+        import { fileURLToPath, pathToFileURL } from "node:url"
+
+        const root = await realpath(process.env.GITHUB_WORKSPACE)
+        const temporary = await realpath(process.env.RUNNER_TEMP)
+        const evidence = path.join(temporary, "modular-artifact-evidence")
+        const freeze = "ffd28b6c31da5e4eed3eb1dffe12086f6a98e56d"
+        const P = process.env.QUAL_PRODUCT_SHA
+        const tree = process.env.QUAL_PRODUCT_TREE
+        const Q = process.env.GITHUB_SHA
+        const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
+        const blob = (bytes) => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+        const records = []
+        assert.equal(process.platform, "linux")
+        assert.equal(process.arch, "x64")
+        assert.equal(process.env.GITHUB_ACTIONS, "true")
+        assert.equal(process.env.CI, "true")
+        assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep))
+        for (const value of [P, tree, Q]) assert.match(value ?? "", /^[a-f0-9]{40}$/)
+        await mkdir(evidence, { recursive: true })
+        const work = await mkdtemp(path.join(temporary, "modular-artifact-bindings-"))
+        const save = (name, value) => writeFile(path.join(evidence, name), JSON.stringify(value, null, 2) + "\n")
+        function git(args) {
+          const result = Bun.spawnSync(["timeout", "120s", "git", "--no-replace-objects", ...args], { cwd: root, stdout: "pipe", stderr: "pipe" })
+          assert.equal(result.exitCode, 0, result.stderr.toString())
+          return result.stdout
+        }
+        function clean() {
+          assert.equal(git(["rev-parse", "HEAD"]).toString().trim(), P)
+          assert.equal(git(["rev-parse", "HEAD^{tree}"]).toString().trim(), tree)
+          assert.equal(git(["status", "--porcelain=v1", "--untracked-files=no"]).toString(), "")
+        }
+        async function measure(name, body) {
+          const result = { name, pass: false, started: new Date().toISOString() }
+          try { result.detail = await body(); result.pass = true }
+          catch (error) { result.error = String(error.stack ?? error) }
+          result.finished = new Date().toISOString()
+          records.push(result)
+          await save("binding-cases.json", records)
+          console.log(JSON.stringify({ event: "artifact-binding-case", ...result }))
+        }
+        clean()
+        git(["merge-base", "--is-ancestor", freeze, P])
+        const pins = {
+          "packages/script/src/cli-artifact-integrity.ts": "e8f3084e0623926aa23ccffa5a8cc6f63c562d9d",
+          "packages/script/src/cli-artifact-signature.ts": "c144df3b68fc92110b8eafc55e09e29d558549a4",
+          "apps/desktop/src/main/cli-artifact-integrity.ts": "56d925788549ba434b456e9d3b0e1f372f45829b",
+          "apps/desktop/src/main/cli-artifacts.ts": "9122d764bd771da5ea878f932bbac3bf4834fbf3",
+          "packages/core/src/installation/ripgrep.ts": "0305c43b9b01cc8d2679d453efb3c503f92d32d7",
+          "packages/core/src/installation/ripgrep/bundle.ts": "72d1b057fbdc9e8ba38fa5ffb00687a91c592762",
+          "packages/core/src/installation/ripgrep/release.ts": "6956695a0f2d2fb23cce945b7b75a9af1ed3f5e2",
+          "packages/core/src/ripgrep/bundle.ts": "bc76af80ce721417faf89edfab85b9541d2e1e89",
+          "packages/core/src/ripgrep/release.ts": "52886f17cbc8d0aad3ebc252fdf16e9351d07948",
+          "packages/script/src/module-architecture.ts": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        }
+        for (const [file, expected] of Object.entries(pins)) assert.equal(blob(await readFile(path.join(root, file))), expected, file)
+        const from = path.join(root, "apps/desktop")
+        const importFile = (file) => import(pathToFileURL(path.join(root, file)).href)
+        async function publicModule(specifier, expected) {
+          const resolved = await realpath(Bun.resolveSync(specifier, from))
+          assert.equal(resolved, await realpath(path.join(root, expected)))
+          return import(pathToFileURL(resolved).href)
+        }
+        const integrity = await publicModule("@orchestra/script/cli-artifact-integrity", "packages/script/src/cli-artifact-integrity.ts")
+        const signature = await publicModule("@orchestra/script/cli-artifact-signature", "packages/script/src/cli-artifact-signature.ts")
+        const oldIntegrity = await importFile("apps/desktop/src/main/cli-artifact-integrity.ts")
+        const oldArtifact = await importFile("apps/desktop/src/main/cli-artifacts.ts")
+        await measure("artifact-public-canonical-facade-identity", async () => {
+          const canonicalIntegrity = await importFile("packages/script/src/cli-artifact-integrity.ts")
+          const canonicalSignature = await importFile("packages/script/src/cli-artifact-signature.ts")
+          assert.equal(integrity, canonicalIntegrity)
+          assert.equal(signature, canonicalSignature)
+          for (const name of ["nativeCliTarget", "readCliManifest", "verifyCliArtifact"]) {
+            assert.equal(oldIntegrity[name], integrity[name])
+            assert.equal(oldArtifact[name], integrity[name])
+          }
+          for (const name of ["signatureCheck", "ripgrepSigning"]) assert.equal(oldArtifact[name], signature[name])
+          return { integrityBindings: 3, signatureBindings: 2, publicModuleNamespacesAreCanonical: true }
+        })
+        await measure("real-artifact-valid-tampered-and-symlink", async () => {
+          const target = integrity.nativeCliTarget(process.platform, process.arch)
+          assert.equal(target, "linux-x64-baseline")
+          const directory = path.join(work, "artifact")
+          await mkdir(directory)
+          const payload = Buffer.from("owned artifact binding proof\n")
+          const file = path.join(directory, "orchestra")
+          await writeFile(file, payload, { flag: "wx" })
+          const manifest = { schema: 1, version: "binding-proof-1", artifacts: [{ target, file: "orchestra", sha256: hash(payload) }] }
+          await writeFile(path.join(directory, "manifest.json"), JSON.stringify(manifest), { flag: "wx" })
+          assert.deepEqual(await integrity.readCliManifest(directory), manifest)
+          const expected = { path: file, version: manifest.version }
+          assert.deepEqual(await integrity.verifyCliArtifact(directory, target), expected)
+          assert.deepEqual(await oldArtifact.verifyCliArtifact(directory, target), expected)
+          await writeFile(file, "altered\n")
+          await assert.rejects(integrity.verifyCliArtifact(directory, target), /CLI artifact digest mismatch/)
+          await writeFile(file, payload)
+          const linked = path.join(work, "linked-artifact")
+          await mkdir(linked)
+          await symlink(file, path.join(linked, "orchestra"))
+          await writeFile(path.join(linked, "manifest.json"), JSON.stringify(manifest), { flag: "wx" })
+          await assert.rejects(integrity.verifyCliArtifact(linked, target), /CLI artifact must be a confined regular file/)
+          assert.deepEqual(await integrity.verifyCliArtifact(directory, target), expected)
+          return { target, version: manifest.version, sha256: hash(payload), controls: ["valid", "digest mismatch", "symlink rejected", "restored valid"] }
+        })
+        await measure("signature-command-data-and-policy", async () => {
+          const file = "C:/proof/O'Brien.exe"
+          const windows = signature.signatureCheck("windows-x64-baseline", file, "win32")
+          assert.equal(windows.command, "powershell.exe")
+          assert.deepEqual(windows.args, ["-NoProfile", "-NonInteractive", "-Command", "(Get-AuthenticodeSignature -LiteralPath 'C:/proof/O''Brien.exe').Status"])
+          assert.equal(windows.valid(" Valid\r\n"), true)
+          assert.equal(windows.valid("NotSigned"), false)
+          assert.equal(windows.valid("Valid extra"), false)
+          const darwin = signature.signatureCheck("darwin-arm64", "/proof/owned cli", "darwin")
+          assert.equal(darwin.command, "/usr/bin/codesign")
+          assert.deepEqual(darwin.args, ["--verify", "--strict", "/proof/owned cli"])
+          assert.equal(darwin.valid(""), true)
+          for (const target of ["linux-x64-baseline", "darwin-arm64", "windows-x64-baseline"])
+            assert.equal(signature.signatureCheck(target, file, "linux"), undefined)
+          assert.equal(signature.ripgrepSigning("darwin-arm64", {}, "darwin"), "required")
+          assert.equal(signature.ripgrepSigning("darwin-arm64", {}, "linux"), undefined)
+          const policy = { GITHUB_ACTIONS: "true", AZURE_TRUSTED_SIGNING_ENDPOINT: "https://signing.example.invalid", AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: "proof", AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: "proof" }
+          assert.equal(signature.ripgrepSigning("windows-x64-baseline", policy, "win32"), "required")
+          for (const field of Object.keys(policy)) {
+            const missing = { ...policy }
+            delete missing[field]
+            assert.equal(signature.ripgrepSigning("windows-x64-baseline", missing, "win32"), undefined)
+          }
+          return { windowsCommand: { command: windows.command, args: windows.args }, darwinCommand: { command: darwin.command, args: darwin.args }, limits: "Policy data and quoting only; no native signing command or signing credential was used." }
+        })
+        await measure("ripgrep-public-old-and-canonical-seven-key-identity", async () => {
+          const current = await publicModule("@orchestra/core/installation/ripgrep", "packages/core/src/installation/ripgrep.ts")
+          const entry = await importFile("packages/core/src/installation/ripgrep.ts")
+          const canonicalBundle = await importFile("packages/core/src/installation/ripgrep/bundle.ts")
+          const canonicalRelease = await importFile("packages/core/src/installation/ripgrep/release.ts")
+          const oldBundle = await publicModule("@orchestra/core/ripgrep/bundle", "packages/core/src/ripgrep/bundle.ts")
+          const oldRelease = await publicModule("@orchestra/core/ripgrep/release", "packages/core/src/ripgrep/release.ts")
+          assert.equal(current, entry)
+          assert.equal(current.RipgrepBundle, canonicalBundle.RipgrepBundle)
+          assert.equal(current.RipgrepBundle, oldBundle.RipgrepBundle)
+          assert.equal(current.RipgrepRelease, canonicalRelease.RipgrepRelease)
+          assert.equal(current.RipgrepRelease, oldRelease.RipgrepRelease)
+          const originalDir = path.join(work, "frozen-ripgrep")
+          await mkdir(originalDir)
+          for (const [name, expected] of [["bundle", pins["packages/core/src/installation/ripgrep/bundle.ts"]], ["release", pins["packages/core/src/installation/ripgrep/release.ts"]]]) {
+            const bytes = git(["show", freeze + ":packages/core/src/ripgrep/" + name + ".ts"])
+            assert.equal(blob(bytes), expected)
+            await writeFile(path.join(originalDir, name + ".ts"), bytes, { flag: "wx" })
+          }
+          const originalRelease = (await import(pathToFileURL(path.join(originalDir, "release.ts")).href)).RipgrepRelease
+          const originalBundle = (await import(pathToFileURL(path.join(originalDir, "bundle.ts")).href)).RipgrepBundle
+          const release = current.RipgrepRelease
+          assert.deepEqual(release.keys(), originalRelease.keys())
+          assert.equal(release.keys().length, 7)
+          for (const key of ["VERSION", "LICENSE", "REPOSITORY"]) assert.equal(release[key], originalRelease[key])
+          const descriptors = release.keys().map((key) => {
+            const archive = release.archive(key)
+            assert.deepEqual(archive, originalRelease.archive(key))
+            assert.match(archive.sha256, /^[a-f0-9]{64}$/)
+            assert.match(archive.executable, /^[a-f0-9]{64}$/)
+            return { key, ...archive }
+          })
+          const mappings = []
+          for (const arch of ["x64", "arm64"]) for (const platform of ["linux", "darwin", "win32"]) for (const musl of [false, true]) {
+            const input = { arch, platform, musl }
+            const key = release.key(input)
+            assert.equal(key, originalRelease.key(input))
+            assert.equal(release.executable(platform), originalRelease.executable(platform))
+            const bundleInput = { os: platform, arch, abi: musl ? "musl" : undefined }
+            assert.equal(current.RipgrepBundle.key(bundleInput), originalBundle.key(bundleInput))
+            mappings.push({ ...input, key })
+          }
+          assert.equal(release.archive("unsupported"), undefined)
+          await save("ripgrep-seven-keys.json", { freeze, version: release.VERSION, license: release.LICENSE, repository: release.REPOSITORY, descriptors, mappings })
+          return { publicCanonicalNamespaceIdentity: true, oldFacadeNamespaceIdentity: true, version: release.VERSION, keys: release.keys(), originalBodiesByteIdentical: true }
+        })
+        await measure("owner-static-import-closure", async () => {
+          const architecture = await importFile("packages/script/src/module-architecture.ts")
+          const builtins = new Set(builtinModules.flatMap((name) => [name, "node:" + name.replace(/^node:/, "")]))
+          const expectedRipgrep = new Set(["packages/core/src/installation/ripgrep.ts", "packages/core/src/installation/ripgrep/bundle.ts", "packages/core/src/installation/ripgrep/release.ts"])
+          const expectedScript = new Set(["packages/script/src/cli-artifact-integrity.ts", "packages/script/src/cli-artifact-signature.ts"])
+          const edges = []
+          for (const [files, group] of [[expectedRipgrep, "installation"], [expectedScript, "script"]]) for (const file of files) {
+            const parsed = architecture.specifiersOf(file, await readFile(path.join(root, file), "utf8"))
+            assert.deepEqual(parsed.errors, [])
+            assert.deepEqual(parsed.indeterminate, [])
+            for (const reference of parsed.found) {
+              if (builtins.has(reference.specifier)) { edges.push({ from: file, to: reference.specifier, group, kind: "builtin" }); continue }
+              assert.ok(reference.specifier.startsWith("."), file + ": unexpected package dependency")
+              const resolved = await realpath(Bun.resolveSync(reference.specifier, path.dirname(path.join(root, file))))
+              const target = path.relative(root, resolved).replaceAll(path.sep, "/")
+              assert.ok(files.has(target), file + ": escaped owner closure to " + target)
+              edges.push({ from: file, to: target, group, kind: reference.kind })
+            }
+          }
+          return { files: [...expectedRipgrep, ...expectedScript], edges, noRuntimeCoreOrDesktopDependency: true }
+        })
+        clean()
+        assert.equal(records.length, 5)
+        await save("binding-summary.json", { P, tree, Q, freeze, sourcePins: pins, records, pass: records.every((entry) => entry.pass), limits: "Linux source binding, filesystem and policy-data witness. Full package tests, online pins and real compiled CLI proofs are separate." })
+        assert.ok(records.every((entry) => entry.pass), "At least one binding qualification case failed")
+        MODULAR_MODULAR_ARTIFACT_BINDINGS_MJS
+    - name: Materialize modular-artifact-readers.mjs outside the product
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-artifact-readers.mjs" <<'MODULAR_MODULAR_ARTIFACT_READERS_MJS'
+        // Qualification-only tracked reader survey and real A44 R7 controls. No product source is changed.
+        import assert from "node:assert/strict"
+        import { createHash } from "node:crypto"
+        import { mkdir, mkdtemp, readFile, realpath, writeFile } from "node:fs/promises"
+        import path from "node:path"
+        import { fileURLToPath, pathToFileURL } from "node:url"
+
+        const root = await realpath(process.env.GITHUB_WORKSPACE)
+        const temporary = await realpath(process.env.RUNNER_TEMP)
+        const evidence = path.join(temporary, "modular-artifact-evidence")
+        const P = process.env.QUAL_PRODUCT_SHA
+        const tree = process.env.QUAL_PRODUCT_TREE
+        const Q = process.env.GITHUB_SHA
+        const freeze = "ffd28b6c31da5e4eed3eb1dffe12086f6a98e56d"
+        const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
+        const blob = (bytes) => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+        const records = []
+        assert.equal(process.platform, "linux")
+        assert.equal(process.env.GITHUB_ACTIONS, "true")
+        assert.equal(process.env.CI, "true")
+        assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep))
+        await mkdir(evidence, { recursive: true })
+        const save = (name, value) => writeFile(path.join(evidence, name), JSON.stringify(value, null, 2) + "\n")
+        function git(args, cwd = root, empty = false) {
+          const result = Bun.spawnSync(["timeout", "--signal=TERM", "--kill-after=2s", "120s", "git", "--no-replace-objects", ...args], { cwd, stdout: "pipe", stderr: "pipe" })
+          assert.ok(result.exitCode === 0 || (empty && result.exitCode === 1 && result.stdout.length === 0), result.stderr.toString())
+          return result.stdout
+        }
+        function clean() {
+          assert.equal(git(["rev-parse", "HEAD"]).toString().trim(), P)
+          assert.equal(git(["rev-parse", "HEAD^{tree}"]).toString().trim(), tree)
+          assert.equal(git(["status", "--porcelain=v1", "--untracked-files=no"]).toString(), "")
+        }
+        async function measure(name, body) {
+          const result = { name, pass: false, started: new Date().toISOString() }
+          try { result.detail = await body(); result.pass = true }
+          catch (error) { result.error = String(error.stack ?? error) }
+          result.finished = new Date().toISOString()
+          records.push(result)
+          await save("boundary-reader-cases.json", records)
+          console.log(JSON.stringify({ event: "artifact-boundary-reader-case", ...result }))
+        }
+        clean()
+        git(["merge-base", "--is-ancestor", freeze, P])
+        const pins = {
+          "packages/script/src/module-architecture.ts": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+          "packages/script/src/check-module-boundaries.ts": "5857e899631867ca58dbc97f288fa5982208eb92",
+        }
+        for (const [file, expected] of Object.entries(pins)) assert.equal(blob(await readFile(path.join(root, file))), expected, file)
+        const architecture = await import(pathToFileURL(path.join(root, "packages/script/src/module-architecture.ts")).href)
+        const checker = await import(pathToFileURL(path.join(root, "packages/script/src/check-module-boundaries.ts")).href)
+        await measure("actual-composed-boundary-gate", async () => {
+          const result = checker.run({ root, args: ["--json"] })
+          await save("actual-composed-boundary-gate.json", result)
+          assert.equal(result.code, 0, JSON.stringify(result))
+          const checked = checker.check(architecture.loadWorkspace(root), () => true)
+          assert.ok(checked.parsed >= 4000 && checked.edges >= 2000)
+          assert.equal(checked.violations.filter((entry) => entry.rule === "R13").length, 0)
+          return { code: result.code, parsed: checked.parsed, crossPackageEdges: checked.edges, new: result.report.new.length, stale: result.report.stale.length }
+        })
+        const scratch = await mkdtemp(path.join(temporary, "modular-artifact-r7-"))
+        const mutant = path.join(scratch, "controlled-product")
+        git(["clone", "--no-hardlinks", "--no-checkout", root, mutant], temporary)
+        git(["checkout", "--detach", P], mutant)
+        const file = "apps/desktop/src/main/cli-artifacts.ts"
+        const original = await readFile(path.join(mutant, file))
+        const controls = [
+          { name: "bundle-leaf-remains-private", specifier: "../../../../packages/core/src/installation/ripgrep/bundle", target: "packages/core/src/installation/ripgrep/bundle.ts", positive: false },
+          { name: "release-leaf-remains-private", specifier: "../../../../packages/core/src/installation/ripgrep/release", target: "packages/core/src/installation/ripgrep/release.ts", positive: false },
+          { name: "public-installation-entry-admitted", specifier: "@orchestra/core/installation/ripgrep", target: "packages/core/src/installation/ripgrep.ts", positive: true },
+        ]
+        for (const control of controls) await measure(control.name, async () => {
+          try {
+            const appended = 'import "' + control.specifier + '"\n'
+            await writeFile(path.join(mutant, file), original.toString() + "\n" + appended)
+            const workspace = architecture.loadWorkspace(mutant)
+            assert.ok(workspace.files.includes(control.target), "Control must resolve a real tracked target")
+            if (!control.positive) assert.equal(path.posix.normalize(path.posix.join(path.posix.dirname(file), control.specifier)) + ".ts", control.target)
+            const result = checker.check(workspace, () => true)
+            await save(control.name + ".json", { ...control, file, result })
+            assert.ok(result.parsed >= 4000 && result.edges >= 2000)
+            assert.equal(result.violations.filter((entry) => entry.rule === "R13").length, 0)
+            const hits = result.violations.filter((entry) => entry.rule === "R7" && entry.file === file && entry.specifier === control.specifier)
+            if (control.positive) assert.equal(result.violations.filter((entry) => entry.file === file).length, 0, JSON.stringify(result.violations))
+            else assert.ok(hits.length > 0, "Expected a real R7 for the resolvable new internal leaf")
+            return { file, specifier: control.specifier, positive: control.positive, hits, parsed: result.parsed, crossPackageEdges: result.edges, otherViolations: result.violations.filter((entry) => !hits.includes(entry)) }
+          } finally { await writeFile(path.join(mutant, file), original) }
+        })
+        assert.equal(git(["diff", "--name-only"], mutant).toString(), "")
+
+        const terms = ["cli-artifact-integrity", "cli-artifact-signature", "cli-artifacts", "signatureCheck", "ripgrepSigning", "ripgrep/bundle", "ripgrep/release", "installation/ripgrep", "RipgrepBundle", "RipgrepRelease", "cli-digest-worker", "artifact-fs.test.ts", "export-artifacts.test.ts", "cli-staging.test.ts", "check-ripgrep-pins"]
+        async function inventory(ref) {
+          const entries = git(["ls-tree", "-r", "-z", ref]).toString().split("\0").filter(Boolean).map((entry) => {
+            const split = entry.indexOf("\t")
+            assert.ok(split > 0)
+            const [mode, type, blob] = entry.slice(0, split).split(" ")
+            return { mode, type, blob, file: entry.slice(split + 1) }
+          })
+          const byFile = new Map(entries.map((entry) => [entry.file, entry]))
+          const registry = JSON.parse(git(["show", ref + ":script/module-registry.json"]).toString()).modules
+          const rules = JSON.parse(git(["show", ref + ":script/module-architecture.json"]).toString()).packages
+          const manifests = new Map()
+          const sourceTarget = (file) => {
+            const alternate = file.replace(/\.([cm]?)js(x?)$/, ".$1ts$2")
+            return [file, file + ".ts", file + ".tsx", file + "/index.ts", file + "/index.tsx", alternate, alternate.replace(/\.ts$/, ".tsx")]
+              .find((candidate) => byFile.has(candidate))
+          }
+          function resolveReference(file, specifier) {
+            if (specifier.startsWith(".") || specifier.startsWith("/")) {
+              const target = sourceTarget(path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier)))
+              return { resolution: target ? "tracked-relative-source" : "unresolved-relative-or-generated-asset", target: target ?? null }
+            }
+            const owner = registry.find((entry) => specifier === entry.name || specifier.startsWith(entry.name + "/"))
+            const member = [...registry].sort((a, b) => b.path.length - a.path.length).find((entry) => file.startsWith(entry.path + "/"))
+            const alias = member && Object.entries(rules[member.alias]?.aliases ?? {}).find(([prefix]) => specifier.startsWith(prefix))
+            if (alias) {
+              const target = sourceTarget(member.path + "/" + alias[1] + specifier.slice(alias[0].length))
+              return { resolution: target ? "tracked-package-alias" : "unresolved-package-alias", target: target ?? null }
+            }
+            if (!owner) return { resolution: "external-package-or-node-builtin", target: null }
+            if (!manifests.has(owner.path)) manifests.set(owner.path, JSON.parse(git(["show", ref + ":" + owner.path + "/package.json"]).toString()))
+            const manifest = manifests.get(owner.path)
+            const key = specifier === owner.name ? "." : "./" + specifier.slice(owner.name.length + 1)
+            const exported = manifest.exports === undefined ? { target: key === "." ? (manifest.main ?? "index.js") : key } : architecture.resolveExport(manifest.exports, key)
+            const target = exported && sourceTarget(path.posix.join(owner.path, exported.target))
+            return { resolution: target ? "tracked-workspace-export" : "unresolved-workspace-export", owner: owner.name, key, target: target ?? null }
+          }
+          const found = git(["grep", "--line-number", "--no-color", "-I", "-F", ...terms.flatMap((term) => ["-e", term]), ref, "--"], root, true).toString()
+          const lines = found.split("\n").filter(Boolean).map((line) => {
+            assert.ok(line.startsWith(ref + ":"))
+            const match = /^(.*?):([0-9]+):(.*)$/.exec(line.slice(ref.length + 1))
+            assert.ok(match, "Cannot parse a tracked grep reference")
+            const [_, file, number, text] = match
+            assert.ok(byFile.has(file))
+            return { file, line: Number(number), text }
+          })
+          const source = new Map()
+          const parserLimits = []
+          for (const file of new Set(lines.map((line) => line.file))) {
+            const entry = byFile.get(file)
+            const bytes = git(["show", ref + ":" + file])
+            assert.equal(blob(bytes), entry.blob)
+            const text = bytes.toString("utf8")
+            let parsed
+            if (architecture.SOURCE.test(file)) {
+              parsed = architecture.specifiersOf(file, text)
+              if (parsed.errors.length || parsed.indeterminate.length) parserLimits.push({ file, blob: entry.blob, errors: parsed.errors, indeterminate: parsed.indeterminate.map(({ kind, start }) => ({ kind, start })) })
+            }
+            source.set(file, { entry, text, parsed })
+          }
+          const references = lines.map((line) => {
+            const { entry, text, parsed } = source.get(line.file)
+            const references = (parsed?.found ?? []).filter((reference) => text.slice(0, reference.start).split("\n").length === line.line)
+            const moduleReferences = references.filter((reference) => terms.some((term) => reference.specifier.includes(term)))
+            const role = moduleReferences.length ? "module-reference" :
+              line.file.endsWith("/package.json") ? "package-script-or-export-metadata" :
+              line.file === "script/boundary-ledger.json" ? "boundary-debt-metadata" :
+              /(?:^|\/)(?:bunfig\.toml|[^/]+\.ya?ml)$/.test(line.file) ? "workflow-or-test-configuration" :
+              /(?:manualChunks|asarUnpack|entryFileNames|rollupOptions)/.test(line.text) || /(?:electron\.vite|electron-builder)\.config/.test(line.file) ? "packaging-output-metadata" :
+              /(?:readFile|readTextFile|Bun\.file|new URL|readFileSync)/.test(line.text) ? "source-or-asset-reader" :
+              /(?:\.md|\.mdx|\.txt)$/.test(line.file) ? "documentation-reference-needs-context-review" :
+              architecture.SOURCE.test(line.file) ? "source-symbol-selector-or-data-reference" : "other-tracked-text-needs-review"
+            return { ...entry, line: line.line, terms: terms.filter((term) => line.text.includes(term)), role,
+              lineSha256: hash(Buffer.from(line.text)), moduleReferences: moduleReferences.map(({ specifier, kind, typeOnly, unsupported }) => ({ specifier, kind, typeOnly, unsupported, ...resolveReference(line.file, specifier) })),
+              contextReviewRequired: role !== "module-reference" && role !== "boundary-debt-metadata" }
+          })
+          return { ref, tree: git(["rev-parse", ref + "^{tree}"]).toString().trim(), trackedEntries: entries.length,
+            gitlinks: entries.filter((entry) => entry.type !== "blob"), references, parserLimits,
+            limits: ["All tracked text blobs were searched by Git, including docs, scripts and workflows; binary blobs are outside this text survey.",
+              "AST identifies module references; other roles are explicit inspection hints, not approvals or historical exemptions.",
+              "Source lines are represented by exact location and SHA256; raw line text is not copied into evidence.",
+              "An unexpected source-content reader or operational metadata path requires root review before acceptance."] }
+        }
+        await measure("frozen-and-candidate-tracked-reader-inventory", async () => {
+          const before = await inventory(freeze)
+          const after = await inventory(P)
+          await save("readers-frozen.json", before)
+          await save("readers-candidate.json", after)
+          const key = (reference) => JSON.stringify([reference.file, reference.role, reference.terms, reference.moduleReferences])
+          const old = new Set(before.references.map(key)), current = new Set(after.references.map(key))
+          const added = after.references.filter((reference) => !old.has(key(reference)))
+          const removed = before.references.filter((reference) => !current.has(key(reference)))
+          const review = { before: freeze, after: P, terms, added, removed,
+            operationalReview: after.references.filter((reference) => reference.contextReviewRequired && !reference.role.startsWith("documentation")),
+            documentationReview: after.references.filter((reference) => reference.role.startsWith("documentation")),
+            status: "observed and classified by reference kind; root context review remains required" }
+          await save("reader-review-required.json", review)
+          assert.ok(before.references.length > 0 && after.references.length > 0)
+          return { frozenReferences: before.references.length, candidateReferences: after.references.length, addedReferences: added.length, removedReferences: removed.length, operationalContextReviews: review.operationalReview.length, documentationContextReviews: review.documentationReview.length, parserLimitFiles: after.parserLimits.length }
+        })
+        clean()
+        assert.equal(records.length, 5)
+        await save("boundary-reader-summary.json", { P, tree, Q, freeze, sourcePins: pins, records, pass: records.every((record) => record.pass), readerAcceptance: "Root must inspect reader-review-required.json; successful collection is not source-reader approval." })
+        assert.ok(records.every((record) => record.pass), "At least one boundary or reader qualification case failed")
+        MODULAR_MODULAR_ARTIFACT_READERS_MJS
+    - name: Compare real public bindings, artifact data and seven frozen Ripgrep descriptors
+      id: bindings
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" bindings . bun "$RUNNER_TEMP/modular-artifact-bindings.mjs"
+      timeout-minutes: 5
+    - name: Measure A44 R7 controls and tracked readers at frozen and candidate trees
+      id: readers
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" readers . bun "$RUNNER_TEMP/modular-artifact-readers.mjs"
+      if: always() && steps.runtime.outcome == 'success'
+      timeout-minutes: 10
+    - name: Run the unchanged real upstream Ripgrep pin gate
+      id: ripgrep_pins
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" ripgrep-pins . bun run check:ripgrep-pins
+      if: always() && steps.runtime.outcome == 'success'
+      timeout-minutes: 8
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: |
+          {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "bindings": "${{ steps.bindings.outcome }}", "readers": "${{ steps.readers.outcome }}", "ripgrep_pins": "${{ steps.ripgrep_pins.outcome }}"}
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess, sys
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        directory.mkdir(parents=True, exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+            outcomes["native"] = os.environ["QUAL_NATIVE"]
+            outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+            outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+            outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                  "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+        (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert not source["trackedStatus"], "Tracked product changed during qualification"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+        PY
+    - name: Preserve every source and command receipt
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-artifact-ownership-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: ${{ runner.temp }}/modular-artifact-evidence/
+        retention-days: 7
+  models:
+    name: Real source-bound model catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: '0'
+        persist-credentials: 'false'
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, re, subprocess
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                    "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                    "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                   "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+        assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+        assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+        assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+        assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+        assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+        assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+        assert observed["snapshotDelta"] == [".github/workflows/modular-artifact-qualification.yml"]
+        assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        PY
+    - name: Select the canonical models producer Bun
+      id: bun
+      uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: package.json
+    - name: Acquire one actual models.dev snapshot
+      id: models
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-models.mjs" <<'BUN'
+        import assert from "node:assert/strict"
+        import { createHash } from "node:crypto"
+        import { mkdir, readFile, writeFile } from "node:fs/promises"
+        import path from "node:path"
+        assert.equal(Bun.version, JSON.parse(await readFile("package.json", "utf8")).packageManager.split("@")[1])
+        const response = await fetch("https://models.dev/api.json", { signal: AbortSignal.timeout(60000) })
+        if (!response.ok) throw new Error("MODELS_SNAPSHOT_HTTP_FAILURE:" + response.status)
+        const bytes = Buffer.from(await response.arrayBuffer())
+        const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes))
+        assert.ok(data && typeof data === "object" && !Array.isArray(data) && Object.keys(data).length > 0)
+        const directory = path.join(process.env.RUNNER_TEMP, "modular-artifact-models")
+        await mkdir(directory)
+        await writeFile(path.join(directory, "models-api.json"), bytes, { flag: "wx" })
+        const receipt = { product: process.env.QUAL_PRODUCT_SHA, productTree: process.env.QUAL_PRODUCT_TREE,
+          snapshot: process.env.GITHUB_SHA, url: "https://models.dev/api.json", bytes: bytes.length,
+          sha256: createHash("sha256").update(bytes).digest("hex"), bun: Bun.version }
+        await writeFile(path.join(directory, "source.json"), JSON.stringify(receipt, null, 2) + "\n", { flag: "wx" })
+        await writeFile(path.join(process.env.RUNNER_TEMP, "modular-artifact-evidence/models-source.json"), JSON.stringify(receipt, null, 2) + "\n")
+        console.log(JSON.stringify(receipt))
+        BUN
+        bun --no-install "$RUNNER_TEMP/modular-models.mjs"
+    - name: Retain the same-run real model catalog
+      id: models_upload
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-artifact-models-${{ env.QUAL_PRODUCT_SHA }}
+        path: ${{ runner.temp }}/modular-artifact-models/
+        if-no-files-found: error
+        retention-days: 7
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: |
+          {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "bun": "${{ steps.bun.outcome }}", "models": "${{ steps.models.outcome }}", "models_upload": "${{ steps.models_upload.outcome }}"}
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess, sys
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        directory.mkdir(parents=True, exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+            outcomes["native"] = os.environ["QUAL_NATIVE"]
+            outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+            outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+            outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                  "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+        (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert not source["trackedStatus"], "Tracked product changed during qualification"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+        PY
+    - name: Preserve every source and command receipt
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-artifact-models-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: ${{ runner.temp }}/modular-artifact-evidence/
+        retention-days: 7
+  native:
+    name: Real source-bound native companions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: '0'
+        persist-credentials: 'false'
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, re, subprocess
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                    "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                    "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                   "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+        assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+        assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+        assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+        assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+        assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+        assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+        assert observed["snapshotDelta"] == [".github/workflows/modular-artifact-qualification.yml"]
+        assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        PY
+    - name: Build or restore actual source-keyed native companions
+      id: native
+      uses: ./.github/actions/omni-binaries
+    - name: Retain native bytes and their producing source
+      id: native_stage
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import hashlib, json, os, pathlib, shutil
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-native"
+        directory.mkdir()
+        files = []
+        for key, name in [("HUGR_OMNI_ADDON", "libhugr_omni_node.so"), ("HUGR_OMNI_SUPERVISOR", "hugr-omni-supervisor")]:
+            source = pathlib.Path(os.environ[key])
+            assert source.is_file() and not source.is_symlink()
+            target = directory / name
+            shutil.copy2(source, target)
+            data = source.read_bytes()
+            assert data == target.read_bytes() and data
+            files.append({"name": name, "source": str(source), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+        receipt = {"product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"], "snapshot": os.environ["GITHUB_SHA"], "files": files}
+        (directory / "qualification-source.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence/native-source.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        PY
+    - name: Retain the same-run native companions
+      id: native_upload
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-artifact-omni-${{ env.QUAL_PRODUCT_SHA }}
+        path: ${{ runner.temp }}/modular-artifact-native/
+        if-no-files-found: error
+        retention-days: 7
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: |
+          {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "native": "${{ steps.native.outcome }}", "native_stage": "${{ steps.native_stage.outcome }}", "native_upload": "${{ steps.native_upload.outcome }}"}
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess, sys
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        directory.mkdir(parents=True, exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+            outcomes["native"] = os.environ["QUAL_NATIVE"]
+            outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+            outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+            outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                  "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+        (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert not source["trackedStatus"], "Tracked product changed during qualification"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+        PY
+    - name: Preserve every source and command receipt
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-artifact-native-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: ${{ runner.temp }}/modular-artifact-evidence/
+        retention-days: 7
+  cli_proofs:
+    name: One compiled CLI and both real product proofs
+    needs:
+    - models
+    - native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: '0'
+        persist-credentials: 'false'
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, re, subprocess
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                    "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                    "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                   "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+        assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+        assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+        assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+        assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+        assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+        assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+        assert observed["snapshotDelta"] == [".github/workflows/modular-artifact-qualification.yml"]
+        assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        PY
+    - name: Materialize modular-artifact-command.sh outside the product
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-artifact-command.sh" <<'MODULAR_MODULAR_ARTIFACT_COMMAND_SH'
+        #!/usr/bin/env bash
+        set -euo pipefail
+        name="$1"
+        relative="$2"
+        shift 2
+        [[ "$name" =~ ^[a-z0-9-]+$ ]]
+        directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+        [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+        evidence="$RUNNER_TEMP/modular-artifact-evidence/commands"
+        mkdir -p "$evidence"
+        started="$(date -u +%FT%TZ)"
+        set +e
+        (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+        status="$?"
+        set -e
+        finished="$(date -u +%FT%TZ)"
+        python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+        import hashlib, json, os, pathlib, sys
+        name, relative, status, started, finished, *argv = sys.argv[1:]
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence" / "commands"
+        def output(stream):
+            target = directory / (name + "." + stream)
+            data = target.read_bytes()
+            return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                   "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                   "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                   "stdout": output("stdout"), "stderr": output("stderr")}
+        (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+        PY
+        cat "$evidence/$name.stdout"
+        cat "$evidence/$name.stderr" >&2
+        exit "$status"
+        MODULAR_MODULAR_ARTIFACT_COMMAND_SH
+    - name: Install canonical pinned Bun and frozen dependencies with Node 24
+      id: setup
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+    - name: Record and verify canonical installed toolchain
+      id: runtime
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+        bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+        node = subprocess.check_output(["node", "--version"], text=True).strip()
+        receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        assert bun == expected and node == "v24.15.0"
+        assert not os.environ.get("NODE_OPTIONS")
+        PY
+    - name: Obtain the same-run model catalog
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: modular-artifact-models-${{ env.QUAL_PRODUCT_SHA }}
+        path: ${{ runner.temp }}/modular-artifact-models
+    - name: Obtain the same-run source-bound native companions
+      id: native
+      uses: ./.github/actions/omni-binaries
+      with:
+        artifact: modular-artifact-omni-${{ env.QUAL_PRODUCT_SHA }}
+    - name: Bind real producer bytes and the source package version
+      id: prerequisites
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import hashlib, json, os, pathlib, shutil
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        temporary = pathlib.Path(os.environ["RUNNER_TEMP"])
+        native = root / "native/omni/target/release"
+        native_receipt = json.loads((native / "qualification-source.json").read_text())
+        models = temporary / "modular-artifact-models"
+        model_receipt = json.loads((models / "source.json").read_text())
+        for receipt in [native_receipt, model_receipt]:
+            assert receipt["product"] == os.environ["QUAL_PRODUCT_SHA"]
+            assert receipt["productTree"] == os.environ["QUAL_PRODUCT_TREE"]
+            assert receipt["snapshot"] == os.environ["GITHUB_SHA"]
+        for entry in native_receipt["files"]:
+            target = native / entry["name"]
+            assert target.is_file() and not target.is_symlink()
+            assert hashlib.sha256(target.read_bytes()).hexdigest() == entry["sha256"]
+        assert hashlib.sha256((models / "models-api.json").read_bytes()).hexdigest() == model_receipt["sha256"]
+        artifacts = temporary / "modular-artifact-omni"
+        destination = artifacts / "linux-x64-gnu"
+        destination.mkdir(parents=True)
+        for key, name in [("HUGR_OMNI_ADDON", "hugr_omni.node"), ("HUGR_OMNI_SUPERVISOR", "hugr-omni-supervisor")]:
+            original = pathlib.Path(os.environ[key])
+            target = destination / name
+            shutil.copy2(original, target)
+            assert original.read_bytes() == target.read_bytes()
+        (destination / "hugr-omni-supervisor").chmod(0o755)
+        version = json.loads((root / "apps/cli/package.json").read_text())["version"]
+        with open(os.environ["GITHUB_ENV"], "a") as output:
+            for name, value in {"ORCHESTRA_VERSION": version, "OMNI_ARTIFACTS": str(artifacts), "MODELS_DEV_API_JSON": str(models / "models-api.json"), "MODELS_DEV_API_SHA256": model_receipt["sha256"]}.items():
+                assert "\n" not in value and "\r" not in value
+                output.write(name + "=" + value + "\n")
+        result = {"native": native_receipt, "models": model_receipt, "version": version, "target": "linux-x64-baseline"}
+        (temporary / "modular-artifact-evidence/prerequisites.json").write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps(result))
+        PY
+    - name: Require the actual native CPU, libc and exact Bun
+      id: host
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" host . bun apps/cli/script/runtime-proof.ts --target "$TARGET"
+        --host
+    - name: Build one actual native CLI with its owning package version
+      id: build
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" build . bun apps/cli/script/build.ts --skip-install --target "$TARGET"
+      if: steps.host.outcome == 'success'
+    - name: Record the exact compiled CLI closure
+      id: before
+      if: steps.build.outcome == 'success'
+      env:
+        FINGERPRINT_PHASE: before
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import hashlib, json, os, pathlib, stat
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        binary_root = root / "apps/cli/dist" / ("cli-" + os.environ["TARGET"]) / "bin"
+        result = []
+        for file in sorted(binary_root.rglob("*")):
+            info = file.lstat()
+            assert not stat.S_ISLNK(info.st_mode), "Unexpected symlink in compiled artifact"
+            if stat.S_ISDIR(info.st_mode): continue
+            assert stat.S_ISREG(info.st_mode)
+            digest = hashlib.sha256()
+            with file.open("rb") as incoming:
+                for block in iter(lambda: incoming.read(1024 * 1024), b""): digest.update(block)
+            result.append({"path": str(file.relative_to(binary_root)), "bytes": info.st_size, "mode": stat.S_IMODE(info.st_mode), "sha256": digest.hexdigest()})
+        assert result and any(item["path"] == "orchestra" for item in result)
+        target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence/compiled-artifact.json"
+        if os.environ["FINGERPRINT_PHASE"] == "before":
+            target.write_text(json.dumps({"product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"], "snapshot": os.environ["GITHUB_SHA"], "target": os.environ["TARGET"], "files": result}, indent=2) + "\n")
+        else:
+            assert json.loads(target.read_text())["files"] == result, "Compiled artifact or bundled rg changed across proofs"
+            report = json.loads((target.parent / "runtime-proof.json").read_text())
+            assert report["sha256"] == next(item["sha256"] for item in result if item["path"] == "orchestra")
+            assert report["healthy"] and report["wrongPasswordRejected"] and report["unauthenticatedRejected"]
+            output = (target.parent / "commands/ripgrep-proof.stdout").read_text()
+            prefixes = ["RIPGREP_BUNDLE ", "RIPGREP_BUNDLED_SEARCH ", "RIPGREP_MUTANT_KILLED ", "RIPGREP_RESTORED_SEARCH "]
+            controls = {}
+            for prefix in prefixes:
+                values = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+                assert len(values) == 1, "Missing or repeated actual ripgrep proof receipt: " + prefix
+                controls[prefix.strip()] = values[0]
+            assert controls["RIPGREP_BUNDLED_SEARCH"]["matched"] and controls["RIPGREP_BUNDLED_SEARCH"]["proxied"] == 0
+            assert not controls["RIPGREP_MUTANT_KILLED"]["matched"] and controls["RIPGREP_MUTANT_KILLED"]["failClosed"] and controls["RIPGREP_MUTANT_KILLED"]["proxied"] == 0
+            assert controls["RIPGREP_RESTORED_SEARCH"]["matched"]
+            (target.parent / "proof-summary.json").write_text(json.dumps({"artifactUnchanged": True, "runtime": report, "ripgrep": controls}, indent=2) + "\n")
+        print(json.dumps({"phase": os.environ["FINGERPRINT_PHASE"], "artifactFiles": len(result), "binarySha256": next(item["sha256"] for item in result if item["path"] == "orchestra")}))
+        PY
+    - name: Execute the real isolated runtime proof
+      id: runtime_proof
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" runtime-proof . bun apps/cli/script/runtime-proof.ts --target "$TARGET"
+        --report "$RUNNER_TEMP/modular-artifact-evidence/runtime-proof.json"
+      if: steps.before.outcome == 'success'
+    - name: Validate the actual runtime report against the same binary
+      id: runtime_report
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" runtime-report . bun apps/cli/script/runtime-proof.ts --target
+        "$TARGET" --report "$RUNNER_TEMP/modular-artifact-evidence/runtime-proof.json" --check-report
+      if: steps.runtime_proof.outcome == 'success'
+    - name: Exercise bundled rg, proxy control, missing-rg refusal and restoration
+      id: ripgrep_proof
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-artifact-command.sh" ripgrep-proof . bun apps/cli/script/ripgrep-proof.ts --target "$TARGET"
+        --binary "apps/cli/dist/cli-$TARGET/bin/orchestra" --ripgrep "apps/cli/dist/cli-$TARGET/bin/ripgrep" --mutate
+      if: always() && steps.before.outcome == 'success'
+    - name: Require the same artifact and all actual proof receipts
+      id: after
+      if: always() && steps.runtime_report.outcome == 'success' && steps.ripgrep_proof.outcome == 'success'
+      env:
+        FINGERPRINT_PHASE: after
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import hashlib, json, os, pathlib, stat
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        binary_root = root / "apps/cli/dist" / ("cli-" + os.environ["TARGET"]) / "bin"
+        result = []
+        for file in sorted(binary_root.rglob("*")):
+            info = file.lstat()
+            assert not stat.S_ISLNK(info.st_mode), "Unexpected symlink in compiled artifact"
+            if stat.S_ISDIR(info.st_mode): continue
+            assert stat.S_ISREG(info.st_mode)
+            digest = hashlib.sha256()
+            with file.open("rb") as incoming:
+                for block in iter(lambda: incoming.read(1024 * 1024), b""): digest.update(block)
+            result.append({"path": str(file.relative_to(binary_root)), "bytes": info.st_size, "mode": stat.S_IMODE(info.st_mode), "sha256": digest.hexdigest()})
+        assert result and any(item["path"] == "orchestra" for item in result)
+        target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence/compiled-artifact.json"
+        if os.environ["FINGERPRINT_PHASE"] == "before":
+            target.write_text(json.dumps({"product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"], "snapshot": os.environ["GITHUB_SHA"], "target": os.environ["TARGET"], "files": result}, indent=2) + "\n")
+        else:
+            assert json.loads(target.read_text())["files"] == result, "Compiled artifact or bundled rg changed across proofs"
+            report = json.loads((target.parent / "runtime-proof.json").read_text())
+            assert report["sha256"] == next(item["sha256"] for item in result if item["path"] == "orchestra")
+            assert report["healthy"] and report["wrongPasswordRejected"] and report["unauthenticatedRejected"]
+            output = (target.parent / "commands/ripgrep-proof.stdout").read_text()
+            prefixes = ["RIPGREP_BUNDLE ", "RIPGREP_BUNDLED_SEARCH ", "RIPGREP_MUTANT_KILLED ", "RIPGREP_RESTORED_SEARCH "]
+            controls = {}
+            for prefix in prefixes:
+                values = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+                assert len(values) == 1, "Missing or repeated actual ripgrep proof receipt: " + prefix
+                controls[prefix.strip()] = values[0]
+            assert controls["RIPGREP_BUNDLED_SEARCH"]["matched"] and controls["RIPGREP_BUNDLED_SEARCH"]["proxied"] == 0
+            assert not controls["RIPGREP_MUTANT_KILLED"]["matched"] and controls["RIPGREP_MUTANT_KILLED"]["failClosed"] and controls["RIPGREP_MUTANT_KILLED"]["proxied"] == 0
+            assert controls["RIPGREP_RESTORED_SEARCH"]["matched"]
+            (target.parent / "proof-summary.json").write_text(json.dumps({"artifactUnchanged": True, "runtime": report, "ripgrep": controls}, indent=2) + "\n")
+        print(json.dumps({"phase": os.environ["FINGERPRINT_PHASE"], "artifactFiles": len(result), "binarySha256": next(item["sha256"] for item in result if item["path"] == "orchestra")}))
+        PY
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: |
+          {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "native": "${{ steps.native.outcome }}", "prerequisites": "${{ steps.prerequisites.outcome }}", "host": "${{ steps.host.outcome }}", "build": "${{ steps.build.outcome }}", "before": "${{ steps.before.outcome }}", "runtime_proof": "${{ steps.runtime_proof.outcome }}", "runtime_report": "${{ steps.runtime_report.outcome }}", "ripgrep_proof": "${{ steps.ripgrep_proof.outcome }}", "after": "${{ steps.after.outcome }}"}
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess, sys
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-artifact-evidence"
+        directory.mkdir(parents=True, exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        if os.environ.get("QUAL_NODE_VERSION") == "24.15.0" and "QUAL_DESKTOP_BUILD" in os.environ:
+            outcomes["native"] = os.environ["QUAL_NATIVE"]
+            outcomes["native_layout"] = os.environ["QUAL_NATIVE_LAYOUT"]
+            outcomes["desktop_build"] = os.environ["QUAL_DESKTOP_BUILD"]
+            outcomes["worker_witness"] = os.environ["QUAL_WORKER_WITNESS"]
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                  "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+        (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert not source["trackedStatus"], "Tracked product changed during qualification"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+        PY
+    - name: Preserve every source and command receipt
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-artifact-cli-proofs-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: ${{ runner.temp }}/modular-artifact-evidence/
+        retention-days: 7
