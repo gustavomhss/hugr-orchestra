@@ -37,6 +37,7 @@
     "./distribution-deno": "./src/distribution-deno.ts",
     "./godfile": "./src/godfile.ts",
     "./rename-ledger": "./src/rename-ledger.ts",
-    "./monolith-inventory": "./src/monolith-inventory.ts"
+    "./monolith-inventory": "./src/monolith-inventory.ts",
+    "./artifact-elf": "./src/artifact-elf.ts"
   }
 }
