@@ -1,17 +1,17 @@
 ---
 name: session-core-maintenance
-description: Maintaining the V2 session run coordinator - wake, interrupt and failure semantics and the tests that pin them. Use when changing packages/core/src/session/run-coordinator.ts or session/execution/local.ts.
+description: Maintaining the V2 session run coordinator - wake, interrupt and failure semantics and the tests that pin them. Use when changing packages/core/src/session/run-coordinator.ts, packages/core/src/host/session-execution.ts or its session/execution/local.ts compatibility entry.
 ---
 
 # Session core maintenance
 
-Code: `packages/core/src/session/run-coordinator.ts` (per-Session serialization), `session/execution.ts` and `session/execution/local.ts` (routing to the runner). Spec: `docs/specs/v2/session.md`.
+Code: `packages/core/src/session/run-coordinator.ts` (per-Session serialization), `session/execution.ts` (port), `packages/core/src/host/session-execution.ts` (canonical routing to the runner) and `session/execution/local.ts` (compatibility). Spec: `docs/specs/v2/session.md`.
 
 ## Wake and interrupt
 
 - `wake` while a drain runs only sets `pendingWake`. It reports durable inbox work admitted after the drain began, and the coordinator cannot see the inbox, so that flag is the only thing that will promote it.
 - `interrupt` stops the drain and leaves the inbox alone. A wake recorded before or during the interrupt still runs one follow-up (`settle` creates the successor). Do not clear `pendingWake` in `stop`: the steer would stay pending until an unrelated wake. `{ discardPending: true }` exists for a Session being removed; `V2Session.remove` should pass it.
-- A wake for a Session that no longer exists is a no-op in `local.ts`; only a forced `run` of a missing Session is a defect.
+- A wake for a Session that no longer exists is a no-op in `host/session-execution.ts` (the canonical provider behind `session/execution/local.ts`); only a forced `run` of a missing Session is a defect.
 - A failed drain also gets one successor when a wake arrived meanwhile. Inputs already pending before that drain began are not re-woken after a caught failure. A recovery hold prevents the successor from starting provider work until an explicit review.
 
 ## Crash recovery

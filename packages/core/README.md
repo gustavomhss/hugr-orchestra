@@ -20,6 +20,7 @@ There is no bare `@orchestra/core` export and no wildcard: every public subpath 
 Where things live:
 
 - `src/session/` (see its `README.md`): Session storage, event projection, durable input admission, history, context epochs.
+- `src/project-copy/` (see [its README](src/project-copy/README.md)): Location-owned project copy strategies, worktrees and directory refresh.
 - `src/location.ts`, `src/location-services.ts`, `src/location-service-map.ts`: Location identity and scoped services.
 - `src/provider.ts`, `src/model.ts`, `src/tool/`, `src/config/`, `src/plugin/`: provider, model, tool, configuration and plugin services.
 - `src/host.ts` and `src/host/`: `Host.Contribution`, how product modules add services to the process.
@@ -68,7 +69,7 @@ Tests run on GitHub Actions from the repository root: `bun run test:ci core test
 - `config` — platform — `src/config/`, `src/config.ts`, `src/behavior.ts`, `src/policy.ts`, `src/flag/`, `src/tui-config-files.ts` — packages/core
 - `permission` — platform — `src/permission/`, `src/permission.ts`, `src/question.ts` — packages/core
 - `location` — platform — `src/location.ts`, `src/location-services.ts`, `src/location-service-map.ts`, `src/location-mutation.ts` — packages/core
-- `project` — platform — `src/project/`, `src/project.ts`, `src/activity-disk.ts`, `src/activity-worktree.ts`, `src/activity-worktree-state.ts`, `src/filesystem/`, `src/filesystem.ts`, `src/fs-util.ts`, `src/file.ts`, `src/file-mutation.ts`, `src/git.ts`, `src/git-cli.ts`, `src/vcs.ts`, `src/repository.ts`, `src/repository-cache.ts`, `src/snapshot.ts`, `src/patch.ts`, `src/pull-request.ts`, `src/guardrail.ts`, `src/workspace.ts`, `src/format.ts`, `src/format/` — packages/core
+- `project` — platform — `src/project/`, `src/project.ts`, `src/project-copy.ts`, `src/project-copy/`, `src/activity-disk.ts`, `src/activity-worktree.ts`, `src/activity-worktree-state.ts`, `src/filesystem/`, `src/filesystem.ts`, `src/fs-util.ts`, `src/file.ts`, `src/file-mutation.ts`, `src/git.ts`, `src/git-cli.ts`, `src/vcs.ts`, `src/repository.ts`, `src/repository-cache.ts`, `src/snapshot.ts`, `src/patch.ts`, `src/pull-request.ts`, `src/guardrail.ts`, `src/workspace.ts`, `src/format.ts`, `src/format/` — packages/core
 - `database` — platform — `src/database/`, `src/data-migration.sql.ts` — packages/core
 - `event` — platform — `src/event/`, `src/event.ts`, `src/public-event-manifest.ts` — packages/core
 - `runtime` — platform — `src/effect/`, `src/global.ts`, `src/host.ts`, `src/host/`, `src/id/`, `src/installation/`, `src/observability/`, `src/observability.ts`, `src/background-job.ts`, `src/state.ts`, `src/schema.ts`, `src/v2-schema.ts` — packages/core

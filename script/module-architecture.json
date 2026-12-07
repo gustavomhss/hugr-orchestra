@@ -218,9 +218,13 @@
           "forbid": [{"path": "src/atlas.ts", "mode": "all"}, {"path": "src/atlas-impact.ts", "mode": "all"}]
         },
         {
-          "from": ["src/project/copy-error.ts"],
+          "from": ["src/project-copy/error.ts"],
           "allow": [{"specifier": "effect", "mode": "all"}, {"path": "src/schema.ts", "mode": "all"}],
-          "forbid": [{"path": "src/project/copy.ts", "mode": "all"}, {"path": "src/project/copy-strategies.ts", "mode": "all"}]
+          "forbid": [{"path": "src/project-copy.ts", "mode": "all"}, {"path": "src/project-copy/service.ts", "mode": "all"}, {"path": "src/project-copy/strategies.ts", "mode": "all"}, {"path": "src/project/copy.ts", "mode": "all"}, {"path": "src/project/copy-error.ts", "mode": "all"}, {"path": "src/project/copy-strategies.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/project/copy-error.ts"],
+          "allow": [{"path": "src/project-copy/error.ts", "mode": "all"}]
         },
         {
           "from": ["src/review-toolkit/analyze-contract.ts"],
@@ -244,8 +248,12 @@
           "forbid": [{"path": "src/atlas.ts", "mode": "value"}]
         },
         {
-          "from": ["src/project/copy-strategies.ts"],
-          "forbid": [{"path": "src/project/copy.ts", "mode": "value"}]
+          "from": ["src/project/copy-strategies.ts", "src/project-copy/strategies.ts"],
+          "forbid": [{"path": "src/project/copy.ts", "mode": "value"}, {"path": "src/project-copy.ts", "mode": "value"}, {"path": "src/project-copy/service.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/project-copy.ts", "src/project-copy/service.ts"],
+          "forbid": [{"path": "src/project/copy.ts", "mode": "all"}, {"path": "src/project/copy-error.ts", "mode": "all"}, {"path": "src/project/copy-strategies.ts", "mode": "all"}]
         },
         {
           "from": ["src/review-toolkit/oxlint-analyze.ts"],
@@ -266,6 +274,19 @@
         {
           "from": ["src/sandbox-parents.ts", "src/sandbox-project-config.ts", "src/tcp-proxy-startup.ts", "src/tcp-proxy.ts", "src/tool-safety-appcontainer.ts", "src/tool-safety-git-host.ts", "src/tool-safety-git.ts", "src/tool-safety-hooks.ts", "src/tool-safety-sandbox-homes.ts", "src/tool-safety-sandbox-runtime.ts", "src/tool-safety-sandbox.ts", "src/tool-safety-srt-read-alias.ts"],
           "forbid": [{"path": "src/tool-safety.ts", "mode": "value"}]
+        },
+        {
+          "from": ["src/session/execution.ts"],
+          "forbid": [{"path": "src/host/session-execution.ts", "mode": "all"}, {"path": "src/session/execution/local.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/host/session-execution.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}, {"path": "src/location-service-map.ts", "mode": "all"}, {"path": "src/effect/app-node.ts", "mode": "all"}, {"path": "src/session/run-coordinator.ts", "mode": "all"}, {"path": "src/session/runner/index.ts", "mode": "all"}, {"path": "src/session/schema.ts", "mode": "all"}, {"path": "src/session/store.ts", "mode": "all"}, {"path": "src/session/execution.ts", "mode": "all"}, {"path": "src/database/database.ts", "mode": "all"}, {"path": "src/session/execution/fence.ts", "mode": "all"}, {"path": "src/session/recovery.ts", "mode": "all"}],
+          "forbid": [{"path": "src/session/execution/local.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/session/execution/local.ts"],
+          "allow": [{"path": "src/host/session-execution.ts", "mode": "all"}]
         }
       ],
       "layer": "platform",
@@ -289,6 +310,7 @@
         { "path": "src/permission", "kind": "cohesive", "entries": ["src/permission.ts"] },
         { "path": "src/plugin", "kind": "cohesive", "entries": ["src/plugin.ts"] },
         { "path": "src/project", "kind": "cohesive", "entries": ["src/project.ts", "src/project/sql.ts"] },
+        { "path": "src/project-copy", "kind": "cohesive", "entries": ["src/project-copy.ts"] },
         { "path": "src/pty", "kind": "cohesive", "entries": ["src/pty.ts", "src/pty/omni.ts"] },
         { "path": "src/rag-studio", "kind": "cohesive", "entries": ["src/rag-studio/sql.ts"] },
         { "path": "src/reference", "kind": "cohesive", "entries": ["src/reference.ts"] },
@@ -354,6 +376,8 @@
           "patterns": [
             "src/project/",
             "src/project.ts",
+            "src/project-copy.ts",
+            "src/project-copy/",
             "src/activity-disk.ts",
             "src/activity-worktree.ts",
             "src/activity-worktree-state.ts",
@@ -646,6 +670,8 @@
     "modules/janitor/README.md",
     "apps/desktop/src/main/README.md",
     "packages/core/src/session/README.md",
+    "packages/core/src/project-copy/README.md",
+    "packages/core/src/host/README.md",
     "packages/core/src/backend-toolkit/README.md",
     "packages/core/src/database/README.md",
     "packages/core/src/plugin/README.md",

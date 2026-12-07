@@ -2,7 +2,7 @@
 
 ## Purpose and ownership
 
-- V2 Session core: the `packages/core/src/session.ts` facade, `packages/core/src/session/input.ts` (admission and retry identity), the projector, `packages/core/src/session/execution` (the process-global coordinator, `local.ts`) and `packages/core/src/session/runner` (the Location-scoped runner, exported as `@orchestra/core/session/runner`).
+- V2 Session core: the `packages/core/src/session.ts` facade, `packages/core/src/session/input.ts` (admission and retry identity), the projector, `packages/core/src/session/execution.ts` (the process-global execution port), `packages/core/src/host/session-execution.ts` (the canonical process-local provider; `packages/core/src/session/execution/local.ts` is compatibility) and `packages/core/src/session/runner` (the Location-scoped runner, exported as `@orchestra/core/session/runner`).
 
 ## File map
 
@@ -12,7 +12,7 @@ Admission, execution and the runner:
 
 - `input.ts`: `session_input` admission, retry identity, lifecycle conflicts.
 - `list-input.ts`: the shared list-query schema used by the Session facade and archive reader.
-- `execution.ts` (service) and `execution/local.ts` (process-local coordinator); `run-coordinator.ts` is the generic per-key run coordinator it uses.
+- `execution.ts` (service port) and `../host/session-execution.ts` (canonical process-local provider); `execution/local.ts` is compatibility. `run-coordinator.ts` is the generic per-key run coordinator the provider uses.
 - `runner/index.ts` (service contract), `runner/llm.ts` (the Location-scoped runner), `runner/model.ts` (model reference, pricing, cost), `runner/to-llm-message.ts` (projected history to provider messages), `runner/publish-llm-event.ts`, `runner/step-tools.ts`, `runner/max-steps.ts`, `runner/turn-transition.ts`, `runner/title.ts`, `runner/mentions.ts`, `runner/direct-commands.ts`.
 - `runner/execution-host.ts` and `runner/hosted-call.ts`: the `ExecutionHost` seam for an agent whose `engine` names one (today `claude-code`).
 
@@ -60,4 +60,4 @@ Run through `bun run test:ci core <files>` from the repository root. In `package
 
 ## Contracts and verification limits
 
-- Path-pinned: `packages/core/src/session.ts`, `packages/core/src/session/runner/model.ts`, `packages/core/src/session/runner/llm.ts`, `packages/core/src/session/execution/local.ts`.
+- Path-pinned: `packages/core/src/session.ts`, `packages/core/src/session/runner/model.ts`, `packages/core/src/session/runner/llm.ts`, `packages/core/src/host/session-execution.ts` (canonical provider), `packages/core/src/session/execution/local.ts` (compatibility).

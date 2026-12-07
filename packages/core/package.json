@@ -554,7 +554,10 @@
     "./test/actions/gitlab-command-fixture": "./test/actions/gitlab-command-fixture.ts",
     "./test/fixture/location": "./test/fixture/location.ts",
     "./atlas-query": "./src/atlas-query.ts",
-    "./installation/ripgrep": "./src/installation/ripgrep.ts"
+    "./installation/ripgrep": "./src/installation/ripgrep.ts",
+    "./test/omni-control": "./test/omni-control.ts",
+    "./project-copy": "./src/project-copy.ts",
+    "./host/session-execution": "./src/host/session-execution.ts"
   },
   "imports": {
     "#sqlite": {
