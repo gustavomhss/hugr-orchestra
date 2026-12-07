@@ -40,7 +40,24 @@ Todas as execuções usam o bundle de produção no Linux via test-ci. Cada snap
 | Governança: Ownership, histórico, execução/recuperação, recibos e Atividade | [47913154537](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47913154537) | `f22cc36830e449bc7a348fc3558b4a5c1778822a` | IN_PROGRESS |
 | Formulários: diálogos, fechamento, inglês, tradução e teclado | [47913174019](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47913174019) | `81e57568afd81cd67da25548b9336b11ce312a2e` | IN_PROGRESS |
 
-O resultado inicial não é aprovação; registrar resultados terminais, casos efetivos, falhas, imagens e escopo antes de concluir a rodada. Não somar contagem de arquivos a contagem de testes. As provas sintéticas e assistivas não equivalem a uma nova avaliação de agentes nem a uma nova execução dos instaladores nativos.
+### Resultado original e correção
+
+Os três runs originais são terminais: leitura **40/44**, governança **9/22** e formulários **18/18**. Total: **67/84**, 17 negativos preservados. Os arquivos de teste não são a unidade da contagem.
+
+Os logs identificaram expectativas antigas da prévia: abertura de um conteúdo que já está expandido e o nome antigo "Reabrir prévia" em vez da ação que identifica o objeto. A correção dos instrumentos mantém asserções de texto, disclosure, identidade, recibos, efeitos e requisições. Não altera o contrato de execução.
+
+As capturas e o trace originais também demonstraram dois problemas de produto: a origem de Ownership ocupava um cartão redundante antes da primeira regra no viewport de 390 × 900; ao retornar do leitor no cenário nativo de 1024 × 600, o dock cobria parte do botão focado, embora o botão estivesse dentro do viewport. A correção agrupa a fonte da descrição redundante em sua disclosure, preservando a referência, e permite o menor pan de câmera que desobstrua completamente o botão quando houver espaço. As posições do grafo e o zoom não mudam. A câmera de um botão já exposto é preservada. Quatro novos casos unitários verificam ausência de deslocamento, desvio vertical mínimo, desvio lateral e impossibilidade de encaixe completo.
+
+Candidata de produto e instrumentos: `428bf28a2af2c5719c7ef9258ba109051a902ccc`, tree `640e638de06146cb21e119b1539cc048981b0008`. A [qualificação unitária](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924962162) passou 42/42 com 1.926 asserções. Os [guards](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924850814) e [Atlas guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924850898) passaram.
+
+| Grupo corretivo | Run | Snapshot/identidade |
+| --- | --- | --- |
+| Leitura | [47924900894](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924900894) | `1931c93eb27bd941a43bb136fba506fed8b781be` |
+| Governança | [47924919627](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924919627) | `398d5d9eeedff8420b92339888e88ef5347d728f` |
+| Formulários e Mapa | [47924946755](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924946755) | `7fe038776c3f26526eb5a9ee127ae046f3e31623` |
+| Assistência e tipos | [47924850838](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47924850838) | `428bf28a2af2c5719c7ef9258ba109051a902ccc` |
+
+Os três snapshots UI diferem da candidata apenas pela solicitação .ci-run.json. A aceitação corretiva depende dos resultados terminais, originais e checagens de integração; a publicação dos requests não antecipa PASS. A [PR #1927](https://github.com/gustavomhss/hugr-orchestra/pull/1927) é a trilha corrente. As provas sintéticas e assistivas não equivalem a uma nova avaliação de agentes nem a uma nova execução dos instaladores nativos.
 
 ## Limites preservados
 
