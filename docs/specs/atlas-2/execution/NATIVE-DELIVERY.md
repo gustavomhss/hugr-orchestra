@@ -1,0 +1,133 @@
+# Atlas native Desktop delivery
+
+## Mandate and frozen scope
+
+The owner corrected the Linux-only delivery: **“Tem que fazer direito, nao e so linux nao.”** This authorizes native
+CI on the supported Desktop platforms and supersedes the earlier Linux-only execution restriction for this campaign.
+It does not authorize changing the owner's installed application or data, publishing a stable release, changing an
+update feed, creating a release tag, or publishing npm packages.
+
+Baseline: `e1490d9c0f2a6244ee10677322253d672d43861c`, tree
+`fd766099a9b301f0e22745fc61d01edf09447468`. Work uses the isolated `atlas-platform-delivery` branch/worktree.
+Source changes, including a necessary native-runtime correction, will be frozen into a new candidate before execution.
+Every required cell must consume that exact candidate source/tree. The previously qualified Linux candidate
+`d8996210286c2af4351dcdee451775a27f63a8de` and its original receipts remain historical; they fill no cell here.
+
+All application execution, tests, typechecks and builds run in GitHub Actions. Local work is limited to source edits,
+Git operations, retained-data inspection and artifact custody. Remote GitHub mutations use the GitHub connector.
+Independent review approves this contract before implementation and decides qualification from original results.
+
+## Required matrix
+
+The source of truth is the baseline's `release-desktop.yml` and `electron-builder.config.ts`, confirmed against the
+current GitHub-hosted runner reference. The matrix contains five native platform/architecture targets and nine
+distribution-format cells:
+
+| Target | Native host | Required artifact consumers |
+| --- | --- | --- |
+| macOS Intel / x64 | `macos-15-intel` | DMG installation; ZIP installation |
+| macOS Apple Silicon / arm64 | `macos-15` | DMG installation; ZIP installation |
+| Windows x64 | `windows-2022` | NSIS installer |
+| Windows ARM64 | `windows-11-arm` | NSIS installer |
+| Linux x64 | `ubuntu-24.04` for AppImage/DEB; identified RPM-compatible x64 environment for RPM | AppImage runtime; DEB installation; RPM installation |
+
+Linux ARM64 is a CLI/WSL guest target in the existing release graph, not a sixth Desktop target. Windows bundles
+the original native CLI and its Linux guest CLIs; those resources retain their own exact source/architecture receipts.
+An emulated x64 process on ARM cannot qualify the ARM64 cell. Each job records the actual OS version, CPU architecture,
+runtime architecture and source identity rather than inferring them from a runner label.
+Each distribution-format cell starts with a fresh profile and store. Reuse is permitted only between that cell's
+first launch and its own close/reopen generation; no state is shared between DMG and ZIP or other format consumers.
+
+## Acceptance criteria
+
+| ID | Required evidence |
+| --- | --- |
+| N1 — complete native matrix | All nine cells execute on their matching native OS/architecture or the declared native Linux RPM environment. Every cell has a final structured result; missing, skipped, cancelled, unsigned or failed trust states cannot be relabeled successful. Functional and platform-trust verdicts remain separate. |
+| N2 — one reproducible candidate | One frozen source/tree, explicit beta version and single retained models snapshot bind all producers and consumers. Record lock/Bun/Node, native inputs, transformations, final payload inventory and installer hashes. Build through canonical staging/resource/fuse checks and beta configuration with `publish:null`. Never stamp tracked source files to hide build changes. |
+| N3 — consume the distributed artifact | Install or open each final artifact through its real supported mechanism, then run its installed payload outside the build output. DMG and ZIP have separate consumers; NSIS must install; AppImage must execute its own runtime; DEB/RPM must be accepted by the corresponding package manager with dependencies satisfied. An extracted `--dir`, `alien`, `--nodeps`, or a different executable does not qualify installation. |
+| N4 — isolated native lifecycle | Use fresh disposable CI users/machines and record effective native Electron profile, Core/config/cache/DB paths, integration changes, actual executable/resources and backend hash. Refuse a pre-existing unrelated profile. Preserve production security fuses, sandbox behavior and disk persistence; no owner credentials, onboarding/smoke hooks or in-memory DB. Normal Quit must terminate the actual main/backend identities; cleanup kills never count as success. |
+| N5 — real preparation and code exploration | Use the complete identified `@atlas/contracts` package and original relative base configuration, with exact Git bytes on every OS. Real UI preparation must report installed, index ran, exit zero and expected documents/catalog/edge. Map and List must expose the same actual object. Windows ARM64 must acquire and run its own pinned native Node; neither host Node, an emulated x64 runtime nor a preloaded index can substitute. |
+| N6 — persisted fact, source and reopen | Preserve the previous strong identity checks: declared controlled T2 admission; unique fact row/key/content hash/full revision; exact displayed representation; recorded reference versus exact current-file bytes; return and focus. Normal close, fresh main/backend processes and reopen use the same installed artifact/profile/project/store without reinstall, rebuild, reseed or mutating harness calls. The exact project/catalog/fact/source and original store fingerprints must persist. |
+| N7 — original custody for every attempt | Preserve installer bytes, build and installation receipts, original job/app logs, screenshots and responses. Retain raw SCIP, native projection and the controlled fact's authorized CAS/blob bytes in addition to hashes; these contain only the disposable corpus. Record redaction/export custody and never export credentials or an unrestricted private profile. Keep every failed attempt and zero automatic test retries. |
+| N8 — platform trust is observed | Use the existing signing mechanism when configured and authorized. Record signing identity/verification and the actual Gatekeeper/notarization/stapling or Authenticode outcomes on the final consumed bytes. A functional unsigned run remains explicitly limited and cannot become signed/trusted delivery evidence. Do not remove quarantine, disable Gatekeeper/SmartScreen or bypass signature checks to turn failure into PASS. Valid Authenticode does not establish SmartScreen reputation for a new hash. |
+| N9 — independent decision and integration | Change-scoped product/instrument types, tests and guards run in CI. `fail-fast:false` retains all matrix outcomes. Aggregate functional qualification requires all nine functional cells at the same candidate identity; trusted-distribution approval additionally requires the applicable trust checks. Review originals independently before merge and artifact delivery. Bind the integrated source accurately if concurrent work changes the merge tree; do not transfer a candidate's runtime result to a different tree. |
+
+## Installer and process rules
+
+- **macOS DMG:** mount read-only, copy the `.app` with metadata/symlinks intact to an exclusive installation path,
+  unmount, and execute that installed bundle. **ZIP:** extract with the native preserving tool into its own exclusive
+  installation path and run it. Retain each artifact's manifest, final bundle identity and signature state.
+- **Windows NSIS:** run the original installer, await its exit and prove the installed path and inventory. Preserve
+  CRC checks and the existing ARM64 `BCJ` packaging workaround. Prevent a silent install from creating an uncontrolled
+  first launch; record native registration/shortcut changes in the disposable VM.
+- **Linux AppImage:** use FUSE and the AppImage runtime in the normal cell. Identify the launcher and the mounted
+  payload separately and bind the running Electron/CLI bytes to the delivered artifact. An extract-and-run diagnostic
+  must be labeled as that alternate mode and cannot silently fill the normal-runtime cell.
+- **DEB/RPM:** install using the real package manager in a compatible identified distribution and launch the registered
+  executable. RPM qualification must identify its native x64 image/digest and installed dependencies; forcing an RPM
+  into Ubuntu does not establish this criterion. The GUI and indexer run as an ordinary user with the sandbox intact.
+- Electron's native `appData` determines its profile on macOS/Windows. A supplied `--user-data-dir` is insufficient
+  because the product sets `userData` itself. Check the effective beta profile is absent before first launch and keep
+  that profile for the second generation. Never repurpose `HOME` or use `ORCHESTRA_TEST_ONBOARDING` to obtain isolation.
+- On macOS, closing the final window deliberately leaves the app alive. Request normal application Quit through the
+  native application API bound to the observed instance, and then prove exit. Linux/Windows may keep the existing
+  production window-close action. No new product shutdown hook is added for the test.
+- Process observations retain PID plus birth identity, parent relationships, executable and termination state with
+  native OS facilities. Access errors and unknown observations are not evidence of death. An AppImage wrapper PID is
+  not automatically the Electron main PID. Revalidate ownership before emergency cleanup.
+
+## Windows ARM64 runtime correction
+
+The baseline's `BackendToolkitTarget.detect()` rejects Windows ARM64. Atlas asks that engine-target service before
+acquiring Node, and the Node manifest has no ARM64 Windows artifact. Merely installing the Desktop does not resolve
+this: the native Set up Atlas journey would return `index.ran=false`.
+
+The correction must add genuine, checksum-pinned native Node acquisition for the Atlas runtime. It must preserve the
+closed support claims and total manifests of unrelated backend/research engines. A broader runtime-install target
+vocabulary or a narrowly owned Node target resolver is acceptable; a cast to x64, use of the runner's interpreter,
+unverified download, skipped index, or declaration that all existing engines support ARM64 is not.
+
+Keep runtime-cache receipt and executable validation, Windows OS floors, guarded on-demand acquisition, exact runtime
+version and error behavior. Pin upstream bytes using a retained authoritative checksum; native CI must observe the
+runtime's actual `process.platform`/`process.arch`, successful TypeScript indexing and the resulting real index.
+Product changes require focused positive and negative CI checks in addition to the nine installed journeys.
+
+## Qualification and trust boundaries
+
+This campaign produces beta evaluation installers and an honest native-platform qualification. It does not promote a
+stable release, update the installed owner application, or exercise every unrelated Orchestra feature. The real corpus
+remains the complete small contracts package; coverage/freshness limitations remain visible in the native catalog.
+The supplied T2 fact does not establish model inference or independent human ratification. One normal close/reopen
+cycle per cell does not establish crash recovery, upgrades or long-running durability.
+
+Signing credentials and environment protections stay in the existing protected CI mechanism. Availability is verified
+without revealing values. A missing credential, denied deployment branch or required environment approval is recorded
+as an infrastructure blocker; it is not bypassed. Complete the authorized implementation, functional proofs and
+reviewable artifact identities before asking the owner to resolve a concrete protected-environment blocker.
+
+Signed and unsigned products have separate byte identities and verdicts. Signing after a journey changes the product
+and requires consuming and qualifying those final bytes. No branch, check label or unsigned result may waive a trust
+gate. SmartScreen reputation is reported only to the extent actually observed; a new binary's valid signature is not a
+promise that Windows will show no warning. No new signing service purchase or credential provisioning is implied.
+Record the presence or absence of macOS quarantine and Windows Mark-of-the-Web on the final artifact and installed
+payload. A direct launch without those marks establishes functionality, not the full operating-system admission
+experience. Preserve any observed marks and distinguish explicit native policy assessment from a user-facing prompt.
+
+Each distribution payload is retained separately, with its original name/bytes/hash, so large DMG+ZIP combinations do
+not exceed the artifact storage limit. Failed artifacts remain diagnostic. A report/index groups the nine payloads,
+original attempt receipts, exact source/tree/run identities, native-install outcomes and independent decision.
+
+## Authoritative references
+
+- Frozen repository: `.github/workflows/release-desktop.yml`, `apps/desktop/electron-builder.config.ts`,
+  `apps/desktop/scripts/prebuild.ts`, `docs/guides/releases.md`.
+- GitHub native runners: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+- Apple notarization: https://developer.apple.com/documentation/security/customizing-the-notarization-workflow/
+- Apple normal Quit: https://developer.apple.com/documentation/appkit/nsrunningapplication/terminate()
+- Windows reputation: https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation
+- Existing Linux proof and limits: `DELIVERY-CANDIDATE.md` and the immutable attempt-10 external qualification.
+
+## State at freeze
+
+Contract written before implementation. The five-platform/nine-format matrix has not yet executed. No native-platform
+approval or signing availability is implied by this document.

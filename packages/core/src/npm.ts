@@ -37,7 +37,7 @@ export interface Interface {
       }[]
     },
   ) => Effect.Effect<void, EffectFlock.LockError | InstallFailedError | PluginSdkPackage.VersionError | PluginSdkPackage.SetupError | PluginSdkPackage.ScopeError>
-  readonly which: (pkg: string, bin?: string) => Effect.Effect<string | undefined>
+  readonly which: (pkg: string, bin?: string, options?: { readonly entrypoint?: boolean }) => Effect.Effect<string | undefined>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/Npm") {}
@@ -60,6 +60,11 @@ const resolveEntryPoint = (name: string, dir: string): EntryPoint => {
     directory: dir,
     entrypoint,
   }
+}
+
+function insidePackage(directory: string, file: string) {
+  const relative = path.relative(directory, file)
+  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)
 }
 
 interface ArboristNode {
@@ -254,9 +259,38 @@ const layer = Layer.effect(
       return
     }, Effect.scoped)
 
-    const which = Effect.fn("Npm.which")(function* (pkg: string, bin?: string) {
+    const which = Effect.fn("Npm.which")(function* (pkg: string, bin?: string, options?: { readonly entrypoint?: boolean }) {
       const dir = directory(pkg)
       const binDir = path.join(dir, "node_modules", ".bin")
+      if (options?.entrypoint && !bin) return undefined
+
+      const resolveBin = Effect.fnUntraced(function* (selected: string) {
+        if (!options?.entrypoint) return Option.some(path.join(binDir, selected))
+        // An explicit interpreter needs the package's declared file. On Windows the extensionless .bin file is
+        // a shell shim, even when its name and Unix symlink counterpart both point to a JavaScript entrypoint.
+        const parsed = yield* Effect.try({ try: () => npa(pkg), catch: (cause) => cause })
+        if (!parsed.name) return Option.none<string>()
+        const root = path.join(dir, "node_modules", parsed.name)
+        const manifest = yield* afs.readJson(path.join(root, "package.json")).pipe(
+          Effect.map(Schema.decodeUnknownOption(Schema.Struct({
+            name: Schema.String,
+            version: Schema.String,
+            bin: Schema.Union([Schema.String, Schema.Record(Schema.String, Schema.String)]),
+          }))),
+        )
+        if (Option.isNone(manifest) || manifest.value.name !== parsed.name) return Option.none<string>()
+        if (parsed.type === "version" && manifest.value.version !== parsed.fetchSpec) return Option.none<string>()
+        const declared = typeof manifest.value.bin === "string"
+          ? (selected === parsed.name.split("/").at(-1) ? manifest.value.bin : undefined)
+          : (Object.hasOwn(manifest.value.bin, selected) ? manifest.value.bin[selected] : undefined)
+        if (!declared || path.isAbsolute(declared)) return Option.none<string>()
+        const entry = path.resolve(root, declared)
+        if (!insidePackage(root, entry)) return Option.none<string>()
+        const realRoot = yield* fs.realPath(root)
+        const realEntry = yield* fs.realPath(entry)
+        if (!insidePackage(realRoot, realEntry)) return Option.none<string>()
+        return (yield* fs.stat(realEntry)).type === "File" ? Option.some(realEntry) : Option.none<string>()
+      })
 
       const pick = Effect.fnUntraced(function* () {
         const files = yield* fs.readDirectory(binDir).pipe(Effect.catch(() => Effect.succeed([] as string[])))
@@ -288,7 +322,7 @@ const layer = Layer.effect(
         yield* Effect.gen(function* () {
           const bin = yield* pick()
           if (Option.isSome(bin)) {
-            return Option.some(path.join(binDir, bin.value))
+            return yield* resolveBin(bin.value)
           }
 
           yield* fs.remove(path.join(dir, "package-lock.json")).pipe(Effect.orElseSucceed(() => {}))
@@ -297,7 +331,7 @@ const layer = Layer.effect(
 
           const resolved = yield* pick()
           if (Option.isNone(resolved)) return Option.none<string>()
-          return Option.some(path.join(binDir, resolved.value))
+          return yield* resolveBin(resolved.value)
         }).pipe(
           Effect.scoped,
           Effect.orElseSucceed(() => Option.none<string>()),

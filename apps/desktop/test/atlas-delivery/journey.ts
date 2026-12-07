@@ -102,12 +102,16 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   assert.equal(index.exitCode, 0)
   assert.equal(index.tool, "scip-typescript")
   assert.ok(index.documents !== null && index.documents > 0)
-  const snapshot = nativeSnapshot(await evidence.response(snapshotResponse, "indexed-snapshot", generation), corpus)
-  await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", snapshot.readManifest.manifestId)
+  const snapshotBytes = await evidence.response(snapshotResponse, "indexed-snapshot", generation)
   const artifact = fingerprints(corpus.directory, [".atlas/index.scip"])[0]!
   assert.ok(artifact.bytes > 0)
+  const rawIndex = evidence.write("1-native-index.scip", readFileSync(join(corpus.directory, artifact.path)), "original-native-scip")
+  assert.equal(rawIndex.bytes, artifact.bytes)
+  assert.equal(rawIndex.sha256, artifact.sha256)
+  const snapshot = nativeSnapshot(snapshotBytes, corpus)
+  await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", snapshot.readManifest.manifestId)
   evidence.json("1-preparation-and-index.json", { driver: "single production Set up Atlas UI action", install, index,
-    indexArtifact: artifact, manifest: snapshot.readManifest, coverage: snapshot.catalog.coverage,
+    indexArtifact: artifact, rawIndex, manifest: snapshot.readManifest, coverage: snapshot.catalog.coverage,
     nativeRuntimeAcquisition: "Production Atlas.index obtains managed Node and the pinned SCIP package; the harness supplies neither runtime nor index" })
   await evidence.capture(page, "native-index-ready", generation)
 
@@ -266,6 +270,7 @@ export async function reread(page: Page, backend: Connection, corpus: Corpus, ev
   assert.deepEqual(snapshot.facts.find((fact) => fact.key === binding.fact.key), binding.fact)
   const factRevision = nativeFactRevision(corpus, evidence, snapshot, binding.fact, 2)
   assert.deepEqual(factRevision.bytes, binding.factRevision.bytes, "Reopening must retain the original full-revision projection bytes")
+  assert.deepEqual(factRevision.casBytes, binding.factRevision.casBytes, "Reopening must retain the admitted fact's original CAS bytes")
   const fact = page.locator(`[data-fact-detail="${binding.fact.key}"]`)
   await expect(fact.getByRole("heading", { level: 2 })).toHaveText(claim)
   await expect(page.locator('.orchestra-profile small')).toHaveAttribute("title", corpus.directory)
@@ -302,6 +307,9 @@ function nativeFactRevision(corpus: Corpus, evidence: Evidence, snapshot: Return
   assert.equal(rows.length, 1, "The persisted projection must identify exactly one admitted fact row")
   const row = object(rows[0][1])
   assert.equal(row.contentHash, fact.hash)
+  assert.match(fact.hash, /^[0-9a-f]{64}$/)
+  const casBytes = readFileSync(join(corpus.directory, ".atlas/cas", fact.hash.slice(0, 2), fact.hash))
+  const cas = evidence.write(`${generation}-native-fact-cas.json`, casBytes, "original-native-controlled-fact-cas")
   assert.ok(typeof row.derivedAt === "string")
   assert.equal(row.derivedAt, corpus.revision)
   // The native screen deliberately abbreviates this per-row watermark to eight characters.
@@ -318,10 +326,10 @@ function nativeFactRevision(corpus: Corpus, evidence: Evidence, snapshot: Return
   const identity = { key: fact.key, contentHash: row.contentHash,
     nativeRevision: row.derivedAt, displayedRevision: fact.derivedAt,
     manifestId: snapshot.readManifest.manifestId, codeRevision: snapshot.readManifest.code?.revision,
-    projection: knowledge.projection, original,
+    projection: knowledge.projection, original, cas,
     fingerprint: "original.sha256 hashes the retained bytes; projection.digest is the separate native canonical identity" }
   evidence.json(`${generation}-fact-revision-binding.json`, identity)
-  return { ...identity, bytes }
+  return { ...identity, bytes, casBytes }
 }
 
 function matches(response: Response, backend: Connection, corpus: Corpus, path: string, method = "GET") {

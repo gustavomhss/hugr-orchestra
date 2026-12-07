@@ -31,7 +31,7 @@ import { join } from "node:path"
 import type { deserializeSCIP } from "@c4312/scip"
 import { canonicalizeSymbol, isLocalSymbol } from "@atlas/index"
 import { astWarmed, isTsPath, parseTsDoc } from "../ast.js"
-import { decodeScipDumps, rootedPath } from "../scip.js"
+import { decodeScipDumps, rootedScipDocumentPath } from "../scip.js"
 import { tsEscapeClassifier } from "./classifier.js"
 
 /** The SCIP `symbolRoles` bit for a DEFINITION occurrence (`@c4312/scip` `SymbolRole.Definition`, mirrored
@@ -117,7 +117,7 @@ export function buildTargetEscapes(config: TargetEscapesConfig): ((target: strin
     // Reference occurrences of NON-local symbols (a `local ` symbol is document-scoped, out of a global-target
     // negation — mirrors `symbol-reverse.ts`/`deriveEdges`), keyed by their CANONICAL (src-form) symbol.
     const refs = doc.occurrences.filter((o) => (o.symbolRoles & DEF_ROLE) === 0 && !isLocalSymbol(o.symbol))
-    const relp = rootedPath(root, doc.relativePath)
+    const relp = rootedScipDocumentPath(root, doc.relativePath)
     if (relp === undefined) {
       // FAIL-CLOSED: a document whose path leaves the repository cannot be read, and skipping it would hide its
       // references — every symbol it references is ESCAPING, exactly as for an unreadable TS doc below.

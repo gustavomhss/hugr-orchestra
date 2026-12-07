@@ -1,0 +1,414 @@
+name: atlas-platform-delivery
+
+on:
+  push:
+    branches: [atlas-platform-delivery, dev]
+    # Every future change to this factory or its contract repeats the complete native matrix.
+    paths:
+      - .github/workflows/atlas-platform-delivery.yml
+      - .github/workflows/atlas-platform-producer.yml
+      - .github/workflows/atlas-platform-consumer.yml
+      - .github/workflows/atlas-runtime-checks.yml
+      - apps/desktop/test/atlas-platform-delivery/**
+      - apps/desktop/test/atlas-delivery/**
+      - docs/specs/atlas-2/execution/NATIVE-DELIVERY.md
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: atlas-platform-delivery-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      source: ${{ steps.plan.outputs.source }}
+      tree: ${{ steps.plan.outputs.tree }}
+      version: ${{ steps.plan.outputs.version }}
+      signing_mode: ${{ steps.plan.outputs.signing_mode }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        name: Freeze one beta identity and explicit signing mode
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          version=$(node -p 'require("./apps/cli/package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          # Run 47727108382: release rejected the feature branch; the existing policy already allows dev.
+          # Feature artifacts remain functional/trust-limited. A legitimate dev merge builds a new signed identity.
+          case "$GITHUB_REF" in
+            refs/heads/atlas-platform-delivery) signing_mode=functional ;;
+            refs/heads/dev) signing_mode=signed ;;
+            *) echo "Unsupported candidate branch: $GITHUB_REF" >&2; exit 1 ;;
+          esac
+          printf 'source=%s\ntree=%s\nversion=%s\nsigning_mode=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" "$version" "$signing_mode" >> "$GITHUB_OUTPUT"
+
+  models:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha256: ${{ steps.models.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - id: models
+        uses: ./.github/actions/models-snapshot
+        with:
+          version: ${{ needs.plan.outputs.version }}
+
+  instrument:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: mkdir -p "$RUNNER_TEMP/atlas-native-instrument"
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+          install-flags: --no-cache
+      - name: Typecheck the native delivery instrument
+        working-directory: apps/desktop/test/atlas-delivery
+        run: |
+          set -euo pipefail
+          bun typecheck 2>&1 | tee "$RUNNER_TEMP/atlas-native-instrument/typecheck.log"
+      - name: Repository guards
+        env:
+          GUARD_BASE: ${{ github.ref == 'refs/heads/dev' && github.event.before || 'origin/dev' }}
+        run: |
+          set -euo pipefail
+          git rev-parse --verify "$GUARD_BASE^{commit}" > "$RUNNER_TEMP/atlas-native-instrument/guard-base.txt"
+          if [[ "$GITHUB_REF" = refs/heads/dev ]]; then
+            [[ "$GUARD_BASE" =~ ^[0-9a-f]{40}$ ]]
+            test "$GUARD_BASE" != "$GITHUB_SHA"
+          fi
+          bun run check:guards --base "$GUARD_BASE" 2>&1 | tee "$RUNNER_TEMP/atlas-native-instrument/guards.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-instrument-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-instrument/
+          if-no-files-found: warn
+          retention-days: 30
+
+  guest-inputs:
+    needs: plan
+    name: Native guest input (${{ matrix.id }})
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: linux-x64-gnu, platform: linux, arch: x64, host: ubuntu-24.04 }
+          - { id: linux-arm64-gnu, platform: linux, arch: arm64, host: ubuntu-24.04-arm }
+          - { id: win32-x64-msvc, platform: win32, arch: x64, host: windows-2022 }
+          - { id: win32-arm64-msvc, platform: win32, arch: arm64, host: windows-11-arm }
+    env:
+      CI: "true"
+      ATLAS_DELIVERY_SOURCE: ${{ needs.plan.outputs.source }}
+    steps:
+      - name: Preserve Git source LF on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+          install-flags: --no-cache
+      - name: Require the native runtime
+        env:
+          EXPECTED_HOST: ${{ matrix.platform }}-${{ matrix.arch }}
+        run: node -e 'require("node:assert/strict").equal(process.platform+"-"+process.arch,process.env.EXPECTED_HOST)'
+      - name: Provision native Rust when absent
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          if ! command -v rustup >/dev/null; then
+            host=$([ "$RUNNER_ARCH" = ARM64 ] && echo aarch64-pc-windows-msvc || echo x86_64-pc-windows-msvc)
+            curl -sSfL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$host/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
+          fi
+      - uses: ./.github/actions/omni-binaries
+      - name: Export native tree-sitter
+        run: bun packages/script/src/tree-sitter-prebuilds-cli.ts '${{ matrix.platform }}' '${{ matrix.arch }}' --out "$RUNNER_TEMP/tree-sitter"
+      - name: Seal native input identity
+        run: bun apps/desktop/test/atlas-platform-delivery/package.inputs.ts native
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-input-${{ matrix.id }}
+          path: ${{ runner.temp }}/atlas-native-input/
+          if-no-files-found: error
+          retention-days: 30
+
+  windows-cli:
+    needs: [plan, models, guest-inputs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: "true"
+      ATLAS_DELIVERY_SOURCE: ${{ needs.plan.outputs.source }}
+      ORCHESTRA_VERSION: ${{ needs.plan.outputs.version }}
+      ORCHESTRA_CHANNEL: beta
+      ORCHESTRA_RELEASE_BUILD: "1"
+      MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+          install-flags: --no-cache --os="*" --cpu="*"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: atlas-native-input-*
+          path: ${{ runner.temp }}/atlas-native-inputs/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: models-dev-snapshot
+          path: ${{ runner.temp }}/models-dev/
+      - name: Bind exact native inputs and common catalog
+        run: |
+          set -euo pipefail
+          printf 'MODELS_DEV_API_JSON=%s/models-dev/models-api.json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          bun apps/desktop/test/atlas-platform-delivery/package.inputs.ts cli-prepare
+      - name: Compile the native Windows and WSL guest CLIs
+        run: |
+          set -euo pipefail
+          for target in windows-x64-baseline windows-arm64 linux-arm64 linux-x64-baseline; do
+            bun apps/cli/script/build.ts --skip-install --target "$target"
+          done
+          bun apps/desktop/test/atlas-platform-delivery/package.inputs.ts cli-export
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-windows-cli
+          path: ${{ runner.temp }}/atlas-native-windows-cli/
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        name: Retain original input manifests and declared transport modes
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-input-restoration-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-input-restoration/
+          if-no-files-found: warn
+          retention-days: 30
+
+  produce-linux:
+    needs: [plan, models]
+    uses: ./.github/workflows/atlas-platform-producer.yml
+    # Shared callee ceiling; its POSIX job explicitly removes OIDC access from all executed steps.
+    permissions: { contents: read, actions: read, id-token: write }
+    with:
+      target: linux-x64
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      version: ${{ needs.plan.outputs.version }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+  produce-mac-intel:
+    needs: [plan, models]
+    uses: ./.github/workflows/atlas-platform-producer.yml
+    permissions: { contents: read, actions: read, id-token: write }
+    with:
+      target: darwin-x64
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      version: ${{ needs.plan.outputs.version }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+    secrets:
+      APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+  produce-mac-arm:
+    needs: [plan, models]
+    uses: ./.github/workflows/atlas-platform-producer.yml
+    permissions: { contents: read, actions: read, id-token: write }
+    with:
+      target: darwin-arm64
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      version: ${{ needs.plan.outputs.version }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+    secrets:
+      APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+  produce-win-x64:
+    needs: [plan, models, windows-cli]
+    uses: ./.github/workflows/atlas-platform-producer.yml
+    permissions: { contents: read, actions: read, id-token: write }
+    with:
+      target: win32-x64
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      version: ${{ needs.plan.outputs.version }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+      AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+      AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE }}
+  produce-win-arm:
+    needs: [plan, models, windows-cli]
+    uses: ./.github/workflows/atlas-platform-producer.yml
+    permissions: { contents: read, actions: read, id-token: write }
+    with:
+      target: win32-arm64
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      version: ${{ needs.plan.outputs.version }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+      signing_mode: ${{ needs.plan.outputs.signing_mode }}
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+      AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+      AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE }}
+
+  consume-linux:
+    needs: [plan, models, produce-linux]
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [AppImage, deb, rpm]
+    uses: ./.github/workflows/atlas-platform-consumer.yml
+    with:
+      target: linux-x64
+      format: ${{ matrix.format }}
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+  consume-mac-intel:
+    needs: [plan, models, produce-mac-intel]
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [dmg, zip]
+    uses: ./.github/workflows/atlas-platform-consumer.yml
+    with:
+      target: darwin-x64
+      format: ${{ matrix.format }}
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+  consume-mac-arm:
+    needs: [plan, models, produce-mac-arm]
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [dmg, zip]
+    uses: ./.github/workflows/atlas-platform-consumer.yml
+    with:
+      target: darwin-arm64
+      format: ${{ matrix.format }}
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+  consume-win-x64:
+    needs: [plan, models, produce-win-x64]
+    uses: ./.github/workflows/atlas-platform-consumer.yml
+    with:
+      target: win32-x64
+      format: nsis
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+  consume-win-arm:
+    needs: [plan, models, produce-win-arm]
+    uses: ./.github/workflows/atlas-platform-consumer.yml
+    with:
+      target: win32-arm64
+      format: nsis
+      source: ${{ needs.plan.outputs.source }}
+      tree: ${{ needs.plan.outputs.tree }}
+      models_sha256: ${{ needs.models.outputs.sha256 }}
+
+  aggregate:
+    if: always()
+    needs: [plan, models, instrument, guest-inputs, windows-cli, produce-linux, produce-mac-intel, produce-mac-arm, produce-win-x64, produce-win-arm, consume-linux, consume-mac-intel, consume-mac-arm, consume-win-x64, consume-win-arm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: "true"
+      ATLAS_DELIVERY_SOURCE: ${{ github.sha }}
+      ATLAS_NATIVE_TREE: ${{ needs.plan.outputs.tree }}
+      ORCHESTRA_VERSION: ${{ needs.plan.outputs.version }}
+      ATLAS_NATIVE_SIGNING_MODE: ${{ needs.plan.outputs.signing_mode }}
+      MODELS_DEV_API_SHA256: ${{ needs.models.outputs.sha256 }}
+      ATLAS_NATIVE_JOB_RESULTS: ${{ toJSON(needs) }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - name: Select result paths
+        run: |
+          mkdir -p "$RUNNER_TEMP/atlas-native-results" "$RUNNER_TEMP/atlas-native-matrix"
+          printf 'ATLAS_NATIVE_RESULTS=%s/atlas-native-results\nATLAS_DELIVERY_EVIDENCE=%s/atlas-native-matrix\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: atlas-native-evidence-*
+          path: ${{ runner.temp }}/atlas-native-results/
+      - name: Require all nine original functional results and report trust separately
+        if: always()
+        run: bun apps/desktop/test/atlas-platform-delivery/aggregate.ts
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-matrix-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-matrix/
+          if-no-files-found: error
+          retention-days: 30

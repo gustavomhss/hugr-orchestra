@@ -7,6 +7,6 @@
     }
   },
   "references": [],
-  "include": ["*.ts"],
+  "include": ["*.ts", "../atlas-platform-delivery/*.ts"],
   "exclude": []
 }
