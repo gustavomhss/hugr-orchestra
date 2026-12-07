@@ -3129,3 +3129,35 @@ broader API, missing runtime observation or unresolved generated output.
 This freeze does not complete 90-C, the real cold-human 90-E exercise, protected-path
 review or the reserved final full cold and fresh installed Linux qualifications.
 Those gates follow the fully authored, generated and scoped-qualified candidate.
+
+### 70-D-B addendum — complete the live Maestro ownership reader
+
+Before authoring this additional source edit, extend the closed B writer set by exactly
+one documentation path: `.orchestra/skills/maestro-ownership/SKILL.md`, preimage blob
+`9315bd655b389ed506aacda26d07ba148730c417`, SHA256
+`5830f53083b26ff6200467bde32ffb8b41c4531f37d2a42e95c4852e6ee2c3a8` (8100 UTF-8 bytes).
+The source parent for this addendum is `3294e0bc3a7336668e3e18292ac75a70bc48c5c5`, tree `26578e9303cc84a1980866150e2c488168a46fd2`.
+
+The active `Seat skill trees` row currently describes every seat with
+`modules/specialists/<id>/skills`. Amend only that row to state that Backend uses
+`modules/backend-toolkit/skills`, the remaining seats retain
+`modules/specialists/<id>/skills`, and the shared tree remains
+`modules/specialists/team/skills`. Keep both named embedding/lookup consumers and
+all other document bytes unchanged. This closes a live ownership instruction found
+while reading the required Maestro maintenance guidance; it is not a historical
+reference to preserve as an obsolete current instruction.
+
+The resulting closed scope is **225 product/central paths**: the original companion's
+224 plus this one reader. The central freeze is already handled; source authorship is
+now **218 paths**, and the **six derived outputs** are unchanged. The companion remains
+byte-exact at its reviewed digest. Its original 224-path list is extended only by this
+explicit addendum. The source-authoring split is 132 skill/reader paths and 86 remaining
+product paths. No original source preimage changes as part of this documentation-only
+freeze, and no additional public export, producer, data value, runtime behavior or
+qualification lane is introduced.
+
+Review the resulting one-row postimage independently and resolve the new Backend path
+against the final module tree. Existing scoped runtime results remain tied to their
+actual measured commits; this navigation correction does not authorize another heavy
+matrix. The final source candidate and reserved global gates retain their existing
+requirements.

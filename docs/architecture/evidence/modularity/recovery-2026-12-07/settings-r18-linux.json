@@ -1,0 +1,369 @@
+{
+  "status": "PASS",
+  "scope": "Canonical Settings cases on real development and production configurations plus R18 type/value controls",
+  "product": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+  "productTree": "26578e9303cc84a1980866150e2c488168a46fd2",
+  "base": "28158ae2e53ce8533dc802842df97411038d571b",
+  "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+  "qualificationCommit": "57ffa4d1db3cc9460b8a1394bf158e47f9d48b51",
+  "qualificationTree": "eb9c80a2b0a850cea573498275ed77288833efa2",
+  "workflowBlob": "5896c6fe5e66be9a4ae12adbe881171e9e7bad45",
+  "workflowSha256": "d195d2a2b41f57e11c62dde0531fc9a4f9e56d6ba3d47ed03e12ec305342e88d",
+  "run": {
+    "id": 47921041282,
+    "jobId": 146983788781,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47921041282",
+    "conclusion": "success"
+  },
+  "runtime": {
+    "productSHA": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+    "productTree": "26578e9303cc84a1980866150e2c488168a46fd2",
+    "baseSHA": "28158ae2e53ce8533dc802842df97411038d571b",
+    "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+    "workflowSHA": "57ffa4d1db3cc9460b8a1394bf158e47f9d48b51",
+    "repository": "gustavomhss/hugr-orchestra",
+    "runID": "47921041282",
+    "runAttempt": "1",
+    "job": "settings_r18",
+    "node": {
+      "version": "v24.15.0",
+      "execPath": "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "bun": "1.3.14",
+    "companions": {
+      "addon": {
+        "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/libhugr_omni_node.so",
+        "bytes": 3184272,
+        "sha256": "23a820537c003087d83752496348dd2d341e63d75b463106942f69bc5779a7ee",
+        "mode": 493,
+        "format": "ELF64 little-endian x86-64"
+      },
+      "supervisor": {
+        "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/hugr-omni-supervisor",
+        "bytes": 961208,
+        "sha256": "da2c5a26fc2ea1a9a9c306fe5988bf5d37371351f8ec741ac2e5905bbecb1ef1",
+        "mode": 493,
+        "format": "ELF64 little-endian x86-64"
+      }
+    },
+    "omniCache": {
+      "key": "omni-bin-v3-Linux-X64-ubuntu24-glibc-2.39-d4192f2b324716493e2a124084134de599abf34f3ee813af7e946275edac81b6",
+      "abi": "ubuntu24-glibc-2.39",
+      "hit": "true"
+    },
+    "nonceRecorded": false,
+    "sourcePins": 39,
+    "boundariesCommand": [
+      "bun",
+      "run",
+      "check:boundaries",
+      "--base",
+      "origin/dev"
+    ],
+    "scope": {
+      "settingsCasesPerConfig": 8,
+      "configurations": [
+        "development default",
+        "canonical production"
+      ],
+      "R18NegativeControls": 6
+    }
+  },
+  "settings": [
+    {
+      "mode": "development",
+      "passed": 8,
+      "retries": 0,
+      "skipped": 0,
+      "audioAssertionsPassed": true
+    },
+    {
+      "mode": "production",
+      "passed": 8,
+      "retries": 0,
+      "skipped": 0,
+      "audioAssertionsPassed": true
+    }
+  ],
+  "settingsCounts": {
+    "passed": 16,
+    "failed": 0,
+    "retries": 0,
+    "skipped": 0
+  },
+  "r18": {
+    "controls": 6,
+    "typeControls": 3,
+    "valueControls": 3,
+    "baselineExit": 0,
+    "mutatedExits": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "restoredExit": 0,
+    "sourceRestored": true
+  },
+  "audio": {
+    "basis": "Both real executions passed the pinned canonical test; these are its exact assertions, not a separate network observer.",
+    "bytes": 6304,
+    "gitBlob": "dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e",
+    "sameOriginMedia": true,
+    "fullObservedUrlResponseStatus": 200,
+    "productionAssetMatcherRetained": true,
+    "persistedSelection": "settings.v3 sounds.agent=alert-01"
+  },
+  "sourceUnchanged": true,
+  "logSha256": "e8455ffb9b8a1518e5f945e6a44fa202bee374ca656e3c493721cf79d2653fe7",
+  "logUtf8Bytes": 352129,
+  "sourcePins": [
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+      "bytes": 22356
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "blob": "ee11c5cada267630482741772f89f3dde8be85de",
+      "sha256": "4031502ec80831de5065b4c9fdad4db76108a4a8aa0ac833afb28279bf0b7c47",
+      "bytes": 49593
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850
+    },
+    {
+      "path": ".github/actions/omni-binaries/action.yml",
+      "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+      "sha256": "ad4be14a00fd32981f1efd11c0a50945499cecf3fd2340aa887035cc15cd2e81",
+      "bytes": 4849
+    },
+    {
+      "path": ".github/actions/ripgrep/action.yml",
+      "blob": "4f175d6f305a699fe3ad43382e31f88f328d1643",
+      "sha256": "443fd0880188f6b94c656d88551427fe444bb5232807ffdbd1815a8627a8c388",
+      "bytes": 5600
+    },
+    {
+      "path": "package.json",
+      "blob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+      "sha256": "43ceaa0d0832f3a6f39f1ec92f7dd921456e965d7d8fb06b0385d28418a67b36",
+      "bytes": 6475
+    },
+    {
+      "path": "bunfig.toml",
+      "blob": "c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb",
+      "sha256": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+      "bytes": 1024
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+      "bytes": 4720
+    },
+    {
+      "path": "packages/app-shell/bunfig.toml",
+      "blob": "747797ac5c38cf6eeba52985e7df59a05f4ed172",
+      "sha256": "94ac7eee787e3b62ce71302c4f309b45d55634a1746810c57b6946025b33979c",
+      "bytes": 80
+    },
+    {
+      "path": "apps/web/package.json",
+      "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+      "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+      "bytes": 575
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "blob": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+      "sha256": "e2aa6913a006cfcf52938bcedd4b75f87ec5508326dcd9d65fbc5222cf71d9d3",
+      "bytes": 1789
+    },
+    {
+      "path": "packages/ui/src/audio.ts",
+      "blob": "f5a0778e590f244e11ee7e911f091e1fc731f631",
+      "sha256": "6b5bf9c15fd6f84e75ba6e06acfa0137a1e752397d00e555d39f6e53dafe8873",
+      "bytes": 266
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "bytes": 1911
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "blob": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "bytes": 1166
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-settings.spec.ts",
+      "blob": "eaddd884bce46e40e50b7d7e7ac83e436ce2e67b",
+      "sha256": "131d02d03f68d5a2560cfe73682fea75165814e34716078e1713e774b7d2b92f",
+      "bytes": 33240
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/flaky-reporter.ts",
+      "blob": "8a159ff2fe4acd3f19fc0a92de8b0b2e282b0d37",
+      "sha256": "402531421f23767eaa60258376cee469012de037af8bc4e8a3ad17b251970a93",
+      "bytes": 4157
+    },
+    {
+      "path": "packages/app-shell/e2e/flaky-baseline.json",
+      "blob": "9edb0dc60b1e963b3ad50f7e3d34657fb407e8a1",
+      "sha256": "7060c267c912e3156b87c646e3bc970eac1ac8bdd964cf0a794b83e6f1250614",
+      "bytes": 42
+    },
+    {
+      "path": "packages/script/src/test-stability.ts",
+      "blob": "b45f893ab13c070a12c9052942a0d69cee407ddf",
+      "sha256": "a030746fcad68fa5d40aaaf90e8d59a5a348a38b7037fc622325ae9491138fc4",
+      "bytes": 5813
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "blob": "c15b923caee7d8d58c5550a95339d6c6cdbebb35",
+      "sha256": "ccd6d87f426b7d325117ad4711e82ddaef2d0bd8eb0f2776f83a1374d45675a9",
+      "bytes": 58
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084
+    },
+    {
+      "path": "script/test-ci-location.ts",
+      "blob": "ec4fee21bd7b8f9afad93f596da66c62e9552a69",
+      "sha256": "57c36a92b8be80dfab2382745acb1e6f0aae70ef8f6ec1d8c7913ce7b3edad86",
+      "bytes": 59
+    },
+    {
+      "path": "packages/script/src/test-ci-location.ts",
+      "blob": "ee07aaf93c54fa935e6c4e9d845aa73af3b464ee",
+      "sha256": "2a441c5a25e569ba78797493b410cefd19fa5484f1dfca666a4809d2b4381512",
+      "bytes": 1367
+    },
+    {
+      "path": "packages/script/src/test-ci-package.ts",
+      "blob": "dc05e8c48b4e1e8d134d868f98a8a71b9f550c8a",
+      "sha256": "22245d69103fb95e5bbfea7d29ec543c3273675d96454599e63cba29d4f0c350",
+      "bytes": 2156
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+      "sha256": "28d8d032e091ccf348336c89fe8280f5e4cccd1c1ddaee54fbb785e8a828c9f4",
+      "bytes": 3991
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "84e3431261893c4e0e31a32d607ae2b3b71b473c",
+      "sha256": "7ae62917c79a63f241013351a04fbf19cc70abb93fc15c6b706ad8918b42f11d",
+      "bytes": 31523
+    },
+    {
+      "path": "script/boundary-ledger.json",
+      "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+      "sha256": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+      "bytes": 20
+    },
+    {
+      "path": "script/check-module-boundaries.ts",
+      "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+      "sha256": "9c84bd435f99fc0b3b17e0b52bf39767b53aaac15918541518d29f8bc675a23f",
+      "bytes": 442
+    },
+    {
+      "path": "script/module-architecture.ts",
+      "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+      "sha256": "2c69982e64e7fade39e172799319e4cd9751e1b7a274b3d87dee57b8d66e9880",
+      "bytes": 62
+    },
+    {
+      "path": "packages/script/src/check-module-boundaries.ts",
+      "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+      "sha256": "495f8f02eae01b31657df40dda22b0282c596fc3a021bc821496ad64bd320e59",
+      "bytes": 37501
+    },
+    {
+      "path": "packages/script/src/check-module-dependencies.ts",
+      "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+      "sha256": "a6bfdeb833c7581c5688e388a16074a07f29772a01246a4afc0bd9981971af81",
+      "bytes": 6500
+    },
+    {
+      "path": "packages/script/src/check-module-admission.ts",
+      "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+      "sha256": "0e8ca507a5504306c13f3528181c09480058a1ca88d833421bc58f1b99a289b6",
+      "bytes": 4492
+    },
+    {
+      "path": "packages/script/src/module-architecture.ts",
+      "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+      "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+      "bytes": 24696
+    },
+    {
+      "path": "packages/core/src/project-copy/strategies.ts",
+      "blob": "30436ea6271897a775927e74fd33fb49f0a61345",
+      "sha256": "09f03278e4a1ff80dc92a94091005c3d6c526583d435c257e77b6c55209a4ab7",
+      "bytes": 2031
+    },
+    {
+      "path": "packages/core/src/project-copy/service.ts",
+      "blob": "c58839494a7272b2fdc6186acb34e1593a104772",
+      "sha256": "54d7ae54c90982fca2c2d4b5df5085e6f6ed6d1567920e77cc05f2f1adb9fe59",
+      "bytes": 12213
+    },
+    {
+      "path": "packages/core/src/project-copy/error.ts",
+      "blob": "308d1bdfb2bc1c48add78b0fc2128aa0db56802f",
+      "sha256": "35f48aead85d1fb27ad1fec3eae121ec67e591e0ed5ce9782f981dc21f6ca39a",
+      "bytes": 254
+    },
+    {
+      "path": "packages/core/src/project/copy.ts",
+      "blob": "364b75af824fc453596d68f93e24062e8ef46793",
+      "sha256": "f2cbcbf7b91b38b6fdc433b0f0e38997aa710ea8b8789309097a50edd475109c",
+      "bytes": 32
+    },
+    {
+      "path": "packages/core/src/project/copy-error.ts",
+      "blob": "a1c71fdffc1ad50dac31cfcaf46b8b12eaf92ecf",
+      "sha256": "65e55b2bad685935155206ea8253f24b967960899372d8cd102a9376e4486181",
+      "bytes": 66
+    },
+    {
+      "path": "packages/core/src/project/copy-strategies.ts",
+      "blob": "7228c5c7bfa86c0a5a455160f1e06ac9305e2178",
+      "sha256": "e22c951e3761254ce3651467c3f983fcc10744c3dfaf97a84ea4a131b610679d",
+      "bytes": 69
+    },
+    {
+      "path": "packages/ui/src/assets/audio/alert-01.aac",
+      "blob": "dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e",
+      "bytes": 6304,
+      "sha256": "8233be923e97649a092ab3d3ac0069d5896f287b071de6b1219ac8d5bb2a7a1d"
+    }
+  ],
+  "artifact": {
+    "id": 16106590463,
+    "bytes": 475146,
+    "sha256": "0e1e4215d936a45c03cfde09035e9e8b362bec08f554c16ce34e99644332fb1e"
+  },
+  "limits": [
+    "This is the bounded fixture and rule-enforcement qualification, not final full cold or installed Linux.",
+    "The later central ownership-reader addendum changes documentation only; Backend source qualification remains separate."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "status": "SOURCE_APPROVED_RUNTIME_NOT_RUN",
+  "reviewer": "root",
+  "product": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+  "productTree": "26578e9303cc84a1980866150e2c488168a46fd2",
+  "base": "28158ae2e53ce8533dc802842df97411038d571b",
+  "qualificationCommit": "57ffa4d1db3cc9460b8a1394bf158e47f9d48b51",
+  "qualificationTree": "eb9c80a2b0a850cea573498275ed77288833efa2",
+  "workflowBlob": "5896c6fe5e66be9a4ae12adbe881171e9e7bad45",
+  "workflowSha256": "d195d2a2b41f57e11c62dde0531fc9a4f9e56d6ba3d47ed03e12ec305342e88d",
+  "sourcePins": {
+    "product": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+    "tree": "26578e9303cc84a1980866150e2c488168a46fd2",
+    "verified": 39,
+    "errors": [],
+    "treeReads": 14
+  },
+  "helperPins": [
+    {
+      "path": "common.mjs",
+      "bytes": 2665,
+      "sha256": "c2093daff943bf58f370e95ba6d8a864a82c866ce07421a0d691e0a0be3ae94e"
+    },
+    {
+      "path": "settings.mjs",
+      "bytes": 9740,
+      "sha256": "b2ac421ae62cbc796f24608d325838be11970ee067aa4fa316a5d168c34255c8"
+    },
+    {
+      "path": "r18.mjs",
+      "bytes": 5661,
+      "sha256": "b81f31ff3f669da1fbf20e883d6fcddf713664aef5217ca77239d48ac1464c50"
+    },
+    {
+      "path": "identity.mjs",
+      "bytes": 2219,
+      "sha256": "8ca8955c866362cf824309fbb1e3bffc1c7a5cf17c76eca4ce2effa9027ffeb0"
+    },
+    {
+      "path": "audit.mjs",
+      "bytes": 1838,
+      "sha256": "dfa91736e487fc4359b04389304e7694ba1663286b8cb8bee1707b818dd4478f"
+    },
+    {
+      "path": "config.json",
+      "bytes": 10949,
+      "sha256": "13c7e4b2d1098d5741dac2dc612b7447f002fea40a61a8ec59353519882d6baf"
+    },
+    {
+      "path": "production-request.json",
+      "bytes": 199,
+      "sha256": "25bece1ac009191fe44f98b8c9b166514e8ae47b65c9ae87cde9d58c064682b5"
+    }
+  ],
+  "reviewed": [
+    "Full five helper programs and admission/final workflow",
+    "Exact 39 source pins, byte lengths and root tree identities",
+    "Actual default development config and actual production build/serve config",
+    "Canonical request, argument, package and selection functions for production",
+    "All eight original cases per mode with zero retries, repeat one and no skips",
+    "Real source test asserts same-origin media, exact AAC bytes/blob and persisted selection",
+    "Original flaky reporter and validated stability receipt retained",
+    "All six type/value R18 violations run through the real checker without lowered defaults",
+    "Mutation only in separate clone; exact bytes/mode restoration and clean source admission",
+    "Final gate requires every required step and preserves failed evidence"
+  ],
+  "findings": [],
+  "limits": [
+    "Settings/media results remain runtime pending until the Linux run completes.",
+    "This is not the final full cold or installed Linux gate."
+  ]
+}

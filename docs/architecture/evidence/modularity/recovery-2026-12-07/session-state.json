@@ -5,16 +5,16 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
-    "tree": "26578e9303cc84a1980866150e2c488168a46fd2",
+    "sha": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "tree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
     "parents": [
-      "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa"
+      "3294e0bc3a7336668e3e18292ac75a70bc48c5c5"
     ],
     "branch": "modular-toolkit-shared",
     "base": "28158ae2e53ce8533dc802842df97411038d571b",
     "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
-    "status": "B_CONTRACT_FROZEN_SOURCE_AUTHORSHIP_AUTHORIZED",
-    "contractBlob": "76ae01affb70424c514eaa1a0a999583aded9f5b"
+    "contractBlob": "210b6d5f7cc5863488e40e317e5d3a358385c41e",
+    "status": "B_225_CONTRACT_FROZEN_218_SOURCE_WRITERS_AUTHORIZED"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -27,12 +27,12 @@
     "Six fixture corrections and three navigation/exercise documents published",
     "Ten incoming Atlas dev paths preserved exactly",
     "Distribution, hosted/source and Omni fixture qualifications passed",
-    "Backend product contract frozen before source authorship after independent review"
+    "Backend product contract frozen before source authorship after independent review",
+    "Settings development and production: 8 cases each, zero retries or skipped cases; six R18 controls and exact restoration passed"
   ],
   "pending": [
-    "Backend product implementation within the frozen 217 source writers",
+    "Backend product implementation within the frozen 218 source writers",
     "Linux-only generation of six B derived outputs and scoped compatibility qualification",
-    "Settings development/production and strategies R18 controls",
     "Preload-cache runtime hash witness after final source inputs settle",
     "90-C complete current file and recovery classification",
     "90-E real unfamiliar human exercise",
@@ -50,12 +50,26 @@
     "blob": "f78d6e3ce656789357088a890fba7de1264db660",
     "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
     "status": "CENTRALLY_FROZEN_SOURCE_AUTHORSHIP_IN_PROGRESS",
-    "freeze": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
-    "freezeTree": "26578e9303cc84a1980866150e2c488168a46fd2",
-    "independentReviewCommit": "6c4347f7aa7c4586c0e6cdbd7c436e1f9553505a"
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "independentReviewCommit": "6c4347f7aa7c4586c0e6cdbd7c436e1f9553505a",
+    "sourceWriters": 218,
+    "extraReader": ".orchestra/skills/maestro-ownership/SKILL.md",
+    "productAndCentralPaths": 225
   },
   "humanExercise": {
     "path": "docs/architecture/evidence/modularity/cold-human-exercise.md",
     "status": "PREPARED_NOT_RUN"
+  },
+  "latestQualification": {
+    "run": 47921041282,
+    "job": 146983788781,
+    "product": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+    "status": "PASS_SETTINGS_AND_R18"
+  },
+  "artifactRecovery": {
+    "status": "REVIEW_IN_PROGRESS",
+    "qualificationCommit": "6edf0161fd95858f6435e4f7fd87bd55e4e5a52b",
+    "productExecution": false
   }
 }

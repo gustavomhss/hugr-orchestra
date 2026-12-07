@@ -1,22 +1,12 @@
 {
   "format": 1,
-  "workingProduct": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
-  "qualifiedProduct": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "workingProduct": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+  "qualificationBinding": "Each receipt declares its exact measured source. No aggregate exact-head qualification is asserted.",
   "files": [
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
       "sha256": "f201730d7a4baecaa26fa60c8f418717faeddf913400022486d4808aa788f5cc",
       "bytes": 15208
-    },
-    {
-      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-lock-integration.json",
-      "sha256": "deec7548d934037508c1293f0fb7de7de035b9ca35a2c1e77032e07bcc7e7c59",
-      "bytes": 10542
-    },
-    {
-      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-adapter-runtime.json",
-      "sha256": "85d178d719c97b6f00b5c7e124ce053ad8f4ef1bec0da435c15811ceea715420",
-      "bytes": 5504
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
@@ -34,24 +24,19 @@
       "bytes": 7551
     },
     {
-      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-shared-linux.json",
-      "sha256": "816dfb5963973512b2e202879ede4b9178958fea4e5d6c91fc24bad31c93e03f",
-      "bytes": 2894
-    },
-    {
-      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-shared-workflow.json",
-      "sha256": "b50c564736345fe8199600ba6b2ac3f289f283fc03ee482a2540ae252bfbf4a7",
-      "bytes": 1537
-    },
-    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
       "sha256": "6424f65f3f49f81942660c3e143719c05717da3650ba1755ab1077edcf1ea144",
       "bytes": 1033
     },
     {
-      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "812a486e2645b10b5bec8f94534b9729ac7f787aa21d253e0579e881960b47d4",
-      "bytes": 2680
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
+      "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
+      "bytes": 2795
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-proposal-summary.json",
+      "sha256": "c29e467ce24a142b9b8f8d5daea40ca16301457e1cd16a97da8d27856f5d0438",
+      "bytes": 6466
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-proposal.json",
@@ -59,9 +44,34 @@
       "bytes": 159521
     },
     {
-      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-proposal-summary.json",
-      "sha256": "c29e467ce24a142b9b8f8d5daea40ca16301457e1cd16a97da8d27856f5d0438",
-      "bytes": 6466
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-shared-workflow.json",
+      "sha256": "b50c564736345fe8199600ba6b2ac3f289f283fc03ee482a2540ae252bfbf4a7",
+      "bytes": 1537
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
+      "sha256": "07aaa4d81700f1182e164c58f89c619fe37b14c7db895e5873daa8368bad3800",
+      "bytes": 3225
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
+      "sha256": "85d62e8240e84efba87d77fbec7f0cf2d8438772e02ffb2dd9fcb1fcad26a3ec",
+      "bytes": 13182
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-adapter-runtime.json",
+      "sha256": "85d178d719c97b6f00b5c7e124ce053ad8f4ef1bec0da435c15811ceea715420",
+      "bytes": 5504
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-lock-integration.json",
+      "sha256": "deec7548d934037508c1293f0fb7de7de035b9ca35a2c1e77032e07bcc7e7c59",
+      "bytes": 10542
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-shared-linux.json",
+      "sha256": "816dfb5963973512b2e202879ede4b9178958fea4e5d6c91fc24bad31c93e03f",
+      "bytes": 2894
     }
   ]
 }
