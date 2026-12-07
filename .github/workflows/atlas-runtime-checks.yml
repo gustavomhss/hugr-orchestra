@@ -1,0 +1,114 @@
+name: atlas-runtime-checks
+
+on:
+  push:
+    branches: [atlas-platform-delivery]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-runtime-checks-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  runtime:
+    name: Atlas runtime (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-24.04
+            target: linux-x64
+            platform: linux
+            arch: x64
+          - host: windows-11-arm
+            target: win32-arm64
+            platform: win32
+            arch: arm64
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_OMNI_CONTROL: declared
+      EXPECT_PLATFORM: ${{ matrix.platform }}
+      EXPECT_ARCH: ${{ matrix.arch }}
+    steps:
+      - name: Preserve Git source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retain source identity
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
+          import { join } from 'node:path'
+          const evidence = join(process.env.RUNNER_TEMP, 'atlas-runtime-evidence')
+          mkdirSync(evidence, { recursive: false })
+          appendFileSync(process.env.GITHUB_ENV, `ATLAS_RUNTIME_EVIDENCE=${evidence}\n`)
+          writeFileSync(join(evidence, 'request.json'), JSON.stringify({
+            source: process.env.GITHUB_SHA, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            expected: { platform: process.env.EXPECT_PLATFORM, arch: process.env.EXPECT_ARCH },
+            scope: 'Focused product regression; not installed Desktop qualification', automaticTestRetries: 0,
+          }, null, 2) + '\n')
+          NODE
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/atlas-runtime-evidence/source.txt"
+      - id: dependencies
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+      - name: Verify native test runtime
+        run: |
+          set -euo pipefail
+          node -e 'const fs=require("node:fs"); const os=require("node:os"); const path=require("node:path"); if(process.platform!==process.env.EXPECT_PLATFORM||process.arch!==process.env.EXPECT_ARCH) throw Error("native Node host mismatch"); fs.writeFileSync(path.join(process.env.ATLAS_RUNTIME_EVIDENCE,"runtime.json"),JSON.stringify({platform:process.platform,arch:process.arch,kernel:os.release(),node:process.version},null,2)+"\n")'
+          bun -e 'if(process.platform!==process.env.EXPECT_PLATFORM||process.arch!==process.env.EXPECT_ARCH)throw Error("native Bun host mismatch");console.log(JSON.stringify({platform:process.platform,arch:process.arch,bun:process.versions.bun}))' | tee "$ATLAS_RUNTIME_EVIDENCE/bun-runtime.json"
+      - if: runner.os == 'Linux'
+        uses: ./.github/actions/ripgrep
+      - if: runner.os == 'Linux'
+        uses: ./.github/actions/omni-binaries
+      - name: Run focused product tests once
+        working-directory: packages/core
+        run: |
+          set -euo pipefail
+          nonce=$(node -p 'require("node:crypto").randomBytes(16).toString("hex")')
+          files=(./test/atlas-node-runtime.test.ts)
+          if [ "$RUNNER_OS" = Linux ]; then
+            files+=(./test/capability-runtime.test.ts ./test/capability-runtime-metadata.test.ts
+              ./test/backend-toolkit-target.test.ts ./test/backend-toolkit-packs.test.ts ./test/backend-toolkit-floors.test.ts)
+          fi
+          printf '%s\n' "${files[@]}" > "$ATLAS_RUNTIME_EVIDENCE/selected-tests.txt"
+          GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL_NONCE="$nonce" bun test --timeout 30000 "${files[@]}" 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/tests.log"
+          if ! grep -E "^omni positive control \[$nonce\]: (pass|not applicable)" "$ATLAS_RUNTIME_EVIDENCE/tests.log"; then
+            echo '::error::Focused tests did not emit their successful Omni control verdict'
+            exit 1
+          fi
+      - name: Typecheck Core
+        if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
+        working-directory: packages/core
+        run: |
+          set -euo pipefail
+          bun run typecheck 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/core-typecheck.log"
+      - name: Check repository guards
+        if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
+        run: |
+          set -euo pipefail
+          bun run check:guards --base origin/dev 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/guards.log"
+      - name: Preserve every result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-runtime-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/atlas-runtime-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
