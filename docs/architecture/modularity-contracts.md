@@ -2025,3 +2025,43 @@ A43 precedes A44 for the shared cli-artifacts file. Its A43 output blob is part 
 Per-cohort author/source receipts must include frozen commit/tree, exact path set, original/new blobs, byte-copy/extraction/inverse proofs, occurrence counts, manifest semantic delta, ledger tuple delta, unchanged policy and lock pins, reader classifications, and explicit non-execution limits. Qualification receipts record product tree plus wrapper/request delta, Actions run/job IDs, actual selected files/test counts, preloads, Omni control verdict, command exits, emitted artifact hashes and negative controls. No unrun platform, native signature, WSL or packaged macOS behavior may be reported as qualified.
 
 Inspected preloads remain: Core root test guard + Omni control + Core test/preload; Desktop root guard + Omni control; CLI root guard + Omni control plus its existing top-level OpenTUI preload. The canonical runner derives its narrow/full control mode from the real request. Do not bypass preloads, alter scope declarations, forge host metadata or infer coverage from a successful empty discovery.
+
+## A47 — Plugin-owned package metadata through the existing public tool surface
+
+Frozen for source authorship by this commit, against product ffd28b6c31da5e4eed3eb1dffe12086f6a98e56d, tree a8919c7d3d329dcd3d8032268dfdb16613ec7a49. Independent source review and actual Linux Actions qualification remain required. Root AGENTS 643ec9f8f960895b2e3294f7f2cc25db6f8488e4 applies; packages/Plugin ancestor instructions and Plugin test directory were absent at this source.
+
+### Responsibility and closed write set
+
+Plugin owns its package metadata. Core's SDK package builder and real registry fixture consume an existing public Plugin surface instead of reaching into Plugin's private package file. Keep the seven package export keys and every generated SDK bridge byte unchanged.
+
+| Path | Input blob | Authorized delta |
+| --- | --- | --- |
+| packages/plugin/src/package-metadata.ts | absent | Import the owning package's ../package.json with a JSON import attribute and export sdkPackageMetadata(), returning a fresh structuredClone of the imported manifest on each call. |
+| packages/plugin/src/tool.ts | cdf9a933f496db2a00907a4f388220715aec0097 | One named reexport of sdkPackageMetadata from ./package-metadata.js, preserving all existing declarations and runtime behavior. |
+| packages/plugin/tsconfig.json | 553713f7d4a0282a527c91819be964fbfb722ebe | Add resolveJsonModule: true only; retain rootDir, outDir, module, moduleResolution, declaration and include. |
+| packages/core/src/plugin/sdk-package.ts | a969919940aa47410f14386b43dbe9fc52101f83 | Replace private JSON import with named sdkPackageMetadata import from @orchestra/plugin/tool and private const sdk = sdkPackageMetadata(); retain every subsequent byte. |
+| packages/core/test/fixture/sdk-registry.ts | da67e07241321d2eed35dfd3786b17939cf21802 | Same import and private local initialization; retain exported sdk object, all HTTP/tar/registry behavior and cleanup. |
+| packages/plugin/test/package-metadata.test.ts | absent | Three focused cases: metadata equals the real owning manifest including all seven exports; nested mutations of one returned copy cannot affect other calls or the original; existing root and tool exports expose the same function binding. No mocks, global mutation, retries or timeouts. |
+| script/boundary-ledger.json | actual composed parent | Remove only the two R5 tuples for these Core consumers and ../../../plugin/package.json. Preserve all other rows and order. |
+
+No package export, package version, dependency, lockfile, PluginSdkRuntime registration key, authority policy, public Protocol/HttpApi, generated Client file or install layout changes belong to this cut. The Plugin package manifest remains 3f696f1b3b6543ba659ca95b6c4880eccf04a3dc.
+
+### Runtime and authority constraints
+
+The existing root index 539ebc5a3859fca106d9fb44f5805fa5bbffa6a0 reexports tool.js. SDK runtime 5f7483c7ae4731f3b00d9b6de2e4e872f77c80b4 maps both root and tool to the same bundled tool surface; putting this function there therefore preserves all seven closed registration keys without an eighth JSON export. Adding ./package.json to exports would collide with the SDK builder's package.json output and is forbidden.
+
+Never expose the imported mutable manifest object. The two Core consumers receive independent private deep copies, so a plugin cannot alter version/scope admission by mutating a public return value. Preserve all fields and key order, rather than introducing a second metadata table. The new module reads no runtime filesystem and uses no createRequire or module-relative asset lookup; direct JSON import remains available to Bun's compiled embedding.
+
+The current compiler is TypeScript 5.8.2. Source inspection indicates its JSON source emission and rootDir check can support this existing layout, but that is not a qualification result. The actual canonical Plugin build is mandatory. Emitted dist/package-metadata.js must resolve the existing package root JSON under normal Node ESM, and native compiled execution must preserve embedded metadata when run outside the checkout. A compiler or embedding failure is blocking and requires a concrete scoped amendment, never a cast or skipped check.
+
+### Acceptance
+
+Independently verify exact inverse reconstruction of tool.ts and both Core consumers, the single compiler option, unchanged manifest and runtime mapper, and only the two ledger removals. The public and old consumer objects must retain actual manifest field values and order; SDK generated manifest plus every sources entry must equal pre-change bytes derived from the immutable original package manifest.
+
+Run the three new Plugin cases through the ordinary Linux request. Run unchanged Core test/npm-sdk.test.ts (251aa64a711afbe702fcb764a0e7a5b41bb5203a), test/plugin/sdk-runtime.test.ts (3c2dd5208de038a0b49b8e8c540979274034d431), and test/plugin/sdk-authority.test.ts (7eb2aa6e7f35992682f7babab93aa8db5d7a0b23), preserving their real filesystem, HTTP registry, planted-package and Bun/Node/compiled authority controls.
+
+Run canonical bun typecheck in Plugin and Core, then Plugin's existing bun run build script. A source-bound Linux witness loads the actual emitted dist module with Node 24.15.0, verifies the same metadata and independent copies, and records output hashes. Also build fresh Node and native Bun executables from the existing public tool entry, execute them from an isolated directory outside the checkout with no loader or workspace resolution, and verify name/version/seven exports plus copy isolation. Use the canonical pinned Bun, no mock package or runtime metadata table. Record actual commands, statuses, hashes and source trees.
+
+Final discovery must include the new real Plugin test file. Run unchanged composed boundary, spawn, guard and Godfile gates; no new exception or source-policy exemption. These metadata operations do not claim macOS/Windows runtime or signing qualification.
+
+Rollback restores the two private imports, removes the one reexport/module and new tests, reverses the compiler option and restores precisely the two ledger rows. It changes no user data.
