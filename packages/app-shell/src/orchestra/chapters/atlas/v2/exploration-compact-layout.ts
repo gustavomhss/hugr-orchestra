@@ -19,9 +19,12 @@ const LABEL_SPACE = 32
 // Optimize the authored world, not the current viewport. Inspector/zoom changes
 // must never rearrange objects. Require a material improvement over the ranked
 // layout before adopting a compact candidate.
+function fitScale(width: number, height: number) {
+  return Math.min(1280 / (width + 2 * MARGIN), 720 / (height + 2 * MARGIN))
+}
+
 function cost(width: number, height: number) {
-  return Math.max((width + 2 * MARGIN) / 1280, (height + 2 * MARGIN) / 720) +
-    width * height / (1280 * 720) * 0.01
+  return 1 / fitScale(width, height) + width * height / (1280 * 720) * 0.01
 }
 
 function compareIdentity(a: string, b: string) {
@@ -147,6 +150,7 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
   const incomingSides = sides.filter((side) => side === "left" || side === "top" || (!outgoing.length && side === "bottom"))
   const outgoingSides = sides.filter((side) => side === "right" || side === "bottom" || (!incoming.length && side === "top"))
   if ((incoming.length && !incomingSides.length) || (outgoing.length && !outgoingSides.length)) return original
+  const minimumFit = fitScale(original.region.width, original.region.height) * 1.1
   let best: { groups: Fans; score: number } | undefined
   for (const left of semanticPartitions(incoming, incomingSides, "left")) {
     for (const right of semanticPartitions(outgoing, outgoingSides, "right")) {
@@ -157,11 +161,14 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
         bottom: [...left.bottom, ...right.bottom],
       }
       const bounds = fanBounds(coreBox, hub, groups)
-      const score = cost(bounds.right - bounds.left, bounds.bottom - bounds.top)
+      const width = bounds.right - bounds.left
+      const height = bounds.bottom - bounds.top
+      if (fitScale(width, height) < minimumFit) continue
+      const score = cost(width, height)
       if (!best || score < best.score) best = { groups, score }
     }
   }
-  if (!best || best.score > cost(original.region.width, original.region.height) * 0.9) return original
+  if (!best) return original
   const groups = best.groups
   const bounds = fanBounds(coreBox, hub, groups)
   const positions = core.positions.map((node) => ({ ...node, component: original.region.id }))
@@ -203,7 +210,7 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
     const top = Math.min(...bandNodes.map((node) => node.y))
     const bottom = Math.max(...bandNodes.map((node) => node.y + node.height))
     bands.push({
-      id: JSON.stringify([original.region.id, side]), side,
+      id: JSON.stringify([original.region.id, side]), hubId, side,
       direction: items[0].edge.to === hubId ? "incoming" : "outgoing",
       x: (left + right - hub.width) / 2,
       y: side === "bottom" ? bottom + 8 : top - LABEL_SPACE,

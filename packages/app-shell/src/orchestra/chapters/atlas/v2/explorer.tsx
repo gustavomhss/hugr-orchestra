@@ -729,11 +729,13 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                           class="atv-map-world-label atv-map-band-label"
                           data-band-side={band.side}
                           data-band-direction={band.direction}
+                          data-band-hub={band.hubId}
                           style={{ left: `${band.x}px`, top: `${band.y}px`, width: `${band.width}px` }}
                         >
                           {language.t(band.direction === "incoming"
                             ? band.side === "left" ? "orchestra.atlas.exploration.canvas.bandConsumers" : "orchestra.atlas.exploration.canvas.bandConsumersMore"
-                            : band.side === "right" ? "orchestra.atlas.exploration.canvas.bandDependencies" : "orchestra.atlas.exploration.canvas.bandDependenciesMore")}
+                            : band.side === "right" ? "orchestra.atlas.exploration.canvas.bandDependencies" : "orchestra.atlas.exploration.canvas.bandDependenciesMore",
+                            { name: mapNodes().find((item) => item.id === band.hubId)?.node.title ?? band.hubId })}
                         </div>
                       )}
                     </For>
@@ -742,6 +744,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                         <div
                           class="atv-map-positioned-node"
                           data-layout-node={item.id}
+                          data-compact-hub={map.view.bands.some((band) => band.hubId === item.id) ? "true" : undefined}
                           data-lane={item.lane}
                           style={map.nodeStyle(item.id)}
                         >

@@ -405,12 +405,16 @@ html[data-color-scheme="dark"] .atv-explorer {
 }
 .atv-explorer[data-presentation="map"] .atv-map-band-label {
   z-index: 2;
-  justify-content: center;
+  display: block;
   block-size: 24px;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-sm);
   font-weight: 600;
+  line-height: 24px;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: var(--atmap-stage);
   border-radius: var(--orchestra-radius-md);
 }

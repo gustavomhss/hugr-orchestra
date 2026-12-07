@@ -207,6 +207,8 @@ describe("Atlas dependency canvas layout", () => {
         .toBe(consumers.includes(node.id) ? "incoming" : "outgoing")
     }
     expect(layout.regions[0].entryId).toBe("hub")
+    expect(layout.regions[0].bands?.every((band) => band.hubId === "hub")).toBe(true)
+    expect(Math.min(1280 / layout.width, 720 / layout.height)).toBeGreaterThanOrEqual(720 / 1360 * 1.1)
     expectCompactGeometry(layout, ids, links)
     expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
   })

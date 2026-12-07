@@ -56,6 +56,7 @@ type Point = ExplorerPoint
 export type ExplorerLayoutPath = { id: string; from: string; to: string; path: string; returning: boolean; start: Point; end: Point; points: Point[] }
 export type ExplorerLayoutBand = {
   id: string
+  hubId: string
   side: "left" | "right" | "top" | "bottom"
   direction: "incoming" | "outgoing"
   x: number
