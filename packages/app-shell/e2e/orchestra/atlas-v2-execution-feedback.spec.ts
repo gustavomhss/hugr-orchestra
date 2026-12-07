@@ -131,7 +131,7 @@ test("Atlas 2 shows a rejected admission beside its retry without losing the rev
     await expect(retryAction).toBeInViewport({ ratio: 1 })
 
     await h.closePanel()
-    await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
+    await h.workspace.getByRole("button", { name: "Continuar prévia de atlas", exact: true }).click()
     await expect(preparation.locator(".ath-target-path")).toHaveText(SYNTHETIC.scope)
     await expect(error).toContainText("Solicitação recusada")
     const nextAction = preparation.getByRole("button", { name: "Ver próxima ação", exact: true })

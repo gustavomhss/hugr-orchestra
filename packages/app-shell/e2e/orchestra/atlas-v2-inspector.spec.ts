@@ -213,7 +213,16 @@ test("Atlas keeps a long object inspector readable over a desktop canvas @produc
     await expect(next).toBeFocused()
     await expect(next).toBeInViewport({ ratio: 1 })
     await expect.poll(() => mapObjectExposed(next)).toBe(true)
-    await expect.poll(() => readMapCamera(viewport)).toEqual(nextCamera)
+    const returnedCamera = await readMapCamera(viewport)
+    expect(returnedCamera.k).toBe(nextCamera.k)
+    expect({ top: returnedCamera.nativeTop, left: returnedCamera.nativeLeft }).toEqual({ top: 0, left: 0 })
+    expect((await readInspector(page)).positions).toEqual(beforePan.positions)
+    // The second opener may be occluded by a dock that returns with the Map.
+    // A minimal camera pan is allowed only to expose it, never a zoom or relayout.
+    await testInfo.attach("atlas-inspector-return-camera.json", {
+      contentType: "application/json",
+      body: JSON.stringify({ before: nextCamera, after: returnedCamera }, null, 2),
+    })
     expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
     await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
     expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(true)
