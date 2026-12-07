@@ -1,0 +1,1205 @@
+{
+  "format": 1,
+  "producer": "modules/backend-toolkit/script/generate.ts",
+  "toolchain": {
+    "bun": "1.3.14",
+    "packageManager": "bun@1.3.14",
+    "grayMatter": "4.0.3"
+  },
+  "inputDigest": "24b27c964bfec6de25e69ba9522bfa4fc5c254cc489b8ecb8b8fd94b7c1b55d2",
+  "inputs": [
+    {
+      "path": "bun.lock",
+      "mode": "100644",
+      "bytes": 498182,
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9"
+    },
+    {
+      "path": "modules/backend-toolkit/README.md",
+      "mode": "100644",
+      "bytes": 7588,
+      "sha256": "b4193fb51649f106bfb6ae4abba3de4fc8b5c9dc229aa6be6c6e979e72a4b3d2",
+      "blob": "52dd06e97e1aa86bae6abfa4d3a0d1f1305af92e"
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "mode": "100644",
+      "bytes": 106,
+      "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+      "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a"
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "mode": "100644",
+      "bytes": 630,
+      "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870"
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "mode": "100644",
+      "bytes": 22495,
+      "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64",
+      "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9"
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "mode": "100644",
+      "bytes": 7508,
+      "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+      "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4"
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "mode": "100644",
+      "bytes": 18086,
+      "sha256": "9d8904bacc306133e643e237c99d3de6d9de0356b27334945bc79395796a5f69",
+      "blob": "fcc949e8d7f87fd602112085380db47aedda8d89"
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "mode": "100644",
+      "bytes": 16166,
+      "sha256": "e5eeaca399dcde60bcd57e61fd605c664b9929061372df9590464dd16f1497e6",
+      "blob": "787cb57db7125d22dab0297d79f479240a16fca2"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/SKILL.md",
+      "mode": "100644",
+      "bytes": 5863,
+      "sha256": "ac673b995f0304c2a5c9078a42311b548c5224bf0dab22d17fcb916bf7787128",
+      "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+      "mode": "100644",
+      "bytes": 2039,
+      "sha256": "4c24e89328f0839f0c5c47e2a35bac7566872f98d2de0cc873ff2f3aee23f8b6",
+      "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+      "mode": "100644",
+      "bytes": 2832,
+      "sha256": "157c7b754a4e85800d149590ac872a7c95c2a4c4a106e3686db1046c420f8d7f",
+      "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+      "mode": "100644",
+      "bytes": 2738,
+      "sha256": "bf652281c5b3e3292d21901d0dc939e601fe0a3a569ebdd57c65f0c58550e393",
+      "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+      "mode": "100644",
+      "bytes": 2661,
+      "sha256": "b62e60afc77ee49ad42f8da26fce5f38682bf3b70972a396a5bfece6b11ddc54",
+      "blob": "640ad745e754d963eeca8cb01a397525e75cea6f"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+      "mode": "100644",
+      "bytes": 1900,
+      "sha256": "00fc76f9f0b937a0e0f65214349e1a303e60e0187dbca3be58e95a703dc1e176",
+      "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+      "mode": "100644",
+      "bytes": 2607,
+      "sha256": "0f6c044d7a326629b265e91e055991fa5a0751140dcc42f6aa306458bba993fc",
+      "blob": "810e68189f856fe30a0bd50267add540889b945e"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+      "mode": "100644",
+      "bytes": 2366,
+      "sha256": "fefeb05ed31d93fcf0241d39fb4ad43a4c32830b0b1f9231c423e03b269d42ce",
+      "blob": "0525983ede8f2e7f269d75be6f195934a6300458"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+      "mode": "100644",
+      "bytes": 2061,
+      "sha256": "4ad829dbbfaf393574dfd6724e46238106cb2f9bff328ac0f395a3c10d940bcd",
+      "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+      "mode": "100644",
+      "bytes": 2227,
+      "sha256": "c902262892ade7944fd10a32e7ebdd5bd36feda412fbf95553736eede180bdba",
+      "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+      "mode": "100644",
+      "bytes": 2308,
+      "sha256": "d8dc7b5b91371f6f2cb6b4a6ed693c4e2430275cd19b406ab958d12160073e37",
+      "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/SKILL.md",
+      "mode": "100644",
+      "bytes": 5046,
+      "sha256": "57f86421f8f0ae4664ae0f9793be6ff0ef27850e0b1902775c93b8bb4f68f784",
+      "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+      "mode": "100644",
+      "bytes": 2317,
+      "sha256": "547621ea2a238c1871a944f3ae944712351c7a13430772c32e6183b49d91e171",
+      "blob": "79005ea2419ec6ec21f9392c87874af4add98166"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+      "mode": "100644",
+      "bytes": 2644,
+      "sha256": "640279a894fe6b0ab17d33d2ef760862afef972d77d6454fdefe287cbdfe7c10",
+      "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+      "mode": "100644",
+      "bytes": 2234,
+      "sha256": "6c635055f54d42937c6c00adb42eb2f6770d43a9be94a2a2847d03638622ff3d",
+      "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+      "mode": "100644",
+      "bytes": 2717,
+      "sha256": "540711b5d2d32d910f09a804a0813ef54ad894423b93e5ef784827fd167afacb",
+      "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+      "mode": "100644",
+      "bytes": 825,
+      "sha256": "ef8755479beefc3be7a36c5ff3abca74a42a5f7e91d0ca37281424227f17a318",
+      "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+      "mode": "100644",
+      "bytes": 395,
+      "sha256": "fdf88fa1ba90ebad3b187af9df1fd3fac109fed53435082f7b14d337941f41e5",
+      "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "mode": "100644",
+      "bytes": 4288,
+      "sha256": "df73309438a2fa30a394709c033ed1de9871866872472f7dd780f3f5b104a1b4",
+      "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+      "mode": "100644",
+      "bytes": 483,
+      "sha256": "60d09439524811c8ea4227cfe1f473a0f6b661ecb10c0a0fbe526c15dd7c44a9",
+      "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "mode": "100644",
+      "bytes": 4622,
+      "sha256": "04853703c75efc8bec49f089af8c081d0ae8b714de43e1e31b3e4c09d8b3ae8c",
+      "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+      "mode": "100644",
+      "bytes": 4754,
+      "sha256": "6fe49b3cdb27b8397012dc568abfee2e04db8f3d0b386e1428377462cefe153d",
+      "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "mode": "100644",
+      "bytes": 3702,
+      "sha256": "e1bd64dd35e6f4a65e10ee2249c5e0b1b4fe7e6f806de5b1ebc67adcc2a22712",
+      "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+      "mode": "100644",
+      "bytes": 520,
+      "sha256": "314931ea6b174f5a4f29c77418c9482f39e9beed8655b018e42eb2586de22164",
+      "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+      "mode": "100644",
+      "bytes": 4475,
+      "sha256": "731d0f52da7da1a3aebdf4d25a6605761fb0c55d950b01323fb187b841f7fd5d",
+      "blob": "2acc80c7bed26804d56453eef67895602bccdac6"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "mode": "100644",
+      "bytes": 5171,
+      "sha256": "67c5e7d0dd2fea262af609d764e23b0c7d51da58e203e8c9d3857b45085ed85e",
+      "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+      "mode": "100644",
+      "bytes": 4067,
+      "sha256": "25ee0c58cc6de96ca583a6b863e052f5b53518f1a37cbd73c317427ddc4e6897",
+      "blob": "195fc7519f2e290e2083b88054da03df12cec91e"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+      "mode": "100644",
+      "bytes": 4531,
+      "sha256": "8c5f3ce746b6a8c4d6bed1e73d4b5e6dca052db419cf98bdd7f7953cd2cba9ee",
+      "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+      "mode": "100644",
+      "bytes": 4503,
+      "sha256": "2c046a33365dede72aa26bdabdcb70a97c208512edd88c43fd22ef435f25c0ae",
+      "blob": "320c007206d1c23ea166a929f767573bde3d602d"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "mode": "100644",
+      "bytes": 4819,
+      "sha256": "20a84e38f2c0eb86e00f78c52e33cd270089a3daa6014f98bcfd5e93fb16cabe",
+      "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+      "mode": "100644",
+      "bytes": 4697,
+      "sha256": "1c7fe351bde3a35b67c4606d816f2622214e698763bfdc0ce1182004c03a8e86",
+      "blob": "5a40cd33905135150a45658d31a345ce986d32e3"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "mode": "100644",
+      "bytes": 5224,
+      "sha256": "4dbaa8e4b1e4976d3322fa07a2778f0d68affe62abd4055f9ea7e12ac904cd26",
+      "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+      "mode": "100644",
+      "bytes": 443,
+      "sha256": "1e1b043a1fea9d9175d1ae9ea64c61b1f2b2978669d9a9d5f8847ae66c2ad352",
+      "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "mode": "100644",
+      "bytes": 4123,
+      "sha256": "59d67238979204c2125365a170fd33b95a28b560d1ceab3df8d752e8a2a958b9",
+      "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "mode": "100644",
+      "bytes": 5491,
+      "sha256": "63aa7ce365d8335f5221d1b84819651288df5ed644e28ad65094713f0a87f555",
+      "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "mode": "100644",
+      "bytes": 3720,
+      "sha256": "03599c0974816190b5f6e3ad0ff0ff9c12dab23c1836f2225c3fdf80567e51c7",
+      "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "mode": "100644",
+      "bytes": 3895,
+      "sha256": "7929e108ce39160807b824e4a0973007ce0f3fa0a18db3a55f692db45c9bc32e",
+      "blob": "81a2fafb0836362ab48c34d67a92214020ae2add"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "mode": "100644",
+      "bytes": 4682,
+      "sha256": "8839e7430b4fa9b658cda989daf18a9ce4bae03e84d65d42892424729baba229",
+      "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "mode": "100644",
+      "bytes": 3317,
+      "sha256": "329a83986d2a965b7473a1c0fcccfd80ef380866e1f3905b07c58ac46cfa7805",
+      "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "mode": "100644",
+      "bytes": 4614,
+      "sha256": "b269dc3ee13328eddfb06eb6a841ea058cac88d275ced908b894e58c38137d50",
+      "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+      "mode": "100644",
+      "bytes": 4094,
+      "sha256": "adbc20e2df97877bde97223fe7e0fa89061458d94a3e827f4beec83fb180201a",
+      "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+      "mode": "100644",
+      "bytes": 4790,
+      "sha256": "a5a52a86d6d0c2424cbcdf448c170017d850db0650de36f8160fb94051ce7c06",
+      "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+      "mode": "100644",
+      "bytes": 2291,
+      "sha256": "1abaa9e6febf6516dda2fa55dc3ea1b499c03c809508569efddbb2946c557cac",
+      "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+      "mode": "100644",
+      "bytes": 2772,
+      "sha256": "74f9a038550b39f180db475454a54d692585cc931850e9dd37ad9d2b9e345fe7",
+      "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+      "mode": "100644",
+      "bytes": 2748,
+      "sha256": "2a2ef50e1765b584ba0e099bb8643b6e7bed009818c1d5991b4f91b8b2221049",
+      "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+      "mode": "100644",
+      "bytes": 2860,
+      "sha256": "38fbab03ded4bf200f0d8f4eb48005b57f9f489e4699bcbf104b079aa9bd0b70",
+      "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/SKILL.md",
+      "mode": "100644",
+      "bytes": 4862,
+      "sha256": "180bbac2c1b49c8cae3af9a74a5d03d2b00309d104f97132e2cadf3e69d5af8d",
+      "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+      "mode": "100644",
+      "bytes": 2992,
+      "sha256": "f597f1a7c8fe1ad309ecd65c68efc3c4bb06170322b51aec315696234243fac1",
+      "blob": "685858d1b4af43536dc343452a6ecde32f8244c1"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+      "mode": "100644",
+      "bytes": 2368,
+      "sha256": "32aec642d0e8be971549797ebd9e79158fc6564d3baa40efcc1e88dcb680942b",
+      "blob": "64cf7f280af690ec7f812da563032140a0c3d447"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+      "mode": "100644",
+      "bytes": 2370,
+      "sha256": "ec2a4d82e43beefd58104e02c8c2d1d44cc5f522683f99bf336cef291e869700",
+      "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "mode": "100644",
+      "bytes": 6807,
+      "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+      "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+      "mode": "100644",
+      "bytes": 2230,
+      "sha256": "ffa8d0c00ffc79b95b72668bd71d90d9390c0d98e903059f89cd6910a5e968b9",
+      "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+      "mode": "100644",
+      "bytes": 2634,
+      "sha256": "5b6d109c6c60e2e27d54df7e90c7bdadae14d56b89c0d7ef958da078067d34d8",
+      "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+      "mode": "100644",
+      "bytes": 1752,
+      "sha256": "050cbbdcfa870bebf2dd40c19b6286631c450a93b1b8615f1d006843df67e9ee",
+      "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+      "mode": "100644",
+      "bytes": 2058,
+      "sha256": "c755b985438d657ac9cf2d278e6c51b7d45d1b949bfa7aa11dd6d679cc5064de",
+      "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/references/continuity.md",
+      "mode": "100644",
+      "bytes": 4267,
+      "sha256": "e8636d7a51b19016301ce4f7d8ea8b5e5e545cf611db73491ab64f40d3d034f9",
+      "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+      "mode": "100644",
+      "bytes": 2328,
+      "sha256": "04986327aa395de1f0ecc29bc748c8fd5c6eb5aa72beee8c3400fc9e394842cd",
+      "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+      "mode": "100644",
+      "bytes": 1947,
+      "sha256": "c20d6f157e9c6cc30fbb5c8cc6c08d6bc86ebbcc8a7fd1e73bbf9706bc180e7e",
+      "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+      "mode": "100644",
+      "bytes": 4226,
+      "sha256": "6b94488e3e5c640ed270bbed5741de69565df0bea4b83f8a9a2744a2e89f88ea",
+      "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "mode": "100644",
+      "bytes": 2624,
+      "sha256": "e28ee1727f04b6e9958295444e4c15b495861e73b5f16ee4340d25fa51e779c9",
+      "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "mode": "100644",
+      "bytes": 2523,
+      "sha256": "21497842905d9068a1b26c41f27c54eaf66247b50c32fb4ac25a324749b9f340",
+      "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7"
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "mode": "100644",
+      "bytes": 1990,
+      "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40"
+    },
+    {
+      "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "mode": "100644",
+      "bytes": 11247,
+      "sha256": "9f1a33f197a60fb853704ffe82e35d925d91030d5c1ac6900155a2dbdf860463",
+      "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602"
+    },
+    {
+      "path": "modules/backend-toolkit/src/manifest.ts",
+      "mode": "100644",
+      "bytes": 355,
+      "sha256": "7b43b261bab99913b42fa17267cbee2f1c13dbe38f63e7dacf610cbd8a748995",
+      "blob": "b466d405904512c788f0cde9040922220718902f"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/buf.ts",
+      "mode": "100644",
+      "bytes": 1610,
+      "sha256": "74f47e81fbeb4ca7284e4876b84e2995f0ac3da0b2ae38a797af67188c3baf4f",
+      "blob": "fdf201f657d35be2f298970eb19b988a5167cf86"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/controller-gen.ts",
+      "mode": "100644",
+      "bytes": 2915,
+      "sha256": "6182cca9af788189579ba431f639e386b45791fda6d9835e1cb4879c071b0aad",
+      "blob": "55bf77a6e053b7ec32e77f1c0c7ab2ecf410b150"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+      "mode": "100644",
+      "bytes": 2044,
+      "sha256": "7597abd91ed4574bf68cbf7303825f294146dc078f14a6371df0bf81230c4efd",
+      "blob": "4843bece0d3ad44712b170c25e161763caa8172f"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+      "mode": "100644",
+      "bytes": 1335,
+      "sha256": "52c7ee7257e696d7728cd12b6c59d9d7e52afb512b8b84320e62feced373d124",
+      "blob": "feab5b5a517a598338b7cc18c863d10b841302d5"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+      "mode": "100644",
+      "bytes": 6586,
+      "sha256": "e1882f2135d3980986ac47eb35f30b3df45bfe63a3de1489bc4e04572e3ad02b",
+      "blob": "6385060213d539fb5547b2aa3f342a721f5f2b8c"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+      "mode": "100644",
+      "bytes": 2428,
+      "sha256": "85794568238124594e4bb9fa1ee663c88c3d606d3221079795b4a72705e7db47",
+      "blob": "ec10ad95405ed2712bf956538ae0873484d8632c"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kiota.ts",
+      "mode": "100644",
+      "bytes": 1837,
+      "sha256": "169548759c9f27c27a82bea3499dc2ad5985fa3563a962d2e4abc721a9923ce2",
+      "blob": "685610bcd4d6ec33390d4882b85658054f2495b9"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kopium.ts",
+      "mode": "100644",
+      "bytes": 1646,
+      "sha256": "eb7187300e2b0966e2faad3c9048ffda2da09910ddf9dc506d3c7669ee262a9d",
+      "blob": "c5c0d2e7d05b7cb869e899d0013c02f13c7fa15b"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+      "mode": "100644",
+      "bytes": 27939,
+      "sha256": "9de6d58c097012a2022acbedbe1a1d7ff7b25d08bc23c65ca912f6a851401641",
+      "blob": "4c258c62096c9a119896f0826836d3653645f0f1"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+      "mode": "100644",
+      "bytes": 1390,
+      "sha256": "ef5ae2d54be68713f9a133650800f493828dfd10059b71ceccda717a6bb1b831",
+      "blob": "08c150c9918b67928ffb4cfec41b11b24dad9bc0"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+      "mode": "100644",
+      "bytes": 266885,
+      "sha256": "78997c5aa48965aa7b926c0574a7285ae6155c0c9bd194cb82f0c905cf75d0d6",
+      "blob": "cd6e80dc1c798dbd6d39b9e883ad563235b21870"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/modelina.ts",
+      "mode": "100644",
+      "bytes": 1132,
+      "sha256": "221c5b3ae5e656460cf3be020e3bc43cc59c61a2d0e8a3ef612d13ddbd815a63",
+      "blob": "edb1cd63c8cb3d378306c5146f6e08643d5a23ff"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/ogen.ts",
+      "mode": "100644",
+      "bytes": 2104,
+      "sha256": "c1df3ae0c7b885ad04631d083c76d34802c836a6df049589900e2969c05daabc",
+      "blob": "302a4c0f91b4fa0aef370d8c6cb7ae48ab414482"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "mode": "100644",
+      "bytes": 884,
+      "sha256": "173c8f226dd169b990ca9ce52053a2b05cb62658df84ff994a611d4b3b7bf248",
+      "blob": "928930908862f17b5df6fb3d8a376d85ed7d5884"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/orval.package-lock.json",
+      "mode": "100644",
+      "bytes": 50428,
+      "sha256": "aa0bf29f1663caeed40186e95ecd8480d1cff72bb4d9a6783d0cb4d4ccc835d1",
+      "blob": "5d4d0621e70301eccc8a5b1fdfc5b942ed62ec93"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/orval.ts",
+      "mode": "100644",
+      "bytes": 1142,
+      "sha256": "d94e9479e58eb284459b662ca23c828cce6254c12f34a996ab11399a0898e161",
+      "blob": "6b4fd7175ed5fbc2a0bceaa30849125f6a4634bf"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+      "mode": "100644",
+      "bytes": 2022,
+      "sha256": "519eff224cbab6272a945ce13b47b9625d8cd32c6b18c842cab5dd3b237bde5a",
+      "blob": "3af98bd5a94a817a65de62c2bf685ac117e38b87"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json",
+      "mode": "100644",
+      "bytes": 3392,
+      "sha256": "7bb67cf09c2d6fb3314b69705375ffda7bf68b2dda8f7917941e97da41aa03bd",
+      "blob": "14948253df8c32134e869f975a8e5f634dc44ad2"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+      "mode": "100644",
+      "bytes": 824,
+      "sha256": "36c5526a297dba47104e6e772f4dd3c6f8a1a02b3b0d57a0b94f72f23cfb6035",
+      "blob": "6b8dc5112e0d5c09493f2700d2a8a44a66de4ee8"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlc.ts",
+      "mode": "100644",
+      "bytes": 1589,
+      "sha256": "28bd159a06b79208e7db687b6d57946efd38df6c76fc6185c096daaf98282313",
+      "blob": "0e81047fae37ba476358133540d308848f288ee1"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "mode": "100644",
+      "bytes": 998,
+      "sha256": "0a6db1cf8a8689413e40b7edc2cb7a46ac55454d6872ce9a5fc2da99147b20db",
+      "blob": "9649773f069a32df82c9793475cfecf3e6f963fa"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlx.ts",
+      "mode": "100644",
+      "bytes": 1729,
+      "sha256": "869d64285186d2f8bc2dcdbc5dabffc5488257a903e7662d0c99b63c79dce96e",
+      "blob": "bdaa2f4e6147bda107c67aae416b8eb97773eaae"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/index.ts",
+      "mode": "100644",
+      "bytes": 342,
+      "sha256": "38dacd888cd4e4622e7ea958cfcdfb145e02a74e6ab01c72bb400d29bf6886aa",
+      "blob": "2224e1f29510e00270521872ee969817d6ec1115"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/java.ts",
+      "mode": "100644",
+      "bytes": 2196,
+      "sha256": "e8d49977b18df71e95f176bc23964b52741986197a89c61ef407bc15444232de",
+      "blob": "8743a12422490a4e95bcd2580e995975af389dcc"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/python.ts",
+      "mode": "100644",
+      "bytes": 2673,
+      "sha256": "497285f423f069b257ed983446a0eb059b6a20a2fc11b437d60534e1d3a4403a",
+      "blob": "a3c52daff300cf8437dec89055038961b67b93cb"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/rust.ts",
+      "mode": "100644",
+      "bytes": 2461,
+      "sha256": "3ade0049bef8998da079c43c0c2c2fd39a022dab1ab91a024784dade4ac29837",
+      "blob": "c50a4a9de00b2afa0b46c8488273fe6aaae8bad4"
+    },
+    {
+      "path": "modules/backend-toolkit/test/generation.test.ts",
+      "mode": "100644",
+      "bytes": 10883,
+      "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+      "blob": "78b16e2ae4e05944657309f0887c3b110bc53374"
+    },
+    {
+      "path": "modules/backend-toolkit/test/projection.test.ts",
+      "mode": "100644",
+      "bytes": 4739,
+      "sha256": "c91436e157f5d07058383735bf51346da8bc0a18f8d9e354f06ba0a0bb547b1f",
+      "blob": "1d1239741a325b27a3666c97a33bb54ad4316ec4"
+    },
+    {
+      "path": "modules/backend-toolkit/tsconfig.json",
+      "mode": "100644",
+      "bytes": 380,
+      "sha256": "5c6853cd7c114611797f48c296fbdef436254eff93c44b9f0472223eb61298cc",
+      "blob": "b7f9c4742462262ff314dd5d4adb449e6a82871d"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "bytes": 6508,
+      "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6"
+    },
+    {
+      "path": "packages/core/package.json",
+      "mode": "100644",
+      "bytes": 39810,
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/notice-sources.ts",
+      "mode": "100644",
+      "bytes": 1445,
+      "sha256": "93909ea58f80d9d2cf0fab6b668277d7dce5344ac4b19ca9970e446d979e9c6a",
+      "blob": "94cf349e1e7b2f6519d73c7fde1ddd1f4ad23178"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/target.ts",
+      "mode": "100644",
+      "bytes": 7730,
+      "sha256": "e7f1454a5c6ade227ae38a947f786457f80c8834e5316ddecb56291af3b2b8db",
+      "blob": "53156eea160d269cda6cb8506058c509a3e9984b"
+    },
+    {
+      "path": "packages/core/src/pinned-artifact.ts",
+      "mode": "100644",
+      "bytes": 9156,
+      "sha256": "8f5a1f60f49147a33929d4552770cc253764421d08054c01635848bb55e59ab4",
+      "blob": "800b27a9db0e2174dbd6de11b3d2bfa5969bdc1f"
+    },
+    {
+      "path": "packages/core/src/toolkit/manifest.ts",
+      "mode": "100644",
+      "bytes": 5725,
+      "sha256": "7140d98c2b36cc54eb57296fe93210231e4e319edbc733e4888d6e97773ad0b0",
+      "blob": "b859a1424da36c25cf513595c7930bad433a7ffd"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/actionlint.ts",
+      "mode": "100644",
+      "bytes": 1720,
+      "sha256": "f293e7bd03c738ceef02c226a7e83b7b0711380c3fd0cf534636efa213cf81b2",
+      "blob": "2ab2537376abdfd0a4657c4038c3aa82b09a243d"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/ast-grep.ts",
+      "mode": "100644",
+      "bytes": 2166,
+      "sha256": "4c38bf4a298cdc6d68db78893a13cdf8279a768487de6e0e44af29e7e0b08846",
+      "blob": "c59c577e3ac8b36c8cd70f3af5c62145fa72f559"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/gitleaks.ts",
+      "mode": "100644",
+      "bytes": 1865,
+      "sha256": "ebd3745fb377d2fe38b166497edfb68f1bbd7202ba27592d00935e9d946e8da4",
+      "blob": "ca2e4948a9b81538b5d013c730c041490795794a"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/kubeconform.notices.json",
+      "mode": "100644",
+      "bytes": 5703,
+      "sha256": "ecf9a5c89aa55eb3afd70c5ff889871b0aeb08bf4c499403f1862c28ff59c0a9",
+      "blob": "6170d10267fbd335ab7ed1884f8a430d548dd133"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/kubeconform.ts",
+      "mode": "100644",
+      "bytes": 3481,
+      "sha256": "e5ba628d301bd688bdae0949dc3af37dd0bf509dd21be8f8052ba08262ee9a7a",
+      "blob": "26c5963f4cb1a6033410ae223b466f58b746f885"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/squawk.ts",
+      "mode": "100644",
+      "bytes": 1730,
+      "sha256": "ebec8aa73f4acd6b93172538f776e77805bac9877e12396a43c5cd326a6e930c",
+      "blob": "fe59f063520d0a445eba6f4dcc5f300159a70c6c"
+    },
+    {
+      "path": "packages/core/src/toolkit/runtime.ts",
+      "mode": "100644",
+      "bytes": 6607,
+      "sha256": "11ca6b96c945a7085bff4c307b9b415d009dbaff488507769bc61db7596f2ffb",
+      "blob": "bd1593cef75350de022b3f6c0d45686d5804f60e"
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/go.ts",
+      "mode": "100644",
+      "bytes": 2028,
+      "sha256": "607c8ef56bc75a8134be5535aba9ccce72efbcc44e01d2110c7577c73cc9ed4c",
+      "blob": "75c6d31c2ee8e54f9e3cfedf5f30d5449a63a417"
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/node.ts",
+      "mode": "100644",
+      "bytes": 2749,
+      "sha256": "5d4828b6bd64ba1f7b00a6ecb4b3b20995c6a543cdf066d8790a1db5a035d38c",
+      "blob": "57a23645371a494e50e62f70ec6e127f102f47c8"
+    },
+    {
+      "path": "script/toolchain-registry.json",
+      "mode": "100644",
+      "bytes": 170,
+      "sha256": "24501d39b902f99ed1b4be678686808ebacb74418c4af070da5752df0aaec1ee",
+      "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1"
+    }
+  ],
+  "valueClosure": {
+    "files": [
+      "modules/backend-toolkit/script/generate.ts",
+      "modules/backend-toolkit/script/projection.ts",
+      "modules/backend-toolkit/src/catalog.ts",
+      "modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "modules/backend-toolkit/src/packs/buf.ts",
+      "modules/backend-toolkit/src/packs/controller-gen.ts",
+      "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+      "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+      "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+      "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+      "modules/backend-toolkit/src/packs/kiota.ts",
+      "modules/backend-toolkit/src/packs/kopium.ts",
+      "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+      "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+      "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+      "modules/backend-toolkit/src/packs/modelina.ts",
+      "modules/backend-toolkit/src/packs/ogen.ts",
+      "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "modules/backend-toolkit/src/packs/orval.package-lock.json",
+      "modules/backend-toolkit/src/packs/orval.ts",
+      "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+      "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json",
+      "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+      "modules/backend-toolkit/src/packs/sqlc.ts",
+      "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "modules/backend-toolkit/src/packs/sqlx.ts",
+      "modules/backend-toolkit/src/runtimes/index.ts",
+      "modules/backend-toolkit/src/runtimes/java.ts",
+      "modules/backend-toolkit/src/runtimes/python.ts",
+      "modules/backend-toolkit/src/runtimes/rust.ts",
+      "packages/core/src/backend-toolkit/notice-sources.ts",
+      "packages/core/src/toolkit/packs/actionlint.ts",
+      "packages/core/src/toolkit/packs/ast-grep.ts",
+      "packages/core/src/toolkit/packs/gitleaks.ts",
+      "packages/core/src/toolkit/packs/kubeconform.notices.json",
+      "packages/core/src/toolkit/packs/kubeconform.ts",
+      "packages/core/src/toolkit/packs/squawk.ts",
+      "packages/core/src/toolkit/runtimes/go.ts",
+      "packages/core/src/toolkit/runtimes/node.ts"
+    ],
+    "edges": [
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "../src/catalog",
+        "kind": "dynamic-import",
+        "target": "modules/backend-toolkit/src/catalog.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "../src/compatibility/cassandra",
+        "kind": "dynamic-import",
+        "target": "modules/backend-toolkit/src/compatibility/cassandra.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "../src/runtimes",
+        "kind": "dynamic-import",
+        "target": "modules/backend-toolkit/src/runtimes/index.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "./projection",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/script/projection.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/packs/actionlint",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/packs/actionlint.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/packs/ast-grep",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/packs/ast-grep.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/packs/gitleaks",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/packs/gitleaks.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/packs/kubeconform",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/packs/kubeconform.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/packs/squawk",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/packs/squawk.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/runtimes/go",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/runtimes/go.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "@orchestra/core/toolkit/runtimes/node",
+        "kind": "dynamic-import",
+        "target": "packages/core/src/toolkit/runtimes/node.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "gray-matter",
+        "kind": "import-statement",
+        "target": "locked:gray-matter@4.0.3"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "node:crypto",
+        "kind": "import-statement",
+        "target": "node:crypto"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "node:fs/promises",
+        "kind": "import-statement",
+        "target": "node:fs/promises"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "node:path",
+        "kind": "import-statement",
+        "target": "node:path"
+      },
+      {
+        "from": "modules/backend-toolkit/script/generate.ts",
+        "specifier": "node:url",
+        "kind": "import-statement",
+        "target": "node:url"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/buf",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/buf.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/controller-gen",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/controller-gen.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/datafusion-cli",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/datafusion-cli.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/datamodel-codegen",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/datamodel-codegen.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/gocqlx-schemagen",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/kiota",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/kiota.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/kopium",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/kopium.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/kysely-codegen",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/kysely-codegen.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/modelina",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/modelina.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/ogen",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/ogen.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/openapi-generator",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/openapi-generator.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/orval",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/orval.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/postgres-language-server",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/postgres-language-server.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/protoc-gen-es",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/protoc-gen-es.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/sqlc",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/sqlc.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/sqlglot",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/sqlglot.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "./packs/sqlx",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/sqlx.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "@orchestra/core/toolkit/packs/actionlint",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/packs/actionlint.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "@orchestra/core/toolkit/packs/ast-grep",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/packs/ast-grep.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "@orchestra/core/toolkit/packs/gitleaks",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/packs/gitleaks.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "@orchestra/core/toolkit/packs/kubeconform",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/packs/kubeconform.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/catalog.ts",
+        "specifier": "@orchestra/core/toolkit/packs/squawk",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/packs/squawk.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+        "specifier": "./datamodel-codegen.wheels",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+        "specifier": "./kysely-codegen.package-lock.json",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json"
+      },
+      {
+        "from": "modules/backend-toolkit/src/packs/modelina.ts",
+        "specifier": "./modelina.package-lock.json",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/modelina.package-lock.json"
+      },
+      {
+        "from": "modules/backend-toolkit/src/packs/orval.ts",
+        "specifier": "./orval.package-lock.json",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/orval.package-lock.json"
+      },
+      {
+        "from": "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+        "specifier": "./protoc-gen-es.package-lock.json",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json"
+      },
+      {
+        "from": "modules/backend-toolkit/src/runtimes/index.ts",
+        "specifier": "./java",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/runtimes/java.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/runtimes/index.ts",
+        "specifier": "./python",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/runtimes/python.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/runtimes/index.ts",
+        "specifier": "./rust",
+        "kind": "import-statement",
+        "target": "modules/backend-toolkit/src/runtimes/rust.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/runtimes/index.ts",
+        "specifier": "@orchestra/core/toolkit/runtimes/go",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/runtimes/go.ts"
+      },
+      {
+        "from": "modules/backend-toolkit/src/runtimes/index.ts",
+        "specifier": "@orchestra/core/toolkit/runtimes/node",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/runtimes/node.ts"
+      },
+      {
+        "from": "packages/core/src/backend-toolkit/notice-sources.ts",
+        "specifier": "./notice-sources",
+        "kind": "import-statement",
+        "target": "packages/core/src/backend-toolkit/notice-sources.ts"
+      },
+      {
+        "from": "packages/core/src/toolkit/packs/kubeconform.ts",
+        "specifier": "../../backend-toolkit/notice-sources",
+        "kind": "import-statement",
+        "target": "packages/core/src/backend-toolkit/notice-sources.ts"
+      },
+      {
+        "from": "packages/core/src/toolkit/packs/kubeconform.ts",
+        "specifier": "./kubeconform.notices.json",
+        "kind": "import-statement",
+        "target": "packages/core/src/toolkit/packs/kubeconform.notices.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "mode": "100644",
+      "bytes": 430789,
+      "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+      "blob": "5e4a8a76f16046b92235772832d01173179b8c57"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "mode": "100644",
+      "bytes": 11748,
+      "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+      "blob": "41c11087c517d85e92e2467b458fca9874fca50e"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "mode": "100644",
+      "bytes": 145,
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7"
+    }
+  ]
+}
