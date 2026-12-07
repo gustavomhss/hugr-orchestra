@@ -1499,3 +1499,45 @@ Run existing native artifact qualification on Linux glibc-with-musl and actual m
 ### Release order
 
 A31 and A32 may be authored immediately; A33 follows the exact protected-policy migration. A34 preserves the already published A29 fixture import. A35 owns the pure ELF helper and must retain the real glibc/musl qualification. A36 will receive a later freeze that records A33's actual composed policy blob and A27/A30's retained test imports. No A36 implementation is released by this freeze.
+
+## A26 recovery amendment — frozen current V2 and shared CSS expectations
+
+Frozen before the scroll change at parent `c6f85fa3686dab654ac17b90ccfb52fcf342c0cc`, tree `d1c9d16b91ecc45dff164db6d5f08f37a5282a46`, on 7 December 2026.
+
+### Preserved first result
+
+Focused production run 47870744248, job 146809197438, snapshot be0c8fe06c2368bf997a210979ca4dd00392b59b/tree a1133040e19fb6e83354b798492f042272981789 completed with 7 passes and 2 failures across the same nine cases, with no retry reported by the lead. The complete log remains in baselines/atlas-v2-first.log. Original authored bytes and metadata are preserved in a26/first-qualification/.
+
+The two failures are A26.1 selecting the absent optional recorded-actions section, and A26.2 expecting smooth scrolling from the V2 main container under no-preference. App canonical types separately failed at the optional memory access (TS18048); Core, Relay and Server results are reported by the lead as passing. None of these results is converted to a pass by this proposal.
+
+### Two already authorized source corrections
+
+1. A26.1 selects .atk-operation-receipts for the exact existing “Nothing recorded yet.” expectation. The workspace-content caller passes host receipts but no events prop, so .atk-recorded-actions is not mounted. The code-change filter, exact commit identity and review navigation are unchanged.
+2. A26.1 uses readManifest?.memory?.unreadable and still requires false. An absent memory field yields undefined and fails the assertion; no type cast or weakened expectation is introduced.
+
+### Scroll diagnosis and bounded amendment
+
+The production rule in packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css, blob 1fbcb262ecf48fc79c9ba419f923e641fb6d0894, explicitly sets .atlas-scope.atw-frame .atlas-main.atw-main to scroll-behavior:auto in all media modes. This exact blob is present both at frozen bfdd991bbe358812b36725d21f1dad40349772a4 and concurrent dev 22bdf847e9552c8fcfd722fcc22716de0f396882. It overrides the less-specific smooth base in atlas.css, blob bb6cafbb6869450884e83f06f69026dbfa5948d1; that base also has an explicit reduced-motion auto rule.
+
+This establishes an existing V2 source policy, not a new concurrent regression. It does not establish a broader design rationale. The first authored port incorrectly assumed that the legacy smooth baseline still applied to the V2 container.
+
+Frozen scope, preserving the A26.2 title and all nine test IDs:
+
+- Bind the actual mounted container using .atlas-main.atw-main; require auto under reduce and under no-preference, matching the existing V2 rule.
+- Preserve all three current looping-animation probes, their reduce:none assertions and all three positive no-preference animation-name assertions.
+- Add one explicitly test-owned CSS scroll probe with class atlas-main and a unique ID, nested inside the real Atlas scope, without atw-main, next to the existing three animation probes. Keep that same DOM node across the media change.
+- Apply no inline style, no test stylesheet and no product/class mutation. The probe receives the shipped atlas.css rule and shipped reduced-motion override. Require auto under reduce and smooth under no-preference on this separate probe. This is a computed-CSS media-rule proof, not a physical scrolling or animation-timing measurement.
+- Scope the evidence honestly: actual V2 scrolling remains auto in both modes; the separate probe proves the retained Atlas CSS smooth-to-auto media override. Do not claim the probe is an end-user V2 smooth-scrolling surface.
+- Preserve the same production request/config, nine complete cases, zero skips/only/fixme, no retry/deadline increase, unchanged private fixture and a subsequent full canonical Linux run obligation.
+
+Only the existing A26 spec may change for the two named corrections and this CSS probe. The private fixture remains byte-identical to e379d200899e998582fd81f2937216dcae492e7d. No production or configuration source is authorized.
+
+### Source pins
+
+- activity-workspace.tsx: 0bf62f4dbcb6b4f675bc81bea4c9d344bd244454
+- workspace-content.tsx: e628a5433bb2b703d84535d2532b7eb1cb9cbb14
+- activity-receipts.tsx: 9d10f33af5f49b11afee25473ae13364e14f1d00
+- v2/workspace.css: 1fbcb262ecf48fc79c9ba419f923e641fb6d0894
+- atlas.css: bb6cafbb6869450884e83f06f69026dbfa5948d1
+
+All read through GitHub MCP at exact refs. Local work is static text/hash only.
