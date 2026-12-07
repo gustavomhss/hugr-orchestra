@@ -6,6 +6,8 @@ The exploration workspace connects the structural catalogue, ownership, facts an
 
 The map places objects from left to right according to their dependencies. A dependency arrow means that its origin depends on its destination. Connected objects have space for their wires; objects without visible dependencies occupy a separate region. Containment remains available in the breadcrumb and Relationships panel.
 
+Links to distant objects and links that return to an earlier column follow continuous arcs above the cards. They meet the same side ports as nearby dependencies and leave room around taller cards. Selecting a relationship brings its stroke forward at crossings. Each card separates its name and declared purpose from the type and counts below, and its height grows with the visible content.
+
 Click an object, or press Enter or Space on it, to open its reader. This works the same way in Map, List and search results. The reader starts with the object's identity and declared purpose, including the purpose's original source. Relationships, sources and facts follow; ownership and context actions remain available below. Opening a reader preserves the scope, impact origin and explicitly chosen preparation target.
 
 When the workspace has room for both, the reader sits beside the map. Keyboard focus remains on the object while you compare nearby objects; **Read selected object** moves into the reader. In a narrower workspace, the reader becomes the main content and receives focus. Its return action restores Map, List or the search results you came from. The hidden exploration area is removed from keyboard navigation.
@@ -15,6 +17,8 @@ When browser magnification leaves very little vertical room, the investigation b
 Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return to an ancestor. Browser Back and Forward preserve meaningful navigation steps; scanning objects within the same visible exploration surface updates its current reading. Each scope retains its camera, page, detail and selection while the workspace remains open. Reopening the same object and revision retains its reader tab and scroll position.
 
 Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
+
+Zoom, fit and focus share the camera control row. When the map is reduced below reading scale, **Return to reading** occupies the row beneath them.
 
 On a touch screen, drag the map's empty space with one finger to pan. A two-finger pinch magnifies the browser page, including its controls and reading text, while preserving the map camera. Tap an object to read it; closing its reader returns to the map at the retained page magnification.
 

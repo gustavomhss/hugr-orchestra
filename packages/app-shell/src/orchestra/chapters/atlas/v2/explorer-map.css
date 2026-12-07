@@ -25,21 +25,26 @@
   --atmap-options-width: 220px;
   --atmap-wire-width: 2px;
   --atmap-wire-active-width: 2.5px;
+  --atmap-wire-clearance: 6px;
   --atmap-viewport-fallback: 70dvh;
   --atmap-stage: color-mix(in srgb, var(--mx-modal) 96%, var(--mx-strong));
   --atmap-node-surface: var(--mx-modal);
+  --atmap-node-footer: color-mix(in srgb, var(--mx-strong) 3%, var(--mx-modal));
   --atmap-node-line: color-mix(in srgb, var(--mx-strong) 20%, var(--mx-modal));
   --atmap-node-hover-line: color-mix(in srgb, var(--mx-strong) 34%, var(--mx-modal));
   --atmap-node-mark: color-mix(in srgb, var(--mx-strong) 6%, var(--mx-modal));
   --atmap-warm-mark: color-mix(in srgb, var(--mx-warm) 10%, var(--mx-modal));
   --atmap-accent-mark: color-mix(in srgb, var(--mx-blue) 10%, var(--mx-modal));
-  --atmap-node-selected: color-mix(in srgb, var(--mx-blue) 3%, var(--mx-modal));
+  --atmap-node-selected: color-mix(in srgb, var(--mx-blue) 3%, var(--atmap-node-surface));
   --atmap-node-related: color-mix(in srgb, var(--mx-blue) 65%, var(--atmap-node-line));
   --atmap-grid-dot: color-mix(in srgb, var(--mx-strong) 7%, transparent);
   --atmap-wire: color-mix(in srgb, var(--mx-strong) 60%, var(--mx-modal));
   --atmap-control-fill: color-mix(in srgb, var(--mx-strong) 3%, var(--mx-modal));
   --atmap-control-hover: color-mix(in srgb, var(--mx-strong) 6%, var(--mx-modal));
   --atmap-control-pressed: color-mix(in srgb, var(--mx-strong) 9%, var(--mx-modal));
+}
+html[data-color-scheme="dark"] .atv-explorer {
+  --atmap-node-surface: color-mix(in srgb, var(--mx-modal) 92%, var(--mx-strong));
 }
 
 /* A hosted Map combines scope and context in one row. Source details stay in disclosures. */
@@ -411,6 +416,15 @@
 .atv-explorer[data-presentation="map"] .atv-connectors g {
   pointer-events: visibleStroke;
 }
+.atv-explorer[data-presentation="map"] .atv-connectors .atv-relation-underlay {
+  fill: none;
+  stroke: var(--atmap-stage);
+  stroke-width: clamp(var(--atmap-wire-active-width), calc(var(--atmap-wire-clearance) * var(--atmap-zoom, 1)), var(--atmap-wire-clearance));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
 .atv-explorer[data-presentation="map"] .atv-connectors .atv-relation-line {
   stroke: var(--atmap-wire);
   stroke-width: var(--atmap-wire-width);
@@ -437,7 +451,7 @@
   min-block-size: 0;
   padding: var(--atmap-tight);
   border: var(--atmap-line) solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
+  border-radius: var(--orchestra-radius-lg);
   background: var(--mx-modal);
   box-shadow: var(--mx-card-shadow);
 }
@@ -613,7 +627,7 @@
   min-block-size: var(--atmap-control);
   padding: var(--atmap-tight);
   border: var(--atmap-line) solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
+  border-radius: var(--orchestra-radius-lg);
   background: var(--mx-modal);
   box-shadow: var(--mx-card-shadow);
   pointer-events: auto;
@@ -792,7 +806,7 @@
 .atv-explorer[data-presentation="map"] .atv-map-positioned-node .atv-node {
   min-block-size: var(--atmap-node-min-height);
   border-color: var(--atmap-node-line);
-  border-radius: var(--orchestra-radius-md);
+  border-radius: var(--orchestra-radius-lg);
   background: var(--atmap-node-surface);
   box-shadow: var(--mx-card-shadow);
   overflow: visible;
@@ -813,16 +827,16 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
+  justify-content: flex-start;
   min-block-size: var(--atmap-node-min-height);
-  gap: var(--atmap-small);
-  padding: var(--atmap-space);
+  gap: var(--atmap-inline);
+  padding: var(--atmap-space) var(--atmap-space) 0;
   border-radius: inherit;
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-title {
   display: flex;
   align-items: center;
-  gap: var(--atmap-inline);
+  gap: var(--atmap-content);
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-title strong {
   flex: 1;
@@ -840,6 +854,7 @@
   inline-size: var(--atmap-node-icon);
   block-size: var(--atmap-node-icon);
   min-block-size: 0;
+  border: var(--atmap-line) solid color-mix(in srgb, currentColor 18%, transparent);
   border-radius: var(--orchestra-radius-sm);
   background: var(--atmap-node-mark);
   color: var(--mx-dim);
@@ -873,7 +888,12 @@
   min-block-size: 0;
   flex-wrap: wrap;
   gap: var(--atmap-tight) var(--atmap-inline);
-  padding: 0;
+  margin: var(--atmap-small) calc(var(--atmap-space) * -1) 0;
+  padding: var(--atmap-inline) var(--atmap-space);
+  border-block-start: var(--atmap-line) solid var(--mx-line);
+  border-end-start-radius: calc(var(--orchestra-radius-lg) - var(--atmap-line));
+  border-end-end-radius: calc(var(--orchestra-radius-lg) - var(--atmap-line));
+  background: var(--atmap-node-footer);
   font-size: var(--orchestra-font-size-sm);
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta > span + span {
@@ -1052,6 +1072,9 @@
 .atv-explorer .atv-map-camera > .atv-map-restore-reading {
   flex-basis: 100%;
   inline-size: auto;
+  border-block-start: var(--atmap-line) solid var(--mx-line);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   color: var(--mx-blue);
   font-size: var(--orchestra-font-size-lg);
 }

@@ -1,8 +1,9 @@
 .atp-review-source {
   display: grid;
-  gap: 7px;
-  padding: 16px 18px;
-  margin-block-end: var(--atv-inset);
+  gap: 8px;
+  min-inline-size: 0;
+  padding: 16px;
+  margin-block-end: 20px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
@@ -11,7 +12,8 @@
 .atp-review-source strong {
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
-  font-weight: 600;
+  font-weight: 550;
+  line-height: 1.5;
 }
 
 .atp-review-source code,
@@ -24,6 +26,38 @@
 
 .atp-review-source small {
   color: var(--mx-dim);
+}
+
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria {
+  min-inline-size: 0;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria legend {
+  margin-block-end: 10px;
+  padding: 0;
+  font-size: var(--orchestra-font-size-lg);
+  font-weight: 500;
+}
+
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria label {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  line-height: 1.6;
+}
+
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria input {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 3px 0 0;
 }
 
 .atp-detail > .atp-review-note {
