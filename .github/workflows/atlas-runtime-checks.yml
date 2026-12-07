@@ -2,7 +2,7 @@ name: atlas-runtime-checks
 
 on:
   push:
-    branches: [atlas-platform-delivery, dev]
+    branches: [atlas-platform-delivery, atlas-apple-signing, dev]
     # A reviewed merge and later edits to this delivery factory receive their own source-bound checks.
     paths:
       - .github/workflows/atlas-runtime-checks.yml
@@ -59,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$GITHUB_REF" in
-            refs/heads/atlas-platform-delivery|refs/heads/dev) ;;
+            refs/heads/atlas-platform-delivery|refs/heads/atlas-apple-signing|refs/heads/dev) ;;
             *) echo 'Unexpected runtime-check ref'; exit 1 ;;
           esac
           if [ "$GITHUB_REF" = refs/heads/dev ]; then
@@ -103,6 +103,7 @@ jobs:
           set -euo pipefail
           nonce=$(node -p 'require("node:crypto").randomBytes(16).toString("hex")')
           files=(./test/atlas-node-runtime.test.ts ./test/npm-entrypoint.test.ts)
+          files+=(../../apps/desktop/test/atlas-platform-delivery/signing.test.ts)
           if [ "$RUNNER_OS" = Linux ]; then
             files+=(./test/capability-runtime.test.ts ./test/capability-runtime-metadata.test.ts
               ./test/backend-toolkit-target.test.ts ./test/backend-toolkit-packs.test.ts ./test/backend-toolkit-floors.test.ts
