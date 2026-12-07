@@ -1,0 +1,47 @@
+name: atlas-native-evidence-readonly
+on:
+  push:
+    branches: [atlas-native-evidence-47942059445]
+    paths: ['.github/workflows/atlas-native-evidence-readonly.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47942059445'
+          pattern: atlas-native-evidence-darwin-arm64-*-47942059445-1
+          path: evidence
+      - name: Verify retained originals and show bounded diagnostic evidence
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, json, hashlib, base64
+          expected = {
+            'darwin-arm64-dmg': ('84dd1dd1c749d0d460ae30aaedd6d1cb16479f47ea06caa17758f0c01e67342b', '6cc56d591de5ec555f135f525a594700bdd1812a49486db5fa51daa2ec6f9b4d'),
+            'darwin-arm64-zip': ('bc62c17b1aa67521cd8cc145b235624820678e93e5d61aa814528ea1a636913f', '7e102c808515200842323625aa55cc237df24a8d1534ff23886ac8a6f4ff9485'),
+          }
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for cell, (journey_hash, receipt_hash) in expected.items():
+              d = pathlib.Path('evidence') / ('atlas-native-evidence-' + cell + '-47942059445-1')
+              j, r = d/'journey.json', d/'INSTALL-RECEIPT.json'
+              assert sha(j) == journey_hash and sha(r) == receipt_hash
+              obj = json.loads(j.read_text())
+              print('VERIFIED',cell,sha(j),sha(r))
+              print('JOURNEY',json.dumps({k:obj.get(k) for k in ('completed','step','failure','pageErrors','observations')},ensure_ascii=True)[:18000])
+              print('ARTIFACTS',json.dumps([{'name':p.name,'bytes':p.stat().st_size,'sha256':sha(p)} for p in sorted(d.glob('*.png'))]))
+              print('ACTION_NAMES',json.dumps([a.get('name') for a in obj.get('actions',[])]))
+              if cell == 'darwin-arm64-dmg':
+                  shots = list(d.glob('*failure-original-state.png'))
+                  assert len(shots)==1
+                  data = shots[0].read_bytes()
+                  assert len(data) < 800000
+                  b64 = base64.b64encode(data).decode('ascii')
+                  for i in range(0,len(b64),3000):
+                      print('SHOT_CHUNK '+str(i//3000)+' '+b64[i:i+3000])
+          PY
