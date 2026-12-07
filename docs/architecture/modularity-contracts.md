@@ -2633,3 +2633,26 @@ After this freeze, change only turbo.json to add the package-specific @orchestra
 ## Qualification
 
 Require independent source review of the single task and exact preservation of all existing bytes. On Linux Actions, rerun the unchanged canonical boundary gate and run the Plugin task through the installed Turbo binary with cache bypass for this qualification. The complete Plugin test cases must execute under the same canonical script and CI guard. Keep the original failed run as evidence. Include this correction in the final composed cold Linux and fresh installed Linux source; a focused green result does not establish either full qualification.
+
+
+# A31/A38/A42 — composed type and native reporter recovery (frozen)
+
+## Source and observed evidence
+
+The composed source candidate is 70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9, tree 1d8610ab9fff065e06795515f15eedf42f2ef90c. Linux run 47890339455, type job 146878575257, ran all eight canonical typechecks. Desktop, Session UI, Core, CLI, Plugin and Server passed; App failed with TS6307 for the new public Janitor type owner omitted from its explicit E2E project input list; Script failed with TS2345 because unchecked array indexing makes the first Deno version output line statically optional. Plugin forced Turbo tests, its canonical compiler build and all SDK runtime witnesses succeeded independently. Preserve these original outcomes.
+
+Node 24 job 146878575205 and Node 20 job 146878575202 passed the six bootstrap cases and the real Electron Vite loader. The actual Node 24 smoke output used the spec reporter summary while the canonical workspace-bootstrap workflow requires exact TAP summary lines. Its command must choose TAP explicitly; count assertions must not be relaxed.
+
+Pinned source blobs: packages/app-shell/e2e/tsconfig.json 8a79accf370a0ffd3531e16575ebefee0af53511; packages/script/src/distribution-deno.ts 43108653dce5cee63a4350657f00c6f56a379f0c; .github/workflows/test.yml d5c95a6fa43a86f5eb45b1d6b67afaaefb0b15f2. Read-only context: App Janitor contract b998c468ce4aa780b5e73d52a439eacc44c3a5ca and Desktop preload types 25065fb628c674fa23b38e24f15db8770a3be864 remain unchanged.
+
+## Exact bounded edits after this freeze
+
+1. Add only ../src/janitor.ts to the explicit include list in the App E2E tsconfig. Preserve all existing list entries, strictness, references, rootDir and compiler options. Do not widen to a directory glob or suppress diagnostics.
+2. In requireDistributionDenoVersion only, pass the first split line with an empty-string nullish fallback to RegExp.test. For every string input the first split element already exists at runtime; empty and invalid versions must still reject through the same named error. Preserve regex, exact pinned version, download/admission/size/hash policy, errors and every other byte.
+3. In the canonical workspace-bootstrap command only, add the explicit native Node TAP test reporter argument. Preserve both Node versions, the same smoke file, pre-install assertions, all five exact summary checks, selectors and the five-minute deadline. Do not modify a qualification copy instead of the canonical source.
+
+These are three distinct recovery changes with an exact three-file product write set. The contract is frozen on the staged source before authorship; integration publication of A36/A45/A46 still requires their outstanding reader and runtime qualification.
+
+## Acceptance
+
+Require independent source review, exact inverse reconstruction of each original blob, and Linux qualification. Repeat the canonical App and Script typechecks; also run the required UI typecheck for the A40 public asset owner. Exercise the Deno version helper with its pinned version, wrong versions and empty output without changing the runtime policy. Run the canonical six-case bootstrap command and its unchanged exact TAP assertions under both Node 20.19.0 and 24.15.0 with no installed dependencies. Keep every prior failure and every independent green receipt. The final cold Linux caller must be regenerated from this corrected canonical workflow and still run the complete discovered suite, with no cached pass reuse. No test body, skip, retry, timeout, guard or ledger change is authorized.
