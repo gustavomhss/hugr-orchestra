@@ -4,6 +4,7 @@ import path from "path"
 import { ToolFailure } from "@orchestra/llm"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
+import { AgentV2 } from "../agent"
 import { Config } from "../config"
 import { makeLocationNode } from "../effect/app-node"
 import { FSUtil } from "../fs-util"
@@ -133,6 +134,7 @@ const layer = Layer.effectDiscard(
     const sessionProcess = yield* Effect.serviceOption(SessionProcess.Service)
     const pty = yield* Pty.Service
     const config = yield* Config.Service
+    const agents = yield* AgentV2.Service
     const permission = yield* PermissionV2.Service
     const location = yield* Location.Service
 
@@ -225,6 +227,8 @@ const layer = Layer.effectDiscard(
               // A background process outlives the call, so a profile that confines shells refuses it.
               if (input.background && (profile?.requireSandbox || profile?.sandbox?.enabled || profile?.sandbox?.readRoots))
                 return yield* new ToolSafety.Denied({ reason: "background-process-sandbox-unbound" })
+              if (input.background && Option.isNone(sessionProcess))
+                return yield* new ToolFailure({ message: "Session process registry is unavailable" })
               const projectDirectory = Project.isRoot(location.project.directory) ? location.directory : location.project.directory
               const environment = ToolSafetySandbox.environment()
               const useHostShell = process.platform !== "win32" && !input.background && !profile?.requireSandbox && !profile?.sandbox
@@ -245,16 +249,22 @@ const layer = Layer.effectDiscard(
                 neverTouch: profile?.neverTouch,
               }).pipe(Effect.provideService(FSUtil.Service, fs), Effect.provideService(AppProcess.Service, appProcess))
 
-              if (input.background) {
-                if (Option.isNone(sessionProcess))
-                  return yield* new ToolFailure({ message: "Session process registry is unavailable" })
+              const toolkit = (yield* agents.get(context.agent))?.toolkit === "backend"
+                ? yield* Effect.gen(function* () {
+                    const { BackendToolkit } = yield* Effect.promise(() => import("../backend-toolkit"))
+                    return yield* BackendToolkit.prepare(input.command, environment)
+                  })
+                : undefined
+              if (toolkit?.blocked) return yield* new ToolFailure({ message: toolkit.blocked })
+
+              if (input.background && Option.isSome(sessionProcess)) {
                 // The same confinement and environment scrub as a foreground call, kept open for the process's life.
                 const launched = yield* sessionProcess.value.launch({
                   sessionID: context.sessionID,
                   command,
                   title: input.command,
                   prepare: (command) =>
-                    ToolSafetySandbox.wrap(command, { prepareParents: true }).pipe(
+                    ToolSafetySandbox.wrap(command, { prepareParents: true, commandEnvironment: toolkit?.env }).pipe(
                       Effect.provideService(FSUtil.Service, fs),
                       Effect.provideService(ToolSafety.RuntimeProfile, profile),
                     ),
@@ -272,7 +282,7 @@ const layer = Layer.effectDiscard(
               const decoder = new TextDecoder()
               const result = yield* Effect.scoped(Effect.gen(function* () {
                 const inspector = OutputInspector.make()
-                const wrapped = yield* ToolSafetySandbox.wrap(command, { prepareParents: true }).pipe(
+                const wrapped = yield* ToolSafetySandbox.wrap(command, { prepareParents: true, commandEnvironment: toolkit?.env }).pipe(
                   Effect.provideService(FSUtil.Service, fs),
                   Effect.provideService(ToolSafety.RuntimeProfile, profile),
                 )
@@ -352,5 +362,5 @@ const layer = Layer.effectDiscard(
 export const node = makeLocationNode({
   name: "tool/bash",
   layer,
-  deps: [ToolRegistry.node, LocationMutation.node, Location.node, FSUtil.node, AppProcess.node, Config.node, PermissionV2.node, Pty.node],
+  deps: [ToolRegistry.node, LocationMutation.node, Location.node, FSUtil.node, AppProcess.node, Config.node, AgentV2.node, PermissionV2.node, Pty.node],
 })

@@ -346,7 +346,7 @@ const layer = Layer.effect(
           return settlement
         })
       const authorize = createHostedAuthorization({ isLastStep, stepTools, scoped, store, sessionID: session.id,
-        agentID: agent.id, mutations, permissions, tools, location, fs, scope: yield* Scope.Scope, relay,
+        agentID: agent.id, toolkit: agent.info?.toolkit, mutations, permissions, tools, location, fs, scope: yield* Scope.Scope, relay,
         beforeAllow: (input) => SessionRecovery.tool(db, attempt, { callID: input.callID,
           name: input.projectedName ?? input.safety?.tool ?? input.tool, executor: "host" }),
         refused: (input) => SessionRecovery.settleTool(db, attempt, input.callID, "failed", "Authorization refused before engine handoff"),

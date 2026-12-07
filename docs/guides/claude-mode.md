@@ -98,6 +98,10 @@ These follow from Claude Code running the model. None of them changes what you s
 - Built-in reading, editing and shell work still pass Orchestra's authorization gate. Orchestra-specific tools are served
   as `mcp__orchestra__*`, with their permissions settled by Orchestra's runner; selecting Claude Code is not permission
   bypass. See the [host's tool gate](../../modules/engine-adapters/claude-code/src/v2/host.ts#L152-L224).
+- For the backend seat, an authorized Bash command can use `$BACKEND_TOOLKIT_BIN/<engine>` to acquire and run a pinned
+  toolkit engine. Orchestra prepares the named engine and its dependencies, then supplies the command's toolkit
+  environment while retaining its current sandbox restrictions. If preparation returns a blocker, Bash does not run.
+  Claude Code still executes the shell command. See [Toolkit](tools.md#toolkit) for readiness and retry behavior.
 - When the agent reaches its provider-turn limit, its final turn can only return a response. Built-in tools, questions,
   tool discovery and Orchestra tools are all disabled for that turn, even when their usual permissions allow them.
 - Built-in file tools and Glob/Grep search roots use the physical Location for permission checks. An absolute path
