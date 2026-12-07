@@ -1,19 +1,49 @@
 name: "omni binaries"
 description: >-
   The hugr-omni addon and supervisor, release build, from the omni binary cache; built with cargo only on a miss.
-  Exports HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR. cache-warm saves the cache on dev; test-ci only restores it.
+  Exports HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR. Linux caches are isolated by observed image and glibc ABI.
 inputs:
   save:
-    description: "Save the cache after a miss (only cache-warm on dev)"
+    description: "Save after a miss (cache-warm on dev, or the isolated fix-omni-cache regression push)"
     required: false
     default: "false"
   artifact:
     description: "Use this same-run artifact instead of restoring or building locally"
     required: false
     default: ""
+outputs:
+  cache-key:
+    description: "Exact cache identity; empty when a same-run artifact was selected"
+    value: ${{ steps.identity.outputs.key }}
+  cache-abi:
+    description: "Observed Linux image/glibc identity, or native for the other platforms"
+    value: ${{ steps.identity.outputs.abi }}
+  cache-hit:
+    description: "Whether the exact compatible native cache entry was restored"
+    value: ${{ steps.restore.outputs.cache-hit }}
 runs:
   using: "composite"
   steps:
+    - name: Identify the native cache ABI
+      if: inputs.artifact == ''
+      id: identity
+      shell: bash
+      env:
+        OMNI_SOURCE_HASH: ${{ hashFiles('.github/actions/omni-binaries/action.yml', 'native/omni/crates/**', 'native/omni/Cargo.toml', 'native/omni/Cargo.lock', 'native/omni/rust-toolchain.toml', 'native/omni/.cargo/**', 'native/omni/bindings/node/src/**', 'native/omni/bindings/node/Cargo.toml', 'native/omni/bindings/node/build.rs') }}
+      run: |
+        set -euo pipefail
+        omni_abi=native
+        if [ "$RUNNER_OS" = Linux ]; then
+          # ImageOS is a runner shell variable, not an assumed expression-context entry.
+          omni_image="${ImageOS:-}"
+          [[ "$omni_image" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::Linux runner image identity is unavailable"; exit 1; }
+          omni_libc=$(getconf GNU_LIBC_VERSION)
+          [[ "$omni_libc" =~ ^glibc\ [0-9]+\.[0-9]+$ ]] || { echo "::error::Linux glibc ABI could not be identified"; exit 1; }
+          omni_abi="$omni_image-${omni_libc// /-}"
+        fi
+        [[ "$OMNI_SOURCE_HASH" =~ ^[a-f0-9]{64}$ ]] || { echo "::error::Native source identity is unavailable"; exit 1; }
+        printf 'abi=%s\nkey=%s\n' "$omni_abi" "omni-bin-v3-$RUNNER_OS-$RUNNER_ARCH-$omni_abi-$OMNI_SOURCE_HASH" >> "$GITHUB_OUTPUT"
+
     - name: Download same-run omni binaries
       if: inputs.artifact != ''
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -29,7 +59,7 @@ runs:
         path: |
           native/omni/target/release/*hugr_omni_node.*
           native/omni/target/release/hugr-omni-supervisor*
-        key: omni-bin-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/omni/crates/**', 'native/omni/Cargo.toml', 'native/omni/Cargo.lock', 'native/omni/rust-toolchain.toml', 'native/omni/.cargo/**', 'native/omni/bindings/node/src/**', 'native/omni/bindings/node/Cargo.toml', 'native/omni/bindings/node/build.rs') }}
+        key: ${{ steps.identity.outputs.key }}
 
     - name: Build omni binaries (cache miss)
       if: inputs.artifact == '' && steps.restore.outputs.cache-hit != 'true'
