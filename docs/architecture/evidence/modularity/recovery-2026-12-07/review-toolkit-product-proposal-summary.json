@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "finish_qualification",
+  "status": "DESIGN_APPROVED_FOR_CENTRAL_RATIFICATION_SOURCE_AND_RUNTIME_REVIEW_PENDING",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "commit": "0e93a454313ed33d89ed390d1eb6eea100a3b43f",
+    "parent": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "8fef036881d7504a7e47fcd21fdf103a6099d2df",
+    "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+    "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+    "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+    "bytes": 362235
+  },
+  "counters": {
+    "checks": 948,
+    "writePaths": 224,
+    "authoredScope": 218,
+    "centralDocument": 1,
+    "authoredProductAfterFreeze": 217,
+    "derived": 6,
+    "renames": 90,
+    "beforeBodies": 119,
+    "additionalSourceBodies": 103,
+    "totalIndependentMCPBodies": 222,
+    "sourceBytes": 3355380,
+    "skillFiles": 61,
+    "skillMarkdown": 60,
+    "skillBytes": 197464,
+    "testsRetained": 23,
+    "coreExportsBefore": 545,
+    "coreExportsAdded": 8,
+    "coreExportsAfter": 553
+  },
+  "findings": [
+    {
+      "severity": "editorial",
+      "location": "sourceEvidence.currentParentDelta.readOnlyUniquePaths",
+      "value": 94,
+      "meaning": "Union of the seven selected control/preservation groups, not a strictly read-only path count.",
+      "selectedGroupStrictReadOnly": 89,
+      "selectedGroupWriteOverlap": [
+        "package.json",
+        "packages/core/package.json",
+        "script/module-architecture.json",
+        "script/module-registry.json",
+        "script/skill-source-registry.json"
+      ],
+      "allAdditionalSourceBodies": 103,
+      "resolution": "Keep the reviewed proposal bytes exact; record this classification in the central ratification. No source pin, write permission or merge-disjointness result changes."
+    }
+  ],
+  "ratification": {
+    "canPreserveExactProposal": true,
+    "draftLabels": "Refer to the review proposal commit; the subsequent central amendment authorizes source authoring after freeze.",
+    "partition": "224 = 1 centrally authored contract +217 product authoring paths +6 derived outputs. The JSON carrier is separate migration metadata.",
+    "refresh": "At freeze, bind the actual source parent and explicitly account for the central contract change. Any other overlap needs refreshed affected pins or a bounded amendment."
+  },
+  "conclusions": [
+    "The selected design retains the single Core engine, defaults, References, Root, caller overrides and old public API; product data flows into Core only as deterministic generated data.",
+    "The consolidated addendum covers byte-derived provenance, the complete shared notice closure, fresh-process/missing-output bootstrap, strict serialization and computed keys, exact public unions, and the private Artifact alias without a ninth export.",
+    "All 119 before-image source bodies and 103 additional source bodies were independently read through MCP at P and rehashed; all declared blob/byte/SHA256 values matched.",
+    "All105 planned additions fall under absent product/generated/runtime roots; the complete61-skill tree was checked against independent Git-tree blob/mode metadata.",
+    "No product module, generator, test, typecheck or build was executed locally; no product postimage is approved by this design receipt."
+  ],
+  "pending": [
+    {
+      "id": "B1-source-review",
+      "purpose": "Independent review of every authored postimage, source-map inversion and exact closed scope before publication."
+    },
+    {
+      "id": "B2-lock",
+      "purpose": "Generate the new workspace lock in approved Linux Actions with pinned Bun; compare semantic workspace/package delta and preserve the prior SQLite lock recovery."
+    },
+    {
+      "id": "B3-render",
+      "purpose": "Run the real generator and skill-inventory producer in Linux, retain exact outputs, full source identity and the strict source-bound provenance receipt."
+    },
+    {
+      "id": "B4-determinism",
+      "purpose": "Two fresh-process renders and a same-checkout resolver bootstrap without outputs; compare all bytes and declared input/output sets."
+    },
+    {
+      "id": "B5-data-identity",
+      "purpose": "Baseline/candidate canonical data and order equality, catalogDigest/probation identity, shared 5 plus Node/Go object identity, namespaces/references/error classes, public exports and exact union type controls."
+    },
+    {
+      "id": "B6-consumers",
+      "purpose": "Run the 23 retained tests using canonical requests and the new producer tests/typecheck; preserve native/hosted and Windows process isolation where each existing suite requires it."
+    },
+    {
+      "id": "B7-producers",
+      "purpose": "Real temporary add, exclusive bump, shared bump routing, skills and floor commands; require exact writer paths/new catalog entry and preserve unrelated bytes/IDs."
+    },
+    {
+      "id": "B8-skills",
+      "purpose": "Compare all 61 Backend blobs/modes/relative keys, source and installed Backend tree/digest, extraction/recovery/grants,60 inventory records and exact authorized Maestro guide delta."
+    },
+    {
+      "id": "B9-boundaries",
+      "purpose": "Run unchanged canonical module/guard checks; whole-tracked reader inventory; value/type/package graphs and physical/projected SCC comparison with the explicit generated-source provenance map; prove no new Core-to-product edge or cycle."
+    },
+    {
+      "id": "B10-input-footprints",
+      "purpose": "Mutate a new skill/pin/source input and prove Turbo, Nix/dependency measurement, source catalog and generated provenance react; preserve generic remaining-specialists fixtures."
+    },
+    {
+      "id": "B11-published-check",
+      "purpose": "On the exact complete published candidate, run frozen install, generator --check and skill-inventory --check, then qualify affected integrated consumers before the separately reserved full cold and installed Linux gates."
+    }
+  ],
+  "sourceVerificationManifestSHA256": "7a2097e5745db98e42536946a8cab882146f883c56a4c318baa9f1d2dee94117",
+  "verification": {
+    "checkCount": 948,
+    "sourceManifestSHA256": "7a2097e5745db98e42536946a8cab882146f883c56a4c318baa9f1d2dee94117",
+    "fullReceiptSHA256": "a2a92198b63f09c88c324c09b10890c865a825e7f3e2e7b95dd4bd9335c81b42",
+    "fullReceiptBlob": "420f8dae95c1912a989d73e3aaa39b466a706cf7",
+    "fullReceiptBytes": 159521
+  }
+}

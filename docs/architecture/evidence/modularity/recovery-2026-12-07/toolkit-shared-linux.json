@@ -1,0 +1,101 @@
+{
+  "status": "PASS_SCOPED_LINUX",
+  "scope": "70-D-A shared Toolkit identity, compatibility, producer and inventory qualification",
+  "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "productTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "base": "28158ae2e53ce8533dc802842df97411038d571b",
+  "authoredCommit": "cedb907b07e6904a462cf69bfc1cfa34bb616b95",
+  "qualificationCommit": "9856908b5a576b799caac79e526e59cb0a4318a6",
+  "qualificationTree": "2f22e1cb64c43da06259068da241bd422d5755c8",
+  "workflowBlob": "feb9b1f47a3bf18435d89efd1736d3bad817b885",
+  "workflowSha256": "dd925d19777b02e07711f7958d9a57a4e7aad4add74f59d9bcc391c0e81e13e6",
+  "run": {
+    "id": 47916966262,
+    "jobId": 146969375553,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47916966262",
+    "conclusion": "success"
+  },
+  "cases": [
+    {
+      "name": "reversal-and-isolated-frozen-install",
+      "pass": true
+    },
+    {
+      "name": "canonical-boundary-owners",
+      "pass": true
+    },
+    {
+      "name": "value-graph-and-physical-scc",
+      "pass": true
+    },
+    {
+      "name": "baseline-runtime-and-history",
+      "pass": true
+    },
+    {
+      "name": "candidate-identities-catalog-and-prior-history",
+      "pass": true
+    },
+    {
+      "name": "restore-current-source-in-control-copy",
+      "pass": true
+    },
+    {
+      "name": "skills-generator-twice-byte-reproducibility",
+      "pass": true
+    },
+    {
+      "name": "producer-shared-bump-routing",
+      "pass": true
+    },
+    {
+      "name": "producer-backend-bump-routing",
+      "pass": true
+    },
+    {
+      "name": "producer-backend-add-real-barrel-entry",
+      "pass": true
+    },
+    {
+      "name": "producer-invalid-backend-skill-refusal",
+      "pass": true
+    },
+    {
+      "name": "closed-backend-and-generic-pack-type-controls",
+      "pass": true
+    },
+    {
+      "name": "existing-backend-and-review-tests",
+      "pass": true
+    },
+    {
+      "name": "whole-tracked-readers-and-sqlite-scan",
+      "pass": true
+    },
+    {
+      "name": "unchanged-product-and-control-copy",
+      "pass": true
+    }
+  ],
+  "requiredCases": 15,
+  "passed": 15,
+  "canonicalGates": {
+    "boundary": "success",
+    "coreTypecheck": "success",
+    "frozenSetup": "success",
+    "omniSetup": "success",
+    "finalIdentity": "success"
+  },
+  "logSha256": "25b29207eddb0fc9bdc0d085c7802adb94ec1b9781789c49447c178ecf003630",
+  "logUtf8Bytes": 678495,
+  "artifact": {
+    "id": 16103862754,
+    "bytes": 3332304,
+    "sha256": "57ea21b5c6e73790484c2b3e3a147d00d88f6b1ada80db0930ef11991def462f"
+  },
+  "limits": [
+    "Detailed artifact members are retained and await bounded independent receipt recovery.",
+    "SQLite reader classification and 90-C retention classification remain open.",
+    "This is the scoped A qualification, not the reserved final cold or installed Linux execution."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_APPROVED_RUNTIME_NOT_RUN",
+  "reviewer": "root",
+  "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "base": "28158ae2e53ce8533dc802842df97411038d571b",
+  "qualificationCommit": "9856908b5a576b799caac79e526e59cb0a4318a6",
+  "workflowBlob": "feb9b1f47a3bf18435d89efd1736d3bad817b885",
+  "workflowSha256": "dd925d19777b02e07711f7958d9a57a4e7aad4add74f59d9bcc391c0e81e13e6",
+  "sourcePins": {
+    "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "count": 53,
+    "verified": 53,
+    "errors": [],
+    "treeReads": 31
+  },
+  "reviewed": [
+    "Full controller, runtime probe and routing fixture",
+    "108-path reversal and exact restoration only in isolated clone",
+    "Own frozen installation; current lock and later corrections preserved",
+    "22 ordered defaults, shared reference identities, catalog and retained histories",
+    "Physical and normalized value-graph cycles with explicit analysis limits",
+    "Real add, bump routing and two skills-generation executions",
+    "Closed and generic type controls with exact negative diagnostics",
+    "Ten canonical test files; canonical child Bun formatting retained",
+    "All 15 cases, canonical gates and final source/reference/helper identities required",
+    "Whole tracked-file byte inventory; SQLite classification explicitly pending",
+    "No product source mutation; no retry or skipped-case relaxation"
+  ],
+  "findings": []
+}

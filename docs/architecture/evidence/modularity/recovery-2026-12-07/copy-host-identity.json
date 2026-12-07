@@ -1,0 +1,393 @@
+{
+  "format": 1,
+  "status": "PASSED_SCOPED_COPY_HOST_IDENTITY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run": 47907019543,
+  "job": 146934136995,
+  "originalFailure": {
+    "run": 47896701702,
+    "job": 146901100804,
+    "cause": "Qualification wrapper attempted private leaf via a deliberately absent package export; product public APIs were unchanged"
+  },
+  "zeroJobStartup": {
+    "run": 47899830164,
+    "status": "startup_failure",
+    "jobs": 0,
+    "retryRejected": true
+  },
+  "recovery": {
+    "snapshot": "fa9eb6df1cc4db32ac5f29c1148136571208485c",
+    "requestSha256": "0daad8ecf86b83fb507de45d0c00674eeb60065ba27a53b3e0c1ef6b08afc8c6",
+    "wrapperSha256": "732b4f3a8a3b275d29fc52a3c8d684334e753d17d5514d21a06b43e8669d3829",
+    "change": "Three private imports use exact owning file URLs; six private exports and wildcards remain absent. Public imports unchanged."
+  },
+  "admission": {
+    "candidate": "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9",
+    "productTree": "1d8610ab9fff065e06795515f15eedf42f2ef90c",
+    "snapshot": "fa9eb6df1cc4db32ac5f29c1148136571208485c",
+    "snapshotTree": "4a67c8326ae84932589e21b7ceb793d41bda1d4c",
+    "freeze": "614081bb674a7316b71aafcbde0697fcbde1d7ad",
+    "wrapper": "packages/core/test/modular-copy-host-identity.test.ts",
+    "wrapperSha256": "732b4f3a8a3b275d29fc52a3c8d684334e753d17d5514d21a06b43e8669d3829",
+    "request": {
+      "package": "core",
+      "directory": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/modular-copy-host-identity.test.ts",
+        "--timeout",
+        "300000"
+      ],
+      "env": {}
+    },
+    "requestSha256": "0daad8ecf86b83fb507de45d0c00674eeb60065ba27a53b3e0c1ef6b08afc8c6",
+    "deltaSha256": "d90accf5627a5db8e82fc466aa952863ce195d1840c8bb42c06658935cf4cca9",
+    "deltaEncoding": "SHA-256 of exact git diff bytes",
+    "sourcePins": {
+      "packages/core/src/project-copy.ts": "aa567d066a034db2c5a04aeead1a9074635a49d2",
+      "packages/core/src/project-copy/service.ts": "c58839494a7272b2fdc6186acb34e1593a104772",
+      "packages/core/src/project-copy/error.ts": "308d1bdfb2bc1c48add78b0fc2128aa0db56802f",
+      "packages/core/src/project-copy/strategies.ts": "30436ea6271897a775927e74fd33fb49f0a61345",
+      "packages/core/src/project/copy.ts": "364b75af824fc453596d68f93e24062e8ef46793",
+      "packages/core/src/project/copy-error.ts": "a1c71fdffc1ad50dac31cfcaf46b8b12eaf92ecf",
+      "packages/core/src/project/copy-strategies.ts": "7228c5c7bfa86c0a5a455160f1e06ac9305e2178",
+      "packages/core/src/host/session-execution.ts": "968240f2f934c15699f612730beb578a1ec340ae",
+      "packages/core/src/session/execution/local.ts": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+      "packages/core/src/location-services.ts": "9afd78a62598b3ae38b557fbcc0e023b54f01e82",
+      "packages/server/src/handlers/project-copy.ts": "2354273a934981693e87ac7b10950b485f3c0782",
+      "packages/server/src/routes.ts": "70ad073d310d48ddf01435807714645bf1650cf5",
+      "packages/core/package.json": "c342fec525cc15c26b523cad55d101b062c6add3",
+      "packages/core/src/effect/app-node.ts": "e8112f921ad7a7dcefbf6985c24995df1855c96b",
+      "packages/core/src/effect/layer-node.ts": "a61e5a75d80911111c24a1204e10e03edbf64bca",
+      "packages/schema/src/project-copy.ts": "850b87bcb35654013ad247ebf0fe0c0b03943739",
+      "packages/schema/src/project-directories.ts": "e6cbde86499bcc38afa52c55f5381ce337d110b9",
+      "packages/core/src/schema.ts": "c2dbf663b11e95b54e2ea5fd61c580d7b273bd91",
+      "packages/core/src/project.ts": "bbedbbf34cbc5b431538db37993c0cc0830fa393",
+      "packages/core/src/project/directories.ts": "8f5057bf77715e9f712f40ed99adadaaf00c14b3",
+      "packages/core/src/session/execution.ts": "3ed950f9413ae75e7d4cacb0323a983097d37575",
+      "packages/core/src/session/schema.ts": "7f9d46d97a61d7e661f319ec2eb5c47e663d64cd",
+      "packages/core/src/session/execution/fence.ts": "d015eb408fcab75ed66f3b0f7103b7c6b7fb5e70"
+    },
+    "provenancePins": {
+      ".github/workflows/test-ci.yml": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "packages/core/bunfig.toml": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "packages/core/test/preload.ts": "d23f2798fbbcf7fec5d91544e99907907f91f566",
+      "script/test-guard.ts": "75361bc45c254c9c61703fafa7b9b8648c68d5e3",
+      "script/test-omni-control.ts": "f4ce0a8f298d79a874262010bc2ac19ebf67a5dd",
+      "bun.lock": "5c32b20707d94637fe3cc0867d403975b82afbbd"
+    },
+    "frozenPins": {
+      "packages/core/src/project/copy.ts": "9cfd7e0e0cac1fbc7ab10a976bbea71959dbd948",
+      "packages/core/src/project/copy-error.ts": "308d1bdfb2bc1c48add78b0fc2128aa0db56802f",
+      "packages/core/src/project/copy-strategies.ts": "fa94021cc1ea49fa62a3f4c1b04a6dfe4d026518",
+      "packages/core/src/session/execution/local.ts": "82570dac923da9734aba868d279631ba6384b064"
+    },
+    "privateLeafExports": {
+      "omittedKeys": [
+        "./project/copy-error",
+        "./project/copy-strategies",
+        "./project-copy/service",
+        "./project-copy/error",
+        "./project-copy/strategies",
+        "./session/execution/fence"
+      ],
+      "wildcardExportsAbsent": true
+    },
+    "history": {
+      "shallowBefore": "true",
+      "fetchDepth": 32,
+      "boundedSeconds": 120,
+      "fetchedOnlyIfShallow": true,
+      "refsUnchanged": true
+    },
+    "frozenRuntimeExports": {
+      "copy": [
+        "Copy",
+        "CreateInput",
+        "DestinationExistsError",
+        "DirectoryUnavailableError",
+        "DuplicateStrategyError",
+        "Event",
+        "InvalidDirectoryError",
+        "ListEntry",
+        "NAME_SYSTEM",
+        "ProjectCopy",
+        "RefreshInput",
+        "RefreshResult",
+        "RemoveInput",
+        "Service",
+        "SourceDirectoryNotFoundError",
+        "StrategyID",
+        "StrategyUnavailableError",
+        "locationLayer",
+        "nameFromReply",
+        "namePrompt",
+        "node",
+        "refreshAfterBoot",
+        "refreshNode"
+      ],
+      "local": [
+        "SessionExecutionLocal",
+        "node"
+      ]
+    },
+    "bun": "1.3.14",
+    "typescript": "5.8.2"
+  },
+  "result": {
+    "candidate": "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9",
+    "productTree": "1d8610ab9fff065e06795515f15eedf42f2ef90c",
+    "snapshot": "fa9eb6df1cc4db32ac5f29c1148136571208485c",
+    "resolutions": [
+      {
+        "specifier": "@orchestra/core/project/copy",
+        "resolved": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/core/src/project/copy.ts"
+      },
+      {
+        "specifier": "@orchestra/core/project-copy",
+        "resolved": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/core/src/project-copy.ts"
+      },
+      {
+        "specifier": "@orchestra/core/session/execution/local",
+        "resolved": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/core/src/session/execution/local.ts"
+      },
+      {
+        "specifier": "@orchestra/core/host/session-execution",
+        "resolved": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/core/src/host/session-execution.ts"
+      }
+    ],
+    "copy": {
+      "exportKeys": [
+        "Copy",
+        "CreateInput",
+        "DestinationExistsError",
+        "DirectoryUnavailableError",
+        "DuplicateStrategyError",
+        "Event",
+        "InvalidDirectoryError",
+        "ListEntry",
+        "NAME_SYSTEM",
+        "ProjectCopy",
+        "RefreshInput",
+        "RefreshResult",
+        "RemoveInput",
+        "Service",
+        "SourceDirectoryNotFoundError",
+        "StrategyID",
+        "StrategyUnavailableError",
+        "locationLayer",
+        "nameFromReply",
+        "namePrompt",
+        "node",
+        "refreshAfterBoot",
+        "refreshNode"
+      ],
+      "canonicalNamespaceSelfIdentity": true,
+      "schemas": [
+        {
+          "name": "StrategyID",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        },
+        {
+          "name": "CreateInput",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        },
+        {
+          "name": "RemoveInput",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        },
+        {
+          "name": "Copy",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        },
+        {
+          "name": "RefreshInput",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        },
+        {
+          "name": "RefreshResult",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        },
+        {
+          "name": "ListEntry",
+          "strictSchemaAndAstIdentity": true,
+          "actualSchemaAcceptedAndDecoded": true
+        }
+      ],
+      "identifierEvidence": [
+        {
+          "name": "CreateInput",
+          "expected": "ProjectCopy.CreateInput",
+          "actual": "ProjectCopy.CreateInput"
+        },
+        {
+          "name": "RemoveInput",
+          "expected": "ProjectCopy.RemoveInput",
+          "actual": "ProjectCopy.RemoveInput"
+        },
+        {
+          "name": "Copy",
+          "expected": "ProjectCopy.Copy",
+          "actual": "ProjectCopy.Copy"
+        },
+        {
+          "name": "RefreshInput",
+          "expected": "ProjectCopy.RefreshInput",
+          "actual": "ProjectCopy.RefreshInput"
+        },
+        {
+          "name": "RefreshResult",
+          "expected": "ProjectCopy.RefreshResult",
+          "actual": "ProjectCopy.RefreshResult"
+        },
+        {
+          "name": "ListEntry",
+          "expected": "ProjectCopy.ListEntry",
+          "actual": "ProjectCopy.ListEntry"
+        }
+      ],
+      "errors": [
+        {
+          "name": "SourceDirectoryNotFoundError",
+          "tag": "ProjectCopy.SourceDirectoryNotFoundError",
+          "identifier": "ProjectCopy.SourceDirectoryNotFoundError",
+          "astIdentifier": "ProjectCopy.SourceDirectoryNotFoundError",
+          "strictConstructorAndAstIdentity": true,
+          "classAndSchemaAccepted": true,
+          "actualSchemaDecoding": true,
+          "wrongTagRejected": true
+        },
+        {
+          "name": "DestinationExistsError",
+          "tag": "ProjectCopy.DestinationExistsError",
+          "identifier": "ProjectCopy.DestinationExistsError",
+          "astIdentifier": "ProjectCopy.DestinationExistsError",
+          "strictConstructorAndAstIdentity": true,
+          "classAndSchemaAccepted": true,
+          "actualSchemaDecoding": true,
+          "wrongTagRejected": true
+        },
+        {
+          "name": "DirectoryUnavailableError",
+          "tag": "ProjectCopy.DirectoryUnavailableError",
+          "identifier": "ProjectCopy.DirectoryUnavailableError",
+          "astIdentifier": "ProjectCopy.DirectoryUnavailableError",
+          "strictConstructorAndAstIdentity": true,
+          "classAndSchemaAccepted": true,
+          "actualSchemaDecoding": true,
+          "wrongTagRejected": true
+        },
+        {
+          "name": "InvalidDirectoryError",
+          "tag": "ProjectCopy.InvalidDirectoryError",
+          "identifier": "ProjectCopy.InvalidDirectoryError",
+          "astIdentifier": "ProjectCopy.InvalidDirectoryError",
+          "strictConstructorAndAstIdentity": true,
+          "classAndSchemaAccepted": true,
+          "actualSchemaDecoding": true,
+          "wrongTagRejected": true
+        },
+        {
+          "name": "StrategyUnavailableError",
+          "tag": "ProjectCopy.StrategyUnavailableError",
+          "identifier": "ProjectCopy.StrategyUnavailableError",
+          "astIdentifier": "ProjectCopy.StrategyUnavailableError",
+          "strictConstructorAndAstIdentity": true,
+          "classAndSchemaAccepted": true,
+          "actualSchemaDecoding": true,
+          "wrongTagRejected": true
+        },
+        {
+          "name": "DuplicateStrategyError",
+          "tag": "ProjectCopy.DuplicateStrategyError",
+          "identifier": "ProjectCopy.DuplicateStrategyError",
+          "astIdentifier": "ProjectCopy.DuplicateStrategyError",
+          "strictConstructorAndAstIdentity": true,
+          "classAndSchemaAccepted": true,
+          "actualSchemaDecoding": true,
+          "wrongTagRejected": true
+        }
+      ],
+      "strategyFunctionIdentity": true,
+      "schemaEventIdentity": true,
+      "serviceKey": "@orchestra/ProjectCopy",
+      "tag": "location",
+      "nodeDependencies": [
+        "@orchestra/FileSystem",
+        "@orchestra/GitV2",
+        "@orchestra/ProjectDirectories",
+        "@orchestra/Event",
+        "@orchestra/v2/storage/Database"
+      ],
+      "refreshDependencies": [
+        "@orchestra/ProjectCopy",
+        "@orchestra/Location"
+      ],
+      "locationConsumerPositions": [
+        12,
+        13
+      ],
+      "oneNodeAndRefreshConsumer": true
+    },
+    "local": {
+      "exportKeys": [
+        "SessionExecutionLocal",
+        "node"
+      ],
+      "canonicalNamespaceSelfIdentity": true,
+      "nodeIdentity": true,
+      "serviceKey": "@orchestra/v2/SessionExecution",
+      "tag": "global",
+      "nodeDependencies": [
+        "@orchestra/v2/SessionStore",
+        "@orchestra/example/LocationServiceMap",
+        "@orchestra/v2/storage/Database",
+        "@orchestra/SessionExecutionFence"
+      ],
+      "portKind": "unbound",
+      "providerKind": "layer",
+      "distinctFromNoopImplementation": true,
+      "missingSessionSchemaTag": "SessionExecution.MissingSessionError",
+      "hostRejectsProviderContribution": true
+    },
+    "limits": "Binding/schema/node identity and real Host reservation only. No replacement service, layer acquisition, native spawn or lifecycle claim; real Core/Server suites and graph witness qualify those separately."
+  },
+  "finish": {
+    "candidate": "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9",
+    "productTree": "1d8610ab9fff065e06795515f15eedf42f2ef90c",
+    "snapshotTree": "4a67c8326ae84932589e21b7ceb793d41bda1d4c",
+    "after": {
+      "head": "fa9eb6df1cc4db32ac5f29c1148136571208485c",
+      "tree": "4a67c8326ae84932589e21b7ceb793d41bda1d4c",
+      "parent": "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9",
+      "trackedStatus": "",
+      "deltaSha256": "d90accf5627a5db8e82fc466aa952863ce195d1840c8bb42c06658935cf4cca9"
+    }
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "coverage": {
+      "copyExports": 23,
+      "schemas": 7,
+      "errorConstructors": 6,
+      "publicResolutions": 4
+    }
+  },
+  "log": {
+    "sha256": "442903c567e647c6c1c0f5d7f8b7e641b872a8f87fc86a74b9ab382c1edc0fda",
+    "encoding": "UTF-8 of complete decoded GitHub job log"
+  },
+  "limits": [
+    "Binding/schema/node identity and real Host reservation only. No replacement service, layer acquisition, native spawn or lifecycle claim; real Core/Server suites and graph witness qualify those separately.",
+    "Native spawn and lifecycle evidence remains in the separately qualified actual Core and Server suites; this identity wrapper does not replace it.",
+    "Proof is bound to candidate G and the exact source/provenance pins in admission. Later manifest and lock updates are separate changes."
+  ],
+  "localProductExecution": false
+}

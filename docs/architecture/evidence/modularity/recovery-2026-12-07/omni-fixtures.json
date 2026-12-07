@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "scope": "Canonical Omni pre-build fixture controls on Linux x64, Node 22",
+  "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "productTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "base": "28158ae2e53ce8533dc802842df97411038d571b",
+  "qualificationCommit": "46cd9875dc774da87f02e8ee0255a59baa3bac0b",
+  "qualificationTree": "4f22d460497c42c57d326a24b7c4f9d1697df100",
+  "workflowBlob": "cbe40c670898c2596cd403ddaa85a5edfbfb1adc",
+  "workflowSha256": "8dcb9cab910647477f695b4bc3c2570dad9d3210c23e44903190e83bfa318297",
+  "sourcePins": [
+    {
+      "path": ".github/workflows/omni-artifacts.yml",
+      "blob": "18a8ca1985d402490fdb1e0f0a09589dffc13e9b",
+      "bytes": 13676,
+      "sha256": "9339742c87df602c70b5eeb6016df47621f714f9692f00b0cb1b1f14032ce1f6"
+    },
+    {
+      "path": "native/omni/scripts/artifacts.node-smoke.mjs",
+      "blob": "81de1cb10c945c8cb10d6233011151a9e20fc03a",
+      "bytes": 16405,
+      "sha256": "520d85a4e1e219fe7ab6cd36022f4998780a224d64199c4f103812d83c20c1dc"
+    },
+    {
+      "path": "native/omni/bindings/node/npm/pack.mjs",
+      "blob": "06b1b552ccf8647d17c07932e344405447c36b54",
+      "bytes": 14129,
+      "sha256": "049d4a45cfbfefa322263bcafd03b206031dc1bb3ff7726bde1fb9e6d5b415cd"
+    },
+    {
+      "path": "native/omni/bindings/node/npm/vendor-conpty.mjs",
+      "blob": "6d859345f0570c2ab5b6322078df4813117e63c4",
+      "bytes": 3631,
+      "sha256": "a84ef796e0a398c1f4008efaf39a2609fa03921c13729d21c2b7b07f1c6f08cd"
+    },
+    {
+      "path": "native/omni/bindings/node/npm/verify.mjs",
+      "blob": "bc553c801bb5ebe589b9a9669d5d7bcfbc4fb7c0",
+      "bytes": 20479,
+      "sha256": "2ee13a2701632ef346d87effad499214f92fd887933cfb164b02a94dde506db4"
+    },
+    {
+      "path": "native/omni/bindings/node/npm-names.cjs",
+      "blob": "373f3383c583aa9a57076048e5f40187803a59aa",
+      "bytes": 376,
+      "sha256": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164"
+    },
+    {
+      "path": "native/omni/scripts/build-artifacts.mjs",
+      "blob": "8905e1dee36f4ba6b149979cd8f856c9c938a197",
+      "bytes": 14547,
+      "sha256": "7a67aa584ba059dc2a1cf9c9aa2265fca6ab9c39a81a0765e34502193b637108"
+    },
+    {
+      "path": "native/omni/scripts/vendor-conpty.json",
+      "blob": "84afa9bd0b1833b91a02e35829c3034e1e9b067c",
+      "bytes": 1590,
+      "sha256": "39e4e5db0296d5f974e355e7e1aa5b5ee14c98def01f9beabeb3aaaad1431f0c"
+    },
+    {
+      "path": "native/omni/bindings/node/package.json",
+      "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+      "bytes": 977,
+      "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59"
+    },
+    {
+      "path": "native/omni/bindings/node/npm/package.json",
+      "blob": "c7429eec3a06fe0b5c7fc39cdc78fe03864c9d36",
+      "bytes": 1322,
+      "sha256": "5d9c26a8559231016a37e2fe46ac98544909bf7ea505c0e25e95822b8725ad17"
+    },
+    {
+      "path": "native/omni/bindings/node/README.md",
+      "blob": "8efb4f621ecd4f7a4b9588a9295ecd3d8fdc9c28",
+      "bytes": 4687,
+      "sha256": "bb37c53dc476395258b62e4fa80ab508162655691f745858be3c885d8ca11a3c"
+    },
+    {
+      "path": "native/omni/LICENSE-MIT",
+      "blob": "732f302f865abcb11bd44768f0b7339a47903e14",
+      "bytes": 1080,
+      "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+    },
+    {
+      "path": "native/omni/LICENSE-APACHE",
+      "blob": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+      "bytes": 11358,
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "path": "native/omni/bindings/node/index.js",
+      "blob": "78ff156198e7c411b72cb60980def804a538378f",
+      "bytes": 19854,
+      "sha256": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d"
+    },
+    {
+      "path": "native/omni/bindings/node/index.d.ts",
+      "blob": "65690bd6074c0df73509a7ccd1159ad06006b088",
+      "bytes": 10695,
+      "sha256": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/main.cjs",
+      "blob": "beade5b3d8c6731b50b052779efb86a1347360b9",
+      "bytes": 13570,
+      "sha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/paths.cjs",
+      "blob": "c5468057ff53863a52cdcd0b0c84538007bba411",
+      "bytes": 1405,
+      "sha256": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/client.cjs",
+      "blob": "23fc9338465980ab49f120e72dc9a500106c5fff",
+      "bytes": 3659,
+      "sha256": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/resolve.cjs",
+      "blob": "9b25b1b25d970eeee598add485b55b6045c8c1cb",
+      "bytes": 2154,
+      "sha256": "560a0926181725fbab20aa0138abd71263c064b505c53467d7d5102b971793e9"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/install.cjs",
+      "blob": "e6f38e46df8861deef30bb713f7977d1b386eab0",
+      "bytes": 14474,
+      "sha256": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/units.cjs",
+      "blob": "3574892e7b6409948b3e61192fad7b104e793400",
+      "bytes": 2246,
+      "sha256": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/sessions.cjs",
+      "blob": "cd59584c6d91208b2be2c5d9cbe64c895b272b28",
+      "bytes": 6575,
+      "sha256": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/shell.cjs",
+      "blob": "26bd71b034f30f4f10ea0bbad370d5b6a97461c4",
+      "bytes": 12580,
+      "sha256": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201"
+    },
+    {
+      "path": "native/omni/bindings/node/cli/shell-files.cjs",
+      "blob": "92319b5914c9132be0307b67e08ebab2140e757d",
+      "bytes": 7283,
+      "sha256": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0"
+    }
+  ],
+  "run": {
+    "id": 47916964060,
+    "jobId": 146969369727,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47916964060",
+    "conclusion": "success"
+  },
+  "counts": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "runtime": {
+    "version": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "execPath": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+    "npm": "10.9.9",
+    "git": "git version 2.56.1",
+    "command": [
+      "node",
+      "--test",
+      "scripts/artifacts.node-smoke.mjs"
+    ],
+    "workingDirectory": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+    "fixtureMode": "canonical pre-build; HUGR_PROOF_REAL absent",
+    "canonicalWorkflowBlob": "18a8ca1985d402490fdb1e0f0a09589dffc13e9b"
+  },
+  "sourceUnchanged": true,
+  "logSha256": "0fa034a9ec09ae0c0f69bf99090ce423c1f15398ce4ff0963c05f08029e7f012",
+  "logUtf8Bytes": 227454,
+  "artifact": {
+    "id": 16102966895,
+    "bytes": 5130,
+    "sha256": "d08d5ee53c51c5f3ad8da7a8b1d9bb54c00885bf453bea559a02bd746b856106",
+    "expires": "2027-01-06T20:57:04Z"
+  },
+  "limits": [
+    "This pre-build fixture suite does not execute fresh shipped-binary mutation cases or qualify Darwin's tar branch.",
+    "Native runtime qualifications remain separate; bounded receipt recovery is pending for the retained artifact members."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "Linux canonical execution and boundary tests for the distribution bundle fixture correction",
+  "product": "e6ff5069847f63b4a9535e28b6945ee68daa1fed",
+  "productTree": "ae9ed98d7f0e3d554335c82e0b08902b24651428",
+  "qualificationCommit": "06b861bd3441ac6c0b2231b18e9c69319dcf72a9",
+  "qualificationTree": "4370c8e7b8af7a643613633c835fef1a57d15371",
+  "workflow": {
+    "path": ".github/workflows/test-ci.yml",
+    "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+    "unchanged": true
+  },
+  "run": {
+    "id": 47912093362,
+    "jobId": 146952046675,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47912093362"
+  },
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "runner": "bun",
+    "args": [
+      "./test/distribution-bundle-execution.test.ts",
+      "./test/distribution-bundle-boundaries.test.ts"
+    ],
+    "env": {
+      "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "strict"
+    }
+  },
+  "sourcePins": [
+    {
+      "path": "packages/core/test/distribution-bundle-execution.test.ts",
+      "blob": "185cc0e06fd075b1030f046f024c5d4c7390a1e9"
+    },
+    {
+      "path": "packages/core/test/distribution-bundle-boundaries.test.ts",
+      "blob": "77584b66723a615e0ce9a81cdec431dcca647673"
+    }
+  ],
+  "fixtureBlob": "feb63c08e5d27abf53a4341ee007aa7430c0d2cb",
+  "counts": {
+    "pass": 83,
+    "fail": 0,
+    "assertions": 98,
+    "files": 2,
+    "declaringTests": 82,
+    "omniSpawns": 107,
+    "delegated": 0
+  },
+  "runtime": {
+    "os": "Linux",
+    "arch": "x64",
+    "bun": "1.3.14",
+    "requestValidatorNode": "24.15.0",
+    "setupNode": "24.22.3"
+  },
+  "logSha256": "d02c075df35bd84ce9923f31a405474539112427c136cf9e535cd1a777d9a193",
+  "logUtf8Bytes": 84304,
+  "limits": [
+    "This qualifies the two selected fixture suites, not the final full cold or installed Linux gates.",
+    "The later Atlas dev merge is disjoint from these qualified source pins."
+  ]
+}

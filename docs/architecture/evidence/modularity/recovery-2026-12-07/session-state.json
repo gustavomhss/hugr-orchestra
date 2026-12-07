@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "status": "IN_PROGRESS",
+  "task": "Frangonildo session recovery and modular closure",
+  "repository": "gustavomhss/hugr-orchestra",
+  "date": "2026-12-07",
+  "working": {
+    "sha": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+    "tree": "26578e9303cc84a1980866150e2c488168a46fd2",
+    "parents": [
+      "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "28158ae2e53ce8533dc802842df97411038d571b",
+    "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+    "status": "B_CONTRACT_FROZEN_SOURCE_AUTHORSHIP_AUTHORIZED",
+    "contractBlob": "76ae01affb70424c514eaa1a0a999583aded9f5b"
+  },
+  "originalIntegration": {
+    "branch": "modular-closure",
+    "commit": "70c6999891179bbdf1e2be843854d8d8f8e8c60c",
+    "unchanged": true
+  },
+  "completed": [
+    "Shared Toolkit source published and scoped Linux qualification passed",
+    "Unused SQLite workspace removed; generated lock integrated; retained adapters qualified",
+    "Six fixture corrections and three navigation/exercise documents published",
+    "Ten incoming Atlas dev paths preserved exactly",
+    "Distribution, hosted/source and Omni fixture qualifications passed",
+    "Backend product contract frozen before source authorship after independent review"
+  ],
+  "pending": [
+    "Backend product implementation within the frozen 217 source writers",
+    "Linux-only generation of six B derived outputs and scoped compatibility qualification",
+    "Settings development/production and strategies R18 controls",
+    "Preload-cache runtime hash witness after final source inputs settle",
+    "90-C complete current file and recovery classification",
+    "90-E real unfamiliar human exercise",
+    "Real authorized review of seven protected paths",
+    "Final complete cold Linux and fresh installed Linux gates; integration only after green"
+  ],
+  "environment": {
+    "localExecutor": "offline",
+    "repositoryAccess": "GitHub MCP",
+    "productExecution": "Linux GitHub Actions only",
+    "latestDiskJournalUpdated": false
+  },
+  "proposalB": {
+    "commit": "0e93a454313ed33d89ed390d1eb6eea100a3b43f",
+    "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+    "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+    "status": "CENTRALLY_FROZEN_SOURCE_AUTHORSHIP_IN_PROGRESS",
+    "freeze": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+    "freezeTree": "26578e9303cc84a1980866150e2c488168a46fd2",
+    "independentReviewCommit": "6c4347f7aa7c4586c0e6cdbd7c436e1f9553505a"
+  },
+  "humanExercise": {
+    "path": "docs/architecture/evidence/modularity/cold-human-exercise.md",
+    "status": "PREPARED_NOT_RUN"
+  }
+}

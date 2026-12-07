@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "Linux canonical hosted and source fixture tests after explicit caller PATH correction",
+  "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "productTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "qualificationCommit": "84226410085ee5d1d04e6967ff62796664417dd1",
+  "qualificationTree": "95414d486565187104640f3769ff47962176c2d7",
+  "workflow": {
+    "path": ".github/workflows/test-ci.yml",
+    "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+    "unchanged": true
+  },
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "runner": "bun",
+    "args": [
+      "./test/backend-toolkit-hosted.test.ts",
+      "./test/backend-toolkit-source.test.ts"
+    ],
+    "env": {
+      "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "strict"
+    }
+  },
+  "sourcePins": [
+    {
+      "path": "packages/core/test/backend-toolkit-hosted.test.ts",
+      "blob": "8e186c05a7330e0b809eb7e43ce6f734615f0dc0"
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-source.test.ts",
+      "blob": "09c29ecc97323e5d7217b2da4f019ba1fb60495d"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558"
+    }
+  ],
+  "run": {
+    "id": 47917165455,
+    "jobId": 146970092486,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47917165455",
+    "conclusion": "success"
+  },
+  "counts": {
+    "pass": 12,
+    "fail": 0,
+    "assertions": 69,
+    "files": 2,
+    "omniSpawns": 20,
+    "delegated": 0
+  },
+  "runtime": {
+    "os": "Linux",
+    "bun": "1.3.14",
+    "requestValidatorNode": "24.15.0",
+    "setupNode": "24.22.3"
+  },
+  "logSha256": "9e6b2c181192a1e1bf796005766cd3373962bcce0de844c497da66e4258c33f4",
+  "logUtf8Bytes": 75585,
+  "limits": [
+    "This is the bounded fixture qualification; final cold and installed Linux remain pending."
+  ]
+}

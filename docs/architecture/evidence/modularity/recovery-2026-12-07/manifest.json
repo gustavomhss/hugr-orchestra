@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "workingProduct": "3294e0bc3a7336668e3e18292ac75a70bc48c5c5",
+  "qualifiedProduct": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "files": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
+      "sha256": "f201730d7a4baecaa26fa60c8f418717faeddf913400022486d4808aa788f5cc",
+      "bytes": 15208
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-lock-integration.json",
+      "sha256": "deec7548d934037508c1293f0fb7de7de035b9ca35a2c1e77032e07bcc7e7c59",
+      "bytes": 10542
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-adapter-runtime.json",
+      "sha256": "85d178d719c97b6f00b5c7e124ce053ad8f4ef1bec0da435c15811ceea715420",
+      "bytes": 5504
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
+      "sha256": "1d3853029f0d565edb5fb90724d015b1503f10614829c5e62ac185254aae4c36",
+      "bytes": 1989
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/hosted-source-fixtures.json",
+      "sha256": "0c9c18c4bd689ab18095cc38bbd81b81f179fd454ea872a90622aada3120d37d",
+      "bytes": 1876
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/omni-fixtures.json",
+      "sha256": "4c58d8445a8de17284016c90debaaba70df499f830b1494c31fbe730b65cf22c",
+      "bytes": 7551
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-shared-linux.json",
+      "sha256": "816dfb5963973512b2e202879ede4b9178958fea4e5d6c91fc24bad31c93e03f",
+      "bytes": 2894
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-shared-workflow.json",
+      "sha256": "b50c564736345fe8199600ba6b2ac3f289f283fc03ee482a2540ae252bfbf4a7",
+      "bytes": 1537
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
+      "sha256": "6424f65f3f49f81942660c3e143719c05717da3650ba1755ab1077edcf1ea144",
+      "bytes": 1033
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
+      "sha256": "812a486e2645b10b5bec8f94534b9729ac7f787aa21d253e0579e881960b47d4",
+      "bytes": 2680
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-proposal.json",
+      "sha256": "a2a92198b63f09c88c324c09b10890c865a825e7f3e2e7b95dd4bd9335c81b42",
+      "bytes": 159521
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-proposal-summary.json",
+      "sha256": "c29e467ce24a142b9b8f8d5daea40ca16301457e1cd16a97da8d27856f5d0438",
+      "bytes": 6466
+    }
+  ]
+}

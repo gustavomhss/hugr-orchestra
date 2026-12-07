@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "status": "PASSED_SCOPED_SQLITE_RUNTIME",
+  "product": "a5cf13848f72b114ba604e2083fad240c495b06a",
+  "productTree": "b4a73a5112fe5e1801971b1276138f2f1e270158",
+  "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+  "unchangedAdapterPins": [
+    {
+      "path": "packages/core/src/database/sqlite.node.ts",
+      "gitBlob": "53635360ab14b0fe93bf8d388e7811e65b0552fc"
+    },
+    {
+      "path": "packages/core/src/database/sqlite.bun.ts",
+      "gitBlob": "b2bc802d3215ff3d6276544240169adaf1663a98"
+    },
+    {
+      "path": "packages/core/src/database/sqlite.ts",
+      "gitBlob": "4ff24e50b7fa4c7ee1ecfdb7c371823710efd71d"
+    }
+  ],
+  "bun": {
+    "snapshot": "71d8ab4e4c933dd10ea2fc68450787fc43517a95",
+    "run": 47909273327,
+    "job": 146942013843,
+    "passed": 30,
+    "failed": 0,
+    "assertions": 355,
+    "sourceFiles": {
+      "path": "frangonildo-all/qualification-sqlite-runtime/request-bun.json",
+      "sha256": "b3ef8f98e2c50c7acdb22799e61f6269d7f8c209435f7aba963b95d5926e9aa5"
+    },
+    "selection": [
+      "./test/database-sqlite.test.ts",
+      "./test/database-sqlite-preparation.test.ts",
+      "./test/database-vacuum-reader.test.ts"
+    ]
+  },
+  "node": {
+    "snapshot": "67e4f6c03e215519f763a1fdf5fc63fd33707f06",
+    "run": 47909283621,
+    "job": 146942049416,
+    "proof": {
+      "kind": "migration-vacuum-node-proof",
+      "node": "v24.22.3",
+      "platform": "linux",
+      "results": [
+        {
+          "mode": "wal",
+          "rollback": false,
+          "steps": [
+            "writer-immediate",
+            "reader-captured",
+            "reader-closed",
+            "writer-mutated",
+            "writer-committed"
+          ]
+        },
+        {
+          "mode": "wal",
+          "rollback": true,
+          "steps": [
+            "writer-immediate",
+            "reader-captured",
+            "reader-closed",
+            "writer-mutated",
+            "writer-rolled-back"
+          ]
+        },
+        {
+          "mode": "delete",
+          "rollback": false,
+          "steps": [
+            "writer-immediate",
+            "reader-captured",
+            "reader-closed",
+            "writer-mutated",
+            "writer-committed"
+          ]
+        },
+        {
+          "mode": "delete",
+          "rollback": true,
+          "steps": [
+            "writer-immediate",
+            "reader-captured",
+            "reader-closed",
+            "writer-mutated",
+            "writer-rolled-back"
+          ]
+        }
+      ]
+    },
+    "canonicalSourceDeadlineMs": 8000,
+    "canonicalBuildDeadlineMs": 6000,
+    "selection": [
+      "./test/database-vacuum-reader.node-smoke.mjs"
+    ],
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "sourcePins": [
+    {
+      "path": "packages/core/test/database-sqlite.test.ts",
+      "gitBlob": "6c0aa0cb0862630c3d6acdb6cadf79c37ef313a9"
+    },
+    {
+      "path": "packages/core/test/database-sqlite-preparation.test.ts",
+      "gitBlob": "d36779fc2eb0f73d96d674b2f65b955c80dca662"
+    },
+    {
+      "path": "packages/core/test/database-vacuum-reader.node-smoke.mjs",
+      "gitBlob": "53fab7bfe3098e62f3f0980b3814ebd51bf6b4d2"
+    },
+    {
+      "path": "packages/core/test/database-vacuum-reader.test.ts",
+      "gitBlob": "a4d57047bbbf1f65c0791eafe01015b381211c9f"
+    },
+    {
+      "path": "packages/core/test/fixture/database-vacuum-node.ts",
+      "gitBlob": "f057c5d2a60719667ca2c74107d241d8ed7d7312"
+    },
+    {
+      "path": "packages/core/package.json",
+      "gitBlob": "fe476022b6a30e3177ee9a08073b087271af0e08"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "gitBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "gitBlob": "ee11c5cada267630482741772f89f3dde8be85de"
+    },
+    {
+      "path": "packages/core/test/fixture/database-vacuum-proof.ts",
+      "gitBlob": "f21b3d374dff20760142b840b7d060c5ef628ea3"
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "gitBlob": "a963eb8de2b4dd70f4b18e77147ab337040b7227"
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "gitBlob": "c15b923caee7d8d58c5550a95339d6c6cdbebb35"
+    },
+    {
+      "path": "packages/core/src/database/sqlite.node.ts",
+      "gitBlob": "53635360ab14b0fe93bf8d388e7811e65b0552fc"
+    },
+    {
+      "path": "packages/core/src/database/sqlite.bun.ts",
+      "gitBlob": "b2bc802d3215ff3d6276544240169adaf1663a98"
+    },
+    {
+      "path": "packages/core/src/database/sqlite.ts",
+      "gitBlob": "4ff24e50b7fa4c7ee1ecfdb7c371823710efd71d"
+    },
+    {
+      "path": "packages/core/src/omni.ts",
+      "gitBlob": "afbaf3773db113d294957e46b4aec298509dc6e7"
+    }
+  ],
+  "limits": [
+    "Whole-tracked nominal reference inventory remains pending in the toolkit A qualification driver.",
+    "The final complete source and installed application suites are not covered by these scoped database tests.",
+    "Node runtime version is the actual reported v24.22.3; no claim that this canonical test-ci lane used the separate lock-generator's v24.15.0 pin."
+  ],
+  "localProductExecution": false,
+  "logHashes": {
+    "bun": {
+      "sha256": "73719f36479c3207ad3db6ecc155c0d6ab4f64bf79144d51a089cba535d1380f",
+      "encoding": "UTF-8 of full decoded GitHub job log"
+    },
+    "node": {
+      "sha256": "608fa70d37d4366f43432e6a425c4bd6eebb301b2262abf3b54048d38199bcb1",
+      "encoding": "UTF-8 of full decoded GitHub job log"
+    }
+  }
+}

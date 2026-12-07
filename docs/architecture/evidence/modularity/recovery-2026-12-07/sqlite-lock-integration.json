@@ -1,0 +1,346 @@
+{
+  "status": "GENERATED_REVIEWED_AND_INTEGRATED",
+  "productBefore": "cedb907b07e6904a462cf69bfc1cfa34bb616b95",
+  "treeBefore": "f7750114868ab695b93e0c2e55d308ed543a08d3",
+  "integrationCommit": "cde90ea05b42b9652ab7b474e4f909bb651fc0a2",
+  "integrationTree": "de17e1d8f2bcadc62af564eb3432c8e486a977c1",
+  "run": {
+    "id": 47907014949,
+    "jobId": 146934120587,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47907014949",
+    "conclusion": "success"
+  },
+  "generatedLock": {
+    "bytes": 497726,
+    "gitBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+    "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147"
+  },
+  "semanticDeletions": [
+    [
+      "workspaces",
+      "packages/effect-sqlite-node"
+    ],
+    [
+      "workspaces",
+      "packages/core",
+      "dependencies",
+      "@orchestra/effect-sqlite-node"
+    ],
+    [
+      "packages",
+      "@orchestra/effect-sqlite-node"
+    ]
+  ],
+  "generationReceiptSha256": "92bb4d89829f5dc2479a73498a64888321ab7c71d1eb495bdb455168535386f7",
+  "sourceManifestPins": [
+    {
+      "path": "apps/cli/package.json",
+      "gitBlob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "mode": "100644"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "gitBlob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+      "mode": "100644"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/package.json",
+      "gitBlob": "0452e56c1e0ec12385303a89da13bb78c12a4166",
+      "mode": "100644"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/package.json",
+      "gitBlob": "0452e56c1e0ec12385303a89da13bb78c12a4166",
+      "mode": "100644"
+    },
+    {
+      "path": "apps/storybook/package.json",
+      "gitBlob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+      "mode": "100644"
+    },
+    {
+      "path": "apps/web/package.json",
+      "gitBlob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/app-dock/package.json",
+      "gitBlob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "gitBlob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/package.json",
+      "gitBlob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/package.json",
+      "gitBlob": "a18f668a4aa10741bc8d9244425cf2c210423336",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/cli/package.json",
+      "gitBlob": "a7fe61cdbb50429cd107b55c6f2458013fae0902",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/contracts/package.json",
+      "gitBlob": "4e89aca093bd8cd739fbd12f107d01fb5220268e",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/package.json",
+      "gitBlob": "5e7425adbb29116606daf98a79f7b678567ef3a3",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/e2e/package.json",
+      "gitBlob": "e192f8bffb060e9584b680da0d60a74ead303c57",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/genesis/package.json",
+      "gitBlob": "7a2a4b5d55d149d988a34e32f010df65a4ca8c8e",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/grounding/package.json",
+      "gitBlob": "5e4d273e2b29e1ba719ffb4af899506b12227803",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/index/package.json",
+      "gitBlob": "e4b2304524e68731eb396e5efd8ee6fa1600122b",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/kernel/package.json",
+      "gitBlob": "1799fc90de0718d074ea15e054ab3d4ea280e213",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/knowledge/package.json",
+      "gitBlob": "0e706f1c80b6481c92520ca0e7d2870adb990fe5",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/mcp-server/package.json",
+      "gitBlob": "5a5b4a3cc091992016b1f359e8d62a6c88756add",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/memory/package.json",
+      "gitBlob": "2a8781c17f14b1a3f951e10d2cd9e87e44e4d22c",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/persist/package.json",
+      "gitBlob": "9c4c657b599d6e067247e63259230033e9354100",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/retrieval/package.json",
+      "gitBlob": "f59d414ae65ceec9b744d84b487aad260a08c7fa",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/packages/tools/package.json",
+      "gitBlob": "9d0d62b42e43f56afb1352c6ae31450ca2aab060",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/capability-assets/package.json",
+      "gitBlob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/continuity/package.json",
+      "gitBlob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/package.json",
+      "gitBlob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/janitor/package.json",
+      "gitBlob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/arsenal/package.json",
+      "gitBlob": "a50f9b80bcd1b29248857274d2a277141404156c",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/coordination/package.json",
+      "gitBlob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/rag-studio/package.json",
+      "gitBlob": "420603033b4159579b36d926e72d5d61d10328fc",
+      "mode": "100644"
+    },
+    {
+      "path": "modules/relay/package.json",
+      "gitBlob": "6365d9a29d5d708a8286b63afed8971674277d90",
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/bindings/node/npm/package.json",
+      "gitBlob": "c7429eec3a06fe0b5c7fc39cdc78fe03864c9d36",
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/bindings/node/package.json",
+      "gitBlob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/campaign/package.json",
+      "gitBlob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/qa/vite/package.json",
+      "gitBlob": "fd04a77c81c6dbbf7f9e9fb1894ea73a8eb91d63",
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/scripts/readme-check/fixture/package.json",
+      "gitBlob": "f01a0f86e6de3abdad804844eabaac2ee97ce06c",
+      "mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "gitBlob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/client/package.json",
+      "gitBlob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/codemode/package.json",
+      "gitBlob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/package.json",
+      "gitBlob": "fe476022b6a30e3177ee9a08073b087271af0e08",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/test/fixture/lucy-dependency-probe/external/nested/package.json",
+      "gitBlob": "da73b9aa4adf94ddf5d9218c3049491089c07679",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/test/fixture/lucy-dependency-probe/external/only-live/package.json",
+      "gitBlob": "ada1f9888c6f78712091e55411efc2c9245fb397",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/test/fixture/lucy-dependency-probe/external/ordinary/package.json",
+      "gitBlob": "0cf2070db1827be3a486247da1d0f5926ba5f2e6",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/test/fixture/lucy-dependency-probe/package.json",
+      "gitBlob": "4c4920652afcc93eba99b41f869f8040af8da590",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/package.json",
+      "gitBlob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/llm/package.json",
+      "gitBlob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/plugin/package.json",
+      "gitBlob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "gitBlob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/schema/package.json",
+      "gitBlob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/package.json",
+      "gitBlob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/sdk-next/package.json",
+      "gitBlob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/server/package.json",
+      "gitBlob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "gitBlob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/tui/package.json",
+      "gitBlob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/ui/package.json",
+      "gitBlob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+      "mode": "100644"
+    },
+    {
+      "path": "tooling/http-recorder/package.json",
+      "gitBlob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "mode": "100644"
+    },
+    {
+      "path": "tooling/httpapi-codegen/package.json",
+      "gitBlob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+      "mode": "100644"
+    }
+  ],
+  "removedWorkspaceAbsent": true,
+  "rootReview": {
+    "manifestPins": 59,
+    "nonrecursiveTrees": 76,
+    "allNineCommandTranscriptsRehashed": true
+  },
+  "artifact": {
+    "id": 16097792832,
+    "sha256": "f4cd2376f5641b6b5c1d5f3d3c6bce24884268ad702122536af35aa56ac161de"
+  },
+  "limits": [
+    "Preserved SQLite runtime qualifications are recorded separately.",
+    "The future Backend workspace lock change must be generated and reviewed separately."
+  ]
+}

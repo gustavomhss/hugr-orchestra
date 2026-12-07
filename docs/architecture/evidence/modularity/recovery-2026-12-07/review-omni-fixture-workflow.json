@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_APPROVED_RUNTIME_NOT_RUN",
+  "reviewer": "root",
+  "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+  "base": "28158ae2e53ce8533dc802842df97411038d571b",
+  "qualificationCommit": "46cd9875dc774da87f02e8ee0255a59baa3bac0b",
+  "workflowBlob": "cbe40c670898c2596cd403ddaa85a5edfbfb1adc",
+  "workflowSha256": "8dcb9cab910647477f695b4bc3c2570dad9d3210c23e44903190e83bfa318297",
+  "sourcePins": {
+    "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "verified": 24,
+    "errors": []
+  },
+  "reviewed": [
+    "Single workflow child of pinned product",
+    "Canonical Node 22 on Linux x64",
+    "All 24 exact source blobs, byte lengths and SHA256 revalidated",
+    "Unchanged canonical nine pre-build tests, zero skipped/todo/cancelled/failed",
+    "Canonical per-test deadlines and assertions unchanged",
+    "Final transcript and unchanged sources required",
+    "Scope excludes native shipped-binary and Darwin execution"
+  ],
+  "findings": []
+}
