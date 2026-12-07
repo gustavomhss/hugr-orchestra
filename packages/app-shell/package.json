@@ -17,7 +17,9 @@
     "./orchestra/brand": "./src/orchestra/brand.tsx",
     "./wsl/types": "./src/wsl/types.ts",
     "./vite": "./vite.js",
-    "./index.css": "./src/index.css"
+    "./index.css": "./src/index.css",
+    "./i18n/en": "./src/i18n/en.ts",
+    "./server-health": "./src/utils/server-health.ts"
   },
   "scripts": {
     "typecheck": "bun run typecheck:e2e && tsgo -b",
