@@ -329,7 +329,12 @@
   }
   .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .mx-dialog-body {
     flex: none;
+    padding-block: 16px;
     overflow: visible;
+  }
+  .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .mx-dialog-head,
+  .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .mx-dialog-foot {
+    padding-block: 12px;
   }
 }
 

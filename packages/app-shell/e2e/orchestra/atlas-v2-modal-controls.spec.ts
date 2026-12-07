@@ -82,7 +82,8 @@ for (const variant of [
       await expect(confirm).toBeEnabled()
       await confirm.click()
       expect((await held.requested).body).toMatchObject({ kind: "proposal", title })
-      await expect(save.getByRole("button", { name: "Salvando…", exact: true })).toBeDisabled()
+      const saving = save.getByRole("button", { name: "Salvando…", exact: true })
+      await expect(saving).toBeDisabled()
       await save.getByRole("button", { name: "Fechar", exact: true }).click()
       const waiting = save.getByRole("status")
       await expect(waiting).toHaveText(
@@ -93,6 +94,16 @@ for (const variant of [
       await expect(save).toHaveJSProperty("open", true)
       await expect(waiting).toBeVisible()
       expect(fixture.requests.filter((request) => request.method === "POST")).toHaveLength(1)
+      for (const action of [save.getByRole("button", { name: "Cancelar", exact: true }), saving]) {
+        await expect(action).toBeInViewport({ ratio: 1 })
+        await expect.poll(() => action.evaluate((element) => {
+          const frame = element.closest("dialog")?.getBoundingClientRect()
+          if (!frame) return false
+          const bounds = element.getBoundingClientRect()
+          return bounds.top >= frame.top && bounds.bottom <= frame.bottom &&
+            bounds.left >= frame.left && bounds.right <= frame.right
+        })).toBe(true)
+      }
       await h.capture("modal-short-busy", save, { preserveViewport: true })
       held.release()
       await expect(save).toHaveCount(0)
