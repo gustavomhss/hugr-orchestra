@@ -31,12 +31,13 @@ jobs:
         shell: bash
     env:
       OMNI_ABI_HOST: ${{ matrix.host }}
-      OMNI_ABI_EVIDENCE: ${{ runner.temp }}/omni-cache-abi
     steps:
       - name: Record the actual host and prepare the native probe
         id: host
         run: |
           set -euo pipefail
+          export OMNI_ABI_EVIDENCE="$RUNNER_TEMP/omni-cache-abi"
+          printf 'OMNI_ABI_EVIDENCE=%s\n' "$OMNI_ABI_EVIDENCE" >> "$GITHUB_ENV"
           mkdir -p "$OMNI_ABI_EVIDENCE"
           python3 - <<'PY'
           import datetime, json, os, pathlib, platform, subprocess
