@@ -180,6 +180,48 @@ The authorized solo continuation does not constitute an independent reviewer
 sign-off. No stable release, feed update, installation on the owner's machine,
 or claim of full Windows distribution trust is authorized.
 
+## Final candidate correction — pointer activation
+
+The first final-candidate matrix [47928525616](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47928525616)
+at source `4910c1dc029c111edc6bfd91c2c490cef9d4ed74` is a terminal functional failure:
+six installed journeys passed (three Linux formats, two Intel Mac formats and Windows x64);
+three failed (Apple Silicon DMG and ZIP, and Windows ARM64 NSIS). All three failing cells
+installed the exact native artifact and reached the map; the inspector for `src/status.ts`
+did not open after the click. The selected signing policy passed, including verified Mac
+signatures and explicitly unsigned Windows evaluation artifacts. Aggregate functional
+gates are incomplete-or-failed; platform trust remains incomplete-or-limited.
+Original matrix artifact 16111666350, SHA-256
+`adb1b4d338fff7897ed9dd2e42dd3a986ef3074b122bb70c24ed65cdea86d342`,
+and failure evidence 16108564975, 16108689871 and 16111004102 remain historical.
+No failed cell is reclassified or substituted.
+
+An independent reproducible product defect was isolated: focus during a native pointer press
+could schedule a camera reveal before release, shifting the button underneath the pointer.
+The frozen original-product regression [47934138894](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47934138894)
+failed exactly that assertion (11 other cases passed); camera x changed from 331 to 108
+at k=1 while y was unchanged. The original request 47933791197 failed request validation,
+not product execution. The corrected product [47933930471](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47933930471)
+passed 25/25 production-browser map cases, including the same trusted press/click test.
+[Assistive and typecheck](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47933919598) passed 7/7,
+[Atlas guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47933919542) and
+[repository guards](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47933919453) passed.
+Baseline and corrected original Playwright artifacts are 16111199079 and 16110683166.
+The baseline is synthetic browser data, not a reconstruction of the exact native event trace.
+
+The correction prevents focus-originated reframing of the pressed map object or wire
+until the native press completes. Keyboard/programmatic focus reveal remains available.
+Tracking is cleared on release, cancellation, blur and viewport/scope replacement.
+Normal selection and inspection remain unchanged. No layout, native instrument, signing,
+trust or publication rule is changed.
+
+PR #1929 integrates the corrected product and this documentary trigger. Run the complete
+nine-format matrix again on the exact legitimate dev merge under macos-signed.
+The browser proof establishes the race and its correction in the tested case, not that
+it was definitively the cause of each native failure. Only a new installed-artifact
+qualification may establish closure. Do not transfer previous cell outcomes or
+perform automatic journey retries. Solo adversarial review does not imply independent
+reviewer approval. No release or installed owner application change.
+
 ## Authoritative references
 
 - Frozen repository: `.github/workflows/release-desktop.yml`, `apps/desktop/electron-builder.config.ts`,
