@@ -54,10 +54,45 @@ export async function activateMapObject(page: Page, explorer: Locator, id: strin
   }
   await expect.poll(async () => (await readMap(explorer)).cards.some((card) => card.id === id && card.exposed),
     { message: `The requested map object ${id} must be actually exposed before pointer activation` }).toBe(true)
+  await evidence.capture(page, `map-activation-${label}`, 1)
   const before = await readMap(explorer)
   evidence.json(`1-map-activation-${label}.json`, { id, fitted, initial, before })
-  await evidence.capture(page, `map-activation-${label}`, 1)
-  const target = explorer.locator(`.atv-map-positioned-node article[data-node-id="${id}"] button.atv-node-select`)
-  await target.click()
-  await expect(page.locator('[data-atlas-v2="inspector"]')).toHaveAttribute("data-selected-id", id)
+  const target = before.cards.find((card) => card.id === id && card.exposed)
+  if (!target) throw new Error(`The actual target ${id} became occluded before activation`)
+  // Collect original trusted event identities even when the assertion fails.
+  // A real pointer at the observed exposed center cannot trigger Playwright's
+  // hidden-container scroll into view. No programmatic product activation.
+  await page.evaluate(() => {
+    type InputSample = { type: string; trusted: boolean; id: string | null; time: number; x: number | null; y: number | null;
+      camera: { x: string | undefined; y: string | undefined; k: string | undefined }; nativeScroll: { x: number; y: number } }
+    const state = window as typeof window & { atlasNativeMapInput?: { events: InputSample[]; stop: () => void } }
+    state.atlasNativeMapInput?.stop()
+    const controller = new AbortController()
+    const events: InputSample[] = []
+    const record = (event: Event) => {
+      if (events.length >= 64) return
+      const viewport = document.querySelector<HTMLElement>(".atv-canvas-scroll")
+      const element = event.target instanceof Element ? event.target : undefined
+      events.push({ type: event.type, trusted: event.isTrusted, id: element?.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId ?? null,
+        time: event.timeStamp, x: event instanceof MouseEvent ? event.clientX : null, y: event instanceof MouseEvent ? event.clientY : null,
+        camera: { x: viewport?.dataset.cameraX, y: viewport?.dataset.cameraY, k: viewport?.dataset.cameraK },
+        nativeScroll: { x: viewport?.scrollLeft ?? 0, y: viewport?.scrollTop ?? 0 } })
+    }
+    for (const type of ["pointerdown", "focusin", "pointerup", "click", "scroll"])
+      document.addEventListener(type, record, { capture: true, signal: controller.signal })
+    state.atlasNativeMapInput = { events, stop: () => controller.abort() }
+  })
+  try {
+    await page.mouse.click(target.center.x, target.center.y)
+    await expect(page.locator('[data-atlas-v2="inspector"]')).toHaveAttribute("data-selected-id", id)
+  } finally {
+    const events = await page.evaluate(() => {
+      const state = window as typeof window & { atlasNativeMapInput?: { events: { type: string; trusted: boolean; id: string | null }[]; stop: () => void } }
+      const input = state.atlasNativeMapInput
+      input?.stop()
+      delete state.atlasNativeMapInput
+      return input?.events ?? []
+    })
+    evidence.json(`1-map-input-${label}.json`, { id, pointer: target.center, events })
+  }
 }
