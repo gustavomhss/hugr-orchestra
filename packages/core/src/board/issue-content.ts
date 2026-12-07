@@ -19,7 +19,7 @@ import type { Interface } from "./service-contract"
 export function make(
   write: <A extends { readonly changed: Changed }, E>(
     work: (tx: Tx) => Effect.Effect<A, E>,
-  ) => Effect.Effect<A, Exclude<E, Extract<E, SqlError | EffectDrizzleQueryError>>>,
+  ) => Effect.Effect<A, Exclude<E | SqlError | EffectDrizzleQueryError, Extract<E | SqlError | EffectDrizzleQueryError, SqlError | EffectDrizzleQueryError>>>,
   credentials: Credential.Interface,
   global: Global.Interface,
 ): Pick<Interface, "note" | "attach" | "editNote" | "deleteNote" | "removeAttachment"> {
