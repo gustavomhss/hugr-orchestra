@@ -8,6 +8,7 @@ import { redactLog } from "../../src/main/log-redact"
 import { verifyInstalled, verifyPayload, type InstalledReceipt } from "../atlas-platform-delivery/install.receipt"
 import { digest, fileReceipt } from "../atlas-platform-delivery/package.manifest"
 import { binaryArchitecture } from "./launch.binary"
+import { bindBackend } from "./launch.backend"
 import { emergency, identity, macHelper, nativeHost, normalMacQuit, observe, observerSource, remaining } from "./launch.process"
 import type { Identity } from "./launch.process"
 import { prepareProfile, protocolFiles } from "./launch.profile"
@@ -167,7 +168,11 @@ export async function launch(input: {
         const backendHashes = await Promise.all(backends.map(async (item) => ({ ...item, sha256: await digest(item.executable) })))
         const bundled = backendHashes.filter((item) => item.sha256 === installed.cli.sha256)
         assert.ok(bundled.length > 0, "A live owned backend must match the delivered CLI")
-        for (const item of bundled) assert.equal(await realpath(item.executable), await realpath(payload.cli))
+        const backendBindings = await Promise.all(bundled.map(async (item) => ({ pid: item.pid, birth: item.startTicks,
+          ...await bindBackend({ executable: item.executable, bundled: payload.cli, userData,
+            evidencePrefix: `${output}-backend-${item.pid}`, version: installed.candidate.version,
+            target: installed.target, cli: installed.cli }) })))
+        await writeFile(`${output}-backend-bindings.json`, JSON.stringify(backendBindings, null, 2) + "\n", { flag: "wx" })
         const requestTimer = { value: undefined as ReturnType<typeof setTimeout> | undefined }
         const request = await Promise.race([
           Promise.resolve().then(() => process.platform === "darwin" ? normalMacQuit(main, payload.root) : requestClose())
@@ -191,7 +196,7 @@ export async function launch(input: {
         const receipt = { status: "passed", generation: input.generation,
           action: process.platform === "darwin" ? "normal native Quit via NSRunningApplication.terminate" : "window.close via production preload API",
           request, mainPID: main.pid, mainBirth: main.startTicks, launchPID: root.pid, sameLaunchedIdentity: true,
-          mainExit: state.exited, processes: ended, backendHashes,
+          mainExit: state.exited, processes: ended, backendHashes, backendBindings,
           database,
           protocolAssociations: { before: protocolBefore, after: await protocolFiles(input.profile),
             installationReceipt: installed.installation, scope: "XDG files only; other native registration is described by the installation receipt" },

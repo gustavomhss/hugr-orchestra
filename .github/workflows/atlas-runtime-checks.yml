@@ -106,7 +106,8 @@ jobs:
           if [ "$RUNNER_OS" = Linux ]; then
             files+=(./test/capability-runtime.test.ts ./test/capability-runtime-metadata.test.ts
               ./test/backend-toolkit-target.test.ts ./test/backend-toolkit-packs.test.ts ./test/backend-toolkit-floors.test.ts
-              ../../apps/desktop/test/atlas-delivery/launch.process.test.ts)
+              ../../apps/desktop/test/atlas-delivery/launch.process.test.ts
+              ../../apps/desktop/test/atlas-delivery/launch.backend.test.ts)
           fi
           printf '%s\n' "${files[@]}" > "$ATLAS_RUNTIME_EVIDENCE/selected-tests.txt"
           GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL_NONCE="$nonce" bun test --timeout 30000 "${files[@]}" 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/tests.log"

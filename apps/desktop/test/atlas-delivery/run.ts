@@ -111,7 +111,7 @@ try {
     candidate: installation.candidate, target: installation.target, package: installation.package,
     nativeInstallation: installation.installation, trust: installation.trust }
   state.step = "create-complete-real-package"
-  const corpus = createCorpus(checkout, directory)
+  const corpus = createCorpus(checkout, directory, evidence.directory)
   state.projectDirectory = corpus.directory
   evidence.json("corpus.json", corpus)
   const consumedBefore = [...fingerprints(corpus.directory, corpus.inputs.map((entry) => entry.path)),
