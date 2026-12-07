@@ -135,7 +135,12 @@ export function createOwnedActivity(input: {
         const nonce = kind === "arm" ? ActivityPrivateChannel.nonce() : ActivityPrivateChannel.applyNonce()
         const mac = await signer.signArm("arm-request", endpoint, nonce, body)
         if (!valid()) return undefined
+        let removeAbort: (() => void) | undefined
         const reply = await new Promise<{ body: string; mac: string | string[] | undefined }>((resolve, reject) => {
+          const aborted = () => reject(deadline.reason)
+          deadline.addEventListener("abort", aborted, { once: true })
+          removeAbort = () => deadline.removeEventListener("abort", aborted)
+          if (deadline.aborted) return aborted()
           const req = request({
             ...address,
             path: endpoint,
@@ -178,7 +183,7 @@ export function createOwnedActivity(input: {
           })
           req.on("error", reject)
           req.end(body)
-        })
+        }).finally(() => removeAbort?.())
         if (!valid() || typeof reply.mac !== "string" ||
           !await signer.verifyArm("arm-response", endpoint, nonce, reply.mac, reply.body) || !valid()) return undefined
         return JSON.parse(reply.body) as unknown

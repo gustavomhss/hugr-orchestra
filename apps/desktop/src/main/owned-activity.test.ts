@@ -143,10 +143,11 @@ test("owned Activity handles refuse late authority and aborts while new factorie
     const pending = owned.clients.openActivityArm()!.inspect(abort.signal)
     await entered("abort", held, pending)
     abort.abort()
-    // Observe refusal of an aborted reply without requiring node:http to settle before response headers.
-    held.release.resolve()
     expect(await pending).toBeUndefined()
-    console.log("OWNED_ACTIVITY_PHASE abort: reply refused")
+    console.log("OWNED_ACTIVITY_PHASE abort: reply refused before response release")
+    held.release.resolve()
+    owned.replies.gate = undefined
+    expect(await owned.clients.openActivityArm()?.inspect()).toEqual(plan)
     owned.state.stopping = true
     expect(owned.clients.openActivityArm()).toBeUndefined()
     expect(await owned.clients.probeActivityApproval()).toBe(false)
