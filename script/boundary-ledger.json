@@ -32,12 +32,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/app-shell/e2e/regression/janitor-pocket.spec.ts",
-      "specifier": "../../../../apps/desktop/src/renderer/env",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/app-shell/src/utils/sound.ts",
       "specifier": "../../../ui/src/assets/audio/*.aac",
       "reason": "D8: relative import across a package root; retargets are deferred"

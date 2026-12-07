@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test"
 import { base64Encode } from "@orchestra/core/util/encode"
-import type {} from "../../../../apps/desktop/src/renderer/env"
+import type { JanitorAPI } from "../../src/janitor"
 import { currentSession } from "../utils/mock-server"
 import {
   directory,
@@ -37,7 +37,7 @@ test("keeps Janitor chat session, sends prompt, and opens it in session view", a
           dismiss: async () => true,
           onReport: () => () => {},
         },
-      } satisfies Pick<Window["api"], "janitor">,
+      } satisfies { janitor: JanitorAPI },
     })
   }, report)
   await page.addInitScript(
@@ -111,7 +111,7 @@ test("Janitor uses the adopted Session model and policy while a draft tab is ope
           dismiss: async () => true,
           onReport: () => () => {},
         },
-      } satisfies Pick<Window["api"], "janitor">,
+      } satisfies { janitor: JanitorAPI },
     })
     localStorage.setItem(`orchestra.janitor.session.local.${slug}`, sessionID)
     localStorage.setItem("orchestra.window.browser.dat:tabs", JSON.stringify([{ type: "draft", draftID, server, directory }]))
@@ -226,7 +226,7 @@ test("Janitor keeps the same Session and sends from its new workspace after a mo
           dismiss: async () => true,
           onReport: () => () => {},
         },
-      } satisfies Pick<Window["api"], "janitor">,
+      } satisfies { janitor: JanitorAPI },
     })
     localStorage.setItem(key, id)
   }, { report, key, id: janitorSessionID })
@@ -343,7 +343,7 @@ for (const viewport of [
               dismiss: async () => true,
               onReport: () => () => {},
             },
-          } satisfies Pick<Window["api"], "janitor">,
+          } satisfies { janitor: JanitorAPI },
         })
         localStorage.setItem(`orchestra.janitor.session.local.${directory}`, sessionID)
       },

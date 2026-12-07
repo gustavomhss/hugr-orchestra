@@ -19,7 +19,8 @@
     "./vite": "./vite.js",
     "./index.css": "./src/index.css",
     "./i18n/en": "./src/i18n/en.ts",
-    "./server-health": "./src/utils/server-health.ts"
+    "./server-health": "./src/utils/server-health.ts",
+    "./janitor": "./src/janitor.ts"
   },
   "scripts": {
     "typecheck": "bun run typecheck:e2e && tsgo -b",
