@@ -1205,3 +1205,36 @@ Independent review precedes publication. The author writes only the closed sourc
 Run the unchanged full boundary/dependency, Godfile, spawn-import and required repository guard commands on the exact source candidate. Lock generation uses the repository's existing controlled setup-bun update path or the already established lock-only generation followed by a normal frozen-lock installation and ci-install-lock verification; require a no-diff generated lock on the final candidate. Do not alter validators to admit a mismatch.
 
 Keep expected reductions tied to exact removed keys. Preserve the first failing run and source/tree pins for any correction. Source review does not assert completed runtime or cross-platform qualification. Both cohorts are independently reversible: restore original Core/root implementations/imports, remove new Script leaves/exports and revert only their own development-dependency/lock/ledger delta when no other approved consumer still needs it.
+
+## A27 — Explicit shared integration fixtures
+
+Frozen before implementation on 7 December 2026 against product `6df9d392a89b890a314244dc0209244ea48c81ea`, tree `31b9c074aaa2f95ec9b8f52e156c2d90cea0cf6a`. This continues the existing boundary closure. Root owns manifest and ledger composition; independent review and Linux Actions qualification precede integration.
+
+### Responsibility and public contract
+
+Core adapter tests and Server transport tests intentionally exercise the same canonical fixtures as their lower-layer owners. Publish two explicitly test-scoped entries so those integrations share one fixture implementation, environment, database identity and cleanup owner. This does not relocate tests, create replacement fixtures, change production entries or introduce a dependency. Core already depends on Relay; Server already depends on Core. Both packages already use explicit entry contracts, and Core already publishes test fixtures.
+
+Add exactly `"./test/arm-harness": "./test/arm-harness.ts"` to `modules/relay/package.json` (baseline blob `c7145670d8f79d2db91eb8545af5361bc04549f1`) and `"./test/actions/assembly-fixture": "./test/actions/assembly-fixture.ts"` to `packages/core/package.json` (baseline blob `c54948851f2d2faa9637252a90dac376d42b10d3`). Keep all existing exports/dependencies/scripts and their values. No root barrel reexport, fixture wrapper, new runtime import or lock change.
+
+The fixture implementations remain byte-identical: Relay arm harness `6c7a1bfb911d65cba328d6c4bcc0ebf7d7d5ea05`; Core Actions assembly `d5ca5e9ef3876d8eadb49c82c13945be801d23b9`. Preserve Relay's single cleanup list, pinned Git identity, TestClock, port construction, scrubbing and pre-existing spawn surface. Preserve Actions' existing testEffect registration, scoped filesystem/database, canonical directories, transport bodies, IDs, LayerNodes and process calls. The same resolved physical fixture must retain one module identity regardless of relative or package entry consumption.
+
+### Closed write set and literal consumer changes
+
+| Consumer | Original blob | Exact specifier replacement |
+| --- | --- | --- |
+| `packages/core/test/relay-workflow-binding.test.ts` | `6205649eb98d965768999475a475a4578b15f0e9` | `../../../modules/relay/test/arm-harness` → `@orchestra/relay/test/arm-harness`, once |
+| `packages/core/test/relay-workflow-evaluator.test.ts` | `1bb5b9805043d297395a551d6e10a679cfb1c94e` | Same Relay replacement, once |
+| `packages/server/test/actions-http-fixture.ts` | `73546cc757591279f9d573cee6d11eaa93235a6d` | `../../core/test/actions/assembly-fixture` → `@orchestra/core/test/actions/assembly-fixture`, twice: existing import and reexport |
+| `packages/server/test/actions-http.test.ts` | `5c0c9e06a246a55f8ded387c03c910f057a6940c` | Same Actions replacement, once |
+
+These four consumers, the two manifests and `script/boundary-ledger.json` are the entire implementation write set. Reversing five literal replacements must reproduce all four original consumer blobs. Remove only the four corresponding R5 identities, preserving all other rows/order. Starting from the composed 51-entry ledger, the expected result is 47 entries: 39 R5 and eight R7. This is an expectation until the unchanged checker executes.
+
+Do not change fixture bodies, test cases/assertions/names/locations, child invocation order, preloads, test discovery, timeout/retry settings, Core/Server runtime, Schema/Protocol/Client outputs, native binaries, policies, allowlists, guard approvals or dependency versions. No new waiver or suppression. Other cohorts may append disjoint reviewed manifest entries; the lead must preserve those additions during composition.
+
+### Acceptance and rollback
+
+Independently verify exact source reversal, the two export resolutions, declared dependency direction, same fixture value/module identity and all unchanged test/preload bodies. Exercise the two Core Relay files through canonical Core test-ci in Linux Actions. Exercise the five direct Server fixture consumers in their existing order: `test/actions-gitlab-dispatch-http.test.ts`, `test/actions-http.test.ts`, `test/actions-resource-query.test.ts`, `test/actions-run-rename-http.test.ts`, `test/actions-workflow-dispatch-http.test.ts`. Confirm the reader inventory before dispatch and retain real Git/socket/raw-byte/negative cases and nonce-bound process proof; never sum nested child counts twice.
+
+Run canonical Core, Relay and Server package `bun typecheck`; normal frozen-lock setup and lock/manifest validation must remain clean despite the export-only manifest delta. Run unchanged full boundary/architecture, spawn, Godfile and guards checks on the composed candidate. Retain first failures and corrections. A test fixture export does not establish installed SDK/distribution behavior; those require their own evidence.
+
+Each pair of manifest/consumer changes is independently reversible; no persistent data or migration is involved. Record source pins, actual request/command/results and the final qualified tree in the existing modularity evidence packet.
