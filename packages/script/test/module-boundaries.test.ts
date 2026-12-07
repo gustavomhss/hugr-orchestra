@@ -572,11 +572,15 @@ describe("module-boundary gate", () => {
     const root = fixture((tree) => { tree.files["packages/schema/src/future.ts"] = "export const future = 1\n" })
     expect(found(root).map((item) => `${item.rule} ${item.specifier}`)).toEqual(["R17 ./future"])
     const original = JSON.parse(readFileSync(path.join(root, "packages/schema/package.json"), "utf8"))
-    for (const file of ["script/explicit-exports.ts", "script/module-architecture.ts"])
+    for (const file of ["script/explicit-exports.ts", "script/module-architecture.ts", "packages/script/src/module-architecture.ts"])
       put(root, file, readFileSync(path.resolve(import.meta.dir, "../../..", file), "utf8"))
     mkdirSync(path.join(root, "node_modules"))
     symlinkSync(path.dirname(Bun.resolveSync("typescript/package.json", import.meta.dir)), path.join(root, "node_modules/typescript"), "junction")
-    const cli = (flag: string) => Bun.spawnSync([process.execPath, "--no-install", "script/explicit-exports.ts", "schema", flag], { cwd: root, stdout: "pipe", stderr: "pipe" })
+    const cli = (flag: string) => {
+      const result = Bun.spawnSync([process.execPath, "--no-install", "script/explicit-exports.ts", "schema", flag], { cwd: root, stdout: "pipe", stderr: "pipe" })
+      if (result.stderr.length > 0) console.error(`explicit-exports ${flag} stderr:\n${result.stderr.toString()}`)
+      return result
+    }
     expect(cli("--check").exitCode).toBe(1)
     expect(cli("--write").exitCode).toBe(0)
     expect(cli("--check").exitCode).toBe(0)
