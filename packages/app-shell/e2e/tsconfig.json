@@ -12,6 +12,7 @@
   },
   "include": [
     "../src/native-titlebar.ts",
+    "../src/janitor.ts",
     "../src/orchestra/palette/catalog.ts",
     "../src/orchestra/palette/context.tsx",
     "../src/orchestra/chapters/atlas/atlas-route.ts",
