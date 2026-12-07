@@ -875,3 +875,113 @@ Run each focused product selection once on the qualified composed source after s
 | Godfile backlog | Existing final gate reports 380 warnings, including tests, locales and generated files; limits and waivers are unchanged. | Prioritize only proven responsibility boundaries. A20/A21 are two such cuts; no 380-file extraction program. |
 
 The audit has not executed a new check, mutated a repository ref, edited product source, operated an installed app or claimed that every remaining obligation is a currently failing feature.
+
+## A23–A25 — Public test imports and ownership of Node-compatible CI bootstrap
+
+**Frozen source baseline:** `e269fcfce8e58a49b215470b30b8a56d2817d79a` on dev. These three cohorts are independent of A20–A22 and of open startup, runtime and Atlas work. The lead composes the shared ledger/manifests/lock delta. This amendment authorizes only the write-sets below after its contract commit; qualification remains exclusively GitHub Actions Linux. Preserve installed instances and do not execute project tests, typechecks or builds locally.
+
+**Shared ledger baseline:** `script/boundary-ledger.json`, blob `016021dd2ff10a2dd2cb90c47aa8df6f7d8210df`, has 61 entries (53 R5, 8 R7). Remove only the ten listed R5 keys after their source changes; retain every other ledger byte/entry, rule and rationale. Expected composed result is 51 entries (43 R5, 8 R7). A23 removes three; A24 five; A25 two. The lead owns the shared ledger edit. No R7 entry is reclassified, no exception is added and no checker/architecture policy is weakened.
+
+### A23 — CLI distribution proof uses the existing Schema contract
+
+**FR / DP.** The installed-distribution proof consumes the same exported Schema values through their existing public package entries. Preserve the fixture, installed runtime checks, failures and build/cleanup behavior.
+
+**Write-set:** only `apps/cli/test/fixture/distribution-native-proof.ts` (blob `e4dc82a2234840d2c64e123e86d00397da84a485`) plus the lead's three matching R5 ledger removals. Replace exactly these three import specifier strings once each; preserve all other bytes, including EOF.
+
+| Existing specifier | Replacement |
+| --- | --- |
+| `../../../../packages/schema/src/skill` | `@orchestra/schema/skill` |
+| `../../../../packages/schema/src/location` | `@orchestra/schema/location` |
+| `../../../../packages/schema/src/schema` | `@orchestra/schema/schema` |
+
+The CLI already declares `@orchestra/schema: workspace:*` in `apps/cli/package.json` (blob `2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd`). Schema's existing explicit exports (manifest blob `d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d`) resolve to the identical source files: Skill `32b8818b030402c63b9e5f49c11a92eff4aeebca`, Location `c01ce36372a698a289b1591466d4b01b323543d9`, and Schema `d19a39b9708cfcaeedc1d7c62503afbadfee5dd7`. No manifest, lock, export, Schema source or production CLI byte changes belong to A23.
+
+**Reader and discovery closure.** All 65 TS/JS source files in the pinned CLI test subtree (tree `d2a8063ea59649b094a2656489e252985ef90584`) were read. Direct proof-fixture readers are `test/distribution-native.test.ts`, `test/distribution-windows.test.ts`, `test/fixture/distribution-musl-guest.test.ts`, `test/fixture/distribution-native-curl.ts` and `test/fixture/distribution-native-npm.ts`. All remain byte-identical. A Linux qualification inventory checks any other operational reference before claiming repository-wide closure; an incomplete GitHub search is not evidence of absence.
+
+**Acceptance.** Independent exact reversal and resolution to the three same source blobs; canonical CLI typecheck; selected Linux CLI `./test/distribution-native.test.ts` under the real hosted test-ci/native-artifact setup. Preserve `apps/cli/bunfig.toml` (blob `b63db7a054a18092d613327093aaec2acba606b2`): normal test-guard and Omni-control preloads, plus the existing top-level OpenTUI preload. Keep the fixture's Bun 1.3.14, RUNNER_OS/host/architecture checks, its 1,800,000 ms build setup, 600,000/900,000 ms curl/npm tests, cleanup and nonce-bound Omni proof intact. Record actual build/installer/public-launcher/rollback results and source/tree identities. Do not replace this with a mocked fixture run. Linux proves the selected Linux host; this amendment does not claim fresh Darwin, Windows or musl qualification. Existing shared-platform source equivalence is recorded separately.
+
+### A24 — Give the CI bootstrap implementation to the Script library
+
+**FR / DP.** CI package selection, request validation and argument normalization have one canonical tooling owner. Keep the existing root entry paths because hosted workflows load them through Node before Bun installation. This is an implementation move with compatibility shims, not a dependency change or test relocation.
+
+**Existing write-set and source pins:**
+
+| Path | Frozen Git blob |
+| --- | --- |
+| `script/test-ci-request.ts` | `a963eb8de2b4dd70f4b18e77147ab337040b7227` |
+| `script/test-ci-package.ts` | `a10c7b04ca6633f688b62069a9a9832aaa4543dd` |
+| `script/test-ci-location.ts` | `ee07aaf93c54fa935e6c4e9d845aa73af3b464ee` |
+| `script/test-ci-paths.ts` | `b6977405d4dd8b2db95f3926f2a0322fd511357e` |
+| `packages/script/test/test-ci-bootstrap.test.ts` | `c446c736a98254fff930f1e0292ca4f984a42cec` |
+| `packages/script/test/test-ci-location.test.ts` | `eaeb2220bdbfccc98bfe391ebb161bf14aab971b` |
+| `packages/script/test/test-ci-package.test.ts` | `67f66bb1929c2eefa23ce89484784130944e585e` |
+| `packages/script/test/test-ci-paths.test.ts` | `971b8fdb7efd0cdb538f25f887d25ef50fb5952b` |
+
+**Create exactly four absent canonical files:**
+`packages/script/src/test-ci-request.ts`,
+`packages/script/src/test-ci-package.ts`,
+`packages/script/src/test-ci-location.ts`,
+`packages/script/src/test-ci-paths.ts`.
+Their absence was checked in the pinned `packages/script/src` directory.
+
+Copy each original root implementation literally to the corresponding canonical file. In the new `test-ci-package.ts` only, replace the single `../packages/script/src/module-catalog.ts` import with `./module-catalog.ts`. The new location file's existing `./test-ci-package.ts` import is already correct and remains literal. Request and paths implementations remain exact copies. Preserve all signatures, exported names/types, errors, ordering, return values, parsing/normalization and containment checks.
+
+Replace each original root file with exactly its relative ESM compatibility reexport, with one trailing LF:
+`export * from "../packages/script/src/test-ci-request.ts"`,
+and equivalently package/location/paths. These root shims import no package alias, Bun module, external dependency, environment mutation or eager effect. Keep the `.ts` extensions needed by Node type stripping. Do not add exports or dependencies to Script's manifest.
+
+In the four Script tests, change only these five static import specifiers:
+
+| Test | Existing import | Replacement |
+| --- | --- | --- |
+| `test/test-ci-bootstrap.test.ts` | `../../../script/test-ci-location.ts` | `../src/test-ci-location.ts` |
+| `test/test-ci-location.test.ts` | `../../../script/test-ci-request.ts` | `../src/test-ci-request.ts` |
+| `test/test-ci-package.test.ts` | `../../../script/test-ci-package.ts` | `../src/test-ci-package.ts` |
+| `test/test-ci-package.test.ts` | `../../../script/test-ci-request.ts` | `../src/test-ci-request.ts` |
+| `test/test-ci-paths.test.ts` | `../../../script/test-ci-paths.ts` | `../src/test-ci-paths.ts` |
+
+The bootstrap test contains a second textual occurrence of the location path in `new URL(..., import.meta.url)` inside its Node child setup. **Do not replace that occurrence.** Keep both Node child URLs pointing at the original root location/request shims so the existing test continues to exercise pre-install compatibility. Its existing Core tmpdir fixture edge remains untouched and ledgered. All other test bytes and all test names/locations remain exact.
+
+**Closed dependent import graph.** Canonical request/paths contain no imports or global runtime operations. Canonical location depends only on Node fs/path and canonical package; package depends on existing Script ModuleCatalog `c0439d3e356a42db80a2f1397837c33b1514a170`; ModuleCatalog depends on Node path and existing ModuleResolver `7c6b5a4a2d998ebb411f2e57dcda254e7bb71293`, which has no external import. Preserve both existing modules exactly.
+
+A pinned read of all 108 TS/JS/YAML files under root `script/` and `.github/` found operational readers in `script/test-ci.ts`, `script/test-ci-upload.ts`, `.github/workflows/test-ci.yml` and `.github/workflows/distribution-bundle.yml`, plus the old location→package edge. Preserve those four operational readers exactly. In particular, preserve the actual plain `node --input-type=module` loads before setup-bun and the after-setup loads. Keep root upload unchanged, including its import of the paths shim. The three existing Core request consumers (`distribution-bundle-workflow.test.ts`, `omni-expect-guard.test.ts`, `test-ci-request.test.ts`) and Core's `test-ci-upload.test.ts` keep their imports, files, preloads and four R5 debts unchanged. A qualification inventory reviews any additional operational readers; historical docs/ledger receipts are not automatically active selectors, and zero-reader claims require complete inventory.
+
+**Acceptance.** Independent byte mapping/reversal: request, paths and location canonical bodies equal their original blobs; package differs only by the one authorized ModuleCatalog literal. Verify each shim and canonical export resolves to the same implementation value, without duplicating a module, wrapper function, cache or service. Verify actual Node bootstrap through the unchanged workflow before Bun/install, and the existing child invocation with `node --experimental-strip-types --input-type=module`. Preserve failure cases for bad selectors, ambiguous/legacy selectors, registry/manifest mismatch, traversal, symlinks, unowned/out-of-root manifests and ordered file/filter arguments.
+
+Run canonical Script typecheck and these exact Script tests under unchanged `packages/script/bunfig.toml` (blob `6a7a84a36a8a7ca8625c92217cf090743d8a42d2`, only test-guard):
+`./test/test-ci-bootstrap.test.ts`,
+`./test/test-ci-location.test.ts`,
+`./test/test-ci-package.test.ts`,
+`./test/test-ci-paths.test.ts`.
+Run the existing Core consumers `./test/test-ci-request.test.ts`, `./test/distribution-bundle-workflow.test.ts`, `./test/omni-expect-guard.test.ts` and `./test/test-ci-upload.test.ts` under unchanged Core's three preloads (test-guard, Omni control, Core preload). These validate the preserved root API and policy readers. Do not move those tests to Script or replace their preload contract in this cohort. Separate process counters and actual verdicts; a Script run without Omni control does not imply an Omni-control pass.
+
+### A25 — Declare the real development contracts of Codegen and Storybook
+
+**FR / DP.** Two existing test/mock type consumers use already published workspace contracts and declare their actual development dependencies. No new export is invented.
+
+**Write-set:**
+| Path | Frozen Git blob |
+| --- | --- |
+| `tooling/httpapi-codegen/test/capability-contract.test.ts` | `54f6d08992584b7e2b6b4805e1159980afd6cc85` |
+| `tooling/httpapi-codegen/package.json` | `72c383d240c98fbc21e463cb60b3b3533fbd7553` |
+| `apps/storybook/.storybook/mocks/app/context/platform.ts` | `6cd85705ba1041d610bee9842caa3fbd6458b20e` |
+| `apps/storybook/package.json` | `61a8b2cfa27ff15cc6a5bf113273fa6cb67ae98c` |
+
+The shared root `bun.lock` starts at Git blob `0553dfc82177a3eabc0f9ebd56186a8f69454c26`; the lead owns its two corresponding workspace-development dependency additions and the two ledger-key removals. No other package manifest, lock, generator output or dependency version is in scope.
+
+In Codegen's capability test replace exactly once `../../../packages/schema/src/capability` with `@orchestra/schema/capability`. Add `"@orchestra/schema": "workspace:*"` only to Codegen's devDependencies. Schema's existing `./capability` export resolves to the same source blob `f2d1bf5a52f9995257c296edd4f606e935cac90e`.
+
+In Storybook's Platform mock replace exactly once `../../../../../../packages/app-shell/src/context/platform` with `@orchestra/app`, preserving the `import type` and every mock implementation byte. Add `"@orchestra/app": "workspace:*"` only to Storybook's devDependencies. App manifest `5da1c15d60f305e0257c228cf360737a458a5531` exports root `src/index.ts` (blob `8ac7cb1c427cee96c3b3a6c7654ef162d3db492f`), whose existing type reexport identifies the same Platform declaration in `src/context/platform.tsx` (blob `17ad066cc0a0f87827b4e9e024489727b81fbfee`). Type erasure must preserve the mock's runtime module graph; do not turn this into a value import.
+
+**Lock acceptance.** Lock changes may be prepared as only the corresponding two literal workspace devDependency additions, but canonical generation/validation happens in Linux Actions using the repository-pinned Bun and the existing setup-bun lock-update mode where needed. Read back the generated lock and require it to match the proposed final lock; unexplained transitive/version/manifest churn is outside this contract and blocks that delta. Then require a normal frozen-lock installation, the existing ci-install-lock validator, and a regeneration/readback with no tracked manifest/lock difference on the final candidate. Do not merely hand-edit the lock and infer consistency. Do not modify setup-bun/workflows to relax frozen-lock checks; the existing `allow-lockfile-update` interface is the canonical controlled generation path.
+
+**Acceptance.** Independent resolution/source identity and exact reversal of both import changes; no Schema/Protocol definitions or generated Client source change. Run Codegen `./test/capability-contract.test.ts` with its existing test-guard preload and canonical Codegen typecheck. The existing test exercises actual generated/imported Effect clients, authoritative imports, detail decoding and negative barrel-collision handling; record those actual cases. Run Storybook's existing `bun run build` and App's canonical `bun typecheck` from its package directory through Linux Actions. Storybook has no canonical package typecheck script; do not invoke a direct compiler, add a script/compiler dependency, or claim that the erased mock type import was typechecked by the build or App's command. Its preserved type-only binding to the exact same Platform declaration is established by independent source/export-resolution review. Record this coverage limit and any baseline failures instead of altering unrelated code/config or claiming they passed. No browser interaction, installed-Desktop or runtime Platform coverage is inferred from the type-only mock change.
+
+### Qualification, ownership and evidence
+
+Every cohort remains independently reversible. Independent review compares exact files and source identities against the frozen baseline before publication. The lead alone composes ledger/manifest/lock files; the tooling author writes only A24's twelve files. Do not edit the same paths from multiple agents.
+
+After composition, run the unchanged full boundary and dependency checks, Godfile, spawn-import and required repository guards on the exact candidate. Expected ledger reductions are acceptance checks, not a substitute for preserved runtime behavior. Qualify actual commands, selected files, preloads, exported source identity, lock consistency, tree/SHA and unchanged tracked generated/policy artifacts. Keep any first failed run and its specific correction in the qualification record; do not rename failures as passes.
+
+Temporary CI wrappers/request files have a single identified product parent and stay outside product commits. A qualification-only source inventory may record active imports/selectors, test helper consumers, validators and historical receipts separately using exact paths and source pins. It must not broadly exempt docs or suppress unclassified readers. Evidence/docs receipts are coordinated by the lead in the existing qualification packet; any final documentary-only delta is stated explicitly.
+
