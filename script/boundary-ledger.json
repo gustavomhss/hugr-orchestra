@@ -128,18 +128,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/core/test/relay-workflow-binding.test.ts",
-      "specifier": "../../../modules/relay/test/arm-harness",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/relay-workflow-evaluator.test.ts",
-      "specifier": "../../../modules/relay/test/arm-harness",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/test/rename-guard.test.ts",
       "specifier": "../../../script/rename-ledger",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -224,12 +212,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/server/test/actions-http-fixture.ts",
-      "specifier": "../../core/test/actions/assembly-fixture",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/server/test/actions-http.test.ts",
       "specifier": "../../../script/test-guard",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -238,12 +220,6 @@
       "rule": "R5",
       "file": "packages/server/test/actions-http.test.ts",
       "specifier": "../../../script/test-omni-control",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/server/test/actions-http.test.ts",
-      "specifier": "../../core/test/actions/assembly-fixture",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
