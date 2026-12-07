@@ -97,7 +97,7 @@ jobs:
         uses: ./.github/actions/ripgrep
       - if: runner.os == 'Linux'
         uses: ./.github/actions/omni-binaries
-      - name: Run focused product tests once
+      - name: Run focused runtime and npm entrypoint tests once
         working-directory: packages/core
         run: |
           set -euo pipefail

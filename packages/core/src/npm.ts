@@ -268,7 +268,7 @@ const layer = Layer.effect(
         if (!options?.entrypoint) return Option.some(path.join(binDir, selected))
         // An explicit interpreter needs the package's declared file. On Windows the extensionless .bin file is
         // a shell shim, even when its name and Unix symlink counterpart both point to a JavaScript entrypoint.
-        const parsed = yield* Effect.try(() => npa(pkg))
+        const parsed = yield* Effect.try({ try: () => npa(pkg), catch: (cause) => cause })
         if (!parsed.name) return Option.none<string>()
         const root = path.join(dir, "node_modules", parsed.name)
         const manifest = yield* afs.readJson(path.join(root, "package.json")).pipe(
