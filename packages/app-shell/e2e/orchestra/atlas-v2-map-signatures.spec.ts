@@ -103,10 +103,18 @@ for (const theme of ["light", "dark"] as const) {
         .toEqual(signature)
 
       await explorer.getByRole("button", { name: "Ajustar mapa à tela", exact: true }).click()
+      // Exact pointer selection uses the authored reading view. At overview
+      // scale, overlapping corridors intentionally open the relation chooser.
+      await explorer.getByRole("button", { name: "Voltar à leitura", exact: true }).click()
+      await expect(camera).toHaveAttribute("data-camera-k", "1")
       // Observe a real gap, with exactly one receiving relation. No styles,
       // camera coordinates, path geometry or pointer targets are repaired.
-      await expect.poll(async () => (await visibleGap(page)) !== undefined, { message: "A rendered dashed gap retains its own continuous pointer corridor" }).toBe(true)
-      const gap = (await visibleGap(page))!
+      await info.attach("atlas-map-gap-diagnostic.json", {
+        contentType: "application/json",
+        body: JSON.stringify({ provenance: fixture.provenance, initial, observation: await observeGaps(page) }, null, 2),
+      })
+      await expect.poll(async () => (await observeGaps(page)).gap !== undefined, { message: "A rendered dashed gap retains its own continuous pointer corridor" }).toBe(true)
+      const gap = (await observeGaps(page)).gap!
       const expected = edges.find((edge) => JSON.stringify([edge.relation, edge.from, edge.to]) === gap.id)
       if (!expected) throw new Error("The observed pointer gap must belong to one declared synthetic relation")
       await info.attach("atlas-map-origin-signatures.json", {
@@ -203,33 +211,66 @@ async function observeSignatures(page: Page) {
   })
 }
 
-async function visibleGap(page: Page) {
+async function observeGaps(page: Page) {
   return page.locator('[data-atlas-v2="explorer"]').evaluate((explorer) => {
-    const viewport = explorer.querySelector<HTMLElement>(".atv-canvas-scroll")!.getBoundingClientRect()
-    for (const group of explorer.querySelectorAll<SVGGElement>("svg.atv-connectors g[data-relation-id]")) {
+    const camera = explorer.querySelector<HTMLElement>(".atv-canvas-scroll")!
+    const viewport = camera.getBoundingClientRect()
+    let gap: { id: string; origin: string | undefined; x: number; y: number; painted: false; hit: true } | undefined
+    const paths = [...explorer.querySelectorAll<SVGGElement>("svg.atv-connectors g[data-relation-id]")].map((group) => {
       const line = group.querySelector<SVGPathElement>(".atv-relation-line")!
-      if (getComputedStyle(line).strokeDasharray === "none") continue
       const hit = group.querySelector<SVGPathElement>(".atv-relation-hit")!
+      const style = getComputedStyle(line)
       const transform = line.getScreenCTM()!
       const scale = Math.hypot(transform.a, transform.b)
       const length = line.getTotalLength()
+      const counts = { sampled: 0, painted: 0, hitMissing: 0, nativeGap: 0, marginRejected: 0, offscreen: 0, wrongReceiver: 0, multipleCandidates: 0, exclusive: 0 }
+      const examples: { stage: string; distance: number; x: number; y: number; painted: boolean; hit: boolean; receiver: string | null; candidates: string[] }[] = []
       // Leave ports and arrowheads clear, then sample about one screen pixel at
       // a time. SVG's native stroke query accounts for dash and vector effect.
       for (let distance = 16 / scale; distance < length - 16 / scale; distance += 1 / scale) {
+        counts.sampled++
         const point = line.getPointAtLength(distance)
-        if (line.isPointInStroke(point) || !hit.isPointInStroke(point)) continue
-        if (line.isPointInStroke(line.getPointAtLength(distance - 0.5 / scale)) || line.isPointInStroke(line.getPointAtLength(distance + 0.5 / scale))) continue
+        const painted = line.isPointInStroke(point)
+        const insideHit = hit.isPointInStroke(point)
         const screen = new DOMPoint(point.x, point.y).matrixTransform(transform)
-        if (screen.x < Math.max(0, viewport.left) || screen.x > Math.min(innerWidth, viewport.right) || screen.y < Math.max(0, viewport.top) || screen.y > Math.min(innerHeight, viewport.bottom)) continue
+        const onscreen = screen.x >= Math.max(0, viewport.left) && screen.x <= Math.min(innerWidth, viewport.right) && screen.y >= Math.max(0, viewport.top) && screen.y <= Math.min(innerHeight, viewport.bottom)
+        const record = (stage: string) => {
+          if (examples.filter((example) => example.stage === stage).length >= 2) return
+          const top = onscreen ? document.elementFromPoint(screen.x, screen.y) : null
+          const receiver = top?.closest<SVGElement>("g[data-relation-id]")?.dataset.relationId ?? (top ? `${top.tagName}.${top.getAttribute("class") ?? ""}` : null)
+          const candidates = onscreen ? [...new Set(document.elementsFromPoint(screen.x, screen.y).flatMap((element) => {
+            const id = element.closest<SVGElement>("g[data-relation-id]")?.dataset.relationId
+            return id ? [id] : []
+          }))] : []
+          examples.push({ stage, distance, x: screen.x, y: screen.y, painted, hit: insideHit, receiver, candidates })
+        }
+        if (painted) { counts.painted++; if (onscreen) record("painted-control"); continue }
+        if (!insideHit) { counts.hitMissing++; record("missing-hit"); continue }
+        if (style.strokeDasharray === "none") continue
+        counts.nativeGap++
+        if (line.isPointInStroke(line.getPointAtLength(distance - 0.5 / scale)) || line.isPointInStroke(line.getPointAtLength(distance + 0.5 / scale))) {
+          counts.marginRejected++; record("gap-margin"); continue
+        }
+        if (!onscreen) { counts.offscreen++; record("offscreen"); continue }
         const receiving = document.elementFromPoint(screen.x, screen.y)?.closest("g[data-relation-id]")
-        if (receiving !== group) continue
+        if (receiving !== group) { counts.wrongReceiver++; record("wrong-receiver"); continue }
         const candidates = new Set(document.elementsFromPoint(screen.x, screen.y).flatMap((element) => {
           const id = element.closest<SVGElement>("g[data-relation-id]")?.dataset.relationId
           return id ? [id] : []
         }))
-        if (candidates.size !== 1) continue
-        return { id: group.dataset.relationId!, origin: group.dataset.wireOrigin, x: screen.x, y: screen.y, painted: false, hit: true }
+        if (candidates.size !== 1) { counts.multipleCandidates++; record("multiple-candidates"); continue }
+        counts.exclusive++
+        record("exclusive")
+        gap ??= { id: group.dataset.relationId!, origin: group.dataset.wireOrigin, x: screen.x, y: screen.y, painted: false, hit: true }
       }
-    }
+      return {
+        id: group.dataset.relationId!, origin: group.dataset.wireOrigin, tone: group.dataset.wireTone, pattern: group.dataset.wirePattern,
+        dash: style.strokeDasharray, dashOffset: style.strokeDashoffset, strokeWidth: style.strokeWidth, vectorEffect: style.vectorEffect,
+        hitWidth: getComputedStyle(hit).strokeWidth, hitDash: getComputedStyle(hit).strokeDasharray,
+        scale, length, screenLength: length * scale, transform: { a: transform.a, b: transform.b, c: transform.c, d: transform.d, e: transform.e, f: transform.f },
+        counts, examples,
+      }
+    })
+    return { gap, cameraScale: Number(camera.dataset.cameraK), viewport: { left: viewport.left, top: viewport.top, right: viewport.right, bottom: viewport.bottom }, paths }
   })
 }

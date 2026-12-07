@@ -913,6 +913,7 @@ html[data-color-scheme="dark"] .atv-explorer {
   line-height: 1.5;
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -926,6 +927,12 @@ html[data-color-scheme="dark"] .atv-explorer {
   border-end-end-radius: calc(var(--orchestra-radius-lg) - var(--atmap-line));
   background: var(--atmap-node-footer);
   font-size: var(--orchestra-font-size-sm);
+}
+/* The origin sample sits on the divider without reflowing the approved metadata. */
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta > .atv-origin-swatch {
+  position: absolute;
+  inset-inline-start: var(--atmap-space);
+  inset-block-start: calc(var(--atmap-tight) * -1 - var(--atmap-line) / 2);
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta > span + span {
   padding-inline-start: var(--atmap-inline);
