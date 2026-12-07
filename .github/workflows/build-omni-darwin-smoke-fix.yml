@@ -1,5 +1,6 @@
 name: build Omni Darwin smoke portability fix
 
+# This second commit triggers the workflow after GitHub has registered the new definition.
 on:
   push:
     branches:
