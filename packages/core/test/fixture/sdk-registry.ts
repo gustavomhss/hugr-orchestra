@@ -1,7 +1,9 @@
 import path from "node:path"
 import { mkdir, readFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
-import sdk from "../../../plugin/package.json"
+import { sdkPackageMetadata } from "@orchestra/plugin/tool"
+
+const sdk = sdkPackageMetadata()
 
 export const planted = 'throw new Error("planted SDK copy ran"); export const tool = () => {}; export const marker = true\n'
 

@@ -1,3 +1,5 @@
+export { sdkPackageMetadata } from "./package-metadata.js"
+
 import { z } from "zod"
 
 /** Host-owned invocation identity. Labels, model arguments and plugin metadata cannot grant authority. */
