@@ -26,24 +26,6 @@
     },
     {
       "rule": "R5",
-      "file": "apps/cli/test/fixture/distribution-native-proof.ts",
-      "specifier": "../../../../packages/schema/src/location",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "apps/cli/test/fixture/distribution-native-proof.ts",
-      "specifier": "../../../../packages/schema/src/schema",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "apps/cli/test/fixture/distribution-native-proof.ts",
-      "specifier": "../../../../packages/schema/src/skill",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "apps/desktop/electron.vite.config.ts",
       "specifier": "../../packages/script/src/workspace-paths.ts",
       "reason": "D8: relative import across a package root; retargets are deferred"
