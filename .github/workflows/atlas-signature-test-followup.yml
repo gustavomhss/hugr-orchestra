@@ -1,0 +1,45 @@
+name: atlas-signature-test-followup
+
+on:
+  push:
+    branches:
+      - maintenance-atlas-signature-test-fix
+    paths:
+      - .github/workflows/atlas-signature-test-followup.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: atlas-map-cold-review-fixes
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Update the expanded fixture expectation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('packages/app-shell/e2e/orchestra/atlas-v2-map-signatures.spec.ts')
+          text = path.read_text()
+          old = '''      expect(shared).toHaveLength(2)
+                expect(shared.map((edge) => ({ tone: edge.tone, pattern: edge.pattern, stroke: edge.stroke, dash: edge.dash })))
+                  .toEqual(Array.from({ length: 2 }, () => ({ tone: shared[0].tone, pattern: shared[0].pattern, stroke: shared[0].stroke, dash: shared[0].dash })))'''.replace('      expect(shared.map', '      expect(shared.map').replace('                expect', '      expect').replace('                  .toEqual', '        .toEqual')
+          new = '''      expect(shared).toHaveLength(4)
+                expect(shared.map((edge) => ({ tone: edge.tone, pattern: edge.pattern, stroke: edge.stroke, dash: edge.dash })))
+                  .toEqual(Array.from({ length: shared.length }, () => ({ tone: shared[0].tone, pattern: shared[0].pattern, stroke: shared[0].stroke, dash: shared[0].dash })))'''.replace('      expect(shared.map', '      expect(shared.map').replace('                expect', '      expect').replace('                  .toEqual', '        .toEqual')
+          if text.count(old) != 1:
+              raise SystemExit('expected shared-origin assertion not found exactly once')
+          path.write_text(text.replace(old, new))
+          PY
+          git diff --check
+      - name: Commit the instrument correction
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add packages/app-shell/e2e/orchestra/atlas-v2-map-signatures.spec.ts
+          git commit -m "test(atlas): update expanded source fixture expectation"
+          git push origin HEAD:atlas-map-cold-review-fixes
