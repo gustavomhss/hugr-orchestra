@@ -63,6 +63,15 @@
       "dependsOn": ["transit", "^build", "@orchestra/web#transit"],
       "outputs": []
     },
+    "@orchestra/plugin#test": {
+      "dependsOn": ["transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/script/test-guard.ts",
+        "$TURBO_ROOT$/packages/script/src/test-guard.ts"
+      ],
+      "outputs": []
+    },
     "@orchestra/ui#test": {
       "dependsOn": ["transit", "^build"],
       "outputs": []
