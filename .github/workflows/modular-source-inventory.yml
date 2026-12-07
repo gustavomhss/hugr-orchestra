@@ -1,0 +1,383 @@
+name: Modular source ownership inventory
+'on':
+  push:
+    branches: [qualification-inventory-*]
+permissions:
+  contents: read
+env:
+  QUAL_PRODUCT_SHA: "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9"
+  QUAL_PRODUCT_TREE: "1d8610ab9fff065e06795515f15eedf42f2ef90c"
+  QUAL_WORKFLOW_PATH: ".github/workflows/modular-source-inventory.yml"
+  QUAL_HELPER_SHA256: "2964e6858ebeffbdf295aaccbb47292d7361f2409c228c970de82381c11ec260"
+defaults:
+  run:
+    shell: bash
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the exact source
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.QUAL_PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Materialize the reviewed read-only helper
+        id: materialize
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/modular-source-inventory.mjs" <<'FRANGONILDO_SOURCE_INVENTORY'
+          // Snapshot-only raw source inventory. Execute only in Linux Actions, outside the checkout.
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { spawnSync } from "node:child_process"
+          import { createReadStream } from "node:fs"
+          import { lstat, mkdir, open, readFile, readlink, realpath, writeFile } from "node:fs/promises"
+          import path from "node:path"
+          import { fileURLToPath } from "node:url"
+          
+          const expected = { commit: "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9", tree: "1d8610ab9fff065e06795515f15eedf42f2ef90c" }
+          const hash = (bytes, algorithm = "sha256") => createHash(algorithm).update(bytes).digest("hex")
+          const inside = (file, directory) => file === directory || file.startsWith(directory + "/")
+          const root = await realpath(process.env.GITHUB_WORKSPACE)
+          const temporary = await realpath(process.env.RUNNER_TEMP)
+          const evidence = path.join(temporary, "modular-source-inventory")
+          const self = await realpath(fileURLToPath(import.meta.url))
+          const writers = []
+          const outputs = new Set()
+          let admission
+          
+          function git(args) {
+            const child = spawnSync("timeout", ["--signal=TERM", "--kill-after=2s", "120s", "git", "--no-replace-objects", ...args],
+              { cwd: root, maxBuffer: 128 * 1024 * 1024, encoding: "buffer" })
+            assert.equal(child.status, 0, "git failed: " + args.join(" ") + "\n" + String(child.stderr ?? child.error))
+            return child.stdout
+          }
+          function utf8(bytes) {
+            const text = bytes.toString("utf8")
+            assert.ok(Buffer.from(text).equals(bytes), "Non-UTF8 path/metadata is not silently decoded")
+            return text
+          }
+          const nul = (bytes) => {
+            assert.ok(bytes.length === 0 || bytes.at(-1) === 0, "Git output must be NUL-terminated")
+            return utf8(bytes).split("\0").filter(Boolean)
+          }
+          function clean() {
+            assert.equal(git(["rev-parse", "HEAD"]).toString().trim(), expected.commit)
+            assert.equal(git(["rev-parse", "HEAD^{tree}"]).toString().trim(), expected.tree)
+            assert.equal(git(["status", "--porcelain=v1", "--untracked-files=no", "-z"]).length, 0)
+          }
+          async function save(name, value) {
+            outputs.add(name)
+            await writeFile(path.join(evidence, name), JSON.stringify(value, null, 2) + "\n")
+          }
+          async function writer(name) {
+            const handle = await open(path.join(evidence, name), "wx")
+            outputs.add(name)
+            let pending = "", count = 0, closed = false
+            const flush = async () => {
+              if (!pending) return
+              await handle.writeFile(pending)
+              pending = ""
+            }
+            const value = {
+              async add(row) { pending += JSON.stringify(row) + "\n"; count++; if (pending.length >= 128 * 1024) await flush() },
+              async close() { if (!closed) { await flush(); await handle.close(); closed = true } },
+              count: () => count,
+            }
+            writers.push(value)
+            return value
+          }
+          function metadata(entry) {
+            const tab = entry.indexOf("\t")
+            assert.ok(tab > 0)
+            const fields = entry.slice(0, tab).trim().split(/\s+/)
+            assert.equal(fields.length, 4)
+            const [mode, type, blob, size] = fields
+            const file = entry.slice(tab + 1)
+            assert.match(mode, /^[0-7]{6}$/)
+            assert.ok(["tree", "blob", "commit"].includes(type))
+            assert.match(blob, /^[a-f0-9]{40}$/)
+            assert.ok(file && !file.startsWith("/") && !file.split("/").some((part) => part === "." || part === ".." || !part))
+            return { path: file, mode, type, blob, bytes: size === "-" ? null : Number(size) }
+          }
+          
+          const footprintRoots = [
+            "packages/core/src/backend-toolkit", "modules/backend-toolkit",
+            "packages/core/src/toolkit", "packages/core/src/pinned-artifact.ts", "packages/core/src/output-inspector.ts",
+            "packages/core/script/toolkit-pack.ts", "packages/core/script/toolkit-floors.ts",
+            "modules/specialists/backend", "modules/specialists/team/skills/team-stack",
+            "packages/core/src/review-toolkit", "packages/core/src/research-toolkit",
+            "packages/effect-sqlite-node", "packages/core/src/database",
+            "packages/core/package.json", "bun.lock", "script/archive-scopes.json", "docs/archives",
+          ]
+          const explicitNeedles = {
+            toolkit: [
+              "backend-toolkit", "BackendToolkit", "BACKEND_TOOLKIT", "ENTRY_SKILLS", "toolkit-pack", "toolkit-floors",
+              "backend-codegen", "backend-families", "specialists/backend", "toolkit/runtime", "ToolkitRuntime",
+              "output-inspector", "OutputInspector", "pinned-artifact", "PinnedArtifact", '"./packs"', '"../packs"',
+            ],
+            sqlite: ["effect-sqlite-node", "NodeSqliteClient"],
+            history: [
+              "archive-scopes", "archive-inventory", "recovery-bundle", "restoreRecoveryBundle", "docs/archives",
+              "repository-organization-baseline", "visual-handoff-", "visual-evidence-", "backend-evidence-", "actions-parity-",
+            ],
+          }
+          const historyPath = /(?:^|\/)(?:campaigns?|tasks?|specs?|research|handoffs?|history|archives?|evidence|receipts?|roadmaps?|execution)(?:\/|$)/i
+          const historyName = /(?:^|[-_.])(plan|handoff|history|roadmap|receipt|evidence|resume|current|closeout|audit|research)(?:[-_.]|$)/i
+          const document = /\.(md|mdx|rst|adoc|txt)$/i
+          const archive = /\.(tar|tgz|zip|gz|zst|bz2|xz|7z|log|ndjson|jsonl|har|pcap|png|jpe?g|gif|webp|mp4|webm|pdf)$/i
+          const sourceCode = /\.(?:[cm]?[jt]sx?|rs|py|go|c|cc|cpp|h|hpp|java|swift|sh|ps1)$/i
+          function classify(file, scopes, assets) {
+            const basename = path.posix.basename(file)
+            const hints = []
+            if (historyPath.test(file)) hints.push("history-or-spec-path")
+            if (historyName.test(basename)) hints.push("history-or-planning-name")
+            if (document.test(file)) hints.push("document")
+            if (archive.test(file)) hints.push("archive-log-media-or-evidence")
+            if (/^readme(?:\.|$)/i.test(basename)) hints.push("module-navigation-candidate")
+            if (/(?:^|\/)(?:AGENTS|SKILL)\.md$/.test(file)) hints.push("instruction-payload-candidate")
+            const declarations = scopes.filter((scope) => inside(file, scope.path)).sort((a, b) => b.path.length - a.path.length)
+            const owners = assets.filter((asset) => inside(file, asset.path)).map((asset) => ({ id: asset.id, path: asset.path }))
+            return {
+              kind: sourceCode.test(file) ? "source-code" : document.test(file) ? "document" : archive.test(file) ? "asset-or-evidence" : "configuration-or-other-data",
+              historyCandidate: hints.length > 0 || declarations.length > 0,
+              hints, declaredScopes: declarations, registeredAssetOwners: owners,
+              reviewStatus: "unreviewed current bytes; hints are not an archival or deletion decision",
+            }
+          }
+          
+          async function main() {
+            assert.equal(process.platform, "linux")
+            assert.equal(process.env.GITHUB_ACTIONS, "true")
+            assert.equal(process.env.CI, "true")
+            assert.ok(!inside(self, root) && !inside(temporary, root), "Helper and evidence must remain outside checkout")
+            assert.equal(process.env.QUAL_PRODUCT_SHA, expected.commit)
+            assert.equal(process.env.QUAL_PRODUCT_TREE, expected.tree)
+            assert.match(process.env.GITHUB_SHA ?? "", /^[a-f0-9]{40}$/)
+            assert.match(process.env.QUAL_WORKFLOW_PATH ?? "", /^\.github\/workflows\/[a-z0-9-]+\.yml$/)
+            assert.match(process.env.QUAL_HELPER_SHA256 ?? "", /^[a-f0-9]{64}$/)
+            const helperSha256 = hash(await readFile(self))
+            assert.equal(helperSha256, process.env.QUAL_HELPER_SHA256)
+            await mkdir(evidence)
+            clean()
+            const snapshot = process.env.GITHUB_SHA, workflow = process.env.QUAL_WORKFLOW_PATH
+            assert.equal(git(["show", "-s", "--format=%P", snapshot]).toString().trim(), expected.commit)
+            assert.deepEqual(nul(git(["diff", "--name-only", "-z", expected.commit, snapshot])), [workflow])
+            const entries = nul(git(["ls-tree", "-r", "-t", "-l", "-z", expected.commit])).map(metadata)
+            const files = entries.filter((entry) => entry.type !== "tree")
+            assert.ok(files.length > 0)
+            assert.equal(new Set(entries.map((entry) => entry.path)).size, entries.length)
+            assert.deepEqual(nul(git(["ls-files", "-z"])).sort(), files.map((entry) => entry.path).sort(), "Index differs from admitted source")
+            const byPath = new Map(files.map((entry) => [entry.path, entry]))
+            const directories = [{ path: "", mode: "040000", type: "tree", blob: expected.tree }, ...entries.filter((entry) => entry.type === "tree")]
+            admission = {
+              source: expected, snapshot, snapshotTree: git(["rev-parse", snapshot + "^{tree}"]).toString().trim(), workflow,
+              workflowBlob: git(["rev-parse", snapshot + ":" + workflow]).toString().trim(), helperSha256,
+              run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB,
+              platform: process.platform, arch: process.arch, node: process.version, versions: process.versions,
+              trackedEntries: files.length, trackedBlobs: files.filter((entry) => entry.type === "blob").length, directories: directories.length,
+              noProductImportOrExecution: true, noArchiveRestoreOrExternalArchiveAccess: true,
+            }
+            await save("admission.json", admission)
+            const jsonSources = [
+              "script/archive-scopes.json", "script/module-architecture.json", "script/module-registry.json",
+              "docs/architecture/repository-organization-baseline.json",
+              ...files.filter((entry) => entry.path.startsWith("docs/archives/") && entry.path.endsWith(".json")).map((entry) => entry.path),
+            ]
+            const parsed = {}
+            for (const file of [...new Set(jsonSources)]) {
+              const entry = byPath.get(file)
+              assert.equal(entry?.type, "blob", "Required registry missing: " + file)
+              const bytes = await readFile(path.join(root, file))
+              assert.equal(createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex"), entry.blob)
+              parsed[file] = { blob: entry.blob, sha256: hash(bytes), value: JSON.parse(bytes.toString()) }
+            }
+            const scopes = parsed["script/archive-scopes.json"].value
+            assert.ok(Array.isArray(scopes))
+            for (const scope of scopes) assert.ok(typeof scope.path === "string" && typeof scope.disposition === "string" && typeof scope.owner === "string")
+            const architecture = parsed["script/module-architecture.json"].value
+            const assets = architecture.assetModules
+            assert.ok(Array.isArray(assets))
+            await save("registry-inputs.json", parsed)
+            const needles = new Map()
+            function addNeedle(term, group, origin) {
+              assert.ok(term.length > 0)
+              const current = needles.get(term) ?? { term, groups: new Set(), origins: new Set() }
+              current.groups.add(group); current.origins.add(origin); needles.set(term, current)
+            }
+            for (const [group, terms] of Object.entries(explicitNeedles)) for (const term of terms) addNeedle(term, group, "explicit audited scope")
+            for (const entry of files.filter((entry) => entry.type === "blob" &&
+              (inside(entry.path, "packages/core/src/backend-toolkit/packs") || inside(entry.path, "packages/core/src/backend-toolkit/runtimes")))) {
+              const basename = path.posix.basename(entry.path)
+              const stem = basename.replace(/\.(ts|json)$/, "")
+              if (stem !== "index") {
+                addNeedle(basename, "toolkit", entry.path)
+                addNeedle("/" + stem, "toolkit", entry.path)
+                addNeedle('"' + stem + '"', "toolkit", entry.path)
+                addNeedle("'" + stem + "'", "toolkit", entry.path)
+              }
+            }
+            const terms = [...needles.values()].map((item) => ({ term: item.term, groups: [...item.groups].sort(), origins: [...item.origins].sort(), bytes: Buffer.from(item.term) }))
+            const overlap = Math.max(...terms.map((item) => item.bytes.length)) + 160
+            await save("search-contract.json", {
+              terms: terms.map(({ bytes, ...item }) => item), byteSearch: true, caseSensitive: true, noContentOrPathExclusions: true,
+              matching: "All tracked blobs, including binary data and symlink payloads; exact byte offsets. Derived pin basenames and quoted IDs can produce false positives for manual review.",
+              limitations: ["Raw reference matches are not semantic imports or a complete dynamic-reader proof.", "No external submodule object store or owner-retained archive is read.", "History hints select review candidates; they do not authorize removal or assert current necessity."],
+            })
+            const members = await writer("tracked-files.ndjson")
+            const matches = await writer("reference-matches.ndjson")
+            const candidates = await writer("history-candidates.ndjson")
+            const dependencies = await writer("manifest-dependencies.ndjson")
+            const footprints = Object.fromEntries(footprintRoots.map((prefix) => [prefix, { path: prefix, tree: directories.find((entry) => entry.path === prefix)?.blob, files: [], bytes: 0 }]))
+            const rollups = new Map(directories.map((entry) => [entry.path, { ...entry, blobFiles: 0, bytes: 0, gitlinks: 0 }]))
+            const groups = Object.fromEntries(Object.keys(explicitNeedles).map((name) => [name, { matches: 0, files: new Set() }]))
+            const gitlinks = []
+            let totalBytes = 0, verifiedBlobs = 0
+            for (const entry of files) {
+              if (entry.type === "commit") {
+                gitlinks.push(entry)
+                await members.add({ ...entry, separateObjectStore: true, scanned: false })
+                let parent = path.posix.dirname(entry.path)
+                for (;;) { rollups.get(parent === "." ? "" : parent).gitlinks++; if (parent === ".") break; parent = path.posix.dirname(parent) }
+                continue
+              }
+              assert.ok(Number.isSafeInteger(entry.bytes) && entry.bytes >= 0)
+              const fullPath = path.join(root, entry.path), stat = await lstat(fullPath)
+              const link = entry.mode === "120000"
+              assert.equal(stat.isSymbolicLink(), link, entry.path + ": tracked file type changed")
+              if (!link) assert.ok(stat.isFile(), entry.path + ": not a regular tracked file")
+              const symlink = link ? await readlink(fullPath, { encoding: "buffer" }) : undefined
+              const size = symlink?.length ?? stat.size
+              assert.equal(size, entry.bytes, entry.path + ": Git/worktree byte length differs")
+              const sha1 = createHash("sha1").update("blob " + size + "\0"), sha256 = createHash("sha256")
+              const classification = classify(entry.path, scopes, assets)
+              let offset = 0, tail = Buffer.alloc(0), count = 0
+              const fileGroups = new Set()
+              for await (const chunk of (link ? [symlink] : createReadStream(fullPath, { highWaterMark: 256 * 1024 }))) {
+                sha1.update(chunk); sha256.update(chunk)
+                const buffer = Buffer.concat([tail, chunk]), base = offset - tail.length
+                for (const needle of terms) for (let from = 0;;) {
+                  const at = buffer.indexOf(needle.bytes, from)
+                  if (at < 0) break
+                  const byte = base + at
+                  if (byte + needle.bytes.length > offset) {
+                    const contextStart = Math.max(0, at - 100), contextEnd = Math.min(buffer.length, at + needle.bytes.length + 160)
+                    const context = buffer.subarray(contextStart, contextEnd)
+                    await matches.add({ path: entry.path, blob: entry.blob, byte, term: needle.term, groups: needle.groups,
+                      contextByte: base + contextStart, contextBase64: context.toString("base64"), contextUtf8: context.toString("utf8"),
+                      reviewStatus: "unclassified reference" })
+                    count++
+                    for (const group of needle.groups) { groups[group].matches++; groups[group].files.add(entry.path); fileGroups.add(group) }
+                  }
+                  from = at + 1
+                }
+                offset += chunk.length
+                tail = Buffer.from(buffer.subarray(Math.max(0, buffer.length - overlap)))
+              }
+              assert.equal(offset, entry.bytes)
+              assert.equal(sha1.digest("hex"), entry.blob, "Git/worktree blob mismatch: " + entry.path)
+              const record = { ...entry, sha256: sha256.digest("hex"), observedMode: (stat.mode & 0o777).toString(8),
+                ...(link ? { symlinkBase64: symlink.toString("base64") } : {}), classification,
+                referenceGroups: [...fileGroups].sort(), referenceMatches: count, scanned: true }
+              await members.add(record)
+              if (classification.historyCandidate) await candidates.add(record)
+              for (const footprint of Object.values(footprints)) if (inside(entry.path, footprint.path)) {
+                footprint.files.push({ path: entry.path, mode: entry.mode, blob: entry.blob, sha256: record.sha256, bytes: entry.bytes })
+                footprint.bytes += entry.bytes
+              }
+              if (path.posix.basename(entry.path) === "package.json" && !link) {
+                const manifestBytes = await readFile(fullPath)
+                assert.equal(hash(manifestBytes), record.sha256)
+                try {
+                  const value = JSON.parse(manifestBytes.toString())
+                  const sections = Object.fromEntries(["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].map((field) =>
+                    [field, Object.fromEntries(Object.entries(value[field] ?? {}).filter(([key, target]) => /effect-sqlite-node|backend-toolkit/.test(key + " " + String(target))))]))
+                  await dependencies.add({ path: entry.path, blob: entry.blob, sha256: record.sha256, name: value.name, private: value.private,
+                    dependencyMatches: sections, reviewStatus: "manifest declaration only; raw readers remain separate" })
+                } catch (error) {
+                  await dependencies.add({ path: entry.path, blob: entry.blob, parseError: String(error), rawMatchesRetained: true })
+                }
+              }
+              totalBytes += entry.bytes; verifiedBlobs++
+              let parent = path.posix.dirname(entry.path)
+              for (;;) { const item = rollups.get(parent === "." ? "" : parent); item.blobFiles++; item.bytes += entry.bytes; if (parent === ".") break; parent = path.posix.dirname(parent) }
+              if (verifiedBlobs % 1000 === 0) console.log("verified tracked blobs: " + verifiedBlobs + "; bytes: " + totalBytes)
+            }
+            for (const output of writers) await output.close()
+            assert.equal(verifiedBlobs + gitlinks.length, files.length)
+            clean()
+            assert.deepEqual(nul(git(["ls-files", "-z"])).sort(), files.map((entry) => entry.path).sort())
+            await save("directories.json", [...rollups.values()])
+            await save("footprints.json", footprints)
+            await save("gitlinks.json", gitlinks)
+            const outputHashes = []
+            for (const name of [...outputs].sort()) {
+              const digest = createHash("sha256")
+              for await (const chunk of createReadStream(path.join(evidence, name))) digest.update(chunk)
+              outputHashes.push({ path: name, bytes: (await lstat(path.join(evidence, name))).size, sha256: digest.digest("hex") })
+            }
+            await save("summary.json", {
+              ...admission, status: "complete raw tracked inventory; reader and history disposition review pending",
+              completeTrackedBlobScan: true, verifiedBlobs, totalBytes, gitlinks: gitlinks.length,
+              matches: matches.count(), historyCandidates: candidates.count(), manifestRecords: dependencies.count(),
+              groups: Object.fromEntries(Object.entries(groups).map(([key, value]) => [key, { matches: value.matches, files: [...value.files].sort() }])),
+              outputHashes, productUnchanged: true, semanticReaderClosureClaimed: false, archivalDispositionComplete: false,
+              runtimeQualification: false, externalArchiveAvailabilityOrRestoreClaimed: false,
+            })
+            console.log("Tracked inventory complete: " + verifiedBlobs + " blobs; " + matches.count() + " raw matches; manual classification remains required.")
+          }
+          try {
+            await main()
+          } catch (error) {
+            for (const output of writers) { try { await output.close() } catch {} }
+            try { await save("failure.json", { admission, completeTrackedBlobScan: false, error: String(error.stack ?? error) }) } catch {}
+            console.error(error)
+            process.exitCode = 1
+          }
+          
+          FRANGONILDO_SOURCE_INVENTORY
+      - name: Inventory every tracked blob and candidate scope
+        id: scan
+        continue-on-error: true
+        run: timeout --signal=TERM --kill-after=10s 900s node "$RUNNER_TEMP/modular-source-inventory.mjs"
+      - name: Require a complete inventory on unchanged source
+        id: final
+        if: always()
+        env:
+          QUAL_OUTCOMES: '{"checkout":"${{ steps.checkout.outcome }}","materialize":"${{ steps.materialize.outcome }}","scan":"${{ steps.scan.outcome }}"}'
+        run: |
+          set -euo pipefail
+          python3 <<'INVENTORY_FINAL'
+          import json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-source-inventory"
+          root.mkdir(exist_ok=True)
+          outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+          observed = {"commit": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                      "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+          summary_path = root / "summary.json"
+          summary = json.loads(summary_path.read_text()) if summary_path.exists() else None
+          receipt = {"outcomes": outcomes, "observed": observed, "summaryPresent": summary is not None}
+          (root / "workflow-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          assert all(x == "success" for x in outcomes.values()), "A required step failed or did not run"
+          assert observed["commit"] == os.environ["QUAL_PRODUCT_SHA"]
+          assert observed["tree"] == os.environ["QUAL_PRODUCT_TREE"] and not observed["trackedStatus"]
+          assert summary["source"] == {"commit": observed["commit"], "tree": observed["tree"]}
+          assert summary["snapshot"] == os.environ["GITHUB_SHA"]
+          assert summary["helperSha256"] == os.environ["QUAL_HELPER_SHA256"]
+          assert summary["completeTrackedBlobScan"] is True and summary["productUnchanged"] is True
+          assert summary["verifiedBlobs"] + summary["gitlinks"] == summary["trackedEntries"]
+          assert summary["semanticReaderClosureClaimed"] is False and summary["archivalDispositionComplete"] is False
+          INVENTORY_FINAL
+      - name: Preserve all raw inventory evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: modular-source-inventory-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/modular-source-inventory/
+          if-no-files-found: error
+          retention-days: 7
