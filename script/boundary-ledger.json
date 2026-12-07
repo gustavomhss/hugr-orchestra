@@ -86,12 +86,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/core/test/distribution-bundle-deno.test.ts",
-      "specifier": "../../../script/distribution-deno",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/test/fixture/sdk-registry.ts",
       "specifier": "../../../plugin/package.json",
       "reason": "D8: relative import across a package root; retargets are deferred"

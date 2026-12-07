@@ -33,6 +33,7 @@
     "./test/tmpdir": "./src/test/tmpdir.ts",
     "./test/monolith-inventory": "./src/test/monolith-inventory.ts",
     "./test-ci-request": "./src/test-ci-request.ts",
-    "./test-ci-upload": "./src/test-ci-upload.ts"
+    "./test-ci-upload": "./src/test-ci-upload.ts",
+    "./distribution-deno": "./src/distribution-deno.ts"
   }
 }
