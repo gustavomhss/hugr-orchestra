@@ -17,7 +17,7 @@ import {
   type GlobalConfig,
 } from "./global-sync/bootstrap"
 import { createChildStoreManager } from "./global-sync/child-store"
-import { applyDirectoryEvent, applyGlobalEvent, upsertDirectorySession } from "./global-sync/event-reducer"
+import { upsertDirectorySession } from "./global-sync/event-reducer"
 import { estimateRootSessionTotal, loadRootSessions } from "./global-sync/session-load"
 import { trimSessions } from "./global-sync/session-trim"
 import type { ProjectMeta } from "./global-sync/types"
@@ -43,11 +43,11 @@ import type { SessionActiveOutput } from "@/v2-wire"
 
 import { authenticateMcpV2, toggleMcp } from "./global-sync/mcp"
 import { createServerSession, type ServerSession } from "./server-session"
-import { closeDeletedSession, resyncAfterReconnect } from "./server-resync"
+import { resyncAfterReconnect } from "./server-resync"
 import { createProviderRefresher, makeQueryOptionsApi } from "./server-queries"
 import { notifySessionTabsRemoved } from "@/components/titlebar-session-events"
-import { applySessionPolicyEvent, sessionManagementFences } from "./session-management-state"
-import { decodeSessionLifecycleEvent, decodeSessionManagementEvent } from "@/utils/session"
+import { sessionManagementFences } from "./session-management-state"
+import { createServerSyncEvents } from "./server-sync-events"
 
 export { createProviderRefresher, loadLspQuery, loadMcpQuery, loadMcpResourcesQuery } from "./server-queries"
 export type { QueryOptionsApi } from "./server-queries"
@@ -479,110 +479,31 @@ export function createServerSyncContextInner(
     notifySessionTabsRemoved({ server: ServerConnection.key(serverSDK.server), directory: info.directory, sessionIDs: [info.id] })
   }
 
-  const unsub = serverSDK.event.listen((e) => {
-    const directory = e.name
-    const key = directoryKey(directory)
-    const event = e.details
-    const eventType: string = event.type
-    if (eventType === "janitor.report") forwardJanitorReport(event.properties, ServerConnection.key(serverSDK.server))
-    const recent = bootingRoot || Date.now() - bootedAt < 1500
-    const lifecycle = decodeSessionLifecycleEvent(event)
-    // The delete event names no directory and applying it forgets the session, so read where it lived first.
-    const deleted = lifecycle?.type === "deleted" ? session.get(lifecycle.sessionID) : undefined
-
-    if (event.current) session.applyV2(event.current)
-    const recovery = eventType === "session.next.subagent.models.changed" || eventType === "session.next.archive.changed"
-      ? applySessionPolicyEvent({
-          event, session, children: children.children, disposed: () => lifetime.disposed,
-          indexSession: publishSession,
-        })
-      : session.apply(event)
-    void recovery?.catch(() => {})
-    if (lifecycle?.type === "created") homeSessions.apply({ type: "upsert", info: session.get(lifecycle.sessionID) ?? lifecycle.info })
-    if (lifecycle?.type === "renamed")
-      homeSessions.apply({ type: "rename", sessionID: lifecycle.sessionID, title: lifecycle.title, timestamp: lifecycle.timestamp })
-    if (lifecycle?.type === "deleted")
-      closeDeletedSession({
-        homeSessions,
-        server: ServerConnection.key(serverSDK.server),
-        directory: deleted?.directory ?? directory,
-        sessionID: lifecycle.sessionID,
-      })
-    if (eventType === "session.next.subagent.models.changed" || eventType === "session.next.archive.changed") {
-      const properties = event.properties
-      if (properties && typeof properties === "object" && "sessionID" in properties && typeof properties.sessionID === "string") {
-        const info = session.get(properties.sessionID)
-        if (info) publishSession(info)
-      }
-    }
-    if (eventType !== "session.next.subagent.models.changed") homeSessions.refresh(event.type)
-    if (eventType === "integration.connection.updated") void refreshProviders()
-
-    if (directory === "global") {
-      if (eventType === "server.connected" && activeSessionsQuery.data === undefined && !activeSessionsQuery.isFetching)
-        void activeSessionsQuery.refetch()
-      const gap = eventType === "server.connected" && connectedBefore
-      if (eventType === "server.connected") {
-        if (gap) {
-          recoveryEpoch.current++
-          // A query may still own a pre-gap request: recovery needs a new HTTP snapshot after this greeting.
-          void readActiveSessions(true).catch(() => undefined)
-        }
-        connectedBefore = true
-      }
-      applyGlobalEvent({
-        event,
-        refresh: () => {
-          if (recent) return
-          bootstrap.refetch()
-        },
-      })
-      if (eventType === "catalog.updated" || eventType === "project.directories.updated") bootstrap.refetch()
-      if (eventType === "server.connected") {
-        if (recent) return
-        for (const directory of Object.keys(children.children)) {
-          if (!children.active(directory)) continue
-          queue.push(directory)
-        }
-      }
-      return
-    }
-
-    if (event.current?.type === "session.moved") {
-      const info = session.get(event.current.data.sessionID)
-      if (info) indexSession(info)
-    }
-
-    const existing = children.children[key]
-    if (!existing) {
-      const decoded = decodeSessionManagementEvent(event)
-      if (decoded) sessionManagementFences(session, key).apply(decoded)
-      if (lifecycle?.type === "deleted") sessionManagementFences(session, key).delete(lifecycle.sessionID)
-      return
-    }
-    children.mark(key)
-    if (event.current?.type === "session.moved") queue.push(key)
-    const [store, setStore] = existing
-    applyDirectoryEvent({
-      event,
-      directory,
-      store,
-      fenceOwner: session,
-      readSession: session.get,
-      setStore,
-      push: (directory) => {
-        if (children.active(directory)) queue.push(directory)
-      },
-      retainedLimit: sessionMeta.get(key)?.limit,
-      sessionContent: false,
-      permission: session.data.permission,
-      vcsCache: children.vcsCache.get(key),
-      loadReferences: () => {
-        if (!children.active(key)) return
-        void queryClient.fetchQuery(queryOptionsApi.references(key))
-      },
-    })
-  })
+  const unsub = serverSDK.event.listen(createServerSyncEvents({
+    session,
+    children,
+    homeSessions,
+    queue,
+    sessionMeta,
+    queryClient,
+    queryOptionsApi,
+    lifetime,
+    recoveryEpoch,
+    boot: {
+      get bootedAt() { return bootedAt },
+      get bootingRoot() { return bootingRoot },
+      get connectedBefore() { return connectedBefore },
+      set connectedBefore(value) { connectedBefore = value },
+    },
+    activeSessionsQuery,
+    bootstrap,
+    readActiveSessions,
+    refreshProviders,
+    indexSession,
+    publishSession,
+    serverKey: () => ServerConnection.key(serverSDK.server),
+    forwardJanitorReport,
+  }))
 
   onCleanup(unsub)
   onCleanup(() => {
