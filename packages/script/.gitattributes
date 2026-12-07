@@ -1,0 +1,4 @@
+src/workspace-paths.ts text eol=lf
+src/module-catalog.ts text eol=lf
+src/module-resolver.ts text eol=lf
+generated/workspace-paths/*.js text eol=lf
