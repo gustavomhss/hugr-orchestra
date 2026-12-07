@@ -5,16 +5,16 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "32df0b78768028b36204048ed806046f14362851",
-    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "sha": "6abfe2213ec734f860174075da3e924512a34cce",
+    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
     "parents": [
-      "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
+      "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "COMPLETE_TOOLKIT_SOURCE_AND_LINUX_DERIVED_BYTES_INTEGRATED_B5_TO_B11_PENDING"
+    "status": "SCANNER_CORRECTION_PUBLISHED_LINUX_REGEN_AND_TESTS_PENDING"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -44,7 +44,11 @@
     "Original audio qualification logs recovered:45/45AAC bodies in actual Web and Desktop outputs; initial Desktop parser failure retained alongside corrected separate proof",
     "Five B6 canonical Linux runs completed:224testspassed/1failed; all actual run/branch/source identities checked; canonical runtime control reader still pending",
     "Atlas725 and AppShell268 nominal members classified and retained; original inventory binding and current AppShell drift explicitly preserved",
-    "B8 source helper independently reviewed; executable-script pin corrected,147metadata bindings verified; rebind/wrapper/runtime still pending"
+    "B8 source helper independently reviewed; executable-script pin corrected,147metadata bindings verified; rebind/wrapper/runtime still pending",
+    "Preserved three additional incoming Atlas paths from dev84c448 with zero overlap; prior source/lock/derived bytes remained exact.",
+    "Second scanner diagnostic completed72actual observations; supported option restores only require-call records in these fixtures.",
+    "Minimal one-path scanner correction independently reviewed and published; original test assertions and first failure retained.",
+    "Fresh installed workflow source independently reviewed; exact3literal base rebind verified; runtime not launched."
   ],
   "pending": [
     "Diagnose and correct the one B6 generator-test failure without weakening assertions, regenerate provenance, validate canonical test control, rerun affected requests on the corrected source, and complete affected typechecks/B5/B7-B11 witnesses",
@@ -384,8 +388,72 @@
     "test": "modules/backend-toolkit/test/generation.test.ts",
     "implementation": "modules/backend-toolkit/script/generate.ts",
     "message": "projection:unmatched-loader:require-call",
-    "status": "UNDER_SOURCE_BOUND_LINUX_DIAGNOSIS",
+    "status": "SOURCE_CORRECTED_LINUX_REGEN_AND_CANONICAL_TEST_PENDING",
     "retries": 0,
-    "testAssertionsChanged": false
+    "testAssertionsChanged": false,
+    "correction": {
+      "commit": "6abfe2213ec734f860174075da3e924512a34cce",
+      "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "reviewBlob": "5d5c0c37d1ecf36b9bcd9874e2160a8eaeb0843e"
+    }
+  },
+  "latestScannerDiagnostic": {
+    "run": 47945738470,
+    "job": 147070618684,
+    "attempt": 1,
+    "observations": 72,
+    "status": "DIAGNOSTIC_COMPLETE",
+    "product": "32df0b78768028b36204048ed806046f14362851"
+  },
+  "narrowRecovery": {
+    "qualification": {
+      "sha": "f864d3d7847092720d6ac207bc371917057e3a46",
+      "tree": "d911bbcd7e5c36689b46109bbb7cee750d36f878",
+      "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+      "branch": "modular-toolkit-render",
+      "path": ".github/workflows/modular-toolkit-product-render.yml",
+      "blob": "f9577ff27d0d8ce8412764c1a47035fa67ce9d21",
+      "sha256": "b44ada3b57244ec6e24e78f6e968fb6d9319638802bf9c54dbe773b7eb5273a2",
+      "bytes": 54387
+    },
+    "sourceReviewed": true,
+    "runtime": "NOT_RUN_AT_CHECKPOINT"
+  },
+  "devReconciliationHistory": [
+    {
+      "sha": "10c9f22a1837c43ab1d931201a3bb770454862fa",
+      "tree": "0178c13c90df7726560b0d7136c6cf5080acd7d8",
+      "parents": [
+        "2137d652c8486396610f6a1973706d985e4f8bb8",
+        "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+      ],
+      "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+      "incomingPaths": 22,
+      "overlaps": 0
+    },
+    {
+      "sha": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+      "tree": "2582125d9356b540e739b6fb8e4b91395cc312f9",
+      "parents": [
+        "32df0b78768028b36204048ed806046f14362851",
+        "84c4482e42757b04b9def1f91a82df098ced8209"
+      ],
+      "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "incomingPaths": 3,
+      "overlaps": 0
+    }
+  ],
+  "finalWorkflowSourceReviews": {
+    "installed": {
+      "sourceBlob": "72c198caa0598f485523e48550eb4154242d35e6",
+      "originalReview": "eb23bed2c3c230e5e07015848fd99f8b0939db5c",
+      "baseRebind": "EXACT_THREE_LITERAL_SUBSTITUTIONS_VERIFIED",
+      "runtime": "NOT_RUN"
+    },
+    "cold": {
+      "sourceBlob": "0af73557b4db76ca514245dae892cb80768a569e",
+      "status": "ROOT_REVIEW_IN_PROGRESS",
+      "runtime": "NOT_RUN"
+    }
   }
 }

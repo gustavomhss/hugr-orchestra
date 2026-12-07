@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "status": "SOURCE_APPROVED_FOR_NARROW_LINUX_EXECUTION_NOT_RUN",
+  "reviewer": "/root",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "qualification": {
+    "sha": "f864d3d7847092720d6ac207bc371917057e3a46",
+    "tree": "d911bbcd7e5c36689b46109bbb7cee750d36f878",
+    "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+    "branch": "modular-toolkit-render",
+    "path": ".github/workflows/modular-toolkit-product-render.yml",
+    "blob": "f9577ff27d0d8ce8412764c1a47035fa67ce9d21",
+    "sha256": "b44ada3b57244ec6e24e78f6e968fb6d9319638802bf9c54dbe773b7eb5273a2",
+    "bytes": 54387
+  },
+  "product": {
+    "sha": "6abfe2213ec734f860174075da3e924512a34cce",
+    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "sourceManifest": {
+    "blob": "6e38f8f4d43b2dc2afe3c170937e2d621dde00fa",
+    "sha256": "54023d2a14295c3d536b97d686802dc81d74efded9b2d2b22d19d7c73063e642",
+    "bytes": 10661
+  },
+  "readAndChecked": {
+    "completeRenderHelper": true,
+    "completeOriginalEvidenceReader": true,
+    "completeWrapper": true,
+    "treeBindings": 9,
+    "sourceDeltaExactlyOneWorkflow": true,
+    "directUniqueParent": true,
+    "payloads": [
+      {
+        "name": "toolkit-product-render-driver",
+        "chunks": 3,
+        "bytes": 21708,
+        "sha256": "ed0438e1c08f197f1bffed79f62449949f46b1db8ce6b0e8133c0652a142f878"
+      },
+      {
+        "name": "toolkit-product-b6-admission",
+        "chunks": 2,
+        "bytes": 14594,
+        "sha256": "116839d4dc74f3ef4a4d034e2da8b6a2a5582da7365a599b46e947531bef33d4"
+      }
+    ],
+    "entry": {
+      "bytes": 1266,
+      "sha256": "dc3ab37a2628721feb06caf470e3158fb4a5a2572e5fd4468867f7294f14ec7b"
+    },
+    "b6IndependentReview": {
+      "blob": "3f7fcc0afd16056413cf40e322b8b5fbf530d5e0",
+      "status": "SOURCE_APPROVED_RUNTIME_NOT_RUN"
+    }
+  },
+  "manualFindings": [
+    {
+      "check": "Admission",
+      "verdict": "PASS_SOURCE",
+      "detail": "Real Linux x64 CI, repository/ref/push/after, HEAD, unique P parent, tree, freeze/base ancestry, source-clean state, exact helper workflow payload and live fixed dev base."
+    },
+    {
+      "check": "Derived bytes",
+      "verdict": "PASS_SOURCE",
+      "detail": "Six preimages are bound to P and the previously qualified product. Exactly one of 117 provenance inputs may differ: the reviewed generator. Two fresh-process real renders must preserve all five other streams and only update provenance."
+    },
+    {
+      "check": "No repeated lock generation",
+      "verdict": "PASS_SOURCE",
+      "detail": "Canonical frozen setup and explicit frozen install require the already-qualified lock to remain byte-identical; no lock-update opt-out or new bootstrap claim."
+    },
+    {
+      "check": "Types and checks",
+      "verdict": "PASS_SOURCE",
+      "detail": "Actual generator check, skill-inventory check and bun typecheck in Core and product package directories; no test assertions or deadlines changed."
+    },
+    {
+      "check": "B6 original evidence",
+      "verdict": "PASS_SOURCE",
+      "detail": "Step-scoped read-only credential, exact independently reviewed reader, original attempt 1 for all five runs, private temporary cache outside evidence and mandatory removal. Only normalized verdicts retained; four passes and original product failure remain separate."
+    },
+    {
+      "check": "Failure and transport",
+      "verdict": "PASS_SOURCE",
+      "detail": "First failure retained; always-run finish/upload provides six framed byte streams tagged diagnostic on failure. Root must require actual SUCCESS job and independently verify every stream before publication."
+    }
+  ],
+  "execution": {
+    "platform": "ubuntu-24.04 Linux x64",
+    "timeoutMinutes": 45,
+    "finalHeavyQualification": false,
+    "refsMutatedByWorkflow": false
+  },
+  "limitations": [
+    "Runtime not yet executed at review publication.",
+    "Passing original evidence reading does not accept B6; the corrected product still needs its new canonical request.",
+    "B5/B7/B8/B9/B10/B11 and final cold/fresh/human/protected reviews remain pending."
+  ]
+}

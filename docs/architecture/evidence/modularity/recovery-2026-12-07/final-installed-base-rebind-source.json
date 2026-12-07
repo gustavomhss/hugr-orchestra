@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "kind": "exact final installed workflow base rebind",
+  "date": "2026-12-07",
+  "status": "SOURCE_REVIEW_PENDING_RUNTIME_NOT_RUN",
+  "reviewCommit": "83c70b0cd5bbb140cf5739916555d4966c55d091",
+  "tree": "b0f89d50844b7c7b2ab916d9fe52205b1e43c59b",
+  "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+  "path": ".github/workflows/modular-final-installed-linux.yml",
+  "mode": "100644",
+  "before": {
+    "blob": "a2d83629cbca861279c2dca2bf6ef5f31f52eb9a",
+    "sha256": "77d9d3f14ba258b39b090c79bc12e5635d8a9c628fc898230aec790432c54a02",
+    "bytes": 60354,
+    "authorManifest": "9388ea65b84bdd61867a3fa926bbc94a299413f4",
+    "independentRootReview": "eb23bed2c3c230e5e07015848fd99f8b0939db5c"
+  },
+  "after": {
+    "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+    "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+    "bytes": 60354
+  },
+  "replacement": {
+    "from": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "to": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "occurrences": 3,
+    "jsonLeafPaths": [
+      "jobs.plan.steps.2.run",
+      "jobs.instrument.steps.5.env.GUARD_BASE",
+      "jobs.aggregate.steps.2.run"
+    ],
+    "inverseByteExact": true,
+    "otherBytesChanged": false
+  },
+  "identityHelper": {
+    "copies": 2,
+    "byteEqual": true,
+    "bytes": 8768,
+    "blob": "35a21c1cff8873801af29df16b88e03a01bb93df",
+    "sha256": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945"
+  },
+  "continuity": {
+    "reviewedControlsAt": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+    "canonicalControlPins": 21,
+    "interveningOnlyPath": "modules/backend-toolkit/script/generate.ts",
+    "intersectsControls": false,
+    "source": "MCP compare and prior root source review"
+  },
+  "unchanged": {
+    "canonicalCommands": true,
+    "canonicalPolicies": true,
+    "controlPins": true,
+    "producer": true,
+    "threeConsumers": true,
+    "remainingHelperBodies": true,
+    "deadlines": true,
+    "allTriggers": true,
+    "helperMaterialization": true,
+    "signingComposition": true
+  },
+  "readback": {
+    "bodyExact": true,
+    "singleParent": true,
+    "singleAddedWorkflow": true
+  },
+  "restrictions": [
+    "No ref was created or changed.",
+    "No run was dispatched or executed.",
+    "The source remains subject to the root's exact rebind and integration review.",
+    "Final P must include all reviewed workflows and completed product/scoped work before qualification refs are created.",
+    "This same-version fresh journey does not close cross-version 90-B."
+  ]
+}

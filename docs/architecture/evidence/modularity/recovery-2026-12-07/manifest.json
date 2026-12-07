@@ -1,17 +1,16 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
-    "tree": "2582125d9356b540e739b6fb8e4b91395cc312f9",
+    "sha": "6abfe2213ec734f860174075da3e924512a34cce",
+    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
     "parents": [
-      "32df0b78768028b36204048ed806046f14362851",
-      "84c4482e42757b04b9def1f91a82df098ced8209"
+      "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71"
     ],
     "branch": "modular-toolkit-shared",
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "DEV_PRESERVED_GENERATOR_CORRECTION_AND_SCOPED_QUALIFICATION_PENDING"
+    "status": "SCANNER_CORRECTION_PUBLISHED_LINUX_REGEN_AND_TESTS_PENDING"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -69,6 +68,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
       "sha256": "1d3853029f0d565edb5fb90724d015b1503f10614829c5e62ac185254aae4c36",
       "bytes": 1989
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-installed-base-rebind-source.json",
+      "sha256": "f4e03f33e4d3d41e14a8170717e5bf7999c78f89e625cac1b4081530e7644099",
+      "bytes": 2567
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-qualification-source-decisions.json",
@@ -186,6 +190,11 @@
       "bytes": 159521
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-render-recovery-root.json",
+      "sha256": "7ebee5a256ed7b27898dc272bdc00acf9b5db8fe003de38b83f233eee0215109",
+      "bytes": 4242
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-scan-diagnostic.json",
       "sha256": "59fd801c580c1831fff4f12f4c41c0329cb53a76b6fb71999f814906bafbf693",
       "bytes": 4270
@@ -212,8 +221,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "e579d43609afcad2655766a92f7d4777ffe95a7475841b567dbfcc35c6a54c2f",
-      "bytes": 16837
+      "sha256": "57547bfeb469edacf853fa04c4c802dae0304251b528c121020e4a38962614d9",
+      "bytes": 19579
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -289,6 +298,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-generation-qualification-source.json",
       "sha256": "06bd003513ea992ffe1b4ad9421eac4a61d4931613467a11fca9a007ac7f196f",
       "bytes": 18183
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-render-recovery-source.json",
+      "sha256": "54023d2a14295c3d536b97d686802dc81d74efded9b2d2b22d19d7c73063e642",
+      "bytes": 10661
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-diagnostic-linux.json",
