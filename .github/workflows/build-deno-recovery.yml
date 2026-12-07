@@ -1,0 +1,115 @@
+name: build Deno CommonJS recovery
+
+on:
+  push:
+    branches:
+      - "build-deno-recovery-snapshot-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Create isolated Deno recovery product commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PRODUCT_SHA: "d8a1889a45423331784b7f5222d29f1bff2f368c"
+      PRODUCT_TREE: "61688e550557785e680ab4fd373c95673119e0bd"
+      SOURCE_PATH: "apps/cli/test/fixture/distribution-native-deno.ts"
+      SOURCE_BLOB: "060d86d42feb16edbea67b340066928acd6accfc"
+      COMPANION_PATH: "native/omni/bindings/node/npm-names.cjs"
+      COMPANION_BLOB: "373f3383c583aa9a57076048e5f40187803a59aa"
+      TARGET_BRANCH: "modular-deno-recovery-r2"
+    steps:
+      - name: Checkout exact product
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Admit source and workflow-only snapshot
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" == "$PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P "$GITHUB_SHA")" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" "$GITHUB_SHA")" == .github/workflows/build-deno-recovery.yml ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA:$SOURCE_PATH")" == "$SOURCE_BLOB" ]]
+          [[ "$(git --no-replace-objects rev-parse "$PRODUCT_SHA:$COMPANION_PATH")" == "$COMPANION_BLOB" ]]
+          test -z "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH")"
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Apply frozen three-line closure fix
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          path = Path(os.environ["SOURCE_PATH"])
+          text = path.read_text()
+          needle = '    await writeFile(join(directory, "adapter.cjs"), adapter, { flag: "wx" })\n'
+          addition = (
+              needle
+              + '    await writeFile(join(directory, "npm-names.cjs"),\n'
+              + '      await readFile(resolve(import.meta.dirname, "../../../../native/omni/bindings/node/npm-names.cjs")),\n'
+              + '      { flag: "wx" })\n'
+          )
+          assert text.count(needle) == 1, "adapter write anchor changed"
+          assert 'await writeFile(join(directory, "npm-names.cjs")' not in text, "recovery already present"
+          path.write_text(text.replace(needle, addition))
+          PY
+          [[ "$(wc -l < "$SOURCE_PATH")" -eq 302 ]]
+          [[ "$(git diff --numstat -- "$SOURCE_PATH")" == $'3\t0\t'"$SOURCE_PATH" ]]
+          [[ "$(git diff --name-only)" == "$SOURCE_PATH" ]]
+          git diff --check
+          grep -F 'await writeFile(join(directory, "npm-names.cjs")' "$SOURCE_PATH"
+          grep -F 'await readFile(resolve(import.meta.dirname, "../../../../native/omni/bindings/node/npm-names.cjs"))' "$SOURCE_PATH"
+          grep -F '{ flag: "wx" })' "$SOURCE_PATH" >/dev/null
+
+      - name: Commit and publish isolated product candidate
+        run: |
+          set -euo pipefail
+          git config user.name "Qualification builder"
+          git config user.email "qualification@example.invalid"
+          git add -- "$SOURCE_PATH"
+          git commit -m "fix(cli): copy Deno adapter CommonJS closure"
+          candidate=$(git --no-replace-objects rev-parse HEAD)
+          tree=$(git --no-replace-objects rev-parse 'HEAD^{tree}')
+          [[ "$(git --no-replace-objects show -s --format=%P HEAD)" == "$PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$PRODUCT_SHA" HEAD)" == "$SOURCE_PATH" ]]
+          mkdir -p deno-recovery-build
+          printf '%s\n' "$candidate" > deno-recovery-build/candidate-sha.txt
+          printf '%s\n' "$tree" > deno-recovery-build/candidate-tree.txt
+          git --no-replace-objects show --stat --oneline HEAD > deno-recovery-build/commit.txt
+          git --no-replace-objects diff --binary "$PRODUCT_SHA" HEAD > deno-recovery-build/product.patch
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["SOURCE_PATH"])
+          candidate = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+          receipt = {
+              "parent": os.environ["PRODUCT_SHA"], "parentTree": os.environ["PRODUCT_TREE"],
+              "candidate": candidate, "candidateTree": tree,
+              "source": os.environ["SOURCE_PATH"],
+              "sourceSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+              "companion": {"path": os.environ["COMPANION_PATH"], "blob": os.environ["COMPANION_BLOB"]},
+              "delta": {"insertions": 3, "deletions": 0},
+              "claim": "One product file; canonical npm-names.cjs bytes are copied beside adapter.cjs with wx.",
+          }
+          pathlib.Path("deno-recovery-build/receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          [[ "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)" == "$candidate" ]]
+
+      - name: Upload product-construction receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deno-recovery-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: deno-recovery-build/
+          if-no-files-found: warn
+          retention-days: 14
