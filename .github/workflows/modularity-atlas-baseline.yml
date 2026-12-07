@@ -1,0 +1,225 @@
+name: modular Atlas original dev reproduction
+
+# Temporary diagnostic control plane. The only product is the unchanged 96433910 baseline.
+# This reproduces two legacy Atlas cases under the full E2E lane's default/dev configuration.
+# A red test remains red. This is not full-suite qualification and stores no reusable PASS.
+on:
+  push:
+    branches:
+      - "modular-atlas-baseline-96433910-two-cases"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  e2e:
+    if: github.event_name == 'push' && github.ref_name == 'modular-atlas-baseline-96433910-two-cases'
+    name: Atlas original default dev (two legacy cases)
+    runs-on: ubuntu-24.04
+    # Preserve the official E2E lane's 15-minute job and 12-minute test step budgets.
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+      PLAYWRIGHT_STABILITY_REPORT: ${{ github.workspace }}/.tests-passed/stability.json
+      PLAYWRIGHT_STABILITY_SHARD: diagnostic-atlas-original-dev-two-cases
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout diagnostic control plane
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          clean: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Assert sole diagnostic workflow addition
+        run: |
+          set -euo pipefail
+          [ "$RUNNER_OS" = Linux ] && [ "$RUNNER_ARCH" = X64 ] || { echo "::error::Linux x64 diagnostic only"; exit 1; }
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] || { echo "::error::Driver SHA mismatch"; exit 1; }
+          read -ra ancestry <<< "$(git rev-list --parents -n 1 HEAD)"
+          [ "${#ancestry[@]}" = 2 ] && [ "${ancestry[1]}" = '96433910c3c3ba1f72f336e830d6576e1971f79a' ] || { echo "::error::Driver must have the original baseline as its sole parent"; exit 1; }
+          [ "$(git rev-parse 'HEAD^1^{tree}')" = '26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86' ] || { echo "::error::Baseline tree mismatch"; exit 1; }
+          expected=$'A\t.github/workflows/modularity-atlas-baseline.yml'
+          [ "$(git diff-tree --no-commit-id --name-status -r HEAD)" = "$expected" ] || { echo "::error::Driver delta must be exactly its one workflow"; exit 1; }
+          [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "::error::Tracked driver source changed"; exit 1; }
+          evidence="$RUNNER_TEMP/modular-atlas-baseline-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$evidence"
+          cp .github/workflows/modularity-atlas-baseline.yml "$evidence/driver.yml"
+          driver_tree=$(git rev-parse 'HEAD^{tree}')
+          driver_sha256=$(sha256sum "$evidence/driver.yml" | cut -d ' ' -f 1)
+          printf '{"schemaVersion":1,"purpose":"original-default-dev-reproduction","qualification":false,"driverSha":"%s","driverTree":"%s","driverWorkflowSha256":"%s","sourceSha":"96433910c3c3ba1f72f336e830d6576e1971f79a","sourceTree":"26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86","runId":%s,"runAttempt":%s}\n' "$GITHUB_SHA" "$driver_tree" "$driver_sha256" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/provenance.json"
+          printf 'ATLAS_DIAGNOSTIC_DIR=%s\n' "$evidence" >> "$GITHUB_ENV"
+
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "96433910c3c3ba1f72f336e830d6576e1971f79a"
+          clean: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only diagnostic"; exit 1; }
+          [ "$product_sha" = '96433910c3c3ba1f72f336e830d6576e1971f79a' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-atlas-baseline.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "::error::Tracked product source changed"; exit 1; }
+          printf 'ATLAS_DIAGNOSTIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Keep the cache verifier available on hits; Playwright extraction also needs this patch version.
+          node-version: "24.15"
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+
+      # Tests find rg on PATH and must never download it (packages/core/src/ripgrep/binary.ts).
+      - name: ripgrep
+        uses: ./.github/actions/ripgrep
+
+      - name: Linux sandbox dependencies
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+
+      - name: Read Playwright version
+        id: playwright-version
+        run: |
+          version=$(node -e 'console.log(require("./package.json").workspaces.catalog["@playwright/test"])')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # cache-warm saves the browsers on dev; per-PR copies (about 540 MB each) only crowd the 10 GB quota.
+      - name: Restore Playwright browsers
+        id: playwright-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium
+
+      - name: Install Playwright system dependencies
+        if: runner.os == 'Linux'
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+
+      - name: Run app e2e tests
+        working-directory: packages/app-shell
+        # Exact diagnostic selection. No --config, retry, worker, deadline, or reporter override.
+        run: |
+          bun run test:e2e:local e2e/orchestra/chapter-atlas.spec.ts --grep 'every Atlas view renders the store|a server without the atlas routes says so'
+        env:
+          CI: true
+        # The unsharded single-worker suite took 20-30 minutes; a shard is planned at about 4.5.
+        # The e2e job budget above documents the exception: under runner contention a shard needs ~8.5, so 12.
+        timeout-minutes: 12
+
+      - name: Upload Playwright artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: playwright-diagnostic-atlas-original-dev-two-cases-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+
+      - name: Record stability and reuse origin
+        if: always()
+        id: stability
+        env:
+          PASS_KEY: ""
+          PASS_REUSED: "false"
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          import { cleanReceipt } from './packages/script/src/test-stability.ts'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          if (git('rev-parse', 'HEAD') !== '96433910c3c3ba1f72f336e830d6576e1971f79a' || git('rev-parse', 'HEAD^{tree}') !== '26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86' || git('status', '--porcelain', '--untracked-files=no')) throw new Error('DIAGNOSTIC_PRODUCT_SOURCE_CHANGED')
+          const origin = JSON.parse(readFileSync(process.env.PLAYWRIGHT_STABILITY_REPORT, 'utf8'))
+          const wanted = ['every Atlas view renders the store', 'a server without the atlas routes says so']
+          if (origin.sourceSha !== process.env.GITHUB_SHA || origin.cases.length !== 2 || new Set(origin.cases.map(test => test.title)).size !== 2 || origin.cases.some(test => test.file !== 'e2e/orchestra/chapter-atlas.spec.ts' || !wanted.includes(test.title) || test.outcome === 'skipped' || test.attempts < 1 || test.attempts > 3)) throw new Error('DIAGNOSTIC_SELECTION_OR_ORIGIN_MISMATCH')
+          const reused = process.env.PASS_REUSED === 'true'
+          if (!reused) {
+            origin.inputKey = process.env.PASS_KEY ?? ''
+            writeFileSync(process.env.PLAYWRIGHT_STABILITY_REPORT, JSON.stringify(origin, null, 2) + '\n')
+          }
+          const clean = origin.result === 'clean'
+          if (clean) cleanReceipt(origin)
+          const evidence = { schemaVersion: 1, purpose: "original-default-dev-reproduction", qualification: false, originSourceShaRole: "workflow-driver", sourceSha: "96433910c3c3ba1f72f336e830d6576e1971f79a", sourceTree: "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86", driverSha: process.env.GITHUB_SHA,
+            runId: Number(process.env.GITHUB_RUN_ID), runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+            shard: process.env.PLAYWRIGHT_STABILITY_SHARD, inputKey: process.env.PASS_KEY ?? '', reused, origin }
+          mkdirSync('.e2e-evidence', { recursive: true })
+          writeFileSync('.e2e-evidence/stability.json', JSON.stringify(evidence, null, 2) + '\n')
+          appendFileSync(process.env.GITHUB_OUTPUT, `clean=${clean}\n`)
+          NODE
+
+      - name: Retain stability receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-stability-diagnostic-atlas-original-dev-two-cases
+          path: |
+            .e2e-evidence/stability.json
+            ${{ env.ATLAS_DIAGNOSTIC_DIR }}
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
