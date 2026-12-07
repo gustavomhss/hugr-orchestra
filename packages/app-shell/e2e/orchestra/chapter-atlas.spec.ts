@@ -1,252 +1,172 @@
-import { expect, test, type Page, type Route } from "@playwright/test"
-import { expandAdvanced } from "./compact-navigation.fixture"
+import {
+  test, expect, SYNTHETIC, syntheticSnapshot, QUESTION, PROPOSED_RULE, REASONING_ID, REASONING_TEXT,
+  genesisFixture, navigate, openAtlas, openTerritory,
+} from "./chapter-atlas.fixture"
 
-// The Atlas chapter against a fake server. The `/api/atlas/*` routes (D4) answer one small store, the one of
-// src/orchestra/chapters/atlas/atlas-model.fixture.ts; a server without them answers 404, so the chapter says so.
-const server = "http://127.0.0.1:4096"
-const directory = "/repo/atlas"
+// A26 preserves these nine recurring behaviors on the documented V2 destinations.
+// These are synthetic HTTP/UI scenarios, not native store or installed-desktop qualification.
+const scope = encodeURIComponent(SYNTHETIC.scope)
+const original = syntheticSnapshot.facts.find((fact) => fact.key === SYNTHETIC.fact)!
+const drifted = syntheticSnapshot.facts.find((fact) => fact.key === "synthetic-fact-drifted")!
+const candidate = syntheticSnapshot.candidates.find((fact) => fact.key === "synthetic-candidate")!
 
-const fact = (
-  key: string,
-  file: string,
-  tier: string,
-  scope: string,
-  claim: string,
-  extra: Record<string, unknown> = {},
-) => ({
-  key,
-  hash: `h-${key}`,
-  claim,
-  file,
-  family: "advisory",
-  tier,
-  scope,
-  derivedAt: "927f47e8",
-  subtree: "df4a6c0c0cd1900b",
-  obvious: null,
-  promoted: true,
-  why: null,
-  kind: "advisory",
-  authoring: "ADVISORY",
-  storedFreshness: "FRESH",
-  obviousBy: null,
-  anchor: { kind: "file", qualifiedPath: file },
-  slot: null,
-  seal: null,
-  supersededBy: null,
-  sameAs: null,
-  provenance: null,
-  ...extra,
-})
-
-const snapshot = {
-  state: "ok",
-  project: "demo",
-  head: "abc12345",
-  builtAt: "927f47e8",
-  gen: 3,
-  stagingGen: 5,
-  identity: "demo-identity",
-  casObjects: 5,
-  policy: { packages: ["seat:orchestrator"], "atlas:mined": ["seat:orchestrator"] },
-  t0Keywords: ["invariant"],
-  scip: true,
-  tracked: { projection: false, cas: 0, staging: false, policy: true, memory: false },
-  sealed: 0,
-  casAudit: { objects: 5, referenced: 4, missing: 0, orphan: 1 },
-  generations: ["projection.json", "staging.json"],
-  abstained: 0,
-  langs: { ts: 3, mjs: 1, py: 2, sh: 1 },
-  facts: [
-    fact("k1", "packages/a/src/x.ts", "T1", "packages", "Writes are atomic.", { slot: "invariant" }),
-    fact("k2", "packages/a/src/x.ts", "T2", "packages", "Reads are cached per call.", {
-      drift: {
-        hunks: [{ at: "-1,2 +1,3", lines: ["+const a = 1"] }],
-        stat: "1 file changed, 1 insertion(+)",
-        commits: [["c0ffee1", "fix x"]],
-      },
-    }),
-    fact("k3", "packages/b/src/y.ts", "T0", "packages", "Never call y twice.", { slot: "gotcha", authoring: "SUPERSEDED" }),
-    fact("k4", "README.md", "T2", "atlas:mined", "The readme explains setup."),
-  ],
-  candidates: [fact("k5", "packages/a/src/w.ts", "T2", "atlas:mined", "w exports one helper.", { promoted: false })],
-  dependents: { "packages/a/src/x.ts": ["packages/b/src/y.ts"], "packages/b/src/y.ts": ["packages/c/src/z.ts"] },
-  dependentCount: { "packages/a/src/x.ts": 1, "packages/b/src/y.ts": 1 },
-  children: { ".": ["README.md", "packages"], packages: ["a", "b", "c"], "packages/a": ["src"] },
-  own: null,
-  memory: {},
-  orientation: [],
-  territories: [],
-}
-
-const health = {
-  state: "ok",
-  actor: "you@example.com",
-  provenance: "trusted",
-  readRefusal: null,
-  readAdvisory: null,
-  cas: { objects: 5, corrupt: [], unreadable: [], missing: [], orphan: 1, referenced: 4, sound: true },
-  proofs: { sealedProven: 0, reProven: 0, broken: 0, unverifiable: 0, dangling: 0 },
-  index: { scipRel: ".atlas/index.scip", scip: { kind: "present", documents: 6 }, configured: [], holes: [] },
-  hotSet: 4,
-}
-
-// D34: the review log's read. One open interview question and one proposed Backend rule.
-const review = {
-  state: "ok",
-  unreadable: false,
-  held: [],
-  proposals: [],
-  memoryProposals: [
-    {
-      id: "mp1",
-      member: "backend",
-      rule: "Always run the guard before a merge.",
-      scope: "*",
-      by: "backend",
-      at: "2026-10-19T00:00:00Z",
-    },
-  ],
-  interview: {
-    batch: [
-      {
-        id: "q1",
-        kind: "owner",
-        subject: "packages/a",
-        ask: "Who owns packages/a?",
-        rank: 1,
-        site: "packages/a",
-        options: ["seat:orchestrator", "a person on the team", "nobody yet"],
-        nodeKey: null,
-        draft: null,
-      },
-    ],
-    deferred: 0,
-  },
-}
-
-test("every Atlas view renders the store", async ({ page }) => {
-  const requests: string[] = []
-  await setup(page, { atlas: true, requests })
-  await openAtlas(page)
+test("every Atlas view renders the store", async ({ page, atlas }) => {
+  await openAtlas(page, `/explore?experience=2&surface=map&scope=${scope}`)
   const main = page.locator(".atlas-main")
-  const rail = page.locator(".atlas-context")
-  const pending = "This view is not built yet."
-
-  await expect(rail).toContainText("project demo")
-  await expect(main).not.toContainText(pending)
-  const first = new URL(requests[0])
-  expect(first.pathname).toBe("/api/atlas/snapshot")
-  expect(first.searchParams.get("location[directory]")).toBe(directory)
-  expect(requests.some((url) => new URL(url).pathname === "/api/atlas/review")).toBe(true)
-
-  await rail.getByRole("link", { name: "Explore" }).click()
-  await expect(page).toHaveURL(/\/orchestra\/atlas\/explore$/)
-  await expect(main).not.toContainText(pending)
-
-  await rail.getByRole("link", { name: "Review" }).click()
-  await expect(page).toHaveURL(/\/orchestra\/atlas\/review$/)
-  await expect(main.locator("h1")).toHaveText("Review")
-  await expect(main).toContainText("2 things wait for a decision.")
-  await expect(main).toContainText("Reads are cached per call.")
-  await expect(main).toContainText("1 commit")
-  await main.getByRole("tab", { name: /Mined/ }).click()
-  await expect(main).toContainText("w exports one helper.")
-  await main.getByRole("tab", { name: /To ratify/ }).click()
-  await expect(main).toContainText("Nothing proposed")
-  await main.getByRole("tab", { name: /Changed code/ }).click()
-  await main.getByRole("button", { name: "Merge check…" }).click()
-  const dialog = page.getByRole("dialog")
-  await expect(dialog.locator("h2")).toHaveText("Merge check")
-  await expect(dialog).toContainText("Would block the merge: 1 fact lost its code")
-  await page.keyboard.press("Escape")
-  await expect(dialog).toHaveCount(0)
-
-  await rail.getByRole("link", { name: "Activity" }).click()
-  await expect(main).toContainText("What agents read from Atlas, what they saved, and when they were held.")
-  await expect(main).toContainText("Nothing recorded yet.")
-  await main.getByRole("button", { name: /^Code/ }).click()
-  await expect(main).toContainText("Commit c0ffee1 changed 1 fact")
-
-  await rail.getByRole("link", { name: "History" }).click()
-  await expect(main.locator("h1")).toHaveText("History")
-  await expect(main).toContainText("The ratification interview")
-  await expect(main).toContainText("Who owns packages/a?")
-  await expect(main).not.toContainText("New capability · R11")
-  await main.getByRole("button", { name: "Delegate…" }).click()
-  await expect(page.locator(".at-toast")).toHaveText("Select one or more questions first.")
-  await main.getByRole("checkbox", { name: "Select question 1" }).check()
-  await main.getByRole("button", { name: "Delegate 1…" }).click()
-  await expect(dialog.locator("h2")).toHaveText("Delegate 1 question")
-  await expect(dialog).toContainText("Who owns packages/a?")
-  await expect(dialog).toContainText("No connected model")
-  await expect(dialog.getByRole("button", { name: "Draft answers" })).toBeDisabled()
-  await page.keyboard.press("Escape")
-  await expect(dialog).toHaveCount(0)
-
-  await rail.getByRole("link", { name: "Architecture" }).click()
-  await expect(main.locator("h1")).toHaveText("How Atlas keeps knowledge")
-  await main.locator(".at-chapters").getByRole("link", { name: /Store/ }).click()
-  await expect(page).toHaveURL(/ch=store/)
-  await expect(main).toContainText("5 objects")
-
-  await rail.getByRole("link", { name: "Ownership" }).click()
-  await expect(main.locator("h1")).toHaveText("Ownership, packaged as skills")
-  await expect(main).toContainText("own_a")
-
-  await rail.getByRole("link", { name: "Follow one fact" }).click()
-  await expect(main.locator("h1")).toHaveText("Follow one fact")
-  await expect(main).toContainText("“Writes are atomic.”")
-  await main.getByRole("button", { name: "Next: Checked" }).click()
-  await expect(main).toContainText("Well-formed")
-
-  await rail.getByRole("link", { name: "Backend" }).click()
-  await expect(page).toHaveURL(/\/orchestra\/atlas\/memory\/backend$/)
-  await expect(main.locator("h1")).toHaveText("Backend")
-  await expect(main).toContainText("Memory on")
-  await expect(main).toContainText("Always run the guard before a merge.")
-  await expect(main).toContainText("proposed by backend")
-  await rail.getByRole("link", { name: /Maestro/ }).click()
-  await expect(main).toContainText("Not bound yet")
-
-  await main.click({ position: { x: 4, y: 4 } })
-  await page.keyboard.press("g")
-  await page.keyboard.press("r")
-  await expect(page).toHaveURL(/\/orchestra\/atlas\/review$/)
-
-  await page.goto("/orchestra/atlas/unit/packages%2Fa", { waitUntil: "domcontentloaded" })
-  await expect(main).toContainText("Writes are atomic.")
-  await expect(main).not.toContainText(pending)
-  await main.getByRole("button", { name: "Declare territory" }).click()
-  await expect(dialog.locator("h2")).toHaveText("Declare territory")
-  await expect(dialog.getByRole("button", { name: "Declare", exact: true })).toBeDisabled()
-  await page.keyboard.press("Escape")
-  await expect(dialog).toHaveCount(0)
-
-  await page.goto("/orchestra/atlas/fact/k1", { waitUntil: "domcontentloaded" })
-  await expect(main).toContainText("Writes are atomic.")
-  await expect(main).not.toContainText(pending)
+  await test.step("Directory-bound projection and current exploration", async () => {
+    const node = main.locator(`article[data-node-id="${SYNTHETIC.anchor}"]`)
+    await expect(node).toBeVisible()
+    await expect(node.locator("button.atv-node-select")).toBeEnabled()
+    await expect(main).not.toContainText("This view is not built yet.")
+    const read = atlas.requests.find((request) => request.path === "/api/atlas/snapshot")!
+    expect(new URL(read.url).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
+    expect(atlas.requests.some((request) => request.path === "/api/atlas/review")).toBe(true)
+  })
+  await test.step("Review keeps changed, mined and ratification identities", async () => {
+    await navigate(page, "review")
+    const review = main.locator('[data-atlas-v2="review-workspace"]')
+    await expect(review.getByRole("heading", { name: "Review", exact: true })).toBeVisible()
+    const changed = review.locator(`[data-fact-key="${drifted.key}"]`)
+    await expect(changed).toContainText(drifted.claim)
+    await changed.locator(".atk-fact-open").click()
+    const detail = main.locator(`[data-fact-detail="${drifted.key}"]`)
+    await expect(detail.locator(".atk-change-refs")).toContainText(SYNTHETIC.head)
+    await expect(detail.locator(".atk-change-refs")).toContainText(drifted.drift!.commits[0][1])
+    await review.getByRole("tab", { name: /Mined/ }).click()
+    await expect(review.locator(`[data-fact-key="${candidate.key}"]`)).toContainText(candidate.claim)
+    await review.getByRole("tab", { name: /To ratify/ }).click()
+    await expect(review.locator('[data-proposal-id="synthetic-ratification"]')).toContainText(original.claim)
+    await expect(review.locator('[data-proposal-id="synthetic-ratification"]')).toContainText("synthetic-reviewer")
+  })
+  await test.step("Operations retains merge check and actual store-reference counts", async () => {
+    await navigate(page, "genesis")
+    const operations = main.locator('[data-atlas-v2="operations-workspace"]')
+    await expect(operations).toContainText(SYNTHETIC.project)
+    const store = operations.locator(".atk-operation-panel").filter({
+      has: page.getByRole("heading", { name: "Stored objects", exact: true }),
+    })
+    await expect(store.locator("dl > div").filter({ hasText: "Used by current facts" }).locator("dd")).toHaveText("5")
+    await expect(store.locator("dl > div").filter({ hasText: "Missing" }).locator("dd")).toHaveText("0")
+    await operations.getByRole("button", { name: "Merge check…", exact: true }).click()
+    const dialog = page.getByRole("dialog")
+    await expect(dialog.getByRole("heading", { name: "Merge check", exact: true })).toBeVisible()
+    await expect(dialog).toContainText("Would block the merge: 1 fact lost its code")
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+  })
+  await test.step("Discovery requires selection and refuses drafting without a model", async () => {
+    const operations = main.locator('[data-atlas-v2="operations-workspace"]')
+    await operations.getByRole("button", { name: "Discovery", exact: true }).click()
+    const discovery = operations.locator('[data-atlas-v2="discovery-workspace"]')
+    await expect(discovery).toContainText(QUESTION)
+    await expect(discovery).not.toContainText("New capability · R11")
+    const delegate = discovery.getByRole("button", { name: "Delegate…", exact: true })
+    await expect(delegate).toBeDisabled()
+    await discovery.getByRole("checkbox", { name: "Select question 1", exact: true }).check()
+    await expect(delegate).toBeEnabled()
+    await delegate.click()
+    const dialog = page.getByRole("dialog")
+    await expect(dialog.getByRole("heading", { name: "Delegate 1 question", exact: true })).toBeVisible()
+    await expect(dialog).toContainText(QUESTION)
+    await expect(dialog).toContainText("No connected model.")
+    await expect(dialog.getByRole("button", { name: "Draft answers", exact: true })).toBeDisabled()
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+    expect(atlas.requests.filter((request) => request.path === "/api/atlas/delegate")).toEqual([])
+  })
+  await test.step("Activity separates empty agent actions from a known code change", async () => {
+    await navigate(page, "activity")
+    const activity = main.locator('[data-atlas-v2="activity-workspace"]')
+    await expect(activity.locator(".atk-recorded-actions")).toContainText("Nothing recorded yet.")
+    const code = activity.getByRole("button", { name: "Code", exact: true })
+    if (!await code.isVisible()) await activity.locator("[data-atlas-activity-filters-toggle]").click()
+    await code.click()
+    const change = activity.locator(".atk-code-history button").filter({ hasText: SYNTHETIC.head })
+    await expect(change).toContainText(drifted.drift!.commits[0][1])
+    await expect(change).toContainText(`Commit ${SYNTHETIC.head} changed 1 fact`)
+    await change.click()
+    await expect(page).toHaveURL((url) => url.pathname.endsWith("/review") && url.searchParams.get("commit") === SYNTHETIC.head)
+    await expect(main.locator(`[data-atlas-v2="review-workspace"] [data-fact-key="${drifted.key}"]`)).toContainText(drifted.claim)
+  })
+  await test.step("Architecture and fact-to-context preserve source, reading and progression", async () => {
+    await navigate(page, "architecture")
+    const flow = main.locator('[data-atlas-v2="flow-workspace"]')
+    await expect(flow.getByRole("heading", { name: "One clear path at a time.", exact: true })).toBeVisible()
+    await flow.getByRole("button", { name: /From a fact to working context/ }).click()
+    await expect(flow.locator(".atn-object-source code")).toHaveText("modules/atlas/packages/adapter-io/src/governed-emit.ts")
+    await flow.locator(".atn-reading > summary").click()
+    await expect(flow.locator(".atn-reading")).toContainText(SYNTHETIC.manifest)
+    await expect(flow.locator(".atn-flow-header")).toContainText("Explanatory path")
+    await navigate(page, "ownership")
+    const ownership = main.locator('[data-atlas-v2="ownership-document"]')
+    await expect(ownership).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
+    await expect(ownership.locator(".atk-ownership-responsibility")).toContainText("atlas-ui-reviewer")
+    await expect(ownership.locator('[data-document-rule="' + SYNTHETIC.fact + '"]')).toContainText(original.claim)
+    await navigate(page, "how")
+    await expect(flow.getByRole("heading", { name: "Record a claim", exact: true })).toBeVisible()
+    await flow.getByRole("button", { name: "Next step", exact: true }).click()
+    await expect(page).toHaveURL((url) => url.searchParams.get("flow") === "fact-to-context"
+      && url.searchParams.get("step") === "fact-to-context:2")
+    await expect(flow.getByRole("heading", { name: "Review its eligibility", exact: true })).toBeVisible()
+    await expect(flow.locator(".atn-object-source code")).toHaveText("modules/atlas/packages/adapter-io/src/governed-promote.ts")
+    const reading = flow.locator(".atn-reading")
+    if (await reading.getAttribute("open") === null) await reading.locator("summary").click()
+    await expect(reading).toContainText(SYNTHETIC.manifest)
+  })
+  await test.step("Memory retains pending rules and distinguishes a known unbound member", async () => {
+    await navigate(page, "memory")
+    const memory = main.locator('[data-atlas-v2="memory-workspace"]')
+    await expect(memory.locator(".atk-project-proposals")).toContainText(PROPOSED_RULE)
+    await expect(memory.locator(".atk-project-proposals")).toContainText("proposed by backend")
+    await expect(memory).toContainText(SYNTHETIC.projectRule)
+    const maestro = memory.locator('[data-memory-seat="maestro"]')
+    if (!await maestro.isVisible()) await memory.locator("[data-atlas-memory-agent-toggle]").click()
+    await maestro.click()
+    await expect(maestro).toHaveAttribute("aria-pressed", "true")
+    await expect(memory).toContainText("No bound memory")
+    expect(atlas.snapshot.readManifest?.memory.unreadable).toBe(false)
+    await main.click({ position: { x: 4, y: 4 } })
+    await page.keyboard.press("g")
+    await page.keyboard.press("r")
+    await expect(page).toHaveURL((url) => url.pathname.endsWith("/review"))
+  })
+  await test.step("Encoded unit/fact entry preserves identity and territory prerequisites", async () => {
+    await openAtlas(page, `/unit/${scope}`)
+    await expect(page).toHaveURL((url) => url.searchParams.get("scope") === SYNTHETIC.scope
+      && url.searchParams.get("experience") === "2")
+    await navigate(page, "facts")
+    await expect(main.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)).toContainText(original.claim)
+    await expect(main).not.toContainText("This view is not built yet.")
+    await navigate(page, "ownership")
+    await expect(main.locator('[data-atlas-v2="ownership-document"]')).toHaveAttribute("data-scope-id", SYNTHETIC.scope)
+    const dialog = await openTerritory(page)
+    await expect(dialog.getByRole("button", { name: "Declare", exact: true })).toBeDisabled()
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+    await openAtlas(page, `/fact/${SYNTHETIC.fact}`)
+    const detail = main.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+    await expect(detail).toContainText(original.claim)
+    await detail.locator("[data-fact-identity] > summary").click()
+    await expect(detail.locator(".atv-identity-code").filter({ hasText: original.hash })).toHaveText(original.hash)
+    await expect(detail.locator("[data-fact-identity]")).toContainText(SYNTHETIC.manifest)
+    await expect(main).not.toContainText("This view is not built yet.")
+  })
 })
 
-test("Atlas looping animations and smooth scrolling stop under reduced motion", async ({ page }) => {
+test("Atlas looping animations and smooth scrolling stop under reduced motion", async ({ page, atlas }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await setup(page, { atlas: true, requests: [] })
   await openAtlas(page)
-  // Wait for the store view before inserting probes so the loading transition cannot replace them.
-  await expect(page.locator(".atlas-context")).toContainText("project demo")
-  // The skeleton, the building spinner and the travel arrow are not on screen in this fixture, so probe them in place.
-  await page.locator(".atlas-main").evaluate((main) =>
-    main.insertAdjacentHTML(
-      "beforeend",
-      `<div class="at-skel" id="probe-skel"></div><div class="at-building"><span class="spin" id="probe-spin"></span></div><div class="at-travel-arrow" id="probe-arrow"></div>`,
-    ),
-  )
+  await navigate(page, "facts")
+  await expect(page.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)).toContainText(original.claim)
+  expect(atlas.snapshot.facts.length).toBe(syntheticSnapshot.facts.length)
+  await page.locator(".atlas-main").evaluate((main) => main.insertAdjacentHTML("beforeend",
+    '<div class="at-skel" id="probe-skel"></div><div class="at-building"><span class="spin" id="probe-spin"></span></div>'
+      + '<div class="at-travel-arrow" id="probe-arrow"></div>',
+  ))
   await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "none")
   await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "none")
   await expect(page.locator("#probe-arrow")).toHaveCSS("animation-name", "none")
   await expect(page.locator(".atlas-main")).toHaveCSS("scroll-behavior", "auto")
-
-  // The same probes run when motion is allowed, so the assertions above cannot pass for another reason.
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "at-shimmer")
   await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "at-spin")
@@ -254,20 +174,18 @@ test("Atlas looping animations and smooth scrolling stop under reduced motion", 
   await expect(page.locator(".atlas-main")).toHaveCSS("scroll-behavior", "smooth")
 })
 
-test("the Atlas review tabs move with the arrow keys", async ({ page }) => {
-  await setup(page, { atlas: true, requests: [] })
-  await openAtlas(page)
-  await page.locator(".atlas-context").getByRole("link", { name: "Review" }).click()
-  const list = page.locator(".atlas-main").getByRole("tablist")
-  const changed = list.getByRole("tab", { name: /Changed code/ })
-  const mined = list.getByRole("tab", { name: /Mined/ })
-  const ratify = list.getByRole("tab", { name: /To ratify/ })
-
-  // One tab stop: only the selected tab is in the Tab order.
+test("the Atlas review tabs move with the arrow keys", async ({ page, atlas }) => {
+  await openAtlas(page, "/review?experience=2")
+  const list = page.locator('[data-atlas-v2="review-workspace"]').getByRole("tablist")
+  const changed = list.locator("#atk-review-changed")
+  const mined = list.locator("#atk-review-mined")
+  const ratify = list.locator("#atk-review-ratify")
+  const held = list.locator("#atk-review-held")
+  await expect(list.getByRole("tab")).toHaveCount(4)
+  await expect(list.locator('[role="tab"][tabindex="0"]')).toHaveCount(1)
   await expect(changed).toHaveAttribute("tabindex", "0")
-  await expect(mined).toHaveAttribute("tabindex", "-1")
-  await expect(ratify).toHaveAttribute("tabindex", "-1")
-
+  for (const tab of [mined, ratify, held]) await expect(tab).toHaveAttribute("tabindex", "-1")
+  expect(atlas.requests.some((request) => request.path === "/api/atlas/review")).toBe(true)
   await changed.focus()
   await page.keyboard.press("ArrowRight")
   await expect(page).toHaveURL(/tab=mined/)
@@ -275,262 +193,171 @@ test("the Atlas review tabs move with the arrow keys", async ({ page }) => {
   await expect(mined).toHaveAttribute("aria-selected", "true")
   await expect(mined).toHaveAttribute("tabindex", "0")
   await expect(changed).toHaveAttribute("tabindex", "-1")
-
-  await page.keyboard.press("End")
+  await page.keyboard.press("ArrowRight")
+  await expect(page).toHaveURL(/tab=ratify/)
   await expect(ratify).toBeFocused()
   await expect(ratify).toHaveAttribute("aria-selected", "true")
-
+  await page.keyboard.press("End")
+  await expect(page).toHaveURL(/tab=held/)
+  await expect(held).toBeFocused()
+  await expect(held).toHaveAttribute("aria-selected", "true")
   await page.keyboard.press("ArrowRight")
   await expect(changed).toBeFocused()
+  await expect(page).toHaveURL(/tab=changed/)
   await page.keyboard.press("ArrowLeft")
-  await expect(ratify).toBeFocused()
+  await expect(held).toBeFocused()
   await page.keyboard.press("Home")
   await expect(changed).toBeFocused()
+  await expect(changed).toHaveAttribute("aria-selected", "true")
+  await expect(list.locator('[role="tab"][tabindex="0"]')).toHaveCount(1)
 })
 
-test("the command palette input is a combobox and announces its empty state", async ({ page }) => {
-  await setup(page, { atlas: true, requests: [] })
+test("the command palette input is a combobox and announces its empty state", async ({ page, atlas }) => {
   await openAtlas(page)
+  await expect.poll(() => atlas.requests.some((request) => request.path === "/api/atlas/review")).toBe(true)
   await page.keyboard.press("ControlOrMeta+k")
   const palette = page.locator(".command-palette-v2")
   const input = palette.getByRole("combobox", { name: "Search commands and sessions" })
   await expect(input).toBeFocused()
-
-  // With results the combobox is expanded and controls the listbox.
   const listbox = palette.getByRole("listbox")
   await expect(listbox).toBeVisible()
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await expect(input).toHaveAttribute("aria-controls", (await listbox.getAttribute("id")) ?? "")
-
-  // Without results the text lives in a live region, not inside the listbox.
   await input.fill("zzzz-no-such-command")
   await expect(palette.getByRole("status")).toHaveText("No results found")
   await expect(palette.getByRole("listbox")).toHaveCount(0)
   await expect(input).toHaveAttribute("aria-expanded", "false")
 })
 
-// Enter in a field of a sheet confirms it like a click on the primary button; while that button is disabled it does nothing.
-test("Enter in an Atlas sheet field confirms the sheet", async ({ page }) => {
-  const writes: string[] = []
-  page.on("request", (request) => {
-    const path = new URL(request.url()).pathname
-    if (request.method() === "POST" && path.startsWith("/api/atlas/")) writes.push(path)
-  })
-  await setup(page, { atlas: true, requests: [] })
-  await openAtlas(page)
-  await page.goto("/orchestra/atlas/unit/packages%2Fa", { waitUntil: "domcontentloaded" })
-  await page.locator(".atlas-main").getByRole("button", { name: "Declare territory" }).click()
-  const dialog = page.getByRole("dialog")
+test("Enter in an Atlas sheet field confirms the sheet", async ({ page, atlas }) => {
+  await openAtlas(page, `/ownership?experience=2&scope=${scope}`)
+  const dialog = await openTerritory(page)
   const name = dialog.getByLabel("Name", { exact: true })
+  const writes = () => atlas.requests.filter((request) => request.method === "POST")
   await expect(dialog.getByRole("button", { name: "Declare", exact: true })).toBeDisabled()
   await name.press("Enter")
   await expect(dialog).toHaveCount(1)
-  expect(writes).toEqual([])
+  expect(writes()).toEqual([])
   await dialog.getByLabel("Owner", { exact: true }).fill("seat:orchestrator")
   await expect(dialog.getByRole("button", { name: "Declare", exact: true })).toBeEnabled()
   await name.press("Enter")
-  await expect.poll(() => writes).toEqual(["/api/atlas/territory"])
+  await expect.poll(() => writes().map((request) => request.path)).toEqual(["/api/atlas/territory"])
+  await expect(dialog).toHaveCount(0)
+  expect(writes()[0].body).toEqual({
+    name: "atlas", owner: "seat:orchestrator", tier: "T2", globs: [SYNTHETIC.scope + "/**"], token: "",
+  })
+  expect(new URL(writes()[0].url).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
 })
 
-test("a server without the atlas routes says so", async ({ page }) => {
-  const requests: string[] = []
-  await setup(page, { atlas: false, requests })
-  await openAtlas(page)
-  await expect(page.locator(".atlas-main")).toContainText("This server does not provide Atlas.")
-  // The first read learns the routes are missing; the chapter does not ask again.
-  expect(requests.map((url) => new URL(url).pathname).toSorted()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
-})
-
-const genesisFixture = (digit: string, title: string) => ({
-  kind: "knowledge",
-  generation: digit.repeat(64),
-  documents: [{
-    scope: "orchestra.s1",
-    key: "fixture.entry",
-    title,
-    layer: 1,
-    manifest: digit.repeat(64),
-    artifact: digit.repeat(64),
-    result: digit.repeat(64),
-    body: digit.repeat(64),
-    authority: "Approved fixture",
-    receipt: digit.repeat(64),
-    reviews: [{ hash: digit.repeat(64), reviewer: "Fixture reviewer", provenance: "Original fixture approval" }],
-    inputs: [{ key: "file:src/example.ts", version: digit.repeat(64) }],
-    evidence: [],
-    gaps: [],
-    text: "The recorded body contains the search phrase.",
-  }],
-})
-
-test("Genesis Home preserves facts and Explore reads the approved body and review", async ({ page }) => {
-  await setup(page, { atlas: true, requests: [], genesis: async () => ({ data: genesisFixture("a", "Approved entry") }) })
+test("a server without the atlas routes says so", async ({ page, atlas }) => {
+  atlas.setUnsupported()
+  atlas.setGenesis("unavailable")
   await openAtlas(page)
   const main = page.locator(".atlas-main")
-  await expect(main.getByRole("heading", { name: /Atlas knows/ })).toBeVisible()
-  await main.getByRole("link", { name: "1 approved Genesis documents" }).click()
-  await main.getByRole("textbox", { name: "Search facts and Genesis documents" }).fill("search phrase")
-  await main.locator("summary").filter({ hasText: /^Approved entry · fixture\.entry$/ }).click()
-  await expect(main.getByText("The recorded body contains the search phrase.", { exact: true })).toBeVisible()
-  await main.getByText("Fixture reviewer", { exact: false }).click()
-  await expect(main.getByText("Original fixture approval", { exact: true })).toBeVisible()
+  const projectReads = () => atlas.requests.filter((request) => request.method === "GET"
+    && ["/api/atlas/snapshot", "/api/atlas/review"].includes(request.path))
+  const genesisReads = () => atlas.requests.filter((request) => request.path === "/api/atlas/genesis/knowledge")
+  await navigate(page, "code-map")
+  await expect(main).toContainText("This server does not provide Atlas.")
+  expect(projectReads().map((request) => request.path).sort()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
+  await navigate(page, "explore")
+  const library = main.locator('[data-atlas-reading="library"]')
+  await expect(library.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
+  atlas.setGenesis(genesisFixture("c", "Independent Genesis corpus"))
+  await library.getByRole("button", { name: "Try again", exact: true }).click()
+  await expect(library.getByRole("link", { name: /Independent Genesis corpus/ })).toBeVisible()
+  await expect.poll(() => genesisReads().length).toBe(2)
+  await navigate(page, "code-map")
+  await expect(main).toContainText("This server does not provide Atlas.")
+  expect(projectReads().map((request) => request.path).sort()).toEqual(["/api/atlas/review", "/api/atlas/snapshot"])
+  for (const request of projectReads()) expect(new URL(request.url).searchParams.get("location[directory]")).toBe(SYNTHETIC.directory)
 })
 
-test("Genesis refresh supersedes an in-flight generation and shows verification failure", async ({ page }) => {
-  const delayed = Promise.withResolvers<void>()
-  const requests: string[] = []
-  const state = { reads: 0 }
-  await setup(page, {
-    atlas: true,
-    empty: true,
-    requests,
-    genesis: async () => {
-      state.reads++
-      if (state.reads === 1) {
-        await delayed.promise
-        return { data: genesisFixture("a", "Superseded entry") }
-      }
-      if (state.reads === 2) return { data: genesisFixture("b", "Current entry") }
-      return { status: 500 }
-    },
-  })
-  try {
-    await openAtlas(page)
-    const main = page.locator(".atlas-main")
-    const refresh = page.locator(".atlas-context").getByRole("button", { name: "Refresh" })
-    await expect(main.getByRole("status")).toContainText("Verifying the Genesis knowledge index")
-    await expect.poll(() => state.reads).toBe(1)
-    await refresh.click()
-    await expect(main.getByRole("link", { name: "1 approved Genesis documents" })).toBeVisible()
-    delayed.resolve()
-    await page.locator(".atlas-context").getByRole("link", { name: "Explore" }).click()
-    await expect(main.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })).toBeVisible()
-    await expect(main.locator("summary").filter({ hasText: /^Superseded entry · fixture\.entry$/ })).toHaveCount(0)
-    await refresh.click()
-    await expect(main.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
-    await expect(main.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })).toHaveCount(0)
-  } finally {
-    delayed.resolve()
-  }
-})
-
-test("a failed reasoning read says so and offers a retry", async ({ page }) => {
-  const requests: string[] = []
-  await setup(page, { atlas: true, requests, failReasoning: true })
+test("Genesis Home preserves facts and Explore reads the approved body and review", async ({ page, atlas }) => {
+  atlas.setGenesis(genesisFixture("a", "Approved entry"))
   await openAtlas(page)
-  await page.locator(".atlas-context").getByRole("link", { name: "Follow one fact" }).click()
-  const card = page.locator(".at-how-card")
-  await expect(card).toContainText("“Writes are atomic.”")
-  await expect(card).toContainText("The stored reasoning could not be read.")
-  await expect(card).not.toContainText("No stored reasoning.")
-  await expect(card.getByRole("button", { name: "Try again" })).toBeVisible()
+  const main = page.locator(".atlas-main")
+  await navigate(page, "overview")
+  const home = main.locator('[data-atlas-v2="home-workspace"]')
+  await expect(home.locator("dt").filter({ hasText: "Recorded facts" }).locator("xpath=following-sibling::dd[1]"))
+    .toHaveText(String(syntheticSnapshot.facts.length))
+  await navigate(page, "facts")
+  const fact = main.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)
+  await expect(fact).toContainText(original.claim)
+  await fact.locator(".atk-fact-open").click()
+  const detail = main.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+  await detail.locator("[data-fact-identity] > summary").click()
+  await expect(detail.locator(".atv-identity-code").filter({ hasText: original.hash })).toHaveText(original.hash)
+  await navigate(page, "explore")
+  const library = main.locator('[data-atlas-reading="library"]')
+  await library.getByRole("searchbox", { name: "Search Genesis documents and observations" }).fill("search phrase")
+  await library.getByRole("link", { name: /Approved entry/ }).click()
+  const reader = library.locator('[data-atlas-reading="reader"]')
+  await expect(reader.getByRole("heading", { name: "Approved entry", exact: true })).toBeVisible()
+  await expect(reader.locator(".atr-prose")).toHaveText("The recorded body contains the search phrase.")
+  await reader.locator(".atr-provenance > summary").click()
+  await reader.locator("summary").filter({ hasText: "Fixture reviewer" }).click()
+  await expect(reader.getByText("Original fixture approval", { exact: true })).toBeVisible()
+  await expect(reader.locator("dd > code").filter({ hasText: "a".repeat(64) })).toHaveCount(6)
 })
 
-async function openAtlas(page: Page) {
-  await page.goto("/", { waitUntil: "domcontentloaded" })
-  await expandAdvanced(page)
-  await page.locator(".orchestra-sidebar").getByRole("button", { name: "Atlas", exact: true }).click()
-  await expect(page).toHaveURL(/\/orchestra\/atlas$/)
-}
+test("Genesis refresh supersedes an in-flight generation and shows verification failure", async ({ page, atlas }) => {
+  atlas.setGenesis(genesisFixture("a", "Superseded entry"))
+  const first = atlas.holdNextGenesis()
+  await openAtlas(page, "/genesis?experience=2&operationTab=discovery")
+  const frame = page.locator('[data-component="orchestra-atlas"]')
+  const owner = await frame.elementHandle()
+  const operations = frame.locator('[data-atlas-v2="operations-workspace"]')
+  const collection = operations.locator('[data-atlas-v2="genesis-knowledge"]')
+  const refresh = operations.getByRole("button", { name: "Refresh reading", exact: true })
+  await first.requested
+  await expect(collection.getByRole("status")).toHaveText("Verifying the Genesis knowledge index…")
+  await expect(refresh).toBeEnabled()
+  expect(first.pending).toBe(true)
+  atlas.setGenesis(genesisFixture("b", "Current entry"))
+  await refresh.click()
+  const current = collection.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })
+  await expect(current).toBeVisible()
+  expect(first.pending).toBe(true)
+  expect(await owner!.evaluate((element) => element.isConnected)).toBe(true)
+  atlas.raceEvents.push("current-rendered")
+  first.release()
+  await first.settled
+  await expect(current).toBeVisible()
+  await expect(collection.locator("summary").filter({ hasText: /^Superseded entry · fixture\.entry$/ })).toHaveCount(0)
+  expect(await owner!.evaluate((element) => element.isConnected)).toBe(true)
+  expect(atlas.raceEvents).toEqual(["requested:1", "held:1", "requested:2", "current-rendered", "release-first", "first-settled"])
+  await current.click()
+  await expect(collection.locator("dd > code").filter({ hasText: "b".repeat(64) })).toHaveCount(6)
+  atlas.setGenesis("unavailable")
+  await expect(refresh).toBeEnabled()
+  await refresh.click()
+  await expect(collection.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
+  await expect(current).toHaveCount(0)
+  await expect(collection.getByText("Original fixture approval", { exact: true })).toHaveCount(0)
+  expect(atlas.requests.filter((request) => request.path === "/api/atlas/genesis/knowledge")).toHaveLength(3)
+  expect(atlas.raceEvents.at(-1)).toBe("requested:3")
+  expect(await owner!.evaluate((element) => element.isConnected)).toBe(true)
+})
 
-async function setup(page: Page, input: {
-  atlas: boolean
-  requests: string[]
-  failReasoning?: boolean
-  empty?: boolean
-  genesis?: () => Promise<{ data?: unknown; status?: number }>
-}) {
-  await page.setViewportSize({ width: 1440, height: 960 })
-  await page.addInitScript(
-    ({ server, directory }) => {
-      localStorage.setItem(
-        "settings.v3",
-        JSON.stringify({ general: { newLayoutDesigns: true, shouldDisplayTabsToast: false } }),
-      )
-      localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
-      localStorage.setItem("orchestra-theme-id", "oc-2")
-      localStorage.setItem("orchestra-color-scheme", "dark")
-      localStorage.setItem("app-version.v1", JSON.stringify({ version: "1.18.27" }))
-      localStorage.setItem(
-        "orchestra.global.dat:server",
-        JSON.stringify({ list: [], projects: { local: [{ worktree: directory }] } }),
-      )
-      localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server, directory } } }))
-    },
-    { server, directory },
-  )
-  await page.route("**/*", async (route) => {
-    const url = new URL(route.request().url())
-    if (url.origin !== server) return route.fallback()
-    const path = url.pathname
-    const project = {
-      id: "project-a",
-      name: "Atlas project",
-      worktree: directory,
-      vcs: "git",
-      time: { created: 1, updated: 1 },
-      sandboxes: [],
-    }
-    const location = { directory, project: { id: project.id, directory } }
-    if (path.startsWith("/api/atlas/")) {
-      input.requests.push(url.toString())
-      // A server that predates the routes answers with an undeclared 404.
-      if (!input.atlas) return json(route, { error: "Not Found" }, 404)
-      if (path === "/api/atlas/genesis/knowledge") {
-        const result = await input.genesis?.()
-        if (!result) return json(route, { location, data: { kind: "not-configured" } })
-        // The browser may cancel a superseded route before its delayed fixture responds.
-        return json(route, { location, data: result.data }, result.status).catch((error: unknown) => {
-          if (route.request().failure()?.errorText !== "net::ERR_ABORTED") throw error
-        })
-      }
-      const call = path.split("/")[3] ?? ""
-      if (input.empty && call === "snapshot") return json(route, { location, data: { state: "empty" } })
-      // The failing run gives the followed fact stored reasoning, then refuses to read it.
-      if (input.failReasoning && call === "snapshot")
-        return json(route, {
-          location,
-          data: { ...snapshot, facts: snapshot.facts.map((x) => (x.key === "k1" ? { ...x, why: "r1" } : x)) },
-        })
-      if (input.failReasoning && call === "reasoning") return json(route, { error: "boom" }, 500)
-      return atlas(route, location, call, path.split("/")[4] ?? "")
-    }
-    if (path.startsWith("/api/atlas/")) return json(route, {}, 404)
-    if (path === "/global/event" || path === "/event" || path === "/api/event")
-      return route.fulfill({ status: 200, contentType: "text/event-stream", body: ": ok\n\n" })
-    if (path === "/api/health") return json(route, { healthy: true, version: "2", pid: 1 })
-    if (path === "/project" || path === "/api/project") return json(route, [project])
-    if (path === "/project/current") return json(route, project)
-    if (path === "/api/location") return json(route, { directory, project: { id: project.id, directory } })
-    if (path === "/path" || path === "/api/path")
-      return json(route, { state: directory, config: directory, worktree: directory, directory, home: "/home/user" })
-    if (path === "/provider") return json(route, { all: [], connected: [], default: {} })
-    if (path === "/api/session") return json(route, { data: [], cursor: {} })
-    if (path === "/api/session/active") return json(route, { data: {} })
-    if (path === "/api/vcs") return json(route, { location, data: { branch: "dev" } })
-    if (path === "/api/mcp/resource") return json(route, { location, data: { resources: [], templates: [] } })
-    if (["/session", "/agent", "/command", "/lsp", "/formatter", "/permission", "/question", "/skill"].includes(path))
-      return json(route, [])
-    if (path.startsWith("/api/")) return json(route, { location, data: [] })
-    return json(route, {})
-  })
-}
+test("a failed reasoning read says so and offers a retry", async ({ page, atlas }) => {
+  atlas.failReasoning()
+  await openAtlas(page, `/fact/${SYNTHETIC.fact}?experience=2`)
+  const detail = page.locator(`[data-fact-detail="${SYNTHETIC.fact}"]`)
+  const reasoning = detail.locator(".atk-fact-reasoning")
+  await expect(detail).toContainText(original.claim)
+  await expect(reasoning.getByRole("alert")).toContainText("The derivation could not be read. Try again.")
+  await expect(reasoning).not.toContainText("The referenced derivation is not available in this store.")
+  const retry = reasoning.getByRole("button", { name: "Try again", exact: true })
+  await expect(retry).toBeVisible()
+  const reads = () => atlas.requests.filter((request) => request.path === `/api/atlas/reasoning/${REASONING_ID}`)
+  expect(reads()).toHaveLength(1)
+  atlas.recoverReasoning()
+  await retry.click()
+  await expect(reasoning.locator(".atk-reasoning-text")).toHaveText(REASONING_TEXT)
+  await expect(reasoning.getByRole("alert")).toHaveCount(0)
+  expect(reads()).toHaveLength(2)
+  expect(atlas.responses.filter((response) => response.path === `/api/atlas/reasoning/${REASONING_ID}`)
+    .map((response) => response.status)).toEqual([500, 200])
+})
 
-// The `/api/atlas/*` routes: the snapshot, the review, a missing reasoning entry, health; every other call answers empty.
-function atlas(route: Route, location: unknown, call: string, id: string) {
-  const data = (value: unknown) => json(route, { location, data: value })
-  if (call === "snapshot") return data(snapshot)
-  if (call === "reasoning") return data({ state: "missing", id })
-  if (call === "health") return data(health)
-  if (call === "review") return data(review)
-  return data({ state: "empty" })
-}
-
-function json(route: Route, body: unknown, status = 200) {
-  return route.fulfill({
-    status,
-    contentType: "application/json",
-    headers: { "access-control-allow-origin": "*" },
-    body: JSON.stringify(body),
-  })
-}
