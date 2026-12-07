@@ -4,7 +4,7 @@ Root tooling owns CI requests, repository-wide checks and maintenance commands. 
 
 ## Choose a repository task
 
-Use the [module registry](module-registry.json) to find the owning package and its `<alias>`. The [contribution checklist](../CONTRIBUTING.md#adding-a-feature-or-module) and [CI cadence](../AGENTS.md#ci-cadence) govern current changes. Tests and package typechecks run in GitHub Actions; the historical qualification instructions below retain their original scope.
+Use the [module registry](module-registry.json) to find the owning package and its `<alias>`. The [contribution checklist](../CONTRIBUTING.md#adding-a-feature-or-module) and [CI cadence](../AGENTS.md#ci-cadence) govern current changes. Tests run in GitHub Actions; follow the linked CI cadence and the active change contract for package typechecks. The historical qualification instructions below retain their original scope.
 
 | Task | Command from the repository root | Owner and details |
 | --- | --- | --- |
