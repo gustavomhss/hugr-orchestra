@@ -35,6 +35,7 @@
       "apps/web",
       "modules/relay",
       "modules/capability-assets",
+      "modules/backend-toolkit",
       "modules/maestro/arsenal",
       "modules/maestro/coordination",
       "modules/app-dock",

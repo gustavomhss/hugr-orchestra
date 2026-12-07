@@ -4,7 +4,7 @@ description: The native seats, their roles, which are staffed, how Maestro learn
 internal: true
 when: The owner asks who is on the team, what a seat does, how independent review evidence works, why a seat cannot be dispatched, how a seat is renamed, or how areas and worktrees route code work.
 not-when: The question is about adding a custom agent or a skill; open custom or skills.
-covers: [modules/maestro/coordination, modules/specialists/archie, modules/specialists/backend, modules/specialists/team, modules/specialists/jimmy, modules/specialists/lucy]
+covers: [modules/maestro/coordination, modules/specialists/archie, modules/backend-toolkit, modules/specialists/team, modules/specialists/jimmy, modules/specialists/lucy]
 ---
 
 # The team of seats
@@ -102,7 +102,7 @@ Artifact behavioral evaluation remains `owner-permission`. Read checks and `notE
 Asset module for the `archie` seat: its skill tree `archie-plan`, `archie-work-package` and `archie-workflow`. Compiled
 builds embed it with the other seat trees (`seat-skills-module.ts`). Documentation stays outside `skills/`.
 
-## `modules/specialists/backend`
+## `modules/backend-toolkit`
 
 Asset module for the `backend` seat: `backend-implement`, `backend-api`, `backend-data`, `backend-concurrency`,
 `backend-refactor`, `backend-check` and `backend-codegen`. The seat also lists the shared `team-stack`.

@@ -75,7 +75,7 @@
     },
     {
       "id": "specialist-backend",
-      "path": "modules/specialists/backend/skills",
+      "path": "modules/backend-toolkit/skills",
       "title": "backend implementation",
       "owner": "backend",
       "lifecycle": "shipped-seat",

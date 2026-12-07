@@ -9,7 +9,8 @@
     ".github/actions/omni-binaries/action.yml",
     "script/module-registry.json",
     "script/toolchain-registry.json",
-    "modules/specialists/*/skills/**"
+    "modules/specialists/*/skills/**",
+    "modules/backend-toolkit/skills/**"
   ],
   "globalEnv": ["CI", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER", "ORCHESTRA_OMNI_CONTROL"],
   "globalPassThroughEnv": ["CI", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD"],
@@ -37,6 +38,10 @@
         "$TURBO_ROOT$/native/omni/rust-toolchain.toml",
         "$TURBO_ROOT$/native/omni/.cargo/**"
       ]
+    },
+    "@orchestra/backend-toolkit#test": {
+      "dependsOn": ["transit"],
+      "outputs": []
     },
     "@orchestra/core#test": {
       "dependsOn": ["transit", "^build"],
@@ -89,7 +94,8 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/desktop/src/main/cli-artifacts.ts",
         "$TURBO_ROOT$/modules/maestro/coordination/src/**",
-        "$TURBO_ROOT$/modules/specialists/*/skills/**"
+        "$TURBO_ROOT$/modules/specialists/*/skills/**",
+        "$TURBO_ROOT$/modules/backend-toolkit/skills/**"
       ],
       "outputs": [],
       // The compiled-CLI suites run only on an Actions runner (GITHUB_ACTIONS=false plus RUNNER_OS) and hand each

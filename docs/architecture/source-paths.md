@@ -12,6 +12,7 @@ Choose what you want to change below. Each module README describes its responsib
 | Command-line commands or the daemon | [CLI](../../apps/cli/README.md) |
 | Sessions, tools, permissions, configuration or storage | [Core](../../packages/core/README.md) and its domain ownership map |
 | Skill discovery, scoped access or skill-file edits | Core's [Skill entry](../../packages/core/src/skill.ts) and [implementation](../../packages/core/src/skill/) |
+| Backend toolkit packs, recipes or generators | [Backend toolkit](../../modules/backend-toolkit/README.md) |
 | Data contracts or HTTP endpoints | [Schema](../../packages/schema/README.md) → [Protocol](../../packages/protocol/README.md) → [Server](../../packages/server/README.md); generated [Client](../../packages/client/README.md) |
 | Maestro, seat definitions, board or merge queue | [Coordination](../../modules/maestro/coordination/README.md) |
 | Workflows, step checks or ledger | [Relay](../../modules/relay/README.md) |
@@ -29,7 +30,7 @@ The [skill catalog](skills.md) lists every tracked skill source by owner, purpos
 
 | I need… | Authored source |
 | --- | --- |
-| A specialist's shipped skills | [Specialists](../../modules/specialists/): [backend](../../modules/specialists/backend/skills/), [archie](../../modules/specialists/archie/skills/), [jimmy](../../modules/specialists/jimmy/skills/), [lucy](../../modules/specialists/lucy/skills/); shared [team](../../modules/specialists/team/skills/) |
+| A specialist's shipped skills | [Specialists](../../modules/specialists/): [backend](../../modules/backend-toolkit/skills/), [archie](../../modules/specialists/archie/skills/), [jimmy](../../modules/specialists/jimmy/skills/), [lucy](../../modules/specialists/lucy/skills/); shared [team](../../modules/specialists/team/skills/) |
 | Maestro's shipped playbooks | [Coordination playbooks](../../modules/maestro/coordination/playbooks/) |
 | Maintenance, ownership or contributor usage instructions | [Repository skills](../../.orchestra/skills/); for seat trees, [seat-skill-tree-maintenance](../../.orchestra/skills/seat-skill-tree-maintenance/SKILL.md) |
 | Claude-specific contributor instructions | [Root Claude skills](../../.claude/skills/) and [Atlas Claude skills](../../modules/atlas/.claude/skills/), classified separately in the catalog |

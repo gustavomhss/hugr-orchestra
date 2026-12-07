@@ -1,10 +1,9 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Pack } from "../manifest"
+import type { Artifact, Pack } from "../manifest"
 
 // Pins are the GitHub release assets' sha256 digests in SRI form; buf's sha256.txt agreed with them when pinning.
 const VERSION = "1.73.0"
 
-const target = (asset: string, integrity: PinnedArtifact.Artifact["integrity"], executable = "buf") => ({
+const target = (asset: string, integrity: Artifact["integrity"], executable = "buf") => ({
   artifact: {
     url: `https://github.com/bufbuild/buf/releases/download/v${VERSION}/buf-${asset}`,
     integrity,

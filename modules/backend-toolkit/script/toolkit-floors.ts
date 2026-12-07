@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Static OS floors of the pinned backend toolkit artifacts (F5.4). From packages/core:
+// Static OS floors of the pinned backend toolkit artifacts (F5.4). From modules/backend-toolkit:
 //   bun script/toolkit-floors.ts [--engine <id> ...] [--runtime <id> ...] [--target <target> ...] [--json] [--files] [--check] [--cache <dir>]
 // With no selection it measures every pack and runtime on every target. Each artifact is downloaded, checked against its
 // pinned digest, unpacked, and every executable or shared object it installs is read without being run:
@@ -17,11 +17,12 @@ import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from
 import os from "os"
 import path from "path"
 import { parseArgs } from "util"
-import { ENGINES, RUNTIMES, type Engine, type Runtime } from "../src/backend-toolkit/manifest"
-import { TARGETS, compareVersions, type Floor, type TargetId } from "../src/backend-toolkit/target"
-import { WHEELS } from "../src/backend-toolkit/packs/datamodel-codegen.wheels"
-import orvalLock from "../src/backend-toolkit/packs/orval.package-lock.json"
-import type { PinnedArtifact } from "../src/pinned-artifact"
+import { ENGINES } from "../src/catalog"
+import { RUNTIMES } from "../src/runtimes"
+import type { Artifact, Engine, Runtime } from "../src/manifest"
+import { TARGETS, compareVersions, type Floor, type TargetId } from "@orchestra/core/backend-toolkit/target"
+import { WHEELS } from "../src/packs/datamodel-codegen.wheels"
+import orvalLock from "../src/packs/orval.package-lock.json"
 
 type Finding = {
   file: string
@@ -240,14 +241,14 @@ async function download(url: string, integrity: string, cache: string) {
   return file
 }
 
-async function unpack(file: string, url: string, format: PinnedArtifact.Artifact["format"], directory: string) {
+async function unpack(file: string, url: string, format: Artifact["format"], directory: string) {
   await mkdir(directory, { recursive: true })
   if (format === "raw") await copyFile(file, path.join(directory, path.basename(new URL(url).pathname)))
   else if (format === "zip") await $`unzip -q -o ${file} -d ${directory}`.quiet()
   else await $`tar -xzf ${file} -C ${directory}`.quiet()
 }
 
-async function artifact(item: PinnedArtifact.Artifact, cache: string, target: TargetId) {
+async function artifact(item: Artifact, cache: string, target: TargetId) {
   const directory = await mkdtemp(path.join(cache, "unpack-"))
   try {
     await unpack(await download(item.url, item.integrity, cache), item.url, item.format, directory)
@@ -271,7 +272,7 @@ async function npmNative(lock: { packages: Record<string, { resolved?: string; i
   const packages = Object.values(lock.packages).filter(
     (item) => item.os?.includes(platform.os) && item.cpu?.includes(platform.cpu) && item.resolved && item.integrity,
   )
-  return (await Promise.all(packages.map((item) => artifact({ url: item.resolved!, integrity: item.integrity! as PinnedArtifact.Artifact["integrity"], format: "tar.gz", entries: [{ from: "package", to: "package" }] }, cache, target)))).flat()
+  return (await Promise.all(packages.map((item) => artifact({ url: item.resolved!, integrity: item.integrity! as Artifact["integrity"], format: "tar.gz", entries: [{ from: "package", to: "package" }] }, cache, target)))).flat()
 }
 
 const WHEEL_TAG: Record<TargetId, RegExp> = {

@@ -1,5 +1,4 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Runtime } from "../manifest"
+import type { Artifact, Runtime } from "../manifest"
 
 // Pins are the Temurin release assets' sha256 digests in SRI form; each `.sha256.txt` companion agreed with them when
 // pinning.
@@ -8,7 +7,7 @@ const TEMURIN = "17.0.20.1+1"
 // Every archive holds one JRE home with these six children. They move as whole directories, so the installed tree is
 // the complete JRE with its tar modes intact. macOS nests the home in a bundle whose launcher stub and signature
 // resources are left out: `bin/java` loads only from the home.
-const temurin = (asset: string, integrity: PinnedArtifact.Artifact["integrity"]) => {
+const temurin = (asset: string, integrity: Artifact["integrity"]) => {
   const windows = asset.endsWith("_windows")
   const home = asset.endsWith("_mac") ? `jdk-${TEMURIN}-jre/Contents/Home` : `jdk-${TEMURIN}-jre`
   return {

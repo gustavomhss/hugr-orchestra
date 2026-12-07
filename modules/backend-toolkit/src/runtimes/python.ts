@@ -1,5 +1,4 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Runtime } from "../manifest"
+import type { Artifact, Runtime } from "../manifest"
 
 // Pins are the `install_only` archives of python-build-standalone release 20261003; digests are the release's
 // SHA256SUMS lines in SRI form, which agreed with GitHub's asset digests when pinning.
@@ -8,7 +7,7 @@ const RELEASE = "20261003"
 
 // Each archive holds one `python/` directory. Its top-level children move as whole trees so the interpreter keeps
 // its standard library, bundled pip and (on Windows) its DLLs; the Windows debug symbols (`*.pdb`) are left out.
-const unix = (triple: string, integrity: PinnedArtifact.Artifact["integrity"]) => ({
+const unix = (triple: string, integrity: Artifact["integrity"]) => ({
   artifact: {
     url: `https://github.com/astral-sh/python-build-standalone/releases/download/${RELEASE}/cpython-${CPYTHON}%2B${RELEASE}-${triple}-install_only.tar.gz`,
     integrity,

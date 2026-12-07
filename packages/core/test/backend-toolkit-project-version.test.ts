@@ -4,9 +4,10 @@ import { chmod, lstat, mkdir, mkdtemp, readFile, realpath, rm, symlink, unlink, 
 import { tmpdir } from "os"
 import { Effect } from "effect"
 import { BackendToolkitProject } from "../src/backend-toolkit/project-version"
-import openapiGenerator from "../src/backend-toolkit/packs/openapi-generator"
+import { BackendToolkitManifest } from "../src/backend-toolkit/manifest"
 import { it } from "./lib/effect"
 
+const openapiGenerator = BackendToolkitManifest.ENGINES["openapi-generator"]
 const fixture = Effect.gen(function* () {
   const directory = yield* Effect.acquireRelease(
     Effect.promise(async () => realpath(await mkdtemp(path.join(tmpdir(), "project-version-")))),

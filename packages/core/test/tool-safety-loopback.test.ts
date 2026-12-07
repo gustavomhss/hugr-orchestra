@@ -12,9 +12,10 @@ import { ToolSafetySandbox } from "../src/tool-safety-sandbox"
 import { ToolSafetySandboxRuntime } from "../src/tool-safety-sandbox-runtime"
 import { TcpProxy } from "../src/tcp-proxy"
 import { BackendToolkit } from "../src/backend-toolkit"
-import pack from "../src/backend-toolkit/packs/gocqlx-schemagen"
+import { BackendToolkitManifest } from "../src/backend-toolkit/manifest"
 import { testEffect } from "./lib/effect"
 
+const pack = BackendToolkitManifest.ENGINES["gocqlx-schemagen"]
 const it = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, AppProcess.node])))
 const fixture = Effect.gen(function* () {
   const fs = yield* FSUtil.Service

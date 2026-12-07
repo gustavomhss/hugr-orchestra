@@ -2,8 +2,9 @@
 
 ## Purpose and ownership
 
-- Engine (core-owned): `index.ts` (`@orchestra/core/backend-toolkit`), `hosted.ts`, `launcher.ts`, `manifest.ts`, `target.ts`, `runtimes/`.
-- The Backend catalog (`packs/index.ts`, `entry-skills.gen.ts`) keeps its 22 defaults in the same order. Seventeen Backend-exclusive descriptors remain in `packs/`; the catalog imports its five shared descriptors from `../toolkit/packs/`.
+- Engine (core-owned): `index.ts` (`@orchestra/core/backend-toolkit`), `hosted.ts`, `launcher.ts`, `manifest.ts` and `target.ts`.
+- The real source owner for the Backend catalog, seventeen exclusive packs, Java/Python/Rust descriptors, Cassandra compatibility data, producers and skill assets is `modules/backend-toolkit`.
+- The Backend facade (`packs/index.ts`, `manifest.ts`, `entry-skills.gen.ts`) consumes generated data in `packages/core/generated/backend-toolkit/`, retaining all 22 defaults and their order. Five shared descriptors and Node/Go runtimes are imported by identity from the canonical Core toolkit leaves.
 - Nineteen shared native descriptors and their three notice JSON files live in `../toolkit/packs/`, under the Core toolkit capability domain. Their generic engine and pack types live in `../toolkit/manifest.ts`; the Backend manifest keeps the closed Backend entry-skill type.
 
 ## Public entry points and consumers
@@ -13,16 +14,19 @@
 
 ## Dependencies and boundaries
 
-- The engine must not import product code.
+- The engine must not import product code, including through type or development dependencies. The private product workspace depends on public Core toolkit contracts and canonical shared leaves; its deterministic producer writes data-only compatibility files for Core.
+- Generated data has a closed dependency rule: only generic toolkit types and the five shared packs plus Node/Go may be imported. It cannot return to the engine or its facade.
 
 ## Assets, schemas and generated files
 
-- `packages/core/src/backend-toolkit/entry-skills.gen.ts` is generated from `modules/specialists/backend/skills` by `packages/core/script/toolkit-pack.ts`; never edit it by hand. The `*.package-lock.json` files under `packs/` are pinned inputs.
-- `toolkit-pack.ts add` creates Backend packs and recipes. `bump` updates a shared descriptor in `../toolkit/packs/` when that owner exists; otherwise it updates the Backend descriptor. Shared descriptors are native, so the four npm lockfiles remain beside their Backend packs.
+- `modules/backend-toolkit/script/generate.ts` owns the four projection outputs: defaults, Cassandra compatibility, provenance, and the compatibility entry-skills reexport. Run it only on GitHub Actions; never edit the outputs by hand.
+- `modules/backend-toolkit/script/toolkit-pack.ts` owns add/bump/skills. Its catalog and four npm lockfiles live beside the exclusive packs; shared bumps resolve the canonical Core owner. Source-changing commands generate in a fresh Bun process.
+- Entry skills come from the single physical tree at `modules/backend-toolkit/skills`. Provenance records actual input-byte SHA-256 and Git blob hashes, including the lock, source closure and skill files. Check mode fails on missing, stale or extra output and does not repair it.
 
 ## Persistence, identity and lifetime
 
 - Acquired engines live in a cache root that defaults to `BACKEND_TOOLKIT_ROOT` or `backend-toolkit` under the global cache directory.
+- The Core engine, Context References, Root, errors, caller override precedence and Location/background/global lifetimes are unchanged. Core alone still supplies the complete catalog; there is no additional provider or registration step.
 - Review `pin.source` values remain stable catalog identifiers. They are not physical file lookups: moving a descriptor changes its imports while preserving the identifier, `catalogDigest`, `ReviewLedger.generation` and the existing precision history. The physical shared owner is `packages/core/src/toolkit/packs/`.
 
 ## Shell preparation

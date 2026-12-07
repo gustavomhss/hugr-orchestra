@@ -9,7 +9,6 @@ import { PinnedArtifact } from "../src/pinned-artifact"
 import { BackendToolkit } from "../src/backend-toolkit"
 import { BackendToolkitCassandra } from "../src/backend-toolkit/cassandra-metadata"
 import { BackendToolkitCassandraDialer } from "../src/backend-toolkit/cassandra-dialer"
-import pack from "../src/backend-toolkit/packs/gocqlx-schemagen"
 import { BackendToolkitTarget } from "../src/backend-toolkit/target"
 import { BackendToolkitManifest } from "../src/backend-toolkit/manifest"
 import { LayerNode } from "../src/effect/layer-node"
@@ -17,6 +16,7 @@ import { FSUtil } from "../src/fs-util"
 import { TcpProxy } from "../src/tcp-proxy"
 import { it } from "./lib/effect"
 
+const pack = BackendToolkitManifest.ENGINES["gocqlx-schemagen"]
 const digest = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 const fixture = Effect.gen(function* () {
   const root = yield* Effect.acquireRelease(
