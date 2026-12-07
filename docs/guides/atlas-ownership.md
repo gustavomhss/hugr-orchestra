@@ -23,18 +23,18 @@ main navigation to return to **Facts** or **Memory** after entering from those s
 The header's purpose and **Prepare local files** action lead directly into the **Responsibilities document**. Read its
 briefing, governing statements and advisory facts as the main content. Declared responsibility, policy access
 and relations share a supporting column on wider screens; they follow the document when the window is narrow.
-**Document evidence** keeps the reading, coverage, publication and delivery references together below it.
+**Document evidence** keeps the reading, coverage, publication and delivery references together below it. When the briefing's summary merely repeats the selected scope, or is absent, **Document source** groups its original identity and supplied source in one disclosure so the governing statements remain the primary reading. A meaningful summary retains its source link alongside it.
 
 Responsibility names the declared maintainer. Policy access describes identities for the scope; authorization
 is still checked for each action. Expand declared coverage or open the supplied source when you need to inspect
 either claim. These summaries do not establish publication or delivery by themselves.
 
-**Code of this section** opens the section's implementation investigation, separately from the object described by the document. It follows supported literal imports and observed component usage in the selected project's files. The renderer and document-data adapter have separate roles; neither is presented as a backend handler. Captured text carries its SHA-256 identity and is labeled as current source, not proof of a recorded Git revision. Missing or ambiguous links remain explicit gaps.
+**Code for this Atlas view** opens the section's implementation investigation, separately from the object described by the document. It follows supported literal imports and observed component usage in the selected project's files. The renderer and document-data adapter have separate roles; neither is presented as a backend handler. Captured text carries its SHA-256 identity and is labeled as current source, not proof of a recorded Git revision. Missing or ambiguous links remain explicit gaps.
 
 ## Prepare local files for the intended object
 
 The workspace bar owns **Context target** and **Prepare context**. Reading a file's Ownership does not change
-that target. When a preview is retained, **Reopen preview** restores the same preparation and its original object.
+that target. When a preview is retained, **Continue preview for …** names its original object and restores the same preparation.
 
 **Prepare local files** in the Ownership header opens **Local Ownership files** for the object identified by
 its name and complete path. Check that target at the top of the panel before creating the preview; its status
@@ -43,7 +43,7 @@ Choose **Prepare preview** to inspect the proposed files.
 
 The file list comes first, with each filename before its complete path. Each row states **Create file** or **Replace existing file** before expansion. Expand a file to review
 its proposed content, then **File hashes** to inspect its before/after identities. The complete generated
-ownership content has its own disclosure, initially closed. Reading limits are identified before the write
+ownership content has its own disclosure, initially expanded so its responsibilities and rules can be reviewed directly; collapse it to focus on the file list or next action. Reading limits are identified before the write
 decision, with original source details in a separate disclosure. Those limits belong to the preview's sources;
 the operation result is reported separately. **Sources and identity** keeps the exact reading and operation references available afterward.
 
@@ -65,7 +65,7 @@ After a write is requested, read the recorded outcome before deciding what to do
 | **Result not yet confirmed** | The write is not confirmed. **Check and continue operation** resends the original request with the same operation identity. It returns the recorded result or attempts the pending work after checking its sources again; a newer reading does not replace its files or sources. |
 | **Operation blocked** | The receipt records a block and shows its reason when supplied. It does not confirm changes. Review the available evidence before discarding the preparation and starting another one. |
 
-**Close** hides the panel and preserves the preparation. **Reopen preview** restores it. **Discard preview**,
+**Close** hides the panel and preserves the preparation. **Continue preview for …** restores it. **Discard preview**,
 when offered, removes its preparation binding and returns focus to the opening control; it does not undo a
 recorded write. In a narrow window, the preparation occupies the main content area until closed, preserving the
 underlying Ownership read.
