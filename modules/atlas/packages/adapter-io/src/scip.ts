@@ -115,7 +115,8 @@ function decodeScipCached(scipPath: string): ReturnType<typeof deserializeSCIP> 
  * [GENESIS-HARDENING A6] `scipPath` names `.atlas/index.scip`; when the sibling `.atlas/index.d/` holds dumps
  * (see `listScipDumps`), every dump is read and merged instead — each document rebased onto the repo by its
  * dump's root and TAGGED with its own indexer, so a per-indexer gate applies per document. Absent `index.d`
- * ⇒ the single-dump read below, byte-identical (no tag: its one indexer is `readScipIndexerName`'s answer).
+ * ⇒ the single-dump read below, with no tag (its one indexer is `readScipIndexerName`'s answer).
+ * Native Windows document separators are projected onto Git's slash paths; the dump bytes stay untouched.
  * THROWS on any unreadable dump or a malformed `roots.json` — the diagnostic reader keeps the reason.
  */
 export function readScip(scipPath: string): ScipOutput {
@@ -126,13 +127,17 @@ export function readScip(scipPath: string): ScipOutput {
 function readSingleScip(scipPath: string): ScipOutput {
   const index = decodeScipCached(scipPath)
   return {
-    documents: index.documents.map((doc) => ({
-      relativePath: doc.relativePath,
-      occurrences: doc.occurrences.map((occ) => ({
-        symbol: occ.symbol,
-        role: (occ.symbolRoles & SymbolRole.Definition) !== 0 ? "definition" : "reference",
-      })),
-    })),
+    documents: index.documents.flatMap((doc) => {
+      const relativePath = nativeDocumentPath(doc.relativePath)
+      if (relativePath === undefined) return []
+      return [{
+        relativePath,
+        occurrences: doc.occurrences.map((occ) => ({
+          symbol: occ.symbol,
+          role: (occ.symbolRoles & SymbolRole.Definition) !== 0 ? ("definition" as const) : ("reference" as const),
+        })),
+      }]
+    }),
   }
 }
 
@@ -256,12 +261,28 @@ export function scipDumpSummary(path: string): { readonly documents: number; rea
   return { documents: index.documents.length, ...(indexer !== "" ? { indexer } : {}) }
 }
 
-/** A document path from a dump, made repo-relative by that dump's root — or `undefined` when the result would
- *  leave the repository (absolute, a drive prefix, a backslash, or climbing above the root with `..`). Such a
- *  document is dropped by every reader rather than mapped onto some other file's identity. */
+/** Rebase a POSIX path without interpreting Windows syntax. The configured roots.json contract uses this
+ *  unchanged; native SCIP document paths pass through rootedScipDocumentPath instead. */
 export function rootedPath(root: string, relativePath: string): string | undefined {
   const rooted = root === "" ? relativePath : posix.join(root, relativePath)
   return leavesRepository(rooted) ? undefined : rooted
+}
+
+/** SCIP TypeScript 0.4.0 writes node:path.relative verbatim. Interpret its separators only on a native
+ *  Windows reader: on POSIX, a backslash can name a different file and must never become an alias. */
+function nativeDocumentPath(path: string): string | undefined {
+  if (process.platform !== "win32") return path
+  if (/^[A-Za-z]:/.test(path) || path.includes("\0")) return undefined
+  const parts = path.split(/[\\/]/)
+  // Validate before rebasing: join(root, path) could hide an absolute/UNC prefix or normalize traversal.
+  if (parts.some((part) => part === "" || part === "." || part === "..")) return undefined
+  return parts.join("/")
+}
+
+/** Project a native document path, then apply the existing repository-root confinement. */
+export function rootedScipDocumentPath(root: string, relativePath: string): string | undefined {
+  const document = nativeDocumentPath(relativePath)
+  return document === undefined ? undefined : rootedPath(root, document)
 }
 
 /** Not a plain repo-relative POSIX path: absolute, Windows-shaped, or above the repository after `..`. */
@@ -323,13 +344,13 @@ function readRoots(rootsPath: string): Readonly<Record<string, string>> {
 
 /** One dump's documents, rebased and tagged with the dump's own indexer. A dump that names none tags its
  *  documents `unknown`, so no gate can fall back to another dump's indexer for them. A document whose path
- *  would leave the repository (`rootedPath`) is dropped. */
+ *  would leave the repository (`rootedScipDocumentPath`) is dropped. */
 function readDump(dump: ScipDump): ScipOutput {
   const index = decodeScipCached(dump.path)
   const indexer = index.metadata?.toolInfo?.name || UNKNOWN_INDEXER
   return {
     documents: index.documents.flatMap((doc) => {
-      const relativePath = rootedPath(dump.root, doc.relativePath)
+      const relativePath = rootedScipDocumentPath(dump.root, doc.relativePath)
       if (relativePath === undefined) return []
       return [
         {
