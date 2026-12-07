@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "status": "APPROVED_EXACT_BASE_REBIND_SOURCE_NOT_RUN",
+  "reviewer": "/root",
+  "sourceCommit": "83c70b0cd5bbb140cf5739916555d4966c55d091",
+  "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+  "tree": "b0f89d50844b7c7b2ab916d9fe52205b1e43c59b",
+  "path": ".github/workflows/modular-final-installed-linux.yml",
+  "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+  "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+  "bytes": 60354,
+  "priorSourceBlob": "a2d83629cbca861279c2dca2bf6ef5f31f52eb9a",
+  "priorRootReview": "eb23bed2c3c230e5e07015848fd99f8b0939db5c",
+  "delta": {
+    "count": 3,
+    "before": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "after": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "places": [
+      "plan identity helper",
+      "aggregate identity helper",
+      "instrument existing guard base"
+    ]
+  },
+  "exactForward": true,
+  "exactInverse": true,
+  "allOtherBytesUnchanged": true,
+  "runtime": "NOT_RUN",
+  "remaining": "Compose both reviewed workflow additions after scoped product work, verify source pins, then obtain the final candidate and prerequisite review; no final ref launch here."
+}

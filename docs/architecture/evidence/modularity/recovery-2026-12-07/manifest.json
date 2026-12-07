@@ -115,6 +115,16 @@
       "bytes": 1434
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-cold-workflow-root.json",
+      "sha256": "1ecb8788a38f971a54b7fd16f6cd543bf044b350f5c7373604c5ff31fd8c5174",
+      "bytes": 15029
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-installed-base-rebind-root.json",
+      "sha256": "166166ed22d8927c1280caa9846805009b1374756237801c7b1925efdd7eb4ab",
+      "bytes": 1187
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-installed-workflow-root.json",
       "sha256": "f1793872f73081b732a65b653305bcb29cb366de2b56e0be35d69203b74dd39a",
       "bytes": 3774

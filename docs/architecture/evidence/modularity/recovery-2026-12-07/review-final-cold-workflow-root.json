@@ -1,0 +1,554 @@
+{
+  "format": 1,
+  "status": "SOURCE_APPROVED_REQUIRES_EXACT_BASE_REBIND_AND_INTEGRATION_REVIEW",
+  "reviewer": "/root",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "fa22a1aa1873a2cd836903c4e356bd55e56e11dc",
+    "parent": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "0dc970fcb1dbaca000c81fe210ae936a5c985b63",
+    "path": ".github/workflows/modular-final-cold-linux.yml",
+    "blob": "0af73557b4db76ca514245dae892cb80768a569e",
+    "sha256": "9d2a0e3439a44bce002b9a239d26a9ddeda8a2b201a956ba78c64f49e4d72930",
+    "bytes": 252151
+  },
+  "authorManifest": {
+    "blob": "2e04b57be44a3b6009a338683534c77bb434b569",
+    "sha256": "5ffa2b7d382e685f9bafa7dea5f14dea74b1a0fb21823f0ee057f884e680c67f",
+    "bytes": 57655
+  },
+  "verified": {
+    "canonicalControlBodies": 46,
+    "canonicalControlTreeBindings": 46,
+    "helperBodies": 7,
+    "embeddedCopies": 22,
+    "upstreamTurboBodies": 5,
+    "canonicalCommands": 67,
+    "unchangedCommandBodies": 65,
+    "onlyChangedCommandBodies": 2,
+    "turboFlagInsertions": 8,
+    "canonicalJobs": 12,
+    "totalWorkflowJobs": 15,
+    "originalStepMetadataInspected": 113,
+    "originalJobDeadlinesPreserved": [
+      {
+        "job": "workspace-bootstrap",
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "job": "plan",
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "job": "atlas-scope",
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "job": "atlas",
+        "expected": 10,
+        "actual": 10
+      },
+      {
+        "job": "omni",
+        "expected": 30,
+        "actual": 30
+      },
+      {
+        "job": "unit-rest",
+        "expected": "${{ matrix.budget || 10 }}",
+        "actual": "${{ matrix.budget || 10 }}"
+      },
+      {
+        "job": "e2e",
+        "expected": 15,
+        "actual": 15
+      },
+      {
+        "job": "typecheck",
+        "expected": 20,
+        "actual": 20
+      },
+      {
+        "job": "omni-release",
+        "expected": 60,
+        "actual": 60
+      },
+      {
+        "job": "omni-packages",
+        "expected": 60,
+        "actual": 60
+      },
+      {
+        "job": "omni-full-qa",
+        "expected": 75,
+        "actual": 75
+      },
+      {
+        "job": "omni-registry",
+        "expected": 5,
+        "actual": 5
+      }
+    ],
+    "sourcePinsMatchActualWorkflowEnvironment": true
+  },
+  "manualFindings": [
+    {
+      "check": "Actual identity and final scope",
+      "verdict": "PASS_SOURCE",
+      "detail": "Reviewed complete shared identity, scoped lane, plan, archive, Nix reader, Omni reader and aggregate bodies. Closed Linux push branch, real workflow/event/HEAD/tree, immutable control pins and live dev/ref are required."
+    },
+    {
+      "check": "Full cold selection",
+      "verdict": "PASS_SOURCE",
+      "detail": "The actual canonical planner runs with all packages and cold=true. The exact ordered Linux rows, all partitions and all E2E shards are retained; bootstrap Node20/24 and native Linux Omni matrix remain complete. Existing conditional source skips are listed separately."
+    },
+    {
+      "check": "No prior-pass substitution",
+      "verdict": "PASS_SOURCE",
+      "detail": "All eight executing Turbo call sites add only force and summarize. Previous Turbo-result and E2E-pass reuse is removed. Fresh lane receipts and actual Turbo schema require MISS, real successful task execution and zero cached tasks; JUnit and canonical stability receipts require actual results."
+    },
+    {
+      "check": "Canonical command and policy preservation",
+      "verdict": "PASS_SOURCE",
+      "detail": "Independent text extraction matched all67 original command bodies exactly, except inverse-verified eight Turbo flag insertions. Original step deadlines, shells, directories and private runtime control inputs remain unchanged; changed selectors deliberately request the complete Linux scope."
+    },
+    {
+      "check": "Canonical Nix prerequisite",
+      "verdict": "PASS_SOURCE",
+      "detail": "Reads original successful canonical same-P/tree verify evidence, original measurement ancestry, owner-held request, every manifest system, ZIP/member identities, all completion/output controls and CLI/staged/Desktop tree-sitter captures. Does not admit or execute a Nix batch."
+    },
+    {
+      "check": "Complete Linux Omni composition",
+      "verdict": "PASS_SOURCE",
+      "detail": "The original Linux release, three native package cells, full QA and registry observation retain original commands and deadlines. Actual binary ABI, package, installed Node/Bun/Deno, contract/K4/QA and source identities are verified. No eight-platform or publication claim."
+    },
+    {
+      "check": "Strict aggregate",
+      "verdict": "PASS_SOURCE",
+      "detail": "All actual attempt jobs, required steps and original artifacts are bound to the final source. Missing lanes, failures, stale artifacts, cached test tasks and unstable/retried E2E results fail. All nine required Atlas cases must actually pass; three negative reader controls reject missing shard, foreign source and retry."
+    }
+  ],
+  "commandChecks": [
+    {
+      "job": "workspace-bootstrap",
+      "step": "Select bootstrap consumers",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "workspace-bootstrap",
+      "step": "Prove the public bootstrap without installed dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "plan",
+      "step": "Plan the shards",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "plan",
+      "step": "Record qualification scope",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas-scope",
+      "step": "Detect Atlas-relevant changes",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Install Atlas dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Typecheck Atlas",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Set Atlas EARS baseline",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Run Atlas guards",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Test Own snapshot materializer",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Test Atlas historical source roots",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Test Own snapshot gate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Test atlas-genesis scripts",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Detect Atlas product changes",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "atlas",
+      "step": "Test Atlas product suite",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Prepare native Windows Tree-sitter for Arsenal",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Linux sandbox dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Linux Electron dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Rust toolchain (rust-toolchain.toml)",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Configure git identity",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Check generated Atlas boundary",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Check skill inventory",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Fetch target branch for godfile",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Test godfile gate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Test guards",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run godfile gate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run spawn-import gate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run module-boundary gate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run ripgrep pin gate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run unit tests",
+      "pass": true,
+      "delta": "ONLY_TURBO_FORCE_SUMMARIZE",
+      "turboSites": 7
+    },
+    {
+      "job": "unit-rest",
+      "step": "Check generated client",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run HttpApi exerciser gates",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run hosted sandbox proofs",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Run hosted process query proof",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Install Relay test dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Test Relay",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "unit-rest",
+      "step": "Real AppProcess default and legacy backend selection",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "e2e",
+      "step": "Linux sandbox dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "e2e",
+      "step": "Read Playwright version",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "e2e",
+      "step": "Install Playwright system dependencies",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "e2e",
+      "step": "Install Playwright browsers",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "e2e",
+      "step": "Run app e2e tests",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "e2e",
+      "step": "Record stability and reuse origin",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "typecheck",
+      "step": "Run typecheck",
+      "pass": true,
+      "delta": "ONLY_TURBO_FORCE_SUMMARIZE",
+      "turboSites": 1
+    },
+    {
+      "job": "omni-release",
+      "step": "Prepare pinned Bun and Deno runtimes before product proofs",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-release",
+      "step": "Prepare release toolchain and Linux namespaces",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-release",
+      "step": "Compile Windows lookup controls on Linux (no native execution)",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-release",
+      "step": "Verify the standalone QA lockfile and retain a proposed repair on failure",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-release",
+      "step": "Canonical release gate, real K4 and installed Node, Bun, Deno",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-release",
+      "step": "Diagnose measured K4 separately from qualification",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Prepare Node 24 and pinned Bun and Deno before product proofs",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Build shipped binaries and inspect ABI",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Reject corrupt and wrong-architecture binaries",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Pack candidate",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Contract receipt controls",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Existing Rust and runtime suites on native glibc",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Existing Rust suites and fixture on native musl",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Existing Node 24 suites on native musl",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Clean installation and SDK scenarios",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-packages",
+      "step": "Clean installation and SDK scenarios on native Alpine",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-full-qa",
+      "step": "Prepare toolchain and all applicable interactive workloads",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-full-qa",
+      "step": "Build QA host and fixture with the locked release source",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-full-qa",
+      "step": "Qualify the existing QA harness and receipt controls",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-full-qa",
+      "step": "Build the shipped supervisor and addon with ABI receipt",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-full-qa",
+      "step": "Existing full workloads and negative orphan proof",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-full-qa",
+      "step": "Diagnose PowerShell PTY bytes separately from qualification",
+      "pass": true,
+      "delta": "NONE"
+    },
+    {
+      "job": "omni-registry",
+      "step": "Observe nine public npm packuments without credentials",
+      "pass": true,
+      "delta": "NONE"
+    }
+  ],
+  "requiredRebind": {
+    "oldBase": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "newObservedBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "literalCount": 4,
+    "scope": "Only the four embedded identity-helper base literals; exact inverse required. No command, deadline, policy, pin or other helper change."
+  },
+  "remaining": [
+    "Runtime NOT_RUN; this is source approval only.",
+    "Preserve any later dev source and independently verify exact final workflow integration.",
+    "Complete scoped product work and source reviews, actual authorized canonical Nix measurement/checkpoint/verify, protected-path review and real unfamiliar-human90-E.",
+    "Record final P/tree/base/workflow blobs before creating both final qualification refs at the same P.",
+    "Cross-version90-B remains a separate design and execution."
+  ]
+}
