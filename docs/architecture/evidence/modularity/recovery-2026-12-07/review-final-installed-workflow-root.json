@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "status": "SOURCE_APPROVED_REQUIRES_EXACT_BASE_REBIND_AND_INTEGRATION_REVIEW",
+  "reviewer": "/root",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "workflow": {
+    "commit": "6005485438dcb7ddd6a9a61d54e634e6ba72b827",
+    "tree": "9bafa8b56ae3d0e9bb467b38ed24f0599028828d",
+    "parent": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "path": ".github/workflows/modular-final-installed-linux.yml",
+    "blob": "a2d83629cbca861279c2dca2bf6ef5f31f52eb9a",
+    "sha256": "77d9d3f14ba258b39b090c79bc12e5635d8a9c628fc898230aec790432c54a02",
+    "bytes": 60354
+  },
+  "authorManifest": {
+    "blob": "9388ea65b84bdd61867a3fa926bbc94a299413f4",
+    "sha256": "4e2f974b3e5c0aff54221c02630e430fd76b54b871a79d3f1e2a4ccd88b37013",
+    "bytes": 8429
+  },
+  "independentSourceReview": {
+    "scope": "The full workflow, identity, archive, plan and aggregate bodies and original reusable/control sources were read in the preceding root review. This continuation recovered exactly the same workflow digest and completed primary-byte, tree-binding and embedded-copy verification.",
+    "workflowDigestMatchesPriorReview": true,
+    "canonicalBodiesRehashed": 21,
+    "canonicalTreeBindings": 21,
+    "boundAt": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+    "pinsEqualActualEnvironmentObject": true,
+    "helperCopies": 5,
+    "identityCopiesByteEqual": true,
+    "actualIdentitySharedWithColdHelper": true
+  },
+  "findings": [
+    {
+      "id": "identity",
+      "result": "PASS_SOURCE",
+      "detail": "Real repository, push/dispatch/ref, workflow SHA, event after, checkout source/tree, fixed base ancestry and live base/ref are admitted and rechecked at completion. Final source registration is a separate lead step."
+    },
+    {
+      "id": "scope",
+      "result": "PASS_SOURCE",
+      "detail": "Canonical unchanged Linux producer plus three independently installed AppImage/deb/rpm consumers; signingModeFor(functional,linux-x64) is the approved bounded composition."
+    },
+    {
+      "id": "original-evidence",
+      "result": "PASS_SOURCE",
+      "detail": "Original API run/attempt/jobs/steps and original archive lengths/digests feed strict aggregation. Storage download does not carry the API credential; ZIP extraction rejects traversal, symlinks, special files and duplicates."
+    },
+    {
+      "id": "journeys",
+      "result": "PASS_SOURCE",
+      "detail": "Actual original driver, packaged source, installation inventory, trust/fuses and persistence checks remain in unchanged canonical consumers. Two generations use the actual backend; zero journey retries."
+    },
+    {
+      "id": "negative-controls",
+      "result": "PASS_SOURCE",
+      "detail": "Six mutations of verified original result copies cover missing completion, foreign source, retries, synthetic response, lost persistence and wrong signing mode."
+    }
+  ],
+  "requiredRebind": {
+    "oldBase": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "newObservedBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "allowedDelta": "Replace the fixed base literals in both embedded identity copies and the existing GUARD_BASE input only; independent exact inverse required before integration. No command/policy/control-pin change."
+  },
+  "restrictions": [
+    "Runtime NOT_RUN; no final qualification or merge approval.",
+    "Integrate both reviewed final workflows and complete remaining product/scoped work before fixing final P/tree.",
+    "Final cold and fresh workflows must measure the same exact final P; legitimate canonical Nix prerequisites, protected-path review and unfamiliar human exercise remain separate.",
+    "This is same-version fresh installation coverage; it does not satisfy cross-version upgrade/downgrade/restore90-B."
+  ]
+}

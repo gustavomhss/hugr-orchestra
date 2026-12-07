@@ -1,0 +1,1489 @@
+{
+  "schemaVersion": 1,
+  "status": "DIAGNOSTIC_COMPLETE",
+  "run": {
+    "id": 47945738470,
+    "job": 147070618684,
+    "attempt": 1,
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47945738470",
+    "artifact": {
+      "id": 16116248834,
+      "name": "toolkit-product-scan-47945738470-1-4788f961187fa6f0f0b1df50668e86c925a5e61f",
+      "size_in_bytes": 3285,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16116248834",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16116248834/zip",
+      "expired": false,
+      "created_at": "2026-12-07T23:36:10Z",
+      "expires_at": "2026-12-14T23:36:09Z",
+      "updated_at": "2026-12-07T23:36:10Z",
+      "digest": "sha256:b5c7a4d6b74634f543b49400cca6ed0a32b4006d988d8f90e716e2564d88a1cb",
+      "workflow_run": {
+        "id": 47945738470,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "modular-scan-targets",
+        "head_sha": "4788f961187fa6f0f0b1df50668e86c925a5e61f"
+      }
+    }
+  },
+  "failurePreserved": {
+    "runId": 47939365100,
+    "jobId": 147048447978,
+    "attempt": 1,
+    "qualification": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+    "passes": 12,
+    "failures": 1,
+    "expects": 91
+  },
+  "coverage": "Actual pinned Bun.Transpiler.scan and actual product guard on original source and isolated loader forms",
+  "identity": {
+    "product": "32df0b78768028b36204048ed806046f14362851",
+    "productTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "qualification": "4788f961187fa6f0f0b1df50668e86c925a5e61f",
+    "qualificationTree": "b45bac00a6dabdd49c9c6ab97a45f8caea19a3ad",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "runId": "47945738470",
+    "attempt": "1",
+    "ref": "refs/heads/modular-scan-targets",
+    "event": "push",
+    "eventAfter": "4788f961187fa6f0f0b1df50668e86c925a5e61f",
+    "deleted": false,
+    "pins": {
+      "modules/backend-toolkit/script/generate.ts": {
+        "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+        "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64",
+        "bytes": 22495,
+        "mode": "100644"
+      },
+      "modules/backend-toolkit/test/generation.test.ts": {
+        "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+        "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+        "bytes": 10883,
+        "mode": "100644"
+      },
+      ".github/actions/setup-bun/action.yml": {
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850,
+        "mode": "100644"
+      },
+      "bun.lock": {
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      }
+    },
+    "workflow": {
+      "blob": "418f849098a422dcf3bb8af6d347e102591487bc",
+      "sha256": "e800c1aa5aa60c805f3e6b76bfb020f0bb6a5062294ef66eb4a4bb7960650b0e",
+      "bytes": 15440,
+      "mode": "100644"
+    },
+    "helperSha256": "9be450ad3d9fc1854cd078269f6ccdf679dc8f6e9173a84c874948003c269dee"
+  },
+  "runtime": {
+    "bun": "1.3.14",
+    "bunRevision": "0d9b296af33f2b851fcbf4df3e9ec89751734ba4",
+    "node": "v24.3.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "cases": [
+    {
+      "id": "original-verbatim",
+      "source": "import type { Type } from \"./types\"\nimport { type Other } from \"./other-types\"\nimport { value } from \"./value\"\nexport { value }\nimport // loader comment\n(\"./later\")\nrequire /* loader comment */ (\"./required\")\nrequire // loader comment\n. resolve (\"./resolved\")\nconst text = \"import(name) require.resolve(name)\"\nconst matcher = /import\\(name\\)/\n// import(name)\n/* require(name) */",
+      "sourceSha256": "d631efa46c45e183fbc9366509ff3fadf6688597af2e553114b20e996b2802cd",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    },
+    {
+      "id": "dynamic-plain",
+      "source": "import(\"./later\")",
+      "sourceSha256": "e43d3fea16906bad0de9e2a2539f66a7c3081c42402b71a20d8f5e92ba215889",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "RETURNED",
+        "value": {
+          "exports": [],
+          "imports": [
+            {
+              "kind": "dynamic-import",
+              "path": "./later"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dynamic-line-comment",
+      "source": "import // loader comment\n(\"./later\")",
+      "sourceSha256": "bea47aaf1b415fb022647138a4a684ea2e076cfb6d2421e3f861524aee6cf116",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "RETURNED",
+        "value": {
+          "exports": [],
+          "imports": [
+            {
+              "kind": "dynamic-import",
+              "path": "./later"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "require-plain",
+      "source": "require(\"./required\")",
+      "sourceSha256": "bfece01f1dabf095e0bd1b4a61050002a6c8e495655f6c3e02d86ff1b8a6e602",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": []
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": []
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": []
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    },
+    {
+      "id": "require-block-comment",
+      "source": "require /* loader comment */ (\"./required\")",
+      "sourceSha256": "61dbc6f7505247c003195f844f4bd3d0639722907b84191bbb2a78771c6b95de",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": []
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": []
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": []
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    },
+    {
+      "id": "require-consumed",
+      "source": "const required = require(\"./required\"); export { required }",
+      "sourceSha256": "8cbc7a5bc139df8680840f4c68b2668fa68c3426f74cf89c4b9fcf653aba9fbe",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required"
+            ],
+            "imports": []
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required"
+            ],
+            "imports": []
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required"
+            ],
+            "imports": []
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required"
+            ],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required"
+            ],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required"
+            ],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    },
+    {
+      "id": "require-resolve-plain",
+      "source": "require.resolve(\"./resolved\")",
+      "sourceSha256": "f4f79321c50a96959816899fa613c6fb4f4222242c9df61c056af5de134cb87c",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "RETURNED",
+        "value": {
+          "exports": [],
+          "imports": [
+            {
+              "kind": "require-resolve",
+              "path": "./resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "require-resolve-line-comment",
+      "source": "require // loader comment\n. resolve (\"./resolved\")",
+      "sourceSha256": "0505b1551158b3cbede82448fab26714dfbdc16c390f3f1d2031e2f9b7ea759d",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "RETURNED",
+        "value": {
+          "exports": [],
+          "imports": [
+            {
+              "kind": "require-resolve",
+              "path": "./resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "require-resolve-consumed",
+      "source": "const resolved = require.resolve(\"./resolved\"); export { resolved }",
+      "sourceSha256": "d73d0f0c40a65a257b59f0ae662cc0192b252dcf56e2bbfc06e2700d7a844bc1",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved"
+            ],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved"
+            ],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved"
+            ],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved"
+            ],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved"
+            ],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved"
+            ],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "RETURNED",
+        "value": {
+          "exports": [
+            "resolved"
+          ],
+          "imports": [
+            {
+              "kind": "require-resolve",
+              "path": "./resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "require-pair",
+      "source": "require(\"./required\"); require.resolve(\"./resolved\")",
+      "sourceSha256": "116b8869b5d5a1f092cb2cd4651ed1c31dc93fa67fdbb59ef82838be56488603",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [],
+            "imports": [
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    },
+    {
+      "id": "original-consumed-require",
+      "source": "import type { Type } from \"./types\"\nimport { type Other } from \"./other-types\"\nimport { value } from \"./value\"\nexport { value }\nimport // loader comment\n(\"./later\")\nconst required = require /* loader comment */ (\"./required\"); export { required }\nrequire // loader comment\n. resolve (\"./resolved\")\nconst text = \"import(name) require.resolve(name)\"\nconst matcher = /import\\(name\\)/\n// import(name)\n/* require(name) */",
+      "sourceSha256": "f518cb59aeeff12ac94fd6b372a4b4662e5afbe0cba8b73e0fcdd7dbdcf56c4f",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "required",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    },
+    {
+      "id": "original-consumed-resolve",
+      "source": "import type { Type } from \"./types\"\nimport { type Other } from \"./other-types\"\nimport { value } from \"./value\"\nexport { value }\nimport // loader comment\n(\"./later\")\nrequire /* loader comment */ (\"./required\")\nconst resolved = require // loader comment\n. resolve (\"./resolved\"); export { resolved }\nconst text = \"import(name) require.resolve(name)\"\nconst matcher = /import\\(name\\)/\n// import(name)\n/* require(name) */",
+      "sourceSha256": "5e0748059ac92519a7c64065d8e5f0e02fa7fd881fabf0801bac609998841dd3",
+      "rawScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "runtimeScans": {
+        "bun": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "node": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        },
+        "browser": {
+          "status": "RETURNED",
+          "value": {
+            "exports": [
+              "resolved",
+              "value"
+            ],
+            "imports": [
+              {
+                "kind": "import-statement",
+                "path": "./value"
+              },
+              {
+                "kind": "dynamic-import",
+                "path": "./later"
+              },
+              {
+                "kind": "require-call",
+                "path": "./required"
+              },
+              {
+                "kind": "require-resolve",
+                "path": "./resolved"
+              }
+            ]
+          }
+        }
+      },
+      "productGuard": {
+        "status": "THREW",
+        "name": "Error",
+        "message": "projection:unmatched-loader:require-call"
+      }
+    }
+  ],
+  "targetComparison": {
+    "targets": [
+      "bun",
+      "node",
+      "browser"
+    ],
+    "sourceCases": 12,
+    "rawScans": 72,
+    "configurations": [
+      "allowBunRuntime default false",
+      "allowBunRuntime true"
+    ],
+    "previousDiagnostic": {
+      "runId": 47942665036,
+      "jobId": 147059906531,
+      "attempt": 1,
+      "qualification": "3aa661d9f71e3100cfcd363218b4157459f15067"
+    }
+  },
+  "interpretation": "Observations only. Original failure is preserved; no product correction, test rerun, generated output or B6 acceptance is claimed.",
+  "independentRead": {
+    "reviewer": "/root",
+    "originalJobLogRetrieved": true,
+    "caseRecords": 12,
+    "aggregateRecords": 1,
+    "exactRepeatedCases": true,
+    "rawObservations": 72,
+    "comparisons": [
+      {
+        "id": "original-verbatim",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "dynamic-plain",
+        "targetAgreement": true,
+        "requireCallsAdded": 0,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "dynamic-line-comment",
+        "targetAgreement": true,
+        "requireCallsAdded": 0,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-plain",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-block-comment",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-consumed",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-resolve-plain",
+        "targetAgreement": true,
+        "requireCallsAdded": 0,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-resolve-line-comment",
+        "targetAgreement": true,
+        "requireCallsAdded": 0,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-resolve-consumed",
+        "targetAgreement": true,
+        "requireCallsAdded": 0,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "require-pair",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "original-consumed-require",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      },
+      {
+        "id": "original-consumed-resolve",
+        "targetAgreement": true,
+        "requireCallsAdded": 1,
+        "otherImportsAndExportsUnchanged": true
+      }
+    ],
+    "archiveDownloadedOrRehashedThisPass": false
+  },
+  "runtimeVersionInterpretation": "The process.version field was observed inside Bun; it is not a measurement of the separately installed Node executable.",
+  "conclusion": "Across all three targets the enabled option restores only require-call records in these fixtures. Actual product correction and existing test acceptance remain subsequent work."
+}

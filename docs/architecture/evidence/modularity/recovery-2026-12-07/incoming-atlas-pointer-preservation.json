@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "status": "INCOMING_DEV_PRESERVED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "candidate": {
+    "sha": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+    "tree": "2582125d9356b540e739b6fb8e4b91395cc312f9",
+    "parents": [
+      "32df0b78768028b36204048ed806046f14362851",
+      "84c4482e42757b04b9def1f91a82df098ced8209"
+    ]
+  },
+  "priorBase": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+  "incomingDev": "84c4482e42757b04b9def1f91a82df098ced8209",
+  "mergedPullRequest": {
+    "number": 1929,
+    "base": "dev",
+    "mergeCommit": "84c4482e42757b04b9def1f91a82df098ced8209"
+  },
+  "files": [
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+      "before": {
+        "path": "NATIVE-DELIVERY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f507a0169158666300baddb54feac6d7a1e13793",
+        "size": 18601,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f507a0169158666300baddb54feac6d7a1e13793"
+      },
+      "after": {
+        "path": "NATIVE-DELIVERY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "944c02a6be4fcf1a94ffe2a40dc6314269181fbc",
+        "size": 21775,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/944c02a6be4fcf1a94ffe2a40dc6314269181fbc"
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+      "before": {
+        "path": "atlas-v2-map-refinement.spec.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1c1bd6a3e1fcfb6efc7190a667768b1e69f2281",
+        "size": 62417,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f1c1bd6a3e1fcfb6efc7190a667768b1e69f2281"
+      },
+      "after": {
+        "path": "atlas-v2-map-refinement.spec.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2730b48f9c42bd86edb862f4c7cb05d0fd744efe",
+        "size": 68069,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2730b48f9c42bd86edb862f4c7cb05d0fd744efe"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "before": {
+        "path": "exploration-map.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c79060dcfeddbe3a7ffb267862694ee7975f3ae8",
+        "size": 37841,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c79060dcfeddbe3a7ffb267862694ee7975f3ae8"
+      },
+      "after": {
+        "path": "exploration-map.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e47c9ecdf446526bf49802f19734bd4efba88f85",
+        "size": 39382,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e47c9ecdf446526bf49802f19734bd4efba88f85"
+      }
+    }
+  ],
+  "verification": {
+    "incomingFiles": 3,
+    "overlappingWork": 0,
+    "oldBaseBodiesEqualPriorCandidate": true,
+    "comparisonExactlyThreeIncomingPaths": true,
+    "allToolkitAndGeneratedBytesUnchanged": true,
+    "forcePush": false
+  },
+  "qualification": "This preserves incoming source without transferring any previous test result to the new whole tree. New source qualifications remain pending."
+}

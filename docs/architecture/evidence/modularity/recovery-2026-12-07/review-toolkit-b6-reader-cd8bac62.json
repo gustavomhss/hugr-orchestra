@@ -1,0 +1,518 @@
+{
+  "format": 1,
+  "reviewer": "finish_qualification",
+  "date": "2026-12-07",
+  "status": "SOURCE_APPROVED_RUNTIME_NOT_RUN",
+  "scope": "Independent source review of the corrected B6 original-run evidence reader. No wrapper, integration or B6 runtime acceptance is granted by this receipt.",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "product": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+  },
+  "helper": {
+    "path": "RUNNER_TEMP/toolkit-product-b6-admission.mjs",
+    "blob": "cd8bac627ec0e5e56d8648c20c47f5f592f69412",
+    "sha256": "116839d4dc74f3ef4a4d034e2da8b6a2a5582da7365a599b46e947531bef33d4",
+    "bytes": 14594
+  },
+  "authorManifest": {
+    "blob": "a30a88be84d0a5e99c66424164461fa13af03b26",
+    "sha256": "1f9763cfebaf07f00a2703e9c21fa8fdc4190576ad79483a01682645a83c327a",
+    "bytes": 12293
+  },
+  "predecessor": {
+    "blob": "8a4d717a04a74fc78a10296c32fbb946115c7444",
+    "sha256": "07d7167a46927a2b94c7bec0cde88dbd1801d99b098edb9e7af5a566de4b33c4",
+    "bytes": 13328
+  },
+  "exactEdits": [
+    {
+      "index": 1,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 2,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 3,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 4,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 5,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 6,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 7,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    },
+    {
+      "index": 8,
+      "forwardMatchCount": 1,
+      "reverseMatchCount": 1
+    }
+  ],
+  "sourceBodies": [
+    {
+      "key": "upstream:pkg/cmd/run/view/view.go:cli/cli",
+      "repo": "cli/cli",
+      "blob": "2a1ae679cd473d8795b6510699fc5c7b9628a54f",
+      "sha256": "7802c35551cee1b69754f1d0f1fd36b1cac6c99db547468ae5f2e60cd901afc8",
+      "bytes": 17712
+    },
+    {
+      "key": "upstream:internal/config/config.go:cli/cli",
+      "repo": "cli/cli",
+      "blob": "84f1c01e7526ff1188c55ed5caff45d21edb3e8e",
+      "sha256": "d886a55a4a24e7932ab7ec08c0fa0829524248b745b7a1294c82fb77bb3460eb",
+      "bytes": 42202
+    },
+    {
+      "key": "upstream:pkg/config/config.go:cli/go-gh",
+      "repo": "cli/go-gh",
+      "blob": "1cddc1f1b8d08dcf51514d622dff6e7ef8f8f0aa",
+      "sha256": "c390c48132a45375149b1ddd2e41347d0b7e85152446d60b5a36d70f1ad2577e",
+      "bytes": 10234
+    },
+    {
+      "key": "canonical",
+      "repo": "gustavomhss/hugr-orchestra",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084
+    },
+    {
+      "key": "workflow",
+      "repo": "gustavomhss/hugr-orchestra",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+      "bytes": 22356
+    },
+    {
+      "key": "coreBunfig",
+      "repo": "gustavomhss/hugr-orchestra",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2",
+      "bytes": 106
+    },
+    {
+      "key": "maestroBunfig",
+      "repo": "gustavomhss/hugr-orchestra",
+      "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+      "bytes": 147
+    },
+    {
+      "key": "scriptBunfig",
+      "repo": "gustavomhss/hugr-orchestra",
+      "blob": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+      "sha256": "78a787dd4ae3dc250d3cfb1db5adf9943156ecfd7401cc5005047bbf159907e4",
+      "bytes": 48
+    },
+    {
+      "key": "productBunfig",
+      "repo": "gustavomhss/hugr-orchestra",
+      "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+      "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+      "bytes": 106
+    }
+  ],
+  "sourceBindingsAtProduct": [
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+      "bytes": 22356
+    },
+    {
+      "path": "packages/core/bunfig.toml",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2",
+      "bytes": 106
+    },
+    {
+      "path": "modules/maestro/coordination/bunfig.toml",
+      "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+      "bytes": 147
+    },
+    {
+      "path": "packages/script/bunfig.toml",
+      "blob": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+      "sha256": "78a787dd4ae3dc250d3cfb1db5adf9943156ecfd7401cc5005047bbf159907e4",
+      "bytes": 48
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+      "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+      "bytes": 106
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    }
+  ],
+  "requestBodies": [
+    {
+      "id": "core-retained-18",
+      "blob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+      "sha256": "d0236bffd6181a0f65ba896908808f0fb41b5eeb72aaf519a23460ddbf13518d",
+      "bytes": 879,
+      "verified": true
+    },
+    {
+      "id": "core-loopback-alone",
+      "blob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+      "sha256": "04cf5d825a50001173ee3835d41989009e131e96307a90dd59170d3c22c3f33b",
+      "bytes": 172,
+      "verified": true
+    },
+    {
+      "id": "maestro-retained-3",
+      "blob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+      "sha256": "19aded47e0c5237f6c4238b30ddd843b0c4b0f21e27387fda89445507fd79ce5",
+      "bytes": 246,
+      "verified": true
+    },
+    {
+      "id": "script-retained-1",
+      "blob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+      "sha256": "1088884f43444372ea16a71e2b0dd6d4bd3d66631b4a8017a2b01b7a36ee7c99",
+      "bytes": 175,
+      "verified": true
+    },
+    {
+      "id": "product-producers-2",
+      "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+      "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+      "bytes": 222,
+      "verified": true
+    }
+  ],
+  "upstreamEvidence": [
+    {
+      "repository": "cli/cli",
+      "path": "pkg/cmd/run/view/view.go",
+      "blob": "2a1ae679cd473d8795b6510699fc5c7b9628a54f",
+      "sha256": "7802c35551cee1b69754f1d0f1fd36b1cac6c99db547468ae5f2e60cd901afc8",
+      "bytes": 17712,
+      "verifiedExcerptLines": [
+        [
+          171,
+          173
+        ],
+        [
+          214,
+          214
+        ],
+        [
+          234,
+          269
+        ],
+        [
+          511,
+          555
+        ]
+      ]
+    },
+    {
+      "repository": "cli/cli",
+      "path": "internal/config/config.go",
+      "blob": "84f1c01e7526ff1188c55ed5caff45d21edb3e8e",
+      "sha256": "d886a55a4a24e7932ab7ec08c0fa0829524248b745b7a1294c82fb77bb3460eb",
+      "bytes": 42202,
+      "verifiedExcerptLines": [
+        [
+          239,
+          241
+        ]
+      ]
+    },
+    {
+      "repository": "cli/go-gh",
+      "path": "pkg/config/config.go",
+      "blob": "1cddc1f1b8d08dcf51514d622dff6e7ef8f8f0aa",
+      "sha256": "c390c48132a45375149b1ddd2e41347d0b7e85152446d60b5a36d70f1ad2577e",
+      "bytes": 10234,
+      "verifiedExcerptLines": [
+        [
+          321,
+          337
+        ]
+      ]
+    }
+  ],
+  "originalAttempts": [
+    {
+      "runId": 47939350258,
+      "attempt": 1,
+      "jobId": 147048399132,
+      "headSha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+      "headTree": "b1b164c870f4ddb652f1c701a661c5af8fab2244",
+      "branch": "ci-run-linux-mxdv48k7-201b53a",
+      "conclusion": "success",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "job": "test (ubuntu-24.04)",
+      "delta": ".ci-run.json",
+      "publicAPIReadOnlyVerified": true
+    },
+    {
+      "runId": 47939353581,
+      "attempt": 1,
+      "jobId": 147048410711,
+      "headSha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+      "headTree": "c3608548d9a46d32cac2c8c04dcbc26243b0229d",
+      "branch": "ci-run-linux-mxdv48k7-a3007ce",
+      "conclusion": "success",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "job": "test (ubuntu-24.04)",
+      "delta": ".ci-run.json",
+      "publicAPIReadOnlyVerified": true
+    },
+    {
+      "runId": 47939356951,
+      "attempt": 1,
+      "jobId": 147048420982,
+      "headSha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+      "headTree": "fb40f5483aecb46a8947f651bcb320913d2ae95f",
+      "branch": "ci-run-linux-mxdv48k7-557b543",
+      "conclusion": "success",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "job": "test (ubuntu-24.04)",
+      "delta": ".ci-run.json",
+      "publicAPIReadOnlyVerified": true
+    },
+    {
+      "runId": 47939358935,
+      "attempt": 1,
+      "jobId": 147048427693,
+      "headSha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+      "headTree": "951fbc344d31417a5cdc7f943dc17689a384e95e",
+      "branch": "ci-run-linux-mxdv48k7-70b102d",
+      "conclusion": "success",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "job": "test (ubuntu-24.04)",
+      "delta": ".ci-run.json",
+      "publicAPIReadOnlyVerified": true
+    },
+    {
+      "runId": 47939365100,
+      "attempt": 1,
+      "jobId": 147048447978,
+      "headSha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+      "headTree": "b0e8006e9a68bf7ae917527706c540d418547bf3",
+      "branch": "ci-run-linux-mxdv48k7-d570239",
+      "conclusion": "failure",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "job": "test (ubuntu-24.04)",
+      "delta": ".ci-run.json",
+      "publicAPIReadOnlyVerified": true
+    }
+  ],
+  "apiChecks": [
+    {
+      "key": "attempt:47939350258",
+      "verified": true
+    },
+    {
+      "key": "jobs:47939350258",
+      "verified": true
+    },
+    {
+      "key": "commit:47939350258",
+      "verified": true
+    },
+    {
+      "key": "delta:47939350258",
+      "verified": true
+    },
+    {
+      "key": "attempt:47939353581",
+      "verified": true
+    },
+    {
+      "key": "jobs:47939353581",
+      "verified": true
+    },
+    {
+      "key": "commit:47939353581",
+      "verified": true
+    },
+    {
+      "key": "delta:47939353581",
+      "verified": true
+    },
+    {
+      "key": "attempt:47939356951",
+      "verified": true
+    },
+    {
+      "key": "jobs:47939356951",
+      "verified": true
+    },
+    {
+      "key": "commit:47939356951",
+      "verified": true
+    },
+    {
+      "key": "delta:47939356951",
+      "verified": true
+    },
+    {
+      "key": "attempt:47939358935",
+      "verified": true
+    },
+    {
+      "key": "jobs:47939358935",
+      "verified": true
+    },
+    {
+      "key": "commit:47939358935",
+      "verified": true
+    },
+    {
+      "key": "delta:47939358935",
+      "verified": true
+    },
+    {
+      "key": "attempt:47939365100",
+      "verified": true
+    },
+    {
+      "key": "jobs:47939365100",
+      "verified": true
+    },
+    {
+      "key": "commit:47939365100",
+      "verified": true
+    },
+    {
+      "key": "delta:47939365100",
+      "verified": true
+    }
+  ],
+  "semanticReview": [
+    {
+      "id": "exact-original-attempts",
+      "status": "PASS_STATIC",
+      "reason": "All five original run, attempt, job, source and branch identities are fixed; caller replacement of the run set is rejected."
+    },
+    {
+      "id": "original-requests",
+      "status": "PASS_STATIC",
+      "reason": "Each request body is byte-bound to the single .ci-run.json child of the original product commit; canonical workflow and bunfig controls are pinned."
+    },
+    {
+      "id": "canonical-verdict",
+      "status": "PASS_STATIC",
+      "reason": "The helper imports the actual four canonical functions and preserves their pass/not-applicable and failure rules."
+    },
+    {
+      "id": "nonempty-output",
+      "status": "PASS_STATIC",
+      "reason": "Canonical reportLines and positive output length remain required; a green job alone is insufficient."
+    },
+    {
+      "id": "log-attempt-binding",
+      "status": "PASS_STATIC",
+      "reason": "The log subprocess receives the same explicit attempt as the run and job API checks."
+    },
+    {
+      "id": "private-cache-isolation",
+      "status": "PASS_STATIC",
+      "reason": "Each log subprocess receives a fresh private cache directory under real RUNNER_TEMP, outside the real evidence directory; permissions are checked before log retrieval."
+    },
+    {
+      "id": "private-cache-finally",
+      "status": "PASS_STATIC",
+      "reason": "The cache is recursively removed in finally on success or failure; cleanup failure rejects the reader and is represented by booleans only."
+    },
+    {
+      "id": "no-private-log-persistence",
+      "status": "PASS_STATIC",
+      "reason": "Log strings are consumed in memory; no raw log, private value or digest is written or emitted by the reader."
+    },
+    {
+      "id": "preserved-original-failure",
+      "status": "PASS_STATIC",
+      "reason": "The failed producer request is retained as an unaccepted observation with the original public failure category and source locator."
+    },
+    {
+      "id": "partial-result-only",
+      "status": "PASS_STATIC",
+      "reason": "The final result stays ORIGINAL_B6_PARTIAL_WITH_FAILURE with b6Accepted:false; successful execution of the reader cannot accept B6."
+    },
+    {
+      "id": "failure-propagation",
+      "status": "PASS_STATIC",
+      "reason": "Admission or canonical control rejection persists a sanitized failure and throws; the helper does not suppress a failed test into a pass."
+    },
+    {
+      "id": "unchanged-deadline",
+      "status": "PASS_STATIC",
+      "reason": "Read-only gh requests retain the existing 90000 ms process timeout and 64 MiB output limit."
+    },
+    {
+      "id": "source-only-review",
+      "status": "PASS_STATIC",
+      "reason": "The helper was read and its syntax parsed without invocation; the five test selections and canonical product functions were not executed in this review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "B6-ATTEMPT",
+      "status": "RESOLVED_IN_SOURCE",
+      "implementation": "The original attempt number is explicit on both metadata and log requests."
+    },
+    {
+      "id": "B6-CACHE",
+      "status": "RESOLVED_IN_SOURCE",
+      "implementation": "The command-specific cache root is temporary and private, excluded from evidence, and removed by a mandatory finally check."
+    }
+  ],
+  "verification": {
+    "forwardAndReverseEdits": 8,
+    "primaryExcerpts": 6,
+    "immutableBodyPins": 9,
+    "productPathBindings": 7,
+    "requestBodyPins": 5,
+    "publicAPIIdentityChecks": 20,
+    "semanticChecks": 13,
+    "syntaxParsedNotInvoked": true,
+    "productExecution": false,
+    "originalLogBytesFetchedByReviewer": false,
+    "refsChanged": false,
+    "runsDispatched": false
+  },
+  "remaining": [
+    "A reviewed Linux Actions wrapper must bind the actual checkout and helper bytes, preserve original source identities and upload only the designated evidence directory.",
+    "The reader must execute in Linux Actions before any of its canonical control verdicts are claimed as runtime evidence.",
+    "The original producer failure requires separately reviewed corrected source, regenerated provenance, a new canonical producer request and independent acceptance.",
+    "The cited upstream GH CLI sources establish reviewed command semantics; this receipt is not an attestation of a runner binary that has not yet executed."
+  ],
+  "privacy": "This receipt contains public source/run/job metadata and source digests only; no original log bodies, private fixture values or their digests."
+}

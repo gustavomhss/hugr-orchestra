@@ -1,16 +1,17 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "32df0b78768028b36204048ed806046f14362851",
-    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "sha": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+    "tree": "2582125d9356b540e739b6fb8e4b91395cc312f9",
     "parents": [
-      "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
+      "32df0b78768028b36204048ed806046f14362851",
+      "84c4482e42757b04b9def1f91a82df098ced8209"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "COMPLETE_TOOLKIT_SOURCE_AND_LINUX_DERIVED_BYTES_INTEGRATED_B5_TO_B11_PENDING"
+    "status": "DEV_PRESERVED_GENERATOR_CORRECTION_AND_SCOPED_QUALIFICATION_PENDING"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -80,6 +81,11 @@
       "bytes": 1876
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/incoming-atlas-pointer-preservation.json",
+      "sha256": "31e1896533cc448022e5ed9c949769738af221365c694a061380447bd474c514",
+      "bytes": 3251
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/omni-fixtures.json",
       "sha256": "4c58d8445a8de17284016c90debaaba70df499f830b1494c31fbe730b65cf22c",
       "bytes": 7551
@@ -105,6 +111,11 @@
       "bytes": 1434
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-installed-workflow-root.json",
+      "sha256": "f1793872f73081b732a65b653305bcb29cb366de2b56e0be35d69203b74dd39a",
+      "bytes": 3774
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
       "sha256": "6424f65f3f49f81942660c3e143719c05717da3650ba1755ab1077edcf1ea144",
       "bytes": 1033
@@ -118,6 +129,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
       "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
       "bytes": 2795
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b6-reader-cd8bac62.json",
+      "sha256": "a3609547ab6deadff6e36b951fef4ccf1d536742568c157fb3a9f69ba7bd6d8a",
+      "bytes": 16388
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b8-root.json",
@@ -173,6 +189,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-scan-diagnostic.json",
       "sha256": "59fd801c580c1831fff4f12f4c41c0329cb53a76b6fb71999f814906bafbf693",
       "bytes": 4270
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-scan-fix-root.json",
+      "sha256": "6f492d71220eb408592114d7671edfbe7b0e53553ea0878139c748c1de627c1a",
+      "bytes": 4763
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-scan-targets-root.json",
@@ -278,6 +299,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-diagnostic-source.json",
       "sha256": "3a5d065ad9206f29b11621e942b073023cdedd16107f699c6d878f3832b3e957",
       "bytes": 4943
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-fix-source.json",
+      "sha256": "3f85ff7bf6f2e31a7e398db503bcc289ebe1af69f9bce5f8f4460c3c7fabcfc3",
+      "bytes": 13825
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-targets-linux.json",
+      "sha256": "f5fbfdeb63c3a0849fba1a7de2c0dfb0290e08d00385f7047c206c1205e1c45c",
+      "bytes": 38535
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-targets-source.json",
