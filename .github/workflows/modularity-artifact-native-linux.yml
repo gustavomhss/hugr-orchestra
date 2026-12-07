@@ -1,0 +1,309 @@
+name: modularity-artifact-native-linux
+permissions:
+  contents: read
+jobs:
+  musl:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - host: ubuntu-24.04
+          lane: linux-musl-x64
+          archive: bun-linux-x64-musl
+          sha256: 14bd9aedeebf1dba67e8def9531c89bc989ecfdf1de42e5bfcaf1b8cd9294719
+        - host: ubuntu-24.04-arm
+          lane: linux-musl-arm64
+          archive: bun-linux-aarch64-musl
+          sha256: b98e0ad3625c5c00d1d5b5ff55605c7adddbfae151861e68ade57b2d3b8703bb
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        persist-credentials: false
+        fetch-depth: 2
+    - name: Admit actual workflow and product sources
+      id: pins
+      run: "set -euo pipefail\nmkdir -p \"$RUNNER_TEMP/modular-native-evidence\"\npython3 <<'PYTHON'\nimport json,os,pathlib,subprocess\n\
+        root=pathlib.Path(os.environ['GITHUB_WORKSPACE'])\ndef git(*args):\n return subprocess.check_output(['git','--no-replace-objects',*args],cwd=root,text=True).strip()\n\
+        p=os.environ['QUAL_PRODUCT_SHA'];q=os.environ['GITHUB_SHA'];t=os.environ['QUAL_PRODUCT_TREE']\nreceipt={'product':p,'productTree':git('rev-parse',p+'^{tree}'),'snapshot':q,'head':git('rev-parse','HEAD'),'parents':git('show','-s','--format=%P',q).split(),'delta':git('diff','--name-only',p,q).splitlines(),'runnerOS':os.environ['RUNNER_OS'],'runnerArch':os.environ['RUNNER_ARCH'],'trackedStatus':git('status','--porcelain=v1','--untracked-files=no')}\n\
+        (pathlib.Path(os.environ['RUNNER_TEMP'])/'modular-native-evidence/source-admission.json').write_text(json.dumps(receipt,indent=2)+'\\\
+        n')\nprint(json.dumps(receipt))\nassert os.environ['GITHUB_ACTIONS']=='true' and os.environ['CI']=='true' and os.environ['RUNNER_OS']=='Linux'\n\
+        assert receipt['productTree']==t and receipt['head']==q and receipt['parents']==[p]\nassert receipt['delta']==['.github/workflows/modularity-artifact-native-linux.yml']\n\
+        assert receipt['trackedStatus']==''\nPYTHON\n"
+    - name: Materialize native publication witness outside checkout
+      id: materialize
+      run: "set -euo pipefail\nmkdir -p \"$RUNNER_TEMP/artifact-native\"\ncat > \"$RUNNER_TEMP/artifact-native/a35-native-recovery.mjs\"\
+        \ <<'MODULAR_NATIVE_RECOVERY'\n// Linux-only qualification of the actual recovery publication primitive.\nimport assert\
+        \ from \"node:assert/strict\"\nimport { createHash } from \"node:crypto\"\nimport { chmod, lstat, mkdir, mkdtemp,\
+        \ readFile, readdir, realpath, rm, stat, symlink, writeFile } from \"node:fs/promises\"\nimport os from \"node:os\"\
+        \nimport path from \"node:path\"\nimport { fileURLToPath, pathToFileURL } from \"node:url\"\n\nassert.equal(process.platform,\
+        \ \"linux\")\nassert.equal(process.env.GITHUB_ACTIONS, \"true\")\nassert.equal(process.env.RUNNER_OS, \"Linux\")\n\
+        assert.equal(Bun.version, \"1.3.14\")\nconst lane = process.env.ORCHESTRA_ARTIFACT_NATIVE_LANE\nassert.ok([\"linux-musl-x64\"\
+        , \"linux-musl-arm64\", \"linux-glibc-musl-x64\", \"linux-glibc-musl-arm64\"].includes(lane))\nassert.equal(lane.split(\"\
+        -\").at(-1), process.arch)\nconst root = await realpath(process.env.QUAL_RECOVERY_ROOT ?? process.env.GITHUB_WORKSPACE)\n\
+        assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep))\nfor (const value of [process.env.QUAL_PRODUCT_SHA,\
+        \ process.env.QUAL_PRODUCT_TREE, process.env.GITHUB_SHA])\n  assert.match(value ?? \"\", /^[a-f0-9]{40}$/)\nconst\
+        \ pins = {\n  \"packages/script/src/recovery-publication.ts\": \"9af69cb277fffd766c3584b46ff8037490a9b763\",\n  \"\
+        packages/script/src/artifact-elf.ts\": \"9e43743d4b70b7854898153740dcc931d13a9b51\",\n}\nfor (const [relative, expected]\
+        \ of Object.entries(pins)) {\n  const bytes = await readFile(path.join(root, relative))\n  const blob = createHash(\"\
+        sha1\").update(\"blob \" + bytes.length + \"\\0\").update(bytes).digest(\"hex\")\n  assert.equal(blob, expected, relative)\n\
+        }\nconst canonical = await import(pathToFileURL(path.join(root, \"packages/script/src/recovery-publication.ts\")).href)\n\
+        const facade = await import(pathToFileURL(path.join(root, \"script/recovery-publication.ts\")).href)\nassert.equal(canonical.moveRecoveryEntry,\
+        \ facade.moveRecoveryEntry)\nconst { artifactLinuxRuntime } = await import(pathToFileURL(path.join(root, \"packages/script/src/artifact-elf.ts\"\
+        )).href)\nconst runtime = await artifactLinuxRuntime()\nassert.equal(runtime.kind, lane.startsWith(\"linux-musl-\"\
+        ) ? \"musl\" : \"glibc\")\nconst work = await mkdtemp(path.join(os.tmpdir(), \"modular-native-recovery-\"))\nconst\
+        \ results = []\nconst identity = async (file) => {\n  const info = await stat(file)\n  return { device: info.dev,\
+        \ inode: info.ino, mode: info.mode & 0o777 }\n}\nconst absent = async (file) => assert.rejects(lstat(file), { code:\
+        \ \"ENOENT\" })\ntry {\n  const source = path.join(work, \"source\"), target = path.join(work, \"published\")\n  await\
+        \ mkdir(source)\n  await chmod(source, 0o750)\n  await writeFile(path.join(source, \"payload\"), \"exclusive-publication-payload\\\
+        n\")\n  await chmod(path.join(source, \"payload\"), 0o640)\n  const directoryBefore = await identity(source), payloadBefore\
+        \ = await identity(path.join(source, \"payload\"))\n  await canonical.moveRecoveryEntry(source, target)\n  await absent(source)\n\
+        \  assert.deepEqual(await identity(target), directoryBefore)\n  assert.deepEqual(await identity(path.join(target,\
+        \ \"payload\")), payloadBefore)\n  assert.equal(await readFile(path.join(target, \"payload\"), \"utf8\"), \"exclusive-publication-payload\\\
+        n\")\n  results.push({ name: \"absent-target-atomic-directory-move\", pass: true, directory: directoryBefore, payload:\
+        \ payloadBefore })\n\n  for (const kind of [\"directory\", \"file\"]) {\n    const from = path.join(work, \"occupied-source-\"\
+        \ + kind), to = path.join(work, \"occupied-target-\" + kind)\n    await mkdir(from)\n    await writeFile(path.join(from,\
+        \ \"source-payload\"), \"source-survives\\n\")\n    if (kind === \"directory\") await mkdir(to)\n    else await writeFile(to,\
+        \ \"target-survives\\n\")\n    const fromBefore = await identity(from), toBefore = await identity(to)\n    await assert.rejects(canonical.moveRecoveryEntry(from,\
+        \ to), /RECOVERY_EXCLUSIVE_MOVE_FAILED:/)\n    assert.deepEqual(await identity(from), fromBefore)\n    assert.deepEqual(await\
+        \ identity(to), toBefore)\n    assert.equal(await readFile(path.join(from, \"source-payload\"), \"utf8\"), \"source-survives\\\
+        n\")\n    if (kind === \"directory\") assert.deepEqual(await readdir(to), [])\n    else assert.equal(await readFile(to,\
+        \ \"utf8\"), \"target-survives\\n\")\n    results.push({ name: \"occupied-\" + kind + \"-refused-without-replacement\"\
+        , pass: true, from: fromBefore, to: toBefore })\n  }\n\n  const from = path.join(work, \"symlink-source\"), parent\
+        \ = path.join(work, \"real-parent\"), alias = path.join(work, \"parent-alias\")\n  await mkdir(from)\n  await writeFile(path.join(from,\
+        \ \"payload\"), \"symlink-source-survives\\n\")\n  await mkdir(parent)\n  await symlink(parent, alias, \"dir\")\n\
+        \  const before = await identity(from)\n  await assert.rejects(canonical.moveRecoveryEntry(from, path.join(alias,\
+        \ \"publication\")),\n    (error) => [\"ELOOP\", \"ENOTDIR\"].includes(error.code))\n  assert.deepEqual(await identity(from),\
+        \ before)\n  assert.equal(await readFile(path.join(from, \"payload\"), \"utf8\"), \"symlink-source-survives\\n\")\n\
+        \  await absent(path.join(parent, \"publication\"))\n  results.push({ name: \"symlink-destination-parent-refused\"\
+        , pass: true, from: before })\n  assert.equal(results.length, 4)\n  console.log(JSON.stringify({ event: \"a35-native-recovery-pass\"\
+        , product: process.env.QUAL_PRODUCT_SHA,\n    productTree: process.env.QUAL_PRODUCT_TREE, snapshot: process.env.GITHUB_SHA,\
+        \ lane,\n    platform: process.platform, arch: process.arch, bun: Bun.version, runtime, sourcePins: pins,\n    canonicalFacadeIdentity:\
+        \ true, cases: results, limits: \"Actual Linux libc syscall publication; no other OS or archive restore claim.\" }))\n\
+        } finally {\n  await rm(work, { recursive: true, force: true })\n}\nMODULAR_NATIVE_RECOVERY\n"
+    - name: Link native artifact workspace sources
+      run: node script/artifact-native-workspace.mjs
+    - name: Acquire verified native musl Bun
+      shell: bash
+      env:
+        ARCHIVE: ${{ matrix.archive }}
+        SHA256: ${{ matrix.sha256 }}
+      run: 'set -euo pipefail
+
+        fixture="$RUNNER_TEMP/artifact-native"
+
+        mkdir -p "$fixture"
+
+        curl --fail --location --retry 2 "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/$ARCHIVE.zip" --output
+        "$fixture/bun.zip"
+
+        printf ''%s  %s\n'' "$SHA256" "$fixture/bun.zip" | sha256sum --check --strict
+
+        unzip "$fixture/bun.zip" -d "$fixture"
+
+        mv "$fixture/$ARCHIVE/bun" "$fixture/bun"
+
+        chmod 755 "$fixture/bun"
+
+        : > "$fixture/empty.toml"
+
+        mkdir -p "$fixture/image"
+
+        docker build --tag artifact-musl:ci --file - "$fixture/image" <<''DOCKERFILE''
+
+        FROM alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+
+        RUN apk add --no-cache libstdc++ libgcc
+
+        DOCKERFILE
+
+        '
+    - name: Execute on native Alpine musl 1.2.5
+      shell: bash
+      env:
+        ORCHESTRA_ARTIFACT_NATIVE_LANE: ${{ matrix.lane }}
+      run: "set -euo pipefail\ndocker run --rm --network none \\\n  --mount \"type=bind,source=$GITHUB_WORKSPACE,target=/work,readonly\"\
+        \ \\\n  --mount \"type=bind,source=$RUNNER_TEMP/artifact-native,target=/native,readonly\" \\\n  --workdir /work/apps/cli\
+        \ \\\n  --env RUNNER_OS=Linux \\\n  --env \"ORCHESTRA_ARTIFACT_NATIVE_LANE=$ORCHESTRA_ARTIFACT_NATIVE_LANE\" \\\n\
+        \  --env ORCHESTRA_ARTIFACT_BUNFIG=/native/empty.toml \\\n  artifact-musl:ci \\\n  /native/bun --config=/native/empty.toml\
+        \ test ./test/artifact-native-lane.test.ts --timeout 120000\n"
+      id: native_tests
+      continue-on-error: true
+    - name: Exercise actual recovery publication in this native libc
+      id: recovery
+      continue-on-error: true
+      env:
+        ORCHESTRA_ARTIFACT_NATIVE_LANE: ${{ matrix.lane }}
+      run: "set -euo pipefail\ndocker run --rm --network none \\\n  --mount \"type=bind,source=$GITHUB_WORKSPACE,target=/work,readonly\"\
+        \ \\\n  --mount \"type=bind,source=$RUNNER_TEMP/artifact-native,target=/native,readonly\" \\\n  --workdir /work \\\
+        \n  --env GITHUB_ACTIONS --env GITHUB_SHA --env QUAL_PRODUCT_SHA --env QUAL_PRODUCT_TREE \\\n  --env RUNNER_OS=Linux\
+        \ --env QUAL_RECOVERY_ROOT=/work \\\n  --env \"ORCHESTRA_ARTIFACT_NATIVE_LANE=$ORCHESTRA_ARTIFACT_NATIVE_LANE\" \\\
+        \n  artifact-musl:ci \\\n  /native/bun --config=/native/empty.toml --no-install /native/a35-native-recovery.mjs \\\
+        \n  | tee \"$RUNNER_TEMP/modular-native-evidence/recovery.jsonl\"\n"
+    - name: Require both native results and unchanged source
+      if: always()
+      env:
+        NATIVE_TESTS: ${{ steps.native_tests.outcome }}
+        RECOVERY_WITNESS: ${{ steps.recovery.outcome }}
+      run: 'set -euo pipefail
+
+        [[ "$NATIVE_TESTS" == success && "$RECOVERY_WITNESS" == success ]]
+
+        [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+
+        git diff --exit-code
+
+        git diff --cached --exit-code
+
+        [[ -z "$(git status --porcelain=v1 --untracked-files=no)" ]]
+
+        '
+    - name: Preserve native source and recovery evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-native-${{ matrix.lane }}-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: ${{ runner.temp }}/modular-native-evidence/
+  mixed-libc:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - host: ubuntu-24.04
+          lane: linux-glibc-musl-x64
+        - host: ubuntu-24.04-arm
+          lane: linux-glibc-musl-arm64
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        persist-credentials: false
+        fetch-depth: 2
+    - name: Admit actual workflow and product sources
+      id: pins
+      run: "set -euo pipefail\nmkdir -p \"$RUNNER_TEMP/modular-native-evidence\"\npython3 <<'PYTHON'\nimport json,os,pathlib,subprocess\n\
+        root=pathlib.Path(os.environ['GITHUB_WORKSPACE'])\ndef git(*args):\n return subprocess.check_output(['git','--no-replace-objects',*args],cwd=root,text=True).strip()\n\
+        p=os.environ['QUAL_PRODUCT_SHA'];q=os.environ['GITHUB_SHA'];t=os.environ['QUAL_PRODUCT_TREE']\nreceipt={'product':p,'productTree':git('rev-parse',p+'^{tree}'),'snapshot':q,'head':git('rev-parse','HEAD'),'parents':git('show','-s','--format=%P',q).split(),'delta':git('diff','--name-only',p,q).splitlines(),'runnerOS':os.environ['RUNNER_OS'],'runnerArch':os.environ['RUNNER_ARCH'],'trackedStatus':git('status','--porcelain=v1','--untracked-files=no')}\n\
+        (pathlib.Path(os.environ['RUNNER_TEMP'])/'modular-native-evidence/source-admission.json').write_text(json.dumps(receipt,indent=2)+'\\\
+        n')\nprint(json.dumps(receipt))\nassert os.environ['GITHUB_ACTIONS']=='true' and os.environ['CI']=='true' and os.environ['RUNNER_OS']=='Linux'\n\
+        assert receipt['productTree']==t and receipt['head']==q and receipt['parents']==[p]\nassert receipt['delta']==['.github/workflows/modularity-artifact-native-linux.yml']\n\
+        assert receipt['trackedStatus']==''\nPYTHON\n"
+    - name: Materialize native publication witness outside checkout
+      id: materialize
+      run: "set -euo pipefail\nmkdir -p \"$RUNNER_TEMP/artifact-native\"\ncat > \"$RUNNER_TEMP/artifact-native/a35-native-recovery.mjs\"\
+        \ <<'MODULAR_NATIVE_RECOVERY'\n// Linux-only qualification of the actual recovery publication primitive.\nimport assert\
+        \ from \"node:assert/strict\"\nimport { createHash } from \"node:crypto\"\nimport { chmod, lstat, mkdir, mkdtemp,\
+        \ readFile, readdir, realpath, rm, stat, symlink, writeFile } from \"node:fs/promises\"\nimport os from \"node:os\"\
+        \nimport path from \"node:path\"\nimport { fileURLToPath, pathToFileURL } from \"node:url\"\n\nassert.equal(process.platform,\
+        \ \"linux\")\nassert.equal(process.env.GITHUB_ACTIONS, \"true\")\nassert.equal(process.env.RUNNER_OS, \"Linux\")\n\
+        assert.equal(Bun.version, \"1.3.14\")\nconst lane = process.env.ORCHESTRA_ARTIFACT_NATIVE_LANE\nassert.ok([\"linux-musl-x64\"\
+        , \"linux-musl-arm64\", \"linux-glibc-musl-x64\", \"linux-glibc-musl-arm64\"].includes(lane))\nassert.equal(lane.split(\"\
+        -\").at(-1), process.arch)\nconst root = await realpath(process.env.QUAL_RECOVERY_ROOT ?? process.env.GITHUB_WORKSPACE)\n\
+        assert.ok(!fileURLToPath(import.meta.url).startsWith(root + path.sep))\nfor (const value of [process.env.QUAL_PRODUCT_SHA,\
+        \ process.env.QUAL_PRODUCT_TREE, process.env.GITHUB_SHA])\n  assert.match(value ?? \"\", /^[a-f0-9]{40}$/)\nconst\
+        \ pins = {\n  \"packages/script/src/recovery-publication.ts\": \"9af69cb277fffd766c3584b46ff8037490a9b763\",\n  \"\
+        packages/script/src/artifact-elf.ts\": \"9e43743d4b70b7854898153740dcc931d13a9b51\",\n}\nfor (const [relative, expected]\
+        \ of Object.entries(pins)) {\n  const bytes = await readFile(path.join(root, relative))\n  const blob = createHash(\"\
+        sha1\").update(\"blob \" + bytes.length + \"\\0\").update(bytes).digest(\"hex\")\n  assert.equal(blob, expected, relative)\n\
+        }\nconst canonical = await import(pathToFileURL(path.join(root, \"packages/script/src/recovery-publication.ts\")).href)\n\
+        const facade = await import(pathToFileURL(path.join(root, \"script/recovery-publication.ts\")).href)\nassert.equal(canonical.moveRecoveryEntry,\
+        \ facade.moveRecoveryEntry)\nconst { artifactLinuxRuntime } = await import(pathToFileURL(path.join(root, \"packages/script/src/artifact-elf.ts\"\
+        )).href)\nconst runtime = await artifactLinuxRuntime()\nassert.equal(runtime.kind, lane.startsWith(\"linux-musl-\"\
+        ) ? \"musl\" : \"glibc\")\nconst work = await mkdtemp(path.join(os.tmpdir(), \"modular-native-recovery-\"))\nconst\
+        \ results = []\nconst identity = async (file) => {\n  const info = await stat(file)\n  return { device: info.dev,\
+        \ inode: info.ino, mode: info.mode & 0o777 }\n}\nconst absent = async (file) => assert.rejects(lstat(file), { code:\
+        \ \"ENOENT\" })\ntry {\n  const source = path.join(work, \"source\"), target = path.join(work, \"published\")\n  await\
+        \ mkdir(source)\n  await chmod(source, 0o750)\n  await writeFile(path.join(source, \"payload\"), \"exclusive-publication-payload\\\
+        n\")\n  await chmod(path.join(source, \"payload\"), 0o640)\n  const directoryBefore = await identity(source), payloadBefore\
+        \ = await identity(path.join(source, \"payload\"))\n  await canonical.moveRecoveryEntry(source, target)\n  await absent(source)\n\
+        \  assert.deepEqual(await identity(target), directoryBefore)\n  assert.deepEqual(await identity(path.join(target,\
+        \ \"payload\")), payloadBefore)\n  assert.equal(await readFile(path.join(target, \"payload\"), \"utf8\"), \"exclusive-publication-payload\\\
+        n\")\n  results.push({ name: \"absent-target-atomic-directory-move\", pass: true, directory: directoryBefore, payload:\
+        \ payloadBefore })\n\n  for (const kind of [\"directory\", \"file\"]) {\n    const from = path.join(work, \"occupied-source-\"\
+        \ + kind), to = path.join(work, \"occupied-target-\" + kind)\n    await mkdir(from)\n    await writeFile(path.join(from,\
+        \ \"source-payload\"), \"source-survives\\n\")\n    if (kind === \"directory\") await mkdir(to)\n    else await writeFile(to,\
+        \ \"target-survives\\n\")\n    const fromBefore = await identity(from), toBefore = await identity(to)\n    await assert.rejects(canonical.moveRecoveryEntry(from,\
+        \ to), /RECOVERY_EXCLUSIVE_MOVE_FAILED:/)\n    assert.deepEqual(await identity(from), fromBefore)\n    assert.deepEqual(await\
+        \ identity(to), toBefore)\n    assert.equal(await readFile(path.join(from, \"source-payload\"), \"utf8\"), \"source-survives\\\
+        n\")\n    if (kind === \"directory\") assert.deepEqual(await readdir(to), [])\n    else assert.equal(await readFile(to,\
+        \ \"utf8\"), \"target-survives\\n\")\n    results.push({ name: \"occupied-\" + kind + \"-refused-without-replacement\"\
+        , pass: true, from: fromBefore, to: toBefore })\n  }\n\n  const from = path.join(work, \"symlink-source\"), parent\
+        \ = path.join(work, \"real-parent\"), alias = path.join(work, \"parent-alias\")\n  await mkdir(from)\n  await writeFile(path.join(from,\
+        \ \"payload\"), \"symlink-source-survives\\n\")\n  await mkdir(parent)\n  await symlink(parent, alias, \"dir\")\n\
+        \  const before = await identity(from)\n  await assert.rejects(canonical.moveRecoveryEntry(from, path.join(alias,\
+        \ \"publication\")),\n    (error) => [\"ELOOP\", \"ENOTDIR\"].includes(error.code))\n  assert.deepEqual(await identity(from),\
+        \ before)\n  assert.equal(await readFile(path.join(from, \"payload\"), \"utf8\"), \"symlink-source-survives\\n\")\n\
+        \  await absent(path.join(parent, \"publication\"))\n  results.push({ name: \"symlink-destination-parent-refused\"\
+        , pass: true, from: before })\n  assert.equal(results.length, 4)\n  console.log(JSON.stringify({ event: \"a35-native-recovery-pass\"\
+        , product: process.env.QUAL_PRODUCT_SHA,\n    productTree: process.env.QUAL_PRODUCT_TREE, snapshot: process.env.GITHUB_SHA,\
+        \ lane,\n    platform: process.platform, arch: process.arch, bun: Bun.version, runtime, sourcePins: pins,\n    canonicalFacadeIdentity:\
+        \ true, cases: results, limits: \"Actual Linux libc syscall publication; no other OS or archive restore claim.\" }))\n\
+        } finally {\n  await rm(work, { recursive: true, force: true })\n}\nMODULAR_NATIVE_RECOVERY\n"
+    - name: Link native artifact workspace sources
+      run: node script/artifact-native-workspace.mjs
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version: 1.3.14
+    - name: Keep glibc runtime with foreign musl installed
+      shell: bash
+      env:
+        ORCHESTRA_ARTIFACT_NATIVE_LANE: ${{ matrix.lane }}
+      run: 'set -euo pipefail
+
+        sudo apt-get update
+
+        sudo apt-get install --yes musl
+
+        export ORCHESTRA_ARTIFACT_BUNFIG="$RUNNER_TEMP/artifact-empty.toml"
+
+        : > "$ORCHESTRA_ARTIFACT_BUNFIG"
+
+        cd apps/cli
+
+        bun --config="$ORCHESTRA_ARTIFACT_BUNFIG" test ./test/artifact-native-lane.test.ts --timeout 120000
+
+        '
+      id: native_tests
+      continue-on-error: true
+    - name: Exercise actual recovery publication in this native libc
+      id: recovery
+      continue-on-error: true
+      env:
+        ORCHESTRA_ARTIFACT_NATIVE_LANE: ${{ matrix.lane }}
+      run: "set -euo pipefail\nbun --config=\"$RUNNER_TEMP/artifact-empty.toml\" --no-install \"$RUNNER_TEMP/artifact-native/a35-native-recovery.mjs\"\
+        \ \\\n  | tee \"$RUNNER_TEMP/modular-native-evidence/recovery.jsonl\"\n"
+    - name: Require both native results and unchanged source
+      if: always()
+      env:
+        NATIVE_TESTS: ${{ steps.native_tests.outcome }}
+        RECOVERY_WITNESS: ${{ steps.recovery.outcome }}
+      run: 'set -euo pipefail
+
+        [[ "$NATIVE_TESTS" == success && "$RECOVERY_WITNESS" == success ]]
+
+        [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+
+        git diff --exit-code
+
+        git diff --cached --exit-code
+
+        [[ -z "$(git status --porcelain=v1 --untracked-files=no)" ]]
+
+        '
+    - name: Preserve native source and recovery evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-native-${{ matrix.lane }}-${{ github.run_attempt }}
+        if-no-files-found: error
+        path: ${{ runner.temp }}/modular-native-evidence/
+'on':
+  push:
+    branches:
+    - native-linux-proof
+env:
+  QUAL_PRODUCT_SHA: 70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9
+  QUAL_PRODUCT_TREE: 1d8610ab9fff065e06795515f15eedf42f2ef90c
