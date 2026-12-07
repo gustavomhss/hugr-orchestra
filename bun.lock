@@ -124,6 +124,7 @@
     "apps/storybook": {
       "name": "@orchestra/storybook",
       "devDependencies": {
+        "@orchestra/app": "workspace:*",
         "@orchestra/session-ui": "workspace:*",
         "@orchestra/ui": "workspace:*",
         "@solidjs/meta": "catalog:",
@@ -868,6 +869,7 @@
         "prettier": "3.6.2",
       },
       "devDependencies": {
+        "@orchestra/schema": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@typescript/native-preview": "catalog:",
