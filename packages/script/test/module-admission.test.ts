@@ -79,7 +79,7 @@ function accepted(root: string) {
   expect(report.report.new).toEqual([])
 }
 
-test("the actual Linux libs Turbo graph admits Rag Studio's own command", () => {
+test("the actual Linux libs Turbo graph admits Rag Studio and the five retained module commands", () => {
   const lane = packageLanes("linux", "ubuntu-24.04").find((lane) => lane.part === "packages-libs")!
   expect("filters" in lane).toBe(true)
   const filters = (lane as { filters: string }).filters.split(" ")
@@ -89,6 +89,18 @@ test("the actual Linux libs Turbo graph admits Rag Studio's own command", () => 
   expect(rag?.command).not.toBe("<NONEXISTENT>")
   expect(rag?.command).toBe("bun test --timeout 30000")
   console.log(`MODULE_ADMISSION_RECEIPT ${JSON.stringify({ filters, task: rag })}`)
+  const members = JSON.parse(read("script/module-registry.json")).modules as { alias: string; name: string; path: string }[]
+  for (const alias of ["app-dock", "capability-assets", "continuity", "janitor", "omni/campaign"]) {
+    const member = members.find((entry) => entry.alias === alias)
+    expect(member, alias).toBeDefined()
+    const command = JSON.parse(read(`${member!.path}/package.json`)).scripts.test
+    expect(command).toEqual(expect.any(String))
+    expect(command.trim()).not.toBe("")
+    const task = tasks.find((entry) => entry.taskId === `${member!.name}#test`)
+    expect(task?.command, alias).toBe(command)
+    expect(task?.command).not.toBe("<NONEXISTENT>")
+    console.log(`MODULE_ADMISSION_RECEIPT ${JSON.stringify({ filters, alias, path: member!.path, task })}`)
+  }
 }, 30_000)
 
 test("a green neighbor cannot admit a package whose own command or task is missing", () => {
