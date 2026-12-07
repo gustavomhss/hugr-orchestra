@@ -2878,3 +2878,79 @@ Keep these shared files byte-identical throughout A:
 8. Linux canonical Core typecheck against current staged source; preserve closed EntrySkill rejection (an invalid backend fit skill must fail) and typed pack shape.
 
 Final evidence may be recorded at `docs/architecture/evidence/modularity/toolkit-shared-qualification.json`. Qualification snapshots may add their bounded drivers without changing the frozen product. All product imports, generation, typechecks, tests and gates run only on Linux Actions. This cut alone does not complete 70-D: moving Backend-only ownership into its real product module, composition/default contracts and their lifetime proofs require their own subsequent freeze. Neither ledger zero nor this preparatory move is a claim that all monolith work is complete.
+
+## 2026-12-07 — bounded fixture reconciliation and navigation follow-up
+
+Freeze this follow-up before source authorship. Its parent is `cde90ea05b42b9652ab7b474e4f909bb651fc0a2`,
+tree `de17e1d8f2bcadc62af564eb3432c8e486a977c1`, on the isolated modular toolkit working branch. The source
+reference for the five adopted fixture files is PR #1924 at
+`58c30d9ed4d5f6d292a5a2e66f9ac02c3feb965e`; that branch remains independently owned.
+The independent source proposal review has SHA-256
+`db3a1060216cdd5c70e5bd3c3b4f7c8be77ace5e3cbac8b895cd69625404ef59`
+and records 109 static checks, not runtime qualification.
+
+### Exact write set
+
+Only the following nine source/documentation paths may change after this freeze.
+This contract file changes only in the freeze commit.
+
+| Path | Before blob | Authorized after blob or bounded operation |
+| --- | --- | --- |
+| `packages/core/test/backend-toolkit-hosted.test.ts` | `6c46f1a1df342399afb95c2db68e7e2ad0d14dde` | `8e186c05a7330e0b809eb7e43ce6f734615f0dc0` |
+| `packages/core/test/backend-toolkit-source.test.ts` | `7e6d11255bd0c7711b3e50313105229b36e5366f` | `09c29ecc97323e5d7217b2da4f019ba1fb60495d` |
+| `packages/core/test/fixture/distribution-bundle.ts` | `a319bf88a51a602836373919d0ed8324263138d7` | `feb63c08e5d27abf53a4341ee007aa7430c0d2cb` |
+| `packages/app-shell/e2e/orchestra/chapter-settings.spec.ts` | `7e38f55cfa64bf86156d6a9125e2c05e094df037` | `eaddd884bce46e40e50b7d7e7ac83e436ce2e67b` |
+| `native/omni/scripts/artifacts.node-smoke.mjs` | `d742df693d26dace4991388c2b9a5fb66043bdd6` | `81de1cb10c945c8cb10d6233011151a9e20fc03a` |
+| `script/module-architecture.json` | `6f476695b6ed14e8cbd8662f433e64cf318543fd` | `84e3431261893c4e0e31a32d607ae2b3b71b473c` |
+| `packages/plugin/README.md` | `9ad221cdb96752e2fdcdfd08f13828eb74f599dc` | Complete the explicit seven-entry table with the two already-public V2 Effect subpaths; describe the existing metadata helper; replace the false no-tests claim with the existing package metadata test, Core loader test, typecheck and build ownership. Keep the generated module-contract block exact. |
+| `modules/atlas/docs/README.md` | `9de3a1a153cb3b73c8103346fa9932995fa2c96d` | Replace the one handoff date 2026-09-06 with 2026-10-31, as stated by SESSION-STATE.md blob `38f4606614ef398f4fc610ebbdffefa78b5a9ff9`. Preserve its dated-snapshot warning. |
+| `docs/architecture/evidence/modularity/cold-human-exercise.md` | absent | Add a concise unexecuted 90-E exercise and blank observation form. A genuinely unfamiliar human starts at the repository README, locates the project-copy owner, adds one minimal public-consumer documentation example in an already-composed Location context, and runs its declared checks on Linux Actions. Do not supply the owner path as a navigation answer, author that consumer example, fabricate a participant, or mark human review complete. |
+
+### Semantics and unchanged contracts
+
+The two Backend fixture changes provide an explicit caller PATH and check the existing
+bin-prefix composition in the three affected assertions; all blocked/failure causes remain
+exact. Distribution fixture construction copies the two real canonical Script implementations
+beside the compatibility facades, using the three reviewed additions only.
+
+The Settings test still requires a real same-origin media response, the exact selected AAC
+bytes and digest, playback behavior and persistence. Its production configuration continues
+to require the hashed asset URL. The non-hashed development path is accepted only outside
+the already-existing production metadata marker; no configuration is changed.
+
+The native smoke fixture canonicalizes its four temporary roots and selects the system tar
+only on Darwin. It preserves all controls and deadlines. Linux evidence must not be presented
+as Darwin execution.
+
+The architecture change is only the addition of `src/project-copy/strategies.ts` to the existing
+canonical source rule that forbids all three old copy facade paths in both type and value
+imports. Preserve the SQLite removal, rule order, package registry, boundary ledger and every
+other architecture byte. Do not copy the concurrent PR's entire architecture file.
+
+All package manifests, the Linux-generated lock, public exports, application behavior,
+native implementation, Turbo inputs, existing compatibility IDs and runtime lifetimes remain
+unchanged by this cut. Historical source-bound records remain dated evidence.
+
+### Qualification and stop conditions
+
+Run the four directly affected Core files through the canonical Linux Actions test runner:
+the two Backend tests and distribution-bundle execution/boundary consumers. Exercise the
+changed Settings file in the actual default development configuration and the actual
+production build/serve configuration; retain strict production media matching. Run the
+existing `node --test scripts/artifacts.node-smoke.mjs` command with the canonical native
+workflow's Linux Node setup, without repeating unrelated native builds.
+
+The combined candidate's full boundary gate must pass. A temporary strategies import through
+an old facade must fail R18 in both type and value modes, and restoration must recover clean
+bytes. Reuse the required combined Core/App typechecks. Validate the two README edits against
+their source manifests, actual tests and dated target. Documentation-only edits do not trigger
+another full CI matrix.
+
+The cold human exercise is preparation only. Record the actual source/change SHA, navigation,
+assistance, command and Actions URLs, observed results and the human assessment when it happens.
+If the human finds a defect, resolve the bounded defect before final candidate freeze and
+qualify its affected inputs. Automated or agent review cannot stand in for 90-E.
+
+Stop for any unexpected file, changed baseline, broader assertion, missing actual command,
+unresolved source discrepancy or fabricated completion. The final cold Linux and installed
+Linux qualifications remain reserved for the completed integrated candidate.
