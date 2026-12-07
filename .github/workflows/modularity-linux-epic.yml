@@ -1,0 +1,1035 @@
+name: modularity Linux epic qualification
+
+# Temporary CI driver only. The single-path snapshot Q checks out the exact product P in every job.
+# Replace every f7c70ab38a3bc58545d45e7e7fe65e9d35f59618, 7a532b1c35446547138a0f969aeac5edce3182b8 and modular-f7c70ab38a3b only after review; never merge this file.
+on:
+  push:
+    branches: ["epic-linux-qualification-modular-f7c70ab38a3b"]
+
+concurrency:
+  # This branch has its own group and cannot cancel another workflow or product qualification.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  # Temporary concurrency: 8 unit + 4 E2E consumers, leaving capacity for focused diagnostics and benchmarks.
+  # All canonical Linux rows remain selected; neither their commands nor deadlines change.
+  # The account runs at most 20 hosted jobs at once across all workflows and PRs, and GitHub
+  # cancels jobs it cannot place. The unit and e2e matrices are sized by `plan` from measured times
+  # (packages/script/src/test-plan.ts, packages/script/src/test-timings.json), about 5.5 minutes of test time per Linux job and
+  # 6.5 per Windows job (Windows times are scaled by a measured overhead factor), so their job count follows the suite.
+  # `max-parallel` on both matrices keeps at
+  # most 12 consumers running at once here; surplus jobs queue. This Linux driver has one Omni producer.
+  # The retained scope receipt enumerates the exact selected lanes and the fixed plan/Atlas/Omni jobs.
+  #
+  # Every test job has a 10-minute timeout, setup included: a hung Windows build once held a runner
+  # past 40 minutes, and the GitHub default is 6 hours. A job that grows past it needs more shards
+  # (refresh packages/script/src/test-timings.json), not a longer timeout. The two documented exceptions are
+  # the e2e lane (15 minutes job, 12 minutes step) and the Windows libs lane ("other packages"), which gets
+  # 15 minutes job / 12 minutes step because the lane finishes under time without asserts once granted budget.
+  # See .orchestra/skills/ci-lanes-maintenance.
+  plan:
+    if: github.event_name == 'push' && github.ref_name == 'epic-linux-qualification-modular-f7c70ab38a3b'
+    name: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      unit: ${{ steps.linux.outputs.unit }}
+      e2e: ${{ steps.plan.outputs.e2e }}
+      e2e_shards: ${{ steps.plan.outputs.e2e_shards }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only qualification"; exit 1; }
+          [ "$product_sha" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '7a532b1c35446547138a0f969aeac5edce3182b8' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-linux-epic.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          printf 'EPIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+
+      # The planner is plain TypeScript run by Node's type stripping, so this job installs nothing else.
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Plan the shards
+        id: plan
+        run: node packages/script/src/test-plan.ts plan
+
+      - name: Verify driver provenance
+        env:
+          DRIVER_PATH: .github/workflows/modularity-linux-epic.yml
+        run: |
+          set -euo pipefail
+          # Fetch only control-plane provenance. HEAD and the index remain the pinned product.
+          git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+          [ "$(git show -s --format=%P "$GITHUB_SHA")" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Driver must be a single child of the product"; exit 1; }
+          [ "$(git diff --name-status 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' "$GITHUB_SHA")" = "$(printf 'A\t%s' "$DRIVER_PATH")" ] || { echo "::error::Driver snapshot must add exactly its one workflow path"; exit 1; }
+          node --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto'
+          import { execFileSync } from 'node:child_process'
+          import { writeFileSync } from 'node:fs'
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+          const productSha = git('rev-parse', 'HEAD')
+          const productTree = git('rev-parse', 'HEAD^{tree}')
+          const driverSha = process.env.GITHUB_SHA
+          const driverPath = process.env.DRIVER_PATH
+          const driver = execFileSync('git', ['show', `${driverSha}:${driverPath}`])
+          const entry = git('ls-tree', driverSha, '--', driverPath)
+          if (!entry.startsWith('100644 blob ')) throw new Error('Driver must be a regular workflow blob')
+          const provenance = { productSha, productTree, driverSha, driverTree: git('rev-parse', `${driverSha}^{tree}`),
+            driverPath, driverBlob: git('rev-parse', `${driverSha}:${driverPath}`),
+            driverSha256: createHash('sha256').update(driver).digest('hex'),
+            sourceWorkflow: '.github/workflows/test.yml', sourceWorkflowBlob: '36fa86c450ebaf42a5cf615be2a8c22f704f01e8',
+            sourceWorkflowSha256: createHash('sha256').update(execFileSync('git', ['show', 'HEAD:.github/workflows/test.yml'])).digest('hex'),
+            runId: Number(process.env.GITHUB_RUN_ID), runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+            snapshotDelta: [driverPath], testedCheckoutHasDriver: false }
+          writeFileSync('linux-epic-provenance.json', JSON.stringify(provenance, null, 2) + '\n')
+          console.log(`EPIC_DRIVER_PROVENANCE ${JSON.stringify(provenance)}`)
+          NODE
+
+      - name: Select complete Linux plan
+        id: linux
+        env:
+          EPIC_UNIT_PLAN: ${{ steps.plan.outputs.unit }}
+          EPIC_E2E_PLAN: ${{ steps.plan.outputs.e2e }}
+          EPIC_E2E_SHARDS: ${{ steps.plan.outputs.e2e_shards }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
+          const all = JSON.parse(process.env.EPIC_UNIT_PLAN)
+          if (!Array.isArray(all) || !all.length || all.some((row) => !['linux', 'windows'].includes(row.name))) throw new Error('Unexpected canonical unit plan')
+          const unit = all.filter((row) => row.name === 'linux')
+          if (!unit.length || unit.some((row) => row.host !== 'ubuntu-24.04' || !row.part) || new Set(unit.map((row) => row.part)).size !== unit.length) throw new Error('Invalid or duplicate Linux lanes')
+          if (all.filter((row) => row.name !== 'linux').some((row) => row.host !== 'windows-latest')) throw new Error('Unexpected omitted platform')
+          const e2e = JSON.parse(process.env.EPIC_E2E_PLAN)
+          const count = Number(process.env.EPIC_E2E_SHARDS)
+          if (!Array.isArray(e2e) || !Number.isSafeInteger(count) || count < 1 || e2e.length !== count || e2e.some((shard, i) => shard !== i + 1)) throw new Error('Incomplete E2E plan')
+          const provenance = JSON.parse(readFileSync('linux-epic-provenance.json', 'utf8'))
+          const plan = { ...provenance, platform: 'linux', packages: '', cold: false, unit, e2e,
+            canonicalUnitPlan: all, omittedPlatform: 'windows',
+            fixedJobs: ['plan', 'atlas-scope', 'atlas', 'omni'],
+            expectedExecutionJobs: unit.length + e2e.length + 4,
+            concurrency: { unit: 8, e2e: 4, accountLimit: 20 } }
+          writeFileSync('linux-epic-plan.json', JSON.stringify(plan, null, 2) + '\n')
+          appendFileSync(process.env.GITHUB_OUTPUT, `unit=${JSON.stringify(unit)}\n`)
+          console.log(`EPIC_LINUX_PLAN ${JSON.stringify(plan)}`)
+          NODE
+
+      - name: Record qualification scope
+        env:
+          TEST_INPUTS: '{"packages":"","cold":false,"windows_e2e":false}'
+          E2E_SHARDS: ${{ steps.plan.outputs.e2e_shards }}
+        run: |
+          jq -n --arg sha "$(git rev-parse HEAD)" --arg tree "$(git rev-parse 'HEAD^{tree}')" --arg driver "$GITHUB_SHA" --argjson inputs "$TEST_INPUTS" \
+            --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" --argjson shards "$E2E_SHARDS" \
+            '{sourceSha: $sha, sourceTree: $tree, driverSha: $driver, runId: $run, runAttempt: $attempt, packages: ($inputs.packages // ""),
+              cold: ($inputs.cold // false), e2eShards: $shards,
+              e2ePlatforms: (if $inputs.windows_e2e then ["linux", "windows"] else ["linux"] end)}' > test-scope.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: test-scope
+          path: |
+            test-scope.json
+            linux-epic-provenance.json
+            linux-epic-plan.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+  atlas-scope:
+    if: github.event_name == 'push' && github.ref_name == 'epic-linux-qualification-modular-f7c70ab38a3b'
+    name: atlas scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.scope.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+          fetch-depth: 0
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only qualification"; exit 1; }
+          [ "$product_sha" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '7a532b1c35446547138a0f969aeac5edce3182b8' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-linux-epic.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          printf 'EPIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+
+      - name: Detect Atlas-relevant changes
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PACKAGES: ""
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            # A lane dispatch runs Atlas only when its packages include Atlas.
+            if [ -n "$PACKAGES" ] && [[ ",$PACKAGES," != *",atlas,"* && ",$PACKAGES," != *",@orchestra/atlas-boundary,"* ]]; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          if printf '%s\n' "$changed" | grep -Eq '^(modules/atlas/|script/atlas-genesis/|\.github/workflows/test\.yml$)'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  atlas:
+    name: atlas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: atlas-scope
+    # Atlas guards cover its vendor subtree; a failed scope detector fails this workflow rather than skipping it.
+    if: needs.atlas-scope.outputs.changed == 'true'
+    defaults:
+      run:
+        working-directory: modules/atlas
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+          fetch-depth: 0
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only qualification"; exit 1; }
+          [ "$product_sha" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '7a532b1c35446547138a0f969aeac5edce3182b8' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-linux-epic.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          printf 'EPIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+
+      # modules/atlas/.github/workflows/ci.yml documents Atlas's standalone
+      # contract. This host-level job makes that contract reachable in this repo.
+      - name: Install Atlas dependencies
+        run: npm ci
+
+      - name: Typecheck Atlas
+        run: npm run typecheck
+
+      - name: Set Atlas EARS baseline
+        env:
+          BASE_SHA: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+        run: node ../../script/atlas-baseline.mjs "$BASE_SHA"
+
+      - name: Run Atlas guards
+        run: |
+          npm run godfile-guard
+          npm run layer-guard
+          npm run reference-model-guard
+          npm run spec-conformance-guard
+          npm run id-integrity
+          npm run command-doc-guard
+          npm run wiring-guard
+          npm run adr-citation-guard
+          npm run req-clause-guard
+          npm run ears-coamend-guard
+          npm run doc-transcript-guard
+          npm run service-gate-guard
+          npm run own-snapshot-guard
+
+      - name: Test Own snapshot materializer
+        run: node --test scripts/materialize-own-snapshot.test.mjs
+
+      - name: Test Atlas historical source roots
+        run: node --test scripts/git-source-root.test.mjs scripts/own-history.test.mjs
+
+      - name: Test Own snapshot gate
+        run: npm test -- harness/gates/own-snapshot-guard.test.mjs
+
+      # The atlas-genesis workflow's scripts (frontier gate, judge): plain node:test, no install.
+      - name: Test atlas-genesis scripts
+        working-directory: ${{ github.workspace }}
+        run: node --test script/atlas-genesis/*.test.mjs
+
+      - name: Detect Atlas product changes
+        id: atlas-diff
+        if: github.event_name == 'pull_request'
+        run: |
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          CHANGED=$(git diff --name-only "$BASE" "$HEAD")
+          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/)|\.github/workflows/test\.yml)'; then
+            echo "touches_code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "touches_code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test Atlas product suite
+        if: github.event_name != 'pull_request' || steps.atlas-diff.outputs.touches_code == 'true'
+        run: npm test
+
+  # Every package runs through Turbo in unit-rest, where unchanged packages replay from the Turbo cache.
+  omni:
+    if: github.event_name == 'push' && github.ref_name == 'epic-linux-qualification-modular-f7c70ab38a3b'
+    name: omni test binaries (${{ matrix.host }})
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only qualification"; exit 1; }
+          [ "$product_sha" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '7a532b1c35446547138a0f969aeac5edce3182b8' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-linux-epic.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          printf 'EPIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+      - name: Exact-source omni binaries
+        uses: ./.github/actions/omni-binaries
+      - name: Share binaries with consuming test jobs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: omni-test-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            ${{ env.HUGR_OMNI_ADDON }}
+            ${{ env.HUGR_OMNI_SUPERVISOR }}
+          if-no-files-found: error
+          retention-days: 7
+
+  unit-rest:
+    needs: [omni, plan]
+    if: github.event_name == 'push' && github.ref_name == 'epic-linux-qualification-modular-f7c70ab38a3b'
+    name: unit (${{ matrix.name }} ${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        # Planned by packages/script/src/test-plan.ts from packages/script/src/test-timings.json: core is sharded on both systems by measured
+        # time (longest file first), and the other packages keep fixed lanes. Each include entry carries the flags its
+        # steps read (turbo, electron, repo_gates, relay, httpapi, hosted, rollback).
+        # Linux is pinned: on 2026-10-26 ubuntu-latest moved to 26.04, where bubblewrap cannot apply seccomp in a nested
+        # user namespace (run 40263348230), so every LIVE sandbox test failed. Move once the sandbox supports it.
+        include: ${{ fromJSON(needs.plan.outputs.unit) }}
+    runs-on: ${{ matrix.host }}
+    # Ten minutes inclusive of setup. The Windows libs lane carries 15. A core shard does not compile
+    # @orchestra/plugin inside its test step: --only below. A prior build did not share that task's hash
+    # (run 43110315940, 161d38d05015607a then 5024d037fae2f9ef) and tsc ate the 8 minutes again.
+    timeout-minutes: ${{ matrix.budget || 10 }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2') && '1' || '0' }}
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only qualification"; exit 1; }
+          [ "$product_sha" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '7a532b1c35446547138a0f969aeac5edce3182b8' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-linux-epic.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          printf 'EPIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+
+      # The Arsenal source tests load through Bun, which needs prebuilds/win32-x64 even when
+      # a lifecycle build left a valid binding only under build/Release.
+      - name: Prepare native Windows Tree-sitter for Arsenal
+        if: matrix.part == 'windows-libs'
+        run: bun packages/script/src/tree-sitter-prebuilds-cli.ts win32 x64
+
+      # Tests find rg on PATH and must never download it (packages/core/src/ripgrep/binary.ts).
+      - name: ripgrep
+        uses: ./.github/actions/ripgrep
+
+      - name: Linux sandbox dependencies
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+
+      - name: Linux Electron dependencies
+        if: matrix.electron
+        run: |
+          for attempt in 1 2 3; do
+            sudo apt-get install -y -qq xvfb xauth libgtk-3-0 libnss3 libasound2t64 && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep 20
+          done
+
+      - name: Native test binaries
+        uses: ./.github/actions/omni-binaries
+        with:
+          artifact: omni-test-${{ runner.os }}-${{ runner.arch }}
+
+      # The CLI's native Windows artifact controls compile with `rustup run 1.98.0` (packages/core/src/
+      # artifact-native-windows.ts). The same-run omni artifact above skips cargo, so nothing else installs the
+      # toolchain pinned by native/omni/rust-toolchain.toml on this lane.
+      - name: Rust toolchain (rust-toolchain.toml)
+        if: runner.os == 'Windows' && matrix.turbo && !matrix.shard
+        working-directory: native/omni
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Configure git identity
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      # Turbo 2 keeps its local cache in .turbo/cache. A run restores its PR's newest entry, else the one cache-warm
+      # saved on dev. Turbo checks each entry against its own task hash, so the key only selects the newest blob.
+      - name: Restore Turbo cache
+        if: matrix.turbo
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-test-${{ runner.os }}-${{ matrix.part }}-${{ github.sha }}-${{ github.run_attempt }}
+          # PR entries carry their own prefix so typecheck.yml, which restores turbo-<os>-, keeps reading dev's.
+          restore-keys: |
+            turbo-test-${{ runner.os }}-${{ matrix.part }}-
+            turbo-test-${{ runner.os }}-
+            turbo-${{ runner.os }}-
+
+      # Extension: installed Atlas code must match its canonical producer before any consumer proof.
+      - name: Check generated Atlas boundary
+        if: matrix.repo_gates
+        working-directory: modules/atlas/boundary
+        run: bun run check:generated
+
+      - name: Check skill inventory
+        if: matrix.repo_gates && runner.os == 'Linux'
+        run: bun script/skill-inventory.ts --check
+
+      - name: Fetch target branch for godfile
+        if: matrix.repo_gates
+        run: git fetch origin +dev:refs/remotes/origin/dev
+
+      - name: Test godfile gate
+        if: matrix.repo_gates
+        run: bun --cwd packages/core test test/godfile.test.ts
+        env:
+          # Build-time scanner test starts no runtime child; ordinary suites below stay default-native.
+          ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"
+
+      # Lives beside the engine, not in a package: it imports script/guards, which module boundaries forbid across a package root.
+      - name: Test guards
+        if: matrix.repo_gates
+        working-directory: script/guards
+        run: bun test ./guards.test.ts
+        env:
+          ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"
+
+      - name: Run godfile gate
+        if: matrix.repo_gates
+        run: bun run check:godfile
+
+      - name: Run spawn-import gate
+        if: matrix.repo_gates
+        run: bun run check:spawn-imports
+
+      # The base comparison fails when the boundary ledger gains a key or a per-rule count over dev's; it needs the full
+      # history this job's packages lane checks out (fetch-depth 0), like the godfile gate.
+      - name: Run module-boundary gate
+        if: matrix.repo_gates
+        run: bun run check:boundaries --base origin/dev
+
+      # Every pinned ripgrep digest, not only the runners' platforms, against upstream's .sha256 files.
+      - name: Run ripgrep pin gate
+        if: matrix.repo_gates
+        run: bun run check:ripgrep-pins
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # The job limit is 10 minutes with setup; a failed step still reaches the Turbo cache save. The Windows libs lane
+      # ("other packages") carries its documented 12-minute step alongside its 15-minute job.
+      - name: Run unit tests
+        if: matrix.turbo
+        timeout-minutes: ${{ matrix.budget && 12 || 8 }}
+        run: |
+          read -ra filters <<< "$FILTERS"
+          # A shard that selects no test task must fail, not pass: a filter that stops matching would otherwise
+          # turn a lane green while running nothing.
+          if [ -z "$SHARD" ]; then
+            selected=$(bun turbo test --dry=json "${filters[@]}" | jq -r '[.tasks[]? | select(.task == "test" and ((.command // "") != "<NONEXISTENT>")) | .package] | sort | join(" ")')
+            echo "shard $PART selects: $selected"
+            [ -n "$selected" ] || { echo "::error::shard $PART selects no test task"; exit 1; }
+          fi
+          # A lane dispatch tests only its packages that this shard selects; a shard with none of them has nothing to run.
+          if [ -n "$PACKAGES" ]; then
+            shard=$(bun turbo test --dry=json "${filters[@]}" | jq -r '.tasks[]? | select(.task == "test" and ((.command // "") != "<NONEXISTENT>")) | .package' | sort -u)
+            wanted=$(tr ', ' '\n\n' <<< "$PACKAGES" | sed '/^$/d' | sort -u)
+            mapfile -t lane < <(comm -12 <(printf '%s\n' "$shard") <(printf '%s\n' "$wanted"))
+            [ -n "${lane[0]:-}" ] || { echo "shard $PART has no package of this lane"; exit 0; }
+            echo "shard $PART tests lane packages: ${lane[*]}"
+            filters=("${lane[@]/#/--filter=}")
+          fi
+          # App's unit command and browser wrapper have separate clocks. Calling the wrapper
+          # directly avoids test:browser's fixed ./test-browser argument expanding every file in every shard.
+          if [ -n "$APP_MODE" ]; then
+            if [ "$APP_MODE" = "unit" ]; then
+              GITHUB_ACTIONS=false bun turbo run test:unit --filter=@orchestra/app --only --log-order=stream
+              (cd packages/app-shell && GITHUB_ACTIONS=false bun run test:benchmark-transport)
+              exit 0
+            fi
+            mapfile -t files < <(bun packages/script/src/test-plan.ts shard packages/app-shell "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${APP_BROWSER_SHARD%/*}" "${APP_BROWSER_SHARD#*/}")
+            [ -n "${files[0]:-}" ] || { echo "::error::shard $PART selects no App browser test file"; exit 1; }
+            echo "shard $PART runs ${#files[@]} App browser files"
+            printf '%s\n' "${files[@]}" >&2
+            report=()
+            if [ "$COLD" = "true" ]; then
+              mkdir -p "$RUNNER_TEMP/junit"
+              report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")-$PART.xml")
+            fi
+            (cd packages/app-shell && GITHUB_ACTIONS=false bun run ../../script/test-browser.ts "${files[@]/#/./}" "${report[@]}")
+            exit 0
+          fi
+          # Desktop's full package command composes Bun and Node. Separate jobs keep setup plus execution
+          # inside the existing clock; each Bun file belongs to one bin and each bin owns a real omni control.
+          if [ -n "$DESKTOP" ]; then
+            if [ "$DESKTOP" = "node" ]; then
+              GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream
+              exit 0
+            fi
+            mapfile -t files < <(bun packages/script/src/test-plan.ts shard apps/desktop "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${DESKTOP_SHARD%/*}" "${DESKTOP_SHARD#*/}")
+            [ -n "${files[0]:-}" ] || { echo "::error::shard $PART selects no Desktop test file"; exit 1; }
+            echo "shard $PART runs ${#files[@]} Desktop files"
+            printf '%s\n' "${files[@]}" >&2
+            report=()
+            if [ "$COLD" = "true" ]; then
+              mkdir -p "$RUNNER_TEMP/junit"
+              report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")-$PART.xml")
+            fi
+            # ./ makes each argument an exact path rather than a Bun substring filter. Keep bunfig preloads,
+            # suite-wide omni proof and the package's default per-test timeout unchanged.
+            GITHUB_ACTIONS=false bun turbo run test:bun --filter=@orchestra/desktop --log-order=stream -- "${files[@]/#/./}" "${report[@]}"
+            exit 0
+          fi
+          # Boundary's existing test task keeps its default 30-second per-test limit. The heavy producer
+          # file owns one Windows bin; the remaining files own the other. Proof steps have their own lane.
+          if [ -n "$BOUNDARY_SHARD" ]; then
+            mapfile -t files < <(bun packages/script/src/test-plan.ts shard modules/atlas/boundary "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${BOUNDARY_SHARD%/*}" "${BOUNDARY_SHARD#*/}")
+            [ -n "${files[0]:-}" ] || { echo "::error::shard $PART selects no Boundary test file"; exit 1; }
+            echo "shard $PART runs ${#files[@]} Boundary files"
+            printf '%s\n' "${files[@]}" >&2
+            report=()
+            if [ "$COLD" = "true" ]; then
+              mkdir -p "$RUNNER_TEMP/junit"
+              report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")-$PART.xml")
+            fi
+            GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/atlas-boundary --log-order=stream -- "${files[@]/#/./}" "${report[@]}"
+            exit 0
+          fi
+          # Linux balances Maestro by measured time. Windows keeps currency alone and packs the remaining files.
+          # Each file belongs to one bin with the package command, bunfig preloads and suite-wide omni proof.
+          if [ -n "$MAESTRO_SHARD" ]; then
+            mapfile -t files < <(bun packages/script/src/test-plan.ts shard modules/maestro/coordination "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${MAESTRO_SHARD%/*}" "${MAESTRO_SHARD#*/}")
+            [ -n "${files[0]:-}" ] || { echo "::error::shard $PART selects no Maestro test file"; exit 1; }
+            echo "shard $PART runs ${#files[@]} Maestro files"
+            printf '%s\n' "${files[@]}" >&2
+            report=()
+            if [ "$COLD" = "true" ]; then
+              mkdir -p "$RUNNER_TEMP/junit"
+              report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")-$PART.xml")
+            fi
+            GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/maestro --log-order=stream -- "${files[@]/#/./}" "${report[@]}"
+            exit 0
+          fi
+          # Core is sharded on both systems: shard i/n takes the i-th bin of the time-balanced split (packages/script/src/test-plan.ts).
+          # The plan job and this step read the same inputs, so the n shards cover every test file once.
+          if [ -n "$SHARD" ]; then
+            if [ -n "$PACKAGES" ] && ! tr ', ' '\n\n' <<< "$PACKAGES" | grep -qx '@orchestra/core'; then echo "shard $PART has no package of this lane"; exit 0; fi
+            mapfile -t files < <(bun packages/script/src/test-plan.ts shard packages/core "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${SHARD%/*}" "${SHARD#*/}")
+            [ -n "${files[0]:-}" ] || { echo "::error::shard $PART selects no test file"; exit 1; }
+            # Windows core 5/7 segfaulted twice in watcher.node inside the 85-file process (run 43066731722).
+            # The same file passes alone (test-ci 43109694032). Keep it out of that process.
+            # tool-write.test.ts is measured at 0.4s and still held this step until the 8-minute timeout, twice
+            # (runs 43156203910 and 43217078756). Same split: own process, same step, no longer timeout.
+            # tool-safety-loopback.test.ts prints its Windows proof and then does not return (runs 43232120353
+            # and 43237306628). It exits itself. Leaving it in the shard would skip every file after that exit.
+            # dependency-shadow.test.ts started and did not finish before this step died (run 43307894859).
+            alone=()
+            if [ "$RUNNER_OS" = "Windows" ]; then
+              kept=()
+              for file in "${files[@]}"; do
+                if [ "$file" = "test/filesystem/watcher.test.ts" ] || [ "$file" = "test/tool-write.test.ts" ] || [ "$file" = "test/tool-safety-loopback.test.ts" ] || [ "$file" = "test/tool-safety-sandbox-repairs.test.ts" ] || [ "$file" = "test/review-toolkit/dependency-shadow.test.ts" ]; then
+                  alone+=("$file")
+                else
+                  kept+=("$file")
+                fi
+              done
+              files=("${kept[@]}")
+            elif [ "$RUNNER_OS" = "Linux" ]; then
+              # Bun reported unrelated TypeScript as fast-check JS in two builds inside Core 5/16 (run 46215486917).
+              kept=()
+              for file in "${files[@]}"; do
+                case "$file" in
+                  test/codemode-deadline.test.ts|test/omni-default-mode.test.ts) alone+=("./$file") ;;
+                  *) kept+=("$file") ;;
+                esac
+              done
+              files=("${kept[@]}")
+            fi
+            echo "shard $PART runs ${#files[@]} files"
+            printf '%s\n' "${files[@]}" >&2
+            # A cold run also writes a JUnit report; its per-file times refresh packages/script/src/test-timings.json.
+            report=()
+            if [ "$COLD" = "true" ]; then
+              mkdir -p "$RUNNER_TEMP/junit"
+              report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")-$PART.xml")
+            fi
+            # Alone files share this step's clock. Starting them after the shard left dependency-shadow
+            # still running when the step died, 5m43s into that process (run 43319710781). Start them
+            # with the shard so a slow file gets the same 8 minutes.
+            alone_pids=()
+            if [ -n "${alone[0]:-}" ]; then
+              for alone_file in "${alone[@]}"; do
+                echo "shard $PART runs $alone_file in its own process" >&2
+                alone_report=()
+                if [ "$COLD" = "true" ] && [ "$RUNNER_OS" = "Linux" ]; then
+                  alone_name="${alone_file##*/}"
+                  alone_report=(--reporter=junit "--reporter-outfile=$RUNNER_TEMP/junit/linux-$PART-${alone_name%.test.ts}.xml")
+                fi
+                # declared: a file that does not spawn (tool-write) must not fail the suite-wide omni control
+                # (run 43242689800). A file that declares a spawn still has to make one.
+                (cd packages/core && GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 --only-failures --preload ./test/file-start.ts "$alone_file" "${alone_report[@]}") &
+                alone_pids+=($!)
+              done
+            fi
+            # Through turbo, so each shard keeps its own cache entry: the file list is part of the task hash.
+            # Not exec: the watcher file, when this shard has it, runs in its own process above.
+            if [ -n "${files[0]:-}" ]; then
+              # --only: core imports plugin and http-recorder from source. ^build would run plugin tsc, and that
+              # compile does not finish inside this step on Windows (run 43110315940).
+              # --only-failures prints no file header until a test fails. A hang before that left this step
+              # with no file name (run 43258630212, windows core 3/9). The preload writes the path to fd 2
+              # when bun resolves the file, which a pipe shows immediately.
+              GITHUB_ACTIONS=false bun turbo test --filter=@orchestra/core --only --log-order=stream -- --preload ./test/file-start.ts "${files[@]}" "${report[@]}"
+            fi
+            # One file per process. A second turbo exited 1 after a green watcher run (run 43150681461).
+            # "${alone_pids[@]:-}" is one empty word when the array is empty, and `wait ""` fails the step.
+            if [ -n "${alone_pids[0]:-}" ]; then
+              for pid in "${alone_pids[@]}"; do
+                wait "$pid"
+              done
+            fi
+            exit 0
+          fi
+          # Cold embedded startup on Windows and contract generation on Linux exceeded unchanged deadlines
+          # when sharing the runner with another runtime suite. Keep every package and per-test budget.
+          concurrency=1
+          # Turbo stops scheduling at the first failed task by default, so one red package hid every package after it
+          # (run 38157434225: core failed and the CLI suite never started). Each package runs once its dependencies
+          # pass; any failure still fails the step.
+          # App tests import @orchestra/ui from source. ^build runs its tsc, which does not finish inside this
+          # step on Windows (run 43225486925). Other lanes still build their dependencies.
+          only=()
+          if printf '%s\n' "${filters[@]}" | grep -qx -- '--filter=@orchestra/app'; then
+            only=(--only)
+          fi
+          GITHUB_ACTIONS=false bun turbo test --concurrency="$concurrency" --continue=dependencies-successful "${only[@]}" "${filters[@]}"
+        env:
+          FILTERS: ${{ matrix.filters }}
+          PART: ${{ matrix.part }}
+          SHARD: ${{ matrix.shard }}
+          DESKTOP: ${{ matrix.desktop }}
+          DESKTOP_SHARD: ${{ matrix.desktopShard }}
+          BOUNDARY_SHARD: ${{ matrix.boundaryShard }}
+          MAESTRO_SHARD: ${{ matrix.maestroShard }}
+          APP_MODE: ${{ matrix.appMode }}
+          APP_BROWSER_SHARD: ${{ matrix.appBrowserShard }}
+          COLD: "false"
+          PACKAGES: ""
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+
+      # Saved even when a package failed: Turbo records only passing tasks, so re-labeling the PR replays them
+      # (about 1 MB per entry).
+      - name: Save Turbo cache
+        if: always() && matrix.turbo
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-test-${{ runner.os }}-${{ matrix.part }}-${{ github.sha }}-${{ github.run_attempt }}
+
+      # A cold run keeps the JUnit reports; `bun packages/script/src/test-plan.ts refresh <dir>` folds them into packages/script/src/test-timings.json.
+      - name: Upload JUnit timings
+        if: ${{ false }} # Normal epic mode does not collect cold timing reports.
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: junit-${{ runner.os }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/junit
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Check generated client
+        if: matrix.httpapi
+        working-directory: packages/client
+        run: bun run check:generated
+
+      - name: Run HttpApi exerciser gates
+        if: matrix.httpapi
+        # Coverage and auth stay full. Effect runs one partition; fail instead of holding the runner if one wedges.
+        timeout-minutes: 8
+        working-directory: packages/server
+        run: |
+          bun run script/httpapi-exercise.ts --mode coverage --fail-on-missing --fail-on-skip
+          bun run script/httpapi-exercise.ts --mode auth --fail-on-missing --fail-on-skip
+          bun run script/httpapi-exercise.ts --mode effect --fail-on-missing --fail-on-skip --shard "$HTTPAPI_SHARD"
+        env:
+          HTTPAPI_SHARD: ${{ matrix.httpapiShard }}
+
+      # Hosted proofs are excluded from Bun's suffix discovery and run by exact path, so they run here and nowhere else.
+      # Linux needs the AppArmor relaxation above for bubblewrap; the srt endpoint proof starts Cassandra, ScyllaDB and
+      # PostgreSQL in Docker, which the runner provides. `declared` asks the omni control to count only tests that declare
+      # a spawn (a hosted proof is not a suite). The endpoint proof goes first: it requires the srt runtime to be absent,
+      # and the other two install it.
+      - name: Run hosted sandbox proofs
+        if: matrix.hosted && runner.os == 'Linux'
+        timeout-minutes: 8
+        working-directory: packages/core
+        run: bun test --timeout 120000 ./test/tool-safety-srt-endpoint.hosted.ts ./test/tool-safety-srt-read-alias.hosted.ts ./test/tool-safety-sandbox-project-config.hosted.ts
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+
+      # Linux observes procfs birth and Windows pins a .NET handle: the one proof runs on both.
+      - name: Run hosted process query proof
+        if: ${{ !cancelled() && matrix.hosted }}
+        timeout-minutes: 5
+        working-directory: packages/core
+        run: bun test --timeout 120000 ./test/windows-process-query.hosted.ts
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+
+      # Relay's retained Python oracle runs even when an earlier step failed, so one failure does not
+      # hide the other. Benchmark runtime tests nest real pytest campaigns and stay manual:
+      # `python -m pytest tests/test_benchmark_runtime.py` from modules/relay.
+      - name: Setup Python for Relay
+        if: ${{ !cancelled() && matrix.relay }}
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: modules/relay/requirements-dev.txt
+
+      - name: Install Relay test dependencies
+        if: ${{ !cancelled() && matrix.relay }}
+        run: python -m pip install -r modules/relay/requirements-dev.txt
+
+      - name: Test Relay
+        if: ${{ !cancelled() && matrix.relay }}
+        timeout-minutes: 5
+        working-directory: modules/relay
+        # tests/test_docs.py already runs the doc structure guard on the real tree; only the index check is extra.
+        # Every test isolates itself in tmp_path, ephemeral ports and env-scoped directories, so xdist is safe;
+        # `--durations` shows which tests to watch. The two shell tests are scripts, not pytest files.
+        run: |
+          python -m pytest tests -q -p no:cacheprovider -n auto --durations=15 --ignore=tests/test_benchmark_runtime.py
+          bash tests/test_arm_hook.sh
+          bash tests/test_concurrent_gate.sh
+          python bin/gen-doc-index.py --check
+
+      # Legacy rollback: the same native binaries, with omni turned off for these two suites only. They run even when
+      # a package failed above, as they did in a job of their own.
+      - name: Real AppProcess default and legacy backend selection
+        if: ${{ !cancelled() && matrix.rollback }}
+        working-directory: packages/core
+        run: bun test test/omni-default-mode.test.ts test/effect/cross-spawn-spawner.test.ts --timeout 30000
+        env:
+          ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"
+          ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true"
+
+  e2e:
+    # A lane dispatch runs e2e only when its packages include the app shell.
+    if: github.event_name == 'push' && github.ref_name == 'epic-linux-qualification-modular-f7c70ab38a3b'
+    needs: plan
+    name: e2e (${{ matrix.settings.name }} ${{ matrix.shard }}/${{ needs.plan.outputs.e2e_shards }})
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        # Each shard boots its own app server, so shards share no state. The plan sizes the count from
+        # packages/app-shell/script/e2e-timings.json (about 4.5 minutes of specs per shard).
+        shard: ${{ fromJSON(needs.plan.outputs.e2e) }}
+        # e2e drives Chromium against a per-page mocked backend, so Windows repeats the Linux
+        # coverage. This temporary driver selects Linux only and makes no Windows execution claim.
+        settings: [{name: linux, host: ubuntu-24.04}]
+    runs-on: ${{ matrix.settings.host }}
+    # The e2e lane is the documented exception to the 10-minute per-job budget: each shard boots its own app
+    # server and Chromium, and under the account's max-parallel cap a whole shard needs ~8.5 minutes, so the
+    # lane gets 15 job minutes with a 12-minute step. The Windows libs lane is the other 15/12 exception; every other test job stays at 10.
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+      PLAYWRIGHT_STABILITY_REPORT: ${{ github.workspace }}/.tests-passed/stability.json
+      PLAYWRIGHT_STABILITY_SHARD: e2e-${{ matrix.settings.name }}-${{ matrix.shard }}of${{ needs.plan.outputs.e2e_shards }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618"
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Assert pinned product checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_sha=$(git rev-parse HEAD)
+          product_tree=$(git rev-parse 'HEAD^{tree}')
+          [ "$RUNNER_OS" = Linux ] || { echo "::error::Linux-only qualification"; exit 1; }
+          [ "$product_sha" = 'f7c70ab38a3bc58545d45e7e7fe65e9d35f59618' ] || { echo "::error::Product SHA mismatch"; exit 1; }
+          [ "$product_tree" = '7a532b1c35446547138a0f969aeac5edce3182b8' ] || { echo "::error::Product tree mismatch"; exit 1; }
+          [ "$(git rev-parse HEAD:.github/workflows/test.yml)" = '36fa86c450ebaf42a5cf615be2a8c22f704f01e8' ] || { echo "::error::Canonical epic workflow changed; rederive this driver"; exit 1; }
+          [ ! -e '.github/workflows/modularity-linux-epic.yml' ] || { echo "::error::Driver must not be in the product checkout"; exit 1; }
+          printf 'EPIC_CHECKOUT product=%s tree=%s driver=%s job=%s os=%s arch=%s\n' "$product_sha" "$product_tree" "$GITHUB_SHA" "$GITHUB_JOB" "$RUNNER_OS" "$RUNNER_ARCH"
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Keep the cache verifier available on hits; Playwright extraction also needs this patch version.
+          node-version: "24.15"
+
+      # e2e drives the app shell package; its Turbo hash covers the shell plus every workspace dependency.
+      - name: Check for a previous pass
+        if: ${{ true }} # Reuse only the existing validated clean-pass mechanism.
+        id: previous
+        uses: ./.github/actions/previous-pass
+        with:
+          task: "@orchestra/app#test"
+          name: e2e-${{ matrix.settings.name }}-${{ matrix.shard }}of${{ needs.plan.outputs.e2e_shards }}
+
+      - name: Setup Bun
+        if: steps.previous.outputs.hit != 'true'
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+
+      # Tests find rg on PATH and must never download it (packages/core/src/ripgrep/binary.ts).
+      - name: ripgrep
+        if: steps.previous.outputs.hit != 'true'
+        uses: ./.github/actions/ripgrep
+
+      - name: Linux sandbox dependencies
+        if: runner.os == 'Linux'
+        run: |
+          # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+          # name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.
+          install_sandbox() {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          }
+          if ! install_sandbox; then
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do
+              [ -f "$file" ] || continue
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"
+            done
+            install_sandbox
+          fi
+          # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if command -v bwrap >/dev/null && command -v socat >/dev/null; then
+            echo "sandbox tools already installed"
+            exit 0
+          fi
+          # The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and
+          # archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt
+          fi
+          sudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0
+            echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null
+            [ "$attempt" = 3 ] && exit 1
+            sleep 5
+          done
+
+
+      - name: Read Playwright version
+        if: steps.previous.outputs.hit != 'true'
+        id: playwright-version
+        run: |
+          version=$(node -e 'console.log(require("./package.json").workspaces.catalog["@playwright/test"])')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # cache-warm saves the browsers on dev; per-PR copies (about 540 MB each) only crowd the 10 GB quota.
+      - name: Restore Playwright browsers
+        if: steps.previous.outputs.hit != 'true'
+        id: playwright-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium
+
+      - name: Install Playwright system dependencies
+        if: runner.os == 'Linux' && steps.previous.outputs.hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true' && steps.previous.outputs.hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+
+      - name: Run app e2e tests
+        if: steps.previous.outputs.hit != 'true'
+        working-directory: packages/app-shell
+        # Specs are split by measured time (script/e2e-shard.ts), not file count; the assignment fails the step
+        # if the script fails instead of falling back to every spec.
+        run: |
+          files=$(bun script/e2e-shard.ts ${{ matrix.shard }} ${{ needs.plan.outputs.e2e_shards }})
+          [ -n "$files" ] || { echo "::error::e2e shard produced an empty file list"; exit 1; }
+          mapfile -t selected <<< "$files"
+          bun run test:e2e:local "${selected[@]}"
+        env:
+          CI: true
+        # The unsharded single-worker suite took 20-30 minutes; a shard is planned at about 4.5.
+        # The e2e job budget above documents the exception: under runner contention a shard needs ~8.5, so 12.
+        timeout-minutes: 12
+
+      - name: Upload Playwright artifacts
+        if: always() && steps.previous.outputs.hit != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: playwright-${{ matrix.settings.name }}-${{ matrix.shard }}-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+
+      - name: Record stability and reuse origin
+        if: always()
+        id: stability
+        env:
+          PASS_KEY: ${{ steps.previous.outputs.key }}
+          PASS_REUSED: ${{ steps.previous.outputs.hit == 'true' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+          import { cleanReceipt } from './packages/script/src/test-stability.ts'
+          const origin = JSON.parse(readFileSync(process.env.PLAYWRIGHT_STABILITY_REPORT, 'utf8'))
+          const reused = process.env.PASS_REUSED === 'true'
+          if (!reused) {
+            origin.inputKey = process.env.PASS_KEY ?? ''
+            writeFileSync(process.env.PLAYWRIGHT_STABILITY_REPORT, JSON.stringify(origin, null, 2) + '\n')
+          }
+          const clean = origin.result === 'clean'
+          if (clean) cleanReceipt(origin)
+          const evidence = { schemaVersion: 1, sourceSha: "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618", sourceTree: "7a532b1c35446547138a0f969aeac5edce3182b8", driverSha: process.env.GITHUB_SHA,
+            runId: Number(process.env.GITHUB_RUN_ID), runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+            shard: process.env.PLAYWRIGHT_STABILITY_SHARD, inputKey: process.env.PASS_KEY ?? '', reused, origin }
+          mkdirSync('.e2e-evidence', { recursive: true })
+          writeFileSync('.e2e-evidence/stability.json', JSON.stringify(evidence, null, 2) + '\n')
+          appendFileSync(process.env.GITHUB_OUTPUT, `clean=${clean}\n`)
+          NODE
+
+      - name: Retain stability receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-stability-${{ matrix.settings.name }}-${{ matrix.shard }}of${{ needs.plan.outputs.e2e_shards }}
+          path: .e2e-evidence/stability.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+      - name: Save the clean pass
+        if: steps.stability.outputs.clean == 'true' && steps.previous.outputs.hit != 'true' && steps.previous.outputs.key != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .tests-passed
+          key: ${{ steps.previous.outputs.key }}
