@@ -2,6 +2,8 @@
   "$schema": "https://v2-8-13.turborepo.dev/schema.json",
   "globalDependencies": [
     "script/test-omni-control.ts",
+    "packages/script/src/test-guard.ts",
+    "packages/core/test/omni-control.ts",
     "script/test-browser.ts",
     "packages/core/script/test-browser.ts",
     ".github/actions/omni-binaries/action.yml",
