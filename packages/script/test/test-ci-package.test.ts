@@ -2,8 +2,8 @@ import { expect, test } from "bun:test"
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { resolveTestPackage } from "../../../script/test-ci-package.ts"
-import { validateRequest } from "../../../script/test-ci-request.ts"
+import { resolveTestPackage } from "../src/test-ci-package.ts"
+import { validateRequest } from "../src/test-ci-request.ts"
 
 const registry = {
   format: 1,
