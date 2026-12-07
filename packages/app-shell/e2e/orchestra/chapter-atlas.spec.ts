@@ -77,7 +77,7 @@ test("every Atlas view renders the store", async ({ page, atlas }) => {
   await test.step("Activity separates empty agent actions from a known code change", async () => {
     await navigate(page, "activity")
     const activity = main.locator('[data-atlas-v2="activity-workspace"]')
-    await expect(activity.locator(".atk-recorded-actions")).toContainText("Nothing recorded yet.")
+    await expect(activity.locator(".atk-operation-receipts")).toContainText("Nothing recorded yet.")
     const code = activity.getByRole("button", { name: "Code", exact: true })
     if (!await code.isVisible()) await activity.locator("[data-atlas-activity-filters-toggle]").click()
     await code.click()
@@ -124,7 +124,7 @@ test("every Atlas view renders the store", async ({ page, atlas }) => {
     await maestro.click()
     await expect(maestro).toHaveAttribute("aria-pressed", "true")
     await expect(memory).toContainText("No bound memory")
-    expect(atlas.snapshot.readManifest?.memory.unreadable).toBe(false)
+    expect(atlas.snapshot.readManifest?.memory?.unreadable).toBe(false)
     await main.click({ position: { x: 4, y: 4 } })
     await page.keyboard.press("g")
     await page.keyboard.press("r")
@@ -159,19 +159,22 @@ test("Atlas looping animations and smooth scrolling stop under reduced motion", 
   await navigate(page, "facts")
   await expect(page.locator(`[data-fact-key="${SYNTHETIC.fact}"]`)).toContainText(original.claim)
   expect(atlas.snapshot.facts.length).toBe(syntheticSnapshot.facts.length)
-  await page.locator(".atlas-main").evaluate((main) => main.insertAdjacentHTML("beforeend",
+  const main = page.locator(".atlas-main.atw-main")
+  await main.evaluate((main) => main.insertAdjacentHTML("beforeend",
     '<div class="at-skel" id="probe-skel"></div><div class="at-building"><span class="spin" id="probe-spin"></span></div>'
-      + '<div class="at-travel-arrow" id="probe-arrow"></div>',
+      + '<div class="at-travel-arrow" id="probe-arrow"></div><div class="atlas-main" id="probe-scroll"></div>',
   ))
   await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "none")
   await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "none")
   await expect(page.locator("#probe-arrow")).toHaveCSS("animation-name", "none")
-  await expect(page.locator(".atlas-main")).toHaveCSS("scroll-behavior", "auto")
+  await expect(main).toHaveCSS("scroll-behavior", "auto")
+  await expect(page.locator("#probe-scroll")).toHaveCSS("scroll-behavior", "auto")
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await expect(page.locator("#probe-skel")).toHaveCSS("animation-name", "at-shimmer")
   await expect(page.locator("#probe-spin")).toHaveCSS("animation-name", "at-spin")
   await expect(page.locator("#probe-arrow")).toHaveCSS("animation-name", "at-travel-pulse")
-  await expect(page.locator(".atlas-main")).toHaveCSS("scroll-behavior", "smooth")
+  await expect(main).toHaveCSS("scroll-behavior", "auto")
+  await expect(page.locator("#probe-scroll")).toHaveCSS("scroll-behavior", "smooth")
 })
 
 test("the Atlas review tabs move with the arrow keys", async ({ page, atlas }) => {
