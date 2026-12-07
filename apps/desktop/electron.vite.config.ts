@@ -1,8 +1,8 @@
 import { sentryVitePlugin } from "@sentry/vite-plugin"
 import { defineConfig } from "electron-vite"
 import appPlugin from "@orchestra/app/vite"
-// Config loading externalizes package imports; bundle this TypeScript bootstrap with the config.
-import { WorkspacePaths } from "../../packages/script/src/workspace-paths.ts"
+// Config loading externalizes package imports; use the generated JavaScript bootstrap.
+import { WorkspacePaths } from "@orchestra/script/workspace-paths/bootstrap"
 import path from "node:path"
 
 const workspace = WorkspacePaths.make(import.meta.dirname)

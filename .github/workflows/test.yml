@@ -49,6 +49,61 @@ jobs:
   # the e2e lane (15 minutes job, 12 minutes step) and the Windows libs lane ("other packages"), which gets
   # 15 minutes job / 12 minutes step because the lane finishes under time without asserts once granted budget.
   # See .orchestra/skills/ci-lanes-maintenance.
+  workspace-bootstrap:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    name: workspace bootstrap Node ${{ matrix.node }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20.19.0", "24.15.0"]
+    steps:
+      - name: Select bootstrap consumers
+        id: scope
+        shell: bash
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PACKAGES" ]; then
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          wanted=$(tr ', ' '\n\n' <<< "$PACKAGES" | sed '/^$/d' | sort -u)
+          if printf '%s\n' "$wanted" | grep -qxE '@orchestra/(script|desktop)'; then
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "selected=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.scope.outputs.selected == 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Node
+        if: steps.scope.outputs.selected == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Prove the public bootstrap without installed dependencies
+        if: steps.scope.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e node_modules
+          test ! -e packages/script/node_modules
+          node --version
+          git rev-parse HEAD
+          git hash-object packages/script/generated/workspace-paths/workspace-paths.js packages/script/generated/workspace-paths/module-catalog.js packages/script/generated/workspace-paths/module-resolver.js
+          node --test packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log
+          grep -Fx '# tests 6' workspace-bootstrap-node.log
+          grep -Fx '# pass 6' workspace-bootstrap-node.log
+          grep -Fx '# fail 0' workspace-bootstrap-node.log
+          grep -Fx '# cancelled 0' workspace-bootstrap-node.log
+          grep -Fx '# skipped 0' workspace-bootstrap-node.log
+
   plan:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
     name: plan

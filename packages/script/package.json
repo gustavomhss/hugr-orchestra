@@ -5,7 +5,9 @@
   "license": "MIT",
   "scripts": {
     "test": "bun test --timeout 5000",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsgo --noEmit",
+    "generate:workspace-bootstrap": "bun ./src/workspace-bootstrap.ts --write",
+    "check:workspace-bootstrap": "bun ./src/workspace-bootstrap.ts --check"
   },
   "dependencies": {
     "@orchestra/schema": "workspace:*",
@@ -38,6 +40,10 @@
     "./godfile": "./src/godfile.ts",
     "./rename-ledger": "./src/rename-ledger.ts",
     "./monolith-inventory": "./src/monolith-inventory.ts",
-    "./artifact-elf": "./src/artifact-elf.ts"
+    "./artifact-elf": "./src/artifact-elf.ts",
+    "./workspace-paths/bootstrap": {
+      "types": "./src/workspace-paths.ts",
+      "default": "./generated/workspace-paths/workspace-paths.js"
+    }
   }
 }
