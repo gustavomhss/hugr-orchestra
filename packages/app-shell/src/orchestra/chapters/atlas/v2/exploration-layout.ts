@@ -6,9 +6,9 @@ export const EXPLORER_NODE_WIDTH = 240
 const COLUMN_GAP = 112
 const ROW_GAP = 48
 const MARGIN = 64
-const DETOUR_RISE = 96
 const DETOUR_CLEARANCE = 24
 const DETOUR_GAP = 12
+const ARC_PORT_OFFSET = 24
 
 // Fit is an explicit overview. Relay's readable 10% floor is too large for a
 // long code dependency chain; ordinary entry still starts at a readable scale.
@@ -50,6 +50,7 @@ export type ExplorerPosition = ExplorerLayoutNode & {
   rank: number
   component: string
 }
+type Point = { x: number; y: number }
 
 // Dependency direction determines columns. Neither viewport width nor inspection
 // participates, so opening a drawer cannot rearrange the graph being read.
@@ -85,7 +86,7 @@ export function layoutExplorerNodes(
   })
   const nodeById = new Map(nodes.map((node) => [node.id, node]))
   const positions: ExplorerPosition[] = []
-  const corridors = new Map<string, number>()
+  const paths: { id: string; from: string; to: string; path: string; returning: boolean; start: Point; end: Point }[] = []
   const regions: { id: string; x: number; y: number; width: number; height: number; disconnected: boolean }[] = []
   const height = (id: string) => Math.max(72, heights.get(id) ?? 112)
   let nextY = MARGIN
@@ -115,12 +116,12 @@ export function layoutExplorerNodes(
         if (!remaining[to]) starts.push(to)
       })
     }
-    // Members of a cycle occupy consecutive columns. Skips and returns reserve
-    // enough headroom for a real arch, including clearance above the tallest card.
+    // Members of a cycle occupy consecutive columns. Routing expands the region
+    // vertically after measuring its actual curves; card ranks and x stay fixed.
     const nodeRanks = new Map(components.flatMap((component, index) => component.map((id, offset) => [id, rank[index] + offset] as const)))
     const routed = links.filter((edge) => nodeRanks.get(edge.to)! !== nodeRanks.get(edge.from)! + 1)
-    const top = nextY + (routed.length ? DETOUR_RISE + DETOUR_CLEARANCE + (routed.length - 1) * DETOUR_GAP : 0)
-    routed.forEach((edge, index) => corridors.set(edge.id, nextY + index * DETOUR_GAP))
+    const arcOrder = new Map(routed.map((edge, index) => [edge.id, index]))
+    const top = nextY
     const columns = [...new Set(nodeRanks.values())].sort((a, b) => a - b).map((column) => ({
       rank: column,
       ids: group.filter((id) => nodeRanks.get(id) === column),
@@ -145,9 +146,26 @@ export function layoutExplorerNodes(
         y += position.height + ROW_GAP
       })
     })
-    const width = (Math.max(...nodeRanks.values()) + 1) * EXPLORER_NODE_WIDTH + Math.max(...nodeRanks.values()) * COLUMN_GAP
-    regions.push({ id: group[0], x: MARGIN, y: nextY, width, height: top + tall - nextY, disconnected: false })
-    nextY = top + tall + 96
+    const cards = [...placed.values()]
+    const curves = links.map((edge) => {
+      const points = routeExplorerEdge(placed.get(edge.from)!, placed.get(edge.to)!, cards, arcOrder.get(edge.id) ?? 0)
+      return { edge, points, bounds: curveBounds(points) }
+    })
+    const lift = nextY - Math.min(top, ...curves.map((curve) => curve.bounds.top))
+    cards.forEach((node) => { node.y += lift })
+    curves.forEach((curve) => {
+      const moved = curve.points.map((point) => ({ x: point.x, y: point.y + lift }))
+      paths.push({
+        id: curve.edge.id, from: curve.edge.from, to: curve.edge.to, start: moved[0], end: moved.at(-1)!,
+        path: `M${moved[0].x} ${moved[0].y} ${moved.length === 3 ? "Q" : "C"}${moved.slice(1).map((point) => `${point.x} ${point.y}`).join(" ")}`,
+        returning: placed.get(curve.edge.to)!.rank <= placed.get(curve.edge.from)!.rank,
+      })
+    })
+    const left = Math.min(...cards.map((node) => node.x), ...curves.map((curve) => curve.bounds.left))
+    const right = Math.max(...cards.map((node) => node.x + node.width), ...curves.map((curve) => curve.bounds.right))
+    const bottom = Math.max(...cards.map((node) => node.y + node.height), ...curves.map((curve) => curve.bounds.bottom + lift))
+    regions.push({ id: group[0], x: left, y: nextY, width: right - left, height: bottom - nextY, disconnected: false })
+    nextY = bottom + 96
   })
 
   const loose = nodes.filter((node) => !visited.has(node.id))
@@ -165,53 +183,75 @@ export function layoutExplorerNodes(
     regions.push({ id: "disconnected", x: MARGIN, y: start, width: columns * EXPLORER_NODE_WIDTH + (columns - 1) * COLUMN_GAP, height: nextY - start - ROW_GAP, disconnected: true })
   }
 
-  const byId = new Map(positions.map((node) => [node.id, node]))
-  const regionById = new Map(regions.map((region) => [region.id, region]))
-  const paths = edges.map((edge, index) => {
-    const from = byId.get(edge.from)!
-    const to = byId.get(edge.to)!
-    const sx = from.x + from.width
-    const sy = from.y + from.height / 2
-    const tx = to.x
-    const ty = to.y + to.height / 2
-    const corridor = corridors.get(edge.id)
-    if (corridor === undefined) {
-      const bend = (tx - sx) / 2
-      return { id: edge.id, from: edge.from, to: edge.to, path: `M${sx} ${sy} C${sx + bend} ${sy} ${tx - bend} ${ty} ${tx} ${ty}`, returning: false }
-    }
-    const lead = 32 + (index % 4) * 8
-    const exit = sx + lead
-    const entry = tx - lead
-    const shoulder = corridor + Math.min(DETOUR_RISE, Math.max(72, Math.abs(tx - sx) / 8))
-    const middle = (exit + entry) / 2
-    const span = (entry - exit) / 5
-    const handle = Math.min(32, (sy - shoulder) / 2, (ty - shoulder) / 2)
-    // Each side stays inside its column gutter. Both middle curves have their
-    // full control hull above every card; matched handles keep all joins C1.
-    // A signed span gives backward edges and self-loops the same smooth apex.
-    const region = regionById.get(from.component)!
-    const left = Math.min(region.x, entry)
-    const right = Math.max(region.x + region.width, exit)
-    region.x = left
-    region.width = right - left
-    return {
-      id: edge.id, from: edge.from, to: edge.to,
-      path: [
-        `M${sx} ${sy}`,
-        `C${exit} ${sy} ${exit} ${shoulder + handle} ${exit} ${shoulder}`,
-        `C${exit} ${shoulder - handle} ${middle - span} ${corridor} ${middle} ${corridor}`,
-        `C${middle + span} ${corridor} ${entry} ${shoulder - handle} ${entry} ${shoulder}`,
-        `C${entry} ${shoulder + handle} ${entry} ${ty} ${tx} ${ty}`,
-      ].join(" "),
-      returning: to.rank <= from.rank,
-    }
-  })
   return {
     positions,
-    paths,
+    paths: paths.sort((a, b) => a.id.localeCompare(b.id)),
     regions,
-    width: Math.max(400, ...positions.map((node) => node.x + node.width + MARGIN)),
-    height: Math.max(260, ...positions.map((node) => node.y + node.height + MARGIN)),
+    width: Math.max(400, ...regions.map((region) => region.x + region.width + MARGIN)),
+    height: Math.max(260, ...regions.map((region) => region.y + region.height + MARGIN)),
+  }
+}
+
+function routeExplorerEdge(from: ExplorerPosition, to: ExplorerPosition, cards: ExplorerPosition[], order: number): Point[] {
+  if (from.id === to.id) {
+    const start = { x: from.x + from.width, y: from.y + ARC_PORT_OFFSET }
+    const end = { x: start.x, y: from.y + from.height - ARC_PORT_OFFSET }
+    const reach = COLUMN_GAP - DETOUR_CLEARANCE * 2
+    const bend = Math.min(24, from.height / 6)
+    return [start, { x: start.x + reach, y: start.y - bend }, { x: end.x + reach, y: end.y + bend }, end]
+  }
+  if (to.rank === from.rank + 1) {
+    const start = { x: from.x + from.width, y: from.y + from.height / 2 }
+    const end = { x: to.x, y: to.y + to.height / 2 }
+    const middle = (start.x + end.x) / 2
+    return [start, { x: middle, y: start.y }, { x: middle, y: end.y }, end]
+  }
+  const forward = to.x > from.x
+  const start = { x: from.x + (forward ? from.width : 0), y: from.y + ARC_PORT_OFFSET }
+  const end = { x: to.x + (forward ? 0 : to.width), y: to.y + ARC_PORT_OFFSET }
+  const span = end.x - start.x
+  const left = Math.min(start.x, end.x)
+  const right = Math.max(start.x, end.x)
+  // x(t) is linear and y(t) = lerp(start.y, end.y, t) - 4*rise*t*(1-t).
+  // Its convex y profile stays above an intervening card when both ends of
+  // that card's expanded x interval clear the top. Endpoint columns are outside
+  // the open x interval, including every card stacked above either endpoint.
+  const rise = Math.max(
+    64, Math.abs(span) * 0.24 + order * DETOUR_GAP, Math.abs(end.y - start.y) / 4 + 16,
+    ...cards.filter((node) => node.id !== from.id && node.id !== to.id && node.x < right && node.x + node.width > left)
+      .flatMap((node) => [node.x - DETOUR_CLEARANCE, node.x + node.width + DETOUR_CLEARANCE].map((x) => {
+        const t = (x - start.x) / span
+        return (start.y + (end.y - start.y) * t - node.y + DETOUR_CLEARANCE) / (4 * t * (1 - t))
+      })),
+  )
+  return [start, { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 - rise * 2 }, end]
+}
+
+// A broad quadratic can have an off-canvas control point while every rendered
+// point is in bounds. Reserve the exact curve extrema, not the control polygon.
+function curveBounds(points: Point[]) {
+  const extrema = (["x", "y"] as const).flatMap((axis) => {
+    if (points.length === 3) {
+      const divisor = points[0][axis] - 2 * points[1][axis] + points[2][axis]
+      return divisor ? [(points[0][axis] - points[1][axis]) / divisor] : []
+    }
+    const a = -points[0][axis] + 3 * points[1][axis] - 3 * points[2][axis] + points[3][axis]
+    const b = 2 * (points[0][axis] - 2 * points[1][axis] + points[2][axis])
+    const c = points[1][axis] - points[0][axis]
+    if (Math.abs(a) < 1e-9) return b ? [-c / b] : []
+    const discriminant = b * b - 4 * a * c
+    if (discriminant < 0) return []
+    const root = Math.sqrt(discriminant)
+    return [(-b - root) / (2 * a), (-b + root) / (2 * a)]
+  })
+  const samples = [0, 1, ...extrema.filter((t) => t > 0 && t < 1)].map((t) => {
+    const u = 1 - t
+    const weights = points.length === 3 ? [u * u, 2 * u * t, t * t] : [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]
+    return { x: points.reduce((sum, point, index) => sum + point.x * weights[index], 0), y: points.reduce((sum, point, index) => sum + point.y * weights[index], 0) }
+  })
+  return {
+    left: Math.min(...samples.map((point) => point.x)), right: Math.max(...samples.map((point) => point.x)),
+    top: Math.min(...samples.map((point) => point.y)), bottom: Math.max(...samples.map((point) => point.y)),
   }
 }
 

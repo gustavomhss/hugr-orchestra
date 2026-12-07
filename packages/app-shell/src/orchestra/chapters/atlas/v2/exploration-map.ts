@@ -9,7 +9,15 @@ import type { ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
 import { elementVerticalScale } from "./workspace-panel-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
 
-type EdgePath = { id: string; path: string; selected: boolean }
+type EdgePath = {
+  id: string
+  from: string
+  to: string
+  path: string
+  start: { x: number; y: number }
+  end: { x: number; y: number }
+  selected: boolean
+}
 
 // This camera belongs to the workspace. It changes neither the indexed graph nor
 // node coordinates when the viewport, inspector, or selected object changes.
@@ -419,7 +427,7 @@ export function createExplorerMap(input: {
     const selected = (edge: { id: string; from: string; to: string }) => input.selectedRelation()
       ? edge.id === input.selectedRelation() : edge.from === input.selection() || edge.to === input.selection()
     const paths = layout.paths.toSorted((a, b) => Number(selected(b)) - Number(selected(a)) || a.id.localeCompare(b.id)).slice(0, 64)
-      .map((edge) => ({ id: edge.id, path: edge.path, selected: selected(edge) }))
+      .map((edge) => ({ id: edge.id, from: edge.from, to: edge.to, path: edge.path, start: edge.start, end: edge.end, selected: selected(edge) }))
       // Retain selected relations within the rendering cap, then paint them over crossings.
       .sort((a, b) => Number(a.selected) - Number(b.selected) || a.id.localeCompare(b.id))
     setView("paths", reconcile(paths, { key: "id" }))

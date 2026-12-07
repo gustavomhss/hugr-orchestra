@@ -6,7 +6,9 @@ The exploration workspace connects the structural catalogue, ownership, facts an
 
 The map places objects from left to right according to their dependencies. A dependency arrow means that its origin depends on its destination. Connected objects have space for their wires; objects without visible dependencies occupy a separate region. Containment remains available in the breadcrumb and Relationships panel.
 
-Links to distant objects and links that return to an earlier column follow continuous arcs above the cards. They meet the same side ports as nearby dependencies and leave room around taller cards. Selecting a relationship brings its stroke forward at crossings. Each card separates its name and declared purpose from the type and counts below, and its height grows with the visible content.
+Links to distant objects and links that return to an earlier column follow broad, continuous arcs above the cards. They leave and enter near the upper side of the object facing the other endpoint, with enough room above the intervening cards. Nearby dependencies retain their direct side connections. Selecting a relationship brings its stroke forward at crossings. Each card separates its name and declared purpose from the type and counts below, and its height grows with the visible content.
+
+A source object keeps the same color and line pattern across its outgoing dependencies. Its card and the Relationships panel show a small sample of that style. The arrow points to the dependency; selecting a line keeps its source style and strengthens its outline. These visual cues use a finite set of styles, so use the object names and paths to identify an exact relationship. The Map guide explains the direction and source styling.
 
 Click an object, or press Enter or Space on it, to open its reader. This works the same way in Map, List and search results. The reader starts with the object's identity and declared purpose, including the purpose's original source. Relationships, sources and facts follow; ownership and context actions remain available below. Opening a reader preserves the scope, impact origin and explicitly chosen preparation target.
 
