@@ -88,7 +88,7 @@ async function rejectDownload(controller: AbortController, error: Error, cancel:
 }
 
 export function requireDistributionDenoVersion(output: string) {
-  if (!new RegExp(`^deno ${distributionDenoVersion.replaceAll(".", "\\.")}(?: \\([^\\r\\n]*\\))?$`).test(output.split(/\r?\n/)[0]))
+  if (!new RegExp(`^deno ${distributionDenoVersion.replaceAll(".", "\\.")}(?: \\([^\\r\\n]*\\))?$`).test(output.split(/\r?\n/, 1)[0] ?? ""))
     throw new Error("DENO_RUNTIME_VERSION_MISMATCH")
 }
 
