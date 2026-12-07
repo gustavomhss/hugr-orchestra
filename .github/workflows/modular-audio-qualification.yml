@@ -1,0 +1,2109 @@
+name: Modular audio qualification
+'on':
+  push:
+    branches:
+    - qualification-audio-*
+permissions:
+  contents: read
+env:
+  QUAL_PRODUCT_SHA: 94fd7da087729bf0eafa57314fbb37223cf9041a
+  QUAL_PRODUCT_TREE: dbe3f9df91dbe544686b3923310bfa4b7100faa7
+  QUAL_BASE_SHA: 8d520c484cbf943f764bc599fc19b422667c5874
+  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+defaults:
+  run:
+    shell: bash
+jobs:
+  web:
+    name: Web production audio inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: '0'
+        persist-credentials: 'false'
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, re, subprocess
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                    "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                    "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                   "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+        assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+        assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+        assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+        assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+        assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+        assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+        assert observed["snapshotDelta"] == [".github/workflows/modular-audio-qualification.yml"]
+        assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        PY
+    - name: Materialize modular-audio-command.sh outside the product
+      id: command_helper
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-audio-command.sh" <<'MODULAR_MODULAR_AUDIO_COMMAND_SH'
+        #!/usr/bin/env bash
+        set -euo pipefail
+        name="$1"
+        relative="$2"
+        shift 2
+        [[ "$name" =~ ^[a-z0-9-]+$ ]]
+        directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+        [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+        evidence="$RUNNER_TEMP/modular-audio-evidence/commands"
+        mkdir -p "$evidence"
+        started="$(date -u +%FT%TZ)"
+        set +e
+        (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+        status="$?"
+        set -e
+        finished="$(date -u +%FT%TZ)"
+        python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+        import hashlib, json, os, pathlib, sys
+        name, relative, status, started, finished, *argv = sys.argv[1:]
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence" / "commands"
+        def output(stream):
+            target = directory / (name + "." + stream)
+            data = target.read_bytes()
+            return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                   "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                   "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                   "stdout": output("stdout"), "stderr": output("stderr")}
+        (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+        PY
+        cat "$evidence/$name.stdout"
+        cat "$evidence/$name.stderr" >&2
+        exit "$status"
+        MODULAR_MODULAR_AUDIO_COMMAND_SH
+    - name: Materialize modular-emitted-audio.mjs outside the product
+      id: audio_helper
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-emitted-audio.mjs" <<'MODULAR_MODULAR_EMITTED_AUDIO_MJS'
+        // Qualification only. Parse actual build output; never import or evaluate a UI bundle.
+        import assert from "node:assert/strict"
+        import { execFileSync } from "node:child_process"
+        import { createHash } from "node:crypto"
+        import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs"
+        import { createRequire } from "node:module"
+        import path from "node:path"
+        import { fileURLToPath, pathToFileURL } from "node:url"
+
+        const root = realpathSync(process.env.GITHUB_WORKSPACE)
+        const temporary = realpathSync(process.env.RUNNER_TEMP)
+        const evidence = path.join(temporary, "modular-audio-evidence")
+        mkdirSync(evidence, { recursive: true })
+        const surface = process.argv[2]
+        assert(["web", "desktop"].includes(surface), "Specify exactly web or desktop")
+        assert.equal(process.argv.length, 3)
+        const product = process.env.QUAL_PRODUCT_SHA
+        const tree = process.env.QUAL_PRODUCT_TREE
+        const snapshot = process.env.GITHUB_SHA
+        const receipt = {
+          surface, product, tree, snapshot, node: process.version, startedAt: new Date().toISOString(),
+          status: "running", cases: [], sourceFiles: [], registries: [], outputFiles: [],
+          limits: [
+            "This is a static inventory of actual canonical build output, not UI execution in Node.",
+            "HTML reachability is the syntactic static/dynamic import graph, not a claim that all UI branches ran.",
+            "The separate complete production Settings suite supplies the real alert-01 media response proof.",
+            "This does not claim audible speakers or an installed Desktop application.",
+          ],
+        }
+        const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex")
+        const blob = (bytes) => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+        const git = (...args) => execFileSync("git", ["--no-replace-objects", ...args], { cwd: root, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 }).trim()
+        const relative = (file) => path.relative(root, file).split(path.sep).join("/")
+        const inside = (parent, file) => file !== parent && !path.relative(parent, file).startsWith(".." + path.sep) &&
+          path.relative(parent, file) !== ".." && !path.isAbsolute(path.relative(parent, file))
+
+        function regular(parent, file) {
+          assert(inside(parent, file), "Path escapes its admitted root: " + file)
+          let current = parent
+          const parts = path.relative(parent, file).split(path.sep)
+          for (let index = 0; index < parts.length; index++) {
+            current = path.join(current, parts[index])
+            const stat = lstatSync(current)
+            assert(!stat.isSymbolicLink(), "Symbolic path component: " + current)
+            assert(index === parts.length - 1 ? stat.isFile() : stat.isDirectory(), "Unexpected path kind: " + current)
+          }
+          assert.equal(realpathSync(file), file)
+          return readFileSync(file)
+        }
+
+        function measured(name, body) {
+          const item = { name, status: "running" }
+          receipt.cases.push(item)
+          try {
+            const result = body()
+            item.status = "passed"
+            if (result !== undefined) item.result = result
+            return result
+          } catch (error) {
+            item.status = "failed"
+            item.error = String(error)
+            throw error
+          }
+        }
+
+        let ts
+        let output
+        const documents = new Map()
+        const expected = new Map()
+        const observedFiles = new Map()
+
+        function readOutput(file) {
+          const bytes = regular(output, file)
+          const value = { path: relative(file), bytes: bytes.length, sha256: sha256(bytes) }
+          if (observedFiles.has(file)) assert.deepEqual(value, observedFiles.get(file), "Build output changed while being read")
+          observedFiles.set(file, value)
+          return bytes
+        }
+
+        function parse(file, bytes = readOutput(file)) {
+          const source = ts.createSourceFile(file, bytes.toString("utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
+          assert.equal(source.parseDiagnostics.length, 0, "Unparsed JavaScript: " + relative(file))
+          return source
+        }
+
+        function unparen(node) {
+          while (ts.isParenthesizedExpression(node)) node = node.expression
+          return node
+        }
+
+        function nameOf(node) {
+          if (ts.isIdentifier(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+          if (ts.isComputedPropertyName(node) && ts.isStringLiteral(node.expression)) return node.expression.text
+        }
+
+        function member(node, property) {
+          node = unparen(node)
+          return (ts.isPropertyAccessExpression(node) && node.name.text === property) ||
+            (ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) && node.argumentExpression.text === property)
+        }
+
+        function functionReturn(node, parameters) {
+          node = unparen(node)
+          assert(ts.isArrowFunction(node) || ts.isFunctionExpression(node), "Lazy loader must be a function")
+          assert(!node.asteriskToken && !node.modifiers?.some((m) => m.kind === ts.SyntaxKind.AsyncKeyword))
+          assert.equal(node.parameters.length, parameters)
+          for (const param of node.parameters) assert(!param.dotDotDotToken && !param.initializer)
+          if (!ts.isBlock(node.body)) return unparen(node.body)
+          assert.equal(node.body.statements.length, 1, "Function body must be a single return")
+          assert(ts.isReturnStatement(node.body.statements[0]) && node.body.statements[0].expression)
+          return unparen(node.body.statements[0].expression)
+        }
+
+        function literalImport(node) {
+          node = unparen(node)
+          assert(ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+          assert.equal(node.arguments.length, 1)
+          assert(ts.isStringLiteral(node.arguments[0]) || ts.isNoSubstitutionTemplateLiteral(node.arguments[0]))
+          return node.arguments[0].text
+        }
+
+        function importMetaURL(node) {
+          node = unparen(node)
+          return ts.isPropertyAccessExpression(node) && node.name.text === "url" &&
+            ts.isMetaProperty(node.expression) && node.expression.keywordToken === ts.SyntaxKind.ImportKeyword &&
+            node.expression.name.text === "meta"
+        }
+
+        function resolveModule(from, specifier) {
+          assert(typeof specifier === "string" && specifier.length > 0)
+          assert(!/[?#\\\0]/.test(specifier), "Unexpected import URL suffix: " + specifier)
+          assert(specifier.startsWith("./") || specifier.startsWith("../") || specifier.startsWith("/"), "Nonlocal emitted import: " + specifier)
+          const decoded = decodeURIComponent(specifier)
+          assert(!decoded.includes("\\") && !decoded.includes("\0"))
+          const target = specifier.startsWith("/") ? path.resolve(output, "." + decoded) : path.resolve(path.dirname(from), decoded)
+          assert(inside(output, target), "Emitted import escapes output")
+          assert(/\.(?:m?js)$/.test(target), "Expected an emitted JavaScript module: " + target)
+          return target
+        }
+
+        function loader(node, file) {
+          const returned = functionReturn(node, 0)
+          assert(ts.isCallExpression(returned) && member(returned.expression, "then"), "Loader must return its default-export promise")
+          assert.equal(returned.arguments.length, 1)
+          const callback = unparen(returned.arguments[0])
+          const selected = functionReturn(callback, 1)
+          assert(ts.isIdentifier(callback.parameters[0].name), "Expected the imported namespace parameter")
+          assert(member(selected, "default") && ts.isIdentifier(unparen(selected.expression)))
+          assert.equal(unparen(selected.expression).text, callback.parameters[0].name.text)
+          let imported = unparen(returned.expression.expression)
+          let wrapper
+          if (!(ts.isCallExpression(imported) && imported.expression.kind === ts.SyntaxKind.ImportKeyword)) {
+            assert(ts.isCallExpression(imported), "Unrecognized import wrapper")
+            assert(ts.isIdentifier(imported.expression), "Expected the emitted Vite preload binding")
+            assert(imported.arguments.length === 2 || imported.arguments.length === 3)
+            wrapper = imported.expression.text
+            // Asset leaves have no dependencies. A nonempty/indeterminate preload list needs a reviewed grammar change.
+            const deps = unparen(imported.arguments[1])
+            assert(ts.isArrayLiteralExpression(deps) && deps.elements.length === 0, "Unexpected audio preload dependencies")
+            if (imported.arguments.length === 3) assert(importMetaURL(imported.arguments[2]))
+            imported = functionReturn(imported.arguments[0], 0)
+          }
+          const specifier = literalImport(imported)
+          let count = 0
+          function visit(current) {
+            if (ts.isCallExpression(current) && current.expression.kind === ts.SyntaxKind.ImportKeyword) count++
+            ts.forEachChild(current, visit)
+          }
+          visit(node)
+          assert.equal(count, 1, "Each audio loader must contain exactly one dynamic import")
+          return { specifier, target: resolveModule(file, specifier), wrapper: wrapper ?? null }
+        }
+
+        function leafModule(file) {
+          if (documents.has(file)) return documents.get(file)
+          const source = parse(file)
+          const locals = new Map()
+          const exports = new Map()
+          const add = (map, name, value) => {
+            assert(!map.has(name), "Ambiguous emitted binding: " + name)
+            map.set(name, value)
+          }
+          for (const statement of source.statements) {
+            if (ts.isEmptyStatement(statement)) continue
+            if (ts.isVariableStatement(statement)) {
+              assert(statement.declarationList.flags & ts.NodeFlags.Const, "URL leaves must use immutable constants")
+              for (const declaration of statement.declarationList.declarations) {
+                assert(ts.isIdentifier(declaration.name) && declaration.initializer, "Unsupported URL binding")
+                add(locals, declaration.name.text, { kind: "expression", node: declaration.initializer })
+                if (statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) {
+                  add(exports, declaration.name.text, { kind: "local", name: declaration.name.text })
+                }
+              }
+              continue
+            }
+            if (ts.isImportDeclaration(statement)) {
+              assert(ts.isStringLiteral(statement.moduleSpecifier) && statement.importClause && !statement.attributes)
+              const target = resolveModule(file, statement.moduleSpecifier.text)
+              if (statement.importClause.name) add(locals, statement.importClause.name.text, { kind: "import", target, name: "default" })
+              const clause = statement.importClause.namedBindings
+              if (clause) {
+                assert(ts.isNamedImports(clause), "Namespace imports are outside the closed URL grammar")
+                for (const item of clause.elements) add(locals, item.name.text, { kind: "import", target, name: item.propertyName?.text ?? item.name.text })
+              }
+              continue
+            }
+            if (ts.isExportAssignment(statement)) {
+              assert(!statement.isExportEquals)
+              add(exports, "default", { kind: "expression", node: statement.expression })
+              continue
+            }
+            if (ts.isExportDeclaration(statement)) {
+              assert(statement.exportClause && ts.isNamedExports(statement.exportClause) && !statement.attributes)
+              if (statement.moduleSpecifier) assert(ts.isStringLiteral(statement.moduleSpecifier))
+              for (const item of statement.exportClause.elements) {
+                add(exports, item.name.text, statement.moduleSpecifier
+                  ? { kind: "import", target: resolveModule(file, statement.moduleSpecifier.text), name: item.propertyName?.text ?? item.name.text }
+                  : { kind: "local", name: item.propertyName?.text ?? item.name.text })
+              }
+              continue
+            }
+            throw new Error("Effectful or unsupported URL-module statement in " + relative(file) + ": " + ts.SyntaxKind[statement.kind])
+          }
+          assert(!locals.has("URL"), "The URL intrinsic is shadowed")
+          const result = { source, locals, exports }
+          documents.set(file, result)
+          return result
+        }
+
+        function exportValue(file, exported, chain = [], visiting = new Set()) {
+          const key = file + "#" + exported
+          assert(!visiting.has(key), "Cyclic URL export")
+          visiting.add(key)
+          const module = leafModule(file)
+          const binding = module.exports.get(exported)
+          assert(binding, "Missing emitted export: " + key)
+          chain.push({ module: relative(file), exported, sha256: observedFiles.get(file).sha256 })
+          const localsVisiting = new Set()
+          function bindingValue(item) {
+            if (item.kind === "expression") return expression(item.node)
+            if (item.kind === "import") return exportValue(item.target, item.name, chain, visiting).value
+            assert.equal(item.kind, "local")
+            assert(!localsVisiting.has(item.name), "Cyclic URL constant")
+            localsVisiting.add(item.name)
+            const local = module.locals.get(item.name)
+            assert(local, "Unbound URL constant: " + item.name)
+            const result = bindingValue(local)
+            localsVisiting.delete(item.name)
+            return result
+          }
+          function expression(node) {
+            node = unparen(node)
+            if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return { text: node.text, basis: "document", module: file }
+            if (ts.isIdentifier(node)) return bindingValue({ kind: "local", name: node.text })
+            if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+              const left = expression(node.left)
+              const right = expression(node.right)
+              assert(left.text === "" || right.text === "", "Only the Vite empty-string URL concatenation is admitted")
+              return left.text === "" ? right : left
+            }
+            if (ts.isPropertyAccessExpression(node) && node.name.text === "href") {
+              const construct = unparen(node.expression)
+              assert(ts.isNewExpression(construct) && ts.isIdentifier(construct.expression) && construct.expression.text === "URL")
+              assert.equal(construct.arguments?.length, 2)
+              assert(ts.isStringLiteral(construct.arguments[0]) && importMetaURL(construct.arguments[1]))
+              const relativeURL = construct.arguments[0].text
+              assert(relativeURL && !/^[a-z][a-z0-9+.-]*:/i.test(relativeURL) && !relativeURL.startsWith("/") && !/[\\\0?#]/.test(relativeURL))
+              const resolved = new URL(relativeURL, pathToFileURL(file))
+              assert.equal(resolved.protocol, "file:")
+              return { text: resolved.href, basis: "module", module: file, relativeURL }
+            }
+            throw new Error("Nonconstant default URL in " + relative(file) + ": " + ts.SyntaxKind[node.kind])
+          }
+          const value = bindingValue(binding)
+          visiting.delete(key)
+          return { value, chain }
+        }
+
+        function bodyFor(value, htmlEntries) {
+          if (value.text.startsWith("data:")) {
+            const comma = value.text.indexOf(",")
+            assert(comma > 5)
+            const header = value.text.slice(5, comma)
+            const match = /^(audio\/(?:aac|x-aac))(;base64)?$/.exec(header)
+            assert(match, "Unexpected inline audio media type or parameters: " + header)
+            const payload = value.text.slice(comma + 1)
+            let bytes
+            if (match[2]) {
+              assert(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(payload), "Malformed inline base64")
+              bytes = Buffer.from(payload, "base64")
+              assert.equal(bytes.toString("base64"), payload)
+            } else {
+              const values = []
+              for (let index = 0; index < payload.length; index++) {
+                if (payload[index] === "%") {
+                  assert(/^[A-Fa-f0-9]{2}$/.test(payload.slice(index + 1, index + 3)))
+                  values.push(parseInt(payload.slice(index + 1, index + 3), 16))
+                  index += 2
+                } else {
+                  assert(payload.charCodeAt(index) < 128)
+                  values.push(payload.charCodeAt(index))
+                }
+              }
+              bytes = Buffer.from(values)
+            }
+            assert(bytes.length > 0)
+            return { bytes, url: { kind: "data", value: value.text, mediaType: match[1], encoding: match[2] ? "base64" : "percent" } }
+          }
+          const targets = new Set()
+          if (value.basis === "module") {
+            const url = new URL(value.text)
+            assert.equal(url.protocol, "file:")
+            assert(!url.search && !url.hash)
+            targets.add(fileURLToPath(url))
+          } else {
+            assert(!/^[a-z][a-z0-9+.-]*:/i.test(value.text) && !value.text.startsWith("//") && !/[\\\0?#]/.test(value.text), "Nonlocal audio URL")
+            const decoded = decodeURIComponent(value.text)
+            assert(!decoded.includes("\\") && !decoded.includes("\0"))
+            for (const html of htmlEntries) targets.add(value.text.startsWith("/")
+              ? path.resolve(output, "." + decoded)
+              : path.resolve(path.dirname(html), decoded))
+          }
+          assert.equal(targets.size, 1, "Audio URL resolves differently for its actual HTML entry points")
+          const target = [...targets][0]
+          assert(target.endsWith(".aac"), "Expected an emitted AAC body")
+          const bytes = readOutput(target)
+          return {
+            bytes,
+            url: {
+              kind: "file", value: value.text, basis: value.basis,
+              relativeToModule: value.relativeURL ?? null, resolved: relative(target),
+            },
+          }
+        }
+
+        function outputPaths(directory) {
+          const result = []
+          for (const entry of readdirSync(directory, { withFileTypes: true })) {
+            const file = path.join(directory, entry.name)
+            assert(!entry.isSymbolicLink(), "Symlink in emitted output: " + file)
+            if (entry.isDirectory()) result.push(...outputPaths(file))
+            else {
+              assert(entry.isFile(), "Unexpected output object")
+              result.push(file)
+            }
+          }
+          return result
+        }
+
+        function htmlModuleEntries(file) {
+          const html = readOutput(file).toString("utf8")
+          assert(!/<base\b/i.test(html), "Unreviewed HTML base URL")
+          const modules = []
+          for (const match of html.matchAll(/<script\b([^>]*)>[\s\S]*?<\/script\s*>/gi)) {
+            const attributes = new Map()
+            let remaining = match[1]
+            while (remaining.trim()) {
+              const attribute = /^\s*([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/.exec(remaining)
+              assert(attribute, "Unparsed script attributes")
+              const name = attribute[1].toLowerCase()
+              assert(!attributes.has(name), "Duplicate script attribute")
+              attributes.set(name, attribute[2] ?? attribute[3] ?? attribute[4] ?? "")
+              remaining = remaining.slice(attribute[0].length)
+            }
+            if (attributes.get("type") !== "module") continue
+            assert(attributes.has("src"), "Inline module script requires explicit static handling")
+            const src = attributes.get("src")
+            assert(!src.includes("&"), "HTML-encoded module src requires explicit decoding")
+            modules.push(resolveModule(file, src.startsWith("/") || src.startsWith(".") ? src : "./" + src))
+          }
+          assert(modules.length > 0, "No actual module script in " + relative(file))
+          return modules
+        }
+
+        try {
+          measured("real-linux-source-and-harness-admission", () => {
+            assert.equal(process.platform, "linux")
+            assert.equal(process.arch, "x64")
+            assert.equal(process.version, "v24.15.0")
+            assert.equal(process.env.GITHUB_ACTIONS, "true")
+            assert.equal(process.env.CI, "true")
+            assert(!process.env.GUARDRAIL_APPROVED && !process.env.ORCHESTRA_LOCAL_TESTS)
+            assert(!process.env.NODE_OPTIONS, "Builder heap configuration must not leak to the inventory")
+            assert([product, tree, snapshot].every((value) => /^[a-f0-9]{40}$/.test(value)))
+            assert.equal(git("rev-parse", "HEAD"), product)
+            assert.equal(git("rev-parse", "HEAD^{tree}"), tree)
+            assert.equal(git("show", "-s", "--format=%P", snapshot), product)
+            assert.equal(git("diff", "--name-only", product, snapshot), ".github/workflows/modular-audio-qualification.yml")
+            assert.equal(git("status", "--porcelain=v1", "--untracked-files=no"), "")
+            assert(inside(temporary, realpathSync(fileURLToPath(import.meta.url))))
+            assert(!inside(root, temporary) && root !== temporary)
+            assert(!process.env.ORCHESTRA_CHANNEL, "Use the same default dev channel as the approved owner build")
+            assert(!process.env.ORCHESTRA_FAST_BUILD, "Do not change the canonical renderer build mode")
+            const require = createRequire(path.join(root, "package.json"))
+            const compilerPath = require.resolve("typescript")
+            ts = require(compilerPath)
+            const manifest = JSON.parse(regular(root, path.join(root, "package.json")).toString("utf8"))
+            assert.equal(ts.version, manifest.workspaces.catalog.typescript)
+            assert.equal(ts.version, "5.8.2")
+            receipt.compiler = { version: ts.version, path: relative(compilerPath), sha256: sha256(readFileSync(compilerPath)) }
+            return { sourceClean: true, uiBundlesExecuted: false, compiler: ts.version }
+          })
+          measured("frozen-public-source-and-all-45-aac-bodies", () => {
+            const sources = {
+              "packages/ui/src/audio.ts": "f5a0778e590f244e11ee7e911f091e1fc731f631",
+              "packages/ui/package.json": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+              "packages/app-shell/src/utils/sound.ts": "38779b6697fc989e0dbb13c29f0f16e76ab58227",
+              "packages/app-shell/package.json": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+              "packages/app-shell/vite.js": "ac66db691ad92751802a0cd5c0f4cf90084098df",
+              "apps/web/package.json": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+              "apps/web/vite.config.ts": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+              "apps/desktop/package.json": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+              "apps/desktop/electron.vite.config.ts": "b2657119bc53cd19dbcb1dea139045d37adc433d",
+              "apps/desktop/scripts/prebuild.ts": "0943d4b9ca6a76d98de6570b4b270656a2149e17",
+              ".github/actions/setup-bun/action.yml": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+              ".github/actions/omni-binaries/action.yml": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+            }
+            for (const [name, pin] of Object.entries(sources)) {
+              const bytes = regular(root, path.join(root, name))
+              assert.equal(blob(bytes), pin, "Source pin differs: " + name)
+              assert.equal(git("rev-parse", product + ":" + name), pin)
+              receipt.sourceFiles.push({ path: name, gitBlob: pin, sha256: sha256(bytes), bytes: bytes.length })
+            }
+            const ui = JSON.parse(regular(root, path.join(root, "packages/ui/package.json")).toString("utf8"))
+            assert.equal(ui.exports["./audio"], "./src/audio.ts")
+            const publicAudio = createRequire(path.join(root, "packages/app-shell/package.json")).resolve("@orchestra/ui/audio")
+            assert.equal(realpathSync(publicAudio), path.join(root, "packages/ui/src/audio.ts"))
+            receipt.publicAudio = { specifier: "@orchestra/ui/audio", resolved: relative(publicAudio), gitBlob: sources["packages/ui/src/audio.ts"] }
+            const inventoryBytes = regular(temporary, path.join(temporary, "modular-audio-source-pins.json"))
+            assert.equal(sha256(inventoryBytes), "a02e27017b8dd98870ec4f5712d7a53842af859b775ebec4ac08cd3e734a9a10")
+            const inventory = JSON.parse(inventoryBytes.toString("utf8"))
+            assert.equal(inventory.count, 45)
+            assert.equal(inventory.files.length, 45)
+            const directory = "packages/ui/src/assets/audio/"
+            const tracked = git("ls-tree", "-r", "--name-only", product, "--", directory).split("\n").filter((name) => name.endsWith(".aac")).sort()
+            assert.deepEqual(tracked, inventory.files.map((item) => item.path).sort(), "Source AAC set changed")
+            for (const item of inventory.files) {
+              assert(item.path.startsWith(directory) && !item.path.slice(directory.length).includes("/"))
+              const bytes = regular(root, path.join(root, item.path))
+              assert.equal(bytes.length, item.bytes, "Source AAC byte size differs")
+              assert.equal(blob(bytes), item.gitBlob, "Source AAC blob differs")
+              assert.equal(git("rev-parse", product + ":" + item.path), item.gitBlob)
+              const key = "./assets/audio/" + path.basename(item.path)
+              assert(!expected.has(key))
+              expected.set(key, { ...item, key, sha256: sha256(bytes) })
+            }
+            receipt.assets = [...expected.values()]
+            return { count: expected.size, bytes: [...expected.values()].reduce((sum, item) => sum + item.bytes, 0), publicExport: true }
+          })
+          measured("actual-html-and-emitted-lazy-import-graph", () => {
+            output = path.join(root, surface === "web" ? "apps/web/dist" : "apps/desktop/out/renderer")
+            assert.equal(realpathSync(output), output)
+            assert(lstatSync(output).isDirectory() && !lstatSync(output).isSymbolicLink())
+            const htmlFiles = (surface === "web" ? ["index.html"] : ["index.html", "live/index.html"]).map((name) => path.join(output, name))
+            const graph = new Map()
+            const candidates = []
+            let indeterminateDynamicImports = 0
+            const allFiles = outputPaths(output)
+            for (const file of allFiles.filter((name) => /\.(?:m?js)$/.test(name))) {
+              const source = parse(file)
+              const edges = new Set()
+              function visit(node) {
+                if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) {
+                  assert(ts.isStringLiteral(node.moduleSpecifier))
+                  const specifier = node.moduleSpecifier.text
+                  if (specifier.startsWith(".") || specifier.startsWith("/")) edges.add(resolveModule(file, specifier))
+                }
+                if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+                  const argument = node.arguments[0]
+                  if (node.arguments.length === 1 && (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument))) {
+                    const specifier = argument.text
+                    if (specifier.startsWith(".") || specifier.startsWith("/")) edges.add(resolveModule(file, specifier))
+                  } else indeterminateDynamicImports++
+                }
+                if (ts.isObjectLiteralExpression(node) && node.properties.some((property) => property.name && expected.has(nameOf(property.name)))) {
+                  const keys = node.properties.map((property) => property.name && nameOf(property.name))
+                  assert.deepEqual([...keys].sort(), [...expected.keys()].sort(), "Partial, duplicate, or extra emitted registry keys")
+                  const rows = node.properties.map((property) => {
+                    assert(ts.isPropertyAssignment(property), "Lazy registry property is not an assignment")
+                    const key = nameOf(property.name)
+                    return { key, ...loader(property.initializer, file) }
+                  })
+                  const position = source.getLineAndCharacterOfPosition(node.getStart(source))
+                  candidates.push({ file, start: node.getStart(source), line: position.line + 1, rows })
+                }
+                ts.forEachChild(node, visit)
+              }
+              visit(source)
+              graph.set(file, edges)
+            }
+            assert(candidates.length > 0, "No emitted 45-key lazy audio registry")
+            const entryPaths = new Map()
+            for (const html of htmlFiles) {
+              const starts = htmlModuleEntries(html)
+              const reached = new Map(starts.map((file) => [file, [html, file]]))
+              const queue = [...starts]
+              while (queue.length) {
+                const current = queue.shift()
+                assert(graph.has(current), "Missing JavaScript graph node: " + relative(current))
+                for (const next of graph.get(current)) {
+                  assert(graph.has(next), "Missing emitted import target: " + relative(next))
+                  if (!reached.has(next)) {
+                    reached.set(next, [...reached.get(current), next])
+                    queue.push(next)
+                  }
+                }
+              }
+              entryPaths.set(html, reached)
+            }
+            receipt.output = relative(output)
+            receipt.graph = {
+              javascriptFiles: graph.size,
+              localLiteralEdges: [...graph.values()].reduce((sum, edges) => sum + edges.size, 0),
+              indeterminateDynamicImports,
+              entries: [...entryPaths].map(([html, reached]) => ({ html: relative(html), reachableModules: reached.size })),
+              basis: "TypeScript AST of actual emitted static, re-export, and literal dynamic imports",
+            }
+            for (const candidate of candidates) {
+              const htmlEntries = htmlFiles.filter((html) => entryPaths.get(html).has(candidate.file))
+              assert(htmlEntries.length > 0, "Orphan audio registry is not evidence for the application")
+              const registry = {
+                file: relative(candidate.file), sha256: observedFiles.get(candidate.file).sha256,
+                start: candidate.start, line: candidate.line,
+                entryPaths: htmlEntries.map((html) => entryPaths.get(html).get(candidate.file).map(relative)),
+                rows: [],
+              }
+              receipt.registries.push(registry)
+              for (const item of candidate.rows) {
+                const original = expected.get(item.key)
+                const resolved = exportValue(item.target, "default")
+                const actual = bodyFor(resolved.value, htmlEntries)
+                assert.equal(actual.bytes.length, original.bytes, "Emitted audio size mismatch: " + item.key)
+                assert.equal(sha256(actual.bytes), original.sha256, "Emitted audio SHA-256 mismatch: " + item.key)
+                assert.equal(blob(actual.bytes), original.gitBlob, "Emitted audio Git blob mismatch: " + item.key)
+                registry.rows.push({
+                  key: item.key, source: original.path, sourceGitBlob: original.gitBlob,
+                  dynamicImport: item.specifier, importedModule: relative(item.target), preloadBinding: item.wrapper,
+                  defaultExportChain: resolved.chain, defaultURL: actual.url,
+                  bytes: actual.bytes.length, sha256: sha256(actual.bytes), matchedSource: true,
+                })
+              }
+              assert.equal(registry.rows.length, 45)
+              registry.inlineCount = registry.rows.filter((row) => row.defaultURL.kind === "data").length
+              registry.fileCount = registry.rows.filter((row) => row.defaultURL.kind === "file").length
+              assert(registry.inlineCount > 0 && registry.fileCount > 0, "Both inline and external emitted AAC bodies must be covered")
+            }
+            assert(receipt.registries.some((registry) => registry.entryPaths.some((parts) => parts[0] === relative(htmlFiles[0]))), "The main application entry must reach an audio registry")
+            return { registries: receipt.registries.length, keysPerRegistry: 45, mappedBodies: receipt.registries.reduce((sum, registry) => sum + registry.rows.length, 0) }
+          })
+          measured("unchanged-source-and-emitted-evidence", () => {
+            for (const [file, before] of observedFiles) {
+              const bytes = regular(output, file)
+              assert.equal(bytes.length, before.bytes)
+              assert.equal(sha256(bytes), before.sha256)
+            }
+            for (const item of receipt.assets) assert.equal(sha256(regular(root, path.join(root, item.path))), item.sha256)
+            const selectedFiles = new Set()
+            for (const registry of receipt.registries) {
+              selectedFiles.add(path.join(root, registry.file))
+              for (const chain of registry.entryPaths) for (const name of chain) selectedFiles.add(path.join(root, name))
+              for (const row of registry.rows) {
+                for (const leaf of row.defaultExportChain) selectedFiles.add(path.join(root, leaf.module))
+                if (row.defaultURL.kind === "file") selectedFiles.add(path.join(root, row.defaultURL.resolved))
+              }
+            }
+            receipt.retainedBytes = []
+            for (const file of [...selectedFiles].sort()) {
+              const bytes = regular(output, file)
+              const destination = path.join(evidence, surface + "-emitted", path.relative(output, file))
+              assert(inside(evidence, destination))
+              mkdirSync(path.dirname(destination), { recursive: true })
+              writeFileSync(destination, bytes, { flag: "wx" })
+              assert.equal(sha256(regular(evidence, destination)), observedFiles.get(file).sha256)
+              receipt.retainedBytes.push({ source: relative(file), artifactPath: path.relative(evidence, destination), bytes: bytes.length, sha256: sha256(bytes) })
+            }
+            for (const item of receipt.assets) {
+              const bytes = regular(root, path.join(root, item.path))
+              const destination = path.join(evidence, surface + "-source", path.basename(item.path))
+              mkdirSync(path.dirname(destination), { recursive: true })
+              writeFileSync(destination, bytes, { flag: "wx" })
+              assert.equal(sha256(regular(evidence, destination)), item.sha256)
+              receipt.retainedBytes.push({ source: item.path, artifactPath: path.relative(evidence, destination), bytes: bytes.length, sha256: item.sha256 })
+            }
+            assert.equal(git("status", "--porcelain=v1", "--untracked-files=no"), "")
+            assert.equal(git("rev-parse", "HEAD"), product)
+            assert.equal(git("rev-parse", "HEAD^{tree}"), tree)
+            return { outputFilesRead: observedFiles.size, retainedFiles: receipt.retainedBytes.length, trackedProductClean: true }
+          })
+          assert.equal(receipt.cases.length, 4)
+          assert(receipt.cases.every((item) => item.status === "passed"))
+          receipt.status = "passed"
+        } catch (error) {
+          receipt.status = "failed"
+          receipt.error = String(error.stack ?? error)
+          process.exitCode = 1
+        } finally {
+          receipt.completedAt = new Date().toISOString()
+          receipt.outputFiles = [...observedFiles.values()].sort((a, b) => a.path.localeCompare(b.path))
+          writeFileSync(path.join(evidence, surface + "-audio-inventory.json"), JSON.stringify(receipt, null, 2) + "\n")
+          console.log(JSON.stringify({
+            surface, status: receipt.status, product, tree, snapshot, cases: receipt.cases,
+            registries: receipt.registries.map((registry) => ({
+              file: registry.file, rows: registry.rows.length, inline: registry.inlineCount, fileBodies: registry.fileCount,
+            })),
+            error: receipt.error ?? null,
+          }, null, 2))
+        }
+        MODULAR_MODULAR_EMITTED_AUDIO_MJS
+    - name: Materialize modular-audio-source-pins.json outside the product
+      id: asset_pins
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-audio-source-pins.json" <<'MODULAR_MODULAR_AUDIO_SOURCE_PINS_JSON'
+        {
+          "sourceBasis": "23fb4498f8221a8e9c45dfcb6bc2bd93f7bca98e",
+          "tree": "6753513ebbbf061ef0cd7a276534c2fff867f41d",
+          "frozenInventory": "desktop-app-ui/audio-source-pins.json",
+          "count": 45,
+          "files": [
+            {
+              "path": "packages/ui/src/assets/audio/alert-01.aac",
+              "gitBlob": "dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e",
+              "bytes": 6304
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-02.aac",
+              "gitBlob": "008bc4f700972feee14a696126b691efadae1837",
+              "bytes": 4688
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-03.aac",
+              "gitBlob": "bd977d4afb3dac2df7bd4b8c6200f67c5b767c06",
+              "bytes": 1605
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-04.aac",
+              "gitBlob": "a1d6cdcc71c1e7a69871eae0dd824aed5014b5fe",
+              "bytes": 5317
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-05.aac",
+              "gitBlob": "185d7372d8f10f28fd24cf61d3be842c424b4d2c",
+              "bytes": 5207
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-06.aac",
+              "gitBlob": "8da19b7d8d6bfb67cb6b414d8d992fd851039c71",
+              "bytes": 7407
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-07.aac",
+              "gitBlob": "6cfd9533e86239654d68fccacf21634168600b52",
+              "bytes": 5186
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-08.aac",
+              "gitBlob": "880387150105c4ac3b622d490395c7588e1a37fa",
+              "bytes": 6321
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-09.aac",
+              "gitBlob": "13662cdd50775a3a690fa24a613a3ba1e252feaf",
+              "bytes": 3835
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-10.aac",
+              "gitBlob": "9720f0b79aeec2e592d41753170bf2f3bcf7b97d",
+              "bytes": 6686
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-01.aac",
+              "gitBlob": "d5ece46f1d1ccdc9b4c3d4b75c47584554c534db",
+              "bytes": 3065
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-02.aac",
+              "gitBlob": "2bf272c1ac777baeb2b0130501c47ea4050b3f30",
+              "bytes": 4011
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-03.aac",
+              "gitBlob": "5011f12d1034394a1a2e4c47e2e01656defcb001",
+              "bytes": 4385
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-04.aac",
+              "gitBlob": "af6fd3c0a3f290cdb0ffc296dc0b08968fd6068a",
+              "bytes": 5578
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-05.aac",
+              "gitBlob": "75ce28a8c418819ed61b0f3bb57f10d794c10023",
+              "bytes": 3830
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-06.aac",
+              "gitBlob": "1aa68df769f223696a761b00aab786e1141a116d",
+              "bytes": 5615
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-07.aac",
+              "gitBlob": "47d0e602a1a1d51308ef3fa093dddc42662bf2f1",
+              "bytes": 4036
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-08.aac",
+              "gitBlob": "ce6c3cffd3caf3230b506921388cb4292f4ac107",
+              "bytes": 5301
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-09.aac",
+              "gitBlob": "450bc5e747c4d5304fab92fc8050bba866376bbd",
+              "bytes": 12087
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-10.aac",
+              "gitBlob": "50076b3c91d40629b79e6f759d389361505185e2",
+              "bytes": 3206
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-01.aac",
+              "gitBlob": "b55a4dc4e3d324e6aa0df3dad5c8c0417e766bfc",
+              "bytes": 1760
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-02.aac",
+              "gitBlob": "efa349ec1c6ccf428f563e1e7330f341823993f2",
+              "bytes": 4186
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-03.aac",
+              "gitBlob": "f9650c8e49518feed23d69fdb7b433db813415b9",
+              "bytes": 3768
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-04.aac",
+              "gitBlob": "0abd12f29790f971d005fc72093e94cbe8a928d3",
+              "bytes": 1875
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-05.aac",
+              "gitBlob": "2352663343b8f4336eda09257d4b056cf6376877",
+              "bytes": 4797
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-06.aac",
+              "gitBlob": "7e5b66ecd900de06c58ee27f0f6d57f7950857b9",
+              "bytes": 2812
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-07.aac",
+              "gitBlob": "80b5b02c01c7dd3cdf3f22812222205d5acae7c5",
+              "bytes": 2095
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-08.aac",
+              "gitBlob": "96e92f99f995525ef44d6594b4df38951445ade8",
+              "bytes": 4240
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-09.aac",
+              "gitBlob": "d3e545be376afbeb25fa80d4e38ee21b172c579c",
+              "bytes": 2994
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-10.aac",
+              "gitBlob": "798291aadbe013f11543c76659476d7192feaf9f",
+              "bytes": 2302
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-11.aac",
+              "gitBlob": "64caccf36a6643a93f9b50554fcca2deed7442b0",
+              "bytes": 5767
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-12.aac",
+              "gitBlob": "39ec243b551e925b238f5fd49a4f3a30f8a04a23",
+              "bytes": 5722
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-01.aac",
+              "gitBlob": "8bb6abf28c28f871811367081c1af61944c7c42a",
+              "bytes": 3888
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-02.aac",
+              "gitBlob": "577a9e7f5a400b1ac6cae7e8fa46c232a2e3d103",
+              "bytes": 3542
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-03.aac",
+              "gitBlob": "934f19ce706e421022176377e9b7487097c7cbae",
+              "bytes": 5310
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-04.aac",
+              "gitBlob": "3447c27341077150c44a95026c9d07bff9ba9e7f",
+              "bytes": 4667
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-05.aac",
+              "gitBlob": "6d20a1a0c6a84298f4134f08a6ebf2dfd28a45df",
+              "bytes": 3461
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-06.aac",
+              "gitBlob": "5f68ade43fa204ab2eb77182ac44d34510d3ea17",
+              "bytes": 4282
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-07.aac",
+              "gitBlob": "895c06f9bb75366aca3019075e393891f26d23e8",
+              "bytes": 4627
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-01.aac",
+              "gitBlob": "fd300404f7f09b3bd2821f949c77bed83159f38a",
+              "bytes": 4419
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-02.aac",
+              "gitBlob": "68ae153a6e95dad9b0c6f649b4412c577d2f2bdb",
+              "bytes": 3767
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-03.aac",
+              "gitBlob": "6d5d968f80bd21aac7c4c85146030fbfcf497810",
+              "bytes": 7180
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-04.aac",
+              "gitBlob": "d3e88fe958d06260646acf522dbfcdd4dc5a4d4e",
+              "bytes": 8376
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-05.aac",
+              "gitBlob": "3613c5d782e2e6c5b3fc1c551a8e097011a6cb74",
+              "bytes": 5423
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-06.aac",
+              "gitBlob": "15786225db15f539ab0a05c7834857317f2cb598",
+              "bytes": 2878
+            }
+          ]
+        }
+        MODULAR_MODULAR_AUDIO_SOURCE_PINS_JSON
+    - name: Install canonical pinned Bun and frozen dependencies with Node 24
+      id: setup
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+    - name: Record and verify canonical installed toolchain
+      id: runtime
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+        bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+        node = subprocess.check_output(["node", "--version"], text=True).strip()
+        receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        assert bun == expected and node == "v24.15.0"
+        assert not os.environ.get("NODE_OPTIONS")
+        PY
+    - name: Require fresh canonical build output and unchanged build policy
+      id: fresh
+      env:
+        QUAL_AUDIO_SURFACE: web
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        surface = os.environ["QUAL_AUDIO_SURFACE"]
+        directory = root / "apps" / surface
+        output = directory / ("dist" if surface == "web" else "out")
+        assert not output.exists() and not output.is_symlink(), "A fresh checkout must have no previous build output"
+        package = json.loads((directory / "package.json").read_text())
+        assert package["scripts"]["build"] == ("vite build" if surface == "web" else "electron-vite build")
+        if surface == "desktop": assert package["scripts"]["prebuild"] == "bun ./scripts/prebuild.ts"
+        keys = ["NODE_OPTIONS", "ORCHESTRA_CHANNEL", "ORCHESTRA_FAST_BUILD", "ORCHESTRA_CLI_PREBUILT_DIR", "RUST_TARGET"]
+        values = {key: os.environ.get(key) for key in keys}
+        assert not any(values.values()), "Keep the approved canonical default build policy"
+        receipt = {"surface": surface, "outputBeforeBuild": "absent", "build": package["scripts"]["build"],
+                   "prebuild": package["scripts"].get("prebuild"), "environment": values,
+                   "viteMode": "production (canonical build command)", "channel": "dev (canonical default)",
+                   "product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "snapshot": os.environ["GITHUB_SHA"]}
+        target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence/build-policy.json"
+        target.write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        PY
+    - name: Run canonical Web production build
+      id: build
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-audio-command.sh" web-build apps/web bun run build
+    - name: Map all 45 lazy imports to actual default URLs and source-identical AAC bodies
+      id: inventory
+      if: always() && steps.build.outcome == 'success'
+      continue-on-error: true
+      timeout-minutes: 5
+      run: bash "$RUNNER_TEMP/modular-audio-command.sh" web-inventory . node "$RUNNER_TEMP/modular-emitted-audio.mjs" web
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: |
+          {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "command_helper": "${{ steps.command_helper.outcome }}", "audio_helper": "${{ steps.audio_helper.outcome }}", "asset_pins": "${{ steps.asset_pins.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "fresh": "${{ steps.fresh.outcome }}", "build": "${{ steps.build.outcome }}", "inventory": "${{ steps.inventory.outcome }}"}
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess, sys
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence"
+        directory.mkdir(parents=True, exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                  "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+        (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert not source["trackedStatus"], "Tracked product changed during qualification"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+        PY
+    - name: Retain actual emitted bytes, complete maps and command receipts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-audio-web-${{ github.run_attempt }}
+        if-no-files-found: error
+        retention-days: 7
+        path: ${{ runner.temp }}/modular-audio-evidence/
+  desktop:
+    name: Desktop production audio inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+    - name: Checkout the exact product
+      id: checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        ref: ${{ env.QUAL_PRODUCT_SHA }}
+        fetch-depth: '0'
+        persist-credentials: 'false'
+    - name: Admit product and workflow snapshot identities
+      id: pins
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, re, subprocess
+        evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        expected = {"product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "base": os.environ["QUAL_BASE_SHA"]}
+        observed = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                    "liveDev": git("rev-parse", "origin/dev"), "snapshot": os.environ["GITHUB_SHA"],
+                    "snapshotParents": git("show", "-s", "--format=%P", os.environ["GITHUB_SHA"]).split(),
+                    "snapshotTree": git("rev-parse", os.environ["GITHUB_SHA"] + "^{tree}"),
+                    "snapshotDelta": git("diff", "--name-only", expected["product"], os.environ["GITHUB_SHA"]).splitlines(),
+                    "mergeBase": git("merge-base", "HEAD", "origin/dev"),
+                    "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"expected": expected, "observed": observed, "runnerOS": os.environ["RUNNER_OS"],
+                   "runnerArch": os.environ["RUNNER_ARCH"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+        (evidence / "source-admission.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert os.environ["RUNNER_OS"] == "Linux" and os.environ["RUNNER_ARCH"] == "X64"
+        assert os.environ["GITHUB_ACTIONS"] == "true" and os.environ["CI"] == "true"
+        assert not os.environ.get("GUARDRAIL_APPROVED") and not os.environ.get("ORCHESTRA_LOCAL_TESTS")
+        assert all(re.fullmatch(r"[a-f0-9]{40}", value) for value in expected.values())
+        assert re.fullmatch(r"[a-f0-9]{40}", observed["snapshot"])
+        assert observed["product"] == expected["product"], "Product HEAD differs from pin"
+        assert observed["tree"] == expected["tree"], "Product tree differs from pin"
+        assert observed["liveDev"] == expected["base"], "Live dev changed: reread and repin"
+        assert observed["mergeBase"] == expected["base"], "Product does not contain the pinned dev baseline"
+        assert observed["snapshotParents"] == [expected["product"]], "Snapshot must be one child of P"
+        assert observed["snapshotDelta"] == [".github/workflows/modular-audio-qualification.yml"]
+        assert observed["trackedStatus"] == "", "Tracked product is dirty before execution"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        PY
+    - name: Materialize modular-audio-command.sh outside the product
+      id: command_helper
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-audio-command.sh" <<'MODULAR_MODULAR_AUDIO_COMMAND_SH'
+        #!/usr/bin/env bash
+        set -euo pipefail
+        name="$1"
+        relative="$2"
+        shift 2
+        [[ "$name" =~ ^[a-z0-9-]+$ ]]
+        directory="$(realpath "$GITHUB_WORKSPACE/$relative")"
+        [[ "$directory" == "$GITHUB_WORKSPACE" || "$directory" == "$GITHUB_WORKSPACE/"* ]]
+        evidence="$RUNNER_TEMP/modular-audio-evidence/commands"
+        mkdir -p "$evidence"
+        started="$(date -u +%FT%TZ)"
+        set +e
+        (cd "$directory" && "$@") > "$evidence/$name.stdout" 2> "$evidence/$name.stderr"
+        status="$?"
+        set -e
+        finished="$(date -u +%FT%TZ)"
+        python3 - "$name" "$relative" "$status" "$started" "$finished" "$@" <<'PY'
+        import hashlib, json, os, pathlib, sys
+        name, relative, status, started, finished, *argv = sys.argv[1:]
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence" / "commands"
+        def output(stream):
+            target = directory / (name + "." + stream)
+            data = target.read_bytes()
+            return {"path": str(target), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        receipt = {"name": name, "product": os.environ["QUAL_PRODUCT_SHA"], "productTree": os.environ["QUAL_PRODUCT_TREE"],
+                   "snapshot": os.environ["GITHUB_SHA"], "cwd": str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / relative),
+                   "argv": argv, "started": started, "finished": finished, "exitCode": int(status),
+                   "stdout": output("stdout"), "stderr": output("stderr")}
+        (directory / (name + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps({"event": "canonical-command", "name": name, "exitCode": int(status), "argv": argv}))
+        PY
+        cat "$evidence/$name.stdout"
+        cat "$evidence/$name.stderr" >&2
+        exit "$status"
+        MODULAR_MODULAR_AUDIO_COMMAND_SH
+    - name: Materialize modular-emitted-audio.mjs outside the product
+      id: audio_helper
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-emitted-audio.mjs" <<'MODULAR_MODULAR_EMITTED_AUDIO_MJS'
+        // Qualification only. Parse actual build output; never import or evaluate a UI bundle.
+        import assert from "node:assert/strict"
+        import { execFileSync } from "node:child_process"
+        import { createHash } from "node:crypto"
+        import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs"
+        import { createRequire } from "node:module"
+        import path from "node:path"
+        import { fileURLToPath, pathToFileURL } from "node:url"
+
+        const root = realpathSync(process.env.GITHUB_WORKSPACE)
+        const temporary = realpathSync(process.env.RUNNER_TEMP)
+        const evidence = path.join(temporary, "modular-audio-evidence")
+        mkdirSync(evidence, { recursive: true })
+        const surface = process.argv[2]
+        assert(["web", "desktop"].includes(surface), "Specify exactly web or desktop")
+        assert.equal(process.argv.length, 3)
+        const product = process.env.QUAL_PRODUCT_SHA
+        const tree = process.env.QUAL_PRODUCT_TREE
+        const snapshot = process.env.GITHUB_SHA
+        const receipt = {
+          surface, product, tree, snapshot, node: process.version, startedAt: new Date().toISOString(),
+          status: "running", cases: [], sourceFiles: [], registries: [], outputFiles: [],
+          limits: [
+            "This is a static inventory of actual canonical build output, not UI execution in Node.",
+            "HTML reachability is the syntactic static/dynamic import graph, not a claim that all UI branches ran.",
+            "The separate complete production Settings suite supplies the real alert-01 media response proof.",
+            "This does not claim audible speakers or an installed Desktop application.",
+          ],
+        }
+        const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex")
+        const blob = (bytes) => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+        const git = (...args) => execFileSync("git", ["--no-replace-objects", ...args], { cwd: root, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 }).trim()
+        const relative = (file) => path.relative(root, file).split(path.sep).join("/")
+        const inside = (parent, file) => file !== parent && !path.relative(parent, file).startsWith(".." + path.sep) &&
+          path.relative(parent, file) !== ".." && !path.isAbsolute(path.relative(parent, file))
+
+        function regular(parent, file) {
+          assert(inside(parent, file), "Path escapes its admitted root: " + file)
+          let current = parent
+          const parts = path.relative(parent, file).split(path.sep)
+          for (let index = 0; index < parts.length; index++) {
+            current = path.join(current, parts[index])
+            const stat = lstatSync(current)
+            assert(!stat.isSymbolicLink(), "Symbolic path component: " + current)
+            assert(index === parts.length - 1 ? stat.isFile() : stat.isDirectory(), "Unexpected path kind: " + current)
+          }
+          assert.equal(realpathSync(file), file)
+          return readFileSync(file)
+        }
+
+        function measured(name, body) {
+          const item = { name, status: "running" }
+          receipt.cases.push(item)
+          try {
+            const result = body()
+            item.status = "passed"
+            if (result !== undefined) item.result = result
+            return result
+          } catch (error) {
+            item.status = "failed"
+            item.error = String(error)
+            throw error
+          }
+        }
+
+        let ts
+        let output
+        const documents = new Map()
+        const expected = new Map()
+        const observedFiles = new Map()
+
+        function readOutput(file) {
+          const bytes = regular(output, file)
+          const value = { path: relative(file), bytes: bytes.length, sha256: sha256(bytes) }
+          if (observedFiles.has(file)) assert.deepEqual(value, observedFiles.get(file), "Build output changed while being read")
+          observedFiles.set(file, value)
+          return bytes
+        }
+
+        function parse(file, bytes = readOutput(file)) {
+          const source = ts.createSourceFile(file, bytes.toString("utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
+          assert.equal(source.parseDiagnostics.length, 0, "Unparsed JavaScript: " + relative(file))
+          return source
+        }
+
+        function unparen(node) {
+          while (ts.isParenthesizedExpression(node)) node = node.expression
+          return node
+        }
+
+        function nameOf(node) {
+          if (ts.isIdentifier(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+          if (ts.isComputedPropertyName(node) && ts.isStringLiteral(node.expression)) return node.expression.text
+        }
+
+        function member(node, property) {
+          node = unparen(node)
+          return (ts.isPropertyAccessExpression(node) && node.name.text === property) ||
+            (ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) && node.argumentExpression.text === property)
+        }
+
+        function functionReturn(node, parameters) {
+          node = unparen(node)
+          assert(ts.isArrowFunction(node) || ts.isFunctionExpression(node), "Lazy loader must be a function")
+          assert(!node.asteriskToken && !node.modifiers?.some((m) => m.kind === ts.SyntaxKind.AsyncKeyword))
+          assert.equal(node.parameters.length, parameters)
+          for (const param of node.parameters) assert(!param.dotDotDotToken && !param.initializer)
+          if (!ts.isBlock(node.body)) return unparen(node.body)
+          assert.equal(node.body.statements.length, 1, "Function body must be a single return")
+          assert(ts.isReturnStatement(node.body.statements[0]) && node.body.statements[0].expression)
+          return unparen(node.body.statements[0].expression)
+        }
+
+        function literalImport(node) {
+          node = unparen(node)
+          assert(ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+          assert.equal(node.arguments.length, 1)
+          assert(ts.isStringLiteral(node.arguments[0]) || ts.isNoSubstitutionTemplateLiteral(node.arguments[0]))
+          return node.arguments[0].text
+        }
+
+        function importMetaURL(node) {
+          node = unparen(node)
+          return ts.isPropertyAccessExpression(node) && node.name.text === "url" &&
+            ts.isMetaProperty(node.expression) && node.expression.keywordToken === ts.SyntaxKind.ImportKeyword &&
+            node.expression.name.text === "meta"
+        }
+
+        function resolveModule(from, specifier) {
+          assert(typeof specifier === "string" && specifier.length > 0)
+          assert(!/[?#\\\0]/.test(specifier), "Unexpected import URL suffix: " + specifier)
+          assert(specifier.startsWith("./") || specifier.startsWith("../") || specifier.startsWith("/"), "Nonlocal emitted import: " + specifier)
+          const decoded = decodeURIComponent(specifier)
+          assert(!decoded.includes("\\") && !decoded.includes("\0"))
+          const target = specifier.startsWith("/") ? path.resolve(output, "." + decoded) : path.resolve(path.dirname(from), decoded)
+          assert(inside(output, target), "Emitted import escapes output")
+          assert(/\.(?:m?js)$/.test(target), "Expected an emitted JavaScript module: " + target)
+          return target
+        }
+
+        function loader(node, file) {
+          const returned = functionReturn(node, 0)
+          assert(ts.isCallExpression(returned) && member(returned.expression, "then"), "Loader must return its default-export promise")
+          assert.equal(returned.arguments.length, 1)
+          const callback = unparen(returned.arguments[0])
+          const selected = functionReturn(callback, 1)
+          assert(ts.isIdentifier(callback.parameters[0].name), "Expected the imported namespace parameter")
+          assert(member(selected, "default") && ts.isIdentifier(unparen(selected.expression)))
+          assert.equal(unparen(selected.expression).text, callback.parameters[0].name.text)
+          let imported = unparen(returned.expression.expression)
+          let wrapper
+          if (!(ts.isCallExpression(imported) && imported.expression.kind === ts.SyntaxKind.ImportKeyword)) {
+            assert(ts.isCallExpression(imported), "Unrecognized import wrapper")
+            assert(ts.isIdentifier(imported.expression), "Expected the emitted Vite preload binding")
+            assert(imported.arguments.length === 2 || imported.arguments.length === 3)
+            wrapper = imported.expression.text
+            // Asset leaves have no dependencies. A nonempty/indeterminate preload list needs a reviewed grammar change.
+            const deps = unparen(imported.arguments[1])
+            assert(ts.isArrayLiteralExpression(deps) && deps.elements.length === 0, "Unexpected audio preload dependencies")
+            if (imported.arguments.length === 3) assert(importMetaURL(imported.arguments[2]))
+            imported = functionReturn(imported.arguments[0], 0)
+          }
+          const specifier = literalImport(imported)
+          let count = 0
+          function visit(current) {
+            if (ts.isCallExpression(current) && current.expression.kind === ts.SyntaxKind.ImportKeyword) count++
+            ts.forEachChild(current, visit)
+          }
+          visit(node)
+          assert.equal(count, 1, "Each audio loader must contain exactly one dynamic import")
+          return { specifier, target: resolveModule(file, specifier), wrapper: wrapper ?? null }
+        }
+
+        function leafModule(file) {
+          if (documents.has(file)) return documents.get(file)
+          const source = parse(file)
+          const locals = new Map()
+          const exports = new Map()
+          const add = (map, name, value) => {
+            assert(!map.has(name), "Ambiguous emitted binding: " + name)
+            map.set(name, value)
+          }
+          for (const statement of source.statements) {
+            if (ts.isEmptyStatement(statement)) continue
+            if (ts.isVariableStatement(statement)) {
+              assert(statement.declarationList.flags & ts.NodeFlags.Const, "URL leaves must use immutable constants")
+              for (const declaration of statement.declarationList.declarations) {
+                assert(ts.isIdentifier(declaration.name) && declaration.initializer, "Unsupported URL binding")
+                add(locals, declaration.name.text, { kind: "expression", node: declaration.initializer })
+                if (statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) {
+                  add(exports, declaration.name.text, { kind: "local", name: declaration.name.text })
+                }
+              }
+              continue
+            }
+            if (ts.isImportDeclaration(statement)) {
+              assert(ts.isStringLiteral(statement.moduleSpecifier) && statement.importClause && !statement.attributes)
+              const target = resolveModule(file, statement.moduleSpecifier.text)
+              if (statement.importClause.name) add(locals, statement.importClause.name.text, { kind: "import", target, name: "default" })
+              const clause = statement.importClause.namedBindings
+              if (clause) {
+                assert(ts.isNamedImports(clause), "Namespace imports are outside the closed URL grammar")
+                for (const item of clause.elements) add(locals, item.name.text, { kind: "import", target, name: item.propertyName?.text ?? item.name.text })
+              }
+              continue
+            }
+            if (ts.isExportAssignment(statement)) {
+              assert(!statement.isExportEquals)
+              add(exports, "default", { kind: "expression", node: statement.expression })
+              continue
+            }
+            if (ts.isExportDeclaration(statement)) {
+              assert(statement.exportClause && ts.isNamedExports(statement.exportClause) && !statement.attributes)
+              if (statement.moduleSpecifier) assert(ts.isStringLiteral(statement.moduleSpecifier))
+              for (const item of statement.exportClause.elements) {
+                add(exports, item.name.text, statement.moduleSpecifier
+                  ? { kind: "import", target: resolveModule(file, statement.moduleSpecifier.text), name: item.propertyName?.text ?? item.name.text }
+                  : { kind: "local", name: item.propertyName?.text ?? item.name.text })
+              }
+              continue
+            }
+            throw new Error("Effectful or unsupported URL-module statement in " + relative(file) + ": " + ts.SyntaxKind[statement.kind])
+          }
+          assert(!locals.has("URL"), "The URL intrinsic is shadowed")
+          const result = { source, locals, exports }
+          documents.set(file, result)
+          return result
+        }
+
+        function exportValue(file, exported, chain = [], visiting = new Set()) {
+          const key = file + "#" + exported
+          assert(!visiting.has(key), "Cyclic URL export")
+          visiting.add(key)
+          const module = leafModule(file)
+          const binding = module.exports.get(exported)
+          assert(binding, "Missing emitted export: " + key)
+          chain.push({ module: relative(file), exported, sha256: observedFiles.get(file).sha256 })
+          const localsVisiting = new Set()
+          function bindingValue(item) {
+            if (item.kind === "expression") return expression(item.node)
+            if (item.kind === "import") return exportValue(item.target, item.name, chain, visiting).value
+            assert.equal(item.kind, "local")
+            assert(!localsVisiting.has(item.name), "Cyclic URL constant")
+            localsVisiting.add(item.name)
+            const local = module.locals.get(item.name)
+            assert(local, "Unbound URL constant: " + item.name)
+            const result = bindingValue(local)
+            localsVisiting.delete(item.name)
+            return result
+          }
+          function expression(node) {
+            node = unparen(node)
+            if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return { text: node.text, basis: "document", module: file }
+            if (ts.isIdentifier(node)) return bindingValue({ kind: "local", name: node.text })
+            if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+              const left = expression(node.left)
+              const right = expression(node.right)
+              assert(left.text === "" || right.text === "", "Only the Vite empty-string URL concatenation is admitted")
+              return left.text === "" ? right : left
+            }
+            if (ts.isPropertyAccessExpression(node) && node.name.text === "href") {
+              const construct = unparen(node.expression)
+              assert(ts.isNewExpression(construct) && ts.isIdentifier(construct.expression) && construct.expression.text === "URL")
+              assert.equal(construct.arguments?.length, 2)
+              assert(ts.isStringLiteral(construct.arguments[0]) && importMetaURL(construct.arguments[1]))
+              const relativeURL = construct.arguments[0].text
+              assert(relativeURL && !/^[a-z][a-z0-9+.-]*:/i.test(relativeURL) && !relativeURL.startsWith("/") && !/[\\\0?#]/.test(relativeURL))
+              const resolved = new URL(relativeURL, pathToFileURL(file))
+              assert.equal(resolved.protocol, "file:")
+              return { text: resolved.href, basis: "module", module: file, relativeURL }
+            }
+            throw new Error("Nonconstant default URL in " + relative(file) + ": " + ts.SyntaxKind[node.kind])
+          }
+          const value = bindingValue(binding)
+          visiting.delete(key)
+          return { value, chain }
+        }
+
+        function bodyFor(value, htmlEntries) {
+          if (value.text.startsWith("data:")) {
+            const comma = value.text.indexOf(",")
+            assert(comma > 5)
+            const header = value.text.slice(5, comma)
+            const match = /^(audio\/(?:aac|x-aac))(;base64)?$/.exec(header)
+            assert(match, "Unexpected inline audio media type or parameters: " + header)
+            const payload = value.text.slice(comma + 1)
+            let bytes
+            if (match[2]) {
+              assert(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(payload), "Malformed inline base64")
+              bytes = Buffer.from(payload, "base64")
+              assert.equal(bytes.toString("base64"), payload)
+            } else {
+              const values = []
+              for (let index = 0; index < payload.length; index++) {
+                if (payload[index] === "%") {
+                  assert(/^[A-Fa-f0-9]{2}$/.test(payload.slice(index + 1, index + 3)))
+                  values.push(parseInt(payload.slice(index + 1, index + 3), 16))
+                  index += 2
+                } else {
+                  assert(payload.charCodeAt(index) < 128)
+                  values.push(payload.charCodeAt(index))
+                }
+              }
+              bytes = Buffer.from(values)
+            }
+            assert(bytes.length > 0)
+            return { bytes, url: { kind: "data", value: value.text, mediaType: match[1], encoding: match[2] ? "base64" : "percent" } }
+          }
+          const targets = new Set()
+          if (value.basis === "module") {
+            const url = new URL(value.text)
+            assert.equal(url.protocol, "file:")
+            assert(!url.search && !url.hash)
+            targets.add(fileURLToPath(url))
+          } else {
+            assert(!/^[a-z][a-z0-9+.-]*:/i.test(value.text) && !value.text.startsWith("//") && !/[\\\0?#]/.test(value.text), "Nonlocal audio URL")
+            const decoded = decodeURIComponent(value.text)
+            assert(!decoded.includes("\\") && !decoded.includes("\0"))
+            for (const html of htmlEntries) targets.add(value.text.startsWith("/")
+              ? path.resolve(output, "." + decoded)
+              : path.resolve(path.dirname(html), decoded))
+          }
+          assert.equal(targets.size, 1, "Audio URL resolves differently for its actual HTML entry points")
+          const target = [...targets][0]
+          assert(target.endsWith(".aac"), "Expected an emitted AAC body")
+          const bytes = readOutput(target)
+          return {
+            bytes,
+            url: {
+              kind: "file", value: value.text, basis: value.basis,
+              relativeToModule: value.relativeURL ?? null, resolved: relative(target),
+            },
+          }
+        }
+
+        function outputPaths(directory) {
+          const result = []
+          for (const entry of readdirSync(directory, { withFileTypes: true })) {
+            const file = path.join(directory, entry.name)
+            assert(!entry.isSymbolicLink(), "Symlink in emitted output: " + file)
+            if (entry.isDirectory()) result.push(...outputPaths(file))
+            else {
+              assert(entry.isFile(), "Unexpected output object")
+              result.push(file)
+            }
+          }
+          return result
+        }
+
+        function htmlModuleEntries(file) {
+          const html = readOutput(file).toString("utf8")
+          assert(!/<base\b/i.test(html), "Unreviewed HTML base URL")
+          const modules = []
+          for (const match of html.matchAll(/<script\b([^>]*)>[\s\S]*?<\/script\s*>/gi)) {
+            const attributes = new Map()
+            let remaining = match[1]
+            while (remaining.trim()) {
+              const attribute = /^\s*([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/.exec(remaining)
+              assert(attribute, "Unparsed script attributes")
+              const name = attribute[1].toLowerCase()
+              assert(!attributes.has(name), "Duplicate script attribute")
+              attributes.set(name, attribute[2] ?? attribute[3] ?? attribute[4] ?? "")
+              remaining = remaining.slice(attribute[0].length)
+            }
+            if (attributes.get("type") !== "module") continue
+            assert(attributes.has("src"), "Inline module script requires explicit static handling")
+            const src = attributes.get("src")
+            assert(!src.includes("&"), "HTML-encoded module src requires explicit decoding")
+            modules.push(resolveModule(file, src.startsWith("/") || src.startsWith(".") ? src : "./" + src))
+          }
+          assert(modules.length > 0, "No actual module script in " + relative(file))
+          return modules
+        }
+
+        try {
+          measured("real-linux-source-and-harness-admission", () => {
+            assert.equal(process.platform, "linux")
+            assert.equal(process.arch, "x64")
+            assert.equal(process.version, "v24.15.0")
+            assert.equal(process.env.GITHUB_ACTIONS, "true")
+            assert.equal(process.env.CI, "true")
+            assert(!process.env.GUARDRAIL_APPROVED && !process.env.ORCHESTRA_LOCAL_TESTS)
+            assert(!process.env.NODE_OPTIONS, "Builder heap configuration must not leak to the inventory")
+            assert([product, tree, snapshot].every((value) => /^[a-f0-9]{40}$/.test(value)))
+            assert.equal(git("rev-parse", "HEAD"), product)
+            assert.equal(git("rev-parse", "HEAD^{tree}"), tree)
+            assert.equal(git("show", "-s", "--format=%P", snapshot), product)
+            assert.equal(git("diff", "--name-only", product, snapshot), ".github/workflows/modular-audio-qualification.yml")
+            assert.equal(git("status", "--porcelain=v1", "--untracked-files=no"), "")
+            assert(inside(temporary, realpathSync(fileURLToPath(import.meta.url))))
+            assert(!inside(root, temporary) && root !== temporary)
+            assert(!process.env.ORCHESTRA_CHANNEL, "Use the same default dev channel as the approved owner build")
+            assert(!process.env.ORCHESTRA_FAST_BUILD, "Do not change the canonical renderer build mode")
+            const require = createRequire(path.join(root, "package.json"))
+            const compilerPath = require.resolve("typescript")
+            ts = require(compilerPath)
+            const manifest = JSON.parse(regular(root, path.join(root, "package.json")).toString("utf8"))
+            assert.equal(ts.version, manifest.workspaces.catalog.typescript)
+            assert.equal(ts.version, "5.8.2")
+            receipt.compiler = { version: ts.version, path: relative(compilerPath), sha256: sha256(readFileSync(compilerPath)) }
+            return { sourceClean: true, uiBundlesExecuted: false, compiler: ts.version }
+          })
+          measured("frozen-public-source-and-all-45-aac-bodies", () => {
+            const sources = {
+              "packages/ui/src/audio.ts": "f5a0778e590f244e11ee7e911f091e1fc731f631",
+              "packages/ui/package.json": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+              "packages/app-shell/src/utils/sound.ts": "38779b6697fc989e0dbb13c29f0f16e76ab58227",
+              "packages/app-shell/package.json": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+              "packages/app-shell/vite.js": "ac66db691ad92751802a0cd5c0f4cf90084098df",
+              "apps/web/package.json": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+              "apps/web/vite.config.ts": "31294d71c1bcd2cee8deb7fc78f6f8221ebfca98",
+              "apps/desktop/package.json": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+              "apps/desktop/electron.vite.config.ts": "b2657119bc53cd19dbcb1dea139045d37adc433d",
+              "apps/desktop/scripts/prebuild.ts": "0943d4b9ca6a76d98de6570b4b270656a2149e17",
+              ".github/actions/setup-bun/action.yml": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+              ".github/actions/omni-binaries/action.yml": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+            }
+            for (const [name, pin] of Object.entries(sources)) {
+              const bytes = regular(root, path.join(root, name))
+              assert.equal(blob(bytes), pin, "Source pin differs: " + name)
+              assert.equal(git("rev-parse", product + ":" + name), pin)
+              receipt.sourceFiles.push({ path: name, gitBlob: pin, sha256: sha256(bytes), bytes: bytes.length })
+            }
+            const ui = JSON.parse(regular(root, path.join(root, "packages/ui/package.json")).toString("utf8"))
+            assert.equal(ui.exports["./audio"], "./src/audio.ts")
+            const publicAudio = createRequire(path.join(root, "packages/app-shell/package.json")).resolve("@orchestra/ui/audio")
+            assert.equal(realpathSync(publicAudio), path.join(root, "packages/ui/src/audio.ts"))
+            receipt.publicAudio = { specifier: "@orchestra/ui/audio", resolved: relative(publicAudio), gitBlob: sources["packages/ui/src/audio.ts"] }
+            const inventoryBytes = regular(temporary, path.join(temporary, "modular-audio-source-pins.json"))
+            assert.equal(sha256(inventoryBytes), "a02e27017b8dd98870ec4f5712d7a53842af859b775ebec4ac08cd3e734a9a10")
+            const inventory = JSON.parse(inventoryBytes.toString("utf8"))
+            assert.equal(inventory.count, 45)
+            assert.equal(inventory.files.length, 45)
+            const directory = "packages/ui/src/assets/audio/"
+            const tracked = git("ls-tree", "-r", "--name-only", product, "--", directory).split("\n").filter((name) => name.endsWith(".aac")).sort()
+            assert.deepEqual(tracked, inventory.files.map((item) => item.path).sort(), "Source AAC set changed")
+            for (const item of inventory.files) {
+              assert(item.path.startsWith(directory) && !item.path.slice(directory.length).includes("/"))
+              const bytes = regular(root, path.join(root, item.path))
+              assert.equal(bytes.length, item.bytes, "Source AAC byte size differs")
+              assert.equal(blob(bytes), item.gitBlob, "Source AAC blob differs")
+              assert.equal(git("rev-parse", product + ":" + item.path), item.gitBlob)
+              const key = "./assets/audio/" + path.basename(item.path)
+              assert(!expected.has(key))
+              expected.set(key, { ...item, key, sha256: sha256(bytes) })
+            }
+            receipt.assets = [...expected.values()]
+            return { count: expected.size, bytes: [...expected.values()].reduce((sum, item) => sum + item.bytes, 0), publicExport: true }
+          })
+          measured("actual-html-and-emitted-lazy-import-graph", () => {
+            output = path.join(root, surface === "web" ? "apps/web/dist" : "apps/desktop/out/renderer")
+            assert.equal(realpathSync(output), output)
+            assert(lstatSync(output).isDirectory() && !lstatSync(output).isSymbolicLink())
+            const htmlFiles = (surface === "web" ? ["index.html"] : ["index.html", "live/index.html"]).map((name) => path.join(output, name))
+            const graph = new Map()
+            const candidates = []
+            let indeterminateDynamicImports = 0
+            const allFiles = outputPaths(output)
+            for (const file of allFiles.filter((name) => /\.(?:m?js)$/.test(name))) {
+              const source = parse(file)
+              const edges = new Set()
+              function visit(node) {
+                if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) {
+                  assert(ts.isStringLiteral(node.moduleSpecifier))
+                  const specifier = node.moduleSpecifier.text
+                  if (specifier.startsWith(".") || specifier.startsWith("/")) edges.add(resolveModule(file, specifier))
+                }
+                if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+                  const argument = node.arguments[0]
+                  if (node.arguments.length === 1 && (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument))) {
+                    const specifier = argument.text
+                    if (specifier.startsWith(".") || specifier.startsWith("/")) edges.add(resolveModule(file, specifier))
+                  } else indeterminateDynamicImports++
+                }
+                if (ts.isObjectLiteralExpression(node) && node.properties.some((property) => property.name && expected.has(nameOf(property.name)))) {
+                  const keys = node.properties.map((property) => property.name && nameOf(property.name))
+                  assert.deepEqual([...keys].sort(), [...expected.keys()].sort(), "Partial, duplicate, or extra emitted registry keys")
+                  const rows = node.properties.map((property) => {
+                    assert(ts.isPropertyAssignment(property), "Lazy registry property is not an assignment")
+                    const key = nameOf(property.name)
+                    return { key, ...loader(property.initializer, file) }
+                  })
+                  const position = source.getLineAndCharacterOfPosition(node.getStart(source))
+                  candidates.push({ file, start: node.getStart(source), line: position.line + 1, rows })
+                }
+                ts.forEachChild(node, visit)
+              }
+              visit(source)
+              graph.set(file, edges)
+            }
+            assert(candidates.length > 0, "No emitted 45-key lazy audio registry")
+            const entryPaths = new Map()
+            for (const html of htmlFiles) {
+              const starts = htmlModuleEntries(html)
+              const reached = new Map(starts.map((file) => [file, [html, file]]))
+              const queue = [...starts]
+              while (queue.length) {
+                const current = queue.shift()
+                assert(graph.has(current), "Missing JavaScript graph node: " + relative(current))
+                for (const next of graph.get(current)) {
+                  assert(graph.has(next), "Missing emitted import target: " + relative(next))
+                  if (!reached.has(next)) {
+                    reached.set(next, [...reached.get(current), next])
+                    queue.push(next)
+                  }
+                }
+              }
+              entryPaths.set(html, reached)
+            }
+            receipt.output = relative(output)
+            receipt.graph = {
+              javascriptFiles: graph.size,
+              localLiteralEdges: [...graph.values()].reduce((sum, edges) => sum + edges.size, 0),
+              indeterminateDynamicImports,
+              entries: [...entryPaths].map(([html, reached]) => ({ html: relative(html), reachableModules: reached.size })),
+              basis: "TypeScript AST of actual emitted static, re-export, and literal dynamic imports",
+            }
+            for (const candidate of candidates) {
+              const htmlEntries = htmlFiles.filter((html) => entryPaths.get(html).has(candidate.file))
+              assert(htmlEntries.length > 0, "Orphan audio registry is not evidence for the application")
+              const registry = {
+                file: relative(candidate.file), sha256: observedFiles.get(candidate.file).sha256,
+                start: candidate.start, line: candidate.line,
+                entryPaths: htmlEntries.map((html) => entryPaths.get(html).get(candidate.file).map(relative)),
+                rows: [],
+              }
+              receipt.registries.push(registry)
+              for (const item of candidate.rows) {
+                const original = expected.get(item.key)
+                const resolved = exportValue(item.target, "default")
+                const actual = bodyFor(resolved.value, htmlEntries)
+                assert.equal(actual.bytes.length, original.bytes, "Emitted audio size mismatch: " + item.key)
+                assert.equal(sha256(actual.bytes), original.sha256, "Emitted audio SHA-256 mismatch: " + item.key)
+                assert.equal(blob(actual.bytes), original.gitBlob, "Emitted audio Git blob mismatch: " + item.key)
+                registry.rows.push({
+                  key: item.key, source: original.path, sourceGitBlob: original.gitBlob,
+                  dynamicImport: item.specifier, importedModule: relative(item.target), preloadBinding: item.wrapper,
+                  defaultExportChain: resolved.chain, defaultURL: actual.url,
+                  bytes: actual.bytes.length, sha256: sha256(actual.bytes), matchedSource: true,
+                })
+              }
+              assert.equal(registry.rows.length, 45)
+              registry.inlineCount = registry.rows.filter((row) => row.defaultURL.kind === "data").length
+              registry.fileCount = registry.rows.filter((row) => row.defaultURL.kind === "file").length
+              assert(registry.inlineCount > 0 && registry.fileCount > 0, "Both inline and external emitted AAC bodies must be covered")
+            }
+            assert(receipt.registries.some((registry) => registry.entryPaths.some((parts) => parts[0] === relative(htmlFiles[0]))), "The main application entry must reach an audio registry")
+            return { registries: receipt.registries.length, keysPerRegistry: 45, mappedBodies: receipt.registries.reduce((sum, registry) => sum + registry.rows.length, 0) }
+          })
+          measured("unchanged-source-and-emitted-evidence", () => {
+            for (const [file, before] of observedFiles) {
+              const bytes = regular(output, file)
+              assert.equal(bytes.length, before.bytes)
+              assert.equal(sha256(bytes), before.sha256)
+            }
+            for (const item of receipt.assets) assert.equal(sha256(regular(root, path.join(root, item.path))), item.sha256)
+            const selectedFiles = new Set()
+            for (const registry of receipt.registries) {
+              selectedFiles.add(path.join(root, registry.file))
+              for (const chain of registry.entryPaths) for (const name of chain) selectedFiles.add(path.join(root, name))
+              for (const row of registry.rows) {
+                for (const leaf of row.defaultExportChain) selectedFiles.add(path.join(root, leaf.module))
+                if (row.defaultURL.kind === "file") selectedFiles.add(path.join(root, row.defaultURL.resolved))
+              }
+            }
+            receipt.retainedBytes = []
+            for (const file of [...selectedFiles].sort()) {
+              const bytes = regular(output, file)
+              const destination = path.join(evidence, surface + "-emitted", path.relative(output, file))
+              assert(inside(evidence, destination))
+              mkdirSync(path.dirname(destination), { recursive: true })
+              writeFileSync(destination, bytes, { flag: "wx" })
+              assert.equal(sha256(regular(evidence, destination)), observedFiles.get(file).sha256)
+              receipt.retainedBytes.push({ source: relative(file), artifactPath: path.relative(evidence, destination), bytes: bytes.length, sha256: sha256(bytes) })
+            }
+            for (const item of receipt.assets) {
+              const bytes = regular(root, path.join(root, item.path))
+              const destination = path.join(evidence, surface + "-source", path.basename(item.path))
+              mkdirSync(path.dirname(destination), { recursive: true })
+              writeFileSync(destination, bytes, { flag: "wx" })
+              assert.equal(sha256(regular(evidence, destination)), item.sha256)
+              receipt.retainedBytes.push({ source: item.path, artifactPath: path.relative(evidence, destination), bytes: bytes.length, sha256: item.sha256 })
+            }
+            assert.equal(git("status", "--porcelain=v1", "--untracked-files=no"), "")
+            assert.equal(git("rev-parse", "HEAD"), product)
+            assert.equal(git("rev-parse", "HEAD^{tree}"), tree)
+            return { outputFilesRead: observedFiles.size, retainedFiles: receipt.retainedBytes.length, trackedProductClean: true }
+          })
+          assert.equal(receipt.cases.length, 4)
+          assert(receipt.cases.every((item) => item.status === "passed"))
+          receipt.status = "passed"
+        } catch (error) {
+          receipt.status = "failed"
+          receipt.error = String(error.stack ?? error)
+          process.exitCode = 1
+        } finally {
+          receipt.completedAt = new Date().toISOString()
+          receipt.outputFiles = [...observedFiles.values()].sort((a, b) => a.path.localeCompare(b.path))
+          writeFileSync(path.join(evidence, surface + "-audio-inventory.json"), JSON.stringify(receipt, null, 2) + "\n")
+          console.log(JSON.stringify({
+            surface, status: receipt.status, product, tree, snapshot, cases: receipt.cases,
+            registries: receipt.registries.map((registry) => ({
+              file: registry.file, rows: registry.rows.length, inline: registry.inlineCount, fileBodies: registry.fileCount,
+            })),
+            error: receipt.error ?? null,
+          }, null, 2))
+        }
+        MODULAR_MODULAR_EMITTED_AUDIO_MJS
+    - name: Materialize modular-audio-source-pins.json outside the product
+      id: asset_pins
+      run: |
+        set -euo pipefail
+        cat > "$RUNNER_TEMP/modular-audio-source-pins.json" <<'MODULAR_MODULAR_AUDIO_SOURCE_PINS_JSON'
+        {
+          "sourceBasis": "23fb4498f8221a8e9c45dfcb6bc2bd93f7bca98e",
+          "tree": "6753513ebbbf061ef0cd7a276534c2fff867f41d",
+          "frozenInventory": "desktop-app-ui/audio-source-pins.json",
+          "count": 45,
+          "files": [
+            {
+              "path": "packages/ui/src/assets/audio/alert-01.aac",
+              "gitBlob": "dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e",
+              "bytes": 6304
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-02.aac",
+              "gitBlob": "008bc4f700972feee14a696126b691efadae1837",
+              "bytes": 4688
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-03.aac",
+              "gitBlob": "bd977d4afb3dac2df7bd4b8c6200f67c5b767c06",
+              "bytes": 1605
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-04.aac",
+              "gitBlob": "a1d6cdcc71c1e7a69871eae0dd824aed5014b5fe",
+              "bytes": 5317
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-05.aac",
+              "gitBlob": "185d7372d8f10f28fd24cf61d3be842c424b4d2c",
+              "bytes": 5207
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-06.aac",
+              "gitBlob": "8da19b7d8d6bfb67cb6b414d8d992fd851039c71",
+              "bytes": 7407
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-07.aac",
+              "gitBlob": "6cfd9533e86239654d68fccacf21634168600b52",
+              "bytes": 5186
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-08.aac",
+              "gitBlob": "880387150105c4ac3b622d490395c7588e1a37fa",
+              "bytes": 6321
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-09.aac",
+              "gitBlob": "13662cdd50775a3a690fa24a613a3ba1e252feaf",
+              "bytes": 3835
+            },
+            {
+              "path": "packages/ui/src/assets/audio/alert-10.aac",
+              "gitBlob": "9720f0b79aeec2e592d41753170bf2f3bcf7b97d",
+              "bytes": 6686
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-01.aac",
+              "gitBlob": "d5ece46f1d1ccdc9b4c3d4b75c47584554c534db",
+              "bytes": 3065
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-02.aac",
+              "gitBlob": "2bf272c1ac777baeb2b0130501c47ea4050b3f30",
+              "bytes": 4011
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-03.aac",
+              "gitBlob": "5011f12d1034394a1a2e4c47e2e01656defcb001",
+              "bytes": 4385
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-04.aac",
+              "gitBlob": "af6fd3c0a3f290cdb0ffc296dc0b08968fd6068a",
+              "bytes": 5578
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-05.aac",
+              "gitBlob": "75ce28a8c418819ed61b0f3bb57f10d794c10023",
+              "bytes": 3830
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-06.aac",
+              "gitBlob": "1aa68df769f223696a761b00aab786e1141a116d",
+              "bytes": 5615
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-07.aac",
+              "gitBlob": "47d0e602a1a1d51308ef3fa093dddc42662bf2f1",
+              "bytes": 4036
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-08.aac",
+              "gitBlob": "ce6c3cffd3caf3230b506921388cb4292f4ac107",
+              "bytes": 5301
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-09.aac",
+              "gitBlob": "450bc5e747c4d5304fab92fc8050bba866376bbd",
+              "bytes": 12087
+            },
+            {
+              "path": "packages/ui/src/assets/audio/bip-bop-10.aac",
+              "gitBlob": "50076b3c91d40629b79e6f759d389361505185e2",
+              "bytes": 3206
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-01.aac",
+              "gitBlob": "b55a4dc4e3d324e6aa0df3dad5c8c0417e766bfc",
+              "bytes": 1760
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-02.aac",
+              "gitBlob": "efa349ec1c6ccf428f563e1e7330f341823993f2",
+              "bytes": 4186
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-03.aac",
+              "gitBlob": "f9650c8e49518feed23d69fdb7b433db813415b9",
+              "bytes": 3768
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-04.aac",
+              "gitBlob": "0abd12f29790f971d005fc72093e94cbe8a928d3",
+              "bytes": 1875
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-05.aac",
+              "gitBlob": "2352663343b8f4336eda09257d4b056cf6376877",
+              "bytes": 4797
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-06.aac",
+              "gitBlob": "7e5b66ecd900de06c58ee27f0f6d57f7950857b9",
+              "bytes": 2812
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-07.aac",
+              "gitBlob": "80b5b02c01c7dd3cdf3f22812222205d5acae7c5",
+              "bytes": 2095
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-08.aac",
+              "gitBlob": "96e92f99f995525ef44d6594b4df38951445ade8",
+              "bytes": 4240
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-09.aac",
+              "gitBlob": "d3e545be376afbeb25fa80d4e38ee21b172c579c",
+              "bytes": 2994
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-10.aac",
+              "gitBlob": "798291aadbe013f11543c76659476d7192feaf9f",
+              "bytes": 2302
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-11.aac",
+              "gitBlob": "64caccf36a6643a93f9b50554fcca2deed7442b0",
+              "bytes": 5767
+            },
+            {
+              "path": "packages/ui/src/assets/audio/nope-12.aac",
+              "gitBlob": "39ec243b551e925b238f5fd49a4f3a30f8a04a23",
+              "bytes": 5722
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-01.aac",
+              "gitBlob": "8bb6abf28c28f871811367081c1af61944c7c42a",
+              "bytes": 3888
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-02.aac",
+              "gitBlob": "577a9e7f5a400b1ac6cae7e8fa46c232a2e3d103",
+              "bytes": 3542
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-03.aac",
+              "gitBlob": "934f19ce706e421022176377e9b7487097c7cbae",
+              "bytes": 5310
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-04.aac",
+              "gitBlob": "3447c27341077150c44a95026c9d07bff9ba9e7f",
+              "bytes": 4667
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-05.aac",
+              "gitBlob": "6d20a1a0c6a84298f4134f08a6ebf2dfd28a45df",
+              "bytes": 3461
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-06.aac",
+              "gitBlob": "5f68ade43fa204ab2eb77182ac44d34510d3ea17",
+              "bytes": 4282
+            },
+            {
+              "path": "packages/ui/src/assets/audio/staplebops-07.aac",
+              "gitBlob": "895c06f9bb75366aca3019075e393891f26d23e8",
+              "bytes": 4627
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-01.aac",
+              "gitBlob": "fd300404f7f09b3bd2821f949c77bed83159f38a",
+              "bytes": 4419
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-02.aac",
+              "gitBlob": "68ae153a6e95dad9b0c6f649b4412c577d2f2bdb",
+              "bytes": 3767
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-03.aac",
+              "gitBlob": "6d5d968f80bd21aac7c4c85146030fbfcf497810",
+              "bytes": 7180
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-04.aac",
+              "gitBlob": "d3e88fe958d06260646acf522dbfcdd4dc5a4d4e",
+              "bytes": 8376
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-05.aac",
+              "gitBlob": "3613c5d782e2e6c5b3fc1c551a8e097011a6cb74",
+              "bytes": 5423
+            },
+            {
+              "path": "packages/ui/src/assets/audio/yup-06.aac",
+              "gitBlob": "15786225db15f539ab0a05c7834857317f2cb598",
+              "bytes": 2878
+            }
+          ]
+        }
+        MODULAR_MODULAR_AUDIO_SOURCE_PINS_JSON
+    - name: Install canonical pinned Bun and frozen dependencies with Node 24
+      id: setup
+      uses: ./.github/actions/setup-bun
+      with:
+        node-version: 24.15.0
+    - name: Record and verify canonical installed toolchain
+      id: runtime
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        expected = json.loads((root / "package.json").read_text())["packageManager"].split("@", 1)[1]
+        bun = subprocess.check_output(["bun", "--version"], text=True).strip()
+        node = subprocess.check_output(["node", "--version"], text=True).strip()
+        receipt = {"bun": bun, "expectedBun": expected, "installerNode": node, "packageManager": "bun@" + expected}
+        (pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence/toolchain.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        assert bun == expected and node == "v24.15.0"
+        assert not os.environ.get("NODE_OPTIONS")
+        PY
+    - name: Require fresh canonical build output and unchanged build policy
+      id: fresh
+      env:
+        QUAL_AUDIO_SURFACE: desktop
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib
+        root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+        surface = os.environ["QUAL_AUDIO_SURFACE"]
+        directory = root / "apps" / surface
+        output = directory / ("dist" if surface == "web" else "out")
+        assert not output.exists() and not output.is_symlink(), "A fresh checkout must have no previous build output"
+        package = json.loads((directory / "package.json").read_text())
+        assert package["scripts"]["build"] == ("vite build" if surface == "web" else "electron-vite build")
+        if surface == "desktop": assert package["scripts"]["prebuild"] == "bun ./scripts/prebuild.ts"
+        keys = ["NODE_OPTIONS", "ORCHESTRA_CHANNEL", "ORCHESTRA_FAST_BUILD", "ORCHESTRA_CLI_PREBUILT_DIR", "RUST_TARGET"]
+        values = {key: os.environ.get(key) for key in keys}
+        assert not any(values.values()), "Keep the approved canonical default build policy"
+        receipt = {"surface": surface, "outputBeforeBuild": "absent", "build": package["scripts"]["build"],
+                   "prebuild": package["scripts"].get("prebuild"), "environment": values,
+                   "viteMode": "production (canonical build command)", "channel": "dev (canonical default)",
+                   "product": os.environ["QUAL_PRODUCT_SHA"], "tree": os.environ["QUAL_PRODUCT_TREE"], "snapshot": os.environ["GITHUB_SHA"]}
+        target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence/build-policy.json"
+        target.write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        PY
+    - name: Build or restore real Omni companions for Desktop prebuild
+      id: native
+      uses: ./.github/actions/omni-binaries
+    - name: Lay out the actual companions for canonical Desktop and CLI build
+      id: native_layout
+      if: steps.native.outcome == 'success'
+      run: |
+        set -euo pipefail
+        directory="$RUNNER_TEMP/modular-audio-omni"
+        mkdir -p "$directory/linux-x64-gnu"
+        for target in "$directory/linux-x64-gnu" "$directory"; do
+          cp "$HUGR_OMNI_ADDON" "$target/hugr_omni.node"
+          cp "$HUGR_OMNI_SUPERVISOR" "$target/hugr-omni-supervisor"
+          chmod +x "$target/hugr-omni-supervisor"
+          cmp "$HUGR_OMNI_ADDON" "$target/hugr_omni.node"
+          cmp "$HUGR_OMNI_SUPERVISOR" "$target/hugr-omni-supervisor"
+        done
+        printf 'OMNI_ARTIFACTS=%s\n' "$directory" >> "$GITHUB_ENV"
+        sha256sum "$HUGR_OMNI_ADDON" "$HUGR_OMNI_SUPERVISOR" "$directory/linux-x64-gnu/hugr_omni.node" "$directory/linux-x64-gnu/hugr-omni-supervisor" > "$RUNNER_TEMP/modular-audio-evidence/omni-companions.sha256"
+    - name: Run canonical Desktop prebuild and renderer build
+      id: build
+      continue-on-error: true
+      run: bash "$RUNNER_TEMP/modular-audio-command.sh" desktop-build apps/desktop bun run build
+      if: steps.native_layout.outcome == 'success'
+      env:
+        NODE_OPTIONS: --max-old-space-size=8192
+    - name: Map all 45 lazy imports to actual default URLs and source-identical AAC bodies
+      id: inventory
+      if: always() && steps.build.outcome == 'success'
+      continue-on-error: true
+      timeout-minutes: 5
+      run: bash "$RUNNER_TEMP/modular-audio-command.sh" desktop-inventory . node "$RUNNER_TEMP/modular-emitted-audio.mjs"
+        desktop
+    - name: Require every result and an unchanged product
+      id: final
+      if: always()
+      env:
+        QUAL_OUTCOMES: |
+          {"checkout": "${{ steps.checkout.outcome }}", "pins": "${{ steps.pins.outcome }}", "command_helper": "${{ steps.command_helper.outcome }}", "audio_helper": "${{ steps.audio_helper.outcome }}", "asset_pins": "${{ steps.asset_pins.outcome }}", "setup": "${{ steps.setup.outcome }}", "runtime": "${{ steps.runtime.outcome }}", "fresh": "${{ steps.fresh.outcome }}", "native": "${{ steps.native.outcome }}", "native_layout": "${{ steps.native_layout.outcome }}", "build": "${{ steps.build.outcome }}", "inventory": "${{ steps.inventory.outcome }}"}
+      run: |
+        set -euo pipefail
+        python3 <<'PY'
+        import json, os, pathlib, subprocess, sys
+        directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "modular-audio-evidence"
+        directory.mkdir(parents=True, exist_ok=True)
+        outcomes = json.loads(os.environ["QUAL_OUTCOMES"])
+        def git(*args):
+            return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+        source = {"product": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
+                  "trackedStatus": git("status", "--porcelain=v1", "--untracked-files=no")}
+        receipt = {"outcomes": outcomes, "source": source, "allRequiredSucceeded": all(value == "success" for value in outcomes.values())}
+        (directory / "final-outcomes.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt, indent=2))
+        assert source["product"] == os.environ["QUAL_PRODUCT_SHA"]
+        assert source["tree"] == os.environ["QUAL_PRODUCT_TREE"]
+        assert not source["trackedStatus"], "Tracked product changed during qualification"
+        subprocess.run(["git", "diff", "--exit-code"], check=True)
+        subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+        assert receipt["allRequiredSucceeded"], "At least one required command failed, timed out or did not run"
+        PY
+    - name: Retain actual emitted bytes, complete maps and command receipts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: modular-audio-desktop-${{ github.run_attempt }}
+        if-no-files-found: error
+        retention-days: 7
+        path: ${{ runner.temp }}/modular-audio-evidence/
