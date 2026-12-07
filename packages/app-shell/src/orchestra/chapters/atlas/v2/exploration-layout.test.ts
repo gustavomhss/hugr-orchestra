@@ -170,7 +170,13 @@ describe("Atlas dependency canvas layout", () => {
     // Previous ranked world: 720 x 2000 for twelve 112px cards.
     const before = Math.min(1280 / 720, 720 / 2000)
     expect(Math.min(1280 / layout.width, 720 / layout.height)).toBeGreaterThan(before * 1.25)
-    expect(new Set(layout.positions.filter((node) => node.id !== "hub").map((node) => node.x)).size).toBeGreaterThan(2)
+    const hub = layout.positions.find((node) => node.id === "hub")!
+    const peripheral = layout.positions.filter((node) => node.id !== hub.id)
+    expect(peripheral.filter((node) => node.x + node.width < hub.x)).not.toHaveLength(0)
+    expect(peripheral.filter((node) => node.x > hub.x + hub.width)).not.toHaveLength(0)
+    expect(peripheral.filter((node) => node.y + node.height < hub.y)).not.toHaveLength(0)
+    expect(peripheral.filter((node) => node.y > hub.y + hub.height)).not.toHaveLength(0)
+    expect(new Set(peripheral.map((node) => node.x)).size).toBeGreaterThan(2)
     expectCompactGeometry(layout, ids, links)
     expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
   })

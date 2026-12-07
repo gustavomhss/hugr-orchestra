@@ -137,6 +137,11 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
   const ordered = [...leaves].sort((a, b) => compareIdentity(a.node.id, b.node.id))
   const candidates = [ordered, ordered.toReversed(), [...ordered].sort((a, b) => b.node.height - a.node.height || compareIdentity(a.node.id, b.node.id))]
   let best: { groups: Record<Side, Leaf[]>; score: number } | undefined
+  function consider(groups: Record<Side, Leaf[]>) {
+    const bounds = fanBounds(coreBox, hub, groups)
+    const score = cost(bounds.right - bounds.left, bounds.bottom - bounds.top)
+    if (!best || score < best.score) best = { groups, score }
+  }
   for (const order of candidates) {
     const groups = empty()
     for (const leaf of order) {
@@ -148,9 +153,17 @@ function balanceHub(original: RegionLayout, rank: RankedLayout): RegionLayout {
       }).sort((a, b) => a.score - b.score)
       groups[choices[0].side].push(leaf)
     }
-    const bounds = fanBounds(coreBox, hub, groups)
-    const score = cost(bounds.right - bounds.left, bounds.bottom - bounds.top)
-    if (!best || score < best.score) best = { groups, score }
+    consider(groups)
+    // Incremental fit alone can get trapped in two tall stacks: opening a
+    // third side initially costs space, even when the final arrangement wins.
+    // Compare balanced partitions of every available side subset as well.
+    for (let mask = 1; mask < (1 << sides.length); mask++) {
+      const active = sides.filter((_, index) => (mask & (1 << index)) !== 0)
+      if (active.length < 2) continue
+      const balanced = empty()
+      order.forEach((leaf, index) => balanced[active[index % active.length]].push(leaf))
+      consider(balanced)
+    }
   }
   if (!best || best.score > cost(original.region.width, original.region.height) * 0.9) return original
   const groups = best.groups
