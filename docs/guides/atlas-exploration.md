@@ -8,7 +8,7 @@ The map places objects from left to right according to their dependencies. A dep
 
 Links to distant objects and links that return to an earlier column follow broad, continuous arcs above the cards. They leave and enter near the upper side of the object facing the other endpoint, with enough room above the intervening cards. Nearby dependencies retain their direct side connections. Selecting a relationship brings its stroke forward at crossings. Each card separates its name and declared purpose from the type and counts below, and its height grows with the visible content.
 
-A source object keeps the same color and line pattern across its outgoing dependencies. Its card and the Relationships panel show a small sample of that style. The arrow points to the dependency; selecting a line keeps its source style and strengthens its outline. These visual cues use a finite set of styles, so use the object names and paths to identify an exact relationship. The Map guide explains the direction and source styling.
+A source object keeps the same color and line pattern across its outgoing dependencies. The current projection allocates every available combination before reusing one, and the allocation stays stable while that projected source set is unchanged. Its card and the Relationships panel show a small sample of that style. The arrow points to the dependency; selecting a line keeps its source style, strengthens its outline and quiets unrelated wires. These visual cues remain finite, so use object names and paths to identify an exact relationship. The Map guide explains direction, source styling and the rendered/eligible connection count.
 
 Click an object, or press Enter or Space on it, to open its reader. This works the same way in Map, List and search results. The reader starts with the object's identity and declared purpose, including the purpose's original source. Relationships, sources and facts follow; ownership and context actions remain available below. Opening a reader preserves the scope, impact origin and explicitly chosen preparation target.
 
@@ -38,7 +38,7 @@ Open the map options menu to choose one of three detail levels:
 
 The **List** presentation uses comparable rows with object names, parent paths, declared purposes and counts, independently of the map's level. The map keeps object names visible at every level. Consumer, scope and dependency groups are paginated when necessary, and their ranges show how many objects remain. Pagination and visual detail do not change the analytical result or its coverage.
 
-**Fit graph** changes only the camera. It keeps the current pages, detail level and selection. Ordinary fact updates do not request a camera reset.
+**Fit graph** changes only the camera. It keeps the current pages, detail level and selection. Ordinary fact updates do not request a camera reset. The footer reports drawn connections against all eligible connections on the current object pages. When the drawing budget is exceeded, every omitted relationship remains available by exact identity in **Relationships**, and selecting one gives it priority in the rendered set.
 
 ## Find an object by its purpose
 

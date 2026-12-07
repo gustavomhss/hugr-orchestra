@@ -55,6 +55,44 @@ describe("Atlas dependency canvas layout", () => {
     expect(Math.min(...layout.positions.filter((node) => node.component === "disconnected").map((node) => node.y))).toBeGreaterThan(connectedBottom)
   })
 
+  test("reciprocal long dependencies use distinct lanes even when obstacle clearance dominates", () => {
+    const links = [
+      dependency("a", "b"), dependency("b", "c"), dependency("c", "a"),
+      dependency("a", "c"),
+    ]
+    const layout = layoutExplorerNodes(nodes(["a", "b", "c"]), links, new Map([["a", 112], ["b", 332], ["c", 112]]))
+    const forward = layout.paths.find((edge) => edge.id === "a->c")!
+    const reverse = layout.paths.find((edge) => edge.id === "c->a")!
+    const forwardMiddle = pointAt(pathSegments(forward.path)[0], 0.5)
+    const reverseMiddle = pointAt(pathSegments(reverse.path)[0], 0.5)
+    expect(Math.hypot(forwardMiddle.x - reverseMiddle.x, forwardMiddle.y - reverseMiddle.y)).toBeGreaterThanOrEqual(8)
+    expectRouteGeometry(layout)
+    expectParabolicArc(forward.path)
+    expectParabolicArc(reverse.path)
+  })
+
+  test("fan-in and fan-out use distinct measured ports", () => {
+    const sources = Array.from({ length: 9 }, (_, index) => `source-${index}`)
+    const targets = Array.from({ length: 8 }, (_, index) => `target-${index}`)
+    const links = sources.flatMap((from) => targets.map((to) => dependency(from, to)))
+    const layout = layoutExplorerNodes(nodes([...sources, ...targets]), links)
+    const sinkPorts = layout.paths.filter((edge) => edge.to === targets[0]).map((edge) => edge.end.y)
+    const sourcePorts = layout.paths.filter((edge) => edge.from === sources[0]).map((edge) => edge.start.y)
+    expect(new Set(sinkPorts).size).toBe(sources.length)
+    expect(new Set(sourcePorts).size).toBe(targets.length)
+    expectRouteGeometry(layout)
+  })
+
+  test("distinct Unicode identities retain a strict layout order under permutation", () => {
+    const composed = "é.ts"
+    const decomposed = "e\u0301.ts"
+    expect(composed.localeCompare(decomposed)).toBe(0)
+    const forward = layoutExplorerNodes(nodes([composed, decomposed, "z.ts"]), [])
+    const reverse = layoutExplorerNodes(nodes(["z.ts", decomposed, composed]), [])
+    expect(reverse).toEqual(forward)
+    expect(forward.positions.map((node) => node.id)).toEqual([decomposed, composed, "z.ts"])
+  })
+
   test("long forward connections arc above measured tall cards and keep their direction", () => {
     const layout = layoutExplorerNodes(nodes(["a", "b", "c"]), [dependency("a", "b"), dependency("b", "c"), dependency("a", "c")], new Map([["b", 332]]))
     const chain = layoutExplorerNodes(nodes(["a", "b", "c"]), [dependency("a", "b"), dependency("b", "c")], new Map([["b", 332]]))
@@ -226,16 +264,24 @@ function expectRouteGeometry(layout: ReturnType<typeof layoutExplorerNodes>, ids
       expectPoint(edge.start, { x: from.x + from.width, y: from.y + 24 })
       expectPoint(edge.end, { x: from.x + from.width, y: from.y + from.height - 24 })
     } else if (adjacent) {
-      expectPoint(edge.start, { x: from.x + from.width, y: from.y + from.height / 2 })
-      expectPoint(edge.end, { x: to.x, y: to.y + to.height / 2 })
+      expect(edge.start.x).toBeCloseTo(from.x + from.width, 8)
+      expect(edge.end.x).toBeCloseTo(to.x, 8)
+      expect(edge.start.y).toBeGreaterThanOrEqual(from.y)
+      expect(edge.start.y).toBeLessThanOrEqual(from.y + from.height)
+      expect(edge.end.y).toBeGreaterThanOrEqual(to.y)
+      expect(edge.end.y).toBeLessThanOrEqual(to.y + to.height)
       expect(first[1].x).toBeGreaterThan(first[0].x)
       expect(first[1].y).toBe(first[0].y)
       expect(last.at(-1)!.x).toBeGreaterThan(last.at(-2)!.x)
       expect(last.at(-1)!.y).toBe(last.at(-2)!.y)
     } else {
       const forward = to.x > from.x
-      expectPoint(edge.start, { x: from.x + (forward ? from.width : 0), y: from.y + 24 })
-      expectPoint(edge.end, { x: to.x + (forward ? 0 : to.width), y: to.y + 24 })
+      expect(edge.start.x).toBeCloseTo(from.x + (forward ? from.width : 0), 8)
+      expect(edge.end.x).toBeCloseTo(to.x + (forward ? 0 : to.width), 8)
+      expect(edge.start.y).toBeGreaterThanOrEqual(from.y)
+      expect(edge.start.y).toBeLessThanOrEqual(from.y + from.height)
+      expect(edge.end.y).toBeGreaterThanOrEqual(to.y)
+      expect(edge.end.y).toBeLessThanOrEqual(to.y + to.height)
       expect(first[1].y).toBeLessThan(first[0].y)
       expect(last.at(-1)!.y).toBeGreaterThan(last.at(-2)!.y)
     }

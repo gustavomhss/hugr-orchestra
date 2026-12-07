@@ -7,13 +7,19 @@ import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 test.use({ deviceScaleFactor: 1, locale: "pt-BR", contextOptions: { reducedMotion: "reduce" } })
 
 // These are declared synthetic files, including valid extensionless filenames.
-// Eight origins exercise the palette without copying the product's ID hash.
+// Twelve origins exhaust the finite palette without copying the product's ID hash.
 const scope = `${SYNTHETIC.scope}/wire-signatures`
-const origins = Array.from({ length: 8 }, (_, index) => `${scope}/source-${index}`)
+const origins = Array.from({ length: 12 }, (_, index) => `${scope}/source-${index}`)
 const targets = [`${scope}/sink-a`, `${scope}/sink-b`]
 const ids = [...origins, ...targets]
-const edges = [...origins.map((from) => ({ from, to: targets[0] })), { from: origins[0], to: targets[1] }]
-  .map((edge) => ({ ...edge, relation: "depends-on" as const, source: "code-index" as const }))
+const edges = [
+  ...origins.map((from) => ({ from, to: targets[0] })),
+  { from: origins[0], to: targets[1] },
+  { from: origins[0], to: origins[1] },
+  { from: origins[1], to: origins[2] },
+  { from: origins[2], to: origins[0] },
+  { from: origins[0], to: origins[2] },
+].map((edge) => ({ ...edge, relation: "depends-on" as const, source: "code-index" as const }))
 const selectedId = JSON.stringify(["depends-on", origins[0], targets[0]])
 
 for (const theme of ["light", "dark"] as const) {
@@ -26,7 +32,7 @@ for (const theme of ["light", "dark"] as const) {
     const snapshot = signatureSnapshot()
     fixture.setSnapshot(snapshot)
     fixture.provenance.snapshotDigest = createHash("sha256").update(JSON.stringify(snapshot)).digest("hex")
-    fixture.provenance.declaration += " Eight declared synthetic source files depend on sink-a; source-0 also depends on sink-b. This fixture exercises visible-origin signatures, not native index coverage."
+    fixture.provenance.declaration += " Twelve declared synthetic source files depend on sink-a; source-0 also depends on sink-b, and source-0/source-1/source-2 form a reciprocal cycle. This fixture exercises visible-origin signatures, not native index coverage."
     const h = createCaptureHarness(page, info, fixture, variant)
     const explorer = h.surface("explorer")
     const camera = explorer.locator(".atv-canvas-scroll")
@@ -41,7 +47,13 @@ for (const theme of ["light", "dark"] as const) {
       expect(initial.map((edge) => edge.id).sort()).toEqual(edges.map((edge) => JSON.stringify([edge.relation, edge.from, edge.to])).sort())
       expect([...new Set(initial.map((edge) => edge.tone))].sort(), "All three tone families are rendered by this fixture").toEqual(["blue", "green", "warm"])
       expect(new Set(initial.map((edge) => edge.stroke)).size, "Three tone labels must produce three distinct visible paints").toBe(3)
-      expect(new Set(initial.map((edge) => edge.dash)).size, "Origins have more than one visible stroke pattern").toBeGreaterThan(1)
+      const originStyles = new Map(initial.map((edge) => [edge.origin, `${edge.tone}:${edge.pattern}`]))
+      expect(originStyles.size).toBe(origins.length)
+      expect(new Set(originStyles.values()).size, "Every finite visual slot is used before reuse").toBe(origins.length)
+      expect(initial.every((edge) => !edge.collision)).toBe(true)
+      const forward = initial.find((edge) => edge.id === JSON.stringify(["depends-on", origins[0], origins[2]]))!
+      const reverse = initial.find((edge) => edge.id === JSON.stringify(["depends-on", origins[2], origins[0]]))!
+      expect(Math.hypot(forward.middle.x - reverse.middle.x, forward.middle.y - reverse.middle.y)).toBeGreaterThanOrEqual(8)
       for (const edge of initial) {
         expect(edge.origin).toBe(edges.find((declared) => JSON.stringify([declared.relation, declared.from, declared.to]) === edge.id)?.from)
         expect(edge.contrast, `Meaningful connector ${edge.id} in ${theme}`).toBeGreaterThanOrEqual(3)
@@ -201,6 +213,12 @@ async function observeSignatures(page: Page) {
       const port = card?.querySelector<HTMLElement>(".atv-node-port-out")
       return {
         id: group.dataset.relationId!, origin: group.dataset.wireOrigin, tone: group.dataset.wireTone, pattern: group.dataset.wirePattern,
+        collision: group.dataset.wireCollision === "true",
+        middle: (() => {
+          const point = line.getPointAtLength(line.getTotalLength() / 2)
+          const screen = new DOMPoint(point.x, point.y).matrixTransform(line.getScreenCTM()!)
+          return { x: screen.x, y: screen.y }
+        })(),
         stroke: style.stroke, dash: style.strokeDasharray, hovered: group.matches(":hover"),
         contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05),
         hitDash: getComputedStyle(hit).strokeDasharray, hitMatches: hit.getAttribute("d") === line.getAttribute("d"),

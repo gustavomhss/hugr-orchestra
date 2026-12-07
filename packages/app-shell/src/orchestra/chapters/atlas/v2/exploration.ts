@@ -41,6 +41,11 @@ export type ExplorerIntegration = {
 export const EXPLORER_PAGE_SIZE = 36
 export const EXPLORER_DETAIL_LEVELS: readonly ExplorerDetailLevel[] = ["overview", "standard", "detail"]
 
+export function compareExplorerIdentity(a: string, b: string) {
+  const locale = a.localeCompare(b)
+  return locale || (a < b ? -1 : a > b ? 1 : 0)
+}
+
 export function explorerRelationId(edge: AtlasExplorerProps["edges"][number]) {
   // This identifies a displayed relation, never an object or a native index record.
   return JSON.stringify([edge.relation, edge.from, edge.to])
@@ -62,7 +67,7 @@ export function projectExplorerRelations(
       collapsed: 0,
       omitted: 0,
     }
-  const candidates = [...visible].sort((a, b) => b.id.length - a.id.length || a.id.localeCompare(b.id))
+  const candidates = [...visible].sort((a, b) => b.id.length - a.id.length || compareExplorerIdentity(a.id, b.id))
   const projected = new Map<string, string | undefined>()
   const project = (id: string) => {
     if (id === scope) return scope
@@ -102,7 +107,7 @@ export function projectExplorerRelations(
     grouped.set(id, { ...edge, id, links: [link], nativeAvailable: true })
   }
   return {
-    relations: [...grouped.values()].sort((a, b) => a.id.localeCompare(b.id)),
+    relations: [...grouped.values()].sort((a, b) => compareExplorerIdentity(a.id, b.id)),
     collapsed,
     omitted,
   }
@@ -139,7 +144,7 @@ export function searchExplorerNodes(nodes: readonly AtlasExplorerNode[], scope: 
       )
       return [{ node, matched, score }]
     })
-    .sort((a, b) => b.score - a.score || a.node.title.localeCompare(b.node.title) || a.node.id.localeCompare(b.node.id))
+    .sort((a, b) => b.score - a.score || compareExplorerIdentity(a.node.title, b.node.title) || compareExplorerIdentity(a.node.id, b.node.id))
 }
 
 export function explorerPage<T>(items: readonly T[], requested: number, size = EXPLORER_PAGE_SIZE) {
@@ -177,6 +182,6 @@ export function nextExplorerNode(
       const cross = Math.abs(horizontal ? dy : dx)
       return [{ id: node.id, score: forward + cross * 3 }]
     })
-    .sort((a, b) => a.score - b.score || a.id.localeCompare(b.id))[0]?.id
+    .sort((a, b) => a.score - b.score || compareExplorerIdentity(a.id, b.id))[0]?.id
 }
 
