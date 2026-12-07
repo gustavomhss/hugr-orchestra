@@ -1,0 +1,119 @@
+name: modular A32 A35 Linux witness
+
+on:
+  push:
+    branches:
+      - "qualification-a32-a35-*"
+
+permissions:
+  contents: read
+
+jobs:
+  witness:
+    name: A32 A35 product witness (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      QUAL_PRODUCT_SHA: "d8a1889a45423331784b7f5222d29f1bff2f368c"
+      QUAL_PRODUCT_TREE: "61688e550557785e680ab4fd373c95673119e0bd"
+      QUAL_BASE_SHA: "c73a3e02d1e444a2cac4ff3506c5b71dc263d15f"
+      WITNESS_SOURCE_COMMIT: "ed0ab9792a2a9f709e2383dc7000d3ec82c31868"
+      WITNESS_SOURCE_PATH: ".github/workflows/modular-a32-a35-witness.yml"
+      WITNESS_SOURCE_BLOB: "bedc2ec7fa504fe0aa8bc4dc106237e9bc64835e"
+      WITNESS_SCRIPT_SHA256: "50b79832ecf19436049f89737cc0504b7b4531b49fd9e55e10a629e810fe9d5f"
+    steps:
+      - name: Checkout the exact product, not the snapshot
+        id: checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.QUAL_PRODUCT_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Admit product, snapshot and inherited witness pins
+        id: pins
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]]
+          [[ "$QUAL_PRODUCT_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$QUAL_PRODUCT_TREE" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$QUAL_BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$WITNESS_SOURCE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$WITNESS_SOURCE_BLOB" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$WITNESS_SCRIPT_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "${GUARDRAIL_APPROVED:-}" == "" ]]
+          [[ "${ORCHESTRA_LOCAL_TESTS:-}" == "" ]]
+          [[ "$(git --no-replace-objects rev-parse HEAD)" == "$QUAL_PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" == "$QUAL_PRODUCT_TREE" ]]
+          [[ "$(git --no-replace-objects rev-parse origin/dev)" == "$QUAL_BASE_SHA" ]]
+          [[ "$(git --no-replace-objects merge-base HEAD origin/dev)" == "$QUAL_BASE_SHA" ]]
+          [[ "$(git --no-replace-objects show -s --format=%P "$GITHUB_SHA")" == "$QUAL_PRODUCT_SHA" ]]
+          [[ "$(git --no-replace-objects diff --name-only "$QUAL_PRODUCT_SHA" "$GITHUB_SHA")" == .github/workflows/modular-a32-a35-witness.yml ]]
+          [[ "$(git --no-replace-objects rev-parse "$WITNESS_SOURCE_COMMIT:$WITNESS_SOURCE_PATH")" == "$WITNESS_SOURCE_BLOB" ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+          mkdir -p "$RUNNER_TEMP/modular-a32-a35-evidence"
+          git --no-replace-objects show --no-patch --format=raw "$QUAL_PRODUCT_SHA" > "$RUNNER_TEMP/modular-a32-a35-evidence/product-commit.txt"
+          git --no-replace-objects show --no-patch --format=raw "$GITHUB_SHA" > "$RUNNER_TEMP/modular-a32-a35-evidence/snapshot-commit.txt"
+          git --no-replace-objects diff --raw "$QUAL_PRODUCT_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/modular-a32-a35-evidence/snapshot-delta.txt"
+          git --no-replace-objects show "$WITNESS_SOURCE_COMMIT:$WITNESS_SOURCE_PATH" \
+            | awk '
+                /^          cat > .*A32_A35_WITNESS/ { capture=1; next }
+                /^          A32_A35_WITNESS$/ { capture=0; exit }
+                capture { sub(/^          /, ""); print }
+              ' > "$RUNNER_TEMP/modular-a32-a35-witness.mjs"
+          [[ "$(sha256sum "$RUNNER_TEMP/modular-a32-a35-witness.mjs" | cut -d ' ' -f 1)" == "$WITNESS_SCRIPT_SHA256" ]]
+          cp "$RUNNER_TEMP/modular-a32-a35-witness.mjs" "$RUNNER_TEMP/modular-a32-a35-evidence/witness.mjs"
+
+      - name: Setup bootstrap Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Read the canonical Linux baseline Bun version
+        id: bun-url
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const version = JSON.parse(readFileSync('package.json', 'utf8')).packageManager
+          if (!/^bun@[0-9]+\.[0-9]+\.[0-9]+$/.test(version)) throw new Error('Invalid pinned Bun toolchain')
+          appendFileSync(process.env.GITHUB_OUTPUT, `url=https://github.com/oven-sh/bun/releases/download/bun-v${version.slice(4)}/bun-linux-x64-baseline.zip\n`)
+          NODE
+
+      - name: Setup Bun without installing workspace packages
+        id: bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-download-url: ${{ steps.bun-url.outputs.url }}
+
+      - name: A32 real preinstall bootstrap and rejection controls
+        id: preinstall
+        continue-on-error: true
+        run: bun "$RUNNER_TEMP/modular-a32-a35-witness.mjs" preinstall
+
+      - name: Canonical frozen dependency installation from product
+        id: install
+        uses: ./.github/actions/setup-bun
+
+      - name: Product gates and A33 A34 A35 witnesses
+        id: qualify
+        continue-on-error: true
+        run: bun "$RUNNER_TEMP/modular-a32-a35-witness.mjs" qualification
+
+      - name: Require all real receipts and unchanged product
+        if: always() && steps.bun.outcome == 'success' && steps.pins.outcome == 'success'
+        run: bun "$RUNNER_TEMP/modular-a32-a35-witness.mjs" summary
+
+      - name: Upload every outcome including failed gates
+        if: always() && steps.pins.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: modular-a32-a35-${{ github.run_id }}-${{ github.run_attempt }}-${{ env.QUAL_PRODUCT_SHA }}
+          path: ${{ runner.temp }}/modular-a32-a35-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
