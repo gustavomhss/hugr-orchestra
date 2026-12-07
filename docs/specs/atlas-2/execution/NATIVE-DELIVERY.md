@@ -148,6 +148,38 @@ with seven qualified cells and two Windows signing-preflight failures. Native06'
 remain tied to their earlier source. Neither campaign is relabeled or substituted into a new execution. Windows
 SmartScreen/admission remains unqualified; no policy, Mark-of-the-Web or quarantine bypass is authorized.
 
+## Final Atlas 2.0 evaluation candidate — 2026-12-07
+
+The owner authorized proceeding with the final native evaluation matrix after the
+integrated interface closeout. Freeze the product from merged [PR #1927](https://github.com/gustavomhss/hugr-orchestra/pull/1927),
+source `eb7676021803dfbcfb2ed02dbe9256ffc23315f7`, tree `1d7f73cdd4ca732644f31bcf6923513e6397a17a`. This incorporates the accepted semantic map layout,
+the integrated reading/focus corrections, and the revised preparation and ownership
+journeys. The trigger change is documentary only. The new legitimate dev merge
+is the exact source/tree to build and consume; its product inputs must match the
+frozen baseline.
+
+Browser qualification: 108 unique production UI cases passed in composed evidence,
+42 unit cases / 1,926 assertions, and 7/7 native assistive cases. The final
+assistive/typecheck and guards passed on the exact PR #1927 candidate. See
+[the integrated journey record](INTEGRATED-JOURNEYS-2026-12-07.md).
+These results are not installed-artifact qualification.
+
+Run the existing nine-cell native delivery workflow with the existing
+`macos-signed` policy on dev: signed macOS Intel and Apple Silicon (DMG and ZIP),
+unsigned Windows x64 and ARM64 evaluation installers (NSIS), and Linux x64
+(AppImage, DEB, RPM). Do not change production code, workflow protections,
+credential handling, test instruments, version stamping, or publication settings
+to initiate this campaign. Every consumer must use the corresponding new
+artifact bytes. Do not substitute an earlier installer or a previous result.
+
+The earlier successful [native evaluation run 47825434526](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47825434526)
+remains bound to source `7ed64a97bcb93fb3b8120e280f39a5f231745514`; its results
+cannot qualify this final product. The new run is unqualified until its own
+aggregate, original evidence and exact installer identities are checked.
+The authorized solo continuation does not constitute an independent reviewer
+sign-off. No stable release, feed update, installation on the owner's machine,
+or claim of full Windows distribution trust is authorized.
+
 ## Authoritative references
 
 - Frozen repository: `.github/workflows/release-desktop.yml`, `apps/desktop/electron-builder.config.ts`,
