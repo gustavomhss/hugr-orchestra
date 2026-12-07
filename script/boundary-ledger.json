@@ -2,12 +2,6 @@
   "entries": [
     {
       "rule": "R7",
-      "file": "packages/server/src/handlers/project-copy.ts",
-      "specifier": "@orchestra/core/project/copy",
-      "reason": "D8: deep import into a cohesive module; retargets are optional later work"
-    },
-    {
-      "rule": "R7",
       "file": "packages/server/src/routes.ts",
       "specifier": "@orchestra/core/session/execution/local",
       "reason": "D8: deep import into a cohesive module; retargets are optional later work"

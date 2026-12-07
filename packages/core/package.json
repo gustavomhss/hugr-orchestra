@@ -336,6 +336,7 @@
     "./project": "./src/project.ts",
     "./project/checkpoint": "./src/project/checkpoint.ts",
     "./project/checkpoint.sql": "./src/project/checkpoint.sql.ts",
+    "./project-copy": "./src/project-copy.ts",
     "./project/copy": "./src/project/copy.ts",
     "./project/directories": "./src/project/directories.ts",
     "./project/schema": "./src/project/schema.ts",
