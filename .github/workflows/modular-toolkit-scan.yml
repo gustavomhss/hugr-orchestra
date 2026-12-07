@@ -1,0 +1,267 @@
+name: Toolkit import scanner diagnostic
+
+on:
+  push:
+    branches:
+      - modular-scan-targets
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Observe pinned Bun scan and Toolkit guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout exact diagnostic source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup admission Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15"
+
+      - name: Materialize reviewed diagnostic in runner temp
+        run: |
+          test ! -e "$RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs"
+          umask 077
+          cat > "$RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs" <<'TOOLKIT_SCAN_HELPER'
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { spawnSync } from "node:child_process"
+          import fs from "node:fs"
+          import path from "node:path"
+          import { fileURLToPath, pathToFileURL } from "node:url"
+          
+          const CONFIG = {
+            "repository": "gustavomhss/hugr-orchestra",
+            "product": "32df0b78768028b36204048ed806046f14362851",
+            "productTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+            "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+            "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+            "branch": "modular-scan-targets",
+            "workflow": ".github/workflows/modular-toolkit-scan.yml",
+            "helper": "toolkit-product-scan-diagnostic.mjs",
+            "pins": {
+              "modules/backend-toolkit/script/generate.ts": {
+                "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+                "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64",
+                "bytes": 22495,
+                "mode": "100644"
+              },
+              "modules/backend-toolkit/test/generation.test.ts": {
+                "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+                "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+                "bytes": 10883,
+                "mode": "100644"
+              },
+              ".github/actions/setup-bun/action.yml": {
+                "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+                "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+                "bytes": 8850,
+                "mode": "100644"
+              },
+              "bun.lock": {
+                "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+                "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+                "bytes": 498182,
+                "mode": "100644"
+              }
+            },
+            "failedRun": {
+              "runId": 47939365100,
+              "jobId": 147048447978,
+              "attempt": 1,
+              "qualification": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+              "passes": 12,
+              "failures": 1,
+              "expects": 91
+            }
+          }
+          const FIXTURE_DECLARATION = "    const scan = scanValueImports([\n      'import type { Type } from \"./types\"',\n      'import { type Other } from \"./other-types\"',\n      'import { value } from \"./value\"',\n      'export { value }',\n      'import // loader comment\\n(\"./later\")',\n      'require /* loader comment */ (\"./required\")',\n      'require // loader comment\\n. resolve (\"./resolved\")',\n      'const text = \"import(name) require.resolve(name)\"',\n      'const matcher = /import\\\\(name\\\\)/',\n      '// import(name)',\n      '/* require(name) */',\n    ].join(\"\\n\"))"
+          function originalFixture() {
+            const scanValueImports = source => source
+              const scan = scanValueImports([
+                'import type { Type } from "./types"',
+                'import { type Other } from "./other-types"',
+                'import { value } from "./value"',
+                'export { value }',
+                'import // loader comment\n("./later")',
+                'require /* loader comment */ ("./required")',
+                'require // loader comment\n. resolve ("./resolved")',
+                'const text = "import(name) require.resolve(name)"',
+                'const matcher = /import\\(name\\)/',
+                '// import(name)',
+                '/* require(name) */',
+              ].join("\n"))
+            return scan
+          }
+          
+          const root = fs.realpathSync(process.env.GITHUB_WORKSPACE ?? ".")
+          const temp = fs.realpathSync(process.env.RUNNER_TEMP ?? ".")
+          const evidence = path.join(temp, "toolkit-product-scan-evidence")
+          const statePath = path.join(evidence, "diagnostic.json")
+          const self = fs.realpathSync(fileURLToPath(import.meta.url))
+          const sha256 = bytes => createHash("sha256").update(bytes).digest("hex")
+          const blob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex")
+          const identify = file => {
+            const absolute = path.join(root, file), stat = fs.lstatSync(absolute)
+            assert(stat.isFile() && !stat.isSymbolicLink() && fs.realpathSync(absolute) === absolute, file)
+            const bytes = fs.readFileSync(absolute)
+            return { blob: blob(bytes), sha256: sha256(bytes), bytes: bytes.length, mode: stat.mode & 0o111 ? "100755" : "100644" }
+          }
+          function git(args) {
+            const result = spawnSync("git", args, { cwd: root, encoding: "utf8", timeout: 30000, maxBuffer: 8 * 1024 * 1024 })
+            assert(!result.error && result.status === 0, "git " + args.join(" ") + ": " + (result.stderr ?? ""))
+            return result.stdout.trim()
+          }
+          function identity() {
+            assert.equal(process.platform, "linux")
+            assert.equal(process.arch, "x64")
+            assert.equal(process.env.CI, "true")
+            assert.equal(process.env.GITHUB_ACTIONS, "true")
+            assert.equal(process.env.GITHUB_REPOSITORY, CONFIG.repository)
+            assert.equal(process.env.GITHUB_EVENT_NAME, "push")
+            assert.equal(process.env.GITHUB_REF, "refs/heads/" + CONFIG.branch)
+            const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"))
+            assert.equal(event.repository?.full_name, CONFIG.repository)
+            assert.equal(event.ref, process.env.GITHUB_REF)
+            assert.equal(event.deleted, false)
+            const qualification = git(["rev-parse", "HEAD"])
+            assert.equal(qualification, process.env.GITHUB_SHA)
+            assert.equal(qualification, event.after)
+            assert.deepEqual(git(["rev-list", "--parents", "-n", "1", qualification]).split(" "), [qualification, CONFIG.product])
+            assert.equal(git(["rev-parse", CONFIG.product + "^{tree}"]), CONFIG.productTree)
+            git(["merge-base", "--is-ancestor", CONFIG.freeze, CONFIG.product])
+            git(["merge-base", "--is-ancestor", CONFIG.base, CONFIG.product])
+            assert.equal(git(["diff", "--name-only", "--no-renames", CONFIG.product, qualification]), CONFIG.workflow)
+            assert.equal(git(["ls-tree", CONFIG.product, "--", CONFIG.workflow]), "")
+            assert.equal(git(["diff", "--name-only", "HEAD"]), "")
+            assert.equal(git(["diff", "--cached", "--name-only"]), "")
+            assert.equal(self, path.join(temp, CONFIG.helper))
+            const workflow = fs.readFileSync(path.join(root, CONFIG.workflow), "utf8")
+            const start = "          cat > \"$RUNNER_TEMP/" + CONFIG.helper + "\" <<'TOOLKIT_SCAN_HELPER'\n"
+            const finish = "          TOOLKIT_SCAN_HELPER\n"
+            assert.equal(workflow.split(start).length, 2)
+            const authored = workflow.split(start)[1].split(finish)[0].split("\n").slice(0, -1).map(line => {
+              assert(line.startsWith("          "))
+              return line.slice(10)
+            }).join("\n") + "\n"
+            assert.equal(authored, fs.readFileSync(self, "utf8"), "helper must be the reviewed workflow payload")
+            for (const [file, expected] of Object.entries(CONFIG.pins)) {
+              assert.equal(git(["rev-parse", CONFIG.product + ":" + file]), expected.blob)
+              assert.deepEqual(identify(file), expected)
+            }
+            const testSource = fs.readFileSync(path.join(root, "modules/backend-toolkit/test/generation.test.ts"), "utf8")
+            assert.equal(testSource.split(FIXTURE_DECLARATION).length, 2, "exact original fixture declaration")
+            return { product: CONFIG.product, productTree: CONFIG.productTree, qualification,
+              qualificationTree: git(["rev-parse", "HEAD^{tree}"]), base: CONFIG.base, freeze: CONFIG.freeze,
+              runId: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+              ref: process.env.GITHUB_REF, event: "push", eventAfter: event.after, deleted: event.deleted,
+              pins: CONFIG.pins, workflow: identify(CONFIG.workflow), helperSha256: sha256(fs.readFileSync(self)) }
+          }
+          function save(state) {
+            fs.mkdirSync(evidence, { recursive: true })
+            fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n")
+          }
+          function outcome(call) {
+            try { return { status: "RETURNED", value: call() } }
+            catch (error) { return { status: "THREW", name: error?.name ?? null, message: String(error?.message ?? error) } }
+          }
+          async function diagnose(state) {
+            assert.equal(Bun.version, "1.3.14")
+            const { scanValueImports } = await import(pathToFileURL(path.join(root, "modules/backend-toolkit/script/generate.ts")).href)
+            const original = originalFixture()
+            const cases = [
+              ["original-verbatim", original],
+              ["dynamic-plain", 'import("./later")'],
+              ["dynamic-line-comment", 'import // loader comment\n("./later")'],
+              ["require-plain", 'require("./required")'],
+              ["require-block-comment", 'require /* loader comment */ ("./required")'],
+              ["require-consumed", 'const required = require("./required"); export { required }'],
+              ["require-resolve-plain", 'require.resolve("./resolved")'],
+              ["require-resolve-line-comment", 'require // loader comment\n. resolve ("./resolved")'],
+              ["require-resolve-consumed", 'const resolved = require.resolve("./resolved"); export { resolved }'],
+              ["require-pair", 'require("./required"); require.resolve("./resolved")'],
+              ["original-consumed-require", original.replace('require /* loader comment */ ("./required")', 'const required = require /* loader comment */ ("./required"); export { required }')],
+              ["original-consumed-resolve", original.replace('require // loader comment\n. resolve ("./resolved")', 'const resolved = require // loader comment\n. resolve ("./resolved"); export { resolved }')],
+            ]
+            state.runtime = { bun: Bun.version, bunRevision: Bun.revision, node: process.version, platform: process.platform, arch: process.arch }
+            state.cases = cases.map(([id, source]) => {
+              const result = { id, source, sourceSha256: sha256(Buffer.from(source)),
+                rawScans: Object.fromEntries(["bun", "node", "browser"].map(target => [
+                  target, outcome(() => new Bun.Transpiler({ loader: "ts", target }).scan(source)),
+                ])),
+                runtimeScans: Object.fromEntries(["bun", "node", "browser"].map(target => [
+                  target, outcome(() => new Bun.Transpiler({ loader: "ts", target, allowBunRuntime: true }).scan(source)),
+                ])),
+                productGuard: outcome(() => scanValueImports(source)) }
+              console.log("TOOLKIT_SCAN_CASE " + JSON.stringify(result))
+              return result
+            })
+            assert.equal(state.cases.length, 12)
+            assert(state.cases.every(item => Object.keys(item.rawScans).join(",") === "bun,node,browser" &&
+              Object.keys(item.runtimeScans).join(",") === "bun,node,browser"))
+            state.targetComparison = { targets: ["bun", "node", "browser"], sourceCases: 12, rawScans: 72,
+              configurations: ["allowBunRuntime default false", "allowBunRuntime true"],
+              previousDiagnostic: { runId: 47942665036, jobId: 147059906531, attempt: 1, qualification: "3aa661d9f71e3100cfcd363218b4157459f15067" } }
+            assert.equal(git(["diff", "--name-only", "HEAD"]), "")
+            assert.equal(git(["ls-files", "--others", "--exclude-standard"]), "")
+            state.status = "DIAGNOSTIC_COMPLETE"
+            state.interpretation = "Observations only. Original failure is preserved; no product correction, test rerun, generated output or B6 acceptance is claimed."
+            save(state)
+            console.log("TOOLKIT_SCAN_DIAGNOSTIC " + JSON.stringify(state))
+          }
+          const stage = process.argv[2]
+          let state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {
+            status: "NOT_RUN", failurePreserved: CONFIG.failedRun,
+            coverage: "Actual pinned Bun.Transpiler.scan and actual product guard on original source and isolated loader forms"
+          }
+          try {
+            assert.equal(process.argv.length, 3)
+            const currentIdentity = identity()
+            if (stage === "admit") {
+              assert(!fs.existsSync(evidence), "fresh diagnostic evidence directory")
+              state.identity = currentIdentity
+              state.status = "ADMITTED"
+              save(state)
+            } else if (stage === "scan") {
+              assert.equal(state.status, "ADMITTED")
+              assert.deepEqual(currentIdentity, state.identity)
+              await diagnose(state)
+            } else throw new Error("unknown diagnostic stage")
+          } catch (error) {
+            state.status = "DIAGNOSTIC_FAILURE"
+            state.failure ??= { stage, name: error?.name ?? null, message: String(error?.message ?? error) }
+            save(state)
+            console.error(error)
+            process.exitCode = 1
+          }
+          TOOLKIT_SCAN_HELPER
+
+      - name: Admit source and preserved failure identity
+        run: node "$RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs" admit
+
+      - name: Setup pinned Bun and frozen workspace dependencies
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15"
+
+      - name: Observe scanner and actual guard without executing fixture imports
+        run: bun --no-install "$RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs" scan
+
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: toolkit-product-scan-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/toolkit-product-scan-evidence/
+          if-no-files-found: error
+          retention-days: 7
