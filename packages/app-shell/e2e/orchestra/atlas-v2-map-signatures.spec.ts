@@ -43,6 +43,23 @@ for (const theme of ["light", "dark"] as const) {
       await expect(explorer.locator(".atv-map-positioned-node article[data-node-id]")).toHaveCount(ids.length)
       await expect(explorer.locator("svg.atv-connectors g[data-relation-id]")).toHaveCount(edges.length)
       await expect(explorer.locator("article[data-node-id] svg.atv-origin-swatch")).toHaveCount(origins.length)
+      const distribution = await explorer.locator(".atv-map-positioned-node[data-layout-node]").evaluateAll((elements) =>
+        elements.map((element) => {
+          const node = element as HTMLElement
+          return { id: node.dataset.layoutNode, x: node.offsetLeft, y: node.offsetTop, width: node.offsetWidth, height: node.offsetHeight }
+        }),
+      )
+      const peripheral = distribution.filter((node) => origins.slice(3).includes(node.id ?? ""))
+      expect(peripheral).toHaveLength(9)
+      expect(new Set(peripheral.map((node) => node.x)).size, "Peripheral sources must not remain stacked in one column").toBeGreaterThan(1)
+      const left = Math.min(...distribution.map((node) => node.x))
+      const right = Math.max(...distribution.map((node) => node.x + node.width))
+      const top = Math.min(...distribution.map((node) => node.y))
+      const bottom = Math.max(...distribution.map((node) => node.y + node.height))
+      await info.attach("atlas-compact-node-distribution.json", {
+        contentType: "application/json",
+        body: JSON.stringify({ provenance: fixture.provenance, distribution, bounds: { width: right - left, height: bottom - top } }, null, 2),
+      })
       const initial = await observeSignatures(page)
       expect(initial.map((edge) => edge.id).sort()).toEqual(edges.map((edge) => JSON.stringify([edge.relation, edge.from, edge.to])).sort())
       expect([...new Set(initial.map((edge) => edge.tone))].sort(), "All three tone families are rendered by this fixture").toEqual(["blue", "green", "warm"])

@@ -43,6 +43,7 @@ export function compactExplorerLayout(ranked: ExplorerLayout, rank: RankedLayout
   })
   const changed = regions.some((item, index) => item.region !== ranked.regions[index])
   const connected = regions.filter((item) => !item.region.disconnected)
+  if (!changed && connected.length < 3) return ranked
   const loose = regions.filter((item) => item.region.disconnected)
   const widest = Math.max(0, ...connected.map((item) => item.region.width))
   // Preserve group order; each independently routed component is a solid
