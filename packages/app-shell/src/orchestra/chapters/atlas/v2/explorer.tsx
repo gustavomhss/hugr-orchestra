@@ -3,7 +3,8 @@ import { createStore } from "solid-js/store"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
-import { ExplorerNodeCard } from "./explorer-node-card"
+import { ExplorerNodeCard, type ExplorerNodePort } from "./explorer-node-card"
+import { explorerWireStyle } from "./exploration-wire"
 import { ExplorerObjectInspector } from "./exploration-inspector"
 import { AtlasIdentityValue } from "./exploration-identity"
 import { ExplorerObjectRelations, ExplorerPagination, ExplorerRelations } from "./exploration-relations"
@@ -52,6 +53,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     projectExplorerRelations(props.scope.id, visible(), props.edges, props.catalogEdges),
   )
   const relations = () => projection().relations
+  const wireOrigins = createMemo(() => new Set(relations().filter((edge) => edge.relation === "depends-on").map((edge) => edge.from)))
   const selectedEdge = createMemo(() => relations().find((edge) => edge.id === selectedRelation()))
   const selectedNode = () => props.requestedObjectId ?? view.activeNode ?? props.selection?.node.id
   const unavailableObject = createMemo(() => {
@@ -127,6 +129,28 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
     },
     onClearSelection: props.onClearSelection,
     viewportCache: props.viewportCache,
+  })
+  const nodePorts = createMemo(() => {
+    const positions = new Map(map.view.positions.map((node) => [node.id, node]))
+    const ports = new Map<string, ExplorerNodePort[]>()
+    map.view.paths.forEach((edge) => {
+      const endpoints = [
+        { id: edge.from, point: edge.start, outgoing: true },
+        { id: edge.to, point: edge.end, outgoing: false },
+      ]
+      endpoints.forEach(({ id, point, outgoing }) => {
+        const node = positions.get(id)
+        if (!node) return
+        const port = { x: point.x - node.x, y: point.y - node.y, outgoing }
+        const existing = ports.get(id) ?? []
+        const same = existing.find((item) => item.x === port.x && item.y === port.y)
+        // Coincident in/out ports remain one mark; the outgoing source cue wins.
+        if (same) same.outgoing ||= outgoing
+        else existing.push(port)
+        ports.set(id, existing)
+      })
+    })
+    return ports
   })
   const zoomPercent = () => map.view.camera.k < 0.01 ? Math.round(map.view.camera.k * 1000) / 10 : Math.round(map.view.camera.k * 100)
   const exclusiveReading = () => map.view.narrow && inspecting()
@@ -714,6 +738,8 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                             related={selectedEdge()?.from === item.id || selectedEdge()?.to === item.id}
                             detailLevel={detailLevel()}
                             presentation="map"
+                            origin={wireOrigins().has(item.id)}
+                            ports={nodePorts().get(item.id)}
                             owners={props.getDetail?.(item.id)?.owners}
                             onSelect={selectNode}
                             tabIndex={focusKey() === item.id ? 0 : -1}
@@ -736,34 +762,45 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                           markerHeight="6"
                           orient="auto-start-reverse"
                         >
-                          <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="context-stroke" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="context-stroke" stroke-width="1.25" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" />
                         </marker>
                       </defs>
                       <For each={map.view.paths}>
-                        {(edge) => (
-                          <g
-                            role="button"
-                            tabindex="-1"
-                            aria-label={relationLabel(edge.id)}
-                            aria-pressed={selectedRelation() === edge.id}
-                            data-relation-id={edge.id}
-                            onClick={(event) => selectWire(edge.id, event)}
-                            onKeyDown={(event) => {
-                              if (event.key !== "Enter" && event.key !== " ") return
-                              event.preventDefault()
-                              selectRelation(edge.id, true)
-                            }}
-                          >
-                            <path class="atv-relation-hit" d={edge.path} style={{ "stroke-width": `${24 / map.view.camera.k}px` }} />
-                            <path class="atv-relation-underlay" d={edge.path} aria-hidden="true" />
-                            <path
-                              class="atv-relation-line"
-                              d={edge.path}
-                              classList={{ selected: edge.selected }}
-                              marker-end={`url(#${markerId})`}
-                            />
-                          </g>
-                        )}
+                        {(edge) => {
+                          const signature = createMemo(() => explorerWireStyle(edge.from))
+                          return (
+                            <g
+                              role="button"
+                              tabindex="-1"
+                              aria-label={relationLabel(edge.id)}
+                              aria-pressed={selectedRelation() === edge.id}
+                              data-relation-id={edge.id}
+                              data-wire-origin={edge.from}
+                              data-wire-tone={signature().tone}
+                              data-wire-pattern={signature().pattern}
+                              data-selected={edge.selected ? "true" : undefined}
+                              style={{
+                                "--atmap-origin-stroke": `var(--atmap-wire-${signature().tone})`,
+                                "--atmap-origin-dash": signature().dash,
+                              }}
+                              onClick={(event) => selectWire(edge.id, event)}
+                              onKeyDown={(event) => {
+                                if (event.key !== "Enter" && event.key !== " ") return
+                                event.preventDefault()
+                                selectRelation(edge.id, true)
+                              }}
+                            >
+                              <path class="atv-relation-hit" d={edge.path} style={{ "stroke-width": `${24 / map.view.camera.k}px` }} />
+                              <path class="atv-relation-underlay" d={edge.path} aria-hidden="true" />
+                              <path
+                                class="atv-relation-line"
+                                d={edge.path}
+                                classList={{ selected: edge.selected }}
+                                marker-end={`url(#${markerId})`}
+                              />
+                            </g>
+                          )
+                        }}
                       </For>
                     </svg>
                   </Show>
@@ -840,6 +877,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                         <div><dt>{language.t("orchestra.atlas.v2.dependencies")}</dt><dd>{props.dependencies.length}</dd></div>
                       </dl>
                       <Show when={presentation() === "map"}>
+                        <p>{language.t("orchestra.atlas.exploration.canvas.originStyle")}</p>
                         <p>{language.t("orchestra.atlas.exploration.canvas.instructions")}</p>
                         <p>{language.t("orchestra.atlas.exploration.canvas.dependenciesOnly")}</p>
                       </Show>

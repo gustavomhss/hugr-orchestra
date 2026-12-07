@@ -39,6 +39,9 @@
   --atmap-node-related: color-mix(in srgb, var(--mx-blue) 65%, var(--atmap-node-line));
   --atmap-grid-dot: color-mix(in srgb, var(--mx-strong) 7%, transparent);
   --atmap-wire: color-mix(in srgb, var(--mx-strong) 60%, var(--mx-modal));
+  --atmap-wire-blue: color-mix(in srgb, var(--mx-blue) 85%, var(--mx-modal));
+  --atmap-wire-warm: color-mix(in srgb, var(--mx-warm) 85%, var(--mx-modal));
+  --atmap-wire-green: color-mix(in srgb, var(--mx-good) 85%, var(--mx-modal));
   --atmap-control-fill: color-mix(in srgb, var(--mx-strong) 3%, var(--mx-modal));
   --atmap-control-hover: color-mix(in srgb, var(--mx-strong) 6%, var(--mx-modal));
   --atmap-control-pressed: color-mix(in srgb, var(--mx-strong) 9%, var(--mx-modal));
@@ -424,17 +427,45 @@ html[data-color-scheme="dark"] .atv-explorer {
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+  opacity: 0;
+}
+.atv-explorer[data-presentation="map"] .atv-connectors g[data-selected="true"] .atv-relation-underlay,
+.atv-explorer[data-presentation="map"] .atv-connectors g:is(:hover, :focus-visible) .atv-relation-underlay {
+  opacity: 1;
 }
 .atv-explorer[data-presentation="map"] .atv-connectors .atv-relation-line {
-  stroke: var(--atmap-wire);
+  fill: none;
+  stroke: var(--atmap-origin-stroke, var(--atmap-wire));
+  stroke-dasharray: var(--atmap-origin-dash, none);
   stroke-width: var(--atmap-wire-width);
   stroke-linecap: round;
   stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
 }
 .atv-explorer[data-presentation="map"] .atv-connectors .atv-relation-line.selected,
 .atv-explorer[data-presentation="map"] .atv-connectors g:is(:hover, :focus-visible) .atv-relation-line {
-  stroke: var(--mx-blue);
+  stroke: var(--atmap-origin-stroke, var(--atmap-wire));
   stroke-width: var(--atmap-wire-active-width);
+}
+.atv-explorer .atv-origin-swatch {
+  display: inline-block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 8px;
+  overflow: visible;
+  pointer-events: none;
+  vertical-align: middle;
+}
+.atv-explorer .atv-origin-swatch path {
+  fill: none;
+  stroke: var(--atmap-origin-stroke);
+  stroke-width: 1.75px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.atv-explorer .atv-relation-endpoint > strong > .atv-origin-swatch {
+  margin-inline-end: var(--atmap-inline);
 }
 
 /* Floating controls occupy the stage edges, never a separate scrolling rail. */
@@ -882,6 +913,7 @@ html[data-color-scheme="dark"] .atv-explorer {
   line-height: 1.5;
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -895,6 +927,12 @@ html[data-color-scheme="dark"] .atv-explorer {
   border-end-end-radius: calc(var(--orchestra-radius-lg) - var(--atmap-line));
   background: var(--atmap-node-footer);
   font-size: var(--orchestra-font-size-sm);
+}
+/* The origin sample sits on the divider without reflowing the approved metadata. */
+.atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta > .atv-origin-swatch {
+  position: absolute;
+  inset-inline-start: var(--atmap-space);
+  inset-block-start: calc(var(--atmap-tight) * -1 - var(--atmap-line) / 2);
 }
 .atv-explorer .atv-node[data-node-interaction="inspect"][data-node-presentation="map"] .atv-node-meta > span + span {
   padding-inline-start: var(--atmap-inline);
@@ -931,23 +969,19 @@ html[data-color-scheme="dark"] .atv-explorer {
 .atv-explorer .atv-node-port {
   position: absolute;
   z-index: 4;
-  inset-block-start: 50%;
   inline-size: var(--atmap-port);
   block-size: var(--atmap-port);
   border: var(--atmap-line) solid var(--atmap-node-surface);
   border-radius: var(--orchestra-radius-full);
   background: var(--atmap-wire);
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.atv-explorer .atv-node-port-in {
-  inset-inline-start: calc(var(--atmap-port) / -2);
-}
 .atv-explorer .atv-node-port-out {
-  inset-inline-end: calc(var(--atmap-port) / -2);
+  background: var(--atmap-origin-stroke, var(--atmap-wire));
 }
-.atv-explorer .atv-node:is(.selected, [data-related="true"]) .atv-node-port {
-  background: var(--mx-blue);
+.atv-explorer .atv-node:is(.selected, [data-related="true"]) .atv-node-port-in {
+  background: var(--atmap-wire);
 }
 
 /* The wide reader is a solid surface beside the camera's usable field. */

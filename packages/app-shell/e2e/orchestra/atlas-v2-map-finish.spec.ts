@@ -65,6 +65,7 @@ for (const variant of variants) {
       await expect.poll(async () => (await observeRouting(page)).cards.every((card) => card.inside)).toBe(true)
       await captureRouting(page, info, "overview-detail", variant, fixture.provenance.snapshotDigest)
       await expect.poll(async () => Math.max(...(await observeRouting(page)).relations.flatMap((edge) => [edge.sourceDistance ?? Infinity, edge.targetDistance ?? Infinity]))).toBeLessThanOrEqual(8)
+      await expect.poll(async () => (await observeRouting(page)).relations.every((edge) => edge.sourceOutside && edge.targetOutside)).toBe(true)
       await expect.poll(async () => (await observeRouting(page)).relations.every((edge) => edge.hitMatches)).toBe(true)
       await expect.poll(async () => (await observeRouting(page)).relations.flatMap((edge) => edge.crossings)).toEqual([])
 
@@ -185,19 +186,50 @@ async function observeRouting(page: Page) {
       const end = screenPoint(length)
       const sourceCard = cards.find((card) => card.id === from)!
       const targetCard = cards.find((card) => card.id === to)!
-      const crossings = visible ? cards.filter((card) => card.id !== from && card.id !== to).flatMap((card) => {
-        for (let position = 0; position <= length; position += 3) {
+      const distance = (point: DOMPoint | undefined, card: typeof cards[number]) => {
+        if (!point) return null
+        const outsideX = Math.max(card.left - point.x, 0, point.x - card.right)
+        const outsideY = Math.max(card.top - point.y, 0, point.y - card.bottom)
+        if (outsideX || outsideY) return Math.hypot(outsideX, outsideY)
+        return Math.min(point.x - card.left, card.right - point.x, point.y - card.top, card.bottom - point.y)
+      }
+      const outside = (point: DOMPoint | undefined, card: typeof cards[number]) => point ?
+        point.x < card.left - 0.0001 || point.x > card.right + 0.0001 ||
+        point.y < card.top - 0.0001 || point.y > card.bottom + 0.0001 : null
+      // Observe the painted path just outside each endpoint, without assuming a
+      // port face or importing the application's routing calculation.
+      const step = transform ? Math.min(length / 4, 4 / Math.hypot(transform.a, transform.b)) : 0
+      const sourceSample = screenPoint(step)
+      const targetSample = screenPoint(length - step)
+      const crossings = visible ? cards.flatMap((card) => {
+        // Include the source and target interiors; only the exact endpoints
+        // are excluded. A route may not re-enter its own cards along the way.
+        for (let position = 3; position < length; position += 3) {
           const point = screenPoint(position)
           if (point && point.x > card.left + 2 && point.x < card.right - 2 && point.y > card.top + 2 && point.y < card.bottom - 2)
-            return [{ relation: id, card: card.id }]
+            return [{ relation: id, card: card.id, x: point.x, y: point.y }]
         }
         return []
       }) : []
+      const style = getComputedStyle(line)
+      let effectiveOpacity = parseFloat(style.strokeOpacity)
+      for (let element: Element | null = line; element && element !== camera; element = element.parentElement)
+        effectiveOpacity *= parseFloat(getComputedStyle(element).opacity)
       return {
         id, from, to, path: line.getAttribute("d"), length,
+        selected: group.getAttribute("aria-pressed") === "true",
+        paint: {
+          stroke: style.stroke, strokeWidth: style.strokeWidth, strokeOpacity: style.strokeOpacity,
+          opacity: style.opacity, effectiveOpacity,
+          dashArray: style.strokeDasharray, dashOffset: style.strokeDashoffset,
+          lineCap: style.strokeLinecap, lineJoin: style.strokeLinejoin,
+          markerEnd: style.markerEnd, markerAttribute: line.getAttribute("marker-end"),
+        },
         hitMatches: hit.getAttribute("d") === line.getAttribute("d"),
-        sourceDistance: start ? Math.hypot(start.x - sourceCard.right, start.y - (sourceCard.top + sourceCard.bottom) / 2) : null,
-        targetDistance: end ? Math.hypot(end.x - targetCard.left, end.y - (targetCard.top + targetCard.bottom) / 2) : null,
+        sourcePort: start ? { x: start.x, y: start.y } : null,
+        targetPort: end ? { x: end.x, y: end.y } : null,
+        sourceDistance: distance(start, sourceCard), targetDistance: distance(end, targetCard),
+        sourceOutside: outside(sourceSample, sourceCard), targetOutside: outside(targetSample, targetCard),
         crossings,
       }
     })

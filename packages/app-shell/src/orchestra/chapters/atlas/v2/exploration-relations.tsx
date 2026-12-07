@@ -4,6 +4,7 @@ import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { ReadContext, RelationCoverage } from "./read-context"
 import { explorerPage, explorerRelationId, explorerWithin } from "./exploration"
+import { ExplorerWireSwatch } from "./explorer-wire-swatch"
 import type { ExplorerNativeRelation, ExplorerRelation } from "./exploration"
 import type { AtlasCoverageView, AtlasExplorerNode, AtlasReadView, AtlasSourceReference } from "./types"
 
@@ -47,9 +48,12 @@ export function ExplorerRelations(props: {
   const relations = createMemo(() => explorerPage(props.candidateIds?.length
     ? props.relations.filter((edge) => props.candidateIds!.includes(edge.id)) : props.relations, view.page, 18))
   const label = (id: string) => props.nodes.get(id)?.title ?? id
-  const endpoint = (id: string) => (
+  const endpoint = (id: string, origin = false) => (
     <button type="button" class="atv-relation-endpoint" onClick={() => props.onSelectObject(id)}>
-      <strong>{label(id)}</strong>
+      <strong>
+        <Show when={origin}><ExplorerWireSwatch origin={id} /></Show>
+        {label(id)}
+      </strong>
       <code>{props.nodes.get(id)?.path ?? id}</code>
       <Icon name="arrow" />
     </button>
@@ -139,6 +143,7 @@ export function ExplorerRelations(props: {
                     onClick={() => props.onSelectRelation(edge.id)}
                   >
                     <span>
+                      <Show when={edge.relation === "depends-on"}><ExplorerWireSwatch origin={edge.from} /></Show>
                       <strong>{label(edge.from)}</strong>
                       <Icon name="arrow" />
                       <strong>{label(edge.to)}</strong>
@@ -172,7 +177,7 @@ export function ExplorerRelations(props: {
             <>
               <section class="atv-inspector-section atv-relation-direction">
                 <h3>{language.t("orchestra.atlas.exploration.relations.from")}</h3>
-                {endpoint(edge().from)}
+                {endpoint(edge().from, edge().relation === "depends-on")}
                 <span class="atv-relation-verb">
                   <Icon name="down" />
                   {language.t(

@@ -1,9 +1,13 @@
-import { Show } from "solid-js"
+import { createMemo, For, Show } from "solid-js"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { NodeKind, nodeIcon } from "./read-context"
 import type { AtlasExplorerNode, AtlasOwnerDeclaration } from "./types"
 import type { ExplorerDetailLevel } from "./exploration"
+import { explorerWireStyle } from "./exploration-wire"
+import { ExplorerWireSwatch } from "./explorer-wire-swatch"
+
+export type ExplorerNodePort = { x: number; y: number; outgoing: boolean }
 
 function relativePath(path: string, scope: string | undefined) {
   if (!scope || scope === ".") return path
@@ -24,6 +28,8 @@ export function ExplorerNodeCard(props: {
   showPath?: boolean
   detailLevel?: ExplorerDetailLevel
   presentation?: "map" | "list"
+  origin?: boolean
+  ports?: readonly ExplorerNodePort[]
   owners?: readonly AtlasOwnerDeclaration[]
   onSelect: (id: string) => void
   onFocus?: (id: string) => void
@@ -32,6 +38,7 @@ export function ExplorerNodeCard(props: {
 }) {
   const language = useLanguage()
   const spatial = () => props.presentation === "map"
+  const signature = createMemo(() => explorerWireStyle(props.node.id))
   const path = () => {
     if (props.showPath) return props.node.path || props.node.id
     const relative = relativePath(props.node.path || props.node.id, props.scopePath)
@@ -50,11 +57,22 @@ export function ExplorerNodeCard(props: {
       data-node-presentation={props.presentation ?? "map"}
       data-path-required={props.showPath ? "true" : undefined}
       data-node-interaction="inspect"
+      style={{ "--atmap-origin-stroke": `var(--atmap-wire-${signature().tone})` }}
       ref={props.register}
     >
       <Show when={spatial()}>
-        <span class="atv-node-port atv-node-port-in" aria-hidden="true" />
-        <span class="atv-node-port atv-node-port-out" aria-hidden="true" />
+        <For each={props.ports}>
+          {(port) => (
+            <span
+              class="atv-node-port"
+              classList={{ "atv-node-port-out": port.outgoing, "atv-node-port-in": !port.outgoing }}
+              aria-hidden="true"
+              data-wire-origin={port.outgoing ? props.node.id : undefined}
+              data-wire-tone={port.outgoing ? signature().tone : undefined}
+              style={{ left: `calc(${port.x}px - var(--atmap-line))`, top: `calc(${port.y}px - var(--atmap-line))` }}
+            />
+          )}
+        </For>
       </Show>
       <button
         type="button"
@@ -105,6 +123,9 @@ export function ExplorerNodeCard(props: {
           </span>
         </Show>
         <span class="atv-node-meta">
+          <Show when={spatial() && props.origin}>
+            <ExplorerWireSwatch origin={props.node.id} />
+          </Show>
           <NodeKind node={props.node} />
           <Show when={(props.node.factCount ?? 0) > 0}>
             <span title={language.t("orchestra.atlas.exploration.factCountNote")}>
