@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { Actions } from "../../schema/src/actions"
+import { Actions } from "@orchestra/schema/actions"
 import {
   actionsFixture,
   actionsSocketFixture,

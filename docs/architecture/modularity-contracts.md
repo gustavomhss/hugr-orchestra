@@ -642,3 +642,58 @@ Root/scroller, openFull and the DOM scroll operation stay in Board. The area's n
 ### Composition and closure
 
 Qualify the stable composed product using exact source/tree identities, existing Linux test-ci requests and bounded snapshot-only type/gate wrappers. Product commits must not contain the request or qualification wrappers. Preserve before/after source, generated and policy identities; preserve real exits and complete command receipts. Tests keep their actual candidate pins, and only checks affected by a correction repeat. Open separate reviewable PRs for the independent concepts, land with verified head/base and do not treat an automatic installer matrix or the old legacy Atlas tests as a fresh full-suite pass. Record outcomes in the existing qualification packet and the PRs, including the observed A14 baseline failure.
+
+## A18–A19 — Public test consumers and Board decisions
+
+Frozen before implementation on 7 December 2026 against `d7faf0c8f69a13691c105ff01006896fee21e588`, tree `d773df084c17d34d6a430df9d70a2487c7b73b40`. Source review began at `14f6dab46e84738b6bc2a8d2f5dd89d2c2337f81`; the intervening 22-path Atlas integration preserves every A18/A19 source and contract blob cited below. A14–A17 is merged; its exact qualification and post-merge observations remain in PRs #1908–#1911. This amendment continues the existing restructure plan. Historical receipts above keep their original sources and scope.
+
+### Release and common preservation
+
+The lead commits this amendment before releasing either author. A18 and A19 have separate implementation commits and reviewable PRs. Another agent and the lead inspect each source transformation before change-scoped Linux GitHub Actions qualification. The lead rechecks the current target, incoming changes, approved head and expected merge content before landing.
+
+Preserve public APIs, package manifests/exports, lockfiles, dependencies, generated code, policies, guard rules, protected scripts, spawn allowlist, Godfile limits and waivers. Preserve all production source except the three A19 presentation paths below. No added package, public entry, service, registry, mock, skip, suppression, waiver or approval environment. All existing test names, cases, assertions, fixtures, helper order, timeouts and spawn declarations remain byte-identical apart from the exact A18 specifier replacements. No tests move or change discovery. Tests, builds, typechecks and repository gates run only in Linux Actions; installed applications and user data are outside this write-set.
+
+During review, the separately owned Atlas polishing PR #1912 merged as `d7faf0c8f69a13691c105ff01006896fee21e588`. All 22 incoming paths are retained in this baseline and no path intersects either implementation write-set. Other open changes, including older PR #1769's ledger and Board work, are not imported or overwritten. Any further target advance is reconciled explicitly before integration.
+
+### A18 — Exercise existing public package contracts
+
+**FR / DP.** Cross-package test consumers use already declared public interfaces whose canonical implementations they currently reach through private relative paths. Retarget only the seven boundary identities below; do not add exports or dependencies to manufacture a clean graph.
+
+| Test or fixture | Original blob | Exact replacement |
+| --- | --- | --- |
+| `packages/client/test/actions-transfer-download.test.ts` | `cfca559d4571517dd1e9b69c5525066b20524958` | `../../schema/src/actions` → `@orchestra/schema/actions` |
+| `packages/client/test/actions-transfer-fixture.ts` | `7bf081a0eadaeebd3b530c65d8517a76fe84813b` | Same single Schema replacement |
+| `packages/client/test/actions-transfer-upload.test.ts` | `fe34b39f37c35431fe1413d97f500f43e9ea95eb` | Same single Schema replacement |
+| `packages/server/test/actions-http-fixture.ts` | `b2a29915d14cbc9246d9f41210874171ab6f4a85` | `../../client/src/generated/index` → `@orchestra/client` |
+| `packages/app-shell/test-browser/lean-tool-preservation.test.ts` | `7648cc48cd56a8f7e518baa340bcea229b5096e8` | `../../session-ui/src/components/message-part` → `@orchestra/session-ui/message-part`; `../../session-ui/src/context/data` → `@orchestra/session-ui/context` |
+| `packages/app-shell/test-browser/prompt-attachments.test.ts` | `83588e610dce9a44749dc951dccf0abbd13fdaaa` | Type-only `../../session-ui/src/v2/components/prompt-input/types` → `@orchestra/session-ui/v2/prompt-input/types` |
+
+Each Client/Server/type-only replacement occurs once. Both Lean replacements occur twice, in the existing `typeof import` and `solidDom` argument; preserve each pair and the original awaited import order. Reversing the nine literal replacements must recover all six original files byte for byte, including their final newline. The private attachments implementation and Core assembly fixture imports remain unchanged.
+
+The Schema and direct Session UI exports point to the same files. Client's existing root reexports the same generated `Orchestra`; its other entry reexports must remain unchanged. The Session UI context barrel reexports the same Data provider and ToolPartSlot. The preceding awaited message-part load already reaches that barrel through part-maps; the existing Solid DOM resolver applies the same physical-path suffix to imports and reexports. Preserve that single module/context identity, without changing the loader or adding an alternate resolver. Client, Server and App already declare their corresponding dependencies.
+
+Remove exactly the seven matching R5 rows from `script/boundary-ledger.json`, original blob `21037427564dd1912f1e378eecb253e58ef59c51`. Keep every other entry and its order. Expected boundary result: 61 existing debts (53 R5, eight R7), zero new and zero stale; this remains an expectation until CI. No change to the checker or its policy.
+
+**Acceptance.** Independent exact reversal and package-resolution review; existing Client transfer download/upload tests; the five existing direct Server-fixture consumers `test/actions-gitlab-dispatch-http.test.ts`, `test/actions-http.test.ts`, `test/actions-resource-query.test.ts`, `test/actions-run-rename-http.test.ts` and `test/actions-workflow-dispatch-http.test.ts`; existing App Lean-preservation and prompt-attachment browser tests under the normal browser conditions/preloads. Confirm that complete reader closure against the pinned tree before dispatch. Run canonical package `bun typecheck` for Client, Server and App. Client's canonical typecheck includes src only; its changed test files are exercised by the selected test runs and are not claimed typechecked by that command. Real network/socket, raw-byte, native-spawn and existing negative cases retain their original behavior. Record nested child results separately instead of summing them into an inflated pass count.
+
+CLI's installed-distribution fixture, codegen's undeclared Schema dependency, unexported Core helpers and Script's undeclared Core dependency are excluded. They require their own ownership/distribution work; no debt is silently reclassified.
+
+### A19 — Separate Board decision editing from financial reporting
+
+**FR / DP.** A contributor can change the decisions presentation without traversing the financial report. Move the existing decision component into a private sibling and give the already shared sheet one internal owner. Preserve the existing `money.tsx` entry and its exported values.
+
+**Write-set:** modify only `packages/app-shell/src/orchestra/chapters/board/money.tsx` (original blob `9e5e72791db78f008e788f80e6c3fa8c90195eba`); create siblings `decision-panel.tsx` and `sheet.tsx`. Move the entire existing `DecisionsPanel` declaration literally (original lines 304–476). Move the existing `Sheet` declaration and its comment literally (lines 63–91), adding only its internal `export`. In money, replace the moved code with an explicit `DecisionsPanel` reexport and a `Sheet` import, removing only now-unused imports. The existing money CSS import stays in money.
+
+The decision leaf imports only Solid's existing primitives, `useLanguage`, `against`/`chain`/`Decision` from model, `decidedKey` from keys and the new Sheet. The Sheet leaf imports only Solid's `onMount`/`JSX` and `useLanguage`. Neither leaf imports money, Board, extras, controller, router, SDK or backend runtime. No package export or caller retarget is introduced.
+
+**Lifetime and behavior.** Preserve all moved function signatures and bodies, four local decision signals, reactive prop reads, decision-chain derivation, failure handling, return values, onOverturn arguments/order, requestAnimationFrame scheduling, DOM selector and scroll options. Sheet retains one local DOM ref, its original onMount focus, markup, ARIA, scrim and close callbacks. Preserve the caller's existing Match and owner lifetime in extras; no wrapper component, new root, provider, effect, memo, dynamic import or keyed semantics. Keep MoneyPanel, SettingsPanel, ProofPanel and SpendChip bodies exact. Do not modernize existing state, fix unrelated interactions or change CSS, strings, translations, controllers, models, tests, Session or timeline in this cut.
+
+**Acceptance.** Independent exact source mapping and import-closure review; verify the facade reexports the same component function and all existing caller imports stay intact. Run the existing `test-browser/board-money.test.ts` (real Board entry, SDK transport fixture, decision chain/overturn, money, settings and proof-to-decision navigation) and `test-browser/board.test.ts` with their existing browser conditions/preloads, plus App package typecheck. The money test has one outer wrapper and six child cases; its data-focus assertion does not establish real scroll or Sheet activeElement behavior. Those unchanged focus/scroll operations are covered by source preservation, without claiming a missing DOM assertion. These are source-component/runtime tests, not installed Desktop or production performance measurements. Session/timeline production source is unchanged, so this cut does not trigger their benchmark gate.
+
+### Qualification and delivery
+
+After composition, run the unchanged full boundary, Godfile, spawn-import, skill-inventory, Schema/Protocol export and repository guard commands in Linux Actions. Qualification snapshots have a sole identified product parent and only declared request/wrapper additions. Validate the source/tree identity, exact normalized selection, actual command exits, bounded timeouts, unchanged tracked source and generated/policy artifacts. New temporary wrappers stay outside product commits.
+
+Use one existing qualification packet for the outcome: append `docs/architecture/evidence/modularity/qualification.md`, and add the source-bound `a18-a19-receipt.json` plus the two independent `source-review-a18.json`/`source-review-a19.json` receipts in that directory. Freeze the tested source and distinguish any final documentation-only delta. PR descriptions record final checks and actual integration readbacks, avoiding self-referential evidence commits. Failures remain recorded with their correction; a whole-suite, installer or cross-platform pass is not inferred from this change-scoped qualification.
+
+Each implementation remains independently reversible by a normal revert; preserve the public facade and historical evidence. Expected line/debt reductions are reported as observed metrics only after the actual source and gates confirm them.
