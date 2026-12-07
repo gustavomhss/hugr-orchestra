@@ -97,7 +97,7 @@ describe("Atlas dependency canvas layout", () => {
       ...branches.map((id) => dependency("root", id)), ...branches.map((id) => dependency(id, "join")),
       ...tails.map((id) => dependency("join", id)), dependency("branch-1", "tail-1"), dependency("branch-1", "branch-1"),
     ]
-    const heights = new Map([["branch-0", 260], ["branch-1", 144], ["branch-2", 120], ["tail-0", 180], ["tail-1", 160], ["tail-2", 288], ["join", 352]])
+    const heights = new Map([["branch-0", 260], ["branch-1", 144], ["branch-2", 260], ["tail-0", 180], ["tail-1", 160], ["tail-2", 288], ["join", 352]])
     const layout = layoutExplorerNodes(nodes(["root", "join", ...branches, ...tails]), links, heights)
     const from = layout.positions.find((node) => node.id === "branch-1")!
     const to = layout.positions.find((node) => node.id === "tail-1")!
