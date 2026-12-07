@@ -141,6 +141,58 @@
       "exportsPolicy": "none",
       "platformLibrary": true
     },
+    "backend-toolkit": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "Backend toolkit maintainer",
+      "summary": "Backend engine descriptors, compatibility data, skill assets and deterministic Core compatibility producers.",
+      "exportsPolicy": "none",
+      "dependencyRules": [
+        {
+          "from": [
+            "src/"
+          ],
+          "allow": [
+            {
+              "path": "src/",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/manifest",
+              "mode": "type"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/packs/actionlint",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/packs/ast-grep",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/packs/gitleaks",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/packs/kubeconform",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/packs/squawk",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/runtimes/node",
+              "mode": "all"
+            },
+            {
+              "specifier": "@orchestra/core/toolkit/runtimes/go",
+              "mode": "all"
+            }
+          ]
+        }
+      ]
+    },
     "app-dock": {
       "layer": "product",
       "status": "canonical",
@@ -280,6 +332,59 @@
         {
           "from": ["src/session/execution/local.ts"],
           "allow": [{"path": "src/host/session-execution.ts", "mode": "all"}]
+        },
+        {
+          "from": [
+            "generated/backend-toolkit/"
+          ],
+          "allow": [
+            {
+              "path": "src/toolkit/manifest.ts",
+              "mode": "type"
+            },
+            {
+              "path": "src/toolkit/packs/actionlint.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/toolkit/packs/ast-grep.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/toolkit/packs/gitleaks.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/toolkit/packs/kubeconform.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/toolkit/packs/squawk.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/toolkit/runtimes/node.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/toolkit/runtimes/go.ts",
+              "mode": "all"
+            }
+          ],
+          "forbid": [
+            {
+              "path": "src/backend-toolkit/index.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/backend-toolkit/manifest.ts",
+              "mode": "all"
+            },
+            {
+              "path": "src/backend-toolkit/packs/index.ts",
+              "mode": "all"
+            }
+          ]
         }
       ],
       "layer": "platform",
@@ -640,7 +745,7 @@
   "assetModules": [
     { "id": "atlas", "path": "modules/atlas", "target": "modules/atlas" },
     { "id": "omni", "path": "native/omni", "target": "native/omni" },
-    { "id": "specialist-backend", "path": "modules/specialists/backend", "target": "modules/specialists/backend" },
+    { "id": "specialist-backend", "path": "modules/backend-toolkit/skills", "target": "modules/backend-toolkit/skills" },
     { "id": "specialist-archie", "path": "modules/specialists/archie", "target": "modules/specialists/archie" },
     { "id": "specialist-team", "path": "modules/specialists/team", "target": "modules/specialists/team" },
     { "id": "specialist-jimmy", "path": "modules/specialists/jimmy", "target": "modules/specialists/jimmy" },
@@ -654,6 +759,7 @@
     "packages/tui/README.md",
     "packages/ui/README.md",
     "modules/janitor/README.md",
+    "modules/backend-toolkit/README.md",
     "apps/desktop/src/main/README.md",
     "packages/core/src/session/README.md",
     "packages/core/src/project-copy/README.md",

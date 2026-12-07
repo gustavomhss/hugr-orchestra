@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "reviewer": "/root",
+  "source": {
+    "sha": "10c9f22a1837c43ab1d931201a3bb770454862fa",
+    "tree": "0178c13c90df7726560b0d7136c6cf5080acd7d8",
+    "parents": [
+      "2137d652c8486396610f6a1973706d985e4f8bb8",
+      "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+    ],
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "incomingPaths": 22,
+    "overlaps": 0
+  },
+  "decisions": [
+    {
+      "id": "linux-functional-signing-composition",
+      "status": "AUTHORIZED_WITHIN_FROZEN_NEW_LINUX_CALLER",
+      "basis": [
+        {
+          "path": "apps/desktop/test/atlas-platform-delivery/signing.ts",
+          "blob": "aaeb308502cb31557caf902e082a778067b5958c"
+        },
+        {
+          "path": ".github/workflows/atlas-platform-producer.yml",
+          "blob": "ac30232a2bcd158a7bca6e5bdbc26600519d3150"
+        },
+        {
+          "path": ".github/workflows/atlas-platform-consumer.yml",
+          "blob": "10c81c0b8440b19921afca20e2bfc13e59a03dca"
+        },
+        {
+          "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+          "blob": "f507a0169158666300baddb54feac6d7a1e13793"
+        }
+      ],
+      "reason": "The existing multi-platform caller owns signingPlan's closed ref selection. The reusable workflows expose a target/signing_mode interface, and Linux is functional under every canonical signing policy. The frozen new caller admits only its real qualification-installed-linux ref and Linux x64 target. It may derive and assert functional through signingModeFor without changing the original planner or protected signing mechanism.",
+      "requirements": [
+        "Actual source/tree/event identity preserved in callers and callees",
+        "No protected release environment or signing secrets requested for Linux",
+        "Original signingPlan allowlist and reusable workflow bytes unchanged",
+        "Only three Linux format results accepted; no nine-cell, macOS, Windows or independent-approval claim"
+      ]
+    },
+    {
+      "id": "nix-evidence-canonical-only",
+      "status": "DEPENDENCY_PENDING_CANONICAL_FINAL_BATCH",
+      "basis": [
+        {
+          "path": "nix/scripts/verify-distribution.ts",
+          "blob": "dea1c13145a27881c776bc4723668d3e57733723"
+        },
+        {
+          "path": ".github/workflows/nix-distribution.yml",
+          "blob": "f46f9c6db20067a495eff609e2c544ceb5efe401"
+        },
+        {
+          "path": "nix/scripts/complete-distribution.py",
+          "blob": "4c548a7a46241e97251d6f57a712b8c21f78c8f4"
+        },
+        {
+          "path": "docs/architecture/restructure-plan.md",
+          "blob": "6637942abf449621edae098bb731b68a0ff6ebcb"
+        }
+      ],
+      "reason": "30-E requires actual Nix builds/closures and preserves CLI, CLI staged and Desktop tree-sitter checks and the missing-receipt control. Extracted standalone functions do not establish that qualification. The owner-held measure/verify request, exact branch, measured ancestry and doc/hash-only checkpoint remain unchanged.",
+      "requirements": [
+        "All final source and both final workflows precede any legitimate measurement request",
+        "Use actual measure run/attempt; verification checkpoint changes only the two canonical paths",
+        "The final cold aggregate requires original successful verify receipts for the same final source/tree and all three tree-sitter checks plus missing-tree-sitter-capture negative control",
+        "No fabricated ready approval, runtime identity, measurement identity or changed admission rule",
+        "Execution scope and any required owner-held final-batch decision remain unresolved until concrete candidate preparation"
+      ]
+    }
+  ],
+  "productExecution": false
+}

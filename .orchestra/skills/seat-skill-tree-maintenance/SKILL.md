@@ -12,7 +12,7 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 ## Where they live
 
 - A seat's tree is the folder `Seats.skillSource(id)` returns (`modules/maestro/coordination/src/seats/seat.ts`):
-  `modules/specialists/<id>/skills` for every seat.
+  `modules/backend-toolkit/skills` for `backend`; other seats use `modules/specialists/<id>/skills`.
 - Shared roots (`team-*`, today `team-stack`) live once in `modules/specialists/team/skills` (`Seats.sharedSource()`).
   A seat that needs one lists it in its own `skills`.
 - Maestro's playbooks are a tree too, under `modules/maestro/coordination/playbooks`. They hold orchestration and project management only: planning content goes to archie, implementation guidance to backend.

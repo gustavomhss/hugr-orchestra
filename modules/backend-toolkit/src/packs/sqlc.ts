@@ -1,10 +1,9 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Pack } from "../manifest"
+import type { Artifact, Pack } from "../manifest"
 
 // Pins are the GitHub release assets' sha256 digests in SRI form; sqlc publishes no checksum file.
 const VERSION = "1.31.1"
 
-const target = (asset: string, integrity: PinnedArtifact.Artifact["integrity"], executable = "sqlc") => ({
+const target = (asset: string, integrity: Artifact["integrity"], executable = "sqlc") => ({
   artifact: {
     url: `https://github.com/sqlc-dev/sqlc/releases/download/v${VERSION}/sqlc_${VERSION}_${asset}.tar.gz`,
     integrity,

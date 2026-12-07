@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@orchestra/backend-toolkit",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {},
+  "scripts": {
+    "generate": "bun ./script/generate.ts --write",
+    "check:generated": "bun ./script/generate.ts --check",
+    "typecheck": "tsgo --noEmit",
+    "test": "bun test --timeout 30000 --only-failures"
+  },
+  "dependencies": {
+    "@orchestra/core": "workspace:*",
+    "gray-matter": "4.0.3"
+  },
+  "devDependencies": {
+    "@orchestra/script": "workspace:*",
+    "@types/bun": "catalog:",
+    "@typescript/native-preview": "catalog:"
+  }
+}

@@ -1,11 +1,10 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Pack } from "../manifest"
+import type { Artifact, Pack } from "../manifest"
 
 // Pins are the GitHub release assets' sha256 digests in SRI form; kiota publishes no checksum file.
 const VERSION = "1.35.0"
 
 // The self-contained .NET single-file build reads appsettings.json beside it; the archive's debug symbols are left out.
-const target = (asset: string, integrity: PinnedArtifact.Artifact["integrity"], executable = "kiota") => ({
+const target = (asset: string, integrity: Artifact["integrity"], executable = "kiota") => ({
   artifact: {
     url: `https://github.com/microsoft/kiota/releases/download/v${VERSION}/${asset}.zip`,
     integrity,

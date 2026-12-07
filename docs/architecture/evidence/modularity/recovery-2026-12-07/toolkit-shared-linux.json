@@ -94,9 +94,9 @@
     "sha256": "57ea21b5c6e73790484c2b3e3a147d00d88f6b1ada80db0930ef11991def462f"
   },
   "limits": [
-    "Detailed artifact members are retained and await bounded independent receipt recovery.",
-    "SQLite reader classification and 90-C retention classification remain open.",
-    "This is the scoped A qualification, not the reserved final cold or installed Linux execution."
+    "The scoped A qualification measured product 0ca0b86adbeb55a63b2587c80bb5c57752cef8fa; it is not the reserved final cold or installed Linux execution.",
+    "Whole-repository history/retention classification and external recovery proof remain open.",
+    "Bounded read-only recovery verified the complete input ZIP digests and the selected pinned members; it did not repeat product tests or semantically review every artifact member."
   ],
   "recoveredDetails": {
     "readOnlyRun": 47924879748,
@@ -446,5 +446,12 @@
       "rule": "Only the fresh display nonce is replaced by its digest marker; original bytes remain in the pinned A artifact."
     }
   },
-  "artifactMembersIndependentlyRecovered": true
+  "requiredArtifactMembersIndependentlyRecovered": true,
+  "sqliteNominalReaderDisposition": {
+    "status": "CLASSIFIED_AT_SAME_PRODUCT",
+    "occurrences": 53,
+    "files": 13,
+    "receipt": "sqlite-nominal-readers.json",
+    "newFinalSourceRescanRequired": true
+  }
 }

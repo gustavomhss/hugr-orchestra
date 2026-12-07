@@ -8,6 +8,7 @@ import { EXPLORER_NODE_WIDTH, fitExplorerView, layoutExplorerNodes, readingExplo
 import type { ExplorerLayoutBand, ExplorerLayoutNode, ExplorerPosition } from "./exploration-layout"
 import { selectExplorerWirePaths } from "./exploration-wire-budget"
 import { elementVerticalScale } from "./workspace-panel-focus"
+import { exposedObjectButton, minimumObjectPan, objectButtonClip, objectButtonObstacles } from "./exploration-object-focus"
 import type { ExplorerDetailLevel, ExplorerLane, ExplorerRelation, ExplorerViewport } from "./exploration"
 
 type EdgePath = {
@@ -260,7 +261,7 @@ export function createExplorerMap(input: {
     if (input.presentation() !== "map") return bounds.left >= frame.left && bounds.right <= frame.right
       && bounds.top >= frame.top && bounds.bottom <= frame.bottom
     if (element instanceof HTMLElement && element.classList.contains("atv-node-select"))
-      return exposedObjectButton(element, bounds)
+      return exposedObjectButton(element, bounds, viewport, root)
     const area = freeFrame()
     const sx = frame.width / area.size.w || 1
     const sy = frame.height / area.size.h || 1
@@ -268,45 +269,6 @@ export function createExplorerMap(input: {
       && bounds.right <= frame.right - area.inset.right * sx
       && bounds.top >= frame.top + area.inset.top * sy
       && bounds.bottom <= frame.bottom - area.inset.bottom * sy
-  }
-
-  function exposedObjectButton(element: HTMLElement, bounds: DOMRect) {
-    // Reveal reserves a generous reading rectangle. Returning focus only needs
-    // the existing button to be exposed: empty space beside the dock is usable.
-    const clip = { left: 0, right: window.innerWidth, top: 0, bottom: window.innerHeight }
-    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
-      const style = getComputedStyle(parent)
-      const box = parent.getBoundingClientRect()
-      const sx = box.width / (parent.offsetWidth || box.width || 1)
-      const sy = box.height / (parent.offsetHeight || box.height || 1)
-      if (parent === viewport || /auto|scroll|hidden|clip/.test(style.overflowX)) {
-        const left = box.left + parent.clientLeft * sx
-        clip.left = Math.max(clip.left, left)
-        clip.right = Math.min(clip.right, left + parent.clientWidth * sx)
-      }
-      if (parent === viewport || /auto|scroll|hidden|clip/.test(style.overflowY)) {
-        const top = box.top + parent.clientTop * sy
-        clip.top = Math.max(clip.top, top)
-        clip.bottom = Math.min(clip.bottom, top + parent.clientHeight * sy)
-      }
-    }
-    if (bounds.left < clip.left - 1 || bounds.right > clip.right + 1
-      || bounds.top < clip.top - 1 || bounds.bottom > clip.bottom + 1) return false
-    const overlays = root?.querySelectorAll<HTMLElement>(".atv-explorer-bar, .atv-map-toolbar, .atv-map-pagination, .atv-map-controls, .atv-map-camera, .atv-map-footer, .atv-inspector, .atv-reader-entry:focus-visible, .atv-map-guide[open] .atv-map-guide-content") ?? []
-    for (const overlay of overlays) {
-      if (overlay.contains(element)) continue
-      const box = overlay.getBoundingClientRect()
-      const style = getComputedStyle(overlay)
-      if (!box.width || !box.height || style.visibility === "hidden" || Number(style.opacity) === 0) continue
-      if (box.left < bounds.right && box.right > bounds.left && box.top < bounds.bottom && box.bottom > bounds.top)
-        return false
-    }
-    const x = (bounds.left + bounds.right) / 2
-    const y = (bounds.top + bounds.bottom) / 2
-    const dx = Math.min(2, bounds.width / 2)
-    const dy = Math.min(2, bounds.height / 2)
-    return ([[x, y], [bounds.left + dx, y], [bounds.right - dx, y], [x, bounds.top + dy], [x, bounds.bottom - dy]] as const)
-      .every(([x, y]) => element.contains(document.elementFromPoint(x, y)))
   }
 
   function readableObjectOpener(button: HTMLButtonElement) {
@@ -324,7 +286,7 @@ export function createExplorerMap(input: {
     return fragments.length > 0 && fragments.every((rect) =>
       rect.left >= left && rect.right <= left + (visual?.width ?? window.innerWidth)
       && rect.top >= top && rect.bottom <= top + (visual?.height ?? window.innerHeight)
-      && exposedObjectButton(button, rect))
+      && exposedObjectButton(button, rect, viewport, root))
   }
 
   function focusInspector() {
@@ -709,6 +671,27 @@ export function createExplorerMap(input: {
       const button = element?.querySelector<HTMLButtonElement>(".atv-node-select")
       if (id && !manual && input.presentation() === "map") reveal([id])
       if (button && input.presentation() !== "map") button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
+      // A deliberate camera is retained unless real map chrome occludes the
+      // returning object and a fully exposed placement is possible. This
+      // does not rearrange the graph or change the user's zoom.
+      if (restoreOpener && manual && button && viewport && input.presentation() === "map" && !visibleElement(button)) {
+        const clip = objectButtonClip(button, viewport)
+        const visual = window.visualViewport
+        if (visual) {
+          clip.left = Math.max(clip.left, visual.offsetLeft)
+          clip.top = Math.max(clip.top, visual.offsetTop)
+          clip.right = Math.min(clip.right, visual.offsetLeft + visual.width)
+          clip.bottom = Math.min(clip.bottom, visual.offsetTop + visual.height)
+        }
+        const pan = minimumObjectPan(button.getBoundingClientRect(), clip, objectButtonObstacles(button, root))
+        if (pan) {
+          const frame = viewport.getBoundingClientRect()
+          setCamera({ ...view.camera,
+            x: view.camera.x + pan.x / (frame.width / viewport.clientWidth || 1),
+            y: view.camera.y + pan.y / (frame.height / viewport.clientHeight || 1),
+          })
+        }
+      }
       const visible = button && visibleElement(button)
       const caption = scopeCaption?.isConnected ? scopeCaption.querySelector<HTMLButtonElement>("button") : undefined
       const opener = restoreOpener && (origin instanceof HTMLElement || origin instanceof SVGElement) && origin.isConnected

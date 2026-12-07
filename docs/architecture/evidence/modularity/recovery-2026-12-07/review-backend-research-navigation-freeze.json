@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "APPROVED_STATIC_FREEZE_REVIEW",
+  "author": "root",
+  "reviewer": "finish_a36",
+  "freeze": "06b91c1fbefb8ab34ff6868296903e3734040e13",
+  "tree": "a308ab4038e1d9b746a1adc5023d63dc3d3d27e1",
+  "parent": "10c9f22a1837c43ab1d931201a3bb770454862fa",
+  "central": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "before": {
+      "blob": "c3ab897189be206cea064316fe71f071516c93bf",
+      "sha256": "b9754776b23158a1568d50f892d73158592398a30c27f38e138ec28eab82d5e1",
+      "bytes": 429561
+    },
+    "after": {
+      "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+      "bytes": 432250
+    },
+    "appendedBytes": 2689
+  },
+  "checks": [
+    {
+      "name": "exact freeze commit",
+      "pass": true
+    },
+    {
+      "name": "one declared parent",
+      "pass": true
+    },
+    {
+      "name": "expected tree",
+      "pass": true
+    },
+    {
+      "name": "one central file changed",
+      "pass": true
+    },
+    {
+      "name": "append only central body",
+      "pass": true
+    },
+    {
+      "name": "no deletions in compare",
+      "pass": true
+    },
+    {
+      "name": "reviewed final central hash",
+      "pass": true
+    },
+    {
+      "name": "unique R64 insertion anchor",
+      "pass": true
+    },
+    {
+      "name": "no existing R65-R67 table rows",
+      "pass": true
+    },
+    {
+      "name": "three literal rows in amendment",
+      "pass": true
+    },
+    {
+      "name": "research subtree unchanged",
+      "pass": true
+    },
+    {
+      "name": "input metadata 65-system-prompt-practice.md",
+      "pass": true
+    },
+    {
+      "name": "input metadata 66-persona-evidence.md",
+      "pass": true
+    },
+    {
+      "name": "input metadata 67-backend-prompt-requirements.md",
+      "pass": true
+    },
+    {
+      "name": "input metadata README.md",
+      "pass": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "docs/specs/backend-specialist/research/65-system-prompt-practice.md",
+      "mode": "100644",
+      "blob": "f3a5acb638f28fcee7967e9131962264e6b39686",
+      "sha256": "13f942c7d64b9282ee2571a388749b5a4ec61641809b022c11be10b7405b0276",
+      "bytes": 32774
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+      "mode": "100644",
+      "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+      "sha256": "e759e182ed8382212f6ed98e8d8f7b56dc6ee19e821e4919cd147457e2514148",
+      "bytes": 33766
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/67-backend-prompt-requirements.md",
+      "mode": "100644",
+      "blob": "97fcf264830aa8564a904166795b577279a6a18c",
+      "sha256": "8c484efd9298d04a65ec439d8d0ae63e2fd71cea95f37c6f5f31edff0edb307e",
+      "bytes": 32842
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "mode": "100644",
+      "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "sha256": "b810d3212723dec991664ace4209c153a163c7e98b95f48f1941d8831f6e832c",
+      "bytes": 36047
+    }
+  ],
+  "scope": "One README writer, exactly three new navigation rows, existing bytes and all report bodies preserved. No product/test or runtime policy change. Publication by root still precedes source authorship.",
+  "authoredReadme": false,
+  "executedProduct": false,
+  "refCreated": false
+}

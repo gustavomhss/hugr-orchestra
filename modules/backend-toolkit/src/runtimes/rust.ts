@@ -1,5 +1,4 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Runtime } from "../manifest"
+import type { Artifact, Runtime } from "../manifest"
 
 // Pins are the sha256 digests in SRI form, each from its static.rust-lang.org `.sha256` companion, which the downloaded
 // darwin-x64 archive matched.
@@ -8,7 +7,7 @@ const RUST_VERSION = "1.99.0"
 // The standalone archive expects its `install.sh`; moving these component directories instead lays out the same
 // sysroot. `rustc` finds `lib/rustlib/<triple>/lib` (from rust-std) relative to its own `bin`, and none of these
 // destinations overlap. Cargo looks for `rustc` on PATH, so the build sets RUSTC to this runtime's `bin/rustc`.
-const rust = (triple: string, integrity: PinnedArtifact.Artifact["integrity"]) => {
+const rust = (triple: string, integrity: Artifact["integrity"]) => {
   const root = `rust-${RUST_VERSION}-${triple}`
   const exe = triple.includes("windows") ? ".exe" : ""
   return {

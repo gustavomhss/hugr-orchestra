@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "AUTHORED_AWAITING_INDEPENDENT_SOURCE_REVIEW",
+  "freeze": {
+    "commit": "06b91c1fbefb8ab34ff6868296903e3734040e13",
+    "tree": "a308ab4038e1d9b746a1adc5023d63dc3d3d27e1",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556"
+  },
+  "source": {
+    "commit": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "tree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+    "refCreated": false
+  },
+  "writers": [
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "mode": "100644",
+      "before": {
+        "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+        "sha256": "b810d3212723dec991664ace4209c153a163c7e98b95f48f1941d8831f6e832c",
+        "bytes": 36047
+      },
+      "after": {
+        "blob": "8c302860c2f63e21c17a743075091d2ad7295d52",
+        "sha256": "50a72cb59d2743b73623df3848ae4ffde72fde8042747c1330b52a0e69ec527a",
+        "bytes": 36413
+      },
+      "inverse": {
+        "operation": "replace unique anchor plus exact inserted lines with original anchor",
+        "anchor": "| R64 | Vendor backend skills and version-specific corrections | [64-vendor-backend-skills.md](64-vendor-backend-skills.md) |",
+        "insertedLines": [
+          "| R65 | System-prompt practice for an implementation specialist | [65-system-prompt-practice.md](65-system-prompt-practice.md) |",
+          "| R66 | Persona evidence and specialist identity design | [66-persona-evidence.md](66-persona-evidence.md) |",
+          "| R67 | Runtime composition and charter requirements | [67-backend-prompt-requirements.md](67-backend-prompt-requirements.md) |"
+        ],
+        "restoresCompletePreimage": true
+      },
+      "addedLines": 3,
+      "removedLines": 0,
+      "addedBytes": 366
+    }
+  ],
+  "links": [
+    {
+      "path": "docs/specs/backend-specialist/research/65-system-prompt-practice.md",
+      "mode": "100644",
+      "blob": "f3a5acb638f28fcee7967e9131962264e6b39686",
+      "sha256": "13f942c7d64b9282ee2571a388749b5a4ec61641809b022c11be10b7405b0276",
+      "bytes": 32774,
+      "relativeLink": "65-system-prompt-practice.md",
+      "role": "Existing report input, retained unchanged"
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+      "mode": "100644",
+      "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+      "sha256": "e759e182ed8382212f6ed98e8d8f7b56dc6ee19e821e4919cd147457e2514148",
+      "bytes": 33766,
+      "relativeLink": "66-persona-evidence.md",
+      "role": "Existing report input, retained unchanged"
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/67-backend-prompt-requirements.md",
+      "mode": "100644",
+      "blob": "97fcf264830aa8564a904166795b577279a6a18c",
+      "sha256": "8c484efd9298d04a65ec439d8d0ae63e2fd71cea95f37c6f5f31edff0edb307e",
+      "bytes": 32842,
+      "relativeLink": "67-backend-prompt-requirements.md",
+      "role": "Existing report input, retained unchanged"
+    }
+  ],
+  "validation": {
+    "mcpReadbackByteExact": true,
+    "onlyOneModifiedPath": true,
+    "unchangedBlankLineAfterIndex": true,
+    "allExistingBytesPreserved": true,
+    "allThreeLinksResolveToPinnedFiles": true,
+    "productExecution": false,
+    "testsRun": false
+  },
+  "limits": [
+    "Navigation-only insertion. No report body, author date, historical precedence or research assertion changed.",
+    "Runtime tests are unnecessary for this exact three-row documentation insertion and were not run. Root independently reviews before integration."
+  ]
+}

@@ -1,0 +1,2286 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "BOUNDED_SOURCE_CLASSIFICATION_PROPOSAL",
+  "source": {
+    "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc"
+  },
+  "inventory": {
+    "commit": "bfed202a1a879f88b47d6144b73135fb3a14160a",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-history-inventory.json",
+    "blob": "1e9211053eb1f16ee42409ad06191d65269d2f35",
+    "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b",
+    "bytes": 918262
+  },
+  "scope": {
+    "path": "native/omni/campaign",
+    "tree": "fef16c2a8945eda7a5d648952156ed6bd678de16",
+    "files": 42,
+    "bytes": 358897,
+    "entireTrackedSubtreeMatchesInventory": true,
+    "allBodiesFetchedFromPinnedSource": true,
+    "allBlobSizeAndSha256Rechecked": true
+  },
+  "finding": "The 42 current nominal history candidates are exactly the complete canonical Omni validation package: 25 scenario/support sources, 11 test or explicitly selected hosted entries, five configuration files and one navigation/scope README. The campaign path triggered the nominal history predicate. Their current workspace admission, source, task and workflow references establish retained validation code and configuration, not removable accumulated result files.",
+  "proposedDisposition": "retain-current-validation-source",
+  "registryMutationProposed": false,
+  "owner": {
+    "moduleAlias": "omni/campaign",
+    "package": "@orchestra/omni-campaign",
+    "layer": "app",
+    "status": "canonical",
+    "name": "Omni maintainer",
+    "assetOwner": "omni"
+  },
+  "support": [
+    {
+      "path": "package.json",
+      "blob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+      "line": 48,
+      "lineSha256": "da4c801b36a3adcb7e6a3b1b06744077e22cf138ce89843e171d0fb26a8cbbb2",
+      "kind": "workspace-membership"
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+      "line": 23,
+      "lineSha256": "fefab2f671a502dd8588615ff8de3fa99cf248a537e9d9da61067a8ac3a9fbb7",
+      "kind": "canonical-module-alias"
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "84e3431261893c4e0e31a32d607ae2b3b71b473c",
+      "line": 50,
+      "lineSha256": "96672264e5bffa004ba5f696971ca3200cfa4e94b929626947e4a40c7fa85482",
+      "kind": "canonical-validation-owner"
+    },
+    {
+      "path": "turbo.json",
+      "blob": "1db8163691fabbf6ebc171c0b5a154446bedb855",
+      "line": 242,
+      "lineSha256": "ee72a31a493e223e4c47db5e96a2cfcebb06ba0a9deec1f5d37b011fbc4a0665",
+      "kind": "test-task-admission"
+    },
+    {
+      "path": ".github/workflows/omni-delivery-campaign.yml",
+      "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+      "line": 55,
+      "lineSha256": "610dead4205e0f54c98eaf42eec19f4e63e07000da2c93fd4ed480f2af55ea75",
+      "kind": "actual-workflow-command"
+    },
+    {
+      "path": ".github/workflows/omni-delivery-campaign.yml",
+      "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+      "line": 60,
+      "lineSha256": "a7d01ac93694d4fa0251baa5515cb96a861f8c1a054630ab6e4015e02fe1cea3",
+      "kind": "actual-workflow-command"
+    },
+    {
+      "path": ".github/workflows/omni-delivery-campaign.yml",
+      "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+      "line": 65,
+      "lineSha256": "d83992b2532195292646e2a2a8d324be068be282c06976e96266692f09ad497e",
+      "kind": "actual-workflow-command"
+    },
+    {
+      "path": "native/omni/campaign/README.md",
+      "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+      "line": 40,
+      "lineSha256": "6fe5fd7da7467d8f0ae5597bdaf4362c3e33e10708371557c91d64b0ced20dfa",
+      "kind": "documented-explicit-hosted-entry-selection"
+    },
+    {
+      "path": "native/omni/campaign/README.md",
+      "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+      "line": 4,
+      "lineSha256": "160c8fcbeb52bdd12c76993aa2ff269d54aadb51a43d5bd9f23ea32b1648a62e",
+      "kind": "no-acceptance-overclaim"
+    },
+    {
+      "path": "native/omni/campaign/README.md",
+      "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+      "line": 21,
+      "lineSha256": "64fef722b79a81bd5aa5baf18403c1adbe23a100134bc1d8f84e25dbc539c871",
+      "kind": "evidence-output-separation"
+    },
+    {
+      "path": "native/omni/campaign/.gitignore",
+      "blob": "333c1e910a3e2bef1b9d0d4587392627d8388974",
+      "line": 1,
+      "lineSha256": "2beb4a5283f1446fb6d701741cd7282190c2677eac155e3e8f996b1e7cf664ed",
+      "kind": "ignored-local-output"
+    },
+    {
+      "path": "native/omni/campaign/tsconfig.json",
+      "blob": "4df8a0627cfff71b1b4d340d4fd7f318edadeada",
+      "line": 2,
+      "lineSha256": "8472d134786bab3ce07f06bcf5323d4a2782cd2d3f8d9ed15664fae30a109bc6",
+      "kind": "configuration-reader"
+    },
+    {
+      "path": "native/omni/campaign/v10-natural-exit.ts",
+      "blob": "3873007aa47c77eda08db43627058e9454d6a5a3",
+      "line": 29,
+      "lineSha256": "6f8ba875267358ee54b7136bfcf72ea6a44af04f2ad9cbc63c05a0df86d3e8fb",
+      "kind": "host-fixture-loader"
+    }
+  ],
+  "members": [
+    {
+      "path": "native/omni/campaign/.gitignore",
+      "blob": "333c1e910a3e2bef1b9d0d4587392627d8388974",
+      "sha256": "96731671afe640d782dff36b82a3ad8d1ce0ebe4a7b174f6506f251395941e2f",
+      "bytes": 6,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "configuration-or-other-data",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "workspace-and-validation-configuration",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/README.md",
+      "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+      "sha256": "0a1a041a63bfa6d3cebaed9ffeaf12c01d0e8069c3d3e86d4dee0fbe3fc486e8",
+      "bytes": 4864,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "document",
+      "hints": [
+        "history-or-spec-path",
+        "document",
+        "module-navigation-candidate"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "module-navigation-and-validation-scope",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/bunfig.toml",
+      "blob": "be6ad1a7e8b95bf8aa515e70c11652dd252fbb8a",
+      "sha256": "fbcf5dc67170aa0c2423c1f8c85e9a70454701aad4a95ccbebc71ab60d4af29c",
+      "bytes": 133,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "configuration-or-other-data",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "workspace-and-validation-configuration",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/delivery-fixtures.ts",
+      "blob": "5aa6350e41434ea2021b1168d9751e37b4eb7489",
+      "sha256": "b0e375df81a1680bcb942a52fa40870f64072876263a255532a0037ceb49d1e2",
+      "bytes": 6891,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/delivery-tsconfig.json",
+          "blob": "a1a1977d95523257286d469b05a25288d86c70ab",
+          "line": 11,
+          "lineSha256": "ce8cf20504f814a944453b85b53d5fbea7d3616bf900472aba1e60e2eaf87b5e",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 7,
+          "lineSha256": "b2b6dfba1b3223d3d85bdb41a160700e56ac3cb6c5af9e609f910e3cb89c0313",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 198,
+          "lineSha256": "60d253fa7a82657aa9410942766be6a1c19f2f52d3a4e7de4280e190b3b9b14f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 318,
+          "lineSha256": "c62f98cadd771f5d40a4ff06984ae16520ba9f59b69f6ceea522a3e3469ce0dc",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 386,
+          "lineSha256": "f33848dd0876154bf6325a952bace7e7b3676636ff26fcf9e5a40bc54e7f47f9",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-delivery-campaign.hosted.ts",
+          "blob": "2af9e8a9141c8d9c68b85c4dd4f4fd22ec49dedb",
+          "line": 8,
+          "lineSha256": "e56789ac93ae7d31080f438693185fe5a23025549335e6ced5f2823c93a016ae",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-fixture-identity.hosted.ts",
+          "blob": "0086b39ec87eabdd4f1aa81a71400f75608d2ddc",
+          "line": 8,
+          "lineSha256": "e56789ac93ae7d31080f438693185fe5a23025549335e6ced5f2823c93a016ae",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+          "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+          "line": 5,
+          "lineSha256": "e56789ac93ae7d31080f438693185fe5a23025549335e6ced5f2823c93a016ae",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-natural-exit.hosted.ts",
+          "blob": "0af1e7faf822b271e7fcc4809bb4801b4908203f",
+          "line": 6,
+          "lineSha256": "a34a6e7a84ba36b971d2275a3506e5e48ae512375d8aa88e8ce1ef70d4fecc81",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts",
+          "blob": "610200919d737d0ff59637a4bef205346dc7d1df",
+          "line": 7,
+          "lineSha256": "e56789ac93ae7d31080f438693185fe5a23025549335e6ced5f2823c93a016ae",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v1-background.ts",
+          "blob": "e8ffd44c32c08863fd313e14c6364e70be0a07d2",
+          "line": 9,
+          "lineSha256": "31d9a688eaac44090f1d059c6425ac189845055c8d7906fe08cc09f51ff9a8ef",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v10-natural-exit.ts",
+          "blob": "3873007aa47c77eda08db43627058e9454d6a5a3",
+          "line": 9,
+          "lineSha256": "0ad4a22fdb8cdd065d656b3b6e49e99d3bda769580274a5c820fbcbae0313586",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v2-kill.ts",
+          "blob": "dc5ae7ad47900bbaaa88d00445f3e57331750799",
+          "line": 38,
+          "lineSha256": "31d9a688eaac44090f1d059c6425ac189845055c8d7906fe08cc09f51ff9a8ef",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v3-supervisor.ts",
+          "blob": "e5c571e22d66291f4caeead9739fda6edcbf4d61",
+          "line": 3,
+          "lineSha256": "31d9a688eaac44090f1d059c6425ac189845055c8d7906fe08cc09f51ff9a8ef",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v7-attribution.ts",
+          "blob": "ef381a06ec7106345c8323ef8ed0d8d0543eeeb8",
+          "line": 6,
+          "lineSha256": "a954162c1ab43c412983650fe887bba70be04fa1cd6265e325c0dd4b19436b9b",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v7-overhead.ts",
+          "blob": "eb9817a2edc798267af5fd319b8ac984f69ce385",
+          "line": 8,
+          "lineSha256": "0ac4bc1f582cac40ed4ce000352970987d9ed579b8d98255174ad9bc4c2c2721",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v8-windows.ts",
+          "blob": "06ff99f4b239f6561f07f2c746c60c36b24463fc",
+          "line": 9,
+          "lineSha256": "ed057ebc772277579ed8a81703d050090939a458667242394f507b562ae17869",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v9-broken-artifacts.ts",
+          "blob": "a408ec1837b7f9b078d6fcfae2d174f02caa483f",
+          "line": 7,
+          "lineSha256": "df01c5a5734be2b689c8a12a86eda417ad00093bf3d953da441ee46f01bcef3b",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/windows-lifecycle.ts",
+          "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+          "line": 10,
+          "lineSha256": "31d9a688eaac44090f1d059c6425ac189845055c8d7906fe08cc09f51ff9a8ef",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/delivery-tsconfig.json",
+      "blob": "a1a1977d95523257286d469b05a25288d86c70ab",
+      "sha256": "acf294ab5c661d7b90634061fc88601385cbe7bc0fb97128a44f0bc2529ca4c0",
+      "bytes": 485,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "configuration-or-other-data",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "workspace-and-validation-configuration",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/tsconfig.json",
+          "blob": "4df8a0627cfff71b1b4d340d4fd7f318edadeada",
+          "line": 2,
+          "lineSha256": "8472d134786bab3ce07f06bcf5323d4a2782cd2d3f8d9ed15664fae30a109bc6",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/fake-llm.ts",
+      "blob": "ab90b2dfdcae67dc5285005925729c7b7f091053",
+      "sha256": "4b858d8beba40e4d10243eb50c676cc8e27459ca90ec190d7142797599a87acc",
+      "bytes": 3230,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 15,
+          "lineSha256": "0573a8ef00daad9d296275624d8f9fb7aec7756db1fc89767663ae3510b4a722",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 23,
+          "lineSha256": "9fa180939d98dfc0010153e0fd3b03c507a4e18eab09f34e3ec424fcd41b937c",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 386,
+          "lineSha256": "f33848dd0876154bf6325a952bace7e7b3676636ff26fcf9e5a40bc54e7f47f9",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/isolated-user.ts",
+      "blob": "dd09aec5771e47204bf9afb8de5119fae4c3814e",
+      "sha256": "c6664beb572e944ad55157b0a68af0c651c549ff09de79131dcf78d84695a163",
+      "bytes": 2832,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 16,
+          "lineSha256": "e565a8e8e5432dd3cde550af1506a5e877302a1e4ac76be49957c1891cca27c4",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 386,
+          "lineSha256": "f33848dd0876154bf6325a952bace7e7b3676636ff26fcf9e5a40bc54e7f47f9",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/lib.ts",
+      "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+      "sha256": "5b00c597516f5147e473936b8ba8db38b5ebd75395659319042b3e3dc5905803",
+      "bytes": 23288,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/delivery-fixtures.ts",
+          "blob": "5aa6350e41434ea2021b1168d9751e37b4eb7489",
+          "line": 5,
+          "lineSha256": "84dd877d6205f001b18933b97b585838f7df771691f5642139aed058f99c08ec",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/matrix-build.ts",
+          "blob": "2b32ed70018039f8eca8a02ddbcbdd93a69b4473",
+          "line": 5,
+          "lineSha256": "c05ce33c6ab08560137796ce4b607c6d745224bf538263a01ed76170bef8f77a",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/protocol-fixtures.ts",
+          "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+          "line": 9,
+          "lineSha256": "b04cc7301fb08a7b5dfe01fdda303daaa901b18056f38e9f12282564b27e0c0d",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/protocol-fixtures.ts",
+          "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+          "line": 62,
+          "lineSha256": "f03494c03b64d21463d77bc31b72b1ce5a867b669787a52fbab361a78c04771f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/pty-byte-probe.ts",
+          "blob": "abbf4924ba290f3881d570157e2e90e295c68953",
+          "line": 8,
+          "lineSha256": "b6624ed3f6a11cd851330458dfa2ba7b100803427c934714cf6defad97f70823",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-broker-sharing.test.ts",
+          "blob": "ff30fd176180ed8a5ed2dc640acf11bcf837b631",
+          "line": 6,
+          "lineSha256": "37394f9a00d02824680435dbba754e499c276c23290025b5c551c247b4fd7f00",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 6,
+          "lineSha256": "dbe997f90908233597b768fdee5939dd15c10aae57cfafff93614733e15ab23c",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 33,
+          "lineSha256": "21b12e35cffcad20b8481fcce381531eb4cbfec952d25ea15c3e39b6ec6cedff",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 54,
+          "lineSha256": "9bd1245fb06249d1df5cd29ebc12306253282fc175f962aa040d211b6e7b6e07",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 102,
+          "lineSha256": "2e646eeb7298a9d5580843e959417c720207771b261562d2445906f04f4829c6",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 197,
+          "lineSha256": "ffd124090fa2f2becadbc692cc72ea30d3f64549ab90e6dba1f4a094551da837",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 221,
+          "lineSha256": "21b12e35cffcad20b8481fcce381531eb4cbfec952d25ea15c3e39b6ec6cedff",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 249,
+          "lineSha256": "8529c028657879aa00049216937b939ddd6e9d22dda5980633f13f3b3103c7dc",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 317,
+          "lineSha256": "92af8d7d8e2b849458b0e18eea49113fd982e243ac96c94346bb63c6dc15a8c0",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 383,
+          "lineSha256": "0bf05bc7bbcf79270074836e1d9b700ce342dcfbc0bc82b6693618988695c095",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-recorder.test.ts",
+          "blob": "2364993be52277136ff8d17feafa93db91886cfb",
+          "line": 2,
+          "lineSha256": "7f51407e00f7f512da48120ac25714c34df4f0fa4e441e0f0f47940c2f4c15a7",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-delivery-campaign.hosted.ts",
+          "blob": "2af9e8a9141c8d9c68b85c4dd4f4fd22ec49dedb",
+          "line": 6,
+          "lineSha256": "dbb455564cf282e18c0cd2b7fb84f83f01cad81587656a14f7d1300355d94b62",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-fixture-identity.hosted.ts",
+          "blob": "0086b39ec87eabdd4f1aa81a71400f75608d2ddc",
+          "line": 9,
+          "lineSha256": "ca3ca2d853c3d3ec31d7bdea177467ce3630ad5db75c8de3962a4337a9f09307",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-overhead.hosted.ts",
+          "blob": "00cc5a7eb2219150d297cd1879154608fc7c0b12",
+          "line": 6,
+          "lineSha256": "5f4c0bfc16db7ac7227f132f65a8edd914ffca760990e2311674b808a44d6da7",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts",
+          "blob": "610200919d737d0ff59637a4bef205346dc7d1df",
+          "line": 6,
+          "lineSha256": "688df16b283339837362ae3050a25ef46f318563b1a7fb6d4243bbac97c5eb74",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v1-background.ts",
+          "blob": "e8ffd44c32c08863fd313e14c6364e70be0a07d2",
+          "line": 8,
+          "lineSha256": "7bdeb0a1dea44bac9cd969b90a8a6666a5020dadd0aa0b49650851ae59965785",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v10-exit.ts",
+          "blob": "08622c3f4da00d412a08a71f93043992efea57a1",
+          "line": 6,
+          "lineSha256": "9359d98a6e95b9683984f9e733711cce45aaf84a13ea014b8889246acf7cb1d6",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v10-natural-exit.ts",
+          "blob": "3873007aa47c77eda08db43627058e9454d6a5a3",
+          "line": 8,
+          "lineSha256": "26454395a359c628ee8e0dd4e81962539cb8b4a78ec30cae5a6e519849e84472",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v2-kill.ts",
+          "blob": "dc5ae7ad47900bbaaa88d00445f3e57331750799",
+          "line": 37,
+          "lineSha256": "7b9ba3e0543b9fee2de4509f663ace02e534b13356d4a6e1f270925511fe779a",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v3-supervisor.ts",
+          "blob": "e5c571e22d66291f4caeead9739fda6edcbf4d61",
+          "line": 2,
+          "lineSha256": "58057ca046c865300ba17e8bee8bd392b7809b5ba2cf336bb7bc8bd74dd222e5",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v4-lsp.ts",
+          "blob": "0c077d10f35ebab735ca7e3108cc634df12375cb",
+          "line": 9,
+          "lineSha256": "d598a04caff82e3ec0b3de2af05d60f84ad65f8bfdf71fdc2c118b09ad879859",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v5-mcp.ts",
+          "blob": "be49621ec7f9e8092314d40f48de03659ba921a1",
+          "line": 6,
+          "lineSha256": "071549b312e2ae6efa8b2a0a7278c7303977176f4e81013e1f157f2d5b6acdfe",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v6-terminal.ts",
+          "blob": "46360c9953a3f7207dde2b668617a6cbf877e03d",
+          "line": 7,
+          "lineSha256": "67f0cbfd22255edd0f3ca2be8794a01c37f5475ec6499739cd3330a5008873f1",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v7-attribution.ts",
+          "blob": "ef381a06ec7106345c8323ef8ed0d8d0543eeeb8",
+          "line": 5,
+          "lineSha256": "9f104f4d677fac150c78c3d048f3aae2083addfd90723d36bdb17d14ba1d415e",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v7-overhead.ts",
+          "blob": "eb9817a2edc798267af5fd319b8ac984f69ce385",
+          "line": 7,
+          "lineSha256": "2ee6f4c9643dc8176c39351bced7b7b01e0144aa93c42eedec2a0c4555c21158",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v8-windows.ts",
+          "blob": "06ff99f4b239f6561f07f2c746c60c36b24463fc",
+          "line": 8,
+          "lineSha256": "9dec7a7e8b337a623faeea09b3f650bc75d2949912b6622b0436adc061e03102",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v9-broken-artifacts.ts",
+          "blob": "a408ec1837b7f9b078d6fcfae2d174f02caa483f",
+          "line": 6,
+          "lineSha256": "472649c39f54368530a6612c6e1f3257d02a9b092f79c0e194283451d9ccc2da",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/windows-inventory.ts",
+          "blob": "9f377fec777e53f9c0de635cfab76d5c747e7844",
+          "line": 14,
+          "lineSha256": "78da613c7dda160a38d0c7e0c3479270a7184665999d7adc57363b342eb1cb6c",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/windows-lifecycle.ts",
+          "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+          "line": 8,
+          "lineSha256": "a1b0b4f1919c3c36e2bc214982eeaec150ee2faa858e0a5491bdfd51262e7db6",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/windows-lifecycle.ts",
+          "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+          "line": 9,
+          "lineSha256": "4e550b27bd867ad158e7de19a3e76285243e52ec3a51366895821ac19a293a9d",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/matrix-build.ts",
+      "blob": "2b32ed70018039f8eca8a02ddbcbdd93a69b4473",
+      "sha256": "07e1e0b11dbad8844db6989072713e457dda74bec1292d7152de24e02a2417f8",
+      "bytes": 5982,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+          "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+          "line": 6,
+          "lineSha256": "f9ca54ea712d197500d99031a026b5a4598c69c4a7627fcf56e6c142a55af2d6",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/natural-host.ts",
+      "blob": "8604a3d311406f407edf72b60bcc1fdb70bf5632",
+      "sha256": "6f031d0fc1c7a5f0bf83dc1cc488510f5bff7f7c46f36f9fcdc049d55b2b0315",
+      "bytes": 4697,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/v10-natural-exit.ts",
+          "blob": "3873007aa47c77eda08db43627058e9454d6a5a3",
+          "line": 29,
+          "lineSha256": "6f8ba875267358ee54b7136bfcf72ea6a44af04f2ad9cbc63c05a0df86d3e8fb",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/package.json",
+      "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+      "bytes": 358,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "configuration-or-other-data",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "workspace-and-validation-configuration",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/process-rows.ts",
+      "blob": "ac72c969289afd042a023b48a5c06fef0f99d6ce",
+      "sha256": "4c8e8262f3e617ef1135e227d19470b78445c0da4884fb538450431deaef3f1a",
+      "bytes": 3737,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 17,
+          "lineSha256": "7c40539e1141eadf72dac0ab4473fc2ab5fc34e0aae054c09e3bec78e0eadd6a",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 24,
+          "lineSha256": "94203fe3283f21cc4d1c8865f4f25cc5cd11b0e8168b1b932ab7b3c5b769d2f5",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 386,
+          "lineSha256": "f33848dd0876154bf6325a952bace7e7b3676636ff26fcf9e5a40bc54e7f47f9",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/protocol-fixtures.ts",
+      "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+      "sha256": "5275455d8a966582ba09929477a6350ff1d16bb7dbf09ab03d26e20aff17d87a",
+      "bytes": 11029,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/pty-byte-probe.ts",
+          "blob": "abbf4924ba290f3881d570157e2e90e295c68953",
+          "line": 9,
+          "lineSha256": "5eb6a72cb9d8b95c067c8a8b89a6a0d8bd49245a73bc848469804212a5a6ac72",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-fixture-identity.hosted.ts",
+          "blob": "0086b39ec87eabdd4f1aa81a71400f75608d2ddc",
+          "line": 10,
+          "lineSha256": "ae6068dad817861011a6809c68915bf6f82f5c260210cf646a5737110833a36d",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v4-lsp.ts",
+          "blob": "0c077d10f35ebab735ca7e3108cc634df12375cb",
+          "line": 10,
+          "lineSha256": "5971102995b2f0f56d66493373d8a465a5d2db43170a8e4e76c545e1095ef368",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v5-mcp.ts",
+          "blob": "be49621ec7f9e8092314d40f48de03659ba921a1",
+          "line": 7,
+          "lineSha256": "53dbb5885cd2e08391a218d6b176543ef5d85f3a7ee68ad14a5f468424f18542",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v6-terminal.ts",
+          "blob": "46360c9953a3f7207dde2b668617a6cbf877e03d",
+          "line": 8,
+          "lineSha256": "3a8542daf38868b0bbc4b69fd6db8f434bb65760091bb4897e1b4609bbf2ccce",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/pty-byte-probe.ts",
+      "blob": "abbf4924ba290f3881d570157e2e90e295c68953",
+      "sha256": "388a1f2ac5c181af3c4632f6bb662cabebb8408bbddcd4d59cbfa5d5dd8f4669",
+      "bytes": 18659,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 54,
+          "lineSha256": "f551ca5f4bfa4938210041bf259ffba7868eec9dcaa65a4542391c7a0641d5d4",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/protocol-fixtures.ts",
+          "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+          "line": 62,
+          "lineSha256": "f03494c03b64d21463d77bc31b72b1ce5a867b669787a52fbab361a78c04771f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v6-terminal.ts",
+          "blob": "46360c9953a3f7207dde2b668617a6cbf877e03d",
+          "line": 9,
+          "lineSha256": "4686f014e5743eb8604b6022c9d61ebd7b0f260a375b33b5504adddf38b3b619",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/server-client.ts",
+      "blob": "d5c87f622c54d0a024a6123da16b0459c71abe26",
+      "sha256": "84d9bf3460575f2d9419c23b979c755d56e10b79d8aac9681af70de9aa9fb743",
+      "bytes": 4648,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/isolated-user.ts",
+          "blob": "dd09aec5771e47204bf9afb8de5119fae4c3814e",
+          "line": 7,
+          "lineSha256": "b180634d1c3a8ca3e7ccb92cdb080f0500312623418924dd04f5b3a713b78a11",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 18,
+          "lineSha256": "cc1a00a581a8ad192155fa483cd08f68e2fa8943eae7517776e39acc959f7359",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 386,
+          "lineSha256": "f33848dd0876154bf6325a952bace7e7b3676636ff26fcf9e5a40bc54e7f47f9",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-broker-sharing.test.ts",
+      "blob": "ff30fd176180ed8a5ed2dc640acf11bcf837b631",
+      "sha256": "99c18abfcb2082c1a04e10609006e7ad9a658b22520a1bbfd5bce37c6e341c06",
+      "bytes": 11493,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "automatic-validation-test",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+      "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+      "sha256": "4517b438b91391caab12e73cff570e1c72b9fc2df38f496272f38044e43d335e",
+      "bytes": 29037,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "automatic-validation-test",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-campaign-recorder.test.ts",
+      "blob": "2364993be52277136ff8d17feafa93db91886cfb",
+      "sha256": "06b0f5cc5594fab4c0ad8b4b08ab8987ed55d4213f910a2b61505acafbb6b4d1",
+      "bytes": 3828,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "automatic-validation-test",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-delivery-campaign.hosted.ts",
+      "blob": "2af9e8a9141c8d9c68b85c4dd4f4fd22ec49dedb",
+      "sha256": "90e1349993bdc9f6179cd9ecd3dbac76717e73ddd2026892850526c2888559fe",
+      "bytes": 2660,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-fixture-identity.hosted.ts",
+      "blob": "0086b39ec87eabdd4f1aa81a71400f75608d2ddc",
+      "sha256": "f0145cdf336853241e6138610e2e31adec1ac9d2460ae4ce2046f7a379fd839f",
+      "bytes": 7608,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+      "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+      "sha256": "b65e022529b3d761b2a034522da9abddc680578a56e8a52f8bedc62669f0bfd7",
+      "bytes": 3384,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-macos-overhead.hosted.ts",
+      "blob": "fba0221733081c36ea9ea3e12a11b026a1f55213",
+      "sha256": "4fda693d7e43b0ef71c887700454643e17f62da5ddbfbbaed66aa03127194228",
+      "bytes": 2712,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-natural-exit.hosted.ts",
+      "blob": "0af1e7faf822b271e7fcc4809bb4801b4908203f",
+      "sha256": "73396caaa12746a9e1be66d2ffe2ddfffee1d1c60d28f1217c1e6951324829ba",
+      "bytes": 2154,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-overhead.hosted.ts",
+      "blob": "00cc5a7eb2219150d297cd1879154608fc7c0b12",
+      "sha256": "d6b861cbc9732e1dba7c44579a7e76bcce7b27fe8f4106d1dcd88722d1f25022",
+      "bytes": 4432,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts",
+      "blob": "610200919d737d0ff59637a4bef205346dc7d1df",
+      "sha256": "0e57a453f253b848c9647ef9624a2837f179fd2555d64a87e01b9cc2e11c9d36",
+      "bytes": 7411,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/test/recorder-turbo.hosted.ts",
+      "blob": "876e12718629cce607cc6b96accd73ab782a9300",
+      "sha256": "a1842ee30642a3181ce878f5bd764a1331b66b7c1a44890cc933327dd1528107",
+      "bytes": 1583,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "explicitly-selected-hosted-validation-entry",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/tsconfig.json",
+      "blob": "4df8a0627cfff71b1b4d340d4fd7f318edadeada",
+      "sha256": "b33f915b317253ab1e0f3c69960b2900258052496f7f5678071cd019461b868a",
+      "bytes": 69,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "configuration-or-other-data",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "workspace-and-validation-configuration",
+      "observedIncomingReferences": [],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v1-background.ts",
+      "blob": "e8ffd44c32c08863fd313e14c6364e70be0a07d2",
+      "sha256": "fd21516b6bf493350514dc5233d330d36a369d178efa2f9c1b6bb6a66816c6c7",
+      "bytes": 15102,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 26,
+          "lineSha256": "465933a9f9553b25e10a3a01fb02afaec204828c4879cbb1cd896cceff654281",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts",
+          "blob": "610200919d737d0ff59637a4bef205346dc7d1df",
+          "line": 10,
+          "lineSha256": "97c3baa7081eea05fa63a95f20175eb51b9d1171009ed0112d6727738687018c",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v10-exit.ts",
+      "blob": "08622c3f4da00d412a08a71f93043992efea57a1",
+      "sha256": "f42100a9eae978bab661a1062bd8c63fd802b31dce40bcb70ec3d50c54e6a8ab",
+      "bytes": 6991,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 35,
+          "lineSha256": "6b976f430210b12f39e240c50037d3bdb318b3bd3273c1e76efe82d9e4422087",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v10-natural-exit.ts",
+      "blob": "3873007aa47c77eda08db43627058e9454d6a5a3",
+      "sha256": "cd2204a1d4fb47ef44b11fb913da6bf07d607a70bebaa306f7b0cc508a1bd54f",
+      "bytes": 6690,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 35,
+          "lineSha256": "6b976f430210b12f39e240c50037d3bdb318b3bd3273c1e76efe82d9e4422087",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-natural-exit.hosted.ts",
+          "blob": "0af1e7faf822b271e7fcc4809bb4801b4908203f",
+          "line": 7,
+          "lineSha256": "dc4b836d6bcb787575d32a10a34fd7ed5621c5a2b21bfbfc7ea71a7fbb2f42bb",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v2-kill.ts",
+      "blob": "dc5ae7ad47900bbaaa88d00445f3e57331750799",
+      "sha256": "f177286b755f3a78dee5e16a5b002bcd4a411b117a2378f15ab5407ca3eee928",
+      "bytes": 14248,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 17,
+          "lineSha256": "d980f6c37f518d17e09646535eca0d4167486402a1927ae32e2d6c3a51982c2c",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts",
+          "blob": "610200919d737d0ff59637a4bef205346dc7d1df",
+          "line": 44,
+          "lineSha256": "7a5efa375659a50c48cf763f98bfd3cf0848958726ece1193a95dbdd01c1468a",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/windows-lifecycle.ts",
+          "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+          "line": 305,
+          "lineSha256": "db097c74a14990a72e3885aa7e40df6a1e5da9b4b28b5a00d185bcbd2d7d18e4",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v3-supervisor.ts",
+      "blob": "e5c571e22d66291f4caeead9739fda6edcbf4d61",
+      "sha256": "3155716899a95b4d21a5a46a4851188c5ade42b31d6bc0efc4e8db83b2ddddf1",
+      "bytes": 11990,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 28,
+          "lineSha256": "71e8ae39295dc4b3c7530d80786f708241f6cd3c5f2d59c43095310fe6bc1cb0",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+          "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+          "line": 28,
+          "lineSha256": "cda2483c9016448e2301f02353381bdafc04275f989f5cf4529a40c32b6204c0",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v4-lsp.ts",
+      "blob": "0c077d10f35ebab735ca7e3108cc634df12375cb",
+      "sha256": "7f4a6c641007b79d437328ecaf53e5385ae1f73a0d7d7829767b7b6a28336810",
+      "bytes": 17952,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 29,
+          "lineSha256": "7960f6c7bafa72a076620353e1bfd3034f7e1899186602ec63a21a4976ec02ae",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/protocol-fixtures.ts",
+          "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+          "line": 62,
+          "lineSha256": "f03494c03b64d21463d77bc31b72b1ce5a867b669787a52fbab361a78c04771f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+          "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+          "line": 29,
+          "lineSha256": "dcd1ef1b6ffae56187ed8d23ddcedb63e18c1556128095743452e06b7d42d543",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v5-mcp.ts",
+      "blob": "be49621ec7f9e8092314d40f48de03659ba921a1",
+      "sha256": "f44848071b1cfa1d9204dc5d994801952f8b90fba879e0e472faed8b9a17f333",
+      "bytes": 5200,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 30,
+          "lineSha256": "6d56c5a43098af5d76e3ea4e9edff3246d3edec3f1eded0246bffca48c60b84e",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/protocol-fixtures.ts",
+          "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+          "line": 62,
+          "lineSha256": "f03494c03b64d21463d77bc31b72b1ce5a867b669787a52fbab361a78c04771f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+          "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+          "line": 30,
+          "lineSha256": "878786405d0fcc1d3e5987ce2ca6c03716d39585d7de1699beef015d4655a4eb",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v6-terminal.ts",
+      "blob": "46360c9953a3f7207dde2b668617a6cbf877e03d",
+      "sha256": "1a82703b0b1ff3037392790a6d3d3fce7de9153b7c4f1c445de150f00ac29cd3",
+      "bytes": 26850,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 31,
+          "lineSha256": "1843d24408892764d86541239c0c5ac1f2bd35f3e02dcc5259e8561150a9822f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/protocol-fixtures.ts",
+          "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+          "line": 62,
+          "lineSha256": "f03494c03b64d21463d77bc31b72b1ce5a867b669787a52fbab361a78c04771f",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+          "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+          "line": 31,
+          "lineSha256": "32fb84f2d1c264ae89d29630e35f4e58f286f61626a9ea8e83be58fa0d3c6812",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v7-attribution.ts",
+      "blob": "ef381a06ec7106345c8323ef8ed0d8d0543eeeb8",
+      "sha256": "66668a5810a63c45c5750d6092f93f02f3753425ff261e8f4eb555bf20b12d04",
+      "bytes": 7418,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/test/omni-overhead.hosted.ts",
+          "blob": "00cc5a7eb2219150d297cd1879154608fc7c0b12",
+          "line": 7,
+          "lineSha256": "db486ab0da4db4adeeac92805937e377bc0a2dfc7f0f1504498395a2d3c0a772",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v7-overhead.ts",
+      "blob": "eb9817a2edc798267af5fd319b8ac984f69ce385",
+      "sha256": "b481918ac3afa4e241fda35e7464308e46e93d27703a01e4a30b5dcf2a256227",
+      "bytes": 9542,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/delivery-tsconfig.json",
+          "blob": "a1a1977d95523257286d469b05a25288d86c70ab",
+          "line": 11,
+          "lineSha256": "ce8cf20504f814a944453b85b53d5fbea7d3616bf900472aba1e60e2eaf87b5e",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-macos-overhead.hosted.ts",
+          "blob": "fba0221733081c36ea9ea3e12a11b026a1f55213",
+          "line": 41,
+          "lineSha256": "582eddf3899d153b140aa0ac12bae1c8b4e0387f5841d5866f430b173136d5d8",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-overhead.hosted.ts",
+          "blob": "00cc5a7eb2219150d297cd1879154608fc7c0b12",
+          "line": 32,
+          "lineSha256": "96fc58986ccf1d2ba20cd05facfabbc8ad54c83add7b221e666f46d3154f88b5",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-overhead.hosted.ts",
+          "blob": "00cc5a7eb2219150d297cd1879154608fc7c0b12",
+          "line": 58,
+          "lineSha256": "b58a8b735cb6b883a9d37bb0934efa078df8ca5c089966498dcc663b5ef81cc1",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": ".github/workflows/omni-delivery-campaign.yml",
+          "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+          "line": 65,
+          "lineSha256": "d83992b2532195292646e2a2a8d324be068be282c06976e96266692f09ad497e",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v8-windows.ts",
+      "blob": "06ff99f4b239f6561f07f2c746c60c36b24463fc",
+      "sha256": "3b98dddf6d7fc9de3e2502ba19981ce1ee2f7a824325fbdcce8680ab9d171fa6",
+      "bytes": 15140,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/README.md",
+          "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "line": 33,
+          "lineSha256": "8a9fbe88fa9bcbd5770ba7e6eb921122d9767210ef61d55e18aedc6356ea324b",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/delivery-tsconfig.json",
+          "blob": "a1a1977d95523257286d469b05a25288d86c70ab",
+          "line": 11,
+          "lineSha256": "ce8cf20504f814a944453b85b53d5fbea7d3616bf900472aba1e60e2eaf87b5e",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 8,
+          "lineSha256": "929e9e6d9e9143e4720839f130b02b08fd04bde72b0936d4decd476607c524e1",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 314,
+          "lineSha256": "853acadb87ea92560f6a085faf554bb3c6b20856af0bfc3c151603b68f162001",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 323,
+          "lineSha256": "8474d7b9ec704be0c27041d1e03e02f0deeae12dc0ce8be75fbcaf925b6d18e6",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-delivery-campaign.hosted.ts",
+          "blob": "2af9e8a9141c8d9c68b85c4dd4f4fd22ec49dedb",
+          "line": 7,
+          "lineSha256": "24faa517b29b487bc4dc59873fd98a21499fc0d4af2eb268b38e3b1c2d920e7a",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": ".github/workflows/omni-delivery-campaign.yml",
+          "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+          "line": 60,
+          "lineSha256": "a7d01ac93694d4fa0251baa5515cb96a861f8c1a054630ab6e4015e02fe1cea3",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/v9-broken-artifacts.ts",
+      "blob": "a408ec1837b7f9b078d6fcfae2d174f02caa483f",
+      "sha256": "a6b300bbfd592c280913eb56197447789e946f745f773a8ee9ea3b36a0601fb1",
+      "bytes": 11260,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/delivery-tsconfig.json",
+          "blob": "a1a1977d95523257286d469b05a25288d86c70ab",
+          "line": 11,
+          "lineSha256": "ce8cf20504f814a944453b85b53d5fbea7d3616bf900472aba1e60e2eaf87b5e",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-delivery-campaign.hosted.ts",
+          "blob": "2af9e8a9141c8d9c68b85c4dd4f4fd22ec49dedb",
+          "line": 41,
+          "lineSha256": "949fdbf53b2d25290d0ae9a67c86b8140537ab5009ebbdbd3736e72c38ac88e3",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": ".github/workflows/omni-delivery-campaign.yml",
+          "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+          "line": 55,
+          "lineSha256": "610dead4205e0f54c98eaf42eec19f4e63e07000da2c93fd4ed480f2af55ea75",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/wait.ts",
+      "blob": "4ec37d42809cd7df9315f926daf06bfa022aeeb4",
+      "sha256": "739a5391b5fb6b536b3e978bc6db9f1615bfceb11dcedd940d9e1380f36fe192",
+      "bytes": 1007,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 19,
+          "lineSha256": "9f20b34842769c7232c8ccc6c557b7eff23b5adc0342ab2111134c3afe9bd7c5",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 386,
+          "lineSha256": "f33848dd0876154bf6325a952bace7e7b3676636ff26fcf9e5a40bc54e7f47f9",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/windows-inventory.ts",
+      "blob": "9f377fec777e53f9c0de635cfab76d5c747e7844",
+      "sha256": "915e8dfae9d56457ea9334bea818232039009e0bba62ba386dd5aaa6531b2fbe",
+      "bytes": 22275,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/lib.ts",
+          "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+          "line": 20,
+          "lineSha256": "230218795d51e6057c9e44e029973f31904afea8ec561a2b6928dea981c43f8d",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-broker-sharing.test.ts",
+          "blob": "ff30fd176180ed8a5ed2dc640acf11bcf837b631",
+          "line": 7,
+          "lineSha256": "94dc98731ba03b5d5547ace4fc5bf353c1e80109b34826e85ffbd033b3d06900",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 297,
+          "lineSha256": "b049fed05e6c6acde08850db985928884766a91d919b111f4e813fe8315696e3",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+          "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+          "line": 385,
+          "lineSha256": "b1b1661f51c4c605337ec6f9d7ff5f971b5b96ec0937025967cba41741b244ad",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-campaign-recorder.test.ts",
+          "blob": "2364993be52277136ff8d17feafa93db91886cfb",
+          "line": 3,
+          "lineSha256": "94dc98731ba03b5d5547ace4fc5bf353c1e80109b34826e85ffbd033b3d06900",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/test/omni-fixture-identity.hosted.ts",
+          "blob": "0086b39ec87eabdd4f1aa81a71400f75608d2ddc",
+          "line": 11,
+          "lineSha256": "94dc98731ba03b5d5547ace4fc5bf353c1e80109b34826e85ffbd033b3d06900",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/windows-lifecycle.ts",
+          "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+          "line": 11,
+          "lineSha256": "230218795d51e6057c9e44e029973f31904afea8ec561a2b6928dea981c43f8d",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "native/omni/campaign/windows-lifecycle.ts",
+      "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+      "sha256": "04d8da626266b9c588d88a90fd4909a47c1ed3153112adeaaed06be6e3b9cd27",
+      "bytes": 20022,
+      "mode": "100644",
+      "comparison": "unchanged",
+      "kind": "source-code",
+      "hints": [
+        "history-or-spec-path"
+      ],
+      "assetOwnerIds": [
+        "omni"
+      ],
+      "proposedDisposition": "retain-current-validation-source",
+      "owner": "Omni maintainer",
+      "canonicalPackage": "@orchestra/omni-campaign",
+      "role": "scenario-or-validation-support-source",
+      "observedIncomingReferences": [
+        {
+          "path": "native/omni/campaign/v1-background.ts",
+          "blob": "e8ffd44c32c08863fd313e14c6364e70be0a07d2",
+          "line": 10,
+          "lineSha256": "41a0e814abff5e11f1ada1b2504bf7a0ab996392245eb6e2c700803a2d4cb2d0",
+          "kind": "observed-literal-reference"
+        },
+        {
+          "path": "native/omni/campaign/v2-kill.ts",
+          "blob": "dc5ae7ad47900bbaaa88d00445f3e57331750799",
+          "line": 39,
+          "lineSha256": "c395a6991f479f0ad6a54511594512b0aa76066189b97f3d9c282d413b6ce21f",
+          "kind": "observed-literal-reference"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    }
+  ],
+  "inspectedSourcePins": [
+    {
+      "path": "native/omni/campaign/.gitignore",
+      "blob": "333c1e910a3e2bef1b9d0d4587392627d8388974",
+      "sha256": "96731671afe640d782dff36b82a3ad8d1ce0ebe4a7b174f6506f251395941e2f",
+      "bytes": 6
+    },
+    {
+      "path": "native/omni/campaign/README.md",
+      "blob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+      "sha256": "0a1a041a63bfa6d3cebaed9ffeaf12c01d0e8069c3d3e86d4dee0fbe3fc486e8",
+      "bytes": 4864
+    },
+    {
+      "path": "native/omni/campaign/bunfig.toml",
+      "blob": "be6ad1a7e8b95bf8aa515e70c11652dd252fbb8a",
+      "sha256": "fbcf5dc67170aa0c2423c1f8c85e9a70454701aad4a95ccbebc71ab60d4af29c",
+      "bytes": 133
+    },
+    {
+      "path": "native/omni/campaign/delivery-fixtures.ts",
+      "blob": "5aa6350e41434ea2021b1168d9751e37b4eb7489",
+      "sha256": "b0e375df81a1680bcb942a52fa40870f64072876263a255532a0037ceb49d1e2",
+      "bytes": 6891
+    },
+    {
+      "path": "native/omni/campaign/delivery-tsconfig.json",
+      "blob": "a1a1977d95523257286d469b05a25288d86c70ab",
+      "sha256": "acf294ab5c661d7b90634061fc88601385cbe7bc0fb97128a44f0bc2529ca4c0",
+      "bytes": 485
+    },
+    {
+      "path": "native/omni/campaign/fake-llm.ts",
+      "blob": "ab90b2dfdcae67dc5285005925729c7b7f091053",
+      "sha256": "4b858d8beba40e4d10243eb50c676cc8e27459ca90ec190d7142797599a87acc",
+      "bytes": 3230
+    },
+    {
+      "path": "native/omni/campaign/isolated-user.ts",
+      "blob": "dd09aec5771e47204bf9afb8de5119fae4c3814e",
+      "sha256": "c6664beb572e944ad55157b0a68af0c651c549ff09de79131dcf78d84695a163",
+      "bytes": 2832
+    },
+    {
+      "path": "native/omni/campaign/lib.ts",
+      "blob": "3ee675802be3ca7e3cf0d986357e5e34e0b22863",
+      "sha256": "5b00c597516f5147e473936b8ba8db38b5ebd75395659319042b3e3dc5905803",
+      "bytes": 23288
+    },
+    {
+      "path": "native/omni/campaign/matrix-build.ts",
+      "blob": "2b32ed70018039f8eca8a02ddbcbdd93a69b4473",
+      "sha256": "07e1e0b11dbad8844db6989072713e457dda74bec1292d7152de24e02a2417f8",
+      "bytes": 5982
+    },
+    {
+      "path": "native/omni/campaign/natural-host.ts",
+      "blob": "8604a3d311406f407edf72b60bcc1fdb70bf5632",
+      "sha256": "6f031d0fc1c7a5f0bf83dc1cc488510f5bff7f7c46f36f9fcdc049d55b2b0315",
+      "bytes": 4697
+    },
+    {
+      "path": "native/omni/campaign/package.json",
+      "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+      "bytes": 358
+    },
+    {
+      "path": "native/omni/campaign/process-rows.ts",
+      "blob": "ac72c969289afd042a023b48a5c06fef0f99d6ce",
+      "sha256": "4c8e8262f3e617ef1135e227d19470b78445c0da4884fb538450431deaef3f1a",
+      "bytes": 3737
+    },
+    {
+      "path": "native/omni/campaign/protocol-fixtures.ts",
+      "blob": "c79ef3a2e389c13bdc1a58c7f5454e4fc361760a",
+      "sha256": "5275455d8a966582ba09929477a6350ff1d16bb7dbf09ab03d26e20aff17d87a",
+      "bytes": 11029
+    },
+    {
+      "path": "native/omni/campaign/pty-byte-probe.ts",
+      "blob": "abbf4924ba290f3881d570157e2e90e295c68953",
+      "sha256": "388a1f2ac5c181af3c4632f6bb662cabebb8408bbddcd4d59cbfa5d5dd8f4669",
+      "bytes": 18659
+    },
+    {
+      "path": "native/omni/campaign/server-client.ts",
+      "blob": "d5c87f622c54d0a024a6123da16b0459c71abe26",
+      "sha256": "84d9bf3460575f2d9419c23b979c755d56e10b79d8aac9681af70de9aa9fb743",
+      "bytes": 4648
+    },
+    {
+      "path": "native/omni/campaign/test/omni-broker-sharing.test.ts",
+      "blob": "ff30fd176180ed8a5ed2dc640acf11bcf837b631",
+      "sha256": "99c18abfcb2082c1a04e10609006e7ad9a658b22520a1bbfd5bce37c6e341c06",
+      "bytes": 11493
+    },
+    {
+      "path": "native/omni/campaign/test/omni-campaign-inventory.test.ts",
+      "blob": "7517069120a789c43af5e7f78193db36d7c9de81",
+      "sha256": "4517b438b91391caab12e73cff570e1c72b9fc2df38f496272f38044e43d335e",
+      "bytes": 29037
+    },
+    {
+      "path": "native/omni/campaign/test/omni-campaign-recorder.test.ts",
+      "blob": "2364993be52277136ff8d17feafa93db91886cfb",
+      "sha256": "06b0f5cc5594fab4c0ad8b4b08ab8987ed55d4213f910a2b61505acafbb6b4d1",
+      "bytes": 3828
+    },
+    {
+      "path": "native/omni/campaign/test/omni-delivery-campaign.hosted.ts",
+      "blob": "2af9e8a9141c8d9c68b85c4dd4f4fd22ec49dedb",
+      "sha256": "90e1349993bdc9f6179cd9ecd3dbac76717e73ddd2026892850526c2888559fe",
+      "bytes": 2660
+    },
+    {
+      "path": "native/omni/campaign/test/omni-fixture-identity.hosted.ts",
+      "blob": "0086b39ec87eabdd4f1aa81a71400f75608d2ddc",
+      "sha256": "f0145cdf336853241e6138610e2e31adec1ac9d2460ae4ce2046f7a379fd839f",
+      "bytes": 7608
+    },
+    {
+      "path": "native/omni/campaign/test/omni-functional-matrix.hosted.ts",
+      "blob": "4e3c27c28326eb965638e56f0ab64a9d19c049e2",
+      "sha256": "b65e022529b3d761b2a034522da9abddc680578a56e8a52f8bedc62669f0bfd7",
+      "bytes": 3384
+    },
+    {
+      "path": "native/omni/campaign/test/omni-macos-overhead.hosted.ts",
+      "blob": "fba0221733081c36ea9ea3e12a11b026a1f55213",
+      "sha256": "4fda693d7e43b0ef71c887700454643e17f62da5ddbfbbaed66aa03127194228",
+      "bytes": 2712
+    },
+    {
+      "path": "native/omni/campaign/test/omni-natural-exit.hosted.ts",
+      "blob": "0af1e7faf822b271e7fcc4809bb4801b4908203f",
+      "sha256": "73396caaa12746a9e1be66d2ffe2ddfffee1d1c60d28f1217c1e6951324829ba",
+      "bytes": 2154
+    },
+    {
+      "path": "native/omni/campaign/test/omni-overhead.hosted.ts",
+      "blob": "00cc5a7eb2219150d297cd1879154608fc7c0b12",
+      "sha256": "d6b861cbc9732e1dba7c44579a7e76bcce7b27fe8f4106d1dcd88722d1f25022",
+      "bytes": 4432
+    },
+    {
+      "path": "native/omni/campaign/test/omni-windows-lifecycle.hosted.ts",
+      "blob": "610200919d737d0ff59637a4bef205346dc7d1df",
+      "sha256": "0e57a453f253b848c9647ef9624a2837f179fd2555d64a87e01b9cc2e11c9d36",
+      "bytes": 7411
+    },
+    {
+      "path": "native/omni/campaign/test/recorder-turbo.hosted.ts",
+      "blob": "876e12718629cce607cc6b96accd73ab782a9300",
+      "sha256": "a1842ee30642a3181ce878f5bd764a1331b66b7c1a44890cc933327dd1528107",
+      "bytes": 1583
+    },
+    {
+      "path": "native/omni/campaign/tsconfig.json",
+      "blob": "4df8a0627cfff71b1b4d340d4fd7f318edadeada",
+      "sha256": "b33f915b317253ab1e0f3c69960b2900258052496f7f5678071cd019461b868a",
+      "bytes": 69
+    },
+    {
+      "path": "native/omni/campaign/v1-background.ts",
+      "blob": "e8ffd44c32c08863fd313e14c6364e70be0a07d2",
+      "sha256": "fd21516b6bf493350514dc5233d330d36a369d178efa2f9c1b6bb6a66816c6c7",
+      "bytes": 15102
+    },
+    {
+      "path": "native/omni/campaign/v10-exit.ts",
+      "blob": "08622c3f4da00d412a08a71f93043992efea57a1",
+      "sha256": "f42100a9eae978bab661a1062bd8c63fd802b31dce40bcb70ec3d50c54e6a8ab",
+      "bytes": 6991
+    },
+    {
+      "path": "native/omni/campaign/v10-natural-exit.ts",
+      "blob": "3873007aa47c77eda08db43627058e9454d6a5a3",
+      "sha256": "cd2204a1d4fb47ef44b11fb913da6bf07d607a70bebaa306f7b0cc508a1bd54f",
+      "bytes": 6690
+    },
+    {
+      "path": "native/omni/campaign/v2-kill.ts",
+      "blob": "dc5ae7ad47900bbaaa88d00445f3e57331750799",
+      "sha256": "f177286b755f3a78dee5e16a5b002bcd4a411b117a2378f15ab5407ca3eee928",
+      "bytes": 14248
+    },
+    {
+      "path": "native/omni/campaign/v3-supervisor.ts",
+      "blob": "e5c571e22d66291f4caeead9739fda6edcbf4d61",
+      "sha256": "3155716899a95b4d21a5a46a4851188c5ade42b31d6bc0efc4e8db83b2ddddf1",
+      "bytes": 11990
+    },
+    {
+      "path": "native/omni/campaign/v4-lsp.ts",
+      "blob": "0c077d10f35ebab735ca7e3108cc634df12375cb",
+      "sha256": "7f4a6c641007b79d437328ecaf53e5385ae1f73a0d7d7829767b7b6a28336810",
+      "bytes": 17952
+    },
+    {
+      "path": "native/omni/campaign/v5-mcp.ts",
+      "blob": "be49621ec7f9e8092314d40f48de03659ba921a1",
+      "sha256": "f44848071b1cfa1d9204dc5d994801952f8b90fba879e0e472faed8b9a17f333",
+      "bytes": 5200
+    },
+    {
+      "path": "native/omni/campaign/v6-terminal.ts",
+      "blob": "46360c9953a3f7207dde2b668617a6cbf877e03d",
+      "sha256": "1a82703b0b1ff3037392790a6d3d3fce7de9153b7c4f1c445de150f00ac29cd3",
+      "bytes": 26850
+    },
+    {
+      "path": "native/omni/campaign/v7-attribution.ts",
+      "blob": "ef381a06ec7106345c8323ef8ed0d8d0543eeeb8",
+      "sha256": "66668a5810a63c45c5750d6092f93f02f3753425ff261e8f4eb555bf20b12d04",
+      "bytes": 7418
+    },
+    {
+      "path": "native/omni/campaign/v7-overhead.ts",
+      "blob": "eb9817a2edc798267af5fd319b8ac984f69ce385",
+      "sha256": "b481918ac3afa4e241fda35e7464308e46e93d27703a01e4a30b5dcf2a256227",
+      "bytes": 9542
+    },
+    {
+      "path": "native/omni/campaign/v8-windows.ts",
+      "blob": "06ff99f4b239f6561f07f2c746c60c36b24463fc",
+      "sha256": "3b98dddf6d7fc9de3e2502ba19981ce1ee2f7a824325fbdcce8680ab9d171fa6",
+      "bytes": 15140
+    },
+    {
+      "path": "native/omni/campaign/v9-broken-artifacts.ts",
+      "blob": "a408ec1837b7f9b078d6fcfae2d174f02caa483f",
+      "sha256": "a6b300bbfd592c280913eb56197447789e946f745f773a8ee9ea3b36a0601fb1",
+      "bytes": 11260
+    },
+    {
+      "path": "native/omni/campaign/wait.ts",
+      "blob": "4ec37d42809cd7df9315f926daf06bfa022aeeb4",
+      "sha256": "739a5391b5fb6b536b3e978bc6db9f1615bfceb11dcedd940d9e1380f36fe192",
+      "bytes": 1007
+    },
+    {
+      "path": "native/omni/campaign/windows-inventory.ts",
+      "blob": "9f377fec777e53f9c0de635cfab76d5c747e7844",
+      "sha256": "915e8dfae9d56457ea9334bea818232039009e0bba62ba386dd5aaa6531b2fbe",
+      "bytes": 22275
+    },
+    {
+      "path": "native/omni/campaign/windows-lifecycle.ts",
+      "blob": "6d4c53d9577423d10764643b2017d051eee7661c",
+      "sha256": "04d8da626266b9c588d88a90fd4909a47c1ed3153112adeaaed06be6e3b9cd27",
+      "bytes": 20022
+    },
+    {
+      "path": ".github/workflows/omni-delivery-campaign.yml",
+      "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+      "sha256": "2843d121f8f609ec86028c0549aad290637c561b962d92599e403d0011f6834d",
+      "bytes": 3557
+    },
+    {
+      "path": ".github/workflows/omni-cli-smoke.yml",
+      "blob": "221380026c308013d0100007b330af7d6f52fd95",
+      "sha256": "dc55ab24ffcd37a12afec5091dd4a26d2e313dcc082e034f36c25946a04dce34",
+      "bytes": 8268
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+      "bytes": 22356
+    },
+    {
+      "path": "native/omni/HANDOFF.md",
+      "blob": "4943afdce024162e480e94d5031ca03abefc428b",
+      "sha256": "6328fb6c45adf99f08768a745ea5ab70266083981c99c7b03d8f5ce9efe770c2",
+      "bytes": 23531
+    },
+    {
+      "path": "native/omni/docs/orchestra-integration.md",
+      "blob": "98df62fd106636cbb452e5a1d748df1da460d7db",
+      "sha256": "c2fa4bc4fa9250bb295d28384423f23e352fb2cf9ed9fdc24c4ddbe7290b68cf",
+      "bytes": 45411
+    },
+    {
+      "path": "docs/specs/backend-specialist/session-handoff.md",
+      "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+      "sha256": "4b5bdc8ab5fa5d0fddc455b7bd0f23be0486e8d80cf256b3fcd1ed2f6e998798",
+      "bytes": 10950
+    },
+    {
+      "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+      "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+      "sha256": "aec9612a271987a23ff36fbcb11d0f3c6696e2ed06e97cb19e40675362aeadce",
+      "bytes": 31065
+    },
+    {
+      "path": "package.json",
+      "blob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+      "sha256": "43ceaa0d0832f3a6f39f1ec92f7dd921456e965d7d8fb06b0385d28418a67b36",
+      "bytes": 6475
+    },
+    {
+      "path": "turbo.json",
+      "blob": "1db8163691fabbf6ebc171c0b5a154446bedb855",
+      "sha256": "9cc9ffda3e9eb6f7ed6bb29bd2217831fc60ea616d78db8b2b2407d28bb36199",
+      "bytes": 10115
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+      "sha256": "28d8d032e091ccf348336c89fe8280f5e4cccd1c1ddaee54fbb785e8a828c9f4",
+      "bytes": 3991
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "84e3431261893c4e0e31a32d607ae2b3b71b473c",
+      "sha256": "7ae62917c79a63f241013351a04fbf19cc70abb93fc15c6b706ad8918b42f11d",
+      "bytes": 31523
+    },
+    {
+      "path": "script/archive-scopes.json",
+      "blob": "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6",
+      "sha256": "24cef3f8f0743b09b0cf366d9b80cd345e4baf70b2d36d45ea31699ca1033a6c",
+      "bytes": 1256
+    },
+    {
+      "path": "docs/archives/README.md",
+      "blob": "d0a4e15ca4b8a8889f7c855089a44c45c2553b32",
+      "sha256": "e57a8ea622a16e863324f9104e15eb31f1db3fc5d51e85fe1c9cd68fd47cf420",
+      "bytes": 5535
+    }
+  ],
+  "scopeLimits": [
+    "No script, test, workflow, fixture, build or product was executed.",
+    "A positive current source/workflow reference does not claim that all scenarios ran or passed on this product.",
+    "Hosted entries require their existing explicit selectors. Whole-package test behavior and authorization rules are preserved.",
+    "Literal references in this bounded read-set are positive evidence only; this is not a whole-repository or dynamic-loader reader closure.",
+    "No archive, retention transfer, source deletion, registry change or external restore was performed.",
+    "The 42 identities were reconstructed from the current inventory and independently matched to the pinned complete subtree, not inferred from a prior manual total.",
+    "The remaining nominal unscoped population is 3398 files pending further semantic classification; the inventory itself still has 3440 nominal unscoped files."
+  ],
+  "externalRetention": {
+    "verified": false,
+    "claim": false,
+    "basis": "docs/archives/README.md identifies an owner-selected local directory outside Git, not a GitHub repository. Existing 4506 retain-recovery files stay in-tree."
+  },
+  "semanticClassificationComplete": false,
+  "productChanges": 0,
+  "refCreated": false
+}

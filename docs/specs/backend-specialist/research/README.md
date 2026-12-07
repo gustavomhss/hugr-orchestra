@@ -211,6 +211,9 @@ These are scope decisions for this product, not claims those systems are useless
 | R62 | Popular/official GitHub skill collection patterns | [62-github-skill-collections.md](62-github-skill-collections.md) |
 | R63 | GitHub plugin/extension implementation methods | [63-github-plugins.md](63-github-plugins.md) |
 | R64 | Vendor backend skills and version-specific corrections | [64-vendor-backend-skills.md](64-vendor-backend-skills.md) |
+| R65 | System-prompt practice for an implementation specialist | [65-system-prompt-practice.md](65-system-prompt-practice.md) |
+| R66 | Persona evidence and specialist identity design | [66-persona-evidence.md](66-persona-evidence.md) |
+| R67 | Runtime composition and charter requirements | [67-backend-prompt-requirements.md](67-backend-prompt-requirements.md) |
 
 ## OpenClaw/Hermes version boundary
 

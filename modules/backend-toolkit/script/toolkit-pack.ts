@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Backend toolkit pack scaffold (ruling M6-1). From packages/core:
+// Backend toolkit pack scaffold (ruling M6-1). From modules/backend-toolkit:
 //   bun script/toolkit-pack.ts add <id> --kind <binary|npm|pip|jar|go-source|cargo-source> --upstream <owner/repo|npm-name|pypi-name>
 //     --version <v> --group <schema|sql|kube|code> [--asset '<target>=<glob>' ...] [--role generator|check] [--input <text>]
 //     [--skill <entry-skill> ...]
@@ -20,18 +20,18 @@ import os from "os"
 import path from "path"
 import { parseArgs } from "util"
 import matter from "gray-matter"
-import type { Pack } from "../src/backend-toolkit/manifest"
-import { TARGETS } from "../src/backend-toolkit/target"
+import type { Pack } from "../src/manifest"
+import { TARGETS } from "@orchestra/core/backend-toolkit/target"
 
-const PACKS = path.join(import.meta.dir, "../src/backend-toolkit/packs")
-const SHARED_PACKS = path.join(import.meta.dir, "../src/toolkit/packs")
-const RECIPES = path.join(import.meta.dir, "../../../modules/specialists/backend/skills/backend-codegen")
-const SKILLS = (await readdir(path.resolve(import.meta.dir, "../../../modules/specialists/backend/skills"), { withFileTypes: true }))
+const PACKS = path.join(import.meta.dir, "../src/packs")
+const SHARED_PACKS = path.join(import.meta.dir, "../../../packages/core/src/toolkit/packs")
+const RECIPES = path.join(import.meta.dir, "../skills/backend-codegen")
+const SKILLS = (await readdir(path.resolve(import.meta.dir, "../skills"), { withFileTypes: true }))
   .filter((entry) => entry.isDirectory()).map((entry) => entry.name).toSorted()
 if (SKILLS.length === 0) throw new Error("No packaged backend entry skills")
 await Promise.all(SKILLS.map(async (name) => {
   if (!/^backend-[a-z]+(?:-[a-z]+)*$/.test(name)) throw new Error(`Invalid backend entry skill directory: ${name}`)
-  const skill = matter(await readFile(path.resolve(import.meta.dir, "../../../modules/specialists/backend/skills", name, "SKILL.md"), "utf8"))
+  const skill = matter(await readFile(path.resolve(import.meta.dir, "../skills", name, "SKILL.md"), "utf8"))
   if (skill.data.name !== name) throw new Error(`Backend entry skill name mismatch: ${name}`)
 }))
 
@@ -62,16 +62,11 @@ if (!valid) {
 (args.values.skill ?? []).forEach((skill) => {
   if (!SKILLS.includes(skill)) throw new Error(`Unknown backend entry skill: ${skill}`)
 })
-await writeFile(path.resolve(import.meta.dir, "../src/backend-toolkit/entry-skills.gen.ts"), [
-  "// Generated from modules/specialists/backend/skills by script/toolkit-pack.ts skills.",
-  "export const ENTRY_SKILLS = [",
-  ...SKILLS.map((skill) => `  ${JSON.stringify(skill)},`),
-  "] as const",
-  "",
-].join("\n"))
-if (command === "skills") process.exit(0)
 if (command === "add") await add(id)
 if (command === "bump") await bump(id, bumped!)
+// Reload the catalog after mutations; the generator owns the single projection.
+await $`${process.execPath} ${path.join(import.meta.dir, "generate.ts")} --write`
+if (command === "skills") process.exit(0)
 
 async function add(id: string) {
   const kind = args.values.kind!
@@ -105,12 +100,12 @@ async function add(id: string) {
   await mkdir(path.join(RECIPES, group, id), { recursive: true })
   await writeFile(path.join(RECIPES, group, id, "SKILL.md"), recipe(id, version, group, fit))
   const name = id.replace(/-([a-z0-9])/g, (_, letter: string) => letter.toUpperCase())
-  const barrel = await readFile(path.join(PACKS, "index.ts"), "utf8")
+  const barrel = await readFile(path.join(import.meta.dir, "../src/catalog.ts"), "utf8")
   const imports = [...barrel.matchAll(/^import .*$/gm)].map((match) => match[0])
   await writeFile(
-    path.join(PACKS, "index.ts"),
+    path.join(import.meta.dir, "../src/catalog.ts"),
     barrel
-      .replace(imports.join("\n"), [...imports, `import ${name} from "./${id}"`].toSorted().join("\n"))
+      .replace(imports.join("\n"), [...imports, `import ${name} from "./packs/${id}"`].toSorted().join("\n"))
       .replace(/\n} satisfies Readonly<Record<string, Pack>>\n*$/, `\n  [${name}.id]: ${name},\n} satisfies Readonly<Record<string, Pack>>\n`),
   )
   console.log(`wrote packs/${id}.ts, backend-codegen/${group}/${id}/SKILL.md and the barrel entry; fill every TODO-PIN`)

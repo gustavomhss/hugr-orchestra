@@ -1,0 +1,372 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "reviewer": "/root",
+  "status": "APPROVED_SOURCE_TEMPLATE_FINAL_BINDING_AND_EXECUTION_PENDING",
+  "source": {
+    "commit": "ce993ac640eb194b0b4d095fb38d6ff88ee11a7c",
+    "tree": "8492530b854c3bfe4e5c2f0b4cb6e43b182c13b3",
+    "parent": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "path": ".github/workflows/modular-preload-cache-proof.yml",
+    "blob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+    "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+    "bytes": 47041,
+    "rereadExact": true,
+    "onlyDeltaPath": true,
+    "refCreated": false
+  },
+  "embedded": {
+    "controller": {
+      "sha256": "118d92f98630bd08eac6d7d33b7f891af867ba9530611610b3b1cd56fa8eb3c3",
+      "bytes": 24370
+    },
+    "config": {
+      "sha256": "7d55b40398c14637860ac7689aba7a40cace39493747fabaf15910ffa4155afb",
+      "bytes": 5091
+    },
+    "preflight": {
+      "sha256": "1d47e39844af4266fb65924015383e824c51c000845e7905bbcad55aee956b5e",
+      "bytes": 4411
+    },
+    "alwaysFinalizer": {
+      "sha256": "47c58ccaf932d4584a662eb83031278bd6c9d48cc4eed30e482f5436919fc908",
+      "bytes": 7104
+    }
+  },
+  "checks": [
+    {
+      "id": "workflow-digest",
+      "passed": true,
+      "evidence": {
+        "blob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+        "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+        "bytes": 47041
+      }
+    },
+    {
+      "id": "driver-payload",
+      "passed": true,
+      "evidence": {
+        "sha256": "118d92f98630bd08eac6d7d33b7f891af867ba9530611610b3b1cd56fa8eb3c3",
+        "bytes": 24370
+      }
+    },
+    {
+      "id": "config-payload",
+      "passed": true,
+      "evidence": {
+        "sha256": "7d55b40398c14637860ac7689aba7a40cace39493747fabaf15910ffa4155afb",
+        "bytes": 5091
+      }
+    },
+    {
+      "id": "unchanged-driver",
+      "passed": true,
+      "evidence": "Same controller body as full root source review"
+    },
+    {
+      "id": "closed-branch",
+      "passed": true,
+      "evidence": {
+        "push": {
+          "branches": [
+            "qualification-preload-cache"
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-location-correction",
+      "passed": true,
+      "evidence": [
+        "on.push.branches.0",
+        "jobs.preload_cache.steps.2.run"
+      ]
+    },
+    {
+      "id": "initial-pins-read",
+      "passed": true,
+      "evidence": {
+        "count": 23,
+        "bytes": 201934
+      }
+    },
+    {
+      "id": "fail-closed-template-bindings",
+      "passed": true,
+      "evidence": [
+        "QUAL_PRODUCT_SHA",
+        "QUAL_PRODUCT_TREE",
+        "QUAL_BASE_SHA",
+        "QUAL_LOCK_BLOB"
+      ]
+    },
+    {
+      "id": "single-witness-job",
+      "passed": true,
+      "evidence": [
+        "preload_cache"
+      ]
+    },
+    {
+      "id": "restoration-before-artifact",
+      "passed": true,
+      "evidence": "Independent always finalizer precedes artifact retention"
+    }
+  ],
+  "manualReview": [
+    {
+      "id": "five-phases",
+      "method": "full-source-manual-review",
+      "conclusion": "Baseline, guard comment, guard restored, control comment, control restored; actual Turbo JSON dry runs only during mutation."
+    },
+    {
+      "id": "actual-task-hashes",
+      "method": "full-source-manual-review",
+      "conclusion": "Schema, Protocol and Core test task hashes must each change for both canonical input mutations and restore exactly."
+    },
+    {
+      "id": "exogenous-invariants",
+      "method": "full-source-manual-review",
+      "conclusion": "Compare complete selected-task and global physical input maps and environment in memory; only the intended comment file and permitted derived hashes may differ."
+    },
+    {
+      "id": "full-tracked-snapshots",
+      "method": "full-source-manual-review",
+      "conclusion": "Compare actual tracked file bytes and modes before and after each phase, plus HEAD/tree/refs/index/lock."
+    },
+    {
+      "id": "unchanged-runtime-policy",
+      "method": "full-source-manual-review",
+      "conclusion": "Canonical toolchain and inherited process environment; no product execution identity substitution or new test capability."
+    },
+    {
+      "id": "cleanup-independent",
+      "method": "full-source-manual-review",
+      "conclusion": "Controller finally and always Python finalizer independently restore exact two preimages and modes, with whole-tree cleanliness required."
+    },
+    {
+      "id": "boundary-after-restore",
+      "method": "full-source-manual-review",
+      "conclusion": "Run the canonical boundary gate only after exact restoration."
+    },
+    {
+      "id": "redacted-public-evidence",
+      "method": "full-source-manual-review",
+      "conclusion": "Environment comparison remains in memory; persisted receipts redact runtime environment identifiers and values."
+    },
+    {
+      "id": "admission-identity",
+      "method": "full-source-manual-review",
+      "conclusion": "Require actual repository, push event, exact branch, non-deletion and event.after=GITHUB_SHA, plus Q parent=P and sole workflow delta."
+    },
+    {
+      "id": "final-binding-review",
+      "method": "full-source-manual-review",
+      "conclusion": "All 24 source pins and candidate/base/lock metadata must be rebound and independently reviewed after generated B outputs; this approval does not admit placeholders."
+    }
+  ],
+  "initialSourcePinsReviewed": [
+    {
+      "path": "package.json",
+      "blob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+      "sha256": "43ceaa0d0832f3a6f39f1ec92f7dd921456e965d7d8fb06b0385d28418a67b36",
+      "bytes": 6475
+    },
+    {
+      "path": "turbo.json",
+      "blob": "1db8163691fabbf6ebc171c0b5a154446bedb855",
+      "sha256": "9cc9ffda3e9eb6f7ed6bb29bd2217831fc60ea616d78db8b2b2407d28bb36199",
+      "bytes": 10115
+    },
+    {
+      "path": "packages/schema/package.json",
+      "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+      "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+      "bytes": 6860
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+      "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+      "bytes": 3951
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "fe476022b6a30e3177ee9a08073b087271af0e08",
+      "sha256": "978794b5ee606cbf7d9fdbe3414208db35101b50902a516669d4d7c54a35a361",
+      "bytes": 39288
+    },
+    {
+      "path": "packages/script/src/test-guard.ts",
+      "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+      "sha256": "9028f435539512533da5abaf84fc561d2699ee15602c05b81b1394d3915e5057",
+      "bytes": 1018
+    },
+    {
+      "path": "packages/core/test/omni-control.ts",
+      "blob": "f40e3edb7a6cce96ea69a25d3545c2b06eabda40",
+      "sha256": "3cd72da089daff53d51daef4fbface5b0e5a8422e14e53f35a39a5057a11d2eb",
+      "bytes": 5183
+    },
+    {
+      "path": "script/test-guard.ts",
+      "blob": "75361bc45c254c9c61703fafa7b9b8648c68d5e3",
+      "sha256": "4ef0b426ad3b905af9628a7cb568ce370aa161c5d538625f1c7ba284fb81da1e",
+      "bytes": 46
+    },
+    {
+      "path": "script/test-omni-control.ts",
+      "blob": "f4ce0a8f298d79a874262010bc2ac19ebf67a5dd",
+      "sha256": "5f77b06538b11599ec1509a2b0ae1481c81e01aa2882620eb51ce4f7a83e1ecd",
+      "bytes": 47
+    },
+    {
+      "path": "packages/core/bunfig.toml",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2",
+      "bytes": 106
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850
+    },
+    {
+      "path": "packages/script/src/module-architecture.ts",
+      "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+      "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+      "bytes": 24696
+    },
+    {
+      "path": "packages/script/src/ci-install-lock.ts",
+      "blob": "d271739d54eb95453b384e3b8cd1f6f136261184",
+      "sha256": "7d11fd03d3aebfb7ced201bd97429c7df11884ee111139ec341ac73ae923b995",
+      "bytes": 6875
+    },
+    {
+      "path": "packages/script/src/ci-install-inputs.ts",
+      "blob": "e34c0a9b1b557b330ef172e5364825c6cc79fc57",
+      "sha256": "7805f08a90cffe3574d91a0da1245f9879edcf126fff3aef501c538658454504",
+      "bytes": 1285
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+      "sha256": "28d8d032e091ccf348336c89fe8280f5e4cccd1c1ddaee54fbb785e8a828c9f4",
+      "bytes": 3991
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "84e3431261893c4e0e31a32d607ae2b3b71b473c",
+      "sha256": "7ae62917c79a63f241013351a04fbf19cc70abb93fc15c6b706ad8918b42f11d",
+      "bytes": 31523
+    },
+    {
+      "path": "script/boundary-ledger.json",
+      "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+      "sha256": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+      "bytes": 20
+    },
+    {
+      "path": "packages/core/test/preload.ts",
+      "blob": "d23f2798fbbcf7fec5d91544e99907907f91f566",
+      "sha256": "8ee7e50f9fb549aa4d76a9adbff3064be26e18fc3c5dec196d058908bf7166f3",
+      "bytes": 660
+    },
+    {
+      "path": "script/check-module-boundaries.ts",
+      "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+      "sha256": "9c84bd435f99fc0b3b17e0b52bf39767b53aaac15918541518d29f8bc675a23f",
+      "bytes": 442
+    },
+    {
+      "path": "packages/script/src/check-module-boundaries.ts",
+      "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+      "sha256": "495f8f02eae01b31657df40dda22b0282c596fc3a021bc821496ad64bd320e59",
+      "bytes": 37501
+    },
+    {
+      "path": "packages/script/src/check-module-dependencies.ts",
+      "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+      "sha256": "a6bfdeb833c7581c5688e388a16074a07f29772a01246a4afc0bd9981971af81",
+      "bytes": 6500
+    },
+    {
+      "path": "packages/script/src/check-module-admission.ts",
+      "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+      "sha256": "0e8ca507a5504306c13f3528181c09480058a1ca88d833421bc58f1b99a289b6",
+      "bytes": 4492
+    },
+    {
+      "path": "packages/script/package.json",
+      "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+      "bytes": 2010
+    }
+  ],
+  "upstreamSources": [
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/global_hash.rs",
+      "blob": "cb24d6088c99ac7af677ae6d3f7d992537a891c5"
+    },
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/task.rs",
+      "blob": "63a762df45425537ac091f4a72913e157fcc9028"
+    },
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-task-hash/src/global_hash.rs",
+      "blob": "d277c4e00a7bf0e1f8835024ec10c6b2530eb1d5"
+    },
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/tracker.rs",
+      "blob": "1055cbd97278a1c57d320bda3680277157ee46d5"
+    },
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/scm.rs",
+      "blob": "db713e3bbf08273ecc2dee4c7d67ccdb19242c66"
+    }
+  ],
+  "findings": [
+    {
+      "id": "exact-branch",
+      "status": "RESOLVED",
+      "resolution": "Closed three-word branch replaces prior broad branch glob."
+    },
+    {
+      "id": "push-identity",
+      "status": "RESOLVED",
+      "resolution": "Explicit actual repository/ref/event/after/deletion admission added."
+    }
+  ],
+  "runtime": {
+    "executed": false,
+    "refCreated": false,
+    "product": null
+  },
+  "bindingRequired": [
+    "Select the post-B product P, tree, reconciled live origin/dev base and Linux-generated lock blob; these four bindings are intentionally invalid placeholders in this review source.",
+    "Read every one of the 24 sourcePins from that exact P. Preserve the two contract-fixed canonical preload blobs; update changed manifests/Turbo/architecture pins to the independently reviewed B images.",
+    "Parse the JSON workflow. Update the four QUAL_* metadata values and the embedded config.candidate, plus config.sourcePins. Do not alter the driver or any command/timeout/environment policy as part of binding.",
+    "Serialize the embedded config as JSON with two-space indentation plus one LF. Replace the PRELOAD_CACHE_CONFIG_END heredoc contents.",
+    "Recompute config.json SHA256 and byte count in the materialization expected map. The unchanged witness.mjs remains SHA256 118d92f98630bd08eac6d7d33b7f891af867ba9530611610b3b1cd56fa8eb3c3 / 24370 bytes. Its config.driverSha256 stays the same.",
+    "Confirm no binding placeholder remains, then create the final qualification commit as a single workflow addition directly on P. Admission requires Q's only parent to be P and only delta to be this workflow.",
+    "Root independently reviews both this new source and the final binding delta before creating the qualification-preload-cache ref. No execution or ref was created by this author."
+  ],
+  "limits": [
+    "This source was only inspected and hashed as text. No Node, Bun, Turbo, product, test, typecheck, boundary gate or generator was executed locally.",
+    "A passing result remains pending Linux execution on the final bound product.",
+    "This does not repeat or replace the earlier A36 identity/refusal or native/isolate qualifications."
+  ]
+}

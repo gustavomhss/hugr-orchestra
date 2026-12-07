@@ -1,0 +1,4440 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "BOUNDED_SOURCE_CLASSIFICATION_PROPOSAL",
+  "source": {
+    "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc"
+  },
+  "inventory": {
+    "commit": "bfed202a1a879f88b47d6144b73135fb3a14160a",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-history-inventory.json",
+    "blob": "1e9211053eb1f16ee42409ad06191d65269d2f35",
+    "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b",
+    "bytes": 918262
+  },
+  "scope": {
+    "path": "docs/specs/backend-specialist/research",
+    "tree": "69f3e3dfbe1ca4effe18351c63f6b7ca8ff40077",
+    "files": 78,
+    "bytes": 2271650,
+    "allTreeEntriesBlobs": true,
+    "allBodiesRetrieved": true,
+    "responseBlobsMatchedToPinnedTree": true,
+    "byteCountsChecked": true,
+    "sha256ComputedForAll": true
+  },
+  "classification": {
+    "proposedDisposition": "retain-review-history-in-tree",
+    "existingRegistryDisposition": "review-history",
+    "owner": "backend",
+    "groupCounts": {
+      "R01-R20 broad-agent-and-foundation-research": 20,
+      "R21-R28 comparative-runtime-and-failure-research": 8,
+      "R29-R45 prescribed-implementation-tool-research": 17,
+      "R46-R64 skill-and-stack-variant-research": 19,
+      "R65-R67 prompt-and-persona-source-research": 3,
+      "synthesis-and-research-navigation": 1,
+      "independent-design-review": 3,
+      "delivery-audit-and-planning-record": 6,
+      "research-wave-record": 1
+    },
+    "reason": "This is a source-bound research/audit/design-review corpus that supports published Backend decisions. Current source documents explicitly separate these reports from executable role instructions and installed product guarantees. The registered handoff and F4 contract remain positive readers; sibling architecture, variant and F5/F6 contracts add further concrete reader evidence.",
+    "noRemovalBasis": "No whole-repository reader closure, independent external recovery or durable-retention verification has been established for this corpus. No file is classified as safe to delete."
+  },
+  "support": [
+    {
+      "path": "script/archive-scopes.json",
+      "blob": "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6",
+      "line": 3,
+      "lineSha256": "7ecf65325a1487096e7faa3eb64bcdba705bed8fe8fe73f99c03ee5aff9f1b7a",
+      "kind": "declared-review-history-owner-and-readers"
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "line": 5,
+      "lineSha256": "a4af70645c51eff709c0abae66a65f7e4a9b37d78acebe322f3efbdab3b66df0",
+      "kind": "dated-research-evidence"
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "line": 17,
+      "lineSha256": "86071bbb109754e8f807eea684d9458b1a440476e20a85176f2f7583f31441a5",
+      "kind": "authority-and-preservation"
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "line": 140,
+      "lineSha256": "0b7c5b76007fb040a5890ef3a56b2efaec1d6c679af6babba00cd858c589a6e4",
+      "kind": "not-always-loaded-runtime-instructions"
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "line": 235,
+      "lineSha256": "900ae58f3895f022f71d39662705028923447bbe832496254096a1e1744ddc2b",
+      "kind": "role-correction-and-historical-boundary"
+    },
+    {
+      "path": "docs/specs/backend-specialist/README.md",
+      "blob": "671805a5610561123a0348ae9740ae490ae36ef3",
+      "line": 11,
+      "lineSha256": "ad1c3c440149bbdf6ecf74eb5e0368b57c0486285547c9112a8ba01befe5f03d",
+      "kind": "current-navigation-reader"
+    },
+    {
+      "path": "docs/specs/backend-specialist/charter-draft.md",
+      "blob": "4e8508976c78654e78e51bb43446108493acbd1a",
+      "line": 11,
+      "lineSha256": "05b71cdea808b2bff2fe7dce6cf7f58ad69fba822cece08108c70443a07ec3eb",
+      "kind": "later-reports-read-by-logical-identifier"
+    },
+    {
+      "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+      "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+      "line": 5,
+      "lineSha256": "77e53f55f2d6de34db032ac21431d2bdf93de91495ad9aec492373caac4e03b8",
+      "kind": "registered-contract-reader"
+    },
+    {
+      "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+      "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+      "line": 205,
+      "lineSha256": "8352a3361dd2fd0f7f8dceae7285c1f1e8a39d2243b0d56eff2d8dc03af25000",
+      "kind": "additional-contract-reader"
+    },
+    {
+      "path": "docs/specs/backend-specialist/session-state-2026-10-08.md",
+      "blob": "e3eb799c9cc4d1d74bdd59ebb233e7573c966ede",
+      "line": 5,
+      "lineSha256": "5354c12ee628e4cf12d96083ab5e05ea1384887df81e4e8592b6ca2fbd59b25a",
+      "kind": "dated-handoff-not-current-task-authority"
+    }
+  ],
+  "members": [
+    {
+      "path": "docs/specs/backend-specialist/research/01-codex.md",
+      "blob": "5b07937a485c79e94d85a801aa51a1297c5f7c67",
+      "mode": "100644",
+      "bytes": 30903,
+      "sha256": "4639094e6769800de5a2fa65c7219cea371dcc0f8153222c7ef0c6c26f64fd5e",
+      "reportId": "R01",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 70,
+          "lineSha256": "02beb732cd243768557e0bc7644a3c42631b6e961d506e38759c41631c667346",
+          "kind": "literal-document-reference",
+          "locator": "01-codex.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 150,
+          "lineSha256": "d4fc067132249b77a7231e34e0efd250df648b101c99e280aa9a18e92bb3f21d",
+          "kind": "literal-document-reference",
+          "locator": "01-codex.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "01-codex.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/02-claude.md",
+      "blob": "e1d52fcdc14923f21048a919fa4032740943267e",
+      "mode": "100644",
+      "bytes": 42773,
+      "sha256": "152a799e037ff6d6faab49c77162927953a2dbd1d6bfddc4bc4600a697426da9",
+      "reportId": "R02",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 151,
+          "lineSha256": "db6bfccfb900dc81066d94b42c35e2a85f6fb29dd4cf5093e9fa087044eb9002",
+          "kind": "literal-document-reference",
+          "locator": "02-claude.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+          "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+          "line": 7,
+          "lineSha256": "1c06e9e2ad2cf0c23561e76bbf6bbe98c7518daeab3d20cad1b3b67238b30846",
+          "kind": "literal-document-reference",
+          "locator": "02-claude.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/03-native-plugin.md",
+      "blob": "ee043941524fd433f45cd9d8c961a2d6dcb6b449",
+      "mode": "100644",
+      "bytes": 22959,
+      "sha256": "e7ee7a7ed7cbd6866691fd6fa4edc1938342493ccac63308a9b57f62b37ff0a1",
+      "reportId": "R03",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 152,
+          "lineSha256": "169a1fcdb8223cd06cb1b8d006768d5a5a1bfaae6f23bc7062b6bb4372a3b0fc",
+          "kind": "literal-document-reference",
+          "locator": "03-native-plugin.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/46-skill-composition.md",
+          "blob": "2e51fcd665a28716c4b61a34e3752195692ffbf5",
+          "line": 123,
+          "lineSha256": "eee641970308f1348700a0bb02dd678d27292786a9627fdbd5ee98d2ef035b5f",
+          "kind": "literal-document-reference",
+          "locator": "03-native-plugin.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/62-github-skill-collections.md",
+          "blob": "86443c39c4facd1bcfdbce567e023526e046eec0",
+          "line": 12,
+          "lineSha256": "1205811b2fde59e46d35e902082c9dbc6a7f54af1e054393c4259941a31734de",
+          "kind": "literal-document-reference",
+          "locator": "03-native-plugin.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/04-editors.md",
+      "blob": "eebbbed8acf8a32aec129fdcb40183031e86f3fe",
+      "mode": "100644",
+      "bytes": 52194,
+      "sha256": "76250e09a3c0800cc44bab19d46777e3197f0543c3356c57e02dc8c7901dbcd3",
+      "reportId": "R04",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 153,
+          "lineSha256": "e063cc942474d9cf64eb580ae6e3931f72417f1785aafaac82a3f18c2fe07fbd",
+          "kind": "literal-document-reference",
+          "locator": "04-editors.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/05-autonomous.md",
+      "blob": "dc1dc203511380fc9bd694953be7ba8b9d346412",
+      "mode": "100644",
+      "bytes": 37030,
+      "sha256": "f72d34348c21ef453d407eb5a7e19951b99c853689dc5e6159eb24737ef5371e",
+      "reportId": "R05",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 154,
+          "lineSha256": "6c3431ee743a52b237a85f87fa28e3a4f49b4585276ebed44a95b4aec9c88cb5",
+          "kind": "literal-document-reference",
+          "locator": "05-autonomous.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/06-repomaps.md",
+      "blob": "d180d46a0df91546ee6a24c099142cddb338e65c",
+      "mode": "100644",
+      "bytes": 28855,
+      "sha256": "a7c381dc1e19c62c87ab1b6b72cbdaf3208e2f61ed3cb27151051dda6ec58c3f",
+      "reportId": "R06",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 155,
+          "lineSha256": "bd76e8016088d783951513ad519ea62078acfc40c77cafd3610244e63fbf1f5d",
+          "kind": "literal-document-reference",
+          "locator": "06-repomaps.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/07-protocols.md",
+      "blob": "f1c8f3579608b42486dde4030ee34e3a41dca3e0",
+      "mode": "100644",
+      "bytes": 18958,
+      "sha256": "8e2e8ce9c26ca7360ff9c890fe65c7f7a7e950e52a1430f0a3c2d707e3ad6689",
+      "reportId": "R07",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 156,
+          "lineSha256": "8af835e496367f4fdcfbd79eb000273b8cce638b630352f8d1dbb32cc388c00d",
+          "kind": "literal-document-reference",
+          "locator": "07-protocols.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/08-atlas-memory.md",
+      "blob": "19b09597f5fca4f1fce00ca5cbf06009f365a9dc",
+      "mode": "100644",
+      "bytes": 36918,
+      "sha256": "c9673069a2427cf74e7bbd563e55ed8128adec1e5755b7f8bf9043112420c4f0",
+      "reportId": "R08",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 157,
+          "lineSha256": "b4932a3666ff0037a17c5ac9f23c12f6b34f6df9e91d1ddf6be54322ad2e541d",
+          "kind": "literal-document-reference",
+          "locator": "08-atlas-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/atlas.md",
+          "blob": "535dff82481fe4ff8e8e8e299488c17ed745f315",
+          "line": 197,
+          "lineSha256": "09402a243f1a5638b3be670c4fbd908fac929354de14c61a8c88cd27ab5002f3",
+          "kind": "literal-document-reference",
+          "locator": "08-atlas-memory.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/09-memory-lifecycle.md",
+      "blob": "40c2c9252cf7faf3f959f01b38a9af1a3bc7a156",
+      "mode": "100644",
+      "bytes": 39003,
+      "sha256": "a1249b5e403fd250dba27dde43ba88fe079319c6f55f9b41509c12a670dfebe7",
+      "reportId": "R09",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 158,
+          "lineSha256": "5950204b0dafba24c6f5f614af9fc6def05b5e3020fcb1b4985f2002add6d6f1",
+          "kind": "literal-document-reference",
+          "locator": "09-memory-lifecycle.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/10-semantic-tools.md",
+      "blob": "15abb717af6b217a61992e50cba228e909971065",
+      "mode": "100644",
+      "bytes": 32924,
+      "sha256": "2b1a016dd3b6cc93a663849fe0647532df9f13ec4e6b639a96b3ac6c7f723640",
+      "reportId": "R10",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 159,
+          "lineSha256": "0715998922006c6d49917dccac4762d4fda7706d4472bbaa7766cd39594800a4",
+          "kind": "literal-document-reference",
+          "locator": "10-semantic-tools.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/11-devin.md",
+      "blob": "6789f6bf98140b2512e81074b46210f5936bd41b",
+      "mode": "100644",
+      "bytes": 44815,
+      "sha256": "8e3c5e091076076f783ddac9aa8c1f10d311235824e4e5c3b8d0bef6466b547b",
+      "reportId": "R11",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 160,
+          "lineSha256": "beda981ee59ad7d92e8973848164ac1ea0053a4e688a5e3d52a8316a63db543c",
+          "kind": "literal-document-reference",
+          "locator": "11-devin.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+          "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+          "line": 7,
+          "lineSha256": "1c06e9e2ad2cf0c23561e76bbf6bbe98c7518daeab3d20cad1b3b67238b30846",
+          "kind": "literal-document-reference",
+          "locator": "11-devin.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/12-replit.md",
+      "blob": "b6cf7e81218798508e2340e66c36a635ecaed4c3",
+      "mode": "100644",
+      "bytes": 42027,
+      "sha256": "6e200b7da853225339c0e04f198043c689ca0df44a926786223943f83fdd4a98",
+      "reportId": "R12",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 161,
+          "lineSha256": "ac3c65680765926b5d70e9cd9db249a54edb866b94a0e5109086bcc77827acc4",
+          "kind": "literal-document-reference",
+          "locator": "12-replit.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/13-grok.md",
+      "blob": "b76e9863f2dee07b0ff5829bc1fe3180f0ad3dae",
+      "mode": "100644",
+      "bytes": 34030,
+      "sha256": "5d8d70db09905ba5edb77b1f3df6112e72c4a57cf7cae9235cebc89a893cba5a",
+      "reportId": "R13",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 70,
+          "lineSha256": "02beb732cd243768557e0bc7644a3c42631b6e961d506e38759c41631c667346",
+          "kind": "literal-document-reference",
+          "locator": "13-grok.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 162,
+          "lineSha256": "8b0f9dc1a431c5644ce82577959c79c2e0de708e99d316fd4383bfa19e49475d",
+          "kind": "literal-document-reference",
+          "locator": "13-grok.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/14-other-competitors.md",
+      "blob": "3527513ff2d54538b2336e8f888b903091593644",
+      "mode": "100644",
+      "bytes": 31049,
+      "sha256": "13d6aa59ac6708435c3ebd7fea3def9c05dd1687caac09d9e7210c862164111e",
+      "reportId": "R14",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 70,
+          "lineSha256": "02beb732cd243768557e0bc7644a3c42631b6e961d506e38759c41631c667346",
+          "kind": "literal-document-reference",
+          "locator": "14-other-competitors.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 163,
+          "lineSha256": "5cc7fa999f320b820f5c0e2d80bce7a36b2504a88f2a15adae1108c6f5600c08",
+          "kind": "literal-document-reference",
+          "locator": "14-other-competitors.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+          "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+          "line": 7,
+          "lineSha256": "1c06e9e2ad2cf0c23561e76bbf6bbe98c7518daeab3d20cad1b3b67238b30846",
+          "kind": "literal-document-reference",
+          "locator": "14-other-competitors.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/15-community.md",
+      "blob": "12743dd032567a7cd6f064960265c0682facda62",
+      "mode": "100644",
+      "bytes": 32881,
+      "sha256": "c2d5ebf812037f6721d5a5239867b36cd7a85c7925959497d6145c0dda074fbf",
+      "reportId": "R15",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 88,
+          "lineSha256": "c0feb4dfa74471dae6a2f2ef601f87f436e870add96da740e8f1f48f6bf80ca3",
+          "kind": "literal-document-reference",
+          "locator": "15-community.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 164,
+          "lineSha256": "4bee9eda25c7abb0567a87054d6253ce70a9eb8d00b292bcd6f6de3dcfca3514",
+          "kind": "literal-document-reference",
+          "locator": "15-community.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/README.md",
+          "blob": "671805a5610561123a0348ae9740ae490ae36ef3",
+          "line": 79,
+          "lineSha256": "f7690d60336b106f66a788e2da0631f14dc36439c83962971df54e63d2b531c9",
+          "kind": "literal-document-reference",
+          "locator": "15-community.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/16-efficiency.md",
+      "blob": "36b50dfcd39c99eab6d247e54ebcf5eb483bdd08",
+      "mode": "100644",
+      "bytes": 41010,
+      "sha256": "0dabceb256e8601a84d8ce01244f28c6541c08e1d99cf0c58569ab15c53d5852",
+      "reportId": "R16",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 165,
+          "lineSha256": "769b8359cdd51d1e619f4e6ea159daa7638a4dbd34a12239c4fda255923c0677",
+          "kind": "literal-document-reference",
+          "locator": "16-efficiency.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/atlas.md",
+          "blob": "535dff82481fe4ff8e8e8e299488c17ed745f315",
+          "line": 197,
+          "lineSha256": "09402a243f1a5638b3be670c4fbd908fac929354de14c61a8c88cd27ab5002f3",
+          "kind": "literal-document-reference",
+          "locator": "16-efficiency.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 5,
+          "lineSha256": "95d1b6bc0a71ba3df8b457eb0ae3e334792677cf1c971a14267a3361e88ecabb",
+          "kind": "literal-document-reference",
+          "locator": "16-efficiency.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/17-rust-go.md",
+      "blob": "29c98c295ff0126ef2cf7f1710870a569ba69516",
+      "mode": "100644",
+      "bytes": 44322,
+      "sha256": "c853e20ced378bcc45d8303db7c89e37b9458e05a2fb55b1c2863bbc793fc38b",
+      "reportId": "R17",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 166,
+          "lineSha256": "9b44b9aa08dc01667c46875b5f79ab91c7f40ae0c820de3e37e45d6c5f5102c7",
+          "kind": "literal-document-reference",
+          "locator": "17-rust-go.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/28-backend-depth.md",
+          "blob": "82047ff6609bc49f805b97e459ee55a220c61bfc",
+          "line": 20,
+          "lineSha256": "ac9bec3d7321fff9028bf89e880736c01fed14b4ae3973232e4c3a16a53924d1",
+          "kind": "literal-document-reference",
+          "locator": "17-rust-go.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 5,
+          "lineSha256": "95d1b6bc0a71ba3df8b457eb0ae3e334792677cf1c971a14267a3361e88ecabb",
+          "kind": "literal-document-reference",
+          "locator": "17-rust-go.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/18-backend-stacks.md",
+      "blob": "335275823d01a5b5f8fdee729a97fd30babf319e",
+      "mode": "100644",
+      "bytes": 48221,
+      "sha256": "5d2b02ee706df92554f496e0d79ace3739c13e543730d4180eeca31ecb964ec4",
+      "reportId": "R18",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 167,
+          "lineSha256": "a03440c621064e0cce57a74ac565a23e38d951471497ed6b0aa84c4d06a06f00",
+          "kind": "literal-document-reference",
+          "locator": "18-backend-stacks.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/28-backend-depth.md",
+          "blob": "82047ff6609bc49f805b97e459ee55a220c61bfc",
+          "line": 21,
+          "lineSha256": "492b33a2d18fa17e4e96f2a241064ae31c4a135069899ca174803fa9d666e56c",
+          "kind": "literal-document-reference",
+          "locator": "18-backend-stacks.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 5,
+          "lineSha256": "95d1b6bc0a71ba3df8b457eb0ae3e334792677cf1c971a14267a3361e88ecabb",
+          "kind": "literal-document-reference",
+          "locator": "18-backend-stacks.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/19-data-api.md",
+      "blob": "f400eabc4b86dda1f239e1592add1d62a2355371",
+      "mode": "100644",
+      "bytes": 31660,
+      "sha256": "d2426ff6a3724ed024cad4d2d240868f092ac20181b7bb497dfd30bb6612ff3e",
+      "reportId": "R19",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 168,
+          "lineSha256": "b0d47c60b24f98d9ad39b52f9cbb151ab424ba71def9368c886a3a4229573717",
+          "kind": "literal-document-reference",
+          "locator": "19-data-api.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/28-backend-depth.md",
+          "blob": "82047ff6609bc49f805b97e459ee55a220c61bfc",
+          "line": 22,
+          "lineSha256": "e2f6f7cc9b39a18bd085785f173e268c618657a0cc658764d39f5928b24f2b5b",
+          "kind": "literal-document-reference",
+          "locator": "19-data-api.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 5,
+          "lineSha256": "95d1b6bc0a71ba3df8b457eb0ae3e334792677cf1c971a14267a3361e88ecabb",
+          "kind": "literal-document-reference",
+          "locator": "19-data-api.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 134,
+          "lineSha256": "d1abd9461e0459af6356aaef237dce82dc8204656d9f5ed8c355b2af3b453af3",
+          "kind": "literal-document-reference",
+          "locator": "19-data-api.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/20-evaluation.md",
+      "blob": "6788913cd3025b4963f3b2d43bf28af8334e1f2c",
+      "mode": "100644",
+      "bytes": 42355,
+      "sha256": "65841e745348dd9c9f5bfe66deeaa61270c198af1cd9ee6ae3852373b3b495cb",
+      "reportId": "R20",
+      "group": "R01-R20 broad-agent-and-foundation-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 169,
+          "lineSha256": "6f5860d0ec448445bf92de43ed17d3542524b9acec0f5865ad6167da446d7854",
+          "kind": "literal-document-reference",
+          "locator": "20-evaluation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/62-github-skill-collections.md",
+          "blob": "86443c39c4facd1bcfdbce567e023526e046eec0",
+          "line": 12,
+          "lineSha256": "1205811b2fde59e46d35e902082c9dbc6a7f54af1e054393c4259941a31734de",
+          "kind": "literal-document-reference",
+          "locator": "20-evaluation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 163,
+          "lineSha256": "ba7b2d7b1a50db64df4813c52ecb2b0dac2f83f0ee1bacc379a9746c4d256f17",
+          "kind": "literal-document-reference",
+          "locator": "20-evaluation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 5,
+          "lineSha256": "95d1b6bc0a71ba3df8b457eb0ae3e334792677cf1c971a14267a3361e88ecabb",
+          "kind": "literal-document-reference",
+          "locator": "20-evaluation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 196,
+          "lineSha256": "42e40687c1e7c0bd40f121b72ccde8f72f5796f93f5cba0981c8c10d52812ebb",
+          "kind": "literal-document-reference",
+          "locator": "20-evaluation.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/21-openclaw-runtime.md",
+      "blob": "70b9bcbdc70c8b9223f5ef233c5ce687d03fe6e1",
+      "mode": "100644",
+      "bytes": 36116,
+      "sha256": "85c3e60c5b494003a5d93bc432da27674e77eddc067defa12ccac1ba9fe6d4d2",
+      "reportId": "R21",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 170,
+          "lineSha256": "29daa1556d2535d218694fedd56dd93ae35aa7e6385bbbe2815241abde3f3f5b",
+          "kind": "literal-document-reference",
+          "locator": "21-openclaw-runtime.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "21-openclaw-runtime.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 102,
+          "lineSha256": "d87c8d4602386c3fb63ef0db34417ab2da66e6ccf455bb950f98599a8ffe901a",
+          "kind": "literal-document-reference",
+          "locator": "21-openclaw-runtime.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/22-openclaw-memory.md",
+      "blob": "a766f0a599f18733bf2762e521114133595c2251",
+      "mode": "100644",
+      "bytes": 37960,
+      "sha256": "4cedcd7fd89c8bd790b1e17d4164d849b425154d5dfbc0eee268110ec49e7271",
+      "reportId": "R22",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 171,
+          "lineSha256": "a38a35380d39a7a27fc9a87041c66970759e7433f868e0e3dfccac9d7e7e7990",
+          "kind": "literal-document-reference",
+          "locator": "22-openclaw-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/atlas.md",
+          "blob": "535dff82481fe4ff8e8e8e299488c17ed745f315",
+          "line": 141,
+          "lineSha256": "f64f8ad07acc746530d01a154b0d7515566e10898e5845705ddef80cd6dfd6b2",
+          "kind": "literal-document-reference",
+          "locator": "22-openclaw-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "22-openclaw-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 150,
+          "lineSha256": "45e95ac379d074f12a085166640fb5770397c1cc231d1de15a02b5d81b7a848d",
+          "kind": "literal-document-reference",
+          "locator": "22-openclaw-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 196,
+          "lineSha256": "42e40687c1e7c0bd40f121b72ccde8f72f5796f93f5cba0981c8c10d52812ebb",
+          "kind": "literal-document-reference",
+          "locator": "22-openclaw-memory.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/23-openclaw-tools.md",
+      "blob": "df28bb8983c930895803a019fa2aa682530d1e6b",
+      "mode": "100644",
+      "bytes": 40254,
+      "sha256": "73804fe17ead95ff853bf72b675a597cef292967019e76494d821716a00892f1",
+      "reportId": "R23",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 172,
+          "lineSha256": "fdcb0d708802ccdbc502b0de7fc26246ad12fbdd39e1268297a6078eaa9c5384",
+          "kind": "literal-document-reference",
+          "locator": "23-openclaw-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "23-openclaw-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 56,
+          "lineSha256": "95ecfec1c0a0f786e06acdeddbe92b369458294dbe9b08b3555feb225e48fb6c",
+          "kind": "literal-document-reference",
+          "locator": "23-openclaw-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 72,
+          "lineSha256": "ee6c5f75533ab965378e66b602dd711be131bb4da9e88185bcbfd3c1bd649f56",
+          "kind": "literal-document-reference",
+          "locator": "23-openclaw-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 178,
+          "lineSha256": "89f3fec2ff87ba2a19bebec454cf00dd906798abc19ca2250851f26b022c3b31",
+          "kind": "literal-document-reference",
+          "locator": "23-openclaw-tools.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/24-hermes-runtime.md",
+      "blob": "66d6165df39325b3f316e0a3653ed734fe81b986",
+      "mode": "100644",
+      "bytes": 34888,
+      "sha256": "ec623f7ec7856c2db8aafe1e99037f45ce3cf6360b71cc03bc4a81afe1b747a1",
+      "reportId": "R24",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 173,
+          "lineSha256": "d88e548072d7e0d15eb1594a53b6adfe03c79ed894b6f0183edfb21fe8ee3acc",
+          "kind": "literal-document-reference",
+          "locator": "24-hermes-runtime.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "24-hermes-runtime.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/25-hermes-memory.md",
+      "blob": "d67b8aba402541b7f8809d2dc96ce0cbe56522a9",
+      "mode": "100644",
+      "bytes": 52859,
+      "sha256": "08da5a773cc4d56db8ea21856a1148de414cac4a08ddd09680f207604065164d",
+      "reportId": "R25",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 174,
+          "lineSha256": "1702e7d6545ee50349f10a89bf2ad3af4d9f350727ac640612f3c979460bf6c7",
+          "kind": "literal-document-reference",
+          "locator": "25-hermes-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 274,
+          "lineSha256": "543d106e6fcbf9bd77f1061ede20b1bc76679c040db976e2498240783ff0165f",
+          "kind": "literal-document-reference",
+          "locator": "25-hermes-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "25-hermes-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 150,
+          "lineSha256": "45e95ac379d074f12a085166640fb5770397c1cc231d1de15a02b5d81b7a848d",
+          "kind": "literal-document-reference",
+          "locator": "25-hermes-memory.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 196,
+          "lineSha256": "42e40687c1e7c0bd40f121b72ccde8f72f5796f93f5cba0981c8c10d52812ebb",
+          "kind": "literal-document-reference",
+          "locator": "25-hermes-memory.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/26-hermes-tools.md",
+      "blob": "c803c4421f796ed7fbb624014c57d987b9c6db54",
+      "mode": "100644",
+      "bytes": 37422,
+      "sha256": "5173da860ab1b9e0e18bb7a0432c71f01726b2f3713691d98873fc26ae05469b",
+      "reportId": "R26",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 175,
+          "lineSha256": "5145be9004aa91aaca20de8dcfff75b0563ac327f0ca566d25515d9849f3bb1f",
+          "kind": "literal-document-reference",
+          "locator": "26-hermes-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "26-hermes-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 56,
+          "lineSha256": "95ecfec1c0a0f786e06acdeddbe92b369458294dbe9b08b3555feb225e48fb6c",
+          "kind": "literal-document-reference",
+          "locator": "26-hermes-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 72,
+          "lineSha256": "ee6c5f75533ab965378e66b602dd711be131bb4da9e88185bcbfd3c1bd649f56",
+          "kind": "literal-document-reference",
+          "locator": "26-hermes-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 134,
+          "lineSha256": "d1abd9461e0459af6356aaef237dce82dc8204656d9f5ed8c355b2af3b453af3",
+          "kind": "literal-document-reference",
+          "locator": "26-hermes-tools.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 178,
+          "lineSha256": "89f3fec2ff87ba2a19bebec454cf00dd906798abc19ca2250851f26b022c3b31",
+          "kind": "literal-document-reference",
+          "locator": "26-hermes-tools.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/27-agent-failures.md",
+      "blob": "71f1265ca33aabc69bc7558fe7816505be85e2d7",
+      "mode": "100644",
+      "bytes": 31550,
+      "sha256": "855c804dad562280051851c6a4ad6936aa49ae3ec023737d67179a7f19411565",
+      "reportId": "R27",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 176,
+          "lineSha256": "0ffabe41b2fb2cc224327aeecf5c2ce550674e0196d852f4e488a49ca59fc412",
+          "kind": "literal-document-reference",
+          "locator": "27-agent-failures.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+          "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+          "line": 7,
+          "lineSha256": "1c06e9e2ad2cf0c23561e76bbf6bbe98c7518daeab3d20cad1b3b67238b30846",
+          "kind": "literal-document-reference",
+          "locator": "27-agent-failures.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/atlas.md",
+          "blob": "535dff82481fe4ff8e8e8e299488c17ed745f315",
+          "line": 90,
+          "lineSha256": "df2904e0c485551c51e31b7486c4ed490377dc3e52d966887b139ca79374f066",
+          "kind": "literal-document-reference",
+          "locator": "27-agent-failures.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "27-agent-failures.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 102,
+          "lineSha256": "d87c8d4602386c3fb63ef0db34417ab2da66e6ccf455bb950f98599a8ffe901a",
+          "kind": "literal-document-reference",
+          "locator": "27-agent-failures.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 150,
+          "lineSha256": "45e95ac379d074f12a085166640fb5770397c1cc231d1de15a02b5d81b7a848d",
+          "kind": "literal-document-reference",
+          "locator": "27-agent-failures.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/28-backend-depth.md",
+      "blob": "82047ff6609bc49f805b97e459ee55a220c61bfc",
+      "mode": "100644",
+      "bytes": 32536,
+      "sha256": "863ae80ec1bf4696d11f2b1d923d324f9b95a6e84140b0f454c447eb2ee46313",
+      "reportId": "R28",
+      "group": "R21-R28 comparative-runtime-and-failure-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 10,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 177,
+          "lineSha256": "789dda58a18a8f56ed6ca18667ad0f42884cf641dd9cf86f8c42f702db128835",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 24,
+          "lineSha256": "fac454efb56b7cba3683fa96a12010d45198985d78316d2731c5868207069401",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 88,
+          "lineSha256": "78a0c092de081a4a8dbcf185f51515a9e93a99a03c0425bf59ac067e0ee65651",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 102,
+          "lineSha256": "d87c8d4602386c3fb63ef0db34417ab2da66e6ccf455bb950f98599a8ffe901a",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 120,
+          "lineSha256": "31c20dbcadf4a34f9cc3bdeecc34bbc5016f37c46638765da06d58ced9687da7",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 134,
+          "lineSha256": "d1abd9461e0459af6356aaef237dce82dc8204656d9f5ed8c355b2af3b453af3",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 150,
+          "lineSha256": "45e95ac379d074f12a085166640fb5770397c1cc231d1de15a02b5d81b7a848d",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 164,
+          "lineSha256": "c76b1d50302635df31690a3e27d2f5e9c39b15e5f5c7b17027f83f235bf32f55",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/technical-depth.md",
+          "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+          "line": 178,
+          "lineSha256": "89f3fec2ff87ba2a19bebec454cf00dd906798abc19ca2250851f26b022c3b31",
+          "kind": "literal-document-reference",
+          "locator": "28-backend-depth.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/29-http-codegen.md",
+      "blob": "9448142ceed30f8060f44fbeff4752026f18c677",
+      "mode": "100644",
+      "bytes": 23872,
+      "sha256": "edda9991f0f25feb1942fd9fa0446f02dbbf4edcc7f59b96e822d7a77e679086",
+      "reportId": "R29",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 10,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 178,
+          "lineSha256": "d0341271a5c039c3b73c6e2bdc51ec60103b79c705393743986129edafa4dcbd",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/backend-toolbox-review.md",
+          "blob": "603296244aa54c35b1c6c3d9212674b318e5e064",
+          "line": 17,
+          "lineSha256": "b3353d0bd89b0c379dd0dc03e5739266c7851956529f95ea36d881753e36fbd8",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/59-protocol-variants.md",
+          "blob": "d44ad8da6f063c409ed29ce28923bdc8cd70171d",
+          "line": 124,
+          "lineSha256": "4602e6dc274339c0c52923f227ca39094c54a197c76375a9bc8da29897894431",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 19,
+          "lineSha256": "0e30355c55f04949c46160f3f85a8b6194bb9dc55aa369cf4fdb375156eb030f",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 62,
+          "lineSha256": "a16736a0fd56be975c68334d3b94d779a41c1ed2f00ce6b2d4ab820cd085437a",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 43,
+          "lineSha256": "2b0b3b781e42596d155dc5ee8a76246fc7bb1ad781e4e2b8a495064b22650cbb",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 44,
+          "lineSha256": "ae1e81f5b6990a9ba2ac5ed1f43484698417aebf94a99ba035bae5d538b1fcde",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 48,
+          "lineSha256": "f31a0dfb540ade05188ad5cb2744a3a3c9b541befc3db1f3c750db9bd16cf2ca",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 49,
+          "lineSha256": "1e523554e92cbc0d5f5007292728219f0ef2906f3f2c563ffead3e8c584cd21b",
+          "kind": "literal-document-reference",
+          "locator": "29-http-codegen.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/30-rpc-contracts.md",
+      "blob": "a89bdd0e720490c367140bdefa90b849a2e2f1ad",
+      "mode": "100644",
+      "bytes": 16427,
+      "sha256": "efc207a25cfc80a459db2c859975c7a5febbca3774f1ce76ab7c21230eecde5f",
+      "reportId": "R30",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 179,
+          "lineSha256": "b93a09d788e25718fb3e66c410e1f8f500ba2b1b3978c6c5ee2c73814afe6305",
+          "kind": "literal-document-reference",
+          "locator": "30-rpc-contracts.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/50-rust-variants.md",
+          "blob": "5b463ccab60a9c4db694b6418182e78b61afbb44",
+          "line": 5,
+          "lineSha256": "0ae034e33ea7297a0a712fc6810ae7003600b776947ac1fac8afea837e272731",
+          "kind": "literal-document-reference",
+          "locator": "30-rpc-contracts.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/59-protocol-variants.md",
+          "blob": "d44ad8da6f063c409ed29ce28923bdc8cd70171d",
+          "line": 125,
+          "lineSha256": "d0ba48ee3cc5694925a99d1087d9e8607e996abaddd9af16d0f29582cad29839",
+          "kind": "literal-document-reference",
+          "locator": "30-rpc-contracts.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 20,
+          "lineSha256": "d88dd39b0c7037ef33567e898ecdb4bf8dc8eb1f5d811f78223af21ef9fe5d94",
+          "kind": "literal-document-reference",
+          "locator": "30-rpc-contracts.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 62,
+          "lineSha256": "a16736a0fd56be975c68334d3b94d779a41c1ed2f00ce6b2d4ab820cd085437a",
+          "kind": "literal-document-reference",
+          "locator": "30-rpc-contracts.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 46,
+          "lineSha256": "f831f33ba69aac3f57934abe4cbcf098e2508807d073bf33b8faf9dd7516eed8",
+          "kind": "literal-document-reference",
+          "locator": "30-rpc-contracts.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/31-typed-sql.md",
+      "blob": "5b66a917015c7deb6574c953f6fea101d7667aa8",
+      "mode": "100644",
+      "bytes": 27275,
+      "sha256": "bba8bcbde3c11699c19fe505fadf27bd8af3d27494a1d29e88f037679c149fd2",
+      "reportId": "R31",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 11,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 80,
+          "lineSha256": "78b7689f1932c3b1314c89195fd943418e1bc351757294c2aeaab528c9e76aee",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 180,
+          "lineSha256": "f29f2eb8fe43746080ba235863b4546e43924e3f80afa9cceb78cba1ad89c252",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/backend-toolbox-review.md",
+          "blob": "603296244aa54c35b1c6c3d9212674b318e5e064",
+          "line": 18,
+          "lineSha256": "b358b4330a778b4d70dacd502fc3db5253f3ede381744a490db92024914aad2c",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-matrix-review.md",
+          "blob": "5541af44db1857cde20f6547051e057181ff83a8",
+          "line": 25,
+          "lineSha256": "2b4603c04b76ef0c333afd5ad069da388f61fd3e6cfb67ab717e25bd87e05faf",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/49-go-variants.md",
+          "blob": "7631022668a3af502b3b87e0b4b1fc9aba7ab763",
+          "line": 118,
+          "lineSha256": "7e0990238e2a5d7fd7a44ce329ceb103bbe35ca0e338b9dfacf5c1df4c1a4658",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/50-rust-variants.md",
+          "blob": "5b463ccab60a9c4db694b6418182e78b61afbb44",
+          "line": 5,
+          "lineSha256": "0ae034e33ea7297a0a712fc6810ae7003600b776947ac1fac8afea837e272731",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/60-data-effect-variants.md",
+          "blob": "5d86958eb7e8743151ce74966ce41d1dd9b6fcfd",
+          "line": 6,
+          "lineSha256": "dcae7b8d812288b689b06c65a2421dfd67164f5c7590a8f12b55bceb9a0ff77c",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/64-vendor-backend-skills.md",
+          "blob": "b0ff3a05331ee3a37d7ae5e6b9f1ee31e66b5d74",
+          "line": 5,
+          "lineSha256": "ca55a124368cdb24e24e7cbed63871951cb635b861e59a92c0f90e05975d8c11",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 21,
+          "lineSha256": "2b489cf4c4e2371f3b1f00d83c345d5bbbb06409b248d4823ba4a6b2ccc632b1",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 42,
+          "lineSha256": "f738dddeb1d57136e367e2dbe0f9bc5712f775284c9d01f66b81a81ea99953c3",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 47,
+          "lineSha256": "00f509690ac0a35793a3acc901af0cc25c56e50111ef414ac885c9ae33013b80",
+          "kind": "literal-document-reference",
+          "locator": "31-typed-sql.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/32-migrations.md",
+      "blob": "6dd12433df70179c787ccf861bd9da4b509fc544",
+      "mode": "100644",
+      "bytes": 26360,
+      "sha256": "8b3cd9fe48ac3609e0374994c4b3d23dff70c75bebff43a003cacf2a782223c1",
+      "reportId": "R32",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 181,
+          "lineSha256": "7eb37c2c021824a002a59bbb40d8c95cd29b2dc4039212f618a974e8b8458f35",
+          "kind": "literal-document-reference",
+          "locator": "32-migrations.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/60-data-effect-variants.md",
+          "blob": "5d86958eb7e8743151ce74966ce41d1dd9b6fcfd",
+          "line": 6,
+          "lineSha256": "dcae7b8d812288b689b06c65a2421dfd67164f5c7590a8f12b55bceb9a0ff77c",
+          "kind": "literal-document-reference",
+          "locator": "32-migrations.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/64-vendor-backend-skills.md",
+          "blob": "b0ff3a05331ee3a37d7ae5e6b9f1ee31e66b5d74",
+          "line": 5,
+          "lineSha256": "ca55a124368cdb24e24e7cbed63871951cb635b861e59a92c0f90e05975d8c11",
+          "kind": "literal-document-reference",
+          "locator": "32-migrations.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 60,
+          "lineSha256": "6506ed50af8c53d2c707527577e3572f14f0078eca67a0449f2c50cc49b2db74",
+          "kind": "literal-document-reference",
+          "locator": "32-migrations.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/33-codemods.md",
+      "blob": "8c13972008e969e4b556cff0661452951f37c3dd",
+      "mode": "100644",
+      "bytes": 22431,
+      "sha256": "3cfa0e2d9aa0ca9c53892fe00abe37837afce3a1c9de8b11d61786faf4bc89f7",
+      "reportId": "R33",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 182,
+          "lineSha256": "c901405a80dea4814f7e1c2fdca145bf3750582769a28c1deec15cc1d0ff8492",
+          "kind": "literal-document-reference",
+          "locator": "33-codemods.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 23,
+          "lineSha256": "2919147e1d7d4186907b0fd06f9aac9adad45dbfd5521001ee2c9232aa3d10ea",
+          "kind": "literal-document-reference",
+          "locator": "33-codemods.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 110,
+          "lineSha256": "0c0dca8a1873e688c424e71dd7d90d0b24d4224b913f79ad297171daf4ed67ea",
+          "kind": "literal-document-reference",
+          "locator": "33-codemods.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 41,
+          "lineSha256": "bcf731bb2d5045a0fc1322a9168e3bc754cf16a1191c4465505d2ad28647c433",
+          "kind": "literal-document-reference",
+          "locator": "33-codemods.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/34-generated-tests.md",
+      "blob": "79c875533112e582d6f4a38a09e02445738a4092",
+      "mode": "100644",
+      "bytes": 17940,
+      "sha256": "cf2d33d3dced74de90c1966003a2875f608288561ce0b1c2fe0048d11c0b7f84",
+      "reportId": "R34",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 183,
+          "lineSha256": "7f209683adeae0d347840b7db4ec538f3b5eb813a1ce94a9ab9ae9737f170447",
+          "kind": "literal-document-reference",
+          "locator": "34-generated-tests.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/48-python-variants.md",
+          "blob": "cbd4f2d75ec3d50898ac6346ede089b8e1689de8",
+          "line": 6,
+          "lineSha256": "67f85684ae76a5b5dbbd8a5498076a5a179d35ae9966ffac89446635f5258803",
+          "kind": "literal-document-reference",
+          "locator": "34-generated-tests.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 26,
+          "lineSha256": "6c9a4ae6b0b9e728e46f7416dae54b60821fcadd1f8230b43822fef00a810666",
+          "kind": "literal-document-reference",
+          "locator": "34-generated-tests.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/35-test-fixtures.md",
+      "blob": "60269d2d8dde2d9d695641eb42cd1f859130da3f",
+      "mode": "100644",
+      "bytes": 18673,
+      "sha256": "4023369813568f62cd47b72e27697d36c6226927270cc68db5df49ec18646736",
+      "reportId": "R35",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 184,
+          "lineSha256": "7a5223b3f3849918fe4d2a024f1384b3b97ddb670f49ef7f9ce04b484573f777",
+          "kind": "literal-document-reference",
+          "locator": "35-test-fixtures.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 26,
+          "lineSha256": "6c9a4ae6b0b9e728e46f7416dae54b60821fcadd1f8230b43822fef00a810666",
+          "kind": "literal-document-reference",
+          "locator": "35-test-fixtures.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/36-rust-code.md",
+      "blob": "8fca1eff0f01e1698a8e3e82e33e03d11acb7426",
+      "mode": "100644",
+      "bytes": 19708,
+      "sha256": "f8d0d6ccb1b0b3d7844ad4f8165058e0eeb203b0c667a1e7a7fd70f7ad214df1",
+      "reportId": "R36",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 185,
+          "lineSha256": "0c119e72c85930c19717b9e6afc8851c36b9e027e3835cea8f99d9a63b4e3cea",
+          "kind": "literal-document-reference",
+          "locator": "36-rust-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/50-rust-variants.md",
+          "blob": "5b463ccab60a9c4db694b6418182e78b61afbb44",
+          "line": 5,
+          "lineSha256": "0ae034e33ea7297a0a712fc6810ae7003600b776947ac1fac8afea837e272731",
+          "kind": "literal-document-reference",
+          "locator": "36-rust-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 24,
+          "lineSha256": "cda4167f845e8f297ea7ee559af6c32001b3d212273efdbfe8b9430dd234e8bd",
+          "kind": "literal-document-reference",
+          "locator": "36-rust-code.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/37-go-code.md",
+      "blob": "45cc28a5de04d42d8e8010d51c6a771d28294987",
+      "mode": "100644",
+      "bytes": 21071,
+      "sha256": "bea00e4a0ffafb2112ddf494d5eedcf15c2c20084f56dcf76626521504067818",
+      "reportId": "R37",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 186,
+          "lineSha256": "555869bf0c9e99495c4111aec14478a8a93e82cf1f65ee961b94ea2ba42e9371",
+          "kind": "literal-document-reference",
+          "locator": "37-go-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/49-go-variants.md",
+          "blob": "7631022668a3af502b3b87e0b4b1fc9aba7ab763",
+          "line": 119,
+          "lineSha256": "c700b9b2e3f8af1d91d37fc01c5ed12309ceee3f43fc70f9939d75117ae4826d",
+          "kind": "literal-document-reference",
+          "locator": "37-go-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 59,
+          "lineSha256": "4182d8df345938992bc4afe5c492b327620c4f014b06c64c333990656ce88a8c",
+          "kind": "literal-document-reference",
+          "locator": "37-go-code.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/38-python-composer.md",
+      "blob": "de4da570bebe4a4804af321c1fc90ac63a2f6713",
+      "mode": "100644",
+      "bytes": 27740,
+      "sha256": "1fc9b33fad863773cf4fc25c8028e8719dd0e85e6e2f060e24dd8127c7d7c52a",
+      "reportId": "R38",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 8,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 45,
+          "lineSha256": "c975b9f2d127cc088584c0d6742efe12e2625cd9a4223f5676bb069177d0ae7c",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 187,
+          "lineSha256": "ec969d29dab5f14706c3ab7b1c6d9ad5204cd7af84a07f078c44a4a79799732a",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/48-python-variants.md",
+          "blob": "cbd4f2d75ec3d50898ac6346ede089b8e1689de8",
+          "line": 6,
+          "lineSha256": "67f85684ae76a5b5dbbd8a5498076a5a179d35ae9966ffac89446635f5258803",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-composer.md",
+          "blob": "eefd18dbdcb14f6ee9b2ff9235ad27cae9a18fc5",
+          "line": 12,
+          "lineSha256": "915960aec9585818f257976dd8a9043f4a6cd78f01ef1c810f215aa9de038d35",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 22,
+          "lineSha256": "e6b9449d464be3c1c60aff93490b67bb222a2545a4ff0e7d507db71b55f40f12",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 46,
+          "lineSha256": "ebfe28006d654ff0270e638d44fd09ba6066a956cce122e35d5157a1204bdf3c",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/owned-tools.md",
+          "blob": "98687548f554ae54c8366eac41d897cf63294558",
+          "line": 169,
+          "lineSha256": "1f6fe5df9f4c6805c1ce4c8e5db48575fcae4915ed16a465c97e9f1bf81d3a52",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 45,
+          "lineSha256": "c6e73a833a717463a9cfc808e7aaa0c2b3c0345a56e0bc9e608ca8bc2a7e112d",
+          "kind": "literal-document-reference",
+          "locator": "38-python-composer.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/39-typescript-code.md",
+      "blob": "4ef04c376119dd0ebf8e12cd436a24c731ba19a1",
+      "mode": "100644",
+      "bytes": 22565,
+      "sha256": "088c4f9054b394d8eb91ef621ffa3e47c3f9424929a147a34a694f48df449e61",
+      "reportId": "R39",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 188,
+          "lineSha256": "6e7f36f6548e3fa98ea43835935cc18c652071bece901022d8aa47bef4fa371d",
+          "kind": "literal-document-reference",
+          "locator": "39-typescript-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/46-skill-composition.md",
+          "blob": "2e51fcd665a28716c4b61a34e3752195692ffbf5",
+          "line": 124,
+          "lineSha256": "35a293d0ae0e4ac6d0c404f71169a8674a407dda8b1409d55fe9cd9f18f67790",
+          "kind": "literal-document-reference",
+          "locator": "39-typescript-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/51-js-runtime-variants.md",
+          "blob": "d87c022b7491a1c5f189b99a656b8b9445321478",
+          "line": 5,
+          "lineSha256": "4ec6dc0109e3f33bb61c544dc402a4a9b4d57c166534e599c42c13fc49797c44",
+          "kind": "literal-document-reference",
+          "locator": "39-typescript-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/52-effect-variants.md",
+          "blob": "fc0554e6425f07437c6f5dbfebfc1fc91263a40c",
+          "line": 7,
+          "lineSha256": "5999b7a2f8b3a877e25c13ebc84d94aed3b842b0fed9c0537dbf8541b67d2c15",
+          "kind": "literal-document-reference",
+          "locator": "39-typescript-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/53-next-variants.md",
+          "blob": "a957b4361ec56804727f0120c167b207ab3c263f",
+          "line": 5,
+          "lineSha256": "c9e305b850522336c42cba1dfa8c48f48c04c0728cf6d9cb32d643e441805be4",
+          "kind": "literal-document-reference",
+          "locator": "39-typescript-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 24,
+          "lineSha256": "cda4167f845e8f297ea7ee559af6c32001b3d212273efdbfe8b9430dd234e8bd",
+          "kind": "literal-document-reference",
+          "locator": "39-typescript-code.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/40-jvm-dotnet.md",
+      "blob": "243b1a7eee148fd7dd6be4b39d257dbe911d78b9",
+      "mode": "100644",
+      "bytes": 18883,
+      "sha256": "f57d3239164f6b0a7ca8d85cc2ed7be404b18c0e5d4e1dcff76f3e4802ce73e0",
+      "reportId": "R40",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 189,
+          "lineSha256": "9c874f049581671ae978997089f2ed3c9450f287a045c9e330bfd56c7ac595b6",
+          "kind": "literal-document-reference",
+          "locator": "40-jvm-dotnet.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/54-jvm-variants.md",
+          "blob": "6bff296f9bf9f2a5fd1928078bd127acbc6beb70",
+          "line": 7,
+          "lineSha256": "ed60b6e8a1306ecd311c8ca57f1f907e1872526fba0d41a0f71447456175b99a",
+          "kind": "literal-document-reference",
+          "locator": "40-jvm-dotnet.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/55-dotnet-variants.md",
+          "blob": "b2283b5e9766a1898a9e5cc8d4031b0345cedb42",
+          "line": 140,
+          "lineSha256": "78a42a3dd14c98df77411b549f7fc5ee9bc3341d833bdbd77976cc91d5a2c1dc",
+          "kind": "literal-document-reference",
+          "locator": "40-jvm-dotnet.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 22,
+          "lineSha256": "e6b9449d464be3c1c60aff93490b67bb222a2545a4ff0e7d507db71b55f40f12",
+          "kind": "literal-document-reference",
+          "locator": "40-jvm-dotnet.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 59,
+          "lineSha256": "4182d8df345938992bc4afe5c492b327620c4f014b06c64c333990656ce88a8c",
+          "kind": "literal-document-reference",
+          "locator": "40-jvm-dotnet.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/41-application-jobs.md",
+      "blob": "9a043ce86b4fd0d19bb5825f400914fbb463e29c",
+      "mode": "100644",
+      "bytes": 26469,
+      "sha256": "7987922210da50497437a8a4f319ccaffb1d823e2d441042a8cee9ffbc7f3031",
+      "reportId": "R41",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 190,
+          "lineSha256": "e515e998397d18361db99b74e99a25acf556abf846399c7ae5ed236c3aaa86f6",
+          "kind": "literal-document-reference",
+          "locator": "41-application-jobs.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/60-data-effect-variants.md",
+          "blob": "5d86958eb7e8743151ce74966ce41d1dd9b6fcfd",
+          "line": 6,
+          "lineSha256": "dcae7b8d812288b689b06c65a2421dfd67164f5c7590a8f12b55bceb9a0ff77c",
+          "kind": "literal-document-reference",
+          "locator": "41-application-jobs.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 61,
+          "lineSha256": "c59b212915d3e6105e3a8d122d89698e75d198479df99b3240438da458ad715a",
+          "kind": "literal-document-reference",
+          "locator": "41-application-jobs.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/42-web-backends.md",
+      "blob": "c6a8a12a63dd286df7d383228c33a8f785c96190",
+      "mode": "100644",
+      "bytes": 22954,
+      "sha256": "9c0e05f10f38e8946cc99b7eb900c9063fe16652a872bf4ee65381c65da54cdc",
+      "reportId": "R42",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 7,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 191,
+          "lineSha256": "6b0152e682f3b1e9bbade6b9edd2b02391f2f0c959a9ef2c472548997c92193e",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/56-ruby-variants.md",
+          "blob": "06789722723b5a710fda2ff8d745000cd76136cd",
+          "line": 4,
+          "lineSha256": "582dd2d1958210ea4274ff0d287dbc448ea0539285cfdf1ea32de3c9f5fa8eef",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/57-php-variants.md",
+          "blob": "ef8ffaee2068ee5f0195c9f16c8ba410b9e8dded",
+          "line": 5,
+          "lineSha256": "184450aed3ebe3d0673041825f48f1f0dc502adb926bbea3e0f0b7c3a7919e81",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/58-elixir-variants.md",
+          "blob": "41d6f745a3f2855b17c1e8aeb9eb4931a5505b53",
+          "line": 110,
+          "lineSha256": "798374d70084ad0a27db21c2385704d6242f3347994f43028f8b50bb358e35fd",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/64-vendor-backend-skills.md",
+          "blob": "b0ff3a05331ee3a37d7ae5e6b9f1ee31e66b5d74",
+          "line": 5,
+          "lineSha256": "ca55a124368cdb24e24e7cbed63871951cb635b861e59a92c0f90e05975d8c11",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 59,
+          "lineSha256": "4182d8df345938992bc4afe5c492b327620c4f014b06c64c333990656ce88a8c",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 61,
+          "lineSha256": "c59b212915d3e6105e3a8d122d89698e75d198479df99b3240438da458ad715a",
+          "kind": "literal-document-reference",
+          "locator": "42-web-backends.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/43-verified-code.md",
+      "blob": "c94689b3acf835062844360854d8e1173ba86a6c",
+      "mode": "100644",
+      "bytes": 17197,
+      "sha256": "5fe8ff9164f626439e32cacbcf7fa65a3204f70024d2bcb53ed25b1141503280",
+      "reportId": "R43",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 192,
+          "lineSha256": "8640a8efe9f97735dfac4f57113ad99a428a57748fb5bd0a77fa79cd672738b5",
+          "kind": "literal-document-reference",
+          "locator": "43-verified-code.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 42,
+          "lineSha256": "6ad89c1bfa18c2d8e046593d43fc167e7d31b35c10743676357650e34bad74ac",
+          "kind": "literal-document-reference",
+          "locator": "43-verified-code.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/44-compiled-validation.md",
+      "blob": "71dc7ffbdab88a40ac64ed7aca264aa7d93a618f",
+      "mode": "100644",
+      "bytes": 24345,
+      "sha256": "1bd9db396e54a49f0056824f30c1fb88f07b82cac29a90e5604b509355384b5d",
+      "reportId": "R44",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 193,
+          "lineSha256": "39b8cd2317f6fa4d3c02f2629170712de205581f67f1d86e1f959beb74ccc879",
+          "kind": "literal-document-reference",
+          "locator": "44-compiled-validation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/51-js-runtime-variants.md",
+          "blob": "d87c022b7491a1c5f189b99a656b8b9445321478",
+          "line": 5,
+          "lineSha256": "4ec6dc0109e3f33bb61c544dc402a4a9b4d57c166534e599c42c13fc49797c44",
+          "kind": "literal-document-reference",
+          "locator": "44-compiled-validation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 25,
+          "lineSha256": "d9a7552cd59cdb0e8ee9a23d2ba34c37daea8792f75c2d24a153fa1005bf844d",
+          "kind": "literal-document-reference",
+          "locator": "44-compiled-validation.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 62,
+          "lineSha256": "a16736a0fd56be975c68334d3b94d779a41c1ed2f00ce6b2d4ab820cd085437a",
+          "kind": "literal-document-reference",
+          "locator": "44-compiled-validation.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/45-binary-codecs.md",
+      "blob": "15bc693dd95cc0a1a0231c9c07b4fc924fbb15c6",
+      "mode": "100644",
+      "bytes": 20894,
+      "sha256": "9126c7ab0e259153cdd566f75614e0a41700b8b252528e4c8de46be9de27bb49",
+      "reportId": "R45",
+      "group": "R29-R45 prescribed-implementation-tool-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 194,
+          "lineSha256": "0f4ca10b8b722bf0f003b83a4bfe678d73a5e37fac51041b5e49a72eddb0c836",
+          "kind": "literal-document-reference",
+          "locator": "45-binary-codecs.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/59-protocol-variants.md",
+          "blob": "d44ad8da6f063c409ed29ce28923bdc8cd70171d",
+          "line": 126,
+          "lineSha256": "2ae7668ec7213c81d8f823e1f077cd5b025ae4dca4a43c758f3dbfe63b16991e",
+          "kind": "literal-document-reference",
+          "locator": "45-binary-codecs.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 42,
+          "lineSha256": "6ad89c1bfa18c2d8e046593d43fc167e7d31b35c10743676357650e34bad74ac",
+          "kind": "literal-document-reference",
+          "locator": "45-binary-codecs.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 62,
+          "lineSha256": "a16736a0fd56be975c68334d3b94d779a41c1ed2f00ce6b2d4ab820cd085437a",
+          "kind": "literal-document-reference",
+          "locator": "45-binary-codecs.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "45-binary-codecs.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/46-skill-composition.md",
+      "blob": "2e51fcd665a28716c4b61a34e3752195692ffbf5",
+      "mode": "100644",
+      "bytes": 21973,
+      "sha256": "556f9e82f2f7111141c3085b4fe757ecffd4a72cf3cac395a0e4dbfdd75e5b60",
+      "reportId": "R46",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 7,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 195,
+          "lineSha256": "89d2a5a0227a5ed313a8f42f1fbc85ad8a09e8775dac72b73e0039f68122121c",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+          "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+          "line": 16,
+          "lineSha256": "4ab9b7df2f2a66765535644f361e9ce1be7506c63ee558196d26982c912d5ac2",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+          "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+          "line": 36,
+          "lineSha256": "7745a829945ea74bac4238a0e4c3f37062c33e36b1925a00381e8a8216d30b29",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 26,
+          "lineSha256": "bb508a92e2e0f65f1382551dbde945f52e5785ddce79a6f35ebd5fc3754a4441",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 160,
+          "lineSha256": "ef73599f960d5b2c7b0ab3fa195d66cce9a9b3139c17f11d3d46acae1d67688e",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 108,
+          "lineSha256": "fe71a8d1a848e068294b428ffe19ae39af9008eaf308011025219cfbc3e9dd7c",
+          "kind": "literal-document-reference",
+          "locator": "46-skill-composition.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/47-scope-variants.md",
+      "blob": "ca027d0d239c5e4bbee7f8cbfc3d9c8c101f71dd",
+      "mode": "100644",
+      "bytes": 28936,
+      "sha256": "0f5d4d0817c0606523c94f144d83e2f06c9d57c20c5cabe82e2716507a2d3155",
+      "reportId": "R47",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 7,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 196,
+          "lineSha256": "2e140c3e8706677bb977a92542cfdf4d842eb762ce6af6ea1d02c9dfe6ac72a7",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+          "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+          "line": 16,
+          "lineSha256": "4ab9b7df2f2a66765535644f361e9ce1be7506c63ee558196d26982c912d5ac2",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+          "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+          "line": 37,
+          "lineSha256": "899a0af92a0b2aaf26327c245c7c7be4bf5cda81bc2e07c35bc2e4230c29c5bf",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 27,
+          "lineSha256": "2c55beda2e8690d177baa82d9594b498321910b131cbb53bfc2a08eb5431fb51",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 167,
+          "lineSha256": "90fe7e203ef3548dcc714a1652d4c5410e1b98015bf233cda780d2f3ba396af3",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 51,
+          "lineSha256": "d111362e01e6380c1d87e4fbd5f1f3b1d521d38913138cb34996c19753a7ba9c",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 72,
+          "lineSha256": "70ed8771041996ca0915156fb6bd57d32f37dbba642c2d9fb01d253d41981d58",
+          "kind": "literal-document-reference",
+          "locator": "47-scope-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/48-python-variants.md",
+      "blob": "cbd4f2d75ec3d50898ac6346ede089b8e1689de8",
+      "mode": "100644",
+      "bytes": 26490,
+      "sha256": "4740726a1598ea9e36f9c784b2b1dd2bb211f941b6dd7b1d520bae01120549dd",
+      "reportId": "R48",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 7,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 197,
+          "lineSha256": "4fe16c1fd97b6efeb6e648562c9ff9fbeb37d97160f38deff0ba5e6984468069",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 28,
+          "lineSha256": "77f894293b08113fa6080a6c8d9d0c3e34d375ca2de16cbacf12dd5adc08de6f",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 167,
+          "lineSha256": "90fe7e203ef3548dcc714a1652d4c5410e1b98015bf233cda780d2f3ba396af3",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 9,
+          "lineSha256": "f95e5ce616659ca7f60c1280f0a7833fabe4c55e06461d889b5ce49f30c9d4af",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 10,
+          "lineSha256": "3e8c68cea10cd0d6ccaa623d45790747e274af874c534aee294671d75a5f0741",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 11,
+          "lineSha256": "c6b118fef4165f197c2aa191b5fa31cd638e339a9814408bace612fdf5e5d848",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 64,
+          "lineSha256": "0ba33862f9fd438021bb54977bdcc046a248ee1aeb3ddd16e9cc51e76a6d93f8",
+          "kind": "literal-document-reference",
+          "locator": "48-python-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/49-go-variants.md",
+      "blob": "7631022668a3af502b3b87e0b4b1fc9aba7ab763",
+      "mode": "100644",
+      "bytes": 26056,
+      "sha256": "17d0e5c36f8f0dcb96817d2c3ee2e6d716a4acf7f045637973971334c71cb6d4",
+      "reportId": "R49",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 198,
+          "lineSha256": "88ff20944ba56a3f068803a8fb79df8e7ef250b8c7837a54151de8d54efdf737",
+          "kind": "literal-document-reference",
+          "locator": "49-go-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 29,
+          "lineSha256": "69b40d6e7a054f8ff558ed841e17eee46f785f83850bf51fc7d5071f8254631c",
+          "kind": "literal-document-reference",
+          "locator": "49-go-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 167,
+          "lineSha256": "90fe7e203ef3548dcc714a1652d4c5410e1b98015bf233cda780d2f3ba396af3",
+          "kind": "literal-document-reference",
+          "locator": "49-go-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 12,
+          "lineSha256": "9760803a7a9e73d0f37b85bc627da368c2c5416414f6e3360e65ed6757a9000d",
+          "kind": "literal-document-reference",
+          "locator": "49-go-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 13,
+          "lineSha256": "28946305ff3f913294b0e23b99f057352bd62caabbcd320961e736f83e660564",
+          "kind": "literal-document-reference",
+          "locator": "49-go-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 14,
+          "lineSha256": "af9fe264ad9bec3692341819e6b33ab3287a4b4aad9de55b257391a66e2165c3",
+          "kind": "literal-document-reference",
+          "locator": "49-go-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/50-rust-variants.md",
+      "blob": "5b463ccab60a9c4db694b6418182e78b61afbb44",
+      "mode": "100644",
+      "bytes": 27027,
+      "sha256": "6483795472016879abcf59065fbe650f92965974a8a4f3a08fe5503bd8b2cfe5",
+      "reportId": "R50",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 11,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 80,
+          "lineSha256": "78b7689f1932c3b1314c89195fd943418e1bc351757294c2aeaab528c9e76aee",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 199,
+          "lineSha256": "0f0c4cbebcf4806de5fc05485b8ea0a6bf42ec0fea5d28ef34fcba2988622094",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-matrix-review.md",
+          "blob": "5541af44db1857cde20f6547051e057181ff83a8",
+          "line": 25,
+          "lineSha256": "2b4603c04b76ef0c333afd5ad069da388f61fd3e6cfb67ab717e25bd87e05faf",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 30,
+          "lineSha256": "a9ce250823b0b8f29a45bb5b183888e85ec3c049bc10efb393294986e338cba6",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/31-typed-sql.md",
+          "blob": "5b66a917015c7deb6574c953f6fea101d7667aa8",
+          "line": 29,
+          "lineSha256": "4b6e7872cfeb2d88272fad1d0d4524423384975e024814e32fef94d4dfd8f116",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 167,
+          "lineSha256": "90fe7e203ef3548dcc714a1652d4c5410e1b98015bf233cda780d2f3ba396af3",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 15,
+          "lineSha256": "ce2d9012c8bcc56d8d07e932dd6a489dc1b1fb12334d960c0dd70c752913a552",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 16,
+          "lineSha256": "1ad9f19a81d3e1e461d26f7f1df25d0bce043edc9f9f4a181c1dc43c9ff1521f",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 17,
+          "lineSha256": "5a9ea0373aeecbfb9b0e299c5552462adc8ca77fda97200e0638d1c2d1ab0140",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 80,
+          "lineSha256": "d6d535d63190afcc1a382b7e5cee5428abb9e5986439d2c4aeb529e5ab7d7c0e",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/tool-distribution.md",
+          "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+          "line": 47,
+          "lineSha256": "00f509690ac0a35793a3acc901af0cc25c56e50111ef414ac885c9ae33013b80",
+          "kind": "literal-document-reference",
+          "locator": "50-rust-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/51-js-runtime-variants.md",
+      "blob": "d87c022b7491a1c5f189b99a656b8b9445321478",
+      "mode": "100644",
+      "bytes": 30299,
+      "sha256": "61fa2a3f33ec275d5d79e961a6531d20ed087e597d9525d8fda9a5092b1a6046",
+      "reportId": "R51",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 8,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 200,
+          "lineSha256": "b58f99a2e95a57111c4bcf86547e0f3de6373e4b124f02d4d062749213215c78",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 31,
+          "lineSha256": "9b83e517a9dbca4bc646211b88e73dad867467917ed2310d7ca098baa0a17c6b",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 168,
+          "lineSha256": "26c640ebf049a6d0e35f48356504f4e8befad71a187fe042f0469e473bf46f20",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 18,
+          "lineSha256": "73a6723e85f4b89608efd5e49f89e7c898a6a1b4cc454865ca409b8a832ff860",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 19,
+          "lineSha256": "08ca81b136660bf9b2a354d02118c2d079956a8c426031bd1c7613a1ea16d763",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 20,
+          "lineSha256": "9d2e54acabdc18b20725e4a3d3ce158779e7f82be4c4825af6f000b02ec53ae6",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 88,
+          "lineSha256": "997caa51b75f504af322d4cb21758ed827f16b919198568019f1cbd2ad89a133",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 110,
+          "lineSha256": "0c0dca8a1873e688c424e71dd7d90d0b24d4224b913f79ad297171daf4ed67ea",
+          "kind": "literal-document-reference",
+          "locator": "51-js-runtime-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/52-effect-variants.md",
+      "blob": "fc0554e6425f07437c6f5dbfebfc1fc91263a40c",
+      "mode": "100644",
+      "bytes": 26094,
+      "sha256": "d4a086d15e3c963fa22359c6a88ecef7db982c3efc79794e191e2f96595b8a20",
+      "reportId": "R52",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 201,
+          "lineSha256": "5feb731f177cb45e687c7acf26be76779aa4f73afc98be2acd2ea1ccd8a326ad",
+          "kind": "literal-document-reference",
+          "locator": "52-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 32,
+          "lineSha256": "773d5e217ab934686d8b39a88ebd35ef1197e3c7ef26b3a076aa21b735eb4bae",
+          "kind": "literal-document-reference",
+          "locator": "52-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 168,
+          "lineSha256": "26c640ebf049a6d0e35f48356504f4e8befad71a187fe042f0469e473bf46f20",
+          "kind": "literal-document-reference",
+          "locator": "52-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 21,
+          "lineSha256": "4f1e28594337670dd8e3f9a051dac7f8d6eb3b43b93ea64e345915038a4993d1",
+          "kind": "literal-document-reference",
+          "locator": "52-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 88,
+          "lineSha256": "997caa51b75f504af322d4cb21758ed827f16b919198568019f1cbd2ad89a133",
+          "kind": "literal-document-reference",
+          "locator": "52-effect-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/53-next-variants.md",
+      "blob": "a957b4361ec56804727f0120c167b207ab3c263f",
+      "mode": "100644",
+      "bytes": 30296,
+      "sha256": "b8d0ee301999ea9bd5e513aadb39af08ea70d38a632b69f75d02794458fd3cbb",
+      "reportId": "R53",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 202,
+          "lineSha256": "388d86575091efd409d022dd315bd4ccd90f02cec437e612f230817541171796",
+          "kind": "literal-document-reference",
+          "locator": "53-next-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 33,
+          "lineSha256": "aebc3f8584c84f56c954b3094e6aded5b4f054caa01e8e3116e1aa50ef45ff6c",
+          "kind": "literal-document-reference",
+          "locator": "53-next-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 168,
+          "lineSha256": "26c640ebf049a6d0e35f48356504f4e8befad71a187fe042f0469e473bf46f20",
+          "kind": "literal-document-reference",
+          "locator": "53-next-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 22,
+          "lineSha256": "d3eea89e85b9df12fac6d9b856da115fadc5483fcfd99835dba019df0a278edb",
+          "kind": "literal-document-reference",
+          "locator": "53-next-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 23,
+          "lineSha256": "0eb8e7a5815e166bafe3cdc2f272129ac3c8cbc12d8d2f796ff9581444994402",
+          "kind": "literal-document-reference",
+          "locator": "53-next-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 95,
+          "lineSha256": "4f09815c7e322027cc5d51f2424d5a373ce57cc9b6532475059041d56e0c103f",
+          "kind": "literal-document-reference",
+          "locator": "53-next-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/54-jvm-variants.md",
+      "blob": "6bff296f9bf9f2a5fd1928078bd127acbc6beb70",
+      "mode": "100644",
+      "bytes": 29414,
+      "sha256": "f1794f33fb48254ea435dc7f2a40e4db9159513fde8c1d13a3f4f5a6baaf2f0e",
+      "reportId": "R54",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 203,
+          "lineSha256": "754919e59b14186375f06f00ed9edc896540f90485324225932d3e3c542015c7",
+          "kind": "literal-document-reference",
+          "locator": "54-jvm-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 34,
+          "lineSha256": "be45b3ceef9eeeca9b1f8189e5e19b728c83707c2ce183a2d04227828008d452",
+          "kind": "literal-document-reference",
+          "locator": "54-jvm-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 168,
+          "lineSha256": "26c640ebf049a6d0e35f48356504f4e8befad71a187fe042f0469e473bf46f20",
+          "kind": "literal-document-reference",
+          "locator": "54-jvm-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 24,
+          "lineSha256": "064d730d0e3284b49d8a388e3249d91ff8b61b3904821b77175bcb5b3a8c3e83",
+          "kind": "literal-document-reference",
+          "locator": "54-jvm-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 25,
+          "lineSha256": "14b674a3d164a3368b38e5b0be73c93e887e23d724b0bda71c1f40a97b285ec7",
+          "kind": "literal-document-reference",
+          "locator": "54-jvm-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/55-dotnet-variants.md",
+      "blob": "b2283b5e9766a1898a9e5cc8d4031b0345cedb42",
+      "mode": "100644",
+      "bytes": 29894,
+      "sha256": "3d5656dd94388d2b60574a7e8aabc208d7e5a4e3139669a16307e3471993028e",
+      "reportId": "R55",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 5,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 204,
+          "lineSha256": "c64d82e5413b73373d55d4e1fe1b6ca2d86b72f2e8f76a86b9d87534eaba3f2e",
+          "kind": "literal-document-reference",
+          "locator": "55-dotnet-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 35,
+          "lineSha256": "64d9ed5a719c5dc22fe127db883168443c7d74f8a08033ec0823fa4ed98c17df",
+          "kind": "literal-document-reference",
+          "locator": "55-dotnet-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 169,
+          "lineSha256": "6045d55375a672ebc28b52094b55c5023ebecfd371ab1f4f8613e0ee30b52c10",
+          "kind": "literal-document-reference",
+          "locator": "55-dotnet-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 26,
+          "lineSha256": "1087a76e02b9192d4394c9353a4ed3321b9c067dd90571c0b98e6133b0c60258",
+          "kind": "literal-document-reference",
+          "locator": "55-dotnet-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 27,
+          "lineSha256": "6a1c8fad6b776152dc8f157d941d361423395dd6d07d89f287b1cfed8e5001b5",
+          "kind": "literal-document-reference",
+          "locator": "55-dotnet-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/56-ruby-variants.md",
+      "blob": "06789722723b5a710fda2ff8d745000cd76136cd",
+      "mode": "100644",
+      "bytes": 25767,
+      "sha256": "da3d50b25ab2c8ed86279179f801b0f601486b86cbe6b7d55be6d6bc1cb5ca3a",
+      "reportId": "R56",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 205,
+          "lineSha256": "7dc47e3b89e50afb01541b664968844e4a56f09898f7eed098d8d79cf28288d4",
+          "kind": "literal-document-reference",
+          "locator": "56-ruby-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 36,
+          "lineSha256": "a5051f35e1e5c217210e52f0112fe62259dbf55e152ece0b1951cd459411f6fa",
+          "kind": "literal-document-reference",
+          "locator": "56-ruby-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 169,
+          "lineSha256": "6045d55375a672ebc28b52094b55c5023ebecfd371ab1f4f8613e0ee30b52c10",
+          "kind": "literal-document-reference",
+          "locator": "56-ruby-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 28,
+          "lineSha256": "653d737a22e8db17d1c64ce2cff18101b8dc344600951443afeac590c71a11ce",
+          "kind": "literal-document-reference",
+          "locator": "56-ruby-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 29,
+          "lineSha256": "fdcf73469ef31f05b30026a7464cc8feaa09eb2a0fb8253645a93d7f6fe79cf4",
+          "kind": "literal-document-reference",
+          "locator": "56-ruby-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 103,
+          "lineSha256": "94c020ae4754357e3d50656691fc03e059e7a063061d942026dffbcaf2509900",
+          "kind": "literal-document-reference",
+          "locator": "56-ruby-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/57-php-variants.md",
+      "blob": "ef8ffaee2068ee5f0195c9f16c8ba410b9e8dded",
+      "mode": "100644",
+      "bytes": 32452,
+      "sha256": "452ae8ca3718cea9a4bddffa363f79da6d455cda0100038fbd2bf5ee13c790f4",
+      "reportId": "R57",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 206,
+          "lineSha256": "bf2cec4e5ae88aca955e1e6c072b74f6f84064e5d22ea863b1a0f50c872bb751",
+          "kind": "literal-document-reference",
+          "locator": "57-php-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 37,
+          "lineSha256": "88ffbed1a1077d1ec87ddccf1feee48bc53fbea035b16e98058ee5f5b0003fa2",
+          "kind": "literal-document-reference",
+          "locator": "57-php-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 169,
+          "lineSha256": "6045d55375a672ebc28b52094b55c5023ebecfd371ab1f4f8613e0ee30b52c10",
+          "kind": "literal-document-reference",
+          "locator": "57-php-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 30,
+          "lineSha256": "ad4ba443daadadcd3b2f05e98603fd43fd8be0638465ea1fab6506beef288d0d",
+          "kind": "literal-document-reference",
+          "locator": "57-php-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 31,
+          "lineSha256": "a8019caf1e8a71fc789f4edf7758147eac201d7e28c8daaed3385d7598144651",
+          "kind": "literal-document-reference",
+          "locator": "57-php-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 103,
+          "lineSha256": "94c020ae4754357e3d50656691fc03e059e7a063061d942026dffbcaf2509900",
+          "kind": "literal-document-reference",
+          "locator": "57-php-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/58-elixir-variants.md",
+      "blob": "41d6f745a3f2855b17c1e8aeb9eb4931a5505b53",
+      "mode": "100644",
+      "bytes": 26882,
+      "sha256": "1d0a11a9983febd983e9a9d91fb104523a032684c349a267f39027f4c191760f",
+      "reportId": "R58",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 207,
+          "lineSha256": "317b8f9a92dbc1f006e5b519ac8c5a41a613273b5c27d99473b662d647361806",
+          "kind": "literal-document-reference",
+          "locator": "58-elixir-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 38,
+          "lineSha256": "47086f971125384c018f6547b15c2fff1443c6c94d26dd3a66720212403406e4",
+          "kind": "literal-document-reference",
+          "locator": "58-elixir-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 169,
+          "lineSha256": "6045d55375a672ebc28b52094b55c5023ebecfd371ab1f4f8613e0ee30b52c10",
+          "kind": "literal-document-reference",
+          "locator": "58-elixir-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 32,
+          "lineSha256": "9ac090fb58510632008a2d03d90c82a612b078fdbcbf1408a1b4bcefce2854c7",
+          "kind": "literal-document-reference",
+          "locator": "58-elixir-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 33,
+          "lineSha256": "3c70275fb1604617210fbe42e680c84075da807a9819d1096b7555ae5f683cf1",
+          "kind": "literal-document-reference",
+          "locator": "58-elixir-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 103,
+          "lineSha256": "94c020ae4754357e3d50656691fc03e059e7a063061d942026dffbcaf2509900",
+          "kind": "literal-document-reference",
+          "locator": "58-elixir-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/59-protocol-variants.md",
+      "blob": "d44ad8da6f063c409ed29ce28923bdc8cd70171d",
+      "mode": "100644",
+      "bytes": 28671,
+      "sha256": "297d14fcea49ee2855c87bf2808c54efea0f8bcd15fa161baeb719c919bafadf",
+      "reportId": "R59",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 208,
+          "lineSha256": "4a2999939db5601d2257787c0368fe09e6a03b480a41f4dfea8e4225bec49d1d",
+          "kind": "literal-document-reference",
+          "locator": "59-protocol-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 39,
+          "lineSha256": "13866b071b2554a2bdaa56b7cdde1f2a870a19934eba030f4bc24f32a926f35f",
+          "kind": "literal-document-reference",
+          "locator": "59-protocol-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 170,
+          "lineSha256": "e8bd15171264325d23935672c9ca101b2319c45580dc78c4a85c2e7652b9efdb",
+          "kind": "literal-document-reference",
+          "locator": "59-protocol-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 51,
+          "lineSha256": "d111362e01e6380c1d87e4fbd5f1f3b1d521d38913138cb34996c19753a7ba9c",
+          "kind": "literal-document-reference",
+          "locator": "59-protocol-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/60-data-effect-variants.md",
+      "blob": "5d86958eb7e8743151ce74966ce41d1dd9b6fcfd",
+      "mode": "100644",
+      "bytes": 27343,
+      "sha256": "b9c3df523bbc7b0ece19ada5a579ae629e6b41b1f54f75e53c597f6128f21a0f",
+      "reportId": "R60",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 209,
+          "lineSha256": "8359ac50ccadfb4f8f06086aaa10c5cdfba69a4399b5a62d35b69e68a700750c",
+          "kind": "literal-document-reference",
+          "locator": "60-data-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 40,
+          "lineSha256": "cc09d5969b1c3b6386393d26a7a0d0a43bd75029bf2faf768493295fc1d432d9",
+          "kind": "literal-document-reference",
+          "locator": "60-data-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 170,
+          "lineSha256": "e8bd15171264325d23935672c9ca101b2319c45580dc78c4a85c2e7652b9efdb",
+          "kind": "literal-document-reference",
+          "locator": "60-data-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "60-data-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 51,
+          "lineSha256": "d111362e01e6380c1d87e4fbd5f1f3b1d521d38913138cb34996c19753a7ba9c",
+          "kind": "literal-document-reference",
+          "locator": "60-data-effect-variants.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-matrix.md",
+          "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+          "line": 103,
+          "lineSha256": "94c020ae4754357e3d50656691fc03e059e7a063061d942026dffbcaf2509900",
+          "kind": "literal-document-reference",
+          "locator": "60-data-effect-variants.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/61-matt-pocock-skills.md",
+      "blob": "204b37d15a738c731747d70ea5ef2661c4df377f",
+      "mode": "100644",
+      "bytes": 27899,
+      "sha256": "f4f8f9c27bab9d09036ec3c69187c6bcd7b6a2b7d86647df55745b1aa216c624",
+      "reportId": "R61",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 7,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 210,
+          "lineSha256": "9e3d6f8f03c433ef4b785dc529001b76524df48c2c3cc047483cec9d7dbdf1d4",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+          "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+          "line": 16,
+          "lineSha256": "4ab9b7df2f2a66765535644f361e9ce1be7506c63ee558196d26982c912d5ac2",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+          "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+          "line": 38,
+          "lineSha256": "9e4065590d64647ed8056ae00b4fffae15afff3de25a9a36105cb7ebcfc61c99",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 41,
+          "lineSha256": "ee9a083676b45abb1fba5a3d06faede9a372ba08e957db790d8eb2f07dda0a20",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 123,
+          "lineSha256": "262e48c5cdf72c2de0ea4bfebd18a5f809d6dfdf6d5d769a11a9ff75ad5c85ab",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 142,
+          "lineSha256": "fc2d55465bdc4b2be5bb02d85f3cd1f787aa70d72038cfa518d882b3ebd2cb18",
+          "kind": "literal-document-reference",
+          "locator": "61-matt-pocock-skills.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/62-github-skill-collections.md",
+      "blob": "86443c39c4facd1bcfdbce567e023526e046eec0",
+      "mode": "100644",
+      "bytes": 27544,
+      "sha256": "e26e00ef03678a489a0d8b293d29ac7d6e0a028f7aae15ed6fa2155e93735d3e",
+      "reportId": "R62",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 211,
+          "lineSha256": "6e509defe107bda5cbfbdff7a5a8c6fcca5db8a40aacbb3e74a6d3cf5f63e564",
+          "kind": "literal-document-reference",
+          "locator": "62-github-skill-collections.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 42,
+          "lineSha256": "8bef56b044909d814c4e3a72d334f7fae0cb6d7aa91991516cfb018780276bc5",
+          "kind": "literal-document-reference",
+          "locator": "62-github-skill-collections.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "62-github-skill-collections.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 142,
+          "lineSha256": "fc2d55465bdc4b2be5bb02d85f3cd1f787aa70d72038cfa518d882b3ebd2cb18",
+          "kind": "literal-document-reference",
+          "locator": "62-github-skill-collections.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/63-github-plugins.md",
+      "blob": "a54ec1a64e5fac7b89ce08a5147fdfdc9956dfa6",
+      "mode": "100644",
+      "bytes": 23311,
+      "sha256": "64f98d19ba2fa8d8afe9421dd18a5244a408305b2996776032e62bd82928f843",
+      "reportId": "R63",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 212,
+          "lineSha256": "8289b0e076e3be50f5f381d8352a2234d381a83aaae7988a67cf72d2e108a993",
+          "kind": "literal-document-reference",
+          "locator": "63-github-plugins.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 43,
+          "lineSha256": "e3814a2bf9813c66fbecff0aab99df895ac67183398def2744e494f57f29489a",
+          "kind": "literal-document-reference",
+          "locator": "63-github-plugins.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "63-github-plugins.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 142,
+          "lineSha256": "fc2d55465bdc4b2be5bb02d85f3cd1f787aa70d72038cfa518d882b3ebd2cb18",
+          "kind": "literal-document-reference",
+          "locator": "63-github-plugins.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/64-vendor-backend-skills.md",
+      "blob": "b0ff3a05331ee3a37d7ae5e6b9f1ee31e66b5d74",
+      "mode": "100644",
+      "bytes": 29112,
+      "sha256": "9eddd9c4706209d737db7f47d4d200c3d552682aa67617bd317ed79053471f00",
+      "reportId": "R64",
+      "group": "R46-R64 skill-and-stack-variant-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 4,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 213,
+          "lineSha256": "0c6ee9a84114c0902060f2f1addb30da5c396c58327db51b68a959ac62cd9b7a",
+          "kind": "literal-document-reference",
+          "locator": "64-vendor-backend-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 44,
+          "lineSha256": "3074152d17ba9d162ca6083bbd7f7defc0066c0486c9dba025000903b35e79f8",
+          "kind": "literal-document-reference",
+          "locator": "64-vendor-backend-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "64-vendor-backend-skills.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 142,
+          "lineSha256": "fc2d55465bdc4b2be5bb02d85f3cd1f787aa70d72038cfa518d882b3ebd2cb18",
+          "kind": "literal-document-reference",
+          "locator": "64-vendor-backend-skills.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/65-system-prompt-practice.md",
+      "blob": "f3a5acb638f28fcee7967e9131962264e6b39686",
+      "mode": "100644",
+      "bytes": 32774,
+      "sha256": "13f942c7d64b9282ee2571a388749b5a4ec61641809b022c11be10b7405b0276",
+      "reportId": "R65",
+      "group": "R65-R67 prompt-and-persona-source-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/charter-draft.md",
+          "blob": "4e8508976c78654e78e51bb43446108493acbd1a",
+          "line": 11,
+          "lineSha256": "05b71cdea808b2bff2fe7dce6cf7f58ad69fba822cece08108c70443a07ec3eb",
+          "kind": "logical-research-identifier",
+          "locator": "R65"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/66-persona-evidence.md",
+      "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+      "mode": "100644",
+      "bytes": 33766,
+      "sha256": "e759e182ed8382212f6ed98e8d8f7b56dc6ee19e821e4919cd147457e2514148",
+      "reportId": "R66",
+      "group": "R65-R67 prompt-and-persona-source-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/charter-draft.md",
+          "blob": "4e8508976c78654e78e51bb43446108493acbd1a",
+          "line": 11,
+          "lineSha256": "05b71cdea808b2bff2fe7dce6cf7f58ad69fba822cece08108c70443a07ec3eb",
+          "kind": "logical-research-identifier",
+          "locator": "R66"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/67-backend-prompt-requirements.md",
+      "blob": "97fcf264830aa8564a904166795b577279a6a18c",
+      "mode": "100644",
+      "bytes": 32842,
+      "sha256": "8c484efd9298d04a65ec439d8d0ae63e2fd71cea95f37c6f5f31edff0edb307e",
+      "reportId": "R67",
+      "group": "R65-R67 prompt-and-persona-source-research",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 1,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/charter-draft.md",
+          "blob": "4e8508976c78654e78e51bb43446108493acbd1a",
+          "line": 11,
+          "lineSha256": "05b71cdea808b2bff2fe7dce6cf7f58ad69fba822cece08108c70443a07ec3eb",
+          "kind": "logical-research-identifier",
+          "locator": "R67"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+      "mode": "100644",
+      "bytes": 36047,
+      "sha256": "b810d3212723dec991664ace4209c153a163c7e98b95f48f1941d8831f6e832c",
+      "reportId": null,
+      "group": "synthesis-and-research-navigation",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/backend-toolbox-review.md",
+          "blob": "603296244aa54c35b1c6c3d9212674b318e5e064",
+          "line": 9,
+          "lineSha256": "df994689b4034ff4fd25d6b9b61abadf762821b335949eff3370f355cb882812",
+          "kind": "literal-document-reference",
+          "locator": "research/README.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/backend-toolbox-review.md",
+          "blob": "603296244aa54c35b1c6c3d9212674b318e5e064",
+          "line": 11,
+          "lineSha256": "31a65cf8f3f5e87394e5be531684883ebb877104875db813314169480701e6aa",
+          "kind": "literal-document-reference",
+          "locator": "research/README.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/README.md",
+          "blob": "671805a5610561123a0348ae9740ae490ae36ef3",
+          "line": 11,
+          "lineSha256": "ad1c3c440149bbdf6ecf74eb5e0368b57c0486285547c9112a8ba01befe5f03d",
+          "kind": "literal-document-reference",
+          "locator": "research/README.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/backend-toolbox.md",
+          "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+          "line": 3,
+          "lineSha256": "aa607f4dd468764c707423fd537031b940295fb12aaa2ea53af72b9f7b4e2d04",
+          "kind": "literal-document-reference",
+          "locator": "research/README.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/capabilities.md",
+          "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+          "line": 5,
+          "lineSha256": "95d1b6bc0a71ba3df8b457eb0ae3e334792677cf1c971a14267a3361e88ecabb",
+          "kind": "literal-document-reference",
+          "locator": "research/README.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 3,
+          "lineSha256": "84f5e2e725fd70fc142a87d1d632f99372fdfd729b9254788cf226794c3dfc09",
+          "kind": "literal-document-reference",
+          "locator": "research/README.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/backend-toolbox-review.md",
+      "blob": "603296244aa54c35b1c6c3d9212674b318e5e064",
+      "mode": "100644",
+      "bytes": 6076,
+      "sha256": "45ab455d864e12aa50ffeb05f142ec20af5e170620c82d4a0b4ab96ba05903b3",
+      "reportId": null,
+      "group": "independent-design-review",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 49,
+          "lineSha256": "05f98f4a3cacd31c5ca9ba64f6e2eb3c14791b2cda2b1433c9640304f8a2334c",
+          "kind": "literal-document-reference",
+          "locator": "backend-toolbox-review.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 55,
+          "lineSha256": "09366badb40701cf349c6ff33961ab5928e751e77c256f107d9118e19832fc6d",
+          "kind": "literal-document-reference",
+          "locator": "backend-toolbox-review.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/delivery-atlas.md",
+      "blob": "12a563503446cb14b6855ee2e47a3ea3bda61941",
+      "mode": "100644",
+      "bytes": 33800,
+      "sha256": "aa8471ce2ab0183d02cdd36f865126ec4c4024be7a53a1b91e8b2b71f079759d",
+      "reportId": null,
+      "group": "delivery-audit-and-planning-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 27,
+          "lineSha256": "bf5f3f5ace1ef2c3e3ce19629ccfe07b9625117e698175a10b74bf84dac90876",
+          "kind": "literal-document-reference",
+          "locator": "delivery-atlas.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 36,
+          "lineSha256": "484aa3b156d6f853f317daa61e7d21b711dea7de84c3b704cc5e97ca68ac0d54",
+          "kind": "literal-document-reference",
+          "locator": "delivery-atlas.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/delivery-composer.md",
+      "blob": "eefd18dbdcb14f6ee9b2ff9235ad27cae9a18fc5",
+      "mode": "100644",
+      "bytes": 36640,
+      "sha256": "1dc6496f34a09f97895b8b30b0fa9c52a270e8e23d2f3664ee236b8be3bf2e62",
+      "reportId": null,
+      "group": "delivery-audit-and-planning-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 29,
+          "lineSha256": "2f32f290baabc0df0750535363630f655f430972051ffbc09c287f9a7370de2b",
+          "kind": "literal-document-reference",
+          "locator": "delivery-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 36,
+          "lineSha256": "484aa3b156d6f853f317daa61e7d21b711dea7de84c3b704cc5e97ca68ac0d54",
+          "kind": "literal-document-reference",
+          "locator": "delivery-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 62,
+          "lineSha256": "1a80782ac4cca5cb6a671383371abfa5186dc889d7ff976c3c2bf3d9d0c1430d",
+          "kind": "literal-document-reference",
+          "locator": "delivery-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+          "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+          "line": 5,
+          "lineSha256": "77e53f55f2d6de34db032ac21431d2bdf93de91495ad9aec492373caac4e03b8",
+          "kind": "literal-document-reference",
+          "locator": "delivery-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+          "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+          "line": 86,
+          "lineSha256": "390915e4882affc8a30e62d51cc2eec500591b830fe6afc834539eaa04fe5fd4",
+          "kind": "literal-document-reference",
+          "locator": "delivery-composer.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+          "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+          "line": 109,
+          "lineSha256": "6ee5991472dcba4887a68a1dcd3552410c5ce8e1a108eabcd5712c17faa23123",
+          "kind": "literal-document-reference",
+          "locator": "delivery-composer.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/delivery-host.md",
+      "blob": "b70ab54a5be812945ca460d0cbbc1593499443c7",
+      "mode": "100644",
+      "bytes": 28246,
+      "sha256": "f7749ea520591e87b98bcc444450dfcdf522c0c828ff0e58ace780527c9cf6de",
+      "reportId": null,
+      "group": "delivery-audit-and-planning-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 3,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 26,
+          "lineSha256": "0f762ce485393cb265019abcd1e337e715fa3c0fe67c903481cc8a3b2c08b8f4",
+          "kind": "literal-document-reference",
+          "locator": "delivery-host.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 36,
+          "lineSha256": "484aa3b156d6f853f317daa61e7d21b711dea7de84c3b704cc5e97ca68ac0d54",
+          "kind": "literal-document-reference",
+          "locator": "delivery-host.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+          "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+          "line": 5,
+          "lineSha256": "77e53f55f2d6de34db032ac21431d2bdf93de91495ad9aec492373caac4e03b8",
+          "kind": "literal-document-reference",
+          "locator": "delivery-host.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+      "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+      "mode": "100644",
+      "bytes": 5080,
+      "sha256": "705d8fbb5f8765b040c204309ec666b58f59a899b6921bd9b60799c747e5defc",
+      "reportId": null,
+      "group": "delivery-audit-and-planning-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 6,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-toolkit.md",
+          "blob": "83d30862dc4180c2987fcf8c00ec7e9d5f1c5eaa",
+          "line": 10,
+          "lineSha256": "e19cf19fbed8f53d5ec20d7cece206bf65522ac45959e2ee9d509d6d81d216be",
+          "kind": "literal-document-reference",
+          "locator": "delivery-planning.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-atlas.md",
+          "blob": "12a563503446cb14b6855ee2e47a3ea3bda61941",
+          "line": 12,
+          "lineSha256": "884ced1ca963099b42f28aeb763c681376c82198990089c5d5e08f6d5d0baf1d",
+          "kind": "literal-document-reference",
+          "locator": "delivery-planning.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-composer.md",
+          "blob": "eefd18dbdcb14f6ee9b2ff9235ad27cae9a18fc5",
+          "line": 12,
+          "lineSha256": "915960aec9585818f257976dd8a9043f4a6cd78f01ef1c810f215aa9de038d35",
+          "kind": "literal-document-reference",
+          "locator": "delivery-planning.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-host.md",
+          "blob": "b70ab54a5be812945ca460d0cbbc1593499443c7",
+          "line": 12,
+          "lineSha256": "cebc6678f7e02e438c5a1c3b4682280f16e1cdcd15db3cdc6e4166e7a5c0c1b7",
+          "kind": "literal-document-reference",
+          "locator": "delivery-planning.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+          "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+          "line": 159,
+          "lineSha256": "9585280988f95cb384aa1ce46a83dfefbdc22edbee91224c2960ee3953195b3e",
+          "kind": "literal-document-reference",
+          "locator": "delivery-planning.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 47,
+          "lineSha256": "9855e6462d99a03e43b9bebe61f0943bd2ed9b52d5e5c422d50f513c65a9cd4e",
+          "kind": "historical-locator-brace-list",
+          "locator": "delivery-{planning,host,atlas,toolkit,composer,quality}.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/delivery-quality.md",
+      "blob": "30f4392ffcf5705d61c389fcd6e3e7269e39a412",
+      "mode": "100644",
+      "bytes": 35634,
+      "sha256": "407646ae4f8d7378a60f9a28fbe0f9d5543eb22ec1f3d32bdfeaac8c330bfaaf",
+      "reportId": null,
+      "group": "delivery-audit-and-planning-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 10,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 30,
+          "lineSha256": "ce721c9cadedb5cf05816ed393640c186d7d06579a53bf52ab7c92b789512a97",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 36,
+          "lineSha256": "484aa3b156d6f853f317daa61e7d21b711dea7de84c3b704cc5e97ca68ac0d54",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/execution-plan.md",
+          "blob": "ce5cf964b4592d8efbd70cd9084de92afe6f0a55",
+          "line": 29,
+          "lineSha256": "2be01a438aadec8e7ab996fd21f8c84652417e35b0063f47ea777b5fa0a947ad",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 72,
+          "lineSha256": "436accc4e7c3ff0afd4f05e7e687533ad8c3c1ce7edf27dd5e1b0729beba32e7",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 585,
+          "lineSha256": "436110ecbb83ff97ef09617573ef729bf991c037c9e3a9ceb4e943a2a3b2918d",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 613,
+          "lineSha256": "54b0d7183c66a6d53dafd6b9a7e48b44b9727426ef5062322047ddf7d7e31350",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 619,
+          "lineSha256": "46aac06d0b76b8e8ccbae21967c0b14de36eeb7452f433974f30ea99da7c54ae",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 625,
+          "lineSha256": "f42fde0cbb64f99b09a945862d0d769342ac144c1f71f69bad38eed791894b7c",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 627,
+          "lineSha256": "01328a169c3a2c09b930a147f76947638f0a7a1b2810e9ecf4c6eb79a4542f0f",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 633,
+          "lineSha256": "44d339d3b16e9ef40754712cc3c2a3dd25d90b75e24888305e671596127e426c",
+          "kind": "literal-document-reference",
+          "locator": "delivery-quality.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/delivery-toolkit.md",
+      "blob": "83d30862dc4180c2987fcf8c00ec7e9d5f1c5eaa",
+      "mode": "100644",
+      "bytes": 35102,
+      "sha256": "34c8212dffb4888b70128188a0060983ef974d9b188b4ff3e34494f4edb23e34",
+      "reportId": null,
+      "group": "delivery-audit-and-planning-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 8,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 28,
+          "lineSha256": "f7d2c19de7a308189c8ebb0f75f04725ebafd990a0dad9725787af1bd0bbc7a5",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/delivery-planning.md",
+          "blob": "86cbdbfca427d4161b715e9a2b0a4cb06328eeec",
+          "line": 36,
+          "lineSha256": "484aa3b156d6f853f317daa61e7d21b711dea7de84c3b704cc5e97ca68ac0d54",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 63,
+          "lineSha256": "cac3914ef9213d326f42e1ca278be2e53358c317eaac17ac341455b7bc673b03",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 72,
+          "lineSha256": "436accc4e7c3ff0afd4f05e7e687533ad8c3c1ce7edf27dd5e1b0729beba32e7",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 205,
+          "lineSha256": "8352a3361dd2fd0f7f8dceae7285c1f1e8a39d2243b0d56eff2d8dc03af25000",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 345,
+          "lineSha256": "0c64068831d6ca30c1e0045794ec72162dfb8b0daf46e167e02a20dfaf60edaa",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 361,
+          "lineSha256": "4f3e5751fa9c4b6d0b07223fbb3f1b897b6ae152055b291c460edcf987ce4e5f",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+          "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+          "line": 619,
+          "lineSha256": "46aac06d0b76b8e8ccbae21967c0b14de36eeb7452f433974f30ea99da7c54ae",
+          "kind": "literal-document-reference",
+          "locator": "delivery-toolkit.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/skill-composition-review.md",
+      "blob": "5db3ea5eb74361c56f5a1a60c24c3c824a106deb",
+      "mode": "100644",
+      "bytes": 3486,
+      "sha256": "b34f3b5d48c07191a1a8e0b6c5f16e95853cdb28df5585e924eb363fbfe5ab1a",
+      "reportId": null,
+      "group": "independent-design-review",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 84,
+          "lineSha256": "a3488d14d471a466740691050d69da5f5c7277038d6d9375f7135ae48f939947",
+          "kind": "literal-document-reference",
+          "locator": "skill-composition-review.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 81,
+          "lineSha256": "03a12b8f8f470c6395dc5bf040f301bc9954b25b10515092f58c258b4a16400f",
+          "kind": "literal-document-reference",
+          "locator": "skill-composition-review.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/skill-matrix-review.md",
+      "blob": "5541af44db1857cde20f6547051e057181ff83a8",
+      "mode": "100644",
+      "bytes": 4946,
+      "sha256": "109d38cdc634f288c034d9f3b729c37f41c2167b36e94e895af03eae4f223a0d",
+      "reportId": null,
+      "group": "independent-design-review",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 2,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 84,
+          "lineSha256": "a3488d14d471a466740691050d69da5f5c7277038d6d9375f7135ae48f939947",
+          "kind": "literal-document-reference",
+          "locator": "skill-matrix-review.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+          "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+          "line": 81,
+          "lineSha256": "03a12b8f8f470c6395dc5bf040f301bc9954b25b10515092f58c258b4a16400f",
+          "kind": "literal-document-reference",
+          "locator": "skill-matrix-review.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/skill-variants-plan.md",
+      "blob": "056048f9fd8dff344b76ca46219033d5b06488f3",
+      "mode": "100644",
+      "bytes": 8475,
+      "sha256": "687c55a88d31594733c0eb90efe6ef6814ab995921ef95154d99264ad31f74bf",
+      "reportId": null,
+      "group": "research-wave-record",
+      "proposedDisposition": "retain-review-history-in-tree",
+      "owner": "backend",
+      "observedReaderCount": 23,
+      "observedReaders": [
+        {
+          "path": "docs/specs/backend-specialist/research/README.md",
+          "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+          "line": 74,
+          "lineSha256": "c19c7b183d1e005c03adc7a7b6b7e4a60f6e4c9b19ec387b15c7261cc7decd1b",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/46-skill-composition.md",
+          "blob": "2e51fcd665a28716c4b61a34e3752195692ffbf5",
+          "line": 122,
+          "lineSha256": "86b079ebff2c37e07a6ff596b4d8f7e790c52f1c0ee3170fcaf6bebe7bf5c60b",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/47-scope-variants.md",
+          "blob": "ca027d0d239c5e4bbee7f8cbfc3d9c8c101f71dd",
+          "line": 5,
+          "lineSha256": "0b5ae54f92c8fd979dd040cd7bd2eb9fcb395ffb088d2ac346f1c667f6f4e7fe",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/48-python-variants.md",
+          "blob": "cbd4f2d75ec3d50898ac6346ede089b8e1689de8",
+          "line": 6,
+          "lineSha256": "67f85684ae76a5b5dbbd8a5498076a5a179d35ae9966ffac89446635f5258803",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/49-go-variants.md",
+          "blob": "7631022668a3af502b3b87e0b4b1fc9aba7ab763",
+          "line": 117,
+          "lineSha256": "cb1d770ff3a17d084235a6ae179f39f080f710e4dea61543d8691ccac34edf32",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/50-rust-variants.md",
+          "blob": "5b463ccab60a9c4db694b6418182e78b61afbb44",
+          "line": 5,
+          "lineSha256": "0ae034e33ea7297a0a712fc6810ae7003600b776947ac1fac8afea837e272731",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/51-js-runtime-variants.md",
+          "blob": "d87c022b7491a1c5f189b99a656b8b9445321478",
+          "line": 5,
+          "lineSha256": "4ec6dc0109e3f33bb61c544dc402a4a9b4d57c166534e599c42c13fc49797c44",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/52-effect-variants.md",
+          "blob": "fc0554e6425f07437c6f5dbfebfc1fc91263a40c",
+          "line": 7,
+          "lineSha256": "5999b7a2f8b3a877e25c13ebc84d94aed3b842b0fed9c0537dbf8541b67d2c15",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/53-next-variants.md",
+          "blob": "a957b4361ec56804727f0120c167b207ab3c263f",
+          "line": 5,
+          "lineSha256": "c9e305b850522336c42cba1dfa8c48f48c04c0728cf6d9cb32d643e441805be4",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/54-jvm-variants.md",
+          "blob": "6bff296f9bf9f2a5fd1928078bd127acbc6beb70",
+          "line": 6,
+          "lineSha256": "670c05ff320f104617038a89905aa55f23f9fb734e2a250b04833b7741ca00ac",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/55-dotnet-variants.md",
+          "blob": "b2283b5e9766a1898a9e5cc8d4031b0345cedb42",
+          "line": 139,
+          "lineSha256": "cb1d770ff3a17d084235a6ae179f39f080f710e4dea61543d8691ccac34edf32",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/56-ruby-variants.md",
+          "blob": "06789722723b5a710fda2ff8d745000cd76136cd",
+          "line": 4,
+          "lineSha256": "582dd2d1958210ea4274ff0d287dbc448ea0539285cfdf1ea32de3c9f5fa8eef",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/57-php-variants.md",
+          "blob": "ef8ffaee2068ee5f0195c9f16c8ba410b9e8dded",
+          "line": 5,
+          "lineSha256": "184450aed3ebe3d0673041825f48f1f0dc502adb926bbea3e0f0b7c3a7919e81",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/58-elixir-variants.md",
+          "blob": "41d6f745a3f2855b17c1e8aeb9eb4931a5505b53",
+          "line": 5,
+          "lineSha256": "993aae712ac7eb73d67678032342db832d65a41d4537898411e94b535855d8e8",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/58-elixir-variants.md",
+          "blob": "41d6f745a3f2855b17c1e8aeb9eb4931a5505b53",
+          "line": 109,
+          "lineSha256": "eb5968a99198971782c1963729aa5a458c8bf54102d75f10a864716477bd5d6f",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/59-protocol-variants.md",
+          "blob": "d44ad8da6f063c409ed29ce28923bdc8cd70171d",
+          "line": 123,
+          "lineSha256": "ad5ef00948134d9b2292f60c6c7c79a1aaa9335d81c24d79fbf886b588dd3d29",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/60-data-effect-variants.md",
+          "blob": "5d86958eb7e8743151ce74966ce41d1dd9b6fcfd",
+          "line": 6,
+          "lineSha256": "dcae7b8d812288b689b06c65a2421dfd67164f5c7590a8f12b55bceb9a0ff77c",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/61-matt-pocock-skills.md",
+          "blob": "204b37d15a738c731747d70ea5ef2661c4df377f",
+          "line": 6,
+          "lineSha256": "b82840219a352b0edca5ca35de624f0d9c229f180225834c96f437c9301a669a",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/62-github-skill-collections.md",
+          "blob": "86443c39c4facd1bcfdbce567e023526e046eec0",
+          "line": 12,
+          "lineSha256": "1205811b2fde59e46d35e902082c9dbc6a7f54af1e054393c4259941a31734de",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/63-github-plugins.md",
+          "blob": "a54ec1a64e5fac7b89ce08a5147fdfdc9956dfa6",
+          "line": 8,
+          "lineSha256": "bab39f2b00801651787b80d5aec03fa9abf1d80621287a86db1c0bb14e32af32",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/research/64-vendor-backend-skills.md",
+          "blob": "b0ff3a05331ee3a37d7ae5e6b9f1ee31e66b5d74",
+          "line": 5,
+          "lineSha256": "ca55a124368cdb24e24e7cbed63871951cb635b861e59a92c0f90e05975d8c11",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/session-handoff.md",
+          "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+          "line": 50,
+          "lineSha256": "382061f842ac391c25b3df95baf723b029f42bdea1eb47b69cad75d0cdbd5e98",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        },
+        {
+          "path": "docs/specs/backend-specialist/skill-catalog.md",
+          "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+          "line": 129,
+          "lineSha256": "364291327a2f7fcc2873d3a06bbc09e8bb006de5da67254a5a3af560aad7408e",
+          "kind": "literal-document-reference",
+          "locator": "skill-variants-plan.md"
+        }
+      ],
+      "readerInventoryExhaustive": false,
+      "removalEligible": false
+    }
+  ],
+  "boundedReadSet": {
+    "scope": "All 78 research bodies, all 25 sibling Backend documents/contracts, and the pinned archive registry.",
+    "siblingDocuments": [
+      {
+        "path": "docs/specs/backend-specialist/README.md",
+        "blob": "671805a5610561123a0348ae9740ae490ae36ef3",
+        "bytes": 30131,
+        "sha256": "ca1c44d3d1ddbea8b440790a97b8fc216b1f057438fc8a68f75cc78794814d23"
+      },
+      {
+        "path": "docs/specs/backend-specialist/acceptance.md",
+        "blob": "e6be7b62cd05072c68ac19a33c68fe30ebe8db1e",
+        "bytes": 37514,
+        "sha256": "e74315349f69f33cbeaeb78525df7bd52d2d38c84f97ea6569d2dfb1b4ab04fd"
+      },
+      {
+        "path": "docs/specs/backend-specialist/atlas-memory-contract.md",
+        "blob": "fe5887a00017adbf3a13403cfb54be76a0e1ac6c",
+        "bytes": 13138,
+        "sha256": "7ae32131f55a55d4390520f8fc1833c69d03f004cecd5ae04b8b0968b43b0b5e"
+      },
+      {
+        "path": "docs/specs/backend-specialist/atlas.md",
+        "blob": "535dff82481fe4ff8e8e8e299488c17ed745f315",
+        "bytes": 30092,
+        "sha256": "239a5d84d127c2d0cbd1e79808156ea7d5a065c30855943ae0679f09db2ab568"
+      },
+      {
+        "path": "docs/specs/backend-specialist/backend-toolbox.md",
+        "blob": "3c36d74b871551425836ca8730c3924f17b53c27",
+        "bytes": 13855,
+        "sha256": "6425261e7e38aede9568528049576cfffb659d1c8d413443c47c0c9366b3faf9"
+      },
+      {
+        "path": "docs/specs/backend-specialist/capabilities.md",
+        "blob": "617094b9827717012e7f917ca3c3537fe8d66259",
+        "bytes": 42071,
+        "sha256": "030f5988d917b5f3d4701d6029046bad5e655a69bc4fc6b4c2f4ea64b9de8113"
+      },
+      {
+        "path": "docs/specs/backend-specialist/cassandra-build.md",
+        "blob": "5cbdd9c0bea06faaef884184f14cf089fa91445f",
+        "bytes": 29188,
+        "sha256": "c974283c7490bcbbe5e041dfc5c233cdcf4b08c46210866275de1a96a2be3f1a"
+      },
+      {
+        "path": "docs/specs/backend-specialist/charter-draft.md",
+        "blob": "4e8508976c78654e78e51bb43446108493acbd1a",
+        "bytes": 17716,
+        "sha256": "8f2620dfca83b8f499974c2e2a7cc0e578dfb86ff7c5da003ff22c5186ec56cd"
+      },
+      {
+        "path": "docs/specs/backend-specialist/delivery-plan.md",
+        "blob": "dbaf928efe77e757d112ac21aa5d0500df576a34",
+        "bytes": 8288,
+        "sha256": "c2dbab561cc53cfef42a63e3416440c5f374d8a0a2b028135d55e44386bcb254"
+      },
+      {
+        "path": "docs/specs/backend-specialist/execution-plan.md",
+        "blob": "ce5cf964b4592d8efbd70cd9084de92afe6f0a55",
+        "bytes": 18895,
+        "sha256": "22c4c6eb3ee3aaa998acac8813df1b7af95917051936444334a0d127d72a6fb4"
+      },
+      {
+        "path": "docs/specs/backend-specialist/integration-flow.md",
+        "blob": "eea511a5eaf3cd62a0a3dff8db2b7951cc3be8cb",
+        "bytes": 7268,
+        "sha256": "a067eb7cad6310c9a30c3f0faa772fb165ea44e7e3f4241b770cf97f5fe00f00"
+      },
+      {
+        "path": "docs/specs/backend-specialist/owned-tools.md",
+        "blob": "98687548f554ae54c8366eac41d897cf63294558",
+        "bytes": 19697,
+        "sha256": "4dbf209e5ac81a9f5f8d4971f946c8f4ef634dccce2d296f714ca6ce082ee157"
+      },
+      {
+        "path": "docs/specs/backend-specialist/session-handoff.md",
+        "blob": "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+        "bytes": 10950,
+        "sha256": "4b5bdc8ab5fa5d0fddc455b7bd0f23be0486e8d80cf256b3fcd1ed2f6e998798"
+      },
+      {
+        "path": "docs/specs/backend-specialist/session-resume-2026-10-08.md",
+        "blob": "d9922d8a6af0ebcd2b330f4f97af180172b83bde",
+        "bytes": 17834,
+        "sha256": "5d9b529de3a0da59d5425c9d88a03a69f662f7b92ea1a0dede2b582ab88299bf"
+      },
+      {
+        "path": "docs/specs/backend-specialist/session-state-2026-10-08.md",
+        "blob": "e3eb799c9cc4d1d74bdd59ebb233e7573c966ede",
+        "bytes": 16524,
+        "sha256": "e0bdaba04767ae324aa86295cea479240a8665331a82a6ddd0d7d70965e6cc72"
+      },
+      {
+        "path": "docs/specs/backend-specialist/skill-catalog.md",
+        "blob": "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+        "bytes": 16299,
+        "sha256": "130490bb6e8cd9c4ab87ff15290a8de63d0e105c1be540bef531f3b90096edbd"
+      },
+      {
+        "path": "docs/specs/backend-specialist/skill-matrix.md",
+        "blob": "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+        "bytes": 18902,
+        "sha256": "31c7a956b75424bc40535ea45c74f092ecf1cda256c69a8ee6737fb94394bf69"
+      },
+      {
+        "path": "docs/specs/backend-specialist/technical-depth.md",
+        "blob": "95c14d4c35b79f9c46d63ea848866fda0e900910",
+        "bytes": 28037,
+        "sha256": "77fde9089ac87cef388746e237891dfb3f4c46ba5eb84029a12de56548f68bf1"
+      },
+      {
+        "path": "docs/specs/backend-specialist/tool-distribution.md",
+        "blob": "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+        "bytes": 9792,
+        "sha256": "61b689b0e014f9635a1cb46eace85b2280202b8bb0b6e11d1392fc3f7fb42d00"
+      },
+      {
+        "path": "docs/specs/backend-specialist/toolkit-floors.md",
+        "blob": "5159aba1bf0035727fe1ba673070db2bd6fc41a4",
+        "bytes": 7632,
+        "sha256": "7a8ea0f234ec73c80781534aa3503423b828d611dad05ba7ff4fac87d9cceb46"
+      },
+      {
+        "path": "docs/specs/backend-specialist/contracts/README.md",
+        "blob": "34b1445ce4847932fb1080fe3d87e045df121a64",
+        "bytes": 24132,
+        "sha256": "d4a681d7fda5f3c9fd9bf3db12af5aaceb96caa1025a0836d49fd295ec00daca"
+      },
+      {
+        "path": "docs/specs/backend-specialist/contracts/f1-f2-host.md",
+        "blob": "2bc165329c9b3cef8a7500a72376b401b1c412bb",
+        "bytes": 31603,
+        "sha256": "2ddc1f9eec751de50463d400b95ccd9f4e8b4e8bbd083b1e2d1d7fb32d496bd8"
+      },
+      {
+        "path": "docs/specs/backend-specialist/contracts/f3-atlas.md",
+        "blob": "70e01da71bd329573adba05fce3188e29c04e802",
+        "bytes": 30239,
+        "sha256": "40a2b7bea6ace98803932f211b114074fda661be85485f745551fcf6df6f5ee8"
+      },
+      {
+        "path": "docs/specs/backend-specialist/contracts/f4-work-result.md",
+        "blob": "914c23b19198a2883b53305ebaaee708f3283dda",
+        "bytes": 31065,
+        "sha256": "aec9612a271987a23ff36fbcb11d0f3c6696e2ed06e97cb19e40675362aeadce"
+      },
+      {
+        "path": "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+        "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+        "bytes": 67665,
+        "sha256": "0916063bb97efbc71c210f931459ced292421cc0cdb2b4e32c0141ec68dc068b"
+      }
+    ],
+    "registry": {
+      "path": "script/archive-scopes.json",
+      "blob": "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6",
+      "sha256": "24cef3f8f0743b09b0cf366d9b80cd345e4baf70b2d36d45ea31699ca1033a6c",
+      "bytes": 1256
+    },
+    "readerInventoryExhaustive": false
+  },
+  "navigationFinding": {
+    "type": "bounded-index-gap",
+    "path": "docs/specs/backend-specialist/research/README.md",
+    "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+    "finding": "The research register explicitly lists R01-R64. The current subtree also contains R65, R66 and R67; charter-draft.md cites these by their logical research identifiers rather than full filenames.",
+    "affectedPaths": [
+      "docs/specs/backend-specialist/research/65-system-prompt-practice.md",
+      "docs/specs/backend-specialist/research/66-persona-evidence.md",
+      "docs/specs/backend-specialist/research/67-backend-prompt-requirements.md"
+    ],
+    "orphanClaim": false,
+    "proposal": "If root freezes a documentation-only follow-up, add the three report links to the existing register while preserving every report body, date, supersession note and role boundary. This receipt does not authorize or perform that edit."
+  },
+  "historicalLocatorNote": "Several registered reader lines retain pre-relocation specs/backend-specialist or S/specs locators. They are recorded as historical references and logical identifiers, not asserted to be current physical paths. Rewriting a historical source locator is outside this read-only classification.",
+  "relatedHandoffFinding": {
+    "path": "docs/specs/backend-specialist/session-state-2026-10-08.md",
+    "blob": "e3eb799c9cc4d1d74bdd59ebb233e7573c966ede",
+    "disposition": "retain-dated-superseded-snapshot",
+    "basis": "Its current preamble explicitly redirects execution/publication state to the landing update in session-resume-2026-10-08.md and forbids treating old pending work as current tasks.",
+    "classificationScope": "This positive finding does not classify all 25 sibling documents or complete the remaining nominal inventory."
+  },
+  "limits": [
+    "Classification uses current source ownership, document authority statements and positive references from this bounded read-set. It is not a new technical review of the 67 reports' third-party claims.",
+    "Source bodies were retrieved and hashed as text; no product, tests, generators or external links were executed or re-qualified.",
+    "No registry/product mutation, archive removal, external retention transfer or external restore occurred.",
+    "All 4506 existing retain-recovery members remain untouched; an ephemeral Actions artifact is not durable retention.",
+    "The 78 members were already in a declared primary scope, so they do not subtract from the 3440 nominal-unscoped count. Campaign classification separately covers42 of those; other nominal candidates remain pending."
+  ],
+  "semanticClassificationComplete": false,
+  "productChanges": 0,
+  "refCreated": false
+}

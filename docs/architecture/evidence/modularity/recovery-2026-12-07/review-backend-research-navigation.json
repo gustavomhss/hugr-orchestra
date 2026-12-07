@@ -1,0 +1,49 @@
+{
+  "reviewer": "/root",
+  "sourceCommit": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+  "parent": "06b91c1fbefb8ab34ff6868296903e3734040e13",
+  "tree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+  "sourcePath": "docs/specs/backend-specialist/research/README.md",
+  "preimage": {
+    "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+    "sha256": "b810d3212723dec991664ace4209c153a163c7e98b95f48f1941d8831f6e832c",
+    "bytes": 36047
+  },
+  "postimage": {
+    "blob": "8c302860c2f63e21c17a743075091d2ad7295d52",
+    "sha256": "50a72cb59d2743b73623df3848ae4ffde72fde8042747c1330b52a0e69ec527a",
+    "bytes": 36413
+  },
+  "addedLines": 3,
+  "removedLines": 0,
+  "addedBytes": 366,
+  "exactInsert": true,
+  "exactInverse": true,
+  "remainingBytesPreserved": true,
+  "status": "APPROVED_SOURCE_NAVIGATION",
+  "linkPins": [
+    {
+      "path": "README.md",
+      "blob": "8c302860c2f63e21c17a743075091d2ad7295d52",
+      "mode": "100644"
+    },
+    {
+      "path": "65-system-prompt-practice.md",
+      "blob": "f3a5acb638f28fcee7967e9131962264e6b39686",
+      "mode": "100644"
+    },
+    {
+      "path": "66-persona-evidence.md",
+      "blob": "6e3febc7d02bf072d33ca065fa1dd8ae37832909",
+      "mode": "100644"
+    },
+    {
+      "path": "67-backend-prompt-requirements.md",
+      "blob": "97fcf264830aa8564a904166795b577279a6a18c",
+      "mode": "100644"
+    }
+  ],
+  "checkedAllLinks": true,
+  "checkedMode": true,
+  "checks": 15
+}

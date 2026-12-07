@@ -19,7 +19,7 @@ const HOSTS = [
   "static.rust-lang.org",
   "static.crates.io",
 ]
-const SKILLS = (await fs.readdir(path.resolve(import.meta.dirname, "../../../modules/specialists/backend/skills"), { withFileTypes: true }))
+const SKILLS = (await fs.readdir(path.resolve(import.meta.dirname, "../../../modules/backend-toolkit/skills"), { withFileTypes: true }))
   .filter((entry) => entry.isDirectory()).map((entry) => entry.name).toSorted()
 const packs = Object.values<BackendToolkitManifest.Pack>(BackendToolkitManifest.ENGINES)
 const runtimes = Object.values(BackendToolkitManifest.RUNTIMES)
@@ -109,14 +109,17 @@ describe("backend toolkit packs", () => {
     )
     expect(invalid.map((pack) => pack.id)).toEqual([])
     // script/toolkit-pack.ts leaves TODO-PIN wherever it cannot fill a pin, in code, comments or data files.
-    const dir = path.join(import.meta.dir, "../src/backend-toolkit/packs")
+    const dir = path.join(import.meta.dir, "../../../modules/backend-toolkit/src/packs")
     const files = await Array.fromAsync(new Bun.Glob("*").scan(dir))
-    expect(files).toContain("index.ts")
+    expect(files.length).toBeGreaterThan(0)
+    const catalog = path.join(dir, "../catalog.ts")
+    expect(await Bun.file(catalog).exists()).toBe(true)
     const shared = path.join(import.meta.dir, "../src/toolkit/packs")
     const sharedFiles = await Array.fromAsync(new Bun.Glob("*").scan(shared))
     expect(sharedFiles.filter((file) => file.endsWith(".ts"))).toHaveLength(19)
     expect(sharedFiles.filter((file) => file.endsWith(".notices.json"))).toHaveLength(3)
     const unfilled = await Promise.all([
+      Bun.file(catalog).text().then((source) => source.includes("TODO-PIN") ? ["catalog.ts"] : []),
       ...files.map(async (file) => ((await Bun.file(path.join(dir, file)).text()).includes("TODO-PIN") ? [file] : [])),
       ...sharedFiles.map(async (file) => ((await Bun.file(path.join(shared, file)).text()).includes("TODO-PIN") ? [`toolkit/packs/${file}`] : [])),
     ])

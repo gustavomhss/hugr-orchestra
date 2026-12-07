@@ -5,16 +5,16 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "c1712fc9212ee333c1c6d767b79755419fb2e001",
-    "tree": "08b0adb458dcf949fe8f328df8d6b60fc4a933a8",
+    "sha": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "tree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
     "parents": [
-      "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+      "06b91c1fbefb8ab34ff6868296903e3734040e13"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "28158ae2e53ce8533dc802842df97411038d571b",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
     "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
-    "contractBlob": "c3ab897189be206cea064316fe71f071516c93bf",
-    "status": "B_SOURCE_AUTHORSHIP_AND_FINAL_WORKFLOW_AUTHORSHIP_AUTHORIZED"
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "REVIEWED_B_SOURCE_AND_NAVIGATION_INTEGRATED_READY_FOR_SCOPED_GENERATION"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -32,10 +32,14 @@
     "Read-only artifact recovery verified both input ZIPs, required members and all 72 transport frames; no tests repeated",
     "All 53 nominal retired-SQLite references in 13 files classified from 11 fully fetched, pinned bodies",
     "Independent Backend skill/source review approved 132 paths (647 checks); two producer additions approved (58 checks)",
-    "Final Linux workflow identity contract frozen and independently reviewed before authorship"
+    "Final Linux workflow identity contract frozen and independently reviewed before authorship",
+    "All 218 Backend Toolkit source writers independently approved and integrated; corrected pack-reader assertion includes a non-empty directory check",
+    "Latest dev reconciliation preserved 22 incoming Atlas paths; all 218 Backend source pins and the central contract verified after composition",
+    "Three missing research-index rows frozen, independently reviewed, inserted and published with exact inverse and unchanged destinations",
+    "Recovered A36 cache witness source template independently approved; actual bindings and Linux execution remain pending",
+    "Bounded positive-reader classification retained 42 campaign members, 423 Relay candidates and 78 already-scoped Backend research files"
   ],
   "pending": [
-    "Complete and independently review the remaining Backend generator/test sources and composed 218-path source delta",
     "Linux-only generation of six B derived outputs and scoped compatibility qualification",
     "Preload-cache runtime hash witness after final source inputs settle",
     "90-C complete current file and recovery classification",
@@ -43,7 +47,8 @@
     "Real authorized review of the concrete final protected-path set; recompute after all additions",
     "Final complete cold Linux and fresh installed Linux gates; integration only after green",
     "Integrate the two reviewed final qualification workflows before fixing the final candidate identity",
-    "Complete the explicit cross-version and recovery 90-B obligations separately from fresh installed coverage"
+    "Complete the explicit cross-version and recovery 90-B obligations separately from fresh installed coverage",
+    "Canonical Nix final-batch preparation, actual measurement/hash checkpoint/verify evidence and execution scope; preserve owner-held admission and all three tree-sitter probes"
   ],
   "environment": {
     "localExecutor": "offline",
@@ -55,13 +60,31 @@
     "commit": "0e93a454313ed33d89ed390d1eb6eea100a3b43f",
     "blob": "f78d6e3ce656789357088a890fba7de1264db660",
     "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
-    "status": "CENTRALLY_FROZEN_SOURCE_AUTHORSHIP_IN_PROGRESS",
+    "status": "REVIEWED_SOURCE_INTEGRATED_DERIVED_AND_RUNTIME_PENDING",
     "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
     "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
     "independentReviewCommit": "6c4347f7aa7c4586c0e6cdbd7c436e1f9553505a",
     "sourceWriters": 218,
     "extraReader": ".orchestra/skills/maestro-ownership/SKILL.md",
-    "productAndCentralPaths": 225
+    "productAndCentralPaths": 225,
+    "finalAuthorSource": "42afceb450cc4cd9423ecb45036b7ad20d07092a",
+    "integratedSource": {
+      "sha": "2137d652c8486396610f6a1973706d985e4f8bb8",
+      "tree": "2e4ecfc7f4ea62016804c83f55eedb4bd3006ce9",
+      "parent": "c1712fc9212ee333c1c6d767b79755419fb2e001",
+      "reviewSource": "42afceb450cc4cd9423ecb45036b7ad20d07092a",
+      "changedPaths": 218,
+      "centralPreserved": "c3ab897189be206cea064316fe71f071516c93bf",
+      "qualified": false
+    },
+    "authorManifest": {
+      "blob": "2c6facc897e08b24f4c98255c4767a337c612ac0",
+      "sha256": "6add95b46e21c01fc4ec1189cf4676f94b97b9c78adec5ac574abeab905d4fc1"
+    },
+    "authorElements": {
+      "blob": "1173c06d880f61cb66325c2ba1fd1b09595da18a",
+      "sha256": "06682625ec4080e6adb99ceff89b112c4e45c72ba23831313b86c0bb1aa4d32b"
+    }
   },
   "humanExercise": {
     "path": "docs/architecture/evidence/modularity/cold-human-exercise.md",
@@ -105,10 +128,23 @@
     "source82": {
       "commit": "7ed79593758f3356946dfdbaaab754c8b4c14e3d",
       "tree": "20320b5c14fd2b2d945e7a0b4f41450ddbcc9604",
-      "status": "PARTIAL_REVIEW_SOURCE_NOT_PUBLISHED"
+      "status": "SUPERSEDED_REVIEW_ONLY_NOT_PUBLISHED"
     },
     "sourceReviewOnly": true,
-    "noDerivedOutputAuthored": true
+    "noDerivedOutputAuthored": true,
+    "core80": {
+      "review": "06638e8b28b979575d22b733f51d579f65702e08",
+      "blob": "2fe68b6c07ba15b30761753182ea36f78446a3e1",
+      "checks": 360,
+      "status": "APPROVED_CORRECTED_SOURCE"
+    },
+    "generation4": {
+      "source": "42afceb450cc4cd9423ecb45036b7ad20d07092a",
+      "review": "6d6100ae2942d637a543930c47f26cc3b1b07a1d",
+      "blob": "5bead7f9d53a696f9295fb00805a04768330c127",
+      "checks": 273,
+      "status": "APPROVED_SOURCE_RUNTIME_NOT_RUN"
+    }
   },
   "historyInventory": {
     "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
@@ -116,7 +152,14 @@
     "currentNominalUnscoped": 3440,
     "semanticClassificationComplete": false,
     "archivalRemoval": false,
-    "externalRestoreVerified": false
+    "externalRestoreVerified": false,
+    "boundedNominalClassifications": {
+      "campaign": 42,
+      "relay": 423,
+      "remaining": 2975
+    },
+    "backendResearchAlreadyScoped": 78,
+    "classificationIsSourceOnly": true
   },
   "finalWorkflowFreeze": {
     "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
@@ -133,5 +176,36 @@
     ],
     "independentReview": "Approved before publication; both new workflows must be part of final P before execution",
     "finalRunsLaunched": false
+  },
+  "devReconciliation": {
+    "sha": "10c9f22a1837c43ab1d931201a3bb770454862fa",
+    "tree": "0178c13c90df7726560b0d7136c6cf5080acd7d8",
+    "parents": [
+      "2137d652c8486396610f6a1973706d985e4f8bb8",
+      "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+    ],
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "incomingPaths": 22,
+    "overlaps": 0
+  },
+  "navigationCorrection": {
+    "freeze": "06b91c1fbefb8ab34ff6868296903e3734040e13",
+    "source": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "reviewer": "/root",
+    "checks": 15,
+    "addedLines": 3,
+    "mode": "100644",
+    "status": "APPROVED_AND_PUBLISHED"
+  },
+  "cacheWitness": {
+    "source": "ce993ac640eb194b0b4d095fb38d6ff88ee11a7c",
+    "workflowBlob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+    "status": "SOURCE_TEMPLATE_APPROVED_FINAL_BINDING_AND_EXECUTION_PENDING"
+  },
+  "finalQualificationDependencies": {
+    "linuxCallerSigning": "Functional Linux target through unchanged canonical reusable workflows; original multi-platform planner unchanged",
+    "nix": "Canonical source-bound verify evidence required; no extracted substitute",
+    "ninetyB": "Cross-version isolated lifecycle design pending",
+    "heavyRunsLaunched": false
   }
 }

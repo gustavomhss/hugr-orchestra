@@ -3180,3 +3180,42 @@ Both paths are absent from the 48-entry workflow directory at `bee0f6fa6c50f75b9
 **Fresh installed Linux contract.** Call the current canonical producer and installed consumer without modifying their wrappers, identity checks or policies. Cover the declared Linux x64 AppImage, deb and rpm formats in their actual VM environments; preserve packaging, fuses, trust, logs, persistence and zero journey retries. Record the actual source, tree, artifact digests and scope, with a strict aggregate. Clean installation and a same-version close/reopen do not establish cross-version upgrade, downgrade or full recovery. Those remaining 90-B scenarios require their own explicit design, artifacts and execution evidence.
 
 **Boundaries and review.** Helpers and receipts created during execution belong in runner temporary directories. No product source, canonical reusable workflow, lockfile, registry, test policy, retry allowance, approval mechanism or user installation/data is changed by these two additions. Exact workflow bodies require independent review before integration. No heavy final run is authorized before the fully composed candidate is ready. A later dev change must be preserved, reviewed and incorporated before a new final identity is fixed. Protected-path review and the real unfamiliar-human 90-E exercise remain distinct requirements.
+
+
+## 90-C bounded Backend research navigation freeze — 7 December 2026
+
+This amendment authorizes exactly one documentation writer after this freeze:
+`docs/specs/backend-specialist/research/README.md`, mode `100644`.
+The source parent is `10c9f22a1837c43ab1d931201a3bb770454862fa`, tree
+`0178c13c90df7726560b0d7136c6cf5080acd7d8`, with the incoming `dev@4910c1dc029c111edc6bfd91c2c490cef9d4ed74`
+changes preserved. The 218 reviewed Backend Toolkit source writers are integrated;
+their six derived outputs and Linux scoped qualifications remain pending. This
+amendment changes no product writer, generated output, runtime policy or test lane.
+
+The README preimage is Git blob `ca1917ccdcf41fcf901db9a1375d7e2c228c86d1`,
+SHA-256 `b810d3212723dec991664ace4209c153a163c7e98b95f48f1941d8831f6e832c`,
+36047 UTF-8 bytes. Its numbered research index currently ends at R64, although
+the three following reports already exist and are referenced by current charter
+work. Insert exactly these three rows immediately after the unique R64 index row:
+
+| R65 | System-prompt practice for an implementation specialist | [65-system-prompt-practice.md](65-system-prompt-practice.md) |
+| R66 | Persona evidence and specialist identity design | [66-persona-evidence.md](66-persona-evidence.md) |
+| R67 | Runtime composition and charter requirements | [67-backend-prompt-requirements.md](67-backend-prompt-requirements.md) |
+
+Preserve every existing README byte, including the blank line after the index.
+The three linked files are inputs only and must remain unchanged:
+
+| Input in the same directory | Git blob | SHA-256 | UTF-8 bytes |
+| --- | --- | --- | ---: |
+| `65-system-prompt-practice.md` | `f3a5acb638f28fcee7967e9131962264e6b39686` | `13f942c7d64b9282ee2571a388749b5a4ec61641809b022c11be10b7405b0276` | 32774 |
+| `66-persona-evidence.md` | `6e3febc7d02bf072d33ca065fa1dd8ae37832909` | `e759e182ed8382212f6ed98e8d8f7b56dc6ee19e821e4919cd147457e2514148` | 33766 |
+| `67-backend-prompt-requirements.md` | `97fcf264830aa8564a904166795b577279a6a18c` | `8c484efd9298d04a65ec439d8d0ae63e2fd71cea95f37c6f5f31edff0edb307e` | 32842 |
+
+Independent review must verify the exact three-line insertion, the unique
+insertion point, preserved remainder and mode, and that all three relative links
+resolve to those existing inputs. This navigation correction warrants no product
+test or heavy matrix. It does not convert retained research history into execution
+evidence and does not complete the other 90-C history, external recovery,
+protected-path review or real unfamiliar-human 90-E requirements. Integrate the
+reviewed correction before fixing the candidate for subsequent Linux generation
+and qualification.

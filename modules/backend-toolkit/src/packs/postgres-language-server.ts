@@ -1,5 +1,4 @@
-import type { PinnedArtifact } from "../../pinned-artifact"
-import type { Pack } from "../manifest"
+import type { Artifact, Pack } from "../manifest"
 
 // Pins are the GitHub release assets' sha256 digests in SRI form. The release also ships the same CLI under its old
 // name, `postgrestools`; the pack pins the current `postgres-language-server` assets.
@@ -7,7 +6,7 @@ const VERSION = "0.27.1"
 
 const target = (
   triple: string,
-  integrity: PinnedArtifact.Artifact["integrity"],
+  integrity: Artifact["integrity"],
   executable = "postgres-language-server",
 ) => ({
   artifact: {

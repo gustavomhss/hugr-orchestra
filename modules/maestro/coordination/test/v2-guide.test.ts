@@ -42,7 +42,7 @@ test("every app, package and module is covered by a guide leaf with its own head
   const all = units()
   expect(all.length).toBeGreaterThanOrEqual(25)
   expect(all).toEqual(
-    expect.arrayContaining(["apps/desktop", "packages/core", "modules/maestro/coordination", "modules/engine-adapters/claude-code", "modules/specialists/backend"]),
+    expect.arrayContaining(["apps/desktop", "packages/core", "modules/maestro/coordination", "modules/engine-adapters/claude-code", "modules/backend-toolkit"]),
   )
   const covered = leaves.flatMap((leaf) => {
     const list = covers(leaf.text)

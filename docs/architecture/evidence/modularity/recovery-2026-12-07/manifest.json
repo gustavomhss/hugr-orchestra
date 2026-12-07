@@ -1,16 +1,16 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "c1712fc9212ee333c1c6d767b79755419fb2e001",
-    "tree": "08b0adb458dcf949fe8f328df8d6b60fc4a933a8",
+    "sha": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "tree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
     "parents": [
-      "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+      "06b91c1fbefb8ab34ff6868296903e3734040e13"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "28158ae2e53ce8533dc802842df97411038d571b",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
     "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
-    "contractBlob": "c3ab897189be206cea064316fe71f071516c93bf",
-    "status": "B_SOURCE_AUTHORSHIP_AND_FINAL_WORKFLOW_AUTHORSHIP_AUTHORIZED"
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "REVIEWED_B_SOURCE_AND_NAVIGATION_INTEGRATED_READY_FOR_SCOPED_GENERATION"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -20,9 +20,24 @@
       "bytes": 7505
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-research-navigation-source.json",
+      "sha256": "a4d2c399ff356e10f05eb35614f123cb68acc2ea3b5a0c25dbe27d02799a297b",
+      "bytes": 3555
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
       "sha256": "f201730d7a4baecaa26fa60c8f418717faeddf913400022486d4808aa788f5cc",
       "bytes": 15208
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-backend-research-classification.json",
+      "sha256": "2bf9a82b95bec0d06f34ce74b926e3416e52d84918597c1f5b486d79395b347e",
+      "bytes": 191379
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-campaign-history-classification.json",
+      "sha256": "d3abb25545a6f14b70e5bbde5e7e2d098e244c325c7be4fe3a6ef8dbbbe7714f",
+      "bytes": 88713
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-history-inventory.json",
@@ -30,9 +45,19 @@
       "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-relay-history-classification.json",
+      "sha256": "54f28ec37078a2fbaf68f410a488f0f46773590da309e7aa4cb5cc0d101afa44",
+      "bytes": 423608
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
       "sha256": "1d3853029f0d565edb5fb90724d015b1503f10614829c5e62ac185254aae4c36",
       "bytes": 1989
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-qualification-source-decisions.json",
+      "sha256": "22d8abf1f9e5c41a64cda73e7d9e814827b88e235c7870533869c7e76c2f35a5",
+      "bytes": 3760
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/hosted-source-fixtures.json",
@@ -45,9 +70,24 @@
       "bytes": 7551
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preload-cache-template.workflow.json",
+      "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+      "bytes": 47041
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-reader-corrected.json",
       "bytes": 10042,
       "sha256": "1d2dba58d2c127b02dbe09a4145edf78d1a3d6281504a283cd327405c11e8d30"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
+      "sha256": "e72f6df756ccf3e4bba796853d3fd131d9e2bf2d6e977e83551248f4d187ae42",
+      "bytes": 3388
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation.json",
+      "sha256": "9abfb7f74399a20b3a4d23700ea943dcf34ee4d842372a351886af62e89b4d12",
+      "bytes": 1434
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
@@ -55,9 +95,24 @@
       "bytes": 1033
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-preload-cache-template.json",
+      "sha256": "9c725015d92d75195c66f40761a98050671edda4a9c152a453543cae4e0b4939",
+      "bytes": 13815
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
       "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
       "bytes": 2795
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-core-source.json",
+      "sha256": "2be19838bbe1fa7c1eb677952727252b0e2f41195953df4417ca9c5fdf267370",
+      "bytes": 123661
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-generation-source.json",
+      "sha256": "cfeb4253598ef79aa5c2b8e36c256ecc0268363ebf3065428a096b7b3f4e0aa3",
+      "bytes": 187807
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-producers-source.json",
@@ -86,8 +141,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "7f7b1879ae63582720afb4aafd66e8a414dfeb90811cac8821ac66bd41bc9f95",
-      "bytes": 6047
+      "sha256": "6db948fa774c0e4ec7311652d8750371d8ce20875cfca866215348d9dce275d1",
+      "bytes": 9554
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -110,9 +165,24 @@
       "bytes": 25423
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-source-elements.json",
+      "sha256": "06682625ec4080e6adb99ceff89b112c4e45c72ba23831313b86c0bb1aa4d32b",
+      "bytes": 38614
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-source-integration.json",
+      "sha256": "72be4d47b7a030b2aa0d62e7d9580c1562bad73941605f0e1519a4737d6f3a38",
+      "bytes": 42295
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-source-manifest.json",
+      "sha256": "6add95b46e21c01fc4ec1189cf4676f94b97b9c78adec5ac574abeab905d4fc1",
+      "bytes": 417809
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-shared-linux.json",
-      "sha256": "139a12eece3c0c026c1cb28c9a28fae878bd45daebd701196719983d55eebe56",
-      "bytes": 15145
+      "sha256": "afbaad500f8d52ca0ba69b91c93972d6292b502c5e8d3a7f2c1674798b16fa95",
+      "bytes": 15529
     }
   ]
 }

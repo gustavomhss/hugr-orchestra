@@ -557,7 +557,15 @@
     "./installation/ripgrep": "./src/installation/ripgrep.ts",
     "./test/omni-control": "./test/omni-control.ts",
     "./project-copy": "./src/project-copy.ts",
-    "./host/session-execution": "./src/host/session-execution.ts"
+    "./host/session-execution": "./src/host/session-execution.ts",
+    "./toolkit/manifest": "./src/toolkit/manifest.ts",
+    "./toolkit/packs/actionlint": "./src/toolkit/packs/actionlint.ts",
+    "./toolkit/packs/ast-grep": "./src/toolkit/packs/ast-grep.ts",
+    "./toolkit/packs/gitleaks": "./src/toolkit/packs/gitleaks.ts",
+    "./toolkit/packs/kubeconform": "./src/toolkit/packs/kubeconform.ts",
+    "./toolkit/packs/squawk": "./src/toolkit/packs/squawk.ts",
+    "./toolkit/runtimes/node": "./src/toolkit/runtimes/node.ts",
+    "./toolkit/runtimes/go": "./src/toolkit/runtimes/go.ts"
   },
   "imports": {
     "#sqlite": {

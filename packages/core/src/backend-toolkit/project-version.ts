@@ -4,7 +4,9 @@ import path from "path"
 import { lstat, readFile, realpath } from "fs/promises"
 import matter from "gray-matter"
 import { Effect, Schema } from "effect"
-import openapiGenerator from "./packs/openapi-generator"
+import { ENGINES } from "./manifest"
+
+const openapiGenerator = ENGINES["openapi-generator"]
 
 export class Blocked extends Schema.TaggedErrorClass<Blocked>()("BackendToolkitProject.Blocked", {
   reason: Schema.String,
