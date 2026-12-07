@@ -46,7 +46,9 @@ export function AtDialog(props: {
     setState("discard", true)
     queueMicrotask(() => guard?.focus())
   }
-  const backdrop = backdropDismiss((target) => requestClose(() => target.close()))
+  // Clear the owner in this event; waiting for native close leaves a closed sheet
+  // that can consume an immediate request to reopen the same form.
+  const backdrop = backdropDismiss(() => requestClose(props.onClose))
   onMount(() => {
     dialog.showModal()
     dialog.querySelector<HTMLElement>("textarea, input")?.focus()
@@ -71,11 +73,11 @@ export function AtDialog(props: {
         on:keydown={(event) => {
           if (event.key !== "Escape" || event.defaultPrevented) return
           event.preventDefault()
-          requestClose(() => dialog.close())
+          requestClose(props.onClose)
         }}
         onCancel={(event) => {
           event.preventDefault()
-          requestClose(() => dialog.close())
+          requestClose(props.onClose)
         }}
         onClose={() => {
           if (!lifecycle.disposing) props.onClose()
@@ -97,7 +99,7 @@ export function AtDialog(props: {
               type="button"
               class="mx-link atk-dialog-close"
               aria-label={language.t("orchestra.atlas.sheets.close")}
-              onClick={() => requestClose(() => dialog.close())}
+              onClick={() => requestClose(props.onClose)}
             >
               <Icon name="close" />
             </button>

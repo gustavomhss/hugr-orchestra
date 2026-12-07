@@ -57,7 +57,6 @@ const review = Schema.decodeUnknownSync(AtlasReview)({
 for (const width of [1440, 390]) {
   for (const theme of ["light", "dark"] as const) {
     test(`Atlas modal forms retain identity, drafts and focus at ${width}px ${theme} @production-channel`, async ({ page }, testInfo) => {
-      test.setTimeout(240_000)
       if (!process.env.CI) throw new Error("Run Atlas modal captures through GitHub Actions test-ci, not locally")
       expect(testInfo.config.metadata.bundle).toBe("production")
       const variant = { width, height: 900, theme }

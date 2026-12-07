@@ -149,6 +149,9 @@
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.8;
 }
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .mx-note[role="status"] {
+  margin-block-end: 16px;
+}
 .atlas-workbench[data-atlas-experience="2"] .mx-dialog .atk-writing-as {
   gap: 16px;
   margin-block: 20px;
