@@ -279,9 +279,11 @@ it.live.skipIf(windows)("a real Bash call acquires an external engine and read c
           sandbox: { enabled: true, readRoots: [f.project], denyPaths: [f.root], unconfinedFallback: false },
         }),
       )
-      expect(denied.output?.structured).toMatchObject({ exit: expect.any(Number) })
-      expect(denied.output?.structured).not.toMatchObject({ exit: 0 })
-      expect(JSON.stringify(denied)).not.toContain("backend-fixture hello")
+      const detail = JSON.stringify(denied)
+      const exit = denied.output?.structured?.exit
+      expect(typeof exit, detail).toBe("number")
+      expect(exit, detail).not.toBe(0)
+      expect(detail).not.toContain("backend-fixture hello")
     })).pipe(f.within)
     expect(f.hits).toEqual(["/sqlc"])
     expect(yield* Effect.promise(() => fs.readFile(f.sentinel, "utf8"))).toBe("synthetic-private-control")

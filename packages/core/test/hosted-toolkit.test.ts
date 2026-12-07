@@ -192,7 +192,7 @@ it.live("toolkit preparation does not bypass the hosted sandbox's existing fail-
       Effect.exit,
     )
     expect(refusal(blocked)).toMatchObject({ _tag: "ToolSafety.Denied", reason: "sandbox-unix-socket-invalid-grants" })
-    expect(profile.sandbox?.allowedUnixSockets).toBe("invalid")
+    expect(profile.sandbox?.allowedUnixSockets as unknown).toBe("invalid")
     expect(ToolSafetySandbox.environment({ BACKEND_TOOLKIT_BIN: "untrusted" })).not.toHaveProperty("BACKEND_TOOLKIT_BIN")
   }), 30_000,
 )
