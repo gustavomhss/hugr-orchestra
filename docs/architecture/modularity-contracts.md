@@ -2656,3 +2656,23 @@ These are three distinct recovery changes with an exact three-file product write
 ## Acceptance
 
 Require independent source review, exact inverse reconstruction of each original blob, and Linux qualification. Repeat the canonical App and Script typechecks; also run the required UI typecheck for the A40 public asset owner. Exercise the Deno version helper with its pinned version, wrong versions and empty output without changing the runtime policy. Run the canonical six-case bootstrap command and its unchanged exact TAP assertions under both Node 20.19.0 and 24.15.0 with no installed dependencies. Keep every prior failure and every independent green receipt. The final cold Linux caller must be regenerated from this corrected canonical workflow and still run the complete discovered suite, with no cached pass reuse. No test body, skip, retry, timeout, guard or ledger change is authorized.
+
+## Linux native fixture recovery — musl C compiler input
+
+Frozen source parent: `23fb4498f8221a8e9c45dfcb6bc2bd93f7bca98e`, tree `6753513ebbbf061ef0cd7a276534c2fff867f41d`; incorporated dev `c73a3e02d1e444a2cac4ff3506c5b71dc263d15f`. This amendment authorizes only the bounded source change below after this contract commit.
+
+### Observed failure and preserved evidence
+
+Linux qualification run `47891793732`, snapshot `705257688b657dff0cc24a6400bf759956e71d7a`, exercised the composed product `70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9`. Both glibc hosts passed. The native Alpine x64 and arm64 artifact suites each reported 10 pass / 19 fail with `tcc: error: library 'c' not found` when the actual `artifactPosixShim` invoked Bun's C compiler. The separate actual syscall-based recovery witness passed all four cases on each musl host. Preserve the original failure; neither those recovery successes nor a fixture change is a substitute for the complete native suite.
+
+The canonical fixture installs runtime C++ dependencies but omits the musl development linker inputs required by the unchanged Bun C compilation. The bounded correction is to supply those inputs inside the test image.
+
+### Exact write set and invariants
+
+Only `.github/workflows/artifact-native.yml`, inspected Git blob `d18645ea4a9888998d188ea7012542b1bd310818`: replace the single Dockerfile line `RUN apk add --no-cache libstdc++ libgcc` with `RUN apk add --no-cache libstdc++ libgcc musl-dev`. Preserve every other byte. No product ABI, syscall implementation, libc selection, native test, assertion, runner architecture, deadline, retry, environment admission, readonly mount or network-isolation change.
+
+The Alpine 3.20 image digest, Bun 1.3.14 download hashes, actual musl 1.2.5 gate and negative check for the unavailable legacy renameat2 symbol remain unchanged. If providing musl-dev changes the observed libc version or exposes a further failure, retain that failure and investigate it; do not relax the gate.
+
+### Qualification and review
+
+Independent source review must confirm the exact one-line delta. A reviewed Linux-only qualification snapshot may carry the same one-line Docker fixture correction alongside its existing source admission and A35 witness. Run all four native Linux cells (x64/arm64 musl and x64/arm64 glibc with foreign musl), the complete canonical native artifact suites and all four actual A35 publication/refusal controls per cell. Require each actual outcome and unchanged tracked product. No local product execution and no macOS/Windows qualification claim. Final full cold Linux, fresh installed Linux and reviewer-owned protected-path approval remain required before merge.
