@@ -4,7 +4,7 @@ import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
 import { ExplorerNodeCard, type ExplorerNodePort } from "./explorer-node-card"
-import { explorerWireStyle } from "./exploration-wire"
+import { allocateExplorerWireStyles, explorerWireStyle } from "./exploration-wire"
 import { ExplorerObjectInspector } from "./exploration-inspector"
 import { AtlasIdentityValue } from "./exploration-identity"
 import { ExplorerObjectRelations, ExplorerPagination, ExplorerRelations } from "./exploration-relations"
@@ -54,6 +54,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
   )
   const relations = () => projection().relations
   const wireOrigins = createMemo(() => new Set(relations().filter((edge) => edge.relation === "depends-on").map((edge) => edge.from)))
+  const wireStyles = createMemo(() => allocateExplorerWireStyles([...wireOrigins()]))
   const selectedEdge = createMemo(() => relations().find((edge) => edge.id === selectedRelation()))
   const selectedNode = () => props.requestedObjectId ?? view.activeNode ?? props.selection?.node.id
   const unavailableObject = createMemo(() => {
@@ -739,6 +740,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                             detailLevel={detailLevel()}
                             presentation="map"
                             origin={wireOrigins().has(item.id)}
+                            wireStyle={wireStyles().get(item.id)}
                             ports={nodePorts().get(item.id)}
                             owners={props.getDetail?.(item.id)?.owners}
                             onSelect={selectNode}
@@ -767,7 +769,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       </defs>
                       <For each={map.view.paths}>
                         {(edge) => {
-                          const signature = createMemo(() => explorerWireStyle(edge.from))
+                          const signature = createMemo(() => wireStyles().get(edge.from) ?? explorerWireStyle(edge.from))
                           return (
                             <g
                               role="button"
@@ -778,6 +780,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                               data-wire-origin={edge.from}
                               data-wire-tone={signature().tone}
                               data-wire-pattern={signature().pattern}
+                              data-wire-collision={signature().collision ? "true" : undefined}
                               data-selected={edge.selected ? "true" : undefined}
                               style={{
                                 "--atmap-origin-stroke": `var(--atmap-wire-${signature().tone})`,
@@ -875,6 +878,12 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                       <dl class="atv-map-guide-counts">
                         <div><dt>{language.t("orchestra.atlas.v2.consumers")}</dt><dd>{props.consumers.length}</dd></div>
                         <div><dt>{language.t("orchestra.atlas.v2.dependencies")}</dt><dd>{props.dependencies.length}</dd></div>
+                        <Show when={presentation() === "map"}>
+                          <div>
+                            <dt>{language.t("orchestra.atlas.exploration.canvas.connections")}</dt>
+                            <dd>{map.view.paths.length}/{map.view.eligiblePaths}</dd>
+                          </div>
+                        </Show>
                       </dl>
                       <Show when={presentation() === "map"}>
                         <p>{language.t("orchestra.atlas.exploration.canvas.originStyle")}</p>
@@ -902,6 +911,13 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                           })}
                         </p>
                       </Show>
+                      <Show when={map.view.omittedPaths > 0}>
+                        <p class="atv-map-wire-omission" role="status">
+                          {language.plural("orchestra.atlas.exploration.canvas.connectionsOmitted", map.view.omittedPaths, {
+                            n: map.view.omittedPaths,
+                          })}
+                        </p>
+                      </Show>
                     </div>
                   </details>
                   <span class="atv-map-counts">
@@ -911,6 +927,20 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
                     <span>
                       {language.t("orchestra.atlas.v2.dependencies")} <b>{props.dependencies.length}</b>
                     </span>
+                    <Show when={presentation() === "map"}>
+                      <span
+                        class="atv-map-wire-count"
+                        data-rendered-wires={map.view.paths.length}
+                        data-eligible-wires={map.view.eligiblePaths}
+                        data-omitted-wires={map.view.omittedPaths}
+                        title={language.t("orchestra.atlas.exploration.canvas.connectionsRendered", {
+                          rendered: map.view.paths.length,
+                          eligible: map.view.eligiblePaths,
+                        })}
+                      >
+                        {language.t("orchestra.atlas.exploration.canvas.connections")} <b>{map.view.paths.length}/{map.view.eligiblePaths}</b>
+                      </span>
+                    </Show>
                   </span>
                   <RelationCoverage coverage={props.read.coverage} compact />
                 </footer>
@@ -1001,6 +1031,7 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
           <ExplorerRelations
             relations={relations()}
             nativeEdges={props.catalogEdges}
+            wireStyles={wireStyles()}
             selectedId={selectedRelation()}
             candidateIds={view.relationCandidates}
             nodes={nodes()}

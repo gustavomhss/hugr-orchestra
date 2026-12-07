@@ -5,6 +5,7 @@ import { Icon } from "../kit/chips"
 import { ReadContext, RelationCoverage } from "./read-context"
 import { explorerPage, explorerRelationId, explorerWithin } from "./exploration"
 import { ExplorerWireSwatch } from "./explorer-wire-swatch"
+import type { ExplorerWireStyle } from "./exploration-wire"
 import type { ExplorerNativeRelation, ExplorerRelation } from "./exploration"
 import type { AtlasCoverageView, AtlasExplorerNode, AtlasReadView, AtlasSourceReference } from "./types"
 
@@ -13,6 +14,7 @@ export function ExplorerRelations(props: {
   selectedId?: string
   candidateIds?: readonly string[]
   nativeEdges?: readonly ExplorerNativeRelation[]
+  wireStyles?: ReadonlyMap<string, ExplorerWireStyle>
   nodes: ReadonlyMap<string, AtlasExplorerNode>
   read: AtlasReadView
   onSelectRelation: (id: string) => void
@@ -51,7 +53,7 @@ export function ExplorerRelations(props: {
   const endpoint = (id: string, origin = false) => (
     <button type="button" class="atv-relation-endpoint" onClick={() => props.onSelectObject(id)}>
       <strong>
-        <Show when={origin}><ExplorerWireSwatch origin={id} /></Show>
+        <Show when={origin}><ExplorerWireSwatch origin={id} signature={props.wireStyles?.get(id)} /></Show>
         {label(id)}
       </strong>
       <code>{props.nodes.get(id)?.path ?? id}</code>
@@ -143,7 +145,7 @@ export function ExplorerRelations(props: {
                     onClick={() => props.onSelectRelation(edge.id)}
                   >
                     <span>
-                      <Show when={edge.relation === "depends-on"}><ExplorerWireSwatch origin={edge.from} /></Show>
+                      <Show when={edge.relation === "depends-on"}><ExplorerWireSwatch origin={edge.from} signature={props.wireStyles?.get(edge.from)} /></Show>
                       <strong>{label(edge.from)}</strong>
                       <Icon name="arrow" />
                       <strong>{label(edge.to)}</strong>
