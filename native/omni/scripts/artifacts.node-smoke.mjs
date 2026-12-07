@@ -1,7 +1,7 @@
 // Artifact-gate teeth: fixtures cover malformed/empty inputs; post-build probes mutate actual shipped bytes.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
@@ -15,7 +15,7 @@ for (const [layout, prefix, tree] of [
   ["repository", "native/omni", "HEAD:native/omni"],
   ["standalone", "", "HEAD^{tree}"],
 ]) test(`ConPTY packaging resolves the same source and stage in the ${layout} layout`, () => {
-  const tmp = mkdtempSync(join(tmpdir(), "omni-conpty-layout-"));
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-conpty-layout-")));
   const omni = join(tmp, prefix);
   try {
     const files = [
@@ -94,7 +94,7 @@ test("platform schema matches shipped optional dependencies exactly", () => {
 
 for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""]]) {
   test(`source and public manifests retain the real main package in the ${layout} layout`, () => {
-    const tmp = mkdtempSync(join(tmpdir(), "omni-main-package-"));
+    const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-main-package-")));
     const omni = join(tmp, prefix);
     try {
       const main = JSON.parse(readFileSync(join(root, "bindings/node/npm/package.json"), "utf8"));
@@ -161,7 +161,7 @@ for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""
       }
       assert.equal(packed.status, 0, packed.stderr || String(packed.error));
       const archive = npmTarballName(main.name, main.version);
-      const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), timeout: 10_000 });
+      const tar = (...args) => execFileSync(process.platform === "darwin" ? "/usr/bin/tar" : "tar", args, { cwd: join(out, "tarballs"), timeout: 10_000 });
       const listing = tar("-tvzf", archive).toString("utf8").trim().split("\n").map((line) => line.split(/\s+/));
       const payload = [
         ...main.files.map((file) => [file, join(omni, "bindings/node", file)]),
@@ -186,7 +186,7 @@ for (const [layout, prefix] of [["repository", "native/omni"], ["standalone", ""
 }
 
 test("empty, truncated, unknown and wrong-CPU artifact inputs fail closed", () => {
-  const tmp = mkdtempSync(join(tmpdir(), "omni-artifact-control-"));
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-artifact-control-")));
   try {
     const addon = join(tmp, "addon.node");
     const sup = join(tmp, "supervisor");
@@ -213,7 +213,7 @@ test("empty, truncated, unknown and wrong-CPU artifact inputs fail closed", () =
 });
 
 test("pack command rejects empty Cargo artifact directory", () => {
-  const tmp = mkdtempSync(join(tmpdir(), "omni-empty-pack-"));
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), "omni-empty-pack-")));
   try {
     const result = spawnSync(process.execPath, [join(root, "bindings/node/npm/pack.mjs"), join(tmp, "out"), "darwin-arm64"], {
       cwd: root, encoding: "utf8", env: { ...process.env, CARGO_TARGET_DIR: tmp },

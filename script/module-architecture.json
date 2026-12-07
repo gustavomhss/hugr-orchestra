@@ -245,7 +245,7 @@
           "forbid": [{"path": "src/project/copy.ts", "mode": "value"}, {"path": "src/project-copy.ts", "mode": "value"}, {"path": "src/project-copy/service.ts", "mode": "value"}]
         },
         {
-          "from": ["src/project-copy.ts", "src/project-copy/service.ts"],
+          "from": ["src/project-copy.ts", "src/project-copy/service.ts", "src/project-copy/strategies.ts"],
           "forbid": [{"path": "src/project/copy.ts", "mode": "all"}, {"path": "src/project/copy-error.ts", "mode": "all"}, {"path": "src/project/copy-strategies.ts", "mode": "all"}]
         },
         {

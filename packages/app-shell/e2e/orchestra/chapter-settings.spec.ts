@@ -650,7 +650,7 @@ function json(route: Route, body: unknown, status = 200) {
   })
 }
 
-test("General previews the selected sound from the production audio asset and saves its identity", async ({ page }) => {
+test("General previews the selected sound from the real audio asset and saves its identity", async ({ page }, testInfo) => {
   await setup(page, fixture())
   await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
   const sound = page.locator('[data-mx-page="settings"] [data-action="settings-sounds-agent"] [data-component="select-v2"]')
@@ -660,7 +660,9 @@ test("General previews the selected sound from the production audio asset and sa
   const response = page.waitForResponse((response) =>
     response.request().resourceType() === "media" &&
     new URL(response.url()).origin === new URL(page.url()).origin &&
-    /\/assets\/alert-01-[^/]+\.aac$/.test(new URL(response.url()).pathname),
+    (/\/assets\/alert-01-[^/]+\.aac$/.test(new URL(response.url()).pathname) ||
+      (testInfo.config.metadata.bundle !== "production" &&
+        /\/assets\/audio\/alert-01\.aac$/.test(new URL(response.url()).pathname))),
   )
   await sound.click()
   const option = page.getByRole("option", { name: "Alert 01", exact: true })

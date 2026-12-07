@@ -24,5 +24,5 @@ are pinned to `source@sha` and drift-checked by the harness guards).
 
 ## Read with care
 
-[SESSION-STATE.md](./SESSION-STATE.md) is a handoff written on 2026-09-06 for a session picking the work up cold.
+[SESSION-STATE.md](./SESSION-STATE.md) is a handoff written on 2026-10-31 for a session picking the work up cold.
 It is a dated snapshot, not current state: re-derive any figure with the command it names before trusting it.
