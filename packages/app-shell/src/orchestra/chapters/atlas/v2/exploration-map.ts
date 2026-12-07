@@ -234,6 +234,7 @@ export function createExplorerMap(input: {
     // isolated first directory must not hide an otherwise readable graph.
     const region = layout.regions.find((region) => !region.disconnected && view.positions.some((node) => node.component === region.id && node.lane === "inside"))
       ?? layout.regions.find((region) => !region.disconnected) ?? layout.regions[0]
+    if (region?.entryId) return setCamera(readingExplorerView(contentBounds([region.entryId]), area.size, area.inset))
     if (region) return setCamera(readingExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, area.inset))
     setCamera(readingExplorerView(content, area.size, area.inset))
   }

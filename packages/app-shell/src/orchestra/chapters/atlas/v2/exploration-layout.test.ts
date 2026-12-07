@@ -161,6 +161,49 @@ describe("Atlas dependency canvas layout", () => {
     expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed(), new Map([...heights].toReversed()))).toEqual(layout)
   })
 
+  test("a dense star uses several sides around its hub and improves readable overview", () => {
+    const leaves = Array.from({ length: 12 }, (_, index) => `source-${index}`)
+    const ids = ["hub", ...leaves]
+    const links = leaves.map((leaf) => dependency(leaf, "hub"))
+    const layout = layoutExplorerNodes(nodes(ids), links)
+    expect(layout.regions[0].entryId).toBe("hub")
+    // Previous ranked world: 720 x 2000 for twelve 112px cards.
+    const before = Math.min(1280 / 720, 720 / 2000)
+    expect(Math.min(1280 / layout.width, 720 / layout.height)).toBeGreaterThan(before * 1.25)
+    expect(new Set(layout.positions.filter((node) => node.id !== "hub").map((node) => node.x)).size).toBeGreaterThan(2)
+    expectCompactGeometry(layout, ids, links)
+    expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
+  })
+
+  test("a dense sink with a reciprocal core keeps every original relationship and spreads peripheral cards", () => {
+    const sources = Array.from({ length: 12 }, (_, index) => `source-${index}`)
+    const ids = [...sources, "sink-a", "sink-b"]
+    const links = [...sources.map((id) => dependency(id, "sink-a")),
+      dependency(sources[0], "sink-b"), dependency(sources[0], sources[1]),
+      dependency(sources[1], sources[2]), dependency(sources[2], sources[0]), dependency(sources[0], sources[2])]
+    const layout = layoutExplorerNodes(nodes(ids), links)
+    expect(layout.regions[0].entryId).toBe("sink-a")
+    expect(new Set(layout.positions.filter((node) => sources.slice(3).includes(node.id)).map((node) => node.x)).size).toBeGreaterThan(1)
+    expectCompactGeometry(layout, ids, links)
+    expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
+    const forward = layout.paths.find((edge) => edge.from === sources[0] && edge.to === sources[2])!
+    const reverse = layout.paths.find((edge) => edge.from === sources[2] && edge.to === sources[0])!
+    const a = pointAt(pathSegments(forward.path)[0], 0.5)
+    const b = pointAt(pathSegments(reverse.path)[0], 0.5)
+    expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(8)
+  })
+
+  test("independent dependency components are packed into rows instead of a tall list", () => {
+    const ids = Array.from({ length: 12 }, (_, index) => `node-${String(index).padStart(2, "0")}`)
+    const links = Array.from({ length: 6 }, (_, index) => dependency(ids[index * 2], ids[index * 2 + 1]))
+    const layout = layoutExplorerNodes(nodes(ids), links)
+    expect(layout.regions).toHaveLength(6)
+    expect(new Set(layout.regions.map((region) => region.x)).size).toBeGreaterThan(1)
+    expect(layout.height).toBeLessThan(1000)
+    expectCompactGeometry(layout, ids, links)
+    expect(layoutExplorerNodes(nodes(ids.toReversed()), links.toReversed())).toEqual(layout)
+  })
+
   test("ordinary reading of a 108-node chain keeps authored typography and begins at the leading edge", () => {
     const ids = Array.from({ length: 108 }, (_, index) => `node-${String(index).padStart(3, "0")}`)
     const layout = layoutExplorerNodes(nodes(ids), ids.slice(1).map((id, index) => dependency(ids[index], id)))
@@ -357,4 +400,39 @@ function expectLoopGeometry(path: string, node: ExplorerPosition) {
   expect(Math.max(...samples.map((point) => point.x))).toBeLessThanOrEqual(node.x + node.width + 112 - 24)
   expect(Math.min(...samples.map((point) => point.y))).toBeGreaterThanOrEqual(node.y)
   expect(Math.max(...samples.map((point) => point.y))).toBeLessThanOrEqual(node.y + node.height)
+}
+
+function expectCompactGeometry(layout: ReturnType<typeof layoutExplorerNodes>, ids: string[], links: ExplorerLayoutEdge[]) {
+  expect(layout.positions.map((node) => node.id).sort()).toEqual([...ids].sort())
+  expect(layout.paths.map((edge) => edge.id).sort()).toEqual(links.map((edge) => edge.id).sort())
+  const violations = new Set<string>()
+  const boundary = (point: Point, node: ExplorerPosition) =>
+    point.x >= node.x - 1e-7 && point.x <= node.x + node.width + 1e-7 &&
+    point.y >= node.y - 1e-7 && point.y <= node.y + node.height + 1e-7 &&
+    [point.x - node.x, point.x - node.x - node.width, point.y - node.y, point.y - node.y - node.height].some((value) => Math.abs(value) < 1e-7)
+  for (const node of layout.positions) {
+    if (node.x < 0 || node.y < 0 || node.x + node.width > layout.width || node.y + node.height > layout.height)
+      violations.add(`${node.id}: card outside world`)
+    for (const other of layout.positions) if (node.id !== other.id && overlaps(node, other)) violations.add(`${node.id}: overlaps ${other.id}`)
+  }
+  for (const edge of layout.paths) {
+    const source = layout.positions.find((node) => node.id === edge.from)!
+    const target = layout.positions.find((node) => node.id === edge.to)!
+    const region = layout.regions.find((item) => item.id === source.component)!
+    const segments = pathSegments(edge.path)
+    expect(segments[0][0]).toEqual(edge.start)
+    expect(segments.at(-1)!.at(-1)).toEqual(edge.end)
+    expect(boundary(edge.start, source)).toBe(true)
+    expect(boundary(edge.end, target)).toBe(true)
+    for (const point of sampleSegments(segments)) {
+      if (!Number.isFinite(point.x) || !Number.isFinite(point.y) ||
+        point.x < region.x - 1e-7 || point.x > region.x + region.width + 1e-7 ||
+        point.y < region.y - 1e-7 || point.y > region.y + region.height + 1e-7) violations.add(`${edge.id}: outside region`)
+      for (const node of layout.positions) {
+        if (point.x > node.x + 1e-7 && point.x < node.x + node.width - 1e-7 &&
+          point.y > node.y + 1e-7 && point.y < node.y + node.height - 1e-7) violations.add(`${edge.id}: crosses ${node.id}`)
+      }
+    }
+  }
+  expect([...violations]).toEqual([])
 }

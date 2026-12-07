@@ -4,7 +4,7 @@ The exploration workspace connects the structural catalogue, ownership, facts an
 
 ## Read a scope
 
-The map places objects from left to right according to their dependencies. A dependency arrow means that its origin depends on its destination. Connected objects have space for their wires; objects without visible dependencies occupy a separate region. Containment remains available in the breadcrumb and Relationships panel.
+The map normally places objects from left to right according to their dependencies. When a connected component has many objects linked exclusively to a shared object, Atlas can arrange those peripheral objects around the free sides of that hub, if doing so materially improves the overview. Independent connected components can occupy rows instead of a long vertical stack. A dependency arrow always means that its origin depends on its destination, including in compact arrangements. Connected objects have space for their wires; objects without visible dependencies occupy a separate region. Containment remains available in the breadcrumb and Relationships panel.
 
 Links to distant objects and links that return to an earlier column follow broad, continuous arcs above the cards. They leave and enter near the upper side of the object facing the other endpoint, with enough room above the intervening cards. Nearby dependencies retain their direct side connections. Selecting a relationship brings its stroke forward at crossings. Each card separates its name and declared purpose from the type and counts below, and its height grows with the visible content.
 
@@ -18,7 +18,7 @@ When browser magnification leaves very little vertical room, the investigation b
 
 Use **Enter scope** inside a directory's reader to go deeper. Breadcrumbs return to an ancestor. Browser Back and Forward preserve meaningful navigation steps; scanning objects within the same visible exploration surface updates its current reading. Each scope retains its camera, page, detail and selection while the workspace remains open. Reopening the same object and revision retains its reader tab and scroll position.
 
-Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
+Drag empty space or scroll with a trackpad to move the map. Ctrl/Command + scroll zooms around the pointer. The plus and minus controls adjust zoom; **Fit graph** frames the whole current page and **Focus selection** reveals the selected object or relationship. The map opens at its normal reading scale, so a large scope can extend beyond the viewport. In a compact hub arrangement, an unselected initial reading starts at the hub; an explicit object or relationship still takes precedence. **Return to reading** restores a readable scale after a reduced overview. Controls keep their normal size independently of the map's zoom. Opening and closing a reader does not reset a deliberate pan.
 
 Zoom, fit and focus share the camera control row. When the map is reduced below reading scale, **Return to reading** occupies the row beneath them.
 
