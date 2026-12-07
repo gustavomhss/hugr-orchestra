@@ -29,6 +29,8 @@
     "./tree-sitter-prebuilds": "./src/tree-sitter-prebuilds.ts",
     "./models-snapshot": "./src/models-snapshot.ts",
     "./ci-install-lock": "./src/ci-install-lock.ts",
-    "./test-stability": "./src/test-stability.ts"
+    "./test-stability": "./src/test-stability.ts",
+    "./test/tmpdir": "./src/test/tmpdir.ts",
+    "./test/monolith-inventory": "./src/test/monolith-inventory.ts"
   }
 }

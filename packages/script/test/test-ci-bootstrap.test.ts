@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { symlink } from "node:fs/promises"
-import { tmpdir } from "../../core/test/fixture/tmpdir"
+import { tmpdir } from "../src/test/tmpdir"
 import { locateTestPackage } from "../src/test-ci-location.ts"
 
 test("Node bootstrap validates a registry-backed moved package before Bun setup", async () => {
