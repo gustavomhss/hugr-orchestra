@@ -1,10 +1,12 @@
 import assert from "node:assert/strict"
 import { lstat, readFile, realpath } from "node:fs/promises"
 import { join, resolve } from "node:path"
-import node from "../../../../packages/core/src/backend-toolkit/runtimes/node"
+import { RUNTIMES } from "@orchestra/core/backend-toolkit/manifest"
 import { digest } from "./corpus"
 import { command, systemEnvironment } from "./launch.command"
 import type { Evidence } from "./evidence"
+
+const node = RUNTIMES.node
 
 /** This observes only the interpreter already acquired by the successful production index action. */
 export async function observeManagedNode(profile: string, evidence: Evidence, generation: number) {
