@@ -11,6 +11,7 @@
     ]
   },
   "include": [
+    "../src/janitor.ts",
     "../src/native-titlebar.ts",
     "../src/orchestra/palette/catalog.ts",
     "../src/orchestra/palette/context.tsx",
@@ -77,4 +78,3 @@
     "./utils/**/*.ts"
   ]
 }
-
