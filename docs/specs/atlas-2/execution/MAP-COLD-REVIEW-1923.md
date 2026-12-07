@@ -16,7 +16,7 @@ This follow-up closes the post-merge findings recorded after PR #1921.
 - A projected source owns one color/pattern signature across its outgoing relationships.
 - The allocator uses all twelve available signatures before reusing one.
 - Reuse is an explicit finite-palette condition; object names, full paths and the relation inspector remain the identity contract.
-- Selection and hover preserve the source signature and reduce unrelated-wire prominence.
+- Selection and hover preserve the source signature. Focus isolation uses stroke weight and crossing underlays rather than reducing meaningful connector contrast.
 
 ## Completeness contract
 
