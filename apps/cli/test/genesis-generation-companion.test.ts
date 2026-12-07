@@ -29,6 +29,7 @@ test("the compiled Genesis selector accepts only an opted-in healthy carrier", a
     expect(JSON.parse(broken.stderr.toString()).error).toBe("Genesis carrier projection refused")
     expect(await Bun.file(join(sidecar, "projection.json")).text()).toBe("{")
   } finally {
-    await rm(root, { recursive: true, force: true })
+    // Windows can briefly retain the compiled executable after the child has exited.
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   }
 }, 60_000)

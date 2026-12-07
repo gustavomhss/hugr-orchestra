@@ -664,8 +664,7 @@ describe("module-boundary gate", () => {
     expect(gate(root).code).toBe(1)
   })
 
-  test("R18 refuses indeterminate loads in a closed leaf and diagnoses them honestly in a consumer", () => {
-    const sources = [
+  for (const [index, source] of [
       'const entry = "../session"; export const load = () => import(entry)',
       'export const load = () => require("../" + process.env.MODULE)',
       'const load = require; export const value = load("../session")',
@@ -675,8 +674,8 @@ describe("module-boundary gate", () => {
       'export const value = globalThis["require"]("../session")',
       'import { createRequire as make } from "node:module"; export const value = make(import.meta.url)("../session")',
       'import { createRequire } from "node:module"; const load = createRequire(import.meta.url); export const value = load("../session")',
-    ]
-    for (const source of sources) {
+  ].entries()) {
+    test(`R18 refuses indeterminate loads in a closed leaf and diagnoses them honestly in a consumer (${index + 1})`, () => {
       const closed = directed(source, "all", true)
       const failures = found(closed)
       expect(failures.length, source).toBeGreaterThan(0)
@@ -686,8 +685,8 @@ describe("module-boundary gate", () => {
       expect(found(consumer), source).toEqual([])
       expect(gate(consumer).code).toBe(0)
       expect(check(loadWorkspace(consumer), () => true).analysisLimits.length, source).toBeGreaterThan(0)
-    }
-  })
+    })
+  }
 
   test("R18 validates source/target identities, supports canonical public targets and never accepts a ledger waiver", () => {
     const root = directed('import { session } from "../session.js"')
