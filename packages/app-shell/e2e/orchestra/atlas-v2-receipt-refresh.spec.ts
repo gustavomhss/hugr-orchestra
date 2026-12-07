@@ -108,7 +108,7 @@ test("Atlas 2 reports a failed operation lookup without losing its uncertain loc
     const failedLookup = page.waitForResponse(
       (value) => value.request().method() === "GET" && new URL(value.url()).pathname === operationPath,
     )
-    await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
+    await h.workspace.getByRole("button", { name: "Continuar prévia de atlas", exact: true }).click()
     const failed = await failedLookup
     expect(failed.status()).toBe(503)
     await failed.finished()

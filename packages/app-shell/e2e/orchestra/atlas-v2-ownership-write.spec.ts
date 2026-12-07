@@ -58,11 +58,11 @@ for (const width of [1440, 390]) {
       await assertStages(preparation, [true, false, false], "Revisar")
       const content = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Responsabilidades e regras$/ }) })
       await expect(content).toHaveCount(1)
-      await expect(content).toHaveJSProperty("open", false)
-      await content.locator("summary").click()
+      await expect(content).toHaveJSProperty("open", true)
       await expect(content.locator("pre")).toBeVisible()
       await expect(content.locator("pre")).toHaveText(own.preview.prompt)
       await content.locator("summary").click()
+      await expect(content).toHaveJSProperty("open", false)
       await expect(preparation.locator("summary", { hasText: /^Contexto a entregar$/ })).toHaveCount(0)
       await expect(preparation.locator(".ath-summary p")).toHaveText(
         "Esta prévia abrange arquivos locais. Commit, publicação da branch e pull request são ações separadas.",
@@ -164,7 +164,7 @@ for (const width of [1440, 390]) {
       // A synthetic local-write receipt cannot promote Git publication or session delivery evidence.
       await expect(document.locator('.atv-evidence-row[data-state="unknown"]')).toHaveCount(2)
       await expect(document.locator('.atv-evidence-row[data-state="verified"]')).toHaveCount(0)
-      await h.workspace.getByRole("button", { name: "Reabrir prévia", exact: true }).click()
+      await h.workspace.getByRole("button", { name: "Continuar prévia de atlas-route.ts", exact: true }).click()
       await expect(receipt).toContainText(intent.operationId)
       await assertReceiptIdentities(page, receipt, intent.operationId, own.preview.files.map((file) => file.path))
       await assertNoSession(preparation)
@@ -335,7 +335,10 @@ test("Atlas 2 keeps blocked Ownership recovery explicit without a current catalo
     h.identities({ hostOperation: own.operationId, preparationOpen: "1", hostKind: "context" })
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toEqual([])
     expect(own.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toEqual([])
-    await expect(preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Responsabilidades e regras$/ }) })).toHaveJSProperty("open", false)
+    const recoveredRules = preparation.locator("details.ath-prompt").filter({ has: page.locator("summary", { hasText: /^Responsabilidades e regras$/ }) })
+    await expect(recoveredRules).toHaveJSProperty("open", true)
+    await expect(recoveredRules.locator("pre")).toBeVisible()
+    await expect(recoveredRules.locator("pre")).toHaveText(own.preview.prompt)
     await receipt.scrollIntoViewIfNeeded()
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
     // Recovery has no workspace. Retain its PNG without implying the workspace geometry checks ran.

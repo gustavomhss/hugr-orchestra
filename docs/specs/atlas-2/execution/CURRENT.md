@@ -1,5 +1,21 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Checkpoint integrado — 2026-12-07
+
+O produto Atlas 2.0 está integrado em `dev`. A
+[qualificação integrada de jornadas](INTEGRATED-JOURNEYS-2026-12-07.md)
+vincula a distribuição semântica do Mapa, o acabamento das superfícies e
+os instaladores de avaliação às suas respectivas fontes e execuções.
+
+Este é o ponto de retomada mais recente. Os campos de integração/aceite de
+`campaign-status.json` e as seções de R36 em `RESUME.md` permanecem
+registros históricos; não são autorização para repetir uma etapa já integrada.
+O responsável aprovou visualmente a entrega de 05/12 e respondeu positivamente
+à nova distribuição apresentada em 07/12, autorizando a continuidade.
+Isso não é aceite global, certificação de desempenho ou autorização de release.
+C05 e engenharia de desempenho continuam encerrados. A nova rodada integrada
+não reabre essas frentes nem modifica a instalação do responsável.
+
 ## Continuidade de cebola — conhecimento e jornadas assistivas — 2026-12-06
 
 O aceite visual da entrega Cartografia com leitor, as dez tentativas originais
