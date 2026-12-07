@@ -199,6 +199,19 @@
     "core": {
       "dependencyRules": [
         {
+          "from": ["src/session/execution.ts"],
+          "forbid": [{"path": "src/host/session-execution.ts", "mode": "all"}, {"path": "src/session/execution/local.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/host/session-execution.ts"],
+          "allow": [{"specifier": "effect", "mode": "all"}, {"path": "src/location-service-map.ts", "mode": "all"}, {"path": "src/effect/app-node.ts", "mode": "all"}, {"path": "src/session/run-coordinator.ts", "mode": "all"}, {"path": "src/session/runner/index.ts", "mode": "all"}, {"path": "src/session/schema.ts", "mode": "all"}, {"path": "src/session/store.ts", "mode": "all"}, {"path": "src/session/execution.ts", "mode": "all"}, {"path": "src/database/database.ts", "mode": "all"}, {"path": "src/session/execution/fence.ts", "mode": "all"}, {"path": "src/session/recovery.ts", "mode": "all"}],
+          "forbid": [{"path": "src/session/execution/local.ts", "mode": "all"}]
+        },
+        {
+          "from": ["src/session/execution/local.ts"],
+          "allow": [{"path": "src/host/session-execution.ts", "mode": "all"}]
+        },
+        {
           "from": ["src/plugin/definition.ts"],
           "allow": [{"specifier": "effect", "mode": "type"}, {"specifier": "@orchestra/plugin/v2/effect", "mode": "type"}],
           "forbid": [{"path": "src/plugin/internal.ts", "mode": "all"}, {"path": "src/plugin.ts", "mode": "all"}]
@@ -658,6 +671,7 @@
     "apps/desktop/src/main/README.md",
     "packages/core/src/session/README.md",
     "packages/core/src/project-copy/README.md",
+    "packages/core/src/host/README.md",
     "packages/core/src/backend-toolkit/README.md",
     "packages/core/src/database/README.md",
     "packages/core/src/plugin/README.md",

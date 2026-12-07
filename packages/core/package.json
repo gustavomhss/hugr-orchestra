@@ -230,6 +230,7 @@
     "./host/agent-execution": "./src/host/agent-execution.ts",
     "./host/catalog-availability": "./src/host/catalog-availability.ts",
     "./host/pty-environment": "./src/host/pty-environment.ts",
+    "./host/session-execution": "./src/host/session-execution.ts",
     "./id/id": "./src/id/id.ts",
     "./image": "./src/image.ts",
     "./installation/headers": "./src/installation/headers.ts",
