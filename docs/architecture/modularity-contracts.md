@@ -2065,3 +2065,96 @@ Run canonical bun typecheck in Plugin and Core, then Plugin's existing bun run b
 Final discovery must include the new real Plugin test file. Run unchanged composed boundary, spawn, guard and Godfile gates; no new exception or source-policy exemption. These metadata operations do not claim macOS/Windows runtime or signing qualification.
 
 Rollback restores the two private imports, removes the one reexport/module and new tests, reverses the compiler option and restores precisely the two ledger rows. It changes no user data.
+
+## A26 — segundo recovery: proveniência da Activity (congelado)
+
+**Estado:** congelado por este commit antes de autoria. Produto inspecionado ac282cc6d316ce1eaf5df15b90e21f6af1448380, árvore 2e679b62f6e94b801cce1e3c975b68e30d001aaa. O spec continua no blob 0d79f436048f1b0decd72f1821726439a7c2a779. Nenhuma fonte de produto, fixture ou configuração foi alterada nesta investigação.
+
+## Evidência que exige a correção
+
+O run [47875481635](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47875481635), job 146825878990, terminou com **9 casos, 8 pass e 1 fail**, um worker, zero retries e repeat-each 1. O request selecionou o spec completo com e2e/playwright.production.config.ts; trata-se da qualificação focada do bundle de produção.
+
+O snapshot Q é cf4cb28fa539d9efad9d582e7cb7ebe72e286e70, árvore 9ff50dc9b47a5d9df5f3700b996249450d5cf059, filho único do produto P 6cb1324b9c80020eb53e1cbc2f963694a0603a12, árvore 7ea88bd8aa7ed307caee12a60ada7825de41114f. O request .ci-run.json é o blob 753caf20de105573bfd2c9f196a9204051ce86da.
+
+A falha está exclusivamente no quinto passo do primeiro caso, antes do filtro Code: o teste pede “Nothing recorded yet.” na seção de recibos, mas a fixture compartilhada retorna dois recibos sintéticos e a UI exibe ambos como “Outcome not confirmed”. O primeiro recovery trocou o seletor sem conferir essa população. Foi um erro de expectativa do teste, não uma observação de perda de dados do produto.
+
+O job foi relido via GitHub MCP; seu log é byte-idêntico ao arquivo de baseline do lead. O artefato 16085356725, playwright-ubuntu-24.04-1, tem SHA256 07eb2eeede1f70efe4d6743bd0892a9407a0dbfbe3de6a53952a9d4e42d79f51. O ZIP não foi descompactado nesta revisão; o diagnóstico usa o log integral e fontes pinadas. O log preservado tem SHA256 d79055286dc7ee5cdb61619ef6691bcb03d5838dab969e6b6a9ae5d5c7db9de3.
+
+A versão 7 pass/2 fail anterior e a versão 8 pass/1 fail atual permanecem arquivadas separadamente. A chegada ao passo 5 comprova que os passos 1–4 terminaram naquela execução, mas eles não são contados como casos adicionais. O restante do passo 5 e os passos 6–8 ainda não chegaram a executar.
+
+## Fonte e distinções preservadas
+
+Todas as fontes abaixo foram lidas no SHA Q do run:
+
+| Fonte | Blob | Fato observado |
+| --- | --- | --- |
+| e2e/orchestra/atlas-v2-synthetic.fixture.ts | ee00bed5c68b1dd87f0c9f134de7fa728ade87ab | GET /api/atlas/workspace/activity responde state ok com dois receipts; o segundo deriva do primeiro mudando somente operationId e preparedDigest. |
+| e2e/orchestra/atlas-v2-synthetic.workspace.ts | 1a9693934ff2b59662eb44574282cc64d2736f3d | O receipt original tem kind context, state unknown, sessionId/messageId null, started false, paths vazios e razão explícita de ausência de prova de entrega. |
+| e2e/orchestra/atlas-v2-synthetic.data.ts | fdfaf97da7e7fc6276dff8679885cc7f770f9956 | Existe um commit conhecido com um fato alterado. A memória também contém cinco registros e uma orientação; a Activity inteira nunca foi vazia. |
+| src/orchestra/chapters/atlas/v2/workspace-content.tsx | e628a5433bb2b703d84535d2532b7eb1cb9cbb14 | Passa hostActivity.receipts e sua disponibilidade ao componente; não passa events. |
+| src/orchestra/chapters/atlas/v2/activity-workspace.tsx | 0bf62f4dbcb6b4f675bc81bea4c9d344bd244454 | A seção de agent-events só existe quando events foi fornecido. Recibos e histórico de código são coleções distintas; Code remove a seção de recibos e navega ao Review com commit completo. |
+| src/orchestra/chapters/atlas/v2/activity-receipts.tsx | 9d10f33af5f49b11afee25473ae13364e14f1d00 | Cada artigo expõe data-operation-id e data-outcome; unknown usa o rótulo não confirmado, preserva a razão original e não oferece Open session. Identidades completas ficam nos detalhes do receipt. |
+| src/orchestra/chapters/atlas/atlas-model.ts | 0355ec7d67b7afb6c590d8380634fd5b19af8439 | codeChanges agrupa os commits do drift. A fixture fornece exatamente um commit com um fato, sem atribuir esse commit a uma entrega do host. |
+
+Os caminhos da tabela são relativos a packages/app-shell. As 33 fontes completas lidas, com URLs, blobs e conteúdo, estão em activity-recovery-sources.json (SHA256 79955aa9272e1282c3ee606a032b0009078efcedff9706192d4067d720a507c0).
+
+A ausência da seção de agent-events representa uma fonte não fornecida por esse caller. Não demonstra que uma fonte disponível foi consultada e estava vazia. Os dois recibos são respostas sintéticas de UI, não prova de execução, entrega, persistência nativa, criação de sessão ou inferência.
+
+## Write set e delta proposto
+
+Somente packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts pode mudar, dentro do quinto passo de “every Atlas view renders the store”. A linha de expectativa vazia será substituída pelo bloco abaixo e o título desse passo passará a nomear os três estados. O restante do passo Code e dos oito passos do caso será preservado byte a byte.
+
+~~~typescript
+  await test.step("Activity distinguishes absent agent events, unconfirmed host receipts and a known code change", async () => {
+    await navigate(page, "activity")
+    const activity = main.locator('[data-atlas-v2="activity-workspace"]')
+    const receipts = activity.locator(".atk-operation-receipts")
+    await expect(receipts.locator("article[data-operation-id]")).toHaveCount(2)
+    await expect(activity.locator(".atk-recorded-actions")).toHaveCount(0)
+    expect(atlas.requests.some((request) => request.method === "GET"
+      && request.path === "/api/atlas/workspace/activity")).toBe(true)
+    for (const { operationId, preparedDigest } of [
+      { operationId: "synthetic-recorded-operation", preparedDigest: "synthetic-recorded-preview" },
+      { operationId: "synthetic-recorded-operation-b", preparedDigest: "synthetic-recorded-preview-b" },
+    ]) {
+      const receipt = receipts.locator('[data-operation-id="' + operationId + '"]')
+      await expect(receipt).toHaveAttribute("data-outcome", "unknown")
+      await expect(receipt.locator(".atk-receipt-state")).toHaveText("Outcome not confirmed")
+      await expect(receipt.locator(".atk-event-reason")).toHaveText(
+        "Cenário sintético: resultado ainda não confirmado; sem prova de entrega.",
+      )
+      await expect(receipt.getByRole("button", { name: "Open session", exact: true })).toHaveCount(0)
+      await receipt.locator(".atk-event-evidence > summary").click()
+      await expect(receipt.locator(".atk-event-evidence .atv-identity-code")).toHaveText([operationId, preparedDigest])
+    }
+    expect(atlas.requests.filter((request) => request.method === "POST"
+      && request.path === "/api/atlas/workspace/execute")).toEqual([])
+    // O bloco Code já existente continua aqui, sem alteração.
+~~~
+
+A espera pelos dois artigos antecede a asserção de ausência de agent-events, evitando que um estado de carregamento satisfaça sozinho a prova negativa. Os dois pares de identidades são explícitos; B não pode ser substituído por A. Abrir detalhes somente lê identidades e a coleção de requests atesta ausência de POST execute. A checagem do commit, seu assunto, um fato alterado, a navegação para Review e o fato correspondente continuam intactos.
+
+A fixture privada e379d200899e998582fd81f2937216dcae492e7d e as três fontes compartilhadas da tabela permanecem idênticas. Preservam-se os nove IDs/títulos completos de test, oito passos do primeiro caso, ambos os arquivos abaixo de 500 linhas, fixtures de corrida e unsupported, seletores dos outros oito casos, defaults, limites, retries, configs, produto e CSS. Não se importa trabalho das PRs 1769/1779.
+
+## Auditoria de todos os oito passos do caso 1
+
+| Passo | Prerrequisitos e afirmações preservadas | Evidência e disposição |
+| --- | --- | --- |
+| 1 — Map/diretório | O scope inicial é o diretório Atlas codificado. O catálogo contém o anchor; o botão do nó é habilitado; não há tela “not built”. A requisição snapshot leva location[directory] exatamente SYNTHETIC.directory e review também foi pedido. | Snapshot, nós e catálogo da fixture conferidos. Este passo terminou antes da falha de Activity no run atual. Nenhum delta. |
+| 2 — Review | Changed mostra a claim de drift, referências com SHA completo e assunto. Mined mostra a candidate e To ratify mostra a claim original e synthetic-reviewer. | A fixture possui um drift real declarado, duas candidates e ratificação daquele nodeKey. Este passo terminou no run atual. Nenhum delta. |
+| 3 — Operations/merge check | Projeto correto; Stored objects mostra 5 referências usadas e 0 faltantes; Merge check declara um fato que perdeu código; Escape remove o diálogo. | health e snapshot mantêm os valores declarados. Este passo terminou no run atual. Não se converte essa UI sintética em auditoria CAS ou merge nativo. Nenhum delta. |
+| 4 — Discovery | QUESTION presente; rótulo antigo ausente; Delegate inicialmente desabilitado; selecionar a questão habilita; diálogo mostra uma questão e “No connected model.”; Draft answers desabilitado; Escape fecha; nenhum request delegate. | A fixture privada mantém a pergunta e intercepta o catálogo para nenhum modelo conectado. Este passo terminou no run atual. Nenhum delta. |
+| 5 — Activity/Code | events não fornecido → seção agent-events ausente; dois host receipts distintos, ambos unknown e sem entrega; Code mantém SHA/assunto/um fato e abre Review filtrado pelo commit completo. | Diagnóstico confirmado no log e nas fontes. Apenas a expectativa vazia e o nome desse passo mudam conforme o bloco congelável. O trecho Code ainda requer execução real. |
+| 6 — Architecture/Ownership/How | Architecture oferece “One clear path at a time.” e guia fact-to-context. Passo 1 declara governed-emit.ts, manifesto completo e classificação Explanatory path. Ownership mantém scope, atlas-ui-reviewer e a regra original. How retoma passo 1; Next step produz flow=fact-to-context e step=fact-to-context:2, título Review its eligibility, governed-promote.ts e o mesmo manifesto. | flow-data exige chapter-route.tsx, presente no catálogo; flow-workspace deriva os objetos e manifesto do guia e mantém o leitor entre essas rotas. state.ts preserva flow/step e o passo ainda não foi avançado antes de How. own responde com a invariant ligada à claim. Textos/seletores conferidos em fontes e catálogo en. Os paths de implementação são declarações do guia, não arquivos nativos lidos ou execução. Nenhuma contradição estática; runtime pendente porque este passo não foi alcançado. |
+| 7 — Memory/atalho | Backend mostra a proposta privada, “proposed by backend” e a regra do projeto. Maestro é opção conhecida; selecioná-lo marca aria-pressed e mostra No bound memory. readManifest.memory.unreadable é false. Clique fora de campos editáveis seguido de g,r navega a Review. | O modelo inclui Maestro com bound false e nenhum project-rule dele; a leitura de memória está disponível e não corrompida. Backend tem a regra seq3, mantida pelo header, e proposta para o mesmo membro. AtlasKeys arma g e usa CHORDS.r; só campos input/textarea/select e diálogos/paleta bloqueiam. Nenhuma contradição estática; runtime pendente. |
+| 8 — Entrada unit/fact | URL de unit decodifica scope e entra em experience 2. Facts mostra a claim original, Ownership conserva scope. Declare territory tem owner vazio e fica desabilitado; Escape fecha. Entrada fact preserva claim, hash completo e manifesto no painel de identidade; nenhuma tela “not built”. | parseAtlasRoute decodifica o segmento; migrateAtlasHref materializa o scope da unit. TerritorySheet preenche name/globs, mas owner continua vazio e ready exige os três. FactDetail renderiza identidade/manifesto completos por AtlasIdentityValue. O helper usa o diálogo atual c38fdffb. Nenhuma contradição estática; runtime pendente. |
+
+A auditoria dos três passos ainda não executados não constitui PASS. Não há motivo de fonte identificado para modificá-los preventivamente. Se CI revelar outra falha, ela será mantida e diagnosticada em vez de enfraquecer assertions ou mudar produto implicitamente.
+
+## Aceite e evidência
+
+Antes de autoria, o lead congela este delta e confirma no candidato corrente os blobs do spec e das fixtures acima. Depois, a revisão deve provar que reverter somente este quinto passo restaura o spec 0d79f436 e que a fixture privada permanece e379d200.
+
+A primeira execução após autoria deve continuar sendo o spec completo — nove casos, nenhum filtro por caso, nenhum retry adicional — pela seleção já admitida do bundle de produção. A nova evidência deve registrar os oito passos completos do caso 1, os nove resultados e a ausência de endpoints inesperados/page errors. O typecheck canônico App e o bundle Linux frio final continuam na qualificação global coordenada pelo lead; um resultado deste config de produção não será descrito como execução do config default.
+
+A fonte e os metadados do run 8/1 foram copiados byte a byte para second-qualification/. O recibo second-qualification-receipt.json retém source pins, request, resultado, limite dos passos não alcançados e o artefato original. O recibo anterior de 7/2 não é alterado.
