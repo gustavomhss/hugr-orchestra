@@ -31,6 +31,8 @@
     "./ci-install-lock": "./src/ci-install-lock.ts",
     "./test-stability": "./src/test-stability.ts",
     "./test/tmpdir": "./src/test/tmpdir.ts",
-    "./test/monolith-inventory": "./src/test/monolith-inventory.ts"
+    "./test/monolith-inventory": "./src/test/monolith-inventory.ts",
+    "./test-ci-request": "./src/test-ci-request.ts",
+    "./test-ci-upload": "./src/test-ci-upload.ts"
   }
 }

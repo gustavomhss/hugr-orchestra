@@ -92,12 +92,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/core/test/distribution-bundle-workflow.test.ts",
-      "specifier": "../../../script/test-ci-request",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/test/fixture/sdk-registry.ts",
       "specifier": "../../../plugin/package.json",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -122,26 +116,8 @@
     },
     {
       "rule": "R5",
-      "file": "packages/core/test/omni-expect-guard.test.ts",
-      "specifier": "../../../script/test-ci-request",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/test/rename-guard.test.ts",
       "specifier": "../../../script/rename-ledger",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/test-ci-request.test.ts",
-      "specifier": "../../../script/test-ci-request",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/test-ci-upload.test.ts",
-      "specifier": "../../../script/test-ci-upload",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
