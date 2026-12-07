@@ -280,7 +280,8 @@ it.live.skipIf(windows)("a real Bash call acquires an external engine and read c
         }),
       )
       const detail = JSON.stringify(denied)
-      const exit = denied.output?.structured?.exit
+      const structured = denied.output?.structured
+      const exit = structured && typeof structured === "object" && "exit" in structured ? structured.exit : undefined
       expect(typeof exit, detail).toBe("number")
       expect(exit, detail).not.toBe(0)
       expect(detail).not.toContain("backend-fixture hello")
