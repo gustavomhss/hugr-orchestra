@@ -2,6 +2,21 @@
 
 Root tooling owns CI requests, repository-wide checks and maintenance commands. It is not product runtime. Run tools from the repository root unless a command states another directory.
 
+## Choose a repository task
+
+Use the [module registry](module-registry.json) to find the owning package and its `<alias>`. The [contribution checklist](../CONTRIBUTING.md#adding-a-feature-or-module) and [CI cadence](../AGENTS.md#ci-cadence) govern current changes. Tests and package typechecks run in GitHub Actions; the historical qualification instructions below retain their original scope.
+
+| Task | Command from the repository root | Owner and details |
+| --- | --- | --- |
+| Check dependency boundaries and test admission | `bun run check:boundaries --base origin/dev` | [Boundary check](check-module-boundaries.ts), [architecture declarations](module-architecture.json) |
+| Check public package exports | `bun run script/explicit-exports.ts <alias> --check` | [Export producer](explicit-exports.ts) |
+| Check a generated README contract | `bun run script/module-readme.ts <alias> --check` | [README producer](module-readme.ts); use `--write` to update an existing README |
+| Check the skill source catalog | `bun script/skill-inventory.ts --check` | [Inventory](../packages/script/src/skill-inventory.ts), [catalog and regeneration](../docs/architecture/skills.md) |
+| Run the affected test files on Linux | `bun run test:ci <alias> <files> --os linux` | [CI request command](test-ci.ts), [test rules](../AGENTS.md#testing) |
+| Check change guardrails | `bun run check:guards --base origin/dev` | [Guardrail rules and findings](guards/README.md) |
+| Check source-file size limits | `bun run check:godfile` | [Godfile check](godfile.ts) |
+| Check child-process entry points | `bun run check:spawn-imports` | [Spawn import check](check-spawn-imports.ts), [process rules](../AGENTS.md#spawning-processes) |
+
 ## Monolith baseline inventory
 
 ```sh
@@ -21,7 +36,9 @@ The capture includes:
 
 The receipt qualifies syntax and declaration shape only. It does not prove Cargo resolution, import reachability, runtime behavior, installed ABI or packaged-version rollback. The library's revision-less mode captures a labelled working tree and rejects observed input/discovery drift.
 
-## Verification
+### Historical baseline qualification
+
+The following instructions and command belong to the original inventory wave. For new work, use the current contribution and CI rules linked above.
 
 The baseline cases below are recorded coverage for the final bundle. During restructuring, the owner permits only focused checks in changed areas, without repeated passing runs; CI executes once after all deliveries. Follow `AGENTS.md` for the guarded local-test entrypoint.
 
@@ -52,7 +69,7 @@ Canonical names and caller-registered legacy aliases return the original declara
 
 An empty inventory, invalid selector, duplicate identity, missing target, ambiguous match, or stale alias fails explicitly. Every alias is checked at construction, including unused registrations. Source directory names are not guessed from selectors. Manifestless assets retain their separate inventory surface; this resolver consumes Bun/npm/Cargo manifest declarations.
 
-During restructuring, verification is limited to the new focused cases and package-local typecheck. Passing cases are recorded and reused; CI runs once on the final composed bundle after all deliveries. The focused resolver cases live in `packages/script/test/module-resolver.test.ts`.
+The original resolver wave limited verification to the new focused cases and package-local typecheck, with recorded passing cases reused and one CI run planned after final composition. That cadence is historical; current changes follow the contribution and CI rules linked above. The focused resolver cases live in `packages/script/test/module-resolver.test.ts`.
 
 ## Source workspace paths
 
