@@ -1,0 +1,279 @@
+name: atlas-platform-producer
+
+on:
+  workflow_call:
+    inputs:
+      target: { type: string, required: true }
+      source: { type: string, required: true }
+      tree: { type: string, required: true }
+      version: { type: string, required: true }
+      models_sha256: { type: string, required: true }
+      signing_mode: { type: string, required: true }
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+jobs:
+  build:
+    name: Beta installer producer (${{ inputs.target }})
+    runs-on: ${{ fromJSON('{"linux-x64":"ubuntu-24.04","darwin-x64":"macos-15-intel","darwin-arm64":"macos-15","win32-x64":"windows-2022","win32-arm64":"windows-11-arm"}')[inputs.target] }}
+    environment: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' && 'release' || '' }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      ATLAS_DELIVERY_SOURCE: ${{ inputs.source }}
+      ATLAS_NATIVE_TREE: ${{ inputs.tree }}
+      ATLAS_NATIVE_TARGET: ${{ inputs.target }}
+      ATLAS_NATIVE_SIGNING_MODE: ${{ inputs.signing_mode }}
+      ORCHESTRA_VERSION: ${{ inputs.version }}
+      ORCHESTRA_CHANNEL: beta
+      ORCHESTRA_RELEASE_BUILD: "1"
+      MODELS_DEV_API_SHA256: ${{ inputs.models_sha256 }}
+      SIGN_BUILD: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' }}
+      ORCHESTRA_MAC_SIGNED: ${{ startsWith(inputs.target, 'darwin-') && inputs.signing_mode == 'signed' && 'true' || 'false' }}
+      ORCHESTRA_DESKTOP_UNSIGNED: ${{ inputs.signing_mode == 'functional' && '1' || '' }}
+      CSC_IDENTITY_AUTO_DISCOVERY: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' && 'true' || 'false' }}
+      ORCHESTRA_REQUIRE_SIGNING: ${{ inputs.signing_mode == 'signed' && inputs.target != 'linux-x64' && '1' || '' }}
+      ELECTRON_BUILDER_7Z_FILTER: ${{ inputs.target == 'win32-arm64' && 'BCJ' || '' }}
+    steps:
+      - name: Preserve Git source LF on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select external output and evidence paths
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$ATLAS_DELIVERY_SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$ATLAS_NATIVE_TREE"
+          test "$GITHUB_SHA" = "$ATLAS_DELIVERY_SOURCE"
+          [[ "$ATLAS_NATIVE_SIGNING_MODE" = signed || "$ATLAS_NATIVE_SIGNING_MODE" = functional ]]
+          node --input-type=module <<'NODE'
+          import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const evidence = resolve(process.env.RUNNER_TEMP, 'atlas-native-build')
+          const out = resolve(process.env.RUNNER_TEMP, 'atlas-native-candidates')
+          mkdirSync(evidence, { recursive: true }); mkdirSync(out, { recursive: true })
+          appendFileSync(process.env.GITHUB_ENV, `ATLAS_DELIVERY_EVIDENCE=${evidence}\nATLAS_DELIVERY_OUT=${out}\nMODELS_DEV_API_JSON=${resolve(process.env.RUNNER_TEMP,'models-dev/models-api.json')}\n`)
+          writeFileSync(resolve(evidence,'producer-start.json'),JSON.stringify({ source:process.env.ATLAS_DELIVERY_SOURCE,tree:process.env.ATLAS_NATIVE_TREE,target:process.env.ATLAS_NATIVE_TARGET,signingMode:process.env.ATLAS_NATIVE_SIGNING_MODE,runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,publish:null },null,2)+'\n')
+          NODE
+      - name: Require existing protected signing configuration
+        if: env.SIGN_BUILD == 'true'
+        env:
+          APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE }}
+        run: |
+          set -euo pipefail
+          case "$RUNNER_OS" in
+            macOS) names="APPLE_CERTIFICATE_P12_BASE64 APPLE_CERTIFICATE_PASSWORD APPLE_TEAM_ID" ;;
+            Windows) names="AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_TRUSTED_SIGNING_ENDPOINT AZURE_TRUSTED_SIGNING_ACCOUNT_NAME AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE" ;;
+            *) exit 1 ;;
+          esac
+          missing=""
+          for name in $names; do [ -n "${!name}" ] || missing="$missing $name"; done
+          printf 'mode=signed\nmissing_names=%s\n' "$missing" > "$ATLAS_DELIVERY_EVIDENCE/signing-preflight.txt"
+          [ -z "$missing" ] || { echo "::error::EXISTING_SIGNING_CONFIGURATION_MISSING:$missing"; exit 1; }
+      - name: Prepare existing Apple notarization authentication
+        if: env.SIGN_BUILD == 'true' && runner.os == 'macOS'
+        id: apple-notary
+        env:
+          APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${APPLE_API_KEY_P8_BASE64}${APPLE_API_KEY_ID}${APPLE_API_ISSUER}" ]; then
+            for name in APPLE_API_KEY_P8_BASE64 APPLE_API_KEY_ID APPLE_API_ISSUER; do
+              [ -n "${!name}" ] || { printf 'missing_name=%s\n' "$name" >> "$ATLAS_DELIVERY_EVIDENCE/signing-preflight.txt"; echo "::error::APPLE_NOTARY_SECRET_MISSING: $name"; exit 1; }
+            done
+            umask 077
+            key="$RUNNER_TEMP/orchestra-notary.p8"
+            printf '%s' "$APPLE_API_KEY_P8_BASE64" | base64 --decode > "$key"
+            openssl pkey -in "$key" -noout
+            printf 'APPLE_API_KEY=%s\n' "$key" >> "$GITHUB_ENV"
+            echo 'method=api' >> "$GITHUB_OUTPUT"
+          else
+            for name in APPLE_ID APPLE_APP_SPECIFIC_PASSWORD; do
+              [ -n "${!name}" ] || { printf 'missing_name=%s\n' "$name" >> "$ATLAS_DELIVERY_EVIDENCE/signing-preflight.txt"; echo "::error::APPLE_NOTARY_SECRET_MISSING: $name"; exit 1; }
+            done
+            echo 'method=password' >> "$GITHUB_OUTPUT"
+          fi
+      - id: setup
+        uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+          install-flags: --no-cache
+      - name: Record native runtime and source identity
+        run: |
+          set -euo pipefail
+          node -e 'const os=require("node:os");require("node:assert/strict").equal(process.platform+"-"+process.arch,process.env.ATLAS_NATIVE_TARGET);console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,source:process.env.GITHUB_SHA,os:{type:os.type(),release:os.release(),version:os.version(),machine:os.machine()}}))' > "$ATLAS_DELIVERY_EVIDENCE/runtime.json"
+          bun --version > "$ATLAS_DELIVERY_EVIDENCE/bun-version.txt"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: models-dev-snapshot
+          path: ${{ runner.temp }}/models-dev/
+      - name: Retain exact model bytes
+        run: |
+          mkdir -p "$ATLAS_DELIVERY_EVIDENCE/models"
+          cp "$RUNNER_TEMP/models-dev/models-api.json" "$RUNNER_TEMP/models-dev/models-inputs.json" "$ATLAS_DELIVERY_EVIDENCE/models/"
+      - name: Provision native Rust when absent
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          if ! command -v rustup >/dev/null; then
+            host=$([ "$RUNNER_ARCH" = ARM64 ] && echo aarch64-pc-windows-msvc || echo x86_64-pc-windows-msvc)
+            curl -sSfL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$host/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
+            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
+          fi
+      - uses: ./.github/actions/omni-binaries
+      - if: runner.os == 'Windows'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: atlas-native-windows-cli
+          path: ${{ runner.temp }}/atlas-native-windows-cli/
+      - name: Verify the Windows native and WSL CLI inputs
+        if: runner.os == 'Windows'
+        run: bun apps/desktop/test/atlas-platform-delivery/package.inputs.ts cli-verify
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rpm
+      - name: Existing Developer ID keychain
+        if: env.SIGN_BUILD == 'true' && runner.os == 'macOS'
+        uses: ./.github/actions/apple-signing
+        with:
+          certificate-p12-base64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          certificate-password: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      - name: Existing Azure Artifact Signing login
+        if: env.SIGN_BUILD == 'true' && runner.os == 'Windows'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Build canonical beta installers without source stamping
+        working-directory: apps/desktop
+        env:
+          APPLE_API_KEY_ID: ${{ steps.apple-notary.outputs.method == 'api' && secrets.APPLE_API_KEY_ID || '' }}
+          APPLE_API_ISSUER: ${{ steps.apple-notary.outputs.method == 'api' && secrets.APPLE_API_ISSUER || '' }}
+          APPLE_ID: ${{ steps.apple-notary.outputs.method == 'password' && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ steps.apple-notary.outputs.method == 'password' && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ env.SIGN_BUILD == 'true' && runner.os == 'macOS' && secrets.APPLE_TEAM_ID || '' }}
+          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ env.SIGN_BUILD == 'true' && runner.os == 'Windows' && secrets.AZURE_TRUSTED_SIGNING_ENDPOINT || '' }}
+          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ env.SIGN_BUILD == 'true' && runner.os == 'Windows' && secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME || '' }}
+          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE: ${{ env.SIGN_BUILD == 'true' && runner.os == 'Windows' && secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE || '' }}
+        run: |
+          set -euo pipefail
+          bun test/atlas-platform-delivery/build.ts 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/build.log"
+      - name: Finalize signed macOS container before any delivered hash
+        if: env.SIGN_BUILD == 'true' && runner.os == 'macOS'
+        env:
+          APPLE_API_KEY_ID: ${{ steps.apple-notary.outputs.method == 'api' && secrets.APPLE_API_KEY_ID || '' }}
+          APPLE_API_ISSUER: ${{ steps.apple-notary.outputs.method == 'api' && secrets.APPLE_API_ISSUER || '' }}
+          APPLE_ID: ${{ steps.apple-notary.outputs.method == 'password' && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ steps.apple-notary.outputs.method == 'password' && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          app="apps/desktop/dist/$([ "$RUNNER_ARCH" = ARM64 ] && echo mac-arm64 || echo mac)/HuGR Orchestra Beta.app"
+          codesign --verify --deep --strict --verbose=2 "$app" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/producer-codesign.log"
+          spctl -a -t exec -vv "$app" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/producer-gatekeeper.log"
+          dmg=(apps/desktop/dist/*.dmg)
+          test "${#dmg[@]}" = 1
+          if ! xcrun stapler validate "${dmg[0]}"; then
+            if [ -n "${APPLE_API_KEY:-}" ]; then auth=(--key "$APPLE_API_KEY" --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER");
+            else auth=(--apple-id "$APPLE_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --team-id "$APPLE_TEAM_ID"); fi
+            xcrun notarytool submit "${dmg[0]}" "${auth[@]}" --wait --output-format json > "$ATLAS_DELIVERY_EVIDENCE/notary-dmg.json"
+            jq -e '.status == "Accepted"' "$ATLAS_DELIVERY_EVIDENCE/notary-dmg.json" >/dev/null
+            xcrun stapler staple "${dmg[0]}" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/producer-staple.log"
+          fi
+          xcrun stapler validate "${dmg[0]}" 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/producer-stapler-validate.log"
+      - name: Freeze each final signed or functional payload independently
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/atlas-platform-delivery/package.ts 2>&1 | tee "$ATLAS_DELIVERY_EVIDENCE/package.log"
+      - name: Retain any earlier installer only as diagnostic
+        if: always() && steps.setup.outcome == 'success'
+        run: bun apps/desktop/test/atlas-platform-delivery/package.ts diagnostics
+      - name: Remove temporary signing credentials
+        if: always() && env.SIGN_BUILD == 'true' && runner.os == 'macOS'
+        run: |
+          rm -f "$RUNNER_TEMP/orchestra-notary.p8" "$RUNNER_TEMP/orchestra-signing.p12"
+          security delete-keychain "$RUNNER_TEMP/orchestra-signing.keychain-db" || true
+      - if: always() && startsWith(inputs.target, 'darwin-')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-candidate-${{ inputs.target }}-dmg-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-candidates/${{ inputs.target }}-dmg/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - if: always() && startsWith(inputs.target, 'darwin-')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-candidate-${{ inputs.target }}-zip-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-candidates/${{ inputs.target }}-zip/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - if: always() && startsWith(inputs.target, 'win32-')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-candidate-${{ inputs.target }}-nsis-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-candidates/${{ inputs.target }}-nsis/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - if: always() && inputs.target == 'linux-x64'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-candidate-linux-x64-AppImage-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-candidates/linux-x64-AppImage/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - if: always() && inputs.target == 'linux-x64'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-candidate-linux-x64-deb-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-candidates/linux-x64-deb/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - if: always() && inputs.target == 'linux-x64'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-candidate-linux-x64-rpm-${{ inputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-candidates/linux-x64-rpm/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - name: Retain original producer evidence on every outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-native-build-${{ inputs.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas-native-build/
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 30

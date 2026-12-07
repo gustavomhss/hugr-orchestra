@@ -1,7 +1,8 @@
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs"
+import { devNull } from "node:os"
 import { dirname, join, resolve } from "node:path"
 
 export const baseline = "8e4b0cd98dd894dac5f1130387b5b2dfaf216bd2"
@@ -12,10 +13,12 @@ export const actor = "atlas-delivery@example.invalid"
 export const claim = 'Freshness has the three values "FRESH", "DRIFTED", and "STALE".'
 const packagePath = "modules/atlas/packages/contracts"
 
-export function createCorpus(source: string, directory: string) {
-  assert.equal(existsSync(directory), false, "Every attempt needs a fresh disposable corpus")
-  assert.equal(resolve(source) === resolve(directory), false)
-  mkdirSync(directory, { recursive: true })
+export function createCorpus(source: string, destination: string) {
+  assert.equal(existsSync(destination), false, "Every attempt needs a fresh disposable corpus")
+  assert.equal(resolve(source) === resolve(destination), false)
+  mkdirSync(destination, { recursive: true })
+  // Windows runner temp paths can use an 8.3 alias. Supply the native long path to both Git and Desktop.
+  const directory = realpathSync(destination)
   // A whole real package, including its original package/TypeScript configuration.
   // contracts has no dependency on another workspace package or an npm runtime.
   const paths = git(source, ["ls-tree", "-r", "--name-only", baseline, "--", packagePath]).toString().trim().split("\n").sort()
@@ -87,7 +90,7 @@ export function fingerprints(directory: string, files: readonly string[]) {
 
 export function storeFiles(directory: string) {
   const walk = (relative: string): string[] => readdirSync(join(directory, relative), { withFileTypes: true }).flatMap((entry) => {
-    const path = join(relative, entry.name)
+    const path = `${relative}/${entry.name}`
     assert.equal(entry.isSymbolicLink(), false, `Unexpected symlink in isolated Atlas store: ${path}`)
     return entry.isDirectory() ? walk(path) : entry.isFile() ? [path] : []
   })
@@ -99,8 +102,8 @@ export function digest(bytes: Uint8Array | string) {
 }
 
 function git(directory: string, args: string[]) {
-  const result = spawnSync("git", ["-c", "core.hooksPath=/dev/null", ...args], {
-    cwd: directory, env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
+  const result = spawnSync("git", ["-c", `core.hooksPath=${devNull}`, ...args], {
+    cwd: directory, env: { ...process.env, GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: "1" },
     stdio: ["ignore", "pipe", "pipe"],
   })
   assert.equal(result.error, undefined, `git ${args[0]}: ${result.error?.message}`)
