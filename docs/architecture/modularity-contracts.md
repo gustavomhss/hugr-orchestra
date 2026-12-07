@@ -1909,3 +1909,119 @@ Run canonical Script/Desktop typechecks and then the actual Linux Desktop build/
 - Count unique cases, repeated runtime qualifications and wrapper/child footers separately. Source, compiler, DOM fixture, config loader, build and installed UI each support their own claim.
 
 At proposal publication every new implementation, generated output, CI route, runtime/compiler/build/installed result, debt removal and merge remains pending.
+
+## A43 — CLI artifact integrity and signing owned by Script
+
+Status: frozen for A43/A44 source authorship by this commit. Independent source review and scoped Linux Actions qualification remain required. Effective source parent e8c532af07b9be7ee9a5e515660fc9bdaae12157, tree 4c118511dd6f817967c0bfa87c88176613b82086. The twelve write-input readbacks match the originals below; the composed Script manifest is 1a110f8c84f21225714d660a94b96088c402f8b4 and boundary ledger a7809f749fb61091eaa27f8574c81c06ac85bf08 contains 28 entries (20 R5 + 8 R7). Preserve all A31–A35 exports and A33 policy changes. Historical illustrative counts below are not the composed result. Inspection baseline: `0d7e64817015117ffb8f717bdea6ebbae435151e`, tree `7c638d73ca312c7d70311d5e463939794e5ba949`. Concurrent A31–A42 changes must be retained. Shared manifests, lock and ledger remain lead-owned.
+
+### Purpose and boundary
+
+The CLI's two production proof scripts and two filesystem tests currently load Desktop implementation paths for platform-neutral artifact verification or signature command construction. Script already owns shared artifact/build helpers and is declared in both CLI and Desktop devDependencies. Move the actual reusable implementation there, preserving Desktop compatibility and every artifact format, digest, descriptor, path validation, signature policy and error string.
+
+The integrity implementation uses Node builtins only. Signature helpers construct commands/policy but do not spawn. No Script import may reach Core or Desktop. Desktop's copiers, tree-sitter handling, atomic installer, WSL transfer and macOS layout checks stay with Desktop. This is shared implementation ownership, not a package export over the old Desktop implementation.
+
+### Exact product write set — 10 paths
+
+| Path | Input Git blob | Authorized delta |
+| --- | --- | --- |
+| `packages/script/src/cli-artifact-integrity.ts` | absent | Exact 4,811-byte copy of Desktop integrity input; resulting blob must be `e8f3084e0623926aa23ccffa5a8cc6f63c562d9d`. |
+| `apps/desktop/src/main/cli-artifact-integrity.ts` | `e8f3084e0623926aa23ccffa5a8cc6f63c562d9d` | One direct named reexport of nativeCliTarget, readCliManifest, verifyCliArtifact and type CliArtifactManifest from `@orchestra/script/cli-artifact-integrity`; no wrapper or duplicate implementation. |
+| `packages/script/src/cli-artifact-signature.ts` | absent | Extract the contiguous comments and complete signatureCheck/ripgrepSigning declarations from cli-artifacts input, preserving their bodies byte for byte. The extracted file ends after the second closing brace with one LF; no imports are needed. |
+| `apps/desktop/src/main/cli-artifacts.ts` | `b438d612e366d80c862b979f3fa6d40c535cb376` | Remove only that extraction block; import ripgrepSigning from the new Script entry for verifyMacOwnedCli's existing call; reexport signatureCheck and ripgrepSigning from that entry. All other bytes are retained, including the existing local integrity import/reexport and Core Bundle import until A44. |
+| `apps/cli/script/ripgrep-proof.ts` | `b325faec6e9a37a438f2ebc7e3e519e161087be2` | One literal: Desktop cli-artifacts specifier → `@orchestra/script/cli-artifact-signature`. |
+| `apps/cli/script/runtime-proof.ts` | `a883bc92cd4a4851d93f03c87bb33c6c7a8d8991` | One literal: Desktop cli-artifacts specifier → `@orchestra/script/cli-artifact-integrity`. |
+| `apps/cli/test/artifact-fs.test.ts` | `0d7ce659483132f05a682c156b6818928a460f97` | Same one literal to integrity entry. |
+| `apps/cli/test/export-artifacts.test.ts` | `56a056b72ec33f3987c4f9d5a3ecebe047e88891` | Same one literal to integrity entry. |
+| `packages/script/package.json` | `72ee9d95cd1f1277a63b568427c63963b7f10530` at inspection | Add exactly `./cli-artifact-integrity` → `./src/cli-artifact-integrity.ts` and `./cli-artifact-signature` → `./src/cli-artifact-signature.ts`, preserving all composed exports, scripts and dependencies. |
+| `script/boundary-ledger.json` | `8da79280aa4c75c32bcd2b78906c8c6bfa8e3cf6` at inspection | Remove exactly the four R5 tuples whose files are the four CLI consumers above and whose specifier is `../../desktop/src/main/cli-artifacts`; retained entries preserve bytes/order/reasons. |
+
+The extraction starts at the comment beginning “How to check a CLI target's code signature” and ends immediately before the comment beginning “Copies a ripgrep directory staged by RipgrepBundle”. A source map must record exact offsets, extracted bytes, final-LF handling and inverse reconstruction. No cleanup of surrounding functions, imports or styles is included.
+
+CLI package `2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd` and Desktop package `cc33508d17701e3c5d68589c5cb6f976bde4329e` already declare Script. No dependency, lockfile, exports wildcard, new process-spawn allowance or guard exception is needed. Root's concurrent manifest additions are composed, not overwritten. A43 removes four R5 entries; an isolated application to the inspected ledger would be 41→37 (29 R5 + 8 R7), not a claim about the later composed total.
+
+### Operational readers and packaging contract
+
+Direct old-integrity readers are Desktop cli-artifacts, cli-digest-worker and background-cli. The old Desktop facade is retained specifically for them. Known cli-artifacts readers include CLI's four changed consumers; Desktop cli-install, cli-cache, cli-version, background-cli (dynamic imports), wsl/artifact, scripts/cli-staging, scripts/cli-packaging, scripts/utils and electron-builder.config; tests cli-artifacts, cli-staging and cli-native.integration. Those unchanged readers must bind to the same function objects through the facade.
+
+The packaging metadata is operational:
+- `apps/desktop/electron.vite.config.ts` input `5c61f4ea3d203e0e289118d2b792137de9bfa584` names the old integrity facade in manualChunks and emits `out/main/chunks/cli-artifact-integrity.mjs`; it separately emits `out/main/cli-digest-worker.mjs`.
+- `apps/desktop/electron-builder.config.ts` input `e53047fd25f6bd515d6a75daa0f29e30352848a2` lists those exact two files in asarUnpack.
+- `apps/desktop/src/main/background-cli.ts` input `a5ada87af5f54e330d9b810aab1b47e327a394a8` starts the built worker from app.asar.unpacked with an empty environment and execArgv. Its packaged worker branch is macOS-specific.
+- `apps/desktop/src/main/cli-digest-worker.ts` input `bdc9fa0d6dae55a6b4cf34d5399a7a43a8007b94` uses the verifier with an 8 MiB buffer and posts artifact plus verifiedAt.
+
+A42 owns only the config's WorkspacePaths import/comment. A43 changes none of these metadata/readers. The build and worker must still prove that this is valid. Electron-Vite 5.0.0 is the inspected lock pin. Its config `87994bc65630b55d1211329e2cc8482dabdb8d51` passes build.externalizeDeps to plugin `076f244796d9ecdce60a15ee774d37127cb84e95`; that plugin selects package.dependencies plus explicit include, and utils `a87a0c67a326fb1004dc6dce6d5757b508465c8d` reads only dependencies. Script is a Desktop devDependency and absent from include. This is static evidence that the new helper is not externalized by that mechanism; it is not a substitute for the emitted-artifact witness.
+
+### Independent acceptance, Actions Linux only
+
+1. Recompute Git blobs and source SHA256; verify the exact integrity copy, exact two function bodies and full inverse reconstruction of every changed existing source. Assert the four literal replacement counts, two exports, four ledger removals and unchanged remaining functions. Verify direct Script imports do not load Desktop or Core.
+2. Run canonical `bun typecheck` in packages/script, apps/cli and apps/desktop. Preserve the respective package configurations; no direct compiler invocation.
+3. Select CLI `test/artifact-fs.test.ts` and `test/export-artifacts.test.ts`; preserve the real native filesystem setup and negative cases. If reusing the existing artifact-native lane, keep its actual host/libc and selector `test/artifact-native-lane.test.ts`: it imports these two bodies and must not be replaced by fabricated host metadata.
+4. Select Desktop `src/main/cli-artifacts.test.ts`, `src/main/cli-cache.test.ts`, `scripts/cli-staging.test.ts` and `src/main/wsl/artifact.test.ts`. Keep exact discovery and per-file results. These cover real filesystem bytes, symlink/refusal cases, copy/install/cache, staged ripgrep and guest shell validation.
+5. A qualification-only binding witness must compare old facade bindings with both new Script entries, exercise real valid/invalid artifact data and the deterministic signature command/policy cases. Linux can verify the returned Darwin/Windows command data and quoting; this does not attest native codesign or Authenticode.
+6. Run the canonical Desktop build with its real prerequisites. Assert the emitted worker and fixed integrity chunk exist. Copy only the worker plus its declared chunk closure to an isolated directory outside the checkout; run a real Node worker with empty env and execArgv, without TS loaders or workspace resolution. Positive fixture must report the exact descriptor/version/digest and finite verifiedAt; tampered digest and symlink fixtures must fail. Ensure no missing extra chunk, bare Script/TS import or Core runtime import is hidden by checkout node_modules. Record actual Node version(s), paths, hashes and result. The Node 20/24 runtime matrix may be shared with A42's existing Linux qualification.
+7. On the same compiled Linux CLI artifact, retain actual runtime-proof and ripgrep-proof execution, including wrong credential where the existing proof checks it, proxy positive control, missing-rg fail-closed mutation and restoration. Use the scripts' real named options and canonical native build/caller. The source-pin change alone is not proof that these scripts executed.
+8. Run the standard boundaries, guard, spawn-import, godfile and installed-lock gates on the composed product. No production source is changed solely to make qualification pass.
+
+Limits: Linux Node execution does not attest packaged macOS signing/asar behavior, Windows native signature checking or a real WSL host. The existing cli-native.integration test builds background-cli with Bun and uses the non-packaged Linux branch; it cannot replace the fixed-worker witness. Any build/chunk failure is blocking and requires a scoped amendment before config or packaging changes.
+
+## A44 — Core installation ownership for Ripgrep bundles and release pins
+
+### Purpose and dependency shape
+
+Ripgrep Bundle and Release are shared installation libraries already used by packaging and Desktop. Their implementations import only Node builtins and each other; they do not load Effect, the runtime Ripgrep service, process spawners or path-relative assets. Bundle performs real filesystem/network work when called, so “pure” here means independent of Core runtime services, not effect-free.
+
+Move the implementation, preserve the existing process-owned binary/search consumers through compatibility facades, and expose a cohesive installation module. Do not add exceptions to the old Ripgrep module, reexport the runtime service into the new module, export each internal leaf, introduce dependencies, change pinned versions/digests or change musl detection.
+
+### Exact product write set — 11 paths
+
+| Path | Input Git blob | Authorized delta |
+| --- | --- | --- |
+| `packages/core/src/installation/ripgrep/bundle.ts` | absent | Exact 13,752-byte copy; blob must remain `72d1b057fbdc9e8ba38fa5ffb00687a91c592762`, including sibling `./release`. |
+| `packages/core/src/installation/ripgrep/release.ts` | absent | Exact 4,798-byte copy; blob must remain `6956695a0f2d2fb23cce945b7b75a9af1ed3f5e2`. |
+| `packages/core/src/installation/ripgrep.ts` | absent | Only named reexports RipgrepBundle from `./ripgrep/bundle` and RipgrepRelease from `./ripgrep/release`, with LF termination. |
+| `packages/core/src/ripgrep/bundle.ts` | `72d1b057fbdc9e8ba38fa5ffb00687a91c592762` | Only named RipgrepBundle reexport from `../installation/ripgrep`. |
+| `packages/core/src/ripgrep/release.ts` | `6956695a0f2d2fb23cce945b7b75a9af1ed3f5e2` | Only named RipgrepRelease reexport from `../installation/ripgrep`. |
+| `apps/desktop/src/main/cli-artifacts.ts` | A43 output, derived from `b438d612e366d80c862b979f3fa6d40c535cb376` | One literal `@orchestra/core/ripgrep/bundle` → `@orchestra/core/installation/ripgrep`; retain all A43 changes. |
+| `apps/desktop/src/main/cli-install.ts` | `4ebda8da8228885deee3b6f4281501641e17647f` | Same single literal to the installation entry. |
+| `apps/desktop/src/main/wsl/artifact.ts` | `e1460bab237adbf8fd82f5c47870a1915dbe9f46` | One literal `@orchestra/core/ripgrep/release` → the installation entry; no guest script or transfer-body change. |
+| `packages/core/package.json` | `a53e7ac554bf48336a75248c19c72f10be3f84f7` at inspection | Add exactly `./installation/ripgrep` → `./src/installation/ripgrep.ts`; retain both old public keys, all composed exports and dependencies. |
+| `script/module-architecture.json` | `25ee6fc9a990b3ca079c1359a444b881fbf201ce` | Add exactly one Core modules record: path `src/installation/ripgrep`, kind `cohesive`, entries [`src/installation/ripgrep.ts`]. Preserve installation collection, old Ripgrep module/entries, domain patterns, layers and every exception. |
+| `script/boundary-ledger.json` | actual composed input, originally `8da79280aa4c75c32bcd2b78906c8c6bfa8e3cf6` | Remove exactly the three R7 tuples above: cli-artifacts/cli-install + old Bundle specifier, wsl/artifact + old Release specifier. |
+
+Both old facades route through the new entry so callers retain the same namespace objects. The new entry loads both installation leaves, which allocate constants/functions and Node module bindings; neither imports the runtime service. The source map and independent review must make that extra static closure explicit rather than claim an unchanged module graph.
+
+The architecture checker applies R7 only across packages and tests cohesive prefixes directly; installation's collection does not exempt its new cohesive child. No checker change is needed. Existing runtime domain pattern `src/installation/` owns the new files; existing process patterns own the old facades and binary/search service. No domain-pattern or generated README block change is needed. The amendment documents the new owner; no generic README exception is introduced.
+
+A44 removes three R7 entries. Applied after A43 alone to the inspected ledger, the result would be 34 (29 R5 + 5 R7). For the real composed wave, assert the exact three tuple deletions from its frozen ledger instead of copying this illustrative total.
+
+### Known consumers, source readers and policy
+
+- Core `src/ripgrep/binary.ts` blob `cd98a7b533a35192829df8c73c31316aea227831` imports its sibling old Release facade and continues to own runtime acquisition/process behavior. Its VERSION/key/keys/release exports must retain identity/data.
+- Core `src/tool-safety-sandbox-runtime.ts` blob `84db2d51b78585128555f9b862ef3c371adf6842` consumes RipgrepBinary, preserving the process-owned path.
+- Unchanged build readers include CLI script/build (dynamic old Bundle import), CLI script/ripgrep-proof, Desktop scripts/cli-staging and cli-packaging. Desktop cli-ripgrep.fixture and cli-staging tests retain their old facade imports.
+- `script/check-ripgrep-pins.ts` blob `2e0fbb6cb5b455b5f813007bb96bb49808916670` executes a module import of the old Release, enumerates all seven keys and compares published checksums/latest release. It does not parse the old source file. Keeping the facade preserves this operational validator; it is not a historical reference.
+- `packages/core/test/ripgrep-binary.test.ts` blob `6a6d7ca31cb9aa485c30f78893edfd953cbf65ff` reads `.github/actions/ripgrep/action.yml` bytes (blob `4f175d6f305a699fe3ad43382e31f88f328d1643`) to verify action pins against the namespace. Neither file changes.
+- `packages/core/test/ripgrep-bundle.test.ts` blob `e66ea9a6e484de5539bd8394187482732fe09dc2` exercises real archive formats, staging, verification, signed callbacks, wrong archive/digest and fail-closed behavior through old public paths.
+- No new child_process, omni or other spawn surface is introduced. The inspected spawn policy `532e0a09e7ca43777ec6f9792f9429bb73148348` and protected-path policy `c8f48c58c20bd1840950df459fd1b131e55597b8` are unchanged by A43/A44; preserve A33's later authorized policy composition.
+- Root pin validator/action comments that still name the old Release path refer to a live compatibility module, not a second pin table. They are not reclassified as inactive and are not silently edited.
+
+### Independent acceptance, Actions Linux only
+
+1. Verify both canonical bodies against the original blob and byte count, the two one-export facades and two-export public entry, three one-occurrence import substitutions, one explicit package export and one cohesive record. Prove that each new/old namespace binding is the same object and all seven archive descriptors, executable digests, key mapping, version/license/repository values are unchanged.
+2. Inspect the transitive static closure of the new entry: only its two leaves and Node builtins. Reject any dependency on runtime Ripgrep, Binary, Process, Effect, Desktop or Script. No package dependency or lockfile change is permitted.
+3. Run canonical Core and Desktop `bun typecheck` on the composed product. Run Core exact selectors `test/ripgrep-bundle.test.ts` and `test/ripgrep-binary.test.ts`. The existing runtime consumers are additionally surveyed by `test/filesystem/search-ripgrep.test.ts`, `test/ripgrep.test.ts` and `test/tool-search-ripgrep.test.ts`; these remain admitted to the epic's full suite, not represented as executed by a narrower selector.
+4. Reuse A43's exact Desktop tests and emitted-artifact qualification on the same composed tree. CLI build must still stage pinned rg through its old Bundle facade; real Linux ripgrep-proof must exercise the shipped executable, deny download, mutate the bundle away and restore it.
+5. Execute `bun run check:ripgrep-pins` through the unchanged root command in Actions. Record all seven keys and its real result. Network/latest-version failure is retained as a failure; this ownership change must not alter pins or suppress the gate to make it green. This gate checks published archive checksums, not extracted executable bytes; the bundle tests and real shipped artifact provide those different witnesses.
+6. Run the standard composed boundary/guard/spawn/godfile gates with zero new/stale entries. The architecture change must have a negative control that a cross-package production import into either new internal leaf is still rejected as R7 if made resolvable in the controlled witness; the public entry is admitted. This qualification must not add leaf exports or exceptions to product manifests.
+
+### Shared closure, receipts and sequencing
+
+The MCP survey contains 54 repository files plus four exact Electron-Vite source files, with all 58 Git blobs independently recomputed from retrieved bytes. Five proposed new destinations returned 404 at the inspection ref. This is a source review, not a completed repository-wide reader inventory. GitHub code search returned incomplete_results=true and zero matches; no absence conclusion is drawn from it.
+
+On the actual frozen parent and candidate, qualification must inventory tracked text references to the old/new artifact paths, the two signature bindings, the old/new Ripgrep paths and the two namespaces across source, tests, scripts, manifests, workflows and docs. Resolve imports/exports, URL/file reads, generated-source metadata and selectors separately. Record exact path/blob/line/reference role. Ledger entries are debt metadata, not runtime readers. Preserve historical records without treating all docs as exempt. Any previously unseen operational source reader or file-content validator must be reviewed explicitly; a required edit outside these write sets needs an amendment before authorship.
+
+A43 precedes A44 for the shared cli-artifacts file. Its A43 output blob is part of the A44 source map and readback; A44 must never restore the A43 input version. The lead composes shared manifests/ledger with other authorized cohorts. A42's config import change and A35's ELF helper are outside these write sets.
+
+Per-cohort author/source receipts must include frozen commit/tree, exact path set, original/new blobs, byte-copy/extraction/inverse proofs, occurrence counts, manifest semantic delta, ledger tuple delta, unchanged policy and lock pins, reader classifications, and explicit non-execution limits. Qualification receipts record product tree plus wrapper/request delta, Actions run/job IDs, actual selected files/test counts, preloads, Omni control verdict, command exits, emitted artifact hashes and negative controls. No unrun platform, native signature, WSL or packaged macOS behavior may be reported as qualified.
+
+Inspected preloads remain: Core root test guard + Omni control + Core test/preload; Desktop root guard + Omni control; CLI root guard + Omni control plus its existing top-level OpenTUI preload. The canonical runner derives its narrow/full control mode from the real request. Do not bypass preloads, alter scope declarations, forge host metadata or infer coverage from a successful empty discovery.
