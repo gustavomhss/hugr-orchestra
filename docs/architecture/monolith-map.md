@@ -1,5 +1,7 @@
 # Mapa do monólito Orchestra
 
+> Historical source map. The measurements and implementation-status statements below retain their original baseline identities. Current paths and ownership are recorded in [the registry](../../script/module-architecture.json), while the [modularity contracts](modularity-contracts.md) and [qualification packet](evidence/modularity/qualification.md) record later changes and their limits. Use the [current scope checkpoint](restructure-plan.md#current-scope-checkpoint--7-december-2026) to distinguish remaining obligations from completed migrations; do not restart an old migration from this map alone.
+
 Auditoria ampla: `dev@49ab2cec4f77bdbb33314503da4d85fcd075114e`, 2026-10-11; delta revisado até `5e7d3eb2d2cf1abb50e208466ff09fd185cb8445`. Este mapa substitui o diagnóstico de `30c3f713cf`; não reutiliza seus números de volume nem suas conclusões de código morto. O [plano 0–100](restructure-plan.md) define destinos, ordem, provas e rollback.
 
 Auditoria de fontes, manifests, consumidores e readers em worktrees isolados. Os checks abaixo foram **identificados, não executados**. Toda execução futura precisa registrar revisão, alvo e alcance.

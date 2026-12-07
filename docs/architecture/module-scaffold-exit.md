@@ -1,5 +1,7 @@
 # Module scaffold (70–90): exit criteria
 
+> Historical scaffold checkpoint. The counts and exit conditions below describe the original P5 rehearsal and are retained as its evidence; they are not the current repository inventory. The phase plan is now tracked at [phase-plans/70-90.md](phase-plans/70-90.md). For the current ownership and exports, use [the registry](../../script/module-architecture.json); for subsequent changes and actual execution limits, use the [modularity contracts](modularity-contracts.md), [qualification packet](evidence/modularity/qualification.md) and [current scope checkpoint](restructure-plan.md#current-scope-checkpoint--7-december-2026).
+
 This replaces §7 "Milestone exit" of the 70–90 phase plan, which lives outside this branch. The numbers come from the P5
 rehearsal: every tool-driven card (EXP×8, FAC×8, RB-BLOCKS) and the 19 RN/RD READMEs applied in merge order on top of
 the P4 head, then `bun run check:boundaries --prune`.
