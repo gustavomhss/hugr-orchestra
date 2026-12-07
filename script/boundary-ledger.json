@@ -219,37 +219,7 @@
     {
       "rule": "R5",
       "file": "packages/script/test/test-ci-bootstrap.test.ts",
-      "specifier": "../../../script/test-ci-location.ts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/test-ci-bootstrap.test.ts",
       "specifier": "../../core/test/fixture/tmpdir",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/test-ci-location.test.ts",
-      "specifier": "../../../script/test-ci-request.ts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/test-ci-package.test.ts",
-      "specifier": "../../../script/test-ci-package.ts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/test-ci-package.test.ts",
-      "specifier": "../../../script/test-ci-request.ts",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/script/test/test-ci-paths.test.ts",
-      "specifier": "../../../script/test-ci-paths.ts",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
