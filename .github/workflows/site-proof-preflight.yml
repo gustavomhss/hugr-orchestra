@@ -1,0 +1,81 @@
+name: Site proof 05 environment qualification
+
+on:
+  push:
+    branches: [site-proof-next]
+    paths:
+      - .github/workflows/site-proof-preflight.yml
+      - script/site-proof-05-preflight.py
+      - script/site-task-proof-05.py
+      - script/site-task-proof-05.md
+permissions:
+  contents: read
+
+concurrency:
+  group: site-proof-preflight-05
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/site-proof-next'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      PROOF_BASE_SHA: 96433910c3c3ba1f72f336e830d6576e1971f79a
+      PROOF_CAPTURE_SHA: ${{ github.sha }}
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source and unchanged security policy without credentials
+        id: snapshot
+        run: python3 script/site-proof-05-preflight.py snapshot
+      - name: Qualify the unchanged frozen transaction checks
+        id: fixture
+        run: python3 script/site-debit-fixture.py
+      - name: Prepare the same Linux sandbox prerequisites
+        id: linux
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          command -v bwrap
+          command -v socat
+      - uses: ./.github/actions/setup-bun
+        id: bun
+      - uses: ./.github/actions/ripgrep
+        id: ripgrep
+      - uses: ./.github/actions/omni-binaries
+        id: omni
+      - name: Verify the change against repository guardrails
+        id: guards
+        run: |
+          set -euo pipefail
+          bun run check:guards --base origin/dev 2>&1 | tee site-task-evidence/guardrails.log
+      - name: Launch the native sandbox once without a model credential
+        id: probe
+        run: python3 script/site-proof-05-preflight.py probe
+      - name: Record qualification and verify unchanged policies
+        if: always() && steps.snapshot.outcome == 'success'
+        env:
+          PREFLIGHT_FIXTURE_OUTCOME: ${{ steps.fixture.outcome }}
+          PREFLIGHT_LINUX_OUTCOME: ${{ steps.linux.outcome }}
+          PREFLIGHT_BUN_OUTCOME: ${{ steps.bun.outcome }}
+          PREFLIGHT_RIPGREP_OUTCOME: ${{ steps.ripgrep.outcome }}
+          PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
+          PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
+          PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
+        run: python3 script/site-proof-05-preflight.py finalize
+      - name: Retain preparation evidence including any failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-proof-05-preflight-${{ github.run_id }}
+          path: site-task-evidence/
+          if-no-files-found: error
+          retention-days: 30
