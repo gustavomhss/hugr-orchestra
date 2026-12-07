@@ -1,0 +1,1 @@
+{"package":"script","directory":"packages/script","packageSelector":"packages/script","runner":"bun","args":["./test/dependency-inputs.test.ts","--timeout","120000"],"env":{}}

@@ -1,0 +1,709 @@
+{
+  "format": 1,
+  "status": "BOUND_SOURCE_REVIEW_APPROVED_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "stage": "B6",
+  "sourceReadAt": {
+    "commit": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "tree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04"
+  },
+  "bindBeforePublication": "Five concrete single-request child commits have been created and reread through MCP. Only root may verify proposed branch absence, create refs and admit canonical run metadata.",
+  "candidate": {
+    "commit": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "lock": {
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182
+    }
+  },
+  "retainedFiles": 23,
+  "newProducerFiles": 2,
+  "uniqueFiles": 25,
+  "requests": [
+    {
+      "id": "core-retained-18",
+      "package": "core",
+      "directory": "packages/core",
+      "os": "linux",
+      "files": [
+        "packages/core/test/backend-toolkit-acquisition.test.ts",
+        "packages/core/test/backend-toolkit-cassandra.test.ts",
+        "packages/core/test/backend-toolkit-cli.test.ts",
+        "packages/core/test/backend-toolkit-floors.test.ts",
+        "packages/core/test/backend-toolkit-hosted.test.ts",
+        "packages/core/test/backend-toolkit-macos.test.ts",
+        "packages/core/test/backend-toolkit-notice-archives.test.ts",
+        "packages/core/test/backend-toolkit-notices.test.ts",
+        "packages/core/test/backend-toolkit-packs.test.ts",
+        "packages/core/test/backend-toolkit-process.test.ts",
+        "packages/core/test/backend-toolkit-project-version.test.ts",
+        "packages/core/test/backend-toolkit-source-readiness.test.ts",
+        "packages/core/test/backend-toolkit-source.test.ts",
+        "packages/core/test/backend-toolkit-target.test.ts",
+        "packages/core/test/backend-toolkit.test.ts",
+        "packages/core/test/monolith-inventory.test.ts",
+        "packages/core/test/skill/backend-families.test.ts",
+        "packages/core/test/tool-bash-backend-toolkit.test.ts"
+      ],
+      "reason": "Run the retained Core consumers on authorized native Linux; non-Linux source branches remain preserved and explicitly NOT_RUN.",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/backend-toolkit-acquisition.test.ts",
+          "./test/backend-toolkit-cassandra.test.ts",
+          "./test/backend-toolkit-cli.test.ts",
+          "./test/backend-toolkit-floors.test.ts",
+          "./test/backend-toolkit-hosted.test.ts",
+          "./test/backend-toolkit-macos.test.ts",
+          "./test/backend-toolkit-notice-archives.test.ts",
+          "./test/backend-toolkit-notices.test.ts",
+          "./test/backend-toolkit-packs.test.ts",
+          "./test/backend-toolkit-process.test.ts",
+          "./test/backend-toolkit-project-version.test.ts",
+          "./test/backend-toolkit-source-readiness.test.ts",
+          "./test/backend-toolkit-source.test.ts",
+          "./test/backend-toolkit-target.test.ts",
+          "./test/backend-toolkit.test.ts",
+          "./test/monolith-inventory.test.ts",
+          "./test/skill/backend-families.test.ts",
+          "./test/tool-bash-backend-toolkit.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "blob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+      "sha256": "d0236bffd6181a0f65ba896908808f0fb41b5eeb72aaf519a23460ddbf13518d",
+      "bytes": 879,
+      "mode": "100644",
+      "pins": [
+        {
+          "path": "packages/core/test/backend-toolkit-acquisition.test.ts",
+          "blob": "391a1ea3c8fb7a30afff29454f37449228810f6b",
+          "sha256": "e1a210d6a3955f4d6b7832ee1251f003982b9f41fa54ca082971213f38f03697",
+          "bytes": 3777,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-cassandra.test.ts",
+          "blob": "3e2109586650d6a445ea7da1a0f2cefbac1e1139",
+          "sha256": "bcdebab348c7158be6d48ff38b94a6adef7e709f46ac557dc24efba32c598331",
+          "bytes": 16058,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-cli.test.ts",
+          "blob": "1f23219fe1d06c9c7b1dc98688a0685b36a5f666",
+          "sha256": "f6d565da408d0ac9222c7f4d1dc8b3cbe270a33404254d893eac101a38fc3856",
+          "bytes": 10060,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-floors.test.ts",
+          "blob": "3d1b44a6390ab81afe53686429e3faac48beb218",
+          "sha256": "7046d64913ea8b3c42e23e4db3a49818336f9629cecd8960285b105c2ff8d9b4",
+          "bytes": 7931,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-hosted.test.ts",
+          "blob": "8e186c05a7330e0b809eb7e43ce6f734615f0dc0",
+          "sha256": "a9cb4a2b9877bfa0f17e969fba3f3c0d03638353feb60f69746ca2d679e9467f",
+          "bytes": 18551,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-macos.test.ts",
+          "blob": "c7f008107ee0f9331b230117a7a85db333c0e1ca",
+          "sha256": "6619579c4e33a7f259a9d8238f7f0a057b4ea3d9aa25c56ef683def0434cab0d",
+          "bytes": 2094,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-notice-archives.test.ts",
+          "blob": "6267724c99c3072f02048f65a45df672df338a49",
+          "sha256": "4741eeb2547f7d481c825dd3daf654b1e9d8e349fdf387d9a5f11edb0009dc84",
+          "bytes": 10276,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-notices.test.ts",
+          "blob": "43cce139eecc0b6fe1afe0c73c5dca7fd4274c4e",
+          "sha256": "cf8f0b2647853013f2c79fca9b9d13e8b8c3c16949bebab2d49787aac4c0b27d",
+          "bytes": 16082,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-packs.test.ts",
+          "blob": "02691abef285f61d1c092432d13952a75e650497",
+          "sha256": "41e187f02f294f2bdc030d1a9db86b230f66baf194b1542d41710f5d6564c9f9",
+          "bytes": 6305,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-process.test.ts",
+          "blob": "7bc68154cba8a04d3a2692f8cd7c00f33c4cbcba",
+          "sha256": "35eaa579f0445e2957fcc3f3929ab4c53ba2bfc56b0f79973fc76fa03b3cfb87",
+          "bytes": 17570,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-project-version.test.ts",
+          "blob": "beee6545c0be8087865cfca54dc3d2e5c889f048",
+          "sha256": "38b18aaa1a82a35458c860706bb281e6c2a428940befb9270fe8c508d326109c",
+          "bytes": 14596,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-source-readiness.test.ts",
+          "blob": "0b5ddae83a45a11e5a546be9edc8393d1b161791",
+          "sha256": "049b094e5266d65b48f48feb3cf526eccb9aefc36e00aa9e0ef79352aa03d157",
+          "bytes": 7634,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-source.test.ts",
+          "blob": "09c29ecc97323e5d7217b2da4f019ba1fb60495d",
+          "sha256": "f4cf9cf59f054e369fb4cea0b192c824b1b0f4b5c993ed136929f768cefcf82a",
+          "bytes": 12640,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit-target.test.ts",
+          "blob": "bde74ba76f158a9e8c6298b787935026fa3e7c2d",
+          "sha256": "d45a81b68701c819c43868425b1939210f31cbb777613c947d1f9ac29a7ab939",
+          "bytes": 2997,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/backend-toolkit.test.ts",
+          "blob": "e655a001ffa958c81ae3ff4433a62b04629e54b6",
+          "sha256": "b65028216da098a1c97da7d73ae308b7db60192f5708ed44cfd6ce078496ce35",
+          "bytes": 17259,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/monolith-inventory.test.ts",
+          "blob": "9f364aa124b168ba17287c8d3618feb2a43dd98a",
+          "sha256": "9dc2c4202dff4fccb2e59ccc248243b8977eabd539a15d243a86a7e2bc8c279e",
+          "bytes": 13647,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/skill/backend-families.test.ts",
+          "blob": "5985a837d7723c6c81e70779b760b0d93e4d9e6a",
+          "sha256": "d755eeee7c3cd5cbf1f53dbb7c0004fa0966b966af5eb10692282660969e05d5",
+          "bytes": 12869,
+          "mode": "100644"
+        },
+        {
+          "path": "packages/core/test/tool-bash-backend-toolkit.test.ts",
+          "blob": "ab571947d09c16da887223b9a4612d9216529bf7",
+          "sha256": "7964e5f4bf658456f49a0d71a96fd2e9ebc671fa23b36a23a8c3f0f96dc0cf8b",
+          "bytes": 17796,
+          "mode": "100644"
+        }
+      ],
+      "canonicalBranchPrefix": "ci-run-linux-",
+      "candidate": {
+        "commit": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      },
+      "runtime": "NOT_RUN",
+      "qualification": {
+        "commit": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+        "tree": "b1b164c870f4ddb652f1c701a661c5af8fab2244",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "action": "add",
+            "blob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+            "mode": "100644"
+          }
+        ],
+        "refCreated": false,
+        "mcpCompareAndReadback": "PASS"
+      },
+      "proposedBranch": "ci-run-linux-mxdv48k7-201b53a"
+    },
+    {
+      "id": "core-loopback-alone",
+      "package": "core",
+      "directory": "packages/core",
+      "os": "linux",
+      "files": [
+        "packages/core/test/tool-safety-loopback.test.ts"
+      ],
+      "reason": "Keep this suite isolated in its own process; its existing Windows process-exit contract remains a separate unexecuted requirement.",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/tool-safety-loopback.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "blob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+      "sha256": "04cf5d825a50001173ee3835d41989009e131e96307a90dd59170d3c22c3f33b",
+      "bytes": 172,
+      "mode": "100644",
+      "pins": [
+        {
+          "path": "packages/core/test/tool-safety-loopback.test.ts",
+          "blob": "cba071298af37453179eec23830988d6861f02dc",
+          "sha256": "c7540d6174d2f472f58cb93ca000b0dea3c4cd8baa533bfe710475a9f45763db",
+          "bytes": 14415,
+          "mode": "100644"
+        }
+      ],
+      "canonicalBranchPrefix": "ci-run-linux-",
+      "candidate": {
+        "commit": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      },
+      "runtime": "NOT_RUN",
+      "qualification": {
+        "commit": "a3007cefd618ffc973001a88cfbecb8482298da6",
+        "tree": "c3608548d9a46d32cac2c8c04dcbc26243b0229d",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "action": "add",
+            "blob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+            "mode": "100644"
+          }
+        ],
+        "refCreated": false,
+        "mcpCompareAndReadback": "PASS"
+      },
+      "proposedBranch": "ci-run-linux-mxdv48k7-a3007ce"
+    },
+    {
+      "id": "maestro-retained-3",
+      "package": "maestro",
+      "directory": "modules/maestro/coordination",
+      "os": "linux",
+      "files": [
+        "modules/maestro/coordination/test/seat-framework.test.ts",
+        "modules/maestro/coordination/test/seat-skill-root.test.ts",
+        "modules/maestro/coordination/test/v2-guide.test.ts"
+      ],
+      "reason": "Qualify Linux source-root, symlink and guide behavior; Windows junction execution is separately NOT_RUN.",
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "packageSelector": "packages/maestro",
+        "runner": "bun",
+        "args": [
+          "./test/seat-framework.test.ts",
+          "./test/seat-skill-root.test.ts",
+          "./test/v2-guide.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "blob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+      "sha256": "19aded47e0c5237f6c4238b30ddd843b0c4b0f21e27387fda89445507fd79ce5",
+      "bytes": 246,
+      "mode": "100644",
+      "pins": [
+        {
+          "path": "modules/maestro/coordination/test/seat-framework.test.ts",
+          "blob": "c3d921aa9d0307840845eeeb58f142fb73d5899e",
+          "sha256": "9f62d0b3cd1c29ed361a88d6d482f369596e26f989899dfca6a31c6e6ccbf725",
+          "bytes": 9692,
+          "mode": "100644"
+        },
+        {
+          "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+          "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+          "sha256": "c3f4d8a28fb7c9c367bf8dcb2316c6b9b4d14120bc760ac7649820bcc4daa60d",
+          "bytes": 15151,
+          "mode": "100644"
+        },
+        {
+          "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+          "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+          "sha256": "80ecee2cbdce14fac1b1fb66fce9e9115462e981cfea4a7f0b9f75af8c595b38",
+          "bytes": 4575,
+          "mode": "100644"
+        }
+      ],
+      "canonicalBranchPrefix": "ci-run-linux-",
+      "candidate": {
+        "commit": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      },
+      "runtime": "NOT_RUN",
+      "qualification": {
+        "commit": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+        "tree": "fb40f5483aecb46a8947f651bcb320913d2ae95f",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "action": "add",
+            "blob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+            "mode": "100644"
+          }
+        ],
+        "refCreated": false,
+        "mcpCompareAndReadback": "PASS"
+      },
+      "proposedBranch": "ci-run-linux-mxdv48k7-557b543"
+    },
+    {
+      "id": "script-retained-1",
+      "package": "script",
+      "directory": "packages/script",
+      "os": "linux",
+      "files": [
+        "packages/script/test/dependency-inputs.test.ts"
+      ],
+      "reason": "Retain the generic dependency-input fixture; new root footprint witnesses are separate B10 controls.",
+      "request": {
+        "package": "script",
+        "directory": "packages/script",
+        "packageSelector": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/dependency-inputs.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "blob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+      "sha256": "1088884f43444372ea16a71e2b0dd6d4bd3d66631b4a8017a2b01b7a36ee7c99",
+      "bytes": 175,
+      "mode": "100644",
+      "pins": [
+        {
+          "path": "packages/script/test/dependency-inputs.test.ts",
+          "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+          "sha256": "85c415377b6c1c254725a0362328657c56a5fc9b2cc2875393b86052988498cc",
+          "bytes": 6628,
+          "mode": "100644"
+        }
+      ],
+      "canonicalBranchPrefix": "ci-run-linux-",
+      "candidate": {
+        "commit": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      },
+      "runtime": "NOT_RUN",
+      "qualification": {
+        "commit": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+        "tree": "951fbc344d31417a5cdc7f943dc17689a384e95e",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "action": "add",
+            "blob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+            "mode": "100644"
+          }
+        ],
+        "refCreated": false,
+        "mcpCompareAndReadback": "PASS"
+      },
+      "proposedBranch": "ci-run-linux-mxdv48k7-70b102d"
+    },
+    {
+      "id": "product-producers-2",
+      "package": "backend-toolkit",
+      "directory": "modules/backend-toolkit",
+      "os": "linux",
+      "files": [
+        "modules/backend-toolkit/test/projection.test.ts",
+        "modules/backend-toolkit/test/generation.test.ts"
+      ],
+      "reason": "Run the actual new serialization/generation tests under the existing generic guard, including Linux executable-mode rejection.",
+      "request": {
+        "package": "backend-toolkit",
+        "directory": "modules/backend-toolkit",
+        "packageSelector": "packages/backend-toolkit",
+        "runner": "bun",
+        "args": [
+          "./test/projection.test.ts",
+          "./test/generation.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+      "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+      "bytes": 222,
+      "mode": "100644",
+      "pins": [
+        {
+          "path": "modules/backend-toolkit/test/projection.test.ts",
+          "blob": "1d1239741a325b27a3666c97a33bb54ad4316ec4",
+          "sha256": "c91436e157f5d07058383735bf51346da8bc0a18f8d9e354f06ba0a0bb547b1f",
+          "bytes": 4739,
+          "mode": "100644"
+        },
+        {
+          "path": "modules/backend-toolkit/test/generation.test.ts",
+          "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+          "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+          "bytes": 10883,
+          "mode": "100644"
+        }
+      ],
+      "canonicalBranchPrefix": "ci-run-linux-",
+      "candidate": {
+        "commit": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      },
+      "runtime": "NOT_RUN",
+      "qualification": {
+        "commit": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+        "tree": "b0e8006e9a68bf7ae917527706c540d418547bf3",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "action": "add",
+            "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+            "mode": "100644"
+          }
+        ],
+        "refCreated": false,
+        "mcpCompareAndReadback": "PASS"
+      },
+      "proposedBranch": "ci-run-linux-mxdv48k7-d570239"
+    }
+  ],
+  "noSourceWrapper": true,
+  "noEnvironmentOverride": true,
+  "noTestNameFilter": true,
+  "noSelectorBroadening": true,
+  "canonicalJobTimeoutMinutes": 45,
+  "canonicalRequestDefaultTimeoutMilliseconds": 120000,
+  "perTestTimeouts": "Unchanged source-level timeout arguments retain their existing precedence.",
+  "sourceControls": [
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558"
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227"
+    },
+    {
+      "path": "packages/script/src/test-ci-location.ts",
+      "blob": "ee07aaf93c54fa935e6c4e9d845aa73af3b464ee"
+    },
+    {
+      "path": "packages/script/src/test-ci-package.ts",
+      "blob": "dc05e8c48b4e1e8d134d868f98a8a71b9f550c8a"
+    },
+    {
+      "path": "packages/script/src/test-ci-paths.ts",
+      "blob": "b6977405d4dd8b2db95f3926f2a0322fd511357e"
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9"
+    },
+    {
+      "path": "packages/core/bunfig.toml",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649"
+    },
+    {
+      "path": "modules/maestro/coordination/bunfig.toml",
+      "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80"
+    },
+    {
+      "path": "packages/script/bunfig.toml",
+      "blob": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2"
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a"
+    },
+    {
+      "path": "script/test-ci.ts",
+      "blob": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8"
+    },
+    {
+      "path": "packages/script/src/test-ci-upload.ts",
+      "blob": "4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37"
+    }
+  ],
+  "requiredResults": "For each request require exactly one successful test (ubuntu-24.04) job, actual head SHA/ref and request bytes, nonempty Run tests logs and positive test selection. Apply canonical omni controlVerdict only for Core/Maestro whose existing bunfig preloads it; Script/product retain only their generic guard.",
+  "additionalPlatformSkips": "Existing source-level platform guards are preserved and explicitly reported; no new skip or pass-with-no-tests switch is added.",
+  "hostedSrt": {
+    "stage": "Canonical full gate already reserved separately; not part of the23 retained test paths",
+    "sourceWorkflow": {
+      "path": ".github/workflows/test.yml",
+      "blob": "ee11c5cada267630482741772f89f3dde8be85de"
+    },
+    "os": "linux",
+    "stepTimeoutMinutes": 8,
+    "command": "bun test --timeout 120000 ./test/tool-safety-srt-endpoint.hosted.ts ./test/tool-safety-srt-read-alias.hosted.ts ./test/tool-safety-sandbox-project-config.hosted.ts",
+    "orderReason": "Endpoint proof requires absent runtime and must precede the other two that install it.",
+    "pins": [
+      {
+        "path": "packages/core/test/tool-safety-srt-endpoint.hosted.ts",
+        "blob": "166ce3e154a158f8d471be5f6b75e6c01e8e830b"
+      },
+      {
+        "path": "packages/core/test/tool-safety-srt-read-alias.hosted.ts",
+        "blob": "fc50909fff27cd3856e1c1c529b4ce5eac7bf3c1"
+      },
+      {
+        "path": "packages/core/test/tool-safety-sandbox-project-config.hosted.ts",
+        "blob": "b6e2ae4a8b762729137732f5cb2765a9a8362ac0"
+      }
+    ]
+  },
+  "pending": [
+    "Canonical affected package typechecks",
+    "B5 identities",
+    "B7 producers",
+    "B8 skills",
+    "B9 graphs/readers",
+    "B10 footprint mutations",
+    "B11 published-exact checks"
+  ],
+  "localExecution": "NONE",
+  "referencesCreated": [],
+  "dispatches": [],
+  "authorizedRuntime": {
+    "environment": "GitHub Actions",
+    "os": "linux",
+    "runner": "ubuntu-24.04",
+    "matrixJobs": 5,
+    "nonLinuxDispatchPermitted": false
+  },
+  "nonLinuxRequirements": {
+    "status": "NOT_RUN_NOT_QUALIFIED",
+    "reason": "This session authorizes product/test/build execution only on Linux GitHub Actions.",
+    "preservedSourceContracts": [
+      "Windows isolated loopback process exit; Windows command wrappers/process-tree handling; Windows junction semantics",
+      "Native Darwin target/macOS version and loopback sandbox branches"
+    ],
+    "noDispatchPrepared": true
+  },
+  "supersedesPlanOnly": {
+    "blob": "7af787c472861cef1cfa23f38d0f04c4cad526f9",
+    "reason": "Removed non-Linux OS routing from the unused draft. All five canonical request JSON bodies and source test bytes remain unchanged."
+  },
+  "branchProtocol": {
+    "status": "EXISTING_CANONICAL_PROTOCOL_NO_NEW_ADMISSION_RULE",
+    "generalRule": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "rule": "Ordinary development branches use at most three hyphen-separated words."
+    },
+    "testingInstruction": "The same AGENTS directs tests through bun run test:ci; its existing temporary transport protocol is preserved.",
+    "uploader": {
+      "path": "script/test-ci.ts",
+      "blob": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+      "line": 73,
+      "literal": "const branch = `ci-run-${request.os}-${Date.now().toString(36)}-${commit.sha.slice(0, 7)}`"
+    },
+    "workflow": {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "event": "push",
+      "branchGlob": "ci-run-*",
+      "linuxPrefix": "ci-run-linux-",
+      "linuxHost": "ubuntu-24.04",
+      "note": "This is a workflow glob and documented prefix routing, not a newly introduced regex."
+    },
+    "runBinding": {
+      "path": "packages/script/src/test-ci-upload.ts",
+      "blob": "4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37",
+      "literal": "entry.workflowName === \"test-ci\" && entry.headBranch === branch && entry.headSha === sha"
+    },
+    "sourceEnvelope": "Root uses the exact .ci-run.json blob in a reviewed single-path child of the generated product candidate, records its concrete tree/commit/branch and matches canonical run metadata. No local uploader invocation, invented scope or workflow mutation.",
+    "noReferenceCreatedByAuthor": true
+  },
+  "sourceContinuity": {
+    "from": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "to": "32df0b78768028b36204048ed806046f14362851",
+    "delta": [
+      "bun.lock",
+      "docs/architecture/skills.md",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts"
+    ],
+    "all25TestAnd12ControlPinsPreserved": true
+  },
+  "qualificationReadback": [
+    {
+      "id": "core-retained-18",
+      "kind": "compare",
+      "status": "PASS"
+    },
+    {
+      "id": "core-retained-18",
+      "kind": "request",
+      "status": "PASS"
+    },
+    {
+      "id": "core-loopback-alone",
+      "kind": "compare",
+      "status": "PASS"
+    },
+    {
+      "id": "core-loopback-alone",
+      "kind": "request",
+      "status": "PASS"
+    },
+    {
+      "id": "maestro-retained-3",
+      "kind": "compare",
+      "status": "PASS"
+    },
+    {
+      "id": "maestro-retained-3",
+      "kind": "request",
+      "status": "PASS"
+    },
+    {
+      "id": "script-retained-1",
+      "kind": "compare",
+      "status": "PASS"
+    },
+    {
+      "id": "script-retained-1",
+      "kind": "request",
+      "status": "PASS"
+    },
+    {
+      "id": "product-producers-2",
+      "kind": "compare",
+      "status": "PASS"
+    },
+    {
+      "id": "product-producers-2",
+      "kind": "request",
+      "status": "PASS"
+    }
+  ],
+  "authoritativeGeneration": {
+    "run": "47936074769",
+    "job": "147036920248",
+    "attempt": 1,
+    "status": "PASS_ADMITTED_BY_ROOT",
+    "candidate": "32df0b78768028b36204048ed806046f14362851"
+  }
+}

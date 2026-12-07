@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "reviewer": "/root",
+  "status": "APPROVED_CANONICAL_REQUEST_SOURCE_AND_Q_METADATA_RUNTIME_NOT_RUN",
+  "source": {
+    "sha": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "parents": [
+      "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "COMPLETE_TOOLKIT_SOURCE_AND_LINUX_DERIVED_BYTES_INTEGRATED_B5_TO_B11_PENDING"
+  },
+  "requests": [
+    {
+      "key": "core18",
+      "sha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+      "branch": "ci-run-linux-mxdv48k7-201b53a",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "b1b164c870f4ddb652f1c701a661c5af8fab2244",
+      "requestBlob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+      "status": "ROOT_SCOPE_METADATA_VERIFIED",
+      "mode": "100644"
+    },
+    {
+      "key": "loopback",
+      "sha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+      "branch": "ci-run-linux-mxdv48k7-a3007ce",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "c3608548d9a46d32cac2c8c04dcbc26243b0229d",
+      "requestBlob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+      "status": "ROOT_SCOPE_METADATA_VERIFIED",
+      "mode": "100644"
+    },
+    {
+      "key": "maestro3",
+      "sha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+      "branch": "ci-run-linux-mxdv48k7-557b543",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "fb40f5483aecb46a8947f651bcb320913d2ae95f",
+      "requestBlob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+      "status": "ROOT_SCOPE_METADATA_VERIFIED",
+      "mode": "100644"
+    },
+    {
+      "key": "script1",
+      "sha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+      "branch": "ci-run-linux-mxdv48k7-70b102d",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "951fbc344d31417a5cdc7f943dc17689a384e95e",
+      "requestBlob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+      "status": "ROOT_SCOPE_METADATA_VERIFIED",
+      "mode": "100644"
+    },
+    {
+      "key": "product2",
+      "sha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+      "branch": "ci-run-linux-mxdv48k7-d570239",
+      "parent": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "b0e8006e9a68bf7ae917527706c540d418547bf3",
+      "requestBlob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+      "status": "ROOT_SCOPE_METADATA_VERIFIED",
+      "mode": "100644"
+    }
+  ],
+  "coverage": {
+    "product": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "uniqueTests": 25,
+    "retained": 23,
+    "newProducer": 2,
+    "exactContractSet": true,
+    "canonicalRequestTimeout": 120000,
+    "extraEnvironmentKeys": 0,
+    "testNameFilters": 0,
+    "isolatedLoopback": true,
+    "linuxOnly": true
+  },
+  "independentReview": "7380ad49534f51a6f816d55e05ac6feeaeaa67ee",
+  "branchProtocol": {
+    "source": "script/test-ci.ts",
+    "blob": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+    "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+    "meaning": "The canonical ephemeral ci-run-linux-timestamp-prefix protocol selects only ubuntu-24.04. AGENTS Testing explicitly delegates to this protocol; the generic short feature-branch style does not change its existing wire format."
+  },
+  "modeVerificationPending": false,
+  "runConditions": [
+    "Root must verify each Q has exactly one parent equal to sourceCandidate.commit and exactly one added .ci-run.json with the reviewed bytes/mode100644.",
+    "Use canonical ci-run-linux-* temporary branch protocol; no Windows/macOS/ARM64 routing, workflow mutation or local uploader execution.",
+    "Each actual run/headBranch/headSha must match its concrete Q and have exactly one successful test (ubuntu-24.04), an actual successful Run tests step and nonempty positive selected test output.",
+    "Apply original controlVerdict to Core/Maestro with the actual per-job nonce; do not fabricate a control for Script/product.",
+    "Record source-level platform skips as NOT_RUN, preserve first failures and no-jobs outcomes. A successful source review is not runtime evidence."
+  ],
+  "productExecution": false
+}

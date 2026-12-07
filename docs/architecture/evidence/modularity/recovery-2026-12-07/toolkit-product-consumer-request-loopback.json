@@ -1,0 +1,1 @@
+{"package":"core","directory":"packages/core","packageSelector":"packages/core","runner":"bun","args":["./test/tool-safety-loopback.test.ts","--timeout","120000"],"env":{}}

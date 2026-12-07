@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED_SOURCE_SCOPE_RUNTIME_NOT_RUN",
+  "reviewer": "/root/finish_qualification",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceCandidate": {
+    "commit": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+  },
+  "reviewedManifest": {
+    "blob": "b72f6df9a1e18f225ff93cd606824ad6cdb7eb56",
+    "sha256": "e1c6eaec5d103e90310e0de0d689bec4b1cc6d0a36b724e574cd1b8613881abc",
+    "bytes": 21866,
+    "originalStatus": "PREPARED_UNBOUND_NOT_RUN",
+    "bindings": "Manifest placeholders are bound by this review to the sourceCandidate above; request bytes contain no placeholders."
+  },
+  "requests": [
+    {
+      "id": "core-retained-18",
+      "blob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+      "sha256": "d0236bffd6181a0f65ba896908808f0fb41b5eeb72aaf519a23460ddbf13518d",
+      "bytes": 879,
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/backend-toolkit-acquisition.test.ts",
+          "./test/backend-toolkit-cassandra.test.ts",
+          "./test/backend-toolkit-cli.test.ts",
+          "./test/backend-toolkit-floors.test.ts",
+          "./test/backend-toolkit-hosted.test.ts",
+          "./test/backend-toolkit-macos.test.ts",
+          "./test/backend-toolkit-notice-archives.test.ts",
+          "./test/backend-toolkit-notices.test.ts",
+          "./test/backend-toolkit-packs.test.ts",
+          "./test/backend-toolkit-process.test.ts",
+          "./test/backend-toolkit-project-version.test.ts",
+          "./test/backend-toolkit-source-readiness.test.ts",
+          "./test/backend-toolkit-source.test.ts",
+          "./test/backend-toolkit-target.test.ts",
+          "./test/backend-toolkit.test.ts",
+          "./test/monolith-inventory.test.ts",
+          "./test/skill/backend-families.test.ts",
+          "./test/tool-bash-backend-toolkit.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "files": [
+        "packages/core/test/backend-toolkit-acquisition.test.ts",
+        "packages/core/test/backend-toolkit-cassandra.test.ts",
+        "packages/core/test/backend-toolkit-cli.test.ts",
+        "packages/core/test/backend-toolkit-floors.test.ts",
+        "packages/core/test/backend-toolkit-hosted.test.ts",
+        "packages/core/test/backend-toolkit-macos.test.ts",
+        "packages/core/test/backend-toolkit-notice-archives.test.ts",
+        "packages/core/test/backend-toolkit-notices.test.ts",
+        "packages/core/test/backend-toolkit-packs.test.ts",
+        "packages/core/test/backend-toolkit-process.test.ts",
+        "packages/core/test/backend-toolkit-project-version.test.ts",
+        "packages/core/test/backend-toolkit-source-readiness.test.ts",
+        "packages/core/test/backend-toolkit-source.test.ts",
+        "packages/core/test/backend-toolkit-target.test.ts",
+        "packages/core/test/backend-toolkit.test.ts",
+        "packages/core/test/monolith-inventory.test.ts",
+        "packages/core/test/skill/backend-families.test.ts",
+        "packages/core/test/tool-bash-backend-toolkit.test.ts"
+      ]
+    },
+    {
+      "id": "core-loopback-alone",
+      "blob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+      "sha256": "04cf5d825a50001173ee3835d41989009e131e96307a90dd59170d3c22c3f33b",
+      "bytes": 172,
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/tool-safety-loopback.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "files": [
+        "packages/core/test/tool-safety-loopback.test.ts"
+      ]
+    },
+    {
+      "id": "maestro-retained-3",
+      "blob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+      "sha256": "19aded47e0c5237f6c4238b30ddd843b0c4b0f21e27387fda89445507fd79ce5",
+      "bytes": 246,
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "packageSelector": "packages/maestro",
+        "runner": "bun",
+        "args": [
+          "./test/seat-framework.test.ts",
+          "./test/seat-skill-root.test.ts",
+          "./test/v2-guide.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "files": [
+        "modules/maestro/coordination/test/seat-framework.test.ts",
+        "modules/maestro/coordination/test/seat-skill-root.test.ts",
+        "modules/maestro/coordination/test/v2-guide.test.ts"
+      ]
+    },
+    {
+      "id": "script-retained-1",
+      "blob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+      "sha256": "1088884f43444372ea16a71e2b0dd6d4bd3d66631b4a8017a2b01b7a36ee7c99",
+      "bytes": 175,
+      "request": {
+        "package": "script",
+        "directory": "packages/script",
+        "packageSelector": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/dependency-inputs.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "files": [
+        "packages/script/test/dependency-inputs.test.ts"
+      ]
+    },
+    {
+      "id": "product-producers-2",
+      "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+      "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+      "bytes": 222,
+      "request": {
+        "package": "backend-toolkit",
+        "directory": "modules/backend-toolkit",
+        "packageSelector": "packages/backend-toolkit",
+        "runner": "bun",
+        "args": [
+          "./test/projection.test.ts",
+          "./test/generation.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "files": [
+        "modules/backend-toolkit/test/projection.test.ts",
+        "modules/backend-toolkit/test/generation.test.ts"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "manifest Git blob",
+      "result": "PASS_STATIC",
+      "detail": "Fetched updated manifesto via MCP"
+    },
+    {
+      "name": "manifest SHA256",
+      "result": "PASS_STATIC",
+      "detail": "21,866 UTF-8 bytes"
+    },
+    {
+      "name": "candidate identity",
+      "result": "PASS_STATIC",
+      "detail": "MCP commit and tree"
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-acquisition.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "391a1ea3c8fb7a30afff29454f37449228810f6b",
+        "sha256": "e1a210d6a3955f4d6b7832ee1251f003982b9f41fa54ca082971213f38f03697",
+        "bytes": 3777
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-cassandra.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "3e2109586650d6a445ea7da1a0f2cefbac1e1139",
+        "sha256": "bcdebab348c7158be6d48ff38b94a6adef7e709f46ac557dc24efba32c598331",
+        "bytes": 16058
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-cli.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "1f23219fe1d06c9c7b1dc98688a0685b36a5f666",
+        "sha256": "f6d565da408d0ac9222c7f4d1dc8b3cbe270a33404254d893eac101a38fc3856",
+        "bytes": 10060
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-floors.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "3d1b44a6390ab81afe53686429e3faac48beb218",
+        "sha256": "7046d64913ea8b3c42e23e4db3a49818336f9629cecd8960285b105c2ff8d9b4",
+        "bytes": 7931
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-hosted.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "8e186c05a7330e0b809eb7e43ce6f734615f0dc0",
+        "sha256": "a9cb4a2b9877bfa0f17e969fba3f3c0d03638353feb60f69746ca2d679e9467f",
+        "bytes": 18551
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-macos.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "c7f008107ee0f9331b230117a7a85db333c0e1ca",
+        "sha256": "6619579c4e33a7f259a9d8238f7f0a057b4ea3d9aa25c56ef683def0434cab0d",
+        "bytes": 2094
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-notice-archives.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "6267724c99c3072f02048f65a45df672df338a49",
+        "sha256": "4741eeb2547f7d481c825dd3daf654b1e9d8e349fdf387d9a5f11edb0009dc84",
+        "bytes": 10276
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-notices.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "43cce139eecc0b6fe1afe0c73c5dca7fd4274c4e",
+        "sha256": "cf8f0b2647853013f2c79fca9b9d13e8b8c3c16949bebab2d49787aac4c0b27d",
+        "bytes": 16082
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-packs.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "02691abef285f61d1c092432d13952a75e650497",
+        "sha256": "41e187f02f294f2bdc030d1a9db86b230f66baf194b1542d41710f5d6564c9f9",
+        "bytes": 6305
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-process.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "7bc68154cba8a04d3a2692f8cd7c00f33c4cbcba",
+        "sha256": "35eaa579f0445e2957fcc3f3929ab4c53ba2bfc56b0f79973fc76fa03b3cfb87",
+        "bytes": 17570
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-project-version.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "beee6545c0be8087865cfca54dc3d2e5c889f048",
+        "sha256": "38b18aaa1a82a35458c860706bb281e6c2a428940befb9270fe8c508d326109c",
+        "bytes": 14596
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-source-readiness.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "0b5ddae83a45a11e5a546be9edc8393d1b161791",
+        "sha256": "049b094e5266d65b48f48feb3cf526eccb9aefc36e00aa9e0ef79352aa03d157",
+        "bytes": 7634
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-source.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "09c29ecc97323e5d7217b2da4f019ba1fb60495d",
+        "sha256": "f4cf9cf59f054e369fb4cea0b192c824b1b0f4b5c993ed136929f768cefcf82a",
+        "bytes": 12640
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit-target.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "bde74ba76f158a9e8c6298b787935026fa3e7c2d",
+        "sha256": "d45a81b68701c819c43868425b1939210f31cbb777613c947d1f9ac29a7ab939",
+        "bytes": 2997
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/backend-toolkit.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "e655a001ffa958c81ae3ff4433a62b04629e54b6",
+        "sha256": "b65028216da098a1c97da7d73ae308b7db60192f5708ed44cfd6ce078496ce35",
+        "bytes": 17259
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/monolith-inventory.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "9f364aa124b168ba17287c8d3618feb2a43dd98a",
+        "sha256": "9dc2c4202dff4fccb2e59ccc248243b8977eabd539a15d243a86a7e2bc8c279e",
+        "bytes": 13647
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/skill/backend-families.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "5985a837d7723c6c81e70779b760b0d93e4d9e6a",
+        "sha256": "d755eeee7c3cd5cbf1f53dbb7c0004fa0966b966af5eb10692282660969e05d5",
+        "bytes": 12869
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/tool-bash-backend-toolkit.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "ab571947d09c16da887223b9a4612d9216529bf7",
+        "sha256": "7964e5f4bf658456f49a0d71a96fd2e9ebc671fa23b36a23a8c3f0f96dc0cf8b",
+        "bytes": 17796
+      }
+    },
+    {
+      "name": "source bytes: packages/core/test/tool-safety-loopback.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "cba071298af37453179eec23830988d6861f02dc",
+        "sha256": "c7540d6174d2f472f58cb93ca000b0dea3c4cd8baa533bfe710475a9f45763db",
+        "bytes": 14415
+      }
+    },
+    {
+      "name": "source bytes: modules/maestro/coordination/test/seat-framework.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "c3d921aa9d0307840845eeeb58f142fb73d5899e",
+        "sha256": "9f62d0b3cd1c29ed361a88d6d482f369596e26f989899dfca6a31c6e6ccbf725",
+        "bytes": 9692
+      }
+    },
+    {
+      "name": "source bytes: modules/maestro/coordination/test/seat-skill-root.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+        "sha256": "c3f4d8a28fb7c9c367bf8dcb2316c6b9b4d14120bc760ac7649820bcc4daa60d",
+        "bytes": 15151
+      }
+    },
+    {
+      "name": "source bytes: modules/maestro/coordination/test/v2-guide.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+        "sha256": "80ecee2cbdce14fac1b1fb66fce9e9115462e981cfea4a7f0b9f75af8c595b38",
+        "bytes": 4575
+      }
+    },
+    {
+      "name": "source bytes: packages/script/test/dependency-inputs.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "sha256": "85c415377b6c1c254725a0362328657c56a5fc9b2cc2875393b86052988498cc",
+        "bytes": 6628
+      }
+    },
+    {
+      "name": "source bytes: modules/backend-toolkit/test/projection.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "1d1239741a325b27a3666c97a33bb54ad4316ec4",
+        "sha256": "c91436e157f5d07058383735bf51346da8bc0a18f8d9e354f06ba0a0bb547b1f",
+        "bytes": 4739
+      }
+    },
+    {
+      "name": "source bytes: modules/backend-toolkit/test/generation.test.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+        "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+        "bytes": 10883
+      }
+    },
+    {
+      "name": "source bytes: .github/workflows/test-ci.yml",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+        "bytes": 22356
+      }
+    },
+    {
+      "name": "source bytes: packages/script/src/test-ci-request.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084
+      }
+    },
+    {
+      "name": "source bytes: packages/script/src/test-ci-location.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "ee07aaf93c54fa935e6c4e9d845aa73af3b464ee",
+        "sha256": "2a441c5a25e569ba78797493b410cefd19fa5484f1dfca666a4809d2b4381512",
+        "bytes": 1367
+      }
+    },
+    {
+      "name": "source bytes: packages/script/src/test-ci-package.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "dc05e8c48b4e1e8d134d868f98a8a71b9f550c8a",
+        "sha256": "22245d69103fb95e5bbfea7d29ec543c3273675d96454599e63cba29d4f0c350",
+        "bytes": 2156
+      }
+    },
+    {
+      "name": "source bytes: packages/script/src/test-ci-paths.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "b6977405d4dd8b2db95f3926f2a0322fd511357e",
+        "sha256": "e1fd31eb2b69aedf6f8d6d1803bd29a6d2f9268ac41b8cab0e85d804689efbbd",
+        "bytes": 1285
+      }
+    },
+    {
+      "name": "source bytes: script/module-registry.json",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "bytes": 4129
+      }
+    },
+    {
+      "name": "source bytes: packages/core/bunfig.toml",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+        "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2",
+        "bytes": 106
+      }
+    },
+    {
+      "name": "source bytes: modules/maestro/coordination/bunfig.toml",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+        "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+        "bytes": 147
+      }
+    },
+    {
+      "name": "source bytes: packages/script/bunfig.toml",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+        "sha256": "78a787dd4ae3dc250d3cfb1db5adf9943156ecfd7401cc5005047bbf159907e4",
+        "bytes": 48
+      }
+    },
+    {
+      "name": "source bytes: modules/backend-toolkit/bunfig.toml",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+        "bytes": 106
+      }
+    },
+    {
+      "name": "source bytes: script/test-ci.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+        "sha256": "06b06783214a2d7260561024100b272eef39bbd55fb9a7ce05ee5607c755b878",
+        "bytes": 19539
+      }
+    },
+    {
+      "name": "source bytes: packages/script/src/test-ci-upload.ts",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37",
+        "sha256": "212c8c091de5b994e7acffdb60fd0c9d96d417d69257be355d20fa0d204acf4c",
+        "bytes": 3759
+      }
+    },
+    {
+      "name": "request exact bytes: core-retained-18",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+        "sha256": "d0236bffd6181a0f65ba896908808f0fb41b5eeb72aaf519a23460ddbf13518d",
+        "bytes": 879,
+        "content": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"args\":[\"./test/backend-toolkit-acquisition.test.ts\",\"./test/backend-toolkit-cassandra.test.ts\",\"./test/backend-toolkit-cli.test.ts\",\"./test/backend-toolkit-floors.test.ts\",\"./test/backend-toolkit-hosted.test.ts\",\"./test/backend-toolkit-macos.test.ts\",\"./test/backend-toolkit-notice-archives.test.ts\",\"./test/backend-toolkit-notices.test.ts\",\"./test/backend-toolkit-packs.test.ts\",\"./test/backend-toolkit-process.test.ts\",\"./test/backend-toolkit-project-version.test.ts\",\"./test/backend-toolkit-source-readiness.test.ts\",\"./test/backend-toolkit-source.test.ts\",\"./test/backend-toolkit-target.test.ts\",\"./test/backend-toolkit.test.ts\",\"./test/monolith-inventory.test.ts\",\"./test/skill/backend-families.test.ts\",\"./test/tool-bash-backend-toolkit.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}"
+      }
+    },
+    {
+      "name": "request exact bytes: core-loopback-alone",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+        "sha256": "04cf5d825a50001173ee3835d41989009e131e96307a90dd59170d3c22c3f33b",
+        "bytes": 172,
+        "content": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"args\":[\"./test/tool-safety-loopback.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}"
+      }
+    },
+    {
+      "name": "request exact bytes: maestro-retained-3",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+        "sha256": "19aded47e0c5237f6c4238b30ddd843b0c4b0f21e27387fda89445507fd79ce5",
+        "bytes": 246,
+        "content": "{\"package\":\"maestro\",\"directory\":\"modules/maestro/coordination\",\"packageSelector\":\"packages/maestro\",\"runner\":\"bun\",\"args\":[\"./test/seat-framework.test.ts\",\"./test/seat-skill-root.test.ts\",\"./test/v2-guide.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}"
+      }
+    },
+    {
+      "name": "request exact bytes: script-retained-1",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+        "sha256": "1088884f43444372ea16a71e2b0dd6d4bd3d66631b4a8017a2b01b7a36ee7c99",
+        "bytes": 175,
+        "content": "{\"package\":\"script\",\"directory\":\"packages/script\",\"packageSelector\":\"packages/script\",\"runner\":\"bun\",\"args\":[\"./test/dependency-inputs.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}"
+      }
+    },
+    {
+      "name": "request exact bytes: product-producers-2",
+      "result": "PASS_STATIC",
+      "detail": {
+        "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+        "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+        "bytes": 222,
+        "content": "{\"package\":\"backend-toolkit\",\"directory\":\"modules/backend-toolkit\",\"packageSelector\":\"packages/backend-toolkit\",\"runner\":\"bun\",\"args\":[\"./test/projection.test.ts\",\"./test/generation.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}"
+      }
+    },
+    {
+      "name": "25 exact unique selected files",
+      "result": "PASS_STATIC",
+      "detail": {
+        "retained": 23,
+        "newProduct": 2,
+        "requests": 5
+      }
+    },
+    {
+      "name": "canonical request schema and ordered paths: core-retained-18",
+      "result": "PASS_STATIC",
+      "detail": {
+        "package": "core",
+        "directory": "packages/core"
+      }
+    },
+    {
+      "name": "actual registry alias and physical directory: core-retained-18",
+      "result": "PASS_STATIC",
+      "detail": "resolveTestPackage strips the legacy packages/ selector then resolves registry alias; supplied physical directory must match"
+    },
+    {
+      "name": "canonical request schema and ordered paths: core-loopback-alone",
+      "result": "PASS_STATIC",
+      "detail": {
+        "package": "core",
+        "directory": "packages/core"
+      }
+    },
+    {
+      "name": "actual registry alias and physical directory: core-loopback-alone",
+      "result": "PASS_STATIC",
+      "detail": "resolveTestPackage strips the legacy packages/ selector then resolves registry alias; supplied physical directory must match"
+    },
+    {
+      "name": "canonical request schema and ordered paths: maestro-retained-3",
+      "result": "PASS_STATIC",
+      "detail": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination"
+      }
+    },
+    {
+      "name": "actual registry alias and physical directory: maestro-retained-3",
+      "result": "PASS_STATIC",
+      "detail": "resolveTestPackage strips the legacy packages/ selector then resolves registry alias; supplied physical directory must match"
+    },
+    {
+      "name": "canonical request schema and ordered paths: script-retained-1",
+      "result": "PASS_STATIC",
+      "detail": {
+        "package": "script",
+        "directory": "packages/script"
+      }
+    },
+    {
+      "name": "actual registry alias and physical directory: script-retained-1",
+      "result": "PASS_STATIC",
+      "detail": "resolveTestPackage strips the legacy packages/ selector then resolves registry alias; supplied physical directory must match"
+    },
+    {
+      "name": "canonical request schema and ordered paths: product-producers-2",
+      "result": "PASS_STATIC",
+      "detail": {
+        "package": "backend-toolkit",
+        "directory": "modules/backend-toolkit"
+      }
+    },
+    {
+      "name": "actual registry alias and physical directory: product-producers-2",
+      "result": "PASS_STATIC",
+      "detail": "resolveTestPackage strips the legacy packages/ selector then resolves registry alias; supplied physical directory must match"
+    },
+    {
+      "name": "loopback isolated",
+      "result": "PASS_STATIC",
+      "detail": "One separate canonical request/process, Linux scope only"
+    },
+    {
+      "name": "canonical host and deadlines",
+      "result": "PASS_STATIC",
+      "detail": "Five linux branches select exactly test (ubuntu-24.04), 45-minute job; request timeout120000; test-level timeouts untouched"
+    },
+    {
+      "name": "canonical Bun invocation intact",
+      "result": "PASS_STATIC",
+      "detail": "Existing wrapper branch, no newly authored wrapper/config/environment override"
+    },
+    {
+      "name": "explicit file syntax",
+      "result": "PASS_STATIC",
+      "detail": "Exact ./ files retain Bun ordered semantics; no wildcard/name filter/--pass-with-no-tests"
+    },
+    {
+      "name": "canonical guards and control applicability",
+      "result": "PASS_STATIC",
+      "detail": "Core/Maestro require real controlVerdict for declared scopes; Script/product preserve generic guard only"
+    },
+    {
+      "name": "existing temporary branch protocol",
+      "result": "PASS_STATIC",
+      "detail": "AGENTS Testing explicitly documents temporary ci-run-* transport, preserving implementation rather than broadening ordinary branch naming"
+    }
+  ],
+  "checkCount": 62,
+  "findings": [],
+  "launchConditions": [
+    "Root must verify each Q has exactly one parent equal to sourceCandidate.commit and exactly one added .ci-run.json with the reviewed bytes/mode100644.",
+    "Use canonical ci-run-linux-* temporary branch protocol; no Windows/macOS/ARM64 routing, workflow mutation or local uploader execution.",
+    "Each actual run/headBranch/headSha must match its concrete Q and have exactly one successful test (ubuntu-24.04), an actual successful Run tests step and nonempty positive selected test output.",
+    "Apply original controlVerdict to Core/Maestro with the actual per-job nonce; do not fabricate a control for Script/product.",
+    "Record source-level platform skips as NOT_RUN, preserve first failures and no-jobs outcomes. A successful source review is not runtime evidence."
+  ],
+  "scopeLimits": [
+    "Only five canonical requests and exact25paths are approved.",
+    "No test was run by this reviewer; source bodies were read/hashed statically.",
+    "Affected canonical typechecks remain separate B6 requirements.",
+    "Hosted srt ordered three-file lane remains separate canonical full gate.",
+    "Native Windows/Darwin source branches and Windows loopback process contract remain unexecuted in this Linux-only session.",
+    "B5 and B7-B11, final cold/fresh and cross-version90-B are not discharged."
+  ],
+  "localProductExecution": "NONE",
+  "referencesCreated": [],
+  "dispatches": []
+}

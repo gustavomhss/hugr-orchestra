@@ -1,0 +1,1 @@
+{"package":"backend-toolkit","directory":"modules/backend-toolkit","packageSelector":"packages/backend-toolkit","runner":"bun","args":["./test/projection.test.ts","./test/generation.test.ts","--timeout","120000"],"env":{}}

@@ -1,0 +1,527 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "status": "PASS_SCOPED_B2_B3_B4_AND_EXACT_OUTPUT_ADMISSION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "productTree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+    "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "qualificationTree": "c8141837c35409c8464092f65de8ebff5f080d6a",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "runId": "47936074769",
+    "runAttempt": "1",
+    "jobKey": "generate",
+    "ref": "refs/heads/modular-toolkit-generation",
+    "event": "push",
+    "eventAfter": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "eventDeleted": false,
+    "repository": "gustavomhss/hugr-orchestra",
+    "node": "v24.15.0",
+    "platform": "linux",
+    "arch": "x64",
+    "harness": [
+      {
+        "path": ".github/workflows/modular-toolkit-product-generation.yml",
+        "mode": "100644",
+        "bytes": 37910,
+        "sha256": "876d6f27e353dbaa92caf34968b2b6cabe3a89ada3631adf3cd9725d64950217",
+        "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354"
+      }
+    ],
+    "driver": {
+      "location": "RUNNER_TEMP/toolkit-product-generation-driver.mjs",
+      "bytes": 25926,
+      "sha256": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc",
+      "blob": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf"
+    },
+    "liveBaseAtAdmission": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+  },
+  "run": {
+    "id": 47936074769,
+    "attempt": 1,
+    "job": 147036920248,
+    "workflow": ".github/workflows/modular-toolkit-product-generation.yml",
+    "event": "push",
+    "branch": "modular-toolkit-generation",
+    "conclusion": "success",
+    "allJobStepsSucceeded": true
+  },
+  "sourceReview": {
+    "independent": "4dfd28b0bfd047f3078522cb3337f2245cfa4f59",
+    "rootCheckpoint": "2b34efe3f19f67fc3c02fb90b39ec4556934792d"
+  },
+  "coverage": [
+    "B2 lock",
+    "B3 real projection and skill inventory",
+    "B4 fresh-process determinism and independent bootstrap"
+  ],
+  "remaining": [
+    "B5 data/runtime/type identities",
+    "B6 canonical consumers and producer tests",
+    "B7 real add/bump/floors",
+    "B8 installed skills and lifetimes",
+    "B9 canonical boundaries/graphs/readers",
+    "B10 footprints",
+    "B11 published-exact checks"
+  ],
+  "commandAnnouncements": [
+    {
+      "label": "bun-version",
+      "binary": "bun",
+      "args": [
+        "--version"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "lock-semantics",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-generation-evidence/compare-lock.mjs",
+        "/home/runner/work/_temp/toolkit-product-generation-evidence/parent-bun.lock",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra/bun.lock",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra/modules/backend-toolkit/package.json",
+        "/home/runner/work/_temp/toolkit-product-generation-evidence/lock-semantic-report.json"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "frozen-install",
+      "binary": "bun",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "canonical-lock-validator",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./packages/script/src/ci-install-lock.ts",
+        "--fingerprint"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "render-first",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--write"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "skills-first",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/skill-inventory.ts",
+        "--write"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "render-second-fresh-process",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--write"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "skills-second-fresh-process",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/skill-inventory.ts",
+        "--write"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "projection-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--check"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "skills-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/skill-inventory.ts",
+        "--check"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "bootstrap-clone",
+      "binary": "git",
+      "args": [
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "/home/runner/work/_temp/toolkit-product-bootstrap"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "bootstrap-checkout",
+      "binary": "git",
+      "args": [
+        "checkout",
+        "--detach",
+        "80b9c7ba82e83757e2152d9a62ab49783c25505f"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "bootstrap-frozen-install",
+      "binary": "bun",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "bootstrap-own-resolver",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-generation-evidence/resolve-core.mjs",
+        "/home/runner/work/_temp/toolkit-product-bootstrap"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "bootstrap-render",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--write"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "bootstrap-skills",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/skill-inventory.ts",
+        "--write"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "bootstrap-projection-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--check"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "bootstrap-skills-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/skill-inventory.ts",
+        "--check"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "bootstrap-foreign-resolver-control",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-generation-evidence/resolve-core.mjs",
+        "/home/runner/work/_temp/toolkit-product-bootstrap"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "bootstrap-foreign-projection-rejection",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--write"
+      ],
+      "cwd": "independent-bootstrap"
+    },
+    {
+      "label": "final-main-projection-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./modules/backend-toolkit/script/generate.ts",
+        "--check"
+      ],
+      "cwd": "product"
+    },
+    {
+      "label": "final-main-skills-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/skill-inventory.ts",
+        "--check"
+      ],
+      "cwd": "product"
+    }
+  ],
+  "commandResultEvidence": "The unmodified reviewed helper enforces each exit condition and its sequenced state before emitting the observed PASS transport. Per-command logs and numeric exits remain in the original artifact; this receipt does not invent separately recovered numeric command exits.",
+  "lock": {
+    "status": "PASS_INDEPENDENT_METADATA_COMPARE",
+    "previousBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+    "newBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "addedWorkspaces": [
+      "modules/backend-toolkit"
+    ],
+    "addedPackages": [
+      "@orchestra/backend-toolkit"
+    ],
+    "preservedWorkspaces": 34,
+    "preservedPackages": 1955,
+    "newWorkspace": {
+      "name": "@orchestra/backend-toolkit",
+      "dependencies": {
+        "@orchestra/core": "workspace:*",
+        "gray-matter": "4.0.3"
+      },
+      "devDependencies": {
+        "@orchestra/script": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native-preview": "catalog:"
+      }
+    },
+    "otherTopLevelFieldsPreserved": true,
+    "parser": "Read-only JSONC metadata parsing in orchestration; no product or Bun executed"
+  },
+  "provenance": {
+    "status": "PASS_METADATA",
+    "inputs": 117,
+    "orderedFrozenPathsExact": true,
+    "inputDigest": "24b27c964bfec6de25e69ba9522bfa4fc5c254cc489b8ecb8b8fd94b7c1b55d2",
+    "outputBindings": 3,
+    "generatedLockInput": {
+      "path": "bun.lock",
+      "mode": "100644",
+      "bytes": 498182,
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9"
+    },
+    "projectionSelfInputs": 0,
+    "sourceTreeBindings": 116
+  },
+  "transport": {
+    "status": "PASS_COMPLETE_BYTE_STREAMS",
+    "run": 47936074769,
+    "job": 147036920248,
+    "source": {
+      "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+      "productTree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+      "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+      "qualificationTree": "c8141837c35409c8464092f65de8ebff5f080d6a",
+      "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+      "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "runId": "47936074769",
+      "runAttempt": "1",
+      "jobKey": "generate",
+      "ref": "refs/heads/modular-toolkit-generation",
+      "event": "push",
+      "eventAfter": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+      "eventDeleted": false,
+      "repository": "gustavomhss/hugr-orchestra",
+      "node": "v24.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "harness": [
+        {
+          "path": ".github/workflows/modular-toolkit-product-generation.yml",
+          "mode": "100644",
+          "bytes": 37910,
+          "sha256": "876d6f27e353dbaa92caf34968b2b6cabe3a89ada3631adf3cd9725d64950217",
+          "blob": "cb9465584fb37ab7c09f94de58651fe3ad86c354"
+        }
+      ],
+      "driver": {
+        "location": "RUNNER_TEMP/toolkit-product-generation-driver.mjs",
+        "bytes": 25926,
+        "sha256": "d34565fffabe484c9c014c19499e250081bc0dc571b3419a25e9c6cef8447dcc",
+        "blob": "789f3036bbfab8f804aa4a3a60a9c3331c2e2bdf"
+      },
+      "liveBaseAtAdmission": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+    },
+    "manifestSha256": "b79daf499caa6daa8dfbce99d6a35e87db395c4e19154d246a390e864e275ed9",
+    "records": 335,
+    "chunks": 327,
+    "totalBytes": 993001,
+    "logSha256": "bd3e50fc56230311aae46b8fa2aa6e56edaadd808cff73c0ee4159f66ce5577f",
+    "logUtf8Bytes": 1636098
+  },
+  "outputs": [
+    {
+      "ordinal": 0,
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "mode": "100644",
+      "bytes": 430789,
+      "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+      "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+      "encoding": "base64",
+      "base64Length": 574388,
+      "chunks": 141,
+      "producer": "modules/backend-toolkit/script/generate.ts --write",
+      "origin": "derived-in-this-Actions-job"
+    },
+    {
+      "ordinal": 1,
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "mode": "100644",
+      "bytes": 11748,
+      "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+      "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+      "encoding": "base64",
+      "base64Length": 15664,
+      "chunks": 4,
+      "producer": "modules/backend-toolkit/script/generate.ts --write",
+      "origin": "derived-in-this-Actions-job"
+    },
+    {
+      "ordinal": 2,
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "mode": "100644",
+      "bytes": 46924,
+      "sha256": "5f2762e932308c74edf8b43667f947079854767670146fe9513481081c1314ac",
+      "blob": "49807e5ea27aafeba410f3a839f8899ad7c44bd1",
+      "encoding": "base64",
+      "base64Length": 62568,
+      "chunks": 16,
+      "producer": "modules/backend-toolkit/script/generate.ts --write",
+      "origin": "derived-in-this-Actions-job"
+    },
+    {
+      "ordinal": 3,
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "mode": "100644",
+      "bytes": 145,
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "encoding": "base64",
+      "base64Length": 196,
+      "chunks": 1,
+      "producer": "modules/backend-toolkit/script/generate.ts --write",
+      "origin": "derived-in-this-Actions-job"
+    },
+    {
+      "ordinal": 4,
+      "path": "docs/architecture/skills.md",
+      "mode": "100644",
+      "bytes": 5213,
+      "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+      "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+      "encoding": "base64",
+      "base64Length": 6952,
+      "chunks": 2,
+      "producer": "script/skill-inventory.ts --write",
+      "origin": "derived-in-this-Actions-job"
+    },
+    {
+      "ordinal": 5,
+      "path": "bun.lock",
+      "mode": "100644",
+      "bytes": 498182,
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "encoding": "base64",
+      "base64Length": 664244,
+      "chunks": 163,
+      "producer": "pinned Bun install then frozen verification",
+      "origin": "derived-in-this-Actions-job"
+    }
+  ],
+  "published": {
+    "sha": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "parent": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "outputs": [
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e4a8a76f16046b92235772832d01173179b8c57"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41c11087c517d85e92e2467b458fca9874fca50e"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49807e5ea27aafeba410f3a839f8899ad7c44bd1"
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7"
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "26a301dd034667ddefa479b2a929ae6c60d697f0"
+      },
+      {
+        "path": "bun.lock",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9"
+      }
+    ],
+    "qualification": "80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "run": 47936074769,
+    "job": 147036920248,
+    "status": "PUBLISHED_EXACT_LINUX_BYTES",
+    "branch": "modular-toolkit-shared"
+  },
+  "artifact": {
+    "id": 16112990872,
+    "name": "toolkit-product-generation-47936074769-1-80b9c7ba82e83757e2152d9a62ab49783c25505f",
+    "bytes": 518721,
+    "sha256": "f28394ffb37658df42c4158bbd757bc65fc8c905c845b338a4a78e866c10b68d",
+    "expiresAt": "2026-12-14T22:39:32Z",
+    "apiAndUploadLogDigestAgree": true,
+    "archiveIndependentlyDownloadedDuringRecovery": false
+  },
+  "limits": [
+    "This run covers B2, B3 and B4. B5 through B11 and final global qualification remain pending.",
+    "The child workflow commit Q and source parent P are recorded separately; no final-head execution is claimed for P.",
+    "All six output streams were independently decoded, length/SHA256/Git-blob checked and published byte-exact through GitHub MCP.",
+    "The original artifact expires; only the six generated source files and the explicitly recovered metadata here are retained in Git. This is not durable external recovery for unrelated historical material.",
+    "No product code, tests, generator or package manager ran on the local executor."
+  ]
+}

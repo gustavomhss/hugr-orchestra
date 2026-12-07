@@ -1,16 +1,16 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
-    "tree": "460b686b75d18c2e8a1f33249dbef4bd6ff23e04",
+    "sha": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
     "parents": [
-      "06b91c1fbefb8ab34ff6868296903e3734040e13"
+      "270c22c65c30bdfedb6ddd17fc81d63aa0da751c"
     ],
     "branch": "modular-toolkit-shared",
     "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
-    "lockBlob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "REVIEWED_B_SOURCE_AND_NAVIGATION_INTEGRATED_READY_FOR_SCOPED_GENERATION"
+    "status": "COMPLETE_TOOLKIT_SOURCE_AND_LINUX_DERIVED_BYTES_INTEGRATED_B5_TO_B11_PENDING"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -105,6 +105,16 @@
       "bytes": 2795
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-consumer-requests-root.json",
+      "sha256": "e64c24a51b0d547eda2a15f380616b7f13f57797e62790cb574d463bad398791",
+      "bytes": 4411
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-consumer-requests.json",
+      "sha256": "577fa0926dc7327a7128478f8cb415ca36225e2d6884ec69c67af71db2dd68d0",
+      "bytes": 26863
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-core-source.json",
       "sha256": "2be19838bbe1fa7c1eb677952727252b0e2f41195953df4417ca9c5fdf267370",
       "bytes": 123661
@@ -151,8 +161,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "6db948fa774c0e4ec7311652d8750371d8ce20875cfca866215348d9dce275d1",
-      "bytes": 9554
+      "sha256": "96bc7a329d0da7dd0ef693206c20dfc478c2458437216fd905cdba26d3025821",
+      "bytes": 12670
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -173,6 +183,41 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-nominal-readers.json",
       "sha256": "4c6d56e4936ed024fcefede6c063e56c07dfcaa2597b8ddfc471f7ad9eb104bc",
       "bytes": 25423
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-request-core18.json",
+      "sha256": "d0236bffd6181a0f65ba896908808f0fb41b5eeb72aaf519a23460ddbf13518d",
+      "bytes": 879
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-request-loopback.json",
+      "sha256": "04cf5d825a50001173ee3835d41989009e131e96307a90dd59170d3c22c3f33b",
+      "bytes": 172
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-request-maestro3.json",
+      "sha256": "19aded47e0c5237f6c4238b30ddd843b0c4b0f21e27387fda89445507fd79ce5",
+      "bytes": 246
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-request-product2.json",
+      "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+      "bytes": 222
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-request-script1.json",
+      "sha256": "1088884f43444372ea16a71e2b0dd6d4bd3d66631b4a8017a2b01b7a36ee7c99",
+      "bytes": 175
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-requests-source.json",
+      "sha256": "e173805cead8fe113f1779b69e1f1db87c9ce111ca64d9584ca045136e76a1b0",
+      "bytes": 26651
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-generation-linux.json",
+      "sha256": "4f81224a4c62b6207ae3d5abc2a3b66f6191ad37a62cae2dafcfa05cb18a5a76",
+      "bytes": 16725
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-generation-qualification-source.json",

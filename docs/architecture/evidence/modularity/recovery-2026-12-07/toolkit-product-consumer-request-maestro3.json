@@ -1,0 +1,1 @@
+{"package":"maestro","directory":"modules/maestro/coordination","packageSelector":"packages/maestro","runner":"bun","args":["./test/seat-framework.test.ts","./test/seat-skill-root.test.ts","./test/v2-guide.test.ts","--timeout","120000"],"env":{}}
