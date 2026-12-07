@@ -211,6 +211,21 @@ test("wrong-origin, wrong-repository, incomplete, malformed and unbounded pagina
     f.routes.set(list("issues/41/events"), Response.json(f.events, { headers: { link } }))
     await expect(resolveMergeApprovals(f.context, token, f.request)).rejects.toThrow("GUARD_APPROVAL_")
   }
+  for (const secondLast of [undefined, 2]) {
+    const incomplete = fixture()
+    const prefix = "<https://api.github.com/repos/safety/fixture/issues/41/events?per_page=100&page="
+    incomplete.routes.set(list("issues/41/events"), Response.json(incomplete.events, { headers: {
+      link: prefix + '2>; rel="next", ' + prefix + '3>; rel="last"',
+    } }))
+    incomplete.routes.set(list("issues/41/events", 2), Response.json([{ id: 2, event: "closed" }], { headers:
+      secondLast === undefined ? {} : { link: prefix + secondLast + '>; rel="last"' } }))
+    await expect(resolveMergeApprovals(incomplete.context, token, incomplete.request)).rejects.toThrow("PAGINATION")
+  }
+  const contradictory = fixture()
+  contradictory.routes.set(list("issues/41/events"), Response.json(contradictory.events, { headers: {
+    link: '<https://api.github.com/repos/safety/fixture/issues/41/events?per_page=100&page=2>; rel="next", <https://api.github.com/repos/safety/fixture/issues/41/events?per_page=100&page=1>; rel="last"',
+  } }))
+  await expect(resolveMergeApprovals(contradictory.context, token, contradictory.request)).rejects.toThrow("PAGINATION")
   const f = fixture()
   const pages: number[] = []
   await expect(resolveMergeApprovals(f.context, token, async (url, init) => {

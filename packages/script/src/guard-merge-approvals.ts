@@ -186,6 +186,7 @@ function github(repo: string, repositoryId: number, token: string, transport: Tr
     read: async (path: string) => (await get(path)).value,
     list: async (path: string) => {
       const found: unknown[] = []
+      let declaredLast: number | undefined
       for (let page = 1; page <= 20; page++) {
         const response = await get(path + "?per_page=100&page=" + page)
         requireValue(Array.isArray(response.value) && response.value.length <= 100, "API_SHAPE")
@@ -203,9 +204,15 @@ function github(repo: string, repositoryId: number, token: string, transport: Tr
         requireValue(new Set(links.map((link) => link.relation)).size === links.length, "PAGINATION")
         const next = links.find((link) => link.relation === "next")
         const last = links.find((link) => link.relation === "last")
-        requireValue(!last || (last.page >= page && (last.page === page || next)), "PAGINATION")
-        if (next) requireValue(next.page === page + 1 && items.length > 0, "PAGINATION")
-        if (!next) return found
+        if (last) {
+          requireValue(Number.isSafeInteger(last.page) && last.page >= page && (declaredLast === undefined || declaredLast === last.page), "PAGINATION")
+          declaredLast = last.page
+        }
+        if (next) requireValue(next.page === page + 1 && items.length > 0 && (declaredLast === undefined || next.page <= declaredLast), "PAGINATION")
+        if (!next) {
+          requireValue(declaredLast === undefined || declaredLast === page, "PAGINATION")
+          return found
+        }
       }
       return fail("PAGINATION_LIMIT")
     },
