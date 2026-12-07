@@ -175,6 +175,11 @@
       "bytes": 4270
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-scan-targets-root.json",
+      "sha256": "2b6a55ff13ef4ca44eb851d9668ede1f22c1910d1901cd6e5b068c078eedf2f1",
+      "bytes": 5516
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-skills-source.json",
       "bytes": 250743,
       "sha256": "8b054bc31b440e5cb82754e27519f70ec174419da572c7c2a245f372dbfb9da2"
@@ -265,9 +270,19 @@
       "bytes": 18183
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-diagnostic-linux.json",
+      "sha256": "79be4a27891cf4655775ca010ec3c59ed70330e74e3a5d337c8d30584ac79453",
+      "bytes": 12538
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-diagnostic-source.json",
       "sha256": "3a5d065ad9206f29b11621e942b073023cdedd16107f699c6d878f3832b3e957",
       "bytes": 4943
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-scan-targets-source.json",
+      "sha256": "061c819c8745d6446ba57117df7b76fc1b52c3236cc9ef332191bfd572e12595",
+      "bytes": 16273
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-source-elements.json",

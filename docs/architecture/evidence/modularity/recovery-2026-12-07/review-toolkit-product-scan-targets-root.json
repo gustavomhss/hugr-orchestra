@@ -1,0 +1,168 @@
+{
+  "format": 1,
+  "status": "APPROVED_SOURCE_FOR_BOUNDED_LINUX_DIAGNOSTIC_NOT_RUN",
+  "reviewer": "/root",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "qualification": {
+    "commit": "4788f961187fa6f0f0b1df50668e86c925a5e61f",
+    "tree": "b45bac00a6dabdd49c9c6ab97a45f8caea19a3ad",
+    "parent": "32df0b78768028b36204048ed806046f14362851",
+    "singlePath": ".github/workflows/modular-toolkit-scan.yml",
+    "action": "add",
+    "mode": "100644",
+    "blob": "418f849098a422dcf3bb8af6d347e102591487bc",
+    "sha256": "e800c1aa5aa60c805f3e6b76bfb020f0bb6a5062294ef66eb4a4bb7960650b0e",
+    "bytes": 15440
+  },
+  "product": {
+    "commit": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "sourceManifest": {
+    "blob": "9bfe07ff87006bdf0a721f0debb9947fd57f7767",
+    "sha256": "061c819c8745d6446ba57117df7b76fc1b52c3236cc9ef332191bfd572e12595",
+    "bytes": 16273
+  },
+  "helper": {
+    "path": "RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs",
+    "blob": "25dd2ac309cf3bfc26602d2bf45c5ccea510338d",
+    "sha256": "9be450ad3d9fc1854cd078269f6ccdf679dc8f6e9173a84c874948003c269dee",
+    "bytes": 11520,
+    "materialization": "verbatim quoted heredoc to RUNNER_TEMP only; self-check against actual Q workflow"
+  },
+  "verified": {
+    "primaryBodies": 8,
+    "primaryExcerptBindings": 11,
+    "productTreePins": 4,
+    "qualificationAddedWorkflow": 1,
+    "exactParentAndTree": true,
+    "helperHeredocExact": true,
+    "helperInverseRestoresPriorApprovedSource": true,
+    "wrapperOnlyDelta": "branch modular-toolkit-scan to modular-scan-targets",
+    "fixtureDeclarationAndCaptureExact": true,
+    "observations": {
+      "sourceCases": 12,
+      "targets": 3,
+      "configurations": 2,
+      "rawScanCalls": 72,
+      "actualUnmodifiedGuardCalls": 12
+    },
+    "caseSourcesNeverEvaluated": true,
+    "canonicalFrozenSetupPreserved": true,
+    "permissions": "contents read",
+    "platform": "ubuntu-24.04 Linux x64",
+    "timeoutMinutes": 15
+  },
+  "manualReview": [
+    "Read full workflow including embedded helper and compared exact inverse with the prior approved diagnostic.",
+    "Source admission verifies actual repository/event/ref/HEAD/tree/ancestry and single workflow addition; helper bytes bind to the workflow; four product bodies retain mode, size, SHA256 and Git blob identity.",
+    "Only the raw scanner options vary; original guard, test assertions and failure identity remain unchanged. Results are observations, not test acceptance.",
+    "Bun 1.3.14 parser returns before recording require when runtime is disabled; enabling allowBunRuntime is supported by actual public type declarations in both runtime and installed type versions. Linux observation is required before source correction.",
+    "New unique branch preserves the prior diagnostic branch without rewriting history."
+  ],
+  "previousDiagnostic": {
+    "qualification": "3aa661d9f71e3100cfcd363218b4157459f15067",
+    "run": 47942665036,
+    "job": 147059906531,
+    "attempt": 1,
+    "runtimeReceipt": "dbb6bdbee095e088f454979118a7692a80312539"
+  },
+  "incomingDev": {
+    "observed": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "priorBase": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "paths": 3,
+    "overlaps": 0,
+    "status": "Pending preservation in the working product; this diagnostic intentionally binds the original failing product."
+  },
+  "restrictions": [
+    "No product/source/generated-output mutation in the diagnostic.",
+    "Preserve first failing test result; no retry or B6 success claim.",
+    "Final gates and merge remain pending."
+  ],
+  "checks": [
+    {
+      "primary": "src/runtime/api/JSTranspiler.zig",
+      "ref": "bun-v1.3.14",
+      "start": 194,
+      "end": 201,
+      "exact": true
+    },
+    {
+      "primary": "src/runtime/api/JSTranspiler.zig",
+      "ref": "bun-v1.3.14",
+      "start": 237,
+      "end": 239,
+      "exact": true
+    },
+    {
+      "primary": "src/runtime/api/JSTranspiler.zig",
+      "ref": "bun-v1.3.14",
+      "start": 728,
+      "end": 733,
+      "exact": true
+    },
+    {
+      "primary": "src/runtime/api/JSTranspiler.zig",
+      "ref": "bun-v1.3.14",
+      "start": 827,
+      "end": 896,
+      "exact": true
+    },
+    {
+      "primary": "src/runtime/api/JSTranspiler.zig",
+      "ref": "bun-v1.3.14",
+      "start": 1076,
+      "end": 1099,
+      "exact": true
+    },
+    {
+      "primary": "src/js_parser/ast/P.zig",
+      "ref": "bun-v1.3.14",
+      "start": 672,
+      "end": 683,
+      "exact": true
+    },
+    {
+      "primary": "src/js_parser/ast/P.zig",
+      "ref": "bun-v1.3.14",
+      "start": 744,
+      "end": 748,
+      "exact": true
+    },
+    {
+      "primary": "packages/bun-types/bun.d.ts",
+      "ref": "bun-v1.3.14",
+      "start": 2375,
+      "end": 2390,
+      "exact": true
+    },
+    {
+      "primary": "packages/bun-types/bun.d.ts",
+      "ref": "bun-v1.3.14",
+      "start": 2436,
+      "end": 2441,
+      "exact": true
+    },
+    {
+      "primary": "packages/bun-types/bun.d.ts",
+      "ref": "bun-v1.3.13",
+      "start": 2375,
+      "end": 2390,
+      "exact": true
+    },
+    {
+      "primary": "packages/bun-types/bun.d.ts",
+      "ref": "bun-v1.3.13",
+      "start": 2436,
+      "end": 2441,
+      "exact": true
+    },
+    {
+      "check": "helper matches quoted workflow payload",
+      "exact": true
+    }
+  ]
+}

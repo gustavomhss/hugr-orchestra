@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEW_PENDING_NOT_RUN",
+  "purpose": "Observe the precise Bun 1.3.14 scan/guard mismatch before authoring any correction",
+  "qualification": {
+    "commit": "4788f961187fa6f0f0b1df50668e86c925a5e61f",
+    "tree": "b45bac00a6dabdd49c9c6ab97a45f8caea19a3ad",
+    "parent": "32df0b78768028b36204048ed806046f14362851",
+    "singlePath": ".github/workflows/modular-toolkit-scan.yml",
+    "action": "add",
+    "mode": "100644",
+    "blob": "418f849098a422dcf3bb8af6d347e102591487bc",
+    "sha256": "e800c1aa5aa60c805f3e6b76bfb020f0bb6a5062294ef66eb4a4bb7960650b0e",
+    "bytes": 15440
+  },
+  "product": {
+    "commit": "32df0b78768028b36204048ed806046f14362851",
+    "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "workflow": {
+    "path": ".github/workflows/modular-toolkit-scan.yml",
+    "branch": "modular-scan-targets",
+    "trigger": "push only",
+    "platform": "ubuntu-24.04 Linux x64",
+    "timeoutMinutes": 15,
+    "setup": "canonical local setup-bun; frozen lock; Node24.15; Bun1.3.14"
+  },
+  "helper": {
+    "path": "RUNNER_TEMP/toolkit-product-scan-diagnostic.mjs",
+    "blob": "25dd2ac309cf3bfc26602d2bf45c5ccea510338d",
+    "sha256": "9be450ad3d9fc1854cd078269f6ccdf679dc8f6e9173a84c874948003c269dee",
+    "bytes": 11520,
+    "materialization": "verbatim quoted heredoc to RUNNER_TEMP only; self-check against actual Q workflow"
+  },
+  "sourcePins": {
+    "modules/backend-toolkit/script/generate.ts": {
+      "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+      "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64",
+      "bytes": 22495,
+      "mode": "100644"
+    },
+    "modules/backend-toolkit/test/generation.test.ts": {
+      "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+      "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+      "bytes": 10883,
+      "mode": "100644"
+    },
+    ".github/actions/setup-bun/action.yml": {
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850,
+      "mode": "100644"
+    },
+    "bun.lock": {
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182,
+      "mode": "100644"
+    }
+  },
+  "preservedFailure": {
+    "runId": 47939365100,
+    "jobId": 147048447978,
+    "attempt": 1,
+    "qualification": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+    "passes": 12,
+    "failures": 1,
+    "expects": 91
+  },
+  "diagnostic": {
+    "fixture": "Exact declaration copied verbatim from the pinned generation.test.ts, checked unique in the actual file. The local capture constructs strings only.",
+    "cases": 12,
+    "operations": [
+      "new Bun.Transpiler({loader:'ts',target:'bun'}).scan(source)",
+      "Actual imported product scanValueImports(source)"
+    ],
+    "observations": [
+      "original fixture",
+      "plain/commented dynamic import",
+      "plain/commented/consumed require",
+      "plain/commented/consumed require.resolve",
+      "require pair",
+      "original with consumed require",
+      "original with consumed require.resolve"
+    ],
+    "nonExecution": "No scanned string is evaluated; no import specifier from a fixture is loaded; no tests or generator writes are invoked.",
+    "outcome": "DIAGNOSTIC_COMPLETE records observations, including original rejection, and never means B6 accepted.",
+    "rawScans": 72,
+    "targets": [
+      "bun",
+      "node",
+      "browser"
+    ],
+    "configurations": [
+      "allowBunRuntime default false",
+      "allowBunRuntime true"
+    ],
+    "productGuard": "Unmodified current product; one observation per original fixture",
+    "previousDiagnostic": {
+      "runId": 47942665036,
+      "jobId": 147059906531,
+      "attempt": 1,
+      "qualification": "3aa661d9f71e3100cfcd363218b4157459f15067",
+      "evidenceBlob": "dbb6bdbee095e088f454979118a7692a80312539"
+    },
+    "hypothesis": "The public allowBunRuntime boolean can preserve require-call import records while retaining the same pure scan API and existing fail-closed lexical counters. Must be observed in Linux before authoring the product correction."
+  },
+  "admission": [
+    "real Linux x64/CI/Actions",
+    "repository/push/ref/event.after/deleted",
+    "actual HEAD=event.after=GITHUB_SHA",
+    "direct unique Q parent=P; exact P tree",
+    "freeze and dev base are ancestors of P",
+    "single added workflow path; absent in P; working bytes clean",
+    "helper exact path and workflow payload",
+    "four actual source files mode/bytes/SHA256/Git SHA1",
+    "test fixture declaration byte-exact and unique",
+    "Bun1.3.14",
+    "tracked and untracked source unchanged after observation"
+  ],
+  "staticVerification": {
+    "fixtureCopiedWithoutProductExecution": true,
+    "helperJavaScriptSyntaxParsedNotInvoked": true,
+    "payloadRoundTripExact": true,
+    "primarySourcesRehashed": true,
+    "commitReadbackExact": true,
+    "workflowReadbackExact": true,
+    "helperReadbackExact": true,
+    "compareSingleAddition": true
+  },
+  "authorization": {
+    "refsChanged": false,
+    "dispatched": false,
+    "productWriters": 0,
+    "derivedWriters": 0,
+    "rootReviewRequiredBeforeLaunch": true
+  },
+  "evidence": {
+    "file": "toolkit-product-scan-evidence/diagnostic.json",
+    "logs": "TOOLKIT_SCAN_CASE and TOOLKIT_SCAN_DIAGNOSTIC JSON; source-only contents, no omni private inputs",
+    "artifact": "toolkit-product-scan-<run>-<attempt>-<Q>",
+    "retentionDays": 7
+  },
+  "primarySources": [
+    {
+      "repository": "oven-sh/bun",
+      "ref": "bun-v1.3.14",
+      "path": "src/runtime/api/JSTranspiler.zig",
+      "blob": "7d231902efebb76280fbbb231ca830aaf8ffd21d",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/src/runtime/api/JSTranspiler.zig",
+      "sha256": "69005ca693bbf628e6ba4bd1b7f55b1f0fd589340d8d5cb08d4ff704fc5f80c2",
+      "bytes": 47374,
+      "mode": "100644",
+      "excerpts": [
+        {
+          "start": 194,
+          "end": 201,
+          "content": "        this.runtime.allow_runtime = false;\n\n        if (try object.getTruthy(globalThis, \"macro\")) |macros| {\n            macros: {\n                if (macros.isUndefinedOrNull()) break :macros;\n                if (macros.isBoolean()) {\n                    this.no_macros = !macros.asBoolean();\n                    break :macros;"
+        },
+        {
+          "start": 237,
+          "end": 239,
+          "content": "        if (try object.getBooleanLoose(globalThis, \"allowBunRuntime\")) |flag| {\n            this.runtime.allow_runtime = flag;\n        }"
+        },
+        {
+          "start": 728,
+          "end": 733,
+          "content": "    transpiler.options.transform_only = !transpiler.options.allow_runtime;\n\n    transpiler.options.tree_shaking = config.tree_shaking;\n    transpiler.options.trim_unused_imports = config.trim_unused_imports;\n    transpiler.options.allow_runtime = config.runtime.allow_runtime;\n    transpiler.options.auto_import_jsx = config.runtime.auto_import_jsx;"
+        },
+        {
+          "start": 827,
+          "end": 896,
+          "content": "pub fn scan(this: *JSTranspiler, globalThis: *jsc.JSGlobalObject, callframe: *jsc.CallFrame) bun.JSError!jsc.JSValue {\n    jsc.markBinding(@src());\n    const arguments = callframe.arguments_old(3);\n    var args = jsc.CallFrame.ArgumentsSlice.init(globalThis.bunVM(), arguments.slice());\n    defer args.deinit();\n    const code_arg = args.next() orelse {\n        return globalThis.throwInvalidArgumentType(\"scan\", \"code\", \"string or Uint8Array\");\n    };\n\n    const code_holder = try jsc.Node.StringOrBuffer.fromJS(globalThis, args.arena.allocator(), code_arg) orelse {\n        return globalThis.throwInvalidArgumentType(\"scan\", \"code\", \"string or Uint8Array\");\n    };\n    defer code_holder.deinit();\n    const code = code_holder.slice();\n    args.eat();\n\n    const loader: ?Loader = brk: {\n        if (args.next()) |arg| {\n            args.eat();\n            break :brk try Loader.fromJS(globalThis, arg);\n        }\n\n        break :brk null;\n    };\n\n    if (globalThis.hasException()) {\n        return .zero;\n    }\n\n    var arena = MimallocArena.init();\n    const prev_allocator = this.transpiler.allocator;\n    const allocator = arena.allocator();\n    this.transpiler.setAllocator(allocator);\n    var log = logger.Log.init(arena.backingAllocator());\n    defer log.deinit();\n    this.transpiler.setLog(&log);\n    defer {\n        this.transpiler.setLog(&this.config.log);\n        this.transpiler.setAllocator(prev_allocator);\n        arena.deinit();\n    }\n    var ast_memory_allocator = bun.handleOom(allocator.create(JSAst.ASTMemoryAllocator));\n    var ast_scope = ast_memory_allocator.enter(allocator);\n    defer ast_scope.exit();\n\n    var parse_result = getParseResult(this, allocator, code, loader, Transpiler.MacroJSCtx.zero) orelse {\n        if ((this.transpiler.log.warnings + this.transpiler.log.errors) > 0) {\n            return globalThis.throwValue(try this.transpiler.log.toJS(globalThis, globalThis.allocator(), \"Parse error\"));\n        }\n\n        return globalThis.throw(\"Failed to parse\", .{});\n    };\n\n    if ((this.transpiler.log.warnings + this.transpiler.log.errors) > 0) {\n        return globalThis.throwValue(try this.transpiler.log.toJS(globalThis, globalThis.allocator(), \"Parse error\"));\n    }\n\n    const exports_label = jsc.ZigString.static(\"exports\");\n    const imports_label = jsc.ZigString.static(\"imports\");\n    const named_imports_value = try namedImportsToJS(\n        globalThis,\n        parse_result.ast.import_records.slice(),\n        this.config.trim_unused_imports orelse false,\n    );\n\n    const named_exports_value = try namedExportsToJS(\n        globalThis,\n        &parse_result.ast.named_exports,\n    );\n    return jsc.JSValue.createObject2(globalThis, imports_label, exports_label, named_imports_value, named_exports_value);"
+        },
+        {
+          "start": 1076,
+          "end": 1099,
+          "content": "fn namedImportsToJS(global: *JSGlobalObject, import_records: []const ImportRecord, trim_unused_imports: bool) bun.JSError!jsc.JSValue {\n    const path_label = jsc.ZigString.static(\"path\");\n    const kind_label = jsc.ZigString.static(\"kind\");\n\n    var count: u32 = 0;\n    for (import_records) |record| {\n        if (record.flags.is_internal) continue;\n        if (trim_unused_imports and record.flags.is_unused) continue;\n        count += 1;\n    }\n\n    const array = try jsc.JSValue.createEmptyArray(global, count);\n    array.ensureStillAlive();\n\n    var i: u32 = 0;\n    for (import_records) |record| {\n        if (record.flags.is_internal) continue;\n        if (trim_unused_imports and record.flags.is_unused) continue;\n\n        array.ensureStillAlive();\n        const path = jsc.ZigString.init(record.path.text).toJS(global);\n        const kind = jsc.ZigString.init(record.kind.label()).toJS(global);\n        try array.putIndex(global, i, try jsc.JSValue.createObject2(global, path_label, kind_label, path, kind));\n        i += 1;"
+        }
+      ]
+    },
+    {
+      "repository": "oven-sh/bun",
+      "ref": "bun-v1.3.14",
+      "path": "src/js_parser/ast/P.zig",
+      "blob": "6c8ea313a7c42682271473f063cd14a9c60d9339",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/src/js_parser/ast/P.zig",
+      "sha256": "990fff18a0d4069199eea4eb670307a09703007d6f1b92c17a84fa92c6d4aa1c",
+      "bytes": 336095,
+      "mode": "100644",
+      "excerpts": [
+        {
+          "start": 672,
+          "end": 683,
+          "content": "        pub fn transposeRequire(noalias p: *P, arg: Expr, state: *const TransposeState) Expr {\n            if (!p.options.features.allow_runtime) {\n                const args = bun.handleOom(p.allocator.alloc(Expr, 1));\n                args[0] = arg;\n                return p.newExpr(\n                    E.Call{\n                        .target = p.valueForRequire(arg.loc),\n                        .args = ExprNodeList.fromOwnedSlice(args),\n                    },\n                    arg.loc,\n                );\n            }"
+        },
+        {
+          "start": 744,
+          "end": 748,
+          "content": "                    const import_record_index = p.addImportRecordByRangeAndPath(.require, p.source.rangeOfString(arg.loc), path);\n                    p.import_records.items[import_record_index].flags.handles_import_errors = handles_import_errors;\n                    p.import_records_for_current_part.append(p.allocator, import_record_index) catch unreachable;\n\n                    return p.newExpr(E.RequireString{ .import_record_index = import_record_index }, arg.loc);"
+        }
+      ]
+    },
+    {
+      "repository": "oven-sh/bun",
+      "ref": "bun-v1.3.14",
+      "path": "packages/bun-types/bun.d.ts",
+      "blob": "d341e0d3cbef1bfddcd8c2cb5eada474c605b557",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/packages/bun-types/bun.d.ts",
+      "sha256": "4e7a48d96c485eaafa9250f1e64d875f04eaec933b754728cd8bdd86103c171a",
+      "bytes": 324360,
+      "mode": "100644",
+      "excerpts": [
+        {
+          "start": 2375,
+          "end": 2390,
+          "content": "  interface TranspilerOptions {\n    /**\n     * Replace key with value. Value must be a JSON string.\n     * @example\n     *  ```\n     *  { \"process.env.NODE_ENV\": \"\\\"production\\\"\" }\n     * ```\n     */\n    define?: Record<string, string>;\n\n    /** What is the default loader used for this transpiler?  */\n    loader?: JavaScriptLoader;\n\n    /**  What platform are we targeting? This may affect how import and/or require is used */\n    /**  @example \"browser\" */\n    target?: Target;"
+        },
+        {
+          "start": 2436,
+          "end": 2441,
+          "content": "    macro?: MacroMap;\n\n    autoImportJSX?: boolean;\n    allowBunRuntime?: boolean;\n    exports?: {\n      eliminate?: string[];"
+        }
+      ]
+    },
+    {
+      "repository": "oven-sh/bun",
+      "ref": "bun-v1.3.13",
+      "path": "packages/bun-types/bun.d.ts",
+      "blob": "0ffae3fa7a62564037272bfda2d7c5294da91fd9",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.13/packages/bun-types/bun.d.ts",
+      "sha256": "47767435860d3f8dccb0f6263bdca9ad112058014e1802e63c32bd0907e5c550",
+      "bytes": 313832,
+      "mode": "100644",
+      "excerpts": [
+        {
+          "start": 2375,
+          "end": 2390,
+          "content": "  interface TranspilerOptions {\n    /**\n     * Replace key with value. Value must be a JSON string.\n     * @example\n     *  ```\n     *  { \"process.env.NODE_ENV\": \"\\\"production\\\"\" }\n     * ```\n     */\n    define?: Record<string, string>;\n\n    /** What is the default loader used for this transpiler?  */\n    loader?: JavaScriptLoader;\n\n    /**  What platform are we targeting? This may affect how import and/or require is used */\n    /**  @example \"browser\" */\n    target?: Target;"
+        },
+        {
+          "start": 2436,
+          "end": 2441,
+          "content": "    macro?: MacroMap;\n\n    autoImportJSX?: boolean;\n    allowBunRuntime?: boolean;\n    exports?: {\n      eliminate?: string[];"
+        }
+      ]
+    }
+  ],
+  "installedTypes": {
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "lockSha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+    "typesBun": "1.3.13",
+    "bunTypes": "1.3.13",
+    "declaration": "allowBunRuntime?: boolean",
+    "castRequired": false,
+    "actualTypecheck": "NOT_RUN"
+  },
+  "differenceFromFirstDiagnostic": [
+    "new unused branch modular-scan-targets; previous ref is preserved",
+    "same12sourcefixtures, three targets × two option configurations",
+    "exact previous diagnostic identity recorded",
+    "no product/assertion/counter/test change"
+  ],
+  "unusedDrafts": [
+    "59f09831f34f81251452cb924dd6c5278e7068c5 (3targets only; never launched; sibling cannot advance original branch without force)"
+  ]
+}
