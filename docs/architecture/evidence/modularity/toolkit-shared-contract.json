@@ -1,0 +1,2910 @@
+{
+  "format": 1,
+  "phase": "source-bound freeze before product authorship",
+  "product": "1f83e9dc2f102d0daddd31de300548ad1cc9029d",
+  "tree": "649b9669ec00d83082eb4b64ad3866666d12ca0d",
+  "proposalSha256": "9e526e268051cd08aec8242028d1e87eeae7832eb230e8217e1cc9f8f7dfaa04",
+  "independentProposalReviewSha256": "ab19e71236ebf94561620525126d9704f7738ba840dda8fe4bee7f188bce4e23",
+  "proposal": {
+    "status": "PROPOSED_NOT_FROZEN_NO_PRODUCT_AUTHORSHIP",
+    "sourceRef": "70b056ebace7ebde5fdecb5e5f507cf37b2a2fd9",
+    "sourceTree": "1d8610ab9fff065e06795515f15eedf42f2ef90c",
+    "inventory": {
+      "run": 47892547942,
+      "job": 146886360118,
+      "artifact": 16091134011,
+      "observed": "success",
+      "trackedBlobsVerified": 22380
+    },
+    "requiresFreezeRevalidation": "Root must re-read/recompare every touched existing blob and every new-path absence on its post-SQLite descendant before freezing. G counts and pins are not silently attributed to that descendant.",
+    "sharedIds": [
+      "actionlint",
+      "ast-grep",
+      "cargo-audit",
+      "cargo-machete",
+      "gitleaks",
+      "gosec",
+      "jscpd",
+      "kubeconform",
+      "kyverno",
+      "opa",
+      "osv-scanner",
+      "oxlint",
+      "ruff",
+      "shfmt",
+      "squawk",
+      "staticcheck",
+      "syft",
+      "tsgolint",
+      "zizmor"
+    ],
+    "backendOnlyIds": [
+      "buf",
+      "controller-gen",
+      "datafusion-cli",
+      "datamodel-codegen",
+      "gocqlx-schemagen",
+      "kiota",
+      "kopium",
+      "kysely-codegen",
+      "modelina",
+      "ogen",
+      "openapi-generator",
+      "orval",
+      "postgres-language-server",
+      "protoc-gen-es",
+      "sqlc",
+      "sqlglot",
+      "sqlx"
+    ],
+    "backendDefaultsInOrder": [
+      "actionlint",
+      "ast-grep",
+      "sqlc",
+      "buf",
+      "gitleaks",
+      "kiota",
+      "orval",
+      "protoc-gen-es",
+      "openapi-generator",
+      "datamodel-codegen",
+      "ogen",
+      "sqlx",
+      "controller-gen",
+      "kubeconform",
+      "kopium",
+      "squawk",
+      "postgres-language-server",
+      "sqlglot",
+      "kysely-codegen",
+      "datafusion-cli",
+      "gocqlx-schemagen",
+      "modelina"
+    ],
+    "counts": {
+      "delete_after_move": 22,
+      "add_moved_file": 22,
+      "add_generic_types": 1,
+      "modify": 63
+    },
+    "writeSet": [
+      {
+        "path": "packages/core/src/backend-toolkit/packs/actionlint.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "2ab2537376abdfd0a4657c4038c3aa82b09a243d",
+        "sha256Before": "f293e7bd03c738ceef02c226a7e83b7b0711380c3fd0cf534636efa213cf81b2",
+        "bytesBefore": 1720,
+        "destination": "packages/core/src/toolkit/packs/actionlint.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/actionlint.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/actionlint.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/ast-grep.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "c59c577e3ac8b36c8cd70f3af5c62145fa72f559",
+        "sha256Before": "4c38bf4a298cdc6d68db78893a13cdf8279a768487de6e0e44af29e7e0b08846",
+        "bytesBefore": 2166,
+        "destination": "packages/core/src/toolkit/packs/ast-grep.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/ast-grep.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/ast-grep.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/cargo-audit.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "86c523a05601b8a24e31330180d4bcf8ffe15f80",
+        "sha256Before": "83da1c1e95b838e59e1fe28c7874112b3e85d2d2646575ac1930ae9630728886",
+        "bytesBefore": 2194,
+        "destination": "packages/core/src/toolkit/packs/cargo-audit.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/cargo-audit.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/cargo-audit.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/cargo-machete.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "b14bdd6df7d5f82e89191290a80908adf1f60aef",
+        "sha256Before": "dda1ca0a5f6ea8dc9b6a840af09159ac49eca25844ac768f2519f131aa63843f",
+        "bytesBefore": 3530,
+        "destination": "packages/core/src/toolkit/packs/cargo-machete.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/cargo-machete.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/cargo-machete.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/cargo-machete.notices.json",
+        "operation": "delete_after_move",
+        "blobBefore": "2286757677b40fe70b844a093f043e2dd2631057",
+        "sha256Before": "249912711244a0c51bf60a756209cb5df7108fb90af20ef44935fadc4eabad0c",
+        "bytesBefore": 64290,
+        "destination": "packages/core/src/toolkit/packs/cargo-machete.notices.json"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/cargo-machete.notices.json",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/cargo-machete.notices.json",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/gitleaks.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "ca2e4948a9b81538b5d013c730c041490795794a",
+        "sha256Before": "ebd3745fb377d2fe38b166497edfb68f1bbd7202ba27592d00935e9d946e8da4",
+        "bytesBefore": 1865,
+        "destination": "packages/core/src/toolkit/packs/gitleaks.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/gitleaks.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/gitleaks.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/gosec.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "c087c3ae3a06684e42fef5676cf005ae82db9c4c",
+        "sha256Before": "03995516b7c9dceccc5d15c301c53b61b7ffe0c6a7c5c018d98756fba499e9a7",
+        "bytesBefore": 1773,
+        "destination": "packages/core/src/toolkit/packs/gosec.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/gosec.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/gosec.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/jscpd.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "82a7d992f7cfd2d8a216e005d27b890dc52f5343",
+        "sha256Before": "f05d9583d071f82ae75d65b8c07b594d5fee4f0fbdba015374a41cba83ce3da7",
+        "bytesBefore": 1838,
+        "destination": "packages/core/src/toolkit/packs/jscpd.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/jscpd.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/jscpd.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/kubeconform.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "0749d979ff1712b22f5fd53b46937e5ee234c579",
+        "sha256Before": "88d940df05fb55ae83ffefebfc3b948c48d450063908c3f92586433441b5d139",
+        "bytesBefore": 3443,
+        "destination": "packages/core/src/toolkit/packs/kubeconform.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/kubeconform.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/kubeconform.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/kubeconform.notices.json",
+        "operation": "delete_after_move",
+        "blobBefore": "6170d10267fbd335ab7ed1884f8a430d548dd133",
+        "sha256Before": "ecf9a5c89aa55eb3afd70c5ff889871b0aeb08bf4c499403f1862c28ff59c0a9",
+        "bytesBefore": 5703,
+        "destination": "packages/core/src/toolkit/packs/kubeconform.notices.json"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/kubeconform.notices.json",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/kubeconform.notices.json",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/kyverno.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "527815c9f8d1217c3a4835a8d555f107f01467c4",
+        "sha256Before": "40fe143deb3e259dbab10b804f3dac0d858a922ae85dff9cc040765c7a61f659",
+        "bytesBefore": 1935,
+        "destination": "packages/core/src/toolkit/packs/kyverno.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/kyverno.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/kyverno.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/opa.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "94ce8e04ef7ce5957314d85b9a13392f0c96e8fb",
+        "sha256Before": "d97abf53dc71d26a8055b003d92ed827b9917091adc2136b93170299e7024479",
+        "bytesBefore": 1898,
+        "destination": "packages/core/src/toolkit/packs/opa.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/opa.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/opa.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/osv-scanner.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "c3e347423042ef1ed6ee3a00cfbe58354b907172",
+        "sha256Before": "59b77c1f2fd59ead0f9c5b1ebb80d7ba5c076904e0d2eb5e664322342ac2992b",
+        "bytesBefore": 1989,
+        "destination": "packages/core/src/toolkit/packs/osv-scanner.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/osv-scanner.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/osv-scanner.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/oxlint.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "3879441b6207c75590ffbd921202817dd6ecc2a0",
+        "sha256Before": "4fc3814909e2e0f132b752e58a92daa3b376a9fb4752cd53553e9d05e9e1e77f",
+        "bytesBefore": 1796,
+        "destination": "packages/core/src/toolkit/packs/oxlint.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/oxlint.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/oxlint.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/ruff.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "d28cbd5a84bb9431a124b4b63c1b375a134b03ee",
+        "sha256Before": "fc80d7bbdb06a4dfd1bf0890c988e6ac178fb3b1ff1dad1bb0fb87991f9b88af",
+        "bytesBefore": 2201,
+        "destination": "packages/core/src/toolkit/packs/ruff.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/ruff.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/ruff.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/shfmt.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "f438c579afeb6a1070e2bc7fb6c28ca47160b43e",
+        "sha256Before": "79688cca0b17cb60c7458650bb98b0add275ffeeda4b4c47bad25f28d8869463",
+        "bytesBefore": 3088,
+        "destination": "packages/core/src/toolkit/packs/shfmt.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/shfmt.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/shfmt.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/shfmt.notices.json",
+        "operation": "delete_after_move",
+        "blobBefore": "e117bbe9ab2c1bb0f5923e58e029bab59db25cb0",
+        "sha256Before": "bc6b2a987e9dfae278f766017694d1df927f2b1af778b7611efea0c47f9b0fe7",
+        "bytesBefore": 2754,
+        "destination": "packages/core/src/toolkit/packs/shfmt.notices.json"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/shfmt.notices.json",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/shfmt.notices.json",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/squawk.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "fe59f063520d0a445eba6f4dcc5f300159a70c6c",
+        "sha256Before": "ebec8aa73f4acd6b93172538f776e77805bac9877e12396a43c5cd326a6e930c",
+        "bytesBefore": 1730,
+        "destination": "packages/core/src/toolkit/packs/squawk.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/squawk.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/squawk.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/staticcheck.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "b68aa3e26e16f37182fe33bda3294c75903a2201",
+        "sha256Before": "ef2f4fe1773813cca0f373b9bcfc99b87140a998f06b9a29d196a9f5dd13e7ec",
+        "bytesBefore": 1892,
+        "destination": "packages/core/src/toolkit/packs/staticcheck.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/staticcheck.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/staticcheck.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/syft.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "194defbbf60997d807f50dc71aa490bc2817904c",
+        "sha256Before": "785ff9d2affbb54411a6a261b2fac46a216d7471e0643cbb7f95a0dc55065dbd",
+        "bytesBefore": 2050,
+        "destination": "packages/core/src/toolkit/packs/syft.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/syft.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/syft.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/tsgolint.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "2af048cb6299aa385ffa1d8fed073b3c030cb84b",
+        "sha256Before": "7c92e03cd24b02caeeeed1e75913a4ba76a0e3e82f153c5c145f7a179308306f",
+        "bytesBefore": 1966,
+        "destination": "packages/core/src/toolkit/packs/tsgolint.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/tsgolint.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/tsgolint.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/zizmor.ts",
+        "operation": "delete_after_move",
+        "blobBefore": "fbab978ab36df547adf2171ef33891ce9802f795",
+        "sha256Before": "b7644ae1185483c179d1d20f8efd4872eadf7bf3862e39914205cc38648c802f",
+        "bytesBefore": 1729,
+        "destination": "packages/core/src/toolkit/packs/zizmor.ts"
+      },
+      {
+        "path": "packages/core/src/toolkit/packs/zizmor.ts",
+        "operation": "add_moved_file",
+        "source": "packages/core/src/backend-toolkit/packs/zizmor.ts",
+        "blobBefore": null,
+        "expectedTransformation": "JSON byte-identical; TS byte-identical except ../target and ../notice-sources retarget to ../../backend-toolkit/ equivalents. Pack import ../manifest now resolves neutral generic shared type. No other body edits."
+      },
+      {
+        "path": "packages/core/src/toolkit/manifest.ts",
+        "operation": "add_generic_types",
+        "source": "packages/core/src/backend-toolkit/manifest.ts",
+        "blobBefore": null,
+        "expectedTransformation": "Move six generic type declarations; Pack parameterizes Skill extends string = string, with same readonly shape; imports point to existing PinnedArtifact, ToolkitRuntime and BackendToolkitTarget types. No data, effects, catalog imports or runtime export."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/cargo-audit-facts.ts",
+        "operation": "modify",
+        "blobBefore": "126ef3d2a7a6eee669c9970c925f2794b63d8c3c",
+        "sha256Before": "bc2e267bc5f2db05dbe3f7edfa6db6655719e8a1bb5396b9cb87ea90945e352d",
+        "bytesBefore": 3232,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/go-pinned.ts",
+        "operation": "modify",
+        "blobBefore": "015608d3e6e22d577844f96bb1d76a07f55457d5",
+        "sha256Before": "a31f6bec7815ce018642005f663963165065fa7e107bfad7412cb4b90db84894",
+        "bytesBefore": 6423,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/kubeconform-prepare.ts",
+        "operation": "modify",
+        "blobBefore": "e73924ca3dfe49c16c1d3f670ba2b0f3b5584df8",
+        "sha256Before": "0b81e06378e3e8cda22721118a87b533a76030e6956e1b2623753145b1d80be7",
+        "bytesBefore": 6525,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/kyverno-prepare.ts",
+        "operation": "modify",
+        "blobBefore": "0739e3c7bf2adf89922b0c4a08d41b63a91380a7",
+        "sha256Before": "034638e25efb0febf58f1482f4539fdda9a7749b333543be102dea31b675ea1b",
+        "bytesBefore": 7158,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/local-tools.ts",
+        "operation": "modify",
+        "blobBefore": "523535dd31ec17b69e26a96ea7c8fe28293fbe94",
+        "sha256Before": "301cb56984b2e30e9f502e99f72fc039fee0759295983603110285a7bf77c768",
+        "bytesBefore": 8931,
+        "expectedTransformation": "Retarget only 3 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/manifest.ts",
+        "operation": "modify",
+        "blobBefore": "2ad9691095ecf7f5e2a708df4b337ebf601fc30f",
+        "sha256Before": "b4c82757769138a30859ed5e6090a6c27e84e813facd7fdec51891bd592c5f17",
+        "bytesBefore": 311,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/osv.ts",
+        "operation": "modify",
+        "blobBefore": "63dc759907588678a1f64d47a434aa94c010fb44",
+        "sha256Before": "ecb7811f45843c67a543d33b9e16ceb399a6bda1879cfd6554d75ba85a23bedc",
+        "bytesBefore": 5284,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/actionlint.ts",
+        "operation": "modify",
+        "blobBefore": "a8cbeae16f1a785a9b655fcf91ddc6f1e0e73b0c",
+        "sha256Before": "5d329bcc90e0499c80b17dd57b98d165d956259db296cca31b425a3f8aa3715d",
+        "bytesBefore": 1125,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/ast-grep.ts",
+        "operation": "modify",
+        "blobBefore": "acb4d7d2a79e81659f014c37c1b79f2c717d9a4b",
+        "sha256Before": "62cd38c3a2403b2b545dc0668e54446e2fce032f35dee05856383e351c5bc561",
+        "bytesBefore": 4075,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Additionally retarget the existing type-only Pack import from ../../backend-toolkit/manifest to ../../toolkit/manifest. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/gitleaks.ts",
+        "operation": "modify",
+        "blobBefore": "a944dc7b48047b9b899f047e539bc7270c5368df",
+        "sha256Before": "fb7513b845988be6eff8613ae56e0c551fc4144a539df3902fca1599e81013d2",
+        "bytesBefore": 2947,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Additionally retarget the existing type-only Pack import from ../../backend-toolkit/manifest to ../../toolkit/manifest. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/jscpd.ts",
+        "operation": "modify",
+        "blobBefore": "9414869f61fec756d6946f262cb8175eb95312cb",
+        "sha256Before": "e825c8d0e576374e947450174bbc40f29e3478476cc7f0e7b2875e8e5a5dac0a",
+        "bytesBefore": 12119,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/oxlint-result.ts",
+        "operation": "modify",
+        "blobBefore": "a161f23e909d6b49bea6c99285469882d8c16598",
+        "sha256Before": "5a0cd8b2a6ff55e26aa8ca6b9b33044705c0436a6b9f2e8e693a6fcedd4b67e1",
+        "bytesBefore": 1830,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/oxlint.ts",
+        "operation": "modify",
+        "blobBefore": "97de54fdc5f3d6df961a82833e085cf67a513ef2",
+        "sha256Before": "e92f6eb1f2e45800149662c08d466bc3b2eb27065a826cfc9749a85d0a2e2959",
+        "bytesBefore": 1310,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/ruff.ts",
+        "operation": "modify",
+        "blobBefore": "af0056a4c1b8b73e128ba55155018d7553026be5",
+        "sha256Before": "0b2562280efbfe1dbdd4798284a6a3361e9fc0f7418fde69979ff52ce623b8b3",
+        "bytesBefore": 5017,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Additionally retarget the existing type-only Pack import from ../../backend-toolkit/manifest to ../../toolkit/manifest. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/squawk.ts",
+        "operation": "modify",
+        "blobBefore": "b92bf30e8d190e14ec4eacd66c229d7d65e69c6f",
+        "sha256Before": "d6e65451f8aeaf069bb7eee9eafe2e72cbda32cea82ad1ccc5408b2462d31ad4",
+        "bytesBefore": 10621,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Additionally retarget the existing type-only Pack import from ../../backend-toolkit/manifest to ../../toolkit/manifest. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/zizmor-result.ts",
+        "operation": "modify",
+        "blobBefore": "a253a2bab354a747599112a264558ebcb6077d48",
+        "sha256Before": "ac3e4b992853e9cde3fdc69b6ffa8f66d890d89ffa34aaa52e15d73866fffe17",
+        "bytesBefore": 1746,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/packs/zizmor.ts",
+        "operation": "modify",
+        "blobBefore": "db82938d198d4f4dec435508438cd86c7e128638",
+        "sha256Before": "566345a4a83f6af636850aee4fb219e9a4c69a559dcfe13cf7b276e02734c808",
+        "bytesBefore": 1264,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/syft.ts",
+        "operation": "modify",
+        "blobBefore": "0277bafb90d6d1eb57e8f58045137f1052e9db58",
+        "sha256Before": "b67de4f567299df0940eec16938d7fa120d9864b0f6f1bc2c5715db5fbd22576",
+        "bytesBefore": 6447,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review-toolkit/type-aware.ts",
+        "operation": "modify",
+        "blobBefore": "e17b8c13fc16638b7b59b38946ecbedacf195693",
+        "sha256Before": "126f07b4cfa110d3dcfa317b189bbc0d86ecaf2bac25f5b6b033d75f00eb1f5b",
+        "bytesBefore": 10488,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/actionlint.ts",
+        "operation": "modify",
+        "blobBefore": "e1f927c34568644de62a49134fb8774053a6ed36",
+        "sha256Before": "336e2fe19048fff275ea90b0a63ed98c7c36e558de5927e503e6b29c0a3eedfb",
+        "bytesBefore": 4914,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/cargo-audit.ts",
+        "operation": "modify",
+        "blobBefore": "5661171101ebcffcb904302fb26950762ef3091d",
+        "sha256Before": "363e027fe24bbc1c96c1ef56e2ce78a4d165d98a316e99cae972a22c691c626f",
+        "bytesBefore": 1209,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/entries.ts",
+        "operation": "modify",
+        "blobBefore": "b1f2369e53c4004cb91a7526eea26cc9f206b42b",
+        "sha256Before": "f352aebb0200a3625732c4e580cfb0c3c79d7ff925015c6de682db045b209a05",
+        "bytesBefore": 19243,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/gosec.ts",
+        "operation": "modify",
+        "blobBefore": "5b1d44c301f0a4dbace9ee41d6f8501468c4395b",
+        "sha256Before": "43f768dc1a58b98d0e92b64c2e875a043ebf7f6d85e8ae0d9778142505ebbe2f",
+        "bytesBefore": 930,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/jscpd.ts",
+        "operation": "modify",
+        "blobBefore": "9056deb7f37a738f9f81b7fc77bc4cc3a19601f9",
+        "sha256Before": "357636259fd8931d1d8c3853672b5ec41b7a04b9eabf37be6941d4c01d7c8c0b",
+        "bytesBefore": 1507,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/local-checks.ts",
+        "operation": "modify",
+        "blobBefore": "5cb0d305436b58f43c2467d1d4b7093dbb709a42",
+        "sha256Before": "48f1ea1311ed2737ebd823e15ffede653515a253f82080e6de416f65801cd83f",
+        "bytesBefore": 1222,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/osv.ts",
+        "operation": "modify",
+        "blobBefore": "ab62b3790a94f09f06ded4721711faf89d191d5e",
+        "sha256Before": "f5dba7db6142916a635a8140f767feaf2a50b578970d0123aa7eb7258eb58b5b",
+        "bytesBefore": 1456,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/oxlint.ts",
+        "operation": "modify",
+        "blobBefore": "c4374d60814ed292b6f6f1b57f6e461175b0b6c0",
+        "sha256Before": "983bebda5d1d838fbdba406ab54bed03aeb1dc8091e1994840b28d1d7ccac6ea",
+        "bytesBefore": 1973,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/phase3.ts",
+        "operation": "modify",
+        "blobBefore": "acb36890d97b7d24d96e5d5b9b9d2d17c9a0f747",
+        "sha256Before": "5fe22a7b3bc17aeb28a2e70a0cdd3000c0d1046c976c6c68bf170961c74ef5dd",
+        "bytesBefore": 10810,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/phase4.ts",
+        "operation": "modify",
+        "blobBefore": "b7099f76e54b7b647212cc4eae1ad25bc4d8b694",
+        "sha256Before": "d08988b6bf8efe278c98f104ddd4f9ca95c87a4dfc48e2ae27c17a0b1c304047",
+        "bytesBefore": 15803,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/ruff.ts",
+        "operation": "modify",
+        "blobBefore": "ba799040d2764949bbe66932b35a63172e8093bc",
+        "sha256Before": "cc87aca335405671dbc5ea34e69c70b8ba2e95d177f7b69ac733846d96c939c2",
+        "bytesBefore": 2017,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/staticcheck.ts",
+        "operation": "modify",
+        "blobBefore": "6a294248cb38888d9323169237cadb35b6c50f0a",
+        "sha256Before": "e906ef069be74717e3c7e8d208b973607da15158f4469bec929e6e1a9a5bd61c",
+        "bytesBefore": 1016,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/syft.ts",
+        "operation": "modify",
+        "blobBefore": "862b3f5e30db80d81a804e0ddd50c6107592ab51",
+        "sha256Before": "19921f8e33ce12d28eeb31bee6c1677e58f7f2590862b3d444dc932a8972880e",
+        "bytesBefore": 1399,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/type-aware.ts",
+        "operation": "modify",
+        "blobBefore": "e4aa8c975cfbb2f3e64a6ae0dd44555d4a5390a0",
+        "sha256Before": "d4f0e10c547e29fe638aebc3346c6670f4715b19efc298e6eb8ffb707a601a63",
+        "bytesBefore": 1557,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/review/catalog/zizmor.ts",
+        "operation": "modify",
+        "blobBefore": "1ebf164263ec865785a05aff50524dc7da076074",
+        "sha256Before": "fd4bef0936de09b8ccdc5e9c9f8b21f1ad9fc9ed6cabea07e9f8cb4771efcc58",
+        "bytesBefore": 10108,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/actionlint-pin.test.ts",
+        "operation": "modify",
+        "blobBefore": "fe2ab87ef68602a5f453a208f0bac0527980bca8",
+        "sha256Before": "f16b0ddf1c35ba0da5695569f8ca6dd866ddabc0695b796328336104dab20969",
+        "bytesBefore": 2946,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/cargo-audit-catalog.test.ts",
+        "operation": "modify",
+        "blobBefore": "fa2e3e302aa724deb189d863a136f74b9ce1cd64",
+        "sha256Before": "dee516f5f7d8b943bf46c0221c744c82144ab8879504fb61cc2d1a79e34cd00e",
+        "bytesBefore": 3083,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/cargo-audit-conformance.test.ts",
+        "operation": "modify",
+        "blobBefore": "cb2d1279cb7f25d959d7069c43fbdcf0dbfab1e9",
+        "sha256Before": "e1156a8920de2742644ca1b212f5feb65fe3c84ef130854a55c90dccb6ef6525",
+        "bytesBefore": 13477,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/cargo-audit-runtime.test.ts",
+        "operation": "modify",
+        "blobBefore": "81e0d58198b55f369dd6dc4949dd6fff0f1684f3",
+        "sha256Before": "89760bb369c9f5ec0fa02c676d0e97e0584fb8613e551c0cd3de8f8632a24037",
+        "bytesBefore": 25977,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/jscpd-conformance.test.ts",
+        "operation": "modify",
+        "blobBefore": "54e8abe9473b71ad46c264d8b5c2086b31a97c1d",
+        "sha256Before": "459dc7edbf6b64428166b32f3e55f30f445eccb57688922826078fabb149115a",
+        "bytesBefore": 9624,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/kubeconform-artifacts.test.ts",
+        "operation": "modify",
+        "blobBefore": "4257c9f6f5c1781d304256edbdaad0b8a60fed3e",
+        "sha256Before": "fcddd0090e67eb96f8e11e85150d640f0b9c03f25a999ac851bb38a045b0a8e9",
+        "bytesBefore": 10657,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/local-tools.test.ts",
+        "operation": "modify",
+        "blobBefore": "d9d073f32960b170e0a79c441d4b59acd417f3cb",
+        "sha256Before": "3f75f99418934e969367b24a403431cdf88e57c36ab933db5a04a49a252b8151",
+        "bytesBefore": 11236,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/lucy-c03-native.test.ts",
+        "operation": "modify",
+        "blobBefore": "09b2fe3e2fccfe56204bad99a2c6a50d6e672319",
+        "sha256Before": "f313286897e74eb0969194527d8501600540464d416dca9c3bffbfbeb6210cfd",
+        "bytesBefore": 11644,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/native-informational-acceptance.test.ts",
+        "operation": "modify",
+        "blobBefore": "3c032f223a32952d577636e26a1789bed1903100",
+        "sha256Before": "333bd7b4e5c31a4a36f7585497bdb8aa7c4d00bece5e58ac3315a70274a41497",
+        "bytesBefore": 5028,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/native-input-linux-conformance.test.ts",
+        "operation": "modify",
+        "blobBefore": "f63d30a720bb3a018d457053f3d58da01cd24c7c",
+        "sha256Before": "c90e64404b5a8eb8e827b4bb9f02f3752d2b60c5a615d71e36339ba0a99f9730",
+        "bytesBefore": 9871,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/native-pack-adapters.test.ts",
+        "operation": "modify",
+        "blobBefore": "cffa80fdf3b3bf0bbf490be002c37d367ca7409f",
+        "sha256Before": "4988899f915e150a00205cfb876237ff1d489723dc5ecc71ee11c94d2c7e6009",
+        "bytesBefore": 4666,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/oxlint-linux-conformance.test.ts",
+        "operation": "modify",
+        "blobBefore": "c4b5399941ef4f62ac09584519f51ff0c33cfa79",
+        "sha256Before": "761d11e7fa691a76bda5edd27bdfb4f314c478f2e15a718f08f91754369a0aeb",
+        "bytesBefore": 5455,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/oxlint-pin.test.ts",
+        "operation": "modify",
+        "blobBefore": "3767b7adbe9f63e556d267494244ef81da6fb98f",
+        "sha256Before": "22498b633e6db997b6c2c098c759ca3f7a3585fe22bb5687d611bc4b1534ceed",
+        "bytesBefore": 3697,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/rustsec-native-refresh.test.ts",
+        "operation": "modify",
+        "blobBefore": "7b1d0243ab845730a2fb50fa7b11e5bc6b537610",
+        "sha256Before": "884c26ab877a4246ecf7aab4484d82760d240707d21dea7f6814884ac1f49b5a",
+        "bytesBefore": 5140,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/squawk.test.ts",
+        "operation": "modify",
+        "blobBefore": "2adcc9810c7eda51c47199ec3b2645165805fa2e",
+        "sha256Before": "f99707663afd67fde0e9d1f0937c6a220ca6d2d110debe482bcfcf70a9600501",
+        "bytesBefore": 14701,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/tsgolint-pin.test.ts",
+        "operation": "modify",
+        "blobBefore": "5e8a423b912b09aa87ad7bf6b888c675fe091aa5",
+        "sha256Before": "10b4c675684a11542d4edbc52d22d8b158d4a9d3314170d4c69400a5ee44396c",
+        "bytesBefore": 2475,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/zizmor-linux-conformance.test.ts",
+        "operation": "modify",
+        "blobBefore": "679130f7035dd1fdf00f13b3a5ff4ba018ecb18d",
+        "sha256Before": "43064512315b7cc2ecf2c55af34c140d28afd4a1464703e937c9a62bddc68d37",
+        "bytesBefore": 5005,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/zizmor-pin.test.ts",
+        "operation": "modify",
+        "blobBefore": "78d252ce850f42711e112117d570fb2ae32319dc",
+        "sha256Before": "fbf4422ecee6ba2004ae8c726dcd00c5e14e86f576c7f820204566e8aba162dc",
+        "bytesBefore": 3058,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review/catalog.test.ts",
+        "operation": "modify",
+        "blobBefore": "6b173aa4e79e6ee9e02b5b943854012731a49c47",
+        "sha256Before": "155976ebb760f86cb6715d8577f3e8ab0d6b387d6a9a6e65abb8ae81e768cd8a",
+        "bytesBefore": 26658,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review/local-check-routing.test.ts",
+        "operation": "modify",
+        "blobBefore": "c5f5ca4ce5b078ba83cd1025de5ff41410fd65af",
+        "sha256Before": "4ccdde5ab50e65da0d78da03937b25361457e272e74f932246d4c5878abd2c1b",
+        "bytesBefore": 3800,
+        "expectedTransformation": "Retarget only 2 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review/phase3-acceptance.test.ts",
+        "operation": "modify",
+        "blobBefore": "b6e709a2c61afb291fee64cd09f24a4e8b96c730",
+        "sha256Before": "83ac25297cbfa6e94fefe42145d3208eddccf9f39223ddceb46a1c9596c2e993",
+        "bytesBefore": 17336,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review/ruff-catalog.test.ts",
+        "operation": "modify",
+        "blobBefore": "c478f279713490390b943be94831a4d8dd9fb9c0",
+        "sha256Before": "1ba5143f7bd50c570ec57f7978345833f603647f397cd04df493961945ed59bf",
+        "bytesBefore": 5381,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/test/review/squawk-catalog.test.ts",
+        "operation": "modify",
+        "blobBefore": "d70723ea129a0c0b1d8b7a2e9d4518174a4a5603",
+        "sha256Before": "9860586a8e1b25e1900b73ba13e45662df27222e6f4cfc5b7663765b0c2f471d",
+        "bytesBefore": 7603,
+        "expectedTransformation": "Retarget only 1 physical import specifier(s) from backend-toolkit/packs/ to toolkit/packs/. Preserve every other byte, especially pin.source compatibility identifiers and all test expectations."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "operation": "modify",
+        "blobBefore": "c66f148dbd479224344492c766b42c28eb600708",
+        "sha256Before": "54fe21e3938898a73bbff94ad3bf9176db3b8bbb8abf8a3901bf525b923ee1f5",
+        "bytesBefore": 6410,
+        "expectedTransformation": "Extract generic RuntimeId/Runtime/HostedEngine/Engine/NativeEngine and generic Pack<Skill> types to toolkit/manifest.ts; re-export original type names, preserve closed Pack<EntrySkill>, EngineId, EntrySkill, namespace, ENGINES, ENTRY_SKILLS and RUNTIMES values/order."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/index.ts",
+        "operation": "modify",
+        "blobBefore": "84c4dde6c3c732e62c1f244e7afbbbc7ba0f36f2",
+        "sha256Before": "8808516784c38106476171efb2f6b8df89c806969388b0e377a074bd891fb753",
+        "bytesBefore": 1668,
+        "expectedTransformation": "Retarget exactly actionlint, ast-grep, gitleaks, kubeconform and squawk imports to ../../toolkit/packs/; preserve 22 keys/order/identities; add type-only Pack import and satisfies Readonly<Record<string, Pack>> so the closed backend skill check remains."
+      },
+      {
+        "path": "packages/core/script/toolkit-pack.ts",
+        "operation": "modify",
+        "blobBefore": "c77e95e4fa8228bea806a29f66ed4d28c6abeac3",
+        "sha256Before": "cc01627f1823cd53a45f3d4a1b87fbef9de1349440dec721ccc1dd036286a308",
+        "bytesBefore": 16119,
+        "expectedTransformation": "Keep add and generated entry skills Backend-owned; route bump to an existing toolkit/packs/<id>.ts when present, otherwise Backend pack path. Adjust add barrel closing-pattern to preserve new satisfies constraint. All current shared engines are native, so four npm lock destinations and their producer remain unchanged; no version, fetch, recipe or default changes."
+      },
+      {
+        "path": "packages/core/test/backend-toolkit-packs.test.ts",
+        "operation": "modify",
+        "blobBefore": "360bf087226ae3c097917c477da1af1e91c5a388",
+        "sha256Before": "657cf39e42dea2a7eb94557e3227454a63580e1dd4306eea764abab4744779f8",
+        "bytesBefore": 5613,
+        "expectedTransformation": "Preserve all existing asserts; extend TODO-PIN scan across Backend and shared toolkit pack directories, keep Backend barrel existence assertion and require 19 shared descriptors plus three notice JSONs. Keep typed closed Backend Pack validation."
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/README.md",
+        "operation": "modify",
+        "blobBefore": "ec41a3c5433021c370a750835c01260b2667db01",
+        "sha256Before": "04c8f791d7de5777def2e2b60920da2f0e94b9e6be46766dc24d57ba9c1c96aa",
+        "bytesBefore": 3336,
+        "expectedTransformation": "Update only ownership/producer path prose to distinguish 19 Core shared pins and 17 Backend-exclusive pins; document preserved Review pin.source values as active stable catalog IDs, not current filesystem paths; preserve c73 shell consumer and runtime details."
+      },
+      {
+        "path": ".orchestra/skills/lucy-maintenance/SKILL.md",
+        "operation": "modify",
+        "blobBefore": "d4725a93c9735da8c1db724c88ba04a03f6d03cb",
+        "sha256Before": "def57fc5b2bd33259a8c31b80e110c1611c9d3e4f3e56d003075726ce9be7152",
+        "bytesBefore": 10805,
+        "expectedTransformation": "Update existing osv-scanner physical locator to packages/core/src/toolkit/packs/osv-scanner.ts; add concise ownership/compatibility note that relocating pins must retain existing pin.source IDs because catalog/ledger generations include them; preserve landing rules and every other policy."
+      }
+    ],
+    "readerCounts": {
+      "physicalImportReaders": 57,
+      "physicalImportOccurrences": 68,
+      "modifiedRuntimeSources": 34,
+      "modifiedTests": 23,
+      "unchangedCompatibilityOnlyReaders": 4,
+      "activeCompatibilityOccurrences": 26,
+      "activeCompatibilityFiles": 23,
+      "genericPackDirectoryReadersUpdated": 1,
+      "producerUpdated": 1,
+      "genericPackTypeImportRetargets": 4
+    },
+    "readOnlyPins": {
+      ".orchestra/skills/lucy-maintenance/SKILL.md": {
+        "blob": "d4725a93c9735da8c1db724c88ba04a03f6d03cb",
+        "sha256": "def57fc5b2bd33259a8c31b80e110c1611c9d3e4f3e56d003075726ce9be7152",
+        "bytes": 10805
+      },
+      "docs/architecture/phase-plans/70-90-briefs/RD-TOOLKIT.md": {
+        "blob": "31fcaf47a871384ed32e3b9e901323763f543f06",
+        "sha256": "e080170bb35be49525bbdf8fd92e4c9cea1708c36bd266403c994648d4b0ef6b",
+        "bytes": 4805
+      },
+      "docs/architecture/phase-plans/70-90.md": {
+        "blob": "8ab1f9b81c13b4644ef98a934caa6eda90fb17c3",
+        "sha256": "e5c30f1afa18c359301b406059ce2ee352cbb3c52ce348e6120d14b9f7f3d8dc",
+        "bytes": 79099
+      },
+      "docs/architecture/repository-organization-contract.md": {
+        "blob": "7a94ed6fb2138db15c19281c21f50d1ec083b448",
+        "sha256": "3b9ee04d1a845b6fed6f72c7d363da2b71378973a39066d36f55f9cc79fa2336",
+        "bytes": 15352
+      },
+      "docs/specs/backend-specialist/contracts/README.md": {
+        "blob": "34b1445ce4847932fb1080fe3d87e045df121a64",
+        "sha256": "d4a681d7fda5f3c9fd9bf3db12af5aaceb96caa1025a0836d49fd295ec00daca",
+        "bytes": 24132
+      },
+      "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md": {
+        "blob": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+        "sha256": "0916063bb97efbc71c210f931459ced292421cc0cdb2b4e32c0141ec68dc068b",
+        "bytes": 67665
+      },
+      "packages/core/script/toolkit-floors.ts": {
+        "blob": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+        "sha256": "fe962720c76ab7cc5a84c98cd373f73ec5baaf6f951b111df87d7883e2b8b424",
+        "bytes": 18151
+      },
+      "packages/core/script/toolkit-pack.ts": {
+        "blob": "c77e95e4fa8228bea806a29f66ed4d28c6abeac3",
+        "sha256": "cc01627f1823cd53a45f3d4a1b87fbef9de1349440dec721ccc1dd036286a308",
+        "bytes": 16119
+      },
+      "packages/core/src/backend-toolkit/README.md": {
+        "blob": "ec41a3c5433021c370a750835c01260b2667db01",
+        "sha256": "04c8f791d7de5777def2e2b60920da2f0e94b9e6be46766dc24d57ba9c1c96aa",
+        "bytes": 3336
+      },
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts": {
+        "blob": "9bc0ef240df1d2f6cd08d0480604852e550015b0",
+        "sha256": "5b46f884721943ba81cdaffebbb81ad5c031392bc812209794eaec01e1ef568b",
+        "bytes": 273
+      },
+      "packages/core/src/backend-toolkit/index.ts": {
+        "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+        "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+        "bytes": 17225
+      },
+      "packages/core/src/backend-toolkit/manifest.ts": {
+        "blob": "c66f148dbd479224344492c766b42c28eb600708",
+        "sha256": "54fe21e3938898a73bbff94ad3bf9176db3b8bbb8abf8a3901bf525b923ee1f5",
+        "bytes": 6410
+      },
+      "packages/core/src/backend-toolkit/native-notices.ts": {
+        "blob": "84d41b785b09252fe634653168fade1316f509f4",
+        "sha256": "6454de798fcfbf580238bd3a73c2b68420b6a8e7436638e32dd4efd30cd54673",
+        "bytes": 8555
+      },
+      "packages/core/src/backend-toolkit/notice-sources.ts": {
+        "blob": "94cf349e1e7b2f6519d73c7fde1ddd1f4ad23178",
+        "sha256": "93909ea58f80d9d2cf0fab6b668277d7dce5344ac4b19ca9970e446d979e9c6a",
+        "bytes": 1445
+      },
+      "packages/core/src/backend-toolkit/packs/actionlint.ts": {
+        "blob": "2ab2537376abdfd0a4657c4038c3aa82b09a243d",
+        "sha256": "f293e7bd03c738ceef02c226a7e83b7b0711380c3fd0cf534636efa213cf81b2",
+        "bytes": 1720
+      },
+      "packages/core/src/backend-toolkit/packs/ast-grep.ts": {
+        "blob": "c59c577e3ac8b36c8cd70f3af5c62145fa72f559",
+        "sha256": "4c38bf4a298cdc6d68db78893a13cdf8279a768487de6e0e44af29e7e0b08846",
+        "bytes": 2166
+      },
+      "packages/core/src/backend-toolkit/packs/cargo-audit.ts": {
+        "blob": "86c523a05601b8a24e31330180d4bcf8ffe15f80",
+        "sha256": "83da1c1e95b838e59e1fe28c7874112b3e85d2d2646575ac1930ae9630728886",
+        "bytes": 2194
+      },
+      "packages/core/src/backend-toolkit/packs/cargo-machete.notices.json": {
+        "blob": "2286757677b40fe70b844a093f043e2dd2631057",
+        "sha256": "249912711244a0c51bf60a756209cb5df7108fb90af20ef44935fadc4eabad0c",
+        "bytes": 64290
+      },
+      "packages/core/src/backend-toolkit/packs/cargo-machete.ts": {
+        "blob": "b14bdd6df7d5f82e89191290a80908adf1f60aef",
+        "sha256": "dda1ca0a5f6ea8dc9b6a840af09159ac49eca25844ac768f2519f131aa63843f",
+        "bytes": 3530
+      },
+      "packages/core/src/backend-toolkit/packs/gitleaks.ts": {
+        "blob": "ca2e4948a9b81538b5d013c730c041490795794a",
+        "sha256": "ebd3745fb377d2fe38b166497edfb68f1bbd7202ba27592d00935e9d946e8da4",
+        "bytes": 1865
+      },
+      "packages/core/src/backend-toolkit/packs/gosec.ts": {
+        "blob": "c087c3ae3a06684e42fef5676cf005ae82db9c4c",
+        "sha256": "03995516b7c9dceccc5d15c301c53b61b7ffe0c6a7c5c018d98756fba499e9a7",
+        "bytes": 1773
+      },
+      "packages/core/src/backend-toolkit/packs/index.ts": {
+        "blob": "84c4dde6c3c732e62c1f244e7afbbbc7ba0f36f2",
+        "sha256": "8808516784c38106476171efb2f6b8df89c806969388b0e377a074bd891fb753",
+        "bytes": 1668
+      },
+      "packages/core/src/backend-toolkit/packs/jscpd.ts": {
+        "blob": "82a7d992f7cfd2d8a216e005d27b890dc52f5343",
+        "sha256": "f05d9583d071f82ae75d65b8c07b594d5fee4f0fbdba015374a41cba83ce3da7",
+        "bytes": 1838
+      },
+      "packages/core/src/backend-toolkit/packs/kubeconform.notices.json": {
+        "blob": "6170d10267fbd335ab7ed1884f8a430d548dd133",
+        "sha256": "ecf9a5c89aa55eb3afd70c5ff889871b0aeb08bf4c499403f1862c28ff59c0a9",
+        "bytes": 5703
+      },
+      "packages/core/src/backend-toolkit/packs/kubeconform.ts": {
+        "blob": "0749d979ff1712b22f5fd53b46937e5ee234c579",
+        "sha256": "88d940df05fb55ae83ffefebfc3b948c48d450063908c3f92586433441b5d139",
+        "bytes": 3443
+      },
+      "packages/core/src/backend-toolkit/packs/kyverno.ts": {
+        "blob": "527815c9f8d1217c3a4835a8d555f107f01467c4",
+        "sha256": "40fe143deb3e259dbab10b804f3dac0d858a922ae85dff9cc040765c7a61f659",
+        "bytes": 1935
+      },
+      "packages/core/src/backend-toolkit/packs/opa.ts": {
+        "blob": "94ce8e04ef7ce5957314d85b9a13392f0c96e8fb",
+        "sha256": "d97abf53dc71d26a8055b003d92ed827b9917091adc2136b93170299e7024479",
+        "bytes": 1898
+      },
+      "packages/core/src/backend-toolkit/packs/osv-scanner.ts": {
+        "blob": "c3e347423042ef1ed6ee3a00cfbe58354b907172",
+        "sha256": "59b77c1f2fd59ead0f9c5b1ebb80d7ba5c076904e0d2eb5e664322342ac2992b",
+        "bytes": 1989
+      },
+      "packages/core/src/backend-toolkit/packs/oxlint.ts": {
+        "blob": "3879441b6207c75590ffbd921202817dd6ecc2a0",
+        "sha256": "4fc3814909e2e0f132b752e58a92daa3b376a9fb4752cd53553e9d05e9e1e77f",
+        "bytes": 1796
+      },
+      "packages/core/src/backend-toolkit/packs/ruff.ts": {
+        "blob": "d28cbd5a84bb9431a124b4b63c1b375a134b03ee",
+        "sha256": "fc80d7bbdb06a4dfd1bf0890c988e6ac178fb3b1ff1dad1bb0fb87991f9b88af",
+        "bytes": 2201
+      },
+      "packages/core/src/backend-toolkit/packs/shfmt.notices.json": {
+        "blob": "e117bbe9ab2c1bb0f5923e58e029bab59db25cb0",
+        "sha256": "bc6b2a987e9dfae278f766017694d1df927f2b1af778b7611efea0c47f9b0fe7",
+        "bytes": 2754
+      },
+      "packages/core/src/backend-toolkit/packs/shfmt.ts": {
+        "blob": "f438c579afeb6a1070e2bc7fb6c28ca47160b43e",
+        "sha256": "79688cca0b17cb60c7458650bb98b0add275ffeeda4b4c47bad25f28d8869463",
+        "bytes": 3088
+      },
+      "packages/core/src/backend-toolkit/packs/sqlc.ts": {
+        "blob": "821a12bf764c932b5b0140be0b4317e45a0ebc8a",
+        "sha256": "642f56d93028b821f8c2d39bb1da0d15e4bf93a669721364914a489cf9359084",
+        "bytes": 1654
+      },
+      "packages/core/src/backend-toolkit/packs/squawk.ts": {
+        "blob": "fe59f063520d0a445eba6f4dcc5f300159a70c6c",
+        "sha256": "ebec8aa73f4acd6b93172538f776e77805bac9877e12396a43c5cd326a6e930c",
+        "bytes": 1730
+      },
+      "packages/core/src/backend-toolkit/packs/staticcheck.ts": {
+        "blob": "b68aa3e26e16f37182fe33bda3294c75903a2201",
+        "sha256": "ef2f4fe1773813cca0f373b9bcfc99b87140a998f06b9a29d196a9f5dd13e7ec",
+        "bytes": 1892
+      },
+      "packages/core/src/backend-toolkit/packs/syft.ts": {
+        "blob": "194defbbf60997d807f50dc71aa490bc2817904c",
+        "sha256": "785ff9d2affbb54411a6a261b2fac46a216d7471e0643cbb7f95a0dc55065dbd",
+        "bytes": 2050
+      },
+      "packages/core/src/backend-toolkit/packs/tsgolint.ts": {
+        "blob": "2af048cb6299aa385ffa1d8fed073b3c030cb84b",
+        "sha256": "7c92e03cd24b02caeeeed1e75913a4ba76a0e3e82f153c5c145f7a179308306f",
+        "bytes": 1966
+      },
+      "packages/core/src/backend-toolkit/packs/zizmor.ts": {
+        "blob": "fbab978ab36df547adf2171ef33891ce9802f795",
+        "sha256": "b7644ae1185483c179d1d20f8efd4872eadf7bf3862e39914205cc38648c802f",
+        "bytes": 1729
+      },
+      "packages/core/src/backend-toolkit/runtimes/node.ts": {
+        "blob": "57a23645371a494e50e62f70ec6e127f102f47c8",
+        "sha256": "5d4828b6bd64ba1f7b00a6ecb4b3b20995c6a543cdf066d8790a1db5a035d38c",
+        "bytes": 2749
+      },
+      "packages/core/src/backend-toolkit/target.ts": {
+        "blob": "53156eea160d269cda6cb8506058c509a3e9984b",
+        "sha256": "e7f1454a5c6ade227ae38a947f786457f80c8834e5316ddecb56291af3b2b8db",
+        "bytes": 7730
+      },
+      "packages/core/src/effect/app-node-builder.ts": {
+        "blob": "f81f07cd9f4876742c1e8039f4453bf31fd55f58",
+        "sha256": "753fe1a4b14d038ad93836eb92a9a9e28458c9fdf73e61a56804bf5477dc2c0e",
+        "bytes": 2044
+      },
+      "packages/core/src/research-toolkit/index.ts": {
+        "blob": "a6e7b3bf6dd0ba44d0f0de5cac3eebe5c9f36095",
+        "sha256": "9c1bfe5c5a7bc0c8d4d1f835e61031e0cca06b9ed6567415d9d04ff6e84b599c",
+        "bytes": 14147
+      },
+      "packages/core/src/review-toolkit/cargo-audit-facts.ts": {
+        "blob": "126ef3d2a7a6eee669c9970c925f2794b63d8c3c",
+        "sha256": "bc2e267bc5f2db05dbe3f7edfa6db6655719e8a1bb5396b9cb87ea90945e352d",
+        "bytes": 3232
+      },
+      "packages/core/src/review-toolkit/go-pinned.ts": {
+        "blob": "015608d3e6e22d577844f96bb1d76a07f55457d5",
+        "sha256": "a31f6bec7815ce018642005f663963165065fa7e107bfad7412cb4b90db84894",
+        "bytes": 6423
+      },
+      "packages/core/src/review-toolkit/kubeconform-prepare.ts": {
+        "blob": "e73924ca3dfe49c16c1d3f670ba2b0f3b5584df8",
+        "sha256": "0b81e06378e3e8cda22721118a87b533a76030e6956e1b2623753145b1d80be7",
+        "bytes": 6525
+      },
+      "packages/core/src/review-toolkit/kyverno-prepare.ts": {
+        "blob": "0739e3c7bf2adf89922b0c4a08d41b63a91380a7",
+        "sha256": "034638e25efb0febf58f1482f4539fdda9a7749b333543be102dea31b675ea1b",
+        "bytes": 7158
+      },
+      "packages/core/src/review-toolkit/local-tools.ts": {
+        "blob": "523535dd31ec17b69e26a96ea7c8fe28293fbe94",
+        "sha256": "301cb56984b2e30e9f502e99f72fc039fee0759295983603110285a7bf77c768",
+        "bytes": 8931
+      },
+      "packages/core/src/review-toolkit/manifest.ts": {
+        "blob": "2ad9691095ecf7f5e2a708df4b337ebf601fc30f",
+        "sha256": "b4c82757769138a30859ed5e6090a6c27e84e813facd7fdec51891bd592c5f17",
+        "bytes": 311
+      },
+      "packages/core/src/review-toolkit/osv.ts": {
+        "blob": "63dc759907588678a1f64d47a434aa94c010fb44",
+        "sha256": "ecb7811f45843c67a543d33b9e16ceb399a6bda1879cfd6554d75ba85a23bedc",
+        "bytes": 5284
+      },
+      "packages/core/src/review-toolkit/packs/actionlint.ts": {
+        "blob": "a8cbeae16f1a785a9b655fcf91ddc6f1e0e73b0c",
+        "sha256": "5d329bcc90e0499c80b17dd57b98d165d956259db296cca31b425a3f8aa3715d",
+        "bytes": 1125
+      },
+      "packages/core/src/review-toolkit/packs/ast-grep.ts": {
+        "blob": "acb4d7d2a79e81659f014c37c1b79f2c717d9a4b",
+        "sha256": "62cd38c3a2403b2b545dc0668e54446e2fce032f35dee05856383e351c5bc561",
+        "bytes": 4075
+      },
+      "packages/core/src/review-toolkit/packs/gitleaks.ts": {
+        "blob": "a944dc7b48047b9b899f047e539bc7270c5368df",
+        "sha256": "fb7513b845988be6eff8613ae56e0c551fc4144a539df3902fca1599e81013d2",
+        "bytes": 2947
+      },
+      "packages/core/src/review-toolkit/packs/jscpd.ts": {
+        "blob": "9414869f61fec756d6946f262cb8175eb95312cb",
+        "sha256": "e825c8d0e576374e947450174bbc40f29e3478476cc7f0e7b2875e8e5a5dac0a",
+        "bytes": 12119
+      },
+      "packages/core/src/review-toolkit/packs/oxlint-result.ts": {
+        "blob": "a161f23e909d6b49bea6c99285469882d8c16598",
+        "sha256": "5a0cd8b2a6ff55e26aa8ca6b9b33044705c0436a6b9f2e8e693a6fcedd4b67e1",
+        "bytes": 1830
+      },
+      "packages/core/src/review-toolkit/packs/oxlint.ts": {
+        "blob": "97de54fdc5f3d6df961a82833e085cf67a513ef2",
+        "sha256": "e92f6eb1f2e45800149662c08d466bc3b2eb27065a826cfc9749a85d0a2e2959",
+        "bytes": 1310
+      },
+      "packages/core/src/review-toolkit/packs/ruff.ts": {
+        "blob": "af0056a4c1b8b73e128ba55155018d7553026be5",
+        "sha256": "0b2562280efbfe1dbdd4798284a6a3361e9fc0f7418fde69979ff52ce623b8b3",
+        "bytes": 5017
+      },
+      "packages/core/src/review-toolkit/packs/squawk.ts": {
+        "blob": "b92bf30e8d190e14ec4eacd66c229d7d65e69c6f",
+        "sha256": "d6e65451f8aeaf069bb7eee9eafe2e72cbda32cea82ad1ccc5408b2462d31ad4",
+        "bytes": 10621
+      },
+      "packages/core/src/review-toolkit/packs/zizmor-result.ts": {
+        "blob": "a253a2bab354a747599112a264558ebcb6077d48",
+        "sha256": "ac3e4b992853e9cde3fdc69b6ffa8f66d890d89ffa34aaa52e15d73866fffe17",
+        "bytes": 1746
+      },
+      "packages/core/src/review-toolkit/packs/zizmor.ts": {
+        "blob": "db82938d198d4f4dec435508438cd86c7e128638",
+        "sha256": "566345a4a83f6af636850aee4fb219e9a4c69a559dcfe13cf7b276e02734c808",
+        "bytes": 1264
+      },
+      "packages/core/src/review-toolkit/syft.ts": {
+        "blob": "0277bafb90d6d1eb57e8f58045137f1052e9db58",
+        "sha256": "b67de4f567299df0940eec16938d7fa120d9864b0f6f1bc2c5715db5fbd22576",
+        "bytes": 6447
+      },
+      "packages/core/src/review-toolkit/type-aware.ts": {
+        "blob": "e17b8c13fc16638b7b59b38946ecbedacf195693",
+        "sha256": "126f07b4cfa110d3dcfa317b189bbc0d86ecaf2bac25f5b6b033d75f00eb1f5b",
+        "bytes": 10488
+      },
+      "packages/core/src/review/catalog/actionlint.ts": {
+        "blob": "e1f927c34568644de62a49134fb8774053a6ed36",
+        "sha256": "336e2fe19048fff275ea90b0a63ed98c7c36e558de5927e503e6b29c0a3eedfb",
+        "bytes": 4914
+      },
+      "packages/core/src/review/catalog/cargo-audit.ts": {
+        "blob": "5661171101ebcffcb904302fb26950762ef3091d",
+        "sha256": "363e027fe24bbc1c96c1ef56e2ce78a4d165d98a316e99cae972a22c691c626f",
+        "bytes": 1209
+      },
+      "packages/core/src/review/catalog/entries.ts": {
+        "blob": "b1f2369e53c4004cb91a7526eea26cc9f206b42b",
+        "sha256": "f352aebb0200a3625732c4e580cfb0c3c79d7ff925015c6de682db045b209a05",
+        "bytes": 19243
+      },
+      "packages/core/src/review/catalog/gosec.ts": {
+        "blob": "5b1d44c301f0a4dbace9ee41d6f8501468c4395b",
+        "sha256": "43f768dc1a58b98d0e92b64c2e875a043ebf7f6d85e8ae0d9778142505ebbe2f",
+        "bytes": 930
+      },
+      "packages/core/src/review/catalog/jscpd.ts": {
+        "blob": "9056deb7f37a738f9f81b7fc77bc4cc3a19601f9",
+        "sha256": "357636259fd8931d1d8c3853672b5ec41b7a04b9eabf37be6941d4c01d7c8c0b",
+        "bytes": 1507
+      },
+      "packages/core/src/review/catalog/local-checks.ts": {
+        "blob": "5cb0d305436b58f43c2467d1d4b7093dbb709a42",
+        "sha256": "48f1ea1311ed2737ebd823e15ffede653515a253f82080e6de416f65801cd83f",
+        "bytes": 1222
+      },
+      "packages/core/src/review/catalog/osv.ts": {
+        "blob": "ab62b3790a94f09f06ded4721711faf89d191d5e",
+        "sha256": "f5dba7db6142916a635a8140f767feaf2a50b578970d0123aa7eb7258eb58b5b",
+        "bytes": 1456
+      },
+      "packages/core/src/review/catalog/oxlint.ts": {
+        "blob": "c4374d60814ed292b6f6f1b57f6e461175b0b6c0",
+        "sha256": "983bebda5d1d838fbdba406ab54bed03aeb1dc8091e1994840b28d1d7ccac6ea",
+        "bytes": 1973
+      },
+      "packages/core/src/review/catalog/phase3.ts": {
+        "blob": "acb36890d97b7d24d96e5d5b9b9d2d17c9a0f747",
+        "sha256": "5fe22a7b3bc17aeb28a2e70a0cdd3000c0d1046c976c6c68bf170961c74ef5dd",
+        "bytes": 10810
+      },
+      "packages/core/src/review/catalog/phase4.ts": {
+        "blob": "b7099f76e54b7b647212cc4eae1ad25bc4d8b694",
+        "sha256": "d08988b6bf8efe278c98f104ddd4f9ca95c87a4dfc48e2ae27c17a0b1c304047",
+        "bytes": 15803
+      },
+      "packages/core/src/review/catalog/ruff.ts": {
+        "blob": "ba799040d2764949bbe66932b35a63172e8093bc",
+        "sha256": "cc87aca335405671dbc5ea34e69c70b8ba2e95d177f7b69ac733846d96c939c2",
+        "bytes": 2017
+      },
+      "packages/core/src/review/catalog/staticcheck.ts": {
+        "blob": "6a294248cb38888d9323169237cadb35b6c50f0a",
+        "sha256": "e906ef069be74717e3c7e8d208b973607da15158f4469bec929e6e1a9a5bd61c",
+        "bytes": 1016
+      },
+      "packages/core/src/review/catalog/syft.ts": {
+        "blob": "862b3f5e30db80d81a804e0ddd50c6107592ab51",
+        "sha256": "19921f8e33ce12d28eeb31bee6c1677e58f7f2590862b3d444dc932a8972880e",
+        "bytes": 1399
+      },
+      "packages/core/src/review/catalog/type-aware.ts": {
+        "blob": "e4aa8c975cfbb2f3e64a6ae0dd44555d4a5390a0",
+        "sha256": "d4f0e10c547e29fe638aebc3346c6670f4715b19efc298e6eb8ffb707a601a63",
+        "bytes": 1557
+      },
+      "packages/core/src/review/catalog/zizmor.ts": {
+        "blob": "1ebf164263ec865785a05aff50524dc7da076074",
+        "sha256": "fd4bef0936de09b8ccdc5e9c9f8b21f1ad9fc9ed6cabea07e9f8cb4771efcc58",
+        "bytes": 10108
+      },
+      "packages/core/src/toolkit/install.ts": {
+        "blob": "5dae92b2c98118812fbda0179260649b1f52352e",
+        "sha256": "2f8c74d3581ccfee72f052a07a159adb4c11be145286fc69de8272d3a201d7d3",
+        "bytes": 2457
+      },
+      "packages/core/src/toolkit/runtime.ts": {
+        "blob": "bd1593cef75350de022b3f6c0d45686d5804f60e",
+        "sha256": "11ca6b96c945a7085bff4c307b9b415d009dbaff488507769bc61db7596f2ffb",
+        "bytes": 6607
+      },
+      "packages/core/test/backend-toolkit-acquisition.test.ts": {
+        "blob": "391a1ea3c8fb7a30afff29454f37449228810f6b",
+        "sha256": "e1a210d6a3955f4d6b7832ee1251f003982b9f41fa54ca082971213f38f03697",
+        "bytes": 3777
+      },
+      "packages/core/test/backend-toolkit-cassandra.test.ts": {
+        "blob": "a0aa5c53d74b10062ad26fe52c712487c0b4f9b0",
+        "sha256": "3e94bc8dbc81aab1dc9ba1946a4a890dbeee7ed24f8b68b7c86985bede387e4e",
+        "bytes": 16059
+      },
+      "packages/core/test/backend-toolkit-cli.test.ts": {
+        "blob": "1f23219fe1d06c9c7b1dc98688a0685b36a5f666",
+        "sha256": "f6d565da408d0ac9222c7f4d1dc8b3cbe270a33404254d893eac101a38fc3856",
+        "bytes": 10060
+      },
+      "packages/core/test/backend-toolkit-floors.test.ts": {
+        "blob": "3d1b44a6390ab81afe53686429e3faac48beb218",
+        "sha256": "7046d64913ea8b3c42e23e4db3a49818336f9629cecd8960285b105c2ff8d9b4",
+        "bytes": 7931
+      },
+      "packages/core/test/backend-toolkit-hosted.test.ts": {
+        "blob": "6c46f1a1df342399afb95c2db68e7e2ad0d14dde",
+        "sha256": "a143a4f87382719c7ab3d496dfe176fe447034735da56361d39681060c293061",
+        "bytes": 18371
+      },
+      "packages/core/test/backend-toolkit-macos.test.ts": {
+        "blob": "c7f008107ee0f9331b230117a7a85db333c0e1ca",
+        "sha256": "6619579c4e33a7f259a9d8238f7f0a057b4ea3d9aa25c56ef683def0434cab0d",
+        "bytes": 2094
+      },
+      "packages/core/test/backend-toolkit-notice-archives.test.ts": {
+        "blob": "6267724c99c3072f02048f65a45df672df338a49",
+        "sha256": "4741eeb2547f7d481c825dd3daf654b1e9d8e349fdf387d9a5f11edb0009dc84",
+        "bytes": 10276
+      },
+      "packages/core/test/backend-toolkit-notices.test.ts": {
+        "blob": "43cce139eecc0b6fe1afe0c73c5dca7fd4274c4e",
+        "sha256": "cf8f0b2647853013f2c79fca9b9d13e8b8c3c16949bebab2d49787aac4c0b27d",
+        "bytes": 16082
+      },
+      "packages/core/test/backend-toolkit-packs.test.ts": {
+        "blob": "360bf087226ae3c097917c477da1af1e91c5a388",
+        "sha256": "657cf39e42dea2a7eb94557e3227454a63580e1dd4306eea764abab4744779f8",
+        "bytes": 5613
+      },
+      "packages/core/test/backend-toolkit-process.test.ts": {
+        "blob": "7bc68154cba8a04d3a2692f8cd7c00f33c4cbcba",
+        "sha256": "35eaa579f0445e2957fcc3f3929ab4c53ba2bfc56b0f79973fc76fa03b3cfb87",
+        "bytes": 17570
+      },
+      "packages/core/test/backend-toolkit-project-version.test.ts": {
+        "blob": "62779ec4422ce8532dfbeebde74e6d038f737312",
+        "sha256": "e9d2a53a6526adf8b7fb92082961237557ced844c212a67b1eb269f0f33c91ee",
+        "bytes": 14524
+      },
+      "packages/core/test/backend-toolkit-source-readiness.test.ts": {
+        "blob": "0b5ddae83a45a11e5a546be9edc8393d1b161791",
+        "sha256": "049b094e5266d65b48f48feb3cf526eccb9aefc36e00aa9e0ef79352aa03d157",
+        "bytes": 7634
+      },
+      "packages/core/test/backend-toolkit-source.test.ts": {
+        "blob": "7e6d11255bd0c7711b3e50313105229b36e5366f",
+        "sha256": "8f75a59e16b3d1cb07b0e32d7690b4d485b1a23a2fd1efc44d55fe3240a2804d",
+        "bytes": 12550
+      },
+      "packages/core/test/backend-toolkit-target.test.ts": {
+        "blob": "bde74ba76f158a9e8c6298b787935026fa3e7c2d",
+        "sha256": "d45a81b68701c819c43868425b1939210f31cbb777613c947d1f9ac29a7ab939",
+        "bytes": 2997
+      },
+      "packages/core/test/backend-toolkit.test.ts": {
+        "blob": "e655a001ffa958c81ae3ff4433a62b04629e54b6",
+        "sha256": "b65028216da098a1c97da7d73ae308b7db60192f5708ed44cfd6ce078496ce35",
+        "bytes": 17259
+      },
+      "packages/core/test/fixture/lucy-astgrep/catalog.ts": {
+        "blob": "c8cb220df3cd4556624ab94c7037fec2e5cb2bea",
+        "sha256": "b058ca4eaa22396e51f41c9aa8eb140d5a499f51ebf311518dacd1014548b1bb",
+        "bytes": 1801
+      },
+      "packages/core/test/review-toolkit/actionlint-pin.test.ts": {
+        "blob": "fe2ab87ef68602a5f453a208f0bac0527980bca8",
+        "sha256": "f16b0ddf1c35ba0da5695569f8ca6dd866ddabc0695b796328336104dab20969",
+        "bytes": 2946
+      },
+      "packages/core/test/review-toolkit/cargo-audit-catalog.test.ts": {
+        "blob": "fa2e3e302aa724deb189d863a136f74b9ce1cd64",
+        "sha256": "dee516f5f7d8b943bf46c0221c744c82144ab8879504fb61cc2d1a79e34cd00e",
+        "bytes": 3083
+      },
+      "packages/core/test/review-toolkit/cargo-audit-conformance.test.ts": {
+        "blob": "cb2d1279cb7f25d959d7069c43fbdcf0dbfab1e9",
+        "sha256": "e1156a8920de2742644ca1b212f5feb65fe3c84ef130854a55c90dccb6ef6525",
+        "bytes": 13477
+      },
+      "packages/core/test/review-toolkit/cargo-audit-runtime.test.ts": {
+        "blob": "81e0d58198b55f369dd6dc4949dd6fff0f1684f3",
+        "sha256": "89760bb369c9f5ec0fa02c676d0e97e0584fb8613e551c0cd3de8f8632a24037",
+        "bytes": 25977
+      },
+      "packages/core/test/review-toolkit/jscpd-conformance.test.ts": {
+        "blob": "54e8abe9473b71ad46c264d8b5c2086b31a97c1d",
+        "sha256": "459dc7edbf6b64428166b32f3e55f30f445eccb57688922826078fabb149115a",
+        "bytes": 9624
+      },
+      "packages/core/test/review-toolkit/kubeconform-artifacts.test.ts": {
+        "blob": "4257c9f6f5c1781d304256edbdaad0b8a60fed3e",
+        "sha256": "fcddd0090e67eb96f8e11e85150d640f0b9c03f25a999ac851bb38a045b0a8e9",
+        "bytes": 10657
+      },
+      "packages/core/test/review-toolkit/local-tools.test.ts": {
+        "blob": "d9d073f32960b170e0a79c441d4b59acd417f3cb",
+        "sha256": "3f75f99418934e969367b24a403431cdf88e57c36ab933db5a04a49a252b8151",
+        "bytes": 11236
+      },
+      "packages/core/test/review-toolkit/lucy-c03-native.test.ts": {
+        "blob": "09b2fe3e2fccfe56204bad99a2c6a50d6e672319",
+        "sha256": "f313286897e74eb0969194527d8501600540464d416dca9c3bffbfbeb6210cfd",
+        "bytes": 11644
+      },
+      "packages/core/test/review-toolkit/native-informational-acceptance.test.ts": {
+        "blob": "3c032f223a32952d577636e26a1789bed1903100",
+        "sha256": "333bd7b4e5c31a4a36f7585497bdb8aa7c4d00bece5e58ac3315a70274a41497",
+        "bytes": 5028
+      },
+      "packages/core/test/review-toolkit/native-input-linux-conformance.test.ts": {
+        "blob": "f63d30a720bb3a018d457053f3d58da01cd24c7c",
+        "sha256": "c90e64404b5a8eb8e827b4bb9f02f3752d2b60c5a615d71e36339ba0a99f9730",
+        "bytes": 9871
+      },
+      "packages/core/test/review-toolkit/native-pack-adapters.test.ts": {
+        "blob": "cffa80fdf3b3bf0bbf490be002c37d367ca7409f",
+        "sha256": "4988899f915e150a00205cfb876237ff1d489723dc5ecc71ee11c94d2c7e6009",
+        "bytes": 4666
+      },
+      "packages/core/test/review-toolkit/oxlint-linux-conformance.test.ts": {
+        "blob": "c4b5399941ef4f62ac09584519f51ff0c33cfa79",
+        "sha256": "761d11e7fa691a76bda5edd27bdfb4f314c478f2e15a718f08f91754369a0aeb",
+        "bytes": 5455
+      },
+      "packages/core/test/review-toolkit/oxlint-pin.test.ts": {
+        "blob": "3767b7adbe9f63e556d267494244ef81da6fb98f",
+        "sha256": "22498b633e6db997b6c2c098c759ca3f7a3585fe22bb5687d611bc4b1534ceed",
+        "bytes": 3697
+      },
+      "packages/core/test/review-toolkit/ruff-analyze.test.ts": {
+        "blob": "4accc7165a07141e056f422cfd446b4ae91edf8a",
+        "sha256": "9769cca7adec9c026864b6e5986cc45e58f68453521ea12e5b9abb5d089d8366",
+        "bytes": 26327
+      },
+      "packages/core/test/review-toolkit/rustsec-native-refresh.test.ts": {
+        "blob": "7b1d0243ab845730a2fb50fa7b11e5bc6b537610",
+        "sha256": "884c26ab877a4246ecf7aab4484d82760d240707d21dea7f6814884ac1f49b5a",
+        "bytes": 5140
+      },
+      "packages/core/test/review-toolkit/squawk.test.ts": {
+        "blob": "2adcc9810c7eda51c47199ec3b2645165805fa2e",
+        "sha256": "f99707663afd67fde0e9d1f0937c6a220ca6d2d110debe482bcfcf70a9600501",
+        "bytes": 14701
+      },
+      "packages/core/test/review-toolkit/tsgolint-pin.test.ts": {
+        "blob": "5e8a423b912b09aa87ad7bf6b888c675fe091aa5",
+        "sha256": "10b4c675684a11542d4edbc52d22d8b158d4a9d3314170d4c69400a5ee44396c",
+        "bytes": 2475
+      },
+      "packages/core/test/review-toolkit/zizmor-linux-conformance.test.ts": {
+        "blob": "679130f7035dd1fdf00f13b3a5ff4ba018ecb18d",
+        "sha256": "43064512315b7cc2ecf2c55af34c140d28afd4a1464703e937c9a62bddc68d37",
+        "bytes": 5005
+      },
+      "packages/core/test/review-toolkit/zizmor-pin.test.ts": {
+        "blob": "78d252ce850f42711e112117d570fb2ae32319dc",
+        "sha256": "fbf4422ecee6ba2004ae8c726dcd00c5e14e86f576c7f820204566e8aba162dc",
+        "bytes": 3058
+      },
+      "packages/core/test/review/catalog.test.ts": {
+        "blob": "6b173aa4e79e6ee9e02b5b943854012731a49c47",
+        "sha256": "155976ebb760f86cb6715d8577f3e8ab0d6b387d6a9a6e65abb8ae81e768cd8a",
+        "bytes": 26658
+      },
+      "packages/core/test/review/ledger.test.ts": {
+        "blob": "d0d45fe0ebb4de2786dab1b8ad1d100a8ed7870a",
+        "sha256": "0f19831b57e274bdf0135e4eb0e3a5ccd167441ede4dde0f512694cfe22731eb",
+        "bytes": 15223
+      },
+      "packages/core/test/review/local-check-routing.test.ts": {
+        "blob": "c5f5ca4ce5b078ba83cd1025de5ff41410fd65af",
+        "sha256": "4ccdde5ab50e65da0d78da03937b25361457e272e74f932246d4c5878abd2c1b",
+        "bytes": 3800
+      },
+      "packages/core/test/review/oxlint-catalog.test.ts": {
+        "blob": "a2ca0cca4433c9c6cdb5638b6f5d1dd81c448cd1",
+        "sha256": "e3d338cb6c9a20793a220c3297deee10c17d04e9d2b2b50e94de092095acdaeb",
+        "bytes": 4312
+      },
+      "packages/core/test/review/phase3-acceptance.test.ts": {
+        "blob": "b6e709a2c61afb291fee64cd09f24a4e8b96c730",
+        "sha256": "83ac25297cbfa6e94fefe42145d3208eddccf9f39223ddceb46a1c9596c2e993",
+        "bytes": 17336
+      },
+      "packages/core/test/review/ruff-catalog.test.ts": {
+        "blob": "c478f279713490390b943be94831a4d8dd9fb9c0",
+        "sha256": "1ba5143f7bd50c570ec57f7978345833f603647f397cd04df493961945ed59bf",
+        "bytes": 5381
+      },
+      "packages/core/test/review/squawk-catalog.test.ts": {
+        "blob": "d70723ea129a0c0b1d8b7a2e9d4518174a4a5603",
+        "sha256": "9860586a8e1b25e1900b73ba13e45662df27222e6f4cfc5b7663765b0c2f471d",
+        "bytes": 7603
+      },
+      "packages/sdk-next/src/index.ts": {
+        "blob": "d930c903cba0747d0890494405cc4ceb660e5718",
+        "sha256": "5719769ca28277393544200e3c5907f28e8a66d2e331711e04f510a57feec017",
+        "bytes": 438
+      },
+      "packages/sdk-next/src/orchestra.ts": {
+        "blob": "f8fa48388bd094b8e139e27b0bf19bdbfde57d3f",
+        "sha256": "90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278",
+        "bytes": 6018
+      },
+      "packages/core/src/review/ledger.ts": {
+        "blob": "396c1194b1e72e109d3572c143f8bf5ccbebc896",
+        "sha256": "a9a8815d189a04228bbe58c9f28a698fcb74247c15e0ba06e97490c60e4f62f7",
+        "bytes": 11439
+      },
+      "packages/core/src/review/catalog/index.ts": {
+        "blob": "b378189f6ef0833e3a62107d2ec54d4e0e8f73e2",
+        "sha256": "141de08e68e21784c61503ff9fa697ba5cdb1b6530ec2590eae0e1c5b987769f",
+        "bytes": 16655
+      }
+    },
+    "unchangedSharedManifests": [
+      "package.json",
+      "packages/core/package.json",
+      "bun.lock",
+      "script/module-architecture.json",
+      "script/module-registry.json",
+      "script/boundary-ledger.json",
+      "script/archive-scopes.json"
+    ],
+    "historyPolicy": "Old research/spec/audit/source-pinned evidence is retained with historical source context; live maintenance instructions and current backend README are retargeted. No archive/restore claim.",
+    "observability": "All Review catalog runtime values including pin.source, catalogDigest, ReviewLedger.generation and admitted historical rule phases must remain identical. Existing pin.source values are deliberately preserved active compatibility identifiers, not claims of current physical file location. Whole-tree search must classify these surviving occurrences explicitly, not call them stale readers or dead historical prose.",
+    "proofsRequired": [
+      "Re-read frozen MCP input blobs and verify every file transformation and inverse against them.",
+      "Every one of 19 shared descriptors retains identical runtime body after inverse import rewrites; three notice JSON files byte-identical; all old 22 paths absent and all new 23 paths present.",
+      "Whole tracked reader inventory including source identity strings and current docs; no physical reader to deleted shared paths. Explicit exact allowlist of 26 active compatibility-ID/expectation occurrences in 23 files, including computed local-check IDs; additional hits require classification, not blanket exemption. Historical refs are separate.",
+      "TypeScript canonical boundary graph: owner coverage, no cross-package relative edges, no Core-to-product edge, no new exports/dependencies or SCC/regression; shared toolkit already Core capability domain.",
+      "Linux actual default identity checks: ordered22 Backend keys and the five shared Backend ENGINES objects retain strict identity with their new canonical descriptor modules; direct-reference Review wrappers retain their established identities. Existing Review wrapper spreads/adaptations (including ast-grep, gitleaks and squawk) stay byte-equivalent after import inversions; preserve their targets/artifacts identities and custom fit/shape, do not require wrapper object identity that did not exist before. All17 Backend-exclusive bodies and five runtime bodies remain unchanged.",
+      "Linux existing Backend pack and family tests plus affected Review catalog/ledger tests; all assertions retained and all catalog ID/expected value bytes unchanged. Runtime catalogDigest, each pack/rule ReviewLedger.generation and representative prior active/demoted/dropped precision histories remain identical across the relocation.",
+      "Linux isolated generator skills reproduces current entry-skills.gen.ts byte-for-byte; route controls for shared bump and Backend add/bump; no generation or product execution locally.",
+      "Linux canonical Core typecheck against current staged source; preserve closed EntrySkill rejection (an invalid backend fit skill must fail) and typed pack shape."
+    ],
+    "nonClaims": [
+      "This A cut alone does not complete 70-D.",
+      "No new backend-toolkit package is created in A; B must remove Backend-only ownership from Core with actual root composition.",
+      "Ledger zero does not prove monolith zero.",
+      "No runtime qualification has been performed for this proposed cut."
+    ],
+    "revision": 3,
+    "supersedes": {
+      "sha256": "cbc5bcaac4ec1e692eac2cb27aa21a36dc6bdf27f7495a869f84ed908c9fa584",
+      "status": "WITHDRAWN_BEFORE_FREEZE",
+      "reason": "Source review proved that replacing pin.source values changes ReviewLedger.generation and can reset rule phase; v2 preserves all catalog values and IDs.",
+      "priorRevision2": {
+        "sha256": "70d0b61fb932fa622a6964fb26e1f06e87fca67471683ab4330253869422d563",
+        "reason": "Specify four already-in-scope Review Pack type-import retargets and distinguish identity from existing wrapper adaptations."
+      }
+    },
+    "unchangedCompatibilityOnlyReaders": [
+      "packages/core/test/fixture/lucy-astgrep/catalog.ts",
+      "packages/core/test/review-toolkit/ruff-analyze.test.ts",
+      "packages/core/test/review/ledger.test.ts",
+      "packages/core/test/review/oxlint-catalog.test.ts"
+    ],
+    "activeCompatibilityReaders": [
+      {
+        "path": "packages/core/src/review/catalog/actionlint.ts",
+        "sourceLine": 30,
+        "blobBefore": "e1f927c34568644de62a49134fb8774053a6ed36",
+        "exactLine": "      source: \"backend-toolkit/packs/actionlint\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/cargo-audit.ts",
+        "sourceLine": 6,
+        "blobBefore": "5661171101ebcffcb904302fb26950762ef3091d",
+        "exactLine": "    pin: { source: \"backend-toolkit/packs/cargo-audit\", integrity: Object.fromEntries(Object.entries(pinned.targets).map(([target, entry]) => [target, entry.artifact.integrity])) },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/entries.ts",
+        "sourceLine": 69,
+        "blobBefore": "b1f2369e53c4004cb91a7526eea26cc9f206b42b",
+        "exactLine": "        source: \"backend-toolkit/packs/gitleaks\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/gosec.ts",
+        "sourceLine": 11,
+        "blobBefore": "5b1d44c301f0a4dbace9ee41d6f8501468c4395b",
+        "exactLine": "      source: \"backend-toolkit/packs/gosec\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/jscpd.ts",
+        "sourceLine": 16,
+        "blobBefore": "9056deb7f37a738f9f81b7fc77bc4cc3a19601f9",
+        "exactLine": "      source: \"backend-toolkit/packs/jscpd\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/local-checks.ts",
+        "sourceLine": 8,
+        "blobBefore": "5cb0d305436b58f43c2467d1d4b7093dbb709a42",
+        "exactLine": "  pin: { source: `backend-toolkit/packs/${pin.id}`, integrity: { \"linux-x64\": pin.targets[\"linux-x64\"].artifact.integrity } },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/osv.ts",
+        "sourceLine": 14,
+        "blobBefore": "ab62b3790a94f09f06ded4721711faf89d191d5e",
+        "exactLine": "      source: \"backend-toolkit/packs/osv-scanner\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/oxlint.ts",
+        "sourceLine": 12,
+        "blobBefore": "c4374d60814ed292b6f6f1b57f6e461175b0b6c0",
+        "exactLine": "      source: \"backend-toolkit/packs/oxlint\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/phase3.ts",
+        "sourceLine": 31,
+        "blobBefore": "acb36890d97b7d24d96e5d5b9b9d2d17c9a0f747",
+        "exactLine": "      source: \"backend-toolkit/packs/ast-grep\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/phase4.ts",
+        "sourceLine": 119,
+        "blobBefore": "b7099f76e54b7b647212cc4eae1ad25bc4d8b694",
+        "exactLine": "      source: \"backend-toolkit/packs/squawk\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/ruff.ts",
+        "sourceLine": 19,
+        "blobBefore": "ba799040d2764949bbe66932b35a63172e8093bc",
+        "exactLine": "      source: \"backend-toolkit/packs/ruff\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/staticcheck.ts",
+        "sourceLine": 11,
+        "blobBefore": "6a294248cb38888d9323169237cadb35b6c50f0a",
+        "exactLine": "      source: \"backend-toolkit/packs/staticcheck\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/syft.ts",
+        "sourceLine": 14,
+        "blobBefore": "862b3f5e30db80d81a804e0ddd50c6107592ab51",
+        "exactLine": "      source: \"backend-toolkit/packs/syft\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/type-aware.ts",
+        "sourceLine": 12,
+        "blobBefore": "e4aa8c975cfbb2f3e64a6ae0dd44555d4a5390a0",
+        "exactLine": "      source: \"backend-toolkit/packs/tsgolint\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/src/review/catalog/zizmor.ts",
+        "sourceLine": 54,
+        "blobBefore": "1ebf164263ec865785a05aff50524dc7da076074",
+        "exactLine": "      source: \"backend-toolkit/packs/zizmor\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/fixture/lucy-astgrep/catalog.ts",
+        "sourceLine": 12,
+        "blobBefore": "c8cb220df3cd4556624ab94c7037fec2e5cb2bea",
+        "exactLine": "    source: \"backend-toolkit/packs/ast-grep\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review-toolkit/ruff-analyze.test.ts",
+        "sourceLine": 39,
+        "blobBefore": "4accc7165a07141e056f422cfd446b4ae91edf8a",
+        "exactLine": "    source: \"backend-toolkit/packs/ruff\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/catalog.test.ts",
+        "sourceLine": 141,
+        "blobBefore": "6b173aa4e79e6ee9e02b5b943854012731a49c47",
+        "exactLine": "      source: \"backend-toolkit/packs/ast-grep\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/ledger.test.ts",
+        "sourceLine": 11,
+        "blobBefore": "d0d45fe0ebb4de2786dab1b8ad1d100a8ed7870a",
+        "exactLine": "  pin: { source: \"backend-toolkit/packs/gitleaks\", integrity: { \"darwin-arm64\": \"sha256-a\", \"linux-x64\": \"sha256-b\" } },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/ledger.test.ts",
+        "sourceLine": 108,
+        "blobBefore": "d0d45fe0ebb4de2786dab1b8ad1d100a8ed7870a",
+        "exactLine": "      { pin: { source: \"backend-toolkit/packs/gitleaks\", integrity: { \"linux-x64\": \"sha256-b\", \"darwin-arm64\": \"sha256-a\" } } },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/ledger.test.ts",
+        "sourceLine": 119,
+        "blobBefore": "d0d45fe0ebb4de2786dab1b8ad1d100a8ed7870a",
+        "exactLine": "    expect(pin.source).toBe(\"backend-toolkit/packs/gitleaks\")",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/local-check-routing.test.ts",
+        "sourceLine": 22,
+        "blobBefore": "c5f5ca4ce5b078ba83cd1025de5ff41410fd65af",
+        "exactLine": "      pin: { source: \"backend-toolkit/packs/shfmt\", integrity: { \"linux-x64\": shfmtPin.targets[\"linux-x64\"].artifact.integrity } },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/local-check-routing.test.ts",
+        "sourceLine": 30,
+        "blobBefore": "c5f5ca4ce5b078ba83cd1025de5ff41410fd65af",
+        "exactLine": "      pin: { source: \"backend-toolkit/packs/cargo-machete\", integrity: { \"linux-x64\": cargoMachetePin.targets[\"linux-x64\"].artifact.integrity } },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/oxlint-catalog.test.ts",
+        "sourceLine": 28,
+        "blobBefore": "a2ca0cca4433c9c6cdb5638b6f5d1dd81c448cd1",
+        "exactLine": "    pin: { source: \"backend-toolkit/packs/oxlint\", integrity: Object.fromEntries(Object.entries(ReviewPackOxlint.manifest.targets).map(([target, entry]) => [target, entry.artifact.integrity])) },",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/ruff-catalog.test.ts",
+        "sourceLine": 34,
+        "blobBefore": "c478f279713490390b943be94831a4d8dd9fb9c0",
+        "exactLine": "      source: \"backend-toolkit/packs/ruff\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      },
+      {
+        "path": "packages/core/test/review/squawk-catalog.test.ts",
+        "sourceLine": 52,
+        "blobBefore": "d70723ea129a0c0b1d8b7a2e9d4518174a4a5603",
+        "exactLine": "      source: \"backend-toolkit/packs/squawk\",",
+        "classification": "ACTIVE_COMPATIBILITY_ID_OR_EXPECTATION_NOT_PHYSICAL_PATH",
+        "requiredDisposition": "Preserve literal and computed expression byte-for-byte. Physical descriptor ownership is Core toolkit/packs. This ID remains part of catalogDigest and ReviewLedger.generation."
+      }
+    ],
+    "genericTypeImportReaders": [
+      "packages/core/src/review-toolkit/packs/ast-grep.ts",
+      "packages/core/src/review-toolkit/packs/gitleaks.ts",
+      "packages/core/src/review-toolkit/packs/ruff.ts",
+      "packages/core/src/review-toolkit/packs/squawk.ts"
+    ]
+  },
+  "revalidation": {
+    "parent": "1f83e9dc2f102d0daddd31de300548ad1cc9029d",
+    "tree": "649b9669ec00d83082eb4b64ad3866666d12ca0d",
+    "proposalSha256": "9e526e268051cd08aec8242028d1e87eeae7832eb230e8217e1cc9f8f7dfaa04",
+    "paths": 154,
+    "directories": 33,
+    "sourcePins": 124,
+    "writePaths": 108,
+    "errors": [],
+    "entries": {
+      "package.json": {
+        "path": "package.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+        "size": 6475,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2a2c0bb5f43da79f0043f218e677e1c167f35fb0"
+      },
+      "bun.lock": {
+        "path": "bun.lock",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5c32b20707d94637fe3cc0867d403975b82afbbd",
+        "size": 498233,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5c32b20707d94637fe3cc0867d403975b82afbbd"
+      },
+      "script/module-architecture.json": {
+        "path": "module-architecture.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f476695b6ed14e8cbd8662f433e64cf318543fd",
+        "size": 31489,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6f476695b6ed14e8cbd8662f433e64cf318543fd"
+      },
+      "script/module-registry.json": {
+        "path": "module-registry.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+        "size": 3991,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/dc115206e728c4f0e929cdf5f4913b56bcdb0615"
+      },
+      "script/boundary-ledger.json": {
+        "path": "boundary-ledger.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "size": 20,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/046955d4b9cdd4a5e628876ee021d8cfc5cef348"
+      },
+      "script/archive-scopes.json": {
+        "path": "archive-scopes.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6",
+        "size": 1256,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6"
+      },
+      "packages/core/package.json": {
+        "path": "package.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fe476022b6a30e3177ee9a08073b087271af0e08",
+        "size": 39288,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/fe476022b6a30e3177ee9a08073b087271af0e08"
+      },
+      ".orchestra/skills/lucy-maintenance/SKILL.md": {
+        "path": "SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4725a93c9735da8c1db724c88ba04a03f6d03cb",
+        "size": 10805,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d4725a93c9735da8c1db724c88ba04a03f6d03cb"
+      },
+      "packages/core/script/toolkit-pack.ts": {
+        "path": "toolkit-pack.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c77e95e4fa8228bea806a29f66ed4d28c6abeac3",
+        "size": 16119,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c77e95e4fa8228bea806a29f66ed4d28c6abeac3"
+      },
+      "packages/core/script/toolkit-floors.ts": {
+        "path": "toolkit-floors.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+        "size": 18151,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/bcb3e1f747870448172525b1b402ca3310ecf2f0"
+      },
+      "packages/core/test/backend-toolkit-packs.test.ts": {
+        "path": "backend-toolkit-packs.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "360bf087226ae3c097917c477da1af1e91c5a388",
+        "size": 5613,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/360bf087226ae3c097917c477da1af1e91c5a388"
+      },
+      "packages/core/test/backend-toolkit-acquisition.test.ts": {
+        "path": "backend-toolkit-acquisition.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "391a1ea3c8fb7a30afff29454f37449228810f6b",
+        "size": 3777,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/391a1ea3c8fb7a30afff29454f37449228810f6b"
+      },
+      "packages/core/test/backend-toolkit-cassandra.test.ts": {
+        "path": "backend-toolkit-cassandra.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0aa5c53d74b10062ad26fe52c712487c0b4f9b0",
+        "size": 16059,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a0aa5c53d74b10062ad26fe52c712487c0b4f9b0"
+      },
+      "packages/core/test/backend-toolkit-cli.test.ts": {
+        "path": "backend-toolkit-cli.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f23219fe1d06c9c7b1dc98688a0685b36a5f666",
+        "size": 10060,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/1f23219fe1d06c9c7b1dc98688a0685b36a5f666"
+      },
+      "packages/core/test/backend-toolkit-floors.test.ts": {
+        "path": "backend-toolkit-floors.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d1b44a6390ab81afe53686429e3faac48beb218",
+        "size": 7931,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3d1b44a6390ab81afe53686429e3faac48beb218"
+      },
+      "packages/core/test/backend-toolkit-hosted.test.ts": {
+        "path": "backend-toolkit-hosted.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c46f1a1df342399afb95c2db68e7e2ad0d14dde",
+        "size": 18371,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6c46f1a1df342399afb95c2db68e7e2ad0d14dde"
+      },
+      "packages/core/test/backend-toolkit-macos.test.ts": {
+        "path": "backend-toolkit-macos.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7f008107ee0f9331b230117a7a85db333c0e1ca",
+        "size": 2094,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c7f008107ee0f9331b230117a7a85db333c0e1ca"
+      },
+      "packages/core/test/backend-toolkit-notice-archives.test.ts": {
+        "path": "backend-toolkit-notice-archives.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6267724c99c3072f02048f65a45df672df338a49",
+        "size": 10276,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6267724c99c3072f02048f65a45df672df338a49"
+      },
+      "packages/core/test/backend-toolkit-notices.test.ts": {
+        "path": "backend-toolkit-notices.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43cce139eecc0b6fe1afe0c73c5dca7fd4274c4e",
+        "size": 16082,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/43cce139eecc0b6fe1afe0c73c5dca7fd4274c4e"
+      },
+      "packages/core/test/backend-toolkit-process.test.ts": {
+        "path": "backend-toolkit-process.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7bc68154cba8a04d3a2692f8cd7c00f33c4cbcba",
+        "size": 17570,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/7bc68154cba8a04d3a2692f8cd7c00f33c4cbcba"
+      },
+      "packages/core/test/backend-toolkit-project-version.test.ts": {
+        "path": "backend-toolkit-project-version.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62779ec4422ce8532dfbeebde74e6d038f737312",
+        "size": 14524,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/62779ec4422ce8532dfbeebde74e6d038f737312"
+      },
+      "packages/core/test/backend-toolkit-source-readiness.test.ts": {
+        "path": "backend-toolkit-source-readiness.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b5ddae83a45a11e5a546be9edc8393d1b161791",
+        "size": 7634,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/0b5ddae83a45a11e5a546be9edc8393d1b161791"
+      },
+      "packages/core/test/backend-toolkit-source.test.ts": {
+        "path": "backend-toolkit-source.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e6d11255bd0c7711b3e50313105229b36e5366f",
+        "size": 12550,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/7e6d11255bd0c7711b3e50313105229b36e5366f"
+      },
+      "packages/core/test/backend-toolkit-target.test.ts": {
+        "path": "backend-toolkit-target.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bde74ba76f158a9e8c6298b787935026fa3e7c2d",
+        "size": 2997,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/bde74ba76f158a9e8c6298b787935026fa3e7c2d"
+      },
+      "packages/core/test/backend-toolkit.test.ts": {
+        "path": "backend-toolkit.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e655a001ffa958c81ae3ff4433a62b04629e54b6",
+        "size": 17259,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e655a001ffa958c81ae3ff4433a62b04629e54b6"
+      },
+      "packages/sdk-next/src/index.ts": {
+        "path": "index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d930c903cba0747d0890494405cc4ceb660e5718",
+        "size": 438,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d930c903cba0747d0890494405cc4ceb660e5718"
+      },
+      "packages/sdk-next/src/orchestra.ts": {
+        "path": "orchestra.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8fa48388bd094b8e139e27b0bf19bdbfde57d3f",
+        "size": 6018,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f8fa48388bd094b8e139e27b0bf19bdbfde57d3f"
+      },
+      "docs/architecture/repository-organization-contract.md": {
+        "path": "repository-organization-contract.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a94ed6fb2138db15c19281c21f50d1ec083b448",
+        "size": 15352,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/7a94ed6fb2138db15c19281c21f50d1ec083b448"
+      },
+      "packages/core/src/backend-toolkit/manifest.ts": {
+        "path": "manifest.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c66f148dbd479224344492c766b42c28eb600708",
+        "size": 6410,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c66f148dbd479224344492c766b42c28eb600708"
+      },
+      "packages/core/src/backend-toolkit/README.md": {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec41a3c5433021c370a750835c01260b2667db01",
+        "size": 3336,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/ec41a3c5433021c370a750835c01260b2667db01"
+      },
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts": {
+        "path": "entry-skills.gen.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9bc0ef240df1d2f6cd08d0480604852e550015b0",
+        "size": 273,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/9bc0ef240df1d2f6cd08d0480604852e550015b0"
+      },
+      "packages/core/src/backend-toolkit/index.ts": {
+        "path": "index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+        "size": 17225,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d306e93b5cce001f3cb0b81aedf101bb2c07f2bd"
+      },
+      "packages/core/src/backend-toolkit/native-notices.ts": {
+        "path": "native-notices.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84d41b785b09252fe634653168fade1316f509f4",
+        "size": 8555,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/84d41b785b09252fe634653168fade1316f509f4"
+      },
+      "packages/core/src/backend-toolkit/notice-sources.ts": {
+        "path": "notice-sources.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "94cf349e1e7b2f6519d73c7fde1ddd1f4ad23178",
+        "size": 1445,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/94cf349e1e7b2f6519d73c7fde1ddd1f4ad23178"
+      },
+      "packages/core/src/backend-toolkit/target.ts": {
+        "path": "target.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53156eea160d269cda6cb8506058c509a3e9984b",
+        "size": 7730,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/53156eea160d269cda6cb8506058c509a3e9984b"
+      },
+      "packages/core/src/review-toolkit/cargo-audit-facts.ts": {
+        "path": "cargo-audit-facts.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "126ef3d2a7a6eee669c9970c925f2794b63d8c3c",
+        "size": 3232,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/126ef3d2a7a6eee669c9970c925f2794b63d8c3c"
+      },
+      "packages/core/src/review-toolkit/go-pinned.ts": {
+        "path": "go-pinned.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "015608d3e6e22d577844f96bb1d76a07f55457d5",
+        "size": 6423,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/015608d3e6e22d577844f96bb1d76a07f55457d5"
+      },
+      "packages/core/src/review-toolkit/kubeconform-prepare.ts": {
+        "path": "kubeconform-prepare.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e73924ca3dfe49c16c1d3f670ba2b0f3b5584df8",
+        "size": 6525,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e73924ca3dfe49c16c1d3f670ba2b0f3b5584df8"
+      },
+      "packages/core/src/review-toolkit/kyverno-prepare.ts": {
+        "path": "kyverno-prepare.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0739e3c7bf2adf89922b0c4a08d41b63a91380a7",
+        "size": 7158,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/0739e3c7bf2adf89922b0c4a08d41b63a91380a7"
+      },
+      "packages/core/src/review-toolkit/local-tools.ts": {
+        "path": "local-tools.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "523535dd31ec17b69e26a96ea7c8fe28293fbe94",
+        "size": 8931,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/523535dd31ec17b69e26a96ea7c8fe28293fbe94"
+      },
+      "packages/core/src/review-toolkit/manifest.ts": {
+        "path": "manifest.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ad9691095ecf7f5e2a708df4b337ebf601fc30f",
+        "size": 311,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2ad9691095ecf7f5e2a708df4b337ebf601fc30f"
+      },
+      "packages/core/src/review-toolkit/osv.ts": {
+        "path": "osv.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "63dc759907588678a1f64d47a434aa94c010fb44",
+        "size": 5284,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/63dc759907588678a1f64d47a434aa94c010fb44"
+      },
+      "packages/core/src/review-toolkit/syft.ts": {
+        "path": "syft.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0277bafb90d6d1eb57e8f58045137f1052e9db58",
+        "size": 6447,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/0277bafb90d6d1eb57e8f58045137f1052e9db58"
+      },
+      "packages/core/src/review-toolkit/type-aware.ts": {
+        "path": "type-aware.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e17b8c13fc16638b7b59b38946ecbedacf195693",
+        "size": 10488,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e17b8c13fc16638b7b59b38946ecbedacf195693"
+      },
+      "packages/core/src/toolkit/packs/actionlint.ts": null,
+      "packages/core/src/toolkit/packs/ast-grep.ts": null,
+      "packages/core/src/toolkit/packs/cargo-audit.ts": null,
+      "packages/core/src/toolkit/packs/cargo-machete.ts": null,
+      "packages/core/src/toolkit/packs/cargo-machete.notices.json": null,
+      "packages/core/src/toolkit/packs/gitleaks.ts": null,
+      "packages/core/src/toolkit/packs/gosec.ts": null,
+      "packages/core/src/toolkit/packs/jscpd.ts": null,
+      "packages/core/src/toolkit/packs/kubeconform.ts": null,
+      "packages/core/src/toolkit/packs/kubeconform.notices.json": null,
+      "packages/core/src/toolkit/packs/kyverno.ts": null,
+      "packages/core/src/toolkit/packs/opa.ts": null,
+      "packages/core/src/toolkit/packs/osv-scanner.ts": null,
+      "packages/core/src/toolkit/packs/oxlint.ts": null,
+      "packages/core/src/toolkit/packs/ruff.ts": null,
+      "packages/core/src/toolkit/packs/shfmt.ts": null,
+      "packages/core/src/toolkit/packs/shfmt.notices.json": null,
+      "packages/core/src/toolkit/packs/squawk.ts": null,
+      "packages/core/src/toolkit/packs/staticcheck.ts": null,
+      "packages/core/src/toolkit/packs/syft.ts": null,
+      "packages/core/src/toolkit/packs/tsgolint.ts": null,
+      "packages/core/src/toolkit/packs/zizmor.ts": null,
+      "packages/core/src/toolkit/manifest.ts": null,
+      "packages/core/src/toolkit/install.ts": {
+        "path": "install.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5dae92b2c98118812fbda0179260649b1f52352e",
+        "size": 2457,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5dae92b2c98118812fbda0179260649b1f52352e"
+      },
+      "packages/core/src/toolkit/runtime.ts": {
+        "path": "runtime.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd1593cef75350de022b3f6c0d45686d5804f60e",
+        "size": 6607,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/bd1593cef75350de022b3f6c0d45686d5804f60e"
+      },
+      "packages/core/src/effect/app-node-builder.ts": {
+        "path": "app-node-builder.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f81f07cd9f4876742c1e8039f4453bf31fd55f58",
+        "size": 2044,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f81f07cd9f4876742c1e8039f4453bf31fd55f58"
+      },
+      "packages/core/src/research-toolkit/index.ts": {
+        "path": "index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6e7b3bf6dd0ba44d0f0de5cac3eebe5c9f36095",
+        "size": 14147,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a6e7b3bf6dd0ba44d0f0de5cac3eebe5c9f36095"
+      },
+      "packages/core/test/review-toolkit/actionlint-pin.test.ts": {
+        "path": "actionlint-pin.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fe2ab87ef68602a5f453a208f0bac0527980bca8",
+        "size": 2946,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/fe2ab87ef68602a5f453a208f0bac0527980bca8"
+      },
+      "packages/core/test/review-toolkit/cargo-audit-catalog.test.ts": {
+        "path": "cargo-audit-catalog.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2e3e302aa724deb189d863a136f74b9ce1cd64",
+        "size": 3083,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/fa2e3e302aa724deb189d863a136f74b9ce1cd64"
+      },
+      "packages/core/test/review-toolkit/cargo-audit-conformance.test.ts": {
+        "path": "cargo-audit-conformance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb2d1279cb7f25d959d7069c43fbdcf0dbfab1e9",
+        "size": 13477,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cb2d1279cb7f25d959d7069c43fbdcf0dbfab1e9"
+      },
+      "packages/core/test/review-toolkit/cargo-audit-runtime.test.ts": {
+        "path": "cargo-audit-runtime.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e0d58198b55f369dd6dc4949dd6fff0f1684f3",
+        "size": 25977,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/81e0d58198b55f369dd6dc4949dd6fff0f1684f3"
+      },
+      "packages/core/test/review-toolkit/jscpd-conformance.test.ts": {
+        "path": "jscpd-conformance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54e8abe9473b71ad46c264d8b5c2086b31a97c1d",
+        "size": 9624,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/54e8abe9473b71ad46c264d8b5c2086b31a97c1d"
+      },
+      "packages/core/test/review-toolkit/kubeconform-artifacts.test.ts": {
+        "path": "kubeconform-artifacts.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4257c9f6f5c1781d304256edbdaad0b8a60fed3e",
+        "size": 10657,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4257c9f6f5c1781d304256edbdaad0b8a60fed3e"
+      },
+      "packages/core/test/review-toolkit/local-tools.test.ts": {
+        "path": "local-tools.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d9d073f32960b170e0a79c441d4b59acd417f3cb",
+        "size": 11236,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d9d073f32960b170e0a79c441d4b59acd417f3cb"
+      },
+      "packages/core/test/review-toolkit/lucy-c03-native.test.ts": {
+        "path": "lucy-c03-native.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09b2fe3e2fccfe56204bad99a2c6a50d6e672319",
+        "size": 11644,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/09b2fe3e2fccfe56204bad99a2c6a50d6e672319"
+      },
+      "packages/core/test/review-toolkit/native-informational-acceptance.test.ts": {
+        "path": "native-informational-acceptance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c032f223a32952d577636e26a1789bed1903100",
+        "size": 5028,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3c032f223a32952d577636e26a1789bed1903100"
+      },
+      "packages/core/test/review-toolkit/native-input-linux-conformance.test.ts": {
+        "path": "native-input-linux-conformance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f63d30a720bb3a018d457053f3d58da01cd24c7c",
+        "size": 9871,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f63d30a720bb3a018d457053f3d58da01cd24c7c"
+      },
+      "packages/core/test/review-toolkit/native-pack-adapters.test.ts": {
+        "path": "native-pack-adapters.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cffa80fdf3b3bf0bbf490be002c37d367ca7409f",
+        "size": 4666,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cffa80fdf3b3bf0bbf490be002c37d367ca7409f"
+      },
+      "packages/core/test/review-toolkit/oxlint-linux-conformance.test.ts": {
+        "path": "oxlint-linux-conformance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4b5399941ef4f62ac09584519f51ff0c33cfa79",
+        "size": 5455,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c4b5399941ef4f62ac09584519f51ff0c33cfa79"
+      },
+      "packages/core/test/review-toolkit/oxlint-pin.test.ts": {
+        "path": "oxlint-pin.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3767b7adbe9f63e556d267494244ef81da6fb98f",
+        "size": 3697,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3767b7adbe9f63e556d267494244ef81da6fb98f"
+      },
+      "packages/core/test/review-toolkit/rustsec-native-refresh.test.ts": {
+        "path": "rustsec-native-refresh.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b1d0243ab845730a2fb50fa7b11e5bc6b537610",
+        "size": 5140,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/7b1d0243ab845730a2fb50fa7b11e5bc6b537610"
+      },
+      "packages/core/test/review-toolkit/squawk.test.ts": {
+        "path": "squawk.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2adcc9810c7eda51c47199ec3b2645165805fa2e",
+        "size": 14701,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2adcc9810c7eda51c47199ec3b2645165805fa2e"
+      },
+      "packages/core/test/review-toolkit/tsgolint-pin.test.ts": {
+        "path": "tsgolint-pin.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e8a423b912b09aa87ad7bf6b888c675fe091aa5",
+        "size": 2475,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5e8a423b912b09aa87ad7bf6b888c675fe091aa5"
+      },
+      "packages/core/test/review-toolkit/zizmor-linux-conformance.test.ts": {
+        "path": "zizmor-linux-conformance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "679130f7035dd1fdf00f13b3a5ff4ba018ecb18d",
+        "size": 5005,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/679130f7035dd1fdf00f13b3a5ff4ba018ecb18d"
+      },
+      "packages/core/test/review-toolkit/zizmor-pin.test.ts": {
+        "path": "zizmor-pin.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78d252ce850f42711e112117d570fb2ae32319dc",
+        "size": 3058,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/78d252ce850f42711e112117d570fb2ae32319dc"
+      },
+      "packages/core/test/review-toolkit/ruff-analyze.test.ts": {
+        "path": "ruff-analyze.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4accc7165a07141e056f422cfd446b4ae91edf8a",
+        "size": 26327,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4accc7165a07141e056f422cfd446b4ae91edf8a"
+      },
+      "docs/specs/backend-specialist/contracts/README.md": {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "34b1445ce4847932fb1080fe3d87e045df121a64",
+        "size": 24132,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/34b1445ce4847932fb1080fe3d87e045df121a64"
+      },
+      "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md": {
+        "path": "f5-f6-toolkit-skills.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+        "size": 67665,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/91eb7c52b655e55aaa40f3ee4236830f72927a3a"
+      },
+      "packages/core/src/review/ledger.ts": {
+        "path": "ledger.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "396c1194b1e72e109d3572c143f8bf5ccbebc896",
+        "size": 11439,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/396c1194b1e72e109d3572c143f8bf5ccbebc896"
+      },
+      "packages/core/test/review/catalog.test.ts": {
+        "path": "catalog.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b173aa4e79e6ee9e02b5b943854012731a49c47",
+        "size": 26658,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6b173aa4e79e6ee9e02b5b943854012731a49c47"
+      },
+      "packages/core/test/review/local-check-routing.test.ts": {
+        "path": "local-check-routing.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5f5ca4ce5b078ba83cd1025de5ff41410fd65af",
+        "size": 3800,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c5f5ca4ce5b078ba83cd1025de5ff41410fd65af"
+      },
+      "packages/core/test/review/phase3-acceptance.test.ts": {
+        "path": "phase3-acceptance.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b6e709a2c61afb291fee64cd09f24a4e8b96c730",
+        "size": 17336,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b6e709a2c61afb291fee64cd09f24a4e8b96c730"
+      },
+      "packages/core/test/review/ruff-catalog.test.ts": {
+        "path": "ruff-catalog.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c478f279713490390b943be94831a4d8dd9fb9c0",
+        "size": 5381,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c478f279713490390b943be94831a4d8dd9fb9c0"
+      },
+      "packages/core/test/review/squawk-catalog.test.ts": {
+        "path": "squawk-catalog.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d70723ea129a0c0b1d8b7a2e9d4518174a4a5603",
+        "size": 7603,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d70723ea129a0c0b1d8b7a2e9d4518174a4a5603"
+      },
+      "packages/core/test/review/ledger.test.ts": {
+        "path": "ledger.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0d45fe0ebb4de2786dab1b8ad1d100a8ed7870a",
+        "size": 15223,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d0d45fe0ebb4de2786dab1b8ad1d100a8ed7870a"
+      },
+      "packages/core/test/review/oxlint-catalog.test.ts": {
+        "path": "oxlint-catalog.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2ca0cca4433c9c6cdb5638b6f5d1dd81c448cd1",
+        "size": 4312,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a2ca0cca4433c9c6cdb5638b6f5d1dd81c448cd1"
+      },
+      "docs/architecture/phase-plans/70-90.md": {
+        "path": "70-90.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ab1f9b81c13b4644ef98a934caa6eda90fb17c3",
+        "size": 79099,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/8ab1f9b81c13b4644ef98a934caa6eda90fb17c3"
+      },
+      "packages/core/src/backend-toolkit/runtimes/node.ts": {
+        "path": "node.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57a23645371a494e50e62f70ec6e127f102f47c8",
+        "size": 2749,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/57a23645371a494e50e62f70ec6e127f102f47c8"
+      },
+      "packages/core/src/backend-toolkit/packs/actionlint.ts": {
+        "path": "actionlint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ab2537376abdfd0a4657c4038c3aa82b09a243d",
+        "size": 1720,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2ab2537376abdfd0a4657c4038c3aa82b09a243d"
+      },
+      "packages/core/src/backend-toolkit/packs/ast-grep.ts": {
+        "path": "ast-grep.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c59c577e3ac8b36c8cd70f3af5c62145fa72f559",
+        "size": 2166,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c59c577e3ac8b36c8cd70f3af5c62145fa72f559"
+      },
+      "packages/core/src/backend-toolkit/packs/cargo-audit.ts": {
+        "path": "cargo-audit.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "86c523a05601b8a24e31330180d4bcf8ffe15f80",
+        "size": 2194,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/86c523a05601b8a24e31330180d4bcf8ffe15f80"
+      },
+      "packages/core/src/backend-toolkit/packs/cargo-machete.ts": {
+        "path": "cargo-machete.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b14bdd6df7d5f82e89191290a80908adf1f60aef",
+        "size": 3530,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b14bdd6df7d5f82e89191290a80908adf1f60aef"
+      },
+      "packages/core/src/backend-toolkit/packs/cargo-machete.notices.json": {
+        "path": "cargo-machete.notices.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2286757677b40fe70b844a093f043e2dd2631057",
+        "size": 64290,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2286757677b40fe70b844a093f043e2dd2631057"
+      },
+      "packages/core/src/backend-toolkit/packs/gitleaks.ts": {
+        "path": "gitleaks.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ca2e4948a9b81538b5d013c730c041490795794a",
+        "size": 1865,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/ca2e4948a9b81538b5d013c730c041490795794a"
+      },
+      "packages/core/src/backend-toolkit/packs/gosec.ts": {
+        "path": "gosec.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c087c3ae3a06684e42fef5676cf005ae82db9c4c",
+        "size": 1773,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c087c3ae3a06684e42fef5676cf005ae82db9c4c"
+      },
+      "packages/core/src/backend-toolkit/packs/jscpd.ts": {
+        "path": "jscpd.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82a7d992f7cfd2d8a216e005d27b890dc52f5343",
+        "size": 1838,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/82a7d992f7cfd2d8a216e005d27b890dc52f5343"
+      },
+      "packages/core/src/backend-toolkit/packs/kubeconform.ts": {
+        "path": "kubeconform.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0749d979ff1712b22f5fd53b46937e5ee234c579",
+        "size": 3443,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/0749d979ff1712b22f5fd53b46937e5ee234c579"
+      },
+      "packages/core/src/backend-toolkit/packs/kubeconform.notices.json": {
+        "path": "kubeconform.notices.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6170d10267fbd335ab7ed1884f8a430d548dd133",
+        "size": 5703,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6170d10267fbd335ab7ed1884f8a430d548dd133"
+      },
+      "packages/core/src/backend-toolkit/packs/kyverno.ts": {
+        "path": "kyverno.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "527815c9f8d1217c3a4835a8d555f107f01467c4",
+        "size": 1935,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/527815c9f8d1217c3a4835a8d555f107f01467c4"
+      },
+      "packages/core/src/backend-toolkit/packs/opa.ts": {
+        "path": "opa.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "94ce8e04ef7ce5957314d85b9a13392f0c96e8fb",
+        "size": 1898,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/94ce8e04ef7ce5957314d85b9a13392f0c96e8fb"
+      },
+      "packages/core/src/backend-toolkit/packs/osv-scanner.ts": {
+        "path": "osv-scanner.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3e347423042ef1ed6ee3a00cfbe58354b907172",
+        "size": 1989,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c3e347423042ef1ed6ee3a00cfbe58354b907172"
+      },
+      "packages/core/src/backend-toolkit/packs/oxlint.ts": {
+        "path": "oxlint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3879441b6207c75590ffbd921202817dd6ecc2a0",
+        "size": 1796,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3879441b6207c75590ffbd921202817dd6ecc2a0"
+      },
+      "packages/core/src/backend-toolkit/packs/ruff.ts": {
+        "path": "ruff.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d28cbd5a84bb9431a124b4b63c1b375a134b03ee",
+        "size": 2201,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d28cbd5a84bb9431a124b4b63c1b375a134b03ee"
+      },
+      "packages/core/src/backend-toolkit/packs/shfmt.ts": {
+        "path": "shfmt.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f438c579afeb6a1070e2bc7fb6c28ca47160b43e",
+        "size": 3088,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f438c579afeb6a1070e2bc7fb6c28ca47160b43e"
+      },
+      "packages/core/src/backend-toolkit/packs/shfmt.notices.json": {
+        "path": "shfmt.notices.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e117bbe9ab2c1bb0f5923e58e029bab59db25cb0",
+        "size": 2754,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e117bbe9ab2c1bb0f5923e58e029bab59db25cb0"
+      },
+      "packages/core/src/backend-toolkit/packs/squawk.ts": {
+        "path": "squawk.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fe59f063520d0a445eba6f4dcc5f300159a70c6c",
+        "size": 1730,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/fe59f063520d0a445eba6f4dcc5f300159a70c6c"
+      },
+      "packages/core/src/backend-toolkit/packs/staticcheck.ts": {
+        "path": "staticcheck.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b68aa3e26e16f37182fe33bda3294c75903a2201",
+        "size": 1892,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b68aa3e26e16f37182fe33bda3294c75903a2201"
+      },
+      "packages/core/src/backend-toolkit/packs/syft.ts": {
+        "path": "syft.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "194defbbf60997d807f50dc71aa490bc2817904c",
+        "size": 2050,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/194defbbf60997d807f50dc71aa490bc2817904c"
+      },
+      "packages/core/src/backend-toolkit/packs/tsgolint.ts": {
+        "path": "tsgolint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2af048cb6299aa385ffa1d8fed073b3c030cb84b",
+        "size": 1966,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2af048cb6299aa385ffa1d8fed073b3c030cb84b"
+      },
+      "packages/core/src/backend-toolkit/packs/zizmor.ts": {
+        "path": "zizmor.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fbab978ab36df547adf2171ef33891ce9802f795",
+        "size": 1729,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/fbab978ab36df547adf2171ef33891ce9802f795"
+      },
+      "packages/core/src/backend-toolkit/packs/index.ts": {
+        "path": "index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84c4dde6c3c732e62c1f244e7afbbbc7ba0f36f2",
+        "size": 1668,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/84c4dde6c3c732e62c1f244e7afbbbc7ba0f36f2"
+      },
+      "packages/core/src/backend-toolkit/packs/sqlc.ts": {
+        "path": "sqlc.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "821a12bf764c932b5b0140be0b4317e45a0ebc8a",
+        "size": 1654,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/821a12bf764c932b5b0140be0b4317e45a0ebc8a"
+      },
+      "packages/core/test/fixture/lucy-astgrep/catalog.ts": {
+        "path": "catalog.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8cb220df3cd4556624ab94c7037fec2e5cb2bea",
+        "size": 1801,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c8cb220df3cd4556624ab94c7037fec2e5cb2bea"
+      },
+      "packages/core/src/review-toolkit/packs/actionlint.ts": {
+        "path": "actionlint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8cbeae16f1a785a9b655fcf91ddc6f1e0e73b0c",
+        "size": 1125,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a8cbeae16f1a785a9b655fcf91ddc6f1e0e73b0c"
+      },
+      "packages/core/src/review-toolkit/packs/ast-grep.ts": {
+        "path": "ast-grep.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acb4d7d2a79e81659f014c37c1b79f2c717d9a4b",
+        "size": 4075,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/acb4d7d2a79e81659f014c37c1b79f2c717d9a4b"
+      },
+      "packages/core/src/review-toolkit/packs/gitleaks.ts": {
+        "path": "gitleaks.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a944dc7b48047b9b899f047e539bc7270c5368df",
+        "size": 2947,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a944dc7b48047b9b899f047e539bc7270c5368df"
+      },
+      "packages/core/src/review-toolkit/packs/jscpd.ts": {
+        "path": "jscpd.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9414869f61fec756d6946f262cb8175eb95312cb",
+        "size": 12119,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/9414869f61fec756d6946f262cb8175eb95312cb"
+      },
+      "packages/core/src/review-toolkit/packs/oxlint-result.ts": {
+        "path": "oxlint-result.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a161f23e909d6b49bea6c99285469882d8c16598",
+        "size": 1830,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a161f23e909d6b49bea6c99285469882d8c16598"
+      },
+      "packages/core/src/review-toolkit/packs/oxlint.ts": {
+        "path": "oxlint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97de54fdc5f3d6df961a82833e085cf67a513ef2",
+        "size": 1310,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/97de54fdc5f3d6df961a82833e085cf67a513ef2"
+      },
+      "packages/core/src/review-toolkit/packs/ruff.ts": {
+        "path": "ruff.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af0056a4c1b8b73e128ba55155018d7553026be5",
+        "size": 5017,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/af0056a4c1b8b73e128ba55155018d7553026be5"
+      },
+      "packages/core/src/review-toolkit/packs/squawk.ts": {
+        "path": "squawk.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b92bf30e8d190e14ec4eacd66c229d7d65e69c6f",
+        "size": 10621,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b92bf30e8d190e14ec4eacd66c229d7d65e69c6f"
+      },
+      "packages/core/src/review-toolkit/packs/zizmor-result.ts": {
+        "path": "zizmor-result.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a253a2bab354a747599112a264558ebcb6077d48",
+        "size": 1746,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a253a2bab354a747599112a264558ebcb6077d48"
+      },
+      "packages/core/src/review-toolkit/packs/zizmor.ts": {
+        "path": "zizmor.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db82938d198d4f4dec435508438cd86c7e128638",
+        "size": 1264,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/db82938d198d4f4dec435508438cd86c7e128638"
+      },
+      "packages/core/src/review/catalog/actionlint.ts": {
+        "path": "actionlint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e1f927c34568644de62a49134fb8774053a6ed36",
+        "size": 4914,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e1f927c34568644de62a49134fb8774053a6ed36"
+      },
+      "packages/core/src/review/catalog/cargo-audit.ts": {
+        "path": "cargo-audit.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5661171101ebcffcb904302fb26950762ef3091d",
+        "size": 1209,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5661171101ebcffcb904302fb26950762ef3091d"
+      },
+      "packages/core/src/review/catalog/entries.ts": {
+        "path": "entries.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b1f2369e53c4004cb91a7526eea26cc9f206b42b",
+        "size": 19243,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b1f2369e53c4004cb91a7526eea26cc9f206b42b"
+      },
+      "packages/core/src/review/catalog/gosec.ts": {
+        "path": "gosec.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b1d44c301f0a4dbace9ee41d6f8501468c4395b",
+        "size": 930,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5b1d44c301f0a4dbace9ee41d6f8501468c4395b"
+      },
+      "packages/core/src/review/catalog/jscpd.ts": {
+        "path": "jscpd.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9056deb7f37a738f9f81b7fc77bc4cc3a19601f9",
+        "size": 1507,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/9056deb7f37a738f9f81b7fc77bc4cc3a19601f9"
+      },
+      "packages/core/src/review/catalog/local-checks.ts": {
+        "path": "local-checks.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cb0d305436b58f43c2467d1d4b7093dbb709a42",
+        "size": 1222,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5cb0d305436b58f43c2467d1d4b7093dbb709a42"
+      },
+      "packages/core/src/review/catalog/osv.ts": {
+        "path": "osv.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab62b3790a94f09f06ded4721711faf89d191d5e",
+        "size": 1456,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/ab62b3790a94f09f06ded4721711faf89d191d5e"
+      },
+      "packages/core/src/review/catalog/oxlint.ts": {
+        "path": "oxlint.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4374d60814ed292b6f6f1b57f6e461175b0b6c0",
+        "size": 1973,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c4374d60814ed292b6f6f1b57f6e461175b0b6c0"
+      },
+      "packages/core/src/review/catalog/phase3.ts": {
+        "path": "phase3.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acb36890d97b7d24d96e5d5b9b9d2d17c9a0f747",
+        "size": 10810,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/acb36890d97b7d24d96e5d5b9b9d2d17c9a0f747"
+      },
+      "packages/core/src/review/catalog/phase4.ts": {
+        "path": "phase4.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b7099f76e54b7b647212cc4eae1ad25bc4d8b694",
+        "size": 15803,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b7099f76e54b7b647212cc4eae1ad25bc4d8b694"
+      },
+      "packages/core/src/review/catalog/ruff.ts": {
+        "path": "ruff.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba799040d2764949bbe66932b35a63172e8093bc",
+        "size": 2017,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/ba799040d2764949bbe66932b35a63172e8093bc"
+      },
+      "packages/core/src/review/catalog/staticcheck.ts": {
+        "path": "staticcheck.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a294248cb38888d9323169237cadb35b6c50f0a",
+        "size": 1016,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6a294248cb38888d9323169237cadb35b6c50f0a"
+      },
+      "packages/core/src/review/catalog/syft.ts": {
+        "path": "syft.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "862b3f5e30db80d81a804e0ddd50c6107592ab51",
+        "size": 1399,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/862b3f5e30db80d81a804e0ddd50c6107592ab51"
+      },
+      "packages/core/src/review/catalog/type-aware.ts": {
+        "path": "type-aware.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e4aa8c975cfbb2f3e64a6ae0dd44555d4a5390a0",
+        "size": 1557,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e4aa8c975cfbb2f3e64a6ae0dd44555d4a5390a0"
+      },
+      "packages/core/src/review/catalog/zizmor.ts": {
+        "path": "zizmor.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ebf164263ec865785a05aff50524dc7da076074",
+        "size": 10108,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/1ebf164263ec865785a05aff50524dc7da076074"
+      },
+      "packages/core/src/review/catalog/index.ts": {
+        "path": "index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b378189f6ef0833e3a62107d2ec54d4e0e8f73e2",
+        "size": 16655,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b378189f6ef0833e3a62107d2ec54d4e0e8f73e2"
+      },
+      "docs/architecture/phase-plans/70-90-briefs/RD-TOOLKIT.md": {
+        "path": "RD-TOOLKIT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "31fcaf47a871384ed32e3b9e901323763f543f06",
+        "size": 4805,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/31fcaf47a871384ed32e3b9e901323763f543f06"
+      }
+    }
+  }
+}

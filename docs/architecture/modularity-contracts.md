@@ -2720,3 +2720,161 @@ On the complete generated candidate, require the real module-readme and full bou
 **Behavioral contract.** Runtime/test behavior and root/public module identity stay unchanged. Cache keys now include both physical preload implementations, also for consumers without a workspace dependency on the owner. Conservative global invalidation preserves the previous global role of the Omni control and closes the generic guard gap without adding dependency cycles.
 
 **Independent review and Linux qualification.** Review the exact two-line delta and unchanged control pins. On real Linux Actions, run the repository's actual pinned Turbo in JSON dry-run mode for Schema, Protocol and Core test tasks. Retain actual commands, statuses, global input map and selected task hashes. A qualification-only harmless comment appended separately to each canonical preload must change every selected task hash. Do not invoke tests under a mutated preload. Restore exact original bytes between controls and at the end; the restored dry run must reproduce baseline hashes. Reject absent tasks or canonical global inputs, unchanged mutation hashes, changed commands, incomplete evidence or any remaining tracked mutation. Use actual Turbo, never a hand-computed substitute. Run the full base-sensitive boundary gate on the candidate. Prior identity/refusal and actual native/isolate proofs remain distinct. Final full cold Linux and fresh installed Linux follow the remaining product cuts.
+
+## 70-D-A — shared toolkit descriptors and stable Review identity
+
+**Frozen source and review.** Product `1f83e9dc2f102d0daddd31de300548ad1cc9029d`, tree `649b9669ec00d83082eb4b64ad3866666d12ca0d`, incorporating dev `8d520c484cbf943f764bc599fc19b422667c5874`. The exact revision-three proposal (SHA-256 `9e526e268051cd08aec8242028d1e87eeae7832eb230e8217e1cc9f8f7dfaa04`) was independently reviewed before authorship: 36 checks and 124 verified source bodies. Root re-read 33 nonrecursive Git trees on this product, validated all 154 distinct relevant paths, all 108 source write paths, all 124 pinned existing sources and every new-path absence. The complete proposal, exact per-path transformations, active compatibility occurrences and source-bound tree revalidation are frozen in `docs/architecture/evidence/modularity/toolkit-shared-contract.json`. Revisions one and two were superseded before any product source authorship; no behavior claim from either survives this revision.
+
+The private SQLite workspace removal and canonical preload cache correction are staged predecessors. Their pending Linux work remains separate; this freeze does not turn pending generation or cache proofs into passes.
+
+**Ownership.** Move exactly these nineteen shared native descriptors from Core's Backend-specific pack directory into Core's existing toolkit capability domain: `actionlint`, `ast-grep`, `cargo-audit`, `cargo-machete`, `gitleaks`, `gosec`, `jscpd`, `kubeconform`, `kyverno`, `opa`, `osv-scanner`, `oxlint`, `ruff`, `shfmt`, `squawk`, `staticcheck`, `syft`, `tsgolint`, `zizmor`. Move their three notice JSON files byte-for-byte. Keep the seventeen Backend-exclusive descriptors in their current owner in this cut. Extract six generic engine/pack type declarations into `packages/core/src/toolkit/manifest.ts`, with `Pack<Skill extends string = string>` and the same readonly structure. The Backend manifest retains a closed `Pack<EntrySkill>` type and its original exported names and values. No new package, runtime service, public export or dependency is introduced.
+
+**Runtime and history preservation.** The ordered twenty-two Backend defaults remain exactly: `actionlint`, `ast-grep`, `sqlc`, `buf`, `gitleaks`, `kiota`, `orval`, `protoc-gen-es`, `openapi-generator`, `datamodel-codegen`, `ogen`, `sqlx`, `controller-gen`, `kubeconform`, `kopium`, `squawk`, `postgres-language-server`, `sqlglot`, `kysely-codegen`, `datafusion-cli`, `gocqlx-schemagen`, `modelina`. Shared descriptor bodies are byte-identical after reversing only the frozen import rewrites. The Backend barrel retains the same five shared object identities. Review wrappers preserve their existing object identities or intentional clone/spread adaptation, including target/artifact identity; do not invent whole-object equality where the original wrapper did not provide it. Runtime versions, artifact integrity, notices, fit, policy, routing, severity and engine ordering do not change.
+
+Review `pin.source` strings and computed local-check identities are active compatibility identifiers. They are not physical file lookups. Preserve all twenty-six exact occurrences in twenty-three files, enumerated in the frozen companion, including the four compatibility-only fixtures/tests that stay byte-identical. Changing these strings changes `catalogDigest` and `ReviewLedger.generation`, which can reset an existing rule's phase; this cut explicitly forbids that change. Preserve every catalog runtime value, generation and admitted prior active/demoted/dropped history. Current documentation explains the new physical owner and the stable identifiers separately. Historical research/audit references remain source-bound evidence and require explicit classification rather than a blanket exemption.
+
+**Bounded transformations.** Retarget the sixty-eight physical imports in the fifty-seven enumerated Review source/test readers; preserve source-identity string bytes and every unrelated byte. Additionally retarget exactly the four type-only `Pack` imports in the existing ast-grep, gitleaks, ruff and squawk Review wrappers to the generic manifest. The proposed source-wide string substitution from revision one is prohibited.
+
+- `packages/core/src/toolkit/manifest.ts`: Move six generic type declarations; Pack parameterizes Skill extends string = string, with same readonly shape; imports point to existing PinnedArtifact, ToolkitRuntime and BackendToolkitTarget types. No data, effects, catalog imports or runtime export.
+- `packages/core/src/backend-toolkit/manifest.ts`: Extract generic RuntimeId/Runtime/HostedEngine/Engine/NativeEngine and generic Pack<Skill> types to toolkit/manifest.ts; re-export original type names, preserve closed Pack<EntrySkill>, EngineId, EntrySkill, namespace, ENGINES, ENTRY_SKILLS and RUNTIMES values/order.
+- `packages/core/src/backend-toolkit/packs/index.ts`: Retarget exactly actionlint, ast-grep, gitleaks, kubeconform and squawk imports to ../../toolkit/packs/; preserve 22 keys/order/identities; add type-only Pack import and satisfies Readonly<Record<string, Pack>> so the closed backend skill check remains.
+- `packages/core/script/toolkit-pack.ts`: Keep add and generated entry skills Backend-owned; route bump to an existing toolkit/packs/<id>.ts when present, otherwise Backend pack path. Adjust add barrel closing-pattern to preserve new satisfies constraint. All current shared engines are native, so four npm lock destinations and their producer remain unchanged; no version, fetch, recipe or default changes.
+- `packages/core/test/backend-toolkit-packs.test.ts`: Preserve all existing asserts; extend TODO-PIN scan across Backend and shared toolkit pack directories, keep Backend barrel existence assertion and require 19 shared descriptors plus three notice JSONs. Keep typed closed Backend Pack validation.
+- `packages/core/src/backend-toolkit/README.md`: Update only ownership/producer path prose to distinguish 19 Core shared pins and 17 Backend-exclusive pins; document preserved Review pin.source values as active stable catalog IDs, not current filesystem paths; preserve c73 shell consumer and runtime details.
+- `.orchestra/skills/lucy-maintenance/SKILL.md`: Update existing osv-scanner physical locator to packages/core/src/toolkit/packs/osv-scanner.ts; add concise ownership/compatibility note that relocating pins must retain existing pin.source IDs because catalog/ledger generations include them; preserve landing rules and every other policy.
+
+Keep these shared files byte-identical throughout A:
+
+- `package.json`: `2a2c0bb5f43da79f0043f218e677e1c167f35fb0`
+- `packages/core/package.json`: `fe476022b6a30e3177ee9a08073b087271af0e08`
+- `bun.lock`: `5c32b20707d94637fe3cc0867d403975b82afbbd`
+- `script/module-architecture.json`: `6f476695b6ed14e8cbd8662f433e64cf318543fd`
+- `script/module-registry.json`: `dc115206e728c4f0e929cdf5f4913b56bcdb0615`
+- `script/boundary-ledger.json`: `046955d4b9cdd4a5e628876ee021d8cfc5cef348`
+- `script/archive-scopes.json`: `a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6`
+
+**Exact source write set (108 paths).** The twenty-two original shared paths are removed only after their canonical replacements exist. The twenty-three new paths consist of twenty-two moved files and one generic type module. Exactly sixty-three existing files may be modified as described in the frozen companion. No other source file is authorized.
+
+| Path | Operation | Blob before this cut |
+| --- | --- | --- |
+| packages/core/src/backend-toolkit/packs/actionlint.ts | delete_after_move | 2ab2537376abdfd0a4657c4038c3aa82b09a243d |
+| packages/core/src/toolkit/packs/actionlint.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/ast-grep.ts | delete_after_move | c59c577e3ac8b36c8cd70f3af5c62145fa72f559 |
+| packages/core/src/toolkit/packs/ast-grep.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/cargo-audit.ts | delete_after_move | 86c523a05601b8a24e31330180d4bcf8ffe15f80 |
+| packages/core/src/toolkit/packs/cargo-audit.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/cargo-machete.ts | delete_after_move | b14bdd6df7d5f82e89191290a80908adf1f60aef |
+| packages/core/src/toolkit/packs/cargo-machete.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/cargo-machete.notices.json | delete_after_move | 2286757677b40fe70b844a093f043e2dd2631057 |
+| packages/core/src/toolkit/packs/cargo-machete.notices.json | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/gitleaks.ts | delete_after_move | ca2e4948a9b81538b5d013c730c041490795794a |
+| packages/core/src/toolkit/packs/gitleaks.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/gosec.ts | delete_after_move | c087c3ae3a06684e42fef5676cf005ae82db9c4c |
+| packages/core/src/toolkit/packs/gosec.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/jscpd.ts | delete_after_move | 82a7d992f7cfd2d8a216e005d27b890dc52f5343 |
+| packages/core/src/toolkit/packs/jscpd.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/kubeconform.ts | delete_after_move | 0749d979ff1712b22f5fd53b46937e5ee234c579 |
+| packages/core/src/toolkit/packs/kubeconform.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/kubeconform.notices.json | delete_after_move | 6170d10267fbd335ab7ed1884f8a430d548dd133 |
+| packages/core/src/toolkit/packs/kubeconform.notices.json | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/kyverno.ts | delete_after_move | 527815c9f8d1217c3a4835a8d555f107f01467c4 |
+| packages/core/src/toolkit/packs/kyverno.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/opa.ts | delete_after_move | 94ce8e04ef7ce5957314d85b9a13392f0c96e8fb |
+| packages/core/src/toolkit/packs/opa.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/osv-scanner.ts | delete_after_move | c3e347423042ef1ed6ee3a00cfbe58354b907172 |
+| packages/core/src/toolkit/packs/osv-scanner.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/oxlint.ts | delete_after_move | 3879441b6207c75590ffbd921202817dd6ecc2a0 |
+| packages/core/src/toolkit/packs/oxlint.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/ruff.ts | delete_after_move | d28cbd5a84bb9431a124b4b63c1b375a134b03ee |
+| packages/core/src/toolkit/packs/ruff.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/shfmt.ts | delete_after_move | f438c579afeb6a1070e2bc7fb6c28ca47160b43e |
+| packages/core/src/toolkit/packs/shfmt.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/shfmt.notices.json | delete_after_move | e117bbe9ab2c1bb0f5923e58e029bab59db25cb0 |
+| packages/core/src/toolkit/packs/shfmt.notices.json | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/squawk.ts | delete_after_move | fe59f063520d0a445eba6f4dcc5f300159a70c6c |
+| packages/core/src/toolkit/packs/squawk.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/staticcheck.ts | delete_after_move | b68aa3e26e16f37182fe33bda3294c75903a2201 |
+| packages/core/src/toolkit/packs/staticcheck.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/syft.ts | delete_after_move | 194defbbf60997d807f50dc71aa490bc2817904c |
+| packages/core/src/toolkit/packs/syft.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/tsgolint.ts | delete_after_move | 2af048cb6299aa385ffa1d8fed073b3c030cb84b |
+| packages/core/src/toolkit/packs/tsgolint.ts | add_moved_file | absent |
+| packages/core/src/backend-toolkit/packs/zizmor.ts | delete_after_move | fbab978ab36df547adf2171ef33891ce9802f795 |
+| packages/core/src/toolkit/packs/zizmor.ts | add_moved_file | absent |
+| packages/core/src/toolkit/manifest.ts | add_generic_types | absent |
+| packages/core/src/review-toolkit/cargo-audit-facts.ts | modify | 126ef3d2a7a6eee669c9970c925f2794b63d8c3c |
+| packages/core/src/review-toolkit/go-pinned.ts | modify | 015608d3e6e22d577844f96bb1d76a07f55457d5 |
+| packages/core/src/review-toolkit/kubeconform-prepare.ts | modify | e73924ca3dfe49c16c1d3f670ba2b0f3b5584df8 |
+| packages/core/src/review-toolkit/kyverno-prepare.ts | modify | 0739e3c7bf2adf89922b0c4a08d41b63a91380a7 |
+| packages/core/src/review-toolkit/local-tools.ts | modify | 523535dd31ec17b69e26a96ea7c8fe28293fbe94 |
+| packages/core/src/review-toolkit/manifest.ts | modify | 2ad9691095ecf7f5e2a708df4b337ebf601fc30f |
+| packages/core/src/review-toolkit/osv.ts | modify | 63dc759907588678a1f64d47a434aa94c010fb44 |
+| packages/core/src/review-toolkit/packs/actionlint.ts | modify | a8cbeae16f1a785a9b655fcf91ddc6f1e0e73b0c |
+| packages/core/src/review-toolkit/packs/ast-grep.ts | modify | acb4d7d2a79e81659f014c37c1b79f2c717d9a4b |
+| packages/core/src/review-toolkit/packs/gitleaks.ts | modify | a944dc7b48047b9b899f047e539bc7270c5368df |
+| packages/core/src/review-toolkit/packs/jscpd.ts | modify | 9414869f61fec756d6946f262cb8175eb95312cb |
+| packages/core/src/review-toolkit/packs/oxlint-result.ts | modify | a161f23e909d6b49bea6c99285469882d8c16598 |
+| packages/core/src/review-toolkit/packs/oxlint.ts | modify | 97de54fdc5f3d6df961a82833e085cf67a513ef2 |
+| packages/core/src/review-toolkit/packs/ruff.ts | modify | af0056a4c1b8b73e128ba55155018d7553026be5 |
+| packages/core/src/review-toolkit/packs/squawk.ts | modify | b92bf30e8d190e14ec4eacd66c229d7d65e69c6f |
+| packages/core/src/review-toolkit/packs/zizmor-result.ts | modify | a253a2bab354a747599112a264558ebcb6077d48 |
+| packages/core/src/review-toolkit/packs/zizmor.ts | modify | db82938d198d4f4dec435508438cd86c7e128638 |
+| packages/core/src/review-toolkit/syft.ts | modify | 0277bafb90d6d1eb57e8f58045137f1052e9db58 |
+| packages/core/src/review-toolkit/type-aware.ts | modify | e17b8c13fc16638b7b59b38946ecbedacf195693 |
+| packages/core/src/review/catalog/actionlint.ts | modify | e1f927c34568644de62a49134fb8774053a6ed36 |
+| packages/core/src/review/catalog/cargo-audit.ts | modify | 5661171101ebcffcb904302fb26950762ef3091d |
+| packages/core/src/review/catalog/entries.ts | modify | b1f2369e53c4004cb91a7526eea26cc9f206b42b |
+| packages/core/src/review/catalog/gosec.ts | modify | 5b1d44c301f0a4dbace9ee41d6f8501468c4395b |
+| packages/core/src/review/catalog/jscpd.ts | modify | 9056deb7f37a738f9f81b7fc77bc4cc3a19601f9 |
+| packages/core/src/review/catalog/local-checks.ts | modify | 5cb0d305436b58f43c2467d1d4b7093dbb709a42 |
+| packages/core/src/review/catalog/osv.ts | modify | ab62b3790a94f09f06ded4721711faf89d191d5e |
+| packages/core/src/review/catalog/oxlint.ts | modify | c4374d60814ed292b6f6f1b57f6e461175b0b6c0 |
+| packages/core/src/review/catalog/phase3.ts | modify | acb36890d97b7d24d96e5d5b9b9d2d17c9a0f747 |
+| packages/core/src/review/catalog/phase4.ts | modify | b7099f76e54b7b647212cc4eae1ad25bc4d8b694 |
+| packages/core/src/review/catalog/ruff.ts | modify | ba799040d2764949bbe66932b35a63172e8093bc |
+| packages/core/src/review/catalog/staticcheck.ts | modify | 6a294248cb38888d9323169237cadb35b6c50f0a |
+| packages/core/src/review/catalog/syft.ts | modify | 862b3f5e30db80d81a804e0ddd50c6107592ab51 |
+| packages/core/src/review/catalog/type-aware.ts | modify | e4aa8c975cfbb2f3e64a6ae0dd44555d4a5390a0 |
+| packages/core/src/review/catalog/zizmor.ts | modify | 1ebf164263ec865785a05aff50524dc7da076074 |
+| packages/core/test/review-toolkit/actionlint-pin.test.ts | modify | fe2ab87ef68602a5f453a208f0bac0527980bca8 |
+| packages/core/test/review-toolkit/cargo-audit-catalog.test.ts | modify | fa2e3e302aa724deb189d863a136f74b9ce1cd64 |
+| packages/core/test/review-toolkit/cargo-audit-conformance.test.ts | modify | cb2d1279cb7f25d959d7069c43fbdcf0dbfab1e9 |
+| packages/core/test/review-toolkit/cargo-audit-runtime.test.ts | modify | 81e0d58198b55f369dd6dc4949dd6fff0f1684f3 |
+| packages/core/test/review-toolkit/jscpd-conformance.test.ts | modify | 54e8abe9473b71ad46c264d8b5c2086b31a97c1d |
+| packages/core/test/review-toolkit/kubeconform-artifacts.test.ts | modify | 4257c9f6f5c1781d304256edbdaad0b8a60fed3e |
+| packages/core/test/review-toolkit/local-tools.test.ts | modify | d9d073f32960b170e0a79c441d4b59acd417f3cb |
+| packages/core/test/review-toolkit/lucy-c03-native.test.ts | modify | 09b2fe3e2fccfe56204bad99a2c6a50d6e672319 |
+| packages/core/test/review-toolkit/native-informational-acceptance.test.ts | modify | 3c032f223a32952d577636e26a1789bed1903100 |
+| packages/core/test/review-toolkit/native-input-linux-conformance.test.ts | modify | f63d30a720bb3a018d457053f3d58da01cd24c7c |
+| packages/core/test/review-toolkit/native-pack-adapters.test.ts | modify | cffa80fdf3b3bf0bbf490be002c37d367ca7409f |
+| packages/core/test/review-toolkit/oxlint-linux-conformance.test.ts | modify | c4b5399941ef4f62ac09584519f51ff0c33cfa79 |
+| packages/core/test/review-toolkit/oxlint-pin.test.ts | modify | 3767b7adbe9f63e556d267494244ef81da6fb98f |
+| packages/core/test/review-toolkit/rustsec-native-refresh.test.ts | modify | 7b1d0243ab845730a2fb50fa7b11e5bc6b537610 |
+| packages/core/test/review-toolkit/squawk.test.ts | modify | 2adcc9810c7eda51c47199ec3b2645165805fa2e |
+| packages/core/test/review-toolkit/tsgolint-pin.test.ts | modify | 5e8a423b912b09aa87ad7bf6b888c675fe091aa5 |
+| packages/core/test/review-toolkit/zizmor-linux-conformance.test.ts | modify | 679130f7035dd1fdf00f13b3a5ff4ba018ecb18d |
+| packages/core/test/review-toolkit/zizmor-pin.test.ts | modify | 78d252ce850f42711e112117d570fb2ae32319dc |
+| packages/core/test/review/catalog.test.ts | modify | 6b173aa4e79e6ee9e02b5b943854012731a49c47 |
+| packages/core/test/review/local-check-routing.test.ts | modify | c5f5ca4ce5b078ba83cd1025de5ff41410fd65af |
+| packages/core/test/review/phase3-acceptance.test.ts | modify | b6e709a2c61afb291fee64cd09f24a4e8b96c730 |
+| packages/core/test/review/ruff-catalog.test.ts | modify | c478f279713490390b943be94831a4d8dd9fb9c0 |
+| packages/core/test/review/squawk-catalog.test.ts | modify | d70723ea129a0c0b1d8b7a2e9d4518174a4a5603 |
+| packages/core/src/backend-toolkit/manifest.ts | modify | c66f148dbd479224344492c766b42c28eb600708 |
+| packages/core/src/backend-toolkit/packs/index.ts | modify | 84c4dde6c3c732e62c1f244e7afbbbc7ba0f36f2 |
+| packages/core/script/toolkit-pack.ts | modify | c77e95e4fa8228bea806a29f66ed4d28c6abeac3 |
+| packages/core/test/backend-toolkit-packs.test.ts | modify | 360bf087226ae3c097917c477da1af1e91c5a388 |
+| packages/core/src/backend-toolkit/README.md | modify | ec41a3c5433021c370a750835c01260b2667db01 |
+| .orchestra/skills/lucy-maintenance/SKILL.md | modify | d4725a93c9735da8c1db724c88ba04a03f6d03cb |
+
+**Required source review and actual Linux gates.**
+
+1. Re-read frozen MCP input blobs and verify every file transformation and inverse against them.
+2. Every one of 19 shared descriptors retains identical runtime body after inverse import rewrites; three notice JSON files byte-identical; all old 22 paths absent and all new 23 paths present.
+3. Whole tracked reader inventory including source identity strings and current docs; no physical reader to deleted shared paths. Explicit exact allowlist of 26 active compatibility-ID/expectation occurrences in 23 files, including computed local-check IDs; additional hits require classification, not blanket exemption. Historical refs are separate.
+4. TypeScript canonical boundary graph: owner coverage, no cross-package relative edges, no Core-to-product edge, no new exports/dependencies or SCC/regression; shared toolkit already Core capability domain.
+5. Linux actual default identity checks: ordered22 Backend keys and the five shared Backend ENGINES objects retain strict identity with their new canonical descriptor modules; direct-reference Review wrappers retain their established identities. Existing Review wrapper spreads/adaptations (including ast-grep, gitleaks and squawk) stay byte-equivalent after import inversions; preserve their targets/artifacts identities and custom fit/shape, do not require wrapper object identity that did not exist before. All17 Backend-exclusive bodies and five runtime bodies remain unchanged.
+6. Linux existing Backend pack and family tests plus affected Review catalog/ledger tests; all assertions retained and all catalog ID/expected value bytes unchanged. Runtime catalogDigest, each pack/rule ReviewLedger.generation and representative prior active/demoted/dropped precision histories remain identical across the relocation.
+7. Linux isolated generator skills reproduces current entry-skills.gen.ts byte-for-byte; route controls for shared bump and Backend add/bump; no generation or product execution locally.
+8. Linux canonical Core typecheck against current staged source; preserve closed EntrySkill rejection (an invalid backend fit skill must fail) and typed pack shape.
+
+Final evidence may be recorded at `docs/architecture/evidence/modularity/toolkit-shared-qualification.json`. Qualification snapshots may add their bounded drivers without changing the frozen product. All product imports, generation, typechecks, tests and gates run only on Linux Actions. This cut alone does not complete 70-D: moving Backend-only ownership into its real product module, composition/default contracts and their lifetime proofs require their own subsequent freeze. Neither ledger zero nor this preparatory move is a claim that all monolith work is complete.
