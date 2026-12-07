@@ -301,7 +301,7 @@ function wiring(workflow: Workflow) {
 test("the actual workflow binds approvals to Git, archives the base engine and preserves both failures", async () => {
   const workflow = YAML.parse(await Bun.file(path.join(repo, workflowPath)).text()) as Workflow
   wiring(workflow)
-  for (const [before, after] of [
+  const mutations: [string, string][] = [
     ["set -euo pipefail", "set -eu"],
     ['test "$guard_head" = "$GITHUB_SHA"', "true"],
     ['git archive "$guard_base" script/guards', "git archive HEAD script/guards"],
@@ -311,7 +311,8 @@ test("the actual workflow binds approvals to Git, archives the base engine and p
     ['--cwd "$GITHUB_WORKSPACE"', '--cwd "$guard_runner"'],
     ['exit "$approval_status"', "exit 0"],
     ['if [ "$approval_status" -ne 0 ]; then approved=""; fi', "true"],
-  ]) {
+  ]
+  for (const [before, after] of mutations) {
     const copy = structuredClone(workflow)
     const step = copy.jobs.runtime.steps.find((entry) => entry.name === "Check repository guards")!
     expect(step.run).toContain(before)
