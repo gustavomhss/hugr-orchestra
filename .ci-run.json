@@ -1,0 +1,10 @@
+{
+  "package": "app",
+  "directory": "packages/app-shell",
+  "runner": "bun",
+  "args": [
+    "./src/orchestra/chapters/atlas/v2/exploration-layout.test.ts",
+    "./src/orchestra/chapters/atlas/v2/exploration-wire.test.ts",
+    "./src/orchestra/chapters/atlas/v2/exploration.test.ts"
+  ]
+}
