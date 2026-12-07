@@ -191,6 +191,53 @@ export async function explore(page: Page, corpus: Corpus, evidence: Evidence, bi
   await expect(inspector).toHaveAttribute("data-selected-id", anchor)
   await expect(inspector.getByRole("heading", { level: 2, name: basename(anchor), exact: true })).toBeVisible()
   await evidence.capture(page, "map-exact-object", 1)
+  // Reframe only the native map camera; preserve the packaged window and its surrounding UI.
+  const viewport = explorer.locator('.atv-canvas-scroll[data-presentation="map"]')
+  const mapNavigation = page.getByRole("group", { name: "Map navigation", exact: true })
+  const observeFrame = () => page.evaluate(() => {
+    const map = document.querySelector<HTMLElement>('.atv-canvas-scroll[data-presentation="map"]')
+    const details = document.querySelector('[data-atlas-v2="inspector"]')
+    if (!map || !details) throw new Error("The selected Atlas map and inspector must remain present")
+    return {
+      k: Number(map.dataset.cameraK),
+      viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
+      selectedId: details.getAttribute("data-selected-id"),
+      nodes: [...map.querySelectorAll('.atv-map-positioned-node article[data-node-id]')]
+        .map((node) => node.getAttribute("data-node-id")).sort(),
+      relations: [...map.querySelectorAll('.atv-canvas > .atv-connectors > g[data-relation-id]')]
+        .map((edge) => edge.getAttribute("data-relation-id")).sort(),
+      chrome: ['[data-atlas-v2="navigation"]', '[data-atlas-v2="inspector"]', '.orchestra-profile'].map((selector) => {
+        const element = document.querySelector(selector)
+        if (!element) throw new Error(`Missing unchanged map chrome: ${selector}`)
+        return { selector, rect: element.getBoundingClientRect().toJSON(), fontSize: getComputedStyle(element).fontSize }
+      }),
+    }
+  })
+  await expect(viewport).toHaveAttribute("data-ready", "true")
+  const before = await observeFrame()
+  assert.deepEqual(before.viewport, { width: 1280, height: 800, dpr: 1 })
+  assert.equal(before.selectedId, anchor)
+  assert.ok(before.nodes.includes(anchor) && before.relations.length > 0)
+  assert.ok(Number.isFinite(before.k) && before.k > 0)
+  const { k: originalK, ...unchanged } = before
+  const corpusBinding = { projectId: corpus.projectId, revision: corpus.revision, sourceRevision: corpus.sourceRevision,
+    files: fingerprints(corpus.directory, corpus.inputs.map((input) => input.path)) }
+  evidence.json("1-map-original-camera.json", { frame: before, corpus: corpusBinding })
+  const frames = [before]
+  for (const [name, control] of [["map-fit-object", "Fit graph"], ["map-zoom-out-object", "Zoom out (−)"]] as const) {
+    const previousK = frames[frames.length - 1]!.k
+    await mapNavigation.getByRole("button", { name: control, exact: true }).click()
+    await expect.poll(async () => Number(await viewport.getAttribute("data-camera-k"))).toBeLessThan(previousK)
+    await expect(viewport).toHaveAttribute("data-ready", "true")
+    const frame = await observeFrame()
+    const { k, ...actual } = frame
+    assert.ok(Number.isFinite(k) && k > 0 && k < previousK && k < originalK)
+    assert.deepEqual(actual, unchanged, "Map reframing must preserve window, chrome, selection, nodes and relations")
+    if (name === "map-zoom-out-object") assert.ok(Math.abs(k - previousK / 1.2) < 1e-9)
+    evidence.json(`1-${name}-camera.json`, { control, frame, corpus: corpusBinding })
+    await evidence.capture(page, name, 1)
+    frames.push(frame)
+  }
   await inspector.getByRole("button", { name: "Close object details", exact: true }).click()
   await expect(mapNode).toBeFocused()
   await explorer.getByRole("button", { name: "List", exact: true }).click()
