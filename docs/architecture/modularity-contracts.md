@@ -1088,3 +1088,120 @@ Open #1769 and #1779 also contain the legacy spec; their branch contents are not
 
 The merge-check gap is **resolved at source level**: the feature is still present at its documented current destination. The old renderer is intentionally removed; using `experience=1` cannot recover it. The remaining work is authoring and real Actions qualification of the matrix above. This document does not claim those runtime assertions have passed.
 
+
+## A29–A30 — Shared test support and public CI tooling contracts
+
+**Frozen on 7 December 2026 before authorship.** The lead reviewed the literal fixture/helper bodies, dependency direction and compatibility shims. A29 and A30 are released after this amendment is committed. Source inspection is pinned to `bfdd991bbe358812b36725d21f1dad40349772a4` (the branch included A20–A25 product changes and the A26 contract). The lead must commit this amendment before releasing authorship and compose shared manifest/lock/ledger files with any intervening approved cohort. The source files below are closed and individually pinned; a changed source pin requires a readback before implementation.
+
+The inspected ledger is `script/boundary-ledger.json`, blob `61092d36f18d02f8c104c7864a95d793b96d8c12`: 51 entries, 43 R5 + 8 R7. A29 removes two exact R5 keys; A30 removes four. Their isolated composed result is 45 entries (37 R5 + 8 R7). Other separately frozen cuts retain their own ledger deltas. Do not change checker classifications, add a waiver, move a test file, or replace any test/preload to make these keys disappear.
+
+All project tests, types, builds and lock generation run only in Linux Actions. Preserve the user's installed instance. No local runtime/project execution is part of authorship or source review.
+
+### A29 — Shared filesystem fixtures belong to Script test support
+
+**FR / DP.** Generic disposable directories and a synthetic monorepo fixture have no Core domain dependency. Give their existing implementations one canonical Script owner while preserving the established Core test entry paths. Core remains a consumer of a deliberately declared development contract; Script does not acquire a Core dependency.
+
+**Source files and existing write-set:**
+
+| Path | Source Git blob |
+| --- | --- |
+| `packages/core/test/fixture/tmpdir.ts` | `f15d9766a2cd72f9bd0164308c3fe25c0900b289` |
+| `packages/core/test/fixture/monolith-inventory.ts` | `7039bca4a9619c2abeac9ba3ed0d0323ec2a0242` |
+| `packages/script/test/test-ci-bootstrap.test.ts` | `2ba6f0ff129aee2c5900b1695c199330c0580714` |
+| `packages/script/test/module-resolver.test.ts` | `66add638b89b74b890895ae1e1b2abc0104bffa6` |
+
+Create exactly:
+- `packages/script/src/test/tmpdir.ts`
+- `packages/script/src/test/monolith-inventory.ts`
+
+Copy the corresponding Core fixture bodies literally, including imports, comments, all whitespace and EOF. Inventory's existing `./tmpdir` import remains correct because both new files are siblings; do not rewrite it. The canonical new files must retain the exact original Git blobs `f15d9766a2cd72f9bd0164308c3fe25c0900b289` and `7039bca4a9619c2abeac9ba3ed0d0323ec2a0242`.
+
+Replace the old Core tmpdir file by this one-line direct reexport with one trailing LF:
+`export { tmpdir, removeExecuted } from "@orchestra/script/test/tmpdir"`
+
+Replace the old Core inventory fixture file equivalently:
+`export { inventoryFixture } from "@orchestra/script/test/monolith-inventory"`
+
+These files preserve the old Core paths and exact callable bindings. Core's existing public `./test/fixture/tmpdir` manifest export remains unchanged. **Do not add a new Core public export for its inventory fixture**; that old path is a private compatibility shim for existing Core tests.
+
+In `packages/script/test/test-ci-bootstrap.test.ts`, replace only the static import specifier `../../core/test/fixture/tmpdir` with `../src/test/tmpdir`. Preserve A24's canonical location import and both Node child URLs through the root request/location shims.
+
+In `packages/script/test/module-resolver.test.ts`, replace only `../../core/test/fixture/monolith-inventory` with `../src/test/monolith-inventory`. Its existing root monolith producer import is a separate debt and remains until the provenance cohort. Preserve every other test byte.
+
+**Shared manifest/lock write-set, lead owned:**
+
+| Path | Source Git blob |
+| --- | --- |
+| `packages/script/package.json` | `20bc02ec6e9dbdbae241dbd4b044b0209395dcac` |
+| `packages/core/package.json` | `c54948851f2d2faa9637252a90dac376d42b10d3` |
+
+Add only these demanded explicit Script exports:
+`"./test/tmpdir": "./src/test/tmpdir.ts"` and
+`"./test/monolith-inventory": "./src/test/monolith-inventory.ts"`.
+
+Add `"@orchestra/script": "workspace:*"` only to Core devDependencies. Preserve Core runtime dependencies and exports. Script's runtime dependencies remain unchanged and Script gains no Core dependency. The baseline root lock is `bun.lock` blob `2b07f18b8265692cc464f13bb97f213e3cccc8ad`; its allowed dependency delta is the corresponding Core workspace development dependency. The lead composes this with any separately frozen manifest change and validates/regenerates the lock canonically in Linux Actions; unexplained package/version churn requires review before inclusion.
+
+Remove only the two ledger keys whose files are the two changed Script tests and whose specifiers are their old Core fixture imports.
+
+**Lifetime and error contract.** Retain `orchestra-core-test-` exactly as the temporary-directory prefix. Preserve physical realpath, mkdtemp ordering, returned shape, async-disposal method, recursive/force removal and retries. Preserve all EBUSY-only predicates, retry count, delays, Bun.gc call and the 5,000 ms removeExecuted deadline; every non-EBUSY and exhausted-bound error retains its behavior. Do not simplify the fixture or create a second implementation. Preserve all synthetic manifest/assets/registry data emitted by inventoryFixture. No new provider, Core service, database, process wrapper or eager work is introduced.
+
+**Acceptance.** Independent byte-copy and direct-binding review, source/export resolution and exact two-import reversal. Confirm only the explicit new Script leaf entries resolve, without loading Script's root index. Preserve all remaining Core/CLI/Server fixture reader paths; their target Core shims continue to expose the same functions. A source inventory records the existing public/relative helper readers; discovery paths and selectors do not move.
+
+Run canonical `bun typecheck` in Script and Core through Actions. Core's pinned tsconfig `636b03034ffbcd5ea02d8f1f7d450a7bb359a236` has no include/exclude narrowing; Script's pinned tsconfig `6aca2bc06666998ebbc6102fe9ba755948f2195a` includes both src and test. Execute these existing selections without name filters:
+- Script: `./test/test-ci-bootstrap.test.ts`, `./test/module-resolver.test.ts`.
+- Core: `./test/monolith-inventory-source.test.ts`, `./test/monolith-inventory.test.ts`.
+
+Keep Script's current test-guard-only preload (`6a7a84a36a8a7ca8625c92217cf090743d8a42d2`) and Core's current ordered three preloads (`73901b177ab7f2ddb0ed6ab75802cf6904698649`: test-guard, Omni control, Core preload). Existing tests exercise real temporary directories, disposal, synthetic workspaces, Git snapshots, symlink/ownership refusals and the Node bootstrap child. Exact source preservation supports the unchanged Windows EBUSY branch; a Linux run does not newly qualify Windows behavior. Record real counts/verdicts; do not infer an Omni pass from a Script run without that control.
+
+### A30 — Core CI guards consume the Script CI contract
+
+**FR / DP.** Core's existing guards consume the canonical tooling contract without changing their test ownership, process guards or setup. The upload-decision helper joins the request/path implementations already moved by A24, while the root uploader entry keeps its historical API.
+
+**Existing source/write-set:**
+
+| Path | Source Git blob |
+| --- | --- |
+| `script/test-ci-upload.ts` | `4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37` |
+| `packages/core/test/distribution-bundle-workflow.test.ts` | `1b9ae51ef38f09881e1c5e1137e8240ca1465a27` |
+| `packages/core/test/omni-expect-guard.test.ts` | `30f737b7942c1ff65ec3d1e0acae2bdf9a65d179` |
+| `packages/core/test/test-ci-request.test.ts` | `44fd81ce023a44acbda597cf207352a1ea8650fe` |
+| `packages/core/test/test-ci-upload.test.ts` | `b6b678f6d3281ac88d5a58f644d2535c07b4a031` |
+
+Create `packages/script/src/test-ci-upload.ts` as an exact byte copy of `script/test-ci-upload.ts`. Its existing `./test-ci-paths.ts` import already targets A24's canonical sibling; do not change it. The new canonical file's expected Git blob is `4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37`.
+
+Replace the root file with exactly `export * from "../packages/script/src/test-ci-upload.ts"` and one trailing LF. Keep `script/test-ci.ts`, all workflows and all other root request/package/location/paths shims unchanged. Root upload/importers must resolve the same exported function values.
+
+Retarget exactly these four existing static import specifiers once each:
+
+| Core test | Old specifier | Public Script specifier |
+| --- | --- | --- |
+| `test/distribution-bundle-workflow.test.ts` | `../../../script/test-ci-request` | `@orchestra/script/test-ci-request` |
+| `test/omni-expect-guard.test.ts` | `../../../script/test-ci-request` | `@orchestra/script/test-ci-request` |
+| `test/test-ci-request.test.ts` | `../../../script/test-ci-request` | `@orchestra/script/test-ci-request` |
+| `test/test-ci-upload.test.ts` | `../../../script/test-ci-upload` | `@orchestra/script/test-ci-upload` |
+
+No assertion, child command, test declaration, timeout, fixture, guard policy, operational-reader map or file path changes. Both guard tests stay in Core with Core's native/Omni preload contract.
+
+**Manifest/ledger composition.** In the lead-owned Script manifest, add only:
+`"./test-ci-request": "./src/test-ci-request.ts"` and
+`"./test-ci-upload": "./src/test-ci-upload.ts"`.
+
+Core consumes these only as development/test support using the devDependency introduced by A29; if A30 is delivered independently, the lead includes that same development dependency and lock entry explicitly once. A30 needs no new runtime dependency and no source change to A24 request/paths files, pinned respectively at `a963eb8de2b4dd70f4b18e77147ab337040b7227` and `b6977405d4dd8b2db95f3926f2a0322fd511357e`. Remove only the four exact R5 ledger keys matching the four old imports above.
+
+**Behavior.** Preserve upload workflow/run binding, first-match behavior, ordered argument normalization, legacy selectors, tie ordering of merge-base candidates, real Git subprocess parameters/cwd/error propagation, HTTP header/body parsing, status/secondary-limit detection, retry-after/reset precedence, clock argument and exponential delay calculation. The canonical upload helper imports Bun's shell API exactly as before; it is a Bun helper and is not newly claimed Node-compatible. A24's pure request/location/package path remains available to plain Node before Bun through the unchanged root shims.
+
+**Acceptance.** Independent exact copy, shim and four-import reversal; import and callable identity through root and package entrypoints; Core/Script canonical typechecks and canonical frozen-lock/regeneration evidence. Existing Core selection, in this order:
+`./test/test-ci-request.test.ts`,
+`./test/distribution-bundle-workflow.test.ts`,
+`./test/omni-expect-guard.test.ts`,
+`./test/test-ci-upload.test.ts`.
+
+Use the unchanged Core three preloads and actual native preparation/Omni verdict. Retain the existing real Git selection tests and all malformed request/path/preload/control and HTTP/rate-limit cases. Also run the four A24 Script tests under their existing guard-only preload to validate the shared request/path/Node-bootstrap interface, without moving them or changing their content. A normal qualification run exercises the actual pre-Bun workflow bootstrap on the composed candidate; do not count a Bun-only import check as that proof.
+
+### Qualification and boundaries shared by A29–A30
+
+Independent review precedes publication. The author writes only the closed source/test files; the lead alone owns Script/Core manifests, root lock and ledger composition. Verify every source pin against the actual freeze commit. Preserve all work outside those lists, especially the native runtime, Desktop startup and Atlas branches.
+
+Run the unchanged full boundary/dependency, Godfile, spawn-import and required repository guard commands on the exact source candidate. Lock generation uses the repository's existing controlled setup-bun update path or the already established lock-only generation followed by a normal frozen-lock installation and ci-install-lock verification; require a no-diff generated lock on the final candidate. Do not alter validators to admit a mismatch.
+
+Keep expected reductions tied to exact removed keys. Preserve the first failing run and source/tree pins for any correction. Source review does not assert completed runtime or cross-platform qualification. Both cohorts are independently reversible: restore original Core/root implementations/imports, remove new Script leaves/exports and revert only their own development-dependency/lock/ledger delta when no other approved consumer still needs it.
