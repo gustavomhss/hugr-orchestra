@@ -51,6 +51,8 @@ comprova a reputação de download daquele arquivo. Consulte o resultado do form
    uma instalação concluída pode acompanhar uma indexação indisponível. O Atlas obtém o runtime necessário na
    primeira utilização. No Windows ARM64 nativo, o indexador TypeScript usa Node ARM64.
 3. Encontre o mesmo arquivo no Mapa e na Lista. Abra sua leitura, consulte o arquivo atual e retorne ao mesmo objeto.
+   O catálogo usa os caminhos relativos do Git também no Windows. Confira a cobertura dos arquivos consultados;
+   a indicação de cobertura parcial continua registrando arquivos sem índice e limitações de verificação.
 4. Quando houver fatos registrados, percorra uma afirmação até a referência de fonte e volte. A referência registra
    a evidência daquela afirmação; o arquivo atual mostra o conteúdo presente no projeto.
 5. Encerre o aplicativo normalmente. No macOS, escolha **Quit HuGR Orchestra Beta** ou pressione **Command–Q**;

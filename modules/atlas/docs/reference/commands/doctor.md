@@ -200,6 +200,15 @@ A dump not named there is rooted at the repository. A root must stay inside the 
 `roots.json` that is not an object of strings, or names an absolute or `..` root, makes the readers trust
 **no** dump (a files-only index), and `doctor index` names the file and the reason.
 
+On a native Windows reader, document separators such as `src\main.ts` are projected onto Git's
+`src/main.ts` before catalog, verification and escape analysis. The pinned
+[scip-typescript 0.4.0 writer](https://github.com/sourcegraph/scip-typescript/blob/v0.4.0/src/ProjectIndexer.ts)
+uses Node's native `path.relative` for this field. The projection preserves the raw dump bytes and does
+not supply a source revision or provenance proof. Before rebasing, Windows rejects drive-qualified,
+absolute, UNC/device and NUL paths, plus empty, `.` or `..` components. It neither folds case nor decodes
+URI-looking text. POSIX readers keep their existing semantics, so a literal backslash never becomes an
+alias for a slash-named file. Configured `roots.json` values remain POSIX-only on every host.
+
 Each merged document keeps the name of the indexer that produced it, and the checks that hold only for
 scip-typescript output (the collapsed-`local` heuristic and the negation escape leg) apply to TypeScript
 documents only — a Python or Rust document beside them takes the generic path. A corrupt dump is skipped on

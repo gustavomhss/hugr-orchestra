@@ -121,6 +121,25 @@ jobs:
         run: |
           set -euo pipefail
           bun run typecheck 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/core-typecheck.log"
+      - name: Test the generated Atlas boundary on the native host
+        if: always() && steps.dependencies.outcome == 'success'
+        working-directory: modules/atlas/boundary
+        run: |
+          set -euo pipefail
+          printf '%s\n' './test/surface-scip-native-path.test.ts' > "$ATLAS_RUNTIME_EVIDENCE/boundary-selected-file.txt"
+          bun test --timeout 30000 ./test/surface-scip-native-path.test.ts 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/boundary-tests.log"
+      - name: Check the canonical generated Atlas boundary
+        if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
+        working-directory: modules/atlas/boundary
+        run: |
+          set -euo pipefail
+          bun run check:generated 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/boundary-generated-check.log"
+      - name: Typecheck the Atlas boundary
+        if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
+        working-directory: modules/atlas/boundary
+        run: |
+          set -euo pipefail
+          bun run typecheck 2>&1 | tee "$ATLAS_RUNTIME_EVIDENCE/boundary-typecheck.log"
       - name: Check repository guards
         if: always() && runner.os == 'Linux' && steps.dependencies.outcome == 'success'
         run: |

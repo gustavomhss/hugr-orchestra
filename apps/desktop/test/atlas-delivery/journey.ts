@@ -102,13 +102,14 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   assert.equal(index.exitCode, 0)
   assert.equal(index.tool, "scip-typescript")
   assert.ok(index.documents !== null && index.documents > 0)
-  const snapshot = nativeSnapshot(await evidence.response(snapshotResponse, "indexed-snapshot", generation), corpus)
-  await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", snapshot.readManifest.manifestId)
+  const snapshotBytes = await evidence.response(snapshotResponse, "indexed-snapshot", generation)
   const artifact = fingerprints(corpus.directory, [".atlas/index.scip"])[0]!
   assert.ok(artifact.bytes > 0)
   const rawIndex = evidence.write("1-native-index.scip", readFileSync(join(corpus.directory, artifact.path)), "original-native-scip")
   assert.equal(rawIndex.bytes, artifact.bytes)
   assert.equal(rawIndex.sha256, artifact.sha256)
+  const snapshot = nativeSnapshot(snapshotBytes, corpus)
+  await expect(page.locator('.atw-workspace[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", snapshot.readManifest.manifestId)
   evidence.json("1-preparation-and-index.json", { driver: "single production Set up Atlas UI action", install, index,
     indexArtifact: artifact, rawIndex, manifest: snapshot.readManifest, coverage: snapshot.catalog.coverage,
     nativeRuntimeAcquisition: "Production Atlas.index obtains managed Node and the pinned SCIP package; the harness supplies neither runtime nor index" })
