@@ -42,7 +42,7 @@ for (const variant of [standard, { width: 1024, height: 900, theme: "dark" as co
         documentFits: true,
       })
       await expect.poll(() => edgeViolations(page), {
-        message: "Dependency edges meet the middle ports, retain routing space, and never cross unrelated cards",
+        message: "Dependency edges meet their actual measured ports, retain routing space, and never cross card interiors",
       }).toEqual([])
       await node(explorer, SYNTHETIC.anchor).locator(".atv-node-select").focus()
       await page.keyboard.press("Enter")
@@ -379,7 +379,12 @@ async function edgeViolations(page: Page) {
     const viewport = document.querySelector<HTMLElement>('[data-atlas-v2="explorer"] .atv-canvas-scroll')!
     const scale = Number(viewport.dataset.cameraK)
     const nodes = [...viewport.querySelectorAll<HTMLElement>(".atv-map-positioned-node article[data-node-id]")]
-      .map((card) => ({ id: card.dataset.nodeId!, box: card.getBoundingClientRect() }))
+      .map((card) => ({
+        id: card.dataset.nodeId!, box: card.getBoundingClientRect(),
+        ports: [...card.querySelectorAll<HTMLElement>(".atv-node-port")].map((port) => ({
+          box: port.getBoundingClientRect(), outgoing: port.classList.contains("atv-node-port-out"),
+        })),
+      }))
     return [...viewport.querySelectorAll<SVGGElement>("svg.atv-connectors g[data-relation-id]")].flatMap((group) => {
       const identity: unknown = JSON.parse(group.dataset.relationId!)
       if (!Array.isArray(identity) || identity[0] !== "depends-on") return ["Non-dependency edge painted on dependency canvas"]
@@ -395,22 +400,34 @@ async function edgeViolations(page: Page) {
       const start = point(0)
       const end = point(length)
       const violations: string[] = []
-      if (Math.hypot(start.x - from.box.right, start.y - (from.box.top + from.box.height / 2)) / scale > 4)
-        violations.push(`Source port misaligned: ${group.dataset.relationId}`)
-      if (Math.hypot(end.x - to.box.left, end.y - (to.box.top + to.box.height / 2)) / scale > 4)
-        violations.push(`Target port misaligned: ${group.dataset.relationId}`)
-      if ((to.box.left - from.box.right) / scale < 79)
+      const attached = (point: DOMPoint, node: typeof from, outgoing: boolean) => {
+        const box = node.box
+        const boundary = Math.min(
+          Math.hypot(point.x - box.left, Math.max(box.top - point.y, point.y - box.bottom, 0)),
+          Math.hypot(point.x - box.right, Math.max(box.top - point.y, point.y - box.bottom, 0)),
+          Math.hypot(point.y - box.top, Math.max(box.left - point.x, point.x - box.right, 0)),
+          Math.hypot(point.y - box.bottom, Math.max(box.left - point.x, point.x - box.right, 0)),
+        )
+        return boundary / scale <= 4 && node.ports.some((port) =>
+          (!outgoing || port.outgoing) &&
+          Math.hypot(point.x - (port.box.left + port.box.width / 2), point.y - (port.box.top + port.box.height / 2)) / scale <= 4)
+      }
+      if (!attached(start, from, true)) violations.push(`Source port misaligned: ${group.dataset.relationId}`)
+      if (!attached(end, to, false)) violations.push(`Target port misaligned: ${group.dataset.relationId}`)
+      const gap = Math.max(to.box.left - from.box.right, from.box.left - to.box.right,
+        to.box.top - from.box.bottom, from.box.top - to.box.bottom, 0)
+      if (from.id !== to.id && gap / scale < 79)
         violations.push(`Dependency gutter below 80 world pixels: ${group.dataset.relationId}`)
       const crossed = new Set<string>()
       for (let distance = 0; distance <= length; distance += 2) {
         const sample = point(distance)
         for (const node of nodes) {
-          if (node.id === from.id || node.id === to.id || crossed.has(node.id)) continue
-          if (sample.x > node.box.left + 2 && sample.x < node.box.right - 2 && sample.y > node.box.top + 2 && sample.y < node.box.bottom - 2)
+          if (crossed.has(node.id)) continue
+          if (sample.x > node.box.left + 2 * scale && sample.x < node.box.right - 2 * scale && sample.y > node.box.top + 2 * scale && sample.y < node.box.bottom - 2 * scale)
             crossed.add(node.id)
         }
       }
-      return [...violations, ...[...crossed].map((id) => `Dependency crosses unrelated card ${id}: ${group.dataset.relationId}`)]
+      return [...violations, ...[...crossed].map((id) => `Dependency crosses card ${id}: ${group.dataset.relationId}`)]
     })
   })
 }
