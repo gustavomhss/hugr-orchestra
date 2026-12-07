@@ -206,48 +206,6 @@
     },
     {
       "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../protocol/src/groups/session",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../protocol/src/middleware/schema-error",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../server/src/auth",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../server/src/handlers/session",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../server/src/middleware/authorization",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../server/src/middleware/schema-error",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/session-archive-http.test.ts",
-      "specifier": "../../server/src/middleware/session-location",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/core/test/test-ci-request.test.ts",
       "specifier": "../../../script/test-ci-request",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -256,48 +214,6 @@
       "rule": "R5",
       "file": "packages/core/test/test-ci-upload.test.ts",
       "specifier": "../../../script/test-ci-upload",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../protocol/src/groups/session",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../protocol/src/middleware/schema-error",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../server/src/auth",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../server/src/handlers/session",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../server/src/middleware/authorization",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../server/src/middleware/schema-error",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "packages/core/test/tool-task-http.test.ts",
-      "specifier": "../../server/src/middleware/session-location",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {

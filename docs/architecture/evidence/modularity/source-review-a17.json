@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "kind": "independent-a17-source-review",
+  "reviewer": "/root/review_board",
+  "reviewedOn": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1911,
+  "verdict": "APPROVED",
+  "scope": "A17 source preservation and existing focused CI attribution. This is not a full-suite verdict or merge authorization.",
+  "originalReview": {
+    "base": "e85f40559f953102862a39561f146f652d88fccf",
+    "candidate": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+    "tree": "613b96e0236f7d51ae335844f0b7dacd45e72627",
+    "contract": "52c8b19a3bd516458d41414ba5fd02260cd4ca42",
+    "sourcesRead": [
+      "AGENTS.md",
+      "packages/app-shell/AGENTS.md",
+      "docs/architecture/modularity-contracts.md",
+      "PR #1911 full patch",
+      "Board before and after extraction",
+      "issue-detail.tsx",
+      "controller.ts before and after extraction"
+    ],
+    "changedProductionPaths": [
+      "packages/app-shell/src/orchestra/chapters/board/board.tsx",
+      "packages/app-shell/src/orchestra/chapters/board/issue-detail.tsx"
+    ],
+    "blobs": {
+      "boardBefore": "4ca51b2189ee9572dda735fda3531af9a2206f19",
+      "boardAfter": "74bb4104df5c3eab4380738d6ce91e6ca4ab4229",
+      "detail": "cb845723a191578c5a88c3b96721349c00ebc321",
+      "controllerBeforeAndAfter": "d77a4991e7b5eec7720a3a64001bcd5a62d08709"
+    },
+    "exactContentComparisons": {
+      "extractedBodyReversesToOriginal": true,
+      "boardPrefixExcludingImportsUnchanged": true,
+      "boardSuffixAfterReversingComponentInvocationUnchanged": true,
+      "reverseMapping": "Restore two spaces of indentation; props.epics to epics, props.openFull to openFull, props.droppable to droppable, props.date to date; replace props.onAreaChange with the original inline setStore plus queueMicrotask callback.",
+      "imports": "Independently reviewed relocated values against their original module paths; added controller, reply-draft and language contracts are type-only."
+    },
+    "invariantsConfirmed": [
+      "Same DetailState Switch/Match and issue-ref equality; no keyed semantics, new root, effect, memo, controller or provider.",
+      "Page and full remain reactive props; epics remains an accessor; captured store, setter, controller, replies, translation and time functions are the original stable references.",
+      "Board owns root, scroller and openFull. Area selection retains setStore followed by the identical queued microtask, selector and scroll options.",
+      "Picker state remains local to the detail instance; one module-level lazy IssueDocument retains the same import and Suspense fallback.",
+      "Markup, i18n keys, classes, IDs, ARIA, hidden states, callback ordering and secret/draft operations are unchanged.",
+      "Controller, CSS, tests, model, translations and package surfaces are outside the two-path delta."
+    ]
+  },
+  "documentationComposition": {
+    "candidate": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+    "tree": "9dbeacfaaf0c9b86e01e150d033cb3e67acaef49",
+    "compareUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/4b969f2c0d4bd97d775bced734bd1a5f17222bc5...1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+    "observedDelta": [
+      {
+        "path": "script/README.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "beforeBlob": "a9589bc4f07348ecbafc22481f88322e5ee2114a",
+        "afterBlob": "951383859a60bafab8e3177e1ecf4eb92aedb8dd"
+      }
+    ],
+    "treeVerification": {
+      "rootEntriesBefore": 45,
+      "rootEntriesAfter": 45,
+      "rootEntriesChanged": [
+        "script"
+      ],
+      "scriptTreeBefore": "282148e44de60f7fe5be882f41d882ed85d40d03",
+      "scriptTreeAfter": "e24cbe62121292b9c88598e995b8d08eb99e0e01",
+      "scriptEntriesBefore": 56,
+      "scriptEntriesAfter": 56,
+      "scriptEntriesChanged": [
+        "README.md"
+      ],
+      "treeResponsesTruncated": false,
+      "allOtherEntriesEqualByPathModeTypeAndObjectId": true,
+      "preservedCodeTrees": {
+        "apps": "18b103b11c01c5a82bbf4eff35bec47fb974e40e",
+        "packages": "1977131843313acd1b6b3be63efad624bed92efd",
+        "modules": "6438680a643690f12e17375ad35a94cf2c795ffd",
+        "native": "4011109920cfce0ea9ca7cadea395d7bd8d8ea31",
+        "tooling": "6c9921a1f0646902db5296299c0abfc80e1e6fa2"
+      }
+    },
+    "conclusion": "A17 source review remains applicable because every code and test object is preserved. No new execution is attributed to this documentation-only composition."
+  },
+  "existingExecutionEvidence": [
+    {
+      "kind": "focused-board-browser",
+      "run": 47829209786,
+      "job": 146663348358,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47829209786/job/146663348358",
+      "snapshot": "3f59478d306cb9428b60dbba54aa74c98c468e5f",
+      "snapshotTree": "aad460bb20062096ddf0ec30ee9877e097cc51a0",
+      "productParent": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+      "snapshotDelta": [
+        ".ci-run.json"
+      ],
+      "files": [
+        "test-browser/board.test.ts",
+        "test-browser/board-reply-drafts.test.ts",
+        "test-browser/board-discussion.test.ts",
+        "test-browser/board-executions.test.ts",
+        "test-browser/board-views.test.ts",
+        "test-browser/board-money.test.ts"
+      ],
+      "observedConditions": "browser",
+      "observedPreloads": [
+        "../../script/test-omni-control.ts",
+        "./happydom.ts"
+      ],
+      "outerFooter": {
+        "pass": 23,
+        "fail": 0,
+        "files": 6
+      },
+      "childFooters": [
+        {
+          "file": "test-browser/board.test.ts",
+          "pass": 26,
+          "fail": 0
+        },
+        {
+          "file": "test-browser/board-views.test.ts",
+          "pass": 5,
+          "fail": 0
+        },
+        {
+          "file": "test-browser/board-money.test.ts",
+          "pass": 6,
+          "fail": 0
+        }
+      ],
+      "countPolicy": "Outer and child footers are retained separately; the three outer subprocess wrappers are not added again to their child cases.",
+      "omniControl": "not applicable; no native-spawn qualification"
+    },
+    {
+      "kind": "owning-package-typechecks",
+      "run": 47830303798,
+      "job": 146667133897,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47830303798/job/146667133897",
+      "snapshot": "c0469154e0b4afb2fe232b7a3b106fd1b3493633",
+      "snapshotTree": "76201c283c210d24bac261ac6ac2edc823f0d80b",
+      "productParent": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+      "productTree": "613b96e0236f7d51ae335844f0b7dacd45e72627",
+      "results": [
+        {
+          "package": "packages/core",
+          "exitCode": 0
+        },
+        {
+          "package": "packages/server",
+          "exitCode": 0
+        },
+        {
+          "package": "packages/app-shell",
+          "exitCode": 0
+        }
+      ],
+      "trackedSourceIntact": true
+    }
+  ],
+  "limits": [
+    "No new tests, typechecks or application runs were executed by this reviewer.",
+    "Existing CI results retain their actual snapshot and product SHAs; they are not relabeled as executions of 1159cea7507192e6f68a5d9d7fb3e2236eb3bac0.",
+    "No performance gain, global UI qualification, full-suite pass or installed-platform qualification is claimed.",
+    "Session and timeline source are unchanged; A17 does not trigger a new production benchmark.",
+    "The lead must finish the composed A15 discovery/reference gate and final integration checks separately.",
+    "Any later change to reviewed code requires review of its delta."
+  ]
+}
