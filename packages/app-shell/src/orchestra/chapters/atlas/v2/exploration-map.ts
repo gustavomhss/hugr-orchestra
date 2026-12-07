@@ -89,6 +89,9 @@ export function createExplorerMap(input: {
   let returningFocus = false
   let drag: { pointer: number; x: number; y: number; camera: View; moved: boolean } | undefined
   let suppressClick = false
+  // Focus produced by a native pointer press is part of its activation.
+  // Reframing before pointerup can move the very target the user is clicking.
+  let pressedObject: { pointer: number; element: Element } | undefined
 
   function remember() {
     if (!key || (!view.ready && !pendingRestore)) return cache.get(key)
@@ -447,10 +450,18 @@ export function createExplorerMap(input: {
   }
 
   function onPointerDown(event: PointerEvent) {
-    if (event.isPrimary) suppressClick = false
+    if (event.isPrimary) {
+      suppressClick = false
+      pressedObject = undefined
+    }
     if (!viewport || input.presentation() !== "map" || ![0, 1].includes(event.button) || modalActive()) return
     if (event.pointerType === "touch" && !event.isPrimary) return cancel()
     const target = event.target instanceof Element ? event.target : undefined
+    const activation = target?.closest(".atv-node-select, svg.atv-connectors [data-relation-id]")
+    if (event.isPrimary && event.button === 0 && activation && canvas?.contains(activation)) {
+      pressedObject = { pointer: event.pointerId, element: activation }
+      return
+    }
     if (!target || target.closest("button,a,input,textarea,select,summary,[role=button],.atv-node,.atv-inspector,.atv-explorer-bar,.atv-map-pagination,.atv-map-controls,.atv-map-footer")) return
     const point = local(event)
     drag = { pointer: event.pointerId, x: point.x, y: point.y, camera: { ...view.camera }, moved: false }
@@ -472,7 +483,14 @@ export function createExplorerMap(input: {
     setCamera({ k: drag.camera.k, x: drag.camera.x + dx, y: drag.camera.y + dy }, true)
   }
 
+  function finishPressedObject(event: PointerEvent) {
+    if (pressedObject?.pointer === event.pointerId) pressedObject = undefined
+  }
+
+  function clearPressedObject() { pressedObject = undefined }
+
   function onPointerUp(event: PointerEvent) {
+    finishPressedObject(event)
     if (!drag || event.pointerId !== drag.pointer) return
     suppressClick = drag.moved
     cancel()
@@ -508,6 +526,9 @@ export function createExplorerMap(input: {
     const targets = node && canvas?.contains(node) && node.dataset.nodeId ? [node.dataset.nodeId]
       : edge ? [edge.from, edge.to] : undefined
     if (!targets) return
+    // Keyboard and programmatic focus still reveal their target. Pointer
+    // focus leaves it fixed until the click handler selects the actual object.
+    if (pressedObject?.element.contains(event.target)) return
     pendingReveal = targets
     schedule()
   }
@@ -584,6 +605,7 @@ export function createExplorerMap(input: {
       initial = !pendingRestore?.camera
       readingCamera = pendingRestore?.readingCamera ? { ...pendingRestore.readingCamera } : undefined
       cancel()
+      clearPressedObject()
       manual = pendingRestore?.manualCamera ?? false
       pendingReveal = undefined
       pendingInspectorFocus = false
@@ -635,6 +657,9 @@ export function createExplorerMap(input: {
     observer = new ResizeObserver(schedule)
     for (const element of [root, mapArea, viewport, canvas, ...elements.values()]) if (element) observer.observe(element)
     window.addEventListener("resize", onResize)
+    window.addEventListener("pointerup", finishPressedObject, true)
+    window.addEventListener("pointercancel", finishPressedObject, true)
+    window.addEventListener("blur", clearPressedObject)
     void document.fonts.ready.then(schedule)
     schedule()
   })
@@ -647,6 +672,10 @@ export function createExplorerMap(input: {
     viewport?.removeEventListener("focusin", focusIn)
     viewport?.removeEventListener("click", stopDragClick, true)
     window.removeEventListener("resize", onResize)
+    window.removeEventListener("pointerup", finishPressedObject, true)
+    window.removeEventListener("pointercancel", finishPressedObject, true)
+    window.removeEventListener("blur", clearPressedObject)
+    clearPressedObject()
   })
 
   function closeInspector(restoreOpener = true) {
@@ -718,6 +747,7 @@ export function createExplorerMap(input: {
     registerViewport: (element: HTMLDivElement) => {
       if (viewport) {
         cancel()
+        clearPressedObject()
         observer?.unobserve(viewport)
         viewport.removeEventListener("wheel", wheel)
         viewport.removeEventListener("focusin", focusIn)
@@ -761,7 +791,7 @@ export function createExplorerMap(input: {
     onPointerDown,
     onPointerMove,
     onPointerUp,
-    onPointerCancel: cancel,
+    onPointerCancel: (event: PointerEvent) => { finishPressedObject(event); cancel() },
     onScroll: () => {
       if (input.presentation() !== "map") return remember()
       if (viewport) { viewport.scrollTop = 0; viewport.scrollLeft = 0 }
