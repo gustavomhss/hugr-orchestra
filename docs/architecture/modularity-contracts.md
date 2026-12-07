@@ -2158,3 +2158,45 @@ Antes de autoria, o lead congela este delta e confirma no candidato corrente os 
 A primeira execução após autoria deve continuar sendo o spec completo — nove casos, nenhum filtro por caso, nenhum retry adicional — pela seleção já admitida do bundle de produção. A nova evidência deve registrar os oito passos completos do caso 1, os nove resultados e a ausência de endpoints inesperados/page errors. O typecheck canônico App e o bundle Linux frio final continuam na qualificação global coordenada pelo lead; um resultado deste config de produção não será descrito como execução do config default.
 
 A fonte e os metadados do run 8/1 foram copiados byte a byte para second-qualification/. O recibo second-qualification-receipt.json retém source pins, request, resultado, limite dos passos não alcançados e o artefato original. O recibo anterior de 7/2 não é alterado.
+
+
+## A33-R17 — Restore the real exports CLI fixture closure
+
+Status: proposal only, before freeze and before authorship. The inspected product is `478a42e46884df619db9098cc6ed42521112b36b`. Root must record the exact composed parent/tree and preserve any later disjoint edits before committing this amendment.
+
+### Observed failure and limits
+
+Linux Actions run `47879275049`, job `146839296863`, executed the six selected Script files and reported **86 pass, 1 fail**. The failed case was `R17 catches an unconsumed source and the real exports CLI repairs it without changing prior mappings`; at source line 581, `cli("--write").exitCode` was 1 where the existing assertion requires 0. The initial `--check` assertion accepted exit 1. The later `--check` and mapping assertions were not reached. Preserve this run and its failure in the evidence packet.
+
+The captured job log does not print the child's stderr. It does not prove a particular runtime error string. The source review establishes a concrete incomplete copy closure: the fixture copies only `script/explicit-exports.ts` and `script/module-architecture.ts`; after A33 the latter is a 62-byte relative facade to `../packages/script/src/module-architecture.ts`, and the fixture does not create that target. This is the direct static diagnosis to qualify, not a claim that an unobserved error message was already read.
+
+### Source pins and reader chain
+
+| Path at the inspected product | Git blob | Role |
+| --- | --- | --- |
+| `packages/script/test/module-boundaries.test.ts` | `e98628f38d0ffb1b4af362d2f168d16e6c77397a` | Sole product write target; test and bounded copier |
+| `script/explicit-exports.ts` | `2150cc8ef4f561a153abfc0f3e438fc941d1a59c` | Unchanged real CLI; imports its sibling module-architecture facade |
+| `script/module-architecture.ts` | `8ad70802416801325677f9d1e9d8a2ba28651a6a` | Unchanged facade to the canonical Script implementation |
+| `packages/script/src/module-architecture.ts` | `72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0` | Canonical implementation to be copied byte-for-byte into the temporary fixture |
+
+The canonical implementation has only three runtime imports: `node:fs`, `node:path`, and `typescript`. There are no runtime sibling imports. The existing fixture already links its `node_modules/typescript` to the installed TypeScript directory. Resolution from the copied `packages/script/src` file ascends to that same fixture root; no new dependency, manifest, package alias, install or loader setting is needed. The CLI continues to derive its root from the fixture's original `script/` location and passes that root explicitly into the canonical library.
+
+### Exact bounded write set
+
+Modify only `packages/script/test/module-boundaries.test.ts`, and only inside the existing R17 case:
+
+1. Add the exact third copier element `packages/script/src/module-architecture.ts` after the two existing root paths. Use the existing `put` plus `readFileSync(path.resolve(import.meta.dir, "../../..", file), "utf8")` mechanism. The fixture receives the real canonical bytes; neither facade nor implementation is synthesized or mocked.
+2. Expand the local `cli` arrow into a block returning the same `Bun.spawnSync` result. Keep argv, cwd, stdout/stderr pipes and synchronous execution unchanged. When stderr is nonempty, print it with the flag identifying that invocation, so a later unexpected loader/CLI failure is visible in the Actions log. Do not throw or reinterpret exit codes in this diagnostic helper.
+
+Preserve the test name, its body order, initial R17 planted source and violation assertion, all three existing exit-code expectations (1, 0, 0), prior mapping equality, exact `./future` target assertion, and final zero-findings assertion. Do not skip the case, catch away failure, mark it expected-failing, replace the real CLI with a stub, or weaken discovery/minimums. No implementation, policy, ledger, registry, manifest, lock, test-selection, preload or workflow change is authorized by this recovery.
+
+### Qualification and evidence
+
+Before publication, independently reverse the third copier element and diagnostic helper back to the pinned input and require exact original bytes, including EOF. Pin the new test blob and retain the four reader-chain blobs above in the author/source review receipts.
+
+In Linux Actions, rerun the same six Script selectors used by the failing run: `./test/control-ledger.test.ts ./test/workspace-config.test.ts ./test/module-boundaries.test.ts ./test/module-resolver.test.ts ./test/archive-inventory.test.ts ./test/recovery-bundle.test.ts`. Preserve the package's existing preload and request admission. Record actual counts, stdout/stderr and every exit code; no pass is claimed before that run finishes. If the CLI still fails, the added stderr is evidence for a further bounded diagnosis, not permission to broaden the change silently.
+
+The standalone A32–A35 witness remains separate: product gates, actual Nix preinstall CLI, capability/protected-path controls, canonical producerHash and default archive policy still require their real receipts. A successful recovery of this test does not clear protected-path approval or replace those witnesses.
+
+
+Frozen composed parent: `b1e64c82e8d663dcfebf2dbc9986fcd1ad78db30`, tree `77e370a4545ed38dade51d746991daa4ed96638c`. All four reader-chain source blobs above were re-read via GitHub MCP at this parent and remain identical. This amendment authorizes only the one test file delta described above.
