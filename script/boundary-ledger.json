@@ -50,12 +50,6 @@
     },
     {
       "rule": "R5",
-      "file": "apps/storybook/.storybook/mocks/app/context/platform.ts",
-      "specifier": "../../../../../../packages/app-shell/src/context/platform",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
       "file": "packages/app-shell/e2e/regression/janitor-pocket.spec.ts",
       "specifier": "../../../../apps/desktop/src/renderer/env",
       "reason": "D8: relative import across a package root; retargets are deferred"
@@ -262,12 +256,6 @@
       "rule": "R5",
       "file": "packages/server/test/actions-resource-query.test.ts",
       "specifier": "../../../script/test-omni-control",
-      "reason": "D8: relative import across a package root; retargets are deferred"
-    },
-    {
-      "rule": "R5",
-      "file": "tooling/httpapi-codegen/test/capability-contract.test.ts",
-      "specifier": "../../../packages/schema/src/capability",
       "reason": "D8: relative import across a package root; retargets are deferred"
     },
     {
