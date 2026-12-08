@@ -1,0 +1,112 @@
+name: craft operational recheck (temporary)
+on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths: ['.github/workflows/craft-operational-recheck.yml']
+permissions:
+  contents: read
+jobs:
+  palettes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c890a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify isolated candidate
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/orchestra-craft-pass
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 3da51662372667a2204491e97638936e3cf7dd12
+      - uses: ./.github/actions/setup-bun
+      - name: Generate and verify canonical palette output
+        working-directory: packages/app-shell
+        env:
+          CI: 'true'
+        run: |
+          bun run script/orchestra-palettes.ts
+          bun test src/orchestra/palette/palette.test.ts
+          git hash-object src/orchestra/palette/generated/*.css
+      - name: Commit only generated outputs and remove temporary workflow
+        run: |
+          set -euo pipefail
+          dir=packages/app-shell/src/orchestra/palette/generated
+          while IFS= read -r file; do
+            case "$file" in
+              "$dir"/palette-amoled.css|"$dir"/palette-github.css|"$dir"/palette-graphite.css|"$dir"/palette-gruvbox.css|"$dir"/palette-nord.css) ;;
+              *) echo "::error::Unexpected change $file"; exit 1;;
+            esac
+          done < <(git diff --name-only)
+          test -z "$(git ls-files --others --exclude-standard)"
+          git add -- "$dir"/palette-{amoled,github,graphite,gruvbox,nord}.css
+          git rm -- .github/workflows/craft-operational-recheck.yml
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(ui): qualify and regenerate operational craft palettes'
+          git push origin HEAD:refs/heads/orchestra-craft-pass
+  verify:
+    name: recheck ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [operations, configuration, focus]
+    env:
+      CI: 'true'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+    steps:
+      - uses: actions/checkout@34e114876b0b11c890a56381ad16ebd13914f8d5
+        with:
+          ref: 3da51662372667a2204491e97638936e3cf7dd12
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 3da51662372667a2204491e97638936e3cf7dd12
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+      - name: Generate canonical palettes for render
+        working-directory: packages/app-shell
+        run: bun run script/orchestra-palettes.ts
+      - uses: ./.github/actions/ripgrep
+      - name: Read browser version
+        id: version
+        run: echo "version=$(node -p 'require("./package.json").workspaces.catalog["@playwright/test"]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: browser
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
+      - name: Install browser dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+      - name: Install Chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+      - name: Operational checks
+        if: matrix.group == 'operations'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/chapter-cicd.spec.ts e2e/orchestra/chapter-schedule.spec.ts e2e/orchestra/chapter-workspaces.spec.ts --grep 'keyboard opens a workflow source and screenshots|a task is saved on the server per profile|renders the mock page and selecting a workspace'
+      - name: Configuration checks
+        if: matrix.group == 'configuration'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/chapter-mcp.spec.ts e2e/orchestra/chapter-env.spec.ts e2e/orchestra/chapter-providers.spec.ts e2e/orchestra/chapter-shortcuts.spec.ts e2e/orchestra/chapter-skills.spec.ts --grep 'mixed statuses, search|import, masked reveal|error and retry, server route|edit captures a combination|search, cancel keeps|catalog, filter, exact reader'
+      - name: Home and Agents focus checks
+        if: matrix.group == 'focus'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/chapter-kpis.spec.ts e2e/orchestra/visual-adversarial.spec.ts --grep 'Home paints before activity|keyboard focus outlines remain visible|compact keyboard transitions|directional icons follow'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: craft-operational-recheck-${{ matrix.group }}
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: error
+          retention-days: 7
