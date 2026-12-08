@@ -1,0 +1,62 @@
+name: craft palette import (temporary)
+on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths:
+      - '.github/workflows/craft-palette-import.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    if: github.event.before == 'cb47662ff8b1f2f288fe22a6a58144a18e7fd4d4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Check isolated branch and exact source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/orchestra-craft-pass
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = cb47662ff8b1f2f288fe22a6a58144a18e7fd4d4
+          git diff --exit-code 25bfa88eaa1494a285a301dc0ac3443cb4a6631d HEAD -- . ':!.github/workflows/craft-palette-import.yml'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: craft-generated-palettes
+          run-id: 48136804473
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/craft-palettes
+      - name: Verify canonical output and commit only changed palette files
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/craft-palettes"
+          while read -r hash name; do
+            test "$(git hash-object "$name")" = "$hash"
+          done <<'HASHES'
+          3bd6236d718f42d198acdaa44933e2408868aa2c first-paint.css
+          5264c079933ada9323cc817ec1f2157f1caef0f8 palette-amoled.css
+          da7ffe2784401876f792be7d4fceb07693d9c3af palette-github.css
+          2297c75f034219ef1214d905d3f3fa1d101528b7 palette-graphite.css
+          533fa2ea9f86b3b4fb0c048800203b6575a0c452 palette-gruvbox.css
+          18e41e10af6ce83807685fa9fc50b069a4804895 palette-nord.css
+          fc1ea96cdc9e428aef8f45af44df4a8fbaa81a6b swatches.css
+          HASHES
+          cd "$GITHUB_WORKSPACE"
+          dir=packages/app-shell/src/orchestra/palette/generated
+          cmp "$RUNNER_TEMP/craft-palettes/first-paint.css" "$dir/first-paint.css"
+          cmp "$RUNNER_TEMP/craft-palettes/swatches.css" "$dir/swatches.css"
+          for palette in amoled github graphite gruvbox nord; do
+            cp "$RUNNER_TEMP/craft-palettes/palette-$palette.css" "$dir/"
+            git add -- "$dir/palette-$palette.css"
+          done
+          test "$(git diff --cached --name-only | wc -l)" -eq 5
+          git diff --exit-code
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(ui): regenerate canonical palettes for visual craft'
+          git push origin HEAD:refs/heads/orchestra-craft-pass
