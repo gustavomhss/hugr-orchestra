@@ -112,6 +112,9 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(card.locator(".mx-badge.good")).toHaveText("Scheduled")
     await expect(card).toContainText("Review the changes and summarize risks.")
     await expect(card.locator("p").nth(1)).toHaveText(/^Next: Jan 15, 2031, 9:30\sAM\s*America\/New_York · 0 runs$/)
+    const next = card.locator(".schedule-next")
+    await expect(next.locator("strong")).toContainText("Next:")
+    await expect(next.locator("small")).toHaveCSS("display", "block")
     await expect(card.getByRole("switch", { name: "Enable Daily review" })).toHaveAttribute("aria-checked", "true")
     await page.screenshot({ path: test.info().outputPath(`${scheme}-card.png`) })
 
