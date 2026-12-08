@@ -128,8 +128,25 @@ export default function Inbox(props: ChapterPageProps) {
     return act(run[action], "triaged")
   }
 
-  const choose = (id: string) =>
+  let workspace: HTMLDivElement | undefined
+  const choose = (id: string) => {
     setStore({ selected: id, confirmation: undefined, composing: undefined, feedback: undefined })
+    queueMicrotask(() => {
+      if (!workspace?.isConnected || store.selected !== id) return
+      const back = workspace.querySelector<HTMLButtonElement>(".inbox-back")
+      // Only the compact reader hides the originating row.
+      if (back?.getClientRects().length) back.focus()
+    })
+  }
+  const backToList = () => {
+    const id = store.selected
+    setStore({ selected: undefined, confirmation: undefined })
+    queueMicrotask(() => {
+      if (!workspace?.isConnected || store.selected) return
+      const row = [...workspace.querySelectorAll<HTMLButtonElement>(".inbox-row")].find((button) => button.dataset.itemId === id)
+      if (row?.getClientRects().length) row.focus()
+    })
+  }
 
   return (
     <div class="inbox-page">
@@ -275,6 +292,7 @@ export default function Inbox(props: ChapterPageProps) {
             </Show>
             <div
               class="inbox-workspace"
+              ref={workspace}
               data-selected={!!store.selected && visible().some((item) => item.id === store.selected)}
               data-compact={preferences.compact}
               aria-busy={store.loading}
@@ -339,6 +357,7 @@ export default function Inbox(props: ChapterPageProps) {
                               type="button"
                               class="inbox-row"
                               data-kind={itemKind(item)}
+                              data-item-id={item.id}
                               aria-current={selected()?.id === item.id ? "true" : undefined}
                               aria-controls="inbox-item"
                               disabled={store.busy}
@@ -437,6 +456,7 @@ export default function Inbox(props: ChapterPageProps) {
                     primary={preferences.primary}
                     act={act}
                     triage={triage}
+                    onBack={backToList}
                   />
                 )}
               </Show>

@@ -29,6 +29,7 @@ export function InboxDetail(props: {
   primary: Preference
   act: (run: () => Promise<unknown>, feedback: "saved" | "sent" | "triaged") => Promise<void>
   triage: (action: Action, id: string) => unknown
+  onBack: () => void
 }) {
   const t = useLanguage().t
   const item = props.item
@@ -45,7 +46,7 @@ export function InboxDetail(props: {
         <button
           type="button"
           class="inbox-button inbox-back"
-          onClick={() => setStore({ selected: undefined, confirmation: undefined })}
+          onClick={props.onBack}
         >
           <Icon name="arrow-left" size="small" />
           {t("orchestra.inbox.back")}
