@@ -16,7 +16,7 @@ const failureCases = (xml: string) => {
 }
 
 test(
-  "diagnostic: full Core suite emits only causal failures",
+  "diagnostic: full Core suite emits only its first causal failure",
   async () => {
     const root = path.resolve(import.meta.dir, "..")
     const work = await mkdtemp(path.join(tmpdir(), "orchestra-core-diagnostic-"))
@@ -30,6 +30,7 @@ test(
           process.execPath,
           "test",
           ".",
+          "--bail=1",
           "--path-ignore-patterns=diagnostic-core-full.test.ts",
           "--reporter=junit",
           `--reporter-outfile=${report}`,
