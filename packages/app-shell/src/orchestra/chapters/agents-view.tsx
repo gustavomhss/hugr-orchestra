@@ -140,7 +140,7 @@ export function AgentsRoster(props: {
                         <AgentIcon name="chevron" />
                       </span>
                       <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(item.agent)}`)}</span>
-                      <span class="agent-desc">
+                      <span class="agent-desc" dir="auto">
                         {item.agent.description ?? language.t("orchestra.agents.noDescription")}
                       </span>
                       <Show when={props.working?.(item.agent) || issue()?.ok === false}>
