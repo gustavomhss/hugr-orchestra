@@ -2,9 +2,10 @@ import { expect, test } from "bun:test"
 import {
   isRendererOrigin,
   rendererCsp,
-  rendererCspReportOnly,
+  rendererCspBaseline,
   rendererDevFilter,
   rendererDevUrl,
+  rendererDocumentHeaders,
   withRendererDocumentHeaders,
 } from "./renderer-origin"
 
@@ -14,18 +15,32 @@ test("a packaged app registers no webRequest hook, a dev one filters to the dev 
   expect(rendererDevFilter("http://127.0.0.1:5173/sub/")).toEqual({ urls: ["http://127.0.0.1/*"] })
 })
 
-test("a renderer document gets its policy headers once, whatever casing the response used", () => {
+test("development replaces policy headers once and keeps the full policy report-only", () => {
   const headers = withRendererDocumentHeaders({
     "content-security-policy": ["default-src *"],
+    "CONTENT-SECURITY-POLICY-REPORT-ONLY": ["default-src *"],
     "Content-Type": ["text/html"],
-  })
+  }, false)
   expect(headers).toEqual({
     "Content-Type": ["text/html"],
     "Document-Policy": ["include-js-call-stacks-in-crash-reports"],
-    "Content-Security-Policy": [rendererCsp],
-    "Content-Security-Policy-Report-Only": [rendererCspReportOnly],
+    "Content-Security-Policy": [rendererCspBaseline],
+    "Content-Security-Policy-Report-Only": [rendererCsp],
   })
   expect(Object.keys(headers).some((name) => name.toLowerCase() === "access-control-allow-origin")).toBe(false)
+})
+
+test("packaged documents enforce the complete policy and carry no report-only fallback", () => {
+  const policy = rendererDocumentHeaders(true)
+  expect(policy).toEqual({
+    "Document-Policy": "include-js-call-stacks-in-crash-reports",
+    "Content-Security-Policy": rendererCsp,
+  })
+  expect(policy).not.toHaveProperty("Content-Security-Policy-Report-Only")
+  expect(rendererCsp).toContain("default-src 'self'")
+  expect(rendererCsp).toContain("worker-src 'self' blob:")
+  expect(rendererCsp).toContain("'wasm-unsafe-eval'")
+  expect(rendererCsp).not.toContain("'unsafe-eval'")
 })
 
 test("a packaged app ignores the dev server URL, an unpackaged one honors it", () => {
@@ -45,10 +60,4 @@ test("only the renderer's own origin is trusted", () => {
   expect(isRendererOrigin("http://localhost:5174/index.html", dev)).toBe(false)
   expect(isRendererOrigin(undefined, dev)).toBe(false)
   expect(isRendererOrigin("", dev)).toBe(false)
-})
-
-test("the enforced policy is the safe subset and the full one stays report-only", () => {
-  expect(rendererCsp).toBe("object-src 'none'; base-uri 'self'")
-  expect(rendererCspReportOnly).toContain("default-src 'self'")
-  expect(rendererCspReportOnly).not.toContain("'unsafe-eval'")
 })
