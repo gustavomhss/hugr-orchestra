@@ -1,0 +1,274 @@
+name: Atlas Genesis S2 final replay gate
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-s2-final-replay.yml
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pinned native runtime
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout exact S2 source archive
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: genesis-interfaces-resume
+          path: donor
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/archives/native-final-preparation-and-source-root.zip
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout activation custody
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 71913cee9fda0f5b865fdc5a3162c5137546a003
+          path: activation-repo
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/activation-20261129
+          sparse-checkout-cone-mode: false
+
+      - name: Setup pinned Bun and dependencies
+        uses: ./.github/actions/setup-bun
+
+      - name: Replay exact S2 prepare and publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=/workspace/scratch/7b5d6430f420/genesis-s2/runtime-work/source-root
+          PREFIX=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          PACKAGE="$PREFIX/s2/native-package.json"
+          ARCHIVE="$GITHUB_WORKSPACE/donor/$PREFIX/s2/archives/native-final-preparation-and-source-root.zip"
+          ACTIVATION="$GITHUB_WORKSPACE/activation-repo/$PREFIX/integration/activation-20261129"
+          OUT="$RUNNER_TEMP/atlas-genesis-s2-final-replay"
+          mkdir -p "$OUT"
+
+          test "$(sha256sum "$ARCHIVE" | cut -d' ' -f1)" = 85167f57e8c723fa9ac6ed07d98fd6681341613be840534477385adcb89759c8
+          sudo rm -rf /workspace/scratch/7b5d6430f420/genesis-s2
+          sudo mkdir -p /workspace/scratch/7b5d6430f420/genesis-s2
+          sudo chown -R "$(id -u):$(id -g)" /workspace
+          unzip -q "$ARCHIVE" -d /workspace/scratch/7b5d6430f420/genesis-s2
+          test -f "$ROOT/$PACKAGE"
+          test "$(sha256sum "$ROOT/$PACKAGE" | cut -d' ' -f1)" = 9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b
+          test -f "$ROOT/$PREFIX/s2/inputs/app-session-tree.json"
+          test -f "$ROOT/$PREFIX/s2/inputs/design-tui-tree.json"
+
+          if [ -d "$ROOT/.atlas" ]; then
+            cp -a "$ROOT/.atlas" "$OUT/historical-partial-atlas"
+          fi
+          rm -rf "$ROOT/.atlas" "$ROOT/.git"
+
+          mkdir -p "$OUT/custody/parts" "$OUT/custody/members"
+          cp "$ACTIVATION/donor-binding-custody.json" "$OUT/custody/index.json"
+          for part in 01 02 03 04 05 06; do
+            cp "$ACTIVATION/donor-binding-part-$part.json" "$OUT/custody/parts/part-$part.json"
+          done
+
+          export ROOT OUT PACKAGE
+          python3 - <<'PY'
+          import base64, gzip, hashlib, json, os, pathlib, shutil
+          root = pathlib.Path(os.environ['ROOT'])
+          out = pathlib.Path(os.environ['OUT'])
+          custody = json.loads((out / 'custody/index.json').read_text())
+          chunks = []
+          receipts = []
+          for path in sorted((out / 'custody/parts').glob('part-*.json')):
+              part = json.loads(path.read_text())
+              raw = base64.b64decode(part['data'], validate=True)
+              digest = hashlib.sha256(raw).hexdigest()
+              if len(raw) != part['bytes'] or digest != part['sha256']:
+                  raise SystemExit(f'custody-part-mismatch:{path.name}')
+              chunks.append(raw)
+              receipts.append({'path': path.name, 'bytes': len(raw), 'sha256': digest})
+          compressed = b''.join(chunks)
+          if hashlib.sha256(compressed).hexdigest() != custody['compressed_sha256']:
+              raise SystemExit('custody-compressed-mismatch')
+          decoded = gzip.decompress(compressed)
+          if hashlib.sha256(decoded).hexdigest() != custody['decoded_sha256']:
+              raise SystemExit('custody-decoded-mismatch')
+          payload = json.loads(decoded)
+          member_receipts = []
+          for name, encoded in sorted(payload.items()):
+              raw = base64.b64decode(encoded, validate=True)
+              digest = hashlib.sha256(raw).hexdigest()
+              expected = custody['members'][name]
+              if len(raw) != expected['bytes'] or digest != expected['sha256']:
+                  raise SystemExit(f'custody-member-mismatch:{name}')
+              target = out / 'custody/members' / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(raw)
+              member_receipts.append({'path': name, 'bytes': len(raw), 'sha256': digest})
+          for name in ['J1-request.txt', 'J1-response.json', 'J2-request.txt', 'J2-response.json']:
+              src = out / 'custody/members/root-donor-binding' / name
+              dst = root / 'root-donor-binding' / name
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+          approval_src = out / 'custody/members/s2/root-donor-binding/approval.json'
+          approval_dst = root / 's2/root-donor-binding/approval.json'
+          approval_dst.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copy2(approval_src, approval_dst)
+          approval = json.loads(approval_src.read_text())
+          (out / 'custody-receipt.json').write_text(json.dumps({
+              'parts': receipts,
+              'compressed_bytes': len(compressed),
+              'compressed_sha256': hashlib.sha256(compressed).hexdigest(),
+              'decoded_bytes': len(decoded),
+              'decoded_sha256': hashlib.sha256(decoded).hexdigest(),
+              'members': member_receipts,
+              'candidate_id': approval['candidate_id'],
+              'contract': approval['contract'],
+          }, indent=2, sort_keys=True) + '\n')
+          PY
+
+          set +e
+          (
+            cd modules/atlas
+            bun scripts/genesis-native.ts prepare "$ROOT" "$PACKAGE" "$OUT/prepared.json"
+          ) > "$OUT/prepare.stdout.json" 2> "$OUT/prepare.stderr.txt"
+          PREPARE_RC=$?
+          set -e
+          printf '%s\n' "$PREPARE_RC" > "$OUT/prepare.exit-code"
+
+          export PREPARE_RC
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          out = pathlib.Path(os.environ['OUT'])
+          root = os.environ['ROOT']
+          approval = json.loads((out / 'custody/members/s2/root-donor-binding/approval.json').read_text())
+          expected_entries = {
+              row['key']: {'inputs': row['inputs'], 'result': row['result']}
+              for row in approval['decisions'][0]['entries']
+          }
+          checks = {
+              'prepare_exit_zero': int(os.environ['PREPARE_RC']) == 0,
+              'prepared_exists': (out / 'prepared.json').is_file(),
+          }
+          observed = {}
+          if checks['prepared_exists']:
+              raw = (out / 'prepared.json').read_bytes()
+              prepared = json.loads(raw)
+              candidate = prepared['candidate']
+              entries = {
+                  row['key']: {'inputs': row['inputs_id'], 'result': row['artifact']['result']}
+                  for row in candidate['entries']
+              }
+              observed = {
+                  'candidate_id': prepared['candidate_id'],
+                  'prepared_sha256': hashlib.sha256(raw).hexdigest(),
+                  'prepared_bytes': len(raw),
+                  'repo_root': candidate['repo_root'],
+                  'observed_head': candidate['observed_head'],
+                  'transport_sha256': candidate['transport']['sha256'],
+                  'contract': candidate['contract'],
+                  'entry_count': len(entries),
+                  'entries': entries,
+              }
+              checks.update({
+                  'candidate_id_exact': prepared['candidate_id'] == 'e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10',
+                  'prepared_sha256_exact': hashlib.sha256(raw).hexdigest() == '4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3',
+                  'prepared_bytes_exact': len(raw) == 348951,
+                  'repo_root_exact': candidate['repo_root'] == root,
+                  'observed_head_exact': candidate['observed_head'] is None,
+                  'transport_exact': candidate['transport']['sha256'] == '9356cefcb4a1db413e67869a855fd082536476fb18ff7784dde39f051e9b407b',
+                  'contract_exact': candidate['contract'] == approval['contract'],
+                  'entries_exact': entries == expected_entries,
+                  'entry_count_exact': len(entries) == 13,
+              })
+          verdict = 'RECOVERED_EXACTLY' if all(checks.values()) else 'HOLD_NON_PORTABLE'
+          gate = {'schema': 'atlas-genesis-s2-replay-gate/v1', 'verdict': verdict, 'checks': checks, 'observed': observed}
+          (out / 'prepare-gate.json').write_text(json.dumps(gate, indent=2, sort_keys=True) + '\n')
+          print('ATLAS_GENESIS_S2_PREPARE_GATE=' + json.dumps(gate, sort_keys=True))
+          PY
+
+          VERDICT=$(jq -r .verdict "$OUT/prepare-gate.json")
+          if [ "$VERDICT" = RECOVERED_EXACTLY ]; then
+            set +e
+            (
+              cd modules/atlas
+              bun scripts/genesis-native.ts publish "$ROOT" "$OUT/prepared.json" "s2/root-donor-binding/approval.json"
+            ) > "$OUT/publish.stdout.json" 2> "$OUT/publish.stderr.txt"
+            PUBLISH_RC=$?
+            set -e
+          else
+            PUBLISH_RC=125
+            printf '%s\n' 'publish-not-run: prepare gate held' > "$OUT/publish.stderr.txt"
+          fi
+          printf '%s\n' "$PUBLISH_RC" > "$OUT/publish.exit-code"
+
+          export PUBLISH_RC
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, tarfile
+          out = pathlib.Path(os.environ['OUT'])
+          root = pathlib.Path(os.environ['ROOT'])
+          gate = json.loads((out / 'prepare-gate.json').read_text())
+          publish = None
+          checks = {
+              'prepare_recovered_exactly': gate['verdict'] == 'RECOVERED_EXACTLY',
+              'publish_exit_zero': int(os.environ['PUBLISH_RC']) == 0,
+              'publish_output_exists': (out / 'publish.stdout.json').is_file(),
+          }
+          if checks['publish_output_exists']:
+              try:
+                  publish = json.loads((out / 'publish.stdout.json').read_text())
+              except Exception:
+                  publish = None
+          checks['publish_json'] = isinstance(publish, dict)
+          if isinstance(publish, dict):
+              checks.update({
+                  'publication_kind': publish.get('kind') == 'publication-attempt',
+                  'candidate_id_exact': publish.get('candidate_id') == 'e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10',
+                  'ownership_manifest_exact': publish.get('ownership') == '96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2',
+                  'emitted': publish.get('emission', {}).get('ok') is True and publish.get('emission', {}).get('data', {}).get('emitted') is True,
+              })
+          atlas = root / '.atlas'
+          cas_files = sorted(path for path in (atlas / 'cas').glob('*/*') if path.is_file()) if (atlas / 'cas').is_dir() else []
+          inventory = {
+              'cas_files': len(cas_files),
+              'cas_bytes': sum(path.stat().st_size for path in cas_files),
+              'paths': [{'path': path.relative_to(atlas).as_posix(), 'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in cas_files],
+          }
+          (out / 'cas-inventory.json').write_text(json.dumps(inventory, indent=2, sort_keys=True) + '\n')
+          if atlas.is_dir():
+              with tarfile.open(out / 's2-recovered-atlas.tar.gz', 'w:gz') as archive:
+                  archive.add(atlas, arcname='.atlas', recursive=True)
+          verdict = 'RECOVERED_EXACTLY' if all(checks.values()) else 'HOLD_NON_PORTABLE'
+          final = {
+              'schema': 'atlas-genesis-s2-final-replay/v1',
+              'verdict': verdict,
+              'prepare': gate,
+              'publish_checks': checks,
+              'publication': publish,
+              'cas': inventory,
+              'no_more_historical_search': verdict != 'RECOVERED_EXACTLY',
+          }
+          (out / 'final-gate.json').write_text(json.dumps(final, indent=2, sort_keys=True) + '\n')
+          print('ATLAS_GENESIS_S2_FINAL_GATE=' + json.dumps({
+              'verdict': verdict,
+              'candidate_id': gate.get('observed', {}).get('candidate_id'),
+              'prepared_sha256': gate.get('observed', {}).get('prepared_sha256'),
+              'ownership': publish.get('ownership') if isinstance(publish, dict) else None,
+              'cas_files': inventory['cas_files'],
+              'cas_bytes': inventory['cas_bytes'],
+              'failed_checks': [key for key, value in {**gate['checks'], **checks}.items() if not value],
+          }, sort_keys=True))
+          PY
+
+      - name: Upload exact replay evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-s2-final-replay
+          path: ${{ runner.temp }}/atlas-genesis-s2-final-replay
+          if-no-files-found: error
+          retention-days: 30
