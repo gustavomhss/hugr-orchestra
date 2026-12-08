@@ -1,0 +1,1480 @@
+{
+  "schemaVersion": 1,
+  "title": "90-B Linux production cross-version data lifecycle — bounded freeze proposal",
+  "status": "DRAFT_FOR_INDEPENDENT_REVIEW_NO_NEW_WORKFLOW_AUTHORED_NO_RUNTIME_EXECUTION",
+  "preparedFor": "Frangonildo modularity recovery; separate from the approved final cold and fresh installed workflow sources",
+  "repository": "gustavomhss/hugr-orchestra",
+  "observedSource": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "integrationBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "finalCandidateFixed": false,
+    "continuity": [
+      {
+        "from": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "to": "6abfe2213ec734f860174075da3e924512a34cce",
+        "changedPaths": [
+          "modules/backend-toolkit/script/generate.ts"
+        ]
+      },
+      {
+        "from": "6abfe2213ec734f860174075da3e924512a34cce",
+        "to": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "changedPaths": [
+          "modules/backend-toolkit/tsconfig.json"
+        ]
+      }
+    ],
+    "allObservedCurrentInterfacePinsUnchangedAcrossContinuity": true,
+    "rule": "Refresh the central preimage, integration base and every implementation read pin against the actual freeze source before authoring. Later incoming dev changes must be preserved. This observed source is not the final P."
+  },
+  "problem": {
+    "requiredBy": [
+      {
+        "path": "docs/architecture/restructure-plan.md",
+        "sections": [
+          "2 / Isolation, snapshot and rollback of data",
+          "90-B"
+        ],
+        "blob": "6637942abf449621edae098bb731b68a0ff6ebcb"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "section": "Final Linux workflow identity and integration freeze — 7 December 2026",
+        "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556"
+      }
+    ],
+    "missingProof": "A real predecessor must write, the candidate must read and write, the candidate must relaunch, the predecessor must reopen and write the SAME post-candidate dataset, and the candidate must reopen and finally restore a complete consistent snapshot.",
+    "existingFreshScope": "The reviewed fresh installed workflow uses the canonical beta producer and three native Linux formats with generations 1 and 2. It proves a clean installation and same-version normal close/reopen. Its wrappers require beta identity, fresh installation and the original two-generation profile marker.",
+    "separation": "Do not relabel beta-to-production, two identical binaries, source-level SQLite fixtures or a restored pre-upgrade snapshot as this cross-version result.",
+    "proposedClaim": "Linux x64 glibc CLI plus native production Desktop AppImage/deb/rpm data lifecycle for one explicitly approved predecessor/candidate pair. Other operating systems, architectures, signing, release publication and live OAuth refresh remain outside this proposal."
+  },
+  "proposedWriters": {
+    "freezeStage": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "mode": "100644",
+        "operation": "append bounded amendment by lead after independent proposal review",
+        "before": {
+          "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+          "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+          "bytes": 432250
+        }
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-data-lifecycle-linux.json",
+        "mode": "100644",
+        "operation": "retain the exact reviewed proposal as the amendment companion",
+        "before": null,
+        "absence": "Parent recovery-2026-12-07 directory absent from the complete modularity evidence directory at 6abfe; subsequent single-path tsconfig change is disjoint."
+      }
+    ],
+    "postFreezeSource": [
+      {
+        "path": ".github/workflows/modular-data-lifecycle-linux.yml",
+        "mode": "100644",
+        "operation": "add one Linux-only workflow; all runtime helpers embedded as reviewed bytes and materialized under RUNNER_TEMP",
+        "before": null,
+        "absence": "Absent from the complete 48-entry .github/workflows directory at 6abfe; the one-path 6abfe→798e change is disjoint."
+      }
+    ],
+    "existingProductFilesToModify": [],
+    "preservation": [
+      "No change to canonical fresh producer/consumer/installer/launch wrappers, their beta identity, package-not-installed check or generation 1/2 contract.",
+      "No app/CLI version bump, channel remapping, schema/database migration, new public API, dependency, lock, registry, signing planner, credential override or permission/approval mechanism.",
+      "No modification of canonical release workflows, installers, packaged assets or predecessor release bytes to make a failing case pass.",
+      "No refs, dispatch, artifact execution or app/data operations are authorized by this draft. Exact source authorship requires the central freeze first; execution requires review and a fully composed final candidate."
+    ]
+  },
+  "pair": {
+    "approval": "PROPOSED_PAIR_REQUIRES_EXPLICIT_RATIFICATION",
+    "predecessor": {
+      "version": "0.3.9",
+      "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+      "cli": {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "annotatedTag": "25eb67ac6ee07779fcc3aaa31c114717ce151894",
+        "publishedAt": "2026-11-30T19:39:53Z",
+        "draft": false,
+        "prerelease": false
+      },
+      "desktop": {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+        "publishedAt": "2026-11-30T19:41:12Z",
+        "draft": false,
+        "prerelease": false,
+        "appId": "ai.hugr.orchestra"
+      },
+      "tagReceiptSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "provenance": "Both annotated tags resolve to the same immutable commit. Mutable release target_commitish is not used as source identity. These unsigned Git tag objects are not a code-signing attestation.",
+      "assets": [
+        {
+          "releaseId": 463852311,
+          "tag": "v0.3.9",
+          "id": 814150447,
+          "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+          "bytes": 127246875,
+          "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/orchestra-0.3.9-linux-x64-baseline.tar.gz",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852311,
+          "tag": "v0.3.9",
+          "id": 814150827,
+          "name": "SHA256SUMS",
+          "bytes": 852,
+          "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/SHA256SUMS",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852311,
+          "tag": "v0.3.9",
+          "id": 814150913,
+          "name": "VALIDATION.json",
+          "bytes": 85725,
+          "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/VALIDATION.json",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852311,
+          "tag": "v0.3.9",
+          "id": 814150928,
+          "name": "models-api.json",
+          "bytes": 6898484,
+          "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-api.json",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852311,
+          "tag": "v0.3.9",
+          "id": 814150946,
+          "name": "models-inputs.json",
+          "bytes": 314,
+          "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-inputs.json",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814151442,
+          "name": "orchestra-desktop-linux-amd64.deb",
+          "bytes": 294917192,
+          "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814151450,
+          "name": "orchestra-desktop-linux-x86_64.AppImage",
+          "bytes": 381703227,
+          "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.AppImage",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814151446,
+          "name": "orchestra-desktop-linux-x86_64.rpm",
+          "bytes": 258844381,
+          "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.rpm",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814153736,
+          "name": "SHA256SUMS",
+          "bytes": 889,
+          "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/SHA256SUMS",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814153772,
+          "name": "VALIDATION.json",
+          "bytes": 85725,
+          "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/VALIDATION.json",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814153824,
+          "name": "models-api.json",
+          "bytes": 6898484,
+          "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-api.json",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        },
+        {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814153935,
+          "name": "models-inputs.json",
+          "bytes": 314,
+          "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-inputs.json",
+          "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+        }
+      ]
+    },
+    "candidate": {
+      "versionObserved": "1.18.27",
+      "versionSources": [
+        "apps/cli/package.json",
+        "apps/desktop/package.json"
+      ],
+      "source": "Final P, not fixed yet",
+      "tree": "Final P tree, not fixed yet",
+      "channels": {
+        "standaloneCli": "latest",
+        "desktop": "prod"
+      },
+      "desktopAppId": "ai.hugr.orchestra",
+      "admission": "Read stable semantic versions from both real source manifests; require equality and strict numerical increase over 0.3.9. Use this exact value as the canonical release version input, and verify actual built --version, embedded app version and native package metadata. Do not invoke automatic patch bump or modify a version for the test.",
+      "artifacts": "No matching production-channel candidate artifacts have been claimed. Produce them once from final P with the canonical Linux release commands, retain original archives/installers and all build/manifest checks, and bind every consumer to their actual digests."
+    }
+  },
+  "identity": {
+    "integration": "The new workflow must be reviewed and integrated before final P/tree is fixed. It measures its own actual event/checkout source. It must use the same final P as full cold and fresh installed.",
+    "push": {
+      "branch": "qualification-data-linux",
+      "repository": "gustavomhss/hugr-orchestra",
+      "requirements": [
+        "Only this exact branch",
+        "Non-deletion event",
+        "event.after equals actual GITHUB_SHA",
+        "checkout HEAD equals actual GITHUB_SHA",
+        "commit tree fetched and checked",
+        "ref still resolves to the recorded source",
+        "fixed integration base is the actual incorporated dev baseline",
+        "lead preregisters P/tree/workflow blobs before creating the ref"
+      ]
+    },
+    "optionalFutureDispatch": "Only after the file is available to dispatch: mandatory expected_source and expected_tree inputs compared with actual event/checkout identity. Do not use dispatch to bypass default-branch availability or create a child-source identity.",
+    "noSyntheticIdentity": true,
+    "sourceBinding": "Record predecessor tag/source separately from candidate event/checkout P. A predecessor launch is never assigned the candidate source. No synthetic GITHUB_SHA, GITHUB_REF, ATLAS_DELIVERY_SOURCE or rebadged fresh installation receipt.",
+    "independentReview": "A green job/aggregate remains execution evidence pending independent review of run/head/attempt, jobs, original artifact identities, all phase receipts and negative controls."
+  },
+  "productionBuild": {
+    "authorizationNeeded": "The existing release workflows are dispatch-only multi-platform orchestrators. They cannot be called unchanged as a Linux-only workflow. This amendment must explicitly authorize a new strictly Linux composition of their applicable canonical steps; it does not approve their entire matrix or publication path.",
+    "models": {
+      "owner": ".github/actions/models-snapshot/action.yml",
+      "mode": "Acquire exactly once using the original action with empty source-run; both candidate producers consume the same retained models-dev-snapshot and its actual manifest.",
+      "guard": "The action's nonempty source-run path requires a release-cli workflow. Do not pass this new workflow as that prior producer, alter that condition or forge a manifest. Validate the actual shared snapshot with the existing models manifest functions."
+    },
+    "cli": {
+      "workflow": ".github/workflows/release-cli.yml",
+      "job": "build",
+      "target": "linux-x64-baseline",
+      "host": "ubuntu-latest Linux x64",
+      "timeoutMinutes": 60,
+      "preserved": [
+        "Exact-source setup-bun and frozen lock checks",
+        "Canonical ripgrep and omni-binaries actions",
+        "Matching-native-host proof",
+        "Compiled native CLI version check",
+        "Canonical prepareDistribution/verification/archive path",
+        "Original command failure and artifact bytes"
+      ],
+      "commands": [
+        {
+          "cwd": "apps/cli",
+          "argv": "bun script/runtime-proof.ts --target \"$TARGET\" --host"
+        },
+        {
+          "cwd": "apps/cli",
+          "argv": "bun script/build.ts --single --skip-install --target \"$TARGET\"",
+          "canonicalInputs": "ORCHESTRA_CHANNEL=latest; ORCHESTRA_VERSION from matching source manifests; ORCHESTRA_RELEASE_BUILD=1; actual models snapshot inputs"
+        },
+        {
+          "cwd": "repository root",
+          "argv": "bun apps/cli/script/release.ts payload --version \"$VERSION\" --target \"$TARGET\" --out \"$RUNNER_TEMP/release\""
+        }
+      ],
+      "notClaimed": "No musl, npm publish, release assemble across all platforms, registry upload or release promotion."
+    },
+    "desktop": {
+      "workflow": ".github/workflows/release-desktop.yml",
+      "job": "build, Linux x64 entry only",
+      "host": "ubuntu-latest Linux x64",
+      "timeoutMinutes": 120,
+      "formats": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "preserved": [
+        "Canonical models input",
+        "Frozen setup-bun",
+        "Exact-source omni-binaries and unchanged OMNI_ARTIFACTS layout",
+        "Canonical rpm build dependency",
+        "Existing prebuild stages including its real bundled CLI",
+        "Actual production appId, fuses, resource manifests and update-feed configuration",
+        "Original collect-installers and packaged desktop-latest-feed assertions"
+      ],
+      "commands": [
+        {
+          "cwd": "apps/desktop",
+          "argv": "bun scripts/prepare.ts"
+        },
+        {
+          "cwd": "apps/desktop",
+          "argv": "ORCHESTRA_FAST_BUILD=1 bun x electron-vite build"
+        },
+        {
+          "cwd": "apps/desktop",
+          "argv": "bun x electron-builder \"${platform_args[@]}\" --publish never --config electron-builder.config.ts",
+          "linuxBuilderArgs": [
+            "--linux",
+            "--x64"
+          ]
+        }
+      ],
+      "canonicalInputs": "ORCHESTRA_CHANNEL=prod; real source version; release build enabled; original unsigned Linux configuration; build-only Node memory allowance 8192. No release environment, signing secrets, OIDC or signing-mode bypass.",
+      "distinction": "A production build may create feed metadata as ordinary build data. The workflow may not upload releases/feeds, publish npm, create tags or install an update into a real user's app.",
+      "trackedState": "Require preserved tracked product source, including byte-identical package.json after prepare uses the already-declared source version. A tracked mutation is a failure, not an authorized extra writer."
+    },
+    "sourceMapping": "Before source approval, include a complete step/argv/toolchain/deadline mapping from these pinned canonical Linux jobs, with every omitted non-Linux or publication-only step classified. No substitution of source-built JS for the installed executable."
+  },
+  "requiredCells": [
+    {
+      "id": "cli-linux-x64-glibc",
+      "host": "Native Ubuntu x64",
+      "oldAsset": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+      "candidate": "Canonical latest-channel CLI archive",
+      "transition": "Execute verified versioned archive binaries directly. Switch the actual binary path between versions while preserving the same isolated roots and database. This is binary replacement, not a network updater claim.",
+      "requiredCases": [
+        "source/artifact/version admission",
+        "old-bootstrap",
+        "old-write",
+        "candidate-read-write",
+        "candidate-relaunch",
+        "predecessor-downgrade-read-write",
+        "candidate-reopen",
+        "candidate-final-restore",
+        "WAL transactional backup and main-only negative",
+        "exact retry and conflicting retry",
+        "event/seal/inbox prefix preservation",
+        "offline credential preservation and missing-key refusal",
+        "foreign-root refusal",
+        "stale-snapshot refusal",
+        "normal shutdown and complete teardown"
+      ]
+    },
+    {
+      "id": "desktop-linux-x64-appimage",
+      "host": "Native Ubuntu x64 with working FUSE and unprivileged Chromium sandbox",
+      "oldAsset": "orchestra-desktop-linux-x86_64.AppImage",
+      "candidate": "Canonical prod AppImage",
+      "transition": "Use each original outer AppImage, with no portable .home/.config companion and no extracted app launch. Switch versioned artifact paths within the disposable account; use the same native prod profile.",
+      "requiredCases": [
+        "source/artifact/version admission",
+        "old-bootstrap",
+        "old-write",
+        "candidate-read-write",
+        "candidate-relaunch",
+        "predecessor-downgrade-read-write",
+        "candidate-reopen",
+        "candidate-final-restore",
+        "WAL transactional backup and main-only negative",
+        "exact retry and conflicting retry",
+        "event/seal/inbox prefix preservation",
+        "offline credential preservation and missing-key refusal",
+        "foreign-root refusal",
+        "stale-snapshot refusal",
+        "normal shutdown and complete teardown",
+        "native package/outer-launcher identity at every transition",
+        "real pending draft and store persistence",
+        "document/blob readback and missing-blob negative",
+        "same-profile Desktop single-instance refusal"
+      ]
+    },
+    {
+      "id": "desktop-linux-x64-deb",
+      "host": "Actual Ubuntu x64 native package manager",
+      "oldAsset": "orchestra-desktop-linux-amd64.deb",
+      "candidate": "Canonical prod deb",
+      "transition": "Install old, upgrade to new, downgrade to old using the package manager's explicit supported downgrade option, then install new again. Verify actual package name/version/database and launcher target after every operation. No purge, force, no-deps or stale-profile replacement.",
+      "requiredCases": [
+        "source/artifact/version admission",
+        "old-bootstrap",
+        "old-write",
+        "candidate-read-write",
+        "candidate-relaunch",
+        "predecessor-downgrade-read-write",
+        "candidate-reopen",
+        "candidate-final-restore",
+        "WAL transactional backup and main-only negative",
+        "exact retry and conflicting retry",
+        "event/seal/inbox prefix preservation",
+        "offline credential preservation and missing-key refusal",
+        "foreign-root refusal",
+        "stale-snapshot refusal",
+        "normal shutdown and complete teardown",
+        "native package/outer-launcher identity at every transition",
+        "real pending draft and store persistence",
+        "document/blob readback and missing-blob negative",
+        "same-profile Desktop single-instance refusal"
+      ]
+    },
+    {
+      "id": "desktop-linux-x64-rpm",
+      "host": "Actual Fedora 43 x64 environment, container/VM image bound to its resolved immutable digest",
+      "oldAsset": "orchestra-desktop-linux-x86_64.rpm",
+      "candidate": "Canonical prod rpm",
+      "transition": "Use the real dnf/rpm database for install, upgrade, downgrade and new install. No Debian conversion or fake Fedora marker. Preserve GUI, namespace, FUSE where relevant, dependency and sandbox checks.",
+      "requiredCases": [
+        "source/artifact/version admission",
+        "old-bootstrap",
+        "old-write",
+        "candidate-read-write",
+        "candidate-relaunch",
+        "predecessor-downgrade-read-write",
+        "candidate-reopen",
+        "candidate-final-restore",
+        "WAL transactional backup and main-only negative",
+        "exact retry and conflicting retry",
+        "event/seal/inbox prefix preservation",
+        "offline credential preservation and missing-key refusal",
+        "foreign-root refusal",
+        "stale-snapshot refusal",
+        "normal shutdown and complete teardown",
+        "native package/outer-launcher identity at every transition",
+        "real pending draft and store persistence",
+        "document/blob readback and missing-blob negative",
+        "same-profile Desktop single-instance refusal"
+      ]
+    }
+  ],
+  "artifactAdmission": {
+    "beforeFirstLaunch": [
+      "Fetch public predecessor assets by the pinned release identity/name, using authenticated GitHub metadata only where needed and no authorization forwarding to redirected storage.",
+      "Require the observed immutable tag→source, published release status, asset IDs/names/sizes and SHA256 digests; download full bytes and independently compute each digest.",
+      "Read and validate the actual SHA256SUMS and VALIDATION.json bytes, including the receipt digest named by both tags, source/version/target entries and matching models snapshot identity. This payload validation has not occurred during proposal preparation.",
+      "Reject unsafe archive members, traversal/absolute paths, duplicate members, unexpected symlink/hardlink targets, excessive expansion and members outside the declared distribution. Preserve file bytes/modes and use the original distribution/integrity verifiers where applicable.",
+      "Bind installed native metadata, outer launcher, actual main executable/architecture, embedded version/channel/appId and live owned backend executable to their delivered public manifests and hashes.",
+      "Require old/new executable and package digests to differ; require versions exactly 0.3.9 and the real source version. Never satisfy both roles with one binary."
+    ],
+    "appImageCondition": {
+      "finding": "The fresh build.config.ts explicitly removes electron-builder's default AppImage --no-sandbox argument; the production electron-builder.config.ts does not contain that override.",
+      "currentEvidence": "Static producer/config source only. Neither predecessor AppImage launcher bytes nor its process flags have been inspected here.",
+      "required": "Inspect the actual original outer launcher and running main process for both versions. Preserve the sandbox policy; if either original production AppImage injects forbidden sandbox flags or cannot launch under that policy, fail this cell and preserve the evidence. Do not rewrite/extract the AppImage for execution, silently omit the cell, or reinterpret another format as AppImage success.",
+      "resolution": "Any necessary product packaging correction or different supported predecessor requires separate concrete evidence and a separately reviewed source/freeze decision."
+    }
+  },
+  "isolation": {
+    "host": "Only disposable Linux Actions accounts/VMs/containers. Native installs affect only that disposable host. No operation on the user's app, credential store, daemon or data.",
+    "account": "Create/use an ordinary disposable native OS account whose registered home is physically under the private fixture root. Require realpath(homedir) == realpath(userInfo().homedir); do not repurpose HOME.",
+    "roots": "Before any product import or launch, establish owned temporary HOME/account, XDG data/config/cache/state/runtime, temporary directory, production Electron appData/userData/sessionData and all stores. Verify effective paths in the running main/backend processes and all SQLite connections. All must be within the preserved dev/inode identity of the fixture root.",
+    "database": "Use the actual default orchestra.db basename inside the isolated XDG data root, not the fresh harness's atlas-delivery.sqlite. Keep the exact active path stable through old/new/relaunch/downgrade/reopen.",
+    "credentials": "Disable inherited external credentials through the existing isolation setting. Use only a fresh synthetic fixture key through the real public integration key endpoint; no live OAuth/refresh or copied user credentials. A private D-Bus session, if needed for GUI, cannot connect to any owner's Secret Service. Verify the actual key-store/fallback location.",
+    "network": "After artifact/dependency acquisition, constrain each runtime to the fixture's loopback transports. Do not intercept public APIs with mock handlers, substitute a fake backend or claim provider inference. Public synthetic-context and resume:false features are exercised as their declared product features.",
+    "environment": "Use a reviewed allowlist and real host GUI/sandbox prerequisites. Omit build/signing/repository credentials and runtime injection flags. No fake source/platform/home or test-onboarding marker.",
+    "cleanup": "Track each child by PID and birth identity, observe real exit and stdio closure, preserve the first failure, then prove all owned descendants stopped and all leases/temp accounts restored or removed. Escalation needed solely for failed cleanup is failure evidence and cannot turn a failed phase into a pass."
+  },
+  "lifecycle": {
+    "generationPolicy": "This new harness has its own explicit phase state machine. Do not call the canonical fresh wrapper with generation 3+, reset its marker, change candidate identities or cast production receipts to its beta schema.",
+    "bootstrap": {
+      "phase": "old-bootstrap",
+      "purpose": "Start the admitted predecessor, create the actual project/session and offline credential, and close normally to establish a readable baseline in the main database. Verify the main file contains this baseline before anchoring the WAL case. This is an explicit setup phase, not a retry."
+    },
+    "phases": [
+      {
+        "phase": "old-write",
+        "versionRole": "predecessor",
+        "required": "Reopen the same baseline roots with the actual old binary. Add one real synthetic-context message with resume:false and two distinct durable prompts, one steer and one queue with resume:false. Use IDs returned/accepted by real public endpoints. Seed a real UI draft/blob and a persistent setting in Desktop cells. Require nonempty event/message/inbox observations."
+      },
+      {
+        "phase": "candidate-read-write",
+        "versionRole": "candidate",
+        "required": "Upgrade/switch only after confirmed normal old shutdown. Read the old frontier and full dataset. Repeat one identical accepted prompt ID/payload and require no duplicate admission; submit a changed payload under that same ID and require the actual conflict response with no state mutation. Add candidate-origin context and one pending input. In Desktop cells also edit the draft/blob and persistent setting. In every cell verify the original offline credential remains connected/decryptable."
+      },
+      {
+        "phase": "candidate-relaunch",
+        "versionRole": "candidate",
+        "required": "Close through the actual normal product path. Desktop cells must observe the declared pending draft/store write at close. Start a new process with the same binary, original roots/profile, and no replacement dataset. Read all candidate and predecessor writes and pending prompt modes; in Desktop cells require the real renderer to resolve the actual blob bytes. Require the stored credential in all cells."
+      },
+      {
+        "phase": "predecessor-downgrade-read-write",
+        "versionRole": "predecessor",
+        "required": "Downgrade/switch the binary onto the exact post-candidate dataset. No restore, purge or copied pre-upgrade DB may precede this phase. The old binary must read candidate-origin data, accept another real pending input/context write, preserve existing IDs/sequences/seals, and close normally."
+      },
+      {
+        "phase": "candidate-reopen",
+        "versionRole": "candidate",
+        "required": "Reinstall/switch to the same admitted candidate artifact and reopen the same roots. Require the combined old, candidate and return-to-old writes. A fresh empty profile, replaced database, lost candidate write or changed sealed prefix fails."
+      },
+      {
+        "phase": "candidate-final-restore",
+        "versionRole": "candidate",
+        "required": "After all writers exit normally, take the final complete consistent snapshot, prove its membership and boundaries, move the live dataset to private quarantine, and restore into a newly empty owned location at the original active profile path. Reopen with the candidate and compare the complete final logical state, blobs, stores, profile and credential material. The runtime must not read the quarantined original."
+      }
+    ],
+    "expectedFrontiers": "Each phase records the actual IDs and ordered sequences privately and compares the whole previously accepted prefix. The selected fixture starts with two pending prompts and adds one under candidate and one under downgraded predecessor; require the expected four distinct admissions, unchanged retry identity, pending delivery modes and the required real context messages. Additional product events must be classified by the real schema and cannot erase prefix checks. Do not replace this with a row-count-only test.",
+    "sourceInterfaces": [
+      {
+        "path": "packages/protocol/src/groups/session.ts",
+        "operations": [
+          "POST /api/session",
+          "POST /api/session/:sessionID/prompt",
+          "POST /api/session/:sessionID/synthetic",
+          "GET /api/session/:sessionID/context",
+          "GET /api/session/:sessionID/history",
+          "GET /api/session/:sessionID/event",
+          "GET /api/session/:sessionID/message/:messageID"
+        ]
+      },
+      {
+        "path": "packages/protocol/src/groups/integration.ts",
+        "operations": [
+          "POST /api/integration/:integrationID/connect/key",
+          "GET /api/integration/:integrationID"
+        ]
+      },
+      {
+        "path": "apps/desktop/src/preload/index.ts",
+        "operations": [
+          "production draftGet/draftSet/draftBlobPut/draftBlobGet",
+          "production storeGet/storeSet and normal window close",
+          "real before-unload acknowledgements"
+        ]
+      },
+      {
+        "path": "apps/cli/src/commands/handlers/serve-runtime.ts",
+        "operations": [
+          "actual standalone serve command on loopback and an OS-selected free port",
+          "ordinary signal shutdown with actual canonical exit semantics"
+        ]
+      }
+    ],
+    "apiAdmission": "Obtain the real backend endpoint from the product, and bind its listening PID/birth/executable to the delivered CLI. Desktop cells must use the actual bundled/product-cached owned backend. Never start a source-level replacement server to satisfy HTTP assertions.",
+    "noInferenceClaim": "Synthetic context is a real public persisted feature, and resume:false intentionally leaves prompts pending. This scenario does not claim a live model/provider response; final functional qualification remains separate.",
+    "normalCliShutdown": "The standalone serve command uses its real graceful signal handler. Record the actual documented signal/exit result, including exit 128+signal where that implementation specifies it; do not replace it with an invented universal zero-exit assertion.",
+    "realUiSettings": "For the Desktop pending-store assertion, use the actual application's persistent setting through the real UI and verify its real storage key from the reviewed owner. Do not introduce a made-up product setting merely to populate the store."
+  },
+  "specialCases": {
+    "wal": {
+      "setup": "After old-bootstrap has left a valid baseline in the main DB, open a read-only SQLite observer and anchor a read transaction before old-write admissions. Do not change application journal mode, checkpoint policy or synchronization flags.",
+      "positive": "Use a separate fresh read-only connection and Node 24.15.0's real node:sqlite backup API to a previously nonexistent destination after actual HTTP writes commit. Require a nonempty source WAL and prove the newly accepted input/event rows exist in the live read view and backed-up destination.",
+      "control": "Create a separate negative copy containing only the main DB. Require that its schema/baseline are valid but the latest committed admission is absent. The same logical-state oracle must reject it. A missing-table error or file-size-only check does not prove a WAL-only committed input.",
+      "productRestore": "Open the backed-up DB in a separately isolated real-runtime subcase, with the unchanged baseline companion state and credential key captured before these WAL writes, and require the actual committed logical frontier. No direct SQL inserts, deletes or seal regeneration.",
+      "boundary": "This proves one SQLite database's transactionally consistent backup including WAL. It is not called an atomic live backup across Desktop stores. Full app restoration uses the later quiescent snapshot.",
+      "source": {
+        "repository": "nodejs/node",
+        "ref": "v24.15.0",
+        "path": "doc/api/sqlite.md",
+        "blob": "155387b5301b3ca4f2e42fbc0bd106d93516f9d2",
+        "sha256": "b92335d4810dc5f33cf0709cba9c18c1d5eb7b4f3fb460516e141c15d87df851"
+      }
+    },
+    "pendingDraft": {
+      "positive": "Drive a real production renderer/preload draft and blob, preserving the actual App document/blob schema. Observe the new pending document through the product API and simultaneously observe the prior committed value with an independent read-only connection. Invoke the normal close path before that pending write has already committed; the reopened process must read the new document and resolve its actual blob bytes.",
+      "guards": "The source buffers draft writes for 500 ms and store writes for 150 ms. Do not fake timers, lengthen those buffers, force a source-only flush helper, sleep until committed then call it pending, or retry until a lucky timing pass. If the pending precondition is not observed, the case is unqualified and fails.",
+      "flush": "Use the existing renderer before-unload and main before-quit/will-quit flush paths. Their error-catching/timeout behavior makes exit code alone insufficient; require actual persisted readback and preserved document→blob relationships.",
+      "control": "A separate restored copy with a referenced blob removed must fail the real renderer/readback oracle before any replacement write; the main lifecycle dataset stays intact."
+    },
+    "seals": {
+      "requirement": "Read all selected actual event rows and compare the complete prior prefix, ordered sequence and seal fields after every transition. Require real nonempty sealed data, contiguous accepted sequence and unchanged seals for unchanged events.",
+      "oracle": "There is no public seal-verification HTTP endpoint in the current protocol. Use the actual pinned Core seal implementation in a read-only Linux observer over rows produced by the installed binaries; do not invent an endpoint or a second hashing algorithm. Verify both old/new source pins and retain the existing legacy-domain behavior.",
+      "prohibitions": [
+        "No direct writes to event/inbox tables",
+        "No synthetic seal replacement",
+        "No accepting an empty event list as success"
+      ]
+    },
+    "credential": {
+      "write": "Use the real public integration connect/key operation with one synthetic offline fixture value. The source stores it through Credential.create and the real AES-GCM cipher; this endpoint performs no live provider validation.",
+      "read": "Use integration.get/list in each installed binary. Its actual implementation loads credentials.list/all and decodes the sealed row before projecting connection metadata; a missing/decryption-failed credential cannot satisfy the expected connection ID. Independently compare the sealed stored bytes and actual fallback key bytes privately.",
+      "material": "Require that actual isolated storage uses its own native keychain or normal 0600 key-file fallback. For the proposed headless Linux fallback case, include that real key in the final private snapshot. Do not supply a fixture encryption-key override or copy an owner's key.",
+      "control": "On a separate isolated copy, remove the fallback key while preserving sealed orchestra.db. Exercise the existing real refusal to mint a replacement key. This is a supported Bun-backend path; do not misattribute the Bun-specific detection to Electron's Node process.",
+      "disclosure": "Only booleans/counts and public source/artifact identities leave the private harness state. Do not emit key values, fixture credentials, raw environment values, private log contents or their hashes.",
+      "claim": "Offline stored credential compatibility. Live OAuth/refresh remains a separate task requiring a dedicated identity."
+    },
+    "coexistence": {
+      "desktop": "With candidate running against the native production profile, launch the admitted predecessor on the same appId/profile. Require the existing requestSingleInstanceLock refusal and actual normal secondary-process termination; confirm the original process remains healthy, no second owned backend writes, and the session frontier is unchanged.",
+      "cli": "Do not invent or weaken a shared-DB concurrency policy. The standalone CLI's main lifecycle has one writer at a time.",
+      "channel": "Different-channel coexistence is distinct from same-production-version upgrade and is not used as a substitute."
+    },
+    "finalSnapshot": {
+      "boundary": "Normal-close all owned main/backend processes; observe exit and drained stdio; require no writer handles. Snapshot all declared XDG/profile stores, SQLite DB/WAL/SHM state where present, drafts/blob data and the actual credential key source. Preserve bytes, modes and logical membership with physical containment checks.",
+      "restore": "Create a fresh empty destination at the original active profile path only after moving the live dataset to private quarantine. Restore the final snapshot, not the pre-upgrade snapshot; keep the project location identity unchanged. Require all reads to the restored target and compare the full final frontier before any new product write.",
+      "negatives": [
+        "The stale pre-upgrade snapshot must fail because candidate/return-to-old writes are missing.",
+        "An incomplete final snapshot omitting the committed blob must fail.",
+        "Foreign, substituted or escaping profile roots must fail before any application launch."
+      ],
+      "retainedEvidence": "Record exact snapshot membership/counts and all equality verdicts in the public receipt while keeping fixture data and credentials in private RUNNER_TEMP storage. No real-user backup or live-user pause is performed."
+    }
+  },
+  "gatesAndBudgets": {
+    "requiredResults": "All four declared cells must satisfy every case in their explicit requiredCases list, including all six lifecycle phases and bootstrap. Core/WAL/credential/seal cases apply to all four; renderer draft/blob/store and native Desktop single-instance cases apply to the three Desktop cells. None of these declared cases may be skipped. A partial result does not close 90-B Linux.",
+    "attempts": "Zero journey retries. A failing run stays a failure and is retained. A later source/environment correction needs a new reviewed concrete run; it never overwrites the original result.",
+    "preservedBudgets": {
+      "cliBuildMinutes": 60,
+      "desktopBuildMinutes": 120,
+      "nativeConsumerJobMinutes": 60,
+      "nativeInstallStepMinutes": 15,
+      "wholeLifecycleJourneyMinutes": 25,
+      "desktopStartupMs": 120000,
+      "normalCloseRequestMs": 8000,
+      "mainAndOwnedBackendExitMs": 20000,
+      "stdioClosureMs": 5000
+    },
+    "explanation": "Build and native consumer limits are taken from the pinned canonical owners. This proposal uses a 25-minute whole lifecycle journey budget, with the original per-start/close bounds; it does not multiply deadlines or retry phases. Exact command placement within these budgets is part of source review.",
+    "controls": [
+      "Wrong artifact/version/source admission",
+      "Same old/new binary rejected",
+      "Foreign profile/root rejected",
+      "Actual retry conflict/no extra admission",
+      "Main-only WAL copy rejected by the data oracle",
+      "Missing referenced blob rejected",
+      "Missing credential key refused by actual backend",
+      "Stale snapshot rejected",
+      "Secondary same-profile Desktop process refused"
+    ],
+    "verdict": "Only report PASS_EXECUTION_PENDING_INDEPENDENT_REVIEW after every required cell, phase and control is present, no skips/retries occurred, the original required commands succeeded, tracked source remained intact, and teardown completed. An aggregate must reject absent, failed, cancelled, skipped, foreign-source or wrong-attempt results.",
+    "failures": "Preserve the first error and append later cleanup/evidence errors without replacing it. Expected negative controls require the exact expected rejection category; arbitrary process failure is not a passing control.",
+    "approval": "Protected-path approval is a separate lead-owned source-bound PR/label/permission flow under review. This proposal neither creates approval environment variables nor edits guards, labels, protected paths or authorization policy."
+  },
+  "dependenciesBeforeLaunch": [
+    {
+      "id": "pair",
+      "status": "REQUIRES_REVIEW",
+      "need": "Lead explicitly designates this published production predecessor and actual higher source version as the supported Linux pair."
+    },
+    {
+      "id": "freeze",
+      "status": "REQUIRES_REVIEW",
+      "need": "Publish the bounded central amendment and exact companion before authoring the one workflow or embedded cross-version harness."
+    },
+    {
+      "id": "old-payload",
+      "status": "NOT_READ",
+      "need": "In Linux, download and verify original public payloads, checksum files and VALIDATION body against the frozen metadata/tag receipt; inspect actual versions/channel/resources/launcher."
+    },
+    {
+      "id": "candidate-prod",
+      "status": "NOT_PRODUCED",
+      "need": "Canonical Linux-only latest/prod composition needs exact source/step review; build actual archives and three native installer formats from final P without publication."
+    },
+    {
+      "id": "appimage-policy",
+      "status": "UNOBSERVED_RUNTIME",
+      "need": "Both original outer AppImages must satisfy the existing sandbox policy. A producer source concern is recorded; no binary behavior is guessed."
+    },
+    {
+      "id": "current-approval",
+      "status": "LEAD_OWNED_OPEN",
+      "need": "Legitimate protected-path approval and exact final workflow integration review remain required."
+    },
+    {
+      "id": "final-source",
+      "status": "NOT_FIXED",
+      "need": "Finish all scoped qualifications and integrate all reviewed source/workflows plus canonical Nix prerequisites before fixing P/tree/base and creating any qualification refs."
+    },
+    {
+      "id": "runtime-review",
+      "status": "NOT_RUN",
+      "need": "Run only on isolated Linux Actions after authorization; independently review full run/attempt/artifact/phase/control/cleanup evidence. No local product execution."
+    }
+  ],
+  "sourceEvidence": {
+    "method": "Read-only GitHub MCP source/API retrieval and pure in-memory static/hash checks. No repository executor, build, test, app, generator, installer, or source function was executed for this proposal.",
+    "pins": [
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "6abfe2213ec734f860174075da3e924512a34cce",
+        "path": ".github/actions/models-snapshot/action.yml",
+        "blob": "3a725b81819f15c6d5638337fbfd13397af9a6a6",
+        "sha256": "5e1e49e76b2760a40afb2fa5d03378d3e84d07642d248fd97c9a009c99ef1c80",
+        "bytes": 3277
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "6abfe2213ec734f860174075da3e924512a34cce",
+        "path": ".github/actions/omni-binaries/action.yml",
+        "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+        "sha256": "ad4be14a00fd32981f1efd11c0a50945499cecf3fd2340aa887035cc15cd2e81",
+        "bytes": 4849
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "6abfe2213ec734f860174075da3e924512a34cce",
+        "path": ".github/actions/ripgrep/action.yml",
+        "blob": "4f175d6f305a699fe3ad43382e31f88f328d1643",
+        "sha256": "443fd0880188f6b94c656d88551427fe444bb5232807ffdbd1815a8627a8c388",
+        "bytes": 5600
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "6abfe2213ec734f860174075da3e924512a34cce",
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "6abfe2213ec734f860174075da3e924512a34cce",
+        "path": "apps/desktop/test/atlas-delivery/launch.backend.ts",
+        "blob": "fba14caa46b5bc7df4eb3d9cdbd2e42fc33ab73c",
+        "sha256": "03423ac446ed5413e4870fc73218ac96bcad5bca1582c30723ff4a44d8adfa3c",
+        "bytes": 4713
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "6abfe2213ec734f860174075da3e924512a34cce",
+        "path": "apps/desktop/test/atlas-delivery/launch.command.ts",
+        "blob": "a5a87aabfc7646accf1603165f4fd345a0c2f751",
+        "sha256": "ea99075507c766a3e16aff935bc2eee36d3d12f43c63d512940efc0c48fa20bf",
+        "bytes": 2435
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "path": "apps/cli/script/build.ts",
+        "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+        "sha256": "fdf21833c52d5f25023709502546c774b996e1f8c148054be89f457aca6ff32b",
+        "bytes": 15911
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "path": "apps/cli/script/release.ts",
+        "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "blob": "e65b9456828c49add5c23f365554867564686853",
+        "sha256": "d38fbbf3de3f0b752ea342795979f9045b537eb12ed7c2892c798cdb44a74fa4",
+        "bytes": 4276
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "path": "apps/desktop/scripts/prebuild.ts",
+        "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "blob": "0943d4b9ca6a76d98de6570b4b270656a2149e17",
+        "sha256": "269f8554c7b5ff1cd4e4f0eb3e952bff6ae4f1c584488b27246fb94716133378",
+        "bytes": 760
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "path": "apps/desktop/scripts/prepare.ts",
+        "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "blob": "d1f220b2666cc02444d4b6b04e8a68e52c058a75",
+        "sha256": "253b01963d2cad9dea200b6b6ecab65ae899d4e7ed6eae416eed00719b08b431",
+        "bytes": 308
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "path": "packages/script/src/index.ts",
+        "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "blob": "a60535a8dd8937035d9c40ab93926da44943f621",
+        "sha256": "7d53e9a29d415682eabde76c2a02ca672e1a37097d67d40b184629f9ddd990e0",
+        "bytes": 2953
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "path": "packages/script/src/models-snapshot.ts",
+        "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+        "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+        "sha256": "1ab4e4a2b7e3a40aa18f9e3d358c77d589a1ac55139ffa6daf73bcf97dcbf299",
+        "bytes": 2844
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": ".github/workflows/atlas-platform-producer.yml",
+        "blob": "ac30232a2bcd158a7bca6e5bdbc26600519d3150",
+        "sha256": "183872bf23eb80a4c43ae46b4d3670a663bbaf4244c1b9401980e4ed1b03675b",
+        "bytes": 18613
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": ".github/workflows/release-cli.yml",
+        "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+        "sha256": "739cec4e17ad1f7345d2895d436ca065d5eebced3c27e9d293114b9d95e0fff2",
+        "bytes": 16396
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": ".github/workflows/release-desktop.yml",
+        "blob": "9882bdb8694c52178f5452f615edb200b22511bf",
+        "sha256": "0e314d6247699f337fb2eabb97c28aedcddb3a4481b7c1727ea2495c76f9c597",
+        "bytes": 28298
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "bytes": 1322
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/cli/script/runtime-proof.ts",
+        "blob": "eadd3f2450a4abe97be2fe616f696e7ebba98699",
+        "sha256": "f93c0ec4f19cbd55c06583cfb5665aaf7cc15d7c6444c3dd4267eee2066debf9",
+        "bytes": 12685
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/cli/src/commands/handlers/serve-runtime.ts",
+        "blob": "b739a1310c33b387d7d7e04925eb9d2cdaffe237",
+        "sha256": "c4eae6fbe8482c1575672d40e4718ebdcd2b9a7f030984855b8bec0030fc8dcc",
+        "bytes": 23507
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/cli/src/commands/handlers/serve-shutdown.ts",
+        "blob": "d7d2277111a4d990b40c79ededae7b1675de0e98",
+        "sha256": "71f05a21ebbd768a99ab85a1b18aa10f957e20d670dcf85741063afa908d87e8",
+        "bytes": 3258
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/cli/src/commands/handlers/serve.ts",
+        "blob": "5c4cec5049392368370113859e6380ffca68697b",
+        "sha256": "e7540f7c238c2368c5b9f00c569e2e3ebc00c448217f3f99649f06e582e2414f",
+        "bytes": 471
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/electron-builder.config.ts",
+        "blob": "e53047fd25f6bd515d6a75daa0f29e30352848a2",
+        "sha256": "ddcd9ad81ebe672d0518484e202a38aabf9257cb8d25167d27997cfec393cd7f",
+        "bytes": 13713
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+        "bytes": 3724
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/constants.ts",
+        "blob": "00aa1712cdd1fe4da2b2d9ac3733e48ba1844c3e",
+        "sha256": "7c534d65dde96ef737f9d11978086f886cbedcfe987ab374066248916b9afec3",
+        "bytes": 753
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/draft-store.ts",
+        "blob": "e58fd51a9848ef504d6469c16f5eff1a448f6c39",
+        "sha256": "6f3edc0c6e5cd6898db52f28c4a2f06100fa69ccabff2f777787a89a81fc969a",
+        "bytes": 3107
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/index.ts",
+        "blob": "85901db2847da47c3b517b4f30682e3d3eab7ff2",
+        "sha256": "03e3b641a57b3d6d7e41502bd54f2ea72fbd5446a4ccf14240332ee4b4ba0d12",
+        "bytes": 31006
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/ipc.ts",
+        "blob": "a99c3704299507d8138cfe2b7d55c11076af7921",
+        "sha256": "20cbcb573fb5e3e9379df720913a8533d10224fb01e7a8d51ca4ac5274f018f9",
+        "bytes": 17533
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/store-writes.ts",
+        "blob": "abe2b6a24118a132fcb2d788ff63dee6b46bd843",
+        "sha256": "25b7f2971c1bf4bea3bd7b61c0cc8d679c283132ea085cd4c77f8719e05715fa",
+        "bytes": 1733
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/store.ts",
+        "blob": "55cf6a4b1690fa6d5df976fe8868762d6ed29090",
+        "sha256": "dfffcecaa0aca043b5e8d2d2aaee912dd3a8c43e05712d65e8f4701576d343fb",
+        "bytes": 1767
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/window-flush.ts",
+        "blob": "b222149f1511716cf51a31565a926a448cc8e691",
+        "sha256": "057e7cdb6622b8f08306d140dbc504fc163c2b5e7d9996f08d1ef450cb0bc626",
+        "bytes": 2193
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/main/windows.ts",
+        "blob": "d18cea7eabfd14cb4d3c8087b2523767c7efe276",
+        "sha256": "72701067702e94510d093262e588d5739c911c44f700a49b52dba43d259f80d7",
+        "bytes": 22634
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/src/preload/index.ts",
+        "blob": "53abf5e4d2b1bd1c5186cf213f34c7701c2ce19e",
+        "sha256": "a2a90f213bfe5810ac50819dbf5b891d808e2fdcba92de0cd4df92732ecf7bb5",
+        "bytes": 17238
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-delivery/launch.profile.ts",
+        "blob": "d37761dfd7409b8f5ee23a6f0932bf7012ef5564",
+        "sha256": "f9492937154a8dc89b6b0d3a0b205f9084cea8bdc553949bf9573cf5d381e8df",
+        "bytes": 6014
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-delivery/launch.ts",
+        "blob": "02a77335aea25c5d5d63d957296a5854873bbce3",
+        "sha256": "7a7f603c37d5f7368dea55987e3f2f820e27bc8cedfb5c784d85f238f968e06c",
+        "bytes": 17053
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-delivery/run.ts",
+        "blob": "d07f591506708036ac795f29c646854b29448d3d",
+        "sha256": "7e7ec9af0217c7f686e1dc83851f1971748b077d373f73a816dcda325227a236",
+        "bytes": 14791
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-platform-delivery/build.config.ts",
+        "blob": "ab29bd1488e00dcfe4e00077fdc2f935902463fa",
+        "sha256": "33b0934855a77a0bb52afd5812312e1395fc4c520718dd6da764cf1f51c5b3ad",
+        "bytes": 512
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-platform-delivery/build.ts",
+        "blob": "e135c6ae7132ec2710294a54efc32bfb8c56c938",
+        "sha256": "4b2cf77030687c57287fbea5a05e87905e1a74e0b4b0aeb050e91675889e8362",
+        "bytes": 6911
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-platform-delivery/install.linux.ts",
+        "blob": "72f88af7aaf89395c1ffa8bb3ef8c3cd47d189a7",
+        "sha256": "221d7c1204601d3eb01e51cb55df1dbadf2de820e47df72e24da0d3ec7234a11",
+        "bytes": 5690
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "sha256": "4953baee2936e8de586e22013fcf053302b922ed86bf27894fa79f254889ea9e",
+        "bytes": 4797
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "apps/desktop/test/atlas-platform-delivery/platforms.ts",
+        "blob": "b7d35c45a566d3fc6ffe5c61489b040b9aafd2ad",
+        "sha256": "8c027c517a16cbe471ad7783baf580eee3ab64f2c61e76a5f0c5019206859d56",
+        "bytes": 2136
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+        "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+        "bytes": 432250
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "docs/architecture/restructure-plan.md",
+        "blob": "6637942abf449621edae098bb731b68a0ff6ebcb",
+        "sha256": "c583939e74126b2ab9b49f564884fe5a63352ca58cd68d6cd3dead7c4f9343dc",
+        "bytes": 119309
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/app-shell/src/context/platform.tsx",
+        "blob": "17ad066cc0a0f87827b4e9e024489727b81fbfee",
+        "sha256": "0a41649668f3307f0643a096d3fe901ab5111b514f5394a28d01d11c5259f638",
+        "bytes": 10796
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/app-shell/src/context/prompt-state.ts",
+        "blob": "52b3e7c7857a3791bc901f4e944def909dfef15e",
+        "sha256": "ec7b1f577acbae664b48cf07bc14ee6c006bad4d7b0efa144dfb9793eb06b1f9",
+        "bytes": 8591
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/app-shell/src/context/prompt.tsx",
+        "blob": "da56c33475c3588f8e8dfa38e89f46541e55a25d",
+        "sha256": "737d19e8ec6e49efa17c67720556402d0853fe179293395d4b2e1b201ae4f49f",
+        "bytes": 5564
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/app-shell/src/utils/draft-store.ts",
+        "blob": "1b1e36a5e19cd0c8a210d6d404a854521d0c3dd8",
+        "sha256": "f824a8976a422bb8122a1b77b2ca7c148e1ab6071c9ed12f9593027420906923",
+        "bytes": 6719
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/app-shell/src/utils/persist.ts",
+        "blob": "152ba83c1f5bea62745df812c42e60137b772d2f",
+        "sha256": "56db6a5e70f64bfa8db6844c9f593c579f55d796a672501e4909efe90865f9a1",
+        "bytes": 21791
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/credential.ts",
+        "blob": "3161ca0d7f1e4c68a372acb97234eab80a9024b2",
+        "sha256": "d091c6c02c5ba51b930ac55cf8ca473d048f8b336e9dccf310e2c2f6f978b2e8",
+        "bytes": 12749
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/credential/cipher.ts",
+        "blob": "7266b5c695e9cc0213dbf2bd7f741c4f610c033d",
+        "sha256": "200d4840acfb32e37534cc7fb1c8e6d0778f3e205e0a198da46a5823666d4447",
+        "bytes": 6875
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/credential/sql.ts",
+        "blob": "e9f6bb0f3a7e8ed97bcc844ceafdb4a36aa4e7f7",
+        "sha256": "5681c0d2cd2220023b4e41e22b2aafd9c2cb0876504df2cd9440570aa52a8418",
+        "bytes": 1243
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/database/database.ts",
+        "blob": "8206433cc2402add027407ebaaf3995e181948cd",
+        "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1",
+        "bytes": 3070
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/database/migration.ts",
+        "blob": "efbf8fef54b5b3c84b8f8686379870d57a72bf52",
+        "sha256": "397fc00d0f9e7af0151c11b05bda173db547f88be32fbb49d8ac5596f4045bd2",
+        "bytes": 7143
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/event/seal.ts",
+        "blob": "92fb956062247720c457eb443e0f271a04261a44",
+        "sha256": "64fa8568bb118d3b838961e46a5b679381f4966db203629c517075e781e9a9f2",
+        "bytes": 14927
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/event/sql.ts",
+        "blob": "3066a57d268b02190d7e4a4bedac944fb6ae6e28",
+        "sha256": "0598a4763030fb7c1441d7e3302dd350e847b4f182cfc03c5e786ef385220fd7",
+        "bytes": 927
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/global.ts",
+        "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+        "sha256": "385f04e29c01cfa0bb6c98ba483e22b271066b263d6fac74a88a86cf078ac790",
+        "bytes": 2166
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/integration.ts",
+        "blob": "397b744002ef9a1ceb2b5ebfcbeb4093849f2b3c",
+        "sha256": "377ff1e7ae91ec2b1bd40aad198fbdf55b3ee302ded01c7729fe933630b2c8e3",
+        "bytes": 23611
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/session/event.ts",
+        "blob": "4f5538d256c25f80876908310a3b2cf939a80f9d",
+        "sha256": "e753696fa59fa802a0334788846d179015a30c1b82c6f2919bbcab607db47aa3",
+        "bytes": 112
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/session/input.ts",
+        "blob": "b388aed6e9e88d07e820616f8ed50818534c83db",
+        "sha256": "54020894518820e973f935215691bf2619f078c86e640cbef9afbc905b02c942",
+        "bytes": 14744
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/session/message.ts",
+        "blob": "2ebbdd92ca92b56c81c57669e5edb4a38ceda36c",
+        "sha256": "a183a3e5141e192b13a507bbefe19684fb63e8c55e60811453d7f77960b1a1d3",
+        "bytes": 94
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/src/session/sql.ts",
+        "blob": "21869bee5cb20bade164c2ead9cec921f7beab28",
+        "sha256": "96602c0835863cdf6fedb0003bd8e3deeb53968f4467874fb372be2333aa4662",
+        "bytes": 7609
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/core/test/session-persistence.test.ts",
+        "blob": "3874bd6fc1e6fa9329658bdd912ecf447d307530",
+        "sha256": "4f67b28caa868b7137e9a18a7acf433101028e81b8477f4b6b9822e5fe6b9bc5",
+        "bytes": 17552
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/protocol/src/groups/config.ts",
+        "blob": "45c90cf87ab5a587c378aa2e61c2d97996835a0d",
+        "sha256": "f86c534fc957edb9bc4a19d38e89a09c9482d06a63a6e79935c297d070ed01b6",
+        "bytes": 3736
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/protocol/src/groups/credential.ts",
+        "blob": "23c549e2806d9c5a1d5187ce6d341640cc35ae8a",
+        "sha256": "9c1a5962a9ea3e8fce8f5c7aeb85cefde7bc30891d00230d7fc6c3c649fb67b0",
+        "bytes": 1439
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/protocol/src/groups/event.ts",
+        "blob": "fd237077e949ffd4d7453e1c1e09b6d3a833b380",
+        "sha256": "2c9dced0b41d0ea55d97361273dd1f4bb6fc4d295c3927a2905c6a7deefe7e22",
+        "bytes": 2257
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/protocol/src/groups/integration.ts",
+        "blob": "14d98becffeda67939dbf5d87f0b63cfbd2e70ba",
+        "sha256": "07d62144b0b00aa08f1c43fb3a52388b6fd1dee07881d3d0d22a701b9fc0f57f",
+        "bytes": 7681
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/protocol/src/groups/session.ts",
+        "blob": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+        "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+        "bytes": 30629
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/schema/src/session-event.ts",
+        "blob": "3a4a13afdcadfca857415de1cbaa7efe1e4411e5",
+        "sha256": "95e491153b00b10877eae4bbf980ba10a8501c6dccd3c9bb94e538e39240fd3e",
+        "bytes": 15647
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/schema/src/session-message.ts",
+        "blob": "7d5c2866f2a2ad6de9e058bfb447cd9d3fdc852c",
+        "sha256": "afd006fa249a3f3cfa9d5ebfcf2c6474a8ec1a2bb0ee40b661cfa9592e1e893a",
+        "bytes": 8666
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/server/src/handlers/credential.ts",
+        "blob": "08007dd56e73cfeec007509e073613c1e528c2af",
+        "sha256": "ed4d52333c3fdb307c1419728b290231ad91581223c05b652b75251d16b4ab4e",
+        "bytes": 1289
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/server/src/handlers/event.ts",
+        "blob": "6992b3105f23e77ff7997d7c61d6025eab4ddbdb",
+        "sha256": "c7afc21f7b2b1697cc91856891fd875cc90fe18cab8b4c5bab17b046231f5adb",
+        "bytes": 3939
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/server/src/handlers/integration.ts",
+        "blob": "0eb75bff9d589c22795ca235b7a6cb24cd95108a",
+        "sha256": "f557b26f8f989ed47826c7ce4f26fd1ab2924b2fed7f7b73cd2e3e5e8e473751",
+        "bytes": 5677
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "packages/server/src/handlers/session.ts",
+        "blob": "12e8fc632a567d30c275ae5a83673a3dd4d73a78",
+        "sha256": "945eb380300bf45fb4a895028b4d3faeb0e23c118c9a4c6069bec01f11d1f5f4",
+        "bytes": 29133
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+        "path": "script/module-registry.json",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "bytes": 4129
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": ".github/workflows/release-cli.yml",
+        "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+        "sha256": "739cec4e17ad1f7345d2895d436ca065d5eebced3c27e9d293114b9d95e0fff2",
+        "bytes": 16396
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": ".github/workflows/release-desktop.yml",
+        "blob": "3e7284d3dab5668379adfe9a9e184f6d7006cb0e",
+        "sha256": "a547c551d7964bb51a63db253223f150f62ae0befd5f9f2acd45802807a05761",
+        "bytes": 28082
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "apps/desktop/src/main/draft-store.ts",
+        "blob": "e58fd51a9848ef504d6469c16f5eff1a448f6c39",
+        "sha256": "6f3edc0c6e5cd6898db52f28c4a2f06100fa69ccabff2f777787a89a81fc969a",
+        "bytes": 3107
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "apps/desktop/src/main/index.ts",
+        "blob": "2ca0ba759f1352b462c290cada44cd90605bf195",
+        "sha256": "8549a6e8121cadcccdedcfe5e62511b9f34178a31f8172f264553ffe38269e43",
+        "bytes": 26729
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "apps/desktop/src/main/ipc.ts",
+        "blob": "9741a974a2e82f824bbe36610ca7077fc2c527f6",
+        "sha256": "8e2607a750fc516e1219100911e7e6e4c9b249de84e2910230278b7a3f90d754",
+        "bytes": 16678
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "apps/desktop/src/main/store-writes.ts",
+        "blob": "abe2b6a24118a132fcb2d788ff63dee6b46bd843",
+        "sha256": "25b7f2971c1bf4bea3bd7b61c0cc8d679c283132ea085cd4c77f8719e05715fa",
+        "bytes": 1733
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "apps/desktop/src/main/window-flush.ts",
+        "blob": "b222149f1511716cf51a31565a926a448cc8e691",
+        "sha256": "057e7cdb6622b8f08306d140dbc504fc163c2b5e7d9996f08d1ef450cb0bc626",
+        "bytes": 2193
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "apps/desktop/src/preload/index.ts",
+        "blob": "53abf5e4d2b1bd1c5186cf213f34c7701c2ce19e",
+        "sha256": "a2a90f213bfe5810ac50819dbf5b891d808e2fdcba92de0cd4df92732ecf7bb5",
+        "bytes": 17238
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/app-shell/src/context/prompt-state.ts",
+        "blob": "52b3e7c7857a3791bc901f4e944def909dfef15e",
+        "sha256": "ec7b1f577acbae664b48cf07bc14ee6c006bad4d7b0efa144dfb9793eb06b1f9",
+        "bytes": 8591
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/app-shell/src/utils/draft-store.ts",
+        "blob": "1b1e36a5e19cd0c8a210d6d404a854521d0c3dd8",
+        "sha256": "f824a8976a422bb8122a1b77b2ca7c148e1ab6071c9ed12f9593027420906923",
+        "bytes": 6719
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/credential.ts",
+        "blob": "3161ca0d7f1e4c68a372acb97234eab80a9024b2",
+        "sha256": "d091c6c02c5ba51b930ac55cf8ca473d048f8b336e9dccf310e2c2f6f978b2e8",
+        "bytes": 12749
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/credential/cipher.ts",
+        "blob": "7266b5c695e9cc0213dbf2bd7f741c4f610c033d",
+        "sha256": "200d4840acfb32e37534cc7fb1c8e6d0778f3e205e0a198da46a5823666d4447",
+        "bytes": 6875
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/credential/sql.ts",
+        "blob": "e9f6bb0f3a7e8ed97bcc844ceafdb4a36aa4e7f7",
+        "sha256": "5681c0d2cd2220023b4e41e22b2aafd9c2cb0876504df2cd9440570aa52a8418",
+        "bytes": 1243
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/database/database.ts",
+        "blob": "8206433cc2402add027407ebaaf3995e181948cd",
+        "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1",
+        "bytes": 3070
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/event/seal.ts",
+        "blob": "92fb956062247720c457eb443e0f271a04261a44",
+        "sha256": "64fa8568bb118d3b838961e46a5b679381f4966db203629c517075e781e9a9f2",
+        "bytes": 14927
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/event/sql.ts",
+        "blob": "3066a57d268b02190d7e4a4bedac944fb6ae6e28",
+        "sha256": "0598a4763030fb7c1441d7e3302dd350e847b4f182cfc03c5e786ef385220fd7",
+        "bytes": 927
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/global.ts",
+        "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+        "sha256": "385f04e29c01cfa0bb6c98ba483e22b271066b263d6fac74a88a86cf078ac790",
+        "bytes": 2166
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/integration.ts",
+        "blob": "397b744002ef9a1ceb2b5ebfcbeb4093849f2b3c",
+        "sha256": "377ff1e7ae91ec2b1bd40aad198fbdf55b3ee302ded01c7729fe933630b2c8e3",
+        "bytes": 23611
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/core/src/session/sql.ts",
+        "blob": "21869bee5cb20bade164c2ead9cec921f7beab28",
+        "sha256": "96602c0835863cdf6fedb0003bd8e3deeb53968f4467874fb372be2333aa4662",
+        "bytes": 7609
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/protocol/src/groups/credential.ts",
+        "blob": "23c549e2806d9c5a1d5187ce6d341640cc35ae8a",
+        "sha256": "9c1a5962a9ea3e8fce8f5c7aeb85cefde7bc30891d00230d7fc6c3c649fb67b0",
+        "bytes": 1439
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/protocol/src/groups/event.ts",
+        "blob": "fd237077e949ffd4d7453e1c1e09b6d3a833b380",
+        "sha256": "2c9dced0b41d0ea55d97361273dd1f4bb6fc4d295c3927a2905c6a7deefe7e22",
+        "bytes": 2257
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/protocol/src/groups/integration.ts",
+        "blob": "14d98becffeda67939dbf5d87f0b63cfbd2e70ba",
+        "sha256": "07d62144b0b00aa08f1c43fb3a52388b6fd1dee07881d3d0d22a701b9fc0f57f",
+        "bytes": 7681
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/protocol/src/groups/session.ts",
+        "blob": "e1eb2c953daf8022322746dfa92c17d4691f4e3d",
+        "sha256": "c3eda539c02b7bd3f363852298da9357b1b279b140e4a0d22608899ebb70e0eb",
+        "bytes": 30629
+      },
+      {
+        "repository": "gustavomhss/hugr-orchestra",
+        "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "path": "packages/server/src/handlers/session.ts",
+        "blob": "e03a7368654ee27135efa314087f3251178b8507",
+        "sha256": "5a7e3ea4a2f24d1f50a72acd6a69a0e3b7802d891e7297bc82080925c752f29b",
+        "bytes": 29190
+      }
+    ],
+    "pinScope": "Observed contracts, producer owners and public persistence/launcher interfaces. This list is not claimed to enumerate every transitive dependency in a future build; exact workflow source review must close its command/action/helper read set.",
+    "absentPaths": {
+      "readAt": "6abfe2213ec734f860174075da3e924512a34cce",
+      "workflowDirectoryEntries": 48,
+      "workflow": ".github/workflows/modular-data-lifecycle-linux.yml",
+      "companionParent": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+      "continuityToObservedSourceDisjoint": true
+    },
+    "codeOrRuntimeAdded": false
+  }
+}

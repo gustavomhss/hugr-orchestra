@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "status": "DRAFT_FOR_INDEPENDENT_REVIEW_NO_IMPLEMENTATION",
+  "title": "Read-only Linux admission of the concrete predecessor release artifacts before 90-B pair ratification",
+  "repository": "gustavomhss/hugr-orchestra",
+  "observedProduct": {
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "parents": [
+      "798e6d5d7431b019504424d93a5a2b839907e90d"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+  },
+  "centralPreimage": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+    "bytes": 432250
+  },
+  "reason": "The predecessor metadata and tags are verified, but the actual payloads and AppImage launcher have not been inspected. The approved fresh build removes the AppImage default sandbox-disabling argument; the production configuration lacks that override. Determine the original bytes and compatibility constraints before ratifying four cross-version cells or spending a full production build.",
+  "relationship": {
+    "proposalBlob": "88907ab6fff2981145e833e052be2fa238fe3055",
+    "proposalSha256": "76a261762cd479ca4ee9ef91de72ed230b4494789f9161565ffa6126e8069a9b",
+    "full90BStatus": "DRAFT; no predecessor pair or lifecycle runtime is yet ratified.",
+    "claim": "Artifact data inspection only. This does not qualify launch, sandbox operation, upgrade, downgrade, persistence or restore."
+  },
+  "writers": {
+    "freeze": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+        "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+        "bytes": 432250,
+        "operation": "Append this bounded preflight permission before authoring its temporary workflow."
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+        "mode": "100644",
+        "operation": "Retain this exact reviewed companion."
+      }
+    ],
+    "qualificationOnly": [
+      {
+        "path": ".github/workflows/modular-predecessor-inspect.yml",
+        "mode": "100644",
+        "branch": "modular-predecessor-inspect",
+        "operation": "A single-workflow Q directly over the reviewed P. All helper code is embedded and materialized under runner temporary directories; no product file changes or integration of the inspection workflow."
+      }
+    ],
+    "product": []
+  },
+  "sourceAdmission": "Require expected repository, exact closed branch, push event after=actual Q=checkout HEAD, single parent=P, P/tree/base/freeze ancestry and the one-file Q delta. Bind all inspected release and tag records to the frozen identities below and preserve the entire tracked checkout.",
+  "predecessor": {
+    "version": "0.3.9",
+    "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+    "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+    "cli": {
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "annotatedTag": "25eb67ac6ee07779fcc3aaa31c114717ce151894",
+      "publishedAt": "2026-11-30T19:39:53Z",
+      "draft": false,
+      "prerelease": false
+    },
+    "desktop": {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+      "publishedAt": "2026-11-30T19:41:12Z",
+      "draft": false,
+      "prerelease": false,
+      "appId": "ai.hugr.orchestra"
+    },
+    "validationReceiptSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+    "assets": [
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150447,
+        "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+        "bytes": 127246875,
+        "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/orchestra-0.3.9-linux-x64-baseline.tar.gz",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150827,
+        "name": "SHA256SUMS",
+        "bytes": 852,
+        "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/SHA256SUMS",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150913,
+        "name": "VALIDATION.json",
+        "bytes": 85725,
+        "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/VALIDATION.json",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150928,
+        "name": "models-api.json",
+        "bytes": 6898484,
+        "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-api.json",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150946,
+        "name": "models-inputs.json",
+        "bytes": 314,
+        "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-inputs.json",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151442,
+        "name": "orchestra-desktop-linux-amd64.deb",
+        "bytes": 294917192,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151450,
+        "name": "orchestra-desktop-linux-x86_64.AppImage",
+        "bytes": 381703227,
+        "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.AppImage",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151446,
+        "name": "orchestra-desktop-linux-x86_64.rpm",
+        "bytes": 258844381,
+        "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.rpm",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153736,
+        "name": "SHA256SUMS",
+        "bytes": 889,
+        "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/SHA256SUMS",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153772,
+        "name": "VALIDATION.json",
+        "bytes": 85725,
+        "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/VALIDATION.json",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153824,
+        "name": "models-api.json",
+        "bytes": 6898484,
+        "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-api.json",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153935,
+        "name": "models-inputs.json",
+        "bytes": 314,
+        "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-inputs.json",
+        "verification": "GitHub release metadata observed; binary/JSON payload bytes have NOT been downloaded or verified."
+      }
+    ]
+  },
+  "operations": {
+    "acquisition": "GET the exact original public metadata and assets. Independently compute full byte count/SHA256 for all 12 declared assets, including both checksum/VALIDATION copies and model manifests. Restrict authorization to api.github.com and never forward it to redirected public object storage. Fail on missing, changed, duplicate or unexpected identities.",
+    "validation": "Parse the actual SHA256SUMS and VALIDATION.json files as data. Require the annotated tags' receipt digest, actual source/version and the declared CLI/Desktop targets and asset/model associations using the original public manifest schemas. No guessed schema, substituted receipt or metadata-only pass.",
+    "archiveSafety": "List and validate members before extraction, with bounded expansion and contained new private destinations. Reject traversal, absolute/duplicate entries, unsafe symlink/hardlink targets, device files and undeclared extract paths. Preserve mode, size and byte identity. Reader tools operate on files as data.",
+    "cli": "Inspect the original tar archive membership, executable ELF architecture and package/resource manifest. Do not run the CLI, its installer, scripts, shared libraries or --version.",
+    "desktop": "Inspect the actual deb/rpm metadata, package scripts as text, archive resources and AppImage filesystem/launcher as data. No package install, package script execution, mount, AppImage execution, --appimage-extract/--appimage-offset invocation or extracted app launch. Use an independent image/filesystem reader for AppImage inspection and retain the exact launcher bytes/hash and its relevant static argument construction.",
+    "appimage": "A conclusively sandbox-disabling launcher is reported as a compatibility blocker, with actual data evidence. If its behavior cannot be established from the original static bytes, report UNRESOLVED; do not call it safe or execute it as part of inspection. Preserve original binaries byte-for-byte.",
+    "environment": "Ubuntu Linux GitHub Actions, Node 24.15.0 and only explicitly reviewed system archive/ELF/package reader tools. No Bun dependency installation, build, model request, app user, credential, data mutation, registry publication or product code import.",
+    "outcome": "Inspection may complete successfully while reporting a real compatibility blocker. Separate transport/data-validation status from supportsProposedLifecyclePair, which remains unratified. A blocker or unresolved launcher prevents assuming that all four future cells are supportable."
+  },
+  "budgets": {
+    "jobMinutes": 20,
+    "metadataResolutionMilliseconds": 30000,
+    "artifactAcquisitionMinutes": 12,
+    "individualReaderMilliseconds": 60000,
+    "allReadersMinutes": 5,
+    "journeyRetries": 0,
+    "requirements": "No per-artifact reset of whole acquisition/read budgets. Check the clock before and after commands and before outcome; preserve first failure and run cleanup regardless."
+  },
+  "retention": {
+    "public": "Record actual run/Q/P/tree, tag/release/asset identities, independent bytes/digests, decoded manifest checks, closed member summaries and exact public launcher/metadata excerpts needed to review the finding. Do not retain downloaded gigabyte payloads as duplicate CI artifacts.",
+    "private": "Downloaded binaries and extraction workspace stay in an owned private RUNNER_TEMP subtree and are removed after inspection. No tokens, environment dumps or signed download URLs are retained.",
+    "teardown": "Require restored tracked checkout and no owned reader processes; clean temporary payloads after evidence extraction, preserve first failure and record cleanup failures separately."
+  },
+  "review": "Exact helper, download/reader commands, origin handling, schema validation and wrapper require independent review before Q creation. This read-only preflight may run before final P is fixed; it never consumes the reserved final cold/fresh attempts and has its own source identity.",
+  "after": "Use actual inspection evidence to accept or revise the proposed 90-B pair and scope through the normal source freeze. Any packaging correction or different predecessor must preserve original evidence and receive its own concrete review. No existing sandbox, guard or compatibility requirement is weakened."
+}

@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "status": "DRAFT_FOR_INDEPENDENT_REVIEW_NO_IMPLEMENTATION",
+  "title": "Consume real existing PR guard approval in the final installed Linux instrument",
+  "repository": "gustavomhss/hugr-orchestra",
+  "observedProduct": {
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "parents": [
+      "798e6d5d7431b019504424d93a5a2b839907e90d"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+  },
+  "centralPreimage": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+    "bytes": 432250
+  },
+  "problem": {
+    "actualFinding": "The approved fresh instrument invokes check:guards as a standalone command. The runner reads approved rule IDs only from its invocation environment; it never resolves PR labels. Seven protected paths differ from the fixed current dev base, so the standalone invocation cannot honor a real reviewer label.",
+    "changedProtectedPaths": [
+      {
+        "path": "script/check-module-admission.ts",
+        "before": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "after": "f006475c215e91bd3638b63f144108f7cc722c0e",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "before": "27b1bcc6ac49ca77ad445da0e973463025c78539",
+        "after": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "before": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "after": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      },
+      {
+        "path": "script/godfile.ts",
+        "before": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+        "after": "2118b1a67fc7f60aae41cefbaf28e6218a61375d",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      },
+      {
+        "path": "script/spawn-allowlist.json",
+        "before": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+        "after": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      },
+      {
+        "path": "script/guards/rules/local-tests-escape.toml",
+        "before": "99c1befc806dfdd571c197c3851520feb2374978",
+        "after": "d743ed63a7453c002fd06ab0c5524fc50fd33685",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      },
+      {
+        "path": "script/guards/rules/protected-paths.toml",
+        "before": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+        "after": "1e6340143a7f4f72882663049c4046048d3b3327",
+        "beforeMode": "100644",
+        "afterMode": "100644"
+      }
+    ],
+    "currentCallSite": ".github/workflows/modular-final-installed-linux.yml / jobs.instrument / Repository guards",
+    "scope": "The full cold workflow has no check:guards callsite. This correction is limited to the installed instrument; it adds no reviewer privilege, automatic label, exception or narrowed guard."
+  },
+  "sourceAuthority": {
+    "officialPrWorkflow": ".github/workflows/guards.yml",
+    "sameIntendedRules": "Current approval labels, latest application events and current write/maintain/admin permission establish each rule. The plain label means protected-paths. The resolver must verify actual current PR head/base identity before any approval is consumed.",
+    "existingMergeOwner": "packages/script/src/guard-merge-approvals.ts",
+    "mergeOwnerLimit": "The existing helper intentionally permits only conventional reviewed dev merge pushes. Do not impersonate that origin, alter its eligibility rules, reuse a closed merged PR for an unrelated candidate, or change its product source.",
+    "pins": [
+      {
+        "scope": "base",
+        "path": "script/guards/config.toml",
+        "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+        "mode": "100644",
+        "bytes": 884
+      },
+      {
+        "scope": "base",
+        "path": "script/guards/diff.ts",
+        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+        "mode": "100644",
+        "bytes": 7910
+      },
+      {
+        "scope": "base",
+        "path": "script/guards/rule.ts",
+        "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+        "mode": "100644",
+        "bytes": 10290
+      },
+      {
+        "scope": "base",
+        "path": "script/guards/engine.ts",
+        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+        "mode": "100644",
+        "bytes": 5573
+      },
+      {
+        "scope": "base",
+        "path": "script/guards/run.ts",
+        "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+        "mode": "100644",
+        "bytes": 11882
+      },
+      {
+        "scope": "base",
+        "path": ".github/workflows/guards.yml",
+        "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+        "mode": "100644",
+        "bytes": 2743
+      },
+      {
+        "scope": "current",
+        "path": "packages/script/src/guard-merge-approvals.ts",
+        "blob": "72754f320d74ba2c7a8a206210077100e9aaf613",
+        "mode": "100644",
+        "bytes": 15314
+      },
+      {
+        "scope": "base",
+        "path": "script/guards/rules/protected-paths.toml",
+        "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+        "mode": "100644",
+        "bytes": 1169
+      }
+    ]
+  },
+  "writers": {
+    "freeze": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+        "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+        "bytes": 432250,
+        "operation": "Append a bounded amendment before source authorship."
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+        "mode": "100644",
+        "operation": "Retain this exact reviewed companion."
+      }
+    ],
+    "product": [
+      {
+        "path": ".github/workflows/modular-final-installed-linux.yml",
+        "mode": "100644",
+        "operation": "Modify the reviewed not-yet-integrated workflow only: instrument job read permissions, materialization of the reviewed temporary resolver, the complete Repository guards step and strict aggregate admission of its receipt.",
+        "reviewedPreimage": {
+          "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+          "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+          "bytes": 60354
+        },
+        "allowedOtherEdits": "Only receipt extraction and rejection checks in the existing aggregate for this guard decision; preserve every other helper, source pin, canonical producer/consumer call, trigger, deadline, required platform, packaging/sandbox policy and result."
+      }
+    ],
+    "qualificationOnly": [
+      {
+        "path": ".github/workflows/modular-final-approval-check.yml",
+        "mode": "100644",
+        "branch": "modular-approval-check",
+        "operation": "A separate reviewed Q with this one added workflow over an admitted P that contains the final resolver source. Pure resolver controls run on Linux with injected GET transport; the actual base engine also runs against the real P with no approvals. This temporary workflow is not integrated into product and is not a reserved final run."
+      }
+    ],
+    "existingProductCodeOrRules": []
+  },
+  "eligibility": {
+    "repository": {
+      "fullName": "gustavomhss/hugr-orchestra",
+      "id": 1405035578
+    },
+    "candidate": "Use real event/checkout/plan-admitted P and tree, never a parent relabeled as the run. Verify both the qualification ref and live dev still bind the source/fixed base. Preserve existing optional explicit dispatch identity checks; dispatch alone grants no approval.",
+    "pr": "GET all associated PRs for the actual P. Accept exactly one current open PR whose individual API record has head.sha=P, head repository/id equal this repository, base repository/id equal this repository, base.ref=dev and base.sha equal the fixed live base. Record actual head.ref; no branch-name guess is authority. A closed, merged, fork, foreign, wrong-source or wrong-base PR grants nothing. Ambiguous matching PRs or inconsistent API data fail resolution.",
+    "absence": "A valid complete response with no matching PR or no current valid labels returns an empty approval set and still runs the entire guard. An unreviewed protected change remains red.",
+    "approval": "Read current issue labels and complete issue events. Consider only the exact plain alias or guardrail-approved:<one valid rule-id>. Reject empty/lookalike/comma-injecting suffixes; invalid labels never add a rule. Require the latest application event, a real actor login/id, the matching permission endpoint actor identity and current write, maintain or admin permission. Cache permissions only within this resolution.",
+    "raceChecks": "Immediately before returning grants, re-read the individual PR, the labels and latest application events; reject changed source/base/PR identity and revoke grants whose label disappeared or was reapplied by another/latest actor. The final workflow completion still checks the fixed source/base.",
+    "transport": "Only bounded GETs to the fixed GitHub API origin and repository paths. Preserve strict pagination checks and a 30-second whole resolver deadline. Reject redirects, incomplete pagination, malformed JSON/shape, identity mismatches and HTTP/timeouts; no error may grant approval. Do not emit tokens, request headers or arbitrary response bodies."
+  },
+  "invocation": {
+    "runtime": "Temporary reviewed .mjs helper under RUNNER_TEMP, Node 24.15.0 as the existing job supplies. Its injectable transport exists as a pure function parameter for isolated controls, with no production fixture flag or environment override.",
+    "permission": "The instrument receives only the read permissions required for PRs/issues/metadata, alongside its existing read access. GH_TOKEN is scoped to the resolver invocation and removed from the guard engine's environment. No API mutation or label application exists.",
+    "baseEngine": "Archive the complete script/guards directory from the exact fixed base into a new private temporary directory. Require that base engine and its --cwd support; no candidate-engine fallback. Run that immutable engine against the actual checkout and exact base, with the complete original diff and rules.",
+    "exitPreservation": "Always run the full base engine even when resolution fails, supplying no approvals on failure. Pass only resolver-established rule IDs for that one engine invocation. Do not persist approval environment state. Retain separate resolver and engine exits; either failure makes the job fail. Keep pipefail and the original complete guard log.",
+    "receipt": "Record repository/id, actual P/tree/base/ref, run/attempt/job, selected PR/head/base, applied label/event/actor/permission observations, approved rule IDs and both actual exits. Retain only normalized errors. The aggregate must bind the receipt to its exact run/source and reject absent/wrong-source/error/inconsistent approval evidence."
+  },
+  "controls": {
+    "positive": [
+      "Unique open same-repository PR at exact P/base",
+      "Plain protected-paths alias and exact qualified rule",
+      "Current write, maintain and admin actor permissions",
+      "Valid applications on later complete API pages"
+    ],
+    "negative": [
+      "No associated matching PR or absent label: no grant",
+      "Closed/merged/fork/foreign/wrong-head/wrong-base PR: no grant",
+      "Multiple matching PRs or contradictory individual PR: hard failure",
+      "Latest unauthorized reapplication overrides an earlier authorized event",
+      "Removed label or changed event during recheck revokes the grant",
+      "Actor ID/login mismatch or read-only permission: no grant",
+      "Empty/malformed/lookalike/comma-injecting label: no grant",
+      "Unexpected redirect/origin, incomplete pagination, invalid JSON/shape and deadline: failure",
+      "Actual protected-path engine run without approvals reports the real protected changes and remains failed"
+    ],
+    "limits": "Positive injected-transport cases exercise only the resolver function and cannot clear the actual product guard. Never send fabricated approval IDs to the real candidate gate. Control fixtures do not modify process globals, original guard rules, source identities or runtime policy.",
+    "runtimeScope": "Scoped controls only, source/helper/wrapper independently reviewed before creating the Q ref. Preserve the 30-second production resolution bound; do not increase any existing final job/step deadline. Teardown and tracked-state preservation are required."
+  },
+  "nonGoals": [
+    "No automatic approval, label, review or merge.",
+    "No modification of official PR guards or existing merge approval helper.",
+    "No suppression, warning-only mode, path narrowing, candidate-engine fallback or arbitrary supplied approval list.",
+    "No claim that a source review or injected fixture is a real protected-path approval."
+  ],
+  "integration": "Review exact source and scoped controls, integrate the amended fresh workflow and already-reviewed cold workflow before fixing final P. A real authorized reviewer must apply the existing approval to the concrete final PR; root will request that only once the source/scoped packet is ready. No heavy final ref is created by this draft."
+}

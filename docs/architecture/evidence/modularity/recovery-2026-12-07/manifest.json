@@ -110,6 +110,21 @@
       "bytes": 47041
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-data-lifecycle-linux.json",
+      "sha256": "76a261762cd479ca4ee9ef91de72ed230b4494789f9161565ffa6126e8069a9b",
+      "bytes": 82224
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+      "sha256": "87d337734c01bf3a9522570891693b0320538ceb08562243bdd4f15ed632dd62",
+      "bytes": 13928
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
+      "bytes": 14261
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-reader-corrected.json",
       "bytes": 10042,
       "sha256": "1d2dba58d2c127b02dbe09a4145edf78d1a3d6281504a283cd327405c11e8d30"
