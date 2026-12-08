@@ -70,7 +70,7 @@
 .actions-page .inspector-body, .actions-page .wf-drawer-list { overscroll-behavior: contain; scrollbar-width: thin; min-inline-size: 0; padding: 16px 18px 20px; overflow: auto; scroll-padding-block: 12px; }
 .actions-page .wf-drawer-list { min-block-size: 0; flex: 1; }
 .actions-page .inspector-body pre, .actions-page .inspector-body code { max-inline-size: 100%; overflow: auto; overflow-wrap: anywhere; }
-.actions-page .inspector-body dl, .actions-page .job-inspector .wf-kv { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px 12px; margin-block: 18px; }
+.actions-page .inspector-body dl, .actions-page .job-inspector .wf-kv { display: grid; grid-template-columns: minmax(0, min(82px, 40%)) minmax(0, 1fr); gap: 10px 12px; margin-block: 18px; }
 .actions-page .inspector-body dt, .actions-page .job-inspector .wf-kv dt { overflow-wrap: anywhere; color: var(--actions-dim); }
 .actions-page .inspector-body dd, .actions-page .job-inspector .wf-kv dd { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
 .actions-page .step-row { display: flex; align-items: center; gap: 8px; min-inline-size: 0; padding: 9px 0; border-block-end: 1px solid var(--actions-line); }
@@ -121,7 +121,7 @@
   .actions-page .graph-layout.with-inspector, .actions-page .log-layout { flex-direction: column; }
   .actions-page .job-inspector { inline-size: 100%; border-inline-start: 0; border-block-start: 1px solid var(--actions-line); }
   .actions-page .log-jobs { display: flex; inline-size: 100%; overflow-x: auto; border-inline-end: 0; border-block-end: 1px solid var(--actions-line); }
-  .actions-page .log-job { inline-size: auto; flex: none; }
+  .actions-page .log-job { inline-size: auto; max-inline-size: 100%; flex: none; }
 }
 @media (max-width: 400px) {
   .actions-page .actions-detail { padding-inline: 10px; }
