@@ -57,6 +57,18 @@ describe("strict config admission", () => {
       if (Exit.isSuccess(result)) expect(result.value?.info.providers?.custom?.request?.body).toEqual({ vendor_option: true })
     }),
   )
+  it.live("accepts retired sharing keys for compatibility without making them effective", () =>
+    Effect.gen(function* () {
+      const valid = yield* read('{"share":"disabled","enterprise":{"url":"https://example.invalid"},"permissions":[{"action":"bash","resource":"*","effect":"deny"}]}')
+      expect(Exit.isSuccess(valid)).toBe(true)
+      if (Exit.isSuccess(valid)) {
+        expect(Object.keys(valid.value?.info ?? {})).not.toContain("share")
+        expect(Object.keys(valid.value?.info ?? {})).not.toContain("enterprise")
+        expect(valid.value?.info.permissions).toEqual([{ action: "bash", resource: "*", effect: "deny" }])
+      }
+      expect(Exit.isFailure(yield* read('{"share":"disabled","permissons":[]}'))).toBe(true)
+    }),
+  )
   it.live("validates current permission rules embedded in a legacy config", () =>
     Effect.gen(function* () {
       const valid = yield* read('{"permission":{"bash":"deny"},"permissions":[{"action":"read","resource":"*","effect":"ask"}]}')

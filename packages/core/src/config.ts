@@ -196,6 +196,13 @@ const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: stri
     path: filepath, message: `${filepath}: duplicate configuration properties at offsets ${duplicates.join(", ")}`,
   })
 
+  // Retired sharing settings are not effective access controls. Preserve compatibility without logging values.
+  const retired = ["share", "enterprise"].filter((key) =>
+    typeof input === "object" && input !== null && Object.hasOwn(input, key))
+  if (retired.length) yield* Effect.logWarning("Retired configuration properties have no effect", { path: filepath, properties: retired })
+  const currentInput = retired.length && typeof input === "object" && input !== null
+    ? Object.fromEntries(Object.entries(input).filter(([key]) => !retired.includes(key)))
+    : input
   const legacy = ConfigUpgrade.needsUpgrade(input)
   const strictOptions = { ...decodeOptions, onExcessProperty: "error" } as const
   const info = yield* (
@@ -210,9 +217,9 @@ const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: stri
             return yield* decodeInfo({ ...info, permissions: rules.length ? rules : undefined })
           })),
         )
-      : decodeInfo(input)
+      : decodeInfo(currentInput)
   ).pipe(Effect.mapError((error) => new InvalidError({ path: filepath, message: `${filepath}: ${error.message}` })))
-  if (!legacy && Option.isNone(yield* Schema.decodeUnknownEffect(Info, strictOptions)(input).pipe(Effect.option)))
+  if (!legacy && Option.isNone(yield* Schema.decodeUnknownEffect(Info, strictOptions)(currentInput).pipe(Effect.option)))
     return yield* new InvalidError({
       path: filepath, message: `${filepath}: unrecognized configuration property; validate against the current configuration schema`,
     })
