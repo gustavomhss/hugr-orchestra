@@ -84,9 +84,9 @@ let server: { stop: () => Promise<void> } | null = null
 let stopping: Promise<void> | undefined
 const startup = { windowsRestored: false, windows: undefined as typeof import("./windows") | undefined }
 
-const deepLinks = createDeepLinkDelivery(process.argv, (target, urls) => {
+const deepLinks = createDeepLinkDelivery(process.argv, (target, delivery) => {
   const win = BrowserWindow.getAllWindows().find((window) => window.webContents.id === target)
-  return !!win && startup.windows?.sendDeepLinks(win, urls) === true
+  return !!win && startup.windows?.sendDeepLinks(win, delivery) === true
 })
 
 function useEnvProxy() {
@@ -547,7 +547,15 @@ const main = Effect.gen(function* () {
   })
   shutdown.live = liveOwner
   app.once("will-quit", liveLoop.destroy)
-  registerLiveTray({ loop: liveLoop })
+  registerLiveTray({
+    loop: liveLoop,
+    open: (url) => {
+      const win = getLastFocusedWindow()
+      if (!win) return
+      revealWindow(win)
+      emitDeepLinks([url])
+    },
+  })
   // Windows can end an OS session without waiting for renderer flushing. Keep those draft writes synchronous.
   const draftStorage = process.platform === "darwin" ? undefined : yield* Effect.promise(() => import("./draft-store"))
   if (shutdown.promise) return
@@ -567,6 +575,7 @@ const main = Effect.gen(function* () {
       (e) => Effect.runPromise(e),
     ),
     consumeInitialDeepLinks: (target) => deepLinks.consume(target),
+    acknowledgeDeepLinks: (target, id) => deepLinks.acknowledge(target, id),
     getDefaultServerUrl: () => getDefaultServerUrl(),
     setDefaultServerUrl: (url) => setDefaultServerUrl(url),
     isFirstLaunchOnboardingPending,
