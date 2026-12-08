@@ -120,6 +120,7 @@
 .atlas-v2 .atv-note {
   font-size: var(--atv-meta);
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 .atv-eyebrow {
   display: block;
@@ -129,6 +130,7 @@
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.025em;
+  overflow-wrap: anywhere;
 }
 .atv-kind {
   display: inline-flex;
@@ -190,6 +192,7 @@
   color: var(--mx-dim);
   font-size: var(--atv-control);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 .atv-breadcrumb {
   display: flex;
@@ -344,6 +347,7 @@
   margin-block-end: 5px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
 }
 .atv-coverage-grid dt {
   display: flex;
@@ -371,6 +375,7 @@
 .atv-read-identities dd {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 .atv-impact-origin {
   display: flex;
@@ -388,6 +393,8 @@
 }
 .atv-impact-origin strong {
   font-weight: 600;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .atv-impact-origin small {
   margin-inline-start: auto;
@@ -476,6 +483,7 @@
   color: var(--mx-strong);
   font-size: var(--atv-control);
   line-height: 1.5;
+  caret-color: currentColor;
 }
 .atv-search input::placeholder {
   color: var(--mx-dim);
@@ -734,9 +742,12 @@
   flex: 1 1 300px;
   align-items: flex-start;
   gap: 8px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atv-map-footer > p .wf-ic {
   margin-block-start: 2px;
+  flex: none;
 }
 .atv-map-footer > span {
   margin-inline-start: auto;
@@ -868,12 +879,14 @@
   font: 600 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .atv-inspector-heading > .atv-kind > .wf-ic { color: var(--mx-blue); }
 .atv-inspector-heading > code {
   min-inline-size: 0;
   color: var(--mx-dim);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .atv-inspector-path {
   display: -webkit-box;
@@ -884,10 +897,15 @@
 .atv-inspector-heading > .atv-identity {
   margin: 0;
   font-size: var(--atv-meta);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 .atv-inspector .atv-identity > summary {
   min-block-size: var(--atv-control-height);
   padding-block: var(--atv-small);
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
 }
 .atv-inspector-tabs {
   position: sticky;
@@ -966,6 +984,7 @@
   font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
 }
 .atv-inspector-section > p {
   margin-block-end: var(--atv-gap);
@@ -986,7 +1005,9 @@
   border-radius: var(--orchestra-radius-md);
   background: var(--atv-reader-well);
 }
-.atv-reader-reference > .atv-note { display: block; }
+.atv-reader-reference > .atv-note { display: block;
+  line-height: 1.6;
+}
 .atv-reader-reference > .atv-source { padding-block: var(--atv-small); }
 .atv-inspector-context {
   margin-block-start: var(--atv-small);
@@ -1016,6 +1037,8 @@
   inline-size: 100%;
   min-block-size: var(--atv-control-height);
   padding: var(--atv-small);
+  box-sizing: border-box;
+  line-height: 1.5;
 }
 .atv-inspector-actions .atv-note { overflow-wrap: anywhere; }
 .atv-section-title {
@@ -1031,6 +1054,7 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: var(--atv-meta) / 1.5 var(--mx-mono);
+  font-variant-numeric: tabular-nums;
 }
 .atlas-v2 .atv-section-title h3 { margin: 0; }
 .atv-text-action {
@@ -1071,6 +1095,8 @@
   overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .atv-relation-coverage:not([data-atlas-relation-coverage="complete"]) .atv-relation-coverage-label > .wf-ic {
   color: var(--mx-warm);
@@ -1097,6 +1123,8 @@
   margin-block-end: 5px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
+  font-weight: 500;
 }
 .atv-owner-read dd {
   min-inline-size: 0;
@@ -1139,6 +1167,7 @@
   transition:
     color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     background var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  box-sizing: border-box;
 }
 .atv-source:hover {
   color: var(--mx-blue);
@@ -1146,6 +1175,7 @@
 }
 .atv-source > .wf-ic {
   margin-block-start: 2px;
+  flex: none;
 }
 .atv-source > span {
   display: grid;
@@ -1160,6 +1190,7 @@
   font-weight: 500;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
 }
 .atv-source:hover strong {
   color: inherit;
@@ -1167,6 +1198,7 @@
 .atv-source code {
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+  line-height: 1.5;
 }
 .atv-source-context {
   display: -webkit-box;
@@ -1175,6 +1207,7 @@
   overflow: hidden;
   overflow-wrap: anywhere;
   white-space: normal;
+  line-height: 1.6;
 }
 .atv-source > .wf-ic:last-child {
   margin-inline-start: auto;
@@ -1191,6 +1224,8 @@
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   line-height: 1.5;
+  min-inline-size: 0;
+  font-variant-numeric: tabular-nums;
 }
 .atv-source-details:empty { display: none; }
 .atv-source-revision {
@@ -1230,10 +1265,12 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  min-inline-size: 0;
 }
 .atv-fact-heading > .wf-ic {
   margin-block-start: var(--atv-tight);
   color: var(--mx-dim);
+  flex: none;
 }
 .atv-fact-authority {
   display: inline-flex;
@@ -1265,6 +1302,7 @@
   inline-size: 14px;
   block-size: 14px;
   margin-block-start: 2px;
+  flex: none;
 }
 .atv-fact-status {
   display: flex;
@@ -1275,6 +1313,7 @@
   gap: 6px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
 }
 .atv-fact-status[data-state="drift"] {
   color: var(--mx-warm);
@@ -1330,10 +1369,12 @@
   font: 600 var(--orchestra-font-size-3xl) / 1.3 var(--mx-emphasis);
   letter-spacing: -0.015em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .atv-document-title > code {
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+  line-height: 1.6;
 }
 .atlas-v2 .atv-document-lead {
   overflow-wrap: anywhere;
@@ -1377,6 +1418,8 @@
   display: block;
   color: var(--mx-dim);
   font-size: var(--atv-control);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .atv-rule-tier {
   align-self: start;

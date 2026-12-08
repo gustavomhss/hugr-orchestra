@@ -6,15 +6,24 @@
 
 /* Context navigation (mock context.css): the workflow list scrolls on its own so Browse and Project resources stay in view. */
 .actions-page .actions-context { overflow-anchor: none; }
-.actions-page .context-label { min-inline-size: 0; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.actions-page .context-label { min-inline-size: 0; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  line-height: 1.5;
+}
 .actions-page .context-label > span:empty { display: none; }
 .actions-page .context-catalog-list { max-block-size: min(40dvh, 340px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scroll-padding-block: 6px; padding-block: 3px; }
-.actions-page .context-catalog-list .context-origin { flex: none; margin-inline-start: auto; }
+.actions-page .context-catalog-list .context-origin { flex: none; margin-inline-start: auto;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
 .actions-page .actions-nav-item > .actions-icon { inline-size: 14px; block-size: 14px; flex: none; }
 
 /* Run context actions (deployment review) sit at the inline end of the entry header. */
 .actions-page .actions-context-actions:empty { display: none; }
-.actions-page .actions-context-actions { justify-content: flex-end; margin-block-end: 12px; }
+.actions-page .actions-context-actions { justify-content: flex-end; margin-block-end: 12px;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
 /* Narrow (mock collections.css:259-275, mock.css:175): tabs scroll instead of clipping; search takes its own row. */
 @media (max-width: 850px) {
@@ -36,10 +45,15 @@
 }
 
 /* Run jobs in the context sidebar: one line per definition, matrix execution count as a badge (mock real-ci). */
-.actions-page .context-count { flex: none; min-inline-size: 16px; padding: 1px 5px; border-radius: var(--orchestra-radius-xs); background: var(--actions-soft); color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); text-align: center; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.actions-page .context-count { flex: none; min-inline-size: 16px; padding: 1px 5px; border-radius: var(--orchestra-radius-xs); background: var(--actions-soft); color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); text-align: center; font-variant-numeric: tabular-nums; line-height: 1.5;
+  box-sizing: border-box;
+}
 .actions-page .context-jobs .actions-nav-item > span:first-of-type { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* Buttons shrink to their content by default; context items fill the rail so labels truncate only when they must. */
-.actions-page .actions-context .actions-nav-item { min-inline-size: 0; inline-size: 100%; text-align: start; }
+.actions-page .actions-context .actions-nav-item { min-inline-size: 0; inline-size: 100%; text-align: start;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
 
 /* The sidebar consumes width independently of the viewport. */
 @container actions-main (max-width: 760px) {

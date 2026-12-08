@@ -1,26 +1,53 @@
 /* Actions workflow source, matched to the approved Actions mock. */
 .actions-page .detail-source > .source-identity { border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-md); }
-.actions-page .detail-source .source-identity bdi { overflow-wrap: anywhere; }
-.actions-page .detail-source .source-identity code { margin-inline-start: 4px; font-size: var(--orchestra-font-size-xs); }
-.actions-page .detail-source .source-toolbar .source-access { min-inline-size: 0; overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs); }
-.actions-page .detail-source .source-toolbar { background: var(--actions-raised); font-size: var(--orchestra-font-size-sm); }
-.actions-page .detail-source .source-toolbar > span { overflow-wrap: anywhere; flex: 1 1 220px; }
+.actions-page .detail-source .source-identity bdi { overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.actions-page .detail-source .source-identity code { margin-inline-start: 4px; font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.actions-page .detail-source .source-toolbar .source-access { min-inline-size: 0; overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+}
+.actions-page .detail-source .source-toolbar { background: var(--actions-raised); font-size: var(--orchestra-font-size-sm);
+  min-inline-size: 0;
+}
+.actions-page .detail-source .source-toolbar > span { overflow-wrap: anywhere; flex: 1 1 220px;
+  min-inline-size: 0;
+  line-height: 1.5;
+}
 .actions-page .detail-source .source-toolbar form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; min-inline-size: 0; max-inline-size: 100%; }
-.actions-page .detail-source .source-toolbar label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--actions-dim); min-inline-size: 0; max-inline-size: 100%; flex: 1 1 160px; }
-.actions-page .detail-source .source-toolbar label > span { min-inline-size: 0; overflow-wrap: anywhere; flex: none; }
-.actions-page .detail-source .source-toolbar input { flex: 1 1 160px; inline-size: min(160px, 100%); min-inline-size: 0; max-inline-size: 100%; block-size: 34px; color: var(--actions-strong); font-family: var(--mx-mono, monospace); }
-.actions-page .detail-source .source-footer { background: var(--actions-raised); overflow-wrap: anywhere; }
+.actions-page .detail-source .source-toolbar label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--actions-dim); min-inline-size: 0; max-inline-size: 100%; flex: 1 1 160px;
+  line-height: 1.5;
+}
+.actions-page .detail-source .source-toolbar label > span { min-inline-size: 0; overflow-wrap: anywhere; flex: none;
+  font-weight: 500;
+}
+.actions-page .detail-source .source-toolbar input { flex: 1 1 160px; inline-size: min(160px, 100%); min-inline-size: 0; max-inline-size: 100%; block-size: 34px; color: var(--actions-strong); font-family: var(--mx-mono, monospace);
+  caret-color: currentColor;
+  box-sizing: border-box;
+}
+.actions-page .detail-source .source-footer { background: var(--actions-raised); overflow-wrap: anywhere;
+  line-height: 1.6;
+  min-inline-size: 0;
+}
 @media (max-width: 850px) {
   .actions-page .detail-source > .source-identity { padding-inline: 16px; }
 }
 
 /* Align source controls and technical evidence. */
-.actions-page .detail-source .source-toolbar > span > bdi { min-inline-size: 0; font-family: var(--mx-mono, monospace); overflow-wrap: anywhere; }
+.actions-page .detail-source .source-toolbar > span > bdi { min-inline-size: 0; font-family: var(--mx-mono, monospace); overflow-wrap: anywhere;
+  line-height: 1.5;
+}
 .actions-page .detail-source .source-toolbar > div { justify-content: flex-end; }
 .actions-page .detail-source .source-editor:focus-visible { outline-offset: -2px; }
 .actions-page .detail-source .source-footer .wf-kv { margin-block: 12px; }
 .actions-page .detail-source .source-footer > p + p { margin-block-start: 8px; }
-.actions-page .detail-source .source-footer > p[role="alert"] { color: var(--actions-bad); }
+.actions-page .detail-source .source-footer > p[role="alert"] { color: var(--actions-bad);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
 @container actions-main (max-width: 620px) {
   .actions-page .detail-source .source-toolbar > div { flex: 1 1 100%; justify-content: flex-start; }
   .actions-page .detail-source .source-toolbar form { flex: 1 1 100%; }
