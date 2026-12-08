@@ -191,9 +191,24 @@
       "bytes": 29675
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-config-v2.json",
+      "bytes": 12722,
+      "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-controller-v1.py",
       "bytes": 62055,
       "sha256": "1e9e87e09a5047eb6c0888b3e6f22739f3eeaab06c85259d0b77c69141d32d6b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-controller-v2.py",
+      "bytes": 68008,
+      "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-inverse-v2.json",
+      "bytes": 1558,
+      "sha256": "8a1dd04c0d4e1f5876d8cdaffa798d993367f6c66bd904c8c8aa3897137dab39"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-root-freeze.json",
@@ -209,6 +224,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-runtime-v1.json",
       "bytes": 12639,
       "sha256": "44c735e111b37f4057dbbdf15b5be6592cef722839080f303933936fa6fdb249"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-workflow-v2.yml",
+      "bytes": 178866,
+      "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-wrapper-v2.json",
+      "bytes": 13821,
+      "sha256": "b2186a479f091801e4b80ba231c07de2ff234f294aa04abde4e2b60a93bb5d77"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-research-navigation-source.json",
@@ -811,6 +836,11 @@
       "sha256": "6e1673113963c8cd33caf54be6705ee0d0bf55e60581776a6f3f9e4e385e2bc6"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-root.json",
+      "bytes": 7800,
+      "sha256": "2858cf3c6cd2dec7e799dd514bab862b8e2189337bd8ba735a3a8dc8677c66fb"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
       "sha256": "e72f6df756ccf3e4bba796853d3fd131d9e2bf2d6e977e83551248f4d187ae42",
       "bytes": 3388
@@ -1082,8 +1112,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 67328,
-      "sha256": "c7b16437c9da8cecb9e04742b74e7522ccd35c0a7670ae1571ec69f687655fbc"
+      "bytes": 68767,
+      "sha256": "14dc9eeb1d33b65c678cf603b849b7c8b4b1c0afd5da5e174fd216ae9fbc7d07"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

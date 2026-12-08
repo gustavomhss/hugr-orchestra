@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "status": "STATIC_WHOLE_TREE_AND_LITERAL_INVERSES_VERIFIED_RUNTIME_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "runtimeCommit": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+  "runtimeTree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+  "sourceCommit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+  "sourceTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+  "workflowPath": ".github/workflows/modular-backend-navigation.yml",
+  "workflow": {
+    "bytes": 178866,
+    "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+    "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+  },
+  "operation": "Remove only the newly added workflow path from the runtime tree.",
+  "actualInverseTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+  "matchesExactSourceTree": true,
+  "otherPathsUnchangedByApiCompare": true,
+  "payloadPlanSha256": "b91c1e077a2e114d698ae0c107352b2baa6cead52dde6ad8980839bfaa1b5e3b",
+  "controller": {
+    "bytes": 68008,
+    "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+    "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e"
+  },
+  "config": {
+    "bytes": 12722,
+    "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+    "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229"
+  },
+  "partCount": 10,
+  "materializedPayloadBytes": 80730,
+  "wholeControllerLiteralReconstruction": true,
+  "wholeConfigLiteralReconstruction": true,
+  "actualGeneratedReadmeInversePending": true,
+  "refCreated": false,
+  "runtimeExecuted": false
+}

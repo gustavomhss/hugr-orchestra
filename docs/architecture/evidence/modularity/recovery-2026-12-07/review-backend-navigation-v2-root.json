@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "status": "BACKEND_NAVIGATION_V2_BLOCKED_PENDING_RESTRICTED_CORRECTIONS",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": "Root source and wrapper review; no repository source compiled or executed.",
+  "subject": {
+    "q": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+    "tree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+    "workflow": {
+      "path": ".github/workflows/modular-backend-navigation.yml",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 178866,
+      "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+      "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+    },
+    "controller": {
+      "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+      "bytes": 68008,
+      "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d"
+    },
+    "config": {
+      "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+      "bytes": 12722,
+      "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88"
+    },
+    "planSha256": "b91c1e077a2e114d698ae0c107352b2baa6cead52dde6ad8980839bfaa1b5e3b",
+    "pieces": [
+      {
+        "name": "controller.part-000",
+        "bytes": 9000,
+        "sha256": "f0a71414878968e4d607544ad96f3f840999a2b5fcb1e6d4b001045501fde205",
+        "blob": "cc6a3369b6e1e46fb53e86dfef693066841f7a7d"
+      },
+      {
+        "name": "controller.part-001",
+        "bytes": 9000,
+        "sha256": "8d58261c594bf0bb005f4fd7d82923d5f62626d7ea4523f060809cc69ddfb906",
+        "blob": "966c47ab8a4ec789e54d2ccf5b526d298dcc8b8b"
+      },
+      {
+        "name": "controller.part-002",
+        "bytes": 9000,
+        "sha256": "f8c3f45ad6fc118d8d76a85cf0ec660307362fd2c9ae825680fb92582e71c19b",
+        "blob": "a3b47b24a0f83238b16ee93b970a8163098931de"
+      },
+      {
+        "name": "controller.part-003",
+        "bytes": 9000,
+        "sha256": "41dffe9494622483f4e35adb3e9da9d4b8309954658cd0ff2b0b9e6ccf45aaea",
+        "blob": "b3042e78a587166cb1bc20aa5cd3250d21ceb2ae"
+      },
+      {
+        "name": "controller.part-004",
+        "bytes": 9000,
+        "sha256": "34d0f8e2b953a27bad6003d5fd7ecc00cb284e3256f7d9c8007dc580135f0fdc",
+        "blob": "bfbfa68d4cd4217839cc0c79f9de08ae1195d37a"
+      },
+      {
+        "name": "controller.part-005",
+        "bytes": 9000,
+        "sha256": "b2ca5d4bac85f626c6a53bdb28b9fdb4778cac7a02c08b1d49b752fca71b9465",
+        "blob": "c9748172f44c4ed018e0b3fc8dd15f3365470e78"
+      },
+      {
+        "name": "controller.part-006",
+        "bytes": 9000,
+        "sha256": "6474d0195030ec86e2e00a62c0333f91474ec14c24ab9c97344432574e893fe3",
+        "blob": "066c50c93a0397c9e0cf96ffd65cecf697b499ae"
+      },
+      {
+        "name": "controller.part-007",
+        "bytes": 5008,
+        "sha256": "96c7d01b14be90eec7628a7c6d5d9fe09a22054dc4da83fd78d86251801756d3",
+        "blob": "289f53eee041307d44e115040fe6130a6d138df8"
+      },
+      {
+        "name": "config.part-000",
+        "bytes": 9000,
+        "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683",
+        "blob": "18d74348b50e56a32e8ba77474af373497eb7a69"
+      },
+      {
+        "name": "config.part-001",
+        "bytes": 3722,
+        "sha256": "610f5e0efc355ec54022e6c3ea5c24e417e4c247f3285a8a6e623940b719cb94",
+        "blob": "38c71d792bb5c56108442826ddf76eb7556de07f"
+      }
+    ],
+    "runCount": 14,
+    "maxRunCharacters": 15939,
+    "identicalPartTemplates": 10,
+    "frozenInputOverrides": [
+      {
+        "path": "script/module-architecture.json",
+        "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+        "mode": "100644",
+        "bytes": 34513
+      }
+    ],
+    "boundSourceInputs": 45,
+    "boundSourceTrees": 2,
+    "aliases": 34,
+    "deltaSections": {
+      "changed": 8,
+      "unchanged": 48
+    }
+  },
+  "baselineReview": {
+    "blob": "3a80d558dcaff3d111b0c2ab856559f3462081b3",
+    "controller": "dc08b8b0d8fa95c202f9ac4911db4e96a5fe521d",
+    "completePriorControllerRead": true
+  },
+  "sourceReview": {
+    "fullV2PayloadRehashed": true,
+    "changedSections": [
+      "def read_regular(path, cap):",
+      "def own(mode):",
+      "def execute(argv, kind, seconds, expected=0, public=False):",
+      "def physical(entry):",
+      "def run():",
+      "def restore_readme(original, mode):",
+      "def cleanup_population():",
+      "def finalize():"
+    ],
+    "unchangedSectionsByteIdentical": 48,
+    "allChangedBodiesRead": true,
+    "allWrapperCodeCoveredByDirectReadOrIdenticalPartTemplate": true,
+    "configDelta": [
+      {
+        "path": "/limits/bookkeepingSeconds",
+        "after": 3
+      },
+      {
+        "path": "/limits/cleanupSeconds",
+        "after": 10
+      },
+      {
+        "path": "/limits/projectionSeconds",
+        "after": 5
+      }
+    ],
+    "qParentAndOnlyWorkflowDeltaVerified": true,
+    "sourcePinsBoundInRAndQ": 45,
+    "workspaceAliasesEqualFreeze": 34,
+    "freezeInputOverrides": 1,
+    "originalCommandArgumentsPreserved": true,
+    "originalBudgetSeconds": 360,
+    "perCommandSeconds": 90,
+    "sourceOrCheckerExecution": false
+  },
+  "resolvedV1Findings": [
+    "Explicit global verification/removal/projection boundaries at ownership seconds 345, 355 and 360.",
+    "Bounded terminal bookkeeping in a distinct filename, preserving the first failure already held in memory and distinguishing producer step outcome."
+  ],
+  "findings": [
+    {
+      "id": "FINALIZER_LOCAL_STEP_BUDGET",
+      "blocking": true,
+      "source": "Workflow finalizer timeout is 60 seconds; controller deadlines are derived only from the ownership origin.",
+      "reason": "When the producer finishes early, the finalizer can reach its step timeout before the global verification boundary and lose reserved cleanup/publication.",
+      "requiredCorrection": "Use the same local bootstrap clock throughout finalizer admission and phases. Effective deadline is min(global owner deadline, bootstrap start plus 55 seconds), with 10 seconds reserved for removal, 5 for publication and 5 seconds of step margin. Do not increase any configured step, command or global timeout."
+    },
+    {
+      "id": "PRIMARY_FAILURE_BEFORE_PHASE_REARM",
+      "blocking": true,
+      "source": "execute retains its primary error in a local variable until after phase exits; phase finally calls arm, whose tick can raise at an expired enclosing deadline.",
+      "reason": "A secondary deadline during cleanup/context exit can become FIRST before the captured original command error is rethrown.",
+      "requiredCorrection": "Record a known primary Failure before cleanup or rearming can raise a secondary exception. Preserve original limits and assertions."
+    },
+    {
+      "id": "OWNER_CANCELLED_FINALIZER_GATE",
+      "blocking": true,
+      "source": "Workflow finalizer runs for owner success/failure but not cancelled.",
+      "reason": "An owner cancellation after its complete authenticated record is written can skip the independent finalizer.",
+      "requiredCorrection": "Include the cancelled owner outcome. Missing or invalid ownership remains an explicit failure and never authorizes unsafe deletion."
+    }
+  ],
+  "acceptedV3Design": {
+    "finalizerLocalSeconds": 55,
+    "cleanupReserveSeconds": 10,
+    "projectionReserveSeconds": 5,
+    "stepMarginSeconds": 5,
+    "wholeSecondsUnchanged": 360,
+    "commandSecondsUnchanged": 90,
+    "noRefOrRuntimeBeforeReReview": true
+  },
+  "limitations": [
+    "Actual generated README and source/restoration observations remain pending a later admitted Linux Actions run.",
+    "Unknown files, invalid ownership and source/Git metadata differences remain failure; no repair or broad reset is authorized.",
+    "No working source ref, product composition, human approval or final qualification is changed."
+  ]
+}

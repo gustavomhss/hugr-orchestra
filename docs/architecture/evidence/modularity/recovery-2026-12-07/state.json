@@ -1527,7 +1527,40 @@
       "blob": "3a80d558dcaff3d111b0c2ab856559f3462081b3",
       "status": "FIRST_BACKEND_PRODUCER_CONTROLLER_REVIEW_BLOCKED"
     },
-    "producerStatus": "BOUNDED_CONTROLLER_DEADLINE_CORRECTIONS_IN_PROGRESS"
+    "producerStatus": "V2_SOURCE_REVIEW_BLOCKED_V3_RESTRICTED_CORRECTIONS_IN_PROGRESS",
+    "producerSecondControllerReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-root.json",
+      "bytes": 7800,
+      "sha256": "2858cf3c6cd2dec7e799dd514bab862b8e2189337bd8ba735a3a8dc8677c66fb",
+      "blob": "f815cd993011d26ea0ef219e860058f33fed2569",
+      "status": "BACKEND_NAVIGATION_V2_BLOCKED_PENDING_RESTRICTED_CORRECTIONS",
+      "blockingFindings": 3
+    },
+    "producerSecondQualification": {
+      "commit": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+      "tree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+      "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "workflow": {
+        "path": ".github/workflows/modular-backend-navigation.yml",
+        "mode": "100644",
+        "status": "added",
+        "bytes": 178866,
+        "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+        "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+      },
+      "controller": {
+        "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+        "bytes": 68008,
+        "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d"
+      },
+      "config": {
+        "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+        "bytes": 12722,
+        "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88"
+      },
+      "refCreated": false,
+      "runtimeExecuted": false
+    }
   },
   "incomingDevPending": {
     "priorBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",

@@ -1,0 +1,340 @@
+{
+  "format": 1,
+  "status": "AUTHORED_PENDING_COMPLETE_INDEPENDENT_WRAPPER_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceFreeze": {
+    "commit": "2b1da80085f251ba16620dede884cd039426b825",
+    "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+    "companion": {
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+      "bytes": 18482,
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+    }
+  },
+  "approvedSource": {
+    "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "freezeReview": "4d1c26c3e1da92040d96459c8c49c4c527a4158b",
+    "sourceReview": "ff5ae695f07056b8266550cc396016005c9fcfbe"
+  },
+  "runtime": {
+    "commit": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+    "tree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+    "parents": [
+      "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+    ],
+    "branch": "modular-backend-navigation",
+    "branchAbsentObserved": true,
+    "onlyWriter": {
+      "path": ".github/workflows/modular-backend-navigation.yml",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 178866,
+      "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+      "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+    },
+    "sourceInverseTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+  },
+  "payloads": {
+    "controller": {
+      "bytes": 68008,
+      "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+      "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e"
+    },
+    "config": {
+      "bytes": 12722,
+      "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+      "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229"
+    },
+    "planSha256": "b91c1e077a2e114d698ae0c107352b2baa6cead52dde6ad8980839bfaa1b5e3b",
+    "pieces": [
+      {
+        "name": "controller.part-000",
+        "bytes": 9000,
+        "sha256": "f0a71414878968e4d607544ad96f3f840999a2b5fcb1e6d4b001045501fde205"
+      },
+      {
+        "name": "controller.part-001",
+        "bytes": 9000,
+        "sha256": "8d58261c594bf0bb005f4fd7d82923d5f62626d7ea4523f060809cc69ddfb906"
+      },
+      {
+        "name": "controller.part-002",
+        "bytes": 9000,
+        "sha256": "f8c3f45ad6fc118d8d76a85cf0ec660307362fd2c9ae825680fb92582e71c19b"
+      },
+      {
+        "name": "controller.part-003",
+        "bytes": 9000,
+        "sha256": "41dffe9494622483f4e35adb3e9da9d4b8309954658cd0ff2b0b9e6ccf45aaea"
+      },
+      {
+        "name": "controller.part-004",
+        "bytes": 9000,
+        "sha256": "34d0f8e2b953a27bad6003d5fd7ecc00cb284e3256f7d9c8007dc580135f0fdc"
+      },
+      {
+        "name": "controller.part-005",
+        "bytes": 9000,
+        "sha256": "b2ca5d4bac85f626c6a53bdb28b9fdb4778cac7a02c08b1d49b752fca71b9465"
+      },
+      {
+        "name": "controller.part-006",
+        "bytes": 9000,
+        "sha256": "6474d0195030ec86e2e00a62c0333f91474ec14c24ab9c97344432574e893fe3"
+      },
+      {
+        "name": "controller.part-007",
+        "bytes": 5008,
+        "sha256": "96c7d01b14be90eec7628a7c6d5d9fe09a22054dc4da83fd78d86251801756d3"
+      },
+      {
+        "name": "config.part-000",
+        "bytes": 9000,
+        "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683"
+      },
+      {
+        "name": "config.part-001",
+        "bytes": 3722,
+        "sha256": "610f5e0efc355ec54022e6c3ea5c24e417e4c247f3285a8a6e623940b719cb94"
+      }
+    ]
+  },
+  "sourceInputs": {
+    "expected": 45,
+    "workspaceAliases": 34,
+    "onlyFrozenInputOverride": "script/module-architecture.json",
+    "override": {
+      "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+      "bytes": 34513,
+      "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294"
+    },
+    "other44EntriesByteForByteIdenticalToFrozenMetadata": true,
+    "actualRuntimeAdmissionPending": true
+  },
+  "wrapper": {
+    "jobs": 1,
+    "steps": 16,
+    "runLiterals": 14,
+    "maximumRunLiteralCharacters": 15939,
+    "perRunMaximum": 17000,
+    "runs": [
+      {
+        "id": "owner",
+        "characters": 4579,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_000",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_001",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_002",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_003",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_004",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_005",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_006",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_007",
+        "characters": 10619,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_config_part_000",
+        "characters": 15931,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_config_part_001",
+        "characters": 8895,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "assemble",
+        "characters": 4377,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "producer",
+        "characters": 1261,
+        "timeoutMinutes": 5
+      },
+      {
+        "id": "finalize",
+        "characters": 5228,
+        "timeoutMinutes": 1
+      }
+    ],
+    "operatingSystem": "ubuntu-24.04",
+    "jobMinutes": 15,
+    "canonicalSetupMinutes": 7,
+    "checkout": {
+      "action": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+      "exactRuntimeHead": true,
+      "persistCredentials": false,
+      "fetchDepth": 0
+    },
+    "setup": {
+      "action": "./.github/actions/setup-bun",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "node": "24.15.0",
+      "bun": "1.3.14",
+      "installFlags": "--frozen-lockfile",
+      "allowLockfileUpdate": false,
+      "python": "Existing python3 must be 3.12 before ownership and controller execution; Python runs isolated with bytecode writes disabled."
+    },
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "tokenScope": "Only the producer-controller step receives the read token. Fixed repository API paths only, redirects and proxies disabled. Product and Git subprocesses receive an explicit environment without credentials. The independent finalizer receives empty token variables and checks their absence.",
+    "networkRoutes": [
+      "Git commit metadata for actual Q, frozen R and freeze",
+      "Actual run and attempt metadata",
+      "Actual attempt job list, exactly one job",
+      "The actual matching job metadata"
+    ]
+  },
+  "commands": {
+    "write": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--write"
+    ],
+    "check": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--check"
+    ]
+  },
+  "limits": {
+    "wholeSeconds": 360,
+    "finalizerReserveSeconds": 60,
+    "commandSeconds": 90,
+    "combinedCommandBytes": 1048576,
+    "readmeBytes": 65536,
+    "publicBytes": 131072,
+    "wireBytes": 262144,
+    "frameBytes": 6144,
+    "framePayloadBytes": 4096,
+    "apiSeconds": 45,
+    "apiRequestSeconds": 15,
+    "apiResponseBytes": 1048576,
+    "bookkeepingSeconds": 3,
+    "cleanupSeconds": 10,
+    "projectionSeconds": 5
+  },
+  "lifecycle": {
+    "ownership": "The absolute monotonic clock is created before the first payload part. The exclusive run/attempt directory and its immutable plan identity own only known temporary filenames.",
+    "materialization": "Ten literal byte parts are individually verified, then both whole payload identities are verified. A part is written only once with exclusive creation. No helper or product is run during authorship.",
+    "invocation": "The run step hashes the complete controller before compiling its verified bytes in the Linux Python process. Source graph, all tracked bytes and modes, all 45 pins, 34 aliases, registry inverse, toolchains and actual API run/job identity pass before the mutation arm.",
+    "commandHandling": "Exactly one unchanged write command then one unchanged check command on successful admission; each gets a process group, immediately collected stdout and stderr, one MiB combined capture, 90 seconds including termination, zero retries. Every Git metadata subprocess has the same output cap; tree traversal uses bounded per-directory outputs.",
+    "generatedEvidence": "Only bytes produced by the unchanged canonical command are admitted. A whole-file inverse must recover the original README, exactly one generated Backend domain row differs, and the complete tracked and Git metadata population is checked after write and after check.",
+    "terminalBookkeeping": "At most three seconds of the already reserved finalizer time may record a closed first failure and terminal state. It runs no producer or Git command, uses terminal.json rather than a potentially partial state.json.next, marks a crossed operation deadline as failure, and keeps original failure precedence.",
+    "independentFinalizer": "A fresh isolated Python step recovers the exact reviewed controller and config literals from the workflow, checks the fixed plan and all part and whole hashes, and executes only these verified bytes. Thus absent or partial materialized payloads do not prevent the trusted cleanup program from loading. It observes the original producer step outcome and has no API token.",
+    "verificationDeadline": "Verification stops at ownership start plus 345 seconds. After that, only bounded owned-process cleanup, recovery of the already armed pinned README if needed, and temporary-population removal are allowed before second 355.",
+    "projectionDeadline": "Five seconds remain, through second 360, for a closed receipt and the separately framed original producer output. The absolute alarm remains active through the public flush. Any missed phase keeps the run failed.",
+    "restoration": "Only the original admitted README bytes and mode are restored. HEAD, refs, real index bytes, status and untracked population are checked against the admitted snapshot without resetting them. Unknown files or mutations are reported and preserved. No broad reset or recursive deletion is used."
+  },
+  "publicProtocol": {
+    "prefix": "BACKEND_NAV_PUBLIC_V1",
+    "records": [
+      "BEGIN JSON envelope",
+      "DATA JSON with stream, zero-based index and base64 data",
+      "END identical JSON envelope"
+    ],
+    "streams": [
+      "receipt",
+      "generated-readme when independently validated"
+    ],
+    "envelopeFields": [
+      "schemaVersion",
+      "runId",
+      "attempt",
+      "head",
+      "streams"
+    ],
+    "streamFields": [
+      "name",
+      "bytes",
+      "sha256",
+      "parts"
+    ],
+    "payloadBytesPerFrame": 4096,
+    "entireFrameMaximumBytes": 6144,
+    "combinedPublicBytesMaximum": 131072,
+    "combinedWireBytesMaximum": 262144,
+    "admission": "All declared streams, contiguous unique parts, exact byte counts and SHA256s, identical BEGIN/END envelopes and the actual run/attempt/head must match. A receipt cannot promote a failed producer step, incomplete restoration or a failed terminal job.",
+    "freeTextPolicy": "No command stdout/stderr body, exception text, environment dump, token, private control value, raw canonical log digest or arbitrary filename is projected. Only authored closed error codes, booleans, counters, fixed source paths and the admitted public README leave the controller."
+  },
+  "rootReviewCorrections": {
+    "firstController": {
+      "blob": "dc08b8b0d8fa95c202f9ac4911db4e96a5fe521d",
+      "bytes": 62055,
+      "sha256": "1e9e87e09a5047eb6c0888b3e6f22739f3eeaab06c85259d0b77c69141d32d6b"
+    },
+    "findings": [
+      "Reserve a real removal and publication interval after finalizer verification instead of consuming the full 360-second deadline.",
+      "Record the original failure in closed bounded bookkeeping when the main operation deadline has expired, without a late success."
+    ],
+    "changes": [
+      "Verification deadline 345, cleanup deadline 355, public-flush deadline 360.",
+      "Separate first-failure and terminal records with at most three seconds from the existing reserve; partial state writes cannot collide with the terminal record.",
+      "Producer step outcome is independently supplied by GitHub Actions and must be successful for the full wrapper receipt.",
+      "Nonblocking no-follow reads also reject substituted FIFOs without waiting for a writer.",
+      "Closed command records mark a signal-enforced command deadline as a timeout as well as preserving the original failure code."
+    ],
+    "wholeBudgetUnchanged": 360,
+    "commandBudgetUnchanged": 90,
+    "independentReReviewPending": true
+  },
+  "authorshipChecks": {
+    "frozenCompanionRehashed": true,
+    "sourceCommitAndParentReadBack": true,
+    "workflowAbsentFromRTree": true,
+    "onlyOneConfigInputMetadataOverride": true,
+    "wholePayloadByteIdentitiesComputed": true,
+    "workflowLiteralPartsReboundToPayloads": true,
+    "lexicalDelimiterAndContinuationScanOnly": true,
+    "qParentTreeAndOnlyAddedFileReadBack": true,
+    "exactInverseTreeCreatedAndMatchedR": true,
+    "pythonCompiled": false,
+    "helperExecuted": false,
+    "producerExecuted": false,
+    "readmeGenerated": false,
+    "refCreated": false,
+    "workflowDispatched": false,
+    "heavyQualification": false,
+    "workingSourceChanged": false
+  },
+  "noNewQualificationClaim": true
+}
