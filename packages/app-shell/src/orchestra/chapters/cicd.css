@@ -30,7 +30,7 @@
 .cicd-dialog-form {
   display: flex;
   min-block-size: 0;
-  max-block-size: calc(100vh - 66px);
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
   margin: 0;
 }
@@ -50,10 +50,22 @@
 }
 /* The app's reset zeroes input margins; the mock keeps the native checkbox margin. */
 .cicd-choice input {
+  flex: none;
   margin: 3px 3px 3px 4px;
   accent-color: var(--cicd-accent);
 }
 
+.cicd-choice:has(input:not(:disabled)):hover {
+  background: var(--orchestra-overlay-hover);
+}
+.cicd-choice:has(input:checked) {
+  border-color: var(--mx-blue);
+  background: var(--mx-enabled);
+}
+.cicd-choice:has(input:focus-visible) {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .mx-page[data-mx-page="cicd"] .mx-card h3,
 .mx-page[data-mx-page="cicd"] .mx-card p,
 .mx-page[data-mx-page="cicd"] .mx-row strong {
@@ -67,6 +79,6 @@
 }
 .cicd-dialog .mx-log:focus-visible,
 .mx-page[data-mx-page="cicd"] .mx-search:focus-visible {
-  outline: 1px solid var(--mx-blue);
+  outline: 2px solid var(--mx-blue);
   outline-offset: 1px;
 }

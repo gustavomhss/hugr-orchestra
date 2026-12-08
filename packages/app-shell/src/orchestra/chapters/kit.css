@@ -72,18 +72,23 @@ html[data-color-scheme="light"] .mx-dialog {
   color-scheme: light;
 }
 .mx-page .mx-inner {
-  inline-size: min(1020px, calc(100% - 72px));
+  inline-size: min(1020px, calc(100% - clamp(32px, 8%, 72px)));
   margin: 0 auto;
   padding: 52px 0 72px;
 }
 .mx-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   margin-block-end: 28px;
 }
+.mx-heading > div {
+  min-inline-size: 0;
+}
 .mx-eyebrow {
+  overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-xs);
   font-family: var(--mx-emphasis);
@@ -94,6 +99,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-heading h1 {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-4xl);
   letter-spacing: -0.035em;
@@ -103,6 +109,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-heading p {
   margin: 9px 0 0;
+  overflow-wrap: anywhere;
   max-inline-size: 540px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-md);
@@ -110,6 +117,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
@@ -129,12 +137,12 @@ html[data-color-scheme="light"] .mx-dialog {
   outline: none;
 }
 .mx-search:focus {
-  outline: 1px solid var(--mx-blue);
+  outline: 2px solid var(--mx-blue);
   outline-offset: 1px;
 }
 .mx-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 12px;
 }
 .mx-card {
@@ -179,6 +187,9 @@ html[data-color-scheme="light"] .mx-dialog {
   display: block;
 }
 .mx-card h3 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
   font-size: var(--orchestra-font-size-lg);
   letter-spacing: -0.015em;
   margin: 0;
@@ -188,6 +199,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-card p {
   margin: 12px 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.65;
@@ -235,11 +247,17 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-card-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding-block-start: 12px;
   margin-block-start: auto;
+}
+.mx-card-foot > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* Card actions are secondary to the card's content: no fill until hovered. */
 .mx-card-foot .mx-btn:not(.primary, .danger, :hover) {
@@ -367,6 +385,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-row strong {
   display: block;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
@@ -374,6 +393,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-row small {
   display: block;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   margin-block-start: 4px;
@@ -469,9 +489,10 @@ html[data-color-scheme="light"] .mx-dialog {
 
 /* Dialog: render inside the app's Dialog/portal and apply these classes to its content. */
 .mx-dialog {
+  --mx-dialog-height: calc(100dvh - 64px);
   inline-size: min(680px, calc(100vw - 48px));
   max-block-size: calc(100vh - 64px);
-  max-block-size: calc(100dvh - 64px);
+  max-block-size: var(--mx-dialog-height);
   box-sizing: border-box;
   min-inline-size: 0;
   display: flex;
@@ -633,8 +654,25 @@ html[data-color-scheme="light"] .mx-dialog {
     padding-inline: 16px;
   }
 }
+/* Simple editor forms become the only scroll owner when height is scarce. */
+@media (max-height: 480px) {
+  .mx-dialog:is(.cicd-dialog, .env-dialog, .orchestra-mcp-dialog, .schedule-dialog, .ws-dialog, .providers-dialog,
+    .plugins-dialog, .shortcuts-dialog) {
+    --mx-dialog-height: calc(100dvh - 24px);
+    & > form,
+    & [data-slot="dialog-content"] > form {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-padding-block: 12px;
+    }
+    & form > .mx-dialog-body {
+      flex: none;
+      overflow: visible;
+    }
+  }
+}
 /* Direct native dialogs can scroll as one surface when a fixed head and foot
-   would leave no usable body. Form-owned dialogs retain their own scroll contract. */
+   would leave no usable body. Specialized form owners retain their scroll contract. */
 @media (max-height: 480px) {
   dialog.mx-dialog:where(:has(> .mx-dialog-body):not(.wf-ndv)) {
     max-block-size: calc(100dvh - 24px);

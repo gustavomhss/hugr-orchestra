@@ -64,6 +64,7 @@
   margin: 0;
   border: 0;
   min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .integrations-fields textarea {
   min-block-size: 100px;
@@ -73,6 +74,7 @@
   position: fixed;
   inset: 0;
   background: var(--mx-backdrop);
+  backdrop-filter: var(--orchestra-scrim-filter);
   z-index: 100;
 }
 .integrations-layer {
@@ -88,5 +90,7 @@
   inline-size: min(100%, 480px);
   max-block-size: calc(100dvh - 32px);
   overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
   pointer-events: auto;
 }

@@ -36,7 +36,7 @@
 .providers-dialog > form {
   display: flex;
   min-block-size: 0;
-  max-block-size: calc(100vh - 66px);
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
   margin: 0;
 }
@@ -67,12 +67,16 @@
 .providers-claude-description {
   margin: -6px 0 12px;
 }
+.providers-claude .mx-row {
+  flex-wrap: wrap;
+}
 .providers-claude .mx-row > .mx-field {
   margin: 0;
 }
 .providers-claude-engine {
-  inline-size: 200px;
-  flex: none;
+  inline-size: min(200px, 100%);
+  flex: 0 1 200px;
+  min-inline-size: 0;
 }
 .providers-claude-signin .mx-field {
   margin: 8px 0 0;

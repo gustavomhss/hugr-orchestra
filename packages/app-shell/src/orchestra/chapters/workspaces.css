@@ -1,6 +1,6 @@
 /* Workspaces keeps the mock's `.inner` wrapper (app.html #viewWorkspaces); heading and body use the kit. */
 .orchestra-workspaces .ws-inner {
-  inline-size: min(1020px, calc(100% - 72px));
+  inline-size: min(1020px, calc(100% - clamp(32px, 8%, 72px)));
   margin: 0 auto;
   padding: 52px 0 72px;
 }
@@ -38,7 +38,8 @@
 }
 .ws-dialog form {
   display: flex;
-  max-block-size: calc(100vh - 66px);
+  min-block-size: 0;
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
   margin: 0;
 }
