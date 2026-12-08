@@ -44,3 +44,16 @@ Sources pinned at baseline:
 - No production mutation, no Desktop Commander, no model resubmission, no new approval/ratification, no merge, no local test run. This audit only accesses GitHub.
 - Distinguish static findings, historical executed evidence, and newly executed witnesses. No tests have been run against the current production corpus.
 - The complete file-level semantic review and live census remain OPEN. Inventory alone is not review.
+
+## Audit package — 2026-12-07
+
+- [Findings register](FINDINGS.md): 20 findings with pinned code locations, evidence status and falsification/acceptance witnesses (13 proposed P0, 7 P1).
+- [Recovery and qualification contract](QUALIFICATION.md): custody, incremental baseline synchronization, reader coherence, quality and merge-driven maintenance. Owner clarified that churn is expected; activate integrity gates only after synchronization.
+- [Complete Atlas module file inventory](inventory/atlas-tree.json): 2,662 tracked files, including 370 TS/JS files under package source trees (3,553,808 bytes). Inventory is not semantic review.
+- [S1/S2 body inventory](inventory/body-paths-s1-s2.json) and [S3/S4 body inventory](inventory/body-paths-s3-s4.json): all 108 selected paths and byte lengths accounted for; use manifest-relative paths where revisions differ.
+- [S1/S2 exact-byte samples](inventory/content-samples-s1-s2.json), [S3/S4 exact-byte samples](inventory/content-samples-s3-s4.json): 16/16 independently hashed sample bodies match. Remaining 92 not independently hashed.
+- [S5 archive inventory](inventory/s5-archive.json) and [S5 byte samples](inventory/s5-content-samples.json): 112/112 declared parts present, eight independently verified; complete ZIP/member reassembly pending.
+- [Source drift and same-package build closure](inventory/source-drift-s1-s4.json): 2,582 path references counted by domain, 712 diverged, 71 directly affected and 104 potentially affected artifacts after dependency propagation. 388 excluded reference identities and S5 remain outside this comparison. Drift is a worklist, not a quality verdict.
+- [Additional historical store search](inventory/historical-store-search.json): seven historical branch roots read with matching operational trees, one unavailable.
+
+**Decision:** retain the original corpus. Current production qualification remains HOLD pending live census, full exact-byte verification, synchronization and native end-to-end witnesses. No code, workflows, stores or dev ref changed in this branch. No new native tests or independent model reviews executed.
