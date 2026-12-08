@@ -1,0 +1,1089 @@
+{
+  "format": 1,
+  "status": "DOCUMENTARY_FREEZE_FOR_BOUNDED_INCOMING_RECONCILIATION_PENDING_INDEPENDENT_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "purpose": "Preserve the three newly observed dev commits together with the existing A26 nine-test fixture refactor. Add the two incoming Genesis reader-state cases without replacing any existing recurring scenario or reverting to the obsolete inline setup.",
+  "authority": {
+    "workingProduct": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+    },
+    "preparedSource": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "commonIncomingBase": {
+      "commit": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "tree": "d97f8b0e69a0749724f723557fcaab312e671929"
+    },
+    "incoming": {
+      "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "commits": [
+        {
+          "commit": "d7efbc41614978d6754c8b394696cb68d0c1fc02",
+          "title": "fix(atlas): refine interaction microstates without layout changes (#1960)"
+        },
+        {
+          "commit": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+          "title": "fix(atlas): preserve authoritative read currentness (#1964)"
+        },
+        {
+          "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+          "title": "fix(atlas): distinguish Genesis reader states (#1967)"
+        }
+      ],
+      "paths": 18
+    },
+    "lock": {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "bytes": 498182
+    },
+    "centralPreimage": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+      "bytes": 450640,
+      "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4"
+    }
+  },
+  "instructionsRead": [
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583
+    },
+    {
+      "path": "packages/app-shell/AGENTS.md",
+      "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+      "bytes": 5333
+    },
+    {
+      "path": "packages/app-shell/e2e/AGENTS.md",
+      "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+      "bytes": 2379
+    }
+  ],
+  "officialTestGuidance": [
+    "https://playwright.dev/docs/best-practices",
+    "https://playwright.dev/docs/actionability",
+    "https://playwright.dev/docs/test-assertions",
+    "https://playwright.dev/docs/locators",
+    "https://playwright.dev/docs/network",
+    "https://playwright.dev/docs/browser-contexts"
+  ],
+  "documentaryFreeze": {
+    "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "writers": [
+      "docs/architecture/modularity-contracts.md",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json"
+    ],
+    "centralOperation": "Append the bounded amendment only. Preserve all 450640 prior bytes exactly.",
+    "sourceAuthoredBeforeApproval": false
+  },
+  "authoringGate": "After independent verification of this actual two-document freeze, author a bare source commit whose sole parent is the actual freeze and whose complete delta is exactly the twenty source writers below. Review complete postimages, old/current/incoming bindings and whole byte/tree inverses before any source ref moves.",
+  "sourceWriters": {
+    "exactIncomingBlobs": [
+      {
+        "path": "docs/guides/atlas-screen.md",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+          "bytes": 23193,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+          "bytes": 23352,
+          "sha256": "7a31ad6b0c927c2cbf24ed523228eba649bf76204c69ad8a707d3f0f6caa26d1",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+          "bytes": 23193,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+        "operation": "add",
+        "preimage": null,
+        "incoming": {
+          "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+          "bytes": 3538,
+          "sha256": "9e758bbe0bda9163b9d1d2bb98784372ae666e4fdac088604fa3fb07993ad6bc",
+          "mode": "100644"
+        },
+        "commonBase": null,
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+          "bytes": 8045,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+          "bytes": 8911,
+          "sha256": "8f37259a0e1ccac1953226c51f176f6c587d1bcfed6667806adbe70ab9060de8",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+          "bytes": 8045,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+          "bytes": 6450,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+          "bytes": 8701,
+          "sha256": "e4d77d1639f3cab9b507275801861a68838671f322598f165e5beacbee390886",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+          "bytes": 6450,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+          "bytes": 10123,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+          "bytes": 12599,
+          "sha256": "ea602829be8e99c9a4285f30b9482586cf8cbd243e0431d508a4868cfaf25fa7",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+          "bytes": 10123,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+        "operation": "add",
+        "preimage": null,
+        "incoming": {
+          "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+          "bytes": 1687,
+          "sha256": "ef18d029ee8b78dd9540ec0868ab3f5b87617337fa4a0d140ee470f266f11559",
+          "mode": "100644"
+        },
+        "commonBase": null,
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+          "bytes": 5515,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+          "bytes": 7609,
+          "sha256": "b4e5c6684c4dbee1e04bc38bdaf2121fbf02b4758e581e7b9e9403b462e1536d",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+          "bytes": 5515,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+          "bytes": 7488,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+          "bytes": 9898,
+          "sha256": "c2d0b6a292bfadb3c45e81eeaf87512c4b8231c8f8c112b8c18d231ac43f8759",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+          "bytes": 7488,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+          "bytes": 9709,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+          "bytes": 10699,
+          "sha256": "fd542eb16443d0ef0df0c701cc99eca6fbb66d364d56ebab2c1dba4dc2fc060e",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+          "bytes": 9709,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+          "bytes": 46218,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+          "bytes": 46624,
+          "sha256": "72d84ca8537eb7ca2ea164497d65057a3ca2e0e268e35f48a17ca201e1370c9d",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+          "bytes": 46218,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/DESIGN.md",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+          "bytes": 53802,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+          "bytes": 54173,
+          "sha256": "a8fc4432db8ef207bec3774a5acb13820bcdd361cec0f56dc38dd6b43702a8d5",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+          "bytes": 53802,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+          "bytes": 1921,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+          "bytes": 2041,
+          "sha256": "6d1d97e94a5d247817a5ff9583d7520312e06648d77cfe18ee0cd684469d581e",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+          "bytes": 1921,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+          "bytes": 13347,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+          "bytes": 13643,
+          "sha256": "e12724c18932bb15b69a275d58ed6e9adebbc00f16c864a827b39fa56f109f47",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+          "bytes": 13347,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+          "bytes": 10503,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+          "bytes": 11599,
+          "sha256": "b767e4912215f39207eff662761161e732f94c385f928c64cf1e95966ccc3ffe",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+          "bytes": 10503,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+          "bytes": 17814,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+          "bytes": 18343,
+          "sha256": "9366b0b3854792a727e3d7c4ab257e63f356e79f222850b4ebd8d091aff321fb",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+          "bytes": 17814,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+          "bytes": 14220,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+          "bytes": 14495,
+          "sha256": "25663551991816533e83a3dc2ff2020e74b702c73a47d681e4bf55eb8ec2f3a3",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+          "bytes": 14220,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+        "operation": "replace-exact-incoming-blob",
+        "preimage": {
+          "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+          "bytes": 12407,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "incoming": {
+          "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+          "bytes": 12908,
+          "sha256": "20b65e4f6eff2689af16fd98e2d64593a35e1cedcad2ae07d21d018a88fac69c",
+          "mode": "100644"
+        },
+        "commonBase": {
+          "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+          "bytes": 12407,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "allCurrentBytesStillEqualCommonBase": true
+      }
+    ],
+    "reconciledChapter": {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "mode": "100644",
+      "commonBase": {
+        "blob": "822182e1eed3640bc0e6b906b6a1cd20196adc02",
+        "bytes": 24213,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "preimage": {
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "bytes": 24556,
+        "sha256": "32e01f85fa437e81f9a7c1ea4882389e46162ada1fdf57141796ee29d5d07c29"
+      },
+      "incoming": {
+        "blob": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+        "bytes": 25975,
+        "sha256": "9071b36c26f7370b32647580959e2c1b13f94c35b6280ba9064ca2813d7a8fdb"
+      },
+      "operation": "Append exactly the two incoming named tests after the complete unchanged 24556-byte current file. Adapt only their test fixture argument and setup to the existing imported atlas fixture; retain every incoming UI assertion, exact English message, body field, response status and the navigation sequence. No legacy inline setup is restored.",
+      "preservedCurrentTitles": [
+        "every Atlas view renders the store",
+        "Atlas looping animations and smooth scrolling stop under reduced motion",
+        "the Atlas review tabs move with the arrow keys",
+        "the command palette input is a combobox and announces its empty state",
+        "Enter in an Atlas sheet field confirms the sheet",
+        "a server without the atlas routes says so",
+        "Genesis Home preserves facts and Explore reads the approved body and review",
+        "Genesis refresh supersedes an in-flight generation and shows verification failure",
+        "a failed reasoning read says so and offers a retry"
+      ],
+      "appendedTitles": [
+        "Genesis distinguishes an unsupported reader from an unconfigured workspace",
+        "Genesis exposes a safe verification reason without rendering documents"
+      ],
+      "incomingInputs": [
+        {
+          "status": 404,
+          "body": {
+            "error": "Not Found"
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "_tag": "ServiceUnavailableError",
+            "message": "Genesis carrier returned a different generation"
+          }
+        }
+      ],
+      "incomingAssertions": {
+        "unsupported": [
+          "Exact alert identifying an unsupported Genesis reader",
+          "Update or restart hint",
+          "Absence of the unconfigured-corpus message"
+        ],
+        "unavailable": [
+          "Exact verification-failed alert",
+          "Exact safe reason from the supplied typed server error",
+          "Exact no-document-shown explanation",
+          "Zero summary elements in main",
+          "Visible Try again button"
+        ]
+      },
+      "newCaseRuntime": "Use the existing isolated per-test synthetic fixture and web-first assertions. No sleeps, action retries, skip/fixme, reduced expectations, custom timeout, production data, new native control or model/store action."
+    },
+    "sharedFixture": {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+      "mode": "100644",
+      "preimage": {
+        "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+        "bytes": 11836,
+        "sha256": "7545594673bad89e9b789d63eeb9dbcf9c4cbdcfd8ae9955470ac669cbb6ad52"
+      },
+      "operation": "Extend only Genesis test input and response construction to represent the exact 404 and 503 error bodies. Keep the existing setGenesis entry point. Add a closed fixture-only status/body union, distinguish it in the existing GET Genesis branch before any held response waits, and pass a default-false raw-body flag to the existing reply helper. Existing calls preserve their current envelope and status. The captured response body and status must remain stable across an in-flight hold.",
+      "invariants": [
+        "No import, route, origin, viewport, locale, location, baseline synthetic data or model prerequisite change.",
+        "All existing setGenesis object/string calls and their response envelopes behave exactly as before.",
+        "Request/response/digest evidence, race ordering, supersession handling, teardown and unexpected/error assertions remain intact.",
+        "No separate unrecorded route interception or caller-global mutable raw-body state.",
+        "Every non-Genesis branch and its previous reply behavior remains byte-identical except passing the branch-local default-false flag to the shared call."
+      ]
+    },
+    "coldQualification": {
+      "path": ".github/workflows/modular-final-cold-linux.yml",
+      "mode": "100644",
+      "preimage": {
+        "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+        "bytes": 252151,
+        "sha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9"
+      },
+      "helperPreimage": {
+        "blob": "6615b23978050c8d1a8bc5cc7d2c32daf1502d56",
+        "bytes": 20115,
+        "sha256": "07c9bc5c28b35bea3b3537d7422ff6390562fca8c62adcb4975b0f1f3f1bdc97"
+      },
+      "operation": "Retain the same exact-set assertion and grow expectedAtlas from the preserved nine titles to those nine plus the two incoming titles. Update only the two matching nine-case explanatory strings to eleven, recompute the complete cold-aggregate helper hash, and rebind the two existing chapter spec/fixture pins to the actual reviewed postimages.",
+      "allowedJsonChanges": [
+        "/env/QUAL_CONTROL_PINS: only values of the existing chapter-atlas.spec.ts and chapter-atlas.fixture.ts keys",
+        "/jobs/aggregate/steps: only the two existing cold-aggregate materialization literals, for the two added expected titles, two count descriptions and dependent helper SHA-256 literal"
+      ],
+      "finalRequiredTitles": [
+        "every Atlas view renders the store",
+        "Atlas looping animations and smooth scrolling stop under reduced motion",
+        "the Atlas review tabs move with the arrow keys",
+        "the command palette input is a combobox and announces its empty state",
+        "Enter in an Atlas sheet field confirms the sheet",
+        "a server without the atlas routes says so",
+        "Genesis Home preserves facts and Explore reads the approved body and review",
+        "Genesis refresh supersedes an in-flight generation and shows verification failure",
+        "a failed reasoning read says so and offers a retry",
+        "Genesis distinguishes an unsupported reader from an unconfigured workspace",
+        "Genesis exposes a safe verification reason without rendering documents"
+      ],
+      "finalRequiredCount": 11,
+      "assertionInvariants": [
+        "Exact identity set; no expected title removed and no subset comparison.",
+        "Every required case has outcome expected and exactly one attempt.",
+        "The existing no-duplicate-E2E-case assertion is unchanged.",
+        "No test, lane, package, matrix, prerequisite or failure gate removed.",
+        "Zero retries; all existing per-test, step, job and total clocks unchanged.",
+        "All remaining run literals, workflow jobs/steps, permissions, actions and source pins stay exact.",
+        "Two existing helper part boundaries remain; every run literal stays below 21000 UTF-8 bytes."
+      ],
+      "noNewRunAuthorized": true
+    }
+  },
+  "originalIncomingBindings": [
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "status": "modified",
+      "base": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "bytes": 23193,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "bytes": 23193,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "bytes": 23193,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+        "bytes": 23352,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "status": "added",
+      "base": null,
+      "working": null,
+      "prepared": null,
+      "incoming": {
+        "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+        "bytes": 3538,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "status": "modified",
+      "base": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "bytes": 8045,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "bytes": 8045,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "bytes": 8045,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+        "bytes": 8911,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "status": "modified",
+      "base": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "bytes": 6450,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "bytes": 6450,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "bytes": 6450,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+        "bytes": 8701,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "status": "modified",
+      "base": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "bytes": 10123,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "bytes": 10123,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "bytes": 10123,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+        "bytes": 12599,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "status": "added",
+      "base": null,
+      "working": null,
+      "prepared": null,
+      "incoming": {
+        "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+        "bytes": 1687,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "status": "modified",
+      "base": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "bytes": 5515,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "bytes": 5515,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "bytes": 5515,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+        "bytes": 7609,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "status": "modified",
+      "base": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "bytes": 7488,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "bytes": 7488,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "bytes": 7488,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+        "bytes": 9898,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "status": "modified",
+      "base": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "bytes": 9709,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "bytes": 9709,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "bytes": 9709,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+        "bytes": 10699,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "status": "modified",
+      "base": {
+        "blob": "822182e1eed3640bc0e6b906b6a1cd20196adc02",
+        "bytes": 24213,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "bytes": 24556,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "bytes": 24556,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+        "bytes": 25975,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "status": "modified",
+      "base": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "bytes": 46218,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "bytes": 46218,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "bytes": 46218,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+        "bytes": 46624,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "status": "modified",
+      "base": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "bytes": 53802,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "bytes": 53802,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "bytes": 53802,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+        "bytes": 54173,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "status": "modified",
+      "base": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "bytes": 1921,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "bytes": 1921,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "bytes": 1921,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+        "bytes": 2041,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "status": "modified",
+      "base": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "bytes": 13347,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "bytes": 13347,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "bytes": 13347,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+        "bytes": 13643,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "status": "modified",
+      "base": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "bytes": 10503,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "bytes": 10503,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "bytes": 10503,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+        "bytes": 11599,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "status": "modified",
+      "base": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "bytes": 17814,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "bytes": 17814,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "bytes": 17814,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+        "bytes": 18343,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "status": "modified",
+      "base": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "bytes": 14220,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "bytes": 14220,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "bytes": 14220,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+        "bytes": 14495,
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "status": "modified",
+      "base": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "bytes": 12407,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "working": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "bytes": 12407,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "prepared": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "bytes": 12407,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "incoming": {
+        "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+        "bytes": 12908,
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "inverseRequirements": [
+    "Removing only the appended two test blocks restores every byte and both identities of the current nine-case spec.",
+    "Reversing only the reviewed fixture splices restores the entire 11836-byte fixture.",
+    "Reversing the expected-title/count/hash/pin changes restores the whole 252151-byte cold workflow and 20115-byte helper.",
+    "Restoring all seventeen exact incoming preimages (or removing their two original additions) plus the three bounded writers reconstructs the actual freeze tree.",
+    "No lock or other tree path may differ."
+  ],
+  "qualificationPlan": {
+    "sourceOnlyFirst": true,
+    "linuxActionsOnly": true,
+    "hostExecution": false,
+    "changedCases": "Canonical Playwright selection must execute the exact eleven chapter-atlas cases once with zero failures/skips/retries on the reconciled source. Existing canonical cold qualification now requires that same full set.",
+    "incomingAdapterCoverage": "The incoming source/tests remain exact. Currentness/revision/CAS semantics need actual Linux qualification; commit-message claims are not imported as results.",
+    "productionSeven": "Rebind the changed visual-craft spec source only after final composition. The independent seven-case production selection remains five visual-craft plus two native-map cases with no omissions.",
+    "finalComposition": "Retain actual incoming commit ancestry when composing the final candidate; recheck live dev and all source pins before moving the held working ref. Generated Backend README and other reviewed branches remain distinct inputs."
+  },
+  "exclusions": [
+    "No product or helper execution in the root V8 environment.",
+    "No final heavy run, canonical request ref, cache probe or automatic retry is authorized by this source freeze.",
+    "No rewrite of incoming product implementations or translations.",
+    "No added or weakened native control, deadline, protected-path approval, unfamiliar-human exercise or cross-version lifecycle gate.",
+    "No Omni skill locator fix under this separate freeze.",
+    "No deletion or external restore."
+  ],
+  "refCreated": false,
+  "runtimeExecuted": false,
+  "globalQualification": false
+}
