@@ -18,6 +18,8 @@
     display: flex;
     align-items: center;
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 8px;
 
     /* Hide scrollbar */
     scrollbar-width: none;
@@ -68,7 +70,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 24px 14px 12px;
+      padding-block: 14px;
+      padding-inline: 12px 24px;
       outline: none;
       min-width: 0;
       overflow: hidden;
@@ -90,13 +93,13 @@
       margin: -0.25rem;
     }
 
-    &:disabled {
-      pointer-events: none;
+    &:has(> [data-slot="tabs-trigger"]:is(:disabled, [data-disabled], [aria-disabled="true"])) {
       color: var(--text-weaker);
+      cursor: not-allowed;
     }
-    &:focus-visible {
-      outline: none;
-      box-shadow: none;
+    &:has(> [data-slot="tabs-trigger"]:focus-visible) {
+      outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+      outline-offset: -2px;
     }
     &:has([data-selected]) {
       color: var(--text-strong);
@@ -107,7 +110,7 @@
       }
     }
 
-    &:hover:not(:disabled):not([data-selected]) {
+    &:hover:where(:not(:has(> [data-slot="tabs-trigger"]:is(:disabled, [data-disabled], [aria-disabled="true"])))):not(:has([data-selected])) {
       color: var(--text-strong);
     }
     &:has([data-slot="tabs-trigger-close-button"]) {
@@ -131,7 +134,8 @@
     }
 
     &:focus-visible {
-      outline: none;
+      outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+      outline-offset: -2px;
     }
   }
 
@@ -193,9 +197,9 @@
       &::after {
         content: "";
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: calc((var(--tabs-compact-pill-height) - var(--tabs-bar-height)) / 2);
+        inset-inline: 0;
+        inset-block-end: calc((var(--tabs-compact-pill-height) - var(--tabs-bar-height)) / 2);
+        pointer-events: none;
         height: 1px;
         background-color: var(--text-strong);
         opacity: 0;
@@ -207,8 +211,7 @@
       }
 
       &[data-value="review"] {
-        padding-left: 8px;
-        padding-right: 8px;
+        padding-inline: 8px;
       }
 
       [data-slot="tabs-trigger"] {
@@ -905,4 +908,20 @@ body[data-new-layout] #review-panel [data-component="tabs"] .session-review-v2-o
 
 body[data-new-layout] #review-panel [data-component="tabs"] .session-review-v2-open-in-app {
   flex-shrink: 0;
+}
+
+/* Keep sticky tab-strip decoration out of the keyboard focus outline. */
+[data-component="tabs"] [data-slot="tabs-list"]:has(:focus-visible) > .sticky::before {
+  visibility: hidden;
+}
+[data-component="tabs"] [data-slot="tabs-trigger-close-button"] :is(button, [role="button"]):focus-visible {
+  outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+  outline-offset: -2px;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-component="tabs"] [data-slot="tabs-trigger-wrapper"],
+  [data-component="tabs"] [data-slot="tabs-trigger-wrapper"]::after {
+    transition: none;
+  }
 }
