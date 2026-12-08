@@ -1,0 +1,6570 @@
+{
+  "run_id": 47964672122,
+  "job_id": 147135465333,
+  "commit": "9ac67c9fdaf65b9962290423978018fe305a4820",
+  "artifact_id": 16126095002,
+  "conclusion": "success",
+  "summary": {
+    "status": "PASS_FROZEN_TREE_WORKLIST_NOT_QUALIFICATION",
+    "baseline": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "target": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "baselineTree": "a522a53e5f046f1758151b0f558531bbded04592",
+    "targetTree": "e415f2ff3eff8ba195f151e5a5a36414c6117004",
+    "artifacts": 190,
+    "bodyBytes": 3807453,
+    "sourceReferenceOccurrences": 7246,
+    "uniqueSourceReferenceIdentities": 3801,
+    "sourceReferenceStates": {
+      "CONTENT_CHANGED": 1904,
+      "UNCHANGED": 4541,
+      "HISTORICAL_PIN_VERIFIED": 167,
+      "HISTORICAL_PIN_NOT_VERIFIED_HERE": 530,
+      "REMOVED_FROM_ORIGINAL_PATH": 104
+    },
+    "uniqueSourceReferenceStates": {
+      "CONTENT_CHANGED": 909,
+      "UNCHANGED": 2557,
+      "HISTORICAL_PIN_VERIFIED": 11,
+      "HISTORICAL_PIN_NOT_VERIFIED_HERE": 288,
+      "REMOVED_FROM_ORIGINAL_PATH": 36
+    },
+    "inputOccurrences": 12549,
+    "inputStates": {
+      "BASELINE_INPUT_UNBOUND": 888,
+      "CONTENT_CHANGED": 2015,
+      "UNCHANGED": 8730,
+      "MEMBERSHIP_UNCHANGED": 32,
+      "MEMBERSHIP_CHANGED": 57,
+      "HISTORICAL_ONLY_INPUT": 697,
+      "REMOVED_FROM_ORIGINAL_PATH": 126,
+      "MEMBERSHIP_UNAVAILABLE": 4
+    },
+    "distinctTrackedFileInputs": 8366,
+    "distinctTrackedMembershipInputs": 66,
+    "originalBaselineBlobsSha256Checked": 3491,
+    "protocolBlobsSha256Checked": 11,
+    "directDrift": 145,
+    "declaredBuildClosureDrift": 169,
+    "uncertaintyClosure": 190,
+    "remainingNoDriftOnTrackedInputs": 0,
+    "declaredBuildEdges": 268,
+    "crossDomainBuildEdges": 0,
+    "unresolvedBuildEdges": 0,
+    "navigationOccurrencesNotTreatedAsBuild": 503,
+    "sharedBaselineSourcePaths": 60,
+    "sharedChangedBaselineSourcePaths": 39,
+    "sharedTrackedInputKeys": 61,
+    "domains": {
+      "S1": {
+        "artifacts": 69,
+        "directDrift": 55,
+        "declaredBuildClosureDrift": 69,
+        "uncertaintyClosure": 69,
+        "dispositions": {
+          "REQUALIFICATION_REQUIRED": 69
+        }
+      },
+      "S2": {
+        "artifacts": 13,
+        "directDrift": 13,
+        "declaredBuildClosureDrift": 13,
+        "uncertaintyClosure": 13,
+        "dispositions": {
+          "REQUALIFICATION_REQUIRED": 13
+        }
+      },
+      "S3": {
+        "artifacts": 11,
+        "directDrift": 11,
+        "declaredBuildClosureDrift": 11,
+        "uncertaintyClosure": 11,
+        "dispositions": {
+          "REQUALIFICATION_REQUIRED": 11
+        }
+      },
+      "S4": {
+        "artifacts": 15,
+        "directDrift": 8,
+        "declaredBuildClosureDrift": 15,
+        "uncertaintyClosure": 15,
+        "dispositions": {
+          "REQUALIFICATION_REQUIRED": 15
+        }
+      },
+      "S5": {
+        "artifacts": 82,
+        "directDrift": 58,
+        "declaredBuildClosureDrift": 61,
+        "uncertaintyClosure": 82,
+        "dispositions": {
+          "REQUALIFICATION_REQUIRED": 61,
+          "UNRESOLVED_INPUT_OR_PROVENANCE": 21
+        }
+      }
+    },
+    "crossDomainPairs": [
+      {
+        "domains": [
+          "S1",
+          "S2"
+        ],
+        "sharedBaselineSourcePaths": 17,
+        "sharedChangedBaselineSourcePaths": 11,
+        "sharedTrackedInputKeys": 17
+      },
+      {
+        "domains": [
+          "S1",
+          "S3"
+        ],
+        "sharedBaselineSourcePaths": 15,
+        "sharedChangedBaselineSourcePaths": 8,
+        "sharedTrackedInputKeys": 16
+      },
+      {
+        "domains": [
+          "S1",
+          "S4"
+        ],
+        "sharedBaselineSourcePaths": 14,
+        "sharedChangedBaselineSourcePaths": 14,
+        "sharedTrackedInputKeys": 14
+      },
+      {
+        "domains": [
+          "S1",
+          "S5"
+        ],
+        "sharedBaselineSourcePaths": 3,
+        "sharedChangedBaselineSourcePaths": 2,
+        "sharedTrackedInputKeys": 3
+      },
+      {
+        "domains": [
+          "S2",
+          "S3"
+        ],
+        "sharedBaselineSourcePaths": 2,
+        "sharedChangedBaselineSourcePaths": 1,
+        "sharedTrackedInputKeys": 2
+      },
+      {
+        "domains": [
+          "S2",
+          "S4"
+        ],
+        "sharedBaselineSourcePaths": 1,
+        "sharedChangedBaselineSourcePaths": 1,
+        "sharedTrackedInputKeys": 1
+      },
+      {
+        "domains": [
+          "S2",
+          "S5"
+        ],
+        "sharedBaselineSourcePaths": 13,
+        "sharedChangedBaselineSourcePaths": 6,
+        "sharedTrackedInputKeys": 13
+      },
+      {
+        "domains": [
+          "S3",
+          "S4"
+        ],
+        "sharedBaselineSourcePaths": 1,
+        "sharedChangedBaselineSourcePaths": 1,
+        "sharedTrackedInputKeys": 1
+      },
+      {
+        "domains": [
+          "S3",
+          "S5"
+        ],
+        "sharedBaselineSourcePaths": 5,
+        "sharedChangedBaselineSourcePaths": 4,
+        "sharedTrackedInputKeys": 5
+      },
+      {
+        "domains": [
+          "S4",
+          "S5"
+        ],
+        "sharedBaselineSourcePaths": 2,
+        "sharedChangedBaselineSourcePaths": 2,
+        "sharedTrackedInputKeys": 2
+      }
+    ],
+    "negativeAndPositiveSelftests": 6,
+    "modelCalls": 0,
+    "activated": false
+  },
+  "artifacts": [
+    {
+      "domain": "S1",
+      "key": "s1.api.boundaries",
+      "layer": 1,
+      "bodySha256": "f6b230ed8578b6bd9fdb1e4eaca26892df9355a58fc1f5e2e6a157bffabf7310",
+      "bodyBytes": 4634,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 10
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 10,
+        "MEMBERSHIP_UNCHANGED": 1,
+        "MEMBERSHIP_CHANGED": 6
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.client-projection",
+      "layer": 1,
+      "bodySha256": "089304921b004984de3b15b75af18fea3c7ebf15191f3874e9f668066569d478",
+      "bodyBytes": 5193,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 17,
+        "UNCHANGED": 9
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "CONTENT_CHANGED": 17,
+        "UNCHANGED": 9,
+        "MEMBERSHIP_CHANGED": 4
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.codegen",
+      "layer": 1,
+      "bodySha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270",
+      "bodyBytes": 4752,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 4,
+        "MEMBERSHIP_UNCHANGED": 2,
+        "MEMBERSHIP_CHANGED": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.schema-contracts",
+      "layer": 1,
+      "bodySha256": "c6ebd6124d89092e859aaa6a6a07c2a6fca5e2cdc82a62254b701b2de60266b2",
+      "bodyBytes": 5188,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 18,
+        "UNCHANGED": 96
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "CONTENT_CHANGED": 18,
+        "UNCHANGED": 96,
+        "MEMBERSHIP_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.sdk-composition",
+      "layer": 1,
+      "bodySha256": "a2cb2fc21fc1a771d81cd83e75dfe8b07c82c1712b15396ff4e40774f861d4d3",
+      "bodyBytes": 3478,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 5
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 5,
+        "MEMBERSHIP_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.server-edge",
+      "layer": 1,
+      "bodySha256": "711c744e089e59a11ee0b56ba4ec495277993dc7a58e351c8e2af4dc557ce404",
+      "bodyBytes": 5596,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 12,
+        "UNCHANGED": 13
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "CONTENT_CHANGED": 12,
+        "UNCHANGED": 13,
+        "MEMBERSHIP_UNCHANGED": 1,
+        "MEMBERSHIP_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.session-contract",
+      "layer": 1,
+      "bodySha256": "22b526a2423572f2bbc17f3bfccd2eb0ea8f7fb16f2215bb0904f1cc5c2125bc",
+      "bodyBytes": 5155,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 4,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "UNCHANGED": 4,
+        "CONTENT_CHANGED": 4,
+        "MEMBERSHIP_CHANGED": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.stream-contract",
+      "layer": 1,
+      "bodySha256": "8aac12750cd96c30f9bee287bdab2fdbb61ca67903b604aa8a0c1809e7c4bdfa",
+      "bodyBytes": 3883,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 5,
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 13,
+        "CONTENT_CHANGED": 5,
+        "UNCHANGED": 3,
+        "MEMBERSHIP_CHANGED": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.api.surface-disposition",
+      "layer": 1,
+      "bodySha256": "595e0d404064429a953b276141f5601a1bbecceb30242a9914132ebdd26ed5c0",
+      "bodyBytes": 6726,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 78,
+        "UNCHANGED": 215
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 12,
+        "CONTENT_CHANGED": 78,
+        "UNCHANGED": 215,
+        "MEMBERSHIP_UNCHANGED": 1,
+        "MEMBERSHIP_CHANGED": 6
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.automation",
+      "layer": 1,
+      "bodySha256": "968965f1b15d633cefc8a78868d9d1049147f23dff409c6cb05c7a75e3561cae",
+      "bodyBytes": 60767,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 45,
+        "REMOVED_FROM_ORIGINAL_PATH": 1,
+        "UNCHANGED": 185,
+        "CONTENT_CHANGED": 27
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 50,
+        "REMOVED_FROM_ORIGINAL_PATH": 1,
+        "UNCHANGED": 185,
+        "CONTENT_CHANGED": 27
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.boundaries",
+      "layer": 1,
+      "bodySha256": "937208953bb286da7bcefad8fd145d935a0ed00ee7d8f87d87c840973033d070",
+      "bodyBytes": 23769,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 7,
+        "CONTENT_CHANGED": 9,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 36,
+        "UNCHANGED": 17
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 43,
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 17
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.capability",
+      "layer": 1,
+      "bodySha256": "5ee66e805a1a8f51007f2c4462adb1f013115e5becdf1c654bda80b89172f4fd",
+      "bodyBytes": 4599,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 2,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "UNCHANGED": 2,
+        "CONTENT_CHANGED": 4,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.configuration",
+      "layer": 1,
+      "bodySha256": "eed22f8ddd9f3fdad18b39cfb8e52ca5f412bad8b21de10fef58ce113ba60ab1",
+      "bodyBytes": 4414,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.context",
+      "layer": 1,
+      "bodySha256": "94e04589d726a017c3cbeb8f758d5d23aae773733597a15ea5236e8e1288aea7",
+      "bodyBytes": 5909,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 13,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 13,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.economy",
+      "layer": 1,
+      "bodySha256": "74a59d062ae560dc633abd7561b1a763a7a9982db587d5c0076b8fc8f4a9b6bf",
+      "bodyBytes": 3288,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "REMOVED_FROM_ORIGINAL_PATH": 1
+      },
+      "inputStates": {
+        "REMOVED_FROM_ORIGINAL_PATH": 1,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.extensions",
+      "layer": 1,
+      "bodySha256": "72b8de263f7d980dbbcfc6e586110a19b1a35d6d0d9bc43a73050056ad2c25eb",
+      "bodyBytes": 5133,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 4,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.models",
+      "layer": 1,
+      "bodySha256": "5a789d39a00798ca0f99384f38315b58a1bbe7dbe0e0d3f9366104a1d0b98091",
+      "bodyBytes": 4200,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 5,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 5,
+        "BASELINE_INPUT_UNBOUND": 6,
+        "HISTORICAL_ONLY_INPUT": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.persistence",
+      "layer": 1,
+      "bodySha256": "0b43f9bd316aca25361f934e63723f2aa6220a3deb97a4447266fbbc5d350762",
+      "bodyBytes": 5290,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 4,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.project",
+      "layer": 1,
+      "bodySha256": "937f99ba01085530af69abf620793e1b518c32867b956e805a5c68d65f950c43",
+      "bodyBytes": 4569,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 6
+      },
+      "inputStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.research",
+      "layer": 1,
+      "bodySha256": "c3925ca6e27465598796ef21815e79980277d4c3194a8b2fda7cf433700675d1",
+      "bodyBytes": 64106,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 7,
+        "CONTENT_CHANGED": 28,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 30,
+        "UNCHANGED": 103
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 37,
+        "CONTENT_CHANGED": 28,
+        "UNCHANGED": 103
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.runtime",
+      "layer": 1,
+      "bodySha256": "01fddc30b43eca26c191999b44e5cebb030aa7d770743827aa4fd0f5794c5108",
+      "bodyBytes": 6974,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 6,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 17,
+        "HISTORICAL_ONLY_INPUT": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.security",
+      "layer": 1,
+      "bodySha256": "dd6e7372b2c26c8c05435db8a55dfa05cd42813a9f105f48dc8b5d702bacbbcf",
+      "bodyBytes": 7043,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.session-admission",
+      "layer": 1,
+      "bodySha256": "2535bba77505ed74e7dc2759dce815c8e9684e68e2f0a10fa75f9813192e7ae1",
+      "bodyBytes": 4261,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.session-execution",
+      "layer": 1,
+      "bodySha256": "470ddb1eacfe7294071893968d7de999c90ea98cb0fd48c48e0730ded51d1663",
+      "bodyBytes": 4574,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 5
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 5,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.core.tools",
+      "layer": 1,
+      "bodySha256": "338e9c518fe457475f26988d440659531651c0886a3f56bf117bc955b27a1787",
+      "bodyBytes": 5492,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 8
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 8,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.codemode.l1",
+      "layer": 1,
+      "bodySha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+      "bodyBytes": 3480,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 25
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 25,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.codemode_openapi.l1",
+      "layer": 1,
+      "bodySha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977",
+      "bodyBytes": 2698,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 9
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 9,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.effect_sqlite.l1",
+      "layer": 1,
+      "bodySha256": "b1dc22165fbdcee0a5811dc983548ac26f1189adc311e9855cfc22763b7d9597",
+      "bodyBytes": 3558,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 32
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 32,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.guides_intent.l1",
+      "layer": 1,
+      "bodySha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+      "bodyBytes": 3362,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 13,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 13,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.http_recorder.l1",
+      "layer": 1,
+      "bodySha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7",
+      "bodyBytes": 3464,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 24
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 24,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.llm_providers.l1",
+      "layer": 1,
+      "bodySha256": "5847b8777ad56f974685bf956a2fcf5ea0b189a6aae14721e544336871e1360f",
+      "bodyBytes": 4043,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 30
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 30,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.llm_recording.l1",
+      "layer": 1,
+      "bodySha256": "28e1d579f17b5463c58c701c8f98c0b131bef0b1bbb2390317d30655c837519d",
+      "bodyBytes": 3042,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 54
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 54,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.llm_turns.l1",
+      "layer": 1,
+      "bodySha256": "c2dacdb2638ff47ffa60a7bb2d7f3e3403f574c0470fc853d45983020d66b831",
+      "bodyBytes": 3025,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 24
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 24,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.maintenance_intent.l1",
+      "layer": 1,
+      "bodySha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8",
+      "bodyBytes": 3852,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 24
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 10,
+        "UNCHANGED": 24,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.runtime.plugin.l1",
+      "layer": 1,
+      "bodySha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382",
+      "bodyBytes": 3392,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 44
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 44,
+        "BASELINE_INPUT_UNBOUND": 8
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice01.config-project-supplement",
+      "layer": 1,
+      "bodySha256": "555549f9971e6b6d8c8edd4799841e3f54259c9289b399da0eeb84336a896b13",
+      "bodyBytes": 18797,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 36,
+        "UNCHANGED": 57
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 36,
+        "UNCHANGED": 57,
+        "BASELINE_INPUT_UNBOUND": 4
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice01.runtime-models-economy-completion",
+      "layer": 1,
+      "bodySha256": "b508a88285219a8afac0066e5ef80eda06d8397c266dfb6e9294311d74fc659a",
+      "bodyBytes": 37774,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 70,
+        "UNCHANGED": 160,
+        "REMOVED_FROM_ORIGINAL_PATH": 6
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 70,
+        "UNCHANGED": 160,
+        "REMOVED_FROM_ORIGINAL_PATH": 6,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice01.session-state-completion",
+      "layer": 1,
+      "bodySha256": "63e94f9f51888a6da00033ebc5c02c76ba24da2a1671b50bc3b57174691920a6",
+      "bodyBytes": 25545,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 60,
+        "UNCHANGED": 136,
+        "REMOVED_FROM_ORIGINAL_PATH": 3
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 60,
+        "UNCHANGED": 136,
+        "REMOVED_FROM_ORIGINAL_PATH": 3,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.support",
+      "layer": 1,
+      "bodySha256": "498a0454418a14977b9b2f4c4f515711d941b6d4bbece13f1baaa8feaa76d378",
+      "bodyBytes": 23025,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 7,
+        "CONTENT_CHANGED": 23,
+        "UNCHANGED": 81,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 28,
+        "REMOVED_FROM_ORIGINAL_PATH": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 35,
+        "CONTENT_CHANGED": 23,
+        "UNCHANGED": 81,
+        "REMOVED_FROM_ORIGINAL_PATH": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice02.tools-security-completion",
+      "layer": 1,
+      "bodySha256": "ea7b09e4a88d3e0d1670b6fa2a2ec91bc14e5dd7da30a26735a2da9e4bc48089",
+      "bodyBytes": 14154,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 19,
+        "UNCHANGED": 13
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 19,
+        "UNCHANGED": 13,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice02.extensions-completion",
+      "layer": 1,
+      "bodySha256": "801e4fb6ab4847fe1161ccc6037b4cce81ac090800312378fc678ce12ee6c796",
+      "bodyBytes": 12543,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 8
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 8,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice02.capability-completion",
+      "layer": 1,
+      "bodySha256": "c97fa6532f7a380090725c57bd1791978258612a80b621889ffe86abdef4df18",
+      "bodyBytes": 16925,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 22,
+        "CONTENT_CHANGED": 6
+      },
+      "inputStates": {
+        "UNCHANGED": 22,
+        "CONTENT_CHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.automation-flow",
+      "layer": 2,
+      "bodySha256": "64d97f6da72c92a00ad8e3d91e20a42fd360dbedb502733c0548746462442287",
+      "bodyBytes": 16570,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.automation"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 23,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 30
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.boundary-flow",
+      "layer": 2,
+      "bodySha256": "e18fe141b88a3aba6ede8e8a0dd138876161984db36d4b8e5540f9ab329c0771",
+      "bodyBytes": 16484,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.boundaries"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 20,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 27
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.research-flow",
+      "layer": 2,
+      "bodySha256": "f2c19caaa501ea0e135cbbfb4768b4bd68c4e729e5545cb5f80e45c655f52ab7",
+      "bodyBytes": 17124,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.research"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 37,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 44
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice04.domains",
+      "layer": 1,
+      "bodySha256": "12248d1cc39a27b1655f1a683f02cd1af864f87945300a86b0ee4326227a4edd",
+      "bodyBytes": 38080,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.sdk-composition"
+        ],
+        [
+          "S1",
+          "s1.api.server-edge"
+        ],
+        [
+          "S1",
+          "s1.api.stream-contract"
+        ]
+      ],
+      "referenceStates": {
+        "UNCHANGED": 165,
+        "CONTENT_CHANGED": 25
+      },
+      "inputStates": {
+        "UNCHANGED": 165,
+        "CONTENT_CHANGED": 25,
+        "MEMBERSHIP_CHANGED": 3,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice05.extension-contracts.l2",
+      "layer": 2,
+      "bodySha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "bodyBytes": 9532,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.runtime.codemode.l1"
+        ],
+        [
+          "S1",
+          "s1.runtime.codemode_openapi.l1"
+        ],
+        [
+          "S1",
+          "s1.runtime.plugin.l1"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 3
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 3,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice05.intent-authority.l2",
+      "layer": 2,
+      "bodySha256": "6a11153074477b25fcc7e10bb40946ef36208449cee279b061bb71dd5880d6f9",
+      "bodyBytes": 10351,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.configuration"
+        ],
+        [
+          "S1",
+          "s1.runtime.guides_intent.l1"
+        ],
+        [
+          "S1",
+          "s1.runtime.maintenance_intent.l1"
+        ],
+        [
+          "S1",
+          "s1.subslice01.config-project-supplement"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 4
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 4,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice05.llm-contracts.l2",
+      "layer": 2,
+      "bodySha256": "5a65c4a80bf142d54a5e7eab30718090975d7d0e8d10cd6119340dfc134ed814",
+      "bodyBytes": 8399,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.session-execution"
+        ],
+        [
+          "S1",
+          "s1.runtime.llm_providers.l1"
+        ],
+        [
+          "S1",
+          "s1.runtime.llm_turns.l1"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 3,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 3,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice05.storage-evidence.l2",
+      "layer": 2,
+      "bodySha256": "00d7d75ec6663c382bc8655c6b993d9da29dc4a205691a5f5158c882e1672d40",
+      "bodyBytes": 10414,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.persistence"
+        ],
+        [
+          "S1",
+          "s1.runtime.effect_sqlite.l1"
+        ],
+        [
+          "S1",
+          "s1.runtime.http_recorder.l1"
+        ],
+        [
+          "S1",
+          "s1.runtime.llm_recording.l1"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 4
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 4,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.l2.runtime-ownership",
+      "layer": 2,
+      "bodySha256": "aafac31bec0f6830bed0bf0dc5496dacd9284422c2cedad3872beddd9a17a9be",
+      "bodyBytes": 9630,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.boundaries"
+        ],
+        [
+          "S1",
+          "s1.core.economy"
+        ],
+        [
+          "S1",
+          "s1.core.runtime"
+        ],
+        [
+          "S1",
+          "s1.subslice01.runtime-models-economy-completion"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 4
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 4,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "layer": 2,
+      "bodySha256": "4fe8542015f2639ae9089b9e6c7a35bb5091acc47d968b39f4e67764674264e9",
+      "bodyBytes": 3917,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.session-contract"
+        ],
+        [
+          "S1",
+          "s1.core.configuration"
+        ],
+        [
+          "S1",
+          "s1.core.context"
+        ],
+        [
+          "S1",
+          "s1.core.persistence"
+        ],
+        [
+          "S1",
+          "s1.core.session-admission"
+        ],
+        [
+          "S1",
+          "s1.core.session-execution"
+        ],
+        [
+          "S1",
+          "s1.subslice01.session-state-completion"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 6
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 6,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice02.authority.l2",
+      "layer": 2,
+      "bodySha256": "27d7cc16e08f55ac91dea6eebffcb24335a4cba7e41b778497656c8774797aa9",
+      "bodyBytes": 2967,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.capability"
+        ],
+        [
+          "S1",
+          "s1.core.extensions"
+        ],
+        [
+          "S1",
+          "s1.core.security"
+        ],
+        [
+          "S1",
+          "s1.core.tools"
+        ],
+        [
+          "S1",
+          "s1.subslice02.capability-completion"
+        ],
+        [
+          "S1",
+          "s1.subslice02.extensions-completion"
+        ],
+        [
+          "S1",
+          "s1.subslice02.tools-security-completion"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 1,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.automation-impact",
+      "layer": 3,
+      "bodySha256": "05aeecb75fb2c4f8afb34fc44cf315490d800ac976eed82100f279ec2402044d",
+      "bodyBytes": 13666,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice03.automation-flow"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 35,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 42
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.research-impact",
+      "layer": 3,
+      "bodySha256": "4fe6c73bc209b2461f8ef3a342832dd79b5541cf8b2d43afd958bab0327a3d3f",
+      "bodyBytes": 13972,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice03.research-flow"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 50,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 57
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice04.local-contracts",
+      "layer": 2,
+      "bodySha256": "5f5ae9a915ec9a43940963ce69f4563a9a85d51e15d111237ff8b5e02a2d5170",
+      "bodyBytes": 6218,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.boundaries"
+        ],
+        [
+          "S1",
+          "s1.api.client-projection"
+        ],
+        [
+          "S1",
+          "s1.api.codegen"
+        ],
+        [
+          "S1",
+          "s1.api.schema-contracts"
+        ],
+        [
+          "S1",
+          "s1.api.sdk-composition"
+        ],
+        [
+          "S1",
+          "s1.api.server-edge"
+        ],
+        [
+          "S1",
+          "s1.api.session-contract"
+        ],
+        [
+          "S1",
+          "s1.api.stream-contract"
+        ],
+        [
+          "S1",
+          "s1.api.surface-disposition"
+        ],
+        [
+          "S1",
+          "s1.subslice04.domains"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.l3.session-provider-flow",
+      "layer": 3,
+      "bodySha256": "07b4766a1d95dce78204b53febafc523cc46e0264733b793a7b8f7cd330eb7ee",
+      "bodyBytes": 8170,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.core.session-execution"
+        ],
+        [
+          "S1",
+          "s1.core.tools"
+        ],
+        [
+          "S1",
+          "s1.l2.runtime-ownership"
+        ],
+        [
+          "S1",
+          "s1.subslice01.session-lifecycle.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice02.authority.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice05.llm-contracts.l2"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 2
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 2,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice02.integration.l3",
+      "layer": 3,
+      "bodySha256": "5b6007dfcc857a0c8e049fa5ee1976e94e609022ae85a04f60eaaa2813749a4b",
+      "bodyBytes": 2451,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice02.authority.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice05.extension-contracts.l2"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 1,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.automation-maintenance",
+      "layer": 4,
+      "bodySha256": "8cb4befb0cef6a35002679580d60f1746fdeac26acf45ff08e04942cff83abc7",
+      "bodyBytes": 13840,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice03.automation-impact"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 40,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 47
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.research-maintenance",
+      "layer": 4,
+      "bodySha256": "b57970febca6ecd87e6df64586e8a1bf557e112a0761ddc3afc58a92f4fc8025",
+      "bodyBytes": 13958,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice03.research-impact"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 57,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 64
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice04.integrated-impact",
+      "layer": 3,
+      "bodySha256": "ba532f772f8f2f08be5938caf3ba9856c6f185e79d18fb0ed9d016b9d176f0bd",
+      "bodyBytes": 13657,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.boundaries"
+        ],
+        [
+          "S1",
+          "s1.api.client-projection"
+        ],
+        [
+          "S1",
+          "s1.api.codegen"
+        ],
+        [
+          "S1",
+          "s1.api.schema-contracts"
+        ],
+        [
+          "S1",
+          "s1.api.session-contract"
+        ],
+        [
+          "S1",
+          "s1.core.persistence"
+        ],
+        [
+          "S1",
+          "s1.core.session-admission"
+        ],
+        [
+          "S1",
+          "s1.core.session-execution"
+        ],
+        [
+          "S1",
+          "s1.subslice04.local-contracts"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice02.ownership.l4",
+      "layer": 4,
+      "bodySha256": "04413e4b430a8b8040de8028adb7426ddc2459fc8e8c83f68df301b2cd7fed55",
+      "bodyBytes": 4259,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice02.authority.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice02.integration.l3"
+        ],
+        [
+          "S1",
+          "s1.subslice02.tools-security-completion"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 1,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice05.integration.l3",
+      "layer": 3,
+      "bodySha256": "f7c8cf2d976dad06e4d274d5beb16219672c05441ea82f48ed59e46ea3f2234f",
+      "bodyBytes": 3944,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice02.integration.l3"
+        ],
+        [
+          "S1",
+          "s1.subslice05.extension-contracts.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice05.intent-authority.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice05.llm-contracts.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice05.storage-evidence.l2"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 4,
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 4,
+        "BASELINE_INPUT_UNBOUND": 2,
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice03.entry",
+      "layer": 4,
+      "bodySha256": "e167d2bc65603a3caffe094f5be269bb428f0636a03e00b66383769566657503",
+      "bodyBytes": 15409,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice03.automation-maintenance"
+        ],
+        [
+          "S1",
+          "s1.subslice03.boundary-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice03.research-maintenance"
+        ],
+        [
+          "S1",
+          "s1.subslice03.support"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 13,
+        "HISTORICAL_PIN_VERIFIED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 20
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice04.maintenance",
+      "layer": 4,
+      "bodySha256": "ce0f86d365df573cf89218da7fee86009d1a37c65c775735c02a68079d38160e",
+      "bodyBytes": 10033,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.boundaries"
+        ],
+        [
+          "S1",
+          "s1.api.codegen"
+        ],
+        [
+          "S1",
+          "s1.core.persistence"
+        ],
+        [
+          "S1",
+          "s1.core.session-admission"
+        ],
+        [
+          "S1",
+          "s1.core.session-execution"
+        ],
+        [
+          "S1",
+          "s1.subslice04.integrated-impact"
+        ],
+        [
+          "S1",
+          "s1.subslice04.local-contracts"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.subslice05.ownership.l4",
+      "layer": 4,
+      "bodySha256": "7f1b6d4ab4d3c7bc1c9c83cef75d1fdc2f433b50c1020ab6ef886a62ec4886e7",
+      "bodyBytes": 3118,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.subslice05.integration.l3"
+        ],
+        [
+          "S1",
+          "s1.subslice05.storage-evidence.l2"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 2
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 2,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.l3.ownership-impact-map",
+      "layer": 3,
+      "bodySha256": "7c5d80d7fefbd788c2573f7c2d57c0f645a67814999086a53aad81bd428bf2fe",
+      "bodyBytes": 9192,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.codegen"
+        ],
+        [
+          "S1",
+          "s1.api.stream-contract"
+        ],
+        [
+          "S1",
+          "s1.l2.runtime-ownership"
+        ],
+        [
+          "S1",
+          "s1.subslice01.config-project-supplement"
+        ],
+        [
+          "S1",
+          "s1.subslice01.session-lifecycle.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice02.authority.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice03.automation-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice03.research-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice04.integrated-impact"
+        ],
+        [
+          "S1",
+          "s1.subslice04.local-contracts"
+        ],
+        [
+          "S1",
+          "s1.subslice05.integration.l3"
+        ],
+        [
+          "S1",
+          "s1.subslice05.llm-contracts.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice05.storage-evidence.l2"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 9
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 9,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.l4.safe-change",
+      "layer": 4,
+      "bodySha256": "1dfc5d41cbc5fc54019337052efe7beeff8fe695b81e41f23760c40adb715e09",
+      "bodyBytes": 13470,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.api.codegen"
+        ],
+        [
+          "S1",
+          "s1.core.persistence"
+        ],
+        [
+          "S1",
+          "s1.l2.runtime-ownership"
+        ],
+        [
+          "S1",
+          "s1.l3.ownership-impact-map"
+        ],
+        [
+          "S1",
+          "s1.l3.session-provider-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice01.session-lifecycle.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice01.session-state-completion"
+        ],
+        [
+          "S1",
+          "s1.subslice04.integrated-impact"
+        ],
+        [
+          "S1",
+          "s1.subslice05.integration.l3"
+        ],
+        [
+          "S1",
+          "s1.subslice05.storage-evidence.l2"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 4
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 4,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S1",
+      "key": "s1.l4.ownership-entry",
+      "layer": 4,
+      "bodySha256": "22f59f0b4935ad6ffbceca24fe6e83d50031479c0b34e06b9805479dad1ecd65",
+      "bodyBytes": 11204,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S1",
+          "s1.l2.runtime-ownership"
+        ],
+        [
+          "S1",
+          "s1.l3.ownership-impact-map"
+        ],
+        [
+          "S1",
+          "s1.l3.session-provider-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice01.session-lifecycle.l2"
+        ],
+        [
+          "S1",
+          "s1.subslice03.automation-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice03.research-flow"
+        ],
+        [
+          "S1",
+          "s1.subslice04.integrated-impact"
+        ],
+        [
+          "S1",
+          "s1.subslice05.integration.l3"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 3
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 3,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l1.desktop-web",
+      "layer": 1,
+      "bodySha256": "757d20f85f8bd63ad68f1dc73ab408d26f8e8e129639bbda156c69dfed3cf338",
+      "bodyBytes": 29075,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 94,
+        "CONTENT_CHANGED": 53,
+        "REMOVED_FROM_ORIGINAL_PATH": 1
+      },
+      "inputStates": {
+        "UNCHANGED": 94,
+        "CONTENT_CHANGED": 53,
+        "REMOVED_FROM_ORIGINAL_PATH": 1,
+        "BASELINE_INPUT_UNBOUND": 4
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l1.app-session",
+      "layer": 1,
+      "bodySha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "bodyBytes": 42047,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 101,
+        "UNCHANGED": 152,
+        "REMOVED_FROM_ORIGINAL_PATH": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 101,
+        "UNCHANGED": 152,
+        "BASELINE_INPUT_UNBOUND": 6,
+        "REMOVED_FROM_ORIGINAL_PATH": 2
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l1.design-tui",
+      "layer": 1,
+      "bodySha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da",
+      "bodyBytes": 36964,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 161,
+        "CONTENT_CHANGED": 37
+      },
+      "inputStates": {
+        "UNCHANGED": 161,
+        "CONTENT_CHANGED": 37,
+        "BASELINE_INPUT_UNBOUND": 4
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l2.desktop-web",
+      "layer": 2,
+      "bodySha256": "03cd2b45638ff7ce0061f03477dff3d2129dc11ddbdbbc9694e6040a5a70a457",
+      "bodyBytes": 18440,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 7
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 7,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l2.app-session",
+      "layer": 2,
+      "bodySha256": "302011411d509ca96abf0fc538425a2d0db7c73d49186f1ac45f83db5d2e3de7",
+      "bodyBytes": 24434,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.app-session"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 21,
+        "UNCHANGED": 10
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 21,
+        "UNCHANGED": 10,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l2.design-tui",
+      "layer": 2,
+      "bodySha256": "21a5416918430c88d13679611736bf89ee554c4c75fc49405bcd5fb3dca4c4b1",
+      "bodyBytes": 21535,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.design-tui"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 12,
+        "UNCHANGED": 24
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 12,
+        "UNCHANGED": 24,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l3.desktop-web",
+      "layer": 3,
+      "bodySha256": "fb0609ee88fddc8a87b36b16d584fcd5d074842052cf7d092cc7aaa9bd11f37e",
+      "bodyBytes": 14715,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l2.app-session"
+        ],
+        [
+          "S2",
+          "s2.l2.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l2.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 3,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l3.app-session",
+      "layer": 3,
+      "bodySha256": "7611e2ddfb015b2538a2d38a174d383e47bac7e2879e83f9622146ed30cf80b7",
+      "bodyBytes": 14334,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.app-session"
+        ],
+        [
+          "S2",
+          "s2.l2.app-session"
+        ],
+        [
+          "S2",
+          "s2.l2.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l2.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 4,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l3.design-tui",
+      "layer": 3,
+      "bodySha256": "cbd099450a7072e72449b9fd3ef31b5032f171f64f7222405abfce0b88072730",
+      "bodyBytes": 15780,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l2.app-session"
+        ],
+        [
+          "S2",
+          "s2.l2.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l2.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 15
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 15,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l4.desktop-web",
+      "layer": 4,
+      "bodySha256": "108d1e2b9a1e9d73ea32282a5b9268777088897f42ba8702b16b9b9400f28efa",
+      "bodyBytes": 11183,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.desktop-web"
+        ],
+        [
+          "S2",
+          "s2.l3.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 4,
+        "UNCHANGED": 6
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 4,
+        "UNCHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 4
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l4.design-tui",
+      "layer": 4,
+      "bodySha256": "95df746317d4dae69e292f307602d6aa8da5f988a933645f542728458bc1592c",
+      "bodyBytes": 11783,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l3.app-session"
+        ],
+        [
+          "S2",
+          "s2.l3.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l3.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 4,
+        "BASELINE_INPUT_UNBOUND": 4
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l4.app-session",
+      "layer": 4,
+      "bodySha256": "ebcce37651d55c9888bb23eab9fd4d9605482a75e3fa0f75a3b4c5393f10f0f3",
+      "bodyBytes": 11220,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.app-session"
+        ],
+        [
+          "S2",
+          "s2.l2.app-session"
+        ],
+        [
+          "S2",
+          "s2.l3.app-session"
+        ],
+        [
+          "S2",
+          "s2.l3.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l3.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 3,
+        "BASELINE_INPUT_UNBOUND": 4
+      }
+    },
+    {
+      "domain": "S2",
+      "key": "s2.l4.entry",
+      "layer": 4,
+      "bodySha256": "e816f0085875b72b53ed35f4fdba2d04efbfb8130ab13c21b11ca0ebf5dde0b1",
+      "bodyBytes": 5849,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S2",
+          "s2.l1.app-session"
+        ],
+        [
+          "S2",
+          "s2.l1.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l1.desktop-web"
+        ],
+        [
+          "S2",
+          "s2.l2.app-session"
+        ],
+        [
+          "S2",
+          "s2.l2.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l2.desktop-web"
+        ],
+        [
+          "S2",
+          "s2.l3.app-session"
+        ],
+        [
+          "S2",
+          "s2.l3.design-tui"
+        ],
+        [
+          "S2",
+          "s2.l3.desktop-web"
+        ]
+      ],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 1,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l1-maestro",
+      "layer": 1,
+      "bodySha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+      "bodyBytes": 19752,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 30,
+        "UNCHANGED": 50,
+        "REMOVED_FROM_ORIGINAL_PATH": 1,
+        "HISTORICAL_PIN_VERIFIED": 5
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 92,
+        "UNCHANGED": 331,
+        "HISTORICAL_ONLY_INPUT": 5,
+        "BASELINE_INPUT_UNBOUND": 3,
+        "REMOVED_FROM_ORIGINAL_PATH": 9,
+        "MEMBERSHIP_UNCHANGED": 16,
+        "MEMBERSHIP_UNAVAILABLE": 1,
+        "MEMBERSHIP_CHANGED": 7
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l1-relay",
+      "layer": 1,
+      "bodySha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb",
+      "bodyBytes": 23932,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 96,
+        "HISTORICAL_PIN_VERIFIED": 5
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 11,
+        "UNCHANGED": 3694,
+        "BASELINE_INPUT_UNBOUND": 3,
+        "MEMBERSHIP_UNAVAILABLE": 1,
+        "MEMBERSHIP_UNCHANGED": 3,
+        "MEMBERSHIP_CHANGED": 5
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l1-integrations",
+      "layer": 1,
+      "bodySha256": "81685f16fb32aae6958671939413d121e4f5babaf01d3b9565b03a50f7842e8a",
+      "bodyBytes": 23985,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "MEMBERSHIP_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 33,
+        "UNCHANGED": 46,
+        "REMOVED_FROM_ORIGINAL_PATH": 7,
+        "HISTORICAL_PIN_VERIFIED": 5
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 79,
+        "UNCHANGED": 356,
+        "BASELINE_INPUT_UNBOUND": 4,
+        "REMOVED_FROM_ORIGINAL_PATH": 21,
+        "MEMBERSHIP_UNAVAILABLE": 2,
+        "MEMBERSHIP_UNCHANGED": 8,
+        "MEMBERSHIP_CHANGED": 11
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l2-maestro",
+      "layer": 2,
+      "bodySha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+      "bodyBytes": 6979,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-integrations"
+        ],
+        [
+          "S3",
+          "s3-l1-maestro"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 55,
+        "UNCHANGED": 92,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 55,
+        "UNCHANGED": 92,
+        "BASELINE_INPUT_UNBOUND": 5,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l2-relay",
+      "layer": 2,
+      "bodySha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+      "bodyBytes": 7235,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-relay"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 96
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 96,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l2-integrations",
+      "layer": 2,
+      "bodySha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+      "bodyBytes": 6968,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-integrations"
+        ],
+        [
+          "S3",
+          "s3-l1-maestro"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 55,
+        "UNCHANGED": 92,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 55,
+        "UNCHANGED": 92,
+        "BASELINE_INPUT_UNBOUND": 5,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l3-flows",
+      "layer": 3,
+      "bodySha256": "17c3d7fdd7f693d66eefc29df3928d5bda449387db77a016a9b7b1f3cc3f0b99",
+      "bodyBytes": 13637,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l2-integrations"
+        ],
+        [
+          "S3",
+          "s3-l2-maestro"
+        ],
+        [
+          "S3",
+          "s3-l2-relay"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "BASELINE_INPUT_UNBOUND": 2,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l4-entry",
+      "layer": 4,
+      "bodySha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+      "bodyBytes": 8318,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-integrations"
+        ],
+        [
+          "S3",
+          "s3-l1-maestro"
+        ],
+        [
+          "S3",
+          "s3-l1-relay"
+        ],
+        [
+          "S3",
+          "s3-l3-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "BASELINE_INPUT_UNBOUND": 3,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l4-ownership",
+      "layer": 4,
+      "bodySha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+      "bodyBytes": 6934,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-integrations"
+        ],
+        [
+          "S3",
+          "s3-l1-maestro"
+        ],
+        [
+          "S3",
+          "s3-l3-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "BASELINE_INPUT_UNBOUND": 2,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l4-maintenance",
+      "layer": 4,
+      "bodySha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+      "bodyBytes": 9724,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-integrations"
+        ],
+        [
+          "S3",
+          "s3-l1-maestro"
+        ],
+        [
+          "S3",
+          "s3-l1-relay"
+        ],
+        [
+          "S3",
+          "s3-l3-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "BASELINE_INPUT_UNBOUND": 2,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l4-operational",
+      "layer": 4,
+      "bodySha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+      "bodyBytes": 9757,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S3",
+          "s3-l1-integrations"
+        ],
+        [
+          "S3",
+          "s3-l1-maestro"
+        ],
+        [
+          "S3",
+          "s3-l1-relay"
+        ],
+        [
+          "S3",
+          "s3-l3-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 62,
+        "UNCHANGED": 188,
+        "BASELINE_INPUT_UNBOUND": 2,
+        "REMOVED_FROM_ORIGINAL_PATH": 8
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:ownership-boundaries",
+      "layer": 1,
+      "bodySha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c",
+      "bodyBytes": 17959,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "REMOVED_FROM_ORIGINAL_PATH": 3,
+        "UNCHANGED": 1,
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_PIN_VERIFIED": 5
+      },
+      "inputStates": {
+        "REMOVED_FROM_ORIGINAL_PATH": 3,
+        "UNCHANGED": 1,
+        "CONTENT_CHANGED": 1,
+        "HISTORICAL_ONLY_INPUT": 5,
+        "BASELINE_INPUT_UNBOUND": 1
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:atlas-engine",
+      "layer": 1,
+      "bodySha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e",
+      "bodyBytes": 17987,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 35,
+        "REMOVED_FROM_ORIGINAL_PATH": 4
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 35,
+        "REMOVED_FROM_ORIGINAL_PATH": 4,
+        "BASELINE_INPUT_UNBOUND": 9
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:atlas-host-genesis",
+      "layer": 1,
+      "bodySha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d",
+      "bodyBytes": 17595,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 14,
+        "UNCHANGED": 21,
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "REMOVED_FROM_ORIGINAL_PATH": 5
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 14,
+        "UNCHANGED": 21,
+        "HISTORICAL_ONLY_INPUT": 5,
+        "REMOVED_FROM_ORIGINAL_PATH": 5,
+        "BASELINE_INPUT_UNBOUND": 9
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:continuity-rag",
+      "layer": 1,
+      "bodySha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+      "bodyBytes": 17429,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 24,
+        "UNCHANGED": 33
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 24,
+        "UNCHANGED": 33,
+        "BASELINE_INPUT_UNBOUND": 9
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:coverage-governance",
+      "layer": 1,
+      "bodySha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381",
+      "bodyBytes": 17988,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 12,
+        "REMOVED_FROM_ORIGINAL_PATH": 6,
+        "HISTORICAL_PIN_VERIFIED": 5
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 12,
+        "REMOVED_FROM_ORIGINAL_PATH": 6,
+        "HISTORICAL_ONLY_INPUT": 5,
+        "BASELINE_INPUT_UNBOUND": 9
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:host-boundaries",
+      "layer": 1,
+      "bodySha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a",
+      "bodyBytes": 11972,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_VERIFIED": 5,
+        "CONTENT_CHANGED": 21,
+        "UNCHANGED": 11
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "CONTENT_CHANGED": 21,
+        "UNCHANGED": 11,
+        "BASELINE_INPUT_UNBOUND": 9
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:native-runtime-delta",
+      "layer": 1,
+      "bodySha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8",
+      "bodyBytes": 11980,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 9,
+        "REMOVED_FROM_ORIGINAL_PATH": 6,
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 9,
+        "REMOVED_FROM_ORIGINAL_PATH": 6,
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 2
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L2:atlas-system",
+      "layer": 2,
+      "bodySha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc",
+      "bodyBytes": 7954,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:atlas-engine"
+        ],
+        [
+          "S4",
+          "S4:L1:atlas-host-genesis"
+        ],
+        [
+          "S4",
+          "S4:L1:host-boundaries"
+        ],
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L1:ownership-boundaries"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 6
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 6,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L2:genesis-governance",
+      "layer": 2,
+      "bodySha256": "87bee6742868daeb15f91f46c3b330896f97ada068b7b492b6c158205a13ab01",
+      "bodyBytes": 7971,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:atlas-host-genesis"
+        ],
+        [
+          "S4",
+          "S4:L1:coverage-governance"
+        ],
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L1:ownership-boundaries"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 6
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 6,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L2:continuity-rag-operations",
+      "layer": 2,
+      "bodySha256": "4ed332b190be9bcbbd19a7360461b29bce836fb704015077978926376ae5bd2e",
+      "bodyBytes": 7949,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:continuity-rag"
+        ],
+        [
+          "S4",
+          "S4:L1:host-boundaries"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 2,
+        "CONTENT_CHANGED": 2
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 2,
+        "CONTENT_CHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L3:system-flows",
+      "layer": 3,
+      "bodySha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7",
+      "bodyBytes": 8995,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:atlas-host-genesis"
+        ],
+        [
+          "S4",
+          "S4:L1:host-boundaries"
+        ],
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L2:atlas-system"
+        ],
+        [
+          "S4",
+          "S4:L2:continuity-rag-operations"
+        ],
+        [
+          "S4",
+          "S4:L2:genesis-governance"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 6
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 6,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L4:entry",
+      "layer": 4,
+      "bodySha256": "ebcb68aba0c3ae5d5f7581c6b3ad7e0c6a6769af1bee1d425cadf4ecae4969c8",
+      "bodyBytes": 4921,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L2:atlas-system"
+        ],
+        [
+          "S4",
+          "S4:L3:system-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 5
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L4:ownership",
+      "layer": 4,
+      "bodySha256": "fdae8ea1d976abce4681ac8587d5ca8f54ceb6b381e1078592e6c2e5b8ed5e73",
+      "bodyBytes": 9489,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:host-boundaries"
+        ],
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L2:atlas-system"
+        ],
+        [
+          "S4",
+          "S4:L2:continuity-rag-operations"
+        ],
+        [
+          "S4",
+          "S4:L3:system-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 5,
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 5,
+        "UNCHANGED": 1,
+        "BASELINE_INPUT_UNBOUND": 6
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L4:maintenance",
+      "layer": 4,
+      "bodySha256": "5d9da13538cfc032b61947395d1aa7aa44dafed50327adaf1deafc64856505be",
+      "bodyBytes": 9478,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:atlas-host-genesis"
+        ],
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L2:atlas-system"
+        ],
+        [
+          "S4",
+          "S4:L2:continuity-rag-operations"
+        ],
+        [
+          "S4",
+          "S4:L2:genesis-governance"
+        ],
+        [
+          "S4",
+          "S4:L3:system-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 10,
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 10,
+        "BASELINE_INPUT_UNBOUND": 5,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L4:operational",
+      "layer": 4,
+      "bodySha256": "d61c8697ecfe193a4caa9334dc80410952805b68140e20d734c34b7576cf6ee7",
+      "bodyBytes": 9481,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S4",
+          "S4:L1:atlas-host-genesis"
+        ],
+        [
+          "S4",
+          "S4:L1:native-runtime-delta"
+        ],
+        [
+          "S4",
+          "S4:L1:ownership-boundaries"
+        ],
+        [
+          "S4",
+          "S4:L2:atlas-system"
+        ],
+        [
+          "S4",
+          "S4:L2:genesis-governance"
+        ],
+        [
+          "S4",
+          "S4:L3:system-flows"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 11
+      },
+      "inputStates": {
+        "HISTORICAL_ONLY_INPUT": 11,
+        "BASELINE_INPUT_UNBOUND": 5
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-01",
+      "layer": 1,
+      "bodySha256": "88d3b68a0f9744b2351d7930c5e4cdfe0b7db86d6c8a2d7a2597a0f8c18aac34",
+      "bodyBytes": 21914,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 15
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 15
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-02",
+      "layer": 1,
+      "bodySha256": "8c6515b455eba0637b66a6999c83c7c80b2a0624720680034e62d5b450c2f913",
+      "bodyBytes": 26792,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 14
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 14
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-03",
+      "layer": 1,
+      "bodySha256": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "bodyBytes": 26992,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 21
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 21
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-04",
+      "layer": 1,
+      "bodySha256": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+      "bodyBytes": 44635,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 16,
+        "CONTENT_CHANGED": 21
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 16,
+        "CONTENT_CHANGED": 21
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-05",
+      "layer": 1,
+      "bodySha256": "2e1caa9eab8be2675a8090c14bf4ebf37443d63bdb957c56ece2ffacdcd2a0d4",
+      "bodyBytes": 24363,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 6
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 6
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-06",
+      "layer": 1,
+      "bodySha256": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "bodyBytes": 43456,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 19,
+        "UNCHANGED": 10
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "CONTENT_CHANGED": 19,
+        "UNCHANGED": 10
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-07",
+      "layer": 1,
+      "bodySha256": "1ea62bd5a74a8e5230ac3c1d0ac7478c03f8bb22bdf0d7f11dbc5e3be2e94c25",
+      "bodyBytes": 44585,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 18,
+        "UNCHANGED": 23
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "CONTENT_CHANGED": 18,
+        "UNCHANGED": 23
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-08",
+      "layer": 1,
+      "bodySha256": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "bodyBytes": 44509,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 12,
+        "UNCHANGED": 17
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "CONTENT_CHANGED": 12,
+        "UNCHANGED": 17
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-09",
+      "layer": 1,
+      "bodySha256": "53e546b5c1a628577bbaa136a4c2349f084668afd371318138cc4f0f0bd7fdc6",
+      "bodyBytes": 42813,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 12
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 12
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.nix.source-l1",
+      "layer": 1,
+      "bodySha256": "5f279fae491ba63e353d1aed1fa6a5c78937984afccbde3ee0c3fc74f54efbf6",
+      "bodyBytes": 6806,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 10,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 10,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.platform.hosted-ci.source-l1",
+      "layer": 1,
+      "bodySha256": "da627ec51b6c561bafe7b570557cb2b8eef67d47dab0576766ecfbb90f01543b",
+      "bodyBytes": 8906,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 11
+      },
+      "inputStates": {
+        "UNCHANGED": 11,
+        "CONTENT_CHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.platform.rules-deps-safety.source-l1",
+      "layer": 1,
+      "bodySha256": "3992fc1fe31b490469a21c450e1a0a17416fdec3f7272afee1afd3363b714d86",
+      "bodyBytes": 11264,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 37
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 37
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.cli.source-l1.adopted",
+      "layer": 1,
+      "bodySha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+      "bodyBytes": 14317,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 45,
+        "UNCHANGED": 117
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 45,
+        "UNCHANGED": 117
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.platform-workspace.source-l1",
+      "layer": 1,
+      "bodySha256": "77a1a3ade9810fe029ce02e48162c1aaa0349a9ccba2c9f8447c186ac8a82b03",
+      "bodyBytes": 8304,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 9
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 9
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.platform-rules-ci-tests.source-l1",
+      "layer": 1,
+      "bodySha256": "1fa6e1bba3bf08a59deead667191db8930fc3803849df6236f32bbdceb576ae0",
+      "bodyBytes": 11053,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 41
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 41
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.platform-guard-policy.source-l1",
+      "layer": 1,
+      "bodySha256": "9d55d27e9fd217ca17cb04ad297fed8badd51e4d6b56c9f0ef48b357e92c0efb",
+      "bodyBytes": 7412,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 8,
+        "CONTENT_CHANGED": 3
+      },
+      "inputStates": {
+        "UNCHANGED": 8,
+        "BASELINE_INPUT_UNBOUND": 3,
+        "CONTENT_CHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.platform-guard-engine.source-l1",
+      "layer": 1,
+      "bodySha256": "9fbb5c1847d04eb844734aee2d832923e1b0848373722da1d0fe9f34169df4c4",
+      "bodyBytes": 6522,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 11
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 11
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:manifest",
+      "layer": 1,
+      "bodySha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+      "bodyBytes": 72487,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 147,
+        "CONTENT_CHANGED": 53
+      },
+      "inputStates": {
+        "UNCHANGED": 147,
+        "CONTENT_CHANGED": 53,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:a-01",
+      "layer": 2,
+      "bodySha256": "9ba73c99cdc6c0c05e5cac895320a463d9468b7e4d778ef81486dfd8b83f656e",
+      "bodyBytes": 11752,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 6
+      },
+      "inputStates": {
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:a-02",
+      "layer": 2,
+      "bodySha256": "49417c5c197630418170ec3bf46d3e39aac2d6104ba1b9f5a756c7038cab179b",
+      "bodyBytes": 15164,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 8
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 8,
+        "UNCHANGED": 5,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:a-03",
+      "layer": 2,
+      "bodySha256": "690a9b65eae04a4cba640384e5c699c0654472c057f854622feb7148168d42aa",
+      "bodyBytes": 11786,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 2,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:a-04",
+      "layer": 2,
+      "bodySha256": "ce0b80571ed5985df188996f604dfb5fe8cea91e128fe1c6fa9257fc0f8c271d",
+      "bodyBytes": 13244,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 11,
+        "CONTENT_CHANGED": 6
+      },
+      "inputStates": {
+        "CONTENT_CHANGED": 6,
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 11
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:a-05",
+      "layer": 2,
+      "bodySha256": "09a1ad18a45f4c4d23f7c03d05839cd48860f98370af6e6624fd2ec0df771993",
+      "bodyBytes": 14098,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 14,
+        "CONTENT_CHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 14,
+        "CONTENT_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:a-06",
+      "layer": 2,
+      "bodySha256": "da137d618577bc50764ce6a168bf9c05ae03f5bfbcd3836b90acaa3d3db1f079",
+      "bodyBytes": 11721,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 8
+      },
+      "inputStates": {
+        "UNCHANGED": 8,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-01",
+      "layer": 2,
+      "bodySha256": "5764f08a06d60c22db605de956a09afab1786af86e126d81be4fc81496d7f1a5",
+      "bodyBytes": 16465,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 9
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 9
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-02",
+      "layer": 2,
+      "bodySha256": "f37a19f2ad44d31ac325a9d61cb0b383564bf743f3d530b5b30661dc5d2f076f",
+      "bodyBytes": 19564,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-03",
+      "layer": 2,
+      "bodySha256": "da129131222a1f111877c1c9eedc8ce130c9373d4f5251b4075f8d35281005d4",
+      "bodyBytes": 22051,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 5
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 5
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-04",
+      "layer": 2,
+      "bodySha256": "3ff6b3065e3e73a7500ecd60781ac8bee401dcd898c106183d7a596f6faf1429",
+      "bodyBytes": 20052,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 12,
+        "CONTENT_CHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 12,
+        "CONTENT_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-05",
+      "layer": 2,
+      "bodySha256": "b64091ecd3f1a90507a46ebb3d6597d6a7f88695ca42ea8b69b3f171cc9b1246",
+      "bodyBytes": 14622,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 10,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 10,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-06",
+      "layer": 2,
+      "bodySha256": "08b1000e5f8222e36200858ebc42d7217c07f0e0c38423af4ff4c96ede0a2311",
+      "bodyBytes": 14318,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 7,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:b-07",
+      "layer": 2,
+      "bodySha256": "5737f501719e35a5cf4149c5fbdd41cd9e547fd3c7a6feaaedb678960d0392da",
+      "bodyBytes": 17165,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 12,
+        "CONTENT_CHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 12
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-01",
+      "layer": 2,
+      "bodySha256": "41b285b84fbbf72693cbeb0784f70352636ec6f55bf952be4d5693edae9f3048",
+      "bodyBytes": 16779,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 12
+      },
+      "inputStates": {
+        "UNCHANGED": 12,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-02",
+      "layer": 2,
+      "bodySha256": "655e1baa50f43e5ede9a134f4107f39eab8e72fadacee30e2aa3ad1037513bc7",
+      "bodyBytes": 21932,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 22,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "UNCHANGED": 22,
+        "CONTENT_CHANGED": 4,
+        "BASELINE_INPUT_UNBOUND": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-03",
+      "layer": 2,
+      "bodySha256": "ba2d13b34111d4b32922c3177e80032c9d39e274d19634015a7e4455b1cfdd30",
+      "bodyBytes": 21393,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 5,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "CONTENT_CHANGED": 5,
+        "UNCHANGED": 4
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-04",
+      "layer": 2,
+      "bodySha256": "87458bdd131efcec6e3f0fdc2d7bc7fdeafb00aa9222abd305f5f5049efbebc8",
+      "bodyBytes": 16921,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 7
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-05",
+      "layer": 2,
+      "bodySha256": "3595ff75ad69dc68897e40852d68b7eee70422f847818f32235a1042bbe2ecf2",
+      "bodyBytes": 19835,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 1,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 1,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-06",
+      "layer": 2,
+      "bodySha256": "aab4cb35b78d3c48673aed5ccfb7a0f55df8cc6512ecf2762efb53463f96e88a",
+      "bodyBytes": 20149,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-07",
+      "layer": 2,
+      "bodySha256": "35ccb181c5167dd2d093f43ed7a5cdeee221a17981d24e88ad59cb980cd50bf4",
+      "bodyBytes": 28454,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 9
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 9
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:c-08",
+      "layer": 2,
+      "bodySha256": "32bfe540290c320d5761b1535c5cb8f02adcdce57467f7bdff64f26d4e96747c",
+      "bodyBytes": 29025,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "UNCHANGED": 6
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:relations",
+      "layer": 3,
+      "bodySha256": "61901fbd8504aa98215999cd35dbfde64f31c68e950db894c23e05fd48a343e4",
+      "bodyBytes": 16935,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S5",
+          "platform200:a-01"
+        ],
+        [
+          "S5",
+          "platform200:a-02"
+        ],
+        [
+          "S5",
+          "platform200:a-03"
+        ],
+        [
+          "S5",
+          "platform200:a-04"
+        ],
+        [
+          "S5",
+          "platform200:a-05"
+        ],
+        [
+          "S5",
+          "platform200:a-06"
+        ],
+        [
+          "S5",
+          "platform200:b-01"
+        ],
+        [
+          "S5",
+          "platform200:b-02"
+        ],
+        [
+          "S5",
+          "platform200:b-03"
+        ],
+        [
+          "S5",
+          "platform200:b-04"
+        ],
+        [
+          "S5",
+          "platform200:b-05"
+        ],
+        [
+          "S5",
+          "platform200:b-06"
+        ],
+        [
+          "S5",
+          "platform200:b-07"
+        ],
+        [
+          "S5",
+          "platform200:c-01"
+        ],
+        [
+          "S5",
+          "platform200:c-02"
+        ],
+        [
+          "S5",
+          "platform200:c-03"
+        ],
+        [
+          "S5",
+          "platform200:c-04"
+        ],
+        [
+          "S5",
+          "platform200:c-05"
+        ],
+        [
+          "S5",
+          "platform200:c-06"
+        ],
+        [
+          "S5",
+          "platform200:c-07"
+        ],
+        [
+          "S5",
+          "platform200:c-08"
+        ],
+        [
+          "S5",
+          "platform200:manifest"
+        ]
+      ],
+      "referenceStates": {
+        "REMOVED_FROM_ORIGINAL_PATH": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 8,
+        "REMOVED_FROM_ORIGINAL_PATH": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:ownership",
+      "layer": 4,
+      "bodySha256": "b89ea2748dfe188f2fc8e81ae065ac9104c15853c1ca6cd01c68687c8a8f26e9",
+      "bodyBytes": 9280,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S5",
+          "platform200:a-01"
+        ],
+        [
+          "S5",
+          "platform200:a-03"
+        ],
+        [
+          "S5",
+          "platform200:b-02"
+        ],
+        [
+          "S5",
+          "platform200:c-01"
+        ],
+        [
+          "S5",
+          "platform200:manifest"
+        ],
+        [
+          "S5",
+          "platform200:relations"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "HISTORICAL_ONLY_INPUT": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:maintenance",
+      "layer": 4,
+      "bodySha256": "c622e3fb0406c66e8ce57ed33f9cd683acd501f2044ca6683388759860365c91",
+      "bodyBytes": 9810,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S5",
+          "platform200:manifest"
+        ],
+        [
+          "S5",
+          "platform200:relations"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 7,
+        "HISTORICAL_ONLY_INPUT": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "platform200:entry",
+      "layer": 4,
+      "bodySha256": "9d4f47bf4e55ed09cd4669a93fcff794f0c75430017ff12e3a22409da70375b0",
+      "bodyBytes": 7441,
+      "directReasons": [],
+      "uncertainReasons": [
+        "HISTORICAL_REF_CUSTODY",
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [
+        [
+          "S5",
+          "platform200:a-01"
+        ],
+        [
+          "S5",
+          "platform200:a-02"
+        ],
+        [
+          "S5",
+          "platform200:a-03"
+        ],
+        [
+          "S5",
+          "platform200:a-04"
+        ],
+        [
+          "S5",
+          "platform200:a-05"
+        ],
+        [
+          "S5",
+          "platform200:a-06"
+        ],
+        [
+          "S5",
+          "platform200:b-01"
+        ],
+        [
+          "S5",
+          "platform200:b-02"
+        ],
+        [
+          "S5",
+          "platform200:b-03"
+        ],
+        [
+          "S5",
+          "platform200:b-04"
+        ],
+        [
+          "S5",
+          "platform200:b-05"
+        ],
+        [
+          "S5",
+          "platform200:b-06"
+        ],
+        [
+          "S5",
+          "platform200:b-07"
+        ],
+        [
+          "S5",
+          "platform200:c-01"
+        ],
+        [
+          "S5",
+          "platform200:c-02"
+        ],
+        [
+          "S5",
+          "platform200:c-03"
+        ],
+        [
+          "S5",
+          "platform200:c-04"
+        ],
+        [
+          "S5",
+          "platform200:c-05"
+        ],
+        [
+          "S5",
+          "platform200:c-06"
+        ],
+        [
+          "S5",
+          "platform200:c-07"
+        ],
+        [
+          "S5",
+          "platform200:c-08"
+        ],
+        [
+          "S5",
+          "platform200:maintenance"
+        ],
+        [
+          "S5",
+          "platform200:manifest"
+        ],
+        [
+          "S5",
+          "platform200:ownership"
+        ],
+        [
+          "S5",
+          "platform200:relations"
+        ]
+      ],
+      "referenceStates": {
+        "HISTORICAL_PIN_NOT_VERIFIED_HERE": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 10,
+        "HISTORICAL_ONLY_INPUT": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-10",
+      "layer": 1,
+      "bodySha256": "816ac497d4b973b82464f729a269f07c467e68bc868a8e018025852ecf340e6e",
+      "bodyBytes": 15108,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 5,
+        "CONTENT_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-11",
+      "layer": 1,
+      "bodySha256": "ce1d0e756f05e8b577685d87921b77cd438d2ab80a051a033940c6e4dc6316d7",
+      "bodyBytes": 43659,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 4,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 4,
+        "CONTENT_CHANGED": 4
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-12",
+      "layer": 1,
+      "bodySha256": "6ce653a309863061e02c5e237cea912f9691a70ac9246386a91c3b2c2fe6f295",
+      "bodyBytes": 35904,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 5
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 5
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-04",
+      "layer": 1,
+      "bodySha256": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "bodyBytes": 87816,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 13,
+        "UNCHANGED": 11
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 13,
+        "UNCHANGED": 11
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-04",
+      "layer": 1,
+      "bodySha256": "ad3cbc5367ee02d294df6fdc7bbc563b980935ae7052dcab5d13aaf7b3255ea6",
+      "bodyBytes": 21911,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 4
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-14",
+      "layer": 1,
+      "bodySha256": "49a1af8e737ce66f7f37490a03998f48a0110c582d02a78bcba51f59387818a9",
+      "bodyBytes": 24759,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 4,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-15",
+      "layer": 1,
+      "bodySha256": "f5d7e37cc57affd635ca40d6233ae81b7c5aa9feeca23534f5ecae993d048e45",
+      "bodyBytes": 51618,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-16",
+      "layer": 1,
+      "bodySha256": "a74a6da56ebd74bfa859653bc0b5755cdf7fd3513054faf99ffe1a05d25ad0a1",
+      "bodyBytes": 26108,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 2,
+        "UNCHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-08",
+      "layer": 1,
+      "bodySha256": "f78048540eb87979cdbb2308e8f0aacd35a041bd70091864ad88ff72d1925459",
+      "bodyBytes": 64388,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 4
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-10",
+      "layer": 1,
+      "bodySha256": "0fcff69df37e6e4e88212cfb2a7aa5dde663731341bfb724ef833a43b327ff55",
+      "bodyBytes": 16866,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 1,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-13",
+      "layer": 1,
+      "bodySha256": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "bodyBytes": 45204,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 7
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-08",
+      "layer": 1,
+      "bodySha256": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "bodyBytes": 36928,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 7
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "UNCHANGED": 9,
+        "CONTENT_CHANGED": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-01",
+      "layer": 1,
+      "bodySha256": "7df63f9701cdd24020420b85ff0a5b60e757bb719dfb2e08b0548d6ea9fa8842",
+      "bodyBytes": 31056,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 15,
+        "CONTENT_CHANGED": 14
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 15,
+        "CONTENT_CHANGED": 14
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-17",
+      "layer": 1,
+      "bodySha256": "2ed4ab54ae8170d7eb959383e51783ade600d0e9b9916657e197fa76232f8615",
+      "bodyBytes": 59921,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 7,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 7,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.core.records-18",
+      "layer": 1,
+      "bodySha256": "e35eb70707f169a0b2c92efdfa11b1994e165d91092b200fc8bef832220d09c5",
+      "bodyBytes": 28603,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-01",
+      "layer": 1,
+      "bodySha256": "d69b75ae1fe732178e183c1851be09ee5e709687dcf0f74e80e4754dc926686f",
+      "bodyBytes": 40754,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 14,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 14,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-03",
+      "layer": 1,
+      "bodySha256": "a6eb39b4f881ce0566b76865e42d467a113858d9502bf66213a77644273e5c2f",
+      "bodyBytes": 70205,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 18
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 18
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-09",
+      "layer": 1,
+      "bodySha256": "bbc6a4b3704da1ef708105cdf6b9815a64571f7b67f97788c1666263af898310",
+      "bodyBytes": 29205,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 3,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-07.shard-01",
+      "layer": 1,
+      "bodySha256": "414655b2d641195b6a6a62a0c3ec69fcc65c6a86592b458be1100069c20c3901",
+      "bodyBytes": 56519,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 14
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 14
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-07.shard-02",
+      "layer": 1,
+      "bodySha256": "d81dd0f991e6a1bdcd7986a6e14e344bb5f1054387f74406468e5c11a9af34f2",
+      "bodyBytes": 6199,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-05.shard-01",
+      "layer": 1,
+      "bodySha256": "8f5203cd70e69bef0c83ffbf586f4a37fb280a67c9e49ec192062086d1e1ecb0",
+      "bodyBytes": 47846,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 13,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 13,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-05.shard-02",
+      "layer": 1,
+      "bodySha256": "70cd03d2dabedf170b9bda91df240dba2402845df182b295c1909e27ef489d79",
+      "bodyBytes": 41158,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-06.shard-01",
+      "layer": 1,
+      "bodySha256": "c78757a4946168dd8fb69f61721339dd68d67271754a4e0f7b8973968a012adb",
+      "bodyBytes": 50720,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 14
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 14
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-06.shard-02",
+      "layer": 1,
+      "bodySha256": "19e3925a9cfd45f91bc30926012a83c29e31e6e2d6ad37bebf9f126ee2df0e10",
+      "bodyBytes": 3513,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-02",
+      "layer": 1,
+      "bodySha256": "cb362d797752578c1b5d73e05969a810659cd1d53ecc0a942ca729742d070447",
+      "bodyBytes": 37214,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 17
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 17
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-02",
+      "layer": 1,
+      "bodySha256": "6ecfbeef25b85aa3a5efb05c76c31530e390e83e685ae706693f4693c996c0df",
+      "bodyBytes": 66095,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 11
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 9,
+        "UNCHANGED": 11
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-05",
+      "layer": 1,
+      "bodySha256": "83b0331825e7edf1341ad364f376d37752f64f8b562a90f339739584dedc9e85",
+      "bodyBytes": 101774,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 12,
+        "CONTENT_CHANGED": 10
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "UNCHANGED": 12,
+        "CONTENT_CHANGED": 10
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-06",
+      "layer": 1,
+      "bodySha256": "ac0ec015d859c34ff062c00384ce82904db84e7524650a6b0ce8c63d178be7e7",
+      "bodyBytes": 86546,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 9
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 6,
+        "UNCHANGED": 9
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.surface.records-07",
+      "layer": 1,
+      "bodySha256": "365df93bcee0dc1f5017782cfec6dc737e4f2406b9ce6f98f75b82f0bc215fcb",
+      "bodyBytes": 85234,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 7
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 7
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.operational.l2-cli",
+      "layer": 2,
+      "bodySha256": "71c103f9425f47aad08193fe17ab42a7c344fa6f5f0a116860acd992fbf7df2b",
+      "bodyBytes": 6305,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 3,
+        "UNCHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.operational.l3-cli-omni-impact",
+      "layer": 3,
+      "bodySha256": "1d8bb51f188ddac0fdd30d7d49a0b7bcbaff928bb25465fb68b36d57779c0b99",
+      "bodyBytes": 6058,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 4,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "s5.operational.l4-cli-omni-maintenance",
+      "layer": 4,
+      "bodySha256": "5071db87df2074526d774edbb47442c32d83e6437beb0defc3f46326f3020e5e",
+      "bodyBytes": 6518,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 5,
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 5,
+        "CONTENT_CHANGED": 5,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-09.shard-01-delta",
+      "layer": 1,
+      "bodySha256": "606d90993e1e195f1dc3eeff2a3d47fa7872178b91b751a5560573541b82bf98",
+      "bodyBytes": 21690,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 2
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "CONTENT_CHANGED": 2
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-09.shard-01-unchanged",
+      "layer": 1,
+      "bodySha256": "b1e1e3875e073a8d4ed5ad902218414fff1946763b8296012dca2ff0336fa7db",
+      "bodyBytes": 27615,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 5
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 9,
+        "UNCHANGED": 6,
+        "CONTENT_CHANGED": 5
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-09.shard-02-delta",
+      "layer": 1,
+      "bodySha256": "962b65bcb5779d02acb04134cb9e61ce7f105638e438b1f38a107c74a2a50a95",
+      "bodyBytes": 97978,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 3
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-10.shard-01-delta",
+      "layer": 1,
+      "bodySha256": "1e16c4e218f1eadb011aaffdad20d6b9f5ccaf58dffdb6e6ba5ed51030cdc8ed",
+      "bodyBytes": 13603,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-10.shard-01-unchanged",
+      "layer": 1,
+      "bodySha256": "c7e3285d0a78ef2c9616287d6be87219a58669166490270db60536c29b9eadc6",
+      "bodyBytes": 28054,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 4
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 9,
+        "CONTENT_CHANGED": 7,
+        "UNCHANGED": 4
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-10.shard-02-delta",
+      "layer": 1,
+      "bodySha256": "dcc40c4640f6712988f89ae10e06cfa0e42eb19f31ab3ea453caa4c538eeb528",
+      "bodyBytes": 17403,
+      "directReasons": [
+        "FILE_INPUT_DRIFT",
+        "SOURCE_REF_DRIFT"
+      ],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": true,
+      "declaredBuildClosureDrift": true,
+      "uncertaintyClosure": true,
+      "disposition": "REQUALIFICATION_REQUIRED",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 1
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 3,
+        "CONTENT_CHANGED": 1
+      }
+    },
+    {
+      "domain": "S5",
+      "key": "omni393.validation.records-03",
+      "layer": 1,
+      "bodySha256": "aea912f1254d9b89234709c69b2056ae5d44fe75821f3e89e69397b250981f68",
+      "bodyBytes": 66883,
+      "directReasons": [],
+      "uncertainReasons": [
+        "INPUT_IDENTITY"
+      ],
+      "directDrift": false,
+      "declaredBuildClosureDrift": false,
+      "uncertaintyClosure": true,
+      "disposition": "UNRESOLVED_INPUT_OR_PROVENANCE",
+      "buildDependencies": [],
+      "referenceStates": {
+        "UNCHANGED": 12
+      },
+      "inputStates": {
+        "BASELINE_INPUT_UNBOUND": 4,
+        "UNCHANGED": 12
+      }
+    }
+  ]
+}
