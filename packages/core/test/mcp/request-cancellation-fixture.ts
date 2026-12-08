@@ -2,6 +2,11 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
 import { CallToolRequestSchema, ListToolsRequestSchema, isInitializeRequest } from "@modelcontextprotocol/sdk/types.js"
 
+const bounded = <T>(promise: Promise<T>, label: string) => Promise.race([
+  promise,
+  Bun.sleep(2_000).then(() => { throw new Error(`${label} did not close within 2 seconds`) }),
+])
+
 export function requestCancellationServer() {
   const state = {
     slow: true,
@@ -111,16 +116,15 @@ export function requestCancellationServer() {
     state,
     observedAbort: observedAbort.promise,
     async [Symbol.asyncDispose]() {
-      const closed = await Promise.allSettled(
-        Array.from(connections).flatMap((connection) => [
-          Promise.resolve().then(() => connection.server.close()),
-          Promise.resolve().then(() => connection.transport.close()),
-        ]),
-      )
+      // Stop accepting HTTP before closing the SDK endpoints. Closing Server is authoritative and
+      // closes its attached transport; closing both concurrently can deadlock in the SDK teardown.
+      await bounded(Promise.resolve(server.stop(true)), "HTTP fixture")
+      const closed = await Promise.allSettled(Array.from(connections).map((connection, index) =>
+        bounded(Promise.resolve().then(() => connection.server.close()), `MCP connection ${index + 1}`),
+      ))
       connections.clear()
       sessions.clear()
-      const stopped = await Promise.allSettled([Promise.resolve().then(() => server.stop(true))])
-      const failures = [...closed, ...stopped].filter((result) => result.status === "rejected")
+      const failures = closed.filter((result) => result.status === "rejected")
       if (failures.length)
         throw new AggregateError(failures.map((result) => result.reason), "MCP cancellation fixture cleanup failed")
     },
