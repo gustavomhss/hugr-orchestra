@@ -108,6 +108,9 @@ test("mixed statuses, search, connection target, refresh, keyboard, and themes",
   await expect(page.getByRole("status")).toHaveText("No MCP servers match your search.")
   await page.getByRole("searchbox").fill("")
   await expect(page.locator("[data-mcp-name]")).toHaveCount(6)
+  for (const card of await page.locator("[data-mcp-name]").all()) {
+    await expect(card.locator(".mx-card-foot")).toHaveCSS("border-top-width", "1px")
+  }
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: test.info().outputPath(`dark.png`), animations: "disabled" })
   await page.locator('[data-slot="orchestra-theme-toggle"]').click()
