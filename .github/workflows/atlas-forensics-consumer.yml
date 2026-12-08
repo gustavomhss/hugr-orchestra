@@ -1,0 +1,88 @@
+name: Atlas recovered consumer and input gap witnesses (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-forensics-consumer.yml
+      - docs/audits/atlas-knowledge-forensics/experiments/**
+permissions:
+  contents: read
+concurrency:
+  group: atlas-forensics-consumer-isolated
+  cancel-in-progress: false
+jobs:
+  historical-gaps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Search all pinned historical branches for seventeen exact paths
+        run: |
+          audit=docs/audits/atlas-knowledge-forensics
+          python3 "$audit/experiments/search-input-gaps.py" "$audit" "$RUNNER_TEMP/atlas-gap-witness/gaps.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-input-gap-witness
+          path: ${{ runner.temp }}/atlas-gap-witness/*.json
+          if-no-files-found: error
+  recovered-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/audits/atlas-knowledge-forensics
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: c9b8e54cbf2c6c2c4bb59bbda2dc878430a54085
+          path: historical-runtime
+          persist-credentials: false
+          sparse-checkout: |
+            modules/atlas
+            script/atlas-genesis
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: d17066d00961c523e5da4d41327168d275183e2c
+          path: historical-checkpoints
+          persist-credentials: false
+          sparse-checkout: runs/42012088507-1/production
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: df35be4d8466db9eca2dec566b91456891145d2f
+          path: current-dev
+          persist-credentials: false
+          sparse-checkout: modules/atlas
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Compile pinned historical kernel
+        working-directory: historical-runtime/modules/atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/tsc -b packages/kernel
+      - name: Compile pinned current native reader
+        working-directory: current-dev/modules/atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/fix-scip-types.mjs
+          ./node_modules/.bin/tsc -b packages/adapter-io
+      - name: Restore exact checkpoint bytes and test inspection and ownership
+        run: |
+          set -euo pipefail
+          audit=docs/audits/atlas-knowledge-forensics
+          scratch=$(mktemp -d "$RUNNER_TEMP/atlas-recovered-consumer.XXXXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          install -d -m 700 "$RUNNER_TEMP/atlas-consumer-receipts"
+          node "$audit/tools/verify-native-mining.mjs" "$audit" historical-runtime historical-checkpoints "$scratch/restore" "$RUNNER_TEMP/atlas-consumer-receipts/mining.json"
+          node "$audit/experiments/verify-recovered-consumer.mjs" current-dev "$scratch/restore" "$scratch/witness" "$RUNNER_TEMP/atlas-consumer-receipts/consumer.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-recovered-consumer-witness
+          path: ${{ runner.temp }}/atlas-consumer-receipts/*.json
+          if-no-files-found: error
