@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "status": "DOCUMENTARY_FREEZE_VERIFIED_RESTRICTED_AUTHORSHIP_APPROVED",
+  "commit": "b1a8861c2222492248b2af79b82911daac9939be",
+  "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+  "central": {
+    "bytes": 448292,
+    "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159",
+    "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f"
+  },
+  "companion": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+  "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+  "wholePrefixInverse": true,
+  "appendBytes": 4575,
+  "onlyTwoDocumentPaths": true,
+  "centralPath": "docs/architecture/modularity-contracts.md",
+  "companionPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+  "rootVerification": {
+    "status": "PASS",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "central": {
+      "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+      "bytes": 448292,
+      "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159"
+    },
+    "appendix": {
+      "bytes": 4575,
+      "sha256": "6827f29b43db77d0ec191e2a4cc5b57a463bd9a00fd9d5f6a7acc0f13b3f06f4",
+      "blob": "2fbc82842325f489a716bac4eb023d4f8254ee0d"
+    },
+    "wholePrefixInverse": true,
+    "sourceWritersChanged": 0
+  },
+  "proposalReview": {
+    "file": "review-joint-operational-predecessor-diagnostic-v2-independent.json",
+    "blob": "1ba7124255e8dc1b9a372c2bc0fc5a11c1a1d097",
+    "bytes": 50162,
+    "sha256": "f97975d0a7bceb7f8f18540760743beaf1fd67dd507f94629ed38430fb3cfbe1",
+    "positiveChecks": 48,
+    "blockingFindings": 0
+  },
+  "freezeIndependentReview": {
+    "file": "review-joint-operational-predecessor-diagnostic-freeze-independent.json",
+    "blob": "e7c6ed76177fbb225174867bbf1c169705f828e9",
+    "bytes": 15836,
+    "sha256": "4f8803fe37330bff29819a8bb4004413d4da7fb608e6644a47ae78d3d300c076",
+    "status": "APPROVED_FOR_RESTRICTED_EXECUTABLE_AUTHORING_ONLY",
+    "checks": 17,
+    "blockingFindings": 0,
+    "treeInverseExact": true,
+    "receiptPending": false
+  },
+  "sourceAuthored": false,
+  "refCreated": false,
+  "runtimeExecuted": false
+}

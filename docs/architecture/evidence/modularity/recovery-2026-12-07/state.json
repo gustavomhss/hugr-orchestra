@@ -201,8 +201,8 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 3022,
-      "remaining": 418,
+      "classified": 3204,
+      "remaining": 236,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
@@ -217,13 +217,15 @@
       "capabilityAssets": 38,
       "uiSpecification": 75,
       "atlasSourceRemainder": 62,
-      "crossPackageAndAuditRemainder": 142
+      "crossPackageAndAuditRemainder": 142,
+      "omniSourceRemainder": 66,
+      "domainSpecification": 116
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-source-remainders.json",
+    "originalRemainderReceipt": "remaining-nominal-after-omni-domain.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -290,6 +292,16 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-cross-package-source-classification.json",
         "blob": "538b7abeb3aec9513fc20950fa8df02f369f5d49",
         "paths": 142
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-omni.json",
+        "blob": "9eec1bec4dd533bfd235096167a479ca2f505d6d",
+        "paths": 66
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-domain-classification.json",
+        "blob": "bfbdb6949d4ffd048e655be54952c901caf4926b",
+        "paths": 116
       }
     ]
   },
@@ -1402,7 +1414,7 @@
     },
     "next": "Observe the exact Debian entry metadata, classify the B9 first failure, and recover canonical-reader substep evidence under a separate documentary freeze. B10 missing comparison operands require a distinct observation proposal. Original failures remain preserved.",
     "followupProposal": {
-      "status": "DOCUMENTATION_REVIEW_PENDING_NEW_FREEZE_NO_EXECUTABLE_AUTHORSHIP",
+      "status": "PROPOSAL_AND_CONCRETE_FREEZE_APPROVED_RESTRICTED_EXECUTABLE_AUTHORSHIP",
       "file": "proposal-joint-operational-predecessor-diagnostic-v2.json",
       "bytes": 64893,
       "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33",
@@ -1418,7 +1430,40 @@
       "branch": "modular-predecessor-triage",
       "sourceAuthored": false,
       "refCreated": false,
-      "runCreated": false
+      "runCreated": false,
+      "proposalIndependentReview": {
+        "file": "review-joint-operational-predecessor-diagnostic-v2-independent.json",
+        "blob": "1ba7124255e8dc1b9a372c2bc0fc5a11c1a1d097",
+        "bytes": 50162,
+        "sha256": "f97975d0a7bceb7f8f18540760743beaf1fd67dd507f94629ed38430fb3cfbe1",
+        "positiveChecks": 48,
+        "blockingFindings": 0
+      },
+      "freeze": {
+        "commit": "b1a8861c2222492248b2af79b82911daac9939be",
+        "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+        "central": {
+          "bytes": 448292,
+          "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159",
+          "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f"
+        },
+        "companion": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+        "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+        "wholePrefixInverse": true,
+        "appendBytes": 4575,
+        "onlyTwoDocumentPaths": true
+      },
+      "freezeIndependentReview": {
+        "file": "review-joint-operational-predecessor-diagnostic-freeze-independent.json",
+        "blob": "e7c6ed76177fbb225174867bbf1c169705f828e9",
+        "bytes": 15836,
+        "sha256": "4f8803fe37330bff29819a8bb4004413d4da7fb608e6644a47ae78d3d300c076",
+        "status": "APPROVED_FOR_RESTRICTED_EXECUTABLE_AUTHORING_ONLY",
+        "checks": 17,
+        "blockingFindings": 0,
+        "treeInverseExact": true,
+        "receiptPending": false
+      }
     }
   },
   "nixFinalPreparation": {
@@ -1558,7 +1603,7 @@
       "blob": "3a80d558dcaff3d111b0c2ab856559f3462081b3",
       "status": "FIRST_BACKEND_PRODUCER_CONTROLLER_REVIEW_BLOCKED"
     },
-    "producerStatus": "V2_SOURCE_REVIEW_BLOCKED_V3_RESTRICTED_CORRECTIONS_IN_PROGRESS",
+    "producerStatus": "V3_SOURCE_REVIEW_BLOCKED_ONE_PREPARATION_RESERVE_FINDING_V4_PENDING",
     "producerSecondControllerReview": {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-root.json",
       "bytes": 7800,
@@ -1599,15 +1644,37 @@
       "sha256": "c4a548f75d05666ee40f2dde54baefaf6675dbd2e0e22354f4ad22f85be9d475",
       "passedChecks": 40,
       "blockingFindings": 3
+    },
+    "producerThirdQualification": {
+      "commit": "c08f321ee1ad7cfd41690433e864531d2b695f71",
+      "tree": "945e7119b4dc4a78d5bc469d89edda52c600a8ad",
+      "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "onlyWriter": ".github/workflows/modular-backend-navigation.yml"
+    },
+    "producerThirdRootReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v3-root.json",
+      "bytes": 7860,
+      "sha256": "40095b3fbb779e1488f11f4b67856c611062a47ac7c8752249fa9b335b0d6504",
+      "blob": "542c3b08d9694d554d10fe95dcb01dc784423d51",
+      "blockingFindings": 1
+    },
+    "producerThirdIndependentReview": {
+      "file": "review-backend-navigation-v3-independent.json",
+      "blob": "eca148a7e4d1e97605bdbb6466e387001edc3e1d",
+      "bytes": 62626,
+      "sha256": "62df2e85f25dd82b1917030ec596fe66128261618f7e664259afebd689f1e0e0",
+      "positiveChecks": 28,
+      "blockingFindings": 1
     }
   },
   "incomingDevPending": {
     "priorBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
-    "head": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
-    "tree": "b4c9b3e2352495473ad68b42dc99b94fc528619b",
+    "head": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+    "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
     "commits": [
       "d7efbc41614978d6754c8b394696cb68d0c1fc02",
-      "01aa6d107a590a2e5deef1e7e1c81b6f824448da"
+      "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+      "e398019da44f20c3ddf8c52b1eed4005244013c1"
     ],
     "files": [
       {
@@ -1656,8 +1723,33 @@
         "status": "modified"
       },
       {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+        "blob": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+        "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+        "status": "modified"
+      },
+      {
         "path": "packages/app-shell/src/orchestra/DESIGN.md",
         "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+        "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
         "status": "modified"
       },
       {
@@ -1676,8 +1768,18 @@
         "status": "modified"
       }
     ],
-    "status": "OBSERVED_PRESERVED_PENDING_INDEPENDENT_SOURCE_RECONCILIATION",
+    "status": "EIGHTEEN_PATHS_OBSERVED_ONE_REAL_TEST_OVERLAP_SOURCE_RECONCILIATION_PENDING",
     "workingRefMoved": false,
-    "productionSevenSourceNeedsRebind": true
+    "productionSevenSourceNeedsRebind": true,
+    "disjointPaths": 17,
+    "overlap": {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "base": "822182e1eed3640bc0e6b906b6a1cd20196adc02",
+      "working": "1b5d606716a585cb891cbe60556785a5e758c441",
+      "incoming": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+      "required": "Retain all nine A26 current tests and fixture behavior while adding both incoming Genesis cases under the current fixture. Do not restore obsolete inline setup or discard current assertions."
+    },
+    "rootSemanticPatchRead": true,
+    "allChangedTextBodiesRetrievedAndHashed": true
   }
 }

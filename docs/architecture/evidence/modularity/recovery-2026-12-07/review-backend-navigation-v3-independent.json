@@ -1,0 +1,1555 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_EXECUTABLE_REVISION_REVIEW",
+  "reviewer": "review_diagnostic",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "BLOCKED_V3_BEFORE_REF_OR_RUN",
+  "subject": {
+    "q": "c08f321ee1ad7cfd41690433e864531d2b695f71",
+    "tree": "945e7119b4dc4a78d5bc469d89edda52c600a8ad",
+    "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "workflow": {
+      "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219",
+      "bytes": 181488,
+      "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a"
+    },
+    "controller": {
+      "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+      "bytes": 69338,
+      "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd"
+    },
+    "config": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "manifest": {
+      "blob": "54278bcd38cbdae3150878f242f5be04db92e968",
+      "bytes": 23937,
+      "sha256": "af6999f842306b289308fbaf0857b94579eb756c4d903e62bacfe3da6601ac61"
+    },
+    "inverse": {
+      "blob": "67ac4d416f7d58c41263c7d6d544a35d6120093f",
+      "bytes": 57839,
+      "sha256": "8dcd63ab536664c1e491458058c53f8c6f37ea6d57f01c3d2c2b6ba38ef7408a"
+    }
+  },
+  "sourceAuthority": {
+    "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+    "freezeTree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+    "companion": {
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a",
+      "bytes": 18482
+    },
+    "source": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "sourceTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+  },
+  "previousReview": {
+    "blob": "65ec275e6279a3fa4f0bd2113a6800224c573e7c",
+    "bytes": 76344,
+    "sha256": "c4a548f75d05666ee40f2dde54baefaf6675dbd2e0e22354f4ad22f85be9d475",
+    "carrier": "72eac34a33003c982a590d18896798e30241315d",
+    "status": "BLOCKED_V2_BEFORE_REF_OR_RUN"
+  },
+  "method": {
+    "allFiveCurrentBodiesFetchedAndRehashed": true,
+    "allChangedControllerAndWrapperLogicRead": true,
+    "unchangedSectionsBoundToFullV2Review": true,
+    "actualGitMetadataRead": true,
+    "ownMetadataByteInverses": true,
+    "repositorySourceExecuted": false
+  },
+  "resolvedV2Findings": [
+    {
+      "topic": "Primary failure before secondary cleanup/context deadline",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "execute 374-397 and phase 67-70 preserve FIRST."
+    },
+    {
+      "topic": "Owner cancellation reaches independent finalizer",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence": "workflow 1334 includes cancelled and preserves ownership checks."
+    },
+    {
+      "topic": "Global-only finalizer deadline can outlive its one-minute step",
+      "status": "LOCAL_CLOCK_ADDED_BUT_RESERVES_REMAIN_BLOCKED",
+      "evidence": "55-second bootstrap clock is propagated, with residual F01 on preparation/cleanup transition."
+    }
+  ],
+  "checks": [
+    {
+      "id": "B301",
+      "result": "PASS",
+      "statement": "The complete controller V3 body was fetched and independently rehashed.",
+      "evidence": {
+        "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+        "bytes": 69338,
+        "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd"
+      }
+    },
+    {
+      "id": "B302",
+      "result": "PASS",
+      "statement": "The complete config V3 body was fetched, parsed and independently rehashed.",
+      "evidence": {
+        "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+        "bytes": 12758,
+        "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+      }
+    },
+    {
+      "id": "B303",
+      "result": "PASS",
+      "statement": "The complete workflow V3 body was fetched and independently rehashed.",
+      "evidence": {
+        "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219",
+        "bytes": 181488,
+        "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a"
+      }
+    },
+    {
+      "id": "B304",
+      "result": "PASS",
+      "statement": "The complete source manifest and revision inverse were fetched and independently rehashed.",
+      "evidence": {
+        "manifest": {
+          "blob": "54278bcd38cbdae3150878f242f5be04db92e968",
+          "bytes": 23937,
+          "sha256": "af6999f842306b289308fbaf0857b94579eb756c4d903e62bacfe3da6601ac61"
+        },
+        "inverse": {
+          "blob": "67ac4d416f7d58c41263c7d6d544a35d6120093f",
+          "bytes": 57839,
+          "sha256": "8dcd63ab536664c1e491458058c53f8c6f37ea6d57f01c3d2c2b6ba38ef7408a"
+        }
+      }
+    },
+    {
+      "id": "B305",
+      "result": "PASS",
+      "statement": "Actual API commit Q has exactly one parent, the approved source R; actual compare contains one added workflow.",
+      "evidence": {
+        "q": "c08f321ee1ad7cfd41690433e864531d2b695f71",
+        "tree": "945e7119b4dc4a78d5bc469d89edda52c600a8ad",
+        "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "file": ".github/workflows/modular-backend-navigation.yml"
+      }
+    },
+    {
+      "id": "B306",
+      "result": "PASS",
+      "statement": "Actual authoring carrier is a separate sole child of R and adds exactly the four declared V3 packet files.",
+      "evidence": {
+        "commit": "fefb6ccd79f92a011ba981d855470c73b3eb64fe",
+        "tree": "ae068bf60b1f8699371e102c4f8705567a73ba32",
+        "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "files": [
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-config-v3.json",
+            "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+            "status": "added"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-controller-v3.py",
+            "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+            "status": "added"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-inverse-v3.json",
+            "blob": "67ac4d416f7d58c41263c7d6d544a35d6120093f",
+            "status": "added"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-wrapper-v3.json",
+            "blob": "54278bcd38cbdae3150878f242f5be04db92e968",
+            "status": "added"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B307",
+      "result": "PASS",
+      "statement": "The actual workflow entry has mode 100644, and independently recomputed binary Git tree hashes prove that removing only that added file restores the exact R tree.",
+      "evidence": {
+        "nodes": [
+          {
+            "role": "q-root",
+            "sha": "945e7119b4dc4a78d5bc469d89edda52c600a8ad",
+            "count": 45,
+            "rehashExact": true
+          },
+          {
+            "role": "q-github",
+            "sha": "1d821aabe6ea9aa7bf08d4beafde1cdbc8c2f2fe",
+            "count": 6,
+            "rehashExact": true
+          },
+          {
+            "role": "q-workflows",
+            "sha": "211629f8c65ecc7c0de968d9ab351374ab16dd2e",
+            "count": 51,
+            "rehashExact": true
+          },
+          {
+            "role": "r-root",
+            "sha": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+            "count": 45,
+            "rehashExact": true
+          },
+          {
+            "role": "r-github",
+            "sha": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+            "count": 6,
+            "rehashExact": true
+          },
+          {
+            "role": "r-workflows",
+            "sha": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+            "count": 50,
+            "rehashExact": true
+          }
+        ],
+        "reconstructed": {
+          "workflows": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+          "github": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+          "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+        },
+        "soleWriter": {
+          "path": "modular-backend-navigation.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c86606d5de4dc756161b1d0b189efc04a1c8f219",
+          "size": 181488,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c86606d5de4dc756161b1d0b189efc04a1c8f219"
+        }
+      }
+    },
+    {
+      "id": "B308",
+      "result": "PASS",
+      "statement": "All 56 complete top-level source sections were compared against the fully reviewed V2. Only header, phase, own, execute and finalize differ; the other 51 sections are byte-identical.",
+      "evidence": [
+        {
+          "name": "<header>",
+          "oldFirstLine": 1,
+          "newFirstLine": 1,
+          "changed": true,
+          "oldBytes": 610,
+          "newBytes": 633,
+          "oldSha256": "0d671bed6fc7a63c3a4165d63f8228d5dd0c0b961fb2e19e2e6fc8f3c8794176",
+          "newSha256": "06a343b3a94957c93915bedfe6c9443b64c5d8f41c73eac01553fc414f394ef1"
+        },
+        {
+          "name": "Failure",
+          "oldFirstLine": 34,
+          "newFirstLine": 35,
+          "changed": false,
+          "oldBytes": 82,
+          "newBytes": 82,
+          "oldSha256": "05a68114d9b0d6a9fecb13f869db3aed30adad4ef9910fa9c858dd5805122f66",
+          "newSha256": "05a68114d9b0d6a9fecb13f869db3aed30adad4ef9910fa9c858dd5805122f66"
+        },
+        {
+          "name": "need",
+          "oldFirstLine": 38,
+          "newFirstLine": 39,
+          "changed": false,
+          "oldBytes": 78,
+          "newBytes": 78,
+          "oldSha256": "493a4a60077fa81fe5386491e6235b61ed0d6bd9b05fe5efb7d49a2014b8c27f",
+          "newSha256": "493a4a60077fa81fe5386491e6235b61ed0d6bd9b05fe5efb7d49a2014b8c27f"
+        },
+        {
+          "name": "tick",
+          "oldFirstLine": 42,
+          "newFirstLine": 43,
+          "changed": false,
+          "oldBytes": 105,
+          "newBytes": 105,
+          "oldSha256": "8253cf99fb25ad539ebb298451d19fd7c594542618099ce13eb9ea81cba796b0",
+          "newSha256": "8253cf99fb25ad539ebb298451d19fd7c594542618099ce13eb9ea81cba796b0"
+        },
+        {
+          "name": "alarm_handler",
+          "oldFirstLine": 46,
+          "newFirstLine": 47,
+          "changed": false,
+          "oldBytes": 67,
+          "newBytes": 67,
+          "oldSha256": "4c4b6f46871da627055bc22ac3a507e46ab8259166c2291025c9c4cddee1c837",
+          "newSha256": "4c4b6f46871da627055bc22ac3a507e46ab8259166c2291025c9c4cddee1c837"
+        },
+        {
+          "name": "cancel_handler",
+          "oldFirstLine": 49,
+          "newFirstLine": 50,
+          "changed": false,
+          "oldBytes": 69,
+          "newBytes": 69,
+          "oldSha256": "66b516752166d29a893075cb0ccd604a47f9b53713172455f9577e23b44226f5",
+          "newSha256": "66b516752166d29a893075cb0ccd604a47f9b53713172455f9577e23b44226f5"
+        },
+        {
+          "name": "arm",
+          "oldFirstLine": 52,
+          "newFirstLine": 53,
+          "changed": false,
+          "oldBytes": 220,
+          "newBytes": 220,
+          "oldSha256": "36fde89ab77be3e6765ea533715305de950edb62d151ef38b156baf332462772",
+          "newSha256": "36fde89ab77be3e6765ea533715305de950edb62d151ef38b156baf332462772"
+        },
+        {
+          "name": "phase",
+          "oldFirstLine": 60,
+          "newFirstLine": 61,
+          "changed": true,
+          "oldBytes": 226,
+          "newBytes": 391,
+          "oldSha256": "bc20a003bf6a26c448f8aaba7c33609a95afa4a41ddf05e102b59a6ab9613d2c",
+          "newSha256": "a62647a7d72d533ad1e56d15b2a5553f4c085b7d4f88cc3492f6deeba4cc69b2"
+        },
+        {
+          "name": "reject_constant",
+          "oldFirstLine": 69,
+          "newFirstLine": 74,
+          "changed": false,
+          "oldBytes": 66,
+          "newBytes": 66,
+          "oldSha256": "f7553b2f5fa2a2cea917dd99c2dfd9286e737f73414b7f902497d7c7166787a9",
+          "newSha256": "f7553b2f5fa2a2cea917dd99c2dfd9286e737f73414b7f902497d7c7166787a9"
+        },
+        {
+          "name": "unique_pairs",
+          "oldFirstLine": 72,
+          "newFirstLine": 77,
+          "changed": false,
+          "oldBytes": 171,
+          "newBytes": 171,
+          "oldSha256": "f6399682a64e34cc8ea8998d8d8289f7920a7b392602da62a927a387dfe780ec",
+          "newSha256": "f6399682a64e34cc8ea8998d8d8289f7920a7b392602da62a927a387dfe780ec"
+        },
+        {
+          "name": "finite_float",
+          "oldFirstLine": 79,
+          "newFirstLine": 84,
+          "changed": false,
+          "oldBytes": 115,
+          "newBytes": 115,
+          "oldSha256": "ffd52af8b2f5e79f3365605bf770f1805a6cb8cd65d7351b218c131863fffb50",
+          "newSha256": "ffd52af8b2f5e79f3365605bf770f1805a6cb8cd65d7351b218c131863fffb50"
+        },
+        {
+          "name": "strict_json",
+          "oldFirstLine": 84,
+          "newFirstLine": 89,
+          "changed": false,
+          "oldBytes": 309,
+          "newBytes": 309,
+          "oldSha256": "0edfd3a3ce47b98b992714976222766d04ae322208724ed1153bda2d4779ff41",
+          "newSha256": "0edfd3a3ce47b98b992714976222766d04ae322208724ed1153bda2d4779ff41"
+        },
+        {
+          "name": "packed",
+          "oldFirstLine": 93,
+          "newFirstLine": 98,
+          "changed": false,
+          "oldBytes": 171,
+          "newBytes": 171,
+          "oldSha256": "b1c0c1f2f522c181b45cda9591be5402595fe2b63ddfc529b8121f955de100a2",
+          "newSha256": "b1c0c1f2f522c181b45cda9591be5402595fe2b63ddfc529b8121f955de100a2"
+        },
+        {
+          "name": "identity",
+          "oldFirstLine": 97,
+          "newFirstLine": 102,
+          "changed": false,
+          "oldBytes": 196,
+          "newBytes": 196,
+          "oldSha256": "cfae7c1a9feff15386255e4933962e766bb770bd8220bca94a59bbb3e83493d4",
+          "newSha256": "cfae7c1a9feff15386255e4933962e766bb770bd8220bca94a59bbb3e83493d4"
+        },
+        {
+          "name": "is_sha",
+          "oldFirstLine": 101,
+          "newFirstLine": 106,
+          "changed": false,
+          "oldBytes": 130,
+          "newBytes": 130,
+          "oldSha256": "1c746ebc18766608b5bd971aa34d7e8f5f9256349f9e70ada3eed23634a2ce58",
+          "newSha256": "1c746ebc18766608b5bd971aa34d7e8f5f9256349f9e70ada3eed23634a2ce58"
+        },
+        {
+          "name": "integer",
+          "oldFirstLine": 104,
+          "newFirstLine": 109,
+          "changed": false,
+          "oldBytes": 51,
+          "newBytes": 51,
+          "oldSha256": "df10442f9f317eec71ec88cae67c02667bc5ce718dfb05dd175101afd8798343",
+          "newSha256": "df10442f9f317eec71ec88cae67c02667bc5ce718dfb05dd175101afd8798343"
+        },
+        {
+          "name": "safe_name",
+          "oldFirstLine": 107,
+          "newFirstLine": 112,
+          "changed": false,
+          "oldBytes": 131,
+          "newBytes": 131,
+          "oldSha256": "03738e5861d88bfc66c2d2bd1fad7c4d6907b9f868c9f99898eaaf070a8e6c80",
+          "newSha256": "03738e5861d88bfc66c2d2bd1fad7c4d6907b9f868c9f99898eaaf070a8e6c80"
+        },
+        {
+          "name": "read_regular",
+          "oldFirstLine": 110,
+          "newFirstLine": 115,
+          "changed": false,
+          "oldBytes": 891,
+          "newBytes": 891,
+          "oldSha256": "8359b007c2a8c488dfe2b3892eb854e684b02caac3303947b6b3343c1a705f15",
+          "newSha256": "8359b007c2a8c488dfe2b3892eb854e684b02caac3303947b6b3343c1a705f15"
+        },
+        {
+          "name": "atomic",
+          "oldFirstLine": 134,
+          "newFirstLine": 139,
+          "changed": false,
+          "oldBytes": 726,
+          "newBytes": 726,
+          "oldSha256": "ab84f9822f364dba38d6fbe76fe014ba96c91d40d1e55f46eda2d3eff5ceb9db",
+          "newSha256": "ab84f9822f364dba38d6fbe76fe014ba96c91d40d1e55f46eda2d3eff5ceb9db"
+        },
+        {
+          "name": "owned_json",
+          "oldFirstLine": 155,
+          "newFirstLine": 160,
+          "changed": false,
+          "oldBytes": 90,
+          "newBytes": 90,
+          "oldSha256": "1b0bb6fbbb4281c61efb21190e26bd562d8b7a19c9d6cd8453e861855e642ad9",
+          "newSha256": "1b0bb6fbbb4281c61efb21190e26bd562d8b7a19c9d6cd8453e861855e642ad9"
+        },
+        {
+          "name": "record_failure",
+          "oldFirstLine": 158,
+          "newFirstLine": 163,
+          "changed": false,
+          "oldBytes": 121,
+          "newBytes": 121,
+          "oldSha256": "f10d38531923df4e645229dd733fa24db04c745e2559cb548af5c7f124c0405a",
+          "newSha256": "f10d38531923df4e645229dd733fa24db04c745e2559cb548af5c7f124c0405a"
+        },
+        {
+          "name": "runtime_identity",
+          "oldFirstLine": 163,
+          "newFirstLine": 168,
+          "changed": false,
+          "oldBytes": 538,
+          "newBytes": 538,
+          "oldSha256": "d0987702a19e007445da345c9d9e23187a4d4c6d5dc822880e3dede036261da5",
+          "newSha256": "d0987702a19e007445da345c9d9e23187a4d4c6d5dc822880e3dede036261da5"
+        },
+        {
+          "name": "own",
+          "oldFirstLine": 173,
+          "newFirstLine": 178,
+          "changed": true,
+          "oldBytes": 5077,
+          "newBytes": 5870,
+          "oldSha256": "757904dd3bdf739a316dfccfc532f7f6b0d254a4cd0b3a233885c2ca9f5b246d",
+          "newSha256": "cdb8ae970bc40724d643c19edb3e396c5d48c43d722be4f724950068e192fab1"
+        },
+        {
+          "name": "process_environment",
+          "oldFirstLine": 258,
+          "newFirstLine": 276,
+          "changed": false,
+          "oldBytes": 344,
+          "newBytes": 344,
+          "oldSha256": "8ea87de5504e6ceffcc42a825324a8eeceefd7355bfcc7c1721f46bd5bde9cb7",
+          "newSha256": "8ea87de5504e6ceffcc42a825324a8eeceefd7355bfcc7c1721f46bd5bde9cb7"
+        },
+        {
+          "name": "process_record",
+          "oldFirstLine": 265,
+          "newFirstLine": 283,
+          "changed": false,
+          "oldBytes": 369,
+          "newBytes": 369,
+          "oldSha256": "396294185821c45964380d2099dfa528bbe6fa96793e7c207bdfb34146428fce",
+          "newSha256": "396294185821c45964380d2099dfa528bbe6fa96793e7c207bdfb34146428fce"
+        },
+        {
+          "name": "members",
+          "oldFirstLine": 274,
+          "newFirstLine": 292,
+          "changed": false,
+          "oldBytes": 645,
+          "newBytes": 645,
+          "oldSha256": "cf1eae41566dda4da4b9e14b1b8b93e4010a897c2a986287b26f39543dd7e2b7",
+          "newSha256": "cf1eae41566dda4da4b9e14b1b8b93e4010a897c2a986287b26f39543dd7e2b7"
+        },
+        {
+          "name": "journal",
+          "oldFirstLine": 290,
+          "newFirstLine": 308,
+          "changed": false,
+          "oldBytes": 64,
+          "newBytes": 64,
+          "oldSha256": "5ef5beb4c17606106df0920f7a327e952e3537bbdfedd7404f64c5af8710f571",
+          "newSha256": "5ef5beb4c17606106df0920f7a327e952e3537bbdfedd7404f64c5af8710f571"
+        },
+        {
+          "name": "stop_group",
+          "oldFirstLine": 293,
+          "newFirstLine": 311,
+          "changed": false,
+          "oldBytes": 681,
+          "newBytes": 681,
+          "oldSha256": "22cb63eec1d2882331c4dbc5115d063a768e7e5275b021f8cb747daf48cbb672",
+          "newSha256": "22cb63eec1d2882331c4dbc5115d063a768e7e5275b021f8cb747daf48cbb672"
+        },
+        {
+          "name": "execute",
+          "oldFirstLine": 309,
+          "newFirstLine": 327,
+          "changed": true,
+          "oldBytes": 4335,
+          "newBytes": 4509,
+          "oldSha256": "0f0be2682dc633aaefe6e848c06f6c1218373aed213e1057e06a3b3b70a71ee4",
+          "newSha256": "ad7ae36b3c819f6ef55ce1d4b48d15d436cde080ee5897c3477e574023d41b35"
+        },
+        {
+          "name": "git",
+          "oldFirstLine": 400,
+          "newFirstLine": 422,
+          "changed": false,
+          "oldBytes": 240,
+          "newBytes": 240,
+          "oldSha256": "ddb99c2229fc5426f817e2b48d1bd6bcc9f078e9a78e4e1ea697d847e37c0e0d",
+          "newSha256": "ddb99c2229fc5426f817e2b48d1bd6bcc9f078e9a78e4e1ea697d847e37c0e0d"
+        },
+        {
+          "name": "path_in_checkout",
+          "oldFirstLine": 405,
+          "newFirstLine": 427,
+          "changed": false,
+          "oldBytes": 582,
+          "newBytes": 582,
+          "oldSha256": "055e9fd3a3fb6f28598c0c8ef27cd16add2e798fdc735e5c359a9b698c7e149b",
+          "newSha256": "055e9fd3a3fb6f28598c0c8ef27cd16add2e798fdc735e5c359a9b698c7e149b"
+        },
+        {
+          "name": "tree_entries",
+          "oldFirstLine": 417,
+          "newFirstLine": 439,
+          "changed": false,
+          "oldBytes": 1328,
+          "newBytes": 1328,
+          "oldSha256": "c5c65ba4c882e00240bcaa4657e36b687527c74e380b9c09e831622700e450e7",
+          "newSha256": "c5c65ba4c882e00240bcaa4657e36b687527c74e380b9c09e831622700e450e7"
+        },
+        {
+          "name": "physical",
+          "oldFirstLine": 449,
+          "newFirstLine": 471,
+          "changed": false,
+          "oldBytes": 1771,
+          "newBytes": 1771,
+          "oldSha256": "bdc06b916637788c8e57b8818c0d131ba3a1c0ba1de440eb55d16cb1ce98bcf8",
+          "newSha256": "bdc06b916637788c8e57b8818c0d131ba3a1c0ba1de440eb55d16cb1ce98bcf8"
+        },
+        {
+          "name": "checkout_snapshot",
+          "oldFirstLine": 488,
+          "newFirstLine": 510,
+          "changed": false,
+          "oldBytes": 1752,
+          "newBytes": 1752,
+          "oldSha256": "7462d85ebfbd45d3140afe47923f2a3b554b39c78334c68d749d5bf8b75cdaaf",
+          "newSha256": "7462d85ebfbd45d3140afe47923f2a3b554b39c78334c68d749d5bf8b75cdaaf"
+        },
+        {
+          "name": "git_metadata",
+          "oldFirstLine": 519,
+          "newFirstLine": 541,
+          "changed": false,
+          "oldBytes": 1279,
+          "newBytes": 1279,
+          "oldSha256": "a5ffeaa55c72a636eabe3372be68f27743a2c26304c07ae7997c4f7f436b8cf8",
+          "newSha256": "a5ffeaa55c72a636eabe3372be68f27743a2c26304c07ae7997c4f7f436b8cf8"
+        },
+        {
+          "name": "metadata_equal",
+          "oldFirstLine": 538,
+          "newFirstLine": 560,
+          "changed": false,
+          "oldBytes": 282,
+          "newBytes": 282,
+          "oldSha256": "1232fee7212f60e61343fec4b220272fbc9ae1c33d92d34e3a9b82d4ef14adc8",
+          "newSha256": "1232fee7212f60e61343fec4b220272fbc9ae1c33d92d34e3a9b82d4ef14adc8"
+        },
+        {
+          "name": "graph",
+          "oldFirstLine": 544,
+          "newFirstLine": 566,
+          "changed": false,
+          "oldBytes": 1521,
+          "newBytes": 1521,
+          "oldSha256": "42dbfcc03c8ef889c9821c38b5a8ca0f719a1c283e27e8bcce0a4f1f01a7b108",
+          "newSha256": "42dbfcc03c8ef889c9821c38b5a8ca0f719a1c283e27e8bcce0a4f1f01a7b108"
+        },
+        {
+          "name": "NoRedirect",
+          "oldFirstLine": 566,
+          "newFirstLine": 588,
+          "changed": false,
+          "oldBytes": 144,
+          "newBytes": 144,
+          "oldSha256": "975d20c25bbca2b15cbc9724b09e6d06fb66e336b34dc781ee6b629e0c8ff92f",
+          "newSha256": "975d20c25bbca2b15cbc9724b09e6d06fb66e336b34dc781ee6b629e0c8ff92f"
+        },
+        {
+          "name": "api_get",
+          "oldFirstLine": 570,
+          "newFirstLine": 592,
+          "changed": false,
+          "oldBytes": 1264,
+          "newBytes": 1264,
+          "oldSha256": "5491847154f49e2119959d9218c8446b6c5a1d2fdd04f43c4db5d567d4ec5a95",
+          "newSha256": "5491847154f49e2119959d9218c8446b6c5a1d2fdd04f43c4db5d567d4ec5a95"
+        },
+        {
+          "name": "api_identity",
+          "oldFirstLine": 590,
+          "newFirstLine": 612,
+          "changed": false,
+          "oldBytes": 2844,
+          "newBytes": 2844,
+          "oldSha256": "62dfd17839c651c34b26ce5dfe6bcba9b77d6921e6c2e85132ab61e4959a3b5d",
+          "newSha256": "62dfd17839c651c34b26ce5dfe6bcba9b77d6921e6c2e85132ab61e4959a3b5d"
+        },
+        {
+          "name": "registry_inverse",
+          "oldFirstLine": 632,
+          "newFirstLine": 654,
+          "changed": false,
+          "oldBytes": 722,
+          "newBytes": 722,
+          "oldSha256": "d91917f5938bfc98230c7ea4310b4ea190ff3f4c70f87db5ce9a5ae9a44f992b",
+          "newSha256": "d91917f5938bfc98230c7ea4310b4ea190ff3f4c70f87db5ce9a5ae9a44f992b"
+        },
+        {
+          "name": "readme_inverse",
+          "oldFirstLine": 644,
+          "newFirstLine": 666,
+          "changed": false,
+          "oldBytes": 1205,
+          "newBytes": 1205,
+          "oldSha256": "316e20617fea7d8eb5b7e88d8e16062e3654d2b060cd07f7d8ddce1d6747bcf2",
+          "newSha256": "316e20617fea7d8eb5b7e88d8e16062e3654d2b060cd07f7d8ddce1d6747bcf2"
+        },
+        {
+          "name": "toolchains",
+          "oldFirstLine": 661,
+          "newFirstLine": 683,
+          "changed": false,
+          "oldBytes": 757,
+          "newBytes": 757,
+          "oldSha256": "25d914a39b42b75acfdd4460eee528942ddaf3fdd0ba3d7042842874a57efa3f",
+          "newSha256": "25d914a39b42b75acfdd4460eee528942ddaf3fdd0ba3d7042842874a57efa3f"
+        },
+        {
+          "name": "check_first",
+          "oldFirstLine": 675,
+          "newFirstLine": 697,
+          "changed": false,
+          "oldBytes": 237,
+          "newBytes": 237,
+          "oldSha256": "b40164dddd55b94ffdf7164a426ee439fbb5f8b2b54677ef4c2803a17e6e2470",
+          "newSha256": "b40164dddd55b94ffdf7164a426ee439fbb5f8b2b54677ef4c2803a17e6e2470"
+        },
+        {
+          "name": "check_commands",
+          "oldFirstLine": 680,
+          "newFirstLine": 702,
+          "changed": false,
+          "oldBytes": 981,
+          "newBytes": 981,
+          "oldSha256": "7138cd0843ea7132c3d75ee9716c64d6ca60452fb4de29a5378eaa7b24ba42e0",
+          "newSha256": "7138cd0843ea7132c3d75ee9716c64d6ca60452fb4de29a5378eaa7b24ba42e0"
+        },
+        {
+          "name": "commands_pass",
+          "oldFirstLine": 694,
+          "newFirstLine": 716,
+          "changed": false,
+          "oldBytes": 309,
+          "newBytes": 309,
+          "oldSha256": "1be7209765c7d9dee0150653e33312b3e31fd9f98b647b3b69ef44decf8e0a69",
+          "newSha256": "1be7209765c7d9dee0150653e33312b3e31fd9f98b647b3b69ef44decf8e0a69"
+        },
+        {
+          "name": "check_state",
+          "oldFirstLine": 700,
+          "newFirstLine": 722,
+          "changed": false,
+          "oldBytes": 1940,
+          "newBytes": 1940,
+          "oldSha256": "0a53adf0ad2a8839570a84f340e8fab4a406d362b4fa7fbe41205b7c6251f634",
+          "newSha256": "0a53adf0ad2a8839570a84f340e8fab4a406d362b4fa7fbe41205b7c6251f634"
+        },
+        {
+          "name": "arm_record",
+          "oldFirstLine": 729,
+          "newFirstLine": 751,
+          "changed": false,
+          "oldBytes": 303,
+          "newBytes": 303,
+          "oldSha256": "3a2798b72133267886531248851780f55e9f9a6c0939ded71fb2ab130ed96939",
+          "newSha256": "3a2798b72133267886531248851780f55e9f9a6c0939ded71fb2ab130ed96939"
+        },
+        {
+          "name": "run",
+          "oldFirstLine": 734,
+          "newFirstLine": 756,
+          "changed": false,
+          "oldBytes": 6343,
+          "newBytes": 6343,
+          "oldSha256": "6a5974d2eb6e91ea985f96fd402c42cd1b21700c3ecadc0e0671e6e713381f5e",
+          "newSha256": "6a5974d2eb6e91ea985f96fd402c42cd1b21700c3ecadc0e0671e6e713381f5e"
+        },
+        {
+          "name": "ensure_temp_directory",
+          "oldFirstLine": 839,
+          "newFirstLine": 861,
+          "changed": false,
+          "oldBytes": 306,
+          "newBytes": 306,
+          "oldSha256": "8513e35f56af336d4c242594700df1a042069b4ad486865b74510c9e54261213",
+          "newSha256": "8513e35f56af336d4c242594700df1a042069b4ad486865b74510c9e54261213"
+        },
+        {
+          "name": "check_baseline",
+          "oldFirstLine": 847,
+          "newFirstLine": 869,
+          "changed": false,
+          "oldBytes": 1799,
+          "newBytes": 1799,
+          "oldSha256": "11815b131450d43b7c11fbed9f63e68247442a9f1937909e192463de26466a4d",
+          "newSha256": "11815b131450d43b7c11fbed9f63e68247442a9f1937909e192463de26466a4d"
+        },
+        {
+          "name": "restore_readme",
+          "oldFirstLine": 873,
+          "newFirstLine": 895,
+          "changed": false,
+          "oldBytes": 957,
+          "newBytes": 957,
+          "oldSha256": "8d771a1e5f276536f8885278a050a4aceb644ac16fe7e47a8eb03c64e764ad00",
+          "newSha256": "8d771a1e5f276536f8885278a050a4aceb644ac16fe7e47a8eb03c64e764ad00"
+        },
+        {
+          "name": "remaining_children",
+          "oldFirstLine": 898,
+          "newFirstLine": 920,
+          "changed": false,
+          "oldBytes": 672,
+          "newBytes": 672,
+          "oldSha256": "c63e10525aba4e3040f9fff3be378173093ef0cad241b2aa43c637b58ecee625",
+          "newSha256": "c63e10525aba4e3040f9fff3be378173093ef0cad241b2aa43c637b58ecee625"
+        },
+        {
+          "name": "cleanup_population",
+          "oldFirstLine": 912,
+          "newFirstLine": 934,
+          "changed": false,
+          "oldBytes": 2510,
+          "newBytes": 2510,
+          "oldSha256": "67360cd4761389861ef9c84885165d33848ccac302617ef731e989393896e9d1",
+          "newSha256": "67360cd4761389861ef9c84885165d33848ccac302617ef731e989393896e9d1"
+        },
+        {
+          "name": "emit",
+          "oldFirstLine": 963,
+          "newFirstLine": 985,
+          "changed": false,
+          "oldBytes": 1465,
+          "newBytes": 1465,
+          "oldSha256": "ab09024051d87e9fa3ca0c514b62e2149c0310f295812f4631b5cf2a35851d8d",
+          "newSha256": "ab09024051d87e9fa3ca0c514b62e2149c0310f295812f4631b5cf2a35851d8d"
+        },
+        {
+          "name": "finalize",
+          "oldFirstLine": 987,
+          "newFirstLine": 1009,
+          "changed": true,
+          "oldBytes": 17817,
+          "newBytes": 17992,
+          "oldSha256": "5f65591da943b20fcbaed12607cfb7ab80cfc1eecd563fa335124d34d6f22925",
+          "newSha256": "b01a4cbaaab86be7716da2ca417783116bfe7946f6a4e8903d8ba2bd33eba02c"
+        }
+      ]
+    },
+    {
+      "id": "B309",
+      "result": "PASS",
+      "statement": "All five changed sections were read completely, including finalize's public projection, failure allowlist and top-level failure handler.",
+      "evidence": {
+        "controller": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+        "sections": [
+          "<header>",
+          "phase",
+          "own",
+          "execute",
+          "finalize"
+        ],
+        "completeSourceLines": 1277
+      }
+    },
+    {
+      "id": "B310",
+      "result": "PASS",
+      "statement": "The primary subprocess Failure is now recorded immediately on capture, before termination or phase exit can raise a secondary error.",
+      "evidence": {
+        "function": "execute",
+        "lines": "374-397",
+        "closedCodes": [
+          "COMMAND_EXIT",
+          "COMMAND_TIMEOUT",
+          "COMMAND_INTERNAL",
+          "PROCESS_GROUP_NOT_EXITED"
+        ]
+      }
+    },
+    {
+      "id": "B311",
+      "result": "PASS",
+      "statement": "The phase context records a propagating primary Failure before restoring the outer deadline; record_failure preserves an existing FIRST.",
+      "evidence": {
+        "functions": [
+          "phase",
+          "record_failure"
+        ],
+        "lines": [
+          "61-72",
+          "163-167"
+        ],
+        "recordOnlyWhenFirstIsNone": true
+      }
+    },
+    {
+      "id": "B312",
+      "result": "PASS",
+      "statement": "The original command arguments, assertion predicates, output cap, 90-second cap and termination policy remain unchanged.",
+      "evidence": {
+        "configCommands": {
+          "write": [
+            "bun",
+            "run",
+            "script/module-readme.ts",
+            "core",
+            "--write"
+          ],
+          "check": [
+            "bun",
+            "run",
+            "script/module-readme.ts",
+            "core",
+            "--check"
+          ]
+        },
+        "unchangedSections": [
+          "arm",
+          "tick",
+          "record_failure"
+        ],
+        "wholeConfigInverseVerified": true
+      }
+    },
+    {
+      "id": "B313",
+      "result": "PASS",
+      "statement": "The finalizer always gate now includes owner success, failure and cancelled, while missing/partial ownership still fails validation.",
+      "evidence": {
+        "workflowLine": 1334,
+        "ownerValidationLines": "178-238",
+        "gate": {
+          "postimage": "steps.owner.outcome == 'success' || steps.owner.outcome == 'failure' || steps.owner.outcome == 'cancelled'",
+          "preimage": "steps.owner.outcome == 'success' || steps.owner.outcome == 'failure'",
+          "occurrences": 1
+        }
+      }
+    },
+    {
+      "id": "B314",
+      "result": "PASS",
+      "statement": "The finalizer now records a local monotonic origin before bootstrap imports and arms a 55-second limit inside the one-minute step.",
+      "evidence": {
+        "workflowLines": "1343-1353",
+        "stepTimeoutLine": 1336,
+        "localSeconds": 55,
+        "stepSeconds": 60
+      }
+    },
+    {
+      "id": "B315",
+      "result": "PASS",
+      "statement": "The effective deadline is the minimum of the original 360-second ownership deadline and the bootstrap start plus 55; the same clock is passed into the controller and validated without reset.",
+      "evidence": {
+        "workflowLines": [
+          "1415-1423",
+          "1468-1472"
+        ],
+        "controllerLines": "204-215",
+        "maximumGlobalSeconds": 360,
+        "maximumLocalSeconds": 55
+      }
+    },
+    {
+      "id": "B316",
+      "result": "PASS",
+      "statement": "Once the main finalizer verification block is reached, verification, cleanup and projection use D-15, D-5 and D respectively. The preparation path before this block has the blocking exception described below.",
+      "evidence": {
+        "verificationLine": 1077,
+        "cleanupLine": 1172,
+        "projectionLine": 1216
+      }
+    },
+    {
+      "id": "B317",
+      "result": "PASS",
+      "statement": "The only configuration change is /limits/finalizerInternalSeconds = 55; removing it restores the entire exact V2 config serialization and hashes.",
+      "evidence": {
+        "old": {
+          "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+          "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+          "bytes": 12722
+        },
+        "new": {
+          "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+          "bytes": 12758,
+          "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+        },
+        "inverse": {
+          "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+          "bytes": 12722,
+          "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88"
+        }
+      }
+    },
+    {
+      "id": "B318",
+      "result": "PASS",
+      "statement": "All 45 source input pins, 34 workspace aliases, source/freeze bindings, registry/readme inverses, toolchain and commands remain identical to reviewed V2.",
+      "evidence": {
+        "sourceInputs": 45,
+        "workspaceAliases": 34,
+        "wholeConfigExceptClockExact": true,
+        "priorIndependentReview": "65ec275e6279a3fa4f0bd2113a6800224c573e7c"
+      }
+    },
+    {
+      "id": "B319",
+      "result": "PASS",
+      "statement": "The exact inline plan, its SHA, all ten byte pieces and both reconstructed whole payloads were independently verified.",
+      "evidence": {
+        "plan": {
+          "bytes": 1510,
+          "sha256": "ad7f8b8213062d4b37b8c4d91798c94fbacddd8a6949c97ce41d063d2c06c4f9"
+        },
+        "parts": [
+          {
+            "name": "controller.part-000",
+            "bytes": 9000,
+            "sha256": "136b32c00d77f8980f6e1002f3f3f364c0768b00b38c626554dc513dcc5db379"
+          },
+          {
+            "name": "controller.part-001",
+            "bytes": 9000,
+            "sha256": "819ea0a18a871afff0fdec85a00962152d30bc9e0fbb45a21a583acb5a8ee7c0"
+          },
+          {
+            "name": "controller.part-002",
+            "bytes": 9000,
+            "sha256": "b2dd195047b2bf87159de69aa06b5303c0695ca38791ac4dba30d0dc9c00b7a7"
+          },
+          {
+            "name": "controller.part-003",
+            "bytes": 9000,
+            "sha256": "6cb410393f10bf1b3afc9420613c1bc7d49fd2a06f0079585cf0430a550ab89b"
+          },
+          {
+            "name": "controller.part-004",
+            "bytes": 9000,
+            "sha256": "aaed2061b245975fecf0910e869c9b5cd40d60a7a7a52ae04a77f5b226bca172"
+          },
+          {
+            "name": "controller.part-005",
+            "bytes": 9000,
+            "sha256": "e85efdcbfdef6ccf426e400a7b95bf5a46a904d469211750e5d7c510fde11532"
+          },
+          {
+            "name": "controller.part-006",
+            "bytes": 9000,
+            "sha256": "a7ea85dcb535001d08bd05539648c6ab8f24a4b4c742f2dd09cdbd94f9731940"
+          },
+          {
+            "name": "controller.part-007",
+            "bytes": 6338,
+            "sha256": "68d38a27a91b7613eb1934e0643927fb86b86405a9a8b72707ba3b63806f8b94"
+          },
+          {
+            "name": "config.part-000",
+            "bytes": 9000,
+            "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683"
+          },
+          {
+            "name": "config.part-001",
+            "bytes": 3758,
+            "sha256": "e74b54724341b54a5532ac728307408810952e621368a5766b1e3256988ba771"
+          }
+        ],
+        "controller": {
+          "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+          "bytes": 69338,
+          "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd"
+        },
+        "config": {
+          "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+          "bytes": 12758,
+          "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+        },
+        "exactWholePayloads": true
+      }
+    },
+    {
+      "id": "B320",
+      "result": "PASS",
+      "statement": "All 14 YAML run literals were parsed with their actual block-scalar content and compared with the manifest's lengths and SHA values; the largest remains 15939 characters below 17000.",
+      "evidence": [
+        {
+          "id": "owner",
+          "oldSha256": "f052acab9e33569597fb5f0f2578371b76c4206c5ad983c0d415948555b49def",
+          "newSha256": "3462ed29116343c3e4de0f2b239ba8a13fcf850b8843bea911fb1e722d68fc01",
+          "oldCharacters": 4579,
+          "newCharacters": 4579,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_000",
+          "oldSha256": "b89446c69dd9c201aeed96bb653f66be3d4953259421b680cab0daecee758e3c",
+          "newSha256": "9f54eaa656a07b211f82be1634f3935e070290901af37c4646fe9daf0027c2af",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_001",
+          "oldSha256": "6fded9e73b861a60ff47098397120b72e1d2adf5f3996d289744a46bb590fe8b",
+          "newSha256": "66b02d69e6798721bd79f0eb6f38e8db3982cdacdd04b434b0343572a7d8595c",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_002",
+          "oldSha256": "681524827887a159b344abc1c3161e92f86fe1c6cab7e052157167a7a8b95a63",
+          "newSha256": "02f147b39eff9dcbc6ca9fa63b6bce3c2a87005d428ff02b64881d93406b954a",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_003",
+          "oldSha256": "0c8aad44a402b86fe5276a86f2264f69b4b6462edf2c6cf6b18c9a67a324af17",
+          "newSha256": "9c5eded8cce5c847f4cc93a59b7a597f41170215e8e6e87768ad4a2bf66d8c3a",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_004",
+          "oldSha256": "3d72af46799c70dbc65850e068429f70eb3dd59221678894df2050b0f7ed4578",
+          "newSha256": "ec5be4a9c8d5386802598492dfa962d094c657e54e7ce895a8a9d2a46f29280e",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_005",
+          "oldSha256": "4895c4e905d4319f277f4980d497cb934c29e53809a4919a520384860b5645c1",
+          "newSha256": "3a7ecbe26966de5a7c7d3158d1bc8d06d5da8e981930dafb3ecc385da4fe43b5",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_006",
+          "oldSha256": "01ac1dc521348069c5bdfaeb310f29f9f2ddd9eb086caaeec47a8a7588842069",
+          "newSha256": "67de134c88d7018b79556b08c24ce090bfba6d2249271c0c33c82b7bb8d2447b",
+          "oldCharacters": 15939,
+          "newCharacters": 15939,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_controller_part_007",
+          "oldSha256": "166095aa2ebe12756fc9e168fc7bf241179d9b7a93e5be159bc5a70bf03d094d",
+          "newSha256": "666a5c24f8b3d1e445fcfa8391cc5e298d341e05d9305d12dad3618070ecc1c4",
+          "oldCharacters": 10619,
+          "newCharacters": 12391,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_config_part_000",
+          "oldSha256": "2ba692fe3b89e34152af6f7e3998945bff9b85d928bde46cfba819fcf84c84ac",
+          "newSha256": "6393f94c529097e84e9aecae7618cd14e7fe871aa74ab8ed4adf2fdf791e6f1f",
+          "oldCharacters": 15931,
+          "newCharacters": 15931,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "part_config_part_001",
+          "oldSha256": "a779ccce523cfa0fb3ac4aee015973e0863d6f5e76a64355efd4bee2c3916eef",
+          "newSha256": "423a9827bd58b4551b1b17cc9c11e19c5a8fd245b0fe1de65c0e356500ec691b",
+          "oldCharacters": 8895,
+          "newCharacters": 8943,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "assemble",
+          "oldSha256": "eafd722a2c14b8af9e6af2ec41b3b262d6840773820efe700ef8748747a21a32",
+          "newSha256": "818b31054d014b7569f90132228a23c5f05c36627e16c37ce51bd72d1cd71d9f",
+          "oldCharacters": 4377,
+          "newCharacters": 4377,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "producer",
+          "oldSha256": "7329fa88d2d19f38099187d71c68c6a1fc27444dcc4fabcf96d31869170b3bf0",
+          "newSha256": "5bd50d97af95281871c00b5e1c2e12f6be80ba55c423014fc7bf9b5f9c0a8369",
+          "oldCharacters": 1261,
+          "newCharacters": 1261,
+          "logicEqualAfterExactPayloadBindings": true
+        },
+        {
+          "id": "finalize",
+          "oldSha256": "5a29c9a81d5ee7dcfa676efc883a0388c4923fbc626e92d5f74dc0b2b2636ede",
+          "newSha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d",
+          "oldCharacters": 5228,
+          "newCharacters": 5832,
+          "logicEqualAfterExactPayloadBindings": false
+        }
+      ]
+    },
+    {
+      "id": "B321",
+      "result": "PASS",
+      "statement": "The first 13 run templates are identical to reviewed V2 after only exact authenticated payload binding substitutions. The finalizer is the sole run with changed logic.",
+      "evidence": {
+        "sourceInputsUnchanged": true,
+        "workspaceAliasesUnchanged": true,
+        "commandsUnchanged": true,
+        "allConfigValuesExceptAddedClockUnchanged": true,
+        "oldPlanSha256": "b91c1e077a2e114d698ae0c107352b2baa6cead52dde6ad8980839bfaa1b5e3b",
+        "thirteenRunBindingInverses": [
+          {
+            "id": "owner",
+            "reconstructedPreviousSha256": "f052acab9e33569597fb5f0f2578371b76c4206c5ad983c0d415948555b49def",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_000",
+            "reconstructedPreviousSha256": "b89446c69dd9c201aeed96bb653f66be3d4953259421b680cab0daecee758e3c",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_001",
+            "reconstructedPreviousSha256": "6fded9e73b861a60ff47098397120b72e1d2adf5f3996d289744a46bb590fe8b",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_002",
+            "reconstructedPreviousSha256": "681524827887a159b344abc1c3161e92f86fe1c6cab7e052157167a7a8b95a63",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_003",
+            "reconstructedPreviousSha256": "0c8aad44a402b86fe5276a86f2264f69b4b6462edf2c6cf6b18c9a67a324af17",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_004",
+            "reconstructedPreviousSha256": "3d72af46799c70dbc65850e068429f70eb3dd59221678894df2050b0f7ed4578",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_005",
+            "reconstructedPreviousSha256": "4895c4e905d4319f277f4980d497cb934c29e53809a4919a520384860b5645c1",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_006",
+            "reconstructedPreviousSha256": "01ac1dc521348069c5bdfaeb310f29f9f2ddd9eb086caaeec47a8a7588842069",
+            "exact": true
+          },
+          {
+            "id": "part_controller_part_007",
+            "reconstructedPreviousSha256": "166095aa2ebe12756fc9e168fc7bf241179d9b7a93e5be159bc5a70bf03d094d",
+            "exact": true
+          },
+          {
+            "id": "part_config_part_000",
+            "reconstructedPreviousSha256": "2ba692fe3b89e34152af6f7e3998945bff9b85d928bde46cfba819fcf84c84ac",
+            "exact": true
+          },
+          {
+            "id": "part_config_part_001",
+            "reconstructedPreviousSha256": "a779ccce523cfa0fb3ac4aee015973e0863d6f5e76a64355efd4bee2c3916eef",
+            "exact": true
+          },
+          {
+            "id": "assemble",
+            "reconstructedPreviousSha256": "eafd722a2c14b8af9e6af2ec41b3b262d6840773820efe700ef8748747a21a32",
+            "exact": true
+          },
+          {
+            "id": "producer",
+            "reconstructedPreviousSha256": "7329fa88d2d19f38099187d71c68c6a1fc27444dcc4fabcf96d31869170b3bf0",
+            "exact": true
+          }
+        ],
+        "finalizerWholePreimageExact": true
+      }
+    },
+    {
+      "id": "B322",
+      "result": "PASS",
+      "statement": "The complete fresh finalizer wrapper was read, including no-follow/nonblocking regular-file reads, ownership/plan authentication, reconstruction from fixed workflow literals and token exclusion.",
+      "evidence": {
+        "workflowLines": "1332-1473",
+        "payloadsAreFresh": true,
+        "partialOnDiskPayloadsNotRequired": true,
+        "producerOutcomeFromActions": true
+      }
+    },
+    {
+      "id": "B323",
+      "result": "PASS",
+      "statement": "Five authenticated inverse byte splices restore the whole exact V2 controller. They are treated as data and never executed.",
+      "evidence": {
+        "controller": {
+          "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+          "bytes": 68008,
+          "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d"
+        },
+        "config": {
+          "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+          "bytes": 12722,
+          "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88"
+        },
+        "finalizer": {
+          "bytes": 5228,
+          "sha256": "5a29c9a81d5ee7dcfa676efc883a0388c4923fbc626e92d5f74dc0b2b2636ede"
+        },
+        "splices": [
+          {
+            "name": "__prefix",
+            "postimageStartByte": 0,
+            "postimageDeleteBytes": 632,
+            "postimageSha256": "3e7fe39557fd4b95903a254c1b28fcfa166f8980b227ccdca3469ac371ab36ae",
+            "restoreBytes": 609,
+            "restoreSha256": "5c527b9ef0f8f64be3cd34dc94db8c3a9712fdda739a2f566db84bea8e5bacd2"
+          },
+          {
+            "name": "phase",
+            "postimageStartByte": 1254,
+            "postimageDeleteBytes": 390,
+            "postimageSha256": "1a5147a33328e4aba3ee6c85b928fe8c26f9ba4b54dff1c7ddad658f0c3737c8",
+            "restoreBytes": 225,
+            "restoreSha256": "79f138258f31e003b090aed66fb1e796096b4ab3e9b946ce759492741167de20"
+          },
+          {
+            "name": "own",
+            "postimageStartByte": 5351,
+            "postimageDeleteBytes": 5869,
+            "postimageSha256": "653ea802b1556e9396480a2c4707c6be6915e05d9f28fc1b82aadb848ba76157",
+            "restoreBytes": 5076,
+            "restoreSha256": "3be8ea2fca1cc8bb2891caf5d9e996cf02175abbebf36b3492aff9c336d5c233"
+          },
+          {
+            "name": "execute",
+            "postimageStartByte": 13324,
+            "postimageDeleteBytes": 4508,
+            "postimageSha256": "6c84a2f6eac22f5c46bbce78e833450c57ce5481666ed3006d4de19a2e647e77",
+            "restoreBytes": 4334,
+            "restoreSha256": "640b7d619db3fa728c1b4c636a47133abc3fe37f4c7d91a4c6848ad6203f993a"
+          },
+          {
+            "name": "finalize",
+            "postimageStartByte": 51346,
+            "postimageDeleteBytes": 17992,
+            "postimageSha256": "b01a4cbaaab86be7716da2ca417783116bfe7946f6a4e8903d8ba2bd33eba02c",
+            "restoreBytes": 17817,
+            "restoreSha256": "5f65591da943b20fcbaed12607cfb7ab80cfc1eecd563fa335124d34d6f22925"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B324",
+      "result": "PASS",
+      "statement": "Reversing exact payload bindings in 13 templates, restoring the authenticated old finalizer literal and reversing the one cancellation gate restores the complete V2 workflow.",
+      "evidence": {
+        "restored": {
+          "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd",
+          "bytes": 178866,
+          "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638"
+        },
+        "runs": [
+          {
+            "id": "owner",
+            "oldSha256": "f052acab9e33569597fb5f0f2578371b76c4206c5ad983c0d415948555b49def",
+            "newSha256": "3462ed29116343c3e4de0f2b239ba8a13fcf850b8843bea911fb1e722d68fc01",
+            "oldCharacters": 4579,
+            "newCharacters": 4579,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_000",
+            "oldSha256": "b89446c69dd9c201aeed96bb653f66be3d4953259421b680cab0daecee758e3c",
+            "newSha256": "9f54eaa656a07b211f82be1634f3935e070290901af37c4646fe9daf0027c2af",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_001",
+            "oldSha256": "6fded9e73b861a60ff47098397120b72e1d2adf5f3996d289744a46bb590fe8b",
+            "newSha256": "66b02d69e6798721bd79f0eb6f38e8db3982cdacdd04b434b0343572a7d8595c",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_002",
+            "oldSha256": "681524827887a159b344abc1c3161e92f86fe1c6cab7e052157167a7a8b95a63",
+            "newSha256": "02f147b39eff9dcbc6ca9fa63b6bce3c2a87005d428ff02b64881d93406b954a",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_003",
+            "oldSha256": "0c8aad44a402b86fe5276a86f2264f69b4b6462edf2c6cf6b18c9a67a324af17",
+            "newSha256": "9c5eded8cce5c847f4cc93a59b7a597f41170215e8e6e87768ad4a2bf66d8c3a",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_004",
+            "oldSha256": "3d72af46799c70dbc65850e068429f70eb3dd59221678894df2050b0f7ed4578",
+            "newSha256": "ec5be4a9c8d5386802598492dfa962d094c657e54e7ce895a8a9d2a46f29280e",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_005",
+            "oldSha256": "4895c4e905d4319f277f4980d497cb934c29e53809a4919a520384860b5645c1",
+            "newSha256": "3a7ecbe26966de5a7c7d3158d1bc8d06d5da8e981930dafb3ecc385da4fe43b5",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_006",
+            "oldSha256": "01ac1dc521348069c5bdfaeb310f29f9f2ddd9eb086caaeec47a8a7588842069",
+            "newSha256": "67de134c88d7018b79556b08c24ce090bfba6d2249271c0c33c82b7bb8d2447b",
+            "oldCharacters": 15939,
+            "newCharacters": 15939,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_controller_part_007",
+            "oldSha256": "166095aa2ebe12756fc9e168fc7bf241179d9b7a93e5be159bc5a70bf03d094d",
+            "newSha256": "666a5c24f8b3d1e445fcfa8391cc5e298d341e05d9305d12dad3618070ecc1c4",
+            "oldCharacters": 10619,
+            "newCharacters": 12391,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_config_part_000",
+            "oldSha256": "2ba692fe3b89e34152af6f7e3998945bff9b85d928bde46cfba819fcf84c84ac",
+            "newSha256": "6393f94c529097e84e9aecae7618cd14e7fe871aa74ab8ed4adf2fdf791e6f1f",
+            "oldCharacters": 15931,
+            "newCharacters": 15931,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "part_config_part_001",
+            "oldSha256": "a779ccce523cfa0fb3ac4aee015973e0863d6f5e76a64355efd4bee2c3916eef",
+            "newSha256": "423a9827bd58b4551b1b17cc9c11e19c5a8fd245b0fe1de65c0e356500ec691b",
+            "oldCharacters": 8895,
+            "newCharacters": 8943,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "assemble",
+            "oldSha256": "eafd722a2c14b8af9e6af2ec41b3b262d6840773820efe700ef8748747a21a32",
+            "newSha256": "818b31054d014b7569f90132228a23c5f05c36627e16c37ce51bd72d1cd71d9f",
+            "oldCharacters": 4377,
+            "newCharacters": 4377,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "producer",
+            "oldSha256": "7329fa88d2d19f38099187d71c68c6a1fc27444dcc4fabcf96d31869170b3bf0",
+            "newSha256": "5bd50d97af95281871c00b5e1c2e12f6be80ba55c423014fc7bf9b5f9c0a8369",
+            "oldCharacters": 1261,
+            "newCharacters": 1261,
+            "logicEqualAfterExactPayloadBindings": true
+          },
+          {
+            "id": "finalize",
+            "oldSha256": "5a29c9a81d5ee7dcfa676efc883a0388c4923fbc626e92d5f74dc0b2b2636ede",
+            "newSha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d",
+            "oldCharacters": 5228,
+            "newCharacters": 5832,
+            "logicEqualAfterExactPayloadBindings": false
+          }
+        ],
+        "onlyNonRunDelta": {
+          "postimage": "steps.owner.outcome == 'success' || steps.owner.outcome == 'failure' || steps.owner.outcome == 'cancelled'",
+          "preimage": "steps.owner.outcome == 'success' || steps.owner.outcome == 'failure'",
+          "occurrences": 1
+        },
+        "wholeBytesExact": true
+      }
+    },
+    {
+      "id": "B325",
+      "result": "PASS",
+      "statement": "The public schema remains bounded and closed. V3 adds only the finalizer elapsed counter and closed clock-validation failure codes; no command body, environment or private log digest is added.",
+      "evidence": {
+        "finalizerElapsedMsLine": 1252,
+        "allowlistLine": 1260,
+        "unchangedEmitSection": true,
+        "publicBytes": 131072,
+        "wireBytes": 262144,
+        "framePayloadBytes": 4096
+      }
+    },
+    {
+      "id": "B326",
+      "result": "PASS",
+      "statement": "The source still requires successful operation, complete materialization, successful restoration/cleanup, absence of FIRST and successful actual producer outcome before its overall success status.",
+      "evidence": {
+        "controllerLines": [
+          "1066-1075",
+          "1217-1229"
+        ],
+        "priorV2Review": "65ec275e6279a3fa4f0bd2113a6800224c573e7c"
+      }
+    },
+    {
+      "id": "B327",
+      "result": "PASS",
+      "statement": "Unknown files remain preserved and failed, and only the pinned previously armed README may be restored. No source/index/ref reset or broad recursive removal was introduced.",
+      "evidence": {
+        "unchangedSections": [
+          "restore_readme",
+          "cleanup_population",
+          "check_baseline",
+          "arm_record"
+        ],
+        "fallbackLines": "1171-1214"
+      }
+    },
+    {
+      "id": "B328",
+      "result": "PASS",
+      "statement": "No repository code was evaluated or compiled, no product test/build/producer ran, and no ref or Actions run was created by this review.",
+      "evidence": {
+        "githubMcpOnly": true,
+        "ownJsForHashesTextAndMetadataOnly": true,
+        "productExecution": false,
+        "refCreated": false,
+        "runCreated": false
+      }
+    }
+  ],
+  "positiveChecks": 28,
+  "blockingFindings": [
+    {
+      "id": "BACKEND_V3_F01",
+      "severity": "P1",
+      "status": "BLOCKING_BEFORE_REF_OR_RUN",
+      "title": "Finalizer preparation can still consume the cleanup reserve or exit before reaching cleanup",
+      "requirement": "The full finalizer bootstrap and verification preparation must end by D-15, leaving the existing ten seconds for authenticated cleanup and five seconds for public projection/flush inside min(owner deadline, local start+55).",
+      "sources": [
+        {
+          "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219",
+          "path": ".github/workflows/modular-backend-navigation.yml",
+          "lines": "1343-1353",
+          "observation": "Initial bootstrap alarm runs until the full local deadline."
+        },
+        {
+          "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219",
+          "path": ".github/workflows/modular-backend-navigation.yml",
+          "lines": "1421-1431",
+          "observation": "After valid ownership and plan, the wrapper rearms through D rather than D-15 while it reconstructs and authenticates payloads."
+        },
+        {
+          "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+          "path": "backend-navigation-controller-v3.py",
+          "lines": "204-238",
+          "observation": "own(finalize) validates the propagated clock then arms D-5, extending bootstrap preparation into the cleanup reserve."
+        },
+        {
+          "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+          "path": "backend-navigation-controller-v3.py",
+          "lines": "1009-1077",
+          "observation": "own is called outside the guarded finalization path, and terminal/first-failure preparation is completed before D-15 is armed."
+        },
+        {
+          "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+          "path": "backend-navigation-controller-v3.py",
+          "lines": "1171-1216",
+          "observation": "Cleanup and flush reserves exist here, but preparation failure need not reach them."
+        }
+      ],
+      "concreteControlFlow": [
+        "D is established and the owner/plan and executable payload identities have been authenticated.",
+        "Preparation is allowed to continue beyond D-15 because the wrapper alarm is D and own uses D-5.",
+        "If own enters or fails at D-5, arm/tick can throw before finalize reaches its guarded cleanup block. The top-level handler emits only a boot failure and exits.",
+        "If late state preparation does reach finalize's verification gate, the remaining cleanup interval can already be less than the promised ten seconds.",
+        "The receipt cannot claim guaranteed restoration/private-state removal on this path, even though a safe authenticated cleanup population may already be known."
+      ],
+      "impact": "The early-finalizer step timeout problem is narrowed, but the frozen effective cleanup/flush reserves are not yet enforced over the whole authenticated preparation path. An ordinary declared deadline failure may leave owned state or an armed README unrestored and omit complete public evidence.",
+      "requestedCorrection": [
+        "End bootstrap, ownership/payload preparation and state loading by D-15 without resetting the original global or local origin.",
+        "Route failure after sufficient ownership/payload authentication into the bounded known-state cleanup path at D-5 and closed failure publication at D.",
+        "Keep absent, partial or unauthenticated ownership/payloads as an explicit failure that never authorizes unsafe deletion or an unverified executable.",
+        "Do not enlarge any global, phase, command or Actions step timeout; preserve the two already corrected FIRST/cancellation findings and all unchanged source controls."
+      ],
+      "rootDisposition": "Root independently confirmed this as an effective-reserve blocker and requested the restricted correction; it is not an accepted bootstrap exception.",
+      "newExecutableAuthorizedByReviewer": false
+    }
+  ],
+  "noOtherBlockingFindingObserved": true,
+  "limits": [
+    "No actual Backend run was authorized or observed by this review; this is source-level assessment.",
+    "No README bytes were generated or reimplemented. The actual canonical output and its runtime whole-file inverse remain pending.",
+    "V3 is blocked despite successful static identities and inverses. These proofs do not substitute for the missing effective cleanup path.",
+    "Root must later re-review the restricted executable correction, perform live branch/runtime admission and verify actual API identity and complete public evidence before composition.",
+    "The historical source population is immutable here; this review makes no claim that the moving live dev branch is equal to that source."
+  ],
+  "correctiveSourceAuthored": false,
+  "workflowCreatedByReviewer": false,
+  "refCreated": false,
+  "runCreated": false
+}

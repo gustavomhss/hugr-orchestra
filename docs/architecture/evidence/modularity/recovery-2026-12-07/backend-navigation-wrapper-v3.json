@@ -1,0 +1,568 @@
+{
+  "format": 1,
+  "status": "AUTHORED_V3_PENDING_COMPLETE_INDEPENDENT_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceFreeze": {
+    "commit": "2b1da80085f251ba16620dede884cd039426b825",
+    "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+    "companion": {
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+      "bytes": 18482,
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+    }
+  },
+  "approvedSource": {
+    "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "freezeReview": "4d1c26c3e1da92040d96459c8c49c4c527a4158b",
+    "sourceReview": "ff5ae695f07056b8266550cc396016005c9fcfbe"
+  },
+  "runtime": {
+    "commit": "c08f321ee1ad7cfd41690433e864531d2b695f71",
+    "tree": "945e7119b4dc4a78d5bc469d89edda52c600a8ad",
+    "parents": [
+      "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+    ],
+    "branch": "modular-backend-navigation",
+    "branchAbsentObserved": true,
+    "onlyWriter": {
+      "path": ".github/workflows/modular-backend-navigation.yml",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 181488,
+      "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a",
+      "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219"
+    },
+    "sourceInverseTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+  },
+  "payloads": {
+    "controller": {
+      "bytes": 69338,
+      "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd",
+      "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52"
+    },
+    "config": {
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    "planSha256": "ad7f8b8213062d4b37b8c4d91798c94fbacddd8a6949c97ce41d063d2c06c4f9",
+    "pieces": [
+      {
+        "name": "controller.part-000",
+        "bytes": 9000,
+        "sha256": "136b32c00d77f8980f6e1002f3f3f364c0768b00b38c626554dc513dcc5db379"
+      },
+      {
+        "name": "controller.part-001",
+        "bytes": 9000,
+        "sha256": "819ea0a18a871afff0fdec85a00962152d30bc9e0fbb45a21a583acb5a8ee7c0"
+      },
+      {
+        "name": "controller.part-002",
+        "bytes": 9000,
+        "sha256": "b2dd195047b2bf87159de69aa06b5303c0695ca38791ac4dba30d0dc9c00b7a7"
+      },
+      {
+        "name": "controller.part-003",
+        "bytes": 9000,
+        "sha256": "6cb410393f10bf1b3afc9420613c1bc7d49fd2a06f0079585cf0430a550ab89b"
+      },
+      {
+        "name": "controller.part-004",
+        "bytes": 9000,
+        "sha256": "aaed2061b245975fecf0910e869c9b5cd40d60a7a7a52ae04a77f5b226bca172"
+      },
+      {
+        "name": "controller.part-005",
+        "bytes": 9000,
+        "sha256": "e85efdcbfdef6ccf426e400a7b95bf5a46a904d469211750e5d7c510fde11532"
+      },
+      {
+        "name": "controller.part-006",
+        "bytes": 9000,
+        "sha256": "a7ea85dcb535001d08bd05539648c6ab8f24a4b4c742f2dd09cdbd94f9731940"
+      },
+      {
+        "name": "controller.part-007",
+        "bytes": 6338,
+        "sha256": "68d38a27a91b7613eb1934e0643927fb86b86405a9a8b72707ba3b63806f8b94"
+      },
+      {
+        "name": "config.part-000",
+        "bytes": 9000,
+        "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683"
+      },
+      {
+        "name": "config.part-001",
+        "bytes": 3758,
+        "sha256": "e74b54724341b54a5532ac728307408810952e621368a5766b1e3256988ba771"
+      }
+    ]
+  },
+  "sourceInputs": {
+    "expected": 45,
+    "workspaceAliases": 34,
+    "onlyFrozenInputOverride": "script/module-architecture.json",
+    "override": {
+      "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+      "bytes": 34513,
+      "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294"
+    },
+    "other44EntriesByteForByteIdenticalToFrozenMetadata": true,
+    "actualRuntimeAdmissionPending": true
+  },
+  "wrapper": {
+    "jobs": 1,
+    "steps": 16,
+    "runLiterals": 14,
+    "maximumRunLiteralCharacters": 15939,
+    "perRunMaximum": 17000,
+    "runs": [
+      {
+        "id": "owner",
+        "characters": 4579,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_000",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_001",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_002",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_003",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_004",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_005",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_006",
+        "characters": 15939,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_controller_part_007",
+        "characters": 12391,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_config_part_000",
+        "characters": 15931,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "part_config_part_001",
+        "characters": 8943,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "assemble",
+        "characters": 4377,
+        "timeoutMinutes": 1
+      },
+      {
+        "id": "producer",
+        "characters": 1261,
+        "timeoutMinutes": 5
+      },
+      {
+        "id": "finalize",
+        "characters": 5832,
+        "timeoutMinutes": 1
+      }
+    ],
+    "operatingSystem": "ubuntu-24.04",
+    "jobMinutes": 15,
+    "canonicalSetupMinutes": 7,
+    "checkout": {
+      "action": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+      "exactRuntimeHead": true,
+      "persistCredentials": false,
+      "fetchDepth": 0
+    },
+    "setup": {
+      "action": "./.github/actions/setup-bun",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "node": "24.15.0",
+      "bun": "1.3.14",
+      "installFlags": "--frozen-lockfile",
+      "allowLockfileUpdate": false,
+      "python": "Existing python3 must be 3.12 before ownership and controller execution; Python runs isolated with bytecode writes disabled."
+    },
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "tokenScope": "Only the producer-controller step receives the read token. Fixed repository API paths only, redirects and proxies disabled. Product and Git subprocesses receive an explicit environment without credentials. The independent finalizer receives empty token variables and checks their absence.",
+    "networkRoutes": [
+      "Git commit metadata for actual Q, frozen R and freeze",
+      "Actual run and attempt metadata",
+      "Actual attempt job list, exactly one job",
+      "The actual matching job metadata"
+    ]
+  },
+  "commands": {
+    "write": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--write"
+    ],
+    "check": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--check"
+    ]
+  },
+  "limits": {
+    "wholeSeconds": 360,
+    "finalizerReserveSeconds": 60,
+    "commandSeconds": 90,
+    "combinedCommandBytes": 1048576,
+    "readmeBytes": 65536,
+    "publicBytes": 131072,
+    "wireBytes": 262144,
+    "frameBytes": 6144,
+    "framePayloadBytes": 4096,
+    "apiSeconds": 45,
+    "apiRequestSeconds": 15,
+    "apiResponseBytes": 1048576,
+    "bookkeepingSeconds": 3,
+    "cleanupSeconds": 10,
+    "projectionSeconds": 5,
+    "finalizerInternalSeconds": 55
+  },
+  "lifecycle": {
+    "ownership": "The absolute monotonic clock is created before the first payload part. The exclusive run/attempt directory and its immutable plan identity own only known temporary filenames.",
+    "materialization": "Ten literal byte parts are individually verified, then both whole payload identities are verified. A part is written only once with exclusive creation. No helper or product is run during authorship.",
+    "invocation": "The run step hashes the complete controller before compiling its verified bytes in the Linux Python process. Source graph, all tracked bytes and modes, all 45 pins, 34 aliases, registry inverse, toolchains and actual API run/job identity pass before the mutation arm.",
+    "commandHandling": "Exactly one unchanged write command then one unchanged check command on successful admission; each gets a process group, immediately collected stdout and stderr, one MiB combined capture, 90 seconds including termination, zero retries. Every Git metadata subprocess has the same output cap; tree traversal uses bounded per-directory outputs.",
+    "generatedEvidence": "Only bytes produced by the unchanged canonical command are admitted. A whole-file inverse must recover the original README, exactly one generated Backend domain row differs, and the complete tracked and Git metadata population is checked after write and after check.",
+    "terminalBookkeeping": "At most three seconds of the already reserved finalizer time may record a closed first failure and terminal state. It runs no producer or Git command, uses terminal.json rather than a potentially partial state.json.next, marks a crossed operation deadline as failure, and keeps original failure precedence.",
+    "independentFinalizer": "A fresh isolated Python step records its own monotonic start before other bootstrap imports, immediately arms a 55-second local alarm, then reduces that deadline to the earlier global ownership deadline. The same authenticated clock is passed to the controller. The step recovers and hashes the reviewed controller/config literals from the workflow, without a token or a producer retry; incomplete materialization remains cleanable. The producer step outcome is independently supplied by Actions. The always gate includes owner success, failure and cancelled; missing or invalid ownership never authorizes deletion.",
+    "verificationDeadline": "Let D = min(owner.started + 360, finalizerBootstrap.started + 55). All controller verification phases use D - 15; this is no later than global second 345 and local second 40. Deadline interruption preserves the already recorded first failure.",
+    "projectionDeadline": "Owned-process cleanup, previously armed pinned README restoration when needed, and known temporary-file removal end at D - 5. Only the closed public projection and flush use the final five seconds through D. A five-second margin remains inside the one-minute Actions step. Missing any phase keeps failure.",
+    "restoration": "Only the original admitted README bytes and mode are restored. HEAD, refs, real index bytes, status and untracked population are checked against the admitted snapshot without resetting them. Unknown files or mutations are reported and preserved. No broad reset or recursive deletion is used."
+  },
+  "publicProtocol": {
+    "prefix": "BACKEND_NAV_PUBLIC_V1",
+    "records": [
+      "BEGIN JSON envelope",
+      "DATA JSON with stream, zero-based index and base64 data",
+      "END identical JSON envelope"
+    ],
+    "streams": [
+      "receipt",
+      "generated-readme when independently validated"
+    ],
+    "envelopeFields": [
+      "schemaVersion",
+      "runId",
+      "attempt",
+      "head",
+      "streams"
+    ],
+    "streamFields": [
+      "name",
+      "bytes",
+      "sha256",
+      "parts"
+    ],
+    "payloadBytesPerFrame": 4096,
+    "entireFrameMaximumBytes": 6144,
+    "combinedPublicBytesMaximum": 131072,
+    "combinedWireBytesMaximum": 262144,
+    "admission": "All declared streams, contiguous unique parts, exact byte counts and SHA256s, identical BEGIN/END envelopes and the actual run/attempt/head must match. A receipt cannot promote a failed producer step, incomplete restoration or a failed terminal job.",
+    "freeTextPolicy": "No command stdout/stderr body, exception text, environment dump, token, private control value, raw canonical log digest or arbitrary filename is projected. Only authored closed error codes, booleans, counters, fixed source paths and the admitted public README leave the controller."
+  },
+  "rootReviewCorrections": {
+    "firstController": {
+      "blob": "dc08b8b0d8fa95c202f9ac4911db4e96a5fe521d",
+      "bytes": 62055,
+      "sha256": "1e9e87e09a5047eb6c0888b3e6f22739f3eeaab06c85259d0b77c69141d32d6b"
+    },
+    "findings": [
+      "Reserve a real removal and publication interval after finalizer verification instead of consuming the full 360-second deadline.",
+      "Record the original failure in closed bounded bookkeeping when the main operation deadline has expired, without a late success."
+    ],
+    "changes": [
+      "Verification deadline 345, cleanup deadline 355, public-flush deadline 360.",
+      "Separate first-failure and terminal records with at most three seconds from the existing reserve; partial state writes cannot collide with the terminal record.",
+      "Producer step outcome is independently supplied by GitHub Actions and must be successful for the full wrapper receipt.",
+      "Nonblocking no-follow reads also reject substituted FIFOs without waiting for a writer.",
+      "Closed command records mark a signal-enforced command deadline as a timeout as well as preserving the original failure code."
+    ],
+    "wholeBudgetUnchanged": 360,
+    "commandBudgetUnchanged": 90,
+    "independentReReviewPending": true
+  },
+  "authorshipChecks": {
+    "frozenCompanionRehashed": true,
+    "sourceCommitAndParentReadBack": true,
+    "workflowAbsentFromRTree": true,
+    "onlyOneConfigInputMetadataOverride": true,
+    "wholePayloadByteIdentitiesComputed": true,
+    "workflowLiteralPartsReboundToPayloads": true,
+    "lexicalDelimiterAndContinuationScanOnly": true,
+    "qParentTreeAndOnlyAddedFileReadBack": true,
+    "exactInverseTreeCreatedAndMatchedR": true,
+    "pythonCompiled": false,
+    "helperExecuted": false,
+    "producerExecuted": false,
+    "readmeGenerated": false,
+    "refCreated": false,
+    "workflowDispatched": false,
+    "heavyQualification": false,
+    "workingSourceChanged": false,
+    "v3WholeControllerInverseVerified": true,
+    "v3WholeConfigInverseVerified": true,
+    "v3WholeWorkflowInverseVerified": true,
+    "onlyThirteenRunTemplatesHavePayloadBindingChanges": true
+  },
+  "noNewQualificationClaim": true,
+  "version": 3,
+  "v3Corrections": {
+    "blockedV2": {
+      "runtime": {
+        "commit": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+        "tree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+        "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "workflow": {
+          "bytes": 178866,
+          "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+          "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+        }
+      },
+      "controller": {
+        "bytes": 68008,
+        "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+        "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e"
+      },
+      "config": {
+        "bytes": 12722,
+        "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+        "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229"
+      },
+      "workflow": {
+        "bytes": 178866,
+        "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+        "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+      },
+      "carrier": "0cd2cb174db31e104812ddb2f8ef2ef2246ff886",
+      "independentReview": {
+        "bytes": 76344,
+        "sha256": "c4a548f75d05666ee40f2dde54baefaf6675dbd2e0e22354f4ad22f85be9d475",
+        "blob": "65ec275e6279a3fa4f0bd2113a6800224c573e7c",
+        "status": "BLOCKED_V2_BEFORE_REF_OR_RUN",
+        "carrier": "72eac34a33003c982a590d18896798e30241315d"
+      }
+    },
+    "findings": [
+      "An early successful main step left the finalizer using only the much later global deadline, so its one-minute Actions timeout could fire before cleanup.",
+      "A primary subprocess failure held in execute.failure could be masked when phase finally rearmed an already expired outer deadline.",
+      "The always gate omitted an owner step cancelled after its complete ownership marker was written."
+    ],
+    "changes": [
+      "Bootstrap-local 55-second maximum; effective deadline is the minimum of local and global clocks, authenticated in own and used by verification, cleanup and public flush with the existing 10/5-second reserves.",
+      "Known primary Failure is recorded before phase rearming; execute records each captured primary error and the first exclusive termination error before leaving its context. arm/tick, assertions, commands and subprocess limits are not weakened.",
+      "Owner cancelled joins success/failure in the finalizer gate; ownership authentication and refusal to remove unauthenticated or unexpected files remain unchanged."
+    ],
+    "controllerChangedSections": [
+      "__prefix",
+      "phase",
+      "own",
+      "execute",
+      "finalize"
+    ],
+    "controllerUnchangedSections": 51,
+    "onlyConfigDelta": {
+      "pointer": "/limits/finalizerInternalSeconds",
+      "operation": "add",
+      "value": 55
+    },
+    "nonRunWorkflowDelta": {
+      "before": "steps.owner.outcome == 'success' || steps.owner.outcome == 'failure'",
+      "after": "steps.owner.outcome == 'success' || steps.owner.outcome == 'failure' || steps.owner.outcome == 'cancelled'",
+      "occurrences": 1
+    },
+    "runTemplateComparison": [
+      {
+        "id": "owner",
+        "previousSha256": "f052acab9e33569597fb5f0f2578371b76c4206c5ad983c0d415948555b49def",
+        "currentSha256": "3462ed29116343c3e4de0f2b239ba8a13fcf850b8843bea911fb1e722d68fc01",
+        "previousCharacters": 4579,
+        "currentCharacters": 4579,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_000",
+        "previousSha256": "b89446c69dd9c201aeed96bb653f66be3d4953259421b680cab0daecee758e3c",
+        "currentSha256": "9f54eaa656a07b211f82be1634f3935e070290901af37c4646fe9daf0027c2af",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_001",
+        "previousSha256": "6fded9e73b861a60ff47098397120b72e1d2adf5f3996d289744a46bb590fe8b",
+        "currentSha256": "66b02d69e6798721bd79f0eb6f38e8db3982cdacdd04b434b0343572a7d8595c",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_002",
+        "previousSha256": "681524827887a159b344abc1c3161e92f86fe1c6cab7e052157167a7a8b95a63",
+        "currentSha256": "02f147b39eff9dcbc6ca9fa63b6bce3c2a87005d428ff02b64881d93406b954a",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_003",
+        "previousSha256": "0c8aad44a402b86fe5276a86f2264f69b4b6462edf2c6cf6b18c9a67a324af17",
+        "currentSha256": "9c5eded8cce5c847f4cc93a59b7a597f41170215e8e6e87768ad4a2bf66d8c3a",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_004",
+        "previousSha256": "3d72af46799c70dbc65850e068429f70eb3dd59221678894df2050b0f7ed4578",
+        "currentSha256": "ec5be4a9c8d5386802598492dfa962d094c657e54e7ce895a8a9d2a46f29280e",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_005",
+        "previousSha256": "4895c4e905d4319f277f4980d497cb934c29e53809a4919a520384860b5645c1",
+        "currentSha256": "3a7ecbe26966de5a7c7d3158d1bc8d06d5da8e981930dafb3ecc385da4fe43b5",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_006",
+        "previousSha256": "01ac1dc521348069c5bdfaeb310f29f9f2ddd9eb086caaeec47a8a7588842069",
+        "currentSha256": "67de134c88d7018b79556b08c24ce090bfba6d2249271c0c33c82b7bb8d2447b",
+        "previousCharacters": 15939,
+        "currentCharacters": 15939,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_007",
+        "previousSha256": "166095aa2ebe12756fc9e168fc7bf241179d9b7a93e5be159bc5a70bf03d094d",
+        "currentSha256": "666a5c24f8b3d1e445fcfa8391cc5e298d341e05d9305d12dad3618070ecc1c4",
+        "previousCharacters": 10619,
+        "currentCharacters": 12391,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_config_part_000",
+        "previousSha256": "2ba692fe3b89e34152af6f7e3998945bff9b85d928bde46cfba819fcf84c84ac",
+        "currentSha256": "6393f94c529097e84e9aecae7618cd14e7fe871aa74ab8ed4adf2fdf791e6f1f",
+        "previousCharacters": 15931,
+        "currentCharacters": 15931,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_config_part_001",
+        "previousSha256": "a779ccce523cfa0fb3ac4aee015973e0863d6f5e76a64355efd4bee2c3916eef",
+        "currentSha256": "423a9827bd58b4551b1b17cc9c11e19c5a8fd245b0fe1de65c0e356500ec691b",
+        "previousCharacters": 8895,
+        "currentCharacters": 8943,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "assemble",
+        "previousSha256": "eafd722a2c14b8af9e6af2ec41b3b262d6840773820efe700ef8748747a21a32",
+        "currentSha256": "818b31054d014b7569f90132228a23c5f05c36627e16c37ce51bd72d1cd71d9f",
+        "previousCharacters": 4377,
+        "currentCharacters": 4377,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "producer",
+        "previousSha256": "7329fa88d2d19f38099187d71c68c6a1fc27444dcc4fabcf96d31869170b3bf0",
+        "currentSha256": "5bd50d97af95281871c00b5e1c2e12f6be80ba55c423014fc7bf9b5f9c0a8369",
+        "previousCharacters": 1261,
+        "currentCharacters": 1261,
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "finalize",
+        "previousSha256": "5a29c9a81d5ee7dcfa676efc883a0388c4923fbc626e92d5f74dc0b2b2636ede",
+        "currentSha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d",
+        "previousCharacters": 5228,
+        "currentCharacters": 5832,
+        "logicEqualAfterExactPayloadBindings": false
+      }
+    ],
+    "unchanged": {
+      "sourcePins": 45,
+      "workspaceAliases": 34,
+      "mainCommandSeconds": 90,
+      "wholeControllerSeconds": 360,
+      "finalizerStepMinutes": 1,
+      "jobMinutes": 15,
+      "canonicalSetupMinutes": 7,
+      "commands": {
+        "write": [
+          "bun",
+          "run",
+          "script/module-readme.ts",
+          "core",
+          "--write"
+        ],
+        "check": [
+          "bun",
+          "run",
+          "script/module-readme.ts",
+          "core",
+          "--check"
+        ]
+      }
+    },
+    "sourceCodeCompiledOrExecutedDuringAuthorship": false,
+    "refCreated": false,
+    "runtimeExecuted": false,
+    "wholeControllerV2Inverse": {
+      "bytes": 68008,
+      "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+      "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e"
+    },
+    "wholeConfigV2Inverse": {
+      "bytes": 12722,
+      "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+      "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229"
+    },
+    "wholeWorkflowV2Inverse": {
+      "bytes": 178866,
+      "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+      "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd"
+    }
+  }
+}

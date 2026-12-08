@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_CONCRETE_FREEZE_REVIEW",
+  "reviewer": "review_diagnostic",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_FOR_RESTRICTED_EXECUTABLE_AUTHORING_ONLY",
+  "subject": {
+    "commit": "b1a8861c2222492248b2af79b82911daac9939be",
+    "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "parentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+      "bytes": 448292,
+      "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+      "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+      "bytes": 64893,
+      "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33"
+    }
+  },
+  "priorScopeApproval": {
+    "blob": "1ba7124255e8dc1b9a372c2bc0fc5a11c1a1d097",
+    "bytes": 50162,
+    "sha256": "f97975d0a7bceb7f8f18540760743beaf1fd67dd507f94629ed38430fb3cfbe1",
+    "carrier": "e47ee6adc46fe4f0f9cbd0ede65a366fda7c5556",
+    "status": "APPROVED_FOR_NEW_FREEZE_AND_SUBSEQUENT_EXECUTABLE_REVIEW",
+    "positiveChecks": 48
+  },
+  "checks": [
+    {
+      "id": "F01",
+      "result": "PASS",
+      "statement": "Actual immutable commit has exactly one parent, historical P357.",
+      "evidence": {
+        "commit": "b1a8861c2222492248b2af79b82911daac9939be",
+        "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+        "parent": "35797b320201efbb64230f08e948b61a736e0a21"
+      }
+    },
+    {
+      "id": "F02",
+      "result": "PASS",
+      "statement": "The actual API comparison has exactly two documentary paths, with no executable/workflow addition.",
+      "evidence": [
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+          "status": "added",
+          "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+          "additions": 1280,
+          "deletions": 0
+        },
+        {
+          "path": "docs/architecture/modularity-contracts.md",
+          "status": "modified",
+          "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+          "additions": 17,
+          "deletions": 0
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "result": "PASS",
+      "statement": "The complete central postimage was independently fetched and rehashed.",
+      "evidence": {
+        "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+        "bytes": 448292,
+        "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159"
+      }
+    },
+    {
+      "id": "F04",
+      "result": "PASS",
+      "statement": "The original central was independently bound to the P357 architecture tree, fetched and rehashed.",
+      "evidence": {
+        "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "bytes": 443717,
+        "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+        "tree": "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+        "mode": "100644"
+      }
+    },
+    {
+      "id": "F05",
+      "result": "PASS",
+      "statement": "The complete 443717-byte prefix is unchanged, and the only central change is the 4575-byte trailing appendix. Removing only that suffix restores every original byte and both hashes.",
+      "evidence": {
+        "prefixExact": true,
+        "preimage": {
+          "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+          "bytes": 443717,
+          "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a"
+        },
+        "postimage": {
+          "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+          "bytes": 448292,
+          "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159"
+        },
+        "appendixBytes": 4575
+      }
+    },
+    {
+      "id": "F06",
+      "result": "PASS",
+      "statement": "Both actual documentary file entries are ordinary mode 100644, and the companion blob equals the independently approved V2.",
+      "evidence": {
+        "central": {
+          "path": "modularity-contracts.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+          "size": 448292,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e0ac83359f74efd0c275f9b0031c1e22b142885f"
+        },
+        "companion": {
+          "path": "proposal-joint-operational-predecessor-diagnostic-v2.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+          "size": 64893,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/8cdd9ada84ba0fa421cdf436b209dad8baa68f18"
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "result": "PASS",
+      "statement": "Six actual Git tree objects were independently rehashed, and reversing the two documentary writers reconstructs the whole exact P357 root tree.",
+      "evidence": {
+        "nodes": [
+          {
+            "key": "root-tree",
+            "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+            "entries": 45,
+            "exact": true
+          },
+          {
+            "key": "docs-tree",
+            "sha": "e2eff8cfb9a41188bfd9122e2d8d766025c27eb9",
+            "entries": 9,
+            "exact": true
+          },
+          {
+            "key": "architecture-tree",
+            "sha": "a2d1da3b6e27620e88b6b2cc4acb97822663e90d",
+            "entries": 12,
+            "exact": true
+          },
+          {
+            "key": "evidence-tree",
+            "sha": "efff0e4d3abcf3a6b60cf40801a740469af0cd4b",
+            "entries": 1,
+            "exact": true
+          },
+          {
+            "key": "modularity-tree",
+            "sha": "13a3e113d1c0d7b19429367d1a85bf92c899c21c",
+            "entries": 37,
+            "exact": true
+          },
+          {
+            "key": "recovery-tree",
+            "sha": "a0a8e6ae4f876726627d0386b0e780556e525651",
+            "entries": 3,
+            "exact": true
+          }
+        ],
+        "inverseAncestors": [
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+            "inverseTree": "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea"
+          },
+          {
+            "key": "modularity-tree",
+            "inverseTree": "c953e8f82b28ef3c664454e975493d68af5e1bae"
+          },
+          {
+            "key": "evidence-tree",
+            "inverseTree": "dabd4cbb679be74715ed837c156fc931f3bc844e"
+          },
+          {
+            "key": "architecture-tree",
+            "inverseTree": "5caa6869dfba5c958ca10f2a254cd1275f966dc0"
+          },
+          {
+            "key": "docs-tree",
+            "inverseTree": "00abfffa66afebff5dd214105028bc6d539440cb"
+          },
+          {
+            "key": "root-tree",
+            "inverseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+          }
+        ],
+        "wholeInverseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "wholePrefixBytes": 443717,
+        "appendixBytes": 4575,
+        "wholePrefixExact": true,
+        "wholeCentralInverseExact": true
+      }
+    },
+    {
+      "id": "F08",
+      "result": "PASS",
+      "statement": "The appendix was read completely and its exact companion/review/historical parent bindings match the prior 48-check approval.",
+      "evidence": {
+        "proposal": {
+          "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+          "bytes": 64893,
+          "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33"
+        },
+        "review": {
+          "blob": "1ba7124255e8dc1b9a372c2bc0fc5a11c1a1d097",
+          "bytes": 50162,
+          "sha256": "f97975d0a7bceb7f8f18540760743beaf1fd67dd507f94629ed38430fb3cfbe1"
+        },
+        "parentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+      }
+    },
+    {
+      "id": "F09",
+      "result": "PASS",
+      "statement": "The appendix freezes only the existing reader substep, selected B9 message classification and exact Debian header observation questions; old guards and canonical assertions remain unchanged.",
+      "evidence": {
+        "scope": "Same reviewed proposal V2; B10 excluded; Debian mechanism remains conditional."
+      }
+    },
+    {
+      "id": "F10",
+      "result": "PASS",
+      "statement": "The sole future executable writer, mode, literal branch and sole-parent Q requirement are concrete. Authorship still does not authorize a ref or run.",
+      "evidence": {
+        "path": ".github/workflows/modular-predecessor-triage.yml",
+        "mode": "100644",
+        "branch": "modular-predecessor-triage",
+        "qParent": "b1a8861c2222492248b2af79b82911daac9939be"
+      }
+    },
+    {
+      "id": "F11",
+      "result": "PASS",
+      "statement": "Setup remains bounded by 420 seconds combined and diagnostic work remains 1080 seconds with the previously approved stage limits and zero retries.",
+      "evidence": {
+        "setup": [
+          60,
+          360
+        ],
+        "stages": [
+          60,
+          600,
+          180,
+          180,
+          60
+        ],
+        "readerCommandMs": 90000,
+        "readerCommandBufferBytes": 67108864
+      }
+    },
+    {
+      "id": "F12",
+      "result": "PASS",
+      "statement": "The local finalizer clock is capped at 55 seconds inside a 60-second step and clipped to the original global deadline, with verification D-15, cleanup D-5 and flush D.",
+      "evidence": {
+        "maximumLocalSeconds": 55,
+        "stepSeconds": 60,
+        "cleanupReserveSeconds": 10,
+        "publicationReserveSeconds": 5
+      }
+    },
+    {
+      "id": "F13",
+      "result": "PASS",
+      "statement": "The appendix expressly includes bootstrap and authenticated preparation before the cleanup/publication reserves; it does not inherit the blocked Backend V3 preparation exception.",
+      "evidence": {
+        "interpretation": "Authenticated preparation must not consume the removal/publication reserves; missing or invalid ownership never permits unsafe removal."
+      }
+    },
+    {
+      "id": "F14",
+      "result": "PASS",
+      "statement": "Primary failure precedence, the owner-cancelled gate, credential-free finalization and no broad source/index/ref repair remain mandatory.",
+      "evidence": {
+        "scope": "Same reviewed proposal V2 with explicit preparation clarification."
+      }
+    },
+    {
+      "id": "F15",
+      "result": "PASS",
+      "statement": "Only five closed public projections and complete reviewed transport may leave the runner; actual API identity/conclusion and independent cleanup remain separate completion gates.",
+      "evidence": {
+        "rawPrivateBodiesOrNewDigests": false,
+        "completeFooterRequired": true,
+        "actualRunReviewRequired": true
+      }
+    },
+    {
+      "id": "F16",
+      "result": "PASS",
+      "statement": "Historical failures, full 90-B, integral B11, protected-path human approval and unfamiliar-human qualification retain their separate unfulfilled status.",
+      "evidence": {
+        "scopeExpanded": false,
+        "currentQualificationClaim": false
+      }
+    },
+    {
+      "id": "F17",
+      "result": "PASS",
+      "statement": "This review authored no executable, created no ref/run and executed no repository source.",
+      "evidence": {
+        "githubMcpOnly": true,
+        "ownMetadataTextHashAnalysisOnly": true
+      }
+    }
+  ],
+  "positiveChecks": 17,
+  "blockingFindings": [],
+  "verdict": "The concrete immutable freeze preserves the entire existing central prefix and exactly incorporates the independently reviewed proposal. Its appendix supplies actual authority for restricted executable authorship on a sole child Q. It does not approve a workflow ref, runtime execution or qualification.",
+  "inverse": {
+    "central": {
+      "preimage": {
+        "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "bytes": 443717,
+        "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a"
+      },
+      "postimage": {
+        "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+        "bytes": 448292,
+        "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159"
+      },
+      "operation": "Remove only the trailing 4575 bytes; every original prefix byte remains identical.",
+      "exact": true
+    },
+    "wholeTree": {
+      "nodes": [
+        {
+          "key": "root-tree",
+          "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+          "entries": 45,
+          "exact": true
+        },
+        {
+          "key": "docs-tree",
+          "sha": "e2eff8cfb9a41188bfd9122e2d8d766025c27eb9",
+          "entries": 9,
+          "exact": true
+        },
+        {
+          "key": "architecture-tree",
+          "sha": "a2d1da3b6e27620e88b6b2cc4acb97822663e90d",
+          "entries": 12,
+          "exact": true
+        },
+        {
+          "key": "evidence-tree",
+          "sha": "efff0e4d3abcf3a6b60cf40801a740469af0cd4b",
+          "entries": 1,
+          "exact": true
+        },
+        {
+          "key": "modularity-tree",
+          "sha": "13a3e113d1c0d7b19429367d1a85bf92c899c21c",
+          "entries": 37,
+          "exact": true
+        },
+        {
+          "key": "recovery-tree",
+          "sha": "a0a8e6ae4f876726627d0386b0e780556e525651",
+          "entries": 3,
+          "exact": true
+        }
+      ],
+      "inverseAncestors": [
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+          "inverseTree": "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea"
+        },
+        {
+          "key": "modularity-tree",
+          "inverseTree": "c953e8f82b28ef3c664454e975493d68af5e1bae"
+        },
+        {
+          "key": "evidence-tree",
+          "inverseTree": "dabd4cbb679be74715ed837c156fc931f3bc844e"
+        },
+        {
+          "key": "architecture-tree",
+          "inverseTree": "5caa6869dfba5c958ca10f2a254cd1275f966dc0"
+        },
+        {
+          "key": "docs-tree",
+          "inverseTree": "00abfffa66afebff5dd214105028bc6d539440cb"
+        },
+        {
+          "key": "root-tree",
+          "inverseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+        }
+      ],
+      "wholeInverseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "wholePrefixBytes": 443717,
+      "appendixBytes": 4575,
+      "wholePrefixExact": true,
+      "wholeCentralInverseExact": true
+    }
+  },
+  "appendixReadCompletely": true,
+  "qualificationBoundary": [
+    "The unchanged companion retains its original proposal-status/pending-freeze fields as provenance. The actual immutable central amendment binds that exact companion and identifies the freeze through the actual API commit; no placeholder is treated as an execution identity.",
+    "All executable bodies, wrapper literals, payload hashes/chunks, configuration bindings and inverses require complete subsequent source review.",
+    "A finalizer that permits authenticated bootstrap/preparation to consume D-15 onward does not satisfy this freeze.",
+    "Only root may later perform fresh branch/runtime admission and create the reviewed ref. Actual API run/attempt/job and closed-output/cleanup evidence receive an independent runtime review.",
+    "The full historical central prefix is verified byte-for-byte preserved, rather than reinterpreted or rewritten by this narrow freeze review."
+  ],
+  "mutations": {
+    "documentaryReceiptOnly": true,
+    "productSource": 0,
+    "executables": 0,
+    "refs": 0,
+    "runs": 0,
+    "repositoryCodeExecutions": 0
+  }
+}

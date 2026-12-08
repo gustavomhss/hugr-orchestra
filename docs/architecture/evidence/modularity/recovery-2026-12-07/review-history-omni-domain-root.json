@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "status": "SOURCE_ROLE_RECEIPTS_ADMITTED_WITH_EXPLICIT_LIMITS",
+  "repository": "gustavomhss/hugr-orchestra",
+  "originalCommit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "currentCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+  "previousClassified": 3022,
+  "previousRemaining": 418,
+  "newDistinctOriginalPaths": 182,
+  "classified": 3204,
+  "remaining": 236,
+  "groups": [
+    {
+      "file": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-omni.json",
+      "blob": "9eec1bec4dd533bfd235096167a479ca2f505d6d",
+      "bytes": 308229,
+      "sha256": "cf17eaa1a9d1f7556824f947153d70e56ed18be1bc726f28f258736f641ae5b2",
+      "originalCandidates": 66,
+      "originalCurrentBindings": 132,
+      "supportBindings": 20,
+      "readerEdges": 171,
+      "allRetained": true,
+      "fullByteRetrievalByAuthor": true,
+      "fullSemanticReads": 16,
+      "boundedSemanticReads": 50,
+      "scopeAndCarrierVerified": true,
+      "rootRereadEntireSource": false
+    },
+    {
+      "file": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-domain-classification.json",
+      "blob": "bfbdb6949d4ffd048e655be54952c901caf4926b",
+      "bytes": 253495,
+      "sha256": "aba5a9eed58d6a31d22743aa64e68c5a2c329f83394dade081a5b3a6c724adf8",
+      "originalCandidates": 116,
+      "originalCurrentBindings": 232,
+      "supportBindings": 6,
+      "readerEdges": 129,
+      "explicitCurrentOwnershipReaders": 8,
+      "allRetained": true,
+      "fullByteRetrievalByAuthor": true,
+      "semanticInspection": "Classifications use the inspected openings, headings, status passages, source roles and reference relationships; they do not infer implementation from filenames or a document's claimed success.",
+      "scopeAndCarrierVerified": true,
+      "rootRereadEntireSource": false
+    }
+  ],
+  "carriers": [
+    {
+      "commit": "a759b3bacc37ef92aa2d867484be84b94684450f",
+      "tree": "ac09fca54da7e2bd676c01183dee94cc9d2f929a",
+      "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "oneDocumentAddition": true
+    },
+    {
+      "commit": "cba084905641422ea1ec3454ef7100d9165c3ad9",
+      "tree": "663582674892fed7ea193abac0b2661a262f483b",
+      "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "oneDocumentAddition": true
+    }
+  ],
+  "overlapWithPriorUnion": 0,
+  "overlapBetweenNewGroups": 0,
+  "remainder": {
+    "file": "remaining-nominal-after-omni-domain.json",
+    "bytes": 88101,
+    "sha256": "8cc09647d65fbbe0d226ab312020e448d41434339aa2ed0f400ddfee78977adb",
+    "blob": "fd66f46f66e1574ed8138148b14377a48295cedf"
+  },
+  "limits": [
+    "Root independently verifies full receipt bytes, exact carrier deltas and all selected original/current/source-support tree bindings. Detailed source-role reads belong to each identified author.",
+    "Full text retrieval and hashing does not equal a full semantic correctness audit. Omni has sixteen complete and fifty bounded semantic reads; domain documentation uses explicit bounded role inspection.",
+    "The 116-file partial read checkpoint is superseded for counting by its completed classification; it is never added twice.",
+    "The remaining current-source inventory reconciliation and runtime gates stay open."
+  ],
+  "sourceEdited": false,
+  "deleted": false,
+  "externalRestore": false
+}
