@@ -196,6 +196,11 @@
       "bytes": 12124
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specialists-source-classification.json",
+      "bytes": 288958,
+      "sha256": "445b85620805c4c297e580079f3909ee1de41895384b57d72dfbbea189e84eb5"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/hosted-source-fixtures.json",
       "sha256": "0c9c18c4bd689ab18095cc38bbd81b81f179fd454ea872a90622aada3120d37d",
       "bytes": 1876
@@ -249,6 +254,41 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection.mjs",
       "bytes": 90610,
       "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-collector-root-review.json",
+      "bytes": 1175,
+      "sha256": "6720f7e3b252c07e61ca21c34792c79dd279c116fc60aa62e999fcff53540e4d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-collector-source-manifest.json",
+      "bytes": 104293,
+      "sha256": "7c96a37abc4643c5d9cfaf7f637e9db8d81f72c29ea04584fc3ad39f13e8ef0a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-collector-source.mjs",
+      "bytes": 90610,
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-first-inspection.public.json",
+      "bytes": 4468,
+      "sha256": "46b963f6c44a6ef1c09ae3bc72b009fb444268ec67ecca0412eea17cd035fb93"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-first-public-envelope.json",
+      "bytes": 8528,
+      "sha256": "56c74ecac76a70aa589ad9688a4c4ea5af33f6a1b5be7b3c7e92f510e803142d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-first-runtime-diagnosis.json",
+      "bytes": 15416,
+      "sha256": "c15ba72e827ba9871f48c1f57dba6f43449a2d7a23ceff5b3431090354b31dd5"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-first-runtime-root-review.json",
+      "bytes": 11040,
+      "sha256": "bf6eec35c8e52875458223013d45823cda96cba12745f0aa1840950f6cc02c00"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preload-cache-template.workflow.json",
@@ -336,6 +376,11 @@
       "bytes": 24739
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-preflight-collector-recovery-a45.json",
+      "bytes": 22285,
+      "sha256": "ab4a240e18fc7ab57d160f9ea19ee5f3606b543099a55663dfcbb3e3be41c15c"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-preload-cache-template.json",
       "sha256": "9c725015d92d75195c66f40761a98050671edda4a9c152a453543cae4e0b4939",
       "bytes": 13815
@@ -354,6 +399,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b9-b10-documentation-rebind-root.json",
       "bytes": 29560,
       "sha256": "36b90d7a827534fae61ea91b606798a860dd3cf01bf35cacb11cee8c426e81fe"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-operational-controls.json",
+      "bytes": 72052,
+      "sha256": "a56b1dcd486c8aff9d113bea340c9c780d5b617623eff66af21628710d9eb865"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-incoming-binding.json",
@@ -481,6 +531,11 @@
       "bytes": 13182
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/specialist-navigation-proposal.json",
+      "bytes": 5084,
+      "sha256": "69401e092796fe2106a1e87044319e10697c2d58e39b9832618c65034b79114f"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-adapter-runtime.json",
       "sha256": "85d178d719c97b6f00b5c7e124ce053ad8f4ef1bec0da435c15811ceea715420",
       "bytes": 5504
@@ -497,8 +552,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 36582,
-      "sha256": "8885d64a9fc9cb113a4e32c3903ac7c47a871230ca0103cbdc2e0a6f473c7659"
+      "bytes": 39436,
+      "sha256": "901f9ba10f4f0194c53a1f37b5132e6dd9dfa5a909c96133c05d0b0629f58106"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

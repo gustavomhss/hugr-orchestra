@@ -1,0 +1,346 @@
+{
+  "format": 1,
+  "kind": "preflight-first-runtime-root-review",
+  "status": "FAILED_HARNESS_SOURCE_ADMISSION",
+  "reviewer": "/root",
+  "actualRun": {
+    "id": 47970249292,
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "job": {
+      "id": 147154225617,
+      "name": "inspect",
+      "attempt": 1,
+      "head": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Create owned temporary reader directories",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Materialize inspect.mjs part 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Materialize inspect.mjs part 2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Materialize inspect.mjs part 3",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Materialize inspect.mjs part 4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Materialize inspect.mjs part 5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Materialize inspect.mjs part 6",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Materialize inspect.mjs part 7",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Materialize inspect.mjs part 8",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Materialize archive-data.py part 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Materialize archive-data.py part 2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Materialize archive-data.py part 3",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Materialize config.json part 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "name": "Verify helper bytes and parse their syntax",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Install independent system data readers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Inspect original predecessor assets as data",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 20,
+        "name": "Require independent teardown and original source preservation",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 21,
+        "name": "Retain original small evidence and inspection failures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 22,
+        "name": "Require complete inspection without ratifying the lifecycle pair",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 43,
+        "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 44,
+        "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 45,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "started": "2026-12-08T02:22:16Z",
+    "finished": "2026-12-08T02:23:17Z"
+  },
+  "artifact": {
+    "id": 16128220460,
+    "name": "predecessor-inspection-47970249292-1",
+    "size": 38371,
+    "digest": "sha256:7b2d31c71a160496018ff19af0ac1cf5d6e57401bfbc2ea29af1aee83389e41f",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47970249292/artifacts/16128220460",
+    "identityMatchedActualApi": true,
+    "completeArchiveDownloadedOrParsedByThisReview": false
+  },
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "qualification": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+    "qualificationTree": "760e1587a36263b012a72953918a5d1e75ae4f83",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "productTree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "branch": "modular-predecessor-inspect",
+    "workflowBlob": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+    "helper": {
+      "blob": "0135a90892cce9392487fdfb3f17035dae96a595",
+      "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f",
+      "bytes": 90610
+    },
+    "configSha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb"
+  },
+  "firstFailure": {
+    "code": "ACTUAL_Q_HEAD",
+    "phase": "source-admission",
+    "time": "2026-12-08T02:23:14.716Z"
+  },
+  "commands": [
+    {
+      "number": 1,
+      "executable": "/usr/bin/git",
+      "phase": "source-admission",
+      "started": 1796696594710,
+      "individualLimitMs": 60000,
+      "exited": true,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "elapsedMs": 6,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "gone": true
+    },
+    {
+      "number": 2,
+      "executable": "/usr/bin/git",
+      "phase": "mandatory-cleanup",
+      "started": 1796696594718,
+      "individualLimitMs": 60000,
+      "exited": true,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "elapsedMs": 2,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "gone": true
+    },
+    {
+      "number": 3,
+      "executable": "/usr/bin/git",
+      "phase": "mandatory-cleanup",
+      "started": 1796696594770,
+      "individualLimitMs": 60000,
+      "exited": true,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "signal": null,
+      "elapsedMs": 9,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "gone": true
+    }
+  ],
+  "cleanup": {
+    "overallComplete": false,
+    "attempts": [
+      {
+        "started": "2026-12-08T02:23:14.717Z",
+        "finished": "2026-12-08T02:23:14.725Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": false,
+        "helpersUnchanged": true
+      },
+      {
+        "started": "2026-12-08T02:23:14.769Z",
+        "finished": "2026-12-08T02:23:14.784Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": false,
+        "helpersUnchanged": true
+      }
+    ],
+    "processesAndPrivatePayloadRemovalReported": true,
+    "helperBytesUnchangedReported": true,
+    "trackedCheckoutUnchangedProven": false,
+    "limitation": "The source verification could not complete because its git stdout uses the same defective command collector. No unchanged-checkout qualification is claimed."
+  },
+  "rootPublicTransportVerification": {
+    "strictCanonicalBase64": true,
+    "frameCount": 3,
+    "wireBytes": 19416,
+    "individualChunksAndWholeBodyHashes": true,
+    "sourceRunJobAttemptAndActualArtifactMatched": true,
+    "files": [
+      {
+        "name": "envelope.json",
+        "bytes": 8528,
+        "sha256": "56c74ecac76a70aa589ad9688a4c4ea5af33f6a1b5be7b3c7e92f510e803142d",
+        "blob": "978e96efcb7210a5d8804754d84d4506e4e20e48"
+      },
+      {
+        "name": "inspection-receipt.public.json",
+        "bytes": 4468,
+        "sha256": "46b963f6c44a6ef1c09ae3bc72b009fb444268ec67ecca0412eea17cd035fb93",
+        "blob": "2d83a5e26bb74267d227e1a9466ff2022b9d5868"
+      }
+    ],
+    "completeDeclaredSubsetVerified": true,
+    "completeOriginalArtifactReviewed": false
+  },
+  "originalAssetsAcquired": 0,
+  "compatibility": "NOT_EVALUATED",
+  "sourceProductExecuted": false,
+  "assetsExecuted": false,
+  "fullLifecycleRatified": false,
+  "diagnosisBlob": "102f914d9283ea3e906db811b6a1c118d90e9d2e",
+  "cause": {
+    "classification": "Harness child stdout/stderr collection is attached only after asynchronous process-identity and journal writes.",
+    "observed": "The first git command (rev-parse HEAD) and two cleanup git commands all exited 0 with zero stdout bytes; source admission therefore compared an empty captured string to the actual workflow SHA and failed ACTUAL_Q_HEAD.",
+    "sourceOrdering": {
+      "spawnLine": 153,
+      "processIdentityAwaitLine": 189,
+      "saveAwaitLine": 192,
+      "collectStartLine": 194,
+      "admissionDecodeLine": 298,
+      "admissionAssertionLine": 299,
+      "cleanupDecodeLine": 230,
+      "cleanupAssertionLine": 231
+    },
+    "mechanism": "Node schedules flushStdio on nextTick after child exit. Its unconsumed readable stdio streams are resumed so close can fire. A short git process can exit while the helper awaits process identity and save before creating its collectors, allowing output to be drained without the collectors.",
+    "evidenceStrength": "Runtime zero-byte successful-child observations plus the exact helper ordering and the Node runtime implementation establish the collector race. This review did not reproduce or execute it locally.",
+    "primary": {
+      "repository": "nodejs/node",
+      "ref": "v24.15.0",
+      "path": "lib/internal/child_process.js",
+      "blob": "86f051edc8a49939b7af4c1f62770143f398ad82",
+      "sha256": "0c2e2cc568bb1651aec25c8a9c7178380dfde9b4ac772b02c6286536ee4986b1",
+      "bytes": 32304,
+      "url": "https://github.com/nodejs/node/blob/v24.15.0/lib/internal/child_process.js",
+      "sites": [
+        {
+          "lines": "298-304",
+          "behavior": "Exit schedules nextTick(flushStdio) for stdio not yet consumed."
+        },
+        {
+          "lines": "318-331",
+          "behavior": "flushStdio resumes each readable stdio stream."
+        }
+      ],
+      "bodyReadViaMcp": true
+    }
+  },
+  "rawJobLogPublished": false,
+  "rawJobLogHashed": false,
+  "sourceCorrectionFile": "preflight-collector-root-review.json"
+}

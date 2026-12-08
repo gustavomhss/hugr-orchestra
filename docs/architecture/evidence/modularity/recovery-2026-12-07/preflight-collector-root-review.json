@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "kind": "preflight-collector-root-source-review",
+  "status": "SOURCE_LOGIC_APPROVED_CURRENT_BASE_REBIND_PENDING",
+  "reviewer": "/root",
+  "historicalProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+  "historicalQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+  "node": {
+    "bytes": 90610,
+    "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+    "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+  },
+  "rootChecks": {
+    "singleLineMoveForwardAndInverse": true,
+    "configOnlyNewBranchLiteral": true,
+    "wholeWorkflowInverseExact": true,
+    "changedStepIndices": [
+      3,
+      14,
+      15
+    ],
+    "all21StepMetadataUnchanged": true,
+    "originalNodeErrorPropagationReviewed": true,
+    "originalFullControllerAndPythonReviewRetained": true
+  },
+  "independentReview": {
+    "blob": "56c76f3316b41d91cc0f661ac224a831deae587b",
+    "checks": 54,
+    "findings": 0
+  },
+  "limitsUnchanged": true,
+  "firstFailedRunPreserved": true,
+  "newRuntime": "NOT_RUN",
+  "scope": "Exact source delta reviewed before cache loss; new source identity must be rebound to reconciled product before launch."
+}

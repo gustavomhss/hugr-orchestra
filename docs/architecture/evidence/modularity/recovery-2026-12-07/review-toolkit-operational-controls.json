@@ -1,0 +1,2269 @@
+{
+  "format": 1,
+  "kind": "independent-source-review-toolkit-operational-controls",
+  "reviewer": "finish_qualification",
+  "author": "finish_a45_a46",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_EXACT_SOURCE_FOR_ROOT_ADMISSION_RUNTIME_NOT_RUN",
+  "findings": [],
+  "source": {
+    "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "qualification": {
+    "commit": "4da9cfd2b9f8b0a86a030ae613aa3819da19f71b",
+    "tree": "aa8a09504087010705c135b06febd3ecb59e9726",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a"
+    ],
+    "branchProposed": "modular-toolkit-controls",
+    "path": ".github/workflows/modular-toolkit-controls.yml",
+    "mode": "100644",
+    "workflow": {
+      "blob": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+      "sha256": "b8093d0f5f42d5ef2731bcbe49185e228a5dddac0d18610acd5451c49c6efff8",
+      "bytes": 455205
+    },
+    "directCommitAndCompareReadback": true,
+    "onlyOneAddedWorkflow": true,
+    "treeChain": [
+      {
+        "tree": "aa8a09504087010705c135b06febd3ecb59e9726",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cfa108b1071003b4e65882466e3466230b8ce959",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/cfa108b1071003b4e65882466e3466230b8ce959"
+        }
+      },
+      {
+        "tree": "cfa108b1071003b4e65882466e3466230b8ce959",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b583b93cf9ccc35f32660b0577b7863ac968fc9a",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/b583b93cf9ccc35f32660b0577b7863ac968fc9a"
+        }
+      },
+      {
+        "tree": "b583b93cf9ccc35f32660b0577b7863ac968fc9a",
+        "entry": {
+          "path": "modular-toolkit-controls.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+          "size": 455205,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/097d329bce2bfe6e0e8394fee9b84f0ff376c74c"
+        }
+      }
+    ],
+    "referenceCreatedByReviewer": false
+  },
+  "approvalScope": [
+    "Exact operational caller and workflow, seven reconstructed payloads and bounded source transfer.",
+    "B9/B10 previously approved helper semantics are reused only after exact whole-body identity/inversions; no broad new approval of their product or runtime is created.",
+    "Reader invokes unchanged canonical verdict functions in Linux later, bound to the two original historical attempts; metadata observed here is not a control pass.",
+    "A failed complete B9 guard remains failed regardless of scoped22, successful restoration, B10 or publication checks.",
+    "No final cold, installed, cross-version lifecycle, non-Linux or global B qualification is declared."
+  ],
+  "exactInputs": [
+    {
+      "key": "opmanifest",
+      "blob": "84cc5aafe82e10af4a8832b1d7e65612a84dae4d",
+      "sha256": "dd6e16d0ac7bdee7185dab8c57b3b22d0c4dc798e7245cbf9a9ba12e3b92596c",
+      "bytes": 77895
+    },
+    {
+      "key": "opinverse",
+      "blob": "d44af94d84ae7062f931d2dd5adf932092bf59bf",
+      "sha256": "08c28e473ef6325d3a7be35a3dd264f130ce64bd118794d0d4bf95991c03c8c4",
+      "bytes": 9598
+    },
+    {
+      "key": "opworkflow",
+      "blob": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+      "sha256": "b8093d0f5f42d5ef2731bcbe49185e228a5dddac0d18610acd5451c49c6efff8",
+      "bytes": 455205
+    },
+    {
+      "key": "opcaller",
+      "blob": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+      "sha256": "22f5cfa509b4ac044a30f7044b4635c3b0c262ca34765a2d5cd9f29d0114ae4a",
+      "bytes": 34430
+    },
+    {
+      "key": "opreader",
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+      "bytes": 14327
+    },
+    {
+      "key": "opplan",
+      "blob": "a2a0aa3bf018b3c95bc1fff98aba979852e20a51",
+      "sha256": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+      "bytes": 6874
+    },
+    {
+      "key": "optransfer",
+      "blob": "a5062a44048fdaa5fc47cbd38c4019c46d5d3296",
+      "sha256": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+      "bytes": 2532
+    },
+    {
+      "key": "opinitialize",
+      "blob": "bb0657baee7dcc053bb355d51822d36212b93e3e",
+      "sha256": "c935b5acf81d727d537e48872df22576a0537e9274cdd72ce4fb54fede826941",
+      "bytes": 14370
+    },
+    {
+      "key": "opcomplete",
+      "blob": "5745e5a185d3040e3af34be564e42b57a8b80b3a",
+      "sha256": "f3805abb89f9d2be94bcd13964a038473069b930853230193bed0fd185c8ad26",
+      "bytes": 8399
+    },
+    {
+      "key": "opcleanup",
+      "blob": "5e06109e785c0e4f0122beeb1983569610fad8b7",
+      "sha256": "12bb3c35fe05896e9ff28207a2334eb8f8e4c7789eb2afe5a2a5d5fd2131aefb",
+      "bytes": 6080
+    },
+    {
+      "key": "opoldcaller",
+      "blob": "cba670267fd1c2acd749f8c25b231389ce5d34dc",
+      "sha256": "861cfa5717104fa4ffea65174a26a1f0af30cc9897a45e06be5c379414e96760",
+      "bytes": 34245
+    },
+    {
+      "key": "opoldworkflow",
+      "blob": "f48c4731785fe53b36abeedc944900f63ed51748",
+      "sha256": "f4aa016ad3aafcf423ff90e5e879d070c67c41399d0d83a2d894088db27334f6",
+      "bytes": 405057
+    },
+    {
+      "key": "opb9",
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596
+    },
+    {
+      "key": "opb9worker",
+      "blob": "f378d31af452b96e544ddda35276c4b88d0470c8",
+      "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+      "bytes": 18288
+    },
+    {
+      "key": "opb9config",
+      "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+      "sha256": "0bbb4fcd31667b4fb2e1e8fd06a0705c4b8146bd642641601bd2df990f554140",
+      "bytes": 100288
+    },
+    {
+      "key": "opb9resolver",
+      "blob": "f2a85a5ca78bd7afb019659af82ec90e2a417def",
+      "sha256": "aef636b7859c88cf4dbe1fe4ae99df90c39f4cb9e757b76f15a5fe017ab01951",
+      "bytes": 2010
+    },
+    {
+      "key": "opb10",
+      "blob": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+      "sha256": "ffa687bd7eb0e82b6d655f966dd26dffcad5fa1dd4f60bba50e795ecfd92e83f",
+      "bytes": 57566
+    },
+    {
+      "key": "opb9oldconfig",
+      "blob": "2a6116d67e9e299b452b054d76545c43c13374de",
+      "sha256": "469684fc54afaa3a8e6f9a637172d30d62538f0b48c7c5d81522757642eba72c",
+      "bytes": 100288
+    },
+    {
+      "key": "opb10old",
+      "blob": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
+      "sha256": "e6fb907b0e30b739ab6b612003f6633b6cbf47024851a9c2c5acbb2e78dc3d70",
+      "bytes": 57566
+    },
+    {
+      "key": "opb10config",
+      "blob": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+      "sha256": "64389023c95713eefbc188c4c278347e3fc7f3681ff1210eab5f425014b9e0a0",
+      "bytes": 10035
+    },
+    {
+      "key": "canonicalVerdict",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084
+    },
+    {
+      "key": "canonicalTestWorkflow",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+      "bytes": 22356
+    },
+    {
+      "key": "canonicalSetup",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850
+    },
+    {
+      "key": "canonicalCoreBunfig",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2",
+      "bytes": 106
+    },
+    {
+      "key": "canonicalMaestroBunfig",
+      "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+      "bytes": 147
+    },
+    {
+      "key": "oldB6Reader",
+      "blob": "cd8bac627ec0e5e56d8648c20c47f5f592f69412",
+      "sha256": "116839d4dc74f3ef4a4d034e2da8b6a2a5582da7365a599b46e947531bef33d4",
+      "bytes": 14594
+    },
+    {
+      "key": "opreadermanifest",
+      "blob": "9f969cdb470c578eee9a738e6c9c86375039058b",
+      "sha256": "df44d1ba08e9b37a047d980a5ce22b2bb3c975b569f63fa5f2ade39ab753f9a9",
+      "bytes": 8150
+    },
+    {
+      "key": "priorB9B10Review",
+      "blob": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561",
+      "sha256": "ab90cf9e3a049fd116291eab07172fa5f7bd078ca7264258798edc46d768a3f5",
+      "bytes": 2621
+    },
+    {
+      "key": "priorB10MyReview",
+      "blob": "166ffdd8596e66f72448111eee35a04fe3905957",
+      "sha256": "0a73a56c340d5233e0615e6daaa1000fd227a4df157075f24cf7c610e51acc38",
+      "bytes": 39963
+    },
+    {
+      "key": "oprootrebindreviewCorrected",
+      "blob": "fcf1abe5bf4896e3fc7ef69f47dc067fef3663d1",
+      "sha256": "36b90d7a827534fae61ea91b606798a860dd3cf01bf35cacb11cee8c426e81fe",
+      "bytes": 29560
+    }
+  ],
+  "fullSemanticRead": [
+    "opcaller",
+    "opreader",
+    "opinitialize",
+    "optransfer",
+    "opcomplete",
+    "opcleanup",
+    "canonicalSetup"
+  ],
+  "selectedCanonicalReads": {
+    "canonicalVerdict": [
+      "controlVerdict",
+      "preloadsControl",
+      "reportLines",
+      "requireTestJobs"
+    ],
+    "canonicalTestWorkflow": "Pinned unchanged workflow binding; no test workflow or selection authored."
+  },
+  "materialization": {
+    "payloads": [
+      {
+        "file": "toolkit-product-controls.mjs",
+        "blob": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+        "sha256": "22f5cfa509b4ac044a30f7044b4635c3b0c262ca34765a2d5cd9f29d0114ae4a",
+        "bytes": 34430,
+        "mode": "100644"
+      },
+      {
+        "file": "b9/toolkit-product-b9.mjs",
+        "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+        "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+        "bytes": 67596,
+        "mode": "100644"
+      },
+      {
+        "file": "b9/toolkit-product-b9-worker.mjs",
+        "blob": "f378d31af452b96e544ddda35276c4b88d0470c8",
+        "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+        "bytes": 18288,
+        "mode": "100644"
+      },
+      {
+        "file": "b9/toolkit-product-b9-config.json",
+        "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+        "sha256": "0bbb4fcd31667b4fb2e1e8fd06a0705c4b8146bd642641601bd2df990f554140",
+        "bytes": 100288,
+        "mode": "100644"
+      },
+      {
+        "file": "b9/toolkit-product-b9-resolver.ts.txt",
+        "blob": "f2a85a5ca78bd7afb019659af82ec90e2a417def",
+        "sha256": "aef636b7859c88cf4dbe1fe4ae99df90c39f4cb9e757b76f15a5fe017ab01951",
+        "bytes": 2010,
+        "mode": "100644"
+      },
+      {
+        "file": "b10/toolkit-product-b10.mjs",
+        "blob": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+        "sha256": "ffa687bd7eb0e82b6d655f966dd26dffcad5fa1dd4f60bba50e795ecfd92e83f",
+        "bytes": 57566,
+        "mode": "100644"
+      },
+      {
+        "file": "reader/toolkit-canonical-run-controls.mjs",
+        "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+        "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+        "bytes": 14327,
+        "mode": "100644"
+      }
+    ],
+    "totalBytes": 294505,
+    "parts": 28,
+    "steps": 45,
+    "runBodies": 41,
+    "maximumRunCharacters": 17077,
+    "maximumRunBytes": 17077,
+    "maximumReviewedRunCharacters": 18000,
+    "bootstrapSources": [
+      {
+        "key": "opplan",
+        "blob": "a2a0aa3bf018b3c95bc1fff98aba979852e20a51",
+        "sha256": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+        "bytes": 6874
+      },
+      {
+        "key": "optransfer",
+        "blob": "a5062a44048fdaa5fc47cbd38c4019c46d5d3296",
+        "sha256": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+        "bytes": 2532
+      },
+      {
+        "key": "opinitialize",
+        "blob": "bb0657baee7dcc053bb355d51822d36212b93e3e",
+        "sha256": "c935b5acf81d727d537e48872df22576a0537e9274cdd72ce4fb54fede826941",
+        "bytes": 14370
+      },
+      {
+        "key": "opcomplete",
+        "blob": "5745e5a185d3040e3af34be564e42b57a8b80b3a",
+        "sha256": "f3805abb89f9d2be94bcd13964a038473069b930853230193bed0fd185c8ad26",
+        "bytes": 8399
+      },
+      {
+        "key": "opcleanup",
+        "blob": "5e06109e785c0e4f0122beeb1983569610fad8b7",
+        "sha256": "12bb3c35fe05896e9ff28207a2334eb8f8e4c7789eb2afe5a2a5d5fd2131aefb",
+        "bytes": 6080
+      }
+    ],
+    "identity": "Real Linux push repository/ref/nondeleted event.after/GITHUB_SHA/HEAD, single Q parent P, P/tree/base/freeze and one workflow-only delta; original refs and working source are not forged.",
+    "sequence": "Exclusive 0700 TEMP owner -> write-once pinned parts -> verify all seven whole blobs and source identity -> ready -> fresh caller prepare -> canonical setup.",
+    "failure": "Partial cleanup runs only with initialize owned=true and no ready. It validates dev/inode, current owner and fixed allowlist, refuses unknown files/symlinks, and unlinks only checked known files before rmdir. No product/helper is run before complete materialization/source admission."
+  },
+  "invariants": {
+    "completeB9": "Caller requires statusPASS,24cases and fullGatePASS; finish separately checks integral gate and carries scoped22 without upgrading it.",
+    "independentRestoration": "Always steps run fresh Node restore-b9 and restore-b10 after an attempt. B10 requires successful B9 restore step plus RESTORED_AND_VERIFIED receipt and unchanged source. No-journal is rejected; B9 owned work is removed only after actual restoration and original-source verification.",
+    "deadlines": "Original B9 1800s/180s/240s, B10 900s/90s, reader90s commands and15min step remain. B11 keeps600s total/300s command; the added two-line check runs after mandatory source verification and provenance, preserving first failure. Restorations remain outside experimental deadlines, inside120min Actions job.",
+    "publication": "GH_TOKEN is supplied only to reader and read-only publication-before/after. Product frozen install/generator/inventory checks run in a separate credential-free step; working ref must match P before/after. Published checks cannot pass integral B11 on their own.",
+    "firstFailure": "First failed stage is retained. B11 uses primary??= for later restoration/provenance/deadline errors. Final report is FAIL_OR_INCOMPLETE if any integral requirement fails.",
+    "publicEvidence": "Only regular JSON/NDJSON/JSONL under owned evidence, valid complete UTF8/JSON, no symlinks/private field/value remnants,128MiB bound,no truncation; exact bytes copied to artifact and framed with per-file SHA/Gitblob/counts. Complete transport does not imply qualification pass."
+  },
+  "priorFindingsClosed": [
+    {
+      "id": "ACTIONS_RUN_SIZE",
+      "identifiedBy": "root",
+      "priorQualification": "a738143e0bdfe1999fe58d9a421b1ef52cf62f99",
+      "resolution": "41 run bodies independently measured; maximum17077bytes/characters.28parts reconstruct all seven pinned payloads before ready.",
+      "verified": true
+    },
+    {
+      "id": "PUBLISHED_FINAL_DEADLINE",
+      "identifiedBy": "root",
+      "resolution": "Only two lines added to caller, final600s elapsed check after finally/provenance with primary??=. Whole forward/inverse against cba670 exact.",
+      "verified": true
+    }
+  ],
+  "inversions": {
+    "callerWhole": true,
+    "workflowWhole": true,
+    "b9ConfigThreeFieldsWhole": true,
+    "b10HelperTwoFieldsWhole": true,
+    "unchangedSixHelpers": true,
+    "sourceManifest": {
+      "blob": "d44af94d84ae7062f931d2dd5adf932092bf59bf",
+      "sha256": "08c28e473ef6325d3a7be35a3dd264f130ce64bd118794d0d4bf95991c03c8c4",
+      "bytes": 9598
+    }
+  },
+  "reusedIndependentBindings": {
+    "rootReview": "fcf1abe5bf4896e3fc7ef69f47dc067fef3663d1",
+    "supersedes": "cb13bd5650ecab3f42450334e29fb141818bd5f7",
+    "rootTree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "records": 110,
+    "paths": 83,
+    "pins": [
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508
+      },
+      {
+        "path": "modules/app-dock/package.json",
+        "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+        "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+        "bytes": 928,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/atlas/boundary/package.json",
+        "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+        "bytes": 1952,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/app-shell/package.json",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "bytes": 4720,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+        "bytes": 630,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/capability-assets/package.json",
+        "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+        "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+        "bytes": 467,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "bytes": 1322,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/client/package.json",
+        "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+        "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+        "bytes": 1006,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/codemode/package.json",
+        "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+        "sha256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+        "bytes": 686,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/continuity/package.json",
+        "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+        "sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+        "bytes": 800,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "bytes": 39810,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+        "bytes": 3724,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/effect-drizzle-sqlite/package.json",
+        "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+        "sha256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+        "bytes": 791,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/engine-adapters/claude-code/package.json",
+        "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+        "sha256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+        "bytes": 1032,
+        "mode": "100644"
+      },
+      {
+        "path": "tooling/http-recorder/package.json",
+        "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+        "sha256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+        "bytes": 1536,
+        "mode": "100644"
+      },
+      {
+        "path": "tooling/httpapi-codegen/package.json",
+        "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+        "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+        "bytes": 545,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/janitor/package.json",
+        "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+        "sha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+        "bytes": 598,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/llm/package.json",
+        "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "sha256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+        "bytes": 2171,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+        "bytes": 1965,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/arsenal/package.json",
+        "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+        "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+        "bytes": 681,
+        "mode": "100644"
+      },
+      {
+        "path": "native/omni/bindings/node/package.json",
+        "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+        "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59",
+        "bytes": 977,
+        "mode": "100644"
+      },
+      {
+        "path": "native/omni/campaign/package.json",
+        "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+        "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+        "bytes": 358,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/plugin/package.json",
+        "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+        "sha256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+        "bytes": 1521,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/protocol/package.json",
+        "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+        "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+        "bytes": 3951,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/rag-studio/package.json",
+        "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+        "sha256": "448e0e4c64e11ecfa4c62b01424f787ce26d5db4e6ed7b1b05f1337bd48e291d",
+        "bytes": 565,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/relay/package.json",
+        "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+        "sha256": "2c170cfeb7ffe71122cbbfda05cee86f96fab903c5c00b7479e4cd9adbf7a6c8",
+        "bytes": 1586,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/schema/package.json",
+        "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+        "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+        "bytes": 6860,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/sdk-next/package.json",
+        "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+        "bytes": 677,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "bytes": 2010,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/server/package.json",
+        "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+        "sha256": "db55eb2162ae0eaf332617f8b94a940f4bd4be39fb0e377cf52b634b9aa5ddbb",
+        "bytes": 2550,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/session-ui/package.json",
+        "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+        "sha256": "355f9d9ffb4c6cc9fd3fa3e6bda98051c7dd47c5064e9125d1846979ca45cdbf",
+        "bytes": 3867,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/storybook/package.json",
+        "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+        "sha256": "21416fd86cda9dd11c4f8e96ce9484d254b9add394b99730f9be1dad8325f537",
+        "bytes": 955,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/tui/package.json",
+        "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+        "sha256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+        "bytes": 2766,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/ui/package.json",
+        "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+        "sha256": "109d0dedace83e627bd09c1d21b158fa035f635084d007eaae21f7abe68c6fed",
+        "bytes": 10370,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/web/package.json",
+        "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+        "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+        "bytes": 575,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/module-architecture.ts",
+        "mode": "100644",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+        "bytes": 24696
+      },
+      {
+        "path": "packages/script/src/check-module-dependencies.ts",
+        "mode": "100644",
+        "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "sha256": "a6bfdeb833c7581c5688e388a16074a07f29772a01246a4afc0bd9981971af81",
+        "bytes": 6500
+      },
+      {
+        "path": "packages/script/src/check-module-boundaries.ts",
+        "mode": "100644",
+        "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+        "sha256": "495f8f02eae01b31657df40dda22b0282c596fc3a021bc821496ad64bd320e59",
+        "bytes": 37501
+      },
+      {
+        "path": "script/module-architecture.json",
+        "mode": "100644",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+        "bytes": 34483
+      },
+      {
+        "path": "script/module-registry.json",
+        "mode": "100644",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "bytes": 4129
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "mode": "100644",
+        "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+        "sha256": "3894d9c92b32e49b5732c6d40943a7f04f821056dc453baf8de382e943d89849",
+        "bytes": 68
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "mode": "100644",
+        "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "sha256": "9c84bd435f99fc0b3b17e0b52bf39767b53aaac15918541518d29f8bc675a23f",
+        "bytes": 442
+      },
+      {
+        "path": "script/boundary-ledger.json",
+        "mode": "100644",
+        "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "sha256": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+        "bytes": 20
+      },
+      {
+        "path": "script/guards/run.ts",
+        "mode": "100644",
+        "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+        "sha256": "2dfe91f11b237588f8f07e6119ab7ed28d3b6f524060519734517ce5d2bf83c7",
+        "bytes": 11882
+      },
+      {
+        "path": "packages/script/src/check-module-admission.ts",
+        "mode": "100644",
+        "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "sha256": "0e8ca507a5504306c13f3528181c09480058a1ca88d833421bc58f1b99a289b6",
+        "bytes": 4492
+      },
+      {
+        "path": "script/guards/engine.ts",
+        "mode": "100644",
+        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+        "sha256": "6f16d7b83c63f590569815e5bbb26488be3dd31063788af4488e0680fb720fe1",
+        "bytes": 5573
+      },
+      {
+        "path": "modules/backend-toolkit/src/runtimes/index.ts",
+        "mode": "100644",
+        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+        "sha256": "38dacd888cd4e4622e7ea958cfcdfb145e02a74e6ab01c72bb400d29bf6886aa",
+        "bytes": 342
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "mode": "100644",
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+        "bytes": 733
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "mode": "100644",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "bytes": 145
+      },
+      {
+        "path": "packages/script/src/test-guard.ts",
+        "mode": "100644",
+        "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+        "sha256": "9028f435539512533da5abaf84fc561d2699ee15602c05b81b1394d3915e5057",
+        "bytes": 1018
+      },
+      {
+        "path": "modules/backend-toolkit/bunfig.toml",
+        "mode": "100644",
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+        "bytes": 106
+      },
+      {
+        "path": "script/guards/diff.ts",
+        "mode": "100644",
+        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+        "sha256": "a783cf3a5dbf7527bd240b4cc147dd7e2fe9acae73428a1e70d6493dde8c419e",
+        "bytes": 7910
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/index.ts",
+        "mode": "100644",
+        "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+        "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+        "bytes": 17225
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "mode": "100644",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "bytes": 11748
+      },
+      {
+        "path": "modules/backend-toolkit/src/manifest.ts",
+        "mode": "100644",
+        "blob": "b466d405904512c788f0cde9040922220718902f",
+        "sha256": "7b43b261bab99913b42fa17267cbee2f1c13dbe38f63e7dacf610cbd8a748995",
+        "bytes": 355
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "mode": "100644",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+        "bytes": 46924
+      },
+      {
+        "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+        "mode": "100644",
+        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+        "sha256": "9f1a33f197a60fb853704ffe82e35d925d91030d5c1ac6900155a2dbdf860463",
+        "bytes": 11247
+      },
+      {
+        "path": "script/guards/rule.ts",
+        "mode": "100644",
+        "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+        "sha256": "707473799508f7f8959ac6c0b8804e49ccdc2f1b64b11d8354beb4d62c343949",
+        "bytes": 10290
+      },
+      {
+        "path": "modules/backend-toolkit/src/catalog.ts",
+        "mode": "100644",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+        "bytes": 1990
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "mode": "100644",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "bytes": 430789
+      },
+      {
+        "path": "modules/backend-toolkit/script/projection.ts",
+        "mode": "100644",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+        "bytes": 7508
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/project-version.ts",
+        "mode": "100644",
+        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "sha256": "2d7dcd920cb3733c0bcff72c2cf30c710fe7c49306349c8cf148b58e2cb306a6",
+        "bytes": 11946
+      },
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "mode": "100644",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+        "bytes": 22596
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "mode": "100644",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+        "bytes": 362235
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "mode": "100644",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850
+      },
+      {
+        "path": "nix/node_modules.nix",
+        "mode": "100644",
+        "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+        "sha256": "052fab1d1f33331638ee3fc71cdf29a4b208733ea26700ffa379cb84a624fe03",
+        "bytes": 5179
+      },
+      {
+        "path": "nix/scripts/dependency_measurement.py",
+        "mode": "100644",
+        "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "sha256": "aac251592301758dc7ac3770f5e78df30866ae65f31663a14358eb004ee4b02a",
+        "bytes": 16826
+      },
+      {
+        "path": "script/toolchain-registry.json",
+        "mode": "100644",
+        "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+        "sha256": "24501d39b902f99ed1b4be678686808ebacb74418c4af070da5752df0aaec1ee",
+        "bytes": 170
+      },
+      {
+        "path": "turbo.json",
+        "mode": "100644",
+        "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+        "sha256": "c27782ad9965596e8990cc62996ab91b0d067c18f97cd51d8748e93d315da8df",
+        "bytes": 10314
+      },
+      {
+        "path": "packages/script/test/dependency-inputs.test.ts",
+        "mode": "100644",
+        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "sha256": "85c415377b6c1c254725a0362328657c56a5fc9b2cc2875393b86052988498cc",
+        "bytes": 6628
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/index.ts",
+        "mode": "100644",
+        "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+        "sha256": "3c8635476fbf5968eda66ecb91ad1e14a3efd09a9029baa619f06c31c71cef8f",
+        "bytes": 70
+      },
+      {
+        "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+        "mode": "100644",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+        "bytes": 6807
+      },
+      {
+        "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+        "mode": "100644",
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "sha256": "0a6db1cf8a8689413e40b7edc2cb7a46ac55454d6872ce9a5fc2da99147b20db",
+        "bytes": 998
+      },
+      {
+        "path": "flake.nix",
+        "mode": "100644",
+        "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+        "sha256": "8555f64b47efacd8f95e039ac9f221b4f97731d55c8c0f51235dd53a852d8f57",
+        "bytes": 2363
+      },
+      {
+        "path": "nix/orchestra.nix",
+        "mode": "100644",
+        "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+        "sha256": "74425e8025ecaade3038f4974d98e003cbb7a16fc24b370c4036d252b1a58e86",
+        "bytes": 10663
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+        "bytes": 8836,
+        "mode": "100644"
+      },
+      {
+        "path": "script/skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+        "bytes": 4623,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+        "bytes": 5213,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f",
+        "bytes": 8797,
+        "mode": "100644"
+      },
+      {
+        "path": "script/skill-inventory.ts",
+        "blob": "5b4277945b2cad78d666b59af1bb5fb90e24696c",
+        "sha256": "df600f67c0d5efe2cc69922b67753d1ddd65813ac6a61a69a30bfa7a48f0ac81",
+        "bytes": 857,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084,
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+        "bytes": 22356,
+        "mode": "100644"
+      }
+    ],
+    "method": "The corrected independent root MCP tree bindings are reused after checking all 110 current pin tuples and 83 full paths; this agent does not claim to have rerun that earlier full tree traversal."
+  },
+  "recordCorrection": {
+    "oldRootReceipt": "cb13bd5650ecab3f42450334e29fb141818bd5f7",
+    "currentRootReceipt": "fcf1abe5bf4896e3fc7ef69f47dc067fef3663d1",
+    "oldIssue": "Serialization replaced full path with basename; old receipt had43unique displayed names.",
+    "current": "Root corrected and reran full-path traversal. This review read/rehashed current receipt and independently matched all110current pin records/83full paths, blob, mode and size. Old receipt is superseded; no source/runtime change follows."
+  },
+  "historicalRuns": [
+    {
+      "request": "B5-B7",
+      "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+      "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+      "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+      "qualificationTree": "f63051b9f485cea5176724b6911142c3c0515118",
+      "branch": "ci-run-linux-mxdyxa7b-50fe143",
+      "run": 47956746694,
+      "attempt": 1,
+      "job": 147108513916,
+      "conclusion": "success",
+      "jobConclusion": "success",
+      "testStep": "success",
+      "actualJobsTotal": 2,
+      "files": [
+        {
+          "id": "B5-B7",
+          "kind": "request",
+          "ref": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+          "path": ".ci-run.json",
+          "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+          "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+          "bytes": 187
+        },
+        {
+          "id": "B5-B7",
+          "kind": "wrapper",
+          "ref": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+          "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+          "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+          "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+          "bytes": 86482
+        }
+      ],
+      "scope": "Metadata and exact request/wrapper bytes only. Runtime controlVerdict and public case receipts remain separately required."
+    },
+    {
+      "request": "B8",
+      "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+      "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+      "qualificationTree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+      "branch": "ci-run-linux-mxdzr6lw-df77293",
+      "run": 47959171794,
+      "attempt": 1,
+      "job": 147116766965,
+      "conclusion": "success",
+      "jobConclusion": "success",
+      "testStep": "success",
+      "actualJobsTotal": 2,
+      "files": [
+        {
+          "id": "B8",
+          "kind": "request",
+          "ref": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+          "path": ".ci-run.json",
+          "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+          "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+          "bytes": 205
+        },
+        {
+          "id": "B8",
+          "kind": "wrapper",
+          "ref": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+          "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+          "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+          "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+          "bytes": 89689
+        }
+      ],
+      "scope": "Metadata and exact request/wrapper bytes only. Runtime controlVerdict and public case receipts remain separately required."
+    }
+  ],
+  "readerPrivacy": {
+    "oldApprovedUtility": {
+      "blob": "cd8bac627ec0e5e56d8648c20c47f5f592f69412",
+      "sha256": "116839d4dc74f3ef4a4d034e2da8b6a2a5582da7365a599b46e947531bef33d4",
+      "bytes": 14594
+    },
+    "exactUtilityFunctions": [
+      "command",
+      "api"
+    ],
+    "attemptLogChange": "Only owned temporary cache prefix; actual --attempt, isolated XDG_CACHE_HOME0700 and finally removal assertions remain byte-exact.",
+    "logsReadByReviewer": false,
+    "rawPrivateLogsRetained": false,
+    "privateValuesOrDigestsCreated": false,
+    "canonicalFunctionsExecutedByReviewer": false
+  },
+  "checks": [
+    {
+      "name": "part-step-part-0000",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0000",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0000",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0000",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0001",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0001",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0001",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0001",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0002",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0002",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0002",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0002",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0003",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0003",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0003",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0003",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0004",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0004",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0004",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0004",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0005",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0005",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0005",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0005",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0006",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0006",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0006",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0006",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0007",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0007",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0007",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0007",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0008",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0008",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0008",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0008",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0009",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0009",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0009",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0009",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0010",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0010",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0010",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0010",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0011",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0011",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0011",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0011",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0012",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0012",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0012",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0012",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0013",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0013",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0013",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0013",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0014",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0014",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0014",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0014",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0015",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0015",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0015",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0015",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0016",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0016",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0016",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0016",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0017",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0017",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0017",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0017",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0018",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0018",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0018",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0018",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0019",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0019",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0019",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0019",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0020",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0020",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0020",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0020",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0021",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0021",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0021",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0021",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0022",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0022",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0022",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0022",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0023",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0023",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0023",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0023",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0024",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0024",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0024",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0024",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0025",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0025",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0025",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0025",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0026",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0026",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0026",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0026",
+      "passed": true
+    },
+    {
+      "name": "part-step-part-0027",
+      "passed": true
+    },
+    {
+      "name": "part-envelope-part-0027",
+      "passed": true
+    },
+    {
+      "name": "part-bytes-hash-part-0027",
+      "passed": true
+    },
+    {
+      "name": "part-verifier-and-id-part-0027",
+      "passed": true
+    },
+    {
+      "name": "payload-entire-copy-toolkit-product-controls.mjs",
+      "passed": true,
+      "details": {
+        "blob": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+        "bytes": 34430
+      }
+    },
+    {
+      "name": "payload-entire-copy-b9/toolkit-product-b9.mjs",
+      "passed": true,
+      "details": {
+        "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+        "bytes": 67596
+      }
+    },
+    {
+      "name": "payload-entire-copy-b9/toolkit-product-b9-worker.mjs",
+      "passed": true,
+      "details": {
+        "blob": "f378d31af452b96e544ddda35276c4b88d0470c8",
+        "bytes": 18288
+      }
+    },
+    {
+      "name": "payload-entire-copy-b9/toolkit-product-b9-config.json",
+      "passed": true,
+      "details": {
+        "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+        "bytes": 100288
+      }
+    },
+    {
+      "name": "payload-entire-copy-b9/toolkit-product-b9-resolver.ts.txt",
+      "passed": true,
+      "details": {
+        "blob": "f2a85a5ca78bd7afb019659af82ec90e2a417def",
+        "bytes": 2010
+      }
+    },
+    {
+      "name": "payload-entire-copy-b10/toolkit-product-b10.mjs",
+      "passed": true,
+      "details": {
+        "blob": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+        "bytes": 57566
+      }
+    },
+    {
+      "name": "payload-entire-copy-reader/toolkit-canonical-run-controls.mjs",
+      "passed": true,
+      "details": {
+        "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+        "bytes": 14327
+      }
+    },
+    {
+      "name": "plan-payload-manifest-exact",
+      "passed": true
+    },
+    {
+      "name": "seven-payloads-twenty-eight-parts",
+      "passed": true
+    },
+    {
+      "name": "41-run-bodies-under-18000",
+      "passed": true,
+      "details": {
+        "maximum": 17077
+      }
+    },
+    {
+      "name": "bootstrap-copy-initialize",
+      "passed": true
+    },
+    {
+      "name": "bootstrap-copy-materialize",
+      "passed": true
+    },
+    {
+      "name": "bootstrap-copy-partial_cleanup",
+      "passed": true
+    },
+    {
+      "name": "embedded-plan-copy",
+      "passed": true
+    },
+    {
+      "name": "embedded-transfer-copy",
+      "passed": true
+    },
+    {
+      "name": "caller-only-two-line-deadline-forward",
+      "passed": true
+    },
+    {
+      "name": "caller-only-two-line-deadline-inverse",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-unique-0-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-unique-0-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-unique-0-expectedBase",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-whole-0",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-unique-0-expectedBase",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-unique-0-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-unique-0-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-whole-0",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-unique-1-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-unique-1-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "rebind-forward-whole-1",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-unique-1-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-unique-1-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "rebind-inverse-whole-1",
+      "passed": true
+    },
+    {
+      "name": "old-workflow-section-pinned",
+      "passed": true
+    },
+    {
+      "name": "new-workflow-section-pinned",
+      "passed": true
+    },
+    {
+      "name": "workflow-forward-exact",
+      "passed": true
+    },
+    {
+      "name": "workflow-inverse-exact",
+      "passed": true
+    },
+    {
+      "name": "no-soft-failure",
+      "passed": true
+    },
+    {
+      "name": "credential-only-reader-and-publication",
+      "passed": true
+    },
+    {
+      "name": "node-restore-calls-exact",
+      "passed": true
+    },
+    {
+      "name": "B10-requires-B9-restore-step-success",
+      "passed": true
+    },
+    {
+      "name": "B10-requires-restored-receipt",
+      "passed": true
+    },
+    {
+      "name": "integral-B9-gate-required",
+      "passed": true
+    },
+    {
+      "name": "published-failure-after-finally-preserved",
+      "passed": true
+    },
+    {
+      "name": "historical-private-cache-attempt-bound",
+      "passed": true
+    },
+    {
+      "name": "partial-cleanup-limited-to-not-ready-owned",
+      "passed": true
+    },
+    {
+      "name": "current-q-workflow-tree-mode-blob",
+      "passed": true,
+      "details": [
+        {
+          "tree": "aa8a09504087010705c135b06febd3ecb59e9726",
+          "entry": {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cfa108b1071003b4e65882466e3466230b8ce959",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/cfa108b1071003b4e65882466e3466230b8ce959"
+          }
+        },
+        {
+          "tree": "cfa108b1071003b4e65882466e3466230b8ce959",
+          "entry": {
+            "path": "workflows",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b583b93cf9ccc35f32660b0577b7863ac968fc9a",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/b583b93cf9ccc35f32660b0577b7863ac968fc9a"
+          }
+        },
+        {
+          "tree": "b583b93cf9ccc35f32660b0577b7863ac968fc9a",
+          "entry": {
+            "path": "modular-toolkit-controls.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+            "size": 455205,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/097d329bce2bfe6e0e8394fee9b84f0ff376c74c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "historical-actual-api-attempt-and-job-B5-B7",
+      "passed": true,
+      "scope": "Public metadata only; no nonce/log/runtime controlVerdict execution"
+    },
+    {
+      "name": "historical-exact-file-at-qualification-B5-B7-request",
+      "passed": true,
+      "details": {
+        "id": "B5-B7",
+        "kind": "request",
+        "ref": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+        "path": ".ci-run.json",
+        "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+        "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+        "bytes": 187
+      }
+    },
+    {
+      "name": "historical-exact-file-at-qualification-B5-B7-wrapper",
+      "passed": true,
+      "details": {
+        "id": "B5-B7",
+        "kind": "wrapper",
+        "ref": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+        "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+        "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+        "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+        "bytes": 86482
+      }
+    },
+    {
+      "name": "historical-actual-api-attempt-and-job-B8",
+      "passed": true,
+      "scope": "Public metadata only; no nonce/log/runtime controlVerdict execution"
+    },
+    {
+      "name": "historical-exact-file-at-qualification-B8-request",
+      "passed": true,
+      "details": {
+        "id": "B8",
+        "kind": "request",
+        "ref": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+        "path": ".ci-run.json",
+        "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+        "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+        "bytes": 205
+      }
+    },
+    {
+      "name": "historical-exact-file-at-qualification-B8-wrapper",
+      "passed": true,
+      "details": {
+        "id": "B8",
+        "kind": "wrapper",
+        "ref": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+        "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+        "bytes": 89689
+      }
+    },
+    {
+      "name": "approved-reader-utility-preserved-attemptLog",
+      "passed": true,
+      "change": "owned directory prefix only"
+    },
+    {
+      "name": "approved-reader-utility-preserved-command",
+      "passed": true,
+      "change": "none"
+    },
+    {
+      "name": "approved-reader-utility-preserved-api",
+      "passed": true,
+      "change": "none"
+    },
+    {
+      "name": "embedded-b10-config-exact",
+      "passed": true
+    },
+    {
+      "name": "all-duplicate-source-pin-tuples-equal",
+      "passed": true
+    },
+    {
+      "name": "current-source-pin-population",
+      "passed": true
+    },
+    {
+      "name": "corrected-root-fullpath-pin-population",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/app-dock/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/atlas/boundary/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/app-shell/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/capability-assets/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-apps/cli/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/client/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/codemode/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/continuity/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-apps/desktop/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/effect-drizzle-sqlite/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/engine-adapters/claude-code/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-tooling/http-recorder/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-tooling/httpapi-codegen/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/janitor/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/llm/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/maestro/coordination/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/maestro/arsenal/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-native/omni/bindings/node/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-native/omni/campaign/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/plugin/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/protocol/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/rag-studio/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/relay/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/schema/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/sdk-next/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/server/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/session-ui/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-apps/storybook/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/tui/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/ui/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-apps/web/package.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/module-architecture.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/check-module-dependencies.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/check-module-boundaries.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/module-architecture.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/module-registry.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/check-module-dependencies.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/check-module-boundaries.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/boundary-ledger.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/guards/run.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/check-module-admission.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/guards/engine.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/src/runtimes/index.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/src/backend-toolkit/manifest.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/test-guard.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/bunfig.toml",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/guards/diff.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/src/backend-toolkit/index.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/generated/backend-toolkit/compatibility.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/src/manifest.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/generated/backend-toolkit/provenance.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/guards/rule.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/src/catalog.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/generated/backend-toolkit/defaults.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/script/projection.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/src/backend-toolkit/project-version.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/script/generate.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-bun.lock",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-.github/actions/setup-bun/action.yml",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-nix/node_modules.nix",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-nix/scripts/dependency_measurement.py",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/toolchain-registry.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-turbo.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/test/dependency-inputs.test.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/core/src/backend-toolkit/packs/index.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/backend-toolkit/src/packs/sqlglot.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-flake.nix",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-nix/orchestra.nix",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/skill-inventory.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/skill-source-registry.json",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-docs/architecture/skills.md",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-modules/maestro/coordination/src/seat-skill-content.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-script/skill-inventory.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-packages/script/src/test-ci-request.ts",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-fullpath-binding-.github/workflows/test-ci.yml",
+      "passed": true
+    },
+    {
+      "name": "qualification-single-parent-current-P",
+      "passed": true
+    },
+    {
+      "name": "qualification-single-added-workflow",
+      "passed": true
+    },
+    {
+      "name": "closed-push-branch-repository-linux",
+      "passed": true
+    },
+    {
+      "name": "checkout-real-sha-history-no-credential-persist",
+      "passed": true
+    },
+    {
+      "name": "canonical-setup-no-overrides",
+      "passed": true
+    },
+    {
+      "name": "mandatory-stage-budgets",
+      "passed": true
+    },
+    {
+      "name": "first-stage-failure-retained",
+      "passed": true
+    },
+    {
+      "name": "transport-cannot-pass-failed-scoped-fullgate",
+      "passed": true
+    },
+    {
+      "name": "public-evidence-no-private-log-hash-created-by-reader",
+      "passed": true
+    },
+    {
+      "name": "public-evidence-exact-json-utf8-and-bound",
+      "passed": true
+    },
+    {
+      "name": "fresh-node-restoration-source-status-checked",
+      "passed": true
+    },
+    {
+      "name": "partial-cleanup-no-recursive-unknown-removal",
+      "passed": true
+    }
+  ],
+  "checkCount": 265,
+  "reviewMethod": "GitHub MCP immutable source/API reads and pure V8 source-byte/JSON/Base64/hash comparisons. No repository checkout, shell, runtime helper, product, test, generator or system archive reader executed by reviewer. YAML run bodies were decoded from the explicit literal-block structure; no claim of running Actions or a product parser.",
+  "runtime": {
+    "status": "NOT_RUN_BY_REVIEWER",
+    "qualificationRun": null
+  },
+  "remaining": [
+    "Root performs final exact source/base/ref admission before creating the single operational branch.",
+    "Keep modular-toolkit-shared at exactP933 through publication-before/after; no source or identity override is allowed.",
+    "Actual Linux B9/B10/restoration/reader/B11 results remain required; source approval does not remove real protected-path approval failures.",
+    "Root must independently review complete public runtime evidence and classify the reader findings before any closure declaration."
+  ]
+}

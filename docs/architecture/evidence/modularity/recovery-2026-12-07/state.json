@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "status": "ACTIVE_SCOPED_QUALIFICATION_AND_FINAL_INSTRUMENT_COMPLETION",
+  "status": "RECOVERED_ACTIVE_QUALIFICATION_WITH_INCOMING_RECONCILIATION",
   "task": "Frangonildo session recovery and modular closure",
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
@@ -201,11 +201,13 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 1458,
-      "remaining": 1982
+      "classified": 1627,
+      "remaining": 1813,
+      "specialists": 169
     },
     "backendResearchAlreadyScoped": 78,
-    "classificationIsSourceOnly": true
+    "classificationIsSourceOnly": true,
+    "specialistReceipt": "history-specialists-source-classification.json"
   },
   "finalWorkflowFreeze": {
     "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
@@ -821,7 +823,7 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "SOURCE_APPROVED_EXACT_LINUX_DATA_INSPECTION_READY",
+    "status": "FIRST_RUNTIME_FAILED_COLLECTOR_FIX_REVIEWED_CURRENT_BASE_REBIND_PENDING",
     "candidate": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
     "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
     "base": "df35be4d8466db9eca2dec566b91456891145d2f",
@@ -831,7 +833,49 @@
     "tree": "760e1587a36263b012a72953918a5d1e75ae4f83",
     "authorManifest": "8f0115cd714c0585638314b54c98dcfd547cbbb3",
     "rootAdmissionFile": "predecessor-inspection-root-admission.json",
-    "publicTransportSchema": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8"
+    "publicTransportSchema": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8",
+    "run": 47970249292,
+    "job": 147154225617,
+    "attempt": 1,
+    "conclusion": "failure",
+    "firstFailure": {
+      "code": "ACTUAL_Q_HEAD",
+      "phase": "source-admission",
+      "time": "2026-12-08T02:23:14.716Z"
+    },
+    "artifact": {
+      "id": 16128220460,
+      "name": "predecessor-inspection-47970249292-1",
+      "size": 38371,
+      "digest": "sha256:7b2d31c71a160496018ff19af0ac1cf5d6e57401bfbc2ea29af1aee83389e41f",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47970249292/artifacts/16128220460",
+      "identityMatchedActualApi": true,
+      "completeArchiveDownloadedOrParsedByThisReview": false
+    },
+    "compatibility": "NOT_EVALUATED",
+    "cleanupComplete": false,
+    "rootRuntimeFile": "preflight-first-runtime-root-review.json",
+    "diagnosisFile": "preflight-first-runtime-diagnosis.json",
+    "sourceCorrection": {
+      "historicalQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+      "nodeBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "independentReviewBlob": "56c76f3316b41d91cc0f661ac224a831deae587b",
+      "rootReviewFile": "preflight-collector-root-review.json",
+      "runtime": "NOT_RUN",
+      "needsRebindTo": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "parents": [
+          "93367c324f62d4d503e6e50fd8301ea51db5003a",
+          "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+        ],
+        "branch": "modular-toolkit-shared",
+        "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+        "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "status": "BARE_RECONCILIATION_REVIEWED_PENDING_RECEIPT_AND_REF_UPDATE"
+      }
+    }
   },
   "finalWorkflowCurrentSources": {
     "fresh": {
@@ -858,5 +902,28 @@
     "rootColdReviewFile": "final-cold-current-base-root-review.json",
     "bothSourceApproved": true,
     "finalRunsLaunched": false
+  },
+  "incomingReconciliation": {
+    "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "BARE_EXACT_MERGE_PENDING_FINAL_INDEPENDENT_RECEIPT",
+    "incomingPaths": 16,
+    "sourcePinsRootVerified": 129
+  },
+  "operationalControls": {
+    "status": "SOURCE_APPROVED_HISTORICAL_P933_CURRENT_REBIND_PENDING",
+    "qualification": "4da9cfd2b9f8b0a86a030ae613aa3819da19f71b",
+    "independentReview": "6a1338ff1d97225dc8f70c8900e94d1c258f695a",
+    "sourceChecks": 265,
+    "refCreated": false,
+    "runtime": "NOT_RUN"
   }
 }

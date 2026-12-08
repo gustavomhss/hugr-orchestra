@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+  "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+  "expectedRepository": "gustavomhss/hugr-orchestra",
+  "expectedProduct": {
+    "p": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+  },
+  "observedSource": {
+    "q": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+    "run": 47970249292,
+    "attempt": 1
+  },
+  "sourceAdmissionComplete": false,
+  "originalInspectionStatus": "FAILED",
+  "originalPhase": "mandatory-cleanup",
+  "originalFirstFailure": {
+    "code": "ACTUAL_Q_HEAD",
+    "phase": "source-admission",
+    "time": "2026-12-08T02:23:14.716Z"
+  },
+  "originalCleanupComplete": false,
+  "artifact": {
+    "available": true,
+    "name": "predecessor-inspection-47970249292-1",
+    "id": 16128220460,
+    "sha256": "7b2d31c71a160496018ff19af0ac1cf5d6e57401bfbc2ea29af1aee83389e41f",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47970249292/artifacts/16128220460",
+    "authority": "Actual actions/upload-artifact step outputs",
+    "primary": true,
+    "entireArtifactExportedInLog": false
+  },
+  "orderedMembers": [
+    {
+      "slot": 0,
+      "sourcePath": "inspection-receipt.json",
+      "transportPath": "inspection-receipt.public.json",
+      "policy": "inspection",
+      "memberPayloadLimit": 524288,
+      "original": {
+        "bytes": 3959,
+        "sha256": "9ac07ac0ab707010eec698bcbd532daf124f5a50fd5844e1b21cefc5933ad27e",
+        "gitBlob": "88972ca18dda046968ac7c323a7fbf631e446c50"
+      },
+      "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+      "originalTransportedCompletely": false,
+      "payload": {
+        "bytes": 4468,
+        "sha256": "46b963f6c44a6ef1c09ae3bc72b009fb444268ec67ecca0412eea17cd035fb93",
+        "gitBlob": "2d83a5e26bb74267d227e1a9466ff2022b9d5868",
+        "parts": 1
+      }
+    },
+    {
+      "slot": 1,
+      "sourcePath": "original-schema-associations.json",
+      "transportPath": "original-schema-associations.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 2,
+      "sourcePath": "cli-delivered-identity.json",
+      "transportPath": "cli-delivered-identity.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 3,
+      "sourcePath": "debian-delivered-identity.json",
+      "transportPath": "debian-delivered-identity.public.json",
+      "policy": "desktop",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 4,
+      "sourcePath": "rpm-delivered-identity.json",
+      "transportPath": "rpm-delivered-identity.public.json",
+      "policy": "desktop",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 5,
+      "sourcePath": "appimage-delivered-identity.json",
+      "transportPath": "appimage-delivered-identity.public.json",
+      "policy": "desktop",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 6,
+      "sourcePath": "appimage-static-launcher-assessment.json",
+      "transportPath": "appimage-static-launcher-assessment.public.json",
+      "policy": "launcher",
+      "memberPayloadLimit": 131072,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 7,
+      "sourcePath": "twelve-asset-measurements.json",
+      "transportPath": "twelve-asset-measurements.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 8,
+      "sourcePath": "original-public-metadata.json",
+      "transportPath": "original-public-metadata.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 9,
+      "sourcePath": "original-public/cli-validation.original",
+      "transportPath": "cli-validation.public.json",
+      "policy": "validation",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 10,
+      "sourcePath": "original-public/desktop-validation.original",
+      "transportPath": "desktop-validation.public.json",
+      "policy": "validation",
+      "memberPayloadLimit": 262144,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 11,
+      "sourcePath": "original-public/cli-models-manifest.original",
+      "transportPath": "cli-models-manifest.public.json",
+      "policy": "models",
+      "memberPayloadLimit": 32768,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 12,
+      "sourcePath": "original-public/desktop-models-manifest.original",
+      "transportPath": "desktop-models-manifest.public.json",
+      "policy": "models",
+      "memberPayloadLimit": 32768,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 13,
+      "sourcePath": "original-public/cli-checksums.original",
+      "transportPath": "cli-checksums.original",
+      "policy": "checksums",
+      "memberPayloadLimit": 32768,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 14,
+      "sourcePath": "original-public/desktop-checksums.original",
+      "transportPath": "desktop-checksums.original",
+      "policy": "checksums",
+      "memberPayloadLimit": 32768,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    },
+    {
+      "slot": 15,
+      "sourcePath": "original-public/AppRun.original",
+      "transportPath": "AppRun.original",
+      "policy": "launcher-text",
+      "memberPayloadLimit": 65536,
+      "original": null,
+      "status": "MISSING_SOURCE",
+      "originalTransportedCompletely": false,
+      "payload": null
+    }
+  ],
+  "allowedMemberCount": 16,
+  "includedMemberCount": 1,
+  "payloadBytes": 4468,
+  "limits": {
+    "prefix": "MODULAR_PREDECESSOR_PUBLIC_V1",
+    "wireBytes": 4194304,
+    "payloadBytes": 2097152,
+    "frameBytes": 6144,
+    "lineBytes": 12000,
+    "envelopeBytes": 65536,
+    "jsonReadBytes": 16777216,
+    "totalJsonReadBytes": 33554432,
+    "launcherTextBytes": 65536
+  },
+  "launcherReviewFromThisTransport": "UNRESOLVED_ORIGINAL_NOT_TRANSPORTED",
+  "binaryOrLargeLauncherPolicy": "Original artifact and exact source hash remain authoritative; transport review is UNRESOLVED when complete small text is omitted.",
+  "full90BStatus": "NOT_RUN_NOT_RATIFIED",
+  "supportsProposedLifecyclePair": "UNRATIFIED",
+  "limitsOfClaim": [
+    "A complete transport footer describes only this declared subset, never a complete artifact export or an inspection pass.",
+    "Source statuses, normalized first failure and cleanup are preserved even when the inspection failed.",
+    "Every projection is labelled and bound to the original file bytes, SHA256 and Git blob; omitted fields are not claimed as reviewed.",
+    "Missing or oversized members remain explicitly omitted. No file is truncated and called complete.",
+    "No root review of streams, original files or other artifact members is asserted by this transport.",
+    "Only fixed public evidence paths are readable here; command streams, environment dumps and signed storage URLs are excluded."
+  ]
+}

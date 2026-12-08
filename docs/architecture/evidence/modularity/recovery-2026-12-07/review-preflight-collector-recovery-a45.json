@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-preflight-collector-recovery-source-review",
+  "reviewer": "/root/finish_a45_a46",
+  "status": "APPROVED_FOR_REVIEWED_LINUX_EXECUTION",
+  "runtime": "NOT_RUN",
+  "findings": [],
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "productTree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "qualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+    "qualificationTree": "fb585f985bb1855bcc7e5c1f96ebc334838afe40",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a"
+    ],
+    "branch": "modular-predecessor-recheck",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "singleWorkflowAddition": true,
+    "mode": "100644",
+    "treeChain": [
+      {
+        "tree": "fb585f985bb1855bcc7e5c1f96ebc334838afe40",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5ac7565564d3a95baf71e9fbd04925610ec7594a"
+        }
+      },
+      {
+        "tree": "5ac7565564d3a95baf71e9fbd04925610ec7594a",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4"
+        }
+      },
+      {
+        "tree": "751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4",
+        "entry": {
+          "path": "modular-predecessor-inspect.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+          "size": 146075
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "key": "node",
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+      "bytes": 90610,
+      "mode": "100644"
+    },
+    {
+      "key": "config",
+      "blob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+      "sha256": "ec4896327d80f96ec898721d0fcaa48c39da90dc2f62877f62dbf71df434b27d",
+      "bytes": 10848,
+      "mode": "100644"
+    },
+    {
+      "key": "workflow",
+      "blob": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+      "sha256": "3fc9cf59773de3b528c1e220bfe96ad20435544a572d2e4f9d52098f7e6406c2",
+      "bytes": 146075,
+      "mode": "100644"
+    },
+    {
+      "key": "schema",
+      "blob": "980306032590c86589148410bd6fe5f237497859",
+      "sha256": "665ce4f053de0befdef60d9485c77fbc7d2d51425ec118f46057ffacede91e38",
+      "bytes": 12110,
+      "mode": "100644"
+    },
+    {
+      "key": "manifest",
+      "blob": "9ccb4be61992657224a10c3a50a8a34685da06a7",
+      "sha256": "7c96a37abc4643c5d9cfaf7f637e9db8d81f72c29ea04584fc3ad39f13e8ef0a",
+      "bytes": 104293,
+      "mode": "100644"
+    }
+  ],
+  "priorTransportReview": {
+    "blob": "07ce53b75dcfa8b18edc7c2f6f38736377f65126",
+    "carrier": "6037ca34090dc10149f39b7642b1d3e6a17f38e4",
+    "scope": "Static public transport delta; preserved byte-for-byte by this correction."
+  },
+  "priorFailure": {
+    "run": 47970249292,
+    "attempt": 1,
+    "job": 147154225617,
+    "qualification": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+    "diagnosis": "102f914d9283ea3e906db811b6a1c118d90e9d2e",
+    "carrier": "0dd2d4a1a878d2ff125dbd6354030d08d7459ce9",
+    "firstFailure": "ACTUAL_Q_HEAD",
+    "phase": "source-admission",
+    "assetsQualified": 0,
+    "cleanupSourceVerification": false,
+    "retained": true
+  },
+  "primary": {
+    "repository": "nodejs/node",
+    "ref": "v24.15.0",
+    "path": "lib/internal/child_process.js",
+    "blob": "86f051edc8a49939b7af4c1f62770143f398ad82",
+    "sha256": "0c2e2cc568bb1651aec25c8a9c7178380dfde9b4ac772b02c6286536ee4986b1",
+    "bytes": 32304,
+    "sites": [
+      "298-304",
+      "318-331"
+    ],
+    "readViaMcp": true,
+    "executedLocally": false
+  },
+  "inversions": {
+    "node": {
+      "before": "0135a90892cce9392487fdfb3f17035dae96a595",
+      "after": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "line": "    const streams = Promise.all([collect(child.stdout, false), collect(child.stderr, true)]);\n",
+      "anchor": "  let result, commandError = null;\n  try {\n",
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    "config": {
+      "before": "6d622f2c8f02f33a8787dee8ecf81bea4b72af73",
+      "after": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+      "onlyBranch": "modular-predecessor-recheck",
+      "inverseExact": true
+    },
+    "workflow": {
+      "before": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+      "after": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+      "exactInverse": true,
+      "derivedShaChanges": 2,
+      "pushBranchOnly": true,
+      "restoredPayloadIds": [
+        "payload-0-0",
+        "payload-0-1",
+        "payload-0-2",
+        "payload-0-3",
+        "payload-0-4",
+        "payload-0-5",
+        "payload-0-6",
+        "payload-0-7",
+        "payload-2-0"
+      ],
+      "actualChangedSteps": [
+        {
+          "index": 3,
+          "id": "payload-0-0",
+          "name": "Materialize inspect.mjs part 1",
+          "beforeSha256": "452592fe29d50527951a02f8cb3155bbd3453f894d915c87a77f8614807b0cd1",
+          "afterSha256": "3f33c753cfe6377f719018934b6d8a4f9d2be4a3831166e366c1fdf0f694bcd8"
+        },
+        {
+          "index": 14,
+          "id": "payload-2-0",
+          "name": "Materialize config.json part 1",
+          "beforeSha256": "1a7163fe4282a7ba6a8d0094e2e91dcec4ae1f6cd664ae3bfca5a5bfb61082fa",
+          "afterSha256": "3559a242182e7131f5c285c02c3b21f699d4e617e57006fa13c36ed3f33bc665"
+        },
+        {
+          "index": 15,
+          "id": "verify-helpers",
+          "name": "Verify helper bytes and parse their syntax",
+          "beforeSha256": "b44b7df22458aede64697b14612b62be31e2a1297d6ccfac615d500d17f99361",
+          "afterSha256": "3cf1f9dafd38cb4ce8b4d6cdc9e9a54dc27f09324318af15cd4d947cca856f77"
+        }
+      ]
+    },
+    "schema": {
+      "before": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8",
+      "after": "980306032590c86589148410bd6fe5f237497859",
+      "edits": [
+        {
+          "field": "implementation.nodeBlob",
+          "before": "0135a90892cce9392487fdfb3f17035dae96a595",
+          "after": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+        },
+        {
+          "field": "implementation.workflowBlob",
+          "before": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+          "after": "c6477b283d7449ad428cf03e521fa5d175a6de42"
+        },
+        {
+          "field": "implementation.qualification",
+          "before": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+          "after": "99b0ab0581ce930838896ded4aabd1e9c242fcd0"
+        }
+      ],
+      "inverseExact": true
+    }
+  },
+  "runLengths": [
+    {
+      "step": "Create owned temporary reader directories",
+      "characters": 539,
+      "bytes": 539
+    },
+    {
+      "step": "Materialize inspect.mjs part 1",
+      "characters": 12246,
+      "bytes": 12246
+    },
+    {
+      "step": "Materialize inspect.mjs part 2",
+      "characters": 12238,
+      "bytes": 12238
+    },
+    {
+      "step": "Materialize inspect.mjs part 3",
+      "characters": 12240,
+      "bytes": 12240
+    },
+    {
+      "step": "Materialize inspect.mjs part 4",
+      "characters": 12157,
+      "bytes": 12157
+    },
+    {
+      "step": "Materialize inspect.mjs part 5",
+      "characters": 12214,
+      "bytes": 12214
+    },
+    {
+      "step": "Materialize inspect.mjs part 6",
+      "characters": 12184,
+      "bytes": 12184
+    },
+    {
+      "step": "Materialize inspect.mjs part 7",
+      "characters": 12191,
+      "bytes": 12191
+    },
+    {
+      "step": "Materialize inspect.mjs part 8",
+      "characters": 7132,
+      "bytes": 7132
+    },
+    {
+      "step": "Materialize archive-data.py part 1",
+      "characters": 12182,
+      "bytes": 12182
+    },
+    {
+      "step": "Materialize archive-data.py part 2",
+      "characters": 12192,
+      "bytes": 12192
+    },
+    {
+      "step": "Materialize archive-data.py part 3",
+      "characters": 4950,
+      "bytes": 4950
+    },
+    {
+      "step": "Materialize config.json part 1",
+      "characters": 11097,
+      "bytes": 11097
+    },
+    {
+      "step": "Verify helper bytes and parse their syntax",
+      "characters": 732,
+      "bytes": 732
+    },
+    {
+      "step": "Install independent system data readers",
+      "characters": 125,
+      "bytes": 125
+    },
+    {
+      "step": "Inspect original predecessor assets as data",
+      "characters": 162,
+      "bytes": 162
+    },
+    {
+      "step": "Require independent teardown and original source preservation",
+      "characters": 166,
+      "bytes": 166
+    },
+    {
+      "step": "Require complete inspection without ratifying the lifecycle pair",
+      "characters": 163,
+      "bytes": 163
+    }
+  ],
+  "verification": {
+    "dataChecks": [
+      {
+        "id": "single-stream-declaration-before",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "single-stream-declaration-after",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "single-try-anchor",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "node-forward-only-relocation",
+        "passed": true,
+        "detail": {
+          "before": "0135a90892cce9392487fdfb3f17035dae96a595",
+          "after": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+        }
+      },
+      {
+        "id": "node-inverse-exact",
+        "passed": true,
+        "detail": {
+          "blob": "0135a90892cce9392487fdfb3f17035dae96a595",
+          "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f",
+          "bytes": 90610,
+          "mode": "100644"
+        }
+      },
+      {
+        "id": "collect-before-post-spawn-await",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "config-branch-one-literal",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "config-forward-only-branch",
+        "passed": true,
+        "detail": {
+          "before": "6d622f2c8f02f33a8787dee8ecf81bea4b72af73",
+          "after": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf"
+        }
+      },
+      {
+        "id": "config-inverse-exact",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-0",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-1",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-2",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-3",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-4",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-5",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-6",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-0-7",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-1-0",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-1-1",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-1-2",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "heredoc-payload-2-0",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "payload-exact-inspect.mjs",
+        "passed": true,
+        "detail": {
+          "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+          "bytes": 90610
+        }
+      },
+      {
+        "id": "payload-exact-archive-data.py",
+        "passed": true,
+        "detail": {
+          "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+          "bytes": 28565
+        }
+      },
+      {
+        "id": "payload-exact-config.json",
+        "passed": true,
+        "detail": {
+          "blob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+          "sha256": "ec4896327d80f96ec898721d0fcaa48c39da90dc2f62877f62dbf71df434b27d",
+          "bytes": 10848
+        }
+      },
+      {
+        "id": "exact-new-push-trigger",
+        "passed": true,
+        "detail": {
+          "push": {
+            "branches": [
+              "modular-predecessor-recheck"
+            ]
+          }
+        }
+      },
+      {
+        "id": "node-verification-sha-one",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "config-verification-sha-one",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "workflow-whole-inverse",
+        "passed": true,
+        "detail": {
+          "before": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+          "after": "c6477b283d7449ad428cf03e521fa5d175a6de42"
+        }
+      },
+      {
+        "id": "run-bodies-within-bound",
+        "passed": true,
+        "detail": {
+          "max": 12246
+        }
+      },
+      {
+        "id": "direct-single-parent",
+        "passed": true,
+        "detail": {
+          "q": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+          "tree": "fb585f985bb1855bcc7e5c1f96ebc334838afe40"
+        }
+      },
+      {
+        "id": "single-workflow-addition",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "noncommand-source-exact",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "schema-whole-inverse-only-three-bindings",
+        "passed": true,
+        "detail": {
+          "edits": [
+            {
+              "field": "implementation.nodeBlob",
+              "before": "0135a90892cce9392487fdfb3f17035dae96a595",
+              "after": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+            },
+            {
+              "field": "implementation.workflowBlob",
+              "before": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+              "after": "c6477b283d7449ad428cf03e521fa5d175a6de42"
+            },
+            {
+              "field": "implementation.qualification",
+              "before": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+              "after": "99b0ab0581ce930838896ded4aabd1e9c242fcd0"
+            }
+          ]
+        }
+      },
+      {
+        "id": "entire-public-transport-block-preserved",
+        "passed": true,
+        "detail": {
+          "blob": "78503c67e886fc9a5d1f331b4e96ce233221e144"
+        }
+      },
+      {
+        "id": "collector-full-error-handling-preserved",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "fail-never-rethrows-and-first-error-preserved",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "actual-only-three-step-bodies",
+        "passed": true,
+        "detail": [
+          {
+            "index": 3,
+            "id": "payload-0-0",
+            "name": "Materialize inspect.mjs part 1",
+            "beforeSha256": "452592fe29d50527951a02f8cb3155bbd3453f894d915c87a77f8614807b0cd1",
+            "afterSha256": "3f33c753cfe6377f719018934b6d8a4f9d2be4a3831166e366c1fdf0f694bcd8"
+          },
+          {
+            "index": 14,
+            "id": "payload-2-0",
+            "name": "Materialize config.json part 1",
+            "beforeSha256": "1a7163fe4282a7ba6a8d0094e2e91dcec4ae1f6cd664ae3bfca5a5bfb61082fa",
+            "afterSha256": "3559a242182e7131f5c285c02c3b21f699d4e617e57006fa13c36ed3f33bc665"
+          },
+          {
+            "index": 15,
+            "id": "verify-helpers",
+            "name": "Verify helper bytes and parse their syntax",
+            "beforeSha256": "b44b7df22458aede64697b14612b62be31e2a1297d6ccfac615d500d17f99361",
+            "afterSha256": "3cf1f9dafd38cb4ce8b4d6cdc9e9a54dc27f09324318af15cd4d947cca856f77"
+          }
+        ]
+      },
+      {
+        "id": "manifest-current-Q-tree-parent",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "manifest-current-hashes",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "manifest-prior-failure-preserved",
+        "passed": true,
+        "detail": {
+          "run": 47970249292,
+          "attempt": 1,
+          "job": 147154225617
+        }
+      },
+      {
+        "id": "manifest-primary-source-exact",
+        "passed": true,
+        "detail": {}
+      },
+      {
+        "id": "q-tree-mode-blob-size",
+        "passed": true,
+        "detail": [
+          {
+            "tree": "fb585f985bb1855bcc7e5c1f96ebc334838afe40",
+            "entry": {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5ac7565564d3a95baf71e9fbd04925610ec7594a"
+            }
+          },
+          {
+            "tree": "5ac7565564d3a95baf71e9fbd04925610ec7594a",
+            "entry": {
+              "path": "workflows",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4"
+            }
+          },
+          {
+            "tree": "751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4",
+            "entry": {
+              "path": "modular-predecessor-inspect.yml",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+              "size": 146075
+            }
+          }
+        ]
+      },
+      {
+        "id": "full-source-rehash-node",
+        "passed": true,
+        "detail": {
+          "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+          "bytes": 90610
+        }
+      },
+      {
+        "id": "full-source-rehash-config",
+        "passed": true,
+        "detail": {
+          "blob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+          "sha256": "ec4896327d80f96ec898721d0fcaa48c39da90dc2f62877f62dbf71df434b27d",
+          "bytes": 10848
+        }
+      },
+      {
+        "id": "full-source-rehash-workflow",
+        "passed": true,
+        "detail": {
+          "blob": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+          "sha256": "3fc9cf59773de3b528c1e220bfe96ad20435544a572d2e4f9d52098f7e6406c2",
+          "bytes": 146075
+        }
+      },
+      {
+        "id": "full-source-rehash-schema",
+        "passed": true,
+        "detail": {
+          "blob": "980306032590c86589148410bd6fe5f237497859",
+          "sha256": "665ce4f053de0befdef60d9485c77fbc7d2d51425ec118f46057ffacede91e38",
+          "bytes": 12110
+        }
+      },
+      {
+        "id": "full-source-rehash-manifest",
+        "passed": true,
+        "detail": {
+          "blob": "9ccb4be61992657224a10c3a50a8a34685da06a7",
+          "sha256": "7c96a37abc4643c5d9cfaf7f637e9db8d81f72c29ea04584fc3ad39f13e8ef0a",
+          "bytes": 104293
+        }
+      }
+    ],
+    "semanticChecks": [
+      {
+        "id": "causal-repair",
+        "basis": "The failed Linux run's three git exit0/zero-byte results align with Node24.15 flushStdio draining untouched streams after exit. Starting collectors before processIdentity/save removes that post-spawn asynchronous gap.",
+        "method": "independent static source reasoning",
+        "passed": true
+      },
+      {
+        "id": "collect-before-any-postspawn-await",
+        "basis": "After spawn, completion listeners, collect definition and try entry are synchronous. Both collect calls start before the first processIdentity/save await; the original completion and stream awaits remain.",
+        "method": "independent static source reasoning",
+        "passed": true
+      },
+      {
+        "id": "early-rejection-handling",
+        "basis": "The full collect loop, counter checks and file writes are caught; catch invokes fail. fail stores firstError with ??= and catches kill errors without rethrowing. Both async collector promises therefore settle without an unobserved rejection during identity/save, and the existing post-completion firstError throw preserves failure propagation.",
+        "method": "independent static source reasoning",
+        "passed": true
+      },
+      {
+        "id": "no-empty-output-bypass",
+        "basis": "No fallback, expected-value substitution or skipped source comparison was added. ACTUAL_Q_HEAD and cleanup HEAD assertions remain exact.",
+        "method": "independent static source reasoning",
+        "passed": true
+      },
+      {
+        "id": "limits-and-cleanup-preserved",
+        "basis": "Whole Node inverse establishes unchanged output caps, deadlines, command allowlist, expected exits, process ownership, timers, mandatory cleanup and first-failure recording.",
+        "method": "independent static source reasoning",
+        "passed": true
+      },
+      {
+        "id": "failed-evidence-preserved",
+        "basis": "The first failed run, actual artifact, complete public envelope and projected receipt remain referenced. The new exact branch is distinct; no old-ref force/delete or retry was performed by author/reviewer.",
+        "method": "independent static source reasoning",
+        "passed": true
+      },
+      {
+        "id": "transport-and-claims-preserved",
+        "basis": "Public transport block and Python are byte-identical to prior independent review07ce; schema changes only three source bindings. No complete-artifact, launcher-safe, lifecycle-pair or full90B pass is created.",
+        "method": "independent static source reasoning",
+        "passed": true
+      }
+    ],
+    "total": 54,
+    "allPassed": true,
+    "noSourceOrProductFunctionInvoked": true,
+    "noLocalRuntimeReproduction": true
+  },
+  "limitsOfApproval": [
+    "Approval is for the exact reviewed source/Q; root must perform live admission and launch.",
+    "The new run must still prove real source identity, original metadata/assets/readers, budgets and full cleanup.",
+    "The original failed run remains authoritative evidence of the collector defect, without qualification of any predecessor asset.",
+    "No product, helper, reader or command was executed outside Linux Actions; no ref or dispatch was changed by this reviewer.",
+    "No raw job log or private-value digest is included."
+  ]
+}

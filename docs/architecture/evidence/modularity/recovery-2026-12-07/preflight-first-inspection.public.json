@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "scope": "PUBLIC_PROJECTION_ONLY",
+  "sourcePath": "inspection-receipt.json",
+  "source": {
+    "bytes": 3959,
+    "sha256": "9ac07ac0ab707010eec698bcbd532daf124f5a50fd5844e1b21cefc5933ad27e",
+    "gitBlob": "88972ca18dda046968ac7c323a7fbf631e446c50"
+  },
+  "completeOriginal": false,
+  "rawCommandStreamsExported": false,
+  "data": {
+    "schemaVersion": 1,
+    "kind": "predecessor-artifact-data-inspection",
+    "status": "FAILED",
+    "phase": "mandatory-cleanup",
+    "started": "2026-12-08T02:23:14.708Z",
+    "finished": "2026-12-08T02:23:14.726Z",
+    "configSha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb",
+    "sourceProductExecuted": false,
+    "inspectedAssetsExecuted": false,
+    "supportsProposedLifecyclePair": "UNRATIFIED",
+    "full90BStatus": "NOT_RUN_NOT_RATIFIED",
+    "cleanupComplete": false,
+    "readersIncludingCleanupMs": null,
+    "identity": {
+      "q": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+      "run": 47970249292,
+      "attempt": 1
+    },
+    "budgets": {
+      "jobMs": 1200000,
+      "metadataMs": 30000,
+      "acquisitionMs": 720000,
+      "readersMs": 300000,
+      "readerMs": 60000,
+      "metadataBytes": 2097152,
+      "assetBytes": 536870912,
+      "readerOutputBytes": 33554432,
+      "readerStderrBytes": 262144,
+      "evidenceBytes": 134217728,
+      "journeyRetries": 0
+    },
+    "failure": {
+      "code": "ACTUAL_Q_HEAD",
+      "phase": "source-admission",
+      "time": "2026-12-08T02:23:14.716Z"
+    },
+    "failures": [
+      {
+        "code": "ACTUAL_Q_HEAD",
+        "phase": "source-admission",
+        "time": "2026-12-08T02:23:14.716Z"
+      },
+      {
+        "code": "CHECKOUT_HEAD_CHANGED",
+        "phase": "cleanup-tracked-checkout",
+        "time": "2026-12-08T02:23:14.720Z"
+      },
+      {
+        "code": "CLEANUP_INCOMPLETE",
+        "phase": "cleanup",
+        "time": "2026-12-08T02:23:14.725Z"
+      },
+      {
+        "code": "CHECKOUT_HEAD_CHANGED",
+        "phase": "cleanup-tracked-checkout",
+        "time": "2026-12-08T02:23:14.779Z"
+      },
+      {
+        "code": "CLEANUP_INCOMPLETE",
+        "phase": "cleanup",
+        "time": "2026-12-08T02:23:14.784Z"
+      }
+    ],
+    "compatibility": null,
+    "verifiedAssetCount": 0,
+    "dataSectionsPresent": {
+      "schemas": false,
+      "cli": false,
+      "debian": false,
+      "rpm": false,
+      "appimage": false
+    },
+    "sourcePins": [],
+    "commandResults": [
+      {
+        "number": 1,
+        "executable": "/usr/bin/git",
+        "phase": "source-admission",
+        "started": 1796696594710,
+        "individualLimitMs": 60000,
+        "exited": true,
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "elapsedMs": 6,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "gone": true
+      },
+      {
+        "number": 2,
+        "executable": "/usr/bin/git",
+        "phase": "mandatory-cleanup",
+        "started": 1796696594718,
+        "individualLimitMs": 60000,
+        "exited": true,
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "elapsedMs": 2,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "gone": true
+      },
+      {
+        "number": 3,
+        "executable": "/usr/bin/git",
+        "phase": "mandatory-cleanup",
+        "started": 1796696594770,
+        "individualLimitMs": 60000,
+        "exited": true,
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "signal": null,
+        "elapsedMs": 9,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "gone": true
+      }
+    ],
+    "cleanupAttempts": [
+      {
+        "started": "2026-12-08T02:23:14.717Z",
+        "finished": "2026-12-08T02:23:14.725Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": false,
+        "helpersUnchanged": true
+      },
+      {
+        "started": "2026-12-08T02:23:14.769Z",
+        "finished": "2026-12-08T02:23:14.784Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": false,
+        "helpersUnchanged": true
+      }
+    ],
+    "projectionOmissions": [
+      "Command argv",
+      "Command stdout/stderr content",
+      "Environment values",
+      "Unlisted receipt fields",
+      "Duplicated payload/launcher data"
+    ],
+    "scope": "Explicit public projection; not the complete original inspection receipt."
+  }
+}

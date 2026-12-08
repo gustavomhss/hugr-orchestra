@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "status": "PROPOSED_FOR_BOUNDED_NAVIGATION_FREEZE_NOT_AUTHORED",
+  "source": {
+    "commit": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f"
+  },
+  "scope": {
+    "writers": 2,
+    "literalReplacements": 3,
+    "sourceEditsApplied": false,
+    "productWritesAuthorisedByThisProposal": false,
+    "runtimeOrPermissionChange": false,
+    "otherBytesMustRemainExact": true
+  },
+  "writers": [
+    {
+      "preimage": {
+        "path": "modules/specialists/archie/README.md",
+        "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+        "sha256": "5c6e97374ae4151f55a111792389d89edc99e32ccd9859351d4247fbaa6f8392",
+        "bytes": 1624,
+        "mode": "100644"
+      },
+      "changes": [
+        {
+          "before": "`archie-work-package` and `archie-workflow`, each a tree of `SKILL.md` nodes. This is an asset module, not a published",
+          "after": "`archie-work-package`, `archie-workflow` and `archie-hook`, each a tree of `SKILL.md` nodes. This is an asset module, not a published",
+          "reason": "Name the fourth root already declared by the native seat.",
+          "beforeLine": 4,
+          "afterLineCount": 1,
+          "beforeLineCount": 1,
+          "byteDelta": 15
+        },
+        {
+          "before": "lists the three roots in `seat.skills`.",
+          "after": "lists the four roots in `seat.skills`.",
+          "reason": "Match the four existing seat entry roots.",
+          "beforeLine": 10,
+          "afterLineCount": 1,
+          "beforeLineCount": 1,
+          "byteDelta": -1
+        }
+      ],
+      "evidence": [
+        {
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+          "sha256": "f97d80a5651821e8153a836984f0026fb3d6ea7b05920ac4be3fc3f2a6cf21c0",
+          "bytes": 1584,
+          "mode": "100644"
+        },
+        {
+          "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+          "blob": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8",
+          "sha256": "1c596a3254f394e11a5ef78788bae856c718f7a9f9c3d17a30c28d2e71b19f91",
+          "bytes": 3710,
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "preimage": {
+        "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+        "blob": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+        "sha256": "6065998706aa20e06a6ceb35bffe280cba2cc94e3547ece3f25913836bcaa481",
+        "bytes": 4449,
+        "mode": "100644"
+      },
+      "changes": [
+        {
+          "before": "- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the\n  shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its",
+          "after": "- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`), `lucy-lens` and\n  `lucy-audit`, plus the shared `team-stack`. The host scopes each review Session to its",
+          "reason": "Describe the shipped audit root as current while preserving the following scope and prompt guidance.",
+          "beforeLine": 49,
+          "afterLineCount": 2,
+          "beforeLineCount": 2,
+          "byteDelta": -35
+        }
+      ],
+      "evidence": [
+        {
+          "path": "modules/maestro/coordination/src/seats/lucy.ts",
+          "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+          "sha256": "c158b857b46abe225495d80919b2ba93a04004099ea03c478ba225c95ede8790",
+          "bytes": 1138,
+          "mode": "100644"
+        },
+        {
+          "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+          "blob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+          "sha256": "d2d42c5a1ece5c9990ac76e720aafceecfd7dae16b59acc605dab0e95ea033c7",
+          "bytes": 525,
+          "mode": "100644"
+        }
+      ]
+    }
+  ],
+  "findingBasis": [
+    "Archie currently declares archie-plan, archie-work-package, archie-workflow and archie-hook. Both its seat definition and the hook root are present in the same pinned tree.",
+    "Lucy currently declares lucy-review, lucy-lens, lucy-audit and the shared team-stack. Its maintenance paragraph still describes lucy-audit as a future phase.",
+    "The shared Team README names an actual consumer without claiming that consumer is exclusive; no change is proposed there."
+  ],
+  "requiredBeforeAuthorship": "Coordinator freeze of these exact two writers and replacement strings; revalidate preimages at that freeze.",
+  "qualification": {
+    "kind": "navigation-only static review",
+    "required": [
+      "each old literal appears once",
+      "the three replacements are the entire diff",
+      "full inverse restores both preimage byte streams",
+      "the four target evidence blobs remain unchanged"
+    ],
+    "productExecutionRequired": false
+  },
+  "limits": [
+    "No product source or runtime behavior is altered by this proposal.",
+    "No archive, deletion, restoration or global 90-C closure is authorised."
+  ]
+}
