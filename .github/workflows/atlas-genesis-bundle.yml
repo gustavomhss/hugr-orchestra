@@ -23,7 +23,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
       - name: Test registry and portable install
-        run: bun test packages/core/test/atlas-genesis-configuration.test.ts packages/core/test/atlas-genesis-bundle.test.ts modules/atlas/boundary/test/genesis-knowledge.test.ts
+        run: |
+          (cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)
+          (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)
       - name: Typecheck affected workspaces
         run: |
           bun run --cwd packages/core typecheck
