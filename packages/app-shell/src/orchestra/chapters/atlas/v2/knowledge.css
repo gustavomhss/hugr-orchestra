@@ -255,8 +255,8 @@
   font-size: var(--atv-meta);
   font-variant-numeric: tabular-nums;
 }
-.atk-filter-row > button:hover,
-.atk-tabs > button:hover {
+.atk-filter-row > button:hover:where(:not(:disabled)),
+.atk-tabs > button:hover:where(:not(:disabled)) {
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
@@ -268,6 +268,11 @@
   background: var(--mx-modal);
   box-shadow: var(--mx-card-shadow);
   font-weight: 550;
+}
+.atk-filter-row > button:active:not(:disabled),
+.atk-tabs > button:active:not(:disabled) {
+  background: var(--orchestra-overlay-pressed);
+  border-color: var(--mx-rim);
 }
 .atk-tabs {
   gap: 8px;
@@ -303,7 +308,8 @@
   font: inherit;
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.atlas-v2 .atk-fact-open:focus-visible {
+.atlas-v2 .atk-fact-open:focus-visible,
+.atlas-v2 .atk-collection > .atk-task-row:focus-visible {
   /* Full-width rows keep the keyboard ring inside the collection's rounded clip. */
   outline-offset: calc(-1 * (var(--atv-focus) + var(--atv-hairline)));
   border-radius: var(--orchestra-radius-md);

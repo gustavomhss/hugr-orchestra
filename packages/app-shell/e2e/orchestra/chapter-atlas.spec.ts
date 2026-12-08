@@ -384,3 +384,29 @@ test("a failed reasoning read says so and offers a retry", async ({ page, atlas 
     .map((response) => response.status)).toEqual([500, 200])
 })
 
+test("Genesis distinguishes an unsupported reader from an unconfigured workspace", async ({ page, atlas }) => {
+  atlas.setGenesis({ status: 404, body: { error: "Not Found" } })
+  await openAtlas(page)
+  await page.goto("/orchestra/atlas/explore?surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
+  const main = page.locator(".atlas-main")
+  await expect(main.getByRole("alert")).toHaveText("This server does not provide the Genesis library reader.")
+  await expect(main).toContainText("Update or restart Orchestra to use an approved Genesis corpus.")
+  await expect(main).not.toContainText("No approved Genesis corpus is configured for this workspace.")
+})
+
+test("Genesis exposes a safe verification reason without rendering documents", async ({ page, atlas }) => {
+  const reason = "Genesis carrier returned a different generation"
+  atlas.setGenesis({
+    status: 503,
+    body: { _tag: "ServiceUnavailableError", message: reason },
+  })
+  await openAtlas(page)
+  await page.goto("/orchestra/atlas/explore?surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
+  const main = page.locator(".atlas-main")
+  await expect(main.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
+  await expect(main).toContainText(reason)
+  await expect(main).toContainText("No Genesis document was shown because verification did not complete.")
+  await expect(main.locator("summary")).toHaveCount(0)
+  await expect(main.getByRole("button", { name: "Try again" })).toBeVisible()
+})
+
