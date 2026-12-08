@@ -143,16 +143,17 @@ async function keychainKey(fallback: string, signal: AbortSignal) {
 export const initializeFileKey = (requested: string, create = true) => Effect.scoped(Effect.gen(function* () {
   const directory = yield* Effect.try({ try: () => {
     const parent = path.dirname(path.resolve(requested))
-    const existed = existsSync(parent)
-    if (create) mkdirSync(parent, { recursive: true, mode: 0o700 })
+    // Recursive mkdir reports whether this call actually created the path. Unlike a preceding existsSync probe, that
+    // result cannot misclassify a directory that another actor creates between the check and the mkdir operation.
+    const created = create && mkdirSync(parent, { recursive: true, mode: 0o700 }) !== undefined
     const canonical = realpathSync(parent)
     const info = lstatSync(canonical)
     if (!info.isDirectory()) throw new Error("Credential key directory must be a directory")
     if (process.platform === "win32") {
-      // A newly created app data directory is made stable immediately. An existing directory is never silently
-      // rewritten: it must already grant access only to the account, LocalSystem and local Administrators.
-      if (existed) assertWindowsPrivatePath(canonical, "directory")
-      else protectWindowsPrivatePath(canonical, "directory")
+      // A directory created by this call is made stable immediately. A pre-existing or concurrently created directory
+      // is never silently rewritten: it must already grant access only to the account, LocalSystem and Administrators.
+      if (created) protectWindowsPrivatePath(canonical, "directory")
+      else assertWindowsPrivatePath(canonical, "directory")
     } else if (info.uid !== process.getuid?.() || (info.mode & 0o022) !== 0) {
       throw new Error("Credential key directory must be owned by your user and not writable by group or others")
     }
@@ -161,14 +162,21 @@ export const initializeFileKey = (requested: string, create = true) => Effect.sc
   const file = path.join(directory, path.basename(requested))
   const locks = path.join(directory, ".credential-key-locks")
   yield* Effect.try({ try: () => {
-    const existed = existsSync(locks)
-    mkdirSync(locks, { recursive: true, mode: 0o700 })
+    let created = false
+    try {
+      // The parent is already canonical and present, so a non-recursive mkdir gives an atomic created-vs-existing
+      // decision. EEXIST means the path must be validated before any ACL is rewritten.
+      mkdirSync(locks, { mode: 0o700 })
+      created = true
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error
+    }
     const info = lstatSync(locks)
     if (!info.isDirectory()) throw new Error("Credential key lock directory must be a directory")
     if (process.platform === "win32") {
       // Validate before hardening an existing path, so an attacker-owned or broadly shared directory is never repaired
       // in place and then trusted. The protected DACL also gives a staged key private ACLs before bytes are written.
-      if (existed) assertWindowsPrivatePath(locks, "directory")
+      if (!created) assertWindowsPrivatePath(locks, "directory")
       protectWindowsPrivatePath(locks, "directory")
     } else if (info.uid !== process.getuid?.() || (info.mode & 0o077) !== 0) {
       throw new Error("Credential key lock directory must be private")
