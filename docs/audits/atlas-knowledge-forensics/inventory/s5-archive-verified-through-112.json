@@ -1,0 +1,2570 @@
+{
+  "method": "Pinned Git blobs, exact UTF-8 wrapper SHA-256, strict canonical base64, decoded length/digest and metadata. Streaming SHA-256 compression state over aligned ordered archive parts; three standard vectors, split-stream and base64 self-tests passed. Central directory parsed from verified final parts; not ZIP member extraction.",
+  "sourceInventoryBlob": "5ec32446fb6012ee11ef568fb8d5e3bc86ffc56d",
+  "previousReceiptBlob": "3fd2f3416912195da8f387574537ef8647d140bd",
+  "start": 96,
+  "end": 112,
+  "totalBytes": 2679664,
+  "state": null,
+  "archiveDigest": "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b",
+  "expectedArchiveDigest": "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b",
+  "status": "EXACT_ARCHIVE",
+  "rows": [
+    {
+      "file": "bundle-097.json",
+      "ordinal": 97,
+      "gitBlob": "fc66bba4a4b29cacbfd1ba2eea73e5baf4e494df",
+      "encodedSha256": "ba46e128e1b1bdb885fa644110172e88beb841c5d23c58c62d8c5b83febb5af1",
+      "decodedSha256": "74460c7f258478eeeaf452914e09a490e92b9a321861a010d1ed266226b0242e",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-098.json",
+      "ordinal": 98,
+      "gitBlob": "77d893c8ad093fccf203202c9b861778afeefd12",
+      "encodedSha256": "1c1ced51c71c3121101973dc572f56e43bafba64ceed5ed8355abdabb89b4475",
+      "decodedSha256": "4aaf1bebf954b140ab5cf629bbf2ab403924b24f6cf918003f33f6b1d4f335cf",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-099.json",
+      "ordinal": 99,
+      "gitBlob": "bb930f14091a843b36911c6b1cf84990f64bc042",
+      "encodedSha256": "deb862a066212ba51f93c046bf3e64ba06fc4ec09489c6700ab2e4b94dd56136",
+      "decodedSha256": "dcf1e9521cbc92bd2acc3a4854626d1a4919d5d046a7b2fe1d170aaae9cae4ac",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-100.json",
+      "ordinal": 100,
+      "gitBlob": "65a1af30d2c20c8a6a7a79fe2013441069f2c686",
+      "encodedSha256": "fc699893b83982211dbb1e3a03f0bc5937a6098b33f02ac01270df74554ee5f7",
+      "decodedSha256": "32efd6ece5be6a7b7573fbcb034cee490a4fc56b0bafe15bb0ec4c80fd5acc0c",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-101.json",
+      "ordinal": 101,
+      "gitBlob": "bcd95d4abd41da248b7caaac521ee455dd1aa800",
+      "encodedSha256": "bad2471e3f5d128a1e4cd2ed01a2446ab1e2a8131a65c364b67f7d866e57d8d6",
+      "decodedSha256": "f99c2d36562ee03aea905fe89bdae6441fa1f02912d8f996621aac5ab1b7b41b",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-102.json",
+      "ordinal": 102,
+      "gitBlob": "af1dd287632ba3ffec64f64132fb14cb9044e6bb",
+      "encodedSha256": "b25331fbf557967c49e9395d2cd9ceec582c6178e2df76d3d64ee757347bb74e",
+      "decodedSha256": "1332b63141eeae57f156c4c31569f60a5b695627169074e46d841e2facc48be6",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-103.json",
+      "ordinal": 103,
+      "gitBlob": "0014b68923f154a0c4c569cdd90cedbfdb1fcaef",
+      "encodedSha256": "98a18605ffa830e921f3b3819eab6248d46c66143acdf9896dcf5d5c7612c2a1",
+      "decodedSha256": "e65a1f7bfba3b2615dc40f5313ddba64fab82574fe53df8153800f761d8fa354",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-104.json",
+      "ordinal": 104,
+      "gitBlob": "201225f564771ee1c9af3533f9f8fa61073019e6",
+      "encodedSha256": "e0fd89a9f7d546dfb3f7cf283753fb5830e4a0a56fa08b3550d53f9b0f7abf58",
+      "decodedSha256": "ce045335469b8417e55d0912cad867fc587c199f0f4f003e2c5c514f65e7b46a",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-105.json",
+      "ordinal": 105,
+      "gitBlob": "096bee3c58dd26efaecbbfb4b2d7ab48eb651e1b",
+      "encodedSha256": "e146eb564482219245c15c47fc8a5bfd44a153569bb30fe1a43b65ce9faa7e8d",
+      "decodedSha256": "8e61eddf83a2322f87e237e10e6f7a8b12dce10432f07116700c07eda0851f34",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-106.json",
+      "ordinal": 106,
+      "gitBlob": "99c13d3c8f23e9229bb0960d96ab050f4f64372c",
+      "encodedSha256": "1a9e81085f37fe997affb7888f585fdcd562a8ca1a09d016cdd6867150c04748",
+      "decodedSha256": "df3587b5aa0c0282e97d9b9b267bde44b7fabf501c7e34c184758164f60fd8c8",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-107.json",
+      "ordinal": 107,
+      "gitBlob": "5b0a81f266c44685637a100e48f826cb15628edc",
+      "encodedSha256": "71d0990f73dbd5846de96eaad9a3d71ac82c58855f237c5ee1bd813d54fd5079",
+      "decodedSha256": "87fb709d6bb2136cb5b5b7ecbf9a9e3c7a467caac675318264ed701139650305",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-108.json",
+      "ordinal": 108,
+      "gitBlob": "c68f53ca815aa3ead7ad5b7bd1dbfdbaad3f259e",
+      "encodedSha256": "e65e6520c2338362be9246861a47a912a2156c41749d97b81725b90ab977d4f8",
+      "decodedSha256": "9fff8fb60e12bf37bd1338110c070d2643cdff63d2d96cc47a5419d4d0b77730",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-109.json",
+      "ordinal": 109,
+      "gitBlob": "1cf9015cd6c20624758798818175a9b574c21c0d",
+      "encodedSha256": "097036f2d2496ae740b9ec87fab974995e804e42b6d6fa22cfb7b4e15353721f",
+      "decodedSha256": "6bcdfc6cfe87a04b15189c82b059214bc0cfe2005439b72df5ebc8b777b1e9d5",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-110.json",
+      "ordinal": 110,
+      "gitBlob": "38b681ae78de91c74536304be19fc57542a532f0",
+      "encodedSha256": "c0d322beca13cae7ddfed688949ec5e1132d85e86195a5768a733b7ba509797c",
+      "decodedSha256": "ec604c788127c458103b6016367db4b591a6119bb9b5a08b467f3b32a223bcf1",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-111.json",
+      "ordinal": 111,
+      "gitBlob": "5d3c5cc8a4a6512e1244bf6a718ace97457fd5c8",
+      "encodedSha256": "0f5080a3f425268166ee850d76f68f369eb141e48624feb7527de10db03ae291",
+      "decodedSha256": "9ce6c28e7afe8b68733c294ff3910548cc4a2de8567671d8d223f9f2bf42156b",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-112.json",
+      "ordinal": 112,
+      "gitBlob": "603dd282987682caf896388733ea386c82654fce",
+      "encodedSha256": "9b6529a2ac4afa6817ee005f8997e1e7934208fedeeb81183473b17acbe89f3b",
+      "decodedSha256": "281b5e988beb8b0e5c91cbb070ebfba0b5bb6f9d3210c755bf061b63849d4680",
+      "decodedBytes": 15664,
+      "status": "EXACT"
+    }
+  ],
+  "centralDirectory": {
+    "status": "EXACT_COUNT_SAFE_CENTRAL_DIRECTORY",
+    "count": 300,
+    "expectedCount": 300,
+    "offset": 2633475,
+    "size": 46167,
+    "issues": [],
+    "memberBytes": 9517376,
+    "members": [
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/maintenance-operation.mjs",
+        "method": 8,
+        "crc32": "f6debd90",
+        "compressedBytes": 5955,
+        "uncompressedBytes": 22091,
+        "localHeaderOffset": 0
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/l2-cli-approved.body",
+        "method": 8,
+        "crc32": "423ccef1",
+        "compressedBytes": 2984,
+        "uncompressedBytes": 6305,
+        "localHeaderOffset": 6096
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/l3-cli-omni-impact-approved.body",
+        "method": 8,
+        "crc32": "d6c13575",
+        "compressedBytes": 2687,
+        "uncompressedBytes": 6058,
+        "localHeaderOffset": 9248
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/l4-cli-omni-maintenance-approved.body",
+        "method": 8,
+        "crc32": "93016c0b",
+        "compressedBytes": 3054,
+        "uncompressedBytes": 6518,
+        "localHeaderOffset": 12115
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c17-requalified.body",
+        "method": 8,
+        "crc32": "644bb750",
+        "compressedBytes": 18390,
+        "uncompressedBytes": 59921,
+        "localHeaderOffset": 15354
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c18-requalified.body",
+        "method": 8,
+        "crc32": "8ec97745",
+        "compressedBytes": 8726,
+        "uncompressedBytes": 28603,
+        "localHeaderOffset": 33917
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c20-requalified.body",
+        "method": 8,
+        "crc32": "5c1e4f02",
+        "compressedBytes": 20958,
+        "uncompressedBytes": 66095,
+        "localHeaderOffset": 42816
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c21-requalified.body",
+        "method": 8,
+        "crc32": "91140284",
+        "compressedBytes": 22167,
+        "uncompressedBytes": 70205,
+        "localHeaderOffset": 63947
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c23-requalified.body",
+        "method": 8,
+        "crc32": "44506158",
+        "compressedBytes": 32799,
+        "uncompressedBytes": 101774,
+        "localHeaderOffset": 86287
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c24-requalified.body",
+        "method": 8,
+        "crc32": "f17421fa",
+        "compressedBytes": 30653,
+        "uncompressedBytes": 86546,
+        "localHeaderOffset": 119259
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c25-requalified.body",
+        "method": 8,
+        "crc32": "7158622d",
+        "compressedBytes": 32803,
+        "uncompressedBytes": 85234,
+        "localHeaderOffset": 150085
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c27-requalified.body",
+        "method": 8,
+        "crc32": "63fd4a84",
+        "compressedBytes": 13146,
+        "uncompressedBytes": 29205,
+        "localHeaderOffset": 183061
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c29-requalified.body",
+        "method": 8,
+        "crc32": "3559efd2",
+        "compressedBytes": 13305,
+        "uncompressedBytes": 40754,
+        "localHeaderOffset": 196380
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c30-v4.body",
+        "method": 8,
+        "crc32": "41f3f2b2",
+        "compressedBytes": 12755,
+        "uncompressedBytes": 37214,
+        "localHeaderOffset": 209858
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c31-v5.body",
+        "method": 8,
+        "crc32": "d4bd3f28",
+        "compressedBytes": 19848,
+        "uncompressedBytes": 66883,
+        "localHeaderOffset": 222777
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c33-01.body",
+        "method": 8,
+        "crc32": "9e5e9eba",
+        "compressedBytes": 6633,
+        "uncompressedBytes": 47846,
+        "localHeaderOffset": 242789
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c33-02.body",
+        "method": 8,
+        "crc32": "017ffba8",
+        "compressedBytes": 7606,
+        "uncompressedBytes": 41158,
+        "localHeaderOffset": 249586
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c34-01.body",
+        "method": 8,
+        "crc32": "8058fdbb",
+        "compressedBytes": 4520,
+        "uncompressedBytes": 50720,
+        "localHeaderOffset": 257356
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c34-02.body",
+        "method": 8,
+        "crc32": "0d30293a",
+        "compressedBytes": 1234,
+        "uncompressedBytes": 3513,
+        "localHeaderOffset": 262040
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c35-shard-01.body",
+        "method": 8,
+        "crc32": "3b3fb53e",
+        "compressedBytes": 5254,
+        "uncompressedBytes": 56519,
+        "localHeaderOffset": 263438
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c35-shard-02.body",
+        "method": 8,
+        "crc32": "94e171a9",
+        "compressedBytes": 1663,
+        "uncompressedBytes": 6199,
+        "localHeaderOffset": 268862
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c37-01-delta.body",
+        "method": 8,
+        "crc32": "96c7f03b",
+        "compressedBytes": 8096,
+        "uncompressedBytes": 21690,
+        "localHeaderOffset": 270695
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c37-02-delta.body",
+        "method": 8,
+        "crc32": "9ba91809",
+        "compressedBytes": 14798,
+        "uncompressedBytes": 97978,
+        "localHeaderOffset": 278961
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c37-unchanged-accepted-only.body",
+        "method": 8,
+        "crc32": "d0014e4d",
+        "compressedBytes": 9491,
+        "uncompressedBytes": 27615,
+        "localHeaderOffset": 293929
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c38-01-delta.body",
+        "method": 8,
+        "crc32": "251ddb2d",
+        "compressedBytes": 3596,
+        "uncompressedBytes": 13603,
+        "localHeaderOffset": 303605
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c38-02-delta.body",
+        "method": 8,
+        "crc32": "1afbf5cb",
+        "compressedBytes": 5058,
+        "uncompressedBytes": 17403,
+        "localHeaderOffset": 307371
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c38-unchanged-accepted-only.body",
+        "method": 8,
+        "crc32": "4c7d9dcf",
+        "compressedBytes": 9163,
+        "uncompressedBytes": 28054,
+        "localHeaderOffset": 312599
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/composite-oracles-unchanged-custody.json",
+        "method": 8,
+        "crc32": "7ab27712",
+        "compressedBytes": 2163,
+        "uncompressedBytes": 15481,
+        "localHeaderOffset": 321947
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/maintenance-input.md",
+        "method": 8,
+        "crc32": "59c00ac2",
+        "compressedBytes": 91,
+        "uncompressedBytes": 104,
+        "localHeaderOffset": 324291
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/native-final-82-custody-verified.json",
+        "method": 8,
+        "crc32": "6bc24662",
+        "compressedBytes": 132156,
+        "uncompressedBytes": 855839,
+        "localHeaderOffset": 324543
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c17/J1.body",
+        "method": 8,
+        "crc32": "8f1adc3b",
+        "compressedBytes": 1331,
+        "uncompressedBytes": 2623,
+        "localHeaderOffset": 456877
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c17/J2.body",
+        "method": 8,
+        "crc32": "4e08b5bb",
+        "compressedBytes": 1195,
+        "uncompressedBytes": 2299,
+        "localHeaderOffset": 458381
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c17/complete-review-packet.json",
+        "method": 8,
+        "crc32": "53caeea0",
+        "compressedBytes": 45140,
+        "uncompressedBytes": 144715,
+        "localHeaderOffset": 459749
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c18/J1.body",
+        "method": 8,
+        "crc32": "a9ee7cae",
+        "compressedBytes": 1072,
+        "uncompressedBytes": 2019,
+        "localHeaderOffset": 505082
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c18/J2.body",
+        "method": 8,
+        "crc32": "23627015",
+        "compressedBytes": 1201,
+        "uncompressedBytes": 2366,
+        "localHeaderOffset": 506327
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c18/complete-review-packet.json",
+        "method": 8,
+        "crc32": "9fb1e495",
+        "compressedBytes": 19638,
+        "uncompressedBytes": 64634,
+        "localHeaderOffset": 507701
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c20/J1.body",
+        "method": 8,
+        "crc32": "7f913a66",
+        "compressedBytes": 893,
+        "uncompressedBytes": 1719,
+        "localHeaderOffset": 527532
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c20/J2.body",
+        "method": 8,
+        "crc32": "136cd411",
+        "compressedBytes": 793,
+        "uncompressedBytes": 1536,
+        "localHeaderOffset": 528598
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c20/history-index.json",
+        "method": 8,
+        "crc32": "cf74ea26",
+        "compressedBytes": 560,
+        "uncompressedBytes": 2036,
+        "localHeaderOffset": 529564
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c20/review-packet.json",
+        "method": 8,
+        "crc32": "36a2c55b",
+        "compressedBytes": 29285,
+        "uncompressedBytes": 96173,
+        "localHeaderOffset": 530308
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-01-J1.body",
+        "method": 8,
+        "crc32": "f1da1939",
+        "compressedBytes": 992,
+        "uncompressedBytes": 1953,
+        "localHeaderOffset": 559777
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-01-J2.body",
+        "method": 8,
+        "crc32": "c84240b2",
+        "compressedBytes": 1130,
+        "uncompressedBytes": 2222,
+        "localHeaderOffset": 560954
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-02-J1.body",
+        "method": 8,
+        "crc32": "dd8aae36",
+        "compressedBytes": 1008,
+        "uncompressedBytes": 2014,
+        "localHeaderOffset": 562269
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-02-J2.body",
+        "method": 8,
+        "crc32": "295c82e7",
+        "compressedBytes": 1193,
+        "uncompressedBytes": 2428,
+        "localHeaderOffset": 563462
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-delta-01-1-J1.body",
+        "method": 8,
+        "crc32": "798e2c29",
+        "compressedBytes": 691,
+        "uncompressedBytes": 1259,
+        "localHeaderOffset": 564840
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-delta-01-1-J2.body",
+        "method": 8,
+        "crc32": "7c96fd38",
+        "compressedBytes": 801,
+        "uncompressedBytes": 1450,
+        "localHeaderOffset": 565724
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-delta-02-1-J1.body",
+        "method": 8,
+        "crc32": "71220525",
+        "compressedBytes": 934,
+        "uncompressedBytes": 1790,
+        "localHeaderOffset": 566718
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c21/omni-c21-delta-02-1-J2.body",
+        "method": 8,
+        "crc32": "88e8c160",
+        "compressedBytes": 876,
+        "uncompressedBytes": 1650,
+        "localHeaderOffset": 567845
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c23/J1.body",
+        "method": 8,
+        "crc32": "0a3fc611",
+        "compressedBytes": 972,
+        "uncompressedBytes": 1959,
+        "localHeaderOffset": 568914
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c23/J2.body",
+        "method": 8,
+        "crc32": "cc5c504a",
+        "compressedBytes": 943,
+        "uncompressedBytes": 1873,
+        "localHeaderOffset": 570059
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c23/history-index.json",
+        "method": 8,
+        "crc32": "3e5f8086",
+        "compressedBytes": 693,
+        "uncompressedBytes": 3006,
+        "localHeaderOffset": 571175
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c23/review-packet.json",
+        "method": 8,
+        "crc32": "4b74d34c",
+        "compressedBytes": 28939,
+        "uncompressedBytes": 82092,
+        "localHeaderOffset": 572052
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c24/J1.body",
+        "method": 8,
+        "crc32": "cd6dc79a",
+        "compressedBytes": 766,
+        "uncompressedBytes": 1430,
+        "localHeaderOffset": 601175
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c24/J2.body",
+        "method": 8,
+        "crc32": "3dcecb10",
+        "compressedBytes": 921,
+        "uncompressedBytes": 1804,
+        "localHeaderOffset": 602114
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c24/history-index.json",
+        "method": 8,
+        "crc32": "82e1ba7f",
+        "compressedBytes": 551,
+        "uncompressedBytes": 2051,
+        "localHeaderOffset": 603208
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c24/review-packet.json",
+        "method": 8,
+        "crc32": "815ea2d2",
+        "compressedBytes": 39790,
+        "uncompressedBytes": 112607,
+        "localHeaderOffset": 603943
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c25/J1.body",
+        "method": 8,
+        "crc32": "b648f14b",
+        "compressedBytes": 967,
+        "uncompressedBytes": 1922,
+        "localHeaderOffset": 643917
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c25/J2.body",
+        "method": 8,
+        "crc32": "c932905b",
+        "compressedBytes": 1186,
+        "uncompressedBytes": 2316,
+        "localHeaderOffset": 645057
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c25/history-index.json",
+        "method": 8,
+        "crc32": "0dc48a2c",
+        "compressedBytes": 655,
+        "uncompressedBytes": 3009,
+        "localHeaderOffset": 646416
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c25/review-packet.json",
+        "method": 8,
+        "crc32": "052a9919",
+        "compressedBytes": 51320,
+        "uncompressedBytes": 135694,
+        "localHeaderOffset": 647255
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c27/omni-c27-01-J1.body",
+        "method": 8,
+        "crc32": "396daf76",
+        "compressedBytes": 1156,
+        "uncompressedBytes": 2344,
+        "localHeaderOffset": 698759
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c27/omni-c27-01-J2.body",
+        "method": 8,
+        "crc32": "bc7f95aa",
+        "compressedBytes": 895,
+        "uncompressedBytes": 1751,
+        "localHeaderOffset": 700100
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c27/omni-c27-02-J1.body",
+        "method": 8,
+        "crc32": "6bab1b9a",
+        "compressedBytes": 811,
+        "uncompressedBytes": 1461,
+        "localHeaderOffset": 701180
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c27/omni-c27-02-J2.body",
+        "method": 8,
+        "crc32": "a8dd3e53",
+        "compressedBytes": 740,
+        "uncompressedBytes": 1354,
+        "localHeaderOffset": 702176
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c27/omni-c27-exact-delta-J1.body",
+        "method": 8,
+        "crc32": "9dfdcd69",
+        "compressedBytes": 842,
+        "uncompressedBytes": 1560,
+        "localHeaderOffset": 703101
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c27/omni-c27-exact-delta-J2.body",
+        "method": 8,
+        "crc32": "39d69f51",
+        "compressedBytes": 872,
+        "uncompressedBytes": 1604,
+        "localHeaderOffset": 704137
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c29/J1.body",
+        "method": 8,
+        "crc32": "bf719b0c",
+        "compressedBytes": 733,
+        "uncompressedBytes": 1333,
+        "localHeaderOffset": 705203
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c29/J2.body",
+        "method": 8,
+        "crc32": "7839e4a8",
+        "compressedBytes": 1132,
+        "uncompressedBytes": 2193,
+        "localHeaderOffset": 706109
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c29/complete-review-packet.json",
+        "method": 8,
+        "crc32": "4d4b37cc",
+        "compressedBytes": 29696,
+        "uncompressedBytes": 99865,
+        "localHeaderOffset": 707414
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-omni-c30-delta-01-J1.body",
+        "method": 8,
+        "crc32": "706a6969",
+        "compressedBytes": 961,
+        "uncompressedBytes": 1822,
+        "localHeaderOffset": 737303
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-omni-c30-delta-01-J2.body",
+        "method": 8,
+        "crc32": "374ae2ca",
+        "compressedBytes": 1055,
+        "uncompressedBytes": 2078,
+        "localHeaderOffset": 738476
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-omni-c30-delta-02-J1.body",
+        "method": 8,
+        "crc32": "6e674aa4",
+        "compressedBytes": 1302,
+        "uncompressedBytes": 2744,
+        "localHeaderOffset": 739743
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-omni-c30-delta-02-J2.body",
+        "method": 8,
+        "crc32": "7bc30a3f",
+        "compressedBytes": 1381,
+        "uncompressedBytes": 3136,
+        "localHeaderOffset": 741257
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-omni-c30-delta-03-J1.body",
+        "method": 8,
+        "crc32": "627e9bff",
+        "compressedBytes": 1044,
+        "uncompressedBytes": 2054,
+        "localHeaderOffset": 742850
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-omni-c30-delta-03-J2.body",
+        "method": 8,
+        "crc32": "2f224c72",
+        "compressedBytes": 1014,
+        "uncompressedBytes": 2080,
+        "localHeaderOffset": 744106
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-v3-omni-c30-v3-J1.body",
+        "method": 8,
+        "crc32": "8dcfcd68",
+        "compressedBytes": 1221,
+        "uncompressedBytes": 2539,
+        "localHeaderOffset": 745332
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-v3-omni-c30-v3-J2.body",
+        "method": 8,
+        "crc32": "455f4aa2",
+        "compressedBytes": 1300,
+        "uncompressedBytes": 2747,
+        "localHeaderOffset": 746762
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-v4-omni-c30-v4-J1.body",
+        "method": 8,
+        "crc32": "0e57d0ba",
+        "compressedBytes": 925,
+        "uncompressedBytes": 1718,
+        "localHeaderOffset": 748271
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-v4-omni-c30-v4-J2.body",
+        "method": 8,
+        "crc32": "80ef9648",
+        "compressedBytes": 1135,
+        "uncompressedBytes": 2358,
+        "localHeaderOffset": 749405
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-delta-middle-30-v4-omni-c30-v4-packet.json",
+        "method": 8,
+        "crc32": "27ad0413",
+        "compressedBytes": 8734,
+        "uncompressedBytes": 29557,
+        "localHeaderOffset": 750749
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-omni-rest-06-omni-c30-01-J1.body",
+        "method": 8,
+        "crc32": "a3622512",
+        "compressedBytes": 1330,
+        "uncompressedBytes": 2928,
+        "localHeaderOffset": 759696
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-omni-rest-06-omni-c30-01-J2.body",
+        "method": 8,
+        "crc32": "52039a7f",
+        "compressedBytes": 1251,
+        "uncompressedBytes": 2665,
+        "localHeaderOffset": 761229
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-omni-rest-06-omni-c30-02-J1.body",
+        "method": 8,
+        "crc32": "86e15e31",
+        "compressedBytes": 943,
+        "uncompressedBytes": 1885,
+        "localHeaderOffset": 762683
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c30/wave-omni-rest-06-omni-c30-02-J2.body",
+        "method": 8,
+        "crc32": "887acd00",
+        "compressedBytes": 796,
+        "uncompressedBytes": 1560,
+        "localHeaderOffset": 763829
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v4-renewed-omni-c31-s1-v4-exact-J1.body",
+        "method": 8,
+        "crc32": "1ef92cb4",
+        "compressedBytes": 1691,
+        "uncompressedBytes": 3575,
+        "localHeaderOffset": 764828
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v4-renewed-omni-c31-s1-v4-exact-J2.body",
+        "method": 8,
+        "crc32": "e5a9b3c1",
+        "compressedBytes": 1749,
+        "uncompressedBytes": 3663,
+        "localHeaderOffset": 766739
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v4-renewed-omni-c31-s2-v4-exact-J1.body",
+        "method": 8,
+        "crc32": "8d9b8005",
+        "compressedBytes": 1264,
+        "uncompressedBytes": 2512,
+        "localHeaderOffset": 768708
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v4-renewed-omni-c31-s2-v4-exact-J2.body",
+        "method": 8,
+        "crc32": "64b860e8",
+        "compressedBytes": 1303,
+        "uncompressedBytes": 2582,
+        "localHeaderOffset": 770192
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v5-omni-c31-v5-narrow-J1.body",
+        "method": 8,
+        "crc32": "19fabc05",
+        "compressedBytes": 1112,
+        "uncompressedBytes": 2175,
+        "localHeaderOffset": 771715
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v5-omni-c31-v5-narrow-J2.body",
+        "method": 8,
+        "crc32": "aa64da93",
+        "compressedBytes": 1039,
+        "uncompressedBytes": 1996,
+        "localHeaderOffset": 773037
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c31/wave-delta-c31-v5-omni-c31-v5-narrow-packet.json",
+        "method": 8,
+        "crc32": "7746e88d",
+        "compressedBytes": 28023,
+        "uncompressedBytes": 102123,
+        "localHeaderOffset": 774286
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c33-01/J1.body",
+        "method": 8,
+        "crc32": "2667c027",
+        "compressedBytes": 1099,
+        "uncompressedBytes": 2145,
+        "localHeaderOffset": 802523
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c33-01/J2.body",
+        "method": 8,
+        "crc32": "cb3aefac",
+        "compressedBytes": 1044,
+        "uncompressedBytes": 1985,
+        "localHeaderOffset": 803798
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c33-01/review-packet.json",
+        "method": 8,
+        "crc32": "0011ccc7",
+        "compressedBytes": 17830,
+        "uncompressedBytes": 118940,
+        "localHeaderOffset": 805018
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c33-02/J1.body",
+        "method": 8,
+        "crc32": "afb7e128",
+        "compressedBytes": 834,
+        "uncompressedBytes": 1535,
+        "localHeaderOffset": 823035
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c33-02/J2.body",
+        "method": 8,
+        "crc32": "754e591b",
+        "compressedBytes": 865,
+        "uncompressedBytes": 1590,
+        "localHeaderOffset": 824045
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c33-02/review-packet.json",
+        "method": 8,
+        "crc32": "04342eed",
+        "compressedBytes": 12980,
+        "uncompressedBytes": 64034,
+        "localHeaderOffset": 825086
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c34-01/J1.body",
+        "method": 8,
+        "crc32": "d6adc5ef",
+        "compressedBytes": 1003,
+        "uncompressedBytes": 1943,
+        "localHeaderOffset": 838253
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c34-01/J2.body",
+        "method": 8,
+        "crc32": "1520570b",
+        "compressedBytes": 813,
+        "uncompressedBytes": 1475,
+        "localHeaderOffset": 839432
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c34-01/review-packet.json",
+        "method": 8,
+        "crc32": "9a1db2b4",
+        "compressedBytes": 10326,
+        "uncompressedBytes": 82050,
+        "localHeaderOffset": 840421
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c34-02/J1.body",
+        "method": 8,
+        "crc32": "9ca34afa",
+        "compressedBytes": 757,
+        "uncompressedBytes": 1423,
+        "localHeaderOffset": 850934
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c34-02/J2.body",
+        "method": 8,
+        "crc32": "9d1cd409",
+        "compressedBytes": 743,
+        "uncompressedBytes": 1373,
+        "localHeaderOffset": 851867
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c34-02/review-packet.json",
+        "method": 8,
+        "crc32": "85c0ad86",
+        "compressedBytes": 3373,
+        "uncompressedBytes": 10178,
+        "localHeaderOffset": 852786
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c35-01/final-J1.body",
+        "method": 8,
+        "crc32": "84f5cd85",
+        "compressedBytes": 845,
+        "uncompressedBytes": 1574,
+        "localHeaderOffset": 856346
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c35-01/final-J2.body",
+        "method": 8,
+        "crc32": "5c27514e",
+        "compressedBytes": 862,
+        "uncompressedBytes": 1624,
+        "localHeaderOffset": 857373
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c35-01/review-packet.json",
+        "method": 8,
+        "crc32": "60812b3b",
+        "compressedBytes": 7684,
+        "uncompressedBytes": 52939,
+        "localHeaderOffset": 858417
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c35-02/final-J1.body",
+        "method": 8,
+        "crc32": "5e3eca24",
+        "compressedBytes": 774,
+        "uncompressedBytes": 1450,
+        "localHeaderOffset": 866288
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c35-02/final-J2.body",
+        "method": 8,
+        "crc32": "e5b878cd",
+        "compressedBytes": 714,
+        "uncompressedBytes": 1248,
+        "localHeaderOffset": 867244
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c35-02/review-packet.json",
+        "method": 8,
+        "crc32": "9097ba56",
+        "compressedBytes": 3384,
+        "uncompressedBytes": 9873,
+        "localHeaderOffset": 868140
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-01/J1.body",
+        "method": 8,
+        "crc32": "dadcb460",
+        "compressedBytes": 918,
+        "uncompressedBytes": 1735,
+        "localHeaderOffset": 871711
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-01/J2.body",
+        "method": 8,
+        "crc32": "36484d16",
+        "compressedBytes": 1061,
+        "uncompressedBytes": 2079,
+        "localHeaderOffset": 872805
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-01/prior-J1.body",
+        "method": 8,
+        "crc32": "3d128cbe",
+        "compressedBytes": 1139,
+        "uncompressedBytes": 2342,
+        "localHeaderOffset": 874042
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-01/prior-J2.body",
+        "method": 8,
+        "crc32": "04368a98",
+        "compressedBytes": 1058,
+        "uncompressedBytes": 2004,
+        "localHeaderOffset": 875363
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-01/review-packet.json",
+        "method": 8,
+        "crc32": "8425874f",
+        "compressedBytes": 21351,
+        "uncompressedBytes": 79119,
+        "localHeaderOffset": 876603
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-02/J1.body",
+        "method": 8,
+        "crc32": "f4298ad9",
+        "compressedBytes": 870,
+        "uncompressedBytes": 1639,
+        "localHeaderOffset": 898141
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-02/J2.body",
+        "method": 8,
+        "crc32": "38a1fc44",
+        "compressedBytes": 893,
+        "uncompressedBytes": 1676,
+        "localHeaderOffset": 899187
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-02/review-packet.json",
+        "method": 8,
+        "crc32": "2b60c412",
+        "compressedBytes": 18914,
+        "uncompressedBytes": 96216,
+        "localHeaderOffset": 900256
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-unchanged-adoption/J1.body",
+        "method": 8,
+        "crc32": "e4080819",
+        "compressedBytes": 1023,
+        "uncompressedBytes": 1978,
+        "localHeaderOffset": 919357
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-unchanged-adoption/J2.body",
+        "method": 8,
+        "crc32": "6d6f2b5b",
+        "compressedBytes": 1084,
+        "uncompressedBytes": 2121,
+        "localHeaderOffset": 920572
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-unchanged-adoption/covariance.json",
+        "method": 8,
+        "crc32": "9827d247",
+        "compressedBytes": 1886,
+        "uncompressedBytes": 5343,
+        "localHeaderOffset": 921848
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-unchanged-adoption/packet.json",
+        "method": 8,
+        "crc32": "be672b2d",
+        "compressedBytes": 13218,
+        "uncompressedBytes": 39760,
+        "localHeaderOffset": 923934
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c37-unchanged-adoption/verified-packet.json",
+        "method": 8,
+        "crc32": "6cdf2484",
+        "compressedBytes": 40578,
+        "uncompressedBytes": 138620,
+        "localHeaderOffset": 937348
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-01/J1.body",
+        "method": 8,
+        "crc32": "8d24268b",
+        "compressedBytes": 752,
+        "uncompressedBytes": 1377,
+        "localHeaderOffset": 978131
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-01/J2.body",
+        "method": 8,
+        "crc32": "845c5363",
+        "compressedBytes": 869,
+        "uncompressedBytes": 1656,
+        "localHeaderOffset": 979059
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-01/prior-J1.body",
+        "method": 8,
+        "crc32": "6b5f82c9",
+        "compressedBytes": 962,
+        "uncompressedBytes": 1771,
+        "localHeaderOffset": 980104
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-01/prior-J2.body",
+        "method": 8,
+        "crc32": "b518e874",
+        "compressedBytes": 847,
+        "uncompressedBytes": 1502,
+        "localHeaderOffset": 981248
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-01/review-packet.json",
+        "method": 8,
+        "crc32": "20bfeb1a",
+        "compressedBytes": 6519,
+        "uncompressedBytes": 20491,
+        "localHeaderOffset": 982277
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-02/J1.body",
+        "method": 8,
+        "crc32": "5188f8c1",
+        "compressedBytes": 1060,
+        "uncompressedBytes": 2205,
+        "localHeaderOffset": 988983
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-02/J2.body",
+        "method": 8,
+        "crc32": "fd93c4de",
+        "compressedBytes": 1108,
+        "uncompressedBytes": 2192,
+        "localHeaderOffset": 990219
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-02/review-packet.json",
+        "method": 8,
+        "crc32": "ab899021",
+        "compressedBytes": 21753,
+        "uncompressedBytes": 102664,
+        "localHeaderOffset": 991503
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-unchanged-adoption/J1.body",
+        "method": 8,
+        "crc32": "8c84196f",
+        "compressedBytes": 1141,
+        "uncompressedBytes": 2192,
+        "localHeaderOffset": 1013443
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-unchanged-adoption/J2.body",
+        "method": 8,
+        "crc32": "2ad819a3",
+        "compressedBytes": 1103,
+        "uncompressedBytes": 2074,
+        "localHeaderOffset": 1014776
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-unchanged-adoption/covariance.json",
+        "method": 8,
+        "crc32": "9827d247",
+        "compressedBytes": 1886,
+        "uncompressedBytes": 5343,
+        "localHeaderOffset": 1016071
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-unchanged-adoption/packet.json",
+        "method": 8,
+        "crc32": "4e4386fd",
+        "compressedBytes": 12670,
+        "uncompressedBytes": 39004,
+        "localHeaderOffset": 1018157
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/omni-requalification/c38-unchanged-adoption/verified-packet.json",
+        "method": 8,
+        "crc32": "14e22fd4",
+        "compressedBytes": 36383,
+        "uncompressedBytes": 126591,
+        "localHeaderOffset": 1031023
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l2-cli/J1.body",
+        "method": 8,
+        "crc32": "de843b12",
+        "compressedBytes": 1071,
+        "uncompressedBytes": 2106,
+        "localHeaderOffset": 1067611
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l2-cli/J2.body",
+        "method": 8,
+        "crc32": "06f8012f",
+        "compressedBytes": 1090,
+        "uncompressedBytes": 2188,
+        "localHeaderOffset": 1068849
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l2-cli/producer.body",
+        "method": 8,
+        "crc32": "ff2ea38e",
+        "compressedBytes": 2402,
+        "uncompressedBytes": 5124,
+        "localHeaderOffset": 1070106
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l2-cli/producer.request.txt",
+        "method": 8,
+        "crc32": "ed3e36d0",
+        "compressedBytes": 3734,
+        "uncompressedBytes": 12383,
+        "localHeaderOffset": 1072681
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l2-cli/review-packet.json",
+        "method": 8,
+        "crc32": "7dfa7355",
+        "compressedBytes": 25265,
+        "uncompressedBytes": 83049,
+        "localHeaderOffset": 1076595
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l3-cli-omni-impact/J1.body",
+        "method": 8,
+        "crc32": "85c7a9c3",
+        "compressedBytes": 1062,
+        "uncompressedBytes": 2127,
+        "localHeaderOffset": 1102038
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l3-cli-omni-impact/J2.body",
+        "method": 8,
+        "crc32": "b01ad5c5",
+        "compressedBytes": 1052,
+        "uncompressedBytes": 2066,
+        "localHeaderOffset": 1103279
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l3-cli-omni-impact/producer.body",
+        "method": 8,
+        "crc32": "4f9514c8",
+        "compressedBytes": 2473,
+        "uncompressedBytes": 5191,
+        "localHeaderOffset": 1104510
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l3-cli-omni-impact/producer.request.txt",
+        "method": 8,
+        "crc32": "ebaf270b",
+        "compressedBytes": 6431,
+        "uncompressedBytes": 16925,
+        "localHeaderOffset": 1107168
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l3-cli-omni-impact/review-packet.json",
+        "method": 8,
+        "crc32": "6f41cd20",
+        "compressedBytes": 24174,
+        "uncompressedBytes": 74946,
+        "localHeaderOffset": 1113791
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l4-cli-omni-maintenance/J1.body",
+        "method": 8,
+        "crc32": "c2c75a88",
+        "compressedBytes": 1032,
+        "uncompressedBytes": 2019,
+        "localHeaderOffset": 1138155
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l4-cli-omni-maintenance/J2.body",
+        "method": 8,
+        "crc32": "2c56400d",
+        "compressedBytes": 1017,
+        "uncompressedBytes": 2068,
+        "localHeaderOffset": 1139371
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l4-cli-omni-maintenance/producer.body",
+        "method": 8,
+        "crc32": "10970f0b",
+        "compressedBytes": 2737,
+        "uncompressedBytes": 5795,
+        "localHeaderOffset": 1140572
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l4-cli-omni-maintenance/producer.request.txt",
+        "method": 8,
+        "crc32": "63e8360c",
+        "compressedBytes": 5747,
+        "uncompressedBytes": 15365,
+        "localHeaderOffset": 1143499
+      },
+      {
+        "name": "corpus/modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/operational/l4-cli-omni-maintenance/review-packet.json",
+        "method": 8,
+        "crc32": "55c76d2d",
+        "compressedBytes": 25463,
+        "uncompressedBytes": 78822,
+        "localHeaderOffset": 1149443
+      },
+      {
+        "name": "ledger/wave-delta-c31-v4-final/omni-c31-s1-v4-exact-J1.json",
+        "method": 8,
+        "crc32": "20946fab",
+        "compressedBytes": 523,
+        "uncompressedBytes": 1155,
+        "localHeaderOffset": 1175101
+      },
+      {
+        "name": "ledger/wave-delta-c31-v4-final/omni-c31-s2-v4-exact-J1.json",
+        "method": 8,
+        "crc32": "ce1869ba",
+        "compressedBytes": 524,
+        "uncompressedBytes": 1155,
+        "localHeaderOffset": 1175713
+      },
+      {
+        "name": "ledger/wave-delta-c31-v4-renewed/omni-c31-s1-v4-exact-J1.json",
+        "method": 8,
+        "crc32": "c991f193",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1176326
+      },
+      {
+        "name": "ledger/wave-delta-c31-v4-renewed/omni-c31-s1-v4-exact-J2.json",
+        "method": 8,
+        "crc32": "4fc3f2d7",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1177048
+      },
+      {
+        "name": "ledger/wave-delta-c31-v4-renewed/omni-c31-s2-v4-exact-J1.json",
+        "method": 8,
+        "crc32": "72f9d139",
+        "compressedBytes": 637,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1177772
+      },
+      {
+        "name": "ledger/wave-delta-c31-v4-renewed/omni-c31-s2-v4-exact-J2.json",
+        "method": 8,
+        "crc32": "ca269108",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1178500
+      },
+      {
+        "name": "ledger/wave-delta-c31-v5/omni-c31-v5-narrow-J1.json",
+        "method": 8,
+        "crc32": "8d292225",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1179225
+      },
+      {
+        "name": "ledger/wave-delta-c31-v5/omni-c31-v5-narrow-J2.json",
+        "method": 8,
+        "crc32": "d3bc2a08",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1179941
+      },
+      {
+        "name": "ledger/wave-delta-c33-c34/omni-c33-shard-01-v3-J1.json",
+        "method": 8,
+        "crc32": "96ad910e",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1180656
+      },
+      {
+        "name": "ledger/wave-delta-c33-c34/omni-c33-shard-01-v3-J2.json",
+        "method": 8,
+        "crc32": "8c97d5f1",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1181374
+      },
+      {
+        "name": "ledger/wave-delta-c33-c34/omni-c34-01-requalified-J1.json",
+        "method": 8,
+        "crc32": "d3234d7d",
+        "compressedBytes": 629,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1182091
+      },
+      {
+        "name": "ledger/wave-delta-c33-c34/omni-c34-01-requalified-J2.json",
+        "method": 8,
+        "crc32": "b9191581",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1182807
+      },
+      {
+        "name": "ledger/wave-delta-c33-c34/omni-c34-02-requalified-J1.json",
+        "method": 8,
+        "crc32": "a7f2a0d1",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1183525
+      },
+      {
+        "name": "ledger/wave-delta-c33-c34/omni-c34-02-requalified-J2.json",
+        "method": 8,
+        "crc32": "6e8d9472",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1184244
+      },
+      {
+        "name": "ledger/wave-delta-high-v4/omni-c37-01-v4-J1.json",
+        "method": 8,
+        "crc32": "d7415548",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1184962
+      },
+      {
+        "name": "ledger/wave-delta-high-v4/omni-c37-01-v4-J2.json",
+        "method": 8,
+        "crc32": "74adca43",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1185673
+      },
+      {
+        "name": "ledger/wave-delta-high-v4/omni-c38-02-v4-J1.json",
+        "method": 8,
+        "crc32": "c422b007",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1186385
+      },
+      {
+        "name": "ledger/wave-delta-high-v4/omni-c38-02-v4-J2.json",
+        "method": 8,
+        "crc32": "6c4390b0",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1187095
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c20-v3-J1.json",
+        "method": 8,
+        "crc32": "7017abe7",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1187804
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c20-v3-J2.json",
+        "method": 8,
+        "crc32": "3a013dea",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1188509
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c23-v3-J1.json",
+        "method": 8,
+        "crc32": "5f7bd07f",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1189216
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c23-v3-J2.json",
+        "method": 8,
+        "crc32": "96a73c4e",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1189923
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c24-v3-J1.json",
+        "method": 8,
+        "crc32": "c57b84a0",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1190630
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c24-v3-J2.json",
+        "method": 8,
+        "crc32": "e5c4b96d",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1191335
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c25-v3-J1.json",
+        "method": 8,
+        "crc32": "fc00bc9a",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1192044
+      },
+      {
+        "name": "ledger/wave-delta-low-v3/omni-c25-v3-J2.json",
+        "method": 8,
+        "crc32": "8c5dec15",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1192753
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c20-full-proof-J1.json",
+        "method": 8,
+        "crc32": "7727f9a0",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1193462
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c20-full-proof-J2.json",
+        "method": 8,
+        "crc32": "194e56bc",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1194175
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c23-full-proof-J1.json",
+        "method": 8,
+        "crc32": "982d3fa1",
+        "compressedBytes": 629,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1194889
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c23-full-proof-J2.json",
+        "method": 8,
+        "crc32": "aa87c6a9",
+        "compressedBytes": 629,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1195600
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c24-full-proof-J1.json",
+        "method": 8,
+        "crc32": "8d3ef983",
+        "compressedBytes": 630,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1196311
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c24-full-proof-J2.json",
+        "method": 8,
+        "crc32": "c4598f70",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1197023
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c25-full-proof-J1.json",
+        "method": 8,
+        "crc32": "bfb609a3",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1197736
+      },
+      {
+        "name": "ledger/wave-delta-low-v4/omni-c25-full-proof-J2.json",
+        "method": 8,
+        "crc32": "89760930",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1198451
+      },
+      {
+        "name": "ledger/wave-delta-middle-30-v3/omni-c30-v3-J1.json",
+        "method": 8,
+        "crc32": "e7d18c98",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1199166
+      },
+      {
+        "name": "ledger/wave-delta-middle-30-v3/omni-c30-v3-J2.json",
+        "method": 8,
+        "crc32": "843a9677",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1199877
+      },
+      {
+        "name": "ledger/wave-delta-middle-30-v4/omni-c30-v4-J1.json",
+        "method": 8,
+        "crc32": "384db1ed",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1200588
+      },
+      {
+        "name": "ledger/wave-delta-middle-30-v4/omni-c30-v4-J2.json",
+        "method": 8,
+        "crc32": "38e0a50a",
+        "compressedBytes": 630,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1201301
+      },
+      {
+        "name": "ledger/wave-delta-middle-31-v3/omni-c31-v3-shard-01-J1.json",
+        "method": 8,
+        "crc32": "194ec23e",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1202011
+      },
+      {
+        "name": "ledger/wave-delta-middle-31-v3/omni-c31-v3-shard-01-J2.json",
+        "method": 8,
+        "crc32": "cafe0e69",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1377,
+        "localHeaderOffset": 1202734
+      },
+      {
+        "name": "ledger/wave-delta-middle-31-v3/omni-c31-v3-shard-02-J1.json",
+        "method": 8,
+        "crc32": "795333ce",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1377,
+        "localHeaderOffset": 1203457
+      },
+      {
+        "name": "ledger/wave-delta-middle-31-v3/omni-c31-v3-shard-02-J2.json",
+        "method": 8,
+        "crc32": "2eabb49b",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1376,
+        "localHeaderOffset": 1204181
+      },
+      {
+        "name": "ledger/wave-l2-cli-v4/l2-cli-v4-J1.json",
+        "method": 8,
+        "crc32": "4aa5cb22",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1204903
+      },
+      {
+        "name": "ledger/wave-l2-cli-v4/l2-cli-v4-J2.json",
+        "method": 8,
+        "crc32": "f1e3c925",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1205605
+      },
+      {
+        "name": "ledger/wave-l2-l4-delta/l2-cli-v2-J1.json",
+        "method": 8,
+        "crc32": "390d68a8",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1206305
+      },
+      {
+        "name": "ledger/wave-l2-l4-delta/l2-cli-v2-J2.json",
+        "method": 8,
+        "crc32": "3068f83c",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1207011
+      },
+      {
+        "name": "ledger/wave-l2-l4-delta/l3-cli-omni-impact-v2-J1.json",
+        "method": 8,
+        "crc32": "8442124a",
+        "compressedBytes": 630,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1207717
+      },
+      {
+        "name": "ledger/wave-l2-l4-delta/l3-cli-omni-impact-v2-J2.json",
+        "method": 8,
+        "crc32": "7be2bca1",
+        "compressedBytes": 637,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1208430
+      },
+      {
+        "name": "ledger/wave-l2-l4-delta/l4-cli-omni-maintenance-v2-J1.json",
+        "method": 8,
+        "crc32": "1f1852b5",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1209150
+      },
+      {
+        "name": "ledger/wave-l2-l4-delta/l4-cli-omni-maintenance-v2-J2.json",
+        "method": 8,
+        "crc32": "712744e0",
+        "compressedBytes": 630,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1209870
+      },
+      {
+        "name": "ledger/wave-l2-l4-v3/l2-cli-mechanically-witnessed-J1.json",
+        "method": 8,
+        "crc32": "3564493c",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1210588
+      },
+      {
+        "name": "ledger/wave-l2-l4-v3/l2-cli-mechanically-witnessed-J2.json",
+        "method": 8,
+        "crc32": "7be18a4d",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1376,
+        "localHeaderOffset": 1211308
+      },
+      {
+        "name": "ledger/wave-l2-l4-v3/l3-cli-omni-impact-mechanically-witnessed-J1.json",
+        "method": 8,
+        "crc32": "6cb6663d",
+        "compressedBytes": 629,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1212031
+      },
+      {
+        "name": "ledger/wave-l2-l4-v3/l3-cli-omni-impact-mechanically-witnessed-J2.json",
+        "method": 8,
+        "crc32": "c04df304",
+        "compressedBytes": 628,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1212760
+      },
+      {
+        "name": "ledger/wave-l2-l4-v3/l4-cli-omni-maintenance-mechanically-witnessed-J1.json",
+        "method": 8,
+        "crc32": "8fa13dbc",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1213488
+      },
+      {
+        "name": "ledger/wave-l2-l4-v3/l4-cli-omni-maintenance-mechanically-witnessed-J2.json",
+        "method": 8,
+        "crc32": "ce57cd37",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1214228
+      },
+      {
+        "name": "ledger/wave-l2-l4/l2-cli-J1.json",
+        "method": 8,
+        "crc32": "81741629",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1214965
+      },
+      {
+        "name": "ledger/wave-l2-l4/l2-cli-J2.json",
+        "method": 8,
+        "crc32": "e99110b9",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1215661
+      },
+      {
+        "name": "ledger/wave-l2-l4/l2-cli-producer.json",
+        "method": 8,
+        "crc32": "f6e41dc1",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1381,
+        "localHeaderOffset": 1216354
+      },
+      {
+        "name": "ledger/wave-l2-l4/l3-cli-omni-impact-J1.json",
+        "method": 8,
+        "crc32": "1d0ddafe",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1217057
+      },
+      {
+        "name": "ledger/wave-l2-l4/l3-cli-omni-impact-J2.json",
+        "method": 8,
+        "crc32": "5cd5151e",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1217764
+      },
+      {
+        "name": "ledger/wave-l2-l4/l3-cli-omni-impact-producer.json",
+        "method": 8,
+        "crc32": "4a44eba3",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1381,
+        "localHeaderOffset": 1218472
+      },
+      {
+        "name": "ledger/wave-l2-l4/l4-cli-omni-maintenance-J1.json",
+        "method": 8,
+        "crc32": "082b5fc2",
+        "compressedBytes": 630,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1219186
+      },
+      {
+        "name": "ledger/wave-l2-l4/l4-cli-omni-maintenance-J2.json",
+        "method": 8,
+        "crc32": "745e6ad4",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1374,
+        "localHeaderOffset": 1219895
+      },
+      {
+        "name": "ledger/wave-l2-l4/l4-cli-omni-maintenance-producer.json",
+        "method": 8,
+        "crc32": "69777909",
+        "compressedBytes": 637,
+        "uncompressedBytes": 1381,
+        "localHeaderOffset": 1220607
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-c37-verified/omni-c37-unchanged-custody-verified-J1.json",
+        "method": 8,
+        "crc32": "89b2f098",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1221329
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-c37-verified/omni-c37-unchanged-custody-verified-J2.json",
+        "method": 8,
+        "crc32": "eccec3ee",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1222073
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-c38-verified/omni-c38-unchanged-custody-verified-J2.json",
+        "method": 8,
+        "crc32": "c207a2c5",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1222818
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-custody/omni-c37-unchanged-custody-J1.json",
+        "method": 8,
+        "crc32": "a472c4fc",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1223565
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-custody/omni-c37-unchanged-custody-J2.json",
+        "method": 8,
+        "crc32": "3dadbe35",
+        "compressedBytes": 637,
+        "uncompressedBytes": 1376,
+        "localHeaderOffset": 1224295
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-custody/omni-c38-unchanged-custody-J1.json",
+        "method": 8,
+        "crc32": "8b2cb2db",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1376,
+        "localHeaderOffset": 1225031
+      },
+      {
+        "name": "ledger/wave-omni-unchanged-custody/omni-c38-unchanged-custody-J2.json",
+        "method": 8,
+        "crc32": "6446d9ab",
+        "compressedBytes": 631,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1225762
+      },
+      {
+        "name": "ledger/wave-runtime-binding-closure-confirmed/runtime-binding-s5-closure-confirmed-J1.json",
+        "method": 8,
+        "crc32": "40f14e8a",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1226492
+      },
+      {
+        "name": "ledger/wave-runtime-binding-closure-confirmed/runtime-binding-s5-closure-confirmed-J2.json",
+        "method": 8,
+        "crc32": "0432715b",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1227247
+      },
+      {
+        "name": "ledger/wave-runtime-binding-closure-records/runtime-binding-s5-closure-records-J1.json",
+        "method": 8,
+        "crc32": "097d11b5",
+        "compressedBytes": 635,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1228000
+      },
+      {
+        "name": "ledger/wave-runtime-binding-closure-records/runtime-binding-s5-closure-records-J2.json",
+        "method": 8,
+        "crc32": "eb043093",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1228751
+      },
+      {
+        "name": "ledger/wave-runtime-binding-confirmed/runtime-binding-s5-confirmed-J1.json",
+        "method": 8,
+        "crc32": "b9d42053",
+        "compressedBytes": 634,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1229499
+      },
+      {
+        "name": "ledger/wave-runtime-binding-confirmed/runtime-binding-s5-confirmed-J2.json",
+        "method": 8,
+        "crc32": "e17738fb",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1230237
+      },
+      {
+        "name": "ledger/wave-runtime-binding/runtime-binding-s5-exact-J1.json",
+        "method": 8,
+        "crc32": "80e0242e",
+        "compressedBytes": 632,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1230973
+      },
+      {
+        "name": "ledger/wave-runtime-binding/runtime-binding-s5-exact-J2.json",
+        "method": 8,
+        "crc32": "61fdca31",
+        "compressedBytes": 633,
+        "uncompressedBytes": 1375,
+        "localHeaderOffset": 1231695
+      },
+      {
+        "name": "operation/closure-state.json",
+        "method": 8,
+        "crc32": "1c98882b",
+        "compressedBytes": 334,
+        "uncompressedBytes": 525,
+        "localHeaderOffset": 1232418
+      },
+      {
+        "name": "operation/closure/reference-custody.json",
+        "method": 8,
+        "crc32": "da3a6022",
+        "compressedBytes": 74104,
+        "uncompressedBytes": 269160,
+        "localHeaderOffset": 1232810
+      },
+      {
+        "name": "operation/reference-custody.json",
+        "method": 8,
+        "crc32": "53038db5",
+        "compressedBytes": 74105,
+        "uncompressedBytes": 269160,
+        "localHeaderOffset": 1306984
+      },
+      {
+        "name": "operation/runtime-closure-mechanical-verification.json",
+        "method": 8,
+        "crc32": "8f312802",
+        "compressedBytes": 35973,
+        "uncompressedBytes": 129317,
+        "localHeaderOffset": 1381151
+      },
+      {
+        "name": "operation/runtime-mechanical-verification.json",
+        "method": 8,
+        "crc32": "f227d27e",
+        "compressedBytes": 35947,
+        "uncompressedBytes": 129136,
+        "localHeaderOffset": 1417208
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/c37-custody-adoption.json",
+        "method": 8,
+        "crc32": "be672b2d",
+        "compressedBytes": 13218,
+        "uncompressedBytes": 39760,
+        "localHeaderOffset": 1453231
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/c37-exact-accepted-only.body",
+        "method": 8,
+        "crc32": "d0014e4d",
+        "compressedBytes": 9491,
+        "uncompressedBytes": 27615,
+        "localHeaderOffset": 1466546
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/c38-custody-adoption.json",
+        "method": 8,
+        "crc32": "4e4386fd",
+        "compressedBytes": 12670,
+        "uncompressedBytes": 39004,
+        "localHeaderOffset": 1476137
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/c38-exact-accepted-only.body",
+        "method": 8,
+        "crc32": "4c7d9dcf",
+        "compressedBytes": 9163,
+        "uncompressedBytes": 28054,
+        "localHeaderOffset": 1488904
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/covariance.json",
+        "method": 8,
+        "crc32": "9827d247",
+        "compressedBytes": 1886,
+        "uncompressedBytes": 5343,
+        "localHeaderOffset": 1498167
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c37-unchanged-custody-J1.body",
+        "method": 8,
+        "crc32": "71350a81",
+        "compressedBytes": 1276,
+        "uncompressedBytes": 2805,
+        "localHeaderOffset": 1500140
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c37-unchanged-custody-J1.request.txt",
+        "method": 8,
+        "crc32": "50106052",
+        "compressedBytes": 14426,
+        "uncompressedBytes": 42514,
+        "localHeaderOffset": 1501522
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c37-unchanged-custody-J2.body",
+        "method": 8,
+        "crc32": "55df2e91",
+        "compressedBytes": 1397,
+        "uncompressedBytes": 3019,
+        "localHeaderOffset": 1516061
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c37-unchanged-custody-J2.request.txt",
+        "method": 8,
+        "crc32": "d9571e1e",
+        "compressedBytes": 14435,
+        "uncompressedBytes": 42538,
+        "localHeaderOffset": 1517564
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c38-unchanged-custody-J1.body",
+        "method": 8,
+        "crc32": "8c84196f",
+        "compressedBytes": 1141,
+        "uncompressedBytes": 2192,
+        "localHeaderOffset": 1532112
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c38-unchanged-custody-J1.request.txt",
+        "method": 8,
+        "crc32": "ec31ba68",
+        "compressedBytes": 13875,
+        "uncompressedBytes": 41758,
+        "localHeaderOffset": 1533359
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c38-unchanged-custody-J2.body",
+        "method": 8,
+        "crc32": "b87932dd",
+        "compressedBytes": 1267,
+        "uncompressedBytes": 2584,
+        "localHeaderOffset": 1547347
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/omni-c38-unchanged-custody-J2.request.txt",
+        "method": 8,
+        "crc32": "b7dc9355",
+        "compressedBytes": 13884,
+        "uncompressedBytes": 41782,
+        "localHeaderOffset": 1548720
+      },
+      {
+        "name": "qualification/wave-omni-unchanged-custody/plan.json",
+        "method": 8,
+        "crc32": "4b24f6b4",
+        "compressedBytes": 367,
+        "uncompressedBytes": 1022,
+        "localHeaderOffset": 1562717
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/binding-confirmation-input.json",
+        "method": 8,
+        "crc32": "de5cb70a",
+        "compressedBytes": 43341,
+        "uncompressedBytes": 152437,
+        "localHeaderOffset": 1563165
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/candidate-witness.json",
+        "method": 8,
+        "crc32": "7c91f6df",
+        "compressedBytes": 16018,
+        "uncompressedBytes": 48012,
+        "localHeaderOffset": 1606620
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/confirmation-oracle.json",
+        "method": 8,
+        "crc32": "6f853e3d",
+        "compressedBytes": 499,
+        "uncompressedBytes": 780,
+        "localHeaderOffset": 1622743
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/criteria-canonical.json",
+        "method": 8,
+        "crc32": "a8d33eef",
+        "compressedBytes": 3973,
+        "uncompressedBytes": 21000,
+        "localHeaderOffset": 1623349
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/entries-canonical.json",
+        "method": 8,
+        "crc32": "c8311515",
+        "compressedBytes": 7063,
+        "uncompressedBytes": 15462,
+        "localHeaderOffset": 1627428
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/plan.json",
+        "method": 8,
+        "crc32": "c832faf3",
+        "compressedBytes": 302,
+        "uncompressedBytes": 636,
+        "localHeaderOffset": 1634596
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/runtime-binding-s5-closure-confirmed-J1.body",
+        "method": 8,
+        "crc32": "f32cf6c3",
+        "compressedBytes": 1178,
+        "uncompressedBytes": 2267,
+        "localHeaderOffset": 1634990
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/runtime-binding-s5-closure-confirmed-J1.request.txt",
+        "method": 8,
+        "crc32": "b16cc207",
+        "compressedBytes": 44108,
+        "uncompressedBytes": 154290,
+        "localHeaderOffset": 1636295
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/runtime-binding-s5-closure-confirmed-J2.body",
+        "method": 8,
+        "crc32": "3abad59d",
+        "compressedBytes": 1096,
+        "uncompressedBytes": 2020,
+        "localHeaderOffset": 1680537
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-confirmed/runtime-binding-s5-closure-confirmed-J2.request.txt",
+        "method": 8,
+        "crc32": "411e463c",
+        "compressedBytes": 44108,
+        "uncompressedBytes": 154290,
+        "localHeaderOffset": 1681760
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/binding-records.json",
+        "method": 8,
+        "crc32": "7bd322f7",
+        "compressedBytes": 38517,
+        "uncompressedBytes": 150095,
+        "localHeaderOffset": 1726002
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/candidate-witness.json",
+        "method": 8,
+        "crc32": "7c91f6df",
+        "compressedBytes": 16018,
+        "uncompressedBytes": 48012,
+        "localHeaderOffset": 1764620
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/closure-oracle.json",
+        "method": 8,
+        "crc32": "f209670d",
+        "compressedBytes": 431,
+        "uncompressedBytes": 660,
+        "localHeaderOffset": 1780741
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/plan.json",
+        "method": 8,
+        "crc32": "08386535",
+        "compressedBytes": 297,
+        "uncompressedBytes": 603,
+        "localHeaderOffset": 1781272
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/runtime-binding-s5-closure-records-J1.body",
+        "method": 8,
+        "crc32": "2f13a10f",
+        "compressedBytes": 1319,
+        "uncompressedBytes": 2554,
+        "localHeaderOffset": 1781659
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/runtime-binding-s5-closure-records-J1.request.txt",
+        "method": 8,
+        "crc32": "e781067b",
+        "compressedBytes": 39142,
+        "uncompressedBytes": 151828,
+        "localHeaderOffset": 1783101
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/runtime-binding-s5-closure-records-J2.body",
+        "method": 8,
+        "crc32": "f5195e95",
+        "compressedBytes": 1323,
+        "uncompressedBytes": 2685,
+        "localHeaderOffset": 1822373
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure-records/runtime-binding-s5-closure-records-J2.request.txt",
+        "method": 8,
+        "crc32": "573eabde",
+        "compressedBytes": 39142,
+        "uncompressedBytes": 151828,
+        "localHeaderOffset": 1823819
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure/binding-evidence.json",
+        "method": 8,
+        "crc32": "548217dd",
+        "compressedBytes": 27510,
+        "uncompressedBytes": 102236,
+        "localHeaderOffset": 1863091
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure/binding-oracle.json",
+        "method": 8,
+        "crc32": "84639bff",
+        "compressedBytes": 455,
+        "uncompressedBytes": 731,
+        "localHeaderOffset": 1890695
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure/candidate-witness.json",
+        "method": 8,
+        "crc32": "7c91f6df",
+        "compressedBytes": 16018,
+        "uncompressedBytes": 48012,
+        "localHeaderOffset": 1891242
+      },
+      {
+        "name": "qualification/wave-runtime-binding-closure/plan.json",
+        "method": 8,
+        "crc32": "5da09b38",
+        "compressedBytes": 284,
+        "uncompressedBytes": 581,
+        "localHeaderOffset": 1907355
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/binding-confirmation-input.json",
+        "method": 8,
+        "crc32": "bdc691db",
+        "compressedBytes": 46335,
+        "uncompressedBytes": 152598,
+        "localHeaderOffset": 1907721
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/candidate-witness.json",
+        "method": 8,
+        "crc32": "ba4f9105",
+        "compressedBytes": 15972,
+        "uncompressedBytes": 47890,
+        "localHeaderOffset": 1954162
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/confirmation-oracle.json",
+        "method": 8,
+        "crc32": "ffe805dc",
+        "compressedBytes": 499,
+        "uncompressedBytes": 780,
+        "localHeaderOffset": 1970231
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/criteria-canonical.json",
+        "method": 8,
+        "crc32": "bee43055",
+        "compressedBytes": 3937,
+        "uncompressedBytes": 20880,
+        "localHeaderOffset": 1970829
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/entries-canonical.json",
+        "method": 8,
+        "crc32": "4340959a",
+        "compressedBytes": 7066,
+        "uncompressedBytes": 15462,
+        "localHeaderOffset": 1974864
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/plan.json",
+        "method": 8,
+        "crc32": "d7626690",
+        "compressedBytes": 295,
+        "uncompressedBytes": 604,
+        "localHeaderOffset": 1982027
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/runtime-binding-s5-confirmed-J1.body",
+        "method": 8,
+        "crc32": "8aceea1f",
+        "compressedBytes": 1261,
+        "uncompressedBytes": 2438,
+        "localHeaderOffset": 1982406
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/runtime-binding-s5-confirmed-J1.request.txt",
+        "method": 8,
+        "crc32": "2bac01b4",
+        "compressedBytes": 47076,
+        "uncompressedBytes": 154451,
+        "localHeaderOffset": 1983778
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/runtime-binding-s5-confirmed-J2.body",
+        "method": 8,
+        "crc32": "a6773fe4",
+        "compressedBytes": 1211,
+        "uncompressedBytes": 2391,
+        "localHeaderOffset": 2030972
+      },
+      {
+        "name": "qualification/wave-runtime-binding-confirmed/runtime-binding-s5-confirmed-J2.request.txt",
+        "method": 8,
+        "crc32": "d5b8efdc",
+        "compressedBytes": 47076,
+        "uncompressedBytes": 154451,
+        "localHeaderOffset": 2032294
+      },
+      {
+        "name": "qualification/wave-runtime-binding/binding-evidence.json",
+        "method": 8,
+        "crc32": "2b80b70c",
+        "compressedBytes": 27437,
+        "uncompressedBytes": 102109,
+        "localHeaderOffset": 2079488
+      },
+      {
+        "name": "qualification/wave-runtime-binding/binding-oracle.json",
+        "method": 8,
+        "crc32": "9a68d29d",
+        "compressedBytes": 453,
+        "uncompressedBytes": 731,
+        "localHeaderOffset": 2107011
+      },
+      {
+        "name": "qualification/wave-runtime-binding/candidate-witness.json",
+        "method": 8,
+        "crc32": "ba4f9105",
+        "compressedBytes": 15972,
+        "uncompressedBytes": 47890,
+        "localHeaderOffset": 2107548
+      },
+      {
+        "name": "qualification/wave-runtime-binding/plan.json",
+        "method": 8,
+        "crc32": "8f0e2038",
+        "compressedBytes": 281,
+        "uncompressedBytes": 555,
+        "localHeaderOffset": 2123607
+      },
+      {
+        "name": "qualification/wave-runtime-binding/runtime-binding-s5-exact-J1.body",
+        "method": 8,
+        "crc32": "b07fdd0f",
+        "compressedBytes": 879,
+        "uncompressedBytes": 1750,
+        "localHeaderOffset": 2123962
+      },
+      {
+        "name": "qualification/wave-runtime-binding/runtime-binding-s5-exact-J1.request.txt",
+        "method": 8,
+        "crc32": "f9609bd3",
+        "compressedBytes": 28103,
+        "uncompressedBytes": 103913,
+        "localHeaderOffset": 2124938
+      },
+      {
+        "name": "qualification/wave-runtime-binding/runtime-binding-s5-exact-J2.body",
+        "method": 8,
+        "crc32": "afa0ecc1",
+        "compressedBytes": 885,
+        "uncompressedBytes": 1727,
+        "localHeaderOffset": 2153145
+      },
+      {
+        "name": "qualification/wave-runtime-binding/runtime-binding-s5-exact-J2.request.txt",
+        "method": 8,
+        "crc32": "e9642268",
+        "compressedBytes": 28103,
+        "uncompressedBytes": 103913,
+        "localHeaderOffset": 2154127
+      },
+      {
+        "name": "validation/c31-raw-record-comparison.json",
+        "method": 8,
+        "crc32": "33a5d984",
+        "compressedBytes": 242,
+        "uncompressedBytes": 379,
+        "localHeaderOffset": 2182334
+      },
+      {
+        "name": "validation/final-82-custody-restoration-lock.json",
+        "method": 8,
+        "crc32": "170a2b11",
+        "compressedBytes": 68259,
+        "uncompressedBytes": 261312,
+        "localHeaderOffset": 2182647
+      },
+      {
+        "name": "validation/final-82-lock.json",
+        "method": 8,
+        "crc32": "e6155e3b",
+        "compressedBytes": 832,
+        "uncompressedBytes": 2581,
+        "localHeaderOffset": 2250985
+      },
+      {
+        "name": "validation/final-82-restoration-lock.json",
+        "method": 8,
+        "crc32": "69868843",
+        "compressedBytes": 67790,
+        "uncompressedBytes": 258328,
+        "localHeaderOffset": 2251876
+      },
+      {
+        "name": "validation/frozen-request-index.json",
+        "method": 8,
+        "crc32": "512b9fd1",
+        "compressedBytes": 31733,
+        "uncompressedBytes": 176708,
+        "localHeaderOffset": 2319737
+      },
+      {
+        "name": "validation/maintenance-ready-lock.json",
+        "method": 8,
+        "crc32": "fb3cc7be",
+        "compressedBytes": 610,
+        "uncompressedBytes": 1241,
+        "localHeaderOffset": 2351536
+      },
+      {
+        "name": "validation/prepared-final-82-custody.json",
+        "method": 8,
+        "crc32": "66019bef",
+        "compressedBytes": 190539,
+        "uncompressedBytes": 790698,
+        "localHeaderOffset": 2352214
+      },
+      {
+        "name": "validation/receipt-final-82-custody.json",
+        "method": 8,
+        "crc32": "e9050ce1",
+        "compressedBytes": 754,
+        "uncompressedBytes": 1351,
+        "localHeaderOffset": 2542824
+      },
+      {
+        "name": "validation/replay-map.json",
+        "method": 8,
+        "crc32": "68a585e5",
+        "compressedBytes": 81423,
+        "uncompressedBytes": 294373,
+        "localHeaderOffset": 2543648
+      },
+      {
+        "name": "validation/source-coverage.json",
+        "method": 8,
+        "crc32": "bf8fbf8a",
+        "compressedBytes": 6608,
+        "uncompressedBytes": 42852,
+        "localHeaderOffset": 2625127
+      },
+      {
+        "name": "validation/source-partition.json",
+        "method": 8,
+        "crc32": "b8951c81",
+        "compressedBytes": 1617,
+        "uncompressedBytes": 8155,
+        "localHeaderOffset": 2631796
+      }
+    ],
+    "limits": "Central directory only: no independent inflate, CRC, member body hash or local header verification."
+  }
+}
