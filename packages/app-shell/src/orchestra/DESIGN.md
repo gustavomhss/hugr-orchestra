@@ -280,6 +280,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   direction-aware spacing. Long diagnostic text and question labels wrap without compressing their icons.
   The Read inspection card uses its own available width for the metadata grid. Question and permission
   controls wrap in the footer instead of clipping; keep the actual request/reply contracts unchanged.
+  Animated tool counts stay within their digit track even during rapid updates and snap to the correct
+  number with reduced motion. The numeric order is isolated from RTL layout, and inactive animation
+  layers are hidden from assistive technology. A custom scrollbar fits its actual track, never intercepts
+  input while invisible, remains available on touch, and respects reduced-motion keyboard scrolling.
 - **Search and transient surfaces.** The command palette uses a shared 8px search/results inset, 12px group
   headings, compact metadata, and 36px-minimum result rows. Directory suggestions retain at least 28px per row.
   Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact

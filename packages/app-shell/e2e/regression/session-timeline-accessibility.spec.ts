@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
-import { assistantMessage, setupTimeline, shell, textPart, userMessage } from "../performance/timeline-stability/fixture"
+import {
+  assistantMessage, partUpdated, setupTimeline, shell, textPart, toolPart, userMessage,
+} from "../performance/timeline-stability/fixture"
 
 test("space activates a focused timeline button instead of scrolling", async ({ page }) => {
   const shellID = "prt_space_button_shell"
@@ -15,6 +17,36 @@ test("space activates a focused timeline button instead of scrolling", async ({ 
   await trigger.press("Space")
   await expect(trigger).toHaveAttribute("aria-expanded", "true")
   expect(await scroller.evaluate((element) => element.scrollTop)).toBe(before)
+})
+
+test("rapid live tool counts retain visible digits in reduced-motion RTL", async ({ page }, info) => {
+  const read = (count: number) => toolPart(`prt_count_read_${count}`, "read", "completed", { filePath: `src/file-${count}.ts` })
+  const timeline = await setupTimeline(page, {
+    messages: [userMessage(), assistantMessage([read(1)], { completed: false })],
+    locale: "ar",
+    reducedMotion: true,
+  })
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  const count = page.locator('[data-slot="tool-count-summary-item"][data-active="true"] [data-component="animated-number"]')
+  for (let value = 1; value <= 32; value++) {
+    if (value > 1) await timeline.send(partUpdated(read(value)))
+    await expect(count).toHaveAttribute("aria-label", String(value))
+    await expect.poll(() => count.evaluate((element) => {
+      const digits = [...element.querySelectorAll<HTMLElement>('[data-slot="animated-number-digit"]')]
+      return digits.map((digit) => {
+        const bounds = digit.getBoundingClientRect()
+        const center = bounds.top + bounds.height / 2
+        const cell = [...digit.querySelectorAll<HTMLElement>('[data-slot="animated-number-cell"]')].find((candidate) => {
+          const box = candidate.getBoundingClientRect()
+          return box.top <= center && box.bottom > center
+        })
+        return { x: bounds.left, value: cell?.textContent ?? "?" }
+      }).sort((a, b) => a.x - b.x).map((digit) => digit.value).join("")
+    })).toBe(String(value))
+  }
+  await expect(count.locator('[data-slot="animated-number-value"]')).toHaveAttribute("aria-hidden", "true")
+  await expect(count.locator('[data-slot="animated-number-text"]')).toHaveText("32")
+  await page.screenshot({ path: info.outputPath("rapid-rtl-tool-count.png"), animations: "disabled" })
 })
 
 function lines(count: number) {
