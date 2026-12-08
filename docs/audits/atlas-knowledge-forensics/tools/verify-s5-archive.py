@@ -16,6 +16,7 @@ PIN = "b9a94e462fe89d312be6c0a60cb444e922ae9745"
 BASELINE = "1cde2ff7a71bcf7aecb5d030917b577165135d38"
 PLATFORM = "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3"
 OMNI = "4dfbd1f9226effb0f95f4252135d6836a644ad61"
+PROTOCOL = "ee2521a5b966bd505cc95bd1c733e09e12f33531"
 ARCHIVE_HASH = "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b"
 stage = "arguments"
 
@@ -48,13 +49,13 @@ def safe(name):
 
 def main():
     global stage
-    need(len(sys.argv) == 7, "argument-count")
-    audit, source, baseline, platform, omni, receipt = map(lambda s: Path(s).resolve(), sys.argv[1:])
+    need(len(sys.argv) == 8, "argument-count")
+    audit, source, baseline, platform, omni, protocol, receipt = map(lambda s: Path(s).resolve(), sys.argv[1:])
     stage = "pin-check"
     need(not receipt.exists(), "receipt-exists")
     need(subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip() == PIN, "source-pin")
     need(subprocess.check_output(["git", "-C", str(baseline), "rev-parse", "HEAD"], text=True).strip() == BASELINE, "baseline-pin")
-    for root, expected in [(platform, PLATFORM), (omni, OMNI)]:
+    for root, expected in [(platform, PLATFORM), (omni, OMNI), (protocol, PROTOCOL)]:
         need(subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip() == expected, "donor-pin")
     inv = json.loads(read(audit / "inventory/s5-archive.json"))
     directory = json.loads(read(audit / "inventory/s5-archive-verified-through-112.json"))["centralDirectory"]
@@ -162,7 +163,7 @@ def main():
                 result[name] = digest
         return result
 
-    tracked = [(baseline, BASELINE, tracked_blobs(baseline)), (source, PIN, tracked_blobs(source)), (platform, PLATFORM, tracked_blobs(platform)), (omni, OMNI, tracked_blobs(omni))]
+    tracked = [(baseline, BASELINE, tracked_blobs(baseline)), (source, PIN, tracked_blobs(source)), (platform, PLATFORM, tracked_blobs(platform)), (omni, OMNI, tracked_blobs(omni)), (protocol, PROTOCOL, tracked_blobs(protocol))]
     tracked_by_revision = {revision: (root, blobs) for root, revision, blobs in tracked}
     alternative = {}
     old_archives = {}
@@ -280,6 +281,9 @@ def main():
     label = "git:" + PIN + ":" + cli["path"]
     add_material(label, cli_raw)
     donor_rows.append({"location": label, "sha256": sha(cli_raw), "bytes": len(cli_raw), "gitBlob": blob(cli_raw), "catalogOriginalRevision": cli["commit"]})
+    protocol_path = ".orchestra/skills/execute-genesis/references/transport.md"
+    protocol_raw = tracked_read(PROTOCOL, protocol_path)
+    need(blob(protocol_raw) == "e9a98619f3b0759ead0287fa54fe3ef2f22137d5" and len(protocol_raw) == 8478 and sha(protocol_raw) == "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c", "protocol-transport-exact")
     cache = {}
     stage = "selected-body-and-reference-census"
 
@@ -361,7 +365,7 @@ def main():
         "candidateId": prepared["candidate_id"], "transportSha256": sha(transport_raw),
         "preparedSha256": sha(prepared_raw), "observations": len(candidate["observations"]),
         "restorationLockEntries": len(lock_files), "restorationLockCustody": lock_counts,
-        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references), "explicitCommitReferenceOccurrences": sum(bool(x["commit"]) for x in references), "payloadPathReferenceOccurrences": sum(not x["commit"] for x in references), "explicitReferenceCommits": sorted({x["commit"] for x in references if x["commit"]}), "sourceRevision": transport["source_revision"], "sourceScope": transport["scope"], "predecessorArchives": [{"folder": x["folder"], "members": x["members"], "parts": x["parts"], "archiveSha256": x["archiveSha256"]} for x in predecessor_receipts], "partialPreparationMembers": len(partial_rows), "catalogDonorFiles": len(donor_rows),
+        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references), "explicitCommitReferenceOccurrences": sum(bool(x["commit"]) for x in references), "payloadPathReferenceOccurrences": sum(not x["commit"] for x in references), "explicitReferenceCommits": sorted({x["commit"] for x in references if x["commit"]}), "sourceRevision": transport["source_revision"], "sourceScope": transport["scope"], "protocolTransportCustody": {"revision": PROTOCOL, "path": protocol_path, "sha256": sha(protocol_raw), "gitBlob": blob(protocol_raw), "bytes": len(protocol_raw)}, "predecessorArchives": [{"folder": x["folder"], "members": x["members"], "parts": x["parts"], "archiveSha256": x["archiveSha256"]} for x in predecessor_receipts], "partialPreparationMembers": len(partial_rows), "catalogDonorFiles": len(donor_rows),
         "sourceCoverageCounts": coverage_counts, "sourceReferenceOccurrences": len(source_refs),
         "uniqueSourcePaths": len({x["path"] for x in source_refs}), "modelCalls": 0, "activated": False,
         "memberReceipts": metadata, "bodyReceipts": bodies, "referenceReceipts": references,
@@ -373,7 +377,7 @@ def main():
     summary = {k: v for k, v in result.items() if k not in ("memberReceipts", "bodyReceipts", "referenceReceipts", "sourceReferences", "sourceCoverage", "restorationLockReceipts", "predecessorArchiveReceipts", "partialPreparationReceipts", "catalogDonorReceipts")}
     print("ATLAS_FORENSICS_S5=" + json.dumps(summary, separators=(",", ":")))
     print("ATLAS_FORENSICS_LOCK_GAPS=" + json.dumps([x for x in lock_receipts if x["state"] == "MISSING_OR_DIVERGENT"], separators=(",", ":")))
-    if not body_complete or lock_matched != 82:
+    if not body_complete or lock_matched != 82 or lock_counts["MISSING_OR_DIVERGENT"] != 0 or reference_counts["MISSING_OR_DIVERGENT"] != 0:
         print("ATLAS_FORENSICS_S5_GAPS=" + json.dumps([b for b in bodies if b["state"] == "MISSING_OR_DIVERGENT" or not b["restorationLockMatch"]], separators=(",", ":")))
         sys.exit(2)
 

@@ -49,11 +49,56 @@ jobs:
           path: s5-omni
           persist-credentials: false
           sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-omni-393
+      - name: Checkout pinned s1 source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 6ebae221780d84218c9c3490207b31d4d4d9c745
+          path: manifest-s1
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1
+      - name: Checkout pinned s2 source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: d8420d53b4ad568b5e129ef47915fdef433fd3c5
+          path: manifest-s2
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2
+      - name: Checkout pinned s3 source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb
+          path: manifest-s3
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal
+      - name: Checkout pinned s4 source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db
+          path: manifest-s4
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4
+      - name: Checkout pinned target source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: df35be4d8466db9eca2dec566b91456891145d2f
+          path: target-dev
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Checkout pinned protocol source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ee2521a5b966bd505cc95bd1c733e09e12f33531
+          path: s5-protocol
+          persist-credentials: false
+          sparse-checkout: .orchestra/skills/execute-genesis
       - name: Create receipt directory
         run: install -d -m 700 "$RUNNER_TEMP/atlas-custody-receipts"
       - name: Verify S5 members and selected bodies
         run: |
-          python3 docs/audits/atlas-knowledge-forensics/tools/verify-s5-archive.py docs/audits/atlas-knowledge-forensics s5-source s5-baseline s5-platform s5-omni "$RUNNER_TEMP/atlas-custody-receipts/s5.json"
+          python3 docs/audits/atlas-knowledge-forensics/tools/verify-s5-archive.py docs/audits/atlas-knowledge-forensics s5-source s5-baseline s5-platform s5-omni s5-protocol "$RUNNER_TEMP/atlas-custody-receipts/s5.json"
+      - name: Audit all 190 selected artifacts against pinned dev
+        run: |
+          python3 docs/audits/atlas-knowledge-forensics/tools/audit-genesis-impact.py docs/audits/atlas-knowledge-forensics s5-baseline target-dev "$RUNNER_TEMP/atlas-custody-receipts/s5.json" "$RUNNER_TEMP/atlas-custody-receipts/impact.json" manifest-s1 manifest-s2 manifest-s3 manifest-s4 s5-protocol
       - name: Retain sanitized custody receipts only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
