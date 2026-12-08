@@ -372,3 +372,16 @@
 [data-component="list"]:has([data-slot="list-search"] :focus-visible) [data-slot="list-scroll"] {
   mask: none;
 }
+
+/* The group header's decorative fade must not obscure a focused row or an active descendant. */
+[data-component="list"]:has(:focus-visible) [data-slot="list-header"]::after {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="list"] :is([data-slot="list-search-wrapper"], [data-slot="list-search"]) > [data-component="icon-button"],
+  [data-component="list"] [data-slot="list-header"]::after {
+    transition: none;
+  }
+}
