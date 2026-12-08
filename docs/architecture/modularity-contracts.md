@@ -3463,3 +3463,14 @@ independent postimage approval. Neither bounded correction creates a runtime ref
 executes code, grants protected-path approval, ratifies 90-B or supplies the real
 90-E human exercise. Revalidate final source identities before scoped execution;
 full cold and fresh installed runs remain behind their existing gates.
+
+
+## Recovery — bounded Backend ownership navigation and canonical README production (2026-12-07)
+
+The reviewed composed source `d3e187fdefdd672e3830d716161f477359ccde34` still carries a stale future-move target for the Core Backend domain. Freeze only the literal `target` field at `/packages/core/domains/backend-toolkit/target` in `script/module-architecture.json`: replace `packs move to modules/backend-toolkit after the 70-C' cut` with `Core engine and compatibility facade; Backend product source at modules/backend-toolkit`. No other registry field or byte changes. The current Backend domain README and actual owner metadata already describe that split.
+
+The normative companion `docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json` binds the 45 current input entries, 34 workspace aliases, the exact preimages, commit ancestry, execution budgets, evidence and cleanup boundaries. The source correction is a single-path child of this documentary freeze after independent review. Its complete inverse recovers blob `a707e592acb1f951d54e8379c05bfecd874d1c6a`.
+
+The Core README is generated only by the existing `bun run script/module-readme.ts core --write`, then checked with `--check`, on Linux GitHub Actions. Each command has 90 seconds, zero retries; the controller's 360-second absolute bound includes restoration and evidence, within a 15-minute job. The actual producer output must change only the one Backend domain row and invert to complete README blob `301d2caf3a923adab6e2e721da0fcedcfbf3e6c0`. No manual or V8 rendering is authorized.
+
+The temporary workflow is the sole added path in a transport child of the reviewed source correction, on `modular-backend-navigation`. Source and complete controller/wrapper must be independently reviewed before root creates any ref. Bind actual source/tree/run/attempt/job identities and all frozen inputs; use the unchanged canonical frozen-lock Bun setup with Node 24.15.0. Capture bounded public evidence, restore the original checkout and Git metadata, and verify cleanup in an independent process. Only the reviewed exact generated README bytes may later enter source composition. This scope does not run or claim heavy final qualification, actual guard approval, cold-human completion, predecessor lifecycle qualification or external recovery.
