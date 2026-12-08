@@ -2035,8 +2035,17 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] :is(.inbox-page
 [data-orchestra-palette="github"] .inbox-empty {
   color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .inbox-empty > svg {
+[data-orchestra-palette="github"] .inbox-empty-mark {
+  border: 1px solid var(--mx-line);
+  background: var(--inbox-card-fill);
+  box-shadow: var(--mx-highlight);
   color: var(--mx-blue);
+}
+[data-orchestra-palette="github"] .inbox-empty[data-state="error"] .inbox-empty-mark {
+  color: var(--mx-bad);
+}
+[data-orchestra-palette="github"] .inbox-empty[data-state="loading"] .inbox-empty-mark {
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .inbox-empty h2 {
   color: var(--mx-strong);
@@ -2087,6 +2096,13 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 }
 [data-orchestra-palette="github"] .inbox-setting + .inbox-setting {
   border-block-start: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="github"] .inbox-source-reader > .inbox-work-source {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="github"] .inbox-sources-dialog .inbox-settings > section {
+  border: 1px solid var(--mx-line);
 }
 [data-orchestra-palette="github"] .inbox-account-list button {
   border: 1px solid var(--mx-line);

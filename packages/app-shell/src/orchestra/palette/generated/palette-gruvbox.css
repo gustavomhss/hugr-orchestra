@@ -2022,8 +2022,17 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-mx-kit] {
 [data-orchestra-palette="gruvbox"] .inbox-empty {
   color: var(--mx-dim);
 }
-[data-orchestra-palette="gruvbox"] .inbox-empty > svg {
+[data-orchestra-palette="gruvbox"] .inbox-empty-mark {
+  border: 1px solid var(--mx-line);
+  background: var(--inbox-card-fill);
+  box-shadow: var(--mx-highlight);
   color: var(--mx-blue);
+}
+[data-orchestra-palette="gruvbox"] .inbox-empty[data-state="error"] .inbox-empty-mark {
+  color: var(--mx-bad);
+}
+[data-orchestra-palette="gruvbox"] .inbox-empty[data-state="loading"] .inbox-empty-mark {
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="gruvbox"] .inbox-empty h2 {
   color: var(--mx-strong);
@@ -2074,6 +2083,13 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 }
 [data-orchestra-palette="gruvbox"] .inbox-setting + .inbox-setting {
   border-block-start: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="gruvbox"] .inbox-source-reader > .inbox-work-source {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="gruvbox"] .inbox-sources-dialog .inbox-settings > section {
+  border: 1px solid var(--mx-line);
 }
 [data-orchestra-palette="gruvbox"] .inbox-account-list button {
   border: 1px solid var(--mx-line);
