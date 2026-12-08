@@ -27,6 +27,13 @@ test("rapid live tool counts retain visible digits in reduced-motion RTL", async
     reducedMotion: true,
   })
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  const brief = page.locator('[data-slot="session-title-brief"]')
+  await expect(brief).toHaveText("Build the timeline stability matrix.")
+  await expect(brief).toHaveCSS("direction", "ltr")
+  await expect(brief).toHaveCSS("text-align", "right")
+  const placeholder = page.locator('[data-slot="prompt-input-v2-placeholder"]')
+  await expect(placeholder).toBeVisible()
+  await expect(placeholder).toHaveAttribute("dir", "auto")
   const count = page.locator('[data-slot="tool-count-summary-item"][data-active="true"] [data-component="animated-number"]')
   for (let value = 1; value <= 32; value++) {
     if (value > 1) await timeline.send(partUpdated(read(value)))
@@ -75,7 +82,18 @@ test.describe("touch reading controls", () => {
       await expect(actions).toHaveCSS("opacity", "1")
       await expect(actions).toHaveCSS("pointer-events", "auto")
     }
+    const codeButton = codeActions.getByRole("button")
+    await expect(codeButton.locator('[data-slot="icon-svg"]')).toHaveCount(1)
+    await expect(codeButton.locator("[data-copy-icon]")).toBeVisible()
+    await expect(codeButton.locator("[data-check-icon], [data-fail-icon]")).toHaveCount(0)
     await page.screenshot({ path: info.outputPath("touch-copy-controls.png"), animations: "disabled" })
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"])
+    await codeButton.tap()
+    await expect(codeActions).toHaveAttribute("data-copied", "true")
+    await expect(codeButton.locator('[data-slot="icon-svg"]')).toHaveCount(1)
+    await expect(codeButton.locator("[data-check-icon]")).toBeVisible()
+    await expect(codeButton.locator("[data-copy-icon], [data-fail-icon]")).toHaveCount(0)
+    expect((await page.evaluate(() => navigator.clipboard.readText())).trimEnd()).toBe("const ready = true")
   })
 
   test("composer attachment removal remains visible and usable on touch", async ({ page }, info) => {

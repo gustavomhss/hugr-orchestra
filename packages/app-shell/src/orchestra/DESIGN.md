@@ -276,7 +276,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   visible without hover on touch devices; keyboard focus also reveals them. Reduced-motion mode disables
   their decorative transitions. Composer attachment removal is visible on touch, on card hover or keyboard
   focus; focus also suppresses the attachment scroll fades. Markdown tables and code blocks expose thin native scrolling and remain
-  inside the reading column. Error copy controls, attachments, diagnostic locations and task labels use
+  inside the reading column. A code copy control mounts exactly one icon for idle, success or failure,
+  retains the same frame, and cannot intercept clicks while invisible. Session title and brief resolve
+  their own direction, as does the Composer placeholder, without flipping the surrounding layout.
+  Timeline fades yield to keyboard focus. Error copy controls, attachments, diagnostic locations and task labels use
   direction-aware spacing. Long diagnostic text and question labels wrap without compressing their icons.
   The Read inspection card uses its own available width for the metadata grid. Question and permission
   controls wrap in the footer instead of clipping; keep the actual request/reply contracts unchanged.

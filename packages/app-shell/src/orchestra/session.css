@@ -1167,6 +1167,10 @@
     mask-repeat: no-repeat;
   }
 
+  body[data-new-layout] [data-session-layout="surface"] [data-timeline-virtual-content]:has(:focus-visible) {
+    mask-image: none;
+  }
+
   body[data-new-layout] [data-session-layout="surface"] [data-slot="session-title-row"] {
     block-size: auto;
     align-items: flex-start;
@@ -1193,6 +1197,7 @@
     display: -webkit-box;
     margin: 5px 0 0;
     overflow: hidden;
+    text-align: match-parent;
     color: var(--orchestra-session-secondary);
     font-size: var(--orchestra-font-size-lg);
     line-height: 17px;
