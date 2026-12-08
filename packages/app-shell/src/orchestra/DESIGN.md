@@ -308,8 +308,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   and action rows wrap without clipping. Avoid fading actual form fields at scroll boundaries. Direct native
   dialogs and simple editors, including Agents, Actions and Relay, support a single scroll flow in very short
   viewports. Shared V2 dialog frames are bounded by viewport dimensions.
-  Actions uses the standard 2xl dialog title and xl radius; Inbox's catalog drops columns earlier rather than
-  squeezing source labels. Preserve each dialog's existing close, submit and focus-return behavior.
+  Actions uses the standard 2xl dialog title and xl radius; dialog legends, detail tabs, library filters and
+  execution metadata follow the shared emphasis and reading scales. Inbox's catalog drops columns earlier
+  rather than squeezing source labels. Preserve each dialog's existing close, submit and focus-return behavior.
 - **Control feedback.** Enabled secondary controls use the shared pressed overlay or inset depth rather than
   translating their box. Selected colors and status markers remain distinguishable; disabled actions do not
   gain an interactive hover. Use the shared accent focus ring, drawn inward on clipped collection rows and
@@ -389,8 +390,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   for an observed running step. Idle nodes, historical outcomes and wires do not imply execution; reduced
   motion disables all Relay canvas transitions and animations, including pseudo-elements.
   List uses the existing content material, visible context on its receiving step, compact goal/retry settings,
-  quiet phase divisions and When/If/Then rule sections. Existing responsive Outline/Inspector panels,
-  keyboard actions, validation, simulation and persistence contracts remain in force.
+  quiet phase divisions and When/If/Then rule sections. Plan step headings use the emphasis face; budgets
+  and step metadata use tabular figures, while long context and hook-status actions wrap inside the card.
+  Existing responsive Outline/Inspector panels, keyboard actions, validation, simulation and persistence
+  contracts remain in force.
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
 - **Clipping.** Anything cut off gets a fade mask, never a hard edge.
 
@@ -416,6 +419,12 @@ badges while ordinary authority labels remain text. Activity uses quiet chips on
 Icon wells use the shared soft face and an inset hairline. Search uses one clear focus outline around the
 control; clipped evidence disclosures draw their ring inward. Preserve the existing map geometry, viewport
 breakpoints, semantic identities and action order. No decorative glows, new palette or nested glass.
+
+The next reading pass gives primary headings and fact/checkpoint identities the shared emphasis face,
+keeps metadata on a 1.4–1.5 line-height scale, and uses tabular figures for counts. Long source references,
+translation text, filters, scope disclosures and review controls stay inside their available reading width.
+Provenance entries use a quiet rounded inset; authoring dialogs keep the existing dimensions and focus trap.
+No map node, port, route, camera, or persistence geometry is changed.
 The micro-polish pass makes enabled Knowledge, Memory and Screens controls acknowledge a pointer press
 with the existing pressed overlay; persistent selection keeps its depth and remains tied to the selected
 record. Full-width task, dependency and saved-reading rows use an inward keyboard focus ring. None of
