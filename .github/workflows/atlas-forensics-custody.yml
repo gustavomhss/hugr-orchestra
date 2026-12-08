@@ -2,7 +2,9 @@ name: Atlas forensic custody (isolated)
 on:
   push:
     branches: [atlas-knowledge-forensics-custody-ci]
-    paths: [.github/workflows/atlas-forensics-custody.yml]
+    paths:
+      - .github/workflows/atlas-forensics-custody.yml
+      - docs/audits/atlas-knowledge-forensics/tools/**
 permissions:
   contents: read
 concurrency:
