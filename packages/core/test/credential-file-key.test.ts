@@ -4,6 +4,7 @@ import { rm } from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 import { CredentialCipher } from "@orchestra/core/credential/cipher"
+import { protectPrivatePath } from "../src/credential/windows-acl"
 import { Effect } from "effect"
 import { createHash } from "node:crypto"
 
@@ -23,6 +24,9 @@ test("creates and reuses a private key without replacing it", async () => {
 test("reads a restored private key and refuses malformed or oversized files", () => {
   const file = path.join(root, "restored.key")
   writeFileSync(file, encoded, { mode: 0o600 })
+  // POSIX mode bits do not establish confidentiality on Windows. A restored fixture must carry the same protected
+  // file DACL required of a provisioned production key before synchronous consumers may open it.
+  if (process.platform === "win32") protectPrivatePath(file, "file")
   expect(CredentialCipher.loadFileKey(file)).toEqual(key)
   writeFileSync(file, "invalid")
   expect(() => CredentialCipher.loadFileKey(file)).toThrow("not 32 bytes")
