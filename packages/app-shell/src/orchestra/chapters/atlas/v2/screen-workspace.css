@@ -8,6 +8,9 @@
   border-block-end: 1px solid var(--mx-line);
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 .ats-source-strip > div {
   display: grid;
@@ -17,6 +20,8 @@
 .ats-source-strip strong {
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .ats-source-strip > span {
   min-inline-size: 0;
@@ -31,6 +36,7 @@
 }
 .ats-source-strip code {
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .ats-layout {
   display: grid;
@@ -91,6 +97,8 @@
   font-size: var(--atv-control);
   font-weight: 500;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .ats-browser nav code {
   overflow-wrap: anywhere;
@@ -125,9 +133,10 @@
 }
 .atlas-v2 .ats-detail-head h2 {
   margin-block: 8px 10px;
-  font: 500 var(--orchestra-font-size-3xl) / 1.25 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-3xl) / 1.25 var(--mx-emphasis);
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .ats-detail-head > code {
   overflow-wrap: anywhere;
@@ -149,10 +158,15 @@
   gap: 10px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .ats-binding-label strong {
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .ats-binding-connector {
   display: flex;
@@ -208,6 +222,8 @@
   font-size: var(--atv-control);
   font-weight: 550;
   line-height: 1.5;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .atlas-v2 .ats-shared > p,
 .atlas-v2 .ats-investigate > p {
@@ -262,10 +278,14 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+  line-height: 1.5;
 }
 .ats-evidence dd,
 .ats-coverage dd {
   overflow-wrap: anywhere;
+  min-inline-size: 0;
+  margin: 0;
+  line-height: 1.5;
 }
 .ats-evidence details {
   margin-block-start: 18px;
@@ -278,6 +298,9 @@
   font-size: var(--atv-meta);
   list-style: none;
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  min-block-size: var(--atv-control-height, 36px);
+  overflow-wrap: anywhere;
 }
 .ats-evidence pre {
   max-block-size: min(360px, 55dvh);
@@ -300,6 +323,8 @@
   font-size: var(--atv-meta);
   font-weight: 550;
   color: var(--mx-dim);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .ats-dependencies > button {
   display: flex;
