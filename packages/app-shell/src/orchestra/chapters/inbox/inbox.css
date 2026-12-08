@@ -1112,7 +1112,8 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
     inline-size: 100%;
   }
   .inbox-search {
-    flex: 1;
+    flex: 1 1 160px;
+    min-inline-size: min(100%, 160px);
   }
 }
 @container inbox (max-width: 740px) {
@@ -1130,7 +1131,8 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
     inline-size: 100%;
   }
   .inbox-search {
-    flex: 1;
+    flex: 1 1 160px;
+    min-inline-size: min(100%, 160px);
   }
   .inbox-workspace {
     grid-template-columns: minmax(0, 1fr);

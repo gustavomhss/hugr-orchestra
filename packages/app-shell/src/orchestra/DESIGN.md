@@ -429,6 +429,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   The sender remains a single ellipsized line with its complete name available on hover. Sender names,
   authored snippets, titles and confirmation values isolate their own direction. Translated view labels may wrap
   within the scrollable bar; confirmation labels occupy at most 35% of the available grid.
+  At compact widths the search field keeps at least 160px of frame width where space permits;
+  subsequent filters wrap instead of squeezing the editable text to an icon.
   Messages foreground the person, circular initials and the reply. Notifications foreground
   the event title (24px), affected work, a square 42px event mark, and one contextual primary action: review PR/MR,
   inspect checks/pipeline, open issue/card/decision/deliverable, view release, or watch video. The source-aware primary
