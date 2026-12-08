@@ -2,6 +2,42 @@
 .mx-page[data-mx-page="cicd"] {
   --cicd-accent: var(--orchestra-accent);
 }
+/* The Actions heading already names the parent context. The embedded chapter is a local section. */
+.actions-page [data-mx-page="cicd"] > .mx-inner {
+  inline-size: 100%;
+  max-inline-size: 1020px;
+  padding-block: 20px 32px;
+}
+.actions-page [data-mx-page="cicd"] .mx-heading h1 {
+  font-size: var(--orchestra-font-size-2xl);
+  line-height: 1.35;
+}
+.actions-page [data-mx-page="cicd"] .mx-heading {
+  margin-block-end: 18px;
+}
+.actions-page [data-mx-page="cicd"] .mx-search {
+  font-size: var(--orchestra-font-size-sm);
+}
+.actions-page [data-mx-page="cicd"] .mx-section {
+  margin-block: 24px 10px;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.4;
+}
+.actions-page [data-mx-page="cicd"] .mx-card > p:not(.mx-error) {
+  margin-block: 10px 12px;
+  font-family: var(--mx-mono);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.6;
+}
+.actions-page [data-mx-page="cicd"] .mx-inner > .mx-note {
+  margin-block-start: 16px;
+}
+[data-mx-page="cicd"] [data-slot="cicd-workflows"] .mx-row strong {
+  font-family: var(--mx-mono);
+  font-weight: 500;
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
 
 /* Mock `.ic`: 16-unit stroke icons. */
 .cicd-ic {
@@ -43,7 +79,9 @@
   overflow-wrap: anywhere;
   gap: 9px;
   align-items: center;
+  min-block-size: 36px;
   padding: 8px 10px;
+  line-height: 1.5;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
   color: var(--mx-strong);
@@ -61,6 +99,10 @@
 
 .cicd-choice:has(input:not(:disabled)):hover {
   background: var(--orchestra-overlay-hover);
+}
+.cicd-choice:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 .cicd-choice:has(input:checked) {
   border-color: var(--mx-blue);
