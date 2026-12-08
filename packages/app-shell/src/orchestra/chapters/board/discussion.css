@@ -36,6 +36,11 @@
 
 .board-discussion-channels button {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
   align-items: center;
   gap: 6px;
   min-block-size: 32px;
@@ -158,7 +163,14 @@
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
 }
+.board-discussion-record-meta > span,
+.board-discussion-comment header > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .board-discussion-record-meta time {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
@@ -180,6 +192,9 @@
 .board-discussion-arrow {
   align-self: center;
   color: var(--orchestra-muted);
+}
+.board-discussion-arrow:dir(rtl) {
+  transform: scaleX(-1);
 }
 .board-discussion-record:hover:where(:not(:disabled, [aria-disabled="true"])) .board-discussion-arrow,
 .board-discussion-record:focus-visible .board-discussion-arrow {
@@ -271,6 +286,8 @@
   font-size: var(--orchestra-font-size-md);
 }
 .board-discussion-reader-head time {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
