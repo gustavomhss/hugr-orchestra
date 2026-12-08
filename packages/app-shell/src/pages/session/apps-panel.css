@@ -668,7 +668,7 @@ input + .zen-tool-group {
   text-transform: uppercase;
 }
 
-/* As in the mock, every button in the popover, a download's Open or Cancel included, is a full-width row. */
+/* Bookmarks and history use full-width rows; downloads keep their explicit action beside the filename or wrap it beneath. */
 .zen-library button,
 .zen-download {
   display: flex;

@@ -59,10 +59,17 @@
   .atq-saved-row {
     gap: 8px;
   }
-  .atq-saved-row > .atq-saved-entry {
-    min-inline-size: 0;
-  }
   .atq-saved-row .atq-saved-entry {
     padding: 14px;
+  }
+}
+@container atlas-frame (max-width: 440px) {
+  .atq-saved-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .atq-saved-row > .mx-btn {
+    align-self: flex-end;
+    max-inline-size: 100%;
   }
 }

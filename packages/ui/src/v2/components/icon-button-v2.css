@@ -20,7 +20,7 @@
   outline: none;
 }
 
-[data-component="icon-button-v2"]:is(:focus-visible, [data-state="focus"]):not(:disabled) {
+[data-component="icon-button-v2"]:is(:focus-visible, [data-state="focus"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   outline: 2px solid var(--v2-border-border-focus);
   outline-offset: 2.5px;
 }
@@ -52,19 +52,19 @@
   box-shadow: var(--v2-elevation-button-neutral);
 }
 
-[data-component="icon-button-v2"][data-variant="neutral"]:is(:hover, [data-state="hover"]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="neutral"]:is(:hover, [data-state="hover"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-image:
     linear-gradient(90deg, var(--v2-overlay-simple-overlay-hover) 0%, var(--v2-overlay-simple-overlay-hover) 100%),
     linear-gradient(90deg, var(--v2-background-bg-button-neutral) 0%, var(--v2-background-bg-button-neutral) 100%);
 }
 
-[data-component="icon-button-v2"][data-variant="neutral"]:is(:active, [data-state="pressed"]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="neutral"]:is(:active, [data-state="pressed"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-image:
     linear-gradient(90deg, var(--v2-overlay-simple-overlay-pressed) 0%, var(--v2-overlay-simple-overlay-pressed) 100%),
     linear-gradient(90deg, var(--v2-background-bg-button-neutral) 0%, var(--v2-background-bg-button-neutral) 100%);
 }
 
-[data-component="icon-button-v2"][data-variant="neutral"]:is(:disabled, [data-state="disabled"]) {
+[data-component="icon-button-v2"][data-variant="neutral"]:is(:disabled, [data-disabled], [aria-disabled="true"], [data-state="disabled"]) {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -79,7 +79,7 @@
   box-shadow: var(--v2-elevation-button-contrast);
 }
 
-[data-component="icon-button-v2"][data-variant="contrast"]:is(:hover, [data-state="hover"]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="contrast"]:is(:hover, [data-state="hover"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-image:
     linear-gradient(
       90deg,
@@ -90,7 +90,7 @@
     linear-gradient(90deg, var(--v2-background-bg-contrast) 0%, var(--v2-background-bg-contrast) 100%);
 }
 
-[data-component="icon-button-v2"][data-variant="contrast"]:is(:active, [data-state="pressed"]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="contrast"]:is(:active, [data-state="pressed"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-image:
     linear-gradient(
       90deg,
@@ -101,7 +101,7 @@
     linear-gradient(90deg, var(--v2-background-bg-contrast) 0%, var(--v2-background-bg-contrast) 100%);
 }
 
-[data-component="icon-button-v2"][data-variant="contrast"]:is(:disabled, [data-state="disabled"]) {
+[data-component="icon-button-v2"][data-variant="contrast"]:is(:disabled, [data-disabled], [aria-disabled="true"], [data-state="disabled"]) {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -112,21 +112,21 @@
   color: var(--v2-text-text-base);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost"]:is(:hover, [data-state="hover"]):not(:disabled):not(
+[data-component="icon-button-v2"][data-variant="ghost"]:is(:hover, [data-state="hover"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])):not(
     [data-expanded]
   ) {
   background-color: var(--v2-overlay-simple-overlay-hover);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost"]:is(:active, [data-state="pressed"]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="ghost"]:is(:active, [data-state="pressed"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-color: var(--v2-overlay-simple-overlay-pressed);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost"]:where([data-expanded]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="ghost"]:where([data-expanded]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-color: var(--v2-overlay-simple-overlay-pressed);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost"]:is(:disabled, [data-state="disabled"]) {
+[data-component="icon-button-v2"][data-variant="ghost"]:is(:disabled, [data-disabled], [aria-disabled="true"], [data-state="disabled"]) {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -137,23 +137,23 @@
   color: var(--v2-icon-icon-muted);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost-muted"]:is(:hover, [data-state="hover"]):not(:disabled):not(
+[data-component="icon-button-v2"][data-variant="ghost-muted"]:is(:hover, [data-state="hover"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])):not(
     [data-expanded]
   ) {
   background-color: var(--v2-overlay-simple-overlay-hover);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost-muted"]:is(:active, [data-state="pressed"]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="ghost-muted"]:is(:active, [data-state="pressed"]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-color: var(--v2-overlay-simple-overlay-pressed);
   color: var(--v2-icon-icon-base);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost-muted"]:where([data-expanded]):not(:disabled) {
+[data-component="icon-button-v2"][data-variant="ghost-muted"]:where([data-expanded]):not(:disabled):where(:not([data-disabled], [aria-disabled="true"], [data-state="disabled"])) {
   background-color: var(--v2-overlay-simple-overlay-pressed);
   color: var(--v2-icon-icon-base);
 }
 
-[data-component="icon-button-v2"][data-variant="ghost-muted"]:is(:disabled, [data-state="disabled"]) {
+[data-component="icon-button-v2"][data-variant="ghost-muted"]:is(:disabled, [data-disabled], [aria-disabled="true"], [data-state="disabled"]) {
   opacity: 0.5;
   cursor: not-allowed;
 }

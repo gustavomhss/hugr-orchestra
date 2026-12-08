@@ -19,14 +19,13 @@
 .atp-review-source code,
 .atp-review-source small {
   overflow-wrap: anywhere;
+  font-family: var(--mx-mono);
   font-size: var(--atv-meta);
   line-height: 1.7;
 }
 
-.atp-review-source code { font-family: var(--mx-mono); }
 .atp-review-source small {
   color: var(--mx-dim);
-  font-family: var(--mx-sans);
 }
 
 .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria {

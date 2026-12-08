@@ -230,11 +230,15 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Breadcrumb.** The window breadcrumb names built-in views in Title Case, the same words as the sidebar
   (Home, Agents, MCP Dock, Workspaces, Settings).
 - **Text areas.** `.mx-field textarea` uses the sans body at md, line height 1.6. Only text areas for code,
-  commands, JSON or env values (`spellcheck="false"`) switch to `--mx-mono` at sm, line height 1.65.
+  commands, JSON or env values (`spellcheck="false"`) switch to `--mx-mono` at sm, line height 1.65. Shared V2
+  fields fit their containing column; labels and descriptions wrap, and focus remains visible in scrollable rows.
 - **Panel controls.** Browser and Linux panel toolbars (MCP Dock) use `@orchestra/ui/icon` icons at small size,
-  never Unicode arrows or box glyphs. Star toggles and the A-/A+ zoom stay text.
+  never Unicode arrows or box glyphs. Star toggles and the A-/A+ zoom stay text. Browser fields use the shared
+  sans face, with monospace reserved for counters and exact technical values. Active browser tabs retain their
+  full bounds with an inset rim; popovers and the find field fit the local panel without changing native view offsets.
 - **Lean summary.** Four equal tiles (`repeat(4, minmax(0, 1fr))`, gap 24px, top aligned), each value 3xl in
-  `--mx-strong` with -0.04em tracking; no divider between tiles. Its empty state is `.mx-empty` stripped of its
+  `--mx-strong` with -0.04em tracking; no divider between tiles. Narrow metrics containers use two columns,
+  then one, instead of compressing values. Its empty state is `.mx-empty` stripped of its
   well (no border, fill or shadow) because it already sits in a card.
 - **Cards.** No footer divider. Empty states never sit in a hero-number slot. `.mx-card` is a flat
   `--mx-raised` fill with `--mx-card-shadow` (a 1px contact shadow plus a soft 22px drop). Hover
@@ -287,7 +291,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.
   Long titles and descriptions wrap, paired form columns use zero-minimum tracks and stack in narrow windows,
   and action rows wrap without clipping. Avoid fading actual form fields at scroll boundaries. Direct native
-  dialogs and the Agents, Actions and Relay form owners support a single scroll flow in very short viewports.
+  dialogs and simple editors, including Agents, Actions and Relay, support a single scroll flow in very short
+  viewports. Shared V2 dialog frames are bounded by viewport dimensions.
   Actions uses the standard 2xl dialog title and xl radius; Inbox's catalog drops columns earlier rather than
   squeezing source labels. Preserve each dialog's existing close, submit and focus-return behavior.
 - **Control feedback.** Enabled secondary controls use the shared pressed overlay or inset depth rather than
@@ -519,3 +524,7 @@ do not establish usability.
   - `regression/new-session-panel-corner.spec.ts`.
 
   When a value changes on purpose, read the new computed value from the live app and paste it in.
+- For a cross-chapter polish batch, qualify the exact integrated candidate in both schemes, at normal and
+  compact window sizes, with long localized text, keyboard focus, selected and disabled states, and reduced
+  motion. Compare original captures before accepting material, spacing or layout changes; exercise scrolling,
+  modal actions and browser/native-view bounds. Static CSS review alone is not a rendered acceptance.
