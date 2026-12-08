@@ -401,6 +401,86 @@
       "sha256": "40e19e6e3450f24b292fad51873d7804af352826cadd15e74fb7368802fa27f8"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-format-runtime-root-review.json",
+      "bytes": 17224,
+      "sha256": "e6cd19594c74099ef7dd97006b1bf35b6da757ec1b3e28c1b4d34ae659cc41fe"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-cli-checksums.original",
+      "bytes": 852,
+      "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-cli-delivered-identity.json",
+      "bytes": 511,
+      "sha256": "62834706e9fe4cbd39d5edc6a54ac808516943666e09d5ebd66ee702a498500d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-cli-models-manifest.public.json",
+      "bytes": 709,
+      "sha256": "547e1f534fc63c31645cd8bffa5c4752e3efb6f65d51541f431d7d4bd872694a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-cli-validation.public.json",
+      "bytes": 7633,
+      "sha256": "1772bf5262fc2a0406423e99ae025b4858d6f4818ed8f8bcdaaf4ff84cd41833"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-debian-delivered-identity.public.json",
+      "bytes": 3277,
+      "sha256": "a74d8fea059d0a5dc8206bca3d8d97a64f9c9e6a90779e936561b1176edd6b2d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-desktop-checksums.original",
+      "bytes": 889,
+      "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-desktop-models-manifest.public.json",
+      "bytes": 713,
+      "sha256": "fc055d28eb339a134ad54e69b449395763f4687ea5077d9deab62252a4fc2a16"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-desktop-validation.public.json",
+      "bytes": 7637,
+      "sha256": "554e5ecdb33054fd6313c64733e8aada0de0777cd1b63b9bf3f881649a5866c0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-envelope.json",
+      "bytes": 13844,
+      "sha256": "0f2fa1f704fb6ad327720bbddf63ce36ed0f7c7fa74900c2673ef79b116b6e56"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-inspection-receipt.public.json",
+      "bytes": 29276,
+      "sha256": "ebeb833f59605a8766bb1d3c8e45949843ea853bedb7c84db6cdfe17a77b1cbb"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-original-public-metadata.json",
+      "bytes": 6015,
+      "sha256": "d824d654a5d2ea555783a3d7d5344606ef8b5f88a3fcbd7b32a74890dfbed7b0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-original-schema-associations.json",
+      "bytes": 1607,
+      "sha256": "7749e639b56ab321e8002c8fb9f6f820c04e8589c37efa6d3d579ce83cafa4c0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-rpm-delivered-identity.public.json",
+      "bytes": 2501,
+      "sha256": "fb76aac872f1971937374bd052282fd3cd32afbbfe49caf6036a945ccdb88641"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-twelve-asset-measurements.json",
+      "bytes": 4724,
+      "sha256": "60b6b10166637e3e90108381af6e53650718f33bcbe63c619c4e4a00237607d7"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-format-runtime-wire.txt",
+      "bytes": 114388,
+      "sha256": "9a18ebe8478cfa9ac5030443813b1cff0546a84f6c8b8d69aef43365a6de1eba"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-atlas-visual-craft.json",
       "bytes": 11799,
       "sha256": "ddc4eb056f3d7b40d31540dd20051f7385c5e3715b860f430a6c6b3cadb82c15"
@@ -1271,6 +1351,11 @@
       "sha256": "5b4b4d6e4623424002c9d1f49ba84b97373eb68fb388a9b5ae8bb86a5258db0b"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-observation-source-v1-independent.json",
+      "bytes": 51155,
+      "sha256": "a434baae2ce67a9548eb7fc8b4efc1536319952e7a93b39843b99669644f3bfa"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
       "sha256": "e72f6df756ccf3e4bba796853d3fd131d9e2bf2d6e977e83551248f4d187ae42",
       "bytes": 3388
@@ -1657,8 +1742,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 120969,
-      "sha256": "54c87516eafaee56c18ede40194c3ca3d4231a534793da2895d8aa607aa4133d"
+      "bytes": 123772,
+      "sha256": "f7d0824e4d7a3a83868547c65fb505d5eb5775fb0777ab030df75dd94be8471c"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

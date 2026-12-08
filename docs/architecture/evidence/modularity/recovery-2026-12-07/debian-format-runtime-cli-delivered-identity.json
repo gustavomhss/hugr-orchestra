@@ -1,0 +1,17 @@
+{
+  "target": "linux-x64-baseline",
+  "version": "0.3.9",
+  "packageName": "@humanguardrail/cli-linux-x64-baseline",
+  "regularFiles": 81,
+  "descriptorFiles": 79,
+  "treeSitterFiles": 15,
+  "executableDescriptors": [
+    "bin/orchestra",
+    "bin/hugr-omni-supervisor",
+    "bin/orchestra-genesis"
+  ],
+  "archivedModesPreserved": true,
+  "archiveModeSemantics": "Original Bun.Archive normalizes tar modes; descriptor flags are inspected separately.",
+  "payloadInstalled": false,
+  "payloadExecuted": false
+}

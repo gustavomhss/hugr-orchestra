@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "scope": "PUBLIC_PROJECTION_ONLY",
+  "sourcePath": "rpm-delivered-identity.json",
+  "source": {
+    "bytes": 6081,
+    "sha256": "bfd2a76e11e5d2e073f2bb71f27e325ace37d1fd5702d7f815d8bc9e18ccd685",
+    "gitBlob": "8d2d2ffd23d65ef8b29d12c33115ef04c891d58a"
+  },
+  "completeOriginal": false,
+  "rawCommandStreamsExported": false,
+  "data": {
+    "kind": "rpm",
+    "appId": "ai.hugr.orchestra",
+    "version": "0.3.9",
+    "appRoot": "opt/HuGR Orchestra/",
+    "installedOrLaunched": false,
+    "scriptsReadOnly": true,
+    "scriptsBytes": 4295,
+    "scriptsSha256": "09968c12eea5737137170fd106e5509fa0e250eac39b5c80e8a5ae53854c466b",
+    "package": {
+      "name": "orchestra",
+      "version": "0.3.9",
+      "release": "1",
+      "architecture": "x86_64"
+    },
+    "deliveredCli": [
+      {
+        "target": "linux-x64-baseline",
+        "file": "orchestra-linux-x64-baseline",
+        "bytes": 156936320,
+        "sha256": "351390b40b91173a020ece182a9edcda6415488b6d6633ed111f750665309537",
+        "mode": 493
+      }
+    ],
+    "desktopEntries": [
+      {
+        "path": "usr/share/applications/ai.hugr.orchestra.desktop",
+        "sha256": "fc2e44a49e714e3f181cc7712b6c64cb0124b0a0de2bf3d429287b5df4d4e739",
+        "bytes": 233,
+        "exec": "\"/opt/HuGR Orchestra/ai.hugr.orchestra\" %U",
+        "startupWMClass": "ai.hugr.orchestra"
+      },
+      {
+        "path": "usr/share/applications/orchestra-desktop.desktop",
+        "sha256": "bd5c34eacf4b3b9c1561958d5bcc3fbb05cbf49efe8f8b70f025dde02ff8bb5c",
+        "bytes": 235,
+        "exec": "/opt/Orchestra/ai.hugr.orchestra %U",
+        "startupWMClass": "ai.hugr.orchestra"
+      }
+    ],
+    "asar": {
+      "path": "opt/HuGR Orchestra/resources/app.asar",
+      "sha256": "133f9e74c06bb1a17199d1dbfd8fee10978d2b7416c5fe9e8ecd2606ab434c53",
+      "bytes": 296535339,
+      "headerBytes": 7812796,
+      "headerSha256": "95563f329a1681401d60be4a619a56751dd4bb505694848898ee7c9d167659f5",
+      "jsonSha256": "dc29864740274460cfa97a4062824e59357a1facc9b1331a727d1e37e99263d6",
+      "entryCount": 34542,
+      "packageSha256": "519113e148067a5de53705e71191852544eaf94d3093a8766d43c4dac71897aa",
+      "packageBytes": 1431,
+      "main": "out/main/index.js",
+      "mainBytes": 868432,
+      "mainExecuted": false,
+      "package": {
+        "name": "@orchestra/desktop",
+        "version": "0.3.9",
+        "desktopName": "ai.hugr.orchestra.desktop",
+        "main": "./out/main/index.js"
+      }
+    }
+  }
+}

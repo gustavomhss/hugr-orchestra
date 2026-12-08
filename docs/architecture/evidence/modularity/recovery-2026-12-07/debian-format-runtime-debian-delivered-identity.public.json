@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "scope": "PUBLIC_PROJECTION_ONLY",
+  "sourcePath": "debian-delivered-identity.json",
+  "source": {
+    "bytes": 6794,
+    "sha256": "44ad3e5f7c8f72e1c08f079343e493f522ffb3fdad53a58e5f31ef8d581c0aea",
+    "gitBlob": "3c3ab0edca435cfc415c302c5125b5deb91e2dbc"
+  },
+  "completeOriginal": false,
+  "rawCommandStreamsExported": false,
+  "data": {
+    "kind": "deb",
+    "appId": "ai.hugr.orchestra",
+    "version": "0.3.9",
+    "appRoot": "opt/HuGR Orchestra/",
+    "installedOrLaunched": false,
+    "package": {
+      "name": "hugr-orchestra",
+      "version": "0.3.9",
+      "architecture": "amd64"
+    },
+    "deliveredCli": [
+      {
+        "target": "linux-x64-baseline",
+        "file": "orchestra-linux-x64-baseline",
+        "bytes": 156936320,
+        "sha256": "351390b40b91173a020ece182a9edcda6415488b6d6633ed111f750665309537",
+        "mode": 493
+      }
+    ],
+    "desktopEntries": [
+      {
+        "path": "usr/share/applications/ai.hugr.orchestra.desktop",
+        "sha256": "fc2e44a49e714e3f181cc7712b6c64cb0124b0a0de2bf3d429287b5df4d4e739",
+        "bytes": 233,
+        "exec": "\"/opt/HuGR Orchestra/ai.hugr.orchestra\" %U",
+        "startupWMClass": "ai.hugr.orchestra"
+      },
+      {
+        "path": "usr/share/applications/orchestra-desktop.desktop",
+        "sha256": "bd5c34eacf4b3b9c1561958d5bcc3fbb05cbf49efe8f8b70f025dde02ff8bb5c",
+        "bytes": 235,
+        "exec": "/opt/Orchestra/ai.hugr.orchestra %U",
+        "startupWMClass": "ai.hugr.orchestra"
+      }
+    ],
+    "scripts": [
+      {
+        "path": "postinst",
+        "mode": 493,
+        "bytes": 3065,
+        "sha256": "f03643518800d8f2b3eb76fc4d250a3ab595c4b4b16bfb93e600a61e5aae4027",
+        "readAsText": true,
+        "executed": false
+      },
+      {
+        "path": "md5sums",
+        "mode": 420,
+        "bytes": 54552,
+        "sha256": "657a579030ec623507c52d632909a2e282bf1d494b98f1c9dcdfbe5676c26f48",
+        "readAsText": true,
+        "executed": false
+      },
+      {
+        "path": "control",
+        "mode": 420,
+        "bytes": 377,
+        "sha256": "6696dee9b521678bd30cebe11b525e87585ba817f0ab412ede1ee1313f1241d2",
+        "readAsText": true,
+        "executed": false
+      },
+      {
+        "path": "postrm",
+        "mode": 493,
+        "bytes": 1149,
+        "sha256": "ed53966bb5dd238877a76922f7f8bb61f0180ffc558b3b789013683d157fc5cc",
+        "readAsText": true,
+        "executed": false
+      }
+    ],
+    "asar": {
+      "path": "opt/HuGR Orchestra/resources/app.asar",
+      "sha256": "133f9e74c06bb1a17199d1dbfd8fee10978d2b7416c5fe9e8ecd2606ab434c53",
+      "bytes": 296535339,
+      "headerBytes": 7812796,
+      "headerSha256": "95563f329a1681401d60be4a619a56751dd4bb505694848898ee7c9d167659f5",
+      "jsonSha256": "dc29864740274460cfa97a4062824e59357a1facc9b1331a727d1e37e99263d6",
+      "entryCount": 34542,
+      "packageSha256": "519113e148067a5de53705e71191852544eaf94d3093a8766d43c4dac71897aa",
+      "packageBytes": 1431,
+      "main": "out/main/index.js",
+      "mainBytes": 868432,
+      "mainExecuted": false,
+      "package": {
+        "name": "@orchestra/desktop",
+        "version": "0.3.9",
+        "desktopName": "ai.hugr.orchestra.desktop",
+        "main": "./out/main/index.js"
+      }
+    }
+  }
+}

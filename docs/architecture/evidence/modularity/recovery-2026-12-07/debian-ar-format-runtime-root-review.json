@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root review of actual Debian format correction run",
+  "status": "FAILED_APPIMAGE_READER_COMMAND_DEBIAN_AND_RPM_SECTIONS_PRESENT",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "repositoryId": 1405035578,
+    "q": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "qTree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+    "p": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "pTree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "base": "41719f974faa72531e08caffb08496f024b1f189",
+    "freeze": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "ref": "refs/heads/modular-predecessor-format",
+    "event": "push",
+    "eventAfter": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "run": 48033393997,
+    "attempt": 1,
+    "job": "inspect",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "workflowSha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868"
+  },
+  "run": {
+    "id": 48033393997,
+    "status": "completed",
+    "conclusion": "failure",
+    "head": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "branch": "modular-predecessor-format",
+    "attempt": 1
+  },
+  "job": {
+    "id": 147363898388,
+    "status": "completed",
+    "conclusion": "failure",
+    "name": "inspect",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Create owned temporary reader directories",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Materialize inspect.mjs part 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Materialize inspect.mjs part 2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Materialize inspect.mjs part 3",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Materialize inspect.mjs part 4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Materialize inspect.mjs part 5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Materialize inspect.mjs part 6",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Materialize inspect.mjs part 7",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Materialize inspect.mjs part 8",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Materialize archive-data.py part 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Materialize archive-data.py part 2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Materialize archive-data.py part 3",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Materialize config.json part 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "name": "Verify helper bytes and parse their syntax",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Install independent system data readers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Inspect original predecessor assets as data",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 20,
+        "name": "Require independent teardown and original source preservation",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 21,
+        "name": "Retain original small evidence and inspection failures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 22,
+        "name": "Require complete inspection without ratifying the lifecycle pair",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 43,
+        "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 44,
+        "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 45,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact": {
+    "available": true,
+    "name": "predecessor-inspection-48033393997-1",
+    "id": 16154479255,
+    "sha256": "e9a53aafd007a1324e4c4d2c98d4f53d3999857a11a6024b22a90901e32859cd",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48033393997/artifacts/16154479255",
+    "authority": "Actual actions/upload-artifact step outputs",
+    "primary": true,
+    "entireArtifactExportedInLog": false,
+    "sizeFromApi": 226921,
+    "apiDigestMatched": true,
+    "originalZipDownloaded": false
+  },
+  "publicTransport": {
+    "header": {
+      "schemaVersion": 1,
+      "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+      "encoding": "base64",
+      "sourceQ": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "run": 48033393997,
+      "attempt": 1,
+      "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+      "envelope": {
+        "bytes": 13844,
+        "sha256": "0f2fa1f704fb6ad327720bbddf63ce36ed0f7c7fa74900c2673ef79b116b6e56",
+        "gitBlob": "f0c11b5dd53810475f245d822931c9b9deaf596c",
+        "parts": 3
+      },
+      "streamOrder": [
+        "envelope",
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "totalFrames": 22,
+      "maximumWireBytesIncludingHeaderFramesFooter": 4194304
+    },
+    "footer": {
+      "schemaVersion": 1,
+      "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+      "transport": "COMPLETE_FOR_DECLARED_SUBSET",
+      "bodyHashScope": "Exact UTF8 BEGIN and DATA lines including LF; END is excluded from its own hash.",
+      "bodyBytes": 113647,
+      "bodySha256": "bca652ed140d38c336deec946513a4a0ad703ac2988a40cf4fd988e00c78a37c",
+      "bodyGitBlob": "378ae273d50d8f9e81c9a91f553d4450a3cae7df",
+      "totalFrames": 22,
+      "allowedMembers": 16,
+      "includedMembers": 13,
+      "payloadBytes": 66344,
+      "envelopeSha256": "0f2fa1f704fb6ad327720bbddf63ce36ed0f7c7fa74900c2673ef79b116b6e56",
+      "originalInspectionStatus": "FAILED",
+      "sourceQ": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "run": 48033393997,
+      "attempt": 1,
+      "supportsProposedLifecyclePair": "UNRATIFIED",
+      "wireBytes": 114388
+    },
+    "wireIdentity": {
+      "bytes": 114388,
+      "sha256": "9a18ebe8478cfa9ac5030443813b1cff0546a84f6c8b8d69aef43365a6de1eba",
+      "blob": "cef8e750e81b3200fd4ff1e6c5ba4bd54cce6688"
+    },
+    "bodyIdentity": {
+      "bytes": 113647,
+      "sha256": "bca652ed140d38c336deec946513a4a0ad703ac2988a40cf4fd988e00c78a37c",
+      "blob": "378ae273d50d8f9e81c9a91f553d4450a3cae7df"
+    },
+    "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+    "strictUtf8Base64AndFrameSequence": true,
+    "originalsAndProjectionsBound": true,
+    "all16SlotsChecked": true,
+    "included": 13,
+    "members": [
+      {
+        "slot": 0,
+        "sourcePath": "inspection-receipt.json",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "inspection-receipt.public.json",
+        "payload": {
+          "bytes": 29276,
+          "sha256": "ebeb833f59605a8766bb1d3c8e45949843ea853bedb7c84db6cdfe17a77b1cbb",
+          "gitBlob": "28225e906bfc1db1896d98c11cd460acb14ab03c",
+          "parts": 5
+        }
+      },
+      {
+        "slot": 1,
+        "sourcePath": "original-schema-associations.json",
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "transportPath": "original-schema-associations.json",
+        "payload": {
+          "bytes": 1607,
+          "sha256": "7749e639b56ab321e8002c8fb9f6f820c04e8589c37efa6d3d579ce83cafa4c0",
+          "gitBlob": "a3a2f665bd31755aebd163a22f250994b1df42d7",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 2,
+        "sourcePath": "cli-delivered-identity.json",
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "transportPath": "cli-delivered-identity.json",
+        "payload": {
+          "bytes": 511,
+          "sha256": "62834706e9fe4cbd39d5edc6a54ac808516943666e09d5ebd66ee702a498500d",
+          "gitBlob": "3711e285c6318392e8baece146c65cadd0e86b53",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 3,
+        "sourcePath": "debian-delivered-identity.json",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "debian-delivered-identity.public.json",
+        "payload": {
+          "bytes": 3277,
+          "sha256": "a74d8fea059d0a5dc8206bca3d8d97a64f9c9e6a90779e936561b1176edd6b2d",
+          "gitBlob": "cbdcc5ce34222d009ad49905a8033f503bed7f01",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 4,
+        "sourcePath": "rpm-delivered-identity.json",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "rpm-delivered-identity.public.json",
+        "payload": {
+          "bytes": 2501,
+          "sha256": "fb76aac872f1971937374bd052282fd3cd32afbbfe49caf6036a945ccdb88641",
+          "gitBlob": "f97de0bd15cc84452e11e87d65dd429fb113f7bf",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 5,
+        "sourcePath": "appimage-delivered-identity.json",
+        "status": "MISSING_SOURCE",
+        "transportPath": "appimage-delivered-identity.public.json",
+        "payload": null
+      },
+      {
+        "slot": 6,
+        "sourcePath": "appimage-static-launcher-assessment.json",
+        "status": "MISSING_SOURCE",
+        "transportPath": "appimage-static-launcher-assessment.public.json",
+        "payload": null
+      },
+      {
+        "slot": 7,
+        "sourcePath": "twelve-asset-measurements.json",
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "transportPath": "twelve-asset-measurements.json",
+        "payload": {
+          "bytes": 4724,
+          "sha256": "60b6b10166637e3e90108381af6e53650718f33bcbe63c619c4e4a00237607d7",
+          "gitBlob": "2bb2738bc8a964fabf59d79e1468a078fb600a8b",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 8,
+        "sourcePath": "original-public-metadata.json",
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "transportPath": "original-public-metadata.json",
+        "payload": {
+          "bytes": 6015,
+          "sha256": "d824d654a5d2ea555783a3d7d5344606ef8b5f88a3fcbd7b32a74890dfbed7b0",
+          "gitBlob": "531216db8c7c08de5d2cc8b506e78affd77b7942",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 9,
+        "sourcePath": "original-public/cli-validation.original",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "cli-validation.public.json",
+        "payload": {
+          "bytes": 7633,
+          "sha256": "1772bf5262fc2a0406423e99ae025b4858d6f4818ed8f8bcdaaf4ff84cd41833",
+          "gitBlob": "965946b842afd0977908ac69922471c65ca04070",
+          "parts": 2
+        }
+      },
+      {
+        "slot": 10,
+        "sourcePath": "original-public/desktop-validation.original",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "desktop-validation.public.json",
+        "payload": {
+          "bytes": 7637,
+          "sha256": "554e5ecdb33054fd6313c64733e8aada0de0777cd1b63b9bf3f881649a5866c0",
+          "gitBlob": "b44d697ba4723bdcebb49787fcc7bcf0beda06d0",
+          "parts": 2
+        }
+      },
+      {
+        "slot": 11,
+        "sourcePath": "original-public/cli-models-manifest.original",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "cli-models-manifest.public.json",
+        "payload": {
+          "bytes": 709,
+          "sha256": "547e1f534fc63c31645cd8bffa5c4752e3efb6f65d51541f431d7d4bd872694a",
+          "gitBlob": "4526e3e453c767af27ea9aba28769bb397862dd3",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 12,
+        "sourcePath": "original-public/desktop-models-manifest.original",
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "transportPath": "desktop-models-manifest.public.json",
+        "payload": {
+          "bytes": 713,
+          "sha256": "fc055d28eb339a134ad54e69b449395763f4687ea5077d9deab62252a4fc2a16",
+          "gitBlob": "cdabd87d5c0f892184cccc2adbf13d3852e50d99",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 13,
+        "sourcePath": "original-public/cli-checksums.original",
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "transportPath": "cli-checksums.original",
+        "payload": {
+          "bytes": 852,
+          "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+          "gitBlob": "53aa2fa4b4ca23e1373677f0ec79738bd4202963",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 14,
+        "sourcePath": "original-public/desktop-checksums.original",
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "transportPath": "desktop-checksums.original",
+        "payload": {
+          "bytes": 889,
+          "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+          "gitBlob": "36183ce6fd87109c93845fb3de8550d6d6a0d6af",
+          "parts": 1
+        }
+      },
+      {
+        "slot": 15,
+        "sourcePath": "original-public/AppRun.original",
+        "status": "MISSING_SOURCE",
+        "transportPath": "AppRun.original",
+        "payload": null
+      }
+    ]
+  },
+  "sourceAdmissionComplete": true,
+  "originalFirstFailure": {
+    "code": "READER_COMMAND_FAILED",
+    "phase": "independent-data-readers",
+    "time": "2026-12-08T09:51:59.044Z"
+  },
+  "originalPhase": "mandatory-cleanup",
+  "assetAcquisition": {
+    "matchedAllFrozenAssets": true,
+    "count": 12,
+    "totalBytes": 1076682462,
+    "elapsedMs": 8359,
+    "limitMs": 720000
+  },
+  "sections": {
+    "schemas": true,
+    "cli": true,
+    "debian": true,
+    "rpm": true,
+    "appimage": false
+  },
+  "failedCommand": {
+    "number": 42,
+    "executable": "/usr/bin/unsquashfs",
+    "phase": "independent-data-readers",
+    "started": 1796723519039,
+    "individualLimitMs": 60000,
+    "exited": true,
+    "exitCode": 1,
+    "expectedExitCode": 0,
+    "signal": null,
+    "elapsedMs": 5,
+    "stdoutBytes": 0,
+    "stderrBytes": 5544,
+    "gone": true,
+    "stderrDiagnosticTruncated": false
+  },
+  "commandMapping": {
+    "basis": "Frozen collector has three unsquashfs sites. Version probe (28, expected exit1) and listing (40, exit0) completed. Python inventory (41) completed. The only out-of-contract return was command42, in the first selected-file read from squashfs after incrementing imageReads to one.",
+    "sourceFile": "inspect.mjs",
+    "sourceBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+    "selectedReadStartLine": 824,
+    "imageReads": 1,
+    "stderrContentRead": false,
+    "originalCauseConfirmed": false
+  },
+  "cleanup": {
+    "attempts": [
+      {
+        "started": "2026-12-08T09:51:59.046Z",
+        "finished": "2026-12-08T09:52:03.613Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 66228,
+        "readerDeadlineExceeded": false
+      },
+      {
+        "started": "2026-12-08T09:52:03.673Z",
+        "finished": "2026-12-08T09:52:06.278Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 68893,
+        "readerDeadlineExceeded": false
+      }
+    ],
+    "sourceStateIdentical": true,
+    "readersIncludingCleanupMs": 68893,
+    "readersLimitMs": 300000
+  },
+  "assetExecution": false,
+  "sourceProductExecution": false,
+  "launcher": "UNRESOLVED_ORIGINAL_NOT_TRANSPORTED",
+  "full90B": "NOT_RUN_NOT_RATIFIED",
+  "lifecyclePair": "UNRATIFIED",
+  "rawLogsStoredPrintedOrHashed": false,
+  "independentRuntimeReviewPending": true,
+  "next": "Investigate the selected read against the immutable unsquashfs 4.6.1 option parser and bound memory requirements before proposing any source change. No rerun or broader gate authorized by this result."
+}

@@ -1,0 +1,1322 @@
+{
+  "format": 1,
+  "kind": "Independent source review of Backend admission observation, initial executable package",
+  "verdict": "BLOCKED_SOURCE_REQUIRES_RESTRICTED_REVISION_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/review_diagnostic",
+  "summary": "The package reproduces its reviewed source identities, immutable historical CONFIG, frozen graph, bounded single-snapshot scope, closed projection, three payloads and complete inverses. Three concrete failure-path issues remain: asynchronous non-mode failures can invoke the operand hook, pre-target discovery state can contradict its terminal, and inline signalling does not require a live leader identity for a nonempty group.",
+  "counts": {
+    "passed": 27,
+    "openBlocking": 3
+  },
+  "qualification": {
+    "commit": "f8d662d5b15ba2e91decd28384fa0b467281f2e8",
+    "tree": "c1977e820a47d981290ecb4e2d0384997fef6cce",
+    "soleParent": "4b44ce24b5e23e9f2c685d82a0289b011f59a272",
+    "path": ".github/workflows/modular-backend-observe.yml",
+    "mode": "100644",
+    "workflow": {
+      "blob": "6717a23ee3f885b175d78ebafa1c8455f744fc07",
+      "bytes": 519351,
+      "sha256": "cae743b8e4c45fdd93e84de4c2bf2f25f90f44198f0ddf109604f45c6583795b"
+    }
+  },
+  "carrier": {
+    "commit": "d6c56c79497ce2634bd16c6a68f172fb1f622103",
+    "tree": "f11661931ddb5ecfc481b855225451d9adac41a2",
+    "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "files": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-config.json",
+        "blob": "6c93c986efa15f29461ab9bb9cbd26912c60977d",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-controller-inverse.json",
+        "blob": "cbbd43a02562c2e8c8ddf3c647bc4a4672ba80bd",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-controller.py",
+        "blob": "412a4eade552a0624039f0aa4e0818bcb98764a1",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-finalizer-before-factoring.py",
+        "blob": "d80c73e697ad009015958903aa1d706c365a59b4",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-finalizer-factoring.json",
+        "blob": "153a489e430f7b7d7afc0049da32ec045c4bd9a9",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-finalizer-lexical.json",
+        "blob": "215a2a783292dbba0d50f7cebf7bc586c9c8f152",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-finalizer-readable.py",
+        "blob": "6aa8c7f688472cfa197f65c0d72c417377dfbffd",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-finalizer-transport.py",
+        "blob": "f8c178b28c353e94f528e38439d6cddec6acfdbe",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-payload-plan.json",
+        "blob": "dea05e7d825bb9a73c972a912584f4b93b2f4a0b",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-source-manifest.json",
+        "blob": "7f33f1ec42d5ccd1c56621152b5d048e0c9af55f",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-tree-inverse.json",
+        "blob": "bab7af4415cff31121319355d3d3767fbbd5d6f0",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-observe-wrapper-inverse.json",
+        "blob": "a5e0fc974da1bcf1df41ad2294aade503de6cf0c",
+        "status": "added"
+      }
+    ]
+  },
+  "normative": {
+    "fobs": "4b44ce24b5e23e9f2c685d82a0289b011f59a272",
+    "fobsTree": "fd993159276d20cb113d45e33df894b540eb5530",
+    "soleParentR": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "retainedFreeze": "06ac616a514d1be0871b6e983ab92c9aef3ed7d6",
+    "companion": {
+      "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+      "bytes": 108939,
+      "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99"
+    },
+    "independentFreezeReview": "849573464f76571f68136a06f4d1cebb5b7eb407"
+  },
+  "identities": {
+    "controller": {
+      "blob": "412a4eade552a0624039f0aa4e0818bcb98764a1",
+      "bytes": 99694,
+      "sha256": "e0144dd270e904b1b038b7b8c8c68295cbdfdb7416b6702368cf862f4a2ad11e"
+    },
+    "config": {
+      "blob": "6c93c986efa15f29461ab9bb9cbd26912c60977d",
+      "bytes": 19740,
+      "sha256": "33dcc23982c989aebaa45142f6cc7d6dc65f40798756f909d6bc9dc5f52fa967"
+    },
+    "hcfg": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "v4": {
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    "plan": {
+      "blob": "dea05e7d825bb9a73c972a912584f4b93b2f4a0b",
+      "bytes": 3480,
+      "sha256": "c7478f5849fc77913e11552f758c37943a8a42b931f2f671bd3091f981916aff"
+    },
+    "finalizer-before": {
+      "blob": "d80c73e697ad009015958903aa1d706c365a59b4",
+      "bytes": 25272,
+      "sha256": "845b70afbe5a73c873fad11acd3268dda9532c2303de39cd02bec0f6155f4245"
+    },
+    "readable": {
+      "blob": "6aa8c7f688472cfa197f65c0d72c417377dfbffd",
+      "bytes": 29948,
+      "sha256": "3f94f3573417a8a95d75e21e07663cbffb16928e906c6a48d241a28084bd8d33"
+    },
+    "compact": {
+      "blob": "f8c178b28c353e94f528e38439d6cddec6acfdbe",
+      "bytes": 16810,
+      "sha256": "1ef9ec611ea4a36dfa9c7ad3304f282686bad1f918f3de24a1af46c8cbf61fd4"
+    },
+    "factoring": {
+      "blob": "153a489e430f7b7d7afc0049da32ec045c4bd9a9",
+      "bytes": 140073,
+      "sha256": "f03f831d316f426a808e3a4f3d26b553ba2beb858df4867753e4777ca16c62ac"
+    },
+    "lexical": {
+      "blob": "215a2a783292dbba0d50f7cebf7bc586c9c8f152",
+      "bytes": 221084,
+      "sha256": "213c6285050c79d028f377b85a7bc552f299d61884c903cfba52e2fc11533b38"
+    },
+    "controller-inverse": {
+      "blob": "cbbd43a02562c2e8c8ddf3c647bc4a4672ba80bd",
+      "bytes": 34387,
+      "sha256": "b69e8537d8d11d0e300945f31fb22f7c5c6fa643678645697582f0d8c92fefeb"
+    },
+    "wrapper-inverse": {
+      "blob": "a5e0fc974da1bcf1df41ad2294aade503de6cf0c",
+      "bytes": 134225,
+      "sha256": "214fa5122b37826f13ce94200279c999c5bf773c260d795a52ece959463e6261"
+    },
+    "git-inverse": {
+      "blob": "bab7af4415cff31121319355d3d3767fbbd5d6f0",
+      "bytes": 70280,
+      "sha256": "4a6fdb688ea8dca2e9c4abdfd424278a50cd616c27e088f798031779997847d9"
+    },
+    "manifest": {
+      "blob": "7f33f1ec42d5ccd1c56621152b5d048e0c9af55f",
+      "bytes": 90486,
+      "sha256": "f193ac591d1f41e92aa7872039ed9f1f5d1095ceec829f4a2c9bb38e0a48230c"
+    }
+  },
+  "findings": [
+    {
+      "id": "BOBS-1",
+      "status": "BLOCKING",
+      "subject": "The operand-observer hook is not restricted to the original mode rejection",
+      "source": "controller 412a4ead, physical lines481–487; signal handlers/arm lines40–56",
+      "contract": "prospectiveObservation.scope/captureOrder/predicateRelocation: exactly the first original TRACKED_FILE_MODE rejection in this diagnostic snapshot.",
+      "cause": "The catch accepts every Failure raised while evaluating observe_regular_predicate. The installed asynchronous SIGTERM/SIGINT/SIGALRM handlers also raise Failure. MODE==observe alone enables observe_capture for CANCELLED/WHOLE_DEADLINE or another asynchronous Failure in the same block.",
+      "effect": "FIRST is correctly latched as the actual asynchronous code, but observe-first/object/status writes may be attempted outside the only authorized observer trigger. Even when the finalizer rejects an inconsistent object, that does not undo the out-of-scope capture attempt.",
+      "required": "Keep the original predicate, FIRST, error identity, existing lstat and budgets. Only call the operand observer when actual Failure.code==TRACKED_FILE_MODE and the explicit current snapshot/entry context is eligible. Other failures propagate unchanged, with no observer attempt or secondary status fabricated."
+    },
+    {
+      "id": "BOBS-2",
+      "status": "BLOCKING",
+      "subject": "Pre-target tree discovery can fabricate an invalid/conflicting diagnostic terminal",
+      "source": "controller 412a4ead, observe_main lines1569–1591 and1612–1616; observe_tree_state1631–1640; observe_finalize1735–1743",
+      "contract": "exactStopAndOutcomes.FAILED_BEFORE_TARGET and record protocol: a real pre-target failure with a completed bound NOT_ENTERED terminal remains distinguishable from a finalizer integrity failure.",
+      "cause": "Sequence0 persists NOT_ENTERED with tree/count null. OBS_TREE is then assigned before tree_entries succeeds; OBS_COUNT is assigned before pre-target git_metadata/cleanliness succeeds. On failure, the terminal serializes these working globals even though the TARGET_ENTERED transition never occurred.",
+      "effect": "A failure between these assignments emits an invalid nonnull-tree/null-count pair. A pre-target metadata/cleanliness failure emits a coherent but newer tree/count pair differing from unchanged seq0; fresh validation treats it as a conflicting record. A valid pre-target FIRST is still independently retainable, but the new diagnostic misreports the achieved target state/result.",
+      "required": "Separate discovery operands from published transition state. While target is NOT_ENTERED, persist the same null/null pair in state and terminal; publish the pair from the retained operands only with the already authorized TARGET_ENTERED transition. Do not add reads, snapshots, or clocks. Preserve explicit partial status if transition write actually fails."
+    },
+    {
+      "id": "BOBS-3",
+      "status": "BLOCKING",
+      "subject": "Inline finalizer can signal a nonempty group without authenticating the journaled leader's live birth identity",
+      "source": "original readable before factoring d80c73e6, group lines222–235 and terminate lines247–266; factored/lexical representations proved equivalent",
+      "contract": "ownershipPopulationAndFallback.children.ownership/partialRule and fallback.independentCleanupGuards: signalling requires authenticated journal and live PID/start/PGID/SID.",
+      "cause": "group accepts leader==None. A nonempty list of processes with the numeric group/session ID and starts later than the stored journal birth then suffices for terminate to call killpg. Without the live journaled leader, those retained inequalities do not compare an actual leader's start to the stored birth value.",
+      "effect": "The new inline signalling path exceeds the frozen positive ownership proof. An empty group may be established without signalling; a nonempty group with unverified leader must not be assumed owned just from numeric group/session shape.",
+      "required": "Under the same D−5 and grace limits, distinguish proved empty from a live group. Before each TERM/KILL require the original leader's actual PID/start/PGID/SID match and reject mismatch; when leader is absent with members, do not signal, leave child cleanup UNVERIFIED and retain ownership/FAIL. Do not change unrelated historical producer helpers or expand signalling authority."
+    }
+  ],
+  "checks": [
+    {
+      "id": "ACTUAL_Q",
+      "result": "PASS",
+      "basis": "Git commit/compare bind Q f8d662d5, sole parent Fobs4b44ce24 and exactly one added workflow blob6717a23e."
+    },
+    {
+      "id": "ACTUAL_F_AND_SCOPE",
+      "result": "PASS",
+      "basis": "Previously reviewed/retained two-document Fobs remains exact. Current OBS_CONFIG independently binds Fobs and historical R/freeze/CONFIG, without replacing them."
+    },
+    {
+      "id": "FULL_Q_TREE_INVERSE",
+      "result": "PASS",
+      "basis": "All six complete tree sides rehash; deleting one100644 workflow in metadata reconstructs all three Fobs ancestor trees and root fd993159."
+    },
+    {
+      "id": "SOURCE45_AND_COMPANION",
+      "result": "PASS",
+      "basis": "All45 frozen source inputs plus the historical companion are bound in both actual R and Q trees:92 source/mode/size checks, including58 newly fetched/rehashed tree objects."
+    },
+    {
+      "id": "SOURCE_BODIES",
+      "result": "PASS",
+      "basis": "Complete controller/OBS_CONFIG/finalizer sources/plan/proofs rehashed; author carrier was read as one child P357 with12 evidence-path additions."
+    },
+    {
+      "id": "HISTORICAL_CONFIG",
+      "result": "PASS",
+      "basis": "Historical CONFIG d778cf75 remains byte-identical, including45 pins/34 aliases, toolchain, producer commands and old limits. New scope/source/plan routing is separate."
+    },
+    {
+      "id": "CONTROLLER_WHOLE_INVERSE",
+      "result": "PASS",
+      "basis": "Exact163-byte predicate relocated with original conjunction, original find/replace and single append reproduce the current99694 and old69339 bytes in both directions."
+    },
+    {
+      "id": "FROZEN_GRAPH",
+      "result": "PASS",
+      "basis": "New diagnostic graph binds Q→Fobs→R→historical freeze→its parent, exact writer sets and central prefix/append/companion. No runtime API call for this diagnosis."
+    },
+    {
+      "id": "ONE_SNAPSHOT",
+      "result": "PASS",
+      "basis": "Single sorted tree set/pre-target metadata and one checkout scan preserve existing physical checks;45pins and original companion required, stopping immediately after the target."
+    },
+    {
+      "id": "NO_NEW_OPERAND_READ",
+      "result": "PASS",
+      "basis": "Observation uses existing tree/ordinal/entry and single existing regular leaf lstat; no new source stat/open/hash for operand capture."
+    },
+    {
+      "id": "FIRST_FOR_ACTUAL_MODE_REJECTION",
+      "result": "PASS",
+      "basis": "For the intended TRACKED_FILE_MODE path, original record_failure precedes observer IO; bounded first record, object and status occur in order, and outer bare raise retains the same failure. Gating of other Failure types is separately blocked."
+    },
+    {
+      "id": "SCHEMA_BOUND_OBJECT",
+      "result": "PASS",
+      "basis": "Twelve closed fields; exact tree, ordinal/count, blob/mode, kind, permission and nlink ranges, boolean equalities and at least one false. No filename, stat IDs, private bytes or hashes are published."
+    },
+    {
+      "id": "STOP_AND_NONCLAIMS",
+      "result": "PASS",
+      "basis": "New dispatcher names prevent __main__ V4 producer/finalizer entry. No API/toolchain/arm/README writer/restore/producer call after snapshot. Every receipt is NOT_QUALIFIED."
+    },
+    {
+      "id": "ACTUAL_MAIN_OUTCOME",
+      "result": "PASS",
+      "basis": "Independent finalizer consumes Actions owner/assemble/observe outcomes, validates normal terminal/status/FIRST and prevents NO_RECURRENCE on nonzero/partial/invalid/conflicting main or fallback."
+    },
+    {
+      "id": "FIRST_CONFLICT_AND_PARTIAL",
+      "result": "PASS",
+      "basis": "Bound first and terminal read before later records. Equal sources agree; conflicts remove availability, partial/unavailable causation never fabricated. Fallback keeps already authenticated facts only."
+    },
+    {
+      "id": "EXISTING_LIMITS",
+      "result": "PASS",
+      "basis": "S+300 body/S+360 global; pre-target Git20, command90/1MiB and native5min body intact; bookkeeping at most3s; initial clock before imports/mkdir/materialization."
+    },
+    {
+      "id": "FINALIZER_RESERVES",
+      "result": "PASS",
+      "basis": "Bootstrap takes F_boot then provisional40; D=min(global,F_boot+55), prep D−15, cleanup D−5, output D. Native finalizer60, job15min/setup7; no elapsed-clock extension."
+    },
+    {
+      "id": "TWO_AUTHORITY_LEVELS",
+      "result": "PASS",
+      "basis": "TEMP_AUTH binds directory/owner/clock/inline plan and known 0600 leaves. FULL_AUTH requires all three complete payloads and declared parts. No partial payload is executed or trusted for FIRST/object."
+    },
+    {
+      "id": "EARLY_INVENTORY",
+      "result": "PASS",
+      "basis": "Bound ≤51 nonrecursive TEMP members, known caps/modes/UID/nlink, plan-derived parts, empty process-tmp, early snapshot before lengthy reconstruction and read-only preparation."
+    },
+    {
+      "id": "INDEPENDENT_CLEANUP_GUARDS",
+      "result": "PASS",
+      "basis": "Authenticated journal termination still attempted if early inventory fails. Unlink checks current population, per-leaf identity, residual and owner last; no cleanup complete for unknown/unsafe leaves. Leader-absent signalling is separately blocked."
+    },
+    {
+      "id": "CLOSED_PUBLIC_STREAM",
+      "result": "PASS",
+      "basis": "Exact single receipt ≤8192B, BEGIN/END streams array with one identical descriptor, DATA ≤4096B ×2, ≤4frames/≤6144B each/≤16384Btotal, boot≤512B, no raw log retention."
+    },
+    {
+      "id": "WIRE_NOT_RUN",
+      "result": "PASS",
+      "basis": "Closed receipt schema separates diagnostic result/producer/cleanup/verification and main FIRST. Root must bind actual API job/finalizer results before runtime acceptance; none exists for this Q."
+    },
+    {
+      "id": "MATERIALIZATION",
+      "result": "PASS",
+      "basis": "29 run literals;25 plan-defined parts reconstruct all three whole payloads and the original historical CONFIG. All25 templates match after removing only name/data bindings; max16888B<17000."
+    },
+    {
+      "id": "FACTORED_CONSTANTS",
+      "result": "PASS",
+      "basis": "101 collision-free global constants preserve526 exact original public literal sites. Insertion follows the first clock arm; both directions recover the full pre-factoring/readable sources."
+    },
+    {
+      "id": "LEXICAL_TRANSPORT",
+      "result": "PASS",
+      "basis": "6140 lexical tokens,1683 authorized identifier changes/233 unique aliases;343strings/99numbers/190attributes and615 logical NEWLINE/INDENT/DEDENT events preserved. Gap map reconstructs all readable bytes."
+    },
+    {
+      "id": "WORKFLOW_WHOLE_INVERSES",
+      "result": "PASS",
+      "basis": "Rendered both independent stored skeletons and templates, canonical Base64 from true payload offsets; all per-literal identities and both whole workflows match historical195177B and current519351B."
+    },
+    {
+      "id": "NO_EXECUTION",
+      "result": "PASS",
+      "basis": "Static texts/metadata/hashes only; no helper compilation or execution, test, host access, source amendment, ref or run."
+    }
+  ],
+  "proofs": {
+    "controllerFactorAndLexical": {
+      "controller": {
+        "operations": 2,
+        "forwardExact": true,
+        "inverseExact": true,
+        "predicateBytes": 163
+      },
+      "factoring": {
+        "constants": 101,
+        "substitutions": 526,
+        "literalPairsExact": true,
+        "collisionFree": true,
+        "forwardAndReverseWhole": true
+      },
+      "lexical": {
+        "tokens": 6140,
+        "changed": 1683,
+        "aliases": 233,
+        "strings": 343,
+        "numbers": 99,
+        "attributes": 190,
+        "structure": 615,
+        "returnOriginalWithGaps": true,
+        "collisionFree": true
+      }
+    },
+    "trees": [
+      {
+        "path": ".github/workflows",
+        "before": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+        "after": "74e00901b67418188424d0edca11b3dd91794340",
+        "oldCount": 50,
+        "newCount": 51
+      },
+      {
+        "path": ".github",
+        "before": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+        "after": "4e76fdee9f7d1547866a287dabf94d6fe94d74ec",
+        "oldCount": 6,
+        "newCount": 6
+      },
+      {
+        "path": "",
+        "before": "fd993159276d20cb113d45e33df894b540eb5530",
+        "after": "c1977e820a47d981290ecb4e2d0384997fef6cce",
+        "oldCount": 45,
+        "newCount": 45
+      }
+    ],
+    "sourceBindings": {
+      "newTrees": [
+        "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+        "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+        "d453ac989122da396991940e0a48833cc1bcdbb5",
+        "d5f45cd7f1b67c24325d22dbe3a2f3687efeb1c5",
+        "36999d6886dc5a086a15a63230eceb1004ad5c03",
+        "fef16c2a8945eda7a5d648952156ed6bd678de16",
+        "37a23e6cc983d05267bb93cf214880bafc4b2ca2",
+        "dc98eb4898fb5bcdbec4fc8f35c42de8683c4038",
+        "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+        "7468eb39a104c8030aac6e7dae53743bf00cc0cf",
+        "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+        "e4982b6fdd954404a6c8e1cb14c0893a5929fd76",
+        "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+        "87620108a900ea295ea1dcad0782ae7fb1fe9511",
+        "4666b5c7afe1a2480fc76e89fcca294b5106c971",
+        "e9feed607c5be50e5097d76f056227504f07f333",
+        "8e0b9abd313a2a03c7c38fc12dde92c955e4ca5e",
+        "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+        "b0ad486edfd85a1e2341ea5c62b60c758d2ab037",
+        "f4946510b41ef0481b47187a9662302e882069b6",
+        "9f6dd4873b20fd356f05898b4029da24de2d25b8",
+        "019a6cc89983e412981f5939422978037c4e7ccd",
+        "dc6c6b68c85956f7b4fa841767fb496a7446e443",
+        "2bc817d573e633c53acb51b4e78f168445dd98f4",
+        "f36299ec7fc7da126fc1395e70e706893f661af7",
+        "03bf6fef5357b51160a9982f0d7150b87e1401d5",
+        "d44cad43e73b2a381f40c830f13e93c4ad02dc14",
+        "586eb9253d849db74c39e3d545adad9cdac6a6dc",
+        "1778ecb879ce0e03c9f58b53552398a038ca388b",
+        "79f0366392c98560f81245c4db592d7b21b65b08",
+        "3286fdf25c5e933e88dbbd471a8cb5277a4f1ea2",
+        "5421cc33a199821acb7a58431f73b5faba174150",
+        "7a57a565291029ba0f548bd2e62ca510021c6a0d",
+        "d4fe506e67bea41e58b5c0f45e3313e9d50a36fd",
+        "285c75443f21d95a7f5d68f01a8eb57837ffe954",
+        "56623717d63cc1b68452c928661262111ab2ddb5",
+        "4e77e270bdf841c1ec1edf8fade22c3bb50f4652",
+        "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "fb88421553f28045a0525810774e5be762a951ff",
+        "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+        "71449f0e515700da4121d1949cdbae65b76bb678",
+        "6565f433f68a99aab57becc83b204edff8378109",
+        "77d94e66a611db4aaecf28c1ab55b56ccfba6c3e",
+        "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+        "409296446f83b681f9f2ee6279d130e6f3c242e6",
+        "3d532d630d7b16cd72466a164788f3ef49b116a0",
+        "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+        "7c1d8352d970b92eff6e2bc2f0a5da52c68e4847",
+        "962d57e6588fb5271be422caed223d23ca1472cb",
+        "41a9eb1294461b17f4bf985874bf486b1102ded5",
+        "66d0b2c1b36c5a640ac7a371883cce0d6dd1bc36",
+        "89a7e8a3f67bf44459bc833e85f87b997f977652",
+        "0bde45215255603ca3ca88a4f192cc1746f35086",
+        "4b93d1077c6fa784ceb99705592a60a24929386b",
+        "fd25fd4ac6f24f54581819195033bea0c7b0d94f",
+        "68ae26f4b2232b15aaa4e8e47e3b7575669be0df",
+        "409add82f67a303dbc24835ac75b35ae0f9d66b7"
+      ],
+      "bindings": [
+        {
+          "path": "package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+          "bytes": 6508
+        },
+        {
+          "path": "bun.lock",
+          "root": "R",
+          "mode": "100644",
+          "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+          "bytes": 498182
+        },
+        {
+          "path": "AGENTS.md",
+          "root": "R",
+          "mode": "100644",
+          "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "bytes": 16583
+        },
+        {
+          "path": "script/module-readme.ts",
+          "root": "R",
+          "mode": "100644",
+          "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+          "bytes": 2182
+        },
+        {
+          "path": "script/module-architecture.ts",
+          "root": "R",
+          "mode": "100644",
+          "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+          "bytes": 62
+        },
+        {
+          "path": "script/module-architecture.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+          "bytes": 34513
+        },
+        {
+          "path": "script/module-registry.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+          "bytes": 4129
+        },
+        {
+          "path": "packages/core/README.md",
+          "root": "R",
+          "mode": "100644",
+          "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+          "bytes": 8602
+        },
+        {
+          "path": "modules/app-dock/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+          "bytes": 928
+        },
+        {
+          "path": "packages/app-shell/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+          "bytes": 4720
+        },
+        {
+          "path": "modules/backend-toolkit/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+          "bytes": 630
+        },
+        {
+          "path": "modules/capability-assets/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+          "bytes": 467
+        },
+        {
+          "path": "apps/cli/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+          "bytes": 1322
+        },
+        {
+          "path": "packages/client/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "bytes": 1006
+        },
+        {
+          "path": "packages/codemode/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+          "bytes": 686
+        },
+        {
+          "path": "modules/continuity/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+          "bytes": 800
+        },
+        {
+          "path": "packages/core/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+          "bytes": 39810
+        },
+        {
+          "path": "apps/desktop/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+          "bytes": 3724
+        },
+        {
+          "path": "packages/effect-drizzle-sqlite/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+          "bytes": 791
+        },
+        {
+          "path": "tooling/http-recorder/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+          "bytes": 1536
+        },
+        {
+          "path": "tooling/httpapi-codegen/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+          "bytes": 545
+        },
+        {
+          "path": "modules/janitor/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+          "bytes": 598
+        },
+        {
+          "path": "packages/llm/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+          "bytes": 2171
+        },
+        {
+          "path": "packages/plugin/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+          "bytes": 1521
+        },
+        {
+          "path": "packages/protocol/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+          "bytes": 3951
+        },
+        {
+          "path": "modules/rag-studio/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+          "bytes": 565
+        },
+        {
+          "path": "modules/relay/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+          "bytes": 1586
+        },
+        {
+          "path": "packages/schema/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+          "bytes": 6860
+        },
+        {
+          "path": "packages/sdk-next/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+          "bytes": 677
+        },
+        {
+          "path": "packages/script/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+          "bytes": 2010
+        },
+        {
+          "path": "packages/server/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+          "bytes": 2550
+        },
+        {
+          "path": "packages/session-ui/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+          "bytes": 3867
+        },
+        {
+          "path": "apps/storybook/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+          "bytes": 955
+        },
+        {
+          "path": "packages/tui/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+          "bytes": 2766
+        },
+        {
+          "path": "packages/ui/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+          "bytes": 10370
+        },
+        {
+          "path": "apps/web/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+          "bytes": 575
+        },
+        {
+          "path": "packages/script/src/module-architecture.ts",
+          "root": "R",
+          "mode": "100644",
+          "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+          "bytes": 24696
+        },
+        {
+          "path": ".github/actions/setup-bun/action.yml",
+          "root": "R",
+          "mode": "100644",
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "bytes": 8850
+        },
+        {
+          "path": "modules/atlas/boundary/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+          "bytes": 1952
+        },
+        {
+          "path": "modules/engine-adapters/claude-code/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+          "bytes": 1032
+        },
+        {
+          "path": "modules/maestro/coordination/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+          "bytes": 1965
+        },
+        {
+          "path": "modules/maestro/arsenal/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+          "bytes": 681
+        },
+        {
+          "path": "native/omni/campaign/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+          "bytes": 358
+        },
+        {
+          "path": "packages/core/src/backend-toolkit/README.md",
+          "root": "R",
+          "mode": "100644",
+          "blob": "e26834e710b97eae9394d0132efdea5130524692",
+          "bytes": 5447
+        },
+        {
+          "path": "native/omni/bindings/node/package.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+          "bytes": 977
+        },
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+          "root": "R",
+          "mode": "100644",
+          "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+          "bytes": 18482
+        },
+        {
+          "path": "package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+          "bytes": 6508
+        },
+        {
+          "path": "bun.lock",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+          "bytes": 498182
+        },
+        {
+          "path": "AGENTS.md",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "bytes": 16583
+        },
+        {
+          "path": "script/module-readme.ts",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+          "bytes": 2182
+        },
+        {
+          "path": "script/module-architecture.ts",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+          "bytes": 62
+        },
+        {
+          "path": "script/module-architecture.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+          "bytes": 34513
+        },
+        {
+          "path": "script/module-registry.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+          "bytes": 4129
+        },
+        {
+          "path": "packages/core/README.md",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+          "bytes": 8602
+        },
+        {
+          "path": "modules/app-dock/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+          "bytes": 928
+        },
+        {
+          "path": "packages/app-shell/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+          "bytes": 4720
+        },
+        {
+          "path": "modules/backend-toolkit/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+          "bytes": 630
+        },
+        {
+          "path": "modules/capability-assets/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+          "bytes": 467
+        },
+        {
+          "path": "apps/cli/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+          "bytes": 1322
+        },
+        {
+          "path": "packages/client/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "bytes": 1006
+        },
+        {
+          "path": "packages/codemode/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+          "bytes": 686
+        },
+        {
+          "path": "modules/continuity/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+          "bytes": 800
+        },
+        {
+          "path": "packages/core/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+          "bytes": 39810
+        },
+        {
+          "path": "apps/desktop/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+          "bytes": 3724
+        },
+        {
+          "path": "packages/effect-drizzle-sqlite/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+          "bytes": 791
+        },
+        {
+          "path": "tooling/http-recorder/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+          "bytes": 1536
+        },
+        {
+          "path": "tooling/httpapi-codegen/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+          "bytes": 545
+        },
+        {
+          "path": "modules/janitor/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+          "bytes": 598
+        },
+        {
+          "path": "packages/llm/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+          "bytes": 2171
+        },
+        {
+          "path": "packages/plugin/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+          "bytes": 1521
+        },
+        {
+          "path": "packages/protocol/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+          "bytes": 3951
+        },
+        {
+          "path": "modules/rag-studio/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+          "bytes": 565
+        },
+        {
+          "path": "modules/relay/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+          "bytes": 1586
+        },
+        {
+          "path": "packages/schema/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+          "bytes": 6860
+        },
+        {
+          "path": "packages/sdk-next/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+          "bytes": 677
+        },
+        {
+          "path": "packages/script/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+          "bytes": 2010
+        },
+        {
+          "path": "packages/server/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+          "bytes": 2550
+        },
+        {
+          "path": "packages/session-ui/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+          "bytes": 3867
+        },
+        {
+          "path": "apps/storybook/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+          "bytes": 955
+        },
+        {
+          "path": "packages/tui/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+          "bytes": 2766
+        },
+        {
+          "path": "packages/ui/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+          "bytes": 10370
+        },
+        {
+          "path": "apps/web/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+          "bytes": 575
+        },
+        {
+          "path": "packages/script/src/module-architecture.ts",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+          "bytes": 24696
+        },
+        {
+          "path": ".github/actions/setup-bun/action.yml",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "bytes": 8850
+        },
+        {
+          "path": "modules/atlas/boundary/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+          "bytes": 1952
+        },
+        {
+          "path": "modules/engine-adapters/claude-code/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+          "bytes": 1032
+        },
+        {
+          "path": "modules/maestro/coordination/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+          "bytes": 1965
+        },
+        {
+          "path": "modules/maestro/arsenal/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+          "bytes": 681
+        },
+        {
+          "path": "native/omni/campaign/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+          "bytes": 358
+        },
+        {
+          "path": "packages/core/src/backend-toolkit/README.md",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "e26834e710b97eae9394d0132efdea5130524692",
+          "bytes": 5447
+        },
+        {
+          "path": "native/omni/bindings/node/package.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+          "bytes": 977
+        },
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+          "root": "Q",
+          "mode": "100644",
+          "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+          "bytes": 18482
+        }
+      ]
+    },
+    "wholeWorkflowInverses": {
+      "historical": {
+        "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8",
+        "bytes": 195177,
+        "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0"
+      },
+      "current": {
+        "blob": "6717a23ee3f885b175d78ebafa1c8455f744fc07",
+        "bytes": 519351,
+        "sha256": "cae743b8e4c45fdd93e84de4c2bf2f25f90f44198f0ddf109604f45c6583795b"
+      }
+    },
+    "materialization": {
+      "parts": 25,
+      "whole": {
+        "controller": {
+          "blob": "412a4eade552a0624039f0aa4e0818bcb98764a1",
+          "bytes": 99694,
+          "sha256": "e0144dd270e904b1b038b7b8c8c68295cbdfdb7416b6702368cf862f4a2ad11e"
+        },
+        "config": {
+          "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+          "bytes": 12758,
+          "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+        },
+        "observe-config": {
+          "blob": "6c93c986efa15f29461ab9bb9cbd26912c60977d",
+          "bytes": 19740,
+          "sha256": "33dcc23982c989aebaa45142f6cc7d6dc65f40798756f909d6bc9dc5f52fa967"
+        }
+      },
+      "totalRuns": 29,
+      "maxUtf8Bytes": 16888,
+      "allWithinCap": true,
+      "normalizedPartRunsIdentical": 25,
+      "compactFinalizerIncluded": true,
+      "plan": {
+        "blob": "dea05e7d825bb9a73c972a912584f4b93b2f4a0b",
+        "bytes": 3480,
+        "sha256": "c7478f5849fc77913e11552f758c37943a8a42b931f2f671bd3091f981916aff"
+      },
+      "runIdentities": [
+        {
+          "index": 0,
+          "blob": "3e0dde284d7f77278101504458e688c09dec2c33",
+          "bytes": 9469,
+          "sha256": "822ec2f93ab95c3f02747d161319f528e11821f18b681b342efe52124a5daf83"
+        },
+        {
+          "index": 1,
+          "blob": "480712b0c0e5736c26adbe76cba17efb58fb952b",
+          "bytes": 16880,
+          "sha256": "7fc8e8975656d0dce495e1cc801816b0905012abe720ed30b0fa1618f278760a"
+        },
+        {
+          "index": 2,
+          "blob": "150ee62c75bb021f33baf591cda5a3796394e6a9",
+          "bytes": 16880,
+          "sha256": "830a512d0693e107a5249b746d8fcb91dd2ebfe2544c6a7be88a1b7bc66068f9"
+        },
+        {
+          "index": 3,
+          "blob": "f4bd7f68062db9f4866dc7b35f3d33dc1320e85c",
+          "bytes": 16880,
+          "sha256": "7e10d8fa86671981263f24a09a41f61b90ce4109da88f84641a8d012e183dbce"
+        },
+        {
+          "index": 4,
+          "blob": "3fad8d36b2ddac529cff13183b50570b80489a30",
+          "bytes": 16880,
+          "sha256": "14ed3e4586b3225bcb4c4421c64719e9e2f16b51d0db9cc9e6e9401661c459c2"
+        },
+        {
+          "index": 5,
+          "blob": "3c3f055e31ff64c3fab54e44ada796a0e6375a55",
+          "bytes": 16880,
+          "sha256": "5afc64c56aa152a2306f70b482bf9b7b93d0afa1aabef9e3a3af9f7ccffeb696"
+        },
+        {
+          "index": 6,
+          "blob": "19cb7f4d0692213ff9fecb59ca4fc80e66a7ffd9",
+          "bytes": 16880,
+          "sha256": "0c731a36029432759e07570027c32c1f954bbf6957ff4d0349271277aaf0d2cf"
+        },
+        {
+          "index": 7,
+          "blob": "f2e9d8dcf7da47e21f2eb9541e847b965f8a5934",
+          "bytes": 16880,
+          "sha256": "6721e19b066a15f54a6c3ecbbb13f9710b0db374f32c4418ef6b80acc7fcb0ac"
+        },
+        {
+          "index": 8,
+          "blob": "485fcc0757d898fcb63fa1163f91f1780a82eeca",
+          "bytes": 16880,
+          "sha256": "0067c3f4679f4316b9519146eb8ef5d7e55f6071435750a7afbb2197cd1a2bec"
+        },
+        {
+          "index": 9,
+          "blob": "2927bcf4960ea2342d4853172db263bc4d01d1f2",
+          "bytes": 16880,
+          "sha256": "b9e3440074245d0e6299fbccadeac4b782e31720a507aa366f69ce49e28d0198"
+        },
+        {
+          "index": 10,
+          "blob": "4faa33a0a507391fc4eeefb7c1b9ddd601a2d9ee",
+          "bytes": 16880,
+          "sha256": "95a975df9f8d6508d24ab38d21a2b1610077d513163ed0844270ec1e2fe15ce1"
+        },
+        {
+          "index": 11,
+          "blob": "c77f57caf982d0cc728559af67057ab5bbc2a1d8",
+          "bytes": 16880,
+          "sha256": "b590012258f053a6ca2981ee858fd5065cadaf37674483e3a2412f56ba77d992"
+        },
+        {
+          "index": 12,
+          "blob": "60d7af41d8f1be4111db26e0049614574976bdc9",
+          "bytes": 16880,
+          "sha256": "d0abbaa5ff8a19a210819c4356bd06136ce59bd047de1d55cabe996db3263961"
+        },
+        {
+          "index": 13,
+          "blob": "5be6db1c16e250e10fd969cccd3ec3fc593a66cf",
+          "bytes": 16880,
+          "sha256": "dcb0d7f8a7871614625d4d8028911cedcb3093e7b84eca0f5056eb9ff2021608"
+        },
+        {
+          "index": 14,
+          "blob": "bcd88fe00b9eab7f11ff22aa5be732355fa56b4f",
+          "bytes": 16880,
+          "sha256": "f3e6870a9e3b5e11194df8b8dbbcfefb7bc64760c5e37d5a9f1da0d53e7fd5fa"
+        },
+        {
+          "index": 15,
+          "blob": "c8ee9eeadd36c17761e710102dd97b4d5df0e159",
+          "bytes": 16880,
+          "sha256": "fe4774c9a90fda50b0ee4d202b9f6bd9254b5c12c98aae811e12f6580b836567"
+        },
+        {
+          "index": 16,
+          "blob": "ebdf80ec7233828e067ee5348b85e3a23a2b4a5f",
+          "bytes": 16880,
+          "sha256": "000eb2573ec9b5c26b174b90e4c18cc73a73ac4aeba0b99ea7ff993bdfd5dba0"
+        },
+        {
+          "index": 17,
+          "blob": "6be7e2b0c641c798d8319b174adc373b50119bfd",
+          "bytes": 16880,
+          "sha256": "a4de0c17a37e500f4aeb68ce8ed0c1ff0f332625c30921b71538616fc19e513c"
+        },
+        {
+          "index": 18,
+          "blob": "aa2e21ff84b76069ad91f4f41cdf758a558baeb7",
+          "bytes": 13008,
+          "sha256": "2f50199f820d00ff6ec223de8f5f99d01833125ab8c0b138fa22eefe868a312c"
+        },
+        {
+          "index": 19,
+          "blob": "f35a843173c84b3340ede3a54785e65663daa748",
+          "bytes": 16872,
+          "sha256": "54e6a3d5424edaa39288d6c5490320797c54d8b31978d4076f0aeb51da792cd9"
+        },
+        {
+          "index": 20,
+          "blob": "0f1daa5f8460a93c44b81adbe944f16361e0afd9",
+          "bytes": 16872,
+          "sha256": "19a766d7afddb376038faeba6b1384d207f1b4aa783ceb044a0b8b30f9d48613"
+        },
+        {
+          "index": 21,
+          "blob": "c0b0e06d7e47733cf7ea05b34ac034d756be56ec",
+          "bytes": 11084,
+          "sha256": "5fd1291c84caa002249b196e0b03cb46b66d4403b525a722f37b9e0cae0daa33"
+        },
+        {
+          "index": 22,
+          "blob": "136d99dc1f28e3b778df8af221f8d2ba4f32c4bc",
+          "bytes": 16888,
+          "sha256": "c57011531ad241f6afba5f15a4d6635dafc86482f62cdf7c2d82b245332c3b04"
+        },
+        {
+          "index": 23,
+          "blob": "d05271eb6d68471959cce6aa42624544071c0ee2",
+          "bytes": 16888,
+          "sha256": "3fc693e979690f0f962ee9e87de4e7a0434acf6529b9fbdf55c88e24920fc0ff"
+        },
+        {
+          "index": 24,
+          "blob": "733c2b38fe62b809dc3324c0d28676432f5c1ab2",
+          "bytes": 16888,
+          "sha256": "257181a2e0dd400198ce55973dbe0fb659ad62c6c0700af412ba9ffe14da9299"
+        },
+        {
+          "index": 25,
+          "blob": "0d57cd1e701d6a0fea6e3f0ca55634bc4e1d1a4f",
+          "bytes": 12808,
+          "sha256": "aa30f397ed7a8816d01ae38ae1751151ad0fb93593675d4f4868c5ea0feff3c7"
+        },
+        {
+          "index": 26,
+          "blob": "b50c78c6ebdb3c43923d0e169581ad6500054815",
+          "bytes": 11210,
+          "sha256": "141ff7b7c64d05f824fcf793184d8fa32e4dc4036bc2513d78e64fb7b4d35006"
+        },
+        {
+          "index": 27,
+          "blob": "a768ebda89a5cc794a024c407f8218ecde313fd8",
+          "bytes": 11091,
+          "sha256": "182e10f557a2a40c4f8baef5ef808308af5482f05d228f7e510d877dc80716ef"
+        },
+        {
+          "index": 28,
+          "blob": "c7981900db1f54f30f54ce80e47b9fc4bbc047c7",
+          "bytes": 16837,
+          "sha256": "b5860ee38387b62e0b241314c4bee2829f1bb4ef84fcb56f4850b2fbb7e1b5db"
+        }
+      ]
+    }
+  },
+  "limits": "Verdict applies to this source Q only. No runtime, syntax or exploit reproduction, external host, process, asset, ref, source fix or workflow launch occurred during review. The old producer failure and its unknown operand are unchanged. Root should retain this blocked package and separately authorize any narrow revision; corrected source, bindings, inverse/representation proofs and actual Q must be independently reviewed before launch."
+}

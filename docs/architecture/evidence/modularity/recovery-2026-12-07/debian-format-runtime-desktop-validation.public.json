@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "scope": "PUBLIC_PROJECTION_ONLY",
+  "sourcePath": "original-public/desktop-validation.original",
+  "source": {
+    "bytes": 85725,
+    "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+    "gitBlob": "6955029807b04732ddd4e47f1bd1017e320fc82a"
+  },
+  "completeOriginal": false,
+  "rawCommandStreamsExported": false,
+  "data": {
+    "schemaVersion": 1,
+    "version": "0.3.9",
+    "sourceSha": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+    "cliRunId": 46485766942,
+    "desktopRunId": 46486365294,
+    "qualificationRunId": 46486030106,
+    "modelsSnapshotSha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+    "validation": {
+      "result": "pass",
+      "appVersion": "0.3.9",
+      "cliVersion": "0.3.9"
+    },
+    "files": [
+      {
+        "path": "cli/SHA256SUMS",
+        "size": 852,
+        "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c"
+      },
+      {
+        "path": "cli/install.sh",
+        "size": 22170,
+        "sha256": "77d2263c6f909ad76b66ffe86ee4beaca4cbe8897ce495e7516a94ae014616a7"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-0.3.9.tgz",
+        "size": 3130,
+        "sha256": "1b1c25149cf54f79f6f31031210fcd35e549fa5427098a75b60eaa683903b64e"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-darwin-arm64-0.3.9.tgz",
+        "size": 66876924,
+        "sha256": "b54307d1d2402360b742c1ae3e11d08c6f50209e03ba2329e128f8d3c58dce98"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-darwin-x64-baseline-0.3.9.tgz",
+        "size": 71059865,
+        "sha256": "d2c05a17c510f625e3b53ed7f1f4f003e3e1c4358466889bff87cbbe64fbe478"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-linux-arm64-0.3.9.tgz",
+        "size": 132110377,
+        "sha256": "48f7b161b90326afdb48f1f6928e206bcd81e81505c48fe77d5712fdf646a6cc"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-linux-arm64-musl-0.3.9.tgz",
+        "size": 131620105,
+        "sha256": "7314ebf7b1e70fc0f83ba95b940d1e13bb69822112aed14d237a9e0babfb1c13"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-linux-x64-baseline-0.3.9.tgz",
+        "size": 130839789,
+        "sha256": "65bbe4d147c245911ad065af45a4392a300ebfbe95296b84e61daf62d4130cff"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-linux-x64-baseline-musl-0.3.9.tgz",
+        "size": 130892283,
+        "sha256": "46d3ac2e56d741a4f64525a9c3bf831e60f169cb5eda4d2e26f4bd1020bd0fff"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-windows-arm64-0.3.9.tgz",
+        "size": 93857642,
+        "sha256": "4fc49a475815dbf5afc6480e5b45329578ce5ab62b889ae889ea37dd5fa490c8"
+      },
+      {
+        "path": "cli/npm-packs/humanguardrail-cli-windows-x64-baseline-0.3.9.tgz",
+        "size": 96449101,
+        "sha256": "1e7fa511c207d7f8c37cfadba21bcdd79ae45bfcb4351fe091e965f30a86f5a2"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-darwin-arm64.tar.gz",
+        "size": 64689528,
+        "sha256": "6135df2aaed82aee0ac299bce5414df54205037030817961e3afb0d6e46c23c8"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-darwin-x64-baseline.tar.gz",
+        "size": 69782088,
+        "sha256": "d6fbe114df980d4a96817907f1fe9da75e10bfe5621574224f844d181813f644"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-linux-arm64-musl.tar.gz",
+        "size": 126301004,
+        "sha256": "16199267a191ac062d82b396fd79220fce5f2a4ea649eeebef8d7f76dc10fed6"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-linux-arm64.tar.gz",
+        "size": 126797088,
+        "sha256": "0d403f74bf65eed4f08f30bbea2a40a337c136f9d5a0c3daecbc4ca6bfe95f1b"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-linux-x64-baseline-musl.tar.gz",
+        "size": 127212421,
+        "sha256": "4fb31d8b25cab73b85d3cec6caf1d480a5d997434bc3dd8ba737640d12e09118"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-linux-x64-baseline.tar.gz",
+        "size": 127246875,
+        "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-windows-arm64.tar.gz",
+        "size": 89993227,
+        "sha256": "7d4791915f4bb878d55f20f0f846698924c8348761f1001e9618344e9bb2e46d"
+      },
+      {
+        "path": "cli/orchestra-0.3.9-windows-x64-baseline.tar.gz",
+        "size": 93287595,
+        "sha256": "09df7a376ef457febfad0c062be18c51ca463d36c15af68feb4ed9f5f1a40324"
+      },
+      {
+        "path": "desktop/orchestra-desktop-linux-amd64.deb",
+        "size": 294917192,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206"
+      },
+      {
+        "path": "desktop/orchestra-desktop-linux-x86_64.AppImage",
+        "size": 381703227,
+        "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a"
+      },
+      {
+        "path": "desktop/orchestra-desktop-linux-x86_64.rpm",
+        "size": 258844381,
+        "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8"
+      },
+      {
+        "path": "desktop/orchestra-desktop-mac-arm64.dmg",
+        "size": 344093419,
+        "sha256": "71865950ff0fcf36b867e9ac0fdc2e403ce872b2d8d87318a729399405f93a8d"
+      },
+      {
+        "path": "desktop/orchestra-desktop-mac-arm64.zip",
+        "size": 343529932,
+        "sha256": "e618ca7fbe4d61542b0cf3b496459d66d2e187d9bf3a6964a05a72f9172f1c0d"
+      },
+      {
+        "path": "desktop/orchestra-desktop-mac-arm64.zip.blockmap",
+        "size": 357482,
+        "sha256": "c4e4ac25cd45b6c2910168660339c2111652857e1dc27143a19a15b4991e10b8"
+      },
+      {
+        "path": "desktop/orchestra-desktop-mac-x64.dmg",
+        "size": 357802249,
+        "sha256": "5f8d5544993ee803f7d5be7af7b4e29eea5b6bf242499d3cd1cc46bcd6ed47aa"
+      },
+      {
+        "path": "desktop/orchestra-desktop-mac-x64.zip",
+        "size": 357362683,
+        "sha256": "b92018f2a0d5a703101d31bddd058f780552c0aa92ef23b66ce36b13ef3fcf12"
+      },
+      {
+        "path": "desktop/orchestra-desktop-mac-x64.zip.blockmap",
+        "size": 370418,
+        "sha256": "728c254bf4809cfb7e7b821515fb95251de99ddfb4f0e9c0489cef30d4fb8fce"
+      },
+      {
+        "path": "desktop/orchestra-desktop-win-arm64.exe",
+        "size": 361696788,
+        "sha256": "4f32d84519002ad4469edbcad77d0d40458ca0ec2d6bb2d46e819e75faedaaa8"
+      },
+      {
+        "path": "desktop/orchestra-desktop-win-arm64.exe.blockmap",
+        "size": 377605,
+        "sha256": "b71e7463c1359b0e128015e23f10cfe432fd7f3ac081d2ff18061307b198c380"
+      },
+      {
+        "path": "desktop/orchestra-desktop-win-x64.exe",
+        "size": 375281212,
+        "sha256": "0080e5fc1181cee92ee5d5cbc9962523d90964797b1423bf361f0b247cc25834"
+      },
+      {
+        "path": "desktop/orchestra-desktop-win-x64.exe.blockmap",
+        "size": 394939,
+        "sha256": "e84b3987bbb2ddacdbbd1290c7d4ce6a95b46d348146db4401d203a71bca9f7d"
+      },
+      {
+        "path": "feed/SHA256SUMS",
+        "size": 889,
+        "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207"
+      },
+      {
+        "path": "feed/latest-linux.yml",
+        "size": 823,
+        "sha256": "fcb9950ace90a36126bf0de9fc4c2e45a46835e4e10c9394ac666907bcee7984"
+      },
+      {
+        "path": "feed/latest-mac.yml",
+        "size": 542,
+        "sha256": "15da035f24a3e4dfb303cd333f600dd60b92d04477bbf92b4e38bfed335def2e"
+      },
+      {
+        "path": "feed/latest.yml",
+        "size": 542,
+        "sha256": "eb1b2a8d3d8cd9d03105d4542f41395e9773478f92bc4b968474283d3afa9870"
+      }
+    ]
+  }
+}

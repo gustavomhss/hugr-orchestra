@@ -1139,7 +1139,7 @@
       }
     },
     "debianFormatCorrection": {
-      "status": "REVIEWED_SOURCE_PUSH_RUN_STARTED",
+      "status": "FAILED_APPIMAGE_READER_COMMAND_DEBIAN_AND_RPM_SECTIONS_PRESENT",
       "freeze": {
         "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
         "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
@@ -1363,7 +1363,59 @@
         "status": "in_progress",
         "conclusion": null,
         "event": "push"
-      }
+      },
+      "actualRun": {
+        "id": 48033393997,
+        "status": "completed",
+        "conclusion": "failure",
+        "head": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+        "branch": "modular-predecessor-format",
+        "attempt": 1
+      },
+      "actualJob": 147363898388,
+      "firstFailure": {
+        "code": "READER_COMMAND_FAILED",
+        "phase": "independent-data-readers",
+        "time": "2026-12-08T09:51:59.044Z"
+      },
+      "formatSections": {
+        "schemas": true,
+        "cli": true,
+        "debian": true,
+        "rpm": true,
+        "appimage": false
+      },
+      "cleanupComplete": true,
+      "verifiedAssetCount": 12,
+      "acquiredBytes": 1076682462,
+      "artifact": {
+        "available": true,
+        "name": "predecessor-inspection-48033393997-1",
+        "id": 16154479255,
+        "sha256": "e9a53aafd007a1324e4c4d2c98d4f53d3999857a11a6024b22a90901e32859cd",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48033393997/artifacts/16154479255",
+        "authority": "Actual actions/upload-artifact step outputs",
+        "primary": true,
+        "entireArtifactExportedInLog": false,
+        "sizeFromApi": 226921,
+        "apiDigestMatched": true,
+        "originalZipDownloaded": false
+      },
+      "sourceAdmissionComplete": true,
+      "runtimeRootReview": {
+        "file": "debian-ar-format-runtime-root-review.json",
+        "blob": "003af6b7bf2c9e5e5ecceaeb49edd4e5bc9b32f2",
+        "bytes": 17224,
+        "sha256": "e6cd19594c74099ef7dd97006b1bf35b6da757ec1b3e28c1b4d34ae659cc41fe"
+      },
+      "publicWire": {
+        "file": "debian-format-runtime-wire.txt",
+        "bytes": 114388,
+        "sha256": "9a18ebe8478cfa9ac5030443813b1cff0546a84f6c8b8d69aef43365a6de1eba",
+        "blob": "cef8e750e81b3200fd4ff1e6c5ba4bd54cce6688"
+      },
+      "sourcePreviouslyReviewed": true,
+      "runtimeIndependentReviewPending": true
     }
   },
   "finalWorkflowCurrentSources": {
@@ -2515,6 +2567,28 @@
         "sha256": "c5483e47e5fa82b95c0fa3a952bd861840f100fc21d04b58e4fa604b01ac5ef4"
       },
       "restrictedAuthor": "finish_a45_a46"
+    },
+    "observationSourceV1": {
+      "status": "BLOCKED_AT_INDEPENDENT_SOURCE_REVIEW",
+      "q": "f8d662d5b15ba2e91decd28384fa0b467281f2e8",
+      "tree": "c1977e820a47d981290ecb4e2d0384997fef6cce",
+      "manifest": "7f33f1ec42d5ccd1c56621152b5d048e0c9af55f",
+      "sourceCarrier": "d6c56c79497ce2634bd16c6a68f172fb1f622103",
+      "independentReview": {
+        "file": "review-backend-observation-source-v1-independent.json",
+        "blob": "9bd7a234e8b07efb968a2a883fd670434fc6132f",
+        "bytes": 51155,
+        "sha256": "a434baae2ce67a9548eb7fc8b4efc1536319952e7a93b39843b99669644f3bfa",
+        "carrier": "62157fdff698369b8f2984ddfa32d52e820cc6bd",
+        "blocking": [
+          "BOBS-1",
+          "BOBS-2",
+          "BOBS-3"
+        ]
+      },
+      "refCreated": false,
+      "runCreated": false,
+      "readmeGenerated": false
     }
   },
   "incomingDevPending": {
