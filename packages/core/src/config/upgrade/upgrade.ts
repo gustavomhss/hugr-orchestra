@@ -56,6 +56,7 @@ export function migrate(info: typeof ConfigUpgradeSource.Info.Type) {
     attachments: info.attachment,
     tool_output: info.tool_output,
     mcp: mcp(info),
+    trusted_projects: info.trusted_projects,
     compaction: info.compaction && {
       auto: info.compaction.auto,
       prune: info.compaction.prune,
