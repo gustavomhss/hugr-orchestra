@@ -295,7 +295,7 @@ const layer = Layer.effectDiscard(
                     timeout,
                     maxChars: MAX_CAPTURE_BYTES,
                   })
-                  if ("timedOut" in ran) return ran
+                  if (ran.timedOut === true) return { timedOut: true as const, output: ran.output, truncated: ran.truncated } satisfies TimedOut
                   const output = Buffer.from(ran.output)
                   return {
                     command: input.command,
@@ -324,7 +324,7 @@ const layer = Layer.effectDiscard(
                 return captured
               })).pipe(
                   Effect.catchTag("AppProcessError", (error): Effect.Effect<AppProcess.RunResult | TimedOut, AppProcess.AppProcessError | ToolSafety.Denied> =>
-                    Effect.suspend(() => {
+                    Effect.suspend((): Effect.Effect<TimedOut, AppProcess.AppProcessError | ToolSafety.Denied> => {
                       if (error.cause instanceof ToolSafety.Denied) return Effect.fail(error.cause)
                       if (!isTimeout(error)) return Effect.fail(error)
                       const reason = inspector.finish()
