@@ -8,8 +8,7 @@
 .actions-page .actions-graph .graph-caption small { margin-inline-start: 5px; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); }
 
 /* Source notes in user copy; job keys stay monospace. */
-.actions-page .actions-graph-notes { display: flex; flex-direction: column; gap: 4px; margin-block: 0 14px; padding: 0; list-style: none;
-  gap: 6px;
+.actions-page .actions-graph-notes { display: flex; flex-direction: column; gap: 6px; margin-block: 0 14px; padding: 0; list-style: none;
   min-inline-size: 0;
 }
 .actions-page .actions-graph-notes li { min-inline-size: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
