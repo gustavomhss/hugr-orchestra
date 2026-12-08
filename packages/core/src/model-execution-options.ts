@@ -108,7 +108,8 @@ export function validateBody(model: ModelV2.Info): Effect.Effect<void, ModelUnav
 
 export const supported = (model: ModelV2.Info) =>
   openAICompatible(model) ||
-  (model.api.type === "aisdk" && (model.api.package === "@ai-sdk/openai" || model.api.package === "@ai-sdk/anthropic"))
+  (model.api.type === "aisdk" &&
+    (model.api.package === "@ai-sdk/openai" || model.api.package === "@ai-sdk/anthropic" || model.api.package === "@ai-sdk/google"))
 
 export const openAICompatible = (model: ModelV2.Info) =>
   model.api.url !== undefined &&

@@ -486,19 +486,61 @@ describe("SessionRunnerModel", () => {
     }),
   )
 
+  it.live("routes Gemini through the native HTTP stream with the resolved API key and generation settings", () =>
+    Effect.gen(function* () {
+      const captured: Array<{ url: string; key: string | null; authorization: string | null; body: unknown }> = []
+      const server = yield* Effect.acquireRelease(
+        Effect.sync(() => Bun.serve({
+          port: 0,
+          async fetch(request) {
+            captured.push({ url: request.url, key: request.headers.get("x-goog-api-key"),
+              authorization: request.headers.get("authorization"), body: await request.json() })
+            return new Response('data: {"candidates":[{"content":{"role":"model","parts":[{"text":"Gemini reply"}]},"finishReason":"STOP"}],"usageMetadata":{"promptTokenCount":4,"candidatesTokenCount":2,"totalTokenCount":6}}\n\n',
+              { headers: { "Content-Type": "text/event-stream" } })
+          },
+        })),
+        (server) => Effect.promise(() => server.stop(true)),
+      )
+      const catalog = model({
+        type: "aisdk", package: "@ai-sdk/google", url: `${server.url.origin}/v1beta`,
+        settings: { generation: { temperature: 0, maxTokens: 12 } },
+      })
+      const resolved = yield* SessionRunnerModel.fromCatalogModel(
+        ModelV2.Info.make({ ...catalog, request: { headers: {}, body: { apiKey: "configured-test-key" } } }),
+        Credential.Key.make({ type: "key", key: "stored-test-key" }),
+      )
+      expect(SessionRunnerModel.supported(catalog)).toBe(true)
+      const result = yield* LLMClient.generate(LLM.request({ model: resolved, prompt: "Hello" })).pipe(
+        Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
+      )
+      expect(result.text).toBe("Gemini reply")
+      expect(result.finishReason).toBe("stop")
+      expect(result.usage).toMatchObject({ inputTokens: 4, outputTokens: 2, totalTokens: 6 })
+      expect(captured).toEqual([{
+        url: `${server.url.origin}/v1beta/models/api-test-model:streamGenerateContent?alt=sse`,
+        key: "stored-test-key",
+        authorization: null,
+        body: {
+          contents: [{ role: "user", parts: [{ text: "Hello" }] }],
+          generationConfig: { maxOutputTokens: 12, temperature: 0 },
+        },
+      }])
+    }),
+  )
+
   it.effect("rejects catalog APIs without a native route", () =>
     Effect.gen(function* () {
       const failure = yield* SessionRunnerModel.fromCatalogModel(
-        model({ type: "aisdk", package: "@ai-sdk/google", url: "https://google.example/v1" }),
+        model({ type: "aisdk", package: "@ai-sdk/google-vertex", url: "https://vertex.example/v1" }),
       ).pipe(Effect.flip)
 
       expect(failure).toMatchObject({
         _tag: "SessionRunnerModel.UnsupportedApiError",
         providerID: "test-provider",
         modelID: "test-model",
-        api: "aisdk:@ai-sdk/google",
+        api: "aisdk:@ai-sdk/google-vertex",
       })
-      expect(failure.message).toBe("Unsupported API for test-provider/test-model: aisdk:@ai-sdk/google")
+      expect(failure.message).toBe("Unsupported API for test-provider/test-model: aisdk:@ai-sdk/google-vertex")
     }),
   )
 
@@ -512,6 +554,11 @@ describe("SessionRunnerModel", () => {
       expect(
         SessionRunnerModel.supported(
           model({ type: "aisdk", package: "@ai-sdk/google", url: "https://google.example/v1" }),
+        ),
+      ).toBe(true)
+      expect(
+        SessionRunnerModel.supported(
+          model({ type: "aisdk", package: "@ai-sdk/google-vertex", url: "https://vertex.example/v1" }),
         ),
       ).toBe(false)
       expect(

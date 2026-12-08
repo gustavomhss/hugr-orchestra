@@ -117,6 +117,14 @@ it.live(
       })
       expect(native.status).toBe(200)
       expect(yield* json(native)).toMatchObject({
+        data: { selection: { engine: "orchestra", status: "ready" } },
+      })
+      const unsupported = yield* fixture.request("/api/model/execution", {
+        context: { type: "session", sessionID: fixture.session.id },
+        model: ref("google-vertex"),
+      })
+      expect(unsupported.status).toBe(200)
+      expect(yield* json(unsupported)).toMatchObject({
         data: { selection: { engine: "orchestra", status: "unsupported", reason: "unsupported-api" } },
       })
       expect(yield* fixture.snapshot()).toEqual(before)
