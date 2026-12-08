@@ -1,0 +1,70 @@
+name: craft camera comparison v2 (temporary)
+on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths: ['.github/workflows/craft-camera-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+      ORCHESTRA_CHANNEL: prod
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: 'strict'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: b0739ad95ae89a2bc85e4d2e472b2627a6d9aaea
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = b0739ad95ae89a2bc85e4d2e472b2627a6d9aaea
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Native sandbox prerequisites
+        run: |
+          if ! command -v bwrap >/dev/null || ! command -v socat >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap socat
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify canonical palette freshness
+        working-directory: packages/app-shell
+        run: |
+          bun run script/orchestra-palettes.ts
+          git diff --exit-code -- src/orchestra/palette/generated
+      - name: Read browser version
+        id: version
+        run: echo "version=$(node -p 'require("./package.json").workspaces.catalog["@playwright/test"]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: browser
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
+      - name: Install browser dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+      - name: Install Chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+      - name: Typecheck experiment
+        working-directory: packages/app-shell
+        run: bun run typecheck:e2e
+      - name: Recheck native camera comparison and pointer activation
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local --config e2e/playwright.production.config.ts e2e/orchestra/atlas-v2-layout.spec.ts e2e/orchestra/atlas-v2-map-refinement.spec.ts --grep 'compares current camera-world|keeps a pressed object stationary' --retries 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: craft-camera-b0739ad9
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: warn
+          retention-days: 7
