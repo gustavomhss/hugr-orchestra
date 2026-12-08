@@ -1,0 +1,70 @@
+{
+  "run_id": 47972859178,
+  "job_id": 147162999270,
+  "workflow_commit": "57af65297348b7cf655e1a30b79f082ebd59ab81",
+  "candidate": "cb3a2399b04254f04c032ddb9b29a8055a2aef70",
+  "conclusion": "success",
+  "production_changed": false,
+  "artifact": {
+    "id": 16128791871,
+    "name": "atlas-native-read-repair-historical",
+    "digest": "sha256:201eb0dfe68ab3faf981de8522b73a9f134479d08a7a46e4197409c5c1cc9e6e",
+    "expires_at": "2027-03-08T02:41:26Z"
+  },
+  "historical_custody": {
+    "status": "PASS_HISTORICAL_CUSTODY_ONLY",
+    "runtime_ref": "c9b8e54cbf2c6c2c4bb59bbda2dc878430a54085",
+    "checkpoint_ref": "d17066d00961c523e5da4d41327168d275183e2c",
+    "envelopes": 295,
+    "completed": 103,
+    "unresolved": 1,
+    "final_places": 91,
+    "final_claims": 272,
+    "cas_objects": 365,
+    "final_staging_sha256": "886718d6d90f5a583dbab10d9785bed0b18b62763596e12810a8715c9bccc314"
+  },
+  "repair": {
+    "status": "PASS_NATIVE_AUTHORITATIVE_READ_REPAIR_ON_RECOVERED_STAGING",
+    "historical": {
+      "nodes": 91,
+      "claim_occurrences": 272,
+      "inspection_candidate_rows": 91,
+      "exact_first_claims": 91,
+      "secondary_claim_occurrences_still_not_individually_returned": 181,
+      "cas_artifacts_read": 91,
+      "invalid_cas_artifacts": 0,
+      "original_unchanged": true
+    },
+    "revision_binding": {
+      "successor_reason_not_attached": true,
+      "staged_reason_still_inspectable": true,
+      "exact_revision_reason_attached": true,
+      "same_key_successor_rows_returned": 0
+    },
+    "cas_integrity": {
+      "native_tamper_rejected": true,
+      "carrier_preserved": true,
+      "cas_derived_fields_suppressed": true,
+      "artifact_state": "invalid",
+      "positive_control_restored": true
+    },
+    "freshness": [
+      { "case": "unchanged.ts", "drift_reported": false, "reason": null },
+      { "case": "dirty.ts", "drift_reported": true, "reason": "working tree differs from HEAD" },
+      { "case": "edited.ts", "drift_reported": true, "reason": "committed source differs" },
+      { "case": "deleted.ts", "drift_reported": true, "reason": "source absent at HEAD" },
+      { "case": "renamed.ts", "drift_reported": true, "reason": "source absent at HEAD" },
+      { "case": "unknown-revision", "drift_reported": true, "reason": "source revision unavailable" }
+    ],
+    "mirror_control": { "authoritative_rows": 91, "mirror_rows": 1 },
+    "remaining_open": {
+      "secondary_claim_occurrences": 181,
+      "same_key_successor_individually_visible": false,
+      "compatibility_mirror_authoritative": false
+    }
+  },
+  "synthetic_controls": true,
+  "model_calls": 0,
+  "promoted": false,
+  "activated": false
+}
