@@ -1,0 +1,4127 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "Skills source/embedded payload, extraction, recovery and grants witness; not the complete installed-product gate",
+  "repository": "gustavomhss/hugr-orchestra",
+  "expectedCommit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+  "expectedTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+  "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+  "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+  "runtime": {
+    "bun": "1.3.14",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "ci": {
+    "runId": "47959171794",
+    "runAttempt": "1",
+    "head": "df7729317369344dbcc4bd58c8c5557d6bb511f3"
+  },
+  "cases": [
+    {
+      "name": "admission-and-pins",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:38.819Z",
+      "durationMs": 52,
+      "result": {
+        "pins": [
+          {
+            "path": "modules/maestro/coordination/src/seats/seat.ts",
+            "blob": "8cf300e7c4f8945e8fff80254eb7fe1a281a936c",
+            "sha256": "f7ee1867c1cc7ba034ce6fa4939f1298f38c25098d7f4e4b31185a07ab6b5b4d",
+            "bytes": 7450,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/seats/index.ts",
+            "blob": "a4f0ecf5b5144f91837571286f91fc552be0c826",
+            "sha256": "3c46606588711e9af4f71c8c3d04c69c76435bd7ca5049b8a7fafac014673f6b",
+            "bytes": 2398,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/seats/backend.ts",
+            "blob": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+            "sha256": "443cece7cb51ff4f5424b7d475f8e072a81707615bb589d24c9f43de0ae496fb",
+            "bytes": 1599,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+            "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+            "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f",
+            "bytes": 8797,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/seat-skill-root.ts",
+            "blob": "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+            "sha256": "804a7ec1d341ba32e074d1badd3cbce8612b218d105b61660beae44340dd705c",
+            "bytes": 10150,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+            "blob": "a3ed7947dbf9b8a632ca1deae91a0fc1e94c94b3",
+            "sha256": "f8bb11f21a4859649f8e154c8cf468cc605c516bf219816290cb329a9c38015a",
+            "bytes": 2287,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/playbook-content.ts",
+            "blob": "bb65a4d61108a42f89d8b5424757936efc480351",
+            "sha256": "d5b24f4a95400b1e2e965605e2e81145419d17a30efd71baefbaee4b7c6741fa",
+            "bytes": 2013,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/src/roster.ts",
+            "blob": "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+            "sha256": "8f95db1b05e3451995a2e973642aad150ce5633f7ef5551cafe6135879090791",
+            "bytes": 12226,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "apps/cli/script/packaged-skills.ts",
+            "blob": "7b6aa98ff6fa5b97034cb3bab52dbaedd2186194",
+            "sha256": "ef2b279c0a3b24dd4e9ee46feae827bc1a468c3fb63c3a6883c2a2ffaa17e7f8",
+            "bytes": 1016,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "apps/cli/script/build.ts",
+            "blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+            "sha256": "fdf21833c52d5f25023709502546c774b996e1f8c148054be89f457aca6ff32b",
+            "bytes": 15911,
+            "mode": "100755",
+            "permissions": 493
+          },
+          {
+            "path": "packages/core/src/packaged-skills.ts",
+            "blob": "3bfc1a1d220557ca18addd33166ffe38bc5fc735",
+            "sha256": "34aaffa1dceb5dba1411ecfece00647dc54c04ccfb191f31034ea0d2c3eef78c",
+            "bytes": 7627,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "packages/core/src/global.ts",
+            "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+            "sha256": "385f04e29c01cfa0bb6c98ba483e22b271066b263d6fac74a88a86cf078ac790",
+            "bytes": 2166,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "packages/core/src/installation/version.ts",
+            "blob": "1156468417e2e34a69eedcc28c853c49fd53c77d",
+            "sha256": "83a62d6bdb3b5f2b7b321609dd5846db17a9a0070bff20ffcd1b6fa487db2450",
+            "bytes": 444,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/package.json",
+            "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+            "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+            "bytes": 1965,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "packages/core/package.json",
+            "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+            "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+            "bytes": 39810,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "packages/script/package.json",
+            "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+            "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+            "bytes": 2010,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "apps/cli/package.json",
+            "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+            "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+            "bytes": 1322,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "packages/script/src/skill-inventory.ts",
+            "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+            "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+            "bytes": 8836,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "script/skill-source-registry.json",
+            "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+            "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+            "bytes": 4623,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "docs/architecture/skills.md",
+            "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+            "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+            "bytes": 5213,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": ".gitattributes",
+            "blob": "915ce934d259a43b145226de3d79f0b774785cff",
+            "sha256": "b05d303c7609bc746f82eaac1c065343400d34430609d936aa1bb902f9e7f7c4",
+            "bytes": 3502,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+            "blob": "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+            "sha256": "b15af0a492591da132f506edee834a4996b078667d014fc13a69b34b03431f25",
+            "bytes": 8141,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+            "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+            "sha256": "c3f4d8a28fb7c9c367bf8dcb2316c6b9b4d14120bc760ac7649820bcc4daa60d",
+            "bytes": 15151,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+            "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+            "sha256": "80ecee2cbdce14fac1b1fb66fce9e9115462e981cfea4a7f0b9f75af8c595b38",
+            "bytes": 4575,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "bun.lock",
+            "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+            "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+            "bytes": 498182,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": ".github/workflows/test-ci.yml",
+            "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+            "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+            "bytes": 22356,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "packages/script/src/test-ci-request.ts",
+            "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+            "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+            "bytes": 17084,
+            "mode": "100644",
+            "permissions": 420
+          },
+          {
+            "path": "modules/maestro/coordination/bunfig.toml",
+            "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+            "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+            "bytes": 147,
+            "mode": "100644",
+            "permissions": 420
+          }
+        ],
+        "backendSubtree": "c6392b7fb232f256c89edab50e39f8521cfa01f4",
+        "historicalObjectsRequired": [
+          "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+          "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+        ],
+        "noHistoryMutation": true
+      }
+    },
+    {
+      "name": "backend-61-source-identity",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.093Z",
+      "durationMs": 41,
+      "result": {
+        "baselineRoot": "modules/specialists/backend/skills",
+        "currentRoot": "modules/backend-toolkit/skills",
+        "files": 61,
+        "skillNodes": 60,
+        "bytes": 197464,
+        "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+        "entries": [
+          [
+            "backend-api/SKILL.md",
+            {
+              "sha256": "ac673b995f0304c2a5c9078a42311b548c5224bf0dab22d17fcb916bf7787128",
+              "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+              "bytes": 5863
+            }
+          ],
+          [
+            "backend-api/app-auth/SKILL.md",
+            {
+              "sha256": "4c24e89328f0839f0c5c47e2a35bac7566872f98d2de0cc873ff2f3aee23f8b6",
+              "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+              "bytes": 2039
+            }
+          ],
+          [
+            "backend-api/codec/SKILL.md",
+            {
+              "sha256": "157c7b754a4e85800d149590ac872a7c95c2a4c4a106e3686db1046c420f8d7f",
+              "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+              "bytes": 2832
+            }
+          ],
+          [
+            "backend-api/graphql/SKILL.md",
+            {
+              "sha256": "bf652281c5b3e3292d21901d0dc939e601fe0a3a569ebdd57c65f0c58550e393",
+              "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+              "bytes": 2738
+            }
+          ],
+          [
+            "backend-api/grpc/SKILL.md",
+            {
+              "sha256": "b62e60afc77ee49ad42f8da26fce5f38682bf3b70972a396a5bfece6b11ddc54",
+              "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+              "bytes": 2661
+            }
+          ],
+          [
+            "backend-api/observability/SKILL.md",
+            {
+              "sha256": "00fc76f9f0b937a0e0f65214349e1a303e60e0187dbca3be58e95a703dc1e176",
+              "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+              "bytes": 1900
+            }
+          ],
+          [
+            "backend-api/rest/SKILL.md",
+            {
+              "sha256": "0f6c044d7a326629b265e91e055991fa5a0751140dcc42f6aa306458bba993fc",
+              "blob": "810e68189f856fe30a0bd50267add540889b945e",
+              "bytes": 2607
+            }
+          ],
+          [
+            "backend-api/sse/SKILL.md",
+            {
+              "sha256": "fefeb05ed31d93fcf0241d39fb4ad43a4c32830b0b1f9231c423e03b269d42ce",
+              "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+              "bytes": 2366
+            }
+          ],
+          [
+            "backend-api/upload/SKILL.md",
+            {
+              "sha256": "4ad829dbbfaf393574dfd6724e46238106cb2f9bff328ac0f395a3c10d940bcd",
+              "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+              "bytes": 2061
+            }
+          ],
+          [
+            "backend-api/webhook/SKILL.md",
+            {
+              "sha256": "c902262892ade7944fd10a32e7ebdd5bd36feda412fbf95553736eede180bdba",
+              "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+              "bytes": 2227
+            }
+          ],
+          [
+            "backend-api/websocket/SKILL.md",
+            {
+              "sha256": "d8dc7b5b91371f6f2cb6b4a6ed693c4e2430275cd19b406ab958d12160073e37",
+              "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+              "bytes": 2308
+            }
+          ],
+          [
+            "backend-check/SKILL.md",
+            {
+              "sha256": "57f86421f8f0ae4664ae0f9793be6ff0ef27850e0b1902775c93b8bb4f68f784",
+              "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+              "bytes": 5046
+            }
+          ],
+          [
+            "backend-check/faults/SKILL.md",
+            {
+              "sha256": "547621ea2a238c1871a944f3ae944712351c7a13430772c32e6183b49d91e171",
+              "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+              "bytes": 2317
+            }
+          ],
+          [
+            "backend-check/generated-inputs/SKILL.md",
+            {
+              "sha256": "640279a894fe6b0ab17d33d2ef760862afef972d77d6454fdefe287cbdfe7c10",
+              "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+              "bytes": 2644
+            }
+          ],
+          [
+            "backend-check/http-fixtures/SKILL.md",
+            {
+              "sha256": "6c635055f54d42937c6c00adb42eb2f6770d43a9be94a2a2847d03638622ff3d",
+              "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+              "bytes": 2234
+            }
+          ],
+          [
+            "backend-check/real-services/SKILL.md",
+            {
+              "sha256": "540711b5d2d32d910f09a804a0813ef54ad894423b93e5ef784827fd167afacb",
+              "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+              "bytes": 2717
+            }
+          ],
+          [
+            "backend-codegen/SKILL.md",
+            {
+              "sha256": "ef8755479beefc3be7a36c5ff3abca74a42a5f7e91d0ca37281424227f17a318",
+              "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+              "bytes": 825
+            }
+          ],
+          [
+            "backend-codegen/code/SKILL.md",
+            {
+              "sha256": "fdf88fa1ba90ebad3b187af9df1fd3fac109fed53435082f7b14d337941f41e5",
+              "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+              "bytes": 395
+            }
+          ],
+          [
+            "backend-codegen/code/ast-grep/SKILL.md",
+            {
+              "sha256": "df73309438a2fa30a394709c033ed1de9871866872472f7dd780f3f5b104a1b4",
+              "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+              "bytes": 4288
+            }
+          ],
+          [
+            "backend-codegen/kube/SKILL.md",
+            {
+              "sha256": "60d09439524811c8ea4227cfe1f473a0f6b661ecb10c0a0fbe526c15dd7c44a9",
+              "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+              "bytes": 483
+            }
+          ],
+          [
+            "backend-codegen/kube/controller-gen/SKILL.md",
+            {
+              "sha256": "04853703c75efc8bec49f089af8c081d0ae8b714de43e1e31b3e4c09d8b3ae8c",
+              "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+              "bytes": 4622
+            }
+          ],
+          [
+            "backend-codegen/kube/kopium/SKILL.md",
+            {
+              "sha256": "6fe49b3cdb27b8397012dc568abfee2e04db8f3d0b386e1428377462cefe153d",
+              "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+              "bytes": 4754
+            }
+          ],
+          [
+            "backend-codegen/kube/kubeconform/SKILL.md",
+            {
+              "sha256": "e1bd64dd35e6f4a65e10ee2249c5e0b1b4fe7e6f806de5b1ebc67adcc2a22712",
+              "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+              "bytes": 3702
+            }
+          ],
+          [
+            "backend-codegen/schema/SKILL.md",
+            {
+              "sha256": "314931ea6b174f5a4f29c77418c9482f39e9beed8655b018e42eb2586de22164",
+              "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+              "bytes": 520
+            }
+          ],
+          [
+            "backend-codegen/schema/buf/SKILL.md",
+            {
+              "sha256": "731d0f52da7da1a3aebdf4d25a6605761fb0c55d950b01323fb187b841f7fd5d",
+              "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+              "bytes": 4475
+            }
+          ],
+          [
+            "backend-codegen/schema/datamodel-codegen/SKILL.md",
+            {
+              "sha256": "67c5e7d0dd2fea262af609d764e23b0c7d51da58e203e8c9d3857b45085ed85e",
+              "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+              "bytes": 5171
+            }
+          ],
+          [
+            "backend-codegen/schema/kiota/SKILL.md",
+            {
+              "sha256": "25ee0c58cc6de96ca583a6b863e052f5b53518f1a37cbd73c317427ddc4e6897",
+              "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+              "bytes": 4067
+            }
+          ],
+          [
+            "backend-codegen/schema/modelina/SKILL.md",
+            {
+              "sha256": "8c5f3ce746b6a8c4d6bed1e73d4b5e6dca052db419cf98bdd7f7953cd2cba9ee",
+              "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+              "bytes": 4531
+            }
+          ],
+          [
+            "backend-codegen/schema/ogen/SKILL.md",
+            {
+              "sha256": "2c046a33365dede72aa26bdabdcb70a97c208512edd88c43fd22ef435f25c0ae",
+              "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+              "bytes": 4503
+            }
+          ],
+          [
+            "backend-codegen/schema/openapi-generator/SKILL.md",
+            {
+              "sha256": "20a84e38f2c0eb86e00f78c52e33cd270089a3daa6014f98bcfd5e93fb16cabe",
+              "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+              "bytes": 4819
+            }
+          ],
+          [
+            "backend-codegen/schema/orval/SKILL.md",
+            {
+              "sha256": "1c7fe351bde3a35b67c4606d816f2622214e698763bfdc0ce1182004c03a8e86",
+              "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+              "bytes": 4697
+            }
+          ],
+          [
+            "backend-codegen/schema/protoc-gen-es/SKILL.md",
+            {
+              "sha256": "4dbaa8e4b1e4976d3322fa07a2778f0d68affe62abd4055f9ea7e12ac904cd26",
+              "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+              "bytes": 5224
+            }
+          ],
+          [
+            "backend-codegen/sql/SKILL.md",
+            {
+              "sha256": "1e1b043a1fea9d9175d1ae9ea64c61b1f2b2978669d9a9d5f8847ae66c2ad352",
+              "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+              "bytes": 443
+            }
+          ],
+          [
+            "backend-codegen/sql/datafusion-cli/SKILL.md",
+            {
+              "sha256": "59d67238979204c2125365a170fd33b95a28b560d1ceab3df8d752e8a2a958b9",
+              "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+              "bytes": 4123
+            }
+          ],
+          [
+            "backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+            {
+              "sha256": "63aa7ce365d8335f5221d1b84819651288df5ed644e28ad65094713f0a87f555",
+              "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+              "bytes": 5491
+            }
+          ],
+          [
+            "backend-codegen/sql/kysely-codegen/SKILL.md",
+            {
+              "sha256": "03599c0974816190b5f6e3ad0ff0ff9c12dab23c1836f2225c3fdf80567e51c7",
+              "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+              "bytes": 3720
+            }
+          ],
+          [
+            "backend-codegen/sql/postgres-language-server/SKILL.md",
+            {
+              "sha256": "7929e108ce39160807b824e4a0973007ce0f3fa0a18db3a55f692db45c9bc32e",
+              "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+              "bytes": 3895
+            }
+          ],
+          [
+            "backend-codegen/sql/sqlc/SKILL.md",
+            {
+              "sha256": "8839e7430b4fa9b658cda989daf18a9ce4bae03e84d65d42892424729baba229",
+              "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+              "bytes": 4682
+            }
+          ],
+          [
+            "backend-codegen/sql/sqlglot/SKILL.md",
+            {
+              "sha256": "329a83986d2a965b7473a1c0fcccfd80ef380866e1f3905b07c58ac46cfa7805",
+              "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+              "bytes": 3317
+            }
+          ],
+          [
+            "backend-codegen/sql/sqlx/SKILL.md",
+            {
+              "sha256": "b269dc3ee13328eddfb06eb6a841ea058cac88d275ced908b894e58c38137d50",
+              "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+              "bytes": 4614
+            }
+          ],
+          [
+            "backend-codegen/sql/squawk/SKILL.md",
+            {
+              "sha256": "adbc20e2df97877bde97223fe7e0fa89061458d94a3e827f4beec83fb180201a",
+              "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+              "bytes": 4094
+            }
+          ],
+          [
+            "backend-concurrency/SKILL.md",
+            {
+              "sha256": "a5a52a86d6d0c2424cbcdf448c170017d850db0650de36f8160fb94051ce7c06",
+              "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+              "bytes": 4790
+            }
+          ],
+          [
+            "backend-concurrency/cancellation/SKILL.md",
+            {
+              "sha256": "1abaa9e6febf6516dda2fa55dc3ea1b499c03c809508569efddbb2946c557cac",
+              "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+              "bytes": 2291
+            }
+          ],
+          [
+            "backend-concurrency/jobs/SKILL.md",
+            {
+              "sha256": "74f9a038550b39f180db475454a54d692585cc931850e9dd37ad9d2b9e345fe7",
+              "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+              "bytes": 2772
+            }
+          ],
+          [
+            "backend-concurrency/retries/SKILL.md",
+            {
+              "sha256": "2a2ef50e1765b584ba0e099bb8643b6e7bed009818c1d5991b4f91b8b2221049",
+              "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+              "bytes": 2748
+            }
+          ],
+          [
+            "backend-concurrency/streams/SKILL.md",
+            {
+              "sha256": "38fbab03ded4bf200f0d8f4eb48005b57f9f489e4699bcbf104b079aa9bd0b70",
+              "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+              "bytes": 2860
+            }
+          ],
+          [
+            "backend-data/SKILL.md",
+            {
+              "sha256": "180bbac2c1b49c8cae3af9a74a5d03d2b00309d104f97132e2cadf3e69d5af8d",
+              "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+              "bytes": 4862
+            }
+          ],
+          [
+            "backend-data/migration-phase/SKILL.md",
+            {
+              "sha256": "f597f1a7c8fe1ad309ecd65c68efc3c4bb06170322b51aec315696234243fac1",
+              "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+              "bytes": 2992
+            }
+          ],
+          [
+            "backend-data/query/SKILL.md",
+            {
+              "sha256": "32aec642d0e8be971549797ebd9e79158fc6564d3baa40efcc1e88dcb680942b",
+              "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+              "bytes": 2368
+            }
+          ],
+          [
+            "backend-data/transaction/SKILL.md",
+            {
+              "sha256": "ec2a4d82e43beefd58104e02c8c2d1d44cc5f522683f99bf336cef291e869700",
+              "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+              "bytes": 2370
+            }
+          ],
+          [
+            "backend-implement/SKILL.md",
+            {
+              "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+              "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+              "bytes": 6807
+            }
+          ],
+          [
+            "backend-implement/feature/SKILL.md",
+            {
+              "sha256": "ffa8d0c00ffc79b95b72668bd71d90d9390c0d98e903059f89cd6910a5e968b9",
+              "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+              "bytes": 2230
+            }
+          ],
+          [
+            "backend-implement/migration/SKILL.md",
+            {
+              "sha256": "5b6d109c6c60e2e27d54df7e90c7bdadae14d56b89c0d7ef958da078067d34d8",
+              "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+              "bytes": 2634
+            }
+          ],
+          [
+            "backend-implement/optimization/SKILL.md",
+            {
+              "sha256": "050cbbdcfa870bebf2dd40c19b6286631c450a93b1b8615f1d006843df67e9ee",
+              "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+              "bytes": 1752
+            }
+          ],
+          [
+            "backend-implement/refactor/SKILL.md",
+            {
+              "sha256": "c755b985438d657ac9cf2d278e6c51b7d45d1b949bfa7aa11dd6d679cc5064de",
+              "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+              "bytes": 2058
+            }
+          ],
+          [
+            "backend-implement/references/continuity.md",
+            {
+              "sha256": "e8636d7a51b19016301ce4f7d8ea8b5e5e545cf611db73491ab64f40d3d034f9",
+              "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+              "bytes": 4267
+            }
+          ],
+          [
+            "backend-implement/repair/SKILL.md",
+            {
+              "sha256": "04986327aa395de1f0ecc29bc748c8fd5c6eb5aa72beee8c3400fc9e394842cd",
+              "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+              "bytes": 2328
+            }
+          ],
+          [
+            "backend-implement/tests/SKILL.md",
+            {
+              "sha256": "c20d6f157e9c6cc30fbb5c8cc6c08d6bc86ebbcc8a7fd1e73bbf9706bc180e7e",
+              "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+              "bytes": 1947
+            }
+          ],
+          [
+            "backend-refactor/SKILL.md",
+            {
+              "sha256": "6b94488e3e5c640ed270bbed5741de69565df0bea4b83f8a9a2744a2e89f88ea",
+              "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+              "bytes": 4226
+            }
+          ],
+          [
+            "backend-refactor/scoped-transformation/SKILL.md",
+            {
+              "sha256": "e28ee1727f04b6e9958295444e4c15b495861e73b5f16ee4340d25fa51e779c9",
+              "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+              "bytes": 2624
+            }
+          ],
+          [
+            "backend-refactor/syntax-vs-symbol/SKILL.md",
+            {
+              "sha256": "21497842905d9068a1b26c41f27c54eaf66247b50c32fb4ac25a324749b9f340",
+              "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+              "bytes": 2523
+            }
+          ]
+        ],
+        "modes": [
+          [
+            "backend-api/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/app-auth/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/codec/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/graphql/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/grpc/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/observability/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/rest/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/sse/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/upload/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/webhook/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-api/websocket/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-check/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-check/faults/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-check/generated-inputs/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-check/http-fixtures/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-check/real-services/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/code/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/code/ast-grep/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/kube/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/kube/controller-gen/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/kube/kopium/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/kube/kubeconform/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/buf/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/datamodel-codegen/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/kiota/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/modelina/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/ogen/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/openapi-generator/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/orval/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/schema/protoc-gen-es/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/datafusion-cli/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/kysely-codegen/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/postgres-language-server/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/sqlc/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/sqlglot/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/sqlx/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-codegen/sql/squawk/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-concurrency/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-concurrency/cancellation/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-concurrency/jobs/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-concurrency/retries/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-concurrency/streams/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-data/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-data/migration-phase/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-data/query/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-data/transaction/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/feature/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/migration/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/optimization/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/refactor/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/references/continuity.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/repair/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-implement/tests/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-refactor/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-refactor/scoped-transformation/SKILL.md",
+            "100644",
+            420
+          ],
+          [
+            "backend-refactor/syntax-vs-symbol/SKILL.md",
+            "100644",
+            420
+          ]
+        ]
+      }
+    },
+    {
+      "name": "canonical-producers-and-guide-delta",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.134Z",
+      "durationMs": 137,
+      "result": {
+        "virtualSha256": "067e78f8b7b4c77989bf0e57cc5470196e12a82673a13388b79c49151a558d8b",
+        "virtualBytes": 690707,
+        "trees": [
+          {
+            "id": "archie",
+            "baselineRoot": "modules/specialists/archie/skills",
+            "currentRoot": "modules/specialists/archie/skills",
+            "files": 12,
+            "baselineDigest": "d912e43820ba07c40eb0a5873ddb8a845bbbd76d6a421489d87e203a14587b64",
+            "currentDigest": "d912e43820ba07c40eb0a5873ddb8a845bbbd76d6a421489d87e203a14587b64",
+            "changedFiles": []
+          },
+          {
+            "id": "backend",
+            "baselineRoot": "modules/specialists/backend/skills",
+            "currentRoot": "modules/backend-toolkit/skills",
+            "files": 61,
+            "baselineDigest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+            "currentDigest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+            "changedFiles": []
+          },
+          {
+            "id": "jimmy",
+            "baselineRoot": "modules/specialists/jimmy/skills",
+            "currentRoot": "modules/specialists/jimmy/skills",
+            "files": 2,
+            "baselineDigest": "675373181cac36b45dba68172717b79defb3484c23d3458a9426990cf1f5d593",
+            "currentDigest": "675373181cac36b45dba68172717b79defb3484c23d3458a9426990cf1f5d593",
+            "changedFiles": []
+          },
+          {
+            "id": "lucy",
+            "baselineRoot": "modules/specialists/lucy/skills",
+            "currentRoot": "modules/specialists/lucy/skills",
+            "files": 68,
+            "baselineDigest": "a1b2fa6ba7bf5a34e47036e659164494b031cf776bcd63fa6cb267ae90c5efb1",
+            "currentDigest": "a1b2fa6ba7bf5a34e47036e659164494b031cf776bcd63fa6cb267ae90c5efb1",
+            "changedFiles": []
+          },
+          {
+            "id": "maestro",
+            "baselineRoot": "modules/maestro/coordination/playbooks",
+            "currentRoot": "modules/maestro/coordination/playbooks",
+            "files": 52,
+            "baselineDigest": "64d571927adbaf0ec85a8132299e95586b9239fc2f58e3c87fef42f7ff50f8ed",
+            "currentDigest": "6034ff5d528498dfe8f39c33097046e1360ab6c3c2b033456f310c9b73a27131",
+            "changedFiles": [
+              "maestro-orchestra/agents/team/SKILL.md"
+            ]
+          },
+          {
+            "id": "team",
+            "baselineRoot": "modules/specialists/team/skills",
+            "currentRoot": "modules/specialists/team/skills",
+            "files": 25,
+            "baselineDigest": "1b1ecc87543ebe9da4bbaec44f1c6d2ff0e601277e60b9e60c018e7e6e173aad",
+            "currentDigest": "1b1ecc87543ebe9da4bbaec44f1c6d2ff0e601277e60b9e60c018e7e6e173aad",
+            "changedFiles": []
+          }
+        ],
+        "soleChangedPayload": "maestro/maestro-orchestra/agents/team/SKILL.md",
+        "guide": {
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+          "relative": "maestro-orchestra/agents/team/SKILL.md",
+          "before": {
+            "blob": "20566e9e841f04ea72c8eb616dd7778ba1f7b4f7",
+            "sha256": "2f40cce892d7d2cb9fabb9f169b32181cb0dae158792242bf98dd0d52e555f31",
+            "bytes": 8149,
+            "mode": "100644"
+          },
+          "after": {
+            "blob": "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+            "sha256": "b15af0a492591da132f506edee834a4996b078667d014fc13a69b34b03431f25",
+            "bytes": 8141,
+            "mode": "100644"
+          },
+          "count": 2,
+          "action": "modify",
+          "transform": {
+            "before": "modules/specialists/backend",
+            "after": "modules/backend-toolkit",
+            "count": 2
+          }
+        },
+        "backendUnchanged": true,
+        "aggregateBundleByteIdentical": false
+      }
+    },
+    {
+      "name": "inventory-and-source-grants",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.271Z",
+      "durationMs": 25,
+      "result": {
+        "inventory": {
+          "id": "specialist-backend",
+          "owner": "backend",
+          "lifecycle": "shipped-seat",
+          "path": "modules/backend-toolkit/skills",
+          "files": [
+            "modules/backend-toolkit/skills/backend-api/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+            "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+            "modules/backend-toolkit/skills/backend-check/SKILL.md",
+            "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+            "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+            "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+            "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+            "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+            "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+            "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+            "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+            "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+            "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+            "modules/backend-toolkit/skills/backend-data/SKILL.md",
+            "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+            "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+            "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+            "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+            "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+            "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+            "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md"
+          ]
+        },
+        "sourceRoot": "/home/runner/work/hugr-orchestra/hugr-orchestra/modules/backend-toolkit/skills",
+        "sharedRoot": "/home/runner/work/hugr-orchestra/hugr-orchestra/modules/specialists/team/skills",
+        "names": [
+          "backend-implement",
+          "backend-api",
+          "backend-data",
+          "backend-concurrency",
+          "backend-refactor",
+          "backend-check",
+          "backend-codegen",
+          "team-stack"
+        ],
+        "skillGrants": {
+          "*": "deny",
+          "backend-implement": "allow",
+          "backend-implement-*": "allow",
+          "backend-api": "allow",
+          "backend-api-*": "allow",
+          "backend-data": "allow",
+          "backend-data-*": "allow",
+          "backend-concurrency": "allow",
+          "backend-concurrency-*": "allow",
+          "backend-refactor": "allow",
+          "backend-refactor-*": "allow",
+          "backend-check": "allow",
+          "backend-check-*": "allow",
+          "backend-codegen": "allow",
+          "backend-codegen-*": "allow",
+          "team-stack": "allow",
+          "team-stack-*": "allow"
+        },
+        "normalisedProfile": {
+          "*": "deny",
+          "read": {
+            "*": "allow",
+            "*.env": "deny",
+            "*.env.*": "deny",
+            "*.env.example": "allow"
+          },
+          "glob": "allow",
+          "grep": "allow",
+          "bash": {
+            "*": "allow",
+            "git push *": "deny",
+            "git -C * push *": "deny",
+            "gh pr create *": "deny",
+            "gh pr merge *": "deny",
+            "gh release *": "deny"
+          },
+          "edit": "allow",
+          "board_issue": "allow",
+          "board_request_move": "allow",
+          "hugr-composer_*": "allow",
+          "atlas_context": "allow",
+          "atlas_memory_recall": "allow",
+          "atlas_memory_emit": "allow",
+          "skill": {
+            "*": "deny",
+            "backend-implement": "allow",
+            "backend-implement-*": "allow",
+            "backend-api": "allow",
+            "backend-api-*": "allow",
+            "backend-data": "allow",
+            "backend-data-*": "allow",
+            "backend-concurrency": "allow",
+            "backend-concurrency-*": "allow",
+            "backend-refactor": "allow",
+            "backend-refactor-*": "allow",
+            "backend-check": "allow",
+            "backend-check-*": "allow",
+            "backend-codegen": "allow",
+            "backend-codegen-*": "allow",
+            "team-stack": "allow",
+            "team-stack-*": "allow"
+          },
+          "external_directory": {
+            "*": "deny",
+            "<backend>/*": "allow",
+            "<team>/*": "allow"
+          }
+        }
+      }
+    },
+    {
+      "name": "cli-installed-materialization",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.296Z",
+      "durationMs": 107,
+      "result": {
+        "kind": "real-PackagedSkills-materialize-API",
+        "backendRoot": "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/packaged-cache/packaged-skills/b8-proof-28dd5c6330b5-fc334423c6d10a78f0bd443a26bb8041a009367c65c819ec90971f68615b976b-941092a371bb936d820addacc27a0062c2acbd2b81d549c2517df18c4f4096d2/backend",
+        "files": 61,
+        "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+        "combinedCliDigest": "941092a371bb936d820addacc27a0062c2acbd2b81d549c2517df18c4f4096d2",
+        "reusedInode": true,
+        "fullInstalledProductGate": false
+      }
+    },
+    {
+      "name": "embedded-build",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.403Z",
+      "durationMs": 117,
+      "result": {
+        "entrySha256": "7ad69bdc3a7a07e0568d9a2d1580fcd53177f105556917f5b3aeb7ee39a47989",
+        "builderSha256": "d1506db45baa913e81c4d96fefddcf052e9b5aad1a54d5b09614373cd84eb8dd",
+        "virtualSha256": "067e78f8b7b4c77989bf0e57cc5470196e12a82673a13388b79c49151a558d8b",
+        "outputSha256": "4c35bb2bedeb9fb172dde87b42ab09986ff75496beddda8d097c720531eee71e",
+        "outputBytes": 3011933,
+        "version": "b8-proof-28dd5c6330b5-47959171794-1",
+        "versionRole": "explicit isolated qualification fixture, not a release version",
+        "runtime": "bun",
+        "compileMode": "ORCHESTRA_SEAT_SKILLS_EMBEDDED",
+        "buildUsesCanonicalVirtualFiles": true,
+        "fullInstalledProductGate": false
+      }
+    },
+    {
+      "name": "embedded-installed-tree-and-grants",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.521Z",
+      "durationMs": 443,
+      "result": {
+        "first": {
+          "expectedCommit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "expectedTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+          "version": "b8-proof-28dd5c6330b5-47959171794-1",
+          "runtime": {
+            "bun": "1.3.14",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "roots": {
+            "archie": {
+              "root": "/home/runner/.cache/orchestra/archie-skills/b8-proof-28dd5c6330b5-47959171794-1-d912e43820ba",
+              "digest": "d912e43820ba07c40eb0a5873ddb8a845bbbd76d6a421489d87e203a14587b64",
+              "files": 12,
+              "ino": "5312828"
+            },
+            "backend": {
+              "root": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+              "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+              "files": 61,
+              "ino": "5312761"
+            },
+            "jimmy": {
+              "root": "/home/runner/.cache/orchestra/jimmy-skills/b8-proof-28dd5c6330b5-47959171794-1-675373181cac",
+              "digest": "675373181cac36b45dba68172717b79defb3484c23d3458a9426990cf1f5d593",
+              "files": 2,
+              "ino": "5312844"
+            },
+            "lucy": {
+              "root": "/home/runner/.cache/orchestra/lucy-skills/b8-proof-28dd5c6330b5-47959171794-1-a1b2fa6ba7bf",
+              "digest": "a1b2fa6ba7bf5a34e47036e659164494b031cf776bcd63fa6cb267ae90c5efb1",
+              "files": 68,
+              "ino": "5312815"
+            },
+            "maestro": {
+              "root": "/home/runner/.cache/orchestra/maestro-skills/b8-proof-28dd5c6330b5-47959171794-1-6034ff5d5284",
+              "digest": "6034ff5d528498dfe8f39c33097046e1360ab6c3c2b033456f310c9b73a27131",
+              "files": 52,
+              "ino": "5313101"
+            },
+            "team": {
+              "root": "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e",
+              "digest": "1b1ecc87543ebe9da4bbaec44f1c6d2ff0e601277e60b9e60c018e7e6e173aad",
+              "files": 25,
+              "ino": "5312759"
+            }
+          },
+          "backend": {
+            "root": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+            "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+            "files": 61,
+            "ino": "5312761"
+          },
+          "grants": {
+            "names": [
+              "backend-implement",
+              "backend-api",
+              "backend-data",
+              "backend-concurrency",
+              "backend-refactor",
+              "backend-check",
+              "backend-codegen",
+              "team-stack"
+            ],
+            "skill": {
+              "*": "deny",
+              "backend-implement": "allow",
+              "backend-implement-*": "allow",
+              "backend-api": "allow",
+              "backend-api-*": "allow",
+              "backend-data": "allow",
+              "backend-data-*": "allow",
+              "backend-concurrency": "allow",
+              "backend-concurrency-*": "allow",
+              "backend-refactor": "allow",
+              "backend-refactor-*": "allow",
+              "backend-check": "allow",
+              "backend-check-*": "allow",
+              "backend-codegen": "allow",
+              "backend-codegen-*": "allow",
+              "team-stack": "allow",
+              "team-stack-*": "allow"
+            },
+            "external": {
+              "*": "deny",
+              "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310/*": "allow",
+              "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e/*": "allow"
+            },
+            "normalised": {
+              "*": "deny",
+              "read": {
+                "*": "allow",
+                "*.env": "deny",
+                "*.env.*": "deny",
+                "*.env.example": "allow"
+              },
+              "glob": "allow",
+              "grep": "allow",
+              "bash": {
+                "*": "allow",
+                "git push *": "deny",
+                "git -C * push *": "deny",
+                "gh pr create *": "deny",
+                "gh pr merge *": "deny",
+                "gh release *": "deny"
+              },
+              "edit": "allow",
+              "board_issue": "allow",
+              "board_request_move": "allow",
+              "hugr-composer_*": "allow",
+              "atlas_context": "allow",
+              "atlas_memory_recall": "allow",
+              "atlas_memory_emit": "allow",
+              "skill": {
+                "*": "deny",
+                "backend-implement": "allow",
+                "backend-implement-*": "allow",
+                "backend-api": "allow",
+                "backend-api-*": "allow",
+                "backend-data": "allow",
+                "backend-data-*": "allow",
+                "backend-concurrency": "allow",
+                "backend-concurrency-*": "allow",
+                "backend-refactor": "allow",
+                "backend-refactor-*": "allow",
+                "backend-check": "allow",
+                "backend-check-*": "allow",
+                "backend-codegen": "allow",
+                "backend-codegen-*": "allow",
+                "team-stack": "allow",
+                "team-stack-*": "allow"
+              },
+              "external_directory": {
+                "*": "deny",
+                "<backend>/*": "allow",
+                "<team>/*": "allow"
+              }
+            }
+          }
+        },
+        "reuse": {
+          "expectedCommit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "expectedTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+          "version": "b8-proof-28dd5c6330b5-47959171794-1",
+          "runtime": {
+            "bun": "1.3.14",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "roots": {
+            "archie": {
+              "root": "/home/runner/.cache/orchestra/archie-skills/b8-proof-28dd5c6330b5-47959171794-1-d912e43820ba",
+              "digest": "d912e43820ba07c40eb0a5873ddb8a845bbbd76d6a421489d87e203a14587b64",
+              "files": 12,
+              "ino": "5312828"
+            },
+            "backend": {
+              "root": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+              "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+              "files": 61,
+              "ino": "5312761"
+            },
+            "jimmy": {
+              "root": "/home/runner/.cache/orchestra/jimmy-skills/b8-proof-28dd5c6330b5-47959171794-1-675373181cac",
+              "digest": "675373181cac36b45dba68172717b79defb3484c23d3458a9426990cf1f5d593",
+              "files": 2,
+              "ino": "5312844"
+            },
+            "lucy": {
+              "root": "/home/runner/.cache/orchestra/lucy-skills/b8-proof-28dd5c6330b5-47959171794-1-a1b2fa6ba7bf",
+              "digest": "a1b2fa6ba7bf5a34e47036e659164494b031cf776bcd63fa6cb267ae90c5efb1",
+              "files": 68,
+              "ino": "5312815"
+            },
+            "maestro": {
+              "root": "/home/runner/.cache/orchestra/maestro-skills/b8-proof-28dd5c6330b5-47959171794-1-6034ff5d5284",
+              "digest": "6034ff5d528498dfe8f39c33097046e1360ab6c3c2b033456f310c9b73a27131",
+              "files": 52,
+              "ino": "5313101"
+            },
+            "team": {
+              "root": "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e",
+              "digest": "1b1ecc87543ebe9da4bbaec44f1c6d2ff0e601277e60b9e60c018e7e6e173aad",
+              "files": 25,
+              "ino": "5312759"
+            }
+          },
+          "backend": {
+            "root": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+            "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+            "files": 61,
+            "ino": "5312761"
+          },
+          "grants": {
+            "names": [
+              "backend-implement",
+              "backend-api",
+              "backend-data",
+              "backend-concurrency",
+              "backend-refactor",
+              "backend-check",
+              "backend-codegen",
+              "team-stack"
+            ],
+            "skill": {
+              "*": "deny",
+              "backend-implement": "allow",
+              "backend-implement-*": "allow",
+              "backend-api": "allow",
+              "backend-api-*": "allow",
+              "backend-data": "allow",
+              "backend-data-*": "allow",
+              "backend-concurrency": "allow",
+              "backend-concurrency-*": "allow",
+              "backend-refactor": "allow",
+              "backend-refactor-*": "allow",
+              "backend-check": "allow",
+              "backend-check-*": "allow",
+              "backend-codegen": "allow",
+              "backend-codegen-*": "allow",
+              "team-stack": "allow",
+              "team-stack-*": "allow"
+            },
+            "external": {
+              "*": "deny",
+              "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310/*": "allow",
+              "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e/*": "allow"
+            },
+            "normalised": {
+              "*": "deny",
+              "read": {
+                "*": "allow",
+                "*.env": "deny",
+                "*.env.*": "deny",
+                "*.env.example": "allow"
+              },
+              "glob": "allow",
+              "grep": "allow",
+              "bash": {
+                "*": "allow",
+                "git push *": "deny",
+                "git -C * push *": "deny",
+                "gh pr create *": "deny",
+                "gh pr merge *": "deny",
+                "gh release *": "deny"
+              },
+              "edit": "allow",
+              "board_issue": "allow",
+              "board_request_move": "allow",
+              "hugr-composer_*": "allow",
+              "atlas_context": "allow",
+              "atlas_memory_recall": "allow",
+              "atlas_memory_emit": "allow",
+              "skill": {
+                "*": "deny",
+                "backend-implement": "allow",
+                "backend-implement-*": "allow",
+                "backend-api": "allow",
+                "backend-api-*": "allow",
+                "backend-data": "allow",
+                "backend-data-*": "allow",
+                "backend-concurrency": "allow",
+                "backend-concurrency-*": "allow",
+                "backend-refactor": "allow",
+                "backend-refactor-*": "allow",
+                "backend-check": "allow",
+                "backend-check-*": "allow",
+                "backend-codegen": "allow",
+                "backend-codegen-*": "allow",
+                "team-stack": "allow",
+                "team-stack-*": "allow"
+              },
+              "external_directory": {
+                "*": "deny",
+                "<backend>/*": "allow",
+                "<team>/*": "allow"
+              }
+            }
+          }
+        },
+        "exactReuse": true,
+        "noWholeProductInstallClaim": true
+      }
+    },
+    {
+      "name": "embedded-real-payload-recovery",
+      "status": "PASS",
+      "startedAt": "2026-12-08T01:04:39.964Z",
+      "durationMs": 214,
+      "result": {
+        "changesApplied": [
+          "changed continuity body",
+          "missing root SKILL.md",
+          "extra companion"
+        ],
+        "backendRoot": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+        "originalDigestRestored": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+        "all61BytesRestored": true,
+        "grantsRevalidatedInFreshProcess": true,
+        "unrelatedInstalledTreesUnchanged": true,
+        "repaired": {
+          "expectedCommit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "expectedTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+          "version": "b8-proof-28dd5c6330b5-47959171794-1",
+          "runtime": {
+            "bun": "1.3.14",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "roots": {
+            "archie": {
+              "root": "/home/runner/.cache/orchestra/archie-skills/b8-proof-28dd5c6330b5-47959171794-1-d912e43820ba",
+              "digest": "d912e43820ba07c40eb0a5873ddb8a845bbbd76d6a421489d87e203a14587b64",
+              "files": 12,
+              "ino": "5312828"
+            },
+            "backend": {
+              "root": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+              "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+              "files": 61,
+              "ino": "5313209"
+            },
+            "jimmy": {
+              "root": "/home/runner/.cache/orchestra/jimmy-skills/b8-proof-28dd5c6330b5-47959171794-1-675373181cac",
+              "digest": "675373181cac36b45dba68172717b79defb3484c23d3458a9426990cf1f5d593",
+              "files": 2,
+              "ino": "5312844"
+            },
+            "lucy": {
+              "root": "/home/runner/.cache/orchestra/lucy-skills/b8-proof-28dd5c6330b5-47959171794-1-a1b2fa6ba7bf",
+              "digest": "a1b2fa6ba7bf5a34e47036e659164494b031cf776bcd63fa6cb267ae90c5efb1",
+              "files": 68,
+              "ino": "5312815"
+            },
+            "maestro": {
+              "root": "/home/runner/.cache/orchestra/maestro-skills/b8-proof-28dd5c6330b5-47959171794-1-6034ff5d5284",
+              "digest": "6034ff5d528498dfe8f39c33097046e1360ab6c3c2b033456f310c9b73a27131",
+              "files": 52,
+              "ino": "5313101"
+            },
+            "team": {
+              "root": "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e",
+              "digest": "1b1ecc87543ebe9da4bbaec44f1c6d2ff0e601277e60b9e60c018e7e6e173aad",
+              "files": 25,
+              "ino": "5312759"
+            }
+          },
+          "backend": {
+            "root": "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+            "digest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+            "files": 61,
+            "ino": "5313209"
+          },
+          "grants": {
+            "names": [
+              "backend-implement",
+              "backend-api",
+              "backend-data",
+              "backend-concurrency",
+              "backend-refactor",
+              "backend-check",
+              "backend-codegen",
+              "team-stack"
+            ],
+            "skill": {
+              "*": "deny",
+              "backend-implement": "allow",
+              "backend-implement-*": "allow",
+              "backend-api": "allow",
+              "backend-api-*": "allow",
+              "backend-data": "allow",
+              "backend-data-*": "allow",
+              "backend-concurrency": "allow",
+              "backend-concurrency-*": "allow",
+              "backend-refactor": "allow",
+              "backend-refactor-*": "allow",
+              "backend-check": "allow",
+              "backend-check-*": "allow",
+              "backend-codegen": "allow",
+              "backend-codegen-*": "allow",
+              "team-stack": "allow",
+              "team-stack-*": "allow"
+            },
+            "external": {
+              "*": "deny",
+              "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310/*": "allow",
+              "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e/*": "allow"
+            },
+            "normalised": {
+              "*": "deny",
+              "read": {
+                "*": "allow",
+                "*.env": "deny",
+                "*.env.*": "deny",
+                "*.env.example": "allow"
+              },
+              "glob": "allow",
+              "grep": "allow",
+              "bash": {
+                "*": "allow",
+                "git push *": "deny",
+                "git -C * push *": "deny",
+                "gh pr create *": "deny",
+                "gh pr merge *": "deny",
+                "gh release *": "deny"
+              },
+              "edit": "allow",
+              "board_issue": "allow",
+              "board_request_move": "allow",
+              "hugr-composer_*": "allow",
+              "atlas_context": "allow",
+              "atlas_memory_recall": "allow",
+              "atlas_memory_emit": "allow",
+              "skill": {
+                "*": "deny",
+                "backend-implement": "allow",
+                "backend-implement-*": "allow",
+                "backend-api": "allow",
+                "backend-api-*": "allow",
+                "backend-data": "allow",
+                "backend-data-*": "allow",
+                "backend-concurrency": "allow",
+                "backend-concurrency-*": "allow",
+                "backend-refactor": "allow",
+                "backend-refactor-*": "allow",
+                "backend-check": "allow",
+                "backend-check-*": "allow",
+                "backend-codegen": "allow",
+                "backend-codegen-*": "allow",
+                "team-stack": "allow",
+                "team-stack-*": "allow"
+              },
+              "external_directory": {
+                "*": "deny",
+                "<backend>/*": "allow",
+                "<team>/*": "allow"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "ordinal": 1,
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 3,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f8a500c300a051e6e95f66d366ea8d3c92f9c99f15a019978d716a6daaa11849"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 2,
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "39a3e337e2081de13823a531a0f471a437235d667cad856dee73562c6b379a8c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 3,
+      "args": [
+        "git",
+        "for-each-ref",
+        "--format=%(refname) %(objectname)"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 173,
+        "sha256": "aa5bbb91f7844c1eed9a4f3c827a8bcd8be384c20338b7c6fbeafe79d525206c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 4,
+      "args": [
+        "git",
+        "ls-files",
+        "-s",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 10,
+      "stdout": {
+        "bytes": 2652994,
+        "sha256": "d1604ecca2c682775c860eec4d41b69be8c190c337c8418686fa06bb48174410"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 5,
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 44,
+      "stdout": {
+        "bytes": 33,
+        "sha256": "a454d5608340a8d119021bddfd0a129ee44fe5fc0cbacdd9c1b70fcf3898cca5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 6,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef^{tree}"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "b9ca17b3f2ac9070abe2454fa277994c9eeba4825326dece7a928bd7a0defc28"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 7,
+      "args": [
+        "git",
+        "rev-parse",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07^{tree}"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "3e74183ae19d65f9613735680304ccfa01a66eddb86028822345c199000de67d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 8,
+      "args": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 9,
+      "args": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "df7729317369344dbcc4bd58c8c5557d6bb511f3"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 10,
+      "args": [
+        "git",
+        "rev-parse",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07:modules/specialists/backend/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "89313ca8d41d6578db8cfe81d73c7517142c1a0ed48ccb7588602df900d77370"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 11,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/backend-toolkit/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "89313ca8d41d6578db8cfe81d73c7517142c1a0ed48ccb7588602df900d77370"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 12,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/specialists/backend/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 13,
+      "args": [
+        "git",
+        "show",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07:docs/architecture/evidence/modularity/toolkit-product-contract.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 3,
+      "stdout": {
+        "bytes": 362235,
+        "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 14,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seats/seat.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "9b03f71b262c9898d4441dcf41ce8e79d9856cd3918f754f4a28a9d0be0b4396"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 15,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seats/index.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f7480d52ca5a387e6dc260f5a299be27a7430ecc53787ffd59652552816ca47c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 16,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seats/backend.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "73a05e0f2526c62bc7efa02639280290a7ff737a6498186f2d8361381103b5ff"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 17,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seat-skill-content.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "a803cd965a616d27c3b6142cdd9b7bc98c985bcb873fb59c4e8fbc7f041d567d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 18,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seat-skill-root.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "d9322c852008376e264e9227de48c579b12cc5bc4ff1cd0aa683dc634aaa3b31"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 19,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seat-skills-module.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "981595993ebaf2149683369e2414dfca3bdf153544e05c7966e0b38e0c5d0e9b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 20,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/playbook-content.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "1a924af3406e65fd637a3a802d25cb7acdf8c3b0f3c8563db9a34c5eddf21048"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 21,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/roster.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "df8a59140252d74f19d3b23e1292774e8045cd13471fbf9d9e567d7e718f5b02"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 22,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:apps/cli/script/packaged-skills.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "07265e98dd155661316ce7f46da37717f5f7e1b44e45195abb61c0d3f0fc5c74"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 23,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:apps/cli/script/build.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "69682f9c575e06a6490fdf86cb11ed7f09c57f2ef00099e91d05b48c8a324798"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 24,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/src/packaged-skills.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "939d20ea4099775ac3d85b5a5f80e3d0a5b42d02d7eef5448d7617f0e29e8051"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 25,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/src/global.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "0a89826a65951ecbdb566fe5601ca9b9b4cd0bd29eb5b5a01661d6a7bf3a73d7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 26,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/src/installation/version.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "d93a5aff0e64303672860bf2c2d62e401b94138596a19b492483db9dfa07d81e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 27,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "93ac97f7932df2f4e18a3a7153134d6f9449ae4eabb61e5ecec67566076688b9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 28,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "037d28b145b4897d1ba67a0254a58e3bed6edd7bc0bdbb938e5e0a867ab84bce"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 29,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/script/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "389066ba8b2f2a4f02f03eef309a790ea2356b2e9032d94368fb3c5e7cd97801"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 30,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:apps/cli/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "c99b8e84d050cf84fa1f5f196a050462e47f7878b5e365818115ad2640f22178"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 31,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/script/src/skill-inventory.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "bbcf1fef5e6fd4663f6c7cea5794a8e9902a971ced7188414a6d567ed089ca03"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 32,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:script/skill-source-registry.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "0645c3a927e7f830e33c71f61a5165239746da9abcebe029a0da017c8192efe3"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 33,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:docs/architecture/skills.md"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "c33bb30d115c830520a52c33e68fc3c10bd464ff4f9dd720377a61ad0b8a3ad7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 34,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:.gitattributes"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "8e95fae348df0954487638c70520c68af244361217bf82a65cb1ec6dba42f6ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 35,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "54634eabf6d7451b05e9bf3b8ac3d47524f8407d5b0412320cf1ce9584bff280"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 36,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/test/seat-skill-root.test.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e328f5052c8ad36932a078cadc64ce8ab1d5d08704e986952d56e3419c167800"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 37,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/test/v2-guide.test.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f9cce61ea4a402e3f80a7ad98dcb7a39a56220cb5f76f17747743a02ba0c4719"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 38,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:bun.lock"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "47aec918b5eb04e5ce76fe66d39b022e7dba9dafd4cc5ab630dfea36f02a2eb4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 39,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:.github/workflows/test-ci.yml"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "b3f996215d485bb77f89360e4962bb71bb0313e530ad28128e974586cb44fa8e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 40,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/script/src/test-ci-request.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "446cec265d9997e0a58bfb14ec6461859b35f05347c25ef2fcb9f8db8039fcf6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 41,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/bunfig.toml"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "8a21e7cdee2dbe0ed0f4b7a746dae66829c19bc549c91ae485af2a20351a442e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 42,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/specialists/backend/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 7519,
+        "sha256": "5a950198c50fb38340b6aae7ec4467ab93d7fda6f94fc1fef138862c0540ea6a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 43,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 3,
+      "stdout": {
+        "bytes": 200631,
+        "sha256": "8c55572dea3b1a364fc36fb5e7715f47d5102db89235d89b4d718f72350727b5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 44,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/backend-toolkit/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 7275,
+        "sha256": "d45ff0854162ba5ac5aeef1d3fd86b6b9f3f18ba845aa72f3df27e07cd017ca1"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 45,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 200631,
+        "sha256": "8c55572dea3b1a364fc36fb5e7715f47d5102db89235d89b4d718f72350727b5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 46,
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/maestro/coordination/src/seats"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 3,
+      "stdout": {
+        "bytes": 47,
+        "sha256": "63a01427f040c01e6be06091f6606232da1b0f3cfcff59113186c439f04056d4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 47,
+      "args": [
+        "git",
+        "show",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07:modules/maestro/coordination/src/seats/seat.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 7336,
+        "sha256": "094e72b898710c87aa8fc87f51d6f5aed9062d7ba0a948eb187c6cccfe097986"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 48,
+      "args": [
+        "git",
+        "show",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07:modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 8149,
+        "sha256": "2f40cce892d7d2cb9fabb9f169b32181cb0dae158792242bf98dd0d52e555f31"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 49,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/specialists/archie/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 1449,
+        "sha256": "8368ab8bc48e0e5ec9a37bf0e15a1f747c9b789dcb3bd1131fb50675ff658c6b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 50,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 75107,
+        "sha256": "c15633e5798a00c70e958c68e72ad95688fcaba0e164340711d10f7c16b627ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 51,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/specialists/archie/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 1449,
+        "sha256": "8368ab8bc48e0e5ec9a37bf0e15a1f747c9b789dcb3bd1131fb50675ff658c6b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 52,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 75107,
+        "sha256": "c15633e5798a00c70e958c68e72ad95688fcaba0e164340711d10f7c16b627ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 53,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/specialists/backend/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 7519,
+        "sha256": "5a950198c50fb38340b6aae7ec4467ab93d7fda6f94fc1fef138862c0540ea6a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 54,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 4,
+      "stdout": {
+        "bytes": 200631,
+        "sha256": "8c55572dea3b1a364fc36fb5e7715f47d5102db89235d89b4d718f72350727b5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 55,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/backend-toolkit/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 7275,
+        "sha256": "d45ff0854162ba5ac5aeef1d3fd86b6b9f3f18ba845aa72f3df27e07cd017ca1"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 56,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 200631,
+        "sha256": "8c55572dea3b1a364fc36fb5e7715f47d5102db89235d89b4d718f72350727b5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 57,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/specialists/jimmy/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 227,
+        "sha256": "a043011c799d6f0febc1431e9e257316a631623cc09b3e13a0c1a65739a8f0c4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 58,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 5975,
+        "sha256": "562abc67f806f5f613f2ad7c0ac73a3020c631f48166c7cf76ee010be6f58003"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 59,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/specialists/jimmy/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 227,
+        "sha256": "a043011c799d6f0febc1431e9e257316a631623cc09b3e13a0c1a65739a8f0c4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 60,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 5975,
+        "sha256": "562abc67f806f5f613f2ad7c0ac73a3020c631f48166c7cf76ee010be6f58003"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 61,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/specialists/lucy/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 8047,
+        "sha256": "29ab19702e419b9f6b152be30524c0cc9e2a459c58852973c785c1243ddcd12c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 62,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 5,
+      "stdout": {
+        "bytes": 99777,
+        "sha256": "87e70820cfe8c4a39e2e932761bdd58bed7275949ee30c8ebeb7e24670d02393"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 63,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/specialists/lucy/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 8047,
+        "sha256": "29ab19702e419b9f6b152be30524c0cc9e2a459c58852973c785c1243ddcd12c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 64,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 99777,
+        "sha256": "87e70820cfe8c4a39e2e932761bdd58bed7275949ee30c8ebeb7e24670d02393"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 65,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/maestro/coordination/playbooks"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 6735,
+        "sha256": "5323bd68784ae30a4ae38211acd815f8cdb27e04bdd2da8e6f3befabbe564750"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 66,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 3,
+      "stdout": {
+        "bytes": 214363,
+        "sha256": "2dd69f12e6d903da598eb24dfd71598ff72efb55c42a7dad125edbe30bd8ff54"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 67,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/maestro/coordination/playbooks"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 6735,
+        "sha256": "56197c2a43dd6a9bf8052588d761bab3bc59ead390c0ce94f5a6ef94adca8b09"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 68,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 5,
+      "stdout": {
+        "bytes": 214355,
+        "sha256": "6d44f01db20a4a22c3a69b57626f19cfb7211de92a046f85ac8efac086c44375"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 69,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "--",
+        "modules/specialists/team/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 2889,
+        "sha256": "7188f0c1dd82bb5da450f4deebb03d8f754c978a4e293ed8de2025e93bddf400"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 70,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 84599,
+        "sha256": "23909389f170315f446e7939da9b3521fe4951546ee0eba561a973c5d08dcc86"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 71,
+      "args": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "--",
+        "modules/specialists/team/skills"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 2889,
+        "sha256": "7188f0c1dd82bb5da450f4deebb03d8f754c978a4e293ed8de2025e93bddf400"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 72,
+      "args": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 84599,
+        "sha256": "23909389f170315f446e7939da9b3521fe4951546ee0eba561a973c5d08dcc86"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 73,
+      "args": [
+        "git",
+        "show",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07:script/skill-source-registry.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 4627,
+        "sha256": "f143ca54ce810820db3599ee429fadf4cb3894d60a5910e0a885bffd5465d1c3"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 74,
+      "args": [
+        "/home/runner/.bun/bin/bun",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/build.mjs",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/build-request.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 112,
+      "stdout": {
+        "bytes": 134,
+        "sha256": "5e4331af32b9f309bf6bc7d387ea64c1178c8a2ae4938cee80bae6ef6e7236df"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 75,
+      "args": [
+        "/home/runner/.bun/bin/bun",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/built/embedded-skills.mjs",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/embedded-request.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 233,
+      "stdout": {
+        "bytes": 3549,
+        "sha256": "8ea220c955ff186daa2f722544da82ae05fbadd5cfaf538fff2b6c0c7b59e6a0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 76,
+      "args": [
+        "/home/runner/.bun/bin/bun",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/built/embedded-skills.mjs",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/embedded-request.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 209,
+      "stdout": {
+        "bytes": 3549,
+        "sha256": "8ea220c955ff186daa2f722544da82ae05fbadd5cfaf538fff2b6c0c7b59e6a0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 77,
+      "args": [
+        "/home/runner/.bun/bin/bun",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/built/embedded-skills.mjs",
+        "/home/runner/work/_temp/toolkit-product-b8-h5xW5c/embedded-request.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 204,
+      "stdout": {
+        "bytes": 3549,
+        "sha256": "865ecfb39e43daeb7ca37473fdeb4ccf1e1682818b77f923d5442c2e123ce096"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 78,
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f8a500c300a051e6e95f66d366ea8d3c92f9c99f15a019978d716a6daaa11849"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 79,
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "39a3e337e2081de13823a531a0f471a437235d667cad856dee73562c6b379a8c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 80,
+      "args": [
+        "git",
+        "for-each-ref",
+        "--format=%(refname) %(objectname)"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 173,
+        "sha256": "aa5bbb91f7844c1eed9a4f3c827a8bcd8be384c20338b7c6fbeafe79d525206c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 81,
+      "args": [
+        "git",
+        "ls-files",
+        "-s",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 9,
+      "stdout": {
+        "bytes": 2652994,
+        "sha256": "d1604ecca2c682775c860eec4d41b69be8c190c337c8418686fa06bb48174410"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 82,
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 47,
+      "stdout": {
+        "bytes": 33,
+        "sha256": "a454d5608340a8d119021bddfd0a129ee44fe5fc0cbacdd9c1b70fcf3898cca5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 83,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seats/seat.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 2,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "9b03f71b262c9898d4441dcf41ce8e79d9856cd3918f754f4a28a9d0be0b4396"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 84,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seats/index.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f7480d52ca5a387e6dc260f5a299be27a7430ecc53787ffd59652552816ca47c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 85,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seats/backend.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "73a05e0f2526c62bc7efa02639280290a7ff737a6498186f2d8361381103b5ff"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 86,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seat-skill-content.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "a803cd965a616d27c3b6142cdd9b7bc98c985bcb873fb59c4e8fbc7f041d567d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 87,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seat-skill-root.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "d9322c852008376e264e9227de48c579b12cc5bc4ff1cd0aa683dc634aaa3b31"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 88,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/seat-skills-module.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "981595993ebaf2149683369e2414dfca3bdf153544e05c7966e0b38e0c5d0e9b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 89,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/playbook-content.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "1a924af3406e65fd637a3a802d25cb7acdf8c3b0f3c8563db9a34c5eddf21048"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 90,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/src/roster.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "df8a59140252d74f19d3b23e1292774e8045cd13471fbf9d9e567d7e718f5b02"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 91,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:apps/cli/script/packaged-skills.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "07265e98dd155661316ce7f46da37717f5f7e1b44e45195abb61c0d3f0fc5c74"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 92,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:apps/cli/script/build.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "69682f9c575e06a6490fdf86cb11ed7f09c57f2ef00099e91d05b48c8a324798"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 93,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/src/packaged-skills.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "939d20ea4099775ac3d85b5a5f80e3d0a5b42d02d7eef5448d7617f0e29e8051"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 94,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/src/global.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "0a89826a65951ecbdb566fe5601ca9b9b4cd0bd29eb5b5a01661d6a7bf3a73d7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 95,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/src/installation/version.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "d93a5aff0e64303672860bf2c2d62e401b94138596a19b492483db9dfa07d81e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 96,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "93ac97f7932df2f4e18a3a7153134d6f9449ae4eabb61e5ecec67566076688b9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 97,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/core/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "037d28b145b4897d1ba67a0254a58e3bed6edd7bc0bdbb938e5e0a867ab84bce"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 98,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/script/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "389066ba8b2f2a4f02f03eef309a790ea2356b2e9032d94368fb3c5e7cd97801"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 99,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:apps/cli/package.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "c99b8e84d050cf84fa1f5f196a050462e47f7878b5e365818115ad2640f22178"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 100,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/script/src/skill-inventory.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "bbcf1fef5e6fd4663f6c7cea5794a8e9902a971ced7188414a6d567ed089ca03"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 101,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:script/skill-source-registry.json"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "0645c3a927e7f830e33c71f61a5165239746da9abcebe029a0da017c8192efe3"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 102,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:docs/architecture/skills.md"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "c33bb30d115c830520a52c33e68fc3c10bd464ff4f9dd720377a61ad0b8a3ad7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 103,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:.gitattributes"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "8e95fae348df0954487638c70520c68af244361217bf82a65cb1ec6dba42f6ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 104,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "54634eabf6d7451b05e9bf3b8ac3d47524f8407d5b0412320cf1ce9584bff280"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 105,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/test/seat-skill-root.test.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e328f5052c8ad36932a078cadc64ce8ab1d5d08704e986952d56e3419c167800"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 106,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/test/v2-guide.test.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f9cce61ea4a402e3f80a7ad98dcb7a39a56220cb5f76f17747743a02ba0c4719"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 107,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:bun.lock"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "47aec918b5eb04e5ce76fe66d39b022e7dba9dafd4cc5ab630dfea36f02a2eb4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 108,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:.github/workflows/test-ci.yml"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 4,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "b3f996215d485bb77f89360e4962bb71bb0313e530ad28128e974586cb44fa8e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 109,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:packages/script/src/test-ci-request.ts"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "446cec265d9997e0a58bfb14ec6461859b35f05347c25ef2fcb9f8db8039fcf6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "ordinal": 110,
+      "args": [
+        "git",
+        "rev-parse",
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef:modules/maestro/coordination/bunfig.toml"
+      ],
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "expired": false,
+      "durationMs": 1,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "8a21e7cdee2dbe0ed0f4b7a746dae66829c19bc549c91ae485af2a20351a442e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "firstFailure": null,
+  "cleanup": {
+    "status": "PASS",
+    "ownedNamespaces": [
+      "/home/runner/.cache/orchestra/archie-skills/b8-proof-28dd5c6330b5-47959171794-1-d912e43820ba",
+      "/home/runner/.cache/orchestra/backend-skills/b8-proof-28dd5c6330b5-47959171794-1-98f54720a310",
+      "/home/runner/.cache/orchestra/jimmy-skills/b8-proof-28dd5c6330b5-47959171794-1-675373181cac",
+      "/home/runner/.cache/orchestra/lucy-skills/b8-proof-28dd5c6330b5-47959171794-1-a1b2fa6ba7bf",
+      "/home/runner/.cache/orchestra/maestro-skills/b8-proof-28dd5c6330b5-47959171794-1-6034ff5d5284",
+      "/home/runner/.cache/orchestra/team-skills/b8-proof-28dd5c6330b5-47959171794-1-1b1ecc87543e"
+    ],
+    "preexistingSiblingsPreserved": true
+  },
+  "sourceUnchanged": {
+    "status": "PASS",
+    "snapshot": {
+      "head": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+      "tree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+      "refs": "aa5bbb91f7844c1eed9a4f3c827a8bcd8be384c20338b7c6fbeafe79d525206c",
+      "index": "d1604ecca2c682775c860eec4d41b69be8c190c337c8418686fa06bb48174410",
+      "status": "?? test-ci-evidence/request.json\u0000"
+    },
+    "pins": 28,
+    "backendDigest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40"
+  },
+  "canonicalCoverageReserved": [
+    "modules/maestro/coordination/test/seat-skill-root.test.ts",
+    "modules/maestro/coordination/test/v2-guide.test.ts"
+  ],
+  "noEnvironmentOverride": true,
+  "executionLocation": "GitHub Actions Linux",
+  "fullInstalledProductGate": "SEPARATE_NOT_SUBSTITUTED",
+  "canonicalRequestEvidence": {
+    "path": "test-ci-evidence/request.json",
+    "bytes": 298,
+    "sha256": "670e72d69e500487a6b4928f623f3d8579f751c7b741d849fb55bc9952136a3a",
+    "sourceWorkflow": ".github/workflows/test-ci.yml",
+    "sourceBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558"
+  },
+  "actualHead": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+  "actualHeadTree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+  "workCleanup": {
+    "status": "PASS",
+    "removed": true
+  },
+  "completedAt": "2026-12-08T01:04:40.311Z"
+}

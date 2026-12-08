@@ -341,8 +341,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "sha256": "c8a7e3fffa6b986c0b6ad7873019ade95954a6d6b562ea79937587e2ce2d9210",
-      "bytes": 30378
+      "sha256": "e6f2a9d028381367474e3aabe1822bd166a660bff392026ae40f6b8b30eb3800",
+      "bytes": 31170
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
@@ -413,6 +413,26 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b6-original-reader-linux.json",
       "sha256": "fcafccb2539e134cd8a03ba4855c9f798a6cbe3222558c8709dc7d174b1b0dd9",
       "bytes": 7965
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b8-47959171794-b8-summary.json",
+      "sha256": "facc31b941e03933fc10cdbc94d95c3b2ea125bfe9c6311f267c331d99bcc57c",
+      "bytes": 132732
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b8-47959171794-b8-wrapper.json",
+      "sha256": "e702a46a37deaa88f14bb4f1f34d9f99aa890c706802267d7ec04567e90dd756",
+      "bytes": 1917
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b8-47959171794-envelope.json",
+      "sha256": "b308890f08361582c2987eed18bae69c7e9c00bebdf5eca8c46581d1343b5f4b",
+      "bytes": 1343
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b8-47959171794-root-runtime.json",
+      "sha256": "b257ccf77137640971a0bc4c04e1ebcc76c854535adbb661b30684ee6129e98a",
+      "bytes": 6224
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-canonical-product2-recovery-author.json",

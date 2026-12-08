@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "setup": {
+    "status": "PASS",
+    "budgetMilliseconds": 120000,
+    "behaviorProbesExecuted": 0,
+    "boundedHistoryFetched": true,
+    "elapsedMilliseconds": 1968
+  },
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+    "qualificationTree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+    "runId": "47959171794",
+    "attempt": "1"
+  },
+  "helper": {
+    "sha256": "4ddaaad6dfb6cddcb6bf338820c033a10d565be5db86ea2ca6647feaf65cedef",
+    "blob": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445",
+    "bytes": 57104
+  },
+  "casesExpected": [
+    "admission-and-pins",
+    "backend-61-source-identity",
+    "canonical-producers-and-guide-delta",
+    "inventory-and-source-grants",
+    "cli-installed-materialization",
+    "embedded-build",
+    "embedded-installed-tree-and-grants",
+    "embedded-real-payload-recovery"
+  ],
+  "completedCases": [
+    "admission-and-pins",
+    "backend-61-source-identity",
+    "canonical-producers-and-guide-delta",
+    "inventory-and-source-grants",
+    "cli-installed-materialization",
+    "embedded-build",
+    "embedded-installed-tree-and-grants",
+    "embedded-real-payload-recovery"
+  ],
+  "firstFailure": null,
+  "finalizationErrors": [],
+  "cleanup": {
+    "sourceUnchanged": true,
+    "iteratorClosed": true,
+    "ownedFilesRemoved": true,
+    "retainedOnlyTemporaryEvidence": true
+  },
+  "rawLogsExported": false,
+  "privateControlDataExported": false,
+  "priorBaselineB8Helper": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+  "scope": "Real skill payload and grants witness, separate from the full installed-product gate."
+}

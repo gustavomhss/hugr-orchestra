@@ -504,11 +504,18 @@
   },
   "b8Witness": {
     "source": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-    "helperBlob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+    "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "helperBlob": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445",
     "review": "a3e11e154b16238a2f4f4ea8d4b2966094a53467",
-    "runtime": "NOT_RUN",
+    "sourceAdmission": "9ebbc9948ce743872b0803207112d71bee02bc66",
     "q": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
-    "status": "CANONICAL_REFERENCE_CREATED_RUNTIME_PENDING"
+    "runId": 47959171794,
+    "jobId": 147116766965,
+    "attempt": 1,
+    "runtime": "8_PASS_0_FAIL",
+    "status": "EXECUTION_AND_PUBLIC_RECEIPTS_VERIFIED_CANONICAL_CONTROL_READER_PENDING",
+    "receipt": "toolkit-b8-47959171794-root-runtime.json",
+    "fullInstalledProductGate": "SEPARATE_PENDING"
   },
   "activeSourceIssue": {
     "run": 47939365100,
@@ -708,20 +715,27 @@
     "runtime": "NOT_RUN"
   },
   "b9Witness": {
-    "source": "7086dfb8061a19888843e23bc43978221eb587b1",
+    "source": "6b9e990b250dd847185e60ea05c7a995a33b136e",
     "helper": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
     "review": "f277ff0f679e6641020a5790502c026790d47314",
     "findings": [],
     "runtime": "NOT_RUN",
-    "status": "SOURCE_APPROVED_REBIND_AND_WRAPPER_PENDING",
-    "fullProtectedGate": "REMAINS_GENUINELY_PENDING"
+    "status": "SOURCE_AND_FINAL_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
+    "fullProtectedGate": "REMAINS_GENUINELY_PENDING",
+    "config": "2a6116d67e9e299b452b054d76545c43c13374de",
+    "manifest": "2593f4f97b8ea9fe98a6a2dfe3fb9092ec1a6683",
+    "boundProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561"
   },
   "b10Witness": {
-    "source": "bcd455ccef122c9f9bb68a1849d8c5eedd7aac9a",
-    "helper": "93604aa1b2a42bca856902bbb7659fa775b61f54",
+    "source": "230a724b9769478fef2a3a9abedec7f38936ec76",
+    "helper": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
     "review": "69486acc24314346dc4451059b839269d6392b9e",
-    "status": "SOURCE_AND_INCOMING_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
-    "runtime": "NOT_RUN"
+    "status": "SOURCE_AND_FINAL_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
+    "runtime": "NOT_RUN",
+    "config": "60252cd7a497fee207ef01ac467dfbca977fc78a",
+    "boundProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561"
   },
   "b57Witness": {
     "source": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",

@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "kind": "toolkit-product-b8-root-runtime-admission",
+  "status": "EXECUTION_AND_PUBLIC_RECEIPTS_VERIFIED_CANONICAL_CONTROL_READER_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "root",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+    "qualificationTree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+    "runId": "47959171794",
+    "attempt": "1"
+  },
+  "execution": {
+    "location": "GitHub Actions Linux",
+    "workflow": ".github/workflows/test-ci.yml",
+    "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+    "validatorBlob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+    "runId": 47959171794,
+    "runAttempt": 1,
+    "jobId": 147116766965,
+    "jobConclusion": "success",
+    "cleanupJobId": 147117652662,
+    "cleanupConclusion": "success",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47959171794",
+    "bun": "1.3.14",
+    "platform": "linux",
+    "architecture": "x64",
+    "canonicalTestSummary": {
+      "pass": 8,
+      "fail": 0,
+      "expectCalls": 8,
+      "files": 1,
+      "durationSeconds": 3.61
+    },
+    "recordedCommands": 110,
+    "nonzeroRecordedCommands": 0,
+    "setup": {
+      "status": "PASS",
+      "budgetMilliseconds": 120000,
+      "behaviorProbesExecuted": 0,
+      "boundedHistoryFetched": true,
+      "elapsedMilliseconds": 1968
+    },
+    "behaviorCasesMilliseconds": 1136
+  },
+  "review": {
+    "independent": "a3e11e154b16238a2f4f4ea8d4b2966094a53467",
+    "sourceAdmission": "9ebbc9948ce743872b0803207112d71bee02bc66",
+    "helper": {
+      "sha256": "4ddaaad6dfb6cddcb6bf338820c033a10d565be5db86ea2ca6647feaf65cedef",
+      "blob": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445",
+      "bytes": 57104
+    },
+    "wrapperBlob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+    "requestBlob": "d25a1a37088de3cbe3e281d42a888f406012eeca"
+  },
+  "cases": [
+    {
+      "name": "admission-and-pins",
+      "status": "PASS",
+      "durationMs": 52
+    },
+    {
+      "name": "backend-61-source-identity",
+      "status": "PASS",
+      "durationMs": 41
+    },
+    {
+      "name": "canonical-producers-and-guide-delta",
+      "status": "PASS",
+      "durationMs": 137
+    },
+    {
+      "name": "inventory-and-source-grants",
+      "status": "PASS",
+      "durationMs": 25
+    },
+    {
+      "name": "cli-installed-materialization",
+      "status": "PASS",
+      "durationMs": 107
+    },
+    {
+      "name": "embedded-build",
+      "status": "PASS",
+      "durationMs": 117
+    },
+    {
+      "name": "embedded-installed-tree-and-grants",
+      "status": "PASS",
+      "durationMs": 443
+    },
+    {
+      "name": "embedded-real-payload-recovery",
+      "status": "PASS",
+      "durationMs": 214
+    }
+  ],
+  "findings": {
+    "sourceFiles": 61,
+    "skillNodes": 60,
+    "sourceBytes": 197464,
+    "sourceDigest": "98f54720a310c981eaf09160c347a5a869ca1ca4fb3021040a08ac483c613d40",
+    "sourceFilesAndModesPreserved": true,
+    "backendPayloadUnchanged": true,
+    "aggregateBundleByteIdentical": false,
+    "soleExpectedGuidePayloadChange": "maestro/maestro-orchestra/agents/team/SKILL.md",
+    "realCliMaterialization": true,
+    "cliCacheReusedInode": true,
+    "embeddedBuild": true,
+    "embeddedInstalledTreeAndGrants": true,
+    "exactEmbeddedReuse": true,
+    "mutations": [
+      "changed continuity body",
+      "missing root SKILL.md",
+      "extra companion"
+    ],
+    "all61PayloadBytesRestored": true,
+    "grantsRevalidatedInFreshProcess": true,
+    "unrelatedInstalledTreesUnchanged": true
+  },
+  "transport": {
+    "origin": "original attempt1 canonical job public framed stream",
+    "frameCount": 49,
+    "chunkCount": 45,
+    "fileCount": 2,
+    "bytes": 134649,
+    "checks": [
+      "Exactly one ordered BEGIN and END",
+      "Strict canonical Base64 and UTF-8 roundtrip",
+      "Complete ordered chunks and per-file footers",
+      "Every byte length, SHA256 and Git blob SHA1 rehashed by root",
+      "Envelope digest and exact ordered case list",
+      "Actual API run/attempt/head/tree and both successful jobs"
+    ],
+    "envelope": {
+      "file": "toolkit-b8-47959171794-envelope.json",
+      "bytes": 1343,
+      "sha256": "b308890f08361582c2987eed18bae69c7e9c00bebdf5eca8c46581d1343b5f4b",
+      "blob": "75505151a5495853f17714bf2653a15558b1c393"
+    },
+    "outputs": [
+      {
+        "ordinal": 0,
+        "path": "b8-summary.json",
+        "bytes": 132732,
+        "sha256": "facc31b941e03933fc10cdbc94d95c3b2ea125bfe9c6311f267c331d99bcc57c",
+        "blob": "3b09b79d687d6e9c76f3f7cd4c53746b709a39f0",
+        "chunks": 44,
+        "retainedAs": "toolkit-b8-47959171794-b8-summary.json"
+      },
+      {
+        "ordinal": 1,
+        "path": "b8-wrapper.json",
+        "bytes": 1917,
+        "sha256": "e702a46a37deaa88f14bb4f1f34d9f99aa890c706802267d7ec04567e90dd756",
+        "blob": "0860a8b3f7f1bf7cd55bc928d00fb07de3c508dc",
+        "chunks": 1,
+        "retainedAs": "toolkit-b8-47959171794-b8-wrapper.json"
+      }
+    ]
+  },
+  "restoration": {
+    "helperCleanup": "PASS",
+    "workCleanup": {
+      "status": "PASS",
+      "removed": true
+    },
+    "source": "PASS",
+    "wrapper": {
+      "sourceUnchanged": true,
+      "iteratorClosed": true,
+      "ownedFilesRemoved": true,
+      "retainedOnlyTemporaryEvidence": true
+    },
+    "firstFailure": null
+  },
+  "limits": {
+    "canonicalControlVerdict": "PENDING actual Linux invocation of the original validator against this exact run/job/attempt",
+    "fullInstalledProductGate": "SEPARATE_NOT_SUBSTITUTED",
+    "baselineCanonicalTestsReserved": [
+      "modules/maestro/coordination/test/seat-skill-root.test.ts",
+      "modules/maestro/coordination/test/v2-guide.test.ts"
+    ],
+    "noFinalHeadQualificationClaim": true,
+    "rawLogsExported": false,
+    "privateControlValuesOrLogDigestsExported": false,
+    "automaticApprovalOrSelfAuthorization": false
+  }
+}
