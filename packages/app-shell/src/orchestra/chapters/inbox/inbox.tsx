@@ -10,6 +10,7 @@ import { MxPage } from "../kit"
 import { InboxConnections, InboxPreferences } from "./controls"
 import {
   defaults,
+  initials,
   itemKind,
   liveSources,
   shown,
@@ -343,8 +344,14 @@ export default function Inbox(props: ChapterPageProps) {
                             disabled={store.busy}
                             onClick={() => choose(item.id)}
                           >
+                            <span class="inbox-row-mark" aria-hidden="true">
+                              <Show when={itemKind(item) === "message"} fallback={<SourceMark source={item.source} />}>
+                                <span class="inbox-row-initials">{initials(item.actor)}</span>
+                                <SourceMark source={item.source} />
+                              </Show>
+                            </span>
+                            <span class="inbox-row-content">
                             <span class="inbox-row-top">
-                              <SourceMark source={item.source} />
                               <span class="inbox-row-actor" title={item.actor}><bdi dir="auto">{item.actor}</bdi></span>
                               <Show when={store.kind === "all"}>
                                 <span class="inbox-kind" data-kind={itemKind(item)}>
@@ -394,6 +401,7 @@ export default function Inbox(props: ChapterPageProps) {
                               <Show when={store.drafts[item.id]}>
                                 <Icon name="pencil-line" size="small" />
                               </Show>
+                            </span>
                             </span>
                           </button>
                         </div>
