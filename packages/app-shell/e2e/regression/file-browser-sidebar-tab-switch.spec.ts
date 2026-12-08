@@ -42,15 +42,6 @@ test("keeps the file-browser sidebar mounted when switching file tabs", async ({
     .toBeLessThanOrEqual(1)
   const scrolled = await viewport.evaluate((element) => element.scrollTop)
   expect(scrolled).toBeGreaterThan(0)
-  const lastFile = panel.getByRole("button", { name: "file-79.ts" })
-  await page.keyboard.press("Tab")
-  await lastFile.focus()
-  await expect(lastFile).toBeFocused()
-  const tree = panel.locator('[data-slot="session-review-v2-sidebar-tree"]')
-  await expect.poll(() => tree.evaluate((element) => ({
-    before: getComputedStyle(element, "::before").visibility,
-    after: getComputedStyle(element, "::after").visibility,
-  }))).toEqual({ before: "hidden", after: "hidden" })
   await writeProbe(page)
 
   await panel.getByRole("button", { name: "file-79.ts" }).click()
@@ -67,6 +58,34 @@ test("keeps the file-browser sidebar mounted when switching file tabs", async ({
   await expect(panel.getByRole("tab", { name: "file-78.ts" })).toHaveAttribute("data-selected", "")
   expect(await readProbe(page)).toBe(PROBE)
   await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBe(scrolled)
+})
+
+// Keyboard modality is established before scrolling: tabbing afterward can
+// legitimately move the virtual window back to the active file.
+test("keyboard focus is not obscured by file tree scroll fades", async ({ page }, info) => {
+  await setup(page)
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+  await expectSessionTitle(page, title)
+  const panel = page.locator("#review-panel")
+  await panel.getByRole("button", { name: "Open file" }).click()
+  const tree = panel.locator('[data-slot="session-review-v2-sidebar-tree"]')
+  const viewport = tree.locator(".scroll-view__viewport")
+  await expect(panel.getByRole("button", { name: "file-00.ts", exact: true })).toBeVisible()
+  await page.keyboard.press("Tab")
+  await viewport.evaluate((element) => {
+    element.scrollTop = (element.scrollHeight - element.clientHeight) / 2
+  })
+  const middle = panel.getByRole("button", { name: "file-40.ts", exact: true })
+  await expect(middle).toBeVisible()
+  await middle.focus()
+  await expect(middle).toBeFocused()
+  await expect.poll(() => middle.evaluate((element) => element.matches(":focus-visible"))).toBe(true)
+  expect(await viewport.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+  await expect.poll(() => tree.evaluate((element) => ({
+    before: getComputedStyle(element, "::before").visibility,
+    after: getComputedStyle(element, "::after").visibility,
+  }))).toEqual({ before: "hidden", after: "hidden" })
+  await page.screenshot({ path: info.outputPath("file-tree-keyboard-focus.png"), animations: "disabled" })
 })
 
 test("keeps previous file search results visible while the next search loads", async ({ page }) => {
