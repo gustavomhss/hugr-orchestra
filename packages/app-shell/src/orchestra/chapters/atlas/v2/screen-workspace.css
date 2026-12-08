@@ -59,9 +59,12 @@
   padding: 4px;
   margin: -4px;
   scrollbar-width: thin;
+  scroll-padding-block: var(--atv-tight);
 }
 .ats-browser nav > button {
   display: flex;
+  inline-size: 100%;
+  min-block-size: var(--atv-touch-height);
   align-items: center;
   gap: 12px;
   min-inline-size: 0;
@@ -74,10 +77,10 @@
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.ats-browser nav > button:hover {
+.ats-browser nav > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
-.ats-browser nav > button:active {
+.ats-browser nav > button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
 .ats-browser nav > button[aria-current="page"] {
@@ -90,6 +93,8 @@
 }
 .ats-browser nav > button > span:not(.ats-screen-icon) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
   gap: 5px;
   min-inline-size: 0;
 }
@@ -104,6 +109,10 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+}
+.ats-browser nav > .atk-inline-empty {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
 }
 .ats-browser nav > button > .wf-ic {
   margin-inline-start: auto;
@@ -447,6 +456,8 @@
   font-size: var(--atv-control);
 }
 .ats-saved small {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
@@ -492,7 +503,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .ats-browser nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     max-block-size: 290px;
   }
   .ats-detail {
