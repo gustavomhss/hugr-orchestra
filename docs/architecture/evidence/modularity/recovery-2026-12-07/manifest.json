@@ -231,8 +231,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "57547bfeb469edacf853fa04c4c802dae0304251b528c121020e4a38962614d9",
-      "bytes": 19579
+      "sha256": "bbb4e21a3b0704b034728bb8c2b800335848319223e23f5d6665b58f4bf80ea2",
+      "bytes": 20857
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -253,6 +253,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-nominal-readers.json",
       "sha256": "4c6d56e4936ed024fcefede6c063e56c07dfcaa2597b8ddfc471f7ad9eb104bc",
       "bytes": 25423
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b6-original-reader-linux.json",
+      "sha256": "fcafccb2539e134cd8a03ba4855c9f798a6cbe3222558c8709dc7d174b1b0dd9",
+      "bytes": 7965
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-render-linux-failure.json",
+      "sha256": "d2576522ac1c034f262764a7f8e905cebfdab2dba7cec12a7bea68c1f6118ba0",
+      "bytes": 9239
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8-manifest.json",

@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "status": "PASS_ORIGINAL_EVIDENCE_READER_WITH_HISTORICAL_PRODUCT_FAILURE_PRESERVED",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "readerSource": {
+    "blob": "cd8bac627ec0e5e56d8648c20c47f5f592f69412",
+    "sha256": "116839d4dc74f3ef4a4d034e2da8b6a2a5582da7365a599b46e947531bef33d4",
+    "independentReviewBlob": "3f7fcc0afd16056413cf40e322b8b5fbf530d5e0"
+  },
+  "execution": {
+    "qualification": "f864d3d7847092720d6ac207bc371917057e3a46",
+    "product": "6abfe2213ec734f860174075da3e924512a34cce",
+    "run": 47948027536,
+    "attempt": 1,
+    "job": 147078504954,
+    "step": 14,
+    "stepConclusion": "success",
+    "overallJobConclusion": "failure",
+    "overallJobFailure": "Separate Backend Toolkit typecheck TS5097"
+  },
+  "rootVerification": {
+    "normalizedOutputCount": 1,
+    "originalRunsComparedWithPreviouslyReviewedRequests": 5,
+    "exactRunJobAttemptCommitTreeRequestWorkflowBindings": true,
+    "originalPrivateCachesRemoved": 5,
+    "rawLogsOrPrivateValuesOrPrivateDigestsRetained": false,
+    "testsRerun": false,
+    "reportedTestTotals": {
+      "pass": 224,
+      "fail": 1,
+      "expectCalls": 1353,
+      "selectedFiles": 25
+    },
+    "scope": "Original evidence only. No claim that a historical pass qualifies changed product source."
+  },
+  "result": {
+    "format": 1,
+    "stage": "B6 original-run evidence and canonical controls",
+    "product": "32df0b78768028b36204048ed806046f14362851",
+    "productTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "canonical": {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+    },
+    "runtime": "Linux GHA",
+    "testsRerun": false,
+    "rawLogsRetained": false,
+    "privateValues": "Nonces, diagnostic payloads, fixture identifiers, full logs and all digests of those private values are neither emitted nor retained.",
+    "b6Accepted": false,
+    "originalProductFailurePreserved": true,
+    "observations": [
+      {
+        "request": "core-retained-18",
+        "package": "core",
+        "runId": "47939350258",
+        "attempt": 1,
+        "jobId": "147048399132",
+        "jobName": "test (ubuntu-24.04)",
+        "status": "PASS",
+        "headSha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+        "headBranch": "ci-run-linux-mxdv48k7-201b53a",
+        "qualificationTree": "b1b164c870f4ddb652f1c701a661c5af8fab2244",
+        "requestBlob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+        "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "log": {
+          "retained": false,
+          "privateValuesAndDigestsRetained": false,
+          "privateCache": {
+            "created": true,
+            "removed": true
+          }
+        },
+        "testOutput": {
+          "nonempty": true
+        },
+        "omni": {
+          "required": true,
+          "acceptedBy": "packages/script/src/test-ci-request.ts#controlVerdict",
+          "verdict": "pass",
+          "nonceValueRetained": false,
+          "privateDigestsRetained": false
+        }
+      },
+      {
+        "request": "core-loopback-alone",
+        "package": "core",
+        "runId": "47939353581",
+        "attempt": 1,
+        "jobId": "147048410711",
+        "jobName": "test (ubuntu-24.04)",
+        "status": "PASS",
+        "headSha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+        "headBranch": "ci-run-linux-mxdv48k7-a3007ce",
+        "qualificationTree": "c3608548d9a46d32cac2c8c04dcbc26243b0229d",
+        "requestBlob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+        "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "log": {
+          "retained": false,
+          "privateValuesAndDigestsRetained": false,
+          "privateCache": {
+            "created": true,
+            "removed": true
+          }
+        },
+        "testOutput": {
+          "nonempty": true
+        },
+        "omni": {
+          "required": true,
+          "acceptedBy": "packages/script/src/test-ci-request.ts#controlVerdict",
+          "verdict": "pass",
+          "nonceValueRetained": false,
+          "privateDigestsRetained": false
+        }
+      },
+      {
+        "request": "maestro-retained-3",
+        "package": "maestro",
+        "runId": "47939356951",
+        "attempt": 1,
+        "jobId": "147048420982",
+        "jobName": "test (ubuntu-24.04)",
+        "status": "PASS",
+        "headSha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+        "headBranch": "ci-run-linux-mxdv48k7-557b543",
+        "qualificationTree": "fb40f5483aecb46a8947f651bcb320913d2ae95f",
+        "requestBlob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+        "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "log": {
+          "retained": false,
+          "privateValuesAndDigestsRetained": false,
+          "privateCache": {
+            "created": true,
+            "removed": true
+          }
+        },
+        "testOutput": {
+          "nonempty": true
+        },
+        "omni": {
+          "required": true,
+          "acceptedBy": "packages/script/src/test-ci-request.ts#controlVerdict",
+          "verdict": "not applicable",
+          "nonceValueRetained": false,
+          "privateDigestsRetained": false
+        }
+      },
+      {
+        "request": "script-retained-1",
+        "package": "script",
+        "runId": "47939358935",
+        "attempt": 1,
+        "jobId": "147048427693",
+        "jobName": "test (ubuntu-24.04)",
+        "status": "PASS",
+        "headSha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+        "headBranch": "ci-run-linux-mxdv48k7-70b102d",
+        "qualificationTree": "951fbc344d31417a5cdc7f943dc17689a384e95e",
+        "requestBlob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+        "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "log": {
+          "retained": false,
+          "privateValuesAndDigestsRetained": false,
+          "privateCache": {
+            "created": true,
+            "removed": true
+          }
+        },
+        "testOutput": {
+          "nonempty": true
+        },
+        "omni": {
+          "required": false,
+          "decidedBy": "packages/script/src/test-ci-request.ts#preloadsControl",
+          "reason": "existing bunfig does not preload the omni control; no control is fabricated"
+        }
+      },
+      {
+        "request": "product-producers-2",
+        "package": "backend-toolkit",
+        "runId": "47939365100",
+        "attempt": 1,
+        "jobId": "147048447978",
+        "jobName": "test (ubuntu-24.04)",
+        "status": "ORIGINAL_FAILURE_PRESERVED",
+        "accepted": false,
+        "headSha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+        "headBranch": "ci-run-linux-mxdv48k7-d570239",
+        "qualificationTree": "b0e8006e9a68bf7ae917527706c540d418547bf3",
+        "requestBlob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+        "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "category": "GENERATOR_REQUIRE_SCAN_MISMATCH",
+        "log": {
+          "retained": false,
+          "privateValuesAndDigestsRetained": false,
+          "privateCache": {
+            "created": true,
+            "removed": true
+          }
+        },
+        "testOutput": {
+          "nonempty": true
+        },
+        "omni": {
+          "required": false,
+          "decidedBy": "packages/script/src/test-ci-request.ts#preloadsControl",
+          "reason": "no omni control in product bunfig"
+        }
+      }
+    ],
+    "failures": [],
+    "status": "ORIGINAL_B6_PARTIAL_WITH_FAILURE",
+    "remaining": "A corrected product source, regenerated provenance and a new canonical product request must be reviewed and accepted separately."
+  },
+  "remaining": "Correct the current Toolkit type configuration, qualify regenerated outputs and run the unchanged canonical producer tests on the new complete candidate."
+}

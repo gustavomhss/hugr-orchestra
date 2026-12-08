@@ -288,7 +288,7 @@
         "mode": "100644"
       }
     ],
-    "status": "FAIL_PRODUCT_TEST_WITH_CANONICAL_CONTROL_READER_PENDING",
+    "status": "ORIGINAL_B6_PARTIAL_WITH_FAILURE_CONTROLS_VERIFIED",
     "runs": [
       {
         "key": "core18",
@@ -302,7 +302,7 @@
           "files": 18
         },
         "conclusion": "success",
-        "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+        "controlValidation": "pass"
       },
       {
         "key": "loopback",
@@ -316,7 +316,7 @@
           "files": 1
         },
         "conclusion": "success",
-        "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+        "controlValidation": "pass"
       },
       {
         "key": "maestro3",
@@ -330,7 +330,7 @@
           "files": 3
         },
         "conclusion": "success",
-        "controlValidation": "CANONICAL_CONTROL_VERDICT_READER_PENDING"
+        "controlValidation": "not applicable"
       },
       {
         "key": "script1",
@@ -344,7 +344,7 @@
           "files": 1
         },
         "conclusion": "success",
-        "controlValidation": "CANONICAL_PRELOAD_APPLICABILITY_READER_PENDING"
+        "controlValidation": "NOT_REQUIRED_BY_CANONICAL_PRELOAD_APPLICABILITY"
       },
       {
         "key": "product2",
@@ -358,7 +358,7 @@
           "files": 2
         },
         "conclusion": "failure",
-        "controlValidation": "CANONICAL_PRELOAD_APPLICABILITY_READER_PENDING"
+        "controlValidation": "NOT_REQUIRED_BY_CANONICAL_PRELOAD_APPLICABILITY"
       }
     ],
     "receipt": "toolkit-product-consumer-linux-first-attempt.json",
@@ -367,6 +367,16 @@
       "fail": 1,
       "expectCalls": 1353,
       "selectedFiles": 25
+    },
+    "canonicalReader": {
+      "run": 47948027536,
+      "job": 147078504954,
+      "attempt": 1,
+      "step": 14,
+      "status": "PASS",
+      "receipt": "toolkit-b6-original-reader-linux.json",
+      "testsRerun": false,
+      "originalProductFailurePreserved": true
     }
   },
   "audioRecovery": {
@@ -417,7 +427,32 @@
       "bytes": 54387
     },
     "sourceReviewed": true,
-    "runtime": "NOT_RUN_AT_CHECKPOINT"
+    "runtime": "FAIL_PRODUCT_TYPECHECK_TS5097",
+    "run": {
+      "id": 47948027536,
+      "job": 147078504954,
+      "attempt": 1,
+      "conclusion": "failure",
+      "artifactId": 16117127217
+    },
+    "diagnosticOutputsAdopted": false,
+    "successfulStages": [
+      "frozen install and lock fingerprint",
+      "first real projection render",
+      "second fresh-process real projection render",
+      "projection --check",
+      "skill inventory --check",
+      "Core package typecheck",
+      "original B6 canonical evidence reader"
+    ],
+    "failure": {
+      "stage": "Backend Toolkit package typecheck",
+      "code": "TS5097",
+      "file": "packages/core/src/omni.ts",
+      "line": 1,
+      "message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+      "repair": "Minimal existing Toolkit tsconfig writer under independent review; then repeat affected narrow qualification on new source."
+    }
   },
   "devReconciliationHistory": [
     {
@@ -452,8 +487,10 @@
     },
     "cold": {
       "sourceBlob": "0af73557b4db76ca514245dae892cb80768a569e",
-      "status": "ROOT_REVIEW_IN_PROGRESS",
-      "runtime": "NOT_RUN"
+      "status": "ROOT_SOURCE_REVIEW_PASSED_BASE_REBIND_AWAITING_ROOT_REVIEW",
+      "runtime": "NOT_RUN",
+      "reviewBlob": "b8a901f87eeebc728eac1da7b6033e5ca70ac161",
+      "proposedReboundBlob": "695cfb383d630c29e4ed961785800a4fcd786689"
     }
   }
 }
