@@ -507,6 +507,8 @@
 
 [data-component="dialog-v2"] [data-slot="dialog-content"].settings-v2-server-dialog [data-slot="dialog-body"] {
   display: flex;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   width: 100%;
   min-width: 0;
   flex-direction: column;

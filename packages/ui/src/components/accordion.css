@@ -51,14 +51,15 @@
         line-height: var(--line-height-large); /* 166.667% */
         letter-spacing: var(--letter-spacing-normal);
 
-        &:hover:not([data-disabled]) {
+        &:hover:not([data-disabled], [aria-disabled="true"]) {
           background-color: var(--v2-overlay-simple-overlay-hover);
         }
-        &:active:not([data-disabled]) {
+        &:active:not([data-disabled], [aria-disabled="true"]) {
           background-color: var(--v2-overlay-simple-overlay-pressed);
         }
         &:focus-visible {
-          outline: none;
+          outline: 2px solid var(--v2-border-border-focus, var(--border-strong-base));
+          outline-offset: -2px;
         }
         &[data-disabled] {
           cursor: not-allowed;
