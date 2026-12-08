@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "status": "FROZEN_DOCUMENTARY_LOCATOR_CORRECTION_PENDING_POSTIMAGE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "preparedParent": {
+    "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+  },
+  "workingSourceHeld": "35797b320201efbb64230f08e948b61a736e0a21",
+  "finding": {
+    "receipt": "census-90c-omni.json",
+    "blob": "9eec1bec4dd533bfd235096167a479ca2f505d6d",
+    "code": "DOCUMENTARY_CURRENT_PATH_DRIFT"
+  },
+  "writers": [
+    {
+      "path": "native/omni/skills/omni-core-change/SKILL.md",
+      "mode": "100644",
+      "preimage": {
+        "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+        "bytes": 6944,
+        "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de"
+      },
+      "operation": "Replace the single current-root locator only",
+      "line": 3,
+      "before": "packages/omni",
+      "after": "native/omni",
+      "occurrences": 1,
+      "expectedByteDelta": -2
+    },
+    {
+      "path": "native/omni/skills/omni-gates/SKILL.md",
+      "mode": "100644",
+      "preimage": {
+        "blob": "968426a62d9183077b3f5256129139e909ffce34",
+        "bytes": 6627,
+        "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab"
+      },
+      "operation": "Replace the single current-root locator only",
+      "line": 10,
+      "before": "packages/omni",
+      "after": "native/omni",
+      "occurrences": 1,
+      "expectedByteDelta": -2
+    },
+    {
+      "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+      "mode": "100644",
+      "preimage": {
+        "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+        "bytes": 3444,
+        "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff"
+      },
+      "operation": "Replace the single current-root locator only",
+      "line": 3,
+      "before": "packages/omni",
+      "after": "native/omni",
+      "occurrences": 1,
+      "expectedByteDelta": -2
+    }
+  ],
+  "authority": {
+    "oldRoot": {
+      "path": "packages/omni",
+      "present": false
+    },
+    "currentRoot": {
+      "path": "native/omni",
+      "tree": "b688dd34b310e22810b7e24729397f283fca7bfd"
+    },
+    "instructions": {
+      "path": "native/omni/AGENTS.md",
+      "blob": "8b67fc76052b5f373145916887f298d456ee06cd",
+      "bytes": 7735
+    },
+    "rootInstructions": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583
+    }
+  },
+  "preservation": [
+    "The full target documents were read and rehashed. Each has exactly one occurrence of the old root locator, and that occurrence describes the current root.",
+    "No other word, punctuation, whitespace, frontmatter key, trigger, command, code block, relative link, private control, public API, assertion, budget or workflow is changed.",
+    "The mirror guide's two historical packages/omni mentions remain unchanged at blob c392d4a3a55065550c8e7149b01609c7cf174fce.",
+    "The source package's existing skills format and validator remain authoritative. No personal ChatGPT skill is installed, moved or replaced; these are versioned project sources.",
+    "All three target skills have no agents/openai.yaml in the prepared tree; no new metadata or auxiliary file is created."
+  ],
+  "process": {
+    "freeze": "This exact companion and a narrow central append form a two-document sole child of the prepared parent before any postimage is authored. The following source commit has the actual freeze as sole parent and exactly these three ordinary Markdown replacements.",
+    "review": "Root proves the three entire byte inverses and exact tree delta. Independent postimage/source review is required before composition or any working ref movement.",
+    "runtime": "No host execution. These locator-only changes do not justify new behavior tests or modifying the canonical validator. Any actual project validation must use the unchanged canonical Linux Actions path; it is never inferred from this source receipt.",
+    "existingValidator": {
+      "path": "native/omni/scripts/skill-check/check.mjs",
+      "blob": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+      "bytes": 13205,
+      "sha256": "68be121e7c14b9ae3bb936e143fb44212c3f9c3663439c01999f52459cc41ab6",
+      "sourceReadCompletely": true,
+      "executed": false
+    }
+  },
+  "fullInverse": "Reverse the single native/omni locator at the same position in each postimage to packages/omni and require complete original byte equality plus Git blob and SHA-256 equality; restore all three preimages to reconstruct the actual freeze tree.",
+  "otherWork": "Incoming Atlas reconciliation, Backend README generation, operating diagnostics and final qualification have distinct authorities and remain separate.",
+  "sourceAuthored": false,
+  "refCreated": false,
+  "runtimeExecuted": false,
+  "globalQualification": false
+}

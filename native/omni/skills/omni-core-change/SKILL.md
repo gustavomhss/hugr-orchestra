@@ -1,6 +1,6 @@
 ---
 name: omni-core-change
-description: "Procedure for changing hugr-omni's Rust core, binding or supervisor without breaking its architecture - the layer table and downward-only imports (INV-15), frozen seams, the append-only error messages file, the unsafe and dependency allowlists, public API changes (contract, index.d.ts, parity), host-supervisor protocol changes (version bump, docs/protocol.md, codec tests), INV-16 (no tokio process or SIGCHLD), never blocking the host, and the file-size limit. Use when editing anything under packages/omni/crates or bindings/node/src, adding an error text, an option, a dependency, an unsafe block or a protocol message, or reviewing such a change."
+description: "Procedure for changing hugr-omni's Rust core, binding or supervisor without breaking its architecture - the layer table and downward-only imports (INV-15), frozen seams, the append-only error messages file, the unsafe and dependency allowlists, public API changes (contract, index.d.ts, parity), host-supervisor protocol changes (version bump, docs/protocol.md, codec tests), INV-16 (no tokio process or SIGCHLD), never blocking the host, and the file-size limit. Use when editing anything under native/omni/crates or bindings/node/src, adding an error text, an option, a dependency, an unsafe block or a protocol message, or reviewing such a change."
 ---
 
 # Changing the omni core

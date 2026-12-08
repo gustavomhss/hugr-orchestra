@@ -3544,3 +3544,12 @@ inventory, final pins/base, cache/Nix witnesses and protected-path set.
 The reserved final cold/fresh runs and the actual unfamiliar-human 90-E
 exercise keep their existing prerequisites. Final product identity is
 not fixed by this documentary or source carrier.
+
+
+## Recovery navigation: three current Omni skill locators
+
+Before source editing, this amendment freezes `docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json` (Git blob `3e8c97dc7428bcaafc0ed6fea8651415f6d02791`, 4925 bytes, SHA-256 `bfdc8303132e0808e718b1589f1becca304325a567d28fa1333d8a1f04d6fda4`). The freeze has sole parent prepared source `a578c8fa11d9d2ad105518c962df1dccfe435f87`, tree `686a33da9ca7c1da252b46db35457b5cb8e53e9f`, and preserves every byte of the existing450640-byte central prefix.
+
+The entire authorized source change is one literal `packages/omni` to `native/omni` replacement in each of `native/omni/skills/omni-core-change/SKILL.md` (description), `native/omni/skills/omni-gates/SKILL.md` (current working directory), and `native/omni/skills/omni-migrate/references/orchestra.md` (current module location). Each ordinary100644 source has exactly one such current-root locator. The target source tree and absence of the old root are bound to the prepared tree. All other bytes, relative links, commands, skill semantics and historical mirror references remain exact.
+
+The bounded source commit must be a sole child of this actual documentary freeze and change only those three files. Prove their whole byte/hash inverses and the exact whole-tree inverse, then obtain independent postimage review before final composition or moving the held working ref. This is project documentation maintenance, with no personal skill installation, helper execution, product behavior change, native control, assertion, test timeout or workflow amendment. Any runtime claim remains dependent on actual unchanged canonical Linux qualification; local host execution and a global completion claim are not authorized by this amendment.
