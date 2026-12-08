@@ -39,7 +39,10 @@
 }
 
 [data-mx-page="activity"] .activity-filter .mx-btn {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] #activity-panel {
@@ -49,6 +52,8 @@
 
 [data-mx-page="activity"] .activity-panel-status {
   padding: 12px 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-raised);
@@ -164,7 +169,9 @@
 }
 
 [data-mx-page="activity"] .activity-table-scroll {
+  min-inline-size: 0;
   overflow-x: auto;
+  scrollbar-width: thin;
   overscroll-behavior-inline: contain;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
@@ -270,6 +277,8 @@
 [data-mx-page="activity"] .activity-member-reading {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   gap: 8px;
 }
 
@@ -335,11 +344,13 @@
 
 [data-mx-page="activity"] .activity-worktree-evidence dd {
   margin-inline-start: 0;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] .activity-worktrees-table .mx-btn {
   max-inline-size: 100%;
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 [data-mx-page="activity"] .activity-worktree-attempt {

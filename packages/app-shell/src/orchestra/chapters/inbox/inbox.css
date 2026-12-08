@@ -72,6 +72,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-header-actions {
   display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding-block-start: 8px;
@@ -182,6 +184,11 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-views {
   display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
   align-items: center;
   gap: 22px;
   margin-inline-end: auto;
@@ -189,6 +196,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-views button {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
   padding: 8px 0 10px;
@@ -199,6 +207,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   font: 500 var(--orchestra-font-size-md) / 20px var(--mx-sans);
   cursor: pointer;
   white-space: nowrap;
+}
+.inbox-page .inbox-views button:focus-visible {
+  outline-offset: -2px;
 }
 .inbox-views button[aria-pressed="true"] {
   border-block-end-color: var(--mx-blue);
@@ -369,6 +380,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   font-style: italic;
 }
 .inbox-row-title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-md);
   font-weight: 500;
@@ -422,6 +435,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-item-title {
   margin: 10px 0 0;
+  overflow-wrap: anywhere;
   max-inline-size: 30ch;
   color: var(--mx-strong);
   font: 600 var(--orchestra-font-size-3xl) / 1.35 var(--mx-sans);
@@ -493,6 +507,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-source-copy {
   min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .inbox-source-arrow {
   position: absolute;
@@ -546,6 +561,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-row-actor {
   flex: 1;
+  min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -569,8 +585,11 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-row-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  gap: 4px 8px;
   font-size: var(--orchestra-font-size-xs);
 }
 .inbox-row-meta > span {
@@ -588,7 +607,10 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-item {
   min-inline-size: 0;
+  min-block-size: 0;
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   background: var(--inbox-face);
 }
 .inbox-item-toolbar {
