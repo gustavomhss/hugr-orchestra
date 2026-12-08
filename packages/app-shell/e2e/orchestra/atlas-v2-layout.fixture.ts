@@ -8,7 +8,7 @@ import { performance } from "node:perf_hooks"
 import { fileURLToPath } from "node:url"
 import { expect, type Page, type TestInfo } from "@playwright/test"
 import type { AtlasSnapshot } from "@orchestra/atlas-boundary/surface"
-import type { LayoutInput, LayoutReceipt, LayoutResult, LayoutScene } from "./atlas-v2-layout.types"
+import type { LayoutCard, LayoutInput, LayoutReceipt, LayoutResult, LayoutScene } from "./atlas-v2-layout.types"
 
 /** Call once with the native map and selection ready at 1440/light. The product page is read-only. */
 export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInfo, snapshot: AtlasSnapshot) {
@@ -48,7 +48,7 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
         throw new Error("Invalid camera/world geometry")
       const round = (value: number) => Math.round(value * 1000) / 1000
       // Convert the observed screen boxes back to unscaled world pixels.
-      const nodes = [...canvas.querySelectorAll<HTMLElement>(".atv-map-positioned-node article[data-node-id]")].map((card) => {
+      const nodes = [...canvas.querySelectorAll<HTMLElement>(".atv-map-positioned-node article[data-node-id]")].map((card): LayoutCard => {
         const id = card.dataset.nodeId
         const lane = card.closest<HTMLElement>(".atv-map-positioned-node")?.dataset.lane
         if (!id || (lane !== "inside" && lane !== "consumers" && lane !== "dependencies") || !card.getClientRects().length)
