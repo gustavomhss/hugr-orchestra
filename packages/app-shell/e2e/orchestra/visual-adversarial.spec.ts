@@ -179,6 +179,10 @@ test("directional icons follow the actual Arabic reading direction", async ({ pa
   await page.goto("/orchestra/agents")
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
   await expect(card(page, "Backend specialist")).toBeVisible()
+  const compactRow = card(page, "Backend specialist").getByRole("link")
+  await expect(compactRow).toHaveCSS("padding-top", "10px")
+  await expect(compactRow).toHaveCSS("padding-bottom", "10px")
+  await expect(compactRow.locator(".agent-avatar")).toHaveCSS("width", "40px")
   const rosterChevron = await card(page, "Backend specialist").locator(".agent-row-title svg").evaluate((element) => ({
     direction: getComputedStyle(element).direction,
     matrix: (element as SVGGraphicsElement).getScreenCTM()?.a,
