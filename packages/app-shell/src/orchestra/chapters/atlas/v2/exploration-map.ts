@@ -242,7 +242,15 @@ export function createExplorerMap(input: {
     const region = layout.regions.find((region) => !region.disconnected && view.positions.some((node) => node.component === region.id && node.lane === "inside"))
       ?? layout.regions.find((region) => !region.disconnected) ?? layout.regions[0]
     if (region?.entryId) return setCamera(readingExplorerView(contentBounds([region.entryId]), area.size, area.inset))
-    if (region) return setCamera(readingExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, area.inset))
+    if (region && region.width <= w && region.height <= h)
+      return setCamera(readingExplorerView({ x: region.x, y: region.y, w: region.width, h: region.height }, area.size, area.inset))
+    // Arc extrema belong to the graph bounds, not to the first reading.
+    // In a short window an oversized ranked region can begin hundreds of
+    // pixels above its first card. Frame a real object at authored size.
+    const first = view.positions.filter((node) => !region || node.component === region.id)
+      .toSorted((a, b) => Number(b.lane === "inside") - Number(a.lane === "inside") ||
+        a.rank - b.rank || a.y - b.y || compareExplorerIdentity(a.id, b.id))[0]
+    if (first) return setCamera(readingExplorerView(contentBounds([first.id]), area.size, area.inset))
     setCamera(readingExplorerView(content, area.size, area.inset))
   }
 
