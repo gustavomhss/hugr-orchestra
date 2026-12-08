@@ -173,6 +173,11 @@
   margin-inline-end: -8px;
 }
 
+[data-component="text-input-v2"][data-invalid]:focus-within:not([data-disabled]) {
+  outline: 2px solid var(--v2-state-fg-danger);
+  outline-offset: 0;
+}
+
 [data-component="text-input-v2"][data-invalid]:not([data-disabled]) [data-slot="text-input-v2-input"] {
   color: var(--v2-state-fg-danger);
   caret-color: var(--v2-state-fg-danger);
@@ -181,4 +186,10 @@
 [data-component="text-input-v2"][data-invalid]:not([data-disabled]) [data-slot="text-input-v2-input"]::placeholder {
   color: var(--v2-state-fg-danger);
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="text-input-v2"] {
+    transition: none;
+  }
 }

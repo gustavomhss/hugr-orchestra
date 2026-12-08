@@ -11,7 +11,9 @@
   box-sizing: border-box;
   display: inline-flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
+  min-inline-size: 0;
   max-inline-size: min(360px, calc(100vw - 24px));
   overflow-wrap: anywhere;
   padding: 5px 6px;
@@ -35,6 +37,12 @@
 
   animation: tooltipV2In 120ms ease-out;
   transform-origin: var(--kb-tooltip-content-transform-origin);
+
+  > :where(span, div) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
 
   &[data-closed] {
     animation: tooltipV2Out 80ms ease-in forwards;

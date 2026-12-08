@@ -76,14 +76,18 @@
 }
 
 [data-slot="segmented-control-v2-item-label"] {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  display: block;
+  text-align: center;
   padding: 0;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="segmented-control-v2-item"] {
+    transition: none;
+  }
 }

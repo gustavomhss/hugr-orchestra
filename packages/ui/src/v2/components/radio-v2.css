@@ -30,10 +30,13 @@
   [data-slot="radio-v2-items"] {
     display: flex;
     flex-direction: column;
+    min-inline-size: 0;
     gap: 12px;
   }
 
   [data-slot="radio-v2-error"] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     color: var(--v2-state-fg-danger);
     font-size: 12px;
     font-weight: var(--font-weight-regular);
@@ -205,5 +208,11 @@
 
   &:where([data-disabled]) [data-slot="radio-v2-item-description"] {
     color: var(--v2-text-text-faint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="radio-v2-item-control"] {
+    transition: none;
   }
 }

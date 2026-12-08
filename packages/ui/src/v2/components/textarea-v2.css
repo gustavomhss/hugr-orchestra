@@ -48,6 +48,7 @@
 
 [data-component="textarea-v2"] [data-slot="textarea-v2-textarea"] {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
   min-height: 80px;
@@ -71,6 +72,11 @@
   color: var(--v2-text-text-faint);
 }
 
+[data-component="textarea-v2"][data-invalid]:focus-within:not([data-disabled]) {
+  outline: 2px solid var(--v2-state-fg-danger);
+  outline-offset: 0;
+}
+
 [data-component="textarea-v2"][data-invalid]:not([data-disabled]) [data-slot="textarea-v2-textarea"] {
   color: var(--v2-state-fg-danger);
   caret-color: var(--v2-state-fg-danger);
@@ -79,4 +85,10 @@
 [data-component="textarea-v2"][data-invalid]:not([data-disabled]) [data-slot="textarea-v2-textarea"]::placeholder {
   color: var(--v2-state-fg-danger);
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="textarea-v2"] {
+    transition: none;
+  }
 }
