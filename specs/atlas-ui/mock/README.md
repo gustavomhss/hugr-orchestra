@@ -18,6 +18,8 @@ That store sits in the standalone Atlas repository, which commits its projection
 
 Memory is real too. `extract-spawns.py` turns the five live continuity runs in `specs/backend-specialist/evidence/continuity-live-2026-10-10` into `data-spawns.js`: Backend's task units with every invocation, the seat transcript, the checkpoints (refused ones too) and the checkpoints Atlas handed back on resume. The Awareness facets and the empty orientation reflect what the code produces today.
 
+The continuity input directory has since been removed from the current source tree. The [Backend evidence index](../../../docs/archives/backend-evidence.json) records its original revision and recovery bundle; the [recovery guide](../../../docs/archives/README.md#backend-specialist-evidence) describes how to recover it. To regenerate this historical snapshot, pass the recovered `continuity-live-2026-10-10` directory as the first argument to `extract-spawns.py`.
+
 **Illustrated mode** is the default, and "Data" in the top bar switches it off. It adds what a working Atlas would hold after some stewardship, marked `example` in `data-illustrate.js`:
 
 - slot types on the real facts;
