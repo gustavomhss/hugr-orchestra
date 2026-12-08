@@ -46,7 +46,7 @@ export const Input = Schema.Struct({
   timeout: PositiveInt.check(Schema.isLessThanOrEqualTo(MAX_TIMEOUT_MS))
     .pipe(Schema.optional)
     .annotate({
-      description: `Timeout in milliseconds. Defaults to ${DEFAULT_TIMEOUT_MS} and may not exceed ${MAX_TIMEOUT_MS}.`,
+      description: `Execution timeout in milliseconds, at most ${MAX_TIMEOUT_MS}. Defaults to ${DEFAULT_TIMEOUT_MS} for foreground; background jobs have no deadline unless supplied.`,
     }),
 })
 
@@ -146,7 +146,7 @@ const layer = Layer.effectDiscard(
 - \`cd\`, variables and other shell state do not carry over between calls. Commands run in the working directory; to run one elsewhere, set \`workdir\` rather than starting with \`cd\`. A \`workdir\` outside the working directory asks the owner first.
 - ${AgentTerminal.stdinNote()} Credential-like variables such as \`GH_TOKEN\` and the SSH agent are removed.
 - Read files and edit their contents with the file tools rather than shell commands.
-- \`timeout\` is in milliseconds: ${DEFAULT_TIMEOUT_MS} by default, ${MAX_TIMEOUT_MS} at most.
+- \`timeout\` is in milliseconds: ${DEFAULT_TIMEOUT_MS} by default in foreground, ${MAX_TIMEOUT_MS} at most. Background jobs have no deadline unless explicitly supplied.
 
 # Results
 - The result is the combined stdout and stderr, then the exit code, or a note that the command timed out; a timed-out command still returns the output it printed, its start and its end.
@@ -263,6 +263,7 @@ const layer = Layer.effectDiscard(
                   sessionID: context.sessionID,
                   command,
                   title: input.command,
+                  timeoutMs: input.timeout,
                   prepare: (command) =>
                     ToolSafetySandbox.wrap(command, { prepareParents: true, commandEnvironment: toolkit?.env }).pipe(
                       Effect.provideService(FSUtil.Service, fs),
@@ -329,7 +330,8 @@ const layer = Layer.effectDiscard(
                       const reason = inspector.finish()
                       if (reason) return Effect.fail(new ToolSafety.Denied({ reason }))
                       window.push(decoder.decode())
-                      return Effect.succeed({ timedOut: true, output: window.text(), truncated: window.dropped > 0 })
+                      return Effect.succeed({ timedOut: true, output: window.text(), truncated: window.dropped > 0 ||
+                        (error.cause instanceof AppProcess.TimedOut && error.cause.truncation.outputTruncated === true) })
                     }),
                   ),
                 )

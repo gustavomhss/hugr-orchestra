@@ -5,6 +5,7 @@ import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AppProcess } from "@orchestra/core/process"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { it } from "./lib/effect"
+import { expectSpawn } from "./fixture/omni-expect"
 
 const layer = LayerNode.compile(SessionProcess.node)
 
@@ -28,6 +29,40 @@ describe("SessionProcess", () => {
       expect(yield* processes.list(sessionID)).toHaveLength(0)
 
       yield* processes.stopSession(sessionID)
+    }).pipe(Effect.provide(layer)),
+  )
+
+  it.live("enforces an explicit background deadline without confusing it with a wait timeout", () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const processes = yield* SessionProcess.Service
+      const sessionID = "ses_session_process_deadline"
+      const delivered: string[] = []
+      const sessions = {
+        synthetic: (input: { text: string }) => Effect.sync(() => delivered.push(input.text)),
+        wait: () => Effect.void,
+      } as unknown as SessionV2.Interface
+      const launched = yield* processes.launch({
+        sessionID, command: "printf 'deadline-marker\\n'; sleep 30", title: "deadline", timeoutMs: 1000,
+      }).pipe(Effect.provideService(SessionV2.Service, sessions))
+      const early = yield* processes.wait(sessionID, launched.id, 0)
+      expect(early.timedOut).toBe(true)
+      expect(early.info?.executionTimedOut).toBeUndefined()
+      const completed = yield* processes.wait(sessionID, launched.id, 8000)
+      expect(completed.timedOut).toBe(false)
+      expect(completed.info).toMatchObject({ executionTimedOut: true, stopConfirmed: true })
+      expect(completed.info?.output).toContain("deadline-marker")
+      expect(yield* processes.list(sessionID)).toHaveLength(0)
+      yield* Effect.suspend(() => delivered.length ? Effect.void : Effect.fail("pending")).pipe(
+        Effect.retry({ schedule: Schedule.spaced("20 millis"), times: 250 }),
+      )
+      expect(delivered).toHaveLength(1)
+      expect(delivered[0]).toContain("execution timed out after 1000 ms")
+      if (process.platform !== "win32") expect(() => process.kill(launched.pid, 0)).toThrow()
+      const normal = yield* processes.launch({ sessionID, command: "true", timeoutMs: 5000 })
+      const natural = yield* processes.wait(sessionID, normal.id, 8000)
+      expect(natural.timedOut).toBe(false)
+      expect(natural.info?.executionTimedOut).toBeUndefined()
     }).pipe(Effect.provide(layer)),
   )
 
