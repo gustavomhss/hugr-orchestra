@@ -157,13 +157,11 @@ export function InboxDetail(props: {
                     <dl>
                       <dt>{t("orchestra.inbox.to")}</dt>
                       <dd><bdi dir="auto">{item.source === "mail" ? item.actor : store.confirmation?.thread}</bdi></dd>
-                    </dl>
-                    <Show when={item.source === "mail"}>
-                      <dl>
+                      <Show when={item.source === "mail"}>
                         <dt>{t("orchestra.inbox.thread")}</dt>
                         <dd><bdi dir="auto">{store.confirmation?.thread}</bdi></dd>
-                      </dl>
-                    </Show>
+                      </Show>
+                    </dl>
                     <p class="inbox-confirm-text"><bdi dir="auto">{store.confirmation?.text}</bdi></p>
                     <div class="inbox-composer-actions">
                       <button
@@ -215,6 +213,7 @@ export function InboxDetail(props: {
                 </label>
                 <textarea
                   id={`reply-${item.id}`}
+                  dir="auto"
                   autofocus
                   value={store.drafts[item.id] ?? ""}
                   placeholder={t("orchestra.inbox.placeholder")}
