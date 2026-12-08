@@ -1,0 +1,120 @@
+name: Atlas Genesis fast object recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-fast-object-recovery.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan reachable objects and Genesis branch heads
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-fast-object-recovery"
+          mkdir -p "$OUT"
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          git rev-list --objects --all > "$OUT/reachable-objects.txt"
+          pattern='efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf|0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e|fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c|f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4|db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b|41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921|25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df|6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55|5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e|610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661|ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578'
+          grep -E "$pattern" "$OUT/reachable-objects.txt" > "$OUT/exact-object-paths.txt" || true
+          grep -E '(^|/)(\.atlas/)?cas/[0-9a-f]{2}/[0-9a-f]{64}$' "$OUT/reachable-objects.txt" > "$OUT/cas-object-paths.txt" || true
+          git for-each-ref --format='%(objectname) %(refname:short)' refs/remotes/origin \
+            | grep -E ' origin/(genesis|atlas-(genesis|knowledge|native)|snapshot-genesis|recovery/atlas-genesis)' \
+            | sort -u > "$OUT/relevant-refs.txt"
+          export OUT pattern
+          python3 - <<'PY'
+          from __future__ import annotations
+          import json, os, pathlib, re, subprocess
+
+          out = pathlib.Path(os.environ['OUT'])
+          target_re = re.compile(os.environ['pattern'])
+          refs = []
+          for line in (out / 'relevant-refs.txt').read_text().splitlines():
+              sha, ref = line.split(' ', 1)
+              refs.append((sha, ref))
+          seen = set()
+          heads = []
+          for sha, ref in refs:
+              if (sha, ref) in seen:
+                  continue
+              seen.add((sha, ref))
+              names = subprocess.check_output(['git','ls-tree','-r','--name-only',sha], text=True, errors='replace').splitlines()
+              candidates = []
+              exact = []
+              cas = []
+              for path in names:
+                  leaf = pathlib.PurePosixPath(path).name
+                  if target_re.fullmatch(leaf):
+                      exact.append(path)
+                  if '/.atlas/cas/' in f'/{path}' or path.startswith('.atlas/cas/'):
+                      cas.append(path)
+                  lower = path.lower()
+                  if ('genesis' in lower and lower.endswith(('.zip','.b64','.gz','.tgz','.tar','.json'))) or re.search(r'/proof-[0-9]{2,3}\.json$', lower):
+                      candidates.append(path)
+              if exact or cas or candidates:
+                  heads.append({
+                      'ref': ref,
+                      'sha': sha,
+                      'exact_target_paths': exact,
+                      'cas_paths': cas,
+                      'candidate_archives_and_proofs': candidates,
+                  })
+          reachable = (out / 'reachable-objects.txt').read_text(errors='replace').splitlines()
+          exact_rows = [line for line in reachable if target_re.search(line)]
+          cas_rows = [line for line in reachable if re.search(r'(^|/)(?:\.atlas/)?cas/[0-9a-f]{2}/[0-9a-f]{64}$', line.split(' ', 1)[-1])]
+          report = {
+              'schema': 'atlas-genesis-fast-object-recovery/v1',
+              'head': subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
+              'relevant_refs_scanned': len(refs),
+              'reachable_object_rows': len(reachable),
+              'exact_reachable_object_rows': exact_rows,
+              'cas_reachable_object_rows': cas_rows,
+              'branch_heads': heads,
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          lines = [
+              '# Atlas Genesis fast object recovery', '',
+              f'- Relevant refs scanned: {len(refs)}',
+              f'- Reachable object rows: {len(reachable)}',
+              f'- Exact final identity path rows: {len(exact_rows)}',
+              f'- Reachable CAS path rows: {len(cas_rows)}',
+              '', '## Exact final identity paths',
+          ]
+          lines.extend(f'- `{row}`' for row in exact_rows) or lines.append('- None')
+          lines += ['', '## Reachable CAS paths']
+          lines.extend(f'- `{row}`' for row in cas_rows[:500]) or lines.append('- None')
+          lines += ['', '## Relevant branch heads']
+          for row in heads:
+              lines.append(f"### `{row['ref']}` · `{row['sha']}`")
+              lines.append(f"- Exact targets: {len(row['exact_target_paths'])}")
+              lines.extend(f"  - `{path}`" for path in row['exact_target_paths'])
+              lines.append(f"- CAS paths: {len(row['cas_paths'])}")
+              lines.extend(f"  - `{path}`" for path in row['cas_paths'][:100])
+              lines.append(f"- Recovery candidates: {len(row['candidate_archives_and_proofs'])}")
+              lines.extend(f"  - `{path}`" for path in row['candidate_archives_and_proofs'][:300])
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print(json.dumps({
+              'refs': len(refs),
+              'exact_rows': len(exact_rows),
+              'cas_rows': len(cas_rows),
+              'heads_with_candidates': len(heads),
+          }, sort_keys=True))
+          PY
+          cat "$OUT/report.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-fast-object-recovery
+          path: ${{ runner.temp }}/atlas-genesis-fast-object-recovery
+          if-no-files-found: error
+          retention-days: 30
