@@ -52,6 +52,7 @@ describe("SessionProcess", () => {
       expect(completed.timedOut).toBe(false)
       expect(completed.info).toMatchObject({ executionTimedOut: true, stopConfirmed: true })
       expect(completed.info?.output).toContain("deadline-marker")
+      expect(yield* processes.wait(sessionID, launched.id, 0)).toMatchObject({ timedOut: false, info: { executionTimedOut: true, stopConfirmed: true } })
       expect(yield* processes.list(sessionID)).toHaveLength(0)
       yield* Effect.suspend(() => delivered.length ? Effect.void : Effect.fail("pending")).pipe(
         Effect.retry({ schedule: Schedule.spaced("20 millis"), times: 250 }),
