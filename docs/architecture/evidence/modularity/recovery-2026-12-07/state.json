@@ -1005,7 +1005,7 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "SECOND_RUNTIME_FAILED_FORMAT_CORRECTION_FREEZE_APPROVED",
+    "status": "SECOND_RUNTIME_FAILED_FORMAT_CORRECTION_SOURCE_REVIEW_PENDING",
     "candidate": "734891a9722d05bc49fd72183342f2cca6695f5e",
     "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
     "parent": "35797b320201efbb64230f08e948b61a736e0a21",
@@ -1101,7 +1101,7 @@
       },
       "outcome": "MATCHES_ZERO_TYPE_MECHANISM",
       "originalFailureUnchanged": true,
-      "sourceCorrectionAuthored": false,
+      "sourceCorrectionAuthored": true,
       "full90BQualified": false,
       "independentReview": {
         "file": "review-joint-diagnostic-v2-runtime-independent.json",
@@ -1111,7 +1111,7 @@
       }
     },
     "debianFormatCorrection": {
-      "status": "CONCRETE_FREEZE_APPROVED_RESTRICTED_AUTHORSHIP_AFTER_THIS_RETENTION",
+      "status": "SOURCE_AUTHORED_PENDING_INDEPENDENT_REVIEW_NOT_RUN",
       "freeze": {
         "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
         "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
@@ -1156,11 +1156,114 @@
         "bytes": 39425,
         "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994"
       },
-      "sourceAuthored": false,
+      "sourceAuthored": true,
       "refCreated": false,
       "runCreated": false,
       "oldFailuresUnchanged": true,
-      "full90BQualified": false
+      "full90BQualified": false,
+      "qualification": {
+        "sha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+        "tree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+        "parent": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+        "parentTree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "workflow": {
+          "path": ".github/workflows/modular-predecessor-inspect.yml",
+          "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+          "bytes": 150883,
+          "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+        },
+        "branch": "modular-predecessor-format",
+        "sourceReviewPending": true,
+        "refCreated": false,
+        "run": false
+      },
+      "sourcePacket": {
+        "sha": "ba92f9cb7156caaa3acf6b83ff7e0e4b970c346a",
+        "tree": "80af368e8c9c6903dd0f1d177d48cccbd1339ad4",
+        "parent": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+        "files": [
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-reader.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+            "bytes": 32827,
+            "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-config.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+            "bytes": 11197,
+            "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-workflow.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+            "bytes": 150883,
+            "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-public-schema.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a",
+            "bytes": 12110,
+            "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-inverses.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e1c4aec9113e9467ae1fa46a07991e905410309",
+            "bytes": 87212,
+            "sha256": "66f6eb2ff5a184f081d4dc585985c7aa906e693d72d758325a73a97acdba5cdf"
+          },
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-manifest.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d",
+            "bytes": 22572,
+            "sha256": "c685f30955925c9b7a96531485685790e4fa92f25f8aaf1697136bdbe87ea2d3"
+          }
+        ]
+      },
+      "manifest": {
+        "file": "debian-ar-correction-source-manifest.json",
+        "blob": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d",
+        "bytes": 22572,
+        "sha256": "c685f30955925c9b7a96531485685790e4fa92f25f8aaf1697136bdbe87ea2d3"
+      },
+      "inverses": {
+        "file": "debian-ar-correction-source-inverses.json",
+        "blob": "4e1c4aec9113e9467ae1fa46a07991e905410309",
+        "bytes": 87212,
+        "sha256": "66f6eb2ff5a184f081d4dc585985c7aa906e693d72d758325a73a97acdba5cdf"
+      },
+      "python": {
+        "file": "debian-ar-corrected-reader.py",
+        "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+        "bytes": 32827,
+        "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+      },
+      "config": {
+        "file": "debian-ar-corrected-config.json",
+        "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+        "bytes": 11197,
+        "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+      },
+      "publicSchema": {
+        "file": "debian-ar-corrected-public-schema.json",
+        "blob": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a",
+        "bytes": 12110,
+        "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15"
+      },
+      "nodeUnchanged": true,
+      "sourcePeerReviewPending": true
     }
   },
   "finalWorkflowCurrentSources": {

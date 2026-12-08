@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "kind": "Complete source packet for Debian AR correction",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "SOURCE_AUTHORED_AND_METADATA_VERIFIED_PENDING_INDEPENDENT_REVIEW_NOT_RUN",
+  "freeze": {
+    "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "parent": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "parentTree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+      "bytes": 466394,
+      "sha256": "5586afac171fd3873ec9a5cf5b668164737f474a1cb2fb28ce3f264ab9ea7d4a"
+    },
+    "append": {
+      "blob": "5f7803f020f00e34b461ebf2358997a6a00610ba",
+      "bytes": 7070,
+      "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+      "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+      "bytes": 22739,
+      "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+    },
+    "sourceAuthored": false,
+    "refCreated": false,
+    "run": false
+  },
+  "freezeRetainedAt": "319a2459b3e2b5ce6c17336d887654d610ffbbed",
+  "freezeRootReview": {
+    "blob": "8376bc576c366b650425c0f553d6b3a64b64e21f",
+    "bytes": 9900,
+    "sha256": "d8984d3b8a1b5dda64128ab5a484d55e4e42549002b7697910ea88ea943793fd"
+  },
+  "freezeIndependentReview": {
+    "blob": "dabbcd6027dea9ff20c53500ed18183bf343f5e2",
+    "bytes": 39425,
+    "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994"
+  },
+  "qualification": {
+    "sha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "tree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+    "parent": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "parentTree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "workflow": {
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+      "bytes": 150883,
+      "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+    },
+    "branch": "modular-predecessor-format",
+    "sourceReviewPending": true,
+    "refCreated": false,
+    "run": false
+  },
+  "sourceFiles": {
+    "python": {
+      "name": "debian-ar-corrected-reader.py",
+      "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+      "bytes": 32827,
+      "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+    },
+    "node": {
+      "name": "preflight-collector-source.mjs",
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "bytes": 90610,
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+      "changes": 0
+    },
+    "config": {
+      "name": "debian-ar-corrected-config.json",
+      "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+      "bytes": 11197,
+      "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+    },
+    "workflow": {
+      "name": "debian-ar-corrected-workflow.json",
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+      "bytes": 150883,
+      "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+    },
+    "publicSchema": {
+      "name": "debian-ar-corrected-public-schema.json",
+      "blob": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a",
+      "bytes": 12110,
+      "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15"
+    },
+    "inverses": {
+      "name": "debian-ar-correction-source-inverses.json",
+      "blob": "4e1c4aec9113e9467ae1fa46a07991e905410309",
+      "bytes": 87212,
+      "sha256": "66f6eb2ff5a184f081d4dc585985c7aa906e693d72d758325a73a97acdba5cdf"
+    }
+  },
+  "materialization": {
+    "payloads": [
+      {
+        "name": "inspect.mjs",
+        "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "bytes": 90610,
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+      },
+      {
+        "name": "archive-data.py",
+        "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+        "bytes": 32827,
+        "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+      },
+      {
+        "name": "config.json",
+        "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+        "bytes": 11197,
+        "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+      }
+    ],
+    "parts": [
+      {
+        "payload": 0,
+        "part": 0,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11997,
+          "sha256": "69e26ae0d808a0dbe2997c4a31c34f5847e8f3d1175f3bdcdc170a160297c49b",
+          "blob": "c21d076f3d2a3177c01c81aa96edbc3d48d087ed"
+        },
+        "runIdentity": {
+          "bytes": 12246,
+          "sha256": "3f33c753cfe6377f719018934b6d8a4f9d2be4a3831166e366c1fdf0f694bcd8",
+          "blob": "168d94ac18103e05ee9697ada8c462fafc62abae"
+        },
+        "characters": 12246,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 1,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11989,
+          "sha256": "9439b01da262a429c52a0cc4dd662ac34a66227b181be4c63ca1c2aa1b7c7ca8",
+          "blob": "7f78f3fa27fb10dffbc8d4fd3d9226b5dbfdcec7"
+        },
+        "runIdentity": {
+          "bytes": 12238,
+          "sha256": "7e027d149ee86dc27fb2235ab2fcd1c8fdf22ac78c50c52efeb7ff30466d8c0b",
+          "blob": "fda8f6e3cf1396cc421d80f2bb45daa2de754e7f"
+        },
+        "characters": 12238,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 2,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11991,
+          "sha256": "f20f027a2209ad8c8f1b68c99b260bf884b0f0cb4d0f934526570a0603795742",
+          "blob": "edfb18a59089c3befd2c9274b2061b77d9f14551"
+        },
+        "runIdentity": {
+          "bytes": 12240,
+          "sha256": "3dad6548d679d07ab4828d9e9641e5926fcd67961d734d1502ea8bb63b8140c9",
+          "blob": "d82b8e0e9b7bf60e4995cf1635974ec18b23ed9f"
+        },
+        "characters": 12240,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 3,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11908,
+          "sha256": "16ab078c8231d5608ff91be9f9938b279c9252145b36465e6bd1f49c55faaba1",
+          "blob": "088fa577d1fb113c32607041879efdaaff8b4cb7"
+        },
+        "runIdentity": {
+          "bytes": 12157,
+          "sha256": "757f49c463113861f2b574b4adf1a5a4cba01ec3a8ab8377ba02901f3eae9ead",
+          "blob": "5b026b84ceed49c9768b80414aab533f0f7fdbc5"
+        },
+        "characters": 12157,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 4,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11965,
+          "sha256": "cfbef3413da6ee09144ea9ff4dbc6596d3187d3b630e01f282c9822bb9db8ab7",
+          "blob": "f2af11607950445e8b00504fa8e6e9f241251a91"
+        },
+        "runIdentity": {
+          "bytes": 12214,
+          "sha256": "6fea883da80e04e44c22cba0a9362e837635abff2c8cb0e8409e0efd4593b89b",
+          "blob": "36fef702794f4d4561ce1a4a0c9ad773826784de"
+        },
+        "characters": 12214,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 5,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11935,
+          "sha256": "da9236b67bac7dccfcebacd57055272acaae56937812c3e5398ad536bb9fa8b6",
+          "blob": "07ff07d5022a146785763354d10589432f47dc5d"
+        },
+        "runIdentity": {
+          "bytes": 12184,
+          "sha256": "6895ac6b410d6a228d0d96c89a41076b1973caf893def407001fa11b484c8452",
+          "blob": "a81d0296045539c5587d93d32c4fda0749bf3f03"
+        },
+        "characters": 12184,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 6,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 11942,
+          "sha256": "2c195bd04a6bccd4b7e530feec83c28321cf6c3043572f17023a630f31fd8ede",
+          "blob": "e029a379d18b052d761367aa5434c11cb944afa1"
+        },
+        "runIdentity": {
+          "bytes": 12191,
+          "sha256": "d23e9fb997bb72202799bc9b381245b3ff7cec173eee97582a310f10ee12b025",
+          "blob": "9d271ed3c36bd36169fac94f0e46d748737b7f33"
+        },
+        "characters": 12191,
+        "unchanged": true
+      },
+      {
+        "payload": 0,
+        "part": 7,
+        "name": "inspect.mjs",
+        "sourceIdentity": {
+          "bytes": 6883,
+          "sha256": "5490abf0b76baa998e332aefd7c31fa3f0e48651b17c4b4ce089499d55161d7d",
+          "blob": "ee5c36b8eca4de796019bfcada58f217fbd895d2"
+        },
+        "runIdentity": {
+          "bytes": 7132,
+          "sha256": "3ca735503c312e0d55438c718753d0b16a18c9cb8853b00681e08c76d9955d26",
+          "blob": "948bb0670affa513913972b1d13767c10ddbea20"
+        },
+        "characters": 7132,
+        "unchanged": true
+      },
+      {
+        "payload": 1,
+        "part": 0,
+        "name": "archive-data.py",
+        "sourceIdentity": {
+          "bytes": 11929,
+          "sha256": "b7b4eeeb30ab80cf53923a0fd0bb401fa029a24bdeb1a0ec9286bd3eea4a3c66",
+          "blob": "fd02f686d0ae0cc56e2c1eee2cf6b5bd4e4cde10"
+        },
+        "runIdentity": {
+          "bytes": 12182,
+          "sha256": "fd9437d0f8be098b12c142f95559dafdc473a9cf7645db8314fea21b1467a87b",
+          "blob": "2270557fb22b03b2a0729bb69864954f5914663d"
+        },
+        "characters": 12182,
+        "unchanged": false
+      },
+      {
+        "payload": 1,
+        "part": 1,
+        "name": "archive-data.py",
+        "sourceIdentity": {
+          "bytes": 11979,
+          "sha256": "8c0fe5003098169a3fb8bda691b1f660b3f197d53f7f49945f6c02a6db9819e3",
+          "blob": "c3aa7116d546c34deeb1a523e4b6c97b4194d645"
+        },
+        "runIdentity": {
+          "bytes": 12232,
+          "sha256": "821d97eaaee2f154244e5b2dbd512ef5c427b13f0a7b8f4725347e2b33ad7d39",
+          "blob": "4bdac7a3d5ac5370bb601957e65844d654f3d9b2"
+        },
+        "characters": 12232,
+        "unchanged": false
+      },
+      {
+        "payload": 1,
+        "part": 2,
+        "name": "archive-data.py",
+        "sourceIdentity": {
+          "bytes": 8919,
+          "sha256": "06a37ffafe97855dbe4dfa9cc3e133adf8d355000863ac0723417e850f080646",
+          "blob": "fa4268cd58ba21b13de2880b470f88861e160894"
+        },
+        "runIdentity": {
+          "bytes": 9172,
+          "sha256": "6145ae13479a0327162e6ed7e9e0540f7a22b25a96adeda76f6351dd5aa97ffe",
+          "blob": "dc7f07f0cb313919102cc4926601f1b32b8ba1ed"
+        },
+        "characters": 9172,
+        "unchanged": false
+      },
+      {
+        "payload": 2,
+        "part": 0,
+        "name": "config.json",
+        "sourceIdentity": {
+          "bytes": 11197,
+          "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796",
+          "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830"
+        },
+        "runIdentity": {
+          "bytes": 11446,
+          "sha256": "7cedcbd5aa592d754888dd3e99957e194fe3e024980a4fb10053386058fc07d1",
+          "blob": "e9965a63f16e563c10665d644d37d29e63d22dd5"
+        },
+        "characters": 11446,
+        "unchanged": false
+      }
+    ],
+    "runLiterals": [
+      {
+        "id": "materialize",
+        "name": "Create owned temporary reader directories",
+        "characters": 539,
+        "bytes": 539,
+        "sha256": "a32f44ba786bc8fcbc0e595cf653c95bbbb850c02d7140b82825cb17fbf0a615",
+        "blob": "a02f80358ce7c0dbe9eb8384a188e4c7ca32e120"
+      },
+      {
+        "id": "payload-0-0",
+        "name": "Materialize inspect.mjs part 1",
+        "characters": 12246,
+        "bytes": 12246,
+        "sha256": "3f33c753cfe6377f719018934b6d8a4f9d2be4a3831166e366c1fdf0f694bcd8",
+        "blob": "168d94ac18103e05ee9697ada8c462fafc62abae"
+      },
+      {
+        "id": "payload-0-1",
+        "name": "Materialize inspect.mjs part 2",
+        "characters": 12238,
+        "bytes": 12238,
+        "sha256": "7e027d149ee86dc27fb2235ab2fcd1c8fdf22ac78c50c52efeb7ff30466d8c0b",
+        "blob": "fda8f6e3cf1396cc421d80f2bb45daa2de754e7f"
+      },
+      {
+        "id": "payload-0-2",
+        "name": "Materialize inspect.mjs part 3",
+        "characters": 12240,
+        "bytes": 12240,
+        "sha256": "3dad6548d679d07ab4828d9e9641e5926fcd67961d734d1502ea8bb63b8140c9",
+        "blob": "d82b8e0e9b7bf60e4995cf1635974ec18b23ed9f"
+      },
+      {
+        "id": "payload-0-3",
+        "name": "Materialize inspect.mjs part 4",
+        "characters": 12157,
+        "bytes": 12157,
+        "sha256": "757f49c463113861f2b574b4adf1a5a4cba01ec3a8ab8377ba02901f3eae9ead",
+        "blob": "5b026b84ceed49c9768b80414aab533f0f7fdbc5"
+      },
+      {
+        "id": "payload-0-4",
+        "name": "Materialize inspect.mjs part 5",
+        "characters": 12214,
+        "bytes": 12214,
+        "sha256": "6fea883da80e04e44c22cba0a9362e837635abff2c8cb0e8409e0efd4593b89b",
+        "blob": "36fef702794f4d4561ce1a4a0c9ad773826784de"
+      },
+      {
+        "id": "payload-0-5",
+        "name": "Materialize inspect.mjs part 6",
+        "characters": 12184,
+        "bytes": 12184,
+        "sha256": "6895ac6b410d6a228d0d96c89a41076b1973caf893def407001fa11b484c8452",
+        "blob": "a81d0296045539c5587d93d32c4fda0749bf3f03"
+      },
+      {
+        "id": "payload-0-6",
+        "name": "Materialize inspect.mjs part 7",
+        "characters": 12191,
+        "bytes": 12191,
+        "sha256": "d23e9fb997bb72202799bc9b381245b3ff7cec173eee97582a310f10ee12b025",
+        "blob": "9d271ed3c36bd36169fac94f0e46d748737b7f33"
+      },
+      {
+        "id": "payload-0-7",
+        "name": "Materialize inspect.mjs part 8",
+        "characters": 7132,
+        "bytes": 7132,
+        "sha256": "3ca735503c312e0d55438c718753d0b16a18c9cb8853b00681e08c76d9955d26",
+        "blob": "948bb0670affa513913972b1d13767c10ddbea20"
+      },
+      {
+        "id": "payload-1-0",
+        "name": "Materialize archive-data.py part 1",
+        "characters": 12182,
+        "bytes": 12182,
+        "sha256": "fd9437d0f8be098b12c142f95559dafdc473a9cf7645db8314fea21b1467a87b",
+        "blob": "2270557fb22b03b2a0729bb69864954f5914663d"
+      },
+      {
+        "id": "payload-1-1",
+        "name": "Materialize archive-data.py part 2",
+        "characters": 12232,
+        "bytes": 12232,
+        "sha256": "821d97eaaee2f154244e5b2dbd512ef5c427b13f0a7b8f4725347e2b33ad7d39",
+        "blob": "4bdac7a3d5ac5370bb601957e65844d654f3d9b2"
+      },
+      {
+        "id": "payload-1-2",
+        "name": "Materialize archive-data.py part 3",
+        "characters": 9172,
+        "bytes": 9172,
+        "sha256": "6145ae13479a0327162e6ed7e9e0540f7a22b25a96adeda76f6351dd5aa97ffe",
+        "blob": "dc7f07f0cb313919102cc4926601f1b32b8ba1ed"
+      },
+      {
+        "id": "payload-2-0",
+        "name": "Materialize config.json part 1",
+        "characters": 11446,
+        "bytes": 11446,
+        "sha256": "7cedcbd5aa592d754888dd3e99957e194fe3e024980a4fb10053386058fc07d1",
+        "blob": "e9965a63f16e563c10665d644d37d29e63d22dd5"
+      },
+      {
+        "id": "verify-helpers",
+        "name": "Verify helper bytes and parse their syntax",
+        "characters": 732,
+        "bytes": 732,
+        "sha256": "e8321b8a78f9a1228c6b9e3b35d6fcf06a56eedb0e075ceb5941f1da5c5e9b15",
+        "blob": "92d7a1a30cae42004373d146d6cc36092dcb161b"
+      },
+      {
+        "id": null,
+        "name": "Install independent system data readers",
+        "characters": 125,
+        "bytes": 125,
+        "sha256": "12e95745057674390458c3016886144e42297661a34169983de5bcb79de68e44",
+        "blob": "99811a26d6dc1d0ffbb1016d3ca4dea78516237e"
+      },
+      {
+        "id": "inspect-data",
+        "name": "Inspect original predecessor assets as data",
+        "characters": 162,
+        "bytes": 162,
+        "sha256": "2fb7e665e203222f6bdf1a935379afbbe320b15fddf2a2a3ed5a952ab5624962",
+        "blob": "faa3f200cec2e73a636a6fc802a3c1bbced87e1f"
+      },
+      {
+        "id": "cleanup",
+        "name": "Require independent teardown and original source preservation",
+        "characters": 166,
+        "bytes": 166,
+        "sha256": "7e4883c5b946a95495e0eb328dbfd6cbe1121fa33185417d293bf427eec54908",
+        "blob": "6fb5743b58e1d61bfa8201b42e55a0f870ff90b3"
+      },
+      {
+        "id": null,
+        "name": "Require complete inspection without ratifying the lifecycle pair",
+        "characters": 163,
+        "bytes": 163,
+        "sha256": "a2972ceacf283bd7bda5bc7845400416d25bc503346c1c35958d5f2f32f560a5",
+        "blob": "6873ca163455a8e274743b7734c990c5fda29077"
+      }
+    ],
+    "stepCount": 21,
+    "runCount": 18,
+    "materializerCount": 12,
+    "partCounts": [
+      8,
+      3,
+      1
+    ],
+    "maximumRunUtf8Bytes": 12246,
+    "maximumPayloadCharacters": 12246,
+    "allWholePayloadsReassembled": true
+  },
+  "sourceChanges": {
+    "pythonSplices": 7,
+    "pythonScopeRegions": 5,
+    "configPointerChanges": [
+      "/product",
+      "/productTree",
+      "/base",
+      "/freeze",
+      "/branch",
+      "/sourcePins/0",
+      "/sourcePins/14"
+    ],
+    "workflowJsonChanges": [
+      "/on/push/branches/0",
+      "/jobs/inspect/steps/12/run",
+      "/jobs/inspect/steps/13/run",
+      "/jobs/inspect/steps/14/run",
+      "/jobs/inspect/steps/15/run"
+    ],
+    "schemaJsonChanges": [
+      "/implementation/workflowBlob",
+      "/implementation/qualification"
+    ]
+  },
+  "semanticReview": [
+    {
+      "id": "RAW_INPUT_READ_ONLY",
+      "result": "PASS",
+      "basis": "One unbuffered read-only open uses O_NOFOLLOW. fstat ordinary/bounded admission, then private dev/ino/mode/nlink/size/mtime/ctime equality after framing. No metadata value is published or newly hashed."
+    },
+    {
+      "id": "RAW_BYTES_191",
+      "result": "PASS",
+      "basis": "One8-byte read, fixed range(3) each with one60-byte read, and at most one1-byte padding read per iteration. Seek skips all payload content; total8+180+3=191."
+    },
+    {
+      "id": "COMPLETE_COMMON_AR_PROFILE",
+      "result": "PASS",
+      "basis": "Magic, exact60-byte trailer, ordinal-specific byte regex for names, fixed-width decimal/octal grammar, mode mask, size/file bounds, padding LF and exact EOF all precede return of the3-descriptor tuple."
+    },
+    {
+      "id": "PRIMARY_BEFORE_CLOSE",
+      "result": "PASS",
+      "basis": "Finally obtains active exception; a close failure appends fixed DEBIAN_AR_INPUT_CLOSE when primary exists and leaves it active; close-alone raises InspectionError. No success after close failure."
+    },
+    {
+      "id": "ROLE_CAPABILITY",
+      "result": "PASS",
+      "basis": "Only inspect_archive role==debian-outer calls the raw parser. Every other role passes None, retaining prior generic behavior."
+    },
+    {
+      "id": "TWO_PASS_CONTEXT",
+      "result": "PASS",
+      "basis": "The same local debian_headers tuple is passed to both original Archive instances; no reparse/substitution or additional native pass."
+    },
+    {
+      "id": "NATIVE_FULL_CONCORDANCE",
+      "result": "PASS",
+      "basis": "Before native S_IMODE projection, compare exact raw_path, full mode and size; require format0x70001, both link targets absent, filetype==S_IFMT(mode), ordinal<3 and exact3 at EOF."
+    },
+    {
+      "id": "SCOPED_ZERO_TYPE",
+      "result": "PASS",
+      "basis": "Only in a non-None validated context, filetype0 and mode==S_IMODE(mode) select kind=file. Generic SPECIAL_ARCHIVE_ENTRY remains once. Existing hardlink classification outside the context remains unchanged."
+    },
+    {
+      "id": "EXPLICIT_REGULAR_PROFILE",
+      "result": "PASS",
+      "basis": "Raw mode admits only absent/regular type plus permission bits; nonzero native type must be S_IFREG after full-mode equality. Type mismatches or differing library normalization fail."
+    },
+    {
+      "id": "EXTRACTION_AND_OPERATIONS_UNCHANGED",
+      "result": "PASS",
+      "basis": "Existing inventory, two private inner archive writes, measurements, all other classes/functions/self-check/dispatcher and no-execution controls are preserved by exact whole inverse."
+    },
+    {
+      "id": "NODE_WHOLE_IDENTITY",
+      "result": "PASS",
+      "basis": "All8 Node materializer parts unchanged; whole90610-byte collector reconstructed exactly."
+    },
+    {
+      "id": "CONFIG_SCOPE",
+      "result": "PASS",
+      "basis": "Exactly7 declared pointer operations,15 pins, thirteen noncentral historical pins and12assets/predecessor/limits unchanged; inverse restores all10848 bytes."
+    },
+    {
+      "id": "WORKFLOW_SCAFFOLD",
+      "result": "PASS",
+      "basis": "Only branch and4 run-string values changed; all21 steps, their non-run fields,18 run bodies population, actions/conditions/permissions/timeouts remain. Whole146075-byte inverse exact."
+    },
+    {
+      "id": "LITERAL_LIMITS",
+      "result": "PASS",
+      "basis": "All12 payloads parts and18run literals measured; maximum12246 UTF8 bytes and12246 characters, inside≤15000 payload/<17000 full limits."
+    },
+    {
+      "id": "SCHEMA_REBIND",
+      "result": "PASS",
+      "basis": "Only implementation.workflowBlob and implementation.qualification change to actual new immutable objects; full12110-byte inverse exact."
+    },
+    {
+      "id": "ACTUAL_Q_TREE",
+      "result": "PASS",
+      "basis": "Actual Q has exactly one parentF and adds only the100644 workflow;3tree inverse recoversF, six further tree inverses recover reviewed composition."
+    }
+  ],
+  "counts": {
+    "sourceChecks": 16,
+    "openFindingsFromAuthor": 0,
+    "independentApproval": false
+  },
+  "limitations": {
+    "syntaxNotExecutedOutsideLinuxActions": true,
+    "actualFutureSyntaxGateUnchanged": true,
+    "allHistoricalFailuresUnchanged": true,
+    "sourceBaselineIsPreparedFreezeNotFinalProduct": true,
+    "full90BNotRatified": true,
+    "finalProductNotQualified": true,
+    "currentDevMustBeReadmittedBeforeLaunch": true,
+    "onlyOneRunMayBeSeparatelyAdmitted": true,
+    "hostNotAccessed": true
+  },
+  "performed": {
+    "productOrHelperExecuted": false,
+    "assetDownloaded": false,
+    "assetExecuted": false,
+    "refCreated": false,
+    "run": false
+  },
+  "requiredNext": "Independent full source/inverse/wrapper review and root retention; fresh exact-ref/live-dev/Q/API checks before a separate launch decision."
+}
