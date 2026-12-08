@@ -25,6 +25,12 @@ test("keeps the file-browser sidebar mounted when switching file tabs", async ({
   const panel = page.locator("#review-panel")
   await panel.getByRole("button", { name: "Open file" }).click()
   await expect(panel.getByRole("tab", { name: "Open file" })).toHaveAttribute("data-selected", "")
+  const empty = panel.locator('[data-slot="session-file-browser-empty"]')
+  await expect(empty).toBeVisible()
+  await expect(empty.locator('[data-slot="session-file-browser-empty-title"]')).toHaveText("Open file")
+  await expect(empty.locator('[data-slot="session-file-browser-empty-description"]')).toHaveText("Select a file to open")
+  await expect(empty.locator('[data-slot="session-file-browser-empty-title"]')).toHaveCSS("font-size", "14px")
+  await expect(empty.locator('[data-slot="session-file-browser-empty-description"]')).toHaveCSS("font-size", "13px")
 
   const sidebar = panel.locator('[data-component="session-review-v2-sidebar-root"]')
   await expect(sidebar).toBeVisible()

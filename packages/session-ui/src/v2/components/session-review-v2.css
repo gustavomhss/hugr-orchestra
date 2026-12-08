@@ -460,6 +460,40 @@
   min-inline-size: 0;
 }
 
+[data-slot="session-file-browser-empty"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  max-inline-size: min(240px, 100%);
+  text-align: center;
+}
+[data-slot="session-file-browser-empty"] [data-slot="icon-svg"] {
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  margin-block-end: 2px;
+  color: var(--v2-icon-icon-muted);
+}
+[data-slot="session-file-browser-empty-title"] {
+  max-inline-size: 100%;
+  color: var(--v2-text-text-base);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-slot="session-file-browser-empty-description"] {
+  max-inline-size: 100%;
+  color: var(--v2-text-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
 [data-slot="session-review-v2-empty-no-git"] {
   flex: 1;
   display: flex;

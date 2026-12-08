@@ -163,10 +163,10 @@ export function SessionFileBrowserTab(props: {
         when={!props.placeholder}
         fallback={
           <SessionFilePanelV2Empty>
-            <div class="flex flex-col items-center gap-3 text-center text-text-weak">
+            <div data-slot="session-file-browser-empty">
               <Icon name="file-tree" size="large" />
-              <div class="text-14-medium text-text-strong">{language.t("command.file.open")}</div>
-              <div class="text-13-regular">{language.t("session.files.selectToOpen")}</div>
+              <div data-slot="session-file-browser-empty-title" dir="auto">{language.t("command.file.open")}</div>
+              <div data-slot="session-file-browser-empty-description" dir="auto">{language.t("session.files.selectToOpen")}</div>
             </div>
           </SessionFilePanelV2Empty>
         }

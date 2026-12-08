@@ -353,7 +353,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   Settings uses the same solid reading plane as operational tables: permission descriptions remain readable,
   the selected section has an inset rim, and long server descriptions and model search statuses wrap.
   Review's sidebar scroll fades yield to keyboard focus; its empty views use viewport-bounded bottom
-  spacing. V2 tool errors retain a leading rule in either reading direction, and long error details wrap.
+  spacing. The Open file preview uses a 24px icon, a 14px emphasized title and a 13px secondary instruction
+  within the actual preview width, without remounting or resizing the file-tree sidebar. V2 tool errors retain a leading rule in either reading direction, and long error details wrap.
   Titlebar fades never obscure keyboard focus. Legacy tab wrappers also keep an inward focus outline,
   and their sticky fades yield while a tab is keyboard-focused. Project and user avatars keep the
   original frame and return to a grapheme-aware initial if an image fails; the unread dot and its
