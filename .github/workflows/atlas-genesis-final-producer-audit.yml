@@ -1,0 +1,243 @@
+name: Atlas Genesis final producer audit
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-final-producer-audit.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Trace every final generation identity to its producer inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-final-producer-audit"
+          mkdir -p "$OUT"
+          export OUT
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          python3 - <<'PY'
+          from __future__ import annotations
+
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          from collections import defaultdict
+
+          out = pathlib.Path(os.environ['OUT'])
+          targets = {
+              'generation': 'efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf',
+              'S1.manifest': '0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e',
+              'S1.candidate': '25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df',
+              'S2.manifest': 'fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c',
+              'S2.candidate': '6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55',
+              'S3.manifest': 'f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4',
+              'S3.candidate': '5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e',
+              'S4.manifest': 'db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b',
+              'S4.candidate': '610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661',
+              'S5.manifest': '41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921',
+              'S5.candidate': 'ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578',
+          }
+          relevant_ref = re.compile(r'^refs/remotes/origin/(?:dev|genesis|atlas-(?:genesis|knowledge|native)|snapshot-genesis|recovery/atlas-genesis)')
+          command_re = re.compile(
+              r'(?:genesis-native|root-activation|generation-(?:stage|activate|read|rollback)|'
+              r'publishNativePackage|prepareNativePackage|prepare-full|publish-full|maintenance-change|'
+              r'apply-member-bindings|union-binding|root-s[1-5]-binding)',
+              re.I,
+          )
+          producer_name_re = re.compile(r'(?:genesis|native|binding|publish|prepare|activation|rebuild|maintenance|root)', re.I)
+          text_suffixes = {'.json', '.jsonl', '.md', '.txt', '.ts', '.js', '.mjs', '.py', '.yml', '.yaml', '.sh'}
+
+          def run(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+              return subprocess.run(args, check=check, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+          refs = []
+          for line in run('git', 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/remotes/origin').stdout.splitlines():
+              ref, sha = line.split(' ', 1)
+              if relevant_ref.match(ref):
+                  refs.append((ref, sha))
+          refs.sort()
+
+          identity_hits: dict[str, list[dict[str, object]]] = defaultdict(list)
+          files_by_ref: dict[str, set[str]] = defaultdict(set)
+          unique_blobs: dict[tuple[str, str], dict[str, object]] = {}
+          for ref, sha in refs:
+              for label, identity in targets.items():
+                  grep = run('git', 'grep', '-n', '-I', '-F', identity, ref, '--', check=False)
+                  for line in grep.stdout.splitlines():
+                      # git grep emits <ref>:<path>:<line>:<text>; split conservatively.
+                      prefix = f'{ref}:'
+                      if not line.startswith(prefix):
+                          continue
+                      remainder = line[len(prefix):]
+                      match = re.match(r'(.+?):([0-9]+):(.*)', remainder)
+                      if not match:
+                          continue
+                      path, number, text = match.groups()
+                      blob = run('git', 'rev-parse', f'{ref}:{path}').stdout.strip()
+                      row = {
+                          'ref': ref,
+                          'head': sha,
+                          'path': path,
+                          'line': int(number),
+                          'text': text[:1000],
+                          'blob': blob,
+                      }
+                      identity_hits[label].append(row)
+                      files_by_ref[ref].add(path)
+                      unique_blobs.setdefault((blob, path), {'blob': blob, 'path': path, 'refs': set(), 'labels': set()})
+                      unique_blobs[(blob, path)]['refs'].add(ref)
+                      unique_blobs[(blob, path)]['labels'].add(label)
+
+          file_records = []
+          for (blob, path), metadata in sorted(unique_blobs.items(), key=lambda item: item[0][1]):
+              raw = subprocess.check_output(['git', 'cat-file', 'blob', blob])
+              text = raw.decode('utf-8', errors='replace')
+              lines = text.splitlines()
+              matching_lines = []
+              for index, line in enumerate(lines, 1):
+                  labels = [label for label, identity in targets.items() if identity in line]
+                  if labels:
+                      matching_lines.append({'line': index, 'labels': labels, 'text': line[:2000]})
+              contexts = []
+              for match in matching_lines[:100]:
+                  start = max(1, match['line'] - 8)
+                  end = min(len(lines), match['line'] + 8)
+                  contexts.append({
+                      'line': match['line'],
+                      'start': start,
+                      'end': end,
+                      'text': '\n'.join(f'{number}: {lines[number - 1]}' for number in range(start, end + 1)),
+                  })
+              commands = [
+                  {'line': index, 'text': line[:2000]}
+                  for index, line in enumerate(lines, 1)
+                  if command_re.search(line)
+              ][:300]
+              file_records.append({
+                  'path': path,
+                  'blob': blob,
+                  'bytes': len(raw),
+                  'refs': sorted(metadata['refs']),
+                  'labels': sorted(metadata['labels']),
+                  'matching_lines': matching_lines,
+                  'contexts': contexts,
+                  'command_lines': commands,
+              })
+
+          ref_inventories = []
+          for ref, sha in refs:
+              if not files_by_ref.get(ref):
+                  continue
+              names = run('git', 'ls-tree', '-r', '--name-only', ref).stdout.splitlines()
+              workflows = [path for path in names if path.startswith('.github/workflows/') and producer_name_re.search(path)]
+              scripts = [
+                  path for path in names
+                  if pathlib.PurePosixPath(path).suffix.lower() in text_suffixes
+                  and producer_name_re.search(path)
+                  and (
+                      path.startswith(('script/', 'apps/cli/script/', 'modules/atlas/', '.github/workflows/'))
+                      or '/scripts/' in path
+                  )
+              ]
+              hit_directories = sorted({str(pathlib.PurePosixPath(path).parent) for path in files_by_ref[ref]})
+              siblings = []
+              for path in names:
+                  parent = str(pathlib.PurePosixPath(path).parent)
+                  if parent in hit_directories and producer_name_re.search(path):
+                      siblings.append(path)
+              ref_inventories.append({
+                  'ref': ref,
+                  'head': sha,
+                  'identity_files': sorted(files_by_ref[ref]),
+                  'hit_directories': hit_directories,
+                  'nearby_files': sorted(set(siblings))[:1000],
+                  'producer_workflows': sorted(workflows)[:500],
+                  'producer_scripts': sorted(scripts)[:1500],
+              })
+
+          histories = {}
+          for label, identity in targets.items():
+              log = run(
+                  'git', 'log', '--all', '--format=%H%x09%ad%x09%s', '--date=iso-strict',
+                  '-S', identity, '--', check=False,
+              ).stdout.splitlines()
+              histories[label] = log[:300]
+
+          report = {
+              'schema': 'atlas-genesis-final-producer-audit/v1',
+              'workflow_head': run('git', 'rev-parse', 'HEAD').stdout.strip(),
+              'targets': targets,
+              'refs_scanned': [{'ref': ref, 'head': sha} for ref, sha in refs],
+              'identity_hits': {key: value for key, value in sorted(identity_hits.items())},
+              'unique_identity_files': file_records,
+              'ref_inventories': ref_inventories,
+              'introduction_history': histories,
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+
+          lines = [
+              '# Atlas Genesis final producer audit', '',
+              f'- Relevant refs scanned: {len(refs)}',
+              f'- Unique identity-bearing files: {len(file_records)}',
+              '', '## Identity coverage', '',
+              '| Identity | Hits | Refs | Files |',
+              '| --- | ---: | ---: | ---: |',
+          ]
+          for label in targets:
+              rows = identity_hits.get(label, [])
+              lines.append(
+                  f"| {label} | {len(rows)} | {len({row['ref'] for row in rows})} | "
+                  f"{len({(row['blob'], row['path']) for row in rows})} |"
+              )
+          lines += ['', '## Identity-bearing files']
+          for record in file_records:
+              lines += [
+                  '', f"### `{record['path']}` · `{record['blob']}`",
+                  f"- Identities: {', '.join(record['labels'])}",
+                  f"- Refs: {', '.join(record['refs'])}",
+              ]
+              if record['command_lines']:
+                  lines.append('- Producer command lines:')
+                  lines.extend(f"  - L{row['line']}: `{row['text']}`" for row in record['command_lines'][:50])
+          lines += ['', '## Relevant refs and producer inventory']
+          for inventory in ref_inventories:
+              lines += [
+                  '', f"### `{inventory['ref']}` · `{inventory['head']}`",
+                  f"- Identity files: {len(inventory['identity_files'])}",
+                  f"- Producer workflows: {len(inventory['producer_workflows'])}",
+                  f"- Producer scripts: {len(inventory['producer_scripts'])}",
+              ]
+              lines.extend(f"  - workflow `{path}`" for path in inventory['producer_workflows'])
+              lines.extend(f"  - nearby `{path}`" for path in inventory['nearby_files'][:100])
+          lines += ['', '## Introduction history']
+          for label, history in histories.items():
+              lines.append(f'### {label}')
+              lines.extend(f'- `{row}`' for row in history[:50]) or lines.append('- No commit found')
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print(json.dumps({
+              'refs': len(refs),
+              'unique_files': len(file_records),
+              'hits': {label: len(identity_hits.get(label, [])) for label in targets},
+          }, sort_keys=True))
+          PY
+          wc -c "$OUT/report.json" "$OUT/report.md"
+          sed -n '1,240p' "$OUT/report.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-final-producer-audit
+          path: ${{ runner.temp }}/atlas-genesis-final-producer-audit
+          if-no-files-found: error
+          retention-days: 30
