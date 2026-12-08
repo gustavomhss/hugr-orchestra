@@ -17,9 +17,13 @@ ARCHIVE_HASH = "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b
 stage = "arguments"
 
 
+class AuditFailure(Exception):
+    pass
+
+
 def need(condition, code):
     if not condition:
-        raise ValueError(code)
+        raise AuditFailure(code)
 
 
 def sha(raw):
@@ -191,5 +195,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         # No original bodies, responses, or input values in CI logs.
-        print("ATLAS_FORENSICS_S5=FAIL stage=" + stage + " errorType=" + type(exc).__name__, file=sys.stderr)
+        print("ATLAS_FORENSICS_S5=FAIL stage=" + stage + " errorType=" + type(exc).__name__ + (" code=" + str(exc) if isinstance(exc, AuditFailure) else ""), file=sys.stderr)
         sys.exit(1)
