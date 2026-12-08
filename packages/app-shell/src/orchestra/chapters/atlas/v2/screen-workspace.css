@@ -228,9 +228,13 @@
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.ats-shared button:hover {
+.ats-shared button:hover:not(:disabled) {
   background: var(--atv-selected);
   border-color: var(--atv-line-strong);
+}
+.ats-shared button:active:not(:disabled) {
+  background: var(--orchestra-overlay-pressed);
+  border-color: var(--mx-rim);
 }
 .ats-shared button code {
   color: var(--mx-dim);
@@ -296,9 +300,17 @@
   font-size: var(--atv-control);
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.ats-dependencies > button:hover,
-.ats-saved > button:hover {
+.ats-dependencies > button:hover:not(:disabled),
+.ats-saved > button:hover:not(:disabled) {
   background: var(--mx-soft);
+}
+.ats-dependencies > button:active:not(:disabled),
+.ats-saved > button:active:not(:disabled) {
+  background: var(--orchestra-overlay-pressed);
+}
+.atlas-v2 :is(.ats-dependencies, .ats-saved) > button:focus-visible {
+  outline-offset: calc(-1 * (var(--atv-focus) + var(--atv-hairline)));
+  border-radius: var(--orchestra-radius-sm);
 }
 .ats-dependencies > button > span {
   display: grid;
