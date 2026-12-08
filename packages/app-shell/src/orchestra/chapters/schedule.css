@@ -1,4 +1,20 @@
 /* Schedule screen additions to the shared kit (mock `.ic`, native <dialog> rules). */
+[data-mx-page="orchestra-schedule"] .mx-card h3,
+[data-mx-page="orchestra-schedule"] .mx-card > p {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 6px;
+}
+[data-mx-page="orchestra-schedule"] :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .schedule-ic {
   inline-size: 16px;
   block-size: 16px;
@@ -19,6 +35,7 @@
 }
 .schedule-dialog form {
   display: flex;
+  min-inline-size: 0;
   min-block-size: 0;
   max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;

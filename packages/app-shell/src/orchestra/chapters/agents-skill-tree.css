@@ -29,11 +29,15 @@
   margin: 0;
 }
 .agent-skill-toolbar-action {
-  flex: none;
-  white-space: nowrap;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .agent-skill-results {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
 }
@@ -50,6 +54,7 @@
 .agent-skill-group-head h3 {
   min-inline-size: 0;
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 600 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
 }
@@ -166,6 +171,7 @@
 }
 .agent-skill-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-inline-size: 0;
   padding: 0 var(--agent-skill-gutter) var(--agent-skill-gutter);
@@ -195,6 +201,7 @@
 .agent-skill-location dd {
   min-inline-size: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .agent-skill-location code {
   font: var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
@@ -220,6 +227,7 @@
 }
 .agent-skill-notice {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 @container agent-profile (max-width: 440px) {
   .agent-skill-toolbar {

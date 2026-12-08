@@ -11,6 +11,19 @@
   gap: 6px;
 }
 
+[data-shortcut-id].mx-row {
+  flex-wrap: wrap;
+}
+[data-shortcut-id].mx-row > .mx-grow {
+  flex: 1 1 160px;
+}
+[data-shortcut-id].mx-row > .mx-btn,
+.shortcuts-keys > kbd {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .shortcuts-ic {
   inline-size: 16px;
   block-size: 16px;
@@ -47,6 +60,7 @@
 
 .shortcuts-dialog .shortcuts-close {
   display: grid;
+  flex: none;
   place-items: center;
   inline-size: 28px;
   block-size: 28px;
