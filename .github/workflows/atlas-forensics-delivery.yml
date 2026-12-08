@@ -1,0 +1,79 @@
+name: Atlas provider delivery and compaction witnesses (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-forensics-delivery.yml
+      - docs/audits/atlas-knowledge-forensics/experiments/*-probe.ts.txt
+permissions:
+  contents: read
+concurrency:
+  group: atlas-forensics-delivery-isolated
+  cancel-in-progress: false
+jobs:
+  delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ORCHESTRA_OMNI_CONTROL: declared
+      ORCHESTRA_INHERIT_CREDENTIALS: "0"
+      ORCHESTRA_DISABLE_MODELS_FETCH: "true"
+      ORCHESTRA_DB: ":memory:"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: df35be4d8466db9eca2dec566b91456891145d2f
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          path: audit-input
+          persist-credentials: false
+          sparse-checkout: docs/audits/atlas-knowledge-forensics/experiments
+      - name: Setup pinned Bun and workspace dependencies
+        uses: ./.github/actions/setup-bun
+      - name: Exact-source native test binaries
+        uses: ./.github/actions/omni-binaries
+      - name: Configure Git for scratch fixtures
+        run: |
+          git config --global user.email "audit@example.invalid"
+          git config --global user.name "Atlas Audit"
+      - name: Extend existing scripted test fixtures only in disposable checkout
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = df35be4d8466db9eca2dec566b91456891145d2f
+          test -z "$(git diff --name-only)"
+          probe=audit-input/docs/audits/atlas-knowledge-forensics/experiments
+          sha256sum "$probe/native-own-compaction-probe.ts.txt" "$probe/claude-context-only-probe.ts.txt"
+          cat "$probe/native-own-compaction-probe.ts.txt" >> packages/core/test/session-runner.test.ts
+          cat "$probe/claude-context-only-probe.ts.txt" >> modules/engine-adapters/claude-code/test/v2-host.test.ts
+          git diff --name-only
+          mkdir -p "$RUNNER_TEMP/atlas-delivery-receipts"
+      - name: Relay binding and existing current-step isolation controls
+        working-directory: packages/core
+        run: |
+          set -o pipefail
+          bun test --timeout 30000 ./test/relay-workflow-binding.test.ts 2>&1 | tee "$RUNNER_TEMP/atlas-delivery-receipts/relay.log"
+      - name: Native request capture and exact Own compaction control
+        if: success() || failure()
+        working-directory: packages/core
+        run: |
+          set -o pipefail
+          bun test --timeout 30000 ./test/session-runner.test.ts -t 'ATLAS_FORENSIC|rebuilds the baseline directly after completed compaction|automatically compacts into a completed summary' 2>&1 | tee "$RUNNER_TEMP/atlas-delivery-receipts/native.log"
+      - name: Atlas native tool permission, anchor and resume controls
+        if: success() || failure()
+        working-directory: modules/maestro/coordination
+        run: |
+          set -o pipefail
+          bun test --timeout 30000 ./test/v2-atlas.test.ts ./test/v2-atlas-header.test.ts ./test/v2-atlas-restore.test.ts 2>&1 | tee "$RUNNER_TEMP/atlas-delivery-receipts/maestro.log"
+      - name: Hosted SDK capture and context-only step control
+        if: success() || failure()
+        working-directory: modules/engine-adapters/claude-code
+        run: |
+          set -o pipefail
+          bun test --timeout 30000 ./test/v2-host.test.ts -t 'ATLAS_FORENSIC|context reaches Claude Code beside the prompt|context update published mid-session|working memory comes back' 2>&1 | tee "$RUNNER_TEMP/atlas-delivery-receipts/hosted.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-delivery-witness
+          path: ${{ runner.temp }}/atlas-delivery-receipts/*.log
+          if-no-files-found: warn
