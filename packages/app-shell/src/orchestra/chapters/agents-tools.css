@@ -16,6 +16,7 @@
 }
 .agent-resource-browser .agent-resource-heading {
   display: grid;
+  min-inline-size: 0;
   gap: var(--agent-resource-small-gap);
 }
 .agent-resource-browser .mx-section {
@@ -32,11 +33,17 @@
 }
 .agent-resource-refresh-error strong {
   flex: 1 1 var(--agent-resource-search-width);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-xs) / 1.6 var(--mx-sans);
 }
 .agent-resource-refresh-error .mx-btn {
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .agent-resource-controls {
   display: grid;
@@ -99,6 +106,7 @@
   border-color: var(--mx-line);
   background: var(--agent-soft);
   color: var(--mx-strong);
+  font-weight: 600;
 }
 .agent-resource-browser .agent-resource-grid {
   display: grid;
@@ -187,6 +195,7 @@
 }
 .agent-resource-disclosure {
   align-self: center;
+  justify-self: end;
   color: var(--mx-dim);
   transition: transform var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
@@ -209,6 +218,7 @@
 .agent-resource-label {
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  overflow-wrap: anywhere;
 }
 .agent-resource-description {
   max-inline-size: var(--agent-resource-reading-width);
@@ -232,11 +242,14 @@
 .agent-engine-role {
   color: var(--mx-dim);
   font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  overflow-wrap: anywhere;
 }
 .agent-engine-status {
   grid-column: 2;
   justify-self: start;
+  min-inline-size: 0;
   max-inline-size: 100%;
+  overflow-wrap: anywhere;
   white-space: normal;
 }
 .agent-engine-input {
