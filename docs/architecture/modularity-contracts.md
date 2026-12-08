@@ -3397,3 +3397,30 @@ recovery work, protected-path review and the actual unfamiliar-human 90-E exerci
 remain subject to their existing requirements. Integrate reviewed final workflow
 sources before fixing final P/tree. Neither this amendment nor the inspection
 authorizes launching the reserved full cold and fresh installed runs early.
+
+## 90-C bounded specialist navigation freeze — 7 December 2026
+
+This amendment freezes exactly two navigation writers before source authorship.
+The source parent is `35797b320201efbb64230f08e948b61a736e0a21`, tree
+`1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3`, with incoming
+`dev@7a75643cb3ff364ba846c73a0eff9ffd9237243b` preserved. The exact preimages,
+three replacement strings and four unchanged supporting source identities are
+recorded in [the specialist navigation companion](evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json).
+The lead independently read both complete navigation files, both native seat
+definitions and both existing skill roots, and verified all six paths at this parent.
+
+- In `modules/specialists/archie/README.md`, name the already-declared `archie-hook`
+  beside the other three roots, and change the root count from three to four.
+- In `.orchestra/skills/seat-skill-tree-maintenance/SKILL.md`, list `lucy-audit`
+  as an existing Lucy root and remove only the obsolete phase-three prediction.
+  Preserve the following session-scope and prompt guidance exactly.
+
+Both files remain mode `100644`. Each old literal must occur once; the three
+replacements must be the whole source delta. Require exact inverse reconstruction
+of both original byte streams and independent review of the postimages. Every
+other byte, skill payload, seat definition, runtime permission, generated output,
+lock and test policy remains unchanged. This navigation correction requires no
+new product test or heavy matrix. It does not close the remaining history census,
+external recovery, protected-path review, real human exercise or final Linux gates.
+Preserve each prior runtime receipt at its actual source identity. Keep this
+source amendment isolated until the current operational publication checks finish.
