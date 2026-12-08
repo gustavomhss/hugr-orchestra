@@ -271,6 +271,13 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   sentence lives in the picker. Composer text and its placeholder stay inside the editor grid; accessory
   icons do not shrink. Evidence receipts keep tabular numbers, bounded action labels and their existing
   inset-only elevation in virtual rows. Review segments distinguish selection through weight as well as fill.
+- **Session reading.** Copy, task and file review actions keep their existing allocated space and become
+  visible without hover on touch devices; keyboard focus also reveals them. Reduced-motion mode disables
+  their decorative transitions. Markdown tables and code blocks expose thin native scrolling and remain
+  inside the reading column. Error copy controls, attachments, diagnostic locations and task labels use
+  direction-aware spacing. Long diagnostic text and question labels wrap without compressing their icons.
+  The Read inspection card uses its own available width for the metadata grid. Question and permission
+  controls wrap in the footer instead of clipping; keep the actual request/reply contracts unchanged.
 - **Search and transient surfaces.** The command palette uses a shared 8px search/results inset, 12px group
   headings, compact metadata, and 36px-minimum result rows. Directory suggestions retain at least 28px per row.
   Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact
