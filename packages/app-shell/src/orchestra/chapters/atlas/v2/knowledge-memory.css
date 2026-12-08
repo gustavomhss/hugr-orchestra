@@ -50,6 +50,7 @@
   max-inline-size: var(--atm-agent-max);
 }
 .atk-memory-context-label {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   font-weight: 600;
@@ -156,6 +157,7 @@
   font-size: var(--atv-control);
 }
 .atk-members strong {
+  min-inline-size: 0;
   font-size: var(--atv-control);
   font-weight: 550;
   overflow-wrap: anywhere;
@@ -175,6 +177,9 @@
 }
 .atk-memory-controls .atk-tabs > button {
   flex: 1;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-block-size: var(--atm-control);
   padding: var(--atm-space-sm) var(--atm-space-md);
   border-radius: var(--orchestra-radius-sm);
@@ -250,6 +255,8 @@
   overflow-wrap: anywhere;
 }
 .atk-task-row small {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
@@ -283,6 +290,7 @@
 }
 .atk-memory-detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atm-space-lg);
   min-inline-size: 0;
   padding: var(--atm-space-xl) var(--atm-space-2xl) var(--atm-space-2xl);
@@ -335,6 +343,8 @@
 }
 .atk-checkpoint-history > summary > span:first-child {
   flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-weight: 550;
 }
 .atk-checkpoint-history > summary > span:nth-child(2) {
@@ -372,6 +382,9 @@
 }
 .atk-checkpoint-list > button > span {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: var(--atm-space-sm);
   font-size: var(--atv-meta);
@@ -431,6 +444,7 @@
   font-weight: 600;
 }
 .atlas-v2 .atk-resume > p {
+  overflow-wrap: anywhere;
   margin-block: var(--atm-space-xs) var(--atm-space-md);
   color: var(--mx-dim);
   font-size: var(--atv-control);
@@ -484,6 +498,8 @@
 }
 .atk-record-origin > summary {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: space-between;
   gap: var(--atm-space-md);
@@ -524,6 +540,7 @@
 }
 .atk-project-memory {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atm-space-2xl);
   padding: var(--atm-space-2xl);
 }
@@ -538,6 +555,7 @@
   border-block-start: var(--atm-line) solid var(--mx-line);
 }
 .atlas-v2 .atk-memory-rule p {
+  overflow-wrap: anywhere;
   font-size: var(--atv-body);
   line-height: 1.7;
 }
@@ -595,6 +613,7 @@
   color: var(--mx-dim);
 }
 .atlas-v2 .atk-pr-record p {
+  overflow-wrap: anywhere;
   margin-block: var(--atm-space-xs);
   line-height: 1.7;
 }

@@ -19,6 +19,7 @@
 }
 .atk-activity-controls {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atk-content-gap);
   padding: var(--atk-content-gap);
   margin-block-end: var(--atk-record-padding);
@@ -28,6 +29,7 @@
 }
 .atk-activity-filter-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atk-content-gap);
 }
 .atk-active-filters {
@@ -42,6 +44,8 @@
   line-height: 1.5;
 }
 .atk-active-filters > li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   padding: calc(var(--atk-tight-gap) / 2) var(--atk-inline-gap);
   border-radius: var(--orchestra-radius-sm);
   background: var(--mx-enabled);
@@ -66,10 +70,12 @@
 .atk-activity-filter-toggle:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
 .atlas-v2 .atk-activity-filter-toggle:focus-visible { outline-offset: -2px; }
 .atk-activity-filter-toggle > small {
+  min-inline-size: 0;
   margin-inline-start: auto;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
-  white-space: nowrap;
+  white-space: normal;
 }
 .atk-activity-controls[data-open] .atk-activity-filter-toggle > .wf-ic {
   transform: rotate(90deg);
@@ -132,6 +138,7 @@
 }
 .atk-event-copy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atk-content-gap);
   min-inline-size: 0;
 }
@@ -202,6 +209,8 @@
 }
 .atk-event-context dt,
 .atk-delivery-summary dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   font-weight: 500;
@@ -247,6 +256,8 @@
 }
 .atk-event-copy summary {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   gap: var(--atk-inline-gap);
   align-items: center;
   color: var(--mx-dim);
@@ -333,10 +344,13 @@
   font-size: var(--atv-control);
 }
 .atk-operation-values dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atk-operation-values dd {
   min-inline-size: 0;
+  overflow-wrap: anywhere;
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
@@ -349,9 +363,13 @@
   font-size: var(--atv-control);
 }
 .atk-indexers strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-weight: 550;
 }
 .atk-indexers span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }

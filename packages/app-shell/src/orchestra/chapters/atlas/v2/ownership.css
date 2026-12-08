@@ -25,6 +25,7 @@
 
 .atv-ownership-page .atv-page-heading {
   flex: 1;
+  min-inline-size: 0;
 }
 
 .atv-ownership-scope,
@@ -90,6 +91,8 @@
 .atv-ownership-scope-details > summary,
 .atv-ownership-action-details > summary {
   inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   cursor: pointer;
   min-block-size: var(--ato-control-height);
   padding-block: var(--ato-small);
@@ -153,6 +156,7 @@
 
 .atlas-v2 .atv-ownership-intro {
   flex-basis: 100%;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-control);
   line-height: 1.6;
@@ -203,11 +207,13 @@
 }
 
 .atv-ownership-page .atv-document-body {
+  min-inline-size: 0;
   padding: var(--ato-document-padding);
 }
 
 .atv-ownership-page .atv-document-title {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ato-small);
   padding-block-end: var(--ato-padding);
 }
@@ -222,6 +228,7 @@
 }
 
 .atlas-v2.atv-ownership-page .atv-document-lead {
+  overflow-wrap: anywhere;
   margin-block: var(--ato-padding) var(--ato-gap);
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-xl);
@@ -279,6 +286,7 @@
 }
 
 .atv-ownership-status {
+  overflow-wrap: anywhere;
   margin-block-start: 18px;
   font-size: var(--atv-control);
 }

@@ -1,4 +1,5 @@
 .atk-proposal {
+  min-inline-size: 0;
   padding: 24px;
 }
 .atk-proposal + .atk-proposal {
@@ -14,15 +15,20 @@
 }
 .atk-proposal > header time {
   margin-inline-start: auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .atlas-v2 .atk-proposal h2 {
   margin-block: 14px 8px;
+  overflow-wrap: anywhere;
   font-size: var(--atv-body);
   line-height: 1.65;
   font-weight: 550;
 }
 .atlas-v2 .atk-proposal p {
   max-inline-size: 76ch;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-control);
   line-height: 1.7;
@@ -58,6 +64,7 @@
 }
 .atk-provenance-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .atk-provenance-list > div {
@@ -80,6 +87,8 @@
   gap: 10px;
 }
 .atk-change-refs span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--atv-control);
   color: var(--mx-dim);
 }
@@ -87,6 +96,7 @@
   margin-block-start: 8px;
 }
 .atk-diff summary {
+  overflow-wrap: anywhere;
   padding: 9px 0;
   cursor: pointer;
 }
@@ -94,7 +104,10 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   padding: 12px;
+  max-block-size: min(420px, 55dvh);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
@@ -172,6 +185,7 @@
 }
 .atk-territory-coverage > code {
   display: block;
+  overflow-wrap: anywhere;
   margin-block: 6px;
   color: var(--mx-dim);
 }
