@@ -6,7 +6,9 @@ on:
     paths:
       - 'packages/core/src/atlas-genesis*.ts'
       - 'packages/core/test/atlas-genesis*.test.ts'
-      - 'apps/cli/src/commands/handlers/genesis.ts'
+      - 'apps/cli/src/commands/handlers/genesis*.ts'
+      - 'apps/cli/test/genesis-generation-companion.test.ts'
+      - 'apps/desktop/src/main/cli-install.ts'
       - 'apps/desktop/src/main/server.ts'
       - 'apps/desktop/src/main/genesis-artifact.ts'
       - 'apps/desktop/scripts/cli-staging*.ts'
@@ -33,6 +35,7 @@ jobs:
           (cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)
           (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)
           (cd apps/desktop && bun test scripts/cli-staging.test.ts)
+          (cd apps/cli && bun test test/genesis-generation-companion.test.ts)
       - name: Typecheck affected workspaces
         run: |
           bun run --cwd packages/core typecheck

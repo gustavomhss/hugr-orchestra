@@ -755,3 +755,16 @@ test("missing Genesis build output preserves previously staged resources", async
   expect(await readFile(join(input.directory, "manifest.json"), "utf8")).toBe(before)
   expect(await readFile((await verifyGenesisArtifact(input.directory, target, input.version)).path, "utf8")).toBe(`genesis ${target}`)
 }, STAGING_TIMEOUT)
+
+test("Desktop CLI cache installs and repairs a pinned Genesis companion", async () => {
+  const input = await fixture()
+  await stageCliArtifacts(input)
+  const target = input.targets[0]!
+  const installed = await installCliArtifact(input.directory, target, join(input.root, "cache"), checks)
+  const directory = dirname(installed.path)
+  const companion = await verifyGenesisArtifact(directory, target, input.version)
+  expect(await readFile(companion.path, "utf8")).toBe(`genesis ${target}`)
+  await writeFile(companion.path, "tampered cache")
+  expect(await installCliArtifact(input.directory, target, join(input.root, "cache"), checks)).toEqual(installed)
+  expect(await readFile((await verifyGenesisArtifact(directory, target, input.version)).path, "utf8")).toBe(`genesis ${target}`)
+}, STAGING_TIMEOUT)

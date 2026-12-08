@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test"
-import { mkdir, readFile, realpath, readdir, symlink, writeFile } from "node:fs/promises"
+import { mkdir, readFile, realpath, readdir, rm, stat, symlink, writeFile } from "node:fs/promises"
+import { createHash } from "node:crypto"
 import { join } from "node:path"
 import { Effect } from "effect"
 import { installGenesisBundle } from "../src/atlas-genesis-bundle"
 import { resolveAtlasGenesisConfiguration, type GenesisConfiguration } from "../src/atlas-genesis"
 import { tmpdir } from "./fixture/tmpdir"
+import { verifyGenesisReaderDigest } from "../src/atlas-genesis-reader"
 
 const scopes = ["orchestra.s1", "orchestra.interfaces", "orchestra.s3.agents", "atlas-continuity-rag-genesis", "s5-isolated-20261129"]
 const schema = "orchestra-atlas-genesis-registry/v1" as const
@@ -89,3 +91,28 @@ test("a corrupt registry is unavailable rather than not-configured", async () =>
   await writeFile(registry, "{")
   await expect(Effect.runPromise(resolveAtlasGenesisConfiguration(input.project, registry))).rejects.toMatchObject({ message: "Invalid Genesis reader configuration" })
 })
+
+test("Desktop-origin bundle retains the verified reader independently of its CLI cache", async () => {
+  await using temporary = await tmpdir()
+  const root = await realpath(temporary.path)
+  const input = await fixture(root)
+  const executableSha256 = createHash("sha256").update(await readFile(input.executable)).digest("hex")
+  const { registry } = await installGenesisBundle({ ...input, executableSha256 }, async (configuration) => {
+    expect(configuration.executable).not.toBe(input.executable)
+    expect(configuration.executable.startsWith(join(input.userData, "atlas-genesis", "bundles"))).toBe(true)
+    expect(configuration.executableSha256).toBe(executableSha256)
+    await verifyGenesisReaderDigest(configuration.executable, executableSha256)
+  }, decode)
+  const configuration = (await Effect.runPromise(resolveAtlasGenesisConfiguration(input.project, registry)))!
+  await rm(input.executable)
+  await verifyGenesisReaderDigest(configuration.executable, executableSha256)
+  if (process.platform !== "win32") expect((await stat(configuration.executable)).mode & 0o777).toBe(0o700)
+  const before = await readFile(registry, "utf8")
+  const second = await fixture(root, "2")
+  await expect(installGenesisBundle({ ...second, executableSha256: "f".repeat(64) }, async () => {
+    throw new Error("must not call reader")
+  }, decode)).rejects.toThrow("digest mismatch")
+  expect(await readFile(registry, "utf8")).toBe(before)
+  await writeFile(configuration.executable, "tampered")
+  await expect(verifyGenesisReaderDigest(configuration.executable, executableSha256)).rejects.toThrow("digest mismatch")
+}, 10_000)
