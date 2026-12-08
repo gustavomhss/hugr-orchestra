@@ -1,1 +1,1 @@
-{"package":"core","runner":"bun","args":["./test/diagnostic-core-full.test.ts"],"timeoutMinutes":90,"omniControl":"required"}
+{"package":"core","runner":"bun","args":["./test/diagnostic-core-shards.test.ts"],"timeoutMinutes":45,"omniControl":"required"}
