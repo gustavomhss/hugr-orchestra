@@ -4,10 +4,10 @@ Orchestra is an early release. This page lists what is not built, is opt-in, or 
 
 | Area | Limit |
 | --- | --- |
-| Seats | Frontend, security review, documentation and process audit are not built and cannot take work. Code review (`lucy`) takes work but has no skill tree yet. |
+| Seats | Frontend (`patty`), security review (`billy`), documentation (`rosie`) and process audit (`frankie`) have definitions and prompts but are unstaffed and cannot take work. Code review (`lucy`) is staffed and declares packaged review, lens and audit skill trees and the shared stack skill. |
 | Signing | Builds are unsigned: the system asks before the first launch, and unsigned macOS builds do not update in place. |
 | Omni | Pre-release. Guarantees hold only where the conformance scenario is green in CI, and only in builds that include omni for their platform. |
-| Providers | The session core routes three of six wire protocols. |
+| Providers | The native session core routes Anthropic Messages, OpenAI Responses and OpenAI-compatible chat. Bedrock Converse, Gemini and OpenAI Chat are implemented in the model layer but are not yet routed by the native session core. See [Models and engines](models.md). |
 | Agent terminal | Opt-in, with shell integration; not on Windows. |
 | Seat confinement | As described, on macOS and Linux. |
 | Workflows | Steps that wait for human approval cannot run yet; four templates are read-only. |
