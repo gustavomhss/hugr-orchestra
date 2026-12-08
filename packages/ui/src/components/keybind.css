@@ -6,8 +6,8 @@
   flex-shrink: 0;
   min-block-size: 20px;
   max-inline-size: 100%;
-  padding: 0 8px;
-  border-radius: 2px;
+  padding: 2px 8px;
+  border-radius: 4px;
   background: var(--surface-base);
   box-shadow: var(--shadow-xxs-border);
 
@@ -16,6 +16,8 @@
   font-size: 12px;
   font-weight: var(--font-weight-regular);
   line-height: 1.25;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   color: var(--text-weak);
 }
