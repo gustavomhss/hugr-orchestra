@@ -1,0 +1,141 @@
+name: Atlas Genesis delta evidence recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-delta-evidence-recovery.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reassemble, verify and inspect final delta evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129
+          OUT="$RUNNER_TEMP/atlas-genesis-delta-evidence"
+          mkdir -p "$OUT/extracted"
+          export ROOT OUT
+          python3 - <<'PY'
+          from __future__ import annotations
+          import base64, hashlib, json, os, pathlib, tarfile
+
+          root = pathlib.Path(os.environ['ROOT'])
+          out = pathlib.Path(os.environ['OUT'])
+          index = json.loads((root / 'evidence-index.json').read_text())
+          archive = bytearray()
+          verified_parts = []
+          for part in index['parts']:
+              encoded = (root / part['file']).read_text().strip()
+              raw = base64.b64decode(encoded, validate=True)
+              if len(raw) != part['raw_bytes']:
+                  raise RuntimeError(f"part length mismatch: {part['file']}")
+              digest = hashlib.sha256(raw).hexdigest()
+              if digest != part['raw_sha256']:
+                  raise RuntimeError(f"part digest mismatch: {part['file']}")
+              archive.extend(raw)
+              verified_parts.append({**part, 'observed_sha256': digest})
+          archive_bytes = bytes(archive)
+          archive_digest = hashlib.sha256(archive_bytes).hexdigest()
+          if archive_digest != index['archive_sha256']:
+              raise RuntimeError(f'archive digest mismatch: {archive_digest}')
+          archive_path = out / 'evidence.tar.gz'
+          archive_path.write_bytes(archive_bytes)
+          with tarfile.open(archive_path, 'r:gz') as tf:
+              members = tf.getmembers()
+              for member in members:
+                  path = pathlib.PurePosixPath(member.name)
+                  if path.is_absolute() or '..' in path.parts or member.issym() or member.islnk():
+                      raise RuntimeError(f'unsafe archive member: {member.name}')
+              tf.extractall(out / 'extracted')
+          observed = []
+          identity_mentions = {}
+          commands = []
+          targets = {
+              'S2.manifest': 'fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c',
+              'S2.candidate': '6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55',
+              'S4.manifest': 'db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b',
+              'S4.candidate': '610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661',
+              'S5.manifest': '41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921',
+              'S5.candidate': 'ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578',
+          }
+          for declared in index['members']:
+              path = out / 'extracted' / declared['path']
+              raw = path.read_bytes()
+              digest = hashlib.sha256(raw).hexdigest()
+              if len(raw) != declared['bytes'] or digest != declared['sha256']:
+                  raise RuntimeError(f"member mismatch: {declared['path']}")
+              value = json.loads(raw)
+              text = raw.decode('utf-8')
+              mentions = [label for label, identity in targets.items() if identity in text]
+              identity_mentions[declared['path']] = mentions
+              def walk(node, pointer=''):
+                  if isinstance(node, dict):
+                      for key, child in node.items():
+                          child_pointer = f'{pointer}/{key}'
+                          if key in {'argv','args','command','commands','cwd','runtime','runtime_revision','candidate_id','manifest','ownership','source_revision','source_commit','transport','approval','binding'}:
+                              commands.append({'path': declared['path'], 'pointer': child_pointer, 'value': child})
+                          walk(child, child_pointer)
+                  elif isinstance(node, list):
+                      for index, child in enumerate(node):
+                          walk(child, f'{pointer}/{index}')
+              walk(value)
+              observed.append({
+                  **declared,
+                  'observed_sha256': digest,
+                  'top_level_keys': sorted(value) if isinstance(value, dict) else [],
+                  'identity_mentions': mentions,
+              })
+          report = {
+              'schema': 'atlas-genesis-delta-evidence-recovery/v1',
+              'archive_sha256': archive_digest,
+              'archive_bytes': len(archive_bytes),
+              'parts': verified_parts,
+              'members': observed,
+              'identity_mentions': identity_mentions,
+              'command_fields': commands,
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          lines = [
+              '# Atlas Genesis final delta evidence', '',
+              f'- Archive bytes: {len(archive_bytes)}',
+              f'- Archive SHA-256: `{archive_digest}`',
+              f'- Verified members: {len(observed)}',
+              f'- Command/identity fields: {len(commands)}',
+              '', '## Members', '',
+              '| Path | Bytes | Final identities |',
+              '| --- | ---: | --- |',
+          ]
+          for member in observed:
+              lines.append(f"| `{member['path']}` | {member['bytes']} | {', '.join(member['identity_mentions']) or '—'} |")
+          lines += ['', '## Producer fields']
+          for field in commands:
+              rendered = json.dumps(field['value'], ensure_ascii=False, sort_keys=True)
+              if len(rendered) > 1600:
+                  rendered = rendered[:1600] + '…'
+              lines.append(f"- `{field['path']}{field['pointer']}`: `{rendered}`")
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print(json.dumps({
+              'archive_sha256': archive_digest,
+              'archive_bytes': len(archive_bytes),
+              'members': len(observed),
+              'command_fields': len(commands),
+          }, sort_keys=True))
+          PY
+          cat "$OUT/report.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-delta-evidence-recovery
+          path: ${{ runner.temp }}/atlas-genesis-delta-evidence
+          if-no-files-found: error
+          retention-days: 30
