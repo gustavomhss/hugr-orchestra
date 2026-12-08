@@ -1,0 +1,1727 @@
+name: Modular Backend navigation
+
+on:
+  push:
+    branches:
+      - modular-backend-navigation
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  generate:
+    name: Backend navigation producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact runtime source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the canonical frozen toolchain
+        uses: ./.github/actions/setup-bun
+        timeout-minutes: 7
+        with:
+          node-version: "24.15.0"
+          install-flags: "--frozen-lockfile"
+          allow-lockfile-update: "false"
+
+      - name: Establish ownership and the absolute deadline
+        id: owner
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN = json.loads("{\"config\":{\"blob\":\"d778cf7503d36b6f29fe0a6be873592dbef6b974\",\"bytes\":12758,\"sha256\":\"caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82\"},\"controller\":{\"blob\":\"52edc0434bc778ca4ba24cf2c4618b80f30d7b15\",\"bytes\":69339,\"sha256\":\"4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf\"},\"pieces\":[{\"bytes\":9000,\"name\":\"controller.part-000\",\"sha256\":\"1a4a6f553cb6decd59398fc824d4ee52c50737871bc2de09eed8e5ce889152d2\"},{\"bytes\":9000,\"name\":\"controller.part-001\",\"sha256\":\"57bfc6c01393cd1f9094e031b905d814428fe49fee502012c1a78dfbf807de9b\"},{\"bytes\":9000,\"name\":\"controller.part-002\",\"sha256\":\"7bd0dd9cd57db1f7ed3c18032def4f2f7fb9b9883e96ded59bf317a587579916\"},{\"bytes\":9000,\"name\":\"controller.part-003\",\"sha256\":\"c3e19a1e084c9bfdccdee787d41b12d58b80f4d1bc05373aa82100386b330b7a\"},{\"bytes\":9000,\"name\":\"controller.part-004\",\"sha256\":\"178e4acbab1ed5aa2b7f3f2f2a6c0867631a33324fda9ffcf8c33c487e2de206\"},{\"bytes\":9000,\"name\":\"controller.part-005\",\"sha256\":\"e28e1b02dcfb8b037b339b9442b4a0baa6dff7deb9b7b5be2819353563d3f4ba\"},{\"bytes\":9000,\"name\":\"controller.part-006\",\"sha256\":\"0358445d8be0665394249123646c436cb95608cc91f24d7271aee00cfe343a63\"},{\"bytes\":6339,\"name\":\"controller.part-007\",\"sha256\":\"a18b1f4aa4b8c011b1d6514aebe7c092c42d5545db6869b906565ac874a55e14\"},{\"bytes\":9000,\"name\":\"config.part-000\",\"sha256\":\"a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683\"},{\"bytes\":3758,\"name\":\"config.part-001\",\"sha256\":\"e74b54724341b54a5532ac728307408810952e621368a5766b1e3256988ba771\"}]}")
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("OWNERSHIP_INTERRUPTED")
+          
+          if sys.version_info[:2] != (3, 12):
+              raise SystemExit("PYTHON_VERSION_REQUIRED")
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not (re.fullmatch("[1-9][0-9]*", run) and attempt == "1" and re.fullmatch("[0-9a-f]{40}", head)
+                  and os.environ.get("GITHUB_REPOSITORY") == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("RUNNER_OS") == "Linux"):
+              raise SystemExit("OWNERSHIP_RUNTIME_IDENTITY")
+          if hashlib.sha256(json.dumps(PLAN, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() != PLAN_SHA:
+              raise SystemExit("OWNERSHIP_PLAN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          created = False
+          mask = None
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          try:
+              mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM, signal.SIGTERM, signal.SIGINT})
+              owned.mkdir(mode=0o700)
+              created = True
+              started = time.monotonic()
+              signal.setitimer(signal.ITIMER_REAL, 300)
+              owner = {"schemaVersion": 1, "repository": "gustavomhss/hugr-orchestra",
+                       "source": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+                       "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+                       "head": head, "run": int(run), "attempt": 1,
+                       "started": started, "deadline": started + 360, "plan": PLAN}
+              raw = json.dumps(owner, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode() + b"\n"
+              fd = os.open(owned / "owner.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNER_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+              signal.pthread_sigmask(signal.SIG_SETMASK, mask)
+              mask = None
+          except BaseException:
+              if created:
+                  path = owned / "owner.json"
+                  if path.exists() and not path.is_symlink():
+                      info = path.lstat()
+                      if stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= 32768:
+                          path.unlink()
+                  if owned.exists() and not list(owned.iterdir()):
+                      owned.rmdir()
+              raise SystemExit("OWNERSHIP_INITIALIZATION_FAILED")
+          finally:
+              if mask is not None:
+                  signal.pthread_sigmask(signal.SIG_SETMASK, mask)
+          print("BACKEND_NAV_OWNERSHIP_CREATED", flush=True)
+          PY
+
+      - name: Materialize controller.part-000
+        id: part_controller_part_000
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-000
+          DATA = "IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJGcm96ZW4gQmFja2VuZCBSRUFETUUgcHJvZHVjZXIuIEV4ZWN1dGUgb25seSBpbiB0aGUgcmV2aWV3ZWQgTGludXggQWN0aW9ucyBqb2IuIiIiCmltcG9ydCBiYXNlNjQKaW1wb3J0IGNvbnRleHRsaWIKaW1wb3J0IGhhc2hsaWIKaW1wb3J0IGpzb24KaW1wb3J0IG1hdGgKaW1wb3J0IG9zCmltcG9ydCBwYXRobGliCmltcG9ydCByZQppbXBvcnQgc2VsZWN0b3JzCmltcG9ydCBzaWduYWwKaW1wb3J0IHN0YXQKaW1wb3J0IHN1YnByb2Nlc3MKaW1wb3J0IHN5cwppbXBvcnQgdGltZQppbXBvcnQgdXJsbGliLmVycm9yCmltcG9ydCB1cmxsaWIucmVxdWVzdAoKUk9PVCA9IE5vbmUKT1dOID0gTm9uZQpPV05FUiA9IE5vbmUKQ09ORklHID0gTm9uZQpBQ1RJVkUgPSBOb25lCkFMQVJNX0NPREUgPSAiREVBRExJTkVfRVhQSVJFRCIKTU9ERSA9IE5vbmUKRklOQUxJWkVSX0NMT0NLID0gTm9uZQpBVVRIX1RPS0VOID0gb3MuZW52aXJvbi5wb3AoIkdIX1RPS0VOIiwgIiIpCm9zLmVudmlyb24ucG9wKCJHSVRIVUJfVE9LRU4iLCBOb25lKQpUUkVFX0NBQ0hFID0ge30KUFVCTElDX0NPTU1BTkRTID0gW10KQ1VSUkVOVF9TVEFHRSA9ICJCT09UU1RSQVAiCkZJUlNUID0gTm9uZQoKY2xhc3MgRmFpbHVyZShFeGNlcHRpb24pOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGNvZGUpOgogICAgICAgIHNlbGYuY29kZSA9IGNvZGUKCmRlZiBuZWVkKGNvbmRpdGlvbiwgY29kZSk6CiAgICBpZiBub3QgY29uZGl0aW9uOgogICAgICAgIHJhaXNlIEZhaWx1cmUoY29kZSkKCmRlZiB0aWNrKCk6CiAgICBpZiBBQ1RJVkUgaXMgbm90IE5vbmUgYW5kIHRpbWUubW9ub3RvbmljKCkgPj0gQUNUSVZFOgogICAgICAgIHJhaXNlIEZhaWx1cmUoQUxBUk1fQ09ERSkKCmRlZiBhbGFybV9oYW5kbGVyKF9zaWdudW0sIF9mcmFtZSk6CiAgICByYWlzZSBGYWlsdXJlKEFMQVJNX0NPREUpCgpkZWYgY2FuY2VsX2hhbmRsZXIoX3NpZ251bSwgX2ZyYW1lKToKICAgIHJhaXNlIEZhaWx1cmUoIkNBTkNFTExFRCIpCgpkZWYgYXJtKGRlYWRsaW5lLCBjb2RlKToKICAgIGdsb2JhbCBBQ1RJVkUsIEFMQVJNX0NPREUKICAgIEFDVElWRSA9IGRlYWRsaW5lCiAgICBBTEFSTV9DT0RFID0gY29kZQogICAgdGljaygpCiAgICBzaWduYWwuc2V0aXRpbWVyKHNpZ25hbC5JVElNRVJfUkVBTCwgbWF4KDAuMDAxLCBkZWFkbGluZSAtIHRpbWUubW9ub3RvbmljKCkpKQoKQGNvbnRleHRsaWIuY29udGV4dG1hbmFnZXIKZGVmIHBoYXNlKHNlY29uZHMsIGNvZGUpOgogICAgb2xkX2RlYWRsaW5lLCBvbGRfY29kZSA9IEFDVElWRSwgQUxBUk1fQ09ERQogICAgZW5kID0gbWluKG9sZF9kZWFkbGluZSwgdGltZS5tb25vdG9uaWMoKSArIHNlY29uZHMpCiAgICBhcm0oZW5kLCBjb2RlKQogICAgdHJ5OgogICAgICAgIHlpZWxkIGVuZAogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgIyBSZW1lbWJlciBhbiBhbHJlYWR5IGtub3duIHByaW1hcnkgZmFpbHVyZSBiZWZvcmUgYSBzZWNvbmRhcnkgb3V0ZXIgZGVhZGxpbmUuCiAgICAgICAgcmVjb3JkX2ZhaWx1cmUoZXJyb3IuY29kZSkKICAgICAgICByYWlzZQogICAgZmluYWxseToKICAgICAgICBhcm0ob2xkX2RlYWRsaW5lLCBvbGRfY29kZSkKCmRlZiByZWplY3RfY29uc3RhbnQoX3ZhbHVlKToKICAgIHJhaXNlIEZhaWx1cmUoIkpTT05fTk9ORklOSVRFIikKCmRlZiB1bmlxdWVfcGFpcnMocGFpcnMpOgogICAgcmVzdWx0ID0ge30KICAgIGZvciBrZXksIHZhbHVlIGluIHBhaXJzOgogICAgICAgIG5lZWQoa2V5IG5vdCBpbiByZXN1bHQsICJKU09OX0RVUExJQ0FURV9LRVkiKQogICAgICAgIHJlc3VsdFtrZXldID0gdmFsdWUKICAgIHJldHVybiByZXN1bHQKCmRlZiBmaW5pdGVfZmxvYXQodGV4dCk6CiAgICB2YWx1ZSA9IGZsb2F0KHRleHQpCiAgICBuZWVkKG1hdGguaXNmaW5pdGUodmFsdWUpLCAiSlNPTl9OT05GSU5JVEUiKQogICAgcmV0dXJuIHZhbHVlCgpkZWYgc3RyaWN0X2pzb24ocmF3KToKICAgIHRyeToKICAgICAgICByZXR1cm4ganNvbi5sb2FkcyhyYXcuZGVjb2RlKCJ1dGYtOCIsICJzdHJpY3QiKSwgb2JqZWN0X3BhaXJzX2hvb2s9dW5pcXVlX3BhaXJzLAogICAgICAgICAgICAgICAgICAgICAgICAgIHBhcnNlX2NvbnN0YW50PXJlamVjdF9jb25zdGFudCwgcGFyc2VfZmxvYXQ9ZmluaXRlX2Zsb2F0KQogICAgZXhjZXB0IEZhaWx1cmU6CiAgICAgICAgcmFpc2UKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcmFpc2UgRmFpbHVyZSgiSlNPTl9JTlZBTElEIikgZnJvbSBOb25lCgpkZWYgcGFja2VkKHZhbHVlKToKICAgIHJldHVybiBqc29uLmR1bXBzKHZhbHVlLCBzb3J0X2tleXM9VHJ1ZSwgc2VwYXJhdG9ycz0oIiwiLCAiOiIpLCBlbnN1cmVfYXNjaWk9RmFsc2UsCiAgICAgICAgICAgICAgICAgICAgICBhbGxvd19uYW49RmFsc2UpLmVuY29kZSgidXRmLTgiKSArIGIiXG4iCgpkZWYgaWRlbnRpdHkocmF3KToKICAgIHJldHVybiB7ImJ5dGVzIjogbGVuKHJhdyksICJzaGEyNTYiOiBoYXNobGliLnNoYTI1NihyYXcpLmhleGRpZ2VzdCgpLAogICAgICAgICAgICAiYmxvYiI6IGhhc2hsaWIuc2hhMShiImJsb2IgIiArIHN0cihsZW4ocmF3KSkuZW5jb2RlKCJhc2NpaSIpICsgYiJcMCIgKyByYXcpLmhleGRpZ2VzdCgpfQoKZGVmIGlzX3NoYSh2YWx1ZSwgc2l6ZT00MCk6CiAgICByZXR1cm4gaXNpbnN0YW5jZSh2YWx1ZSwgc3RyKSBhbmQgcmUuZnVsbG1hdGNoKCJbMC05YS1mXXsiICsgc3RyKHNpemUpICsgIn0iLCB2YWx1ZSkgaXMgbm90IE5vbmUKCmRlZiBpbnRlZ2VyKHZhbHVlKToKICAgIHJldHVybiB0eXBlKHZhbHVlKSBpcyBpbnQKCmRlZiBzYWZlX25hbWUodmFsdWUpOgogICAgcmV0dXJuIGlzaW5zdGFuY2UodmFsdWUsIHN0cikgYW5kIGJvb2wocmUuZnVsbG1hdGNoKCJbYS16MC05Li1dKyIsIHZhbHVlKSkgYW5kIHZhbHVlIG5vdCBpbiAoIi4iLCAiLi4iKQoKZGVmIHJlYWRfcmVndWxhcihwYXRoLCBjYXApOgogICAgZmQgPSBvcy5vcGVuKHBhdGgsIG9zLk9fUkRPTkxZIHwgb3MuT19OT0ZPTExPVyB8IG9zLk9fTk9OQkxPQ0spCiAgICB0cnk6CiAgICAgICAgYmVmb3JlID0gb3MuZnN0YXQoZmQpCiAgICAgICAgbmVlZChzdGF0LlNfSVNSRUcoYmVmb3JlLnN0X21vZGUpIGFuZCBiZWZvcmUuc3RfbmxpbmsgPT0gMSBhbmQgYmVmb3JlLnN0X3NpemUgPD0gY2FwLAogICAgICAgICAgICAgIkZJTEVfVFlQRV9PUl9TSVpFIikKICAgICAgICBjaHVua3MgPSBbXQogICAgICAgIHRvdGFsID0gMAogICAgICAgIHdoaWxlIFRydWU6CiAgICAgICAgICAgIHRpY2soKQogICAgICAgICAgICBwYXJ0ID0gb3MucmVhZChmZCwgbWluKDY1NTM2LCBjYXAgKyAxIC0gdG90YWwpKQogICAgICAgICAgICBpZiBub3QgcGFydDoKICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgIGNodW5rcy5hcHBlbmQocGFydCkKICAgICAgICAgICAgdG90YWwgKz0gbGVuKHBhcnQpCiAgICAgICAgICAgIG5lZWQodG90YWwgPD0gY2FwLCAiRklMRV9TSVpFIikKICAgICAgICBhZnRlciA9IG9zLmZzdGF0KGZkKQogICAgICAgIG5lZWQoKGJlZm9yZS5zdF9kZXYsIGJlZm9yZS5zdF9pbm8sIGJlZm9yZS5zdF9zaXplLCBiZWZvcmUuc3RfbXRpbWVfbnMsIGJlZm9yZS5zdF9jdGltZV9ucykgPT0KICAgICAgICAgICAgIChhZnRlci5zdF9kZXYsIGFmdGVyLnN0X2lubywgYWZ0ZXIuc3Rfc2l6ZSwgYWZ0ZXIuc3RfbXRpbWVfbnMsIGFmdGVyLnN0X2N0aW1lX25zKSwKICAgICAgICAgICAgICJGSUxFX0NIQU5HRURfRFVSSU5HX1JFQUQiKQogICAgICAgIHJldHVybiBiIiIuam9pbihjaHVua3MpCiAgICBmaW5hbGx5OgogICAgICAgIG9zLmNsb3NlKGZkKQoKZGVmIGF0b21pYyhuYW1lLCByYXcpOgogICAgbmVlZChzYWZlX25hbWUobmFtZSksICJPV05FRF9OQU1FIikKICAgIHRhcmdldCA9IE9XTiAvIG5hbWUKICAgIHRlbXAgPSBPV04gLyAobmFtZSArICIubmV4dCIpCiAgICBuZWVkKG5vdCB0ZW1wLmV4aXN0cygpIGFuZCBub3QgdGVtcC5pc19zeW1saW5rKCksICJPV05FRF9URU1QX0VYSVNUUyIpCiAgICBmZCA9IG9zLm9wZW4odGVtcCwgb3MuT19XUk9OTFkgfCBvcy5PX0NSRUFUIHwgb3MuT19FWENMIHwgb3MuT19OT0ZPTExPVywgMG82MDApCiAgICB0cnk6CiAgICAgICAgdmlldyA9IG1lbW9yeXZpZXcocmF3KQogICAgICAgIHdoaWxlIHZpZXc6CiAgICAgICAgICAgIHRpY2soKQogICAgICAgICAgICB3cml0dGVuID0gb3Mud3JpdGUoZmQsIHZpZXcpCiAgICAgICAgICAgIG5lZWQod3JpdHRlbiA+IDAsICJPV05FRF9XUklURSIpCiAgICAgICAgICAgIHZpZXcgPSB2aWV3W3dyaXR0ZW46XQogICAgICAgIG9zLmZzeW5jKGZkKQogICAgZmluYWxseToKICAgICAgICBvcy5jbG9zZShmZCkKICAgIGlmIHRhcmdldC5leGlzdHMoKSBvciB0YXJnZXQuaXNfc3ltbGluaygpOgogICAgICAgIGl0ZW0gPSB0YXJnZXQubHN0YXQoKQogICAgICAgIG5lZWQoc3RhdC5TX0lTUkVHKGl0ZW0uc3RfbW9kZSkgYW5kIGl0ZW0uc3RfbmxpbmsgPT0gMSwgIk9XTkVEX1RBUkdFVF9UWVBFIikKICAgIG9zLnJlcGxhY2UodGVtcCwgdGFyZ2V0KQoKZGVmIG93bmVkX2pzb24obmFtZSwgY2FwPTEwNDg1NzYpOgogICAgcmV0dXJuIHN0cmljdF9qc29uKHJlYWRfcmVndWxhcihPV04gLyBuYW1lLCBjYXApKQoKZGVmIHJlY29yZF9mYWlsdXJlKGNvZGUpOgogICAgZ2xvYmFsIEZJUlNUCiAgICBpZiBGSVJTVCBpcyBOb25lOgogICAgICAgIEZJUlNUID0geyJzdGFnZSI6IENVUlJFTlRfU1RBR0UsICJjb2RlIjogY29kZX0KCmRlZiBydW50aW1lX2lkZW50aXR5KCk6CiAgICBydW4gPSBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1JVTl9JRCIsICIiKQogICAgYXR0ZW1wdCA9IG9zLmVudmlyb24uZ2V0KCJHSVRIVUJfUlVOX0FUVEVNUFQiLCAiIikKICAgIGhlYWQgPSBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1NIQSIsICIiKQogICAgbmVlZChyZS5mdWxsbWF0Y2goIlsxLTldWzAtOV0qIiwgcnVuKSBpcyBub3QgTm9uZSBhbmQgYXR0ZW1wdCA9PSAiMSIsICJSVU5fSURFTlRJVFkiKQogICAgbmVlZChpc19zaGEoaGVhZCksICJIRUFEX0lERU5USVRZIikKICAgIG5lZWQob3MuZW52aXJvbi5nZXQoIkdJVEhVQl9SRVBPU0lUT1JZIikgPT0gImd1c3Rhdm9taHNzL2h1Z3Itb3JjaGVzdHJhIiwgIlJFUE9TSVRPUllfSURFTlRJVFkiKQogICAgbmVlZChvcy5lbnZpcm9uLmdldCgiUlVOTkVSX09TIikgPT0gIkxpbnV4IiwgIkxJTlVYX1JFUVVJUkVEIikKICAgIHJldHVybiB7InJ1bklkIjogaW50KHJ1biksICJhdHRlbXB0IjogaW50KGF0dGVtcHQpLCAiaGVhZCI6IGhlYWR9CgpkZWYgb3duKG1vZGUpOgogICAgZ2xvYmFsIFJPT1QsIE9XTiwgT1dORVIsIENPTkZJRywgTU9ERSwgRklOQUxJWkVSX0NMT0NLCiAgICBNT0RFID0gbW9kZQogICAgbmVlZChsZW4oc3lzLmFyZ3YpID09IDUgYW5kIGFsbChpc19zaGEoeCwgNjQpIGZvciB4IGluIHN5cy5hcmd2WzI6XSksICJDT05UUk9MX0FSR1VNRU5UUyIpCiAgICBhY3R1YWwgPSBydW50aW1lX2lkZW50aXR5KCkKICAgIFJPT1QgPSBwYXRobGliLlBhdGgob3MuZW52aXJvblsiR0lUSFVCX1dPUktTUEFDRSJdKS5yZXNvbHZlKHN0cmljdD1UcnVlKQogICAgdGVtcCA9IHBhdGhsaWIuUGF0aChvcy5lbnZpcm9uWyJSVU5ORVJfVEVNUCJdKS5yZXNvbHZlKHN0cmljdD1UcnVlKQogICAgT1dOID0gdGVtcCAvICgiYmFja2VuZC1uYXZpZ2F0aW9uLSIgKyBzdHIoYWN0dWFsWyJydW5JZCJdKSArICItIiArIHN0cihhY3R1YWxbImF0dGVtcHQiXSkpCiAgICBuZWVkKE9XTi5wYXJlbnQgPT0gdGVtcCBhbmQgT1dOLmlzX2RpcigpIGFuZCBub3QgT1dOLmlzX3N5bWxpbmsoKSwgIk9XTkVEX0RJUkVDVE9SWSIpCiAgICBkaXJlY3RvcnkgPSBPV04uc3RhdCgpCiAgICBuZWVkKHN0YXQuU19JTU9ERShkaXJlY3Rvcnkuc3RfbW9kZSkgPT0gMG83MDAgYW5kIGRpcmVjdG9yeS5zdF91aWQgPT0gb3MuZ2V0dWlkKCksICJPV05FRF9ESVJFQ1RPUllfTU9ERSIpCiAgICBPV05FUiA9IG93bmVkX2pzb24oIm93bmVyLmpzb24iLCAzMjc2OCkKICAgIG5lZWQoc2V0KE9XTkVSKSA9PSB7InNjaGVtYVZlcnNpb24iLCAicmVwb3NpdG9yeSIsICJzb3VyY2UiLCAiZnJlZXplIiwgImhlYWQiLCAicnVuIiwgImF0dGVtcHQiLAogICAgICAgICAgICAgICAgICAgICAgICAic3RhcnRlZCIsICJkZWFkbGluZSIsICJwbGFuIn0sICJPV05FUl9TQ0hFTUEiKQogICAgbmVlZChPV05FUlsic2NoZW1hVmVyc2lvbiJdID09IDEgYW5kIE9XTkVSWyJyZXBvc2l0b3J5Il0gPT0gImd1c3Rhdm9taHNzL2h1Z3Itb3JjaGVzdHJhIgogICAgICAgICBhbmQgT1dORVJbInNvdXJjZSJdID09ICJhNTc4YzhmYTExZDlkMmFkMTA1NTE4Yzk2MmRmMWRjY2ZlNDM1Zjg3IgogICAgICAgICBhbmQgT1dORVJbImZyZWV6ZSJdID09ICIyYjFkYTgwMDg1ZjI1MWJhMTY2MjBkZWRlODg0Y2QwMzk0MjZiODI1IgogICAgICAgICBhbmQgT1dORVJbImhlYWQiXSA9PSBhY3R1YWxbImhlYWQiXSBhbmQgT1dORVJbInJ1biJdID09IGFjdHVhbFsicnVuSWQiXQogICAgICAgICBhbmQgT1dORVJbImF0dGVtcHQiXSA9PSBhY3R1YWxbImF0dGVtcHQiXSwgIk9XTkVSX0lERU5USVRZIikKICAgIHN0YXJ0ZWQsIGRlYWRsaW5lID0gT1dORVJbInN0YXJ0ZWQiXSwgT1dORVJbImRlYWRsaW5lIl0KICAgIG5lZWQodHlwZShzdGFydGVkKSBpbiAoaW50LCBmbG9hdCkgYW5kIHR5cGUoZGVhZGxpbmUpIGluIChpbnQsIGZsb2F0KQogICAgICAgICBhbmQgbWF0aC5pc2Zpbml0ZShzdGFydGVkKSBhbmQgbWF0aC5pc2Zpbml0ZShkZWFkbGluZSkKICAgICAgICAgYW5kIDAgPCBzdGFydGVkIDw9IHRpbWUubW9ub3RvbmljKCkgYW5kIGRlYWRsaW5lID09IHN0YXJ0ZWQgKyAzNjAsICJPV05FUl9DTE9DSyIpCiAgICBzaWduYWwuc2lnbmFsKHNpZ25hbC5TSUdBTFJNLCBhbGFybV9oYW5kbGVyKQogICAgc2lnbmFsLnNpZ25hbChzaWduYWwuU0lHVEVSTSwgY2FuY2VsX2hhbmRsZXIpCiAgICBzaWduYWwuc2lnbmFsKHNpZ25hbC5TSUdJTlQsIGNhbmNlbF9oYW5kbGVyKQogICAgaWYgbW9kZSA9PSAiZmluYWxpemUiOgogICAgICAgIG9ic2VydmVkX2Nsb2NrID0gZ2xvYmFscygpLmdldCgiUkVWSUVXRURfRklOQUxJWkVSX0NMT0NLIikKICAgICAgICBuZWVkKGlzaW5zdGFuY2Uob2JzZXJ2ZWRfY2xvY2ssIGRpY3QpIGFuZCBzZXQob2JzZXJ2ZWRfY2xvY2spID09IHsic3RhcnRlZCIsICJkZWFkbGluZSJ9LAogICAgICAgICAgICAgIkZJTkFMSVpFUl9DTE9DS19TQ0hFTUEiKQogICAgICAgIG5lZWQodHlwZShvYnNlcnZlZF9jbG9ja1sic3RhcnRlZCJdKSBpbiAoaW50LCBmbG9hdCkKICAgICAgICAgICAgIGFuZCB0eXBlKG9ic2VydmVkX2Nsb2NrWyJkZWFkbGluZSJdKSBpbiAoaW50LCBmbG9hdCkKICAgICAgICAgICAgIGFuZCBtYXRoLmlzZmluaXRlKG9ic2VydmVkX2Nsb2NrWyJzdGFydGVkIl0pIGFuZCBtYXRoLmlzZmluaXRlKG9ic2VydmVkX2Nsb2NrWyJkZWFkbGluZSJdKQogICAgICAgICAgICAgYW5kIE9XTkVSWyJzdGFydGVkIl0gPD0gb2JzZXJ2ZWRfY2xvY2tbInN0YXJ0ZWQiXSA8PSB0aW1lLm1vbm90b25pYygpCiAgICAgICAgICAgICBhbmQgb2JzZXJ2ZWRfY2xvY2tbImRlYWRsaW5lIl0gPT0gbWluKGRlYWRsaW5lLCBvYnNlcnZlZF9jbG9ja1sic3RhcnRlZCJdICsgNTUpLAogICAgICAgICAgICAgIkZJTkFMSVpFUl9DTE9DS19JREVOVElUWSIpCiAgICAgICAgRklOQUxJWkVSX0NMT0NLID0gZGljdChvYnNlcnZlZF9jbG9jaykKICAgICAgICBhcm0oRklOQUxJWkVSX0NMT0NLWyJkZWFkbGluZSJdIC0gMTUsICJGSU5BTElaRVJfQk9PVFNUUkFQX0RFQURMSU5FIikKICAgIGVsc2U6CiAgICAgICAgYXJtKGRlYWRsaW5lIC0gNjAsICJXSE9MRV9ERUFETElORSIpCiAgICBwbGFuID0gT1dORVJbInBsYW4iXQogICAgbmVlZChzZXQocGxhbikgPT0geyJjb250cm9sbGVyIiwgImNvbmZpZyIsICJwaWVjZXMifSwgIlBMQU5fU0NIRU1BIikKICAgIGRpZ2VzdCA9IGhhc2hsaWIuc2hhMjU2KHBhY2tlZChwbGFuKS5yc3RyaXAoYiJcbiIpKS5oZXhkaWdlc3QoKQogICAgbmVlZChkaWdlc3QgPT0gc3lzLmFyZ3ZbNF0gYW5kIHBsYW5bImNvbnRyb2xsZXIiXVsic2hhMjU2Il0gPT0gc3lzLmFyZ3ZbMl0KICAgICAgICAgYW5kIHBsYW5bImNvbmZpZyJdWyJzaGEyNTYiXSA9PSBzeXMuYXJndlszXSwgIlBMQU5fSURFTlRJVFkiKQogICAgcmVjb3ZlcmVkID0gZ2xvYmFscygpLmdldCgiUkVWSUVXRURfRklOQUxJWkVSX1BBWUxPQURTIikKICAgIGlmIG1vZGUgPT0gImZpbmFsaXplIjoKICAgICAgICBuZWVkKGlzaW5zdGFuY2UocmVjb3ZlcmVkLCBkaWN0KSBhbmQgc2V0KHJlY292ZXJlZCkgPT0geyJjb250cm9sbGVyIiwgImNvbmZpZyJ9LCAiRklOQUxJWkVSX1BBWUxPQURTIikKICAgICAgICBjb250cm9sX3JhdywgY29uZmlnX3JhdyA9IHJlY292ZXJlZFsiY29udHJvbGxlciJdLCByZWNvdmVyZWRbImNvbmZpZyJdCiAgICBlbHNlOgogICAgICAgIGNvbnRyb2xfcmF3ID0gcmVhZF9yZWd1bGFyKE9XTiAvICJjb250cm9sbGVyLnB5IiwgMTMxMDcyKQogICAgICAgIGNvbmZpZ19yYXcgPSByZWFkX3JlZ3VsYXIoT1dOIC8gImNvbmZpZy5qc29uIiwgMzI3NjgpCiAgICBuZWVkKGlkZW50aXR5KGNvbnRyb2xfcmF3KSA9PSBwbGFuWyJjb250cm9sbGVyIl0gYW5kIGlkZW50aXR5KGNvbmZpZ19yYXcpID09IHBsYW5bImNvbmZpZyJdLAogICAgICAgICAiQ09OVFJPTF9QQVlMT0FEX0lERU5USVRZIikKICAgIENPTkZJRyA9IHN0cmljdF9qc29uKGNvbmZpZ19yYXcpCiAgICBuZWVkKENPTkZJR1sicmVwb3NpdG9yeSJdID09IE9XTkVSWyJyZXBvc2l0b3J5Il0gYW5kIENPTkZJR1sic291cmNlIl1bImNvbW1pdCJdID09IE9XTkVSWyJzb3VyY2UiXQogICAgICAgICBhbmQgQ09ORklHWyJmcmVlemUiXVsiY29tbWl0Il0gPT0gT1dO"
+          name = "controller.part-000"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-001
+        id: part_controller_part_001
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-001
+          DATA = "RVJbImZyZWV6ZSJdIGFuZCBDT05GSUdbImxpbWl0cyJdWyJ3aG9sZVNlY29uZHMiXSA9PSAzNjAKICAgICAgICAgYW5kIENPTkZJR1sibGltaXRzIl1bImZpbmFsaXplclJlc2VydmVTZWNvbmRzIl0gPT0gNjAgYW5kIENPTkZJR1sibGltaXRzIl1bImJvb2trZWVwaW5nU2Vjb25kcyJdID09IDMKICAgICAgICAgYW5kIENPTkZJR1sibGltaXRzIl1bImNsZWFudXBTZWNvbmRzIl0gPT0gMTAgYW5kIENPTkZJR1sibGltaXRzIl1bInByb2plY3Rpb25TZWNvbmRzIl0gPT0gNQogICAgICAgICBhbmQgQ09ORklHWyJsaW1pdHMiXVsiZmluYWxpemVySW50ZXJuYWxTZWNvbmRzIl0gPT0gNTUsCiAgICAgICAgICJDT05GSUdfSURFTlRJVFkiKQogICAgbmVlZChzeXMudmVyc2lvbl9pbmZvWzoyXSA9PSAoMywgMTIpLCAiUFlUSE9OX1ZFUlNJT04iKQogICAgZXhwZWN0ZWRfcGFydHMgPSB7ImNvbnRyb2xsZXIiOiBbXSwgImNvbmZpZyI6IFtdfQogICAgcGllY2VzID0gcGxhblsicGllY2VzIl0KICAgIG5lZWQoaXNpbnN0YW5jZShwaWVjZXMsIGxpc3QpIGFuZCAyIDw9IGxlbihwaWVjZXMpIDw9IDMyLCAiUEFSVFNfU0NIRU1BIikKICAgIG5hbWVzID0gc2V0KCkKICAgIGZvciBwaWVjZSBpbiBwaWVjZXM6CiAgICAgICAgbmVlZChzZXQocGllY2UpID09IHsibmFtZSIsICJieXRlcyIsICJzaGEyNTYifSBhbmQgc2FmZV9uYW1lKHBpZWNlWyJuYW1lIl0pCiAgICAgICAgICAgICBhbmQgaW50ZWdlcihwaWVjZVsiYnl0ZXMiXSkgYW5kIDAgPCBwaWVjZVsiYnl0ZXMiXSA8PSA5MDAwCiAgICAgICAgICAgICBhbmQgaXNfc2hhKHBpZWNlWyJzaGEyNTYiXSwgNjQpIGFuZCBwaWVjZVsibmFtZSJdIG5vdCBpbiBuYW1lcywgIlBBUlRfSURFTlRJVFkiKQogICAgICAgIG1hdGNoID0gcmUuZnVsbG1hdGNoKCIoY29udHJvbGxlcnxjb25maWcpXFwucGFydC0oWzAtOV17M30pIiwgcGllY2VbIm5hbWUiXSkKICAgICAgICBuZWVkKG1hdGNoIGlzIG5vdCBOb25lLCAiUEFSVF9OQU1FIikKICAgICAgICBraW5kID0gbWF0Y2guZ3JvdXAoMSkKICAgICAgICBuZWVkKGludChtYXRjaC5ncm91cCgyKSkgPT0gbGVuKGV4cGVjdGVkX3BhcnRzW2tpbmRdKSwgIlBBUlRfT1JERVIiKQogICAgICAgIGV4cGVjdGVkX3BhcnRzW2tpbmRdLmFwcGVuZChwaWVjZSkKICAgICAgICBuYW1lcy5hZGQocGllY2VbIm5hbWUiXSkKICAgIG5lZWQoc3VtKHBbImJ5dGVzIl0gZm9yIHAgaW4gZXhwZWN0ZWRfcGFydHNbImNvbnRyb2xsZXIiXSkgPT0gbGVuKGNvbnRyb2xfcmF3KQogICAgICAgICBhbmQgc3VtKHBbImJ5dGVzIl0gZm9yIHAgaW4gZXhwZWN0ZWRfcGFydHNbImNvbmZpZyJdKSA9PSBsZW4oY29uZmlnX3JhdyksICJQQVJUX0JZVEVTIikKICAgIGNvbXBsZXRlID0gVHJ1ZQogICAgZm9yIGtpbmQsIHJhdyBpbiAoKCJjb250cm9sbGVyIiwgY29udHJvbF9yYXcpLCAoImNvbmZpZyIsIGNvbmZpZ19yYXcpKToKICAgICAgICBhdCA9IDAKICAgICAgICBmb3IgcGllY2UgaW4gZXhwZWN0ZWRfcGFydHNba2luZF06CiAgICAgICAgICAgIHBhcnQgPSByYXdbYXQ6YXQgKyBwaWVjZVsiYnl0ZXMiXV0KICAgICAgICAgICAgbmVlZChoYXNobGliLnNoYTI1NihwYXJ0KS5oZXhkaWdlc3QoKSA9PSBwaWVjZVsic2hhMjU2Il0sICJQQVJUX1BMQU5fSEFTSCIpCiAgICAgICAgICAgIGF0ICs9IHBpZWNlWyJieXRlcyJdCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGNvbXBsZXRlID0gY29tcGxldGUgYW5kIHJlYWRfcmVndWxhcihPV04gLyBwaWVjZVsibmFtZSJdLCBwaWVjZVsiYnl0ZXMiXSkgPT0gcGFydAogICAgICAgICAgICBleGNlcHQgKE9TRXJyb3IsIEZhaWx1cmUpOgogICAgICAgICAgICAgICAgY29tcGxldGUgPSBGYWxzZQogICAgICAgIHRyeToKICAgICAgICAgICAgZmlsZW5hbWUgPSAiY29udHJvbGxlci5weSIgaWYga2luZCA9PSAiY29udHJvbGxlciIgZWxzZSAiY29uZmlnLmpzb24iCiAgICAgICAgICAgIGNvbXBsZXRlID0gY29tcGxldGUgYW5kIHJlYWRfcmVndWxhcihPV04gLyBmaWxlbmFtZSwgbGVuKHJhdykpID09IHJhdwogICAgICAgIGV4Y2VwdCAoT1NFcnJvciwgRmFpbHVyZSk6CiAgICAgICAgICAgIGNvbXBsZXRlID0gRmFsc2UKICAgIGlmIG1vZGUgPT0gInJ1biI6CiAgICAgICAgbmVlZChjb21wbGV0ZSwgIk1BVEVSSUFMSVpBVElPTl9JTkNPTVBMRVRFIikKICAgIHJldHVybiBhY3R1YWwsIGNvbXBsZXRlCgpkZWYgcHJvY2Vzc19lbnZpcm9ubWVudCgpOgogICAgZW52aXJvbm1lbnQgPSB7IlBBVEgiOiBvcy5lbnZpcm9uLmdldCgiUEFUSCIsICIiKSwgIkhPTUUiOiBvcy5lbnZpcm9uLmdldCgiSE9NRSIsICIiKSwKICAgICAgICAgICAgICAgICAgICJMQU5HIjogIkMuVVRGLTgiLCAiTENfQUxMIjogIkMuVVRGLTgiLCAiQ0kiOiAidHJ1ZSIsCiAgICAgICAgICAgICAgICAgICAiR0lUX09QVElPTkFMX0xPQ0tTIjogIjAiLCAiR0lUX1RFUk1JTkFMX1BST01QVCI6ICIwIiwKICAgICAgICAgICAgICAgICAgICJUTVBESVIiOiBzdHIoT1dOIC8gInByb2Nlc3MtdG1wIil9CiAgICByZXR1cm4gZW52aXJvbm1lbnQKCmRlZiBwcm9jZXNzX3JlY29yZChwaWQpOgogICAgdHJ5OgogICAgICAgIHJhdyA9IHBhdGhsaWIuUGF0aCgiL3Byb2MiLCBzdHIocGlkKSwgInN0YXQiKS5yZWFkX3RleHQoInV0Zi04IikKICAgICAgICBmaWVsZHMgPSByYXdbcmF3LnJmaW5kKCIpIikgKyAyOl0uc3BsaXQoKQogICAgICAgIHJldHVybiB7InBpZCI6IHBpZCwgInN0YXRlIjogZmllbGRzWzBdLCAicHBpZCI6IGludChmaWVsZHNbMV0pLCAicGdpZCI6IGludChmaWVsZHNbMl0pLAogICAgICAgICAgICAgICAgInNpZCI6IGludChmaWVsZHNbM10pLCAic3RhcnQiOiBpbnQoZmllbGRzWzE5XSl9CiAgICBleGNlcHQgRmlsZU5vdEZvdW5kRXJyb3I6CiAgICAgICAgcmV0dXJuIE5vbmUKCmRlZiBtZW1iZXJzKHJlY29yZCk6CiAgICBsZWFkZXIgPSBwcm9jZXNzX3JlY29yZChyZWNvcmRbInBpZCJdKQogICAgbmVlZChsZWFkZXIgaXMgTm9uZSBvciBsZWFkZXJbInN0YXJ0Il0gPT0gcmVjb3JkWyJzdGFydCJdLCAiUFJPQ0VTU19JRF9SRVVTRUQiKQogICAgcmVzdWx0ID0gW10KICAgIHdpdGggb3Muc2NhbmRpcigiL3Byb2MiKSBhcyBlbnRyaWVzOgogICAgICAgIGZvciBlbnRyeSBpbiBlbnRyaWVzOgogICAgICAgICAgICB0aWNrKCkKICAgICAgICAgICAgaWYgbm90IGVudHJ5Lm5hbWUuaXNkaWdpdCgpOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgaXRlbSA9IHByb2Nlc3NfcmVjb3JkKGludChlbnRyeS5uYW1lKSkKICAgICAgICAgICAgaWYgaXRlbSBhbmQgaXRlbVsicGdpZCJdID09IHJlY29yZFsicGdpZCJdIGFuZCBpdGVtWyJzdGF0ZSJdICE9ICJaIjoKICAgICAgICAgICAgICAgIG5lZWQoaXRlbVsic2lkIl0gPT0gcmVjb3JkWyJwZ2lkIl0gYW5kIGl0ZW1bInN0YXJ0Il0gPj0gcmVjb3JkWyJzdGFydCJdLAogICAgICAgICAgICAgICAgICAgICAiUFJPQ0VTU19PV05FUlNISVAiKQogICAgICAgICAgICAgICAgcmVzdWx0LmFwcGVuZChpdGVtWyJwaWQiXSkKICAgIHJldHVybiByZXN1bHQKCmRlZiBqb3VybmFsKHZhbHVlKToKICAgIGF0b21pYygiY2hpbGRyZW4uanNvbiIsIHBhY2tlZCh2YWx1ZSkpCgpkZWYgc3RvcF9ncm91cChyZWNvcmQsIGNoaWxkPU5vbmUsIGhhcmRfZW5kPU5vbmUpOgogICAgZW5kID0gbWluKEFDVElWRSwgdGltZS5tb25vdG9uaWMoKSArIDIuNSwgaGFyZF9lbmQgaWYgaGFyZF9lbmQgaXMgbm90IE5vbmUgZWxzZSBBQ1RJVkUpCiAgICBsaXZlID0gbWVtYmVycyhyZWNvcmQpCiAgICBpZiBsaXZlOgogICAgICAgIG9zLmtpbGxwZyhyZWNvcmRbInBnaWQiXSwgc2lnbmFsLlNJR1RFUk0pCiAgICAgICAgZ3JhY2UgPSBtaW4oZW5kLCB0aW1lLm1vbm90b25pYygpICsgMC4zNSkKICAgICAgICB3aGlsZSB0aW1lLm1vbm90b25pYygpIDwgZ3JhY2UgYW5kIG1lbWJlcnMocmVjb3JkKToKICAgICAgICAgICAgdGltZS5zbGVlcCgwLjAyKQogICAgICAgIGlmIG1lbWJlcnMocmVjb3JkKToKICAgICAgICAgICAgb3Mua2lsbHBnKHJlY29yZFsicGdpZCJdLCBzaWduYWwuU0lHS0lMTCkKICAgIGlmIGNoaWxkIGlzIG5vdCBOb25lOgogICAgICAgIGNoaWxkLndhaXQodGltZW91dD1tYXgoMC4wMDEsIGVuZCAtIHRpbWUubW9ub3RvbmljKCkpKQogICAgd2hpbGUgdGltZS5tb25vdG9uaWMoKSA8IGVuZCBhbmQgbWVtYmVycyhyZWNvcmQpOgogICAgICAgIHRpbWUuc2xlZXAoMC4wMikKICAgIG5lZWQobm90IG1lbWJlcnMocmVjb3JkKSwgIlBST0NFU1NfR1JPVVBfTk9UX0VYSVRFRCIpCgpkZWYgZXhlY3V0ZShhcmd2LCBraW5kLCBzZWNvbmRzLCBleHBlY3RlZD0wLCBwdWJsaWM9RmFsc2UpOgogICAgc3RhcnRlZCA9IHRpbWUubW9ub3RvbmljKCkKICAgIGNhcCA9IENPTkZJR1sibGltaXRzIl1bImNvbWJpbmVkQ29tbWFuZEJ5dGVzIl0KICAgIHJlc3VsdCA9IHsia2luZCI6IGtpbmQsICJleGl0Q29kZSI6IE5vbmUsICJleHBlY3RlZEV4aXRDb2RlIjogZXhwZWN0ZWQsICJzdGRvdXRCeXRlcyI6IDAsCiAgICAgICAgICAgICAgInN0ZGVyckJ5dGVzIjogMCwgInRpbWVkT3V0IjogRmFsc2UsICJvdXRwdXRMaW1pdCI6IEZhbHNlLCAiZ3JvdXBFeGl0ZWQiOiBGYWxzZSwKICAgICAgICAgICAgICAiZHVyYXRpb25NcyI6IDB9CiAgICBjaGlsZCA9IE5vbmUKICAgIHJlY29yZCA9IE5vbmUKICAgIHN0cmVhbXMgPSBOb25lCiAgICBvdXQgPSBieXRlYXJyYXkoKQogICAgZXJyID0gYnl0ZWFycmF5KCkKICAgIGZhaWx1cmUgPSBOb25lCiAgICB3aXRoIHBoYXNlKHNlY29uZHMsICJDT01NQU5EX0RFQURMSU5FIikgYXMgaGFyZF9lbmQ6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBtYXNrID0gc2lnbmFsLnB0aHJlYWRfc2lnbWFzayhzaWduYWwuU0lHX0JMT0NLLCB7c2lnbmFsLlNJR0FMUk0sIHNpZ25hbC5TSUdURVJNLCBzaWduYWwuU0lHSU5UfSkKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgY2hpbGQgPSBzdWJwcm9jZXNzLlBvcGVuKGFyZ3YsIGN3ZD1ST09ULCBlbnY9cHJvY2Vzc19lbnZpcm9ubWVudCgpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0ZGluPXN1YnByb2Nlc3MuREVWTlVMTCwgc3Rkb3V0PXN1YnByb2Nlc3MuUElQRSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzdGRlcnI9c3VicHJvY2Vzcy5QSVBFLCBzdGFydF9uZXdfc2Vzc2lvbj1UcnVlKQogICAgICAgICAgICAgICAgb2JzZXJ2ZWQgPSBwcm9jZXNzX3JlY29yZChjaGlsZC5waWQpCiAgICAgICAgICAgICAgICBuZWVkKG9ic2VydmVkIGlzIG5vdCBOb25lLCAiQ0hJTERfU1RBUlRfSURFTlRJVFkiKQogICAgICAgICAgICAgICAgcmVjb3JkID0geyJwaWQiOiBjaGlsZC5waWQsICJwZ2lkIjogY2hpbGQucGlkLCAic3RhcnQiOiBvYnNlcnZlZFsic3RhcnQiXSwgImtpbmQiOiBraW5kfQogICAgICAgICAgICAgICAgbmVlZChvYnNlcnZlZFsicGdpZCJdID09IGNoaWxkLnBpZCBhbmQgb2JzZXJ2ZWRbInNpZCJdID09IGNoaWxkLnBpZCwgIkNISUxEX1NFU1NJT04iKQogICAgICAgICAgICAgICAgam91cm5hbChbcmVjb3JkXSkKICAgICAgICAgICAgZmluYWxseToKICAgICAgICAgICAgICAgIHNpZ25hbC5wdGhyZWFkX3NpZ21hc2soc2lnbmFsLlNJR19TRVRNQVNLLCBtYXNrKQogICAgICAgICAgICBzdHJlYW1zID0gc2VsZWN0b3JzLkRlZmF1bHRTZWxlY3RvcigpCiAgICAgICAgICAgIGZvciBwaXBlLCB0YXJnZXQgaW4gKChjaGlsZC5zdGRvdXQsIG91dCksIChjaGlsZC5zdGRlcnIsIGVycikpOgogICAgICAgICAgICAgICAgb3Muc2V0X2Jsb2NraW5nKHBpcGUuZmlsZW5vKCksIEZhbHNlKQogICAgICAgICAgICAgICAgc3RyZWFtcy5yZWdpc3RlcihwaXBlLCBzZWxlY3RvcnMuRVZFTlRfUkVBRCwgdGFyZ2V0KQogICAgICAgICAgICB3aGlsZSBzdHJlYW1zLmdldF9tYXAoKToKICAgICAgICAgICAgICAgIHRpY2soKQogICAgICAgICAgICAgICAgaWYgdGltZS5tb25vdG9uaWMoKSA+PSBoYXJkX2VuZCAtIDM6CiAgICAgICAgICAgICAgICAgICAgcmVzdWx0WyJ0aW1lZE91dCJdID0gVHJ1ZQogICAgICAgICAgICAgICAgICAgIHJhaXNlIEZhaWx1cmUoIkNPTU1BTkRfVElNRU9VVCIpCiAgICAgICAgICAgICAgICBmb3Iga2V5LCBfZXZlbnQgaW4gc3RyZWFtcy5zZWxlY3QobWluKDAuMDUsIG1heCgwLCBoYXJkX2VuZCAtIDMgLSB0aW1lLm1vbm90b25pYygpKSkpOgogICAgICAgICAgICAgICAgICAgIGNodW5rID0gb3MucmVhZChrZXkuZmlsZW9iai5maWxlbm8oKSwgbWluKDY1NTM2LCBjYXAgKyAxIC0gbGVuKG91dCkgLSBsZW4oZXJyKSkpCiAgICAgICAgICAgICAgICAgICAgaWYgbm90IGNodW5rOgogICAgICAgICAgICAgICAgICAgICAgICBzdHJlYW1zLnVucmVnaXN0ZXIoa2V5LmZpbGVvYmopCiAgICAgICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICAgICAga2V5LmRhdGEuZXh0ZW5kKGNodW5rKQogICAgICAgICAgICAgICAgICAgIGlmIGxlbihvdXQpICsgbGVuKGVycikgPiBjYXA6CiAgICAgICAgICAgICAgICAgICAgICAgIHJlc3VsdFsib3V0cHV0TGltaXQiXSA9IFRydWUKICAgICAgICAgICAgICAgICAgICAgICAgcmFpc2UgRmFpbHVyZSgiQ09NTUFORF9PVVRQVVRfTElNSVQiKQogICAgICAgICAgICBjaGlsZC53YWl0KHRpbWVvdXQ9bWF4KDAuMDAxLCBoYXJkX2VuZCAtIDMgLSB0aW1lLm1vbm90b25pYygpKSkKICAgICAgICAgICAgcmVzdWx0WyJleGl0Q29kZSJdID0gY2hpbGQucmV0dXJuY29kZQogICAgICAgICAgICBuZWVkKGNoaWxkLnJldHVybmNvZGUgPT0gZXhwZWN0ZWQsICJDT01NQU5EX0VYSVQiKQogICAgICAgIGV4Y2VwdCBGYWlsdXJlIGFzIGVycm9yOgogICAgICAgICAgICByZWNvcmRfZmFpbHVyZShlcnJvci5jb2RlKQogICAgICAgICAgICBpZiBlcnJvci5jb2RlIGluICgiQ09NTUFORF9ERUFETElORSIsICJDT01NQU5EX1RJTUVPVVQiLCAiV0hPTEVfREVBRExJTkUiKToKICAgICAgICAgICAgICAgIHJlc3VsdFsidGltZWRPdXQiXSA9IFRydWUKICAgICAgICAgICAgZmFpbHVyZSA9IGVycm9yCiAgICAgICAgZXhjZXB0IHN1YnByb2Nlc3MuVGltZW91dEV4cGlyZWQ6CiAgICAgICAgICAgIHJlc3VsdFsidGltZWRPdXQiXSA9IFRydWUKICAgICAgICAgICAgZmFpbHVyZSA9IEZhaWx1cmUoIkNPTU1BTkRfVElNRU9VVCIpCiAgICAgICAgICAgIHJlY29yZF9mYWlsdXJlKGZhaWx1cmUuY29kZSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBmYWlsdXJlID0gRmFpbHVyZSgiQ09NTUFORF9JTlRFUk5BTCIpCiAgICAgICAgICAgIHJlY29yZF9mYWlsdXJlKGZhaWx1cmUuY29kZSkKICAgICAgICBmaW5hbGx5OgogICAgICAgICAgICBpZiBzdHJlYW1zIGlzIG5vdCBOb25lOgogICAgICAgICAgICAgICAgc3RyZWFtcy5jbG9zZSgpCiAgICAgICAgICAgIGlmIHJlY29yZCBpcyBub3QgTm9uZToKICAgICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICBzdG9wX2dyb3VwKHJlY29yZCwgY2hpbGQsIGhhcmRfZW5kKQogICAgICAgICAgICAgICAgICAgIHJlc3VsdFsiZ3JvdXBFeGl0ZWQiXSA9IFRydWUKICAgICAgICAgICAgICAgICAgICBqb3VybmFsKFtdKQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBpZiBmYWlsdXJlIGlzIE5vbmU6CiAgICAgICAgICAgICAgICAgICAgICAgIGZhaWx1cmUgPSBGYWlsdXJlKCJQUk9DRVNTX0dST1VQX05PVF9FWElURUQiKQogICAgICAgICAgICAgICAgICAgICAgICByZWNvcmRfZmFpbHVyZShmYWlsdXJlLmNvZGUpCiAgICAgICAgICAgIGlmIGNoaWxkIGlzIG5vdCBOb25lIGFuZCByZWNvcmQgaXMgTm9uZToKICAgICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICBvcy5raWxscGcoY2hpbGQucGlkLCBzaWduYWwuU0lHS0lMTCkKICAgICAgICAgICAgICAgIGV4Y2VwdCBQcm9jZXNzTG9va3VwRXJyb3I6CiAgICAgICAgICAgICAgICAgICAgcGFzcwogICAgICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgICAgIGNoaWxkLndhaXQodGltZW91dD1tYXgoMC4wMDEsIGhhcmRfZW5kIC0gdGltZS5tb25vdG9uaWMoKSkpCiAgICAgICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICAgICAgaWYgY2hpbGQgaXMgbm90IE5vbmU6CiAgICAgICAgICAgICAgICByZXN1bHRbImV4aXRDb2RlIl0gPSBjaGlsZC5wb2xsKCkKICAgICAgICAgICAgICAgIGlmIGNoaWxkLnN0ZG91dCBpcyBub3QgTm9uZToKICAgICAgICAgICAgICAgICAgICBjaGlsZC5zdGRvdXQuY2xvc2UoKQogICAgICAgICAgICAgICAgaWYgY2hpbGQuc3RkZXJyIGlzIG5vdCBOb25lOgogICAgICAgICAgICAgICAgICAgIGNoaWxkLnN0ZGVyci5jbG9zZSgpCiAgICAgICAgICAgIHJlc3VsdFsic3Rkb3V0Qnl0ZXMiXSA9IGxlbihvdXQpCiAgICAgICAgICAgIHJlc3VsdFsic3RkZXJyQnl0ZXMiXSA9IGxlbihlcnIpCiAgICAgICAgICAgIHJlc3VsdFsiZHVyYXRpb25NcyJdID0gcm91bmQoKHRpbWUubW9ub3RvbmljKCkgLSBzdGFydGVkKSAqIDEwMDApCiAgICAgICAgICAgIGlmIHB1YmxpYzoKICAgICAgICAgICAgICAgIFBVQkxJQ19DT01NQU5EUy5hcHBlbmQocmVzdWx0KQogICAgaWYgZmFpbHVyZSBpcyBub3QgTm9uZToKICAgICAgICByYWlzZSBmYWlsdXJlCiAgICByZXR1cm4gYnl0ZXMob3V0KSwgYnl0ZXMoZXJyKSwgcmVzdWx0CgpkZWYgZ2l0KGFyZ3MsIHNlY29uZHM9MjApOgogICAgcmF3LCBfZXJyLCBfcmVzdWx0ID0gZXhlY3V0ZShbImdpdCIsICItYyIsICJjb3JlLmZzbW9uaXRvcj1mYWxzZSIsICItYyIsICJjb3JlLnVudHJhY2tlZENhY2hlPWZhbHNlIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+          name = "controller.part-001"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-002
+        id: part_controller_part_002
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-002
+          DATA = "ICItYyIsICJjb3JlLnByZWxvYWRJbmRleD1mYWxzZSIsICphcmdzXSwgImdpdCIsIHNlY29uZHMpCiAgICByZXR1cm4gcmF3CgpkZWYgcGF0aF9pbl9jaGVja291dChyZWxhdGl2ZSk6CiAgICBuZWVkKGlzaW5zdGFuY2UocmVsYXRpdmUsIHN0cikgYW5kIHJlbGF0aXZlIGFuZCBsZW4ocmVsYXRpdmUuZW5jb2RlKCJ1dGYtOCIpKSA8PSA0MDk2CiAgICAgICAgIGFuZCBub3QgcmVsYXRpdmUuc3RhcnRzd2l0aCgiLyIpIGFuZCAiXFwiIG5vdCBpbiByZWxhdGl2ZQogICAgICAgICBhbmQgbm90IGFueShvcmQoYykgPCAzMiBvciBvcmQoYykgPT0gMTI3IGZvciBjIGluIHJlbGF0aXZlKQogICAgICAgICBhbmQgYWxsKHggbm90IGluICgiIiwgIi4iLCAiLi4iKSBmb3IgeCBpbiByZWxhdGl2ZS5zcGxpdCgiLyIpKSwgIlRSQUNLRURfUEFUSCIpCiAgICBwYXRoID0gUk9PVAogICAgZm9yIHBhcnQgaW4gcmVsYXRpdmUuc3BsaXQoIi8iKVs6LTFdOgogICAgICAgIHBhdGggPSBwYXRoIC8gcGFydAogICAgICAgIGluZm8gPSBwYXRoLmxzdGF0KCkKICAgICAgICBuZWVkKHN0YXQuU19JU0RJUihpbmZvLnN0X21vZGUpIGFuZCBub3Qgc3RhdC5TX0lTTE5LKGluZm8uc3RfbW9kZSksICJUUkFDS0VEX1BBUkVOVCIpCiAgICByZXR1cm4gUk9PVCAvIHJlbGF0aXZlCgpkZWYgdHJlZV9lbnRyaWVzKHRyZWUpOgogICAgbmVlZChpc19zaGEodHJlZSksICJUUkVFX0lERU5USVRZIikKICAgIGlmIHRyZWUgaW4gVFJFRV9DQUNIRToKICAgICAgICByZXR1cm4gVFJFRV9DQUNIRVt0cmVlXQogICAgcGVuZGluZyA9IFsodHJlZSwgIiIpXQogICAgZm91bmQgPSBbXQogICAgcGF0aHMgPSBzZXQoKQogICAgd2hpbGUgcGVuZGluZzoKICAgICAgICB0aWNrKCkKICAgICAgICB0cmVlX3NoYSwgcHJlZml4ID0gcGVuZGluZy5wb3AoKQogICAgICAgIHJhdyA9IGdpdChbImxzLXRyZWUiLCAiLXoiLCB0cmVlX3NoYV0pCiAgICAgICAgZm9yIHJvdyBpbiByYXcuc3BsaXQoYiJcMCIpOgogICAgICAgICAgICBpZiBub3Qgcm93OgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgaGVhZGVyLCBuYW1lX3JhdyA9IHJvdy5zcGxpdChiIlx0IiwgMSkKICAgICAgICAgICAgbW9kZSwga2luZCwgYmxvYiA9IGhlYWRlci5kZWNvZGUoImFzY2lpIiwgInN0cmljdCIpLnNwbGl0KCIgIikKICAgICAgICAgICAgbmFtZSA9IG5hbWVfcmF3LmRlY29kZSgidXRmLTgiLCAic3RyaWN0IikKICAgICAgICAgICAgbmVlZChuYW1lIG5vdCBpbiAoIiIsICIuIiwgIi4uIikgYW5kICIvIiBub3QgaW4gbmFtZSBhbmQgIlxcIiBub3QgaW4gbmFtZQogICAgICAgICAgICAgICAgIGFuZCBub3QgYW55KG9yZChjKSA8IDMyIG9yIG9yZChjKSA9PSAxMjcgZm9yIGMgaW4gbmFtZSkgYW5kIGlzX3NoYShibG9iKSwgIlRSRUVfRU5UUlkiKQogICAgICAgICAgICBwYXRoID0gcHJlZml4ICsgbmFtZQogICAgICAgICAgICBuZWVkKHBhdGggbm90IGluIHBhdGhzLCAiVFJFRV9EVVBMSUNBVEVfUEFUSCIpCiAgICAgICAgICAgIHBhdGhzLmFkZChwYXRoKQogICAgICAgICAgICBpZiBraW5kID09ICJ0cmVlIjoKICAgICAgICAgICAgICAgIG5lZWQobW9kZSA9PSAiMDQwMDAwIiBhbmQgbGVuKHBhdGguc3BsaXQoIi8iKSkgPD0gNjQsICJUUkVFX0RJUkVDVE9SWSIpCiAgICAgICAgICAgICAgICBwZW5kaW5nLmFwcGVuZCgoYmxvYiwgcGF0aCArICIvIikpCiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBuZWVkKGtpbmQgPT0gImJsb2IiIGFuZCBtb2RlIGluICgiMTAwNjQ0IiwgIjEwMDc1NSIsICIxMjAwMDAiKSwgIlRSRUVfRU5UUllfS0lORCIpCiAgICAgICAgICAgIGZvdW5kLmFwcGVuZCh7InBhdGgiOiBwYXRoLCAibW9kZSI6IG1vZGUsICJibG9iIjogYmxvYn0pCiAgICBmb3VuZC5zb3J0KGtleT1sYW1iZGEgeDogeFsicGF0aCJdKQogICAgVFJFRV9DQUNIRVt0cmVlXSA9IGZvdW5kCiAgICByZXR1cm4gZm91bmQKCmRlZiBwaHlzaWNhbChlbnRyeSk6CiAgICBwYXRoID0gcGF0aF9pbl9jaGVja291dChlbnRyeVsicGF0aCJdKQogICAgaW5mbyA9IHBhdGgubHN0YXQoKQogICAgbW9kZSA9IGVudHJ5WyJtb2RlIl0KICAgIGlmIG1vZGUgPT0gIjEyMDAwMCI6CiAgICAgICAgbmVlZChzdGF0LlNfSVNMTksoaW5mby5zdF9tb2RlKSBhbmQgc3RhdC5TX0lNT0RFKGluZm8uc3RfbW9kZSkgPT0gMG83NzcsICJUUkFDS0VEX1NZTUxJTktfTU9ERSIpCiAgICAgICAgcmF3ID0gb3MucmVhZGxpbmsocGF0aCkuZW5jb2RlKCJ1dGYtOCIsICJzdHJpY3QiKQogICAgICAgIGl0ZW0gPSBpZGVudGl0eShyYXcpCiAgICAgICAgaXRlbVsicGh5c2ljYWxNb2RlIl0gPSBzdGF0LlNfSU1PREUoaW5mby5zdF9tb2RlKQogICAgICAgIHJldHVybiBpdGVtCiAgICBuZWVkKHN0YXQuU19JU1JFRyhpbmZvLnN0X21vZGUpIGFuZCBpbmZvLnN0X25saW5rID09IDEKICAgICAgICAgYW5kIHN0YXQuU19JTU9ERShpbmZvLnN0X21vZGUpID09ICgwbzc1NSBpZiBtb2RlID09ICIxMDA3NTUiIGVsc2UgMG82NDQpLCAiVFJBQ0tFRF9GSUxFX01PREUiKQogICAgZmQgPSBvcy5vcGVuKHBhdGgsIG9zLk9fUkRPTkxZIHwgb3MuT19OT0ZPTExPVyB8IG9zLk9fTk9OQkxPQ0spCiAgICB0cnk6CiAgICAgICAgYmVmb3JlID0gb3MuZnN0YXQoZmQpCiAgICAgICAgbmVlZCgoYmVmb3JlLnN0X2RldiwgYmVmb3JlLnN0X2lubywgYmVmb3JlLnN0X21vZGUsIGJlZm9yZS5zdF9zaXplKSA9PQogICAgICAgICAgICAgKGluZm8uc3RfZGV2LCBpbmZvLnN0X2lubywgaW5mby5zdF9tb2RlLCBpbmZvLnN0X3NpemUpLCAiVFJBQ0tFRF9GSUxFX1JBQ0UiKQogICAgICAgIGJsb2IgPSBoYXNobGliLnNoYTEoYiJibG9iICIgKyBzdHIoYmVmb3JlLnN0X3NpemUpLmVuY29kZSgiYXNjaWkiKSArIGIiXDAiKQogICAgICAgIHNoYSA9IGhhc2hsaWIuc2hhMjU2KCkKICAgICAgICBzaXplID0gMAogICAgICAgIHdoaWxlIFRydWU6CiAgICAgICAgICAgIHRpY2soKQogICAgICAgICAgICBkYXRhID0gb3MucmVhZChmZCwgNjU1MzYpCiAgICAgICAgICAgIGlmIG5vdCBkYXRhOgogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgc2l6ZSArPSBsZW4oZGF0YSkKICAgICAgICAgICAgbmVlZChzaXplIDw9IGJlZm9yZS5zdF9zaXplLCAiVFJBQ0tFRF9GSUxFX0dSRVciKQogICAgICAgICAgICBibG9iLnVwZGF0ZShkYXRhKQogICAgICAgICAgICBzaGEudXBkYXRlKGRhdGEpCiAgICAgICAgYWZ0ZXIgPSBvcy5mc3RhdChmZCkKICAgICAgICBuZWVkKHNpemUgPT0gYmVmb3JlLnN0X3NpemUgYW5kCiAgICAgICAgICAgICAoYmVmb3JlLnN0X2RldiwgYmVmb3JlLnN0X2lubywgYmVmb3JlLnN0X3NpemUsIGJlZm9yZS5zdF9tb2RlLCBiZWZvcmUuc3RfbXRpbWVfbnMsIGJlZm9yZS5zdF9jdGltZV9ucykgPT0KICAgICAgICAgICAgIChhZnRlci5zdF9kZXYsIGFmdGVyLnN0X2lubywgYWZ0ZXIuc3Rfc2l6ZSwgYWZ0ZXIuc3RfbW9kZSwgYWZ0ZXIuc3RfbXRpbWVfbnMsIGFmdGVyLnN0X2N0aW1lX25zKSwKICAgICAgICAgICAgICJUUkFDS0VEX0ZJTEVfQ0hBTkdFRCIpCiAgICAgICAgcmV0dXJuIHsiYnl0ZXMiOiBzaXplLCAic2hhMjU2Ijogc2hhLmhleGRpZ2VzdCgpLCAiYmxvYiI6IGJsb2IuaGV4ZGlnZXN0KCksCiAgICAgICAgICAgICAgICAicGh5c2ljYWxNb2RlIjogc3RhdC5TX0lNT0RFKGJlZm9yZS5zdF9tb2RlKX0KICAgIGZpbmFsbHk6CiAgICAgICAgb3MuY2xvc2UoZmQpCgpkZWYgY2hlY2tvdXRfc25hcHNob3QoZW50cmllcywgcmVwbGFjZW1lbnQ9Tm9uZSk6CiAgICBkaWdlc3QgPSBoYXNobGliLnNoYTI1NigpCiAgICB0b3RhbCA9IDAKICAgIHNwZWNpYWwgPSB7fQogICAgcGlubmVkID0ge2l0ZW1bInBhdGgiXTogaXRlbSBmb3IgaXRlbSBpbiBDT05GSUdbInNvdXJjZUlucHV0cyJdfQogICAgcGlubmVkW0NPTkZJR1siZnJlZXplIl1bImNvbXBhbmlvbiJdWyJwYXRoIl1dID0gQ09ORklHWyJmcmVlemUiXVsiY29tcGFuaW9uIl0KICAgIG9ic2VydmVkX3BpbnMgPSBzZXQoKQogICAgZm9yIGVudHJ5IGluIGVudHJpZXM6CiAgICAgICAgdGljaygpCiAgICAgICAgY3VycmVudCA9IHBoeXNpY2FsKGVudHJ5KQogICAgICAgIGV4cGVjdGVkX2Jsb2IgPSByZXBsYWNlbWVudFsiYmxvYiJdIGlmIHJlcGxhY2VtZW50IGlzIG5vdCBOb25lIGFuZCBlbnRyeVsicGF0aCJdID09IENPTkZJR1sicmVhZG1lIl1bInBhdGgiXSBlbHNlIGVudHJ5WyJibG9iIl0KICAgICAgICBuZWVkKGN1cnJlbnRbImJsb2IiXSA9PSBleHBlY3RlZF9ibG9iLCAiVFJBQ0tFRF9CWVRFU19DSEFOR0VEIikKICAgICAgICBpZiBlbnRyeVsicGF0aCJdIGluIHBpbm5lZDoKICAgICAgICAgICAgcGluID0gcGlubmVkW2VudHJ5WyJwYXRoIl1dCiAgICAgICAgICAgIG5lZWQoZW50cnlbImJsb2IiXSA9PSBwaW5bImJsb2IiXSBhbmQgY3VycmVudFsiYnl0ZXMiXSA9PSAoCiAgICAgICAgICAgICAgICByZXBsYWNlbWVudFsiYnl0ZXMiXSBpZiByZXBsYWNlbWVudCBpcyBub3QgTm9uZSBhbmQgZW50cnlbInBhdGgiXSA9PSBDT05GSUdbInJlYWRtZSJdWyJwYXRoIl0gZWxzZSBwaW5bImJ5dGVzIl0pLAogICAgICAgICAgICAgICAgIklOUFVUX1BJTl9DSEFOR0VEIikKICAgICAgICAgICAgaWYgIm1vZGUiIGluIHBpbjoKICAgICAgICAgICAgICAgIG5lZWQoZW50cnlbIm1vZGUiXSA9PSBwaW5bIm1vZGUiXSwgIklOUFVUX01PREVfQ0hBTkdFRCIpCiAgICAgICAgICAgIG9ic2VydmVkX3BpbnMuYWRkKGVudHJ5WyJwYXRoIl0pCiAgICAgICAgcm93ID0geyJwYXRoIjogZW50cnlbInBhdGgiXSwgIm1vZGUiOiBlbnRyeVsibW9kZSJdLCAqKmN1cnJlbnR9CiAgICAgICAgZGlnZXN0LnVwZGF0ZShwYWNrZWQocm93KSkKICAgICAgICB0b3RhbCArPSBjdXJyZW50WyJieXRlcyJdCiAgICAgICAgaWYgZW50cnlbInBhdGgiXSBpbiAoQ09ORklHWyJyZWFkbWUiXVsicGF0aCJdLCBDT05GSUdbInJlZ2lzdHJ5Il1bInBhdGgiXSwgQ09ORklHWyJ3b3JrZmxvd1BhdGgiXSk6CiAgICAgICAgICAgIHNwZWNpYWxbZW50cnlbInBhdGgiXV0gPSB7Im1vZGUiOiBlbnRyeVsibW9kZSJdLCAqKmN1cnJlbnR9CiAgICBuZWVkKG9ic2VydmVkX3BpbnMgPT0gc2V0KHBpbm5lZCkgYW5kIGxlbihDT05GSUdbInNvdXJjZUlucHV0cyJdKSA9PSA0NSwgIklOUFVUX1BPUFVMQVRJT04iKQogICAgbmVlZChzZXQoc3BlY2lhbCkgPT0ge0NPTkZJR1sicmVhZG1lIl1bInBhdGgiXSwgQ09ORklHWyJyZWdpc3RyeSJdWyJwYXRoIl0sIENPTkZJR1sid29ya2Zsb3dQYXRoIl19LAogICAgICAgICAiU1BFQ0lBTF9QQVRIX1BPUFVMQVRJT04iKQogICAgcmV0dXJuIHsiZmlsZXMiOiBsZW4oZW50cmllcyksICJieXRlcyI6IHRvdGFsLCAic2hhMjU2IjogZGlnZXN0LmhleGRpZ2VzdCgpLCAic3BlY2lhbCI6IHNwZWNpYWwsCiAgICAgICAgICAgICJmcm96ZW5JbnB1dHMiOiBsZW4oQ09ORklHWyJzb3VyY2VJbnB1dHMiXSl9CgpkZWYgZ2l0X21ldGFkYXRhKCk6CiAgICByb290X2dpdCA9IGdpdChbInJldi1wYXJzZSIsICItLWFic29sdXRlLWdpdC1kaXIiXSkuZGVjb2RlKCJ1dGYtOCIsICJzdHJpY3QiKS5zdHJpcCgpCiAgICBuZWVkKHBhdGhsaWIuUGF0aChyb290X2dpdCkgPT0gUk9PVCAvICIuZ2l0IiBhbmQgbm90IChST09UIC8gIi5naXQiKS5pc19zeW1saW5rKCksICJSRUFMX0dJVF9ESVJFQ1RPUlkiKQogICAgaW5kZXhfcmF3ID0gZ2l0KFsicmV2LXBhcnNlIiwgIi0tZ2l0LXBhdGgiLCAiaW5kZXgiXSkuZGVjb2RlKCJ1dGYtOCIsICJzdHJpY3QiKS5zdHJpcCgpCiAgICBpbmRleCA9IHBhdGhsaWIuUGF0aChpbmRleF9yYXcpCiAgICBpZiBub3QgaW5kZXguaXNfYWJzb2x1dGUoKToKICAgICAgICBpbmRleCA9IFJPT1QgLyBpbmRleAogICAgbmVlZChpbmRleCA9PSBST09UIC8gIi5naXQiIC8gImluZGV4IiBhbmQgbm90IGluZGV4LmlzX3N5bWxpbmsoKSwgIlJFQUxfSU5ERVhfUEFUSCIpCiAgICByZWZzID0gZ2l0KFsiZm9yLWVhY2gtcmVmIiwgIi0tZm9ybWF0PSUocmVmbmFtZSkgJShvYmplY3RuYW1lKSJdKQogICAgc3RhdHVzID0gZ2l0KFsic3RhdHVzIiwgIi0tcG9yY2VsYWluPXYxIiwgIi16IiwgIi0tdW50cmFja2VkLWZpbGVzPWFsbCIsICItLWlnbm9yZS1zdWJtb2R1bGVzPW5vbmUiXSkKICAgIHVudHJhY2tlZCA9IGdpdChbImxzLWZpbGVzIiwgIi0tb3RoZXJzIiwgIi0tZXhjbHVkZS1zdGFuZGFyZCIsICIteiJdKQogICAgaGVhZCA9IGdpdChbInJldi1wYXJzZSIsICJIRUFEIl0pLmRlY29kZSgiYXNjaWkiLCAic3RyaWN0Iikuc3RyaXAoKQogICAgbmVlZChpc19zaGEoaGVhZCksICJIRUFEX0ZPUk1BVCIpCiAgICByZXR1cm4geyJoZWFkIjogaGVhZCwgImhlYWRGaWxlIjogaWRlbnRpdHkocmVhZF9yZWd1bGFyKFJPT1QgLyAiLmdpdCIgLyAiSEVBRCIsIDEwMjQpKSwKICAgICAgICAgICAgInJlZnNTaGEyNTYiOiBoYXNobGliLnNoYTI1NihyZWZzKS5oZXhkaWdlc3QoKSwgInJlZnNCeXRlcyI6IGxlbihyZWZzKSwKICAgICAgICAgICAgImluZGV4IjogaWRlbnRpdHkocmVhZF9yZWd1bGFyKGluZGV4LCAxNjc3NzIxNikpLCAiaW5kZXhNb2RlIjogc3RhdC5TX0lNT0RFKGluZGV4LnN0YXQoKS5zdF9tb2RlKSwKICAgICAgICAgICAgInN0YXR1cyI6IGJhc2U2NC5iNjRlbmNvZGUoc3RhdHVzKS5kZWNvZGUoImFzY2lpIiksCiAgICAgICAgICAgICJ1bnRyYWNrZWQiOiBiYXNlNjQuYjY0ZW5jb2RlKHVudHJhY2tlZCkuZGVjb2RlKCJhc2NpaSIpfQoKZGVmIG1ldGFkYXRhX2VxdWFsKGJlZm9yZSwgYWZ0ZXIsIGNoYW5nZWRfcmVhZG1lPUZhbHNlKToKICAgIGV4cGVjdGVkID0gZGljdChiZWZvcmUpCiAgICBpZiBjaGFuZ2VkX3JlYWRtZToKICAgICAgICBleHBlY3RlZFsic3RhdHVzIl0gPSBiYXNlNjQuYjY0ZW5jb2RlKCgiIE0gIiArIENPTkZJR1sicmVhZG1lIl1bInBhdGgiXSArICJcMCIpLmVuY29kZSgidXRmLTgiKSkuZGVjb2RlKCJhc2NpaSIpCiAgICBuZWVkKGFmdGVyID09IGV4cGVjdGVkLCAiR0lUX01FVEFEQVRBX0NIQU5HRUQiKQoKZGVmIGdyYXBoKGFjdHVhbCk6CiAgICBoZWFkID0gYWN0dWFsWyJoZWFkIl0KICAgIG5lZWQoZ2l0KFsicmV2LXBhcnNlIiwgIkhFQUQiXSkuZGVjb2RlKCJhc2NpaSIpLnN0cmlwKCkgPT0gaGVhZCwgIkNIRUNLT1VUX0hFQUQiKQogICAgbmVlZChnaXQoWyJzaG93IiwgIi1zIiwgIi0tZm9ybWF0PSVQIiwgaGVhZF0pLmRlY29kZSgiYXNjaWkiKS5zdHJpcCgpID09IENPTkZJR1sic291cmNlIl1bImNvbW1pdCJdLAogICAgICAgICAiUV9QQVJFTlQiKQogICAgbmVlZChnaXQoWyJyZXYtcGFyc2UiLCBoZWFkICsgIl57dHJlZX0iXSkuZGVjb2RlKCJhc2NpaSIpLnN0cmlwKCkgIT0gQ09ORklHWyJzb3VyY2UiXVsidHJlZSJdLCAiUV9UUkVFIikKICAgIG5lZWQoZ2l0KFsicmV2LXBhcnNlIiwgQ09ORklHWyJzb3VyY2UiXVsiY29tbWl0Il0gKyAiXnt0cmVlfSJdKS5kZWNvZGUoImFzY2lpIikuc3RyaXAoKSA9PSBDT05GSUdbInNvdXJjZSJdWyJ0cmVlIl0sCiAgICAgICAgICJSX1RSRUUiKQogICAgbmVlZChnaXQoWyJzaG93IiwgIi1zIiwgIi0tZm9ybWF0PSVQIiwgQ09ORklHWyJzb3VyY2UiXVsiY29tbWl0Il1dKS5kZWNvZGUoImFzY2lpIikuc3RyaXAoKSA9PSBDT05GSUdbImZyZWV6ZSJdWyJjb21taXQiXSwKICAgICAgICAgIlJfUEFSRU5UIikKICAgIG5lZWQoZ2l0KFsicmV2LXBhcnNlIiwgQ09ORklHWyJmcmVlemUiXVsiY29tbWl0Il0gKyAiXnt0cmVlfSJdKS5kZWNvZGUoImFzY2lpIikuc3RyaXAoKSA9PSBDT05GSUdbImZyZWV6ZSJdWyJ0cmVlIl0sCiAgICAgICAgICJGUkVFWkVfVFJFRSIpCiAgICBuZWVkKGdpdChbInNob3ciLCAiLXMiLCAiLS1mb3JtYXQ9JVAiLCBDT05GSUdbImZyZWV6ZSJdWyJjb21taXQiXV0pLmRlY29kZSgiYXNjaWkiKS5zdHJpcCgpID09IENPTkZJR1siZnJlZXplIl1bInBhcmVudCJdLAogICAgICAgICAiRlJFRVpFX1BBUkVOVCIpCiAgICBxX2RlbHRhID0gZ2l0KFsiZGlmZiIsICItLW5hbWUtc3RhdHVzIiwgIi16IiwgIi0tbm8tcmVuYW1lcyIsIENPTkZJR1sic291cmNlIl1bImNvbW1pdCJdLCBoZWFkLCAiLS0iXSkKICAgIG5lZWQocV9kZWx0YSA9PSAoIkFcMCIgKyBDT05GSUdbIndvcmtmbG93UGF0aCJdICsgIlwwIikuZW5jb2RlKCJ1dGYtOCIpLCAiUV9XUklURVJfUE9QVUxBVElPTiIpCiAgICByX2RlbHRhID0gZ2l0KFsiZGlmZiIsICItLW5hbWUtc3RhdHVzIiwgIi16IiwgIi0tbm8tcmVuYW1lcyIsIENPTkZJR1siZnJlZXplIl1bImNvbW1pdCJdLCBDT05GSUdbInNvdXJjZSJdWyJjb21taXQiXSwgIi0tIl0pCiAgICBuZWVkKHJfZGVsdGEgPT0gKCJNXDAiICsgQ09ORklHWyJyZWdpc3RyeSJdWyJwYXRoIl0gKyAiXDAiKS5lbmNvZGUoInV0Zi04IiksICJSX1dSSVRFUl9QT1BVTEFUSU9OIikKICAgIHRyZWUgPSBnaXQoWyJyZXYtcGFyc2UiLCBoZWFkICsgIl57dHJlZX0iXSkuZGVjb2RlKCJhc2NpaSIpLnN0cmlwKCkKICAgIG5lZWQoaXNfc2hhKHRyZWUpLCAiUV9UUkVFX0ZPUk1BVCIpCiAgICByZXR1cm4gdHJlZQoKY2xhc3MgTm9SZWRpcmVjdCh1cmxsaWIucmVxdWVzdC5IVFRQUmVkaXJlY3RIYW5kbGVyKToKICAgIGRlZiByZWRpcmVjdF9yZXF1ZXN0KHNlbGYsIHJlcSwgZnAsIGNvZGUsIG1zZywgaGVhZGVycywgbmV3dXJsKToKICAgICAgICByZXR1cm4gTm9uZQoKZGVmIGFwaV9nZXQocGF0aCwgYWxsb3dlZCk6CiAgICBuZWVkKE1PREUgPT0gInJ1biIgYW5kIHBhdGggaW4gYWxsb3dlZCBhbmQgQVVUSF9UT0tFTiwgIkFQSV9ST1VURV9PUl9UT0tFTiIpCiAgICByZXF1ZXN0ID0gdXJsbGliLnJlcXVlc3QuUmVxdWVzdCgiaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy8iICsgQ09ORklHWyJyZXBvc2l0b3J5Il0gKyBwYXRoLAogICAgICAgIGhlYWRlcnM9eyJBdXRob3JpemF0aW9uIjogIkJlYXJlciAiICsgQVVUSF9UT0tFTiwg"
+          name = "controller.part-002"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-003
+        id: part_controller_part_003
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-003
+          DATA = "IkFjY2VwdCI6ICJhcHBsaWNhdGlvbi92bmQuZ2l0aHViK2pzb24iLAogICAgICAgICAgICAgICAgICJBY2NlcHQtRW5jb2RpbmciOiAiaWRlbnRpdHkiLCAiWC1HaXRIdWItQXBpLVZlcnNpb24iOiAiMjAyMi0xMS0yOCIsCiAgICAgICAgICAgICAgICAgIlVzZXItQWdlbnQiOiAib3JjaGVzdHJhLWZyb3plbi1iYWNrZW5kLW5hdmlnYXRpb24ifSkKICAgIG9wZW5lciA9IHVybGxpYi5yZXF1ZXN0LmJ1aWxkX29wZW5lcih1cmxsaWIucmVxdWVzdC5Qcm94eUhhbmRsZXIoe30pLCBOb1JlZGlyZWN0KCkpCiAgICB0cnk6CiAgICAgICAgd2l0aCBwaGFzZShDT05GSUdbImxpbWl0cyJdWyJhcGlSZXF1ZXN0U2Vjb25kcyJdLCAiQVBJX1JFUVVFU1RfREVBRExJTkUiKToKICAgICAgICAgICAgd2l0aCBvcGVuZXIub3BlbihyZXF1ZXN0LCB0aW1lb3V0PUNPTkZJR1sibGltaXRzIl1bImFwaVJlcXVlc3RTZWNvbmRzIl0pIGFzIHJlc3BvbnNlOgogICAgICAgICAgICAgICAgbmVlZChyZXNwb25zZS5zdGF0dXMgPT0gMjAwIGFuZCByZXNwb25zZS5nZXR1cmwoKSA9PSByZXF1ZXN0LmZ1bGxfdXJsLCAiQVBJX1JFU1BPTlNFIikKICAgICAgICAgICAgICAgIG5lZWQocmVzcG9uc2UuaGVhZGVycy5nZXQoIkNvbnRlbnQtRW5jb2RpbmciLCAiaWRlbnRpdHkiKSA9PSAiaWRlbnRpdHkiLCAiQVBJX0VOQ09ESU5HIikKICAgICAgICAgICAgICAgIHJhdyA9IHJlc3BvbnNlLnJlYWQoQ09ORklHWyJsaW1pdHMiXVsiYXBpUmVzcG9uc2VCeXRlcyJdICsgMSkKICAgICAgICAgICAgICAgIG5lZWQobGVuKHJhdykgPD0gQ09ORklHWyJsaW1pdHMiXVsiYXBpUmVzcG9uc2VCeXRlcyJdLCAiQVBJX1JFU1BPTlNFX1NJWkUiKQogICAgICAgIHJldHVybiBzdHJpY3RfanNvbihyYXcpCiAgICBleGNlcHQgRmFpbHVyZToKICAgICAgICByYWlzZQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICByYWlzZSBGYWlsdXJlKCJBUElfUkVRVUVTVF9GQUlMRUQiKSBmcm9tIE5vbmUKCmRlZiBhcGlfaWRlbnRpdHkoYWN0dWFsLCBxX3RyZWUpOgogICAgcnVuID0gc3RyKGFjdHVhbFsicnVuSWQiXSkKICAgIGF0dGVtcHQgPSBzdHIoYWN0dWFsWyJhdHRlbXB0Il0pCiAgICBxX3BhdGggPSAiL2dpdC9jb21taXRzLyIgKyBhY3R1YWxbImhlYWQiXQogICAgcl9wYXRoID0gIi9naXQvY29tbWl0cy8iICsgQ09ORklHWyJzb3VyY2UiXVsiY29tbWl0Il0KICAgIGZfcGF0aCA9ICIvZ2l0L2NvbW1pdHMvIiArIENPTkZJR1siZnJlZXplIl1bImNvbW1pdCJdCiAgICBydW5fcGF0aCA9ICIvYWN0aW9ucy9ydW5zLyIgKyBydW4gKyAiL2F0dGVtcHRzLyIgKyBhdHRlbXB0CiAgICBqb2JzX3BhdGggPSBydW5fcGF0aCArICIvam9icz9wZXJfcGFnZT0xMDAiCiAgICBhbGxvd2VkID0ge3FfcGF0aCwgcl9wYXRoLCBmX3BhdGgsIHJ1bl9wYXRoLCBqb2JzX3BhdGh9CiAgICB3aXRoIHBoYXNlKENPTkZJR1sibGltaXRzIl1bImFwaVNlY29uZHMiXSwgIkFQSV9NRVRBREFUQV9ERUFETElORSIpOgogICAgICAgIGZvciBwYXRoLCBzaGEsIHBhcmVudCwgdHJlZSBpbiAoCiAgICAgICAgICAgIChxX3BhdGgsIGFjdHVhbFsiaGVhZCJdLCBDT05GSUdbInNvdXJjZSJdWyJjb21taXQiXSwgcV90cmVlKSwKICAgICAgICAgICAgKHJfcGF0aCwgQ09ORklHWyJzb3VyY2UiXVsiY29tbWl0Il0sIENPTkZJR1siZnJlZXplIl1bImNvbW1pdCJdLCBDT05GSUdbInNvdXJjZSJdWyJ0cmVlIl0pLAogICAgICAgICAgICAoZl9wYXRoLCBDT05GSUdbImZyZWV6ZSJdWyJjb21taXQiXSwgQ09ORklHWyJmcmVlemUiXVsicGFyZW50Il0sIENPTkZJR1siZnJlZXplIl1bInRyZWUiXSkpOgogICAgICAgICAgICBpdGVtID0gYXBpX2dldChwYXRoLCBhbGxvd2VkKQogICAgICAgICAgICBuZWVkKGl0ZW1bInNoYSJdID09IHNoYSBhbmQgaXRlbVsidHJlZSJdWyJzaGEiXSA9PSB0cmVlCiAgICAgICAgICAgICAgICAgYW5kIFtlbnRyeVsic2hhIl0gZm9yIGVudHJ5IGluIGl0ZW1bInBhcmVudHMiXV0gPT0gW3BhcmVudF0sICJBUElfQ09NTUlUX0JJTkRJTkciKQogICAgICAgIHJ1bl9kYXRhID0gYXBpX2dldChydW5fcGF0aCwgYWxsb3dlZCkKICAgICAgICBuZWVkKHJ1bl9kYXRhWyJpZCJdID09IGFjdHVhbFsicnVuSWQiXSBhbmQgcnVuX2RhdGFbInJ1bl9hdHRlbXB0Il0gPT0gYWN0dWFsWyJhdHRlbXB0Il0KICAgICAgICAgICAgIGFuZCBydW5fZGF0YVsiaGVhZF9zaGEiXSA9PSBhY3R1YWxbImhlYWQiXSBhbmQgcnVuX2RhdGFbImhlYWRfYnJhbmNoIl0gPT0gQ09ORklHWyJicmFuY2giXQogICAgICAgICAgICAgYW5kIHJ1bl9kYXRhWyJwYXRoIl0gPT0gQ09ORklHWyJ3b3JrZmxvd1BhdGgiXSBhbmQgcnVuX2RhdGFbImV2ZW50Il0gPT0gInB1c2giCiAgICAgICAgICAgICBhbmQgcnVuX2RhdGFbInN0YXR1cyJdID09ICJpbl9wcm9ncmVzcyIKICAgICAgICAgICAgIGFuZCBydW5fZGF0YVsicmVwb3NpdG9yeSJdWyJmdWxsX25hbWUiXSA9PSBDT05GSUdbInJlcG9zaXRvcnkiXQogICAgICAgICAgICAgYW5kIHJ1bl9kYXRhWyJoZWFkX3JlcG9zaXRvcnkiXVsiZnVsbF9uYW1lIl0gPT0gQ09ORklHWyJyZXBvc2l0b3J5Il0sICJBUElfUlVOX0JJTkRJTkciKQogICAgICAgIGpvYnMgPSBhcGlfZ2V0KGpvYnNfcGF0aCwgYWxsb3dlZCkKICAgICAgICBuZWVkKGpvYnNbInRvdGFsX2NvdW50Il0gPT0gMSBhbmQgbGVuKGpvYnNbImpvYnMiXSkgPT0gMSwgIkFQSV9KT0JfUE9QVUxBVElPTiIpCiAgICAgICAgam9iID0gam9ic1siam9icyJdWzBdCiAgICAgICAgbmVlZChpbnRlZ2VyKGpvYlsiaWQiXSkgYW5kIGpvYlsiaWQiXSA+IDAgYW5kIGpvYlsibmFtZSJdID09IENPTkZJR1siam9iTmFtZSJdCiAgICAgICAgICAgICBhbmQgam9iWyJydW5faWQiXSA9PSBhY3R1YWxbInJ1bklkIl0gYW5kIGpvYlsicnVuX2F0dGVtcHQiXSA9PSBhY3R1YWxbImF0dGVtcHQiXQogICAgICAgICAgICAgYW5kIGpvYlsiaGVhZF9zaGEiXSA9PSBhY3R1YWxbImhlYWQiXSBhbmQgam9iWyJzdGF0dXMiXSA9PSAiaW5fcHJvZ3Jlc3MiCiAgICAgICAgICAgICBhbmQgInVidW50dS0yNC4wNCIgaW4gam9iWyJsYWJlbHMiXSwgIkFQSV9KT0JfQklORElORyIpCiAgICAgICAgcGF0aCA9ICIvYWN0aW9ucy9qb2JzLyIgKyBzdHIoam9iWyJpZCJdKQogICAgICAgIGFsbG93ZWQuYWRkKHBhdGgpCiAgICAgICAgYWdhaW4gPSBhcGlfZ2V0KHBhdGgsIGFsbG93ZWQpCiAgICAgICAgbmVlZChhZ2FpblsiaWQiXSA9PSBqb2JbImlkIl0gYW5kIGFnYWluWyJydW5faWQiXSA9PSBhY3R1YWxbInJ1bklkIl0KICAgICAgICAgICAgIGFuZCBhZ2FpblsicnVuX2F0dGVtcHQiXSA9PSBhY3R1YWxbImF0dGVtcHQiXSBhbmQgYWdhaW5bImhlYWRfc2hhIl0gPT0gYWN0dWFsWyJoZWFkIl0KICAgICAgICAgICAgIGFuZCBhZ2FpblsibmFtZSJdID09IENPTkZJR1siam9iTmFtZSJdLCAiQVBJX0pPQl9SRUJJTkRJTkciKQogICAgICAgIHJldHVybiB7InJ1bklkIjogYWN0dWFsWyJydW5JZCJdLCAiYXR0ZW1wdCI6IGFjdHVhbFsiYXR0ZW1wdCJdLCAiam9iSWQiOiBqb2JbImlkIl0sCiAgICAgICAgICAgICAgICAiaGVhZCI6IGFjdHVhbFsiaGVhZCJdLCAidHJlZSI6IHFfdHJlZSwgIndvcmtmbG93UGF0aCI6IENPTkZJR1sid29ya2Zsb3dQYXRoIl0sCiAgICAgICAgICAgICAgICAid29ya2Zsb3dOYW1lIjogQ09ORklHWyJ3b3JrZmxvd05hbWUiXSwgImpvYk5hbWUiOiBDT05GSUdbImpvYk5hbWUiXSwKICAgICAgICAgICAgICAgICJldmVudCI6ICJwdXNoIiwgImJyYW5jaCI6IENPTkZJR1siYnJhbmNoIl0sICJvcGVyYXRpbmdTeXN0ZW0iOiAidWJ1bnR1LTI0LjA0In0KCmRlZiByZWdpc3RyeV9pbnZlcnNlKCk6CiAgICByYXcgPSByZWFkX3JlZ3VsYXIocGF0aF9pbl9jaGVja291dChDT05GSUdbInJlZ2lzdHJ5Il1bInBhdGgiXSksIDY1NTM2KQogICAgbmVlZChpZGVudGl0eShyYXcpID09IENPTkZJR1sicmVnaXN0cnkiXVsicG9zdGltYWdlIl0sICJSRUdJU1RSWV9QT1NUSU1BR0UiKQogICAgc291cmNlID0gc3RyaWN0X2pzb24ocmF3KQogICAgbmVlZChzb3VyY2VbInBhY2thZ2VzIl1bImNvcmUiXVsiZG9tYWlucyJdWyJiYWNrZW5kLXRvb2xraXQiXVsidGFyZ2V0Il0gPT0gQ09ORklHWyJyZWdpc3RyeSJdWyJhZnRlciJdLAogICAgICAgICAiUkVHSVNUUllfVEFSR0VUIikKICAgIHF1b3RlZF9hZnRlciA9IGpzb24uZHVtcHMoQ09ORklHWyJyZWdpc3RyeSJdWyJhZnRlciJdLCBlbnN1cmVfYXNjaWk9RmFsc2UpLmVuY29kZSgidXRmLTgiKQogICAgcXVvdGVkX2JlZm9yZSA9IGpzb24uZHVtcHMoQ09ORklHWyJyZWdpc3RyeSJdWyJiZWZvcmUiXSwgZW5zdXJlX2FzY2lpPUZhbHNlKS5lbmNvZGUoInV0Zi04IikKICAgIG5lZWQocmF3LmNvdW50KHF1b3RlZF9hZnRlcikgPT0gMSBhbmQgaWRlbnRpdHkocmF3LnJlcGxhY2UocXVvdGVkX2FmdGVyLCBxdW90ZWRfYmVmb3JlLCAxKSkgPT0KICAgICAgICAgQ09ORklHWyJyZWdpc3RyeSJdWyJwcmVpbWFnZSJdLCAiUkVHSVNUUllfV0hPTEVfSU5WRVJTRSIpCiAgICByZXR1cm4gVHJ1ZQoKZGVmIHJlYWRtZV9pbnZlcnNlKG9yaWdpbmFsLCBnZW5lcmF0ZWQpOgogICAgbmVlZChpZGVudGl0eShvcmlnaW5hbCkgPT0gQ09ORklHWyJyZWFkbWUiXVsicHJlaW1hZ2UiXSwgIlJFQURNRV9QUkVJTUFHRSIpCiAgICBuZWVkKDAgPCBsZW4oZ2VuZXJhdGVkKSA8PSBDT05GSUdbImxpbWl0cyJdWyJyZWFkbWVCeXRlcyJdLCAiUkVBRE1FX09VVFBVVF9TSVpFIikKICAgIGJlZm9yZSA9IENPTkZJR1sicmVnaXN0cnkiXVsiYmVmb3JlIl0uZW5jb2RlKCJ1dGYtOCIpCiAgICBhZnRlciA9IENPTkZJR1sicmVnaXN0cnkiXVsiYWZ0ZXIiXS5lbmNvZGUoInV0Zi04IikKICAgIG5lZWQob3JpZ2luYWwuY291bnQoYmVmb3JlKSA9PSAxIGFuZCBnZW5lcmF0ZWQuY291bnQoYWZ0ZXIpID09IDEgYW5kIG9yaWdpbmFsICE9IGdlbmVyYXRlZAogICAgICAgICBhbmQgZ2VuZXJhdGVkLnJlcGxhY2UoYWZ0ZXIsIGJlZm9yZSwgMSkgPT0gb3JpZ2luYWwsICJSRUFETUVfV0hPTEVfSU5WRVJTRSIpCiAgICBvbGRfbGluZXMgPSBvcmlnaW5hbC5kZWNvZGUoInV0Zi04IiwgInN0cmljdCIpLnNwbGl0bGluZXMoa2VlcGVuZHM9VHJ1ZSkKICAgIG5ld19saW5lcyA9IGdlbmVyYXRlZC5kZWNvZGUoInV0Zi04IiwgInN0cmljdCIpLnNwbGl0bGluZXMoa2VlcGVuZHM9VHJ1ZSkKICAgIG5lZWQobGVuKG9sZF9saW5lcykgPT0gbGVuKG5ld19saW5lcyksICJSRUFETUVfTElORV9QT1BVTEFUSU9OIikKICAgIGRpZmZlcmVuY2VzID0gWyhpICsgMSwgb2xkLCBuZXcpIGZvciBpLCAob2xkLCBuZXcpIGluIGVudW1lcmF0ZSh6aXAob2xkX2xpbmVzLCBuZXdfbGluZXMpKSBpZiBvbGQgIT0gbmV3XQogICAgbmVlZChsZW4oZGlmZmVyZW5jZXMpID09IDEgYW5kIGRpZmZlcmVuY2VzWzBdWzFdLnJzdHJpcCgiXG4iKSA9PSBDT05GSUdbInJlYWRtZSJdWyJiZWZvcmVMaW5lIl0sCiAgICAgICAgICJSRUFETUVfUk9XX0RFTFRBIikKICAgIGxpbmUsIG9sZCwgbmV3ID0gZGlmZmVyZW5jZXNbMF0KICAgIG5lZWQobGVuKG9sZC5lbmNvZGUoInV0Zi04IikpIDw9IDEwMjQgYW5kIGxlbihuZXcuZW5jb2RlKCJ1dGYtOCIpKSA8PSAxMDI0LCAiUkVBRE1FX1JPV19TSVpFIikKICAgIHJldHVybiB7ImxpbmUiOiBsaW5lLCAiYmVmb3JlIjogb2xkLnJzdHJpcCgiXG4iKSwgImFmdGVyIjogbmV3LnJzdHJpcCgiXG4iKSwgIndob2xlSW52ZXJzZSI6IFRydWV9CgpkZWYgdG9vbGNoYWlucygpOgogICAgdmVyc2lvbnMgPSB7InB5dGhvbiI6ICIuIi5qb2luKHN0cih4KSBmb3IgeCBpbiBzeXMudmVyc2lvbl9pbmZvWzozXSl9CiAgICBmb3Iga2V5LCBhcmd2IGluICgoImJ1biIsIFsiYnVuIiwgIi0tdmVyc2lvbiJdKSwgKCJub2RlIiwgWyJub2RlIiwgIi0tdmVyc2lvbiJdKSk6CiAgICAgICAgcmF3LCBfZXJyLCBfcmVzdWx0ID0gZXhlY3V0ZShhcmd2LCAidG9vbGNoYWluLSIgKyBrZXksIDEwKQogICAgICAgIHZhbHVlID0gcmF3LmRlY29kZSgiYXNjaWkiLCAic3RyaWN0Iikuc3RyaXAoKQogICAgICAgIG5lZWQodmFsdWUgPT0gQ09ORklHWyJ0b29sY2hhaW4iXVtrZXldLCAiVE9PTENIQUlOX1ZFUlNJT04iKQogICAgICAgIHZlcnNpb25zW2tleV0gPSB2YWx1ZQogICAgbmVlZChzeXMudmVyc2lvbl9pbmZvWzoyXSA9PSB0dXBsZShDT05GSUdbInRvb2xjaGFpbiJdWyJweXRob24iXSksICJUT09MQ0hBSU5fUFlUSE9OIikKICAgIHJldHVybiB2ZXJzaW9ucwoKUFVCTElDX1NUQUdFUyA9IGZyb3plbnNldCgoIkJPT1RTVFJBUCIsICJTT1VSQ0VfQURNSVNTSU9OIiwgIlRPT0xDSEFJTiIsICJSVU5USU1FX0lERU5USVRZIiwKICAgICJXUklURV9QUk9EVUNFUiIsICJWQUxJREFURV9XUklURSIsICJDSEVDS19QUk9EVUNFUiIsICJWQUxJREFURV9DSEVDSyIsICJGSU5BTElaQVRJT04iLAogICAgIlJFU1RPUkFUSU9OIiwgIlBVQkxJQ19QUk9KRUNUSU9OIiwgIk1BVEVSSUFMSVpBVElPTiIpKQoKZGVmIGNoZWNrX2ZpcnN0KHZhbHVlKToKICAgIG5lZWQodmFsdWUgaXMgTm9uZSBvciAoaXNpbnN0YW5jZSh2YWx1ZSwgZGljdCkgYW5kIHNldCh2YWx1ZSkgPT0geyJzdGFnZSIsICJjb2RlIn0KICAgICAgICAgYW5kIHZhbHVlWyJzdGFnZSJdIGluIFBVQkxJQ19TVEFHRVMgYW5kIHZhbHVlWyJjb2RlIl0gaW4gUFVCTElDX0ZBSUxVUkVTKSwgIkZJUlNUX0ZBSUxVUkVfU0NIRU1BIikKICAgIHJldHVybiB2YWx1ZQoKZGVmIGNoZWNrX2NvbW1hbmRzKHZhbHVlcyk6CiAgICBuZWVkKGlzaW5zdGFuY2UodmFsdWVzLCBsaXN0KSBhbmQgbGVuKHZhbHVlcykgPD0gMiwgIkNPTU1BTkRfUkVDT1JEX1BPUFVMQVRJT04iKQogICAga2V5cyA9IHsia2luZCIsICJleGl0Q29kZSIsICJleHBlY3RlZEV4aXRDb2RlIiwgInN0ZG91dEJ5dGVzIiwgInN0ZGVyckJ5dGVzIiwgInRpbWVkT3V0IiwKICAgICAgICAgICAgIm91dHB1dExpbWl0IiwgImdyb3VwRXhpdGVkIiwgImR1cmF0aW9uTXMifQogICAgZm9yIGluZGV4LCBpdGVtIGluIGVudW1lcmF0ZSh2YWx1ZXMpOgogICAgICAgIG5lZWQoaXNpbnN0YW5jZShpdGVtLCBkaWN0KSBhbmQgc2V0KGl0ZW0pID09IGtleXMgYW5kIGl0ZW1bImtpbmQiXSA9PSAoIndyaXRlIiwgImNoZWNrIilbaW5kZXhdCiAgICAgICAgICAgICBhbmQgaXRlbVsiZXhwZWN0ZWRFeGl0Q29kZSJdID09IDAKICAgICAgICAgICAgIGFuZCAoaXRlbVsiZXhpdENvZGUiXSBpcyBOb25lIG9yIChpbnRlZ2VyKGl0ZW1bImV4aXRDb2RlIl0pIGFuZCAtMTI4IDw9IGl0ZW1bImV4aXRDb2RlIl0gPD0gMjU1KSkKICAgICAgICAgICAgIGFuZCBhbGwodHlwZShpdGVtW2tleV0pIGlzIGJvb2wgZm9yIGtleSBpbiAoInRpbWVkT3V0IiwgIm91dHB1dExpbWl0IiwgImdyb3VwRXhpdGVkIikpCiAgICAgICAgICAgICBhbmQgYWxsKGludGVnZXIoaXRlbVtrZXldKSBhbmQgaXRlbVtrZXldID49IDAgZm9yIGtleSBpbiAoInN0ZG91dEJ5dGVzIiwgInN0ZGVyckJ5dGVzIiwgImR1cmF0aW9uTXMiKSkKICAgICAgICAgICAgIGFuZCBpdGVtWyJzdGRvdXRCeXRlcyJdICsgaXRlbVsic3RkZXJyQnl0ZXMiXSA8PSBDT05GSUdbImxpbWl0cyJdWyJjb21iaW5lZENvbW1hbmRCeXRlcyJdICsgMQogICAgICAgICAgICAgYW5kIGl0ZW1bImR1cmF0aW9uTXMiXSA8PSAzNjAwMDAsICJDT01NQU5EX1JFQ09SRF9TQ0hFTUEiKQogICAgcmV0dXJuIHZhbHVlcwoKZGVmIGNvbW1hbmRzX3Bhc3ModmFsdWVzKToKICAgIHJldHVybiBsZW4odmFsdWVzKSA9PSAyIGFuZCBhbGwoaXRlbVsiZXhpdENvZGUiXSA9PSAwIGFuZCBpdGVtWyJleHBlY3RlZEV4aXRDb2RlIl0gPT0gMAogICAgICAgIGFuZCBpdGVtWyJncm91cEV4aXRlZCJdIGFuZCBub3QgaXRlbVsidGltZWRPdXQiXSBhbmQgbm90IGl0ZW1bIm91dHB1dExpbWl0Il0KICAgICAgICBhbmQgaXRlbVsiZHVyYXRpb25NcyJdIDw9IENPTkZJR1sibGltaXRzIl1bImNvbW1hbmRTZWNvbmRzIl0gKiAxMDAwCiAgICAgICAgZm9yIGl0ZW0gaW4gdmFsdWVzKQoKZGVmIGNoZWNrX3N0YXRlKHZhbHVlLCBhY3R1YWwpOgogICAga2V5cyA9IHsic2NoZW1hVmVyc2lvbiIsICJhY3R1YWwiLCAic3RhZ2UiLCAiZmlyc3RGYWlsdXJlIiwgImFkbWl0dGVkIiwgImV4ZWN1dGlvbkZpbmlzaGVkIiwKICAgICAgICAgICAgInJlZ2lzdHJ5SW52ZXJzZSIsICJydW50aW1lIiwgInRvb2xjaGFpbiIsICJjb21tYW5kcyIsICJnZW5lcmF0ZWQiLCAicm93RGVsdGEiLAogICAgICAgICAgICAiZ2VuZXJhdGVkVmFsaWRhdGVkIiwgImFmdGVyIn0KICAgIG5lZWQoaXNpbnN0YW5jZSh2YWx1ZSwgZGljdCkgYW5kIHNldCh2YWx1ZSkgPT0ga2V5cyBhbmQgdmFsdWVbInNjaGVtYVZlcnNpb24iXSA9PSAxCiAgICAgICAgIGFuZCB2YWx1ZVsiYWN0dWFsIl0gPT0gYWN0dWFsIGFuZCB2YWx1ZVsic3RhZ2UiXSBpbiBQVUJMSUNfU1RBR0VTCiAgICAgICAgIGFuZCBhbGwodHlwZSh2YWx1ZVtrZXldKSBpcyBib29sIGZvciBrZXkgaW4gKCJhZG1pdHRlZCIsICJleGVjdXRpb25GaW5pc2hlZCIsICJyZWdpc3RyeUludmVyc2UiLCAiZ2VuZXJhdGVkVmFsaWRhdGVkIikpLAogICAgICAgICAiUlVOX1NUQVRFX1NDSEVNQSIpCiAgICBjaGVja19maXJzdCh2YWx1ZVsiZmlyc3RGYWlsdXJlIl0pCiAgICBjaGVja19jb21tYW5kcyh2YWx1ZVsiY29tbWFuZHMiXSkKICAgIGlmIHZhbHVlWyJydW50aW1lIl0gaXMgbm90IE5vbmU6CiAgICAgICAgcnVudGltZSA9IHZhbHVlWyJydW50aW1lIl0KICAgICAgICBuZWVkKHNldChydW50aW1lKSA9PSB7InJ1bklkIiwgImF0dGVtcHQiLCAiam9iSWQiLCAiaGVhZCIsICJ0cmVlIiwgIndvcmtmbG93UGF0aCIsICJ3b3JrZmxvd05hbWUiLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiam9iTmFtZSIsICJldmVudCIsICJicmFuY2giLCAib3BlcmF0aW5nU3lzdGVtIn0KICAgICAgICAgICAgIGFuZCBydW50aW1lWyJy"
+          name = "controller.part-003"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-004
+        id: part_controller_part_004
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-004
+          DATA = "dW5JZCJdID09IGFjdHVhbFsicnVuSWQiXSBhbmQgcnVudGltZVsiYXR0ZW1wdCJdID09IGFjdHVhbFsiYXR0ZW1wdCJdCiAgICAgICAgICAgICBhbmQgcnVudGltZVsiaGVhZCJdID09IGFjdHVhbFsiaGVhZCJdIGFuZCBpc19zaGEocnVudGltZVsidHJlZSJdKQogICAgICAgICAgICAgYW5kIGludGVnZXIocnVudGltZVsiam9iSWQiXSkgYW5kIHJ1bnRpbWVbImpvYklkIl0gPiAwCiAgICAgICAgICAgICBhbmQgcnVudGltZVsid29ya2Zsb3dQYXRoIl0gPT0gQ09ORklHWyJ3b3JrZmxvd1BhdGgiXQogICAgICAgICAgICAgYW5kIHJ1bnRpbWVbIndvcmtmbG93TmFtZSJdID09IENPTkZJR1sid29ya2Zsb3dOYW1lIl0gYW5kIHJ1bnRpbWVbImpvYk5hbWUiXSA9PSBDT05GSUdbImpvYk5hbWUiXQogICAgICAgICAgICAgYW5kIHJ1bnRpbWVbImV2ZW50Il0gPT0gInB1c2giIGFuZCBydW50aW1lWyJicmFuY2giXSA9PSBDT05GSUdbImJyYW5jaCJdCiAgICAgICAgICAgICBhbmQgcnVudGltZVsib3BlcmF0aW5nU3lzdGVtIl0gPT0gInVidW50dS0yNC4wNCIsICJSVU5fTUVUQURBVEFfU0NIRU1BIikKICAgIGlmIHZhbHVlWyJ0b29sY2hhaW4iXSBpcyBub3QgTm9uZToKICAgICAgICB2ZXJzaW9ucyA9IHZhbHVlWyJ0b29sY2hhaW4iXQogICAgICAgIG5lZWQoc2V0KHZlcnNpb25zKSA9PSB7ImJ1biIsICJub2RlIiwgInB5dGhvbiJ9IGFuZCB2ZXJzaW9uc1siYnVuIl0gPT0gQ09ORklHWyJ0b29sY2hhaW4iXVsiYnVuIl0KICAgICAgICAgICAgIGFuZCB2ZXJzaW9uc1sibm9kZSJdID09IENPTkZJR1sidG9vbGNoYWluIl1bIm5vZGUiXQogICAgICAgICAgICAgYW5kIGlzaW5zdGFuY2UodmVyc2lvbnNbInB5dGhvbiJdLCBzdHIpCiAgICAgICAgICAgICBhbmQgcmUuZnVsbG1hdGNoKCIzXFwuMTJcXC5bMC05XXsxLDV9IiwgdmVyc2lvbnNbInB5dGhvbiJdKSBpcyBub3QgTm9uZSwgIlRPT0xDSEFJTl9TQ0hFTUEiKQogICAgcmV0dXJuIHZhbHVlCgpkZWYgYXJtX3JlY29yZChhY3R1YWwsIGJhc2VsaW5lX3JhdywgbW9kZSk6CiAgICByZXR1cm4geyJzY2hlbWFWZXJzaW9uIjogMSwgImhlYWQiOiBhY3R1YWxbImhlYWQiXSwgInJ1bklkIjogYWN0dWFsWyJydW5JZCJdLCAiYXR0ZW1wdCI6IGFjdHVhbFsiYXR0ZW1wdCJdLAogICAgICAgICAgICAiYmFzZWxpbmVTaGEyNTYiOiBoYXNobGliLnNoYTI1NihiYXNlbGluZV9yYXcpLmhleGRpZ2VzdCgpLAogICAgICAgICAgICAicmVhZG1lIjogQ09ORklHWyJyZWFkbWUiXVsicHJlaW1hZ2UiXSwgInBoeXNpY2FsTW9kZSI6IG1vZGV9CgpkZWYgcnVuKCk6CiAgICBnbG9iYWwgQ1VSUkVOVF9TVEFHRQogICAgYWN0dWFsLCBfY29tcGxldGUgPSBvd24oInJ1biIpCiAgICBzdGF0ZSA9IHsic2NoZW1hVmVyc2lvbiI6IDEsICJhY3R1YWwiOiBhY3R1YWwsICJzdGFnZSI6IENVUlJFTlRfU1RBR0UsICJmaXJzdEZhaWx1cmUiOiBOb25lLAogICAgICAgICAgICAgImFkbWl0dGVkIjogRmFsc2UsICJleGVjdXRpb25GaW5pc2hlZCI6IEZhbHNlLCAicmVnaXN0cnlJbnZlcnNlIjogRmFsc2UsICJydW50aW1lIjogTm9uZSwKICAgICAgICAgICAgICJ0b29sY2hhaW4iOiBOb25lLCAiY29tbWFuZHMiOiBbXSwgImdlbmVyYXRlZCI6IE5vbmUsICJyb3dEZWx0YSI6IE5vbmUsCiAgICAgICAgICAgICAiZ2VuZXJhdGVkVmFsaWRhdGVkIjogRmFsc2UsICJhZnRlciI6IE5vbmV9CiAgICBkZWYgc2F2ZShmaW5pc2hlZD1GYWxzZSwgZmlsZW5hbWU9InN0YXRlLmpzb24iKToKICAgICAgICBzdGF0ZVsic3RhZ2UiXSA9IENVUlJFTlRfU1RBR0UKICAgICAgICBzdGF0ZVsiZmlyc3RGYWlsdXJlIl0gPSBGSVJTVAogICAgICAgIHN0YXRlWyJjb21tYW5kcyJdID0gUFVCTElDX0NPTU1BTkRTCiAgICAgICAgc3RhdGVbImV4ZWN1dGlvbkZpbmlzaGVkIl0gPSBmaW5pc2hlZAogICAgICAgIGF0b21pYyhmaWxlbmFtZSwgcGFja2VkKHN0YXRlKSkKICAgIHRyeToKICAgICAgICBDVVJSRU5UX1NUQUdFID0gIlNPVVJDRV9BRE1JU1NJT04iCiAgICAgICAgbmVlZChub3QgKE9XTiAvICJhcm1lZC5qc29uIikuZXhpc3RzKCkgYW5kIG5vdCAoT1dOIC8gImJhc2VsaW5lLmpzb24iKS5leGlzdHMoKQogICAgICAgICAgICAgYW5kIG5vdCAoT1dOIC8gInN0YXRlLmpzb24iKS5leGlzdHMoKSwgIlNJTkdMRV9JTlZPQ0FUSU9OIikKICAgICAgICBlbnN1cmVfdGVtcF9kaXJlY3RvcnkoKQogICAgICAgIG5lZWQobm90IGxpc3QoKE9XTiAvICJwcm9jZXNzLXRtcCIpLml0ZXJkaXIoKSksICJQUk9DRVNTX1RFTVBfUE9QVUxBVElPTiIpCiAgICAgICAgc2F2ZSgpCiAgICAgICAgbmVlZChvcy5lbnZpcm9uLmdldCgiR0lUSFVCX0VWRU5UX05BTUUiKSA9PSAicHVzaCIKICAgICAgICAgICAgIGFuZCBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1JFRiIpID09ICJyZWZzL2hlYWRzLyIgKyBDT05GSUdbImJyYW5jaCJdCiAgICAgICAgICAgICBhbmQgb3MuZW52aXJvbi5nZXQoIkdJVEhVQl9KT0IiKSA9PSBDT05GSUdbImpvYklkIl0KICAgICAgICAgICAgIGFuZCBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1dPUktGTE9XIikgPT0gQ09ORklHWyJ3b3JrZmxvd05hbWUiXQogICAgICAgICAgICAgYW5kIG9zLmVudmlyb24uZ2V0KCJHSVRIVUJfV09SS0ZMT1dfU0hBIikgPT0gYWN0dWFsWyJoZWFkIl0KICAgICAgICAgICAgIGFuZCBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1dPUktGTE9XX1JFRiIpID09CiAgICAgICAgICAgICAgICAgQ09ORklHWyJyZXBvc2l0b3J5Il0gKyAiLyIgKyBDT05GSUdbIndvcmtmbG93UGF0aCJdICsgIkByZWZzL2hlYWRzLyIgKyBDT05GSUdbImJyYW5jaCJdLAogICAgICAgICAgICAgIldPUktGTE9XX0VOVklST05NRU5UIikKICAgICAgICBxX3RyZWUgPSBncmFwaChhY3R1YWwpCiAgICAgICAgZW50cmllcyA9IHRyZWVfZW50cmllcyhxX3RyZWUpCiAgICAgICAgYmVmb3JlX21ldGFkYXRhID0gZ2l0X21ldGFkYXRhKCkKICAgICAgICBuZWVkKGJlZm9yZV9tZXRhZGF0YVsiaGVhZCJdID09IGFjdHVhbFsiaGVhZCJdIGFuZCBiZWZvcmVfbWV0YWRhdGFbInN0YXR1cyJdID09ICIiCiAgICAgICAgICAgICBhbmQgYmVmb3JlX21ldGFkYXRhWyJ1bnRyYWNrZWQiXSA9PSAiIiwgIlNPVVJDRV9OT1RfQ0xFQU4iKQogICAgICAgIGJlZm9yZV9jaGVja291dCA9IGNoZWNrb3V0X3NuYXBzaG90KGVudHJpZXMpCiAgICAgICAgc3RhdGVbInJlZ2lzdHJ5SW52ZXJzZSJdID0gcmVnaXN0cnlfaW52ZXJzZSgpCiAgICAgICAgYWxpYXNlc19yYXcgPSBzdHJpY3RfanNvbihyZWFkX3JlZ3VsYXIocGF0aF9pbl9jaGVja291dCgic2NyaXB0L21vZHVsZS1yZWdpc3RyeS5qc29uIiksIDgxOTIpKQogICAgICAgIGFsaWFzZXMgPSBzb3J0ZWQoKHsiYWxpYXMiOiBpdGVtWyJhbGlhcyJdLCAicGF0aCI6IGl0ZW1bInBhdGgiXX0gZm9yIGl0ZW0gaW4gYWxpYXNlc19yYXdbIm1vZHVsZXMiXSksCiAgICAgICAgICAgICAgICAgICAgICAgICBrZXk9bGFtYmRhIGl0ZW06IGl0ZW1bImFsaWFzIl0pCiAgICAgICAgbmVlZChhbGlhc2VzID09IHNvcnRlZChDT05GSUdbIndvcmtzcGFjZUFsaWFzZXMiXSwga2V5PWxhbWJkYSBpdGVtOiBpdGVtWyJhbGlhcyJdKQogICAgICAgICAgICAgYW5kIGxlbihhbGlhc2VzKSA9PSAzNCwgIldPUktTUEFDRV9BTElBU19CSU5ESU5HIikKICAgICAgICBvcmlnaW5hbCA9IHJlYWRfcmVndWxhcihwYXRoX2luX2NoZWNrb3V0KENPTkZJR1sicmVhZG1lIl1bInBhdGgiXSksIENPTkZJR1sibGltaXRzIl1bInJlYWRtZUJ5dGVzIl0pCiAgICAgICAgbmVlZChpZGVudGl0eShvcmlnaW5hbCkgPT0gQ09ORklHWyJyZWFkbWUiXVsicHJlaW1hZ2UiXSwgIlJFQURNRV9QUkVJTUFHRSIpCiAgICAgICAgQ1VSUkVOVF9TVEFHRSA9ICJUT09MQ0hBSU4iCiAgICAgICAgc3RhdGVbInRvb2xjaGFpbiJdID0gdG9vbGNoYWlucygpCiAgICAgICAgQ1VSUkVOVF9TVEFHRSA9ICJSVU5USU1FX0lERU5USVRZIgogICAgICAgIHN0YXRlWyJydW50aW1lIl0gPSBhcGlfaWRlbnRpdHkoYWN0dWFsLCBxX3RyZWUpCiAgICAgICAgbWV0YWRhdGFfZXF1YWwoYmVmb3JlX21ldGFkYXRhLCBnaXRfbWV0YWRhdGEoKSkKICAgICAgICBiYXNlbGluZSA9IHsic2NoZW1hVmVyc2lvbiI6IDEsICJhY3R1YWwiOiBhY3R1YWwsICJxVHJlZSI6IHFfdHJlZSwKICAgICAgICAgICAgICAgICAgICAic291cmNlIjogQ09ORklHWyJzb3VyY2UiXSwgImZyZWV6ZSI6IENPTkZJR1siZnJlZXplIl1bImNvbW1pdCJdLAogICAgICAgICAgICAgICAgICAgICJtZXRhZGF0YSI6IGJlZm9yZV9tZXRhZGF0YSwgImNoZWNrb3V0IjogYmVmb3JlX2NoZWNrb3V0fQogICAgICAgIGJhc2VsaW5lX3JhdyA9IHBhY2tlZChiYXNlbGluZSkKICAgICAgICBhdG9taWMoInJlYWRtZS5vcmlnaW5hbCIsIG9yaWdpbmFsKQogICAgICAgIGF0b21pYygiYmFzZWxpbmUuanNvbiIsIGJhc2VsaW5lX3JhdykKICAgICAgICBzdGF0ZVsiYWRtaXR0ZWQiXSA9IFRydWUKICAgICAgICBzYXZlKCkKICAgICAgICBhdG9taWMoImFybWVkLmpzb24iLCBwYWNrZWQoYXJtX3JlY29yZChhY3R1YWwsIGJhc2VsaW5lX3JhdywKICAgICAgICAgICAgYmVmb3JlX2NoZWNrb3V0WyJzcGVjaWFsIl1bQ09ORklHWyJyZWFkbWUiXVsicGF0aCJdXVsicGh5c2ljYWxNb2RlIl0pKSkKICAgICAgICBDVVJSRU5UX1NUQUdFID0gIldSSVRFX1BST0RVQ0VSIgogICAgICAgIHNhdmUoKQogICAgICAgIGV4ZWN1dGUoQ09ORklHWyJjb21tYW5kcyJdWyJ3cml0ZSJdLCAid3JpdGUiLCBDT05GSUdbImxpbWl0cyJdWyJjb21tYW5kU2Vjb25kcyJdLCBwdWJsaWM9VHJ1ZSkKICAgICAgICBDVVJSRU5UX1NUQUdFID0gIlZBTElEQVRFX1dSSVRFIgogICAgICAgIGdlbmVyYXRlZCA9IHJlYWRfcmVndWxhcihwYXRoX2luX2NoZWNrb3V0KENPTkZJR1sicmVhZG1lIl1bInBhdGgiXSksIENPTkZJR1sibGltaXRzIl1bInJlYWRtZUJ5dGVzIl0pCiAgICAgICAgcm93X2RlbHRhID0gcmVhZG1lX2ludmVyc2Uob3JpZ2luYWwsIGdlbmVyYXRlZCkKICAgICAgICBnZW5lcmF0ZWRfaWRlbnRpdHkgPSBpZGVudGl0eShnZW5lcmF0ZWQpCiAgICAgICAgYWZ0ZXJfd3JpdGUgPSBjaGVja291dF9zbmFwc2hvdChlbnRyaWVzLCBnZW5lcmF0ZWRfaWRlbnRpdHkpCiAgICAgICAgbmVlZChhZnRlcl93cml0ZVsiZmlsZXMiXSA9PSBiZWZvcmVfY2hlY2tvdXRbImZpbGVzIl0KICAgICAgICAgICAgIGFuZCBhZnRlcl93cml0ZVsiYnl0ZXMiXSA9PSBiZWZvcmVfY2hlY2tvdXRbImJ5dGVzIl0gKyBsZW4oZ2VuZXJhdGVkKSAtIGxlbihvcmlnaW5hbCksCiAgICAgICAgICAgICAiR0VORVJBVEVEX1RSQUNLRURfUE9QVUxBVElPTiIpCiAgICAgICAgbWV0YWRhdGFfZXF1YWwoYmVmb3JlX21ldGFkYXRhLCBnaXRfbWV0YWRhdGEoKSwgY2hhbmdlZF9yZWFkbWU9VHJ1ZSkKICAgICAgICBDVVJSRU5UX1NUQUdFID0gIkNIRUNLX1BST0RVQ0VSIgogICAgICAgIHNhdmUoKQogICAgICAgIGV4ZWN1dGUoQ09ORklHWyJjb21tYW5kcyJdWyJjaGVjayJdLCAiY2hlY2siLCBDT05GSUdbImxpbWl0cyJdWyJjb21tYW5kU2Vjb25kcyJdLCBwdWJsaWM9VHJ1ZSkKICAgICAgICBDVVJSRU5UX1NUQUdFID0gIlZBTElEQVRFX0NIRUNLIgogICAgICAgIG5lZWQocmVhZF9yZWd1bGFyKHBhdGhfaW5fY2hlY2tvdXQoQ09ORklHWyJyZWFkbWUiXVsicGF0aCJdKSwgQ09ORklHWyJsaW1pdHMiXVsicmVhZG1lQnl0ZXMiXSkgPT0gZ2VuZXJhdGVkLAogICAgICAgICAgICAgIkNIRUNLX0NIQU5HRURfUkVBRE1FIikKICAgICAgICBhZnRlcl9jaGVjayA9IGNoZWNrb3V0X3NuYXBzaG90KGVudHJpZXMsIGdlbmVyYXRlZF9pZGVudGl0eSkKICAgICAgICBuZWVkKGFmdGVyX2NoZWNrID09IGFmdGVyX3dyaXRlLCAiQ0hFQ0tfQ0hBTkdFRF9DSEVDS09VVCIpCiAgICAgICAgbWV0YWRhdGFfZXF1YWwoYmVmb3JlX21ldGFkYXRhLCBnaXRfbWV0YWRhdGEoKSwgY2hhbmdlZF9yZWFkbWU9VHJ1ZSkKICAgICAgICBzdGF0ZVsiZ2VuZXJhdGVkIl0gPSBnZW5lcmF0ZWRfaWRlbnRpdHkKICAgICAgICBzdGF0ZVsicm93RGVsdGEiXSA9IHJvd19kZWx0YQogICAgICAgIHN0YXRlWyJhZnRlciJdID0geyJmaWxlcyI6IGFmdGVyX2NoZWNrWyJmaWxlcyJdLCAiYnl0ZXMiOiBhZnRlcl9jaGVja1siYnl0ZXMiXSwgInNoYTI1NiI6IGFmdGVyX2NoZWNrWyJzaGEyNTYiXX0KICAgICAgICBzdGF0ZVsiZ2VuZXJhdGVkVmFsaWRhdGVkIl0gPSBUcnVlCiAgICAgICAgYXRvbWljKCJnZW5lcmF0ZWQucmVhZG1lIiwgZ2VuZXJhdGVkKQogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgcmVjb3JkX2ZhaWx1cmUoZXJyb3IuY29kZSkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcmVjb3JkX2ZhaWx1cmUoIlVORVhQRUNURURfQ09OVFJPTExFUl9GQUlMVVJFIikKICAgIGZpbmFsbHk6CiAgICAgICAgb3BlcmF0aW9uX2VuZCA9IE9XTkVSWyJkZWFkbGluZSJdIC0gQ09ORklHWyJsaW1pdHMiXVsiZmluYWxpemVyUmVzZXJ2ZVNlY29uZHMiXQogICAgICAgIGlmIHRpbWUubW9ub3RvbmljKCkgPj0gb3BlcmF0aW9uX2VuZDoKICAgICAgICAgICAgcmVjb3JkX2ZhaWx1cmUoIldIT0xFX0RFQURMSU5FIikKICAgICAgICAjIEJvb2trZWVwaW5nIGFsb25lIG1heSB1c2UgdGhyZWUgc2Vjb25kcyBvZiB0aGUgYWxyZWFkeSByZXNlcnZlZCBmaW5hbGl6ZXIgYnVkZ2V0LgogICAgICAgICMgQSBzZXBhcmF0ZSB0ZXJtaW5hbCBmaWxlbmFtZSBjYW5ub3QgY29sbGlkZSB3aXRoIGEgcGFydGlhbCBzdGF0ZS5qc29uLm5leHQuCiAgICAgICAgYXJtKG1pbihvcGVyYXRpb25fZW5kICsgQ09ORklHWyJsaW1pdHMiXVsiYm9va2tlZXBpbmdTZWNvbmRzIl0sCiAgICAgICAgICAgICAgICB0aW1lLm1vbm90b25pYygpICsgQ09ORklHWyJsaW1pdHMiXVsiYm9va2tlZXBpbmdTZWNvbmRzIl0pLCAiQk9PS0tFRVBJTkdfREVBRExJTkUiKQogICAgICAgIGlmIEZJUlNUIGlzIG5vdCBOb25lOgogICAgICAgICAgICBhdG9taWMoImZpcnN0LWZhaWx1cmUuanNvbiIsIHBhY2tlZCh7InNjaGVtYVZlcnNpb24iOiAxLCAiYWN0dWFsIjogYWN0dWFsLCAiZmlyc3RGYWlsdXJlIjogRklSU1R9KSkKICAgICAgICBzYXZlKGZpbmlzaGVkPVRydWUsIGZpbGVuYW1lPSJ0ZXJtaW5hbC5qc29uIikKICAgICAgICBpZiB0aW1lLm1vbm90b25pYygpID49IG9wZXJhdGlvbl9lbmQgYW5kIEZJUlNUIGlzIE5vbmU6CiAgICAgICAgICAgIHJlY29yZF9mYWlsdXJlKCJXSE9MRV9ERUFETElORSIpCiAgICAgICAgICAgIGF0b21pYygibGF0ZS1kZWFkbGluZS5qc29uIiwgcGFja2VkKHsic2NoZW1hVmVyc2lvbiI6IDEsICJhY3R1YWwiOiBhY3R1YWwsICJmaXJzdEZhaWx1cmUiOiBGSVJTVH0pKQogICAgcHJpbnQoIkJBQ0tFTkRfTkFWX0NPTlRST0xfVjEgIiArIHBhY2tlZCh7InN0YXR1cyI6ICJQQVNTRUQiIGlmIEZJUlNUIGlzIE5vbmUgZWxzZSAiRkFJTEVEIiwKICAgICAgICAgICJmaXJzdEZhaWx1cmUiOiBGSVJTVCwgImNvbW1hbmRzIjogUFVCTElDX0NPTU1BTkRTfSkuZGVjb2RlKCJ1dGYtOCIpLnN0cmlwKCksIGZsdXNoPVRydWUpCiAgICByZXR1cm4gMCBpZiBGSVJTVCBpcyBOb25lIGVsc2UgMQoKZGVmIGVuc3VyZV90ZW1wX2RpcmVjdG9yeSgpOgogICAgcGF0aCA9IE9XTiAvICJwcm9jZXNzLXRtcCIKICAgIGlmIG5vdCBwYXRoLmV4aXN0cygpIGFuZCBub3QgcGF0aC5pc19zeW1saW5rKCk6CiAgICAgICAgcGF0aC5ta2Rpcihtb2RlPTBvNzAwKQogICAgaXRlbSA9IHBhdGgubHN0YXQoKQogICAgbmVlZChzdGF0LlNfSVNESVIoaXRlbS5zdF9tb2RlKSBhbmQgc3RhdC5TX0lNT0RFKGl0ZW0uc3RfbW9kZSkgPT0gMG83MDAgYW5kIGl0ZW0uc3RfdWlkID09IG9zLmdldHVpZCgpLAogICAgICAgICAiUFJPQ0VTU19URU1QX1RZUEUiKQoKZGVmIGNoZWNrX2Jhc2VsaW5lKHZhbHVlLCBhY3R1YWwpOgogICAgbmVlZChpc2luc3RhbmNlKHZhbHVlLCBkaWN0KSBhbmQgc2V0KHZhbHVlKSA9PQogICAgICAgICB7InNjaGVtYVZlcnNpb24iLCAiYWN0dWFsIiwgInFUcmVlIiwgInNvdXJjZSIsICJmcmVlemUiLCAibWV0YWRhdGEiLCAiY2hlY2tvdXQifQogICAgICAgICBhbmQgdmFsdWVbInNjaGVtYVZlcnNpb24iXSA9PSAxIGFuZCB2YWx1ZVsiYWN0dWFsIl0gPT0gYWN0dWFsIGFuZCBpc19zaGEodmFsdWVbInFUcmVlIl0pCiAgICAgICAgIGFuZCB2YWx1ZVsic291cmNlIl0gPT0gQ09ORklHWyJzb3VyY2UiXSBhbmQgdmFsdWVbImZyZWV6ZSJdID09IENPTkZJR1siZnJlZXplIl1bImNvbW1pdCJdLAogICAgICAgICAiQkFTRUxJTkVfU0NIRU1BIikKICAgIG1ldGFkYXRhID0gdmFsdWVbIm1ldGFkYXRhIl0KICAgIG5lZWQoaXNpbnN0YW5jZShtZXRhZGF0YSwgZGljdCkgYW5kIHNldChtZXRhZGF0YSkgPT0KICAgICAgICAgeyJoZWFkIiwgImhlYWRGaWxlIiwgInJlZnNTaGEyNTYiLCAicmVmc0J5dGVzIiwgImluZGV4IiwgImluZGV4TW9kZSIsICJzdGF0dXMiLCAidW50cmFja2VkIn0KICAgICAgICAgYW5kIG1ldGFkYXRhWyJoZWFkIl0gPT0gYWN0dWFsWyJoZWFkIl0gYW5kIG1ldGFkYXRhWyJzdGF0dXMiXSA9PSAiIiBhbmQgbWV0YWRhdGFbInVudHJhY2tlZCJdID09ICIiCiAgICAgICAgIGFuZCBpc19zaGEobWV0YWRhdGFbInJlZnNTaGEyNTYiXSwgNjQpIGFuZCBpbnRlZ2VyKG1ldGFkYXRhWyJyZWZzQnl0ZXMiXSkKICAgICAgICAgYW5kIDAgPD0gbWV0YWRhdGFbInJlZnNCeXRlcyJdIDw9IENPTkZJR1sibGltaXRzIl1bImNvbWJpbmVkQ29tbWFuZEJ5dGVzIl0KICAgICAgICAgYW5kIGludGVnZXIobWV0YWRhdGFbImluZGV4TW9kZSJdKSBhbmQgMCA8PSBtZXRhZGF0YVsiaW5kZXhNb2RlIl0gPD0gMG83Nzc3LCAiQkFTRUxJTkVfTUVUQURBVEFfU0NIRU1BIikKICAgIGZvciBrZXkgaW4gKCJoZWFkRmlsZSIsICJpbmRleCIpOgogICAgICAgIGl0ZW0gPSBtZXRhZGF0YVtrZXldCiAgICAg"
+          name = "controller.part-004"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-005
+        id: part_controller_part_005
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-005
+          DATA = "ICAgbmVlZChzZXQoaXRlbSkgPT0geyJieXRlcyIsICJzaGEyNTYiLCAiYmxvYiJ9IGFuZCBpbnRlZ2VyKGl0ZW1bImJ5dGVzIl0pCiAgICAgICAgICAgICBhbmQgMCA8IGl0ZW1bImJ5dGVzIl0gPD0gMTY3NzcyMTYgYW5kIGlzX3NoYShpdGVtWyJzaGEyNTYiXSwgNjQpIGFuZCBpc19zaGEoaXRlbVsiYmxvYiJdKSwKICAgICAgICAgICAgICJCQVNFTElORV9GSUxFX0lERU5USVRZIikKICAgIGNoZWNrb3V0ID0gdmFsdWVbImNoZWNrb3V0Il0KICAgIG5lZWQoaXNpbnN0YW5jZShjaGVja291dCwgZGljdCkgYW5kIHNldChjaGVja291dCkgPT0geyJmaWxlcyIsICJieXRlcyIsICJzaGEyNTYiLCAic3BlY2lhbCIsICJmcm96ZW5JbnB1dHMifQogICAgICAgICBhbmQgaW50ZWdlcihjaGVja291dFsiZmlsZXMiXSkgYW5kIGNoZWNrb3V0WyJmaWxlcyJdID4gMCBhbmQgaW50ZWdlcihjaGVja291dFsiYnl0ZXMiXSkKICAgICAgICAgYW5kIGNoZWNrb3V0WyJieXRlcyJdID4gMCBhbmQgaXNfc2hhKGNoZWNrb3V0WyJzaGEyNTYiXSwgNjQpIGFuZCBjaGVja291dFsiZnJvemVuSW5wdXRzIl0gPT0gNDUKICAgICAgICAgYW5kIHNldChjaGVja291dFsic3BlY2lhbCJdKSA9PSB7Q09ORklHWyJyZWFkbWUiXVsicGF0aCJdLCBDT05GSUdbInJlZ2lzdHJ5Il1bInBhdGgiXSwgQ09ORklHWyJ3b3JrZmxvd1BhdGgiXX0sCiAgICAgICAgICJCQVNFTElORV9DSEVDS09VVF9TQ0hFTUEiKQogICAgcmV0dXJuIHZhbHVlCgpkZWYgcmVzdG9yZV9yZWFkbWUob3JpZ2luYWwsIG1vZGUpOgogICAgbmVlZChpZGVudGl0eShvcmlnaW5hbCkgPT0gQ09ORklHWyJyZWFkbWUiXVsicHJlaW1hZ2UiXSBhbmQgbW9kZSA9PSAwbzY0NCwgIlJFU1RPUkVfT1JJR0lOQUxfSURFTlRJVFkiKQogICAgcGF0aCA9IHBhdGhfaW5fY2hlY2tvdXQoQ09ORklHWyJyZWFkbWUiXVsicGF0aCJdKQogICAgZmxhZ3MgPSBvcy5PX1dST05MWSB8IG9zLk9fTk9GT0xMT1cgfCBvcy5PX05PTkJMT0NLCiAgICB0cnk6CiAgICAgICAgYmVmb3JlID0gcGF0aC5sc3RhdCgpCiAgICAgICAgbmVlZChzdGF0LlNfSVNSRUcoYmVmb3JlLnN0X21vZGUpIGFuZCBiZWZvcmUuc3RfbmxpbmsgPT0gMSwgIlJFU1RPUkVfVEFSR0VUX1RZUEUiKQogICAgICAgIGZsYWdzIHw9IG9zLk9fVFJVTkMKICAgIGV4Y2VwdCBGaWxlTm90Rm91bmRFcnJvcjoKICAgICAgICBmbGFncyB8PSBvcy5PX0NSRUFUIHwgb3MuT19FWENMCiAgICBmZCA9IG9zLm9wZW4ocGF0aCwgZmxhZ3MsIG1vZGUpCiAgICB0cnk6CiAgICAgICAgdmlldyA9IG1lbW9yeXZpZXcob3JpZ2luYWwpCiAgICAgICAgd2hpbGUgdmlldzoKICAgICAgICAgICAgdGljaygpCiAgICAgICAgICAgIHdyaXR0ZW4gPSBvcy53cml0ZShmZCwgdmlldykKICAgICAgICAgICAgbmVlZCh3cml0dGVuID4gMCwgIlJFU1RPUkVfV1JJVEUiKQogICAgICAgICAgICB2aWV3ID0gdmlld1t3cml0dGVuOl0KICAgICAgICBvcy5mY2htb2QoZmQsIG1vZGUpCiAgICAgICAgb3MuZnN5bmMoZmQpCiAgICBmaW5hbGx5OgogICAgICAgIG9zLmNsb3NlKGZkKQogICAgbmVlZChyZWFkX3JlZ3VsYXIocGF0aCwgQ09ORklHWyJsaW1pdHMiXVsicmVhZG1lQnl0ZXMiXSkgPT0gb3JpZ2luYWwKICAgICAgICAgYW5kIHN0YXQuU19JTU9ERShwYXRoLnN0YXQoKS5zdF9tb2RlKSA9PSBtb2RlLCAiUkVTVE9SRV9SRUFEQkFDSyIpCgpkZWYgcmVtYWluaW5nX2NoaWxkcmVuKCk6CiAgICBwYXRoID0gT1dOIC8gImNoaWxkcmVuLmpzb24iCiAgICBpZiBub3QgcGF0aC5leGlzdHMoKSBhbmQgbm90IHBhdGguaXNfc3ltbGluaygpOgogICAgICAgIHJldHVybiBbXQogICAgdmFsdWVzID0gb3duZWRfanNvbigiY2hpbGRyZW4uanNvbiIsIDE2Mzg0KQogICAgbmVlZChpc2luc3RhbmNlKHZhbHVlcywgbGlzdCkgYW5kIGxlbih2YWx1ZXMpIDw9IDEsICJDSElMRF9KT1VSTkFMX1NDSEVNQSIpCiAgICBmb3IgaXRlbSBpbiB2YWx1ZXM6CiAgICAgICAgbmVlZChpc2luc3RhbmNlKGl0ZW0sIGRpY3QpIGFuZCBzZXQoaXRlbSkgPT0geyJwaWQiLCAicGdpZCIsICJzdGFydCIsICJraW5kIn0KICAgICAgICAgICAgIGFuZCBpbnRlZ2VyKGl0ZW1bInBpZCJdKSBhbmQgaXRlbVsicGlkIl0gPiAxIGFuZCBpdGVtWyJwZ2lkIl0gPT0gaXRlbVsicGlkIl0KICAgICAgICAgICAgIGFuZCBpbnRlZ2VyKGl0ZW1bInN0YXJ0Il0pIGFuZCBpdGVtWyJzdGFydCJdID4gMAogICAgICAgICAgICAgYW5kIGl0ZW1bImtpbmQiXSBpbiAoImdpdCIsICJ3cml0ZSIsICJjaGVjayIsICJ0b29sY2hhaW4tYnVuIiwgInRvb2xjaGFpbi1ub2RlIiksCiAgICAgICAgICAgICAiQ0hJTERfSk9VUk5BTF9JREVOVElUWSIpCiAgICByZXR1cm4gdmFsdWVzCgpkZWYgY2xlYW51cF9wb3B1bGF0aW9uKCk6CiAgICBjYXBzID0geyJvd25lci5qc29uIjogMzI3NjgsICJjb250cm9sbGVyLnB5IjogMTMxMDcyLCAiY29uZmlnLmpzb24iOiAzMjc2OCwKICAgICAgICAgICAgImJhc2VsaW5lLmpzb24iOiAxMDQ4NTc2LCAic3RhdGUuanNvbiI6IDEzMTA3MiwgInRlcm1pbmFsLmpzb24iOiAxMzEwNzIsCiAgICAgICAgICAgICJsYXRlLWRlYWRsaW5lLmpzb24iOiAxNjM4NCwgImZpcnN0LWZhaWx1cmUuanNvbiI6IDE2Mzg0LCAiYXJtZWQuanNvbiI6IDE2Mzg0LAogICAgICAgICAgICAicmVhZG1lLm9yaWdpbmFsIjogNjU1MzYsICJnZW5lcmF0ZWQucmVhZG1lIjogNjU1MzYsICJjaGlsZHJlbi5qc29uIjogMTYzODR9CiAgICBjYXBzLnVwZGF0ZSh7cGllY2VbIm5hbWUiXTogcGllY2VbImJ5dGVzIl0gZm9yIHBpZWNlIGluIE9XTkVSWyJwbGFuIl1bInBpZWNlcyJdfSkKICAgIGZvciBuYW1lLCBjYXAgaW4gbGlzdChjYXBzLml0ZW1zKCkpOgogICAgICAgIGNhcHNbbmFtZSArICIubmV4dCJdID0gY2FwCiAgICBlcnJvcnMgPSBbXQogICAgdW5leHBlY3RlZCA9IDAKICAgIHNhZmUgPSBbXQogICAgZm9yIGl0ZW0gaW4gbGlzdChPV04uaXRlcmRpcigpKToKICAgICAgICB0aWNrKCkKICAgICAgICBpbmZvID0gaXRlbS5sc3RhdCgpCiAgICAgICAgaWYgaXRlbS5uYW1lID09ICJwcm9jZXNzLXRtcCIgYW5kIHN0YXQuU19JU0RJUihpbmZvLnN0X21vZGUpIGFuZCBub3Qgc3RhdC5TX0lTTE5LKGluZm8uc3RfbW9kZSk6CiAgICAgICAgICAgIGlmIGxpc3QoaXRlbS5pdGVyZGlyKCkpOgogICAgICAgICAgICAgICAgZXJyb3JzLmFwcGVuZCgiUFJPQ0VTU19URU1QX1BPUFVMQVRJT04iKQogICAgICAgICAgICAgICAgdW5leHBlY3RlZCArPSAxCiAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICBpdGVtLnJtZGlyKCkKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiBpdGVtLm5hbWUgbm90IGluIGNhcHM6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoIk9XTkVEX1BPUFVMQVRJT04iKQogICAgICAgICAgICB1bmV4cGVjdGVkICs9IDEKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiBub3QgKHN0YXQuU19JU1JFRyhpbmZvLnN0X21vZGUpIGFuZCBpbmZvLnN0X25saW5rID09IDEgYW5kIGluZm8uc3RfdWlkID09IG9zLmdldHVpZCgpCiAgICAgICAgICAgICAgICBhbmQgaW5mby5zdF9zaXplIDw9IGNhcHNbaXRlbS5uYW1lXSk6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoIk9XTkVEX0ZJTEVfVFlQRV9PUl9TSVpFIikKICAgICAgICAgICAgdW5leHBlY3RlZCArPSAxCiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgc2FmZS5hcHBlbmQoKGl0ZW0sIGluZm8uc3RfZGV2LCBpbmZvLnN0X2lubykpCiAgICBzYWZlLnNvcnQoa2V5PWxhbWJkYSB2YWx1ZTogdmFsdWVbMF0ubmFtZSA9PSAib3duZXIuanNvbiIpCiAgICBmb3IgcGF0aCwgZGV2aWNlLCBpbm9kZSBpbiBzYWZlOgogICAgICAgIHRpY2soKQogICAgICAgIGlmIHBhdGgubmFtZSA9PSAib3duZXIuanNvbiIgYW5kIHVuZXhwZWN0ZWQ6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgbm93ID0gcGF0aC5sc3RhdCgpCiAgICAgICAgaWYgKG5vdy5zdF9kZXYsIG5vdy5zdF9pbm8pICE9IChkZXZpY2UsIGlub2RlKToKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZCgiT1dORURfRklMRV9DSEFOR0VEIikKICAgICAgICAgICAgY29udGludWUKICAgICAgICBwYXRoLnVubGluaygpCiAgICBpZiBPV04uZXhpc3RzKCkgYW5kIG5vdCBsaXN0KE9XTi5pdGVyZGlyKCkpOgogICAgICAgIE9XTi5ybWRpcigpCiAgICBoZWxwZXJzID0gWyJjb250cm9sbGVyLnB5IiwgImNvbmZpZy5qc29uIiwgKihwaWVjZVsibmFtZSJdIGZvciBwaWVjZSBpbiBPV05FUlsicGxhbiJdWyJwaWVjZXMiXSldCiAgICBwcml2YXRlID0gWyJiYXNlbGluZS5qc29uIiwgInN0YXRlLmpzb24iLCAidGVybWluYWwuanNvbiIsICJsYXRlLWRlYWRsaW5lLmpzb24iLCAiZmlyc3QtZmFpbHVyZS5qc29uIiwgImFybWVkLmpzb24iLAogICAgICAgICAgICAgICAicmVhZG1lLm9yaWdpbmFsIiwgImdlbmVyYXRlZC5yZWFkbWUiLCAiY2hpbGRyZW4uanNvbiJdCiAgICByZXR1cm4geyJvd25lZFBvcHVsYXRpb25SZW1vdmVkIjogbm90IE9XTi5leGlzdHMoKSwKICAgICAgICAgICAgImhlbHBlclBheWxvYWRzUmVtb3ZlZCI6IGFsbChub3QgKE9XTiAvIG5hbWUpLmV4aXN0cygpIGFuZCBub3QgKE9XTiAvIG5hbWUpLmlzX3N5bWxpbmsoKSBmb3IgbmFtZSBpbiBoZWxwZXJzKSwKICAgICAgICAgICAgInByaXZhdGVTdGF0ZVJlbW92ZWQiOiBhbGwobm90IChPV04gLyBuYW1lKS5leGlzdHMoKSBhbmQgbm90IChPV04gLyBuYW1lKS5pc19zeW1saW5rKCkgZm9yIG5hbWUgaW4gcHJpdmF0ZSksCiAgICAgICAgICAgICJ1bmV4cGVjdGVkUG9wdWxhdGlvbkNvdW50IjogdW5leHBlY3RlZCwgImZhaWx1cmVzIjogc29ydGVkKHNldChlcnJvcnMpKX0KCmRlZiBlbWl0KHJlY2VpcHQsIHJlYWRtZSk6CiAgICBzdHJlYW1zID0gWygicmVjZWlwdCIsIHBhY2tlZChyZWNlaXB0KSldCiAgICBpZiByZWFkbWUgaXMgbm90IE5vbmU6CiAgICAgICAgc3RyZWFtcy5hcHBlbmQoKCJnZW5lcmF0ZWQtcmVhZG1lIiwgcmVhZG1lKSkKICAgIG5lZWQoc3VtKGxlbihyYXcpIGZvciBfbmFtZSwgcmF3IGluIHN0cmVhbXMpIDw9IENPTkZJR1sibGltaXRzIl1bInB1YmxpY0J5dGVzIl0sICJQVUJMSUNfUE9QVUxBVElPTl9TSVpFIikKICAgIG1hbmlmZXN0ID0gW3sibmFtZSI6IG5hbWUsICJieXRlcyI6IGxlbihyYXcpLCAic2hhMjU2IjogaGFzaGxpYi5zaGEyNTYocmF3KS5oZXhkaWdlc3QoKSwKICAgICAgICAgICAgICAgICAicGFydHMiOiBtYXRoLmNlaWwobGVuKHJhdykgLyBDT05GSUdbImxpbWl0cyJdWyJmcmFtZVBheWxvYWRCeXRlcyJdKX0gZm9yIG5hbWUsIHJhdyBpbiBzdHJlYW1zXQogICAgZW52ZWxvcGUgPSB7InNjaGVtYVZlcnNpb24iOiAxLCAicnVuSWQiOiBPV05FUlsicnVuIl0sICJhdHRlbXB0IjogT1dORVJbImF0dGVtcHQiXSwgImhlYWQiOiBPV05FUlsiaGVhZCJdLAogICAgICAgICAgICAgICAgInN0cmVhbXMiOiBtYW5pZmVzdH0KICAgIGxpbmVzID0gW2IiQkFDS0VORF9OQVZfUFVCTElDX1YxIEJFR0lOICIgKyBwYWNrZWQoZW52ZWxvcGUpLnJzdHJpcChiIlxuIildCiAgICBmb3IgbmFtZSwgcmF3IGluIHN0cmVhbXM6CiAgICAgICAgZm9yIGluZGV4LCBvZmZzZXQgaW4gZW51bWVyYXRlKHJhbmdlKDAsIGxlbihyYXcpLCBDT05GSUdbImxpbWl0cyJdWyJmcmFtZVBheWxvYWRCeXRlcyJdKSk6CiAgICAgICAgICAgIGl0ZW0gPSB7InN0cmVhbSI6IG5hbWUsICJpbmRleCI6IGluZGV4LAogICAgICAgICAgICAgICAgICAgICJkYXRhIjogYmFzZTY0LmI2NGVuY29kZShyYXdbb2Zmc2V0Om9mZnNldCArIENPTkZJR1sibGltaXRzIl1bImZyYW1lUGF5bG9hZEJ5dGVzIl1dKS5kZWNvZGUoImFzY2lpIil9CiAgICAgICAgICAgIGxpbmVzLmFwcGVuZChiIkJBQ0tFTkRfTkFWX1BVQkxJQ19WMSBEQVRBICIgKyBwYWNrZWQoaXRlbSkucnN0cmlwKGIiXG4iKSkKICAgIGxpbmVzLmFwcGVuZChiIkJBQ0tFTkRfTkFWX1BVQkxJQ19WMSBFTkQgIiArIHBhY2tlZChlbnZlbG9wZSkucnN0cmlwKGIiXG4iKSkKICAgIG5lZWQoYWxsKGxlbihsaW5lKSArIDEgPD0gQ09ORklHWyJsaW1pdHMiXVsiZnJhbWVCeXRlcyJdIGZvciBsaW5lIGluIGxpbmVzKSwgIlBVQkxJQ19GUkFNRV9TSVpFIikKICAgIHdpcmUgPSBiIlxuIi5qb2luKGxpbmVzKSArIGIiXG4iCiAgICBuZWVkKGxlbih3aXJlKSA8PSBDT05GSUdbImxpbWl0cyJdWyJ3aXJlQnl0ZXMiXSwgIlBVQkxJQ19XSVJFX1NJWkUiKQogICAgdGljaygpCiAgICBzeXMuc3Rkb3V0LmJ1ZmZlci53cml0ZSh3aXJlKQogICAgc3lzLnN0ZG91dC5idWZmZXIuZmx1c2goKQogICAgdGljaygpCgpkZWYgZmluYWxpemUoKToKICAgIGdsb2JhbCBDVVJSRU5UX1NUQUdFLCBGSVJTVAogICAgYWN0dWFsLCBtYXRlcmlhbGl6YXRpb25fY29tcGxldGUgPSBvd24oImZpbmFsaXplIikKICAgIENVUlJFTlRfU1RBR0UgPSAiRklOQUxJWkFUSU9OIgogICAgc3RhdGUgPSBOb25lCiAgICBiYXNlbGluZSA9IE5vbmUKICAgIGJhc2VsaW5lX3JhdyA9IE5vbmUKICAgIGFybWVkID0gTm9uZQogICAgZ2VuZXJhdGVkID0gTm9uZQogICAgcm93X2RlbHRhID0gTm9uZQogICAgb2JzZXJ2ZWRfdHJlZSA9IE5vbmUKICAgIG9yaWdpbmFsID0gTm9uZQogICAgb2JzZXJ2ZWRfY2hlY2tvdXQgPSBOb25lCiAgICBjbGVhbnVwX2ZhaWx1cmVzID0gW10KICAgIHJlc3RvcmVkID0geyJyZWFkbWVSZXN0b3JlZCI6IEZhbHNlLCAidHJhY2tlZENoZWNrb3V0RXF1YWxzUSI6IEZhbHNlLAogICAgICAgICAgICAgICAgInRyYWNrZWRDaGVja291dEVxdWFsc0FkbWl0dGVkIjogRmFsc2UsICJnaXRNZXRhZGF0YUVxdWFsc0FkbWl0dGVkIjogRmFsc2UsCiAgICAgICAgICAgICAgICAiY2hpbGRHcm91cHNFeGl0ZWQiOiBGYWxzZX0KICAgIGRlZiBwcm9ibGVtKGNvZGUpOgogICAgICAgIGlmIGNvZGUgbm90IGluIFBVQkxJQ19GQUlMVVJFUzoKICAgICAgICAgICAgY29kZSA9ICJVTkVYUEVDVEVEX0ZJTkFMSVpFUl9GQUlMVVJFIgogICAgICAgIGlmIGNvZGUgbm90IGluIGNsZWFudXBfZmFpbHVyZXM6CiAgICAgICAgICAgIGNsZWFudXBfZmFpbHVyZXMuYXBwZW5kKGNvZGUpCiAgICAgICAgcmVjb3JkX2ZhaWx1cmUoY29kZSkKICAgIHRyeToKICAgICAgICBzdGF0ZV9uYW1lID0gInRlcm1pbmFsLmpzb24iIGlmIChPV04gLyAidGVybWluYWwuanNvbiIpLmV4aXN0cygpIGVsc2UgInN0YXRlLmpzb24iCiAgICAgICAgaWYgKE9XTiAvIHN0YXRlX25hbWUpLmV4aXN0cygpOgogICAgICAgICAgICBzdGF0ZSA9IGNoZWNrX3N0YXRlKG93bmVkX2pzb24oc3RhdGVfbmFtZSwgMTMxMDcyKSwgYWN0dWFsKQogICAgICAgICAgICBGSVJTVCA9IGNoZWNrX2ZpcnN0KHN0YXRlWyJmaXJzdEZhaWx1cmUiXSkKICAgICAgICAgICAgaWYgc3RhdGVfbmFtZSAhPSAidGVybWluYWwuanNvbiI6CiAgICAgICAgICAgICAgICBzdGF0ZVsiZXhlY3V0aW9uRmluaXNoZWQiXSA9IEZhbHNlCiAgICAgICAgICAgIGlmIChPV04gLyAibGF0ZS1kZWFkbGluZS5qc29uIikuZXhpc3RzKCk6CiAgICAgICAgICAgICAgICBsYXRlID0gb3duZWRfanNvbigibGF0ZS1kZWFkbGluZS5qc29uIiwgMTYzODQpCiAgICAgICAgICAgICAgICBuZWVkKHNldChsYXRlKSA9PSB7InNjaGVtYVZlcnNpb24iLCAiYWN0dWFsIiwgImZpcnN0RmFpbHVyZSJ9IGFuZCBsYXRlWyJzY2hlbWFWZXJzaW9uIl0gPT0gMQogICAgICAgICAgICAgICAgICAgICBhbmQgbGF0ZVsiYWN0dWFsIl0gPT0gYWN0dWFsIGFuZCBsYXRlWyJmaXJzdEZhaWx1cmUiXSA9PQogICAgICAgICAgICAgICAgICAgICB7InN0YWdlIjogc3RhdGVbInN0YWdlIl0sICJjb2RlIjogIldIT0xFX0RFQURMSU5FIn0sICJMQVRFX0RFQURMSU5FX1NDSEVNQSIpCiAgICAgICAgICAgICAgICBpZiBGSVJTVCBpcyBOb25lOgogICAgICAgICAgICAgICAgICAgIEZJUlNUID0gY2hlY2tfZmlyc3QobGF0ZVsiZmlyc3RGYWlsdXJlIl0pCiAgICAgICAgZWxzZToKICAgICAgICAgICAgcHJvYmxlbSgiUlVOX1NUQVRFX01JU1NJTkciKQogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwcm9ibGVtKCJSVU5fU1RBVEVfU0NIRU1BIikKICAgIHRyeToKICAgICAgICBpZiAoT1dOIC8gImZpcnN0LWZhaWx1cmUuanNvbiIpLmV4aXN0cygpOgogICAgICAgICAgICBmYWlsdXJlX3JlY29yZCA9IG93bmVkX2pzb24oImZpcnN0LWZhaWx1cmUuanNvbiIsIDE2Mzg0KQogICAgICAgICAgICBuZWVkKHNldChmYWlsdXJlX3JlY29yZCkgPT0geyJzY2hlbWFWZXJzaW9uIiwgImFjdHVhbCIsICJmaXJzdEZhaWx1cmUifQogICAgICAgICAgICAgICAgIGFuZCBmYWlsdXJlX3JlY29yZFsic2NoZW1hVmVyc2lvbiJdID09IDEgYW5kIGZhaWx1cmVfcmVjb3JkWyJhY3R1YWwiXSA9PSBhY3R1YWwsCiAgICAgICAgICAgICAgICAgIkZJUlNUX0ZBSUxVUkVfUkVDT1JEX1NDSEVNQSIpCiAgICAgICAgICAgIG9yaWdpbmFsX2ZhaWx1cmUgPSBjaGVja19maXJzdChmYWlsdXJlX3JlY29yZFsiZmlyc3RGYWlsdXJlIl0pCiAgICAgICAgICAgIG5lZWQob3JpZ2luYWxfZmFpbHVyZSBpcyBub3QgTm9uZSBhbmQgKHN0YXRlIGlzIE5vbmUgb3Igc3RhdGVbImZpcnN0RmFpbHVyZSJdIGlzIE5vbmUKICAgICAgICAgICAgICAgICBvciBzdGF0ZVsiZmlyc3RGYWlsdXJlIl0gPT0gb3JpZ2luYWxfZmFpbHVyZSksICJGSVJTVF9GQUlMVVJFX1JFQ09SRF9JREVOVElUWSIpCiAgICAgICAgICAgIEZJUlNUID0gb3JpZ2luYWxfZmFpbHVyZQogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwcm9ibGVtKCJGSVJTVF9GQUlMVVJFX1JFQ09SRF9TQ0hFTUEiKQogICAgcHJvZHVjZXJfb3V0Y29tZSA9IG9zLmVudmlyb24uZ2V0"
+          name = "controller.part-005"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-006
+        id: part_controller_part_006
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-006
+          DATA = "KCJCQUNLRU5EX1BST0RVQ0VSX09VVENPTUUiKQogICAgaWYgcHJvZHVjZXJfb3V0Y29tZSBub3QgaW4gKCJzdWNjZXNzIiwgImZhaWx1cmUiLCAiY2FuY2VsbGVkIiwgInNraXBwZWQiKToKICAgICAgICBwcm9kdWNlcl9vdXRjb21lID0gInVuYXZhaWxhYmxlIgogICAgICAgIHByb2JsZW0oIlBST0RVQ0VSX1NURVBfT1VUQ09NRV9NSVNTSU5HIikKICAgIGVsaWYgcHJvZHVjZXJfb3V0Y29tZSAhPSAic3VjY2VzcyI6CiAgICAgICAgcHJvYmxlbSgiUFJPRFVDRVJfU1RFUF9OT1RfU1VDQ0VTU0ZVTCIpCiAgICBpZiBub3QgbWF0ZXJpYWxpemF0aW9uX2NvbXBsZXRlOgogICAgICAgIHByb2JsZW0oIk1BVEVSSUFMSVpBVElPTl9JTkNPTVBMRVRFIikKICAgIGlmIHN0YXRlIGlzIG5vdCBOb25lIGFuZCBub3Qgc3RhdGVbImV4ZWN1dGlvbkZpbmlzaGVkIl06CiAgICAgICAgcHJvYmxlbSgiUlVOX05PVF9GSU5JU0hFRCIpCiAgICB0cnk6CiAgICAgICAgYXJtKEZJTkFMSVpFUl9DTE9DS1siZGVhZGxpbmUiXSAtIDE1LCAiRklOQUxJWkVSX1ZFUklGSUNBVElPTl9ERUFETElORSIpCiAgICBleGNlcHQgRmFpbHVyZSBhcyBlcnJvcjoKICAgICAgICBwcm9ibGVtKGVycm9yLmNvZGUpCiAgICB0cnk6CiAgICAgICAgZm9yIGl0ZW0gaW4gcmVtYWluaW5nX2NoaWxkcmVuKCk6CiAgICAgICAgICAgIHN0b3BfZ3JvdXAoaXRlbSkKICAgICAgICByZXN0b3JlZFsiY2hpbGRHcm91cHNFeGl0ZWQiXSA9IFRydWUKICAgICAgICBqb3VybmFsKFtdKQogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwcm9ibGVtKCJDSElMRF9DTEVBTlVQX0ZBSUxFRCIpCiAgICB0cnk6CiAgICAgICAgZW5zdXJlX3RlbXBfZGlyZWN0b3J5KCkKICAgICAgICBvYnNlcnZlZF90cmVlID0gZ3JhcGgoYWN0dWFsKQogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwcm9ibGVtKCJHUkFQSF9GSU5BTElaQVRJT05fRkFJTEVEIikKICAgIHRyeToKICAgICAgICBpZiAoT1dOIC8gImJhc2VsaW5lLmpzb24iKS5leGlzdHMoKToKICAgICAgICAgICAgYmFzZWxpbmVfcmF3ID0gcmVhZF9yZWd1bGFyKE9XTiAvICJiYXNlbGluZS5qc29uIiwgMTA0ODU3NikKICAgICAgICAgICAgYmFzZWxpbmUgPSBjaGVja19iYXNlbGluZShzdHJpY3RfanNvbihiYXNlbGluZV9yYXcpLCBhY3R1YWwpCiAgICAgICAgICAgIGlmIG9ic2VydmVkX3RyZWUgaXMgbm90IE5vbmU6CiAgICAgICAgICAgICAgICBuZWVkKGJhc2VsaW5lWyJxVHJlZSJdID09IG9ic2VydmVkX3RyZWUsICJCQVNFTElORV9UUkVFX0JJTkRJTkciKQogICAgICAgIGlmIChPV04gLyAiYXJtZWQuanNvbiIpLmV4aXN0cygpOgogICAgICAgICAgICBuZWVkKGJhc2VsaW5lIGlzIG5vdCBOb25lLCAiQVJNRURfV0lUSE9VVF9CQVNFTElORSIpCiAgICAgICAgICAgIGNhbmRpZGF0ZSA9IG93bmVkX2pzb24oImFybWVkLmpzb24iLCAxNjM4NCkKICAgICAgICAgICAgZXhwZWN0ZWQgPSBhcm1fcmVjb3JkKGFjdHVhbCwgYmFzZWxpbmVfcmF3LAogICAgICAgICAgICAgICAgYmFzZWxpbmVbImNoZWNrb3V0Il1bInNwZWNpYWwiXVtDT05GSUdbInJlYWRtZSJdWyJwYXRoIl1dWyJwaHlzaWNhbE1vZGUiXSkKICAgICAgICAgICAgbmVlZChjYW5kaWRhdGUgPT0gZXhwZWN0ZWQgYW5kIGV4cGVjdGVkWyJwaHlzaWNhbE1vZGUiXSA9PSAwbzY0NCwgIkFSTV9JREVOVElUWSIpCiAgICAgICAgICAgIGFybWVkID0gY2FuZGlkYXRlCiAgICAgICAgZWxpZiBzdGF0ZSBpcyBub3QgTm9uZSBhbmQgKHN0YXRlWyJjb21tYW5kcyJdIG9yIHN0YXRlWyJnZW5lcmF0ZWRWYWxpZGF0ZWQiXSk6CiAgICAgICAgICAgIHByb2JsZW0oIkNPTU1BTkRfV0lUSE9VVF9BUk0iKQogICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwcm9ibGVtKCJCQVNFTElORV9TQ0hFTUEiKQogICAgQ1VSUkVOVF9TVEFHRSA9ICJSRVNUT1JBVElPTiIKICAgIHRyeToKICAgICAgICBvcmlnaW5hbCA9IGdpdChbInNob3ciLCBhY3R1YWxbImhlYWQiXSArICI6IiArIENPTkZJR1sicmVhZG1lIl1bInBhdGgiXV0pWzA6Q09ORklHWyJsaW1pdHMiXVsicmVhZG1lQnl0ZXMiXSArIDFdCiAgICAgICAgbmVlZChpZGVudGl0eShvcmlnaW5hbCkgPT0gQ09ORklHWyJyZWFkbWUiXVsicHJlaW1hZ2UiXSwgIlJFU1RPUkVfR0lUX1BSRUlNQUdFIikKICAgICAgICBpZiBhcm1lZCBpcyBub3QgTm9uZToKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgbmVlZChyZWFkX3JlZ3VsYXIoT1dOIC8gInJlYWRtZS5vcmlnaW5hbCIsIENPTkZJR1sibGltaXRzIl1bInJlYWRtZUJ5dGVzIl0pID09IG9yaWdpbmFsLAogICAgICAgICAgICAgICAgICAgICAiUkVTVE9SRV9CQUNLVVBfQ0hBTkdFRCIpCiAgICAgICAgICAgIGV4Y2VwdCBGYWlsdXJlIGFzIGVycm9yOgogICAgICAgICAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgcHJvYmxlbSgiUkVTVE9SRV9CQUNLVVBfQ0hBTkdFRCIpCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGlmIChzdGF0ZSBpcyBub3QgTm9uZSBhbmQgc3RhdGVbImFkbWl0dGVkIl0gYW5kIHN0YXRlWyJnZW5lcmF0ZWRWYWxpZGF0ZWQiXSBhbmQgc3RhdGVbImV4ZWN1dGlvbkZpbmlzaGVkIl0KICAgICAgICAgICAgICAgICAgICBhbmQgc3RhdGVbImZpcnN0RmFpbHVyZSJdIGlzIE5vbmUgYW5kIGNvbW1hbmRzX3Bhc3Moc3RhdGVbImNvbW1hbmRzIl0pKToKICAgICAgICAgICAgICAgICAgICBjYW5kaWRhdGUgPSByZWFkX3JlZ3VsYXIoT1dOIC8gImdlbmVyYXRlZC5yZWFkbWUiLCBDT05GSUdbImxpbWl0cyJdWyJyZWFkbWVCeXRlcyJdKQogICAgICAgICAgICAgICAgICAgIG5lZWQoaWRlbnRpdHkoY2FuZGlkYXRlKSA9PSBzdGF0ZVsiZ2VuZXJhdGVkIl0sICJHRU5FUkFURURfQ0FQVFVSRV9JREVOVElUWSIpCiAgICAgICAgICAgICAgICAgICAgbmVlZChyZWFkX3JlZ3VsYXIocGF0aF9pbl9jaGVja291dChDT05GSUdbInJlYWRtZSJdWyJwYXRoIl0pLCBDT05GSUdbImxpbWl0cyJdWyJyZWFkbWVCeXRlcyJdKSA9PSBjYW5kaWRhdGUsCiAgICAgICAgICAgICAgICAgICAgICAgICAiR0VORVJBVEVEX1dPUktUUkVFX0lERU5USVRZIikKICAgICAgICAgICAgICAgICAgICBkZWx0YSA9IHJlYWRtZV9pbnZlcnNlKG9yaWdpbmFsLCBjYW5kaWRhdGUpCiAgICAgICAgICAgICAgICAgICAgbmVlZChkZWx0YSA9PSBzdGF0ZVsicm93RGVsdGEiXSwgIkdFTkVSQVRFRF9ERUxUQV9JREVOVElUWSIpCiAgICAgICAgICAgICAgICAgICAgZ2VuZXJhdGVkLCByb3dfZGVsdGEgPSBjYW5kaWRhdGUsIGRlbHRhCiAgICAgICAgICAgIGV4Y2VwdCBGYWlsdXJlIGFzIGVycm9yOgogICAgICAgICAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgcHJvYmxlbSgiR0VORVJBVEVEX0NBUFRVUkVfSU5WQUxJRCIpCiAgICAgICAgICAgIHJlc3RvcmVfcmVhZG1lKG9yaWdpbmFsLCBhcm1lZFsicGh5c2ljYWxNb2RlIl0pCiAgICAgICAgICAgIHJlc3RvcmVkWyJyZWFkbWVSZXN0b3JlZCJdID0gVHJ1ZQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIG5lZWQocmVhZF9yZWd1bGFyKHBhdGhfaW5fY2hlY2tvdXQoQ09ORklHWyJyZWFkbWUiXVsicGF0aCJdKSwgQ09ORklHWyJsaW1pdHMiXVsicmVhZG1lQnl0ZXMiXSkgPT0gb3JpZ2luYWwsCiAgICAgICAgICAgICAgICAgIlVOQVJNRURfUkVBRE1FX0NIQU5HRUQiKQogICAgICAgICAgICByZXN0b3JlZFsicmVhZG1lUmVzdG9yZWQiXSA9IFRydWUKICAgIGV4Y2VwdCBGYWlsdXJlIGFzIGVycm9yOgogICAgICAgIHByb2JsZW0oZXJyb3IuY29kZSkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcHJvYmxlbSgiUkVBRE1FX1JFU1RPUkFUSU9OX0ZBSUxFRCIpCiAgICB0cnk6CiAgICAgICAgaWYgb2JzZXJ2ZWRfdHJlZSBpcyBOb25lOgogICAgICAgICAgICBvYnNlcnZlZF90cmVlID0gZ2l0KFsicmV2LXBhcnNlIiwgYWN0dWFsWyJoZWFkIl0gKyAiXnt0cmVlfSJdKS5kZWNvZGUoImFzY2lpIikuc3RyaXAoKQogICAgICAgIG5lZWQoaXNfc2hhKG9ic2VydmVkX3RyZWUpLCAiRklOQUxfVFJFRV9JREVOVElUWSIpCiAgICAgICAgb2JzZXJ2ZWRfY2hlY2tvdXQgPSBjaGVja291dF9zbmFwc2hvdCh0cmVlX2VudHJpZXMob2JzZXJ2ZWRfdHJlZSkpCiAgICAgICAgcmVzdG9yZWRbInRyYWNrZWRDaGVja291dEVxdWFsc1EiXSA9IFRydWUKICAgICAgICBpZiBiYXNlbGluZSBpcyBub3QgTm9uZToKICAgICAgICAgICAgbmVlZChvYnNlcnZlZF9jaGVja291dCA9PSBiYXNlbGluZVsiY2hlY2tvdXQiXSwgIlJFU1RPUkVEX0NIRUNLT1VUX0NIQU5HRUQiKQogICAgICAgICAgICByZXN0b3JlZFsidHJhY2tlZENoZWNrb3V0RXF1YWxzQWRtaXR0ZWQiXSA9IFRydWUKICAgICAgICBlbHNlOgogICAgICAgICAgICBwcm9ibGVtKCJCQVNFTElORV9NSVNTSU5HIikKICAgICAgICBtZXRhZGF0YSA9IGdpdF9tZXRhZGF0YSgpCiAgICAgICAgaWYgYmFzZWxpbmUgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIG1ldGFkYXRhX2VxdWFsKGJhc2VsaW5lWyJtZXRhZGF0YSJdLCBtZXRhZGF0YSkKICAgICAgICAgICAgcmVzdG9yZWRbImdpdE1ldGFkYXRhRXF1YWxzQWRtaXR0ZWQiXSA9IFRydWUKICAgICAgICBuZWVkKG5vdCByZW1haW5pbmdfY2hpbGRyZW4oKSwgIkNISUxEX0pPVVJOQUxfTk9UX0VNUFRZIikKICAgIGV4Y2VwdCBGYWlsdXJlIGFzIGVycm9yOgogICAgICAgIHByb2JsZW0oZXJyb3IuY29kZSkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcHJvYmxlbSgiQ0hFQ0tPVVRfRklOQUxJWkFUSU9OX0ZBSUxFRCIpCiAgICB0cnk6CiAgICAgICAgYXJtKEZJTkFMSVpFUl9DTE9DS1siZGVhZGxpbmUiXSAtIDUsICJDTEVBTlVQX0RFQURMSU5FIikKICAgICAgICAjIElmIHZlcmlmaWNhdGlvbiB1c2VkIGl0cyBidWRnZXQsIG9ubHkgb3duZWQtcHJvY2VzcyBjbGVhbnVwIGFuZCB0aGUgcGlubmVkCiAgICAgICAgIyBSRUFETUUgcmVzdG9yYXRpb24gcmVtYWluIGFsbG93ZWQgaGVyZTsgbm8gZ2VuZXJhdG9yIG9yIEdpdCBjb21tYW5kIHJ1bnMuCiAgICAgICAgaWYgbm90IHJlc3RvcmVkWyJjaGlsZEdyb3Vwc0V4aXRlZCJdOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBmb3IgaXRlbSBpbiByZW1haW5pbmdfY2hpbGRyZW4oKToKICAgICAgICAgICAgICAgICAgICBzdG9wX2dyb3VwKGl0ZW0pCiAgICAgICAgICAgICAgICByZXN0b3JlZFsiY2hpbGRHcm91cHNFeGl0ZWQiXSA9IFRydWUKICAgICAgICAgICAgZXhjZXB0IEZhaWx1cmUgYXMgZXJyb3I6CiAgICAgICAgICAgICAgICBwcm9ibGVtKGVycm9yLmNvZGUpCiAgICAgICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgICAgICBwcm9ibGVtKCJDSElMRF9DTEVBTlVQX0ZBSUxFRCIpCiAgICAgICAgaWYgbm90IHJlc3RvcmVkWyJyZWFkbWVSZXN0b3JlZCJdOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBpZiAoT1dOIC8gImFybWVkLmpzb24iKS5leGlzdHMoKToKICAgICAgICAgICAgICAgICAgICBmYWxsYmFja19yYXcgPSByZWFkX3JlZ3VsYXIoT1dOIC8gImJhc2VsaW5lLmpzb24iLCAxMDQ4NTc2KQogICAgICAgICAgICAgICAgICAgIGZhbGxiYWNrX2Jhc2UgPSBjaGVja19iYXNlbGluZShzdHJpY3RfanNvbihmYWxsYmFja19yYXcpLCBhY3R1YWwpCiAgICAgICAgICAgICAgICAgICAgZmFsbGJhY2tfYXJtID0gb3duZWRfanNvbigiYXJtZWQuanNvbiIsIDE2Mzg0KQogICAgICAgICAgICAgICAgICAgIGV4cGVjdGVkID0gYXJtX3JlY29yZChhY3R1YWwsIGZhbGxiYWNrX3JhdywKICAgICAgICAgICAgICAgICAgICAgICAgZmFsbGJhY2tfYmFzZVsiY2hlY2tvdXQiXVsic3BlY2lhbCJdW0NPTkZJR1sicmVhZG1lIl1bInBhdGgiXV1bInBoeXNpY2FsTW9kZSJdKQogICAgICAgICAgICAgICAgICAgIG5lZWQoZmFsbGJhY2tfYXJtID09IGV4cGVjdGVkIGFuZCBleHBlY3RlZFsicGh5c2ljYWxNb2RlIl0gPT0gMG82NDQsICJBUk1fSURFTlRJVFkiKQogICAgICAgICAgICAgICAgICAgIGZhbGxiYWNrX29yaWdpbmFsID0gcmVhZF9yZWd1bGFyKE9XTiAvICJyZWFkbWUub3JpZ2luYWwiLCBDT05GSUdbImxpbWl0cyJdWyJyZWFkbWVCeXRlcyJdKQogICAgICAgICAgICAgICAgICAgIG5lZWQoaWRlbnRpdHkoZmFsbGJhY2tfb3JpZ2luYWwpID09IENPTkZJR1sicmVhZG1lIl1bInByZWltYWdlIl0sICJSRVNUT1JFX09SSUdJTkFMX0lERU5USVRZIikKICAgICAgICAgICAgICAgICAgICByZXN0b3JlX3JlYWRtZShmYWxsYmFja19vcmlnaW5hbCwgMG82NDQpCiAgICAgICAgICAgICAgICAgICAgcmVzdG9yZWRbInJlYWRtZVJlc3RvcmVkIl0gPSBUcnVlCiAgICAgICAgICAgIGV4Y2VwdCBGYWlsdXJlIGFzIGVycm9yOgogICAgICAgICAgICAgICAgcHJvYmxlbShlcnJvci5jb2RlKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgcHJvYmxlbSgiUkVBRE1FX1JFU1RPUkFUSU9OX0ZBSUxFRCIpCiAgICAgICAgY2xlYW51cCA9IGNsZWFudXBfcG9wdWxhdGlvbigpCiAgICAgICAgZm9yIGNvZGUgaW4gY2xlYW51cFsiZmFpbHVyZXMiXToKICAgICAgICAgICAgcHJvYmxlbShjb2RlKQogICAgICAgIGlmIG5vdCAoY2xlYW51cFsib3duZWRQb3B1bGF0aW9uUmVtb3ZlZCJdIGFuZCBjbGVhbnVwWyJoZWxwZXJQYXlsb2Fkc1JlbW92ZWQiXQogICAgICAgICAgICAgICAgYW5kIGNsZWFudXBbInByaXZhdGVTdGF0ZVJlbW92ZWQiXSk6CiAgICAgICAgICAgIHByb2JsZW0oIk9XTkVEX0NMRUFOVVBfSU5DT01QTEVURSIpCiAgICBleGNlcHQgRmFpbHVyZSBhcyBlcnJvcjoKICAgICAgICBwcm9ibGVtKGVycm9yLmNvZGUpCiAgICAgICAgY2xlYW51cCA9IHsib3duZWRQb3B1bGF0aW9uUmVtb3ZlZCI6IEZhbHNlLCAiaGVscGVyUGF5bG9hZHNSZW1vdmVkIjogRmFsc2UsCiAgICAgICAgICAgICAgICAgICAicHJpdmF0ZVN0YXRlUmVtb3ZlZCI6IEZhbHNlLCAidW5leHBlY3RlZFBvcHVsYXRpb25Db3VudCI6IE5vbmV9CiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHByb2JsZW0oIk9XTkVEX0NMRUFOVVBfRkFJTEVEIikKICAgICAgICBjbGVhbnVwID0geyJvd25lZFBvcHVsYXRpb25SZW1vdmVkIjogRmFsc2UsICJoZWxwZXJQYXlsb2Fkc1JlbW92ZWQiOiBGYWxzZSwKICAgICAgICAgICAgICAgICAgICJwcml2YXRlU3RhdGVSZW1vdmVkIjogRmFsc2UsICJ1bmV4cGVjdGVkUG9wdWxhdGlvbkNvdW50IjogTm9uZX0KICAgIENVUlJFTlRfU1RBR0UgPSAiUFVCTElDX1BST0pFQ1RJT04iCiAgICBhcm0oRklOQUxJWkVSX0NMT0NLWyJkZWFkbGluZSJdLCAiUFVCTElDX1BST0pFQ1RJT05fREVBRExJTkUiKQogICAgb3BlcmF0aW9uX3Bhc3NlZCA9IChzdGF0ZSBpcyBub3QgTm9uZSBhbmQgc3RhdGVbImFkbWl0dGVkIl0gYW5kIHN0YXRlWyJleGVjdXRpb25GaW5pc2hlZCJdCiAgICAgICAgYW5kIHN0YXRlWyJyZWdpc3RyeUludmVyc2UiXSBhbmQgc3RhdGVbImdlbmVyYXRlZFZhbGlkYXRlZCJdIGFuZCBzdGF0ZVsiZmlyc3RGYWlsdXJlIl0gaXMgTm9uZQogICAgICAgIGFuZCBjb21tYW5kc19wYXNzKHN0YXRlWyJjb21tYW5kcyJdKSBhbmQgZ2VuZXJhdGVkIGlzIG5vdCBOb25lKQogICAgaWYgbm90IG9wZXJhdGlvbl9wYXNzZWQgYW5kIEZJUlNUIGlzIE5vbmU6CiAgICAgICAgcmVjb3JkX2ZhaWx1cmUoIlBST0RVQ0VSX05PVF9RVUFMSUZJRUQiKQogICAgcmVzdG9yYXRpb25fcGFzc2VkID0gKGFsbChyZXN0b3JlZC52YWx1ZXMoKSkgYW5kIGNsZWFudXBbIm93bmVkUG9wdWxhdGlvblJlbW92ZWQiXQogICAgICAgIGFuZCBjbGVhbnVwWyJoZWxwZXJQYXlsb2Fkc1JlbW92ZWQiXSBhbmQgY2xlYW51cFsicHJpdmF0ZVN0YXRlUmVtb3ZlZCJdIGFuZCBub3QgY2xlYW51cF9mYWlsdXJlcykKICAgIHBhc3NlZCA9IG9wZXJhdGlvbl9wYXNzZWQgYW5kIHJlc3RvcmF0aW9uX3Bhc3NlZCBhbmQgbWF0ZXJpYWxpemF0aW9uX2NvbXBsZXRlIGFuZCBGSVJTVCBpcyBOb25lCiAgICBpZiBub3Qgb3BlcmF0aW9uX3Bhc3NlZDoKICAgICAgICBnZW5lcmF0ZWQgPSBOb25lCiAgICAgICAgcm93X2RlbHRhID0gTm9uZQogICAgcmVjZWlwdCA9IHsic2NoZW1hVmVyc2lvbiI6IDEsICJzY29wZSI6ICJGUk9aRU5fQkFDS0VORF9SRUFETUVfUFJPRFVDVElPTl9PTkxZIiwKICAgICAgICAic3RhdHVzIjogIkJPVU5ERURfUFJPRFVDRVJfQU5EX1JFU1RPUkFUSU9OX1BBU1NFRCIgaWYgcGFzc2VkIGVsc2UgIkZBSUxFRCIsCiAgICAgICAgInJlcG9zaXRvcnkiOiBDT05GSUdbInJlcG9zaXRvcnkiXSwgImFjdHVhbCI6IGFjdHVhbCwgInByb2R1Y2VyU3RlcE91dGNvbWUiOiBwcm9kdWNlcl9vdXRjb21lLAogICAgICAgICJydW50aW1lIjogc3RhdGVbInJ1bnRpbWUiXSBpZiBzdGF0ZSBpcyBub3QgTm9uZSBlbHNlIE5vbmUsCiAgICAgICAgInNvdXJjZSI6IENPTkZJR1sic291cmNlIl0sICJmcmVlemUiOiB7ImNvbW1pdCI6IENPTkZJR1siZnJlZXplIl1bImNvbW1pdCJdLCAidHJlZSI6IENPTkZJR1siZnJlZXplIl1bInRyZWUiXSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgImNvbXBhbmlvbiI6IENPTkZJR1siZnJlZXplIl1bImNvbXBhbmlvbiJdfSwKICAgICAgICAiY29udHJvbHMiOiB7ImNvbnRyb2xsZXIiOiBPV05FUlsicGxhbiJdWyJjb250cm9sbGVyIl0sICJjb25maWciOiBPV05FUlsicGxhbiJd"
+          name = "controller.part-006"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize controller.part-007
+        id: part_controller_part_007
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD controller.part-007
+          DATA = "WyJjb25maWciXSwKICAgICAgICAgICAgICAgICAgICAgInBsYW5TaGEyNTYiOiBzeXMuYXJndls0XSwgIm1hdGVyaWFsaXphdGlvbkNvbXBsZXRlIjogbWF0ZXJpYWxpemF0aW9uX2NvbXBsZXRlfSwKICAgICAgICAid29ya2Zsb3ciOiBvYnNlcnZlZF9jaGVja291dFsic3BlY2lhbCJdW0NPTkZJR1sid29ya2Zsb3dQYXRoIl1dIGlmIG9ic2VydmVkX2NoZWNrb3V0IGlzIG5vdCBOb25lIGVsc2UgTm9uZSwKICAgICAgICAiZXhwZWN0ZWRTb3VyY2VJbnB1dHMiOiBDT05GSUdbInNvdXJjZUlucHV0cyJdLCAiZXhwZWN0ZWRTb3VyY2VJbnB1dENvdW50IjogNDUsICJleHBlY3RlZFdvcmtzcGFjZUFsaWFzZXMiOiAzNCwKICAgICAgICAic291cmNlQWRtaXNzaW9uUGFzc2VkIjogYm9vbChzdGF0ZSBpcyBub3QgTm9uZSBhbmQgc3RhdGVbImFkbWl0dGVkIl0pLAogICAgICAgICJyZXN0b3JlZENoZWNrb3V0RnJvemVuSW5wdXRDb3VudCI6IG9ic2VydmVkX2NoZWNrb3V0WyJmcm96ZW5JbnB1dHMiXSBpZiBvYnNlcnZlZF9jaGVja291dCBpcyBub3QgTm9uZSBlbHNlIE5vbmUsCiAgICAgICAgImV4cGVjdGVkVG9vbGNoYWluIjogQ09ORklHWyJ0b29sY2hhaW4iXSwKICAgICAgICAib2JzZXJ2ZWRUb29sY2hhaW4iOiBzdGF0ZVsidG9vbGNoYWluIl0gaWYgc3RhdGUgaXMgbm90IE5vbmUgZWxzZSBOb25lLAogICAgICAgICJjb21tYW5kcyI6IHN0YXRlWyJjb21tYW5kcyJdIGlmIHN0YXRlIGlzIG5vdCBOb25lIGVsc2UgW10sCiAgICAgICAgImNvbW1hbmRBcmd1bWVudHMiOiBDT05GSUdbImNvbW1hbmRzIl0sCiAgICAgICAgInJlZ2lzdHJ5V2hvbGVJbnZlcnNlIjogYm9vbChzdGF0ZSBpcyBub3QgTm9uZSBhbmQgc3RhdGVbInJlZ2lzdHJ5SW52ZXJzZSJdKSwKICAgICAgICAib3JpZ2luYWxSZWFkbWUiOiBDT05GSUdbInJlYWRtZSJdWyJwcmVpbWFnZSJdLAogICAgICAgICJnZW5lcmF0ZWRSZWFkbWUiOiBpZGVudGl0eShnZW5lcmF0ZWQpIGlmIGdlbmVyYXRlZCBpcyBub3QgTm9uZSBlbHNlIE5vbmUsCiAgICAgICAgImdlbmVyYXRlZFJvd0RlbHRhIjogcm93X2RlbHRhLCAicHJvZHVjZXJQYXNzZWQiOiBib29sKG9wZXJhdGlvbl9wYXNzZWQpLAogICAgICAgICJmaXJzdEZhaWx1cmUiOiBGSVJTVCwgInJlc3RvcmF0aW9uUGFzc2VkIjogYm9vbChyZXN0b3JhdGlvbl9wYXNzZWQpLAogICAgICAgICJyZXN0b3JhdGlvbiI6IHsqKnJlc3RvcmVkLCAqKmNsZWFudXAsICJmYWlsdXJlcyI6IGNsZWFudXBfZmFpbHVyZXN9LAogICAgICAgICJsaW1pdHMiOiBDT05GSUdbImxpbWl0cyJdLAogICAgICAgICJlbGFwc2VkTXMiOiByb3VuZCgodGltZS5tb25vdG9uaWMoKSAtIE9XTkVSWyJzdGFydGVkIl0pICogMTAwMCksCiAgICAgICAgImZpbmFsaXplckVsYXBzZWRNcyI6IHJvdW5kKCh0aW1lLm1vbm90b25pYygpIC0gRklOQUxJWkVSX0NMT0NLWyJzdGFydGVkIl0pICogMTAwMCksCiAgICAgICAgInB1YmxpY1JlYWRtZUF2YWlsYWJsZSI6IGdlbmVyYXRlZCBpcyBub3QgTm9uZSwKICAgICAgICAid29ya2luZ1JlZk1vdmVkIjogRmFsc2UsICJwcm9kdWN0Q29tcG9zaXRpb25QZXJmb3JtZWQiOiBGYWxzZSwKICAgICAgICAiaGVhdnlGaW5hbFF1YWxpZmljYXRpb24iOiBGYWxzZSwgImh1bWFuQXBwcm92YWxDbGFpbWVkIjogRmFsc2V9CiAgICBjaGVja19maXJzdChyZWNlaXB0WyJmaXJzdEZhaWx1cmUiXSkKICAgIGVtaXQocmVjZWlwdCwgZ2VuZXJhdGVkKQogICAgcmV0dXJuIDAgaWYgcGFzc2VkIGVsc2UgMQoKUFVCTElDX0ZBSUxVUkVTID0gZnJvemVuc2V0KFsiQVBJX0NPTU1JVF9CSU5ESU5HIiwiQVBJX0VOQ09ESU5HIiwiQVBJX0pPQl9CSU5ESU5HIiwiQVBJX0pPQl9QT1BVTEFUSU9OIiwiQVBJX0pPQl9SRUJJTkRJTkciLCJBUElfTUVUQURBVEFfREVBRExJTkUiLCJBUElfUkVRVUVTVF9ERUFETElORSIsIkFQSV9SRVFVRVNUX0ZBSUxFRCIsIkFQSV9SRVNQT05TRSIsIkFQSV9SRVNQT05TRV9TSVpFIiwiQVBJX1JPVVRFX09SX1RPS0VOIiwiQVBJX1JVTl9CSU5ESU5HIiwiQVJNRURfV0lUSE9VVF9CQVNFTElORSIsIkFSTV9JREVOVElUWSIsIkJBU0VMSU5FX0NIRUNLT1VUX1NDSEVNQSIsIkJBU0VMSU5FX0ZJTEVfSURFTlRJVFkiLCJCQVNFTElORV9NRVRBREFUQV9TQ0hFTUEiLCJCQVNFTElORV9NSVNTSU5HIiwiQkFTRUxJTkVfU0NIRU1BIiwiQkFTRUxJTkVfVFJFRV9CSU5ESU5HIiwiQk9PS0tFRVBJTkdfREVBRExJTkUiLCJDQU5DRUxMRUQiLCJDSEVDS09VVF9GSU5BTElaQVRJT05fRkFJTEVEIiwiQ0hFQ0tPVVRfSEVBRCIsIkNIRUNLX0NIQU5HRURfQ0hFQ0tPVVQiLCJDSEVDS19DSEFOR0VEX1JFQURNRSIsIkNISUxEX0NMRUFOVVBfRkFJTEVEIiwiQ0hJTERfSk9VUk5BTF9JREVOVElUWSIsIkNISUxEX0pPVVJOQUxfTk9UX0VNUFRZIiwiQ0hJTERfSk9VUk5BTF9TQ0hFTUEiLCJDSElMRF9TRVNTSU9OIiwiQ0hJTERfU1RBUlRfSURFTlRJVFkiLCJDTEVBTlVQX0RFQURMSU5FIiwiQ09NTUFORF9ERUFETElORSIsIkNPTU1BTkRfRVhJVCIsIkNPTU1BTkRfSU5URVJOQUwiLCJDT01NQU5EX09VVFBVVF9MSU1JVCIsIkNPTU1BTkRfUkVDT1JEX1BPUFVMQVRJT04iLCJDT01NQU5EX1JFQ09SRF9TQ0hFTUEiLCJDT01NQU5EX1RJTUVPVVQiLCJDT01NQU5EX1dJVEhPVVRfQVJNIiwiQ09ORklHX0lERU5USVRZIiwiQ09OVFJPTF9BUkdVTUVOVFMiLCJDT05UUk9MX01PREUiLCJDT05UUk9MX1BBWUxPQURfSURFTlRJVFkiLCJERUFETElORV9FWFBJUkVEIiwiRklMRV9DSEFOR0VEX0RVUklOR19SRUFEIiwiRklMRV9TSVpFIiwiRklMRV9UWVBFX09SX1NJWkUiLCJGSU5BTElaRVJfQk9PVFNUUkFQX0RFQURMSU5FIiwiRklOQUxJWkVSX0NMT0NLX0lERU5USVRZIiwiRklOQUxJWkVSX0NMT0NLX1NDSEVNQSIsIkZJTkFMSVpFUl9QQVlMT0FEUyIsIkZJTkFMSVpFUl9WRVJJRklDQVRJT05fREVBRExJTkUiLCJGSU5BTF9UUkVFX0lERU5USVRZIiwiRklSU1RfRkFJTFVSRV9SRUNPUkRfSURFTlRJVFkiLCJGSVJTVF9GQUlMVVJFX1JFQ09SRF9TQ0hFTUEiLCJGSVJTVF9GQUlMVVJFX1NDSEVNQSIsIkZSRUVaRV9QQVJFTlQiLCJGUkVFWkVfVFJFRSIsIkdFTkVSQVRFRF9DQVBUVVJFX0lERU5USVRZIiwiR0VORVJBVEVEX0NBUFRVUkVfSU5WQUxJRCIsIkdFTkVSQVRFRF9ERUxUQV9JREVOVElUWSIsIkdFTkVSQVRFRF9UUkFDS0VEX1BPUFVMQVRJT04iLCJHRU5FUkFURURfV09SS1RSRUVfSURFTlRJVFkiLCJHSVRfTUVUQURBVEFfQ0hBTkdFRCIsIkdSQVBIX0ZJTkFMSVpBVElPTl9GQUlMRUQiLCJIRUFEX0ZPUk1BVCIsIkhFQURfSURFTlRJVFkiLCJJTlBVVF9NT0RFX0NIQU5HRUQiLCJJTlBVVF9QSU5fQ0hBTkdFRCIsIklOUFVUX1BPUFVMQVRJT04iLCJKU09OX0RVUExJQ0FURV9LRVkiLCJKU09OX0lOVkFMSUQiLCJKU09OX05PTkZJTklURSIsIkxBVEVfREVBRExJTkVfU0NIRU1BIiwiTElOVVhfUkVRVUlSRUQiLCJNQVRFUklBTElaQVRJT05fSU5DT01QTEVURSIsIk9XTkVEX0NMRUFOVVBfRkFJTEVEIiwiT1dORURfQ0xFQU5VUF9JTkNPTVBMRVRFIiwiT1dORURfRElSRUNUT1JZIiwiT1dORURfRElSRUNUT1JZX01PREUiLCJPV05FRF9GSUxFX0NIQU5HRUQiLCJPV05FRF9GSUxFX1RZUEVfT1JfU0laRSIsIk9XTkVEX05BTUUiLCJPV05FRF9QT1BVTEFUSU9OIiwiT1dORURfVEFSR0VUX1RZUEUiLCJPV05FRF9URU1QX0VYSVNUUyIsIk9XTkVEX1dSSVRFIiwiT1dORVJfQ0xPQ0siLCJPV05FUl9JREVOVElUWSIsIk9XTkVSX1NDSEVNQSIsIlBBUlRTX1NDSEVNQSIsIlBBUlRfQllURVMiLCJQQVJUX0lERU5USVRZIiwiUEFSVF9OQU1FIiwiUEFSVF9PUkRFUiIsIlBBUlRfUExBTl9IQVNIIiwiUExBTl9JREVOVElUWSIsIlBMQU5fU0NIRU1BIiwiUFJPQ0VTU19HUk9VUF9OT1RfRVhJVEVEIiwiUFJPQ0VTU19JRF9SRVVTRUQiLCJQUk9DRVNTX09XTkVSU0hJUCIsIlBST0NFU1NfVEVNUF9QT1BVTEFUSU9OIiwiUFJPQ0VTU19URU1QX1RZUEUiLCJQUk9EVUNFUl9OT1RfUVVBTElGSUVEIiwiUFJPRFVDRVJfU1RFUF9OT1RfU1VDQ0VTU0ZVTCIsIlBST0RVQ0VSX1NURVBfT1VUQ09NRV9NSVNTSU5HIiwiUFVCTElDX0ZSQU1FX1NJWkUiLCJQVUJMSUNfUE9QVUxBVElPTl9TSVpFIiwiUFVCTElDX1BST0pFQ1RJT05fREVBRExJTkUiLCJQVUJMSUNfV0lSRV9TSVpFIiwiUFlUSE9OX1ZFUlNJT04iLCJRX1BBUkVOVCIsIlFfVFJFRSIsIlFfVFJFRV9GT1JNQVQiLCJRX1dSSVRFUl9QT1BVTEFUSU9OIiwiUkVBRE1FX0xJTkVfUE9QVUxBVElPTiIsIlJFQURNRV9PVVRQVVRfU0laRSIsIlJFQURNRV9QUkVJTUFHRSIsIlJFQURNRV9SRVNUT1JBVElPTl9GQUlMRUQiLCJSRUFETUVfUk9XX0RFTFRBIiwiUkVBRE1FX1JPV19TSVpFIiwiUkVBRE1FX1dIT0xFX0lOVkVSU0UiLCJSRUFMX0dJVF9ESVJFQ1RPUlkiLCJSRUFMX0lOREVYX1BBVEgiLCJSRUdJU1RSWV9QT1NUSU1BR0UiLCJSRUdJU1RSWV9UQVJHRVQiLCJSRUdJU1RSWV9XSE9MRV9JTlZFUlNFIiwiUkVQT1NJVE9SWV9JREVOVElUWSIsIlJFU1RPUkVEX0NIRUNLT1VUX0NIQU5HRUQiLCJSRVNUT1JFX0JBQ0tVUF9DSEFOR0VEIiwiUkVTVE9SRV9HSVRfUFJFSU1BR0UiLCJSRVNUT1JFX09SSUdJTkFMX0lERU5USVRZIiwiUkVTVE9SRV9SRUFEQkFDSyIsIlJFU1RPUkVfVEFSR0VUX1RZUEUiLCJSRVNUT1JFX1dSSVRFIiwiUlVOX0lERU5USVRZIiwiUlVOX01FVEFEQVRBX1NDSEVNQSIsIlJVTl9OT1RfRklOSVNIRUQiLCJSVU5fU1RBVEVfTUlTU0lORyIsIlJVTl9TVEFURV9TQ0hFTUEiLCJSX1BBUkVOVCIsIlJfVFJFRSIsIlJfV1JJVEVSX1BPUFVMQVRJT04iLCJTSU5HTEVfSU5WT0NBVElPTiIsIlNPVVJDRV9OT1RfQ0xFQU4iLCJTUEVDSUFMX1BBVEhfUE9QVUxBVElPTiIsIlRPT0xDSEFJTl9QWVRIT04iLCJUT09MQ0hBSU5fU0NIRU1BIiwiVE9PTENIQUlOX1ZFUlNJT04iLCJUUkFDS0VEX0JZVEVTX0NIQU5HRUQiLCJUUkFDS0VEX0ZJTEVfQ0hBTkdFRCIsIlRSQUNLRURfRklMRV9HUkVXIiwiVFJBQ0tFRF9GSUxFX01PREUiLCJUUkFDS0VEX0ZJTEVfUkFDRSIsIlRSQUNLRURfUEFSRU5UIiwiVFJBQ0tFRF9QQVRIIiwiVFJBQ0tFRF9TWU1MSU5LX01PREUiLCJUUkVFX0RJUkVDVE9SWSIsIlRSRUVfRFVQTElDQVRFX1BBVEgiLCJUUkVFX0VOVFJZIiwiVFJFRV9FTlRSWV9LSU5EIiwiVFJFRV9JREVOVElUWSIsIlVOQVJNRURfUkVBRE1FX0NIQU5HRUQiLCJVTkVYUEVDVEVEX0JPT1RfRkFJTFVSRSIsIlVORVhQRUNURURfQ09OVFJPTExFUl9GQUlMVVJFIiwiVU5FWFBFQ1RFRF9GSU5BTElaRVJfRkFJTFVSRSIsIldIT0xFX0RFQURMSU5FIiwiV09SS0ZMT1dfRU5WSVJPTk1FTlQiLCJXT1JLU1BBQ0VfQUxJQVNfQklORElORyJdKQoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHRyeToKICAgICAgICBuZWVkKGxlbihzeXMuYXJndikgPj0gMiBhbmQgc3lzLmFyZ3ZbMV0gaW4gKCJydW4iLCAiZmluYWxpemUiKSwgIkNPTlRST0xfTU9ERSIpCiAgICAgICAgcmVzdWx0ID0gcnVuKCkgaWYgc3lzLmFyZ3ZbMV0gPT0gInJ1biIgZWxzZSBmaW5hbGl6ZSgpCiAgICBleGNlcHQgRmFpbHVyZSBhcyBlcnJvcjoKICAgICAgICBjb2RlID0gZXJyb3IuY29kZSBpZiBlcnJvci5jb2RlIGluIFBVQkxJQ19GQUlMVVJFUyBlbHNlICJVTkVYUEVDVEVEX0ZJTkFMSVpFUl9GQUlMVVJFIgogICAgICAgIGZpcnN0ID0gRklSU1QgaWYgRklSU1QgaXMgbm90IE5vbmUgZWxzZSB7ImNvZGUiOiBjb2RlLCAic3RhZ2UiOiBDVVJSRU5UX1NUQUdFfQogICAgICAgIHByaW50KCJCQUNLRU5EX05BVl9CT09UX0ZBSUxVUkVfVjEgIiArIGpzb24uZHVtcHMoeyJmaXJzdEZhaWx1cmUiOiBmaXJzdCwgImZhaWx1cmVDb2RlIjogY29kZX0sCiAgICAgICAgICAgICAgc29ydF9rZXlzPVRydWUsIHNlcGFyYXRvcnM9KCIsIiwgIjoiKSksIGZsdXNoPVRydWUpCiAgICAgICAgcmVzdWx0ID0gMgogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBmaXJzdCA9IEZJUlNUIGlmIEZJUlNUIGlzIG5vdCBOb25lIGVsc2UgeyJjb2RlIjogIlVORVhQRUNURURfQk9PVF9GQUlMVVJFIiwgInN0YWdlIjogQ1VSUkVOVF9TVEFHRX0KICAgICAgICBwcmludCgiQkFDS0VORF9OQVZfQk9PVF9GQUlMVVJFX1YxICIgKyBqc29uLmR1bXBzKHsiZmlyc3RGYWlsdXJlIjogZmlyc3QsCiAgICAgICAgICAgICAgImZhaWx1cmVDb2RlIjogIlVORVhQRUNURURfQk9PVF9GQUlMVVJFIn0sIHNvcnRfa2V5cz1UcnVlLCBzZXBhcmF0b3JzPSgiLCIsICI6IikpLCBmbHVzaD1UcnVlKQogICAgICAgIHJlc3VsdCA9IDIKICAgIHN5cy5leGl0KHJlc3VsdCkK"
+          name = "controller.part-007"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize config.part-000
+        id: part_config_part_000
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD config.part-000
+          DATA = "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAicmVwb3NpdG9yeSI6ICJndXN0YXZvbWhzcy9odWdyLW9yY2hlc3RyYSIsCiAgImJyYW5jaCI6ICJtb2R1bGFyLWJhY2tlbmQtbmF2aWdhdGlvbiIsCiAgIndvcmtmbG93UGF0aCI6ICIuZ2l0aHViL3dvcmtmbG93cy9tb2R1bGFyLWJhY2tlbmQtbmF2aWdhdGlvbi55bWwiLAogICJ3b3JrZmxvd05hbWUiOiAiTW9kdWxhciBCYWNrZW5kIG5hdmlnYXRpb24iLAogICJqb2JJZCI6ICJnZW5lcmF0ZSIsCiAgImpvYk5hbWUiOiAiQmFja2VuZCBuYXZpZ2F0aW9uIHByb2R1Y2VyIiwKICAic291cmNlIjogewogICAgImNvbW1pdCI6ICJhNTc4YzhmYTExZDlkMmFkMTA1NTE4Yzk2MmRmMWRjY2ZlNDM1Zjg3IiwKICAgICJ0cmVlIjogIjY4NmEzM2RhOWNhN2MxZGEyNTJiNDZkYjM1NDU3YjVjYjhlNTNlOWYiCiAgfSwKICAiZnJlZXplIjogewogICAgImNvbW1pdCI6ICIyYjFkYTgwMDg1ZjI1MWJhMTY2MjBkZWRlODg0Y2QwMzk0MjZiODI1IiwKICAgICJ0cmVlIjogImYzMzM4YjIxZjgyODIwNWVlNGY4Yjc3MTQyMTc0NWIyMDAwZDk3ZTMiLAogICAgInBhcmVudCI6ICJkM2UxODdmZGVmZGQ2NzJlMzgzMGQ3MTYxNjFmNDc3MzU5Y2NkZTM0IiwKICAgICJjb21wYW5pb24iOiB7CiAgICAgICJwYXRoIjogImRvY3MvYXJjaGl0ZWN0dXJlL2V2aWRlbmNlL21vZHVsYXJpdHkvcmVjb3ZlcnktMjAyNi0xMi0wNy9mcmVlemUtYmFja2VuZC1jdXJyZW50LW93bmVyc2hpcC1uYXZpZ2F0aW9uLmpzb24iLAogICAgICAiYmxvYiI6ICIwNGVjMmY5NGY2YmY0ZWU1MjU4MTdhMjc3MmVlYzU2M2I2YzEzZjNhIiwKICAgICAgImJ5dGVzIjogMTg0ODIsCiAgICAgICJzaGEyNTYiOiAiOGI4MDEyODFlMjZhZTU3MjM4OTIxNDQ4ZDM5ZDg5YTIzZTY5YmFiNzM0MmNkMDQyZGZhODAyODQ1MTM4YjM1YSIKICAgIH0KICB9LAogICJzb3VyY2VJbnB1dHMiOiBbCiAgICB7CiAgICAgICJwYXRoIjogInBhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjA0MzRkMzE3MDY2NzFlYjZkYWQ0NDlkMWEwNGM2MmU5MDI5NzVkYTYiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA2NTA4CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJidW4ubG9jayIsCiAgICAgICJibG9iIjogImIzMzRhN2Q5NDMyNmYxYjQzMDhmZDQyZDFkZGY3ZjgwYjFhNzVhYTkiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA0OTgxODIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogIkFHRU5UUy5tZCIsCiAgICAgICJibG9iIjogIjY0M2VjOWY4Zjk2MDg5NWIyZTMyOTRmN2YyY2MyNWRiNmY4NDg4ZTQiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiAxNjU4MwogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAic2NyaXB0L21vZHVsZS1yZWFkbWUudHMiLAogICAgICAiYmxvYiI6ICIzNzUxZTA2MzAzZTgwNDRhZTZiZGFhMzUwMDUxNzNmMDBkMTM1ODU3IiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMjE4MgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAic2NyaXB0L21vZHVsZS1hcmNoaXRlY3R1cmUudHMiLAogICAgICAiYmxvYiI6ICI4YWQ3MDgwMjQxNjgwMTMyNTY3N2Y5ZDFlOWQ4YTJiYTI4NjUxYTZhIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogNjIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInNjcmlwdC9tb2R1bGUtYXJjaGl0ZWN0dXJlLmpzb24iLAogICAgICAiYmxvYiI6ICIzN2VlYzVhMDdkZTRhY2YyOWE4ZjdhNTk2MzdkZGZkNTViYmFlOTU4IiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMzQ1MTMKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInNjcmlwdC9tb2R1bGUtcmVnaXN0cnkuanNvbiIsCiAgICAgICJibG9iIjogIjgwMjY0ZDRlNzI3ZTZhNGFmOGI2YjY0YmVlNjFkZDU4Y2NhYzM5YjkiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA0MTI5CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJwYWNrYWdlcy9jb3JlL1JFQURNRS5tZCIsCiAgICAgICJibG9iIjogIjMwMWQyY2FmM2E5MjNhZGFiNmUyZTcyMWRhMGZjZWRjZmJmM2U2YzAiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA4NjAyCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJtb2R1bGVzL2FwcC1kb2NrL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjg2YTViOTJkYThhMWYwOTkzMDhiNzBjMmFiMzBiOGE0NDA2OWZmMTEiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA5MjgKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInBhY2thZ2VzL2FwcC1zaGVsbC9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICI5ODg3ZGUxMDFlNTVjOTViZWUzOTJlYTk4ZTY3NzZhM2IzYmNmYzBmIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogNDcyMAogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibW9kdWxlcy9iYWNrZW5kLXRvb2xraXQvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiZTc1MTk0YjFiODViNTQwOTcwY2VmNjdkYzI1YmU3OTA5OTM4ZTg3MCIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDYzMAogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibW9kdWxlcy9jYXBhYmlsaXR5LWFzc2V0cy9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICJhZjZhZDU5MGZiZGE0MDcyZTFlYzQ5OWJkNzYzZjQ3NzczYzIwMzIxIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogNDY3CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhcHBzL2NsaS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICIyZjk5YmRmMmU3YmUzYjliMWQzZDM4N2YxZDEyNzhhMmI1NmYyN2RkIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMTMyMgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvY2xpZW50L3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjRjZDAyNDRlOThmZjE4YjVlNjVkM2MyODA4MTk2NzA1MDk1YjY2OTEiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiAxMDA2CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJwYWNrYWdlcy9jb2RlbW9kZS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICI3NjA0ZTMyMWQzNWJjYjRlYTMzNzM5OGIxZThlODU2OGIwMzQ4YzZlIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogNjg2CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJtb2R1bGVzL2NvbnRpbnVpdHkvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiYmI0NjZmNTk0NWE1Y2JlMDg0NzM5MjViYmY5ZjJlYjM1MWFiZThlMyIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDgwMAogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvY29yZS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICJlOThmNTc5NGZjNmZhNWZjZTFmOThkMTg3ZmIyNWNkZDA4ZjZmNWU1IiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMzk4MTAKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFwcHMvZGVza3RvcC9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICI1NGFiNWFmMzEyMDNhYzVmYmVkM2FiOWFkYzAzMWY4ZDc5Y2FiZDIwIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMzcyNAogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvZWZmZWN0LWRyaXp6bGUtc3FsaXRlL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjZjYjFlN2Q3YzRmOWVlYjI5NzhjN2Q2YWYwZGM4M2E0NjZlNzg3MjciLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA3OTEKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInRvb2xpbmcvaHR0cC1yZWNvcmRlci9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICJjYmVlNTFkYWFmNjNhM2JmNzcxYWZiN2UwZDNlYzIzYWNiMjRlMDE1IiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMTUzNgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAidG9vbGluZy9odHRwYXBpLWNvZGVnZW4vcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiZGY1MzJjYzMyYjViM2Y0ZGQyNjM4MjlkZTEyYjkwYzUyNzQyM2QzNiIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDU0NQogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibW9kdWxlcy9qYW5pdG9yL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjJjZWI5NWVmNzRmMmVmOWFjNzE2YjQ4YzQ3MmNhYzBkMTU1NzViMTYiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA1OTgKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInBhY2thZ2VzL2xsbS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICI0NDc3OGZlODk5NDJiYThhNzBkYmQ2Yjk3YzNkYTY1NmUxZTIyYWMwIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMjE3MQogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvcGx1Z2luL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjNmNjk2ZjFiM2I2NTQzYmE2NTljYTk1YjZjNDg4MGVjY2YwNGEzZGMiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiAxNTIxCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJwYWNrYWdlcy9wcm90b2NvbC9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICIzY2MyMTk5N2RmYjBiMzNkMDExYWY3YzdkYTc2NTM2M2NjZDJiZDQ0IiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMzk1MQogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibW9kdWxlcy9yYWctc3R1ZGlvL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjQyMDYwMzAzM2I0MTU5NTc5YjM2ZDkyNmU3MmQ1ZDYxZDEwMzI4ZmMiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA1NjUKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogIm1vZHVsZXMvcmVsYXkvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiNjM2NWQ5YTI5ZDVkNzA4YTgyODZiNjNhZmVkODk3MTY3NDI3N2Q5MCIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDE1ODYKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInBhY2thZ2VzL3NjaGVtYS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICJkMzNmOWNhNmNlYmY2ZWJjNjM1Y2RiY2QxOTk1ZjU1YzAyZmJhNzNkIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogNjg2MAogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvc2RrLW5leHQvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiN2I5NjEyNWI5YWE3NjgxODFjYzk5YzE5MDI4NjU5ZTZkOWU3MmRhMyIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDY3NwogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvc2NyaXB0L3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjJkNTRlYzU0YTMzNzRhMWQyZTA1OWU0ZmY4YzY3N2RmNzJlMGJkOWIiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiAyMDEwCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJwYWNrYWdlcy9zZXJ2ZXIvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiNmEzNGFiOTAyM2NmMzI0YmIxMmY4NGE2ZjQ0MDY3MTY5ODUwYjIxMyIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDI1NTAKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInBhY2thZ2VzL3Nlc3Npb24tdWkvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiOTgyMDJlMzNjZDMyZTc0NjhiMWRhNjBkZmI3MDg1YzY5NmY0OWNiMyIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDM4NjcKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFwcHMvc3Rvcnlib29rL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogImIzNjQyOTIxYjY1YTJhYmQ1ZTA0MjBhYTU3ZTg2YjlkZTk5OTZmMDkiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA5NTUKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInBhY2thZ2VzL3R1aS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICJlZTk3NzliZWFjNzMyNmJkMmEwMThmZmYyYTExMjIxZDI0OTBiOWIxIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMjc2NgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvdWkvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiZmE2ZWMxZjgwYWM1ZjY3ODExMzRjYzI2OGRmMWNmNTkyMTgyZDM0ZiIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDEwMzcwCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhcHBzL3dlYi9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICJlNjNmNmJiMzFlNDU0ZjFjYWUyOTlmNTUxZWVhMTMzNWI4OWU3NTkyIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogNTc1CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJwYWNrYWdlcy9zY3JpcHQvc3JjL21vZHVsZS1hcmNoaXRlY3R1cmUudHMiLAogICAgICAiYmxvYiI6ICI3MmQ4ZTg4ZWI0OWIyOWIwZGJmZDU3OGU1ZjdmMzI5Y2ZjMDdiNGQwIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMjQ2OTYKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogIi5naXRodWIvYWN0aW9ucy9zZXR1cC1idW4vYWN0aW9uLnltbCIsCiAgICAgICJibG9iIjogImQ4MzZkZmEzNTNiZDExNTU2NjdkMThhNGNmN2ZlNjBiMmYxOWU2NzUiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA4ODUwCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJtb2R1bGVzL2F0bGFzL2JvdW5kYXJ5L3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjBmMDE0NzNiMjA0NzQyMWU2MTA3MWY3NmYzZTI3MDRkNGI3OWNiZmEiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiAxOTUyCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJtb2R1bGVzL2VuZ2luZS1hZGFwdGVycy9jbGF1ZGUtY29kZS9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICI2ZDAxNjkxZjZkOTg3OWUzZWFhZWRlNDYyOTNjZmZhOTFiNTYwMTJhIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMTAzMgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibW9kdWxlcy9tYWVzdHJvL2Nvb3JkaW5hdGlvbi9wYWNrYWdlLmpzb24iLAogICAgICAiYmxvYiI6ICIzMmVkMzgzMmFkNGZhNDVmNjJiMDY1ZjMwZWYzYjdlYjYxYmM2NWYxIiwKICAgICAgIm1vZGUiOiAiMTAwNjQ0IiwKICAgICAgImJ5dGVzIjogMTk2NQogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibW9kdWxlcy9tYWVzdHJvL2Fyc2VuYWwvcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiYTUwZjliODBiY2QxYjI5MjQ4ODU3Mjc0ZDJhMjc3MTQxNDA0MTU2YyIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDY4MQogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAibmF0aXZlL29tbmkvY2FtcGFpZ24vcGFja2FnZS5qc29uIiwKICAgICAgImJsb2IiOiAiYjNkYTczMWE2MjE4NjViMTk2ZDg1NGE0MmVhZjhjNGNjZTM3YjQ1ZCIsCiAgICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAgICJieXRlcyI6IDM1OAogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAicGFja2FnZXMvY29yZS9zcmMvYmFja2VuZC10b29sa2l0L1JFQURNRS5tZCIsCiAgICAgICJibG9iIjogImUyNjgzNGU3MTBiOTdlYWU5Mzk0ZDAxMzJlZmRlYTUxMzA1MjQ2OTIiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA1NDQ3CiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJuYXRpdmUvb21uaS9iaW5kaW5ncy9ub2RlL3BhY2thZ2UuanNvbiIsCiAgICAgICJibG9iIjogIjI4NDZiNmI0MmVmOWZlMTRjNWYwMjE4ZDQ3OWM4NmY1ZjA1N2M3Y2MiLAogICAgICAibW9kZSI6ICIxMDA2NDQiLAogICAgICAiYnl0ZXMiOiA5NzcKICAgIH0KICBdLAogICJ3b3Jrc3BhY2VBbGlhc2VzIjogWwogICAgewogICAgICAiYWxpYXMiOiAiYXBwLWRvY2siLAogICAgICAicGF0aCI6ICJtb2R1bGVzL2FwcC1kb2NrIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogImF0bGFzLWJvdW5kYXJ5IiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9hdGxhcy9ib3VuZGFyeSIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJhcHAiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9hcHAtc2hlbGwiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAiYmFja2VuZC10b29sa2l0IiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9iYWNrZW5kLXRvb2xraXQiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAiY2FwYWJpbGl0eS1hc3NldHMiLAogICAgICAicGF0aCI6ICJtb2R1bGVzL2NhcGFiaWxpdHktYXNzZXRzIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogImNsaSIsCiAgICAgICJwYXRoIjogImFwcHMvY2xpIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogImNsaWVudCIsCiAgICAgICJwYXRoIjogInBhY2thZ2VzL2NsaWVudCIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJjb2RlbW9kZSIsCiAgICAgICJwYXRoIjogInBhY2thZ2VzL2NvZGVtb2RlIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogImNvbnRpbnVpdHkiLAogICAgICAicGF0aCI6ICJtb2R1bGVzL2NvbnRpbnVpdHkiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAiY29y"
+          name = "config.part-000"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Materialize config.part-001
+        id: part_config_part_001
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          # BACKEND_PAYLOAD config.part-001
+          DATA = "ZSIsCiAgICAgICJwYXRoIjogInBhY2thZ2VzL2NvcmUiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAiZGVza3RvcCIsCiAgICAgICJwYXRoIjogImFwcHMvZGVza3RvcCIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJlZmZlY3QtZHJpenpsZS1zcWxpdGUiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9lZmZlY3QtZHJpenpsZS1zcWxpdGUiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAiZW5naW5lLWNsYXVkZS1jb2RlIiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9lbmdpbmUtYWRhcHRlcnMvY2xhdWRlLWNvZGUiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAiaHR0cC1yZWNvcmRlciIsCiAgICAgICJwYXRoIjogInRvb2xpbmcvaHR0cC1yZWNvcmRlciIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJodHRwYXBpLWNvZGVnZW4iLAogICAgICAicGF0aCI6ICJ0b29saW5nL2h0dHBhcGktY29kZWdlbiIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJqYW5pdG9yIiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9qYW5pdG9yIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogImxsbSIsCiAgICAgICJwYXRoIjogInBhY2thZ2VzL2xsbSIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJtYWVzdHJvIiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9tYWVzdHJvL2Nvb3JkaW5hdGlvbiIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJtYWVzdHJvLWFyc2VuYWwiLAogICAgICAicGF0aCI6ICJtb2R1bGVzL21hZXN0cm8vYXJzZW5hbCIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJvbW5pL2JpbmRpbmdzL25vZGUiLAogICAgICAicGF0aCI6ICJuYXRpdmUvb21uaS9iaW5kaW5ncy9ub2RlIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogIm9tbmkvY2FtcGFpZ24iLAogICAgICAicGF0aCI6ICJuYXRpdmUvb21uaS9jYW1wYWlnbiIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJwbHVnaW4iLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9wbHVnaW4iCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAicHJvdG9jb2wiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9wcm90b2NvbCIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJyYWctc3R1ZGlvIiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9yYWctc3R1ZGlvIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogInJlbGF5IiwKICAgICAgInBhdGgiOiAibW9kdWxlcy9yZWxheSIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJzY2hlbWEiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9zY2hlbWEiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAic2RrLW5leHQiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9zZGstbmV4dCIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJzY3JpcHQiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9zY3JpcHQiCiAgICB9LAogICAgewogICAgICAiYWxpYXMiOiAic2VydmVyIiwKICAgICAgInBhdGgiOiAicGFja2FnZXMvc2VydmVyIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogInNlc3Npb24tdWkiLAogICAgICAicGF0aCI6ICJwYWNrYWdlcy9zZXNzaW9uLXVpIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogInN0b3J5Ym9vayIsCiAgICAgICJwYXRoIjogImFwcHMvc3Rvcnlib29rIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogInR1aSIsCiAgICAgICJwYXRoIjogInBhY2thZ2VzL3R1aSIKICAgIH0sCiAgICB7CiAgICAgICJhbGlhcyI6ICJ1aSIsCiAgICAgICJwYXRoIjogInBhY2thZ2VzL3VpIgogICAgfSwKICAgIHsKICAgICAgImFsaWFzIjogIndlYiIsCiAgICAgICJwYXRoIjogImFwcHMvd2ViIgogICAgfQogIF0sCiAgInJlZ2lzdHJ5IjogewogICAgInBhdGgiOiAic2NyaXB0L21vZHVsZS1hcmNoaXRlY3R1cmUuanNvbiIsCiAgICAiYmVmb3JlIjogInBhY2tzIG1vdmUgdG8gbW9kdWxlcy9iYWNrZW5kLXRvb2xraXQgYWZ0ZXIgdGhlIDcwLUMnIGN1dCIsCiAgICAiYWZ0ZXIiOiAiQ29yZSBlbmdpbmUgYW5kIGNvbXBhdGliaWxpdHkgZmFjYWRlOyBCYWNrZW5kIHByb2R1Y3Qgc291cmNlIGF0IG1vZHVsZXMvYmFja2VuZC10b29sa2l0IiwKICAgICJwcmVpbWFnZSI6IHsKICAgICAgImJsb2IiOiAiYTcwN2U1OTJhY2IxZjk1MWQ1NGU4Mzc5YzA1YmZlY2Q4NzRkMWM2YSIsCiAgICAgICJieXRlcyI6IDM0NDgzLAogICAgICAic2hhMjU2IjogIjIxYWI5YjMzOTRlMWY0NDdmZTUwMmYwYjQ0ZGY2NjJmNzQwNjRhNjU2NTVjNTk5MTk5MzAzZmZiNDAwNmIxMGQiCiAgICB9LAogICAgInBvc3RpbWFnZSI6IHsKICAgICAgImJsb2IiOiAiMzdlZWM1YTA3ZGU0YWNmMjlhOGY3YTU5NjM3ZGRmZDU1YmJhZTk1OCIsCiAgICAgICJieXRlcyI6IDM0NTEzLAogICAgICAic2hhMjU2IjogIjZhODYzMTM3MjZmZGIxOWMwYjIyMmU5OWY0MzBkMTFmYmMxZWIzMDViZWZjYjQ1OTBjNjhmNjZjNWUwZTQyOTQiCiAgICB9CiAgfSwKICAicmVhZG1lIjogewogICAgInBhdGgiOiAicGFja2FnZXMvY29yZS9SRUFETUUubWQiLAogICAgInByZWltYWdlIjogewogICAgICAiYmxvYiI6ICIzMDFkMmNhZjNhOTIzYWRhYjZlMmU3MjFkYTBmY2VkY2ZiZjNlNmMwIiwKICAgICAgImJ5dGVzIjogODYwMiwKICAgICAgInNoYTI1NiI6ICI2ODcxNmYxNWQyNjU5NGU4OGJkMzFiOGQ5MmM4ZWEwYjIxZmI2ZTQ4MzVhM2QwMjc0NzVlODViNzcyY2M4YmMwIgogICAgfSwKICAgICJtb2RlIjogIjEwMDY0NCIsCiAgICAiYmVmb3JlTGluZSI6ICItIGBiYWNrZW5kLXRvb2xraXRgIOKAlCBwbGF0Zm9ybSDigJQgYHNyYy9iYWNrZW5kLXRvb2xraXQvYCwgYHNyYy9waW5uZWQtYXJ0aWZhY3QudHNgIOKAlCBwYWNrcyBtb3ZlIHRvIG1vZHVsZXMvYmFja2VuZC10b29sa2l0IGFmdGVyIHRoZSA3MC1DJyBjdXQiCiAgfSwKICAidG9vbGNoYWluIjogewogICAgImJ1biI6ICIxLjMuMTQiLAogICAgIm5vZGUiOiAidjI0LjE1LjAiLAogICAgInB5dGhvbiI6IFsKICAgICAgMywKICAgICAgMTIKICAgIF0KICB9LAogICJsaW1pdHMiOiB7CiAgICAid2hvbGVTZWNvbmRzIjogMzYwLAogICAgImZpbmFsaXplclJlc2VydmVTZWNvbmRzIjogNjAsCiAgICAiY29tbWFuZFNlY29uZHMiOiA5MCwKICAgICJjb21iaW5lZENvbW1hbmRCeXRlcyI6IDEwNDg1NzYsCiAgICAicmVhZG1lQnl0ZXMiOiA2NTUzNiwKICAgICJwdWJsaWNCeXRlcyI6IDEzMTA3MiwKICAgICJ3aXJlQnl0ZXMiOiAyNjIxNDQsCiAgICAiZnJhbWVCeXRlcyI6IDYxNDQsCiAgICAiZnJhbWVQYXlsb2FkQnl0ZXMiOiA0MDk2LAogICAgImFwaVNlY29uZHMiOiA0NSwKICAgICJhcGlSZXF1ZXN0U2Vjb25kcyI6IDE1LAogICAgImFwaVJlc3BvbnNlQnl0ZXMiOiAxMDQ4NTc2LAogICAgImJvb2trZWVwaW5nU2Vjb25kcyI6IDMsCiAgICAiY2xlYW51cFNlY29uZHMiOiAxMCwKICAgICJwcm9qZWN0aW9uU2Vjb25kcyI6IDUsCiAgICAiZmluYWxpemVySW50ZXJuYWxTZWNvbmRzIjogNTUKICB9LAogICJjb21tYW5kcyI6IHsKICAgICJ3cml0ZSI6IFsKICAgICAgImJ1biIsCiAgICAgICJydW4iLAogICAgICAic2NyaXB0L21vZHVsZS1yZWFkbWUudHMiLAogICAgICAiY29yZSIsCiAgICAgICItLXdyaXRlIgogICAgXSwKICAgICJjaGVjayI6IFsKICAgICAgImJ1biIsCiAgICAgICJydW4iLAogICAgICAic2NyaXB0L21vZHVsZS1yZWFkbWUudHMiLAogICAgICAiY29yZSIsCiAgICAgICItLWNoZWNrIgogICAgXQogIH0KfQo="
+          name = "config.part-001"
+          selected = [piece for piece in plan["pieces"] if piece["name"] == name]
+          if len(selected) != 1:
+              raise RuntimeError("PART_PLAN_POPULATION")
+          raw = base64.b64decode(DATA, validate=True)
+          if len(raw) != selected[0]["bytes"] or hashlib.sha256(raw).hexdigest() != selected[0]["sha256"]:
+              raise RuntimeError("PART_LITERAL_IDENTITY")
+          create(name, raw)
+          print("BACKEND_NAV_PART_MATERIALIZED", flush=True)
+          PY
+
+      - name: Verify and assemble the frozen payloads
+        id: assemble
+        shell: bash
+        timeout-minutes: 1
+        run: |
+          python3 -I -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import signal
+          import stat
+          import sys
+          import time
+          
+          PLAN_SHA = "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"
+          
+          def stop(_number, _frame):
+              raise RuntimeError("MATERIALIZATION_DEADLINE")
+          
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      raise RuntimeError("OWNER_DUPLICATE_KEY")
+                  value[key] = item
+              return value
+          
+          def read_regular(path, cap):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              try:
+                  info = os.fstat(fd)
+                  if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > cap:
+                      raise RuntimeError("OWNED_FILE_TYPE")
+                  raw = b""
+                  while len(raw) <= cap:
+                      part = os.read(fd, min(65536, cap + 1 - len(raw)))
+                      if not part:
+                          break
+                      raw += part
+                  if len(raw) > cap or len(raw) != info.st_size:
+                      raise RuntimeError("OWNED_FILE_SIZE")
+                  return raw
+              finally:
+                  os.close(fd)
+          
+          run = os.environ.get("GITHUB_RUN_ID", "")
+          attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+          head = os.environ.get("GITHUB_SHA", "")
+          if not run.isdigit() or int(run) <= 0 or attempt != "1" or len(head) != 40:
+              raise RuntimeError("RUN_IDENTITY")
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          owned = temp / ("backend-navigation-" + run + "-" + attempt)
+          if not owned.is_dir() or owned.is_symlink() or stat.S_IMODE(owned.stat().st_mode) != 0o700:
+              raise RuntimeError("OWNED_DIRECTORY")
+          owner = json.loads(read_regular(owned / "owner.json", 32768).decode("utf-8"), object_pairs_hook=unique)
+          if set(owner) != {"schemaVersion","repository","source","freeze","head","run","attempt","started","deadline","plan"}:
+              raise RuntimeError("OWNER_SCHEMA")
+          if not (owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+                  and os.environ.get("GITHUB_REPOSITORY") == owner["repository"]
+                  and owner["source"] == "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+                  and owner["freeze"] == "2b1da80085f251ba16620dede884cd039426b825"
+                  and owner["head"] == head and owner["run"] == int(run) and owner["attempt"] == 1):
+              raise RuntimeError("OWNER_IDENTITY")
+          clock = owner["started"]
+          deadline = owner["deadline"]
+          if not (type(clock) in (int, float) and type(deadline) in (int, float)
+                  and math.isfinite(clock) and math.isfinite(deadline) and 0 < clock <= time.monotonic()
+                  and deadline == clock + 360 and time.monotonic() < deadline - 60):
+              raise RuntimeError("OWNER_CLOCK")
+          plan = owner["plan"]
+          plan_raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          if hashlib.sha256(plan_raw).hexdigest() != PLAN_SHA:
+              raise RuntimeError("PLAN_IDENTITY")
+          signal.signal(signal.SIGALRM, stop)
+          signal.signal(signal.SIGTERM, stop)
+          signal.signal(signal.SIGINT, stop)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - 60 - time.monotonic()))
+          
+          def create(name, raw):
+              fd = os.open(owned / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              try:
+                  view = memoryview(raw)
+                  while view:
+                      count = os.write(fd, view)
+                      if count <= 0:
+                          raise RuntimeError("OWNED_WRITE")
+                      view = view[count:]
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          for kind, filename in (("controller", "controller.py"), ("config", "config.json")):
+              selected = [piece for piece in plan["pieces"] if piece["name"].startswith(kind + ".part-")]
+              raw = b""
+              for index, piece in enumerate(selected):
+                  if piece["name"] != kind + ".part-" + str(index).zfill(3):
+                      raise RuntimeError("PART_ORDER")
+                  part = read_regular(owned / piece["name"], piece["bytes"])
+                  if len(part) != piece["bytes"] or hashlib.sha256(part).hexdigest() != piece["sha256"]:
+                      raise RuntimeError("PART_IDENTITY")
+                  raw += part
+              identity = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                          "blob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()}
+              if identity != plan[kind]:
+                  raise RuntimeError("ASSEMBLED_IDENTITY")
+              create(filename, raw)
+          print("BACKEND_NAV_PAYLOADS_VERIFIED", flush=True)
+          PY
+
+      - name: Run the admitted canonical README producer
+        id: producer
+        shell: bash
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib
+          import os
+          import pathlib
+          import stat
+          import sys
+          
+          owned = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True) / ("backend-navigation-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          path = owned / "controller.py"
+          fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+          try:
+              info = os.fstat(fd)
+              if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size != 69339:
+                  raise SystemExit("CONTROLLER_FILE_IDENTITY")
+              raw = b""
+              while len(raw) <= 69339:
+                  part = os.read(fd, min(65536, 69339 + 1 - len(raw)))
+                  if not part:
+                      break
+                  raw += part
+          finally:
+              os.close(fd)
+          if len(raw) != 69339 or hashlib.sha256(raw).hexdigest() != "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf":
+              raise SystemExit("CONTROLLER_PAYLOAD_IDENTITY")
+          sys.argv = [str(path), "run", "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf", "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82", "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"]
+          exec(compile(raw.decode("utf-8", "strict"), "<reviewed-backend-controller>", "exec"),
+               {"__name__": "__main__", "__file__": str(path)})
+          PY
+
+      - name: Independently restore and publish bounded evidence
+        id: finalize
+        if: ${{ always() && (steps.owner.outcome == 'success' || steps.owner.outcome == 'failure' || steps.owner.outcome == 'cancelled') }}
+        shell: bash
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ""
+          GITHUB_TOKEN: ""
+          BACKEND_PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        run: |
+          python3 -I -B - <<'PY'
+          import time
+          BOOT_START = time.monotonic()
+          import signal
+          class Stop(Exception):
+           def __init__(self,code):
+            self.code = code
+          D = BOOT_START + 55
+          LIMIT = BOOT_START + 40
+          CODE = "FINALIZER_PREPARATION_DEADLINE"
+          AUTHENTICATED = None
+          NS = {}
+          def alarm(_number,_frame):
+           raise Stop(CODE)
+          def cancel(_number,_frame):
+           raise Stop("CANCELLED")
+          def arm(end,code):
+           global LIMIT,CODE
+           LIMIT,CODE = end,code
+           signal.signal(signal.SIGALRM,alarm)
+           signal.signal(signal.SIGTERM,cancel)
+           signal.signal(signal.SIGINT,cancel)
+           if time.monotonic() >= end:
+            raise Stop(code)
+           signal.setitimer(signal.ITIMER_REAL,max(0.001,end - time.monotonic()))
+          def tick():
+           if time.monotonic() >= LIMIT:
+            raise Stop(CODE)
+          try:
+           arm(BOOT_START + 40,"FINALIZER_PREPARATION_DEADLINE")
+           import base64
+           import hashlib
+           import json
+           import math
+           import os
+           import pathlib
+           import re
+           import stat
+           import sys
+           def need(value,code="WRAPPER_CHECK_FAILED"):
+            if not value:
+             raise Stop(code)
+           def unique(pairs):
+            result = {}
+            for key,value in pairs:
+             need(key not in result)
+             result[key] = value
+            return result
+           def nonfinite(_value):
+            raise Stop("FALLBACK_JSON_INVALID")
+           def finite_float(text):
+            value = float(text)
+            need(math.isfinite(value))
+            return value
+           def strict_json(raw):
+            return json.loads(raw.decode("utf-8","strict"),object_pairs_hook=unique,
+                parse_constant=nonfinite,parse_float=finite_float)
+           def stamped(info,directory=False):
+            fields = (info.st_dev,info.st_ino,info.st_mode,info.st_uid)
+            return fields if directory else fields + (info.st_nlink,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
+           def read(path,cap):
+            fd = os.open(path,os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            try:
+             before = os.fstat(fd)
+             need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_uid == os.getuid()
+               and before.st_size <= cap)
+             raw = bytearray()
+             while True:
+              tick()
+              chunk = os.read(fd,min(65536,cap + 1 - len(raw)))
+              if not chunk:
+               break
+              raw.extend(chunk)
+              need(len(raw) <= cap)
+             need(len(raw) == before.st_size and stamped(os.fstat(fd)) == stamped(before))
+             return bytes(raw),stamped(before)
+            finally:
+             os.close(fd)
+           def identity(raw):
+            return {"bytes": len(raw),"sha256": hashlib.sha256(raw).hexdigest(),
+              "blob": hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()}
+           def revalidate(ctx):
+            directory = ctx["owned"].lstat()
+            need(stat.S_ISDIR(directory.st_mode) and stamped(directory,True) == ctx["directory"])
+            raw,stamp = read(ctx["owned"] / "owner.json",32768)
+            need(stamp == ctx["markerStamp"] and hashlib.sha256(raw).hexdigest() == ctx["markerHash"]
+              and strict_json(raw) == ctx["owner"])
+            plan_raw = json.dumps(ctx["owner"]["plan"],sort_keys=True,separators=(",",":"),
+                 ensure_ascii=False,allow_nan=False).encode("utf-8")
+            need(hashlib.sha256(plan_raw).hexdigest() == ctx["planHash"])
+           def valid_first(value,ctx):
+            return value if (isinstance(value,dict) and set(value) == {"stage","code"}
+             and type(value["stage"]) is str and type(value["code"]) is str
+              and value["stage"] in ctx["stages"] and value["code"] in ctx["codes"]) else None
+           def prior_failure(ctx,ns):
+            for name in ("first-failure.json","terminal.json","late-deadline.json","state.json"):
+             path = ctx["owned"] / name
+             if not path.exists() and not path.is_symlink():
+              continue
+             try:
+              record = strict_json(read(path,131072)[0])
+              simple = {"schemaVersion","actual","firstFailure"}
+              complete = simple | {"stage","admitted","executionFinished","registryInverse","runtime",
+               "toolchain","commands","generated","rowDelta","generatedValidated","after"}
+              expected = complete if name in ("state.json","terminal.json") else simple
+              if (isinstance(record,dict) and set(record) == expected and record["schemaVersion"] == 1
+               and record["actual"] == ctx["actual"]):
+               candidate = valid_first(record.get("firstFailure"),ctx)
+               if candidate is not None:
+                return candidate
+             except Exception:
+              tick()
+            return valid_first(ns.get("FIRST"),ctx) or valid_first(ns.get("first"),ctx)
+           def proc(pid):
+            path = pathlib.Path("/proc",str(pid),"stat")
+            try:
+             fd = os.open(path,os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            except FileNotFoundError:
+             return None
+            try:
+             raw = os.read(fd,8193)
+             need(len(raw) <= 8192)
+             text = raw.decode("utf-8","strict")
+             fields = text[text.rfind(")") + 2:].split()
+             return {"pid": pid,"state": fields[0],"pgid": int(fields[2]),
+               "sid": int(fields[3]),"start": int(fields[19])}
+            finally:
+             os.close(fd)
+           def members(record):
+            leader = proc(record["pid"])
+            need(leader is None or (leader["start"] == record["start"]
+              and leader["pgid"] == record["pgid"] and leader["sid"] == record["pgid"]))
+            found = []
+            with os.scandir("/proc") as entries:
+             for entry in entries:
+              tick()
+              if not entry.name.isdigit():
+               continue
+              item = proc(int(entry.name))
+              if item and item["pgid"] == record["pgid"] and item["state"] != "Z":
+               need(item["sid"] == record["pgid"] and item["start"] >= record["start"])
+               found.append(item["pid"])
+            return found
+           def stop_children(ctx):
+            path = ctx["owned"] / "children.json"
+            if not path.exists() and not path.is_symlink():
+             return
+            rows = strict_json(read(path,16384)[0])
+            need(isinstance(rows,list) and len(rows) <= 1)
+            for record in rows:
+             need(isinstance(record,dict) and set(record) == {"pid","pgid","start","kind"}
+              and type(record["pid"]) is int and type(record["pgid"]) is int
+              and 1 < record["pid"] < 2147483648 and record["pgid"] == record["pid"]
+              and record["pid"] != os.getpid() and record["pgid"] != os.getpgrp()
+              and type(record["start"]) is int and record["start"] > 0
+              and record["kind"] in ("git","write","check","toolchain-bun","toolchain-node"))
+             end = min(LIMIT,time.monotonic() + 2.5)
+             if members(record):
+              os.killpg(record["pgid"],signal.SIGTERM)
+              grace = min(end,time.monotonic() + 0.35)
+              while time.monotonic() < grace and members(record):
+               time.sleep(0.02)
+              if members(record):
+               os.killpg(record["pgid"],signal.SIGKILL)
+             while time.monotonic() < end and members(record):
+              time.sleep(0.02)
+             need(not members(record))
+           def restore_readme(ctx):
+            owned,config = ctx["owned"],ctx["config"]
+            need(config["readme"]["path"] == "packages/core/README.md")
+            path = ctx["workspace"]
+            for name in ("packages","core"):
+             path = path / name
+             info = path.lstat()
+             need(stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode))
+            path = path / "README.md"
+            arm_path = owned / "armed.json"
+            if not arm_path.exists() and not arm_path.is_symlink():
+             raw,stamp = read(path,65536)
+             need(identity(raw) == config["readme"]["preimage"] and stat.S_IMODE(stamp[2]) == 0o644)
+             return
+            baseline_raw = read(owned / "baseline.json",1048576)[0]
+            baseline = strict_json(baseline_raw)
+            arm = strict_json(read(arm_path,16384)[0])
+            need(set(baseline) == {"schemaVersion","actual","qTree","source","freeze","metadata","checkout"}
+             and baseline["schemaVersion"] == 1 and baseline["actual"] == ctx["actual"]
+             and baseline["source"] == config["source"] and baseline["freeze"] == config["freeze"]["commit"]
+             and re.fullmatch("[0-9a-f]{40}",baseline["qTree"]) is not None
+             and baseline["metadata"]["head"] == ctx["actual"]["head"])
+            original = config["readme"]["preimage"]
+            observed = baseline["checkout"]["special"][config["readme"]["path"]]
+            need(observed == {"mode": "100644","physicalMode": 0o644,**original})
+            expected = {"schemaVersion": 1,"head": ctx["actual"]["head"],
+             "runId": ctx["actual"]["runId"],"attempt": ctx["actual"]["attempt"],
+             "baselineSha256": hashlib.sha256(baseline_raw).hexdigest(),"readme": original,"physicalMode": 0o644}
+            need(arm == expected)
+            backup = read(owned / "readme.original",65536)[0]
+            need(identity(backup) == original)
+            flags = os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+            info = None
+            try:
+             info = path.lstat()
+             need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == os.getuid())
+            except FileNotFoundError:
+             flags |= os.O_CREAT | os.O_EXCL
+            fd = os.open(path,flags,0o644)
+            try:
+             current = os.fstat(fd)
+             need(stat.S_ISREG(current.st_mode) and current.st_nlink == 1 and current.st_uid == os.getuid()
+              and (info is None or stamped(current) == stamped(info)))
+             os.ftruncate(fd,0)
+             view = memoryview(backup)
+             while view:
+              tick()
+              count = os.write(fd,view)
+              need(count > 0)
+              view = view[count:]
+             os.fchmod(fd,0o644)
+             os.fsync(fd)
+            finally:
+             os.close(fd)
+            restored,stamp = read(path,65536)
+            need(restored == backup and stat.S_IMODE(stamp[2]) == 0o644)
+           def remove_owned(ctx):
+            owned = ctx["owned"]
+            caps = {"owner.json": 32768,"controller.py": 131072,"config.json": 32768,
+             "baseline.json": 1048576,"state.json": 131072,"terminal.json": 131072,
+             "late-deadline.json": 16384,"first-failure.json": 16384,"armed.json": 16384,
+             "readme.original": 65536,"generated.readme": 65536,"children.json": 16384}
+            caps.update({item["name"]: item["bytes"] for item in ctx["owner"]["plan"]["pieces"]})
+            caps.update({name + ".next": size for name,size in list(caps.items())})
+            accepted,unknown = [],0
+            for path in list(owned.iterdir()):
+             tick()
+             info = path.lstat()
+             if path.name == "process-tmp" and stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode):
+              if info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700 and not list(path.iterdir()):
+               path.rmdir()
+              else:
+               unknown += 1
+              continue
+             if not (path.name in caps and stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+               and info.st_uid == os.getuid() and info.st_size <= caps[path.name]):
+              unknown += 1
+              continue
+             accepted.append((path,stamped(info)))
+            accepted.sort(key=lambda item: item[0].name == "owner.json")
+            for path,stamp in accepted:
+             tick()
+             if path.name == "owner.json" and unknown:
+              continue
+             if stamped(path.lstat()) != stamp:
+              unknown += 1
+              continue
+             path.unlink()
+            if not list(owned.iterdir()):
+             owned.rmdir()
+            return unknown,not owned.exists()
+           def fallback(ctx,ns):
+            first = valid_first(ns.get("FIRST"),ctx) or valid_first(ns.get("first"),ctx)
+            problems = []
+            result = {"ownerRevalidated": False,"childGroupsExited": False,"readmeRestoredOrUnchanged": False,
+              "ownedPopulationRemoved": False,"unknownPopulationCount": None}
+            try:
+             arm(ctx["deadline"] - 5,"FINALIZER_FALLBACK_CLEANUP_DEADLINE")
+             revalidate(ctx)
+             result["ownerRevalidated"] = True
+             prior = prior_failure(ctx,ns)
+             if prior is not None:
+              first = prior
+             stop_children(ctx)
+             result["childGroupsExited"] = True
+             revalidate(ctx)
+             try:
+              restore_readme(ctx)
+              result["readmeRestoredOrUnchanged"] = True
+             except Exception:
+              problems.append("README_RESTORATION_NOT_VERIFIED")
+             revalidate(ctx)
+             unknown,removed = remove_owned(ctx)
+             result["unknownPopulationCount"] = unknown
+             result["ownedPopulationRemoved"] = removed
+            except Exception:
+             problems.append("FALLBACK_CLEANUP_INCOMPLETE")
+            arm(ctx["deadline"],"FINALIZER_FALLBACK_PROJECTION_DEADLINE")
+            if first is None:
+             first = {"stage": "FINALIZATION","code": "FINALIZER_PREPARATION_FAILED"}
+            receipt = {"schemaVersion": 1,"status": "FAILED","scope": "FROZEN_BACKEND_README_PRODUCTION_ONLY",
+             "fallback": True,"actual": ctx["actual"],"source": ctx["config"]["source"],
+             "freeze": ctx["config"]["freeze"]["commit"],"planSha256": ctx["planHash"],
+             "cleanupAuthorized": True,"firstFailure": first,"cleanup": result,
+             "cleanupFailures": problems,"restorationPassed": False,"fullCheckoutVerification": False,
+             "publicReadmeAvailable": False,"finalizerElapsedMs": round((time.monotonic() - BOOT_START) * 1000)}
+            line = "BACKEND_NAV_FALLBACK_V1 " + json.dumps(receipt,sort_keys=True,separators=(",",":"),ensure_ascii=True)
+            need(len(line.encode("utf-8")) + 1 <= 6144)
+            print(line,flush=True)
+            tick()
+            return 1
+           run,attempt,head = (os.environ.get(key,"") for key in ("GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_SHA"))
+           need(re.fullmatch("[1-9][0-9]*",run) and attempt == "1" and re.fullmatch("[0-9a-f]{40}",head))
+           need(os.environ.get("RUNNER_OS") == "Linux" and sys.version_info[:2] == (3,12))
+           need(not any([os.environ.pop(key,"") for key in ("GH_TOKEN","GITHUB_TOKEN")]))
+           actual = {"runId": int(run),"attempt": 1,"head": head}
+           workspace = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+           owned = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve(strict=True) / ("backend-navigation-" + run + "-1")
+           directory = owned.lstat()
+           need(stat.S_ISDIR(directory.st_mode) and stat.S_IMODE(directory.st_mode) == 0o700
+             and directory.st_uid == os.getuid())
+           marker,marker_stamp = read(owned / "owner.json",32768)
+           owner = strict_json(marker)
+           need(isinstance(owner,dict) and set(owner) == {"schemaVersion","repository","source","freeze",
+             "head","run","attempt","started","deadline","plan"})
+           need(owner["schemaVersion"] == 1 and owner["repository"] == "gustavomhss/hugr-orchestra"
+             and os.environ.get("GITHUB_REPOSITORY") == owner["repository"] and owner["head"] == head
+             and owner["run"] == int(run) and owner["attempt"] == 1)
+           started,global_end = owner["started"],owner["deadline"]
+           need(type(started) in (int,float) and type(global_end) in (int,float) and math.isfinite(started)
+             and math.isfinite(global_end) and 0 < started <= BOOT_START
+             and global_end == started + 360)
+           D = min(global_end,BOOT_START + 55)
+           arm(D - 15,"FINALIZER_PREPARATION_DEADLINE")
+           plan = owner["plan"]
+           plan_raw = json.dumps(plan,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode("utf-8")
+           need(hashlib.sha256(plan_raw).hexdigest() == "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377")
+           path = workspace
+           for name in (".github","workflows"):
+            path /= name
+            need(stat.S_ISDIR(path.lstat().st_mode))
+           workflow = read(path / "modular-backend-navigation.yml",262144)[0].decode("utf-8","strict")
+           matches = re.findall(r'(?m)^[ \t]*# BACKEND_PAYLOAD ([a-z0-9.-]+)\n[ \t]*DATA = "([A-Za-z0-9+/=]+)"[ \t]*$',workflow)
+           parts = dict(matches)
+           need(len(parts) == len(matches) and set(parts) == {item["name"] for item in plan["pieces"]})
+           recovered = {"controller": b"","config": b""}
+           for item in plan["pieces"]:
+            tick()
+            encoded = parts[item["name"]]
+            need(len(encoded) <= 12000)
+            raw = base64.b64decode(encoded,validate=True)
+            need(len(raw) == item["bytes"] and hashlib.sha256(raw).hexdigest() == item["sha256"])
+            recovered[item["name"].split(".")[0]] += raw
+           need(all(identity(raw) == plan[kind] for kind,raw in recovered.items()))
+           config = strict_json(recovered["config"])
+           need(config["repository"] == owner["repository"] and config["source"]["commit"] == owner["source"]
+             and config["freeze"]["commit"] == owner["freeze"])
+           program = recovered["controller"].decode("utf-8","strict")
+           enums = re.findall(r'(?m)^PUBLIC_FAILURES = frozenset\((\[.*\])\)$',program)
+           need(len(enums) == 1)
+           codes = strict_json(enums[0].encode("utf-8"))
+           need(isinstance(codes,list) and 1 <= len(codes) <= 256 and all(isinstance(code,str)
+             and re.fullmatch("[A-Z0-9_]{1,80}",code) for code in codes))
+           ctx = {"owned": owned,"workspace": workspace,"directory": stamped(directory,True),"owner": owner,
+            "markerStamp": marker_stamp,"markerHash": hashlib.sha256(marker).hexdigest(),"config": config,
+            "planHash": "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377","actual": actual,"deadline": D,"codes": frozenset(codes),
+            "stages": frozenset(("BOOTSTRAP","SOURCE_ADMISSION","TOOLCHAIN","RUNTIME_IDENTITY","WRITE_PRODUCER",
+             "VALIDATE_WRITE","CHECK_PRODUCER","VALIDATE_CHECK","FINALIZATION","RESTORATION",
+             "PUBLIC_PROJECTION","MATERIALIZATION"))}
+           revalidate(ctx)
+           tick()
+           AUTHENTICATED = ctx
+           NS = {"__name__": "__main__","__file__": str(owned / "controller.py"),
+            "REVIEWED_FINALIZER_PAYLOADS": recovered,
+            "REVIEWED_FINALIZER_CLOCK": {"started": BOOT_START,"deadline": D}}
+           sys.argv = [str(owned / "controller.py"),"finalize","4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf","caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82","ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377"]
+           exec(compile(program,"<reviewed-backend-finalizer>","exec"),NS)
+           raise Stop("FINALIZER_PREPARATION_FAILED")
+          except BaseException as error:
+           result = 2
+           if (AUTHENTICATED is not None and isinstance(error,SystemExit) and type(error.code) is int
+             and error.code in (0,1) and NS.get("result") == error.code
+             and time.monotonic() < D):
+            result = error.code
+           elif AUTHENTICATED is not None:
+            try:
+             result = fallback(AUTHENTICATED,NS)
+            except BaseException:
+             result = 2
+           else:
+            try:
+             arm(D,"FINALIZER_FAILURE_PROJECTION_DEADLINE")
+             print('BACKEND_NAV_PREPARATION_FAILURE_V1 {"status":"FAILED","cleanupAuthorized":false,"publicReadmeAvailable":false}',flush=True)
+            except BaseException:
+             result = 2
+          finally:
+           signal.setitimer(signal.ITIMER_REAL,0)
+          raise SystemExit(result)
+          PY
