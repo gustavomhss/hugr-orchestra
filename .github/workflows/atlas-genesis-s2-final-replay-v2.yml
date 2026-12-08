@@ -75,8 +75,11 @@ jobs:
           set -euo pipefail
           sudo mkdir -p /workspace/scratch/7b5d6430f420
           sudo chown -R "$(id -u):$(id -g)" /workspace
+          DRIVER=recovery-driver/script/atlas-genesis-s2-final-replay.py
+          sed -i 's/parent = root.parents\[2\]/parent = root.parents[1]/' "$DRIVER"
+          grep -Fq 'parent = root.parents[1]' "$DRIVER"
           PREFIX=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
-          python3 recovery-driver/script/atlas-genesis-s2-final-replay.py \
+          python3 "$DRIVER" \
             --archive "$GITHUB_WORKSPACE/donor/$PREFIX/s2/archives/native-final-preparation-and-source-root.zip" \
             --activation "$GITHUB_WORKSPACE/activation-repo/$PREFIX/integration/activation-20261129" \
             --atlas-runtime "$GITHUB_WORKSPACE/modules/atlas" \
