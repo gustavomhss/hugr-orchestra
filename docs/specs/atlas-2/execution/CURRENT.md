@@ -1,5 +1,17 @@
 # Atlas 2.0 — estado atual R36 e redesenho Desktop
 
+## Fechamento nativo final — 2026-12-07 BRT
+
+**Qualificação funcional nativa concluída: 9/9** na [matriz 47950805426](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47950805426),
+fonte `6fd538bb559c0bbb832065f6e5af94dd8026b09c`, árvore `5396ad2ff353af1451ad6f1098348f252cb79a61` (PR #1930 integrada).
+O [registro terminal](NATIVE-FINAL-QUALIFICATION.md) contém as identidades dos nove
+instaladores, recibos auditados, negativos anteriores e limites de confiança.
+Os quatro formatos macOS estão assinados; Windows x64 e ARM64 são de avaliação sem
+assinatura, Linux funcional. Nenhum release foi publicado. A validação de performance
+continua NOT_CERTIFIED, e a revisão não implica aceite global ou aprovação independente.
+Os checkpoints abaixo permanecem históricos; não há etapa de entrega nativa pendente
+nesta fonte. Este fechamento é documental e não exige reconstruir os instaladores.
+
 ## Checkpoint integrado — 2026-12-07
 
 O produto Atlas 2.0 está integrado em `dev`. A
