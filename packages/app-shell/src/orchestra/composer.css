@@ -27,6 +27,7 @@
     display: grid;
     flex: 0 0 auto;
     inline-size: 100%;
+    min-inline-size: 0;
     min-block-size: 28px;
   }
 
@@ -35,6 +36,8 @@
     [data-component="session-prompt-dock"]
     [data-component="prompt-input"] {
     grid-area: 1 / 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     min-block-size: 28px;
     padding-block: 4px;
     padding-inline: 2px;
@@ -50,6 +53,8 @@
     grid-area: 1 / 1;
     position: relative;
     inset: auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     padding-block-start: 4px;
     padding-inline: 2px;
     font-family: Arial, sans-serif;
@@ -138,6 +143,7 @@
     justify-content: center;
     gap: 7px;
     padding: 0 7px;
+    box-sizing: border-box;
     border: 1px solid var(--mx-line);
     border-radius: var(--orchestra-radius-sm);
     background: var(--mx-soft);
@@ -171,6 +177,7 @@
   body[data-new-layout] [data-session-layout="surface"] [data-slot="orchestra-compose-tools"] svg {
     inline-size: 16px;
     block-size: 16px;
+    flex: none;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.4;
@@ -206,6 +213,7 @@
     font-family: var(--mx-sans, "Mx Inter", var(--orchestra-font-family-sans));
     font-optical-sizing: none;
     font-size: var(--orchestra-font-size-sm);
+    font-variant-numeric: tabular-nums;
   }
 
   /* The add menu draws the mock's 1.4px "+" (.ic) instead of the shared glyph. */
