@@ -270,6 +270,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
                     <button
                       type="button"
                       data-slot="line-comment-v2-mention-item"
+                      title={item.path}
                       data-active={mention.active() === item.path ? "" : undefined}
                       onMouseDown={(event) => event.preventDefault()}
                       onMouseEnter={() => mention.setActive(item.path)}
@@ -277,9 +278,9 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
                     >
                       <FileIcon node={{ path: item.path, type: "file" }} class="shrink-0 size-4" />
                       <div data-slot="line-comment-v2-mention-path">
-                        <span data-slot="line-comment-v2-mention-dir">{directory}</span>
+                        <span data-slot="line-comment-v2-mention-dir"><bdi dir="auto">{directory}</bdi></span>
                         <Show when={name}>
-                          <span data-slot="line-comment-v2-mention-file">{name}</span>
+                          <span data-slot="line-comment-v2-mention-file"><bdi dir="auto">{name}</bdi></span>
                         </Show>
                       </div>
                     </button>

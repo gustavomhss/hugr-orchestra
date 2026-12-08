@@ -265,7 +265,9 @@
 [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-mention-path"] {
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
   font-size: 12px;
   line-height: 16px;
   direction: ltr;
@@ -282,7 +284,9 @@
 
 [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-mention-file"] {
   color: var(--v2-text-text-base);
+  flex: 0 0 auto;
   min-inline-size: 0;
+  max-inline-size: 100%;
   font-weight: 530;
   overflow: hidden;
   text-overflow: ellipsis;
