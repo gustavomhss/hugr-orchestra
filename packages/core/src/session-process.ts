@@ -15,6 +15,7 @@ export const RING_BYTES = OmniBackground.RING_BYTES
 export const TAIL_BYTES = OmniBackground.TAIL_BYTES
 /** Finished jobs kept for `get` and `wait`; older ones are forgotten. */
 export const FINISHED_KEPT = 32
+export const MAX_EXECUTION_TIMEOUT_MS = 10 * 60 * 1_000
 const DRAIN_TIMEOUT = Duration.millis(500)
 export const Ring = OmniBackground.Ring
 
@@ -28,6 +29,8 @@ export type Info = {
   readonly processes: ReadonlyArray<ProcessInfo>
   readonly output: string
   readonly written: number
+  readonly executionTimedOut?: true
+  readonly stopConfirmed?: boolean
 }
 
 export type LaunchInput = {
@@ -38,6 +41,8 @@ export type LaunchInput = {
   readonly cwd?: string
   readonly env?: Record<string, string | undefined>
   readonly shell?: string
+  /** Explicit execution deadline, in milliseconds; omission keeps long-running jobs alive. */
+  readonly timeoutMs?: number
   /** Rewrites the command before it spawns (sandbox confinement); its Scope lives as long as the process. */
   readonly prepare?: (command: ChildProcess.Command) => Effect.Effect<ChildProcess.Command, unknown, Scope.Scope>
 }
@@ -58,7 +63,7 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/SessionProcess") {}
 
-type Status = "running" | "completed" | "error" | "cancelled"
+type Status = "running" | "stopping" | "completed" | "error" | "cancelled"
 
 type Entry = {
   readonly id: string
@@ -80,6 +85,8 @@ type Entry = {
   status: Status
   exitCode: number | null
   error?: string
+  executionTimedOut?: true
+  stopConfirmed?: boolean
 }
 
 const make = Effect.gen(function* () {
@@ -103,11 +110,13 @@ const make = Effect.gen(function* () {
     processes: entry.processes,
     output: output(entry, RING_BYTES),
     written: entry.ring.written,
+    ...(entry.executionTimedOut ? { executionTimedOut: true as const } : {}),
+    ...(entry.stopConfirmed === undefined ? {} : { stopConfirmed: entry.stopConfirmed }),
   })
 
   const finish = Effect.fn("SessionProcess.finish")(function* (
     entry: Entry,
-    status: Exclude<Status, "running" | "cancelled">,
+    status: Exclude<Status, "running" | "stopping" | "cancelled">,
     exitCode: number | null,
     error: string | undefined,
   ) {
@@ -137,14 +146,22 @@ const make = Effect.gen(function* () {
   })
 
   const cancelEntry = Effect.fn("SessionProcess.cancelEntry")(function* (entry: Entry) {
-    if (entry.finished) return true
-    entry.finished = true
-    entry.status = "cancelled"
-    entry.exitCode = null
-    yield* entry.handle.kill().pipe(Effect.ignore)
-    yield* Deferred.succeed(entry.done, snapshot(entry)).pipe(Effect.ignore)
-    yield* retire(entry)
-    return true
+    if (entry.finished || entry.status === "stopping") {
+      yield* Deferred.await(entry.done)
+      return entry.stopConfirmed === true
+    }
+    entry.status = "stopping"
+    return yield* Effect.uninterruptible(Effect.gen(function* () {
+      const stopped = yield* Effect.exit(entry.handle.kill())
+      entry.stopConfirmed = Exit.isSuccess(stopped)
+      entry.finished = true
+      entry.status = entry.stopConfirmed ? "cancelled" : "error"
+      entry.exitCode = null
+      entry.withheld ??= entry.inspection.finish()
+      yield* Deferred.succeed(entry.done, snapshot(entry)).pipe(Effect.ignore)
+      yield* retire(entry)
+      return Exit.isSuccess(stopped)
+    }))
   })
 
   const stopSession: Interface["stopSession"] = Effect.fn("SessionProcess.stopSession")(function* (sessionID) {
@@ -153,6 +170,8 @@ const make = Effect.gen(function* () {
   })
 
   const launch: Interface["launch"] = Effect.fn("SessionProcess.launch")(function* (input) {
+    if (input.timeoutMs !== undefined && (!Number.isSafeInteger(input.timeoutMs) || input.timeoutMs <= 0 || input.timeoutMs > MAX_EXECUTION_TIMEOUT_MS))
+      return yield* Effect.fail(new Error("Invalid background execution timeout"))
     const title = input.title ?? (typeof input.command === "string" ? input.command : "background process")
     const id = Identifier.ascending("job")
     const started = yield* Clock.currentTimeMillis
@@ -175,10 +194,13 @@ const make = Effect.gen(function* () {
     const command = input.prepare
       ? yield* input.prepare(base).pipe(
           Effect.provideService(Scope.Scope, procScope),
-          Effect.tapError(() => Scope.close(procScope, Exit.void)),
+          Effect.onExit((exit) => Exit.isFailure(exit) ? Scope.close(procScope, exit) : Effect.void),
         )
       : base
-    const handle = yield* appProcess.spawn(command).pipe(Effect.provideService(Scope.Scope, procScope))
+    const handle = yield* appProcess.spawn(command).pipe(
+      Effect.provideService(Scope.Scope, procScope),
+      Effect.onExit((exit) => Exit.isFailure(exit) ? Scope.close(procScope, exit) : Effect.void),
+    )
     const entry: Entry = {
       id,
       sessionID: input.sessionID,
@@ -204,11 +226,27 @@ const make = Effect.gen(function* () {
       }),
     ).pipe(Effect.ignore).pipe(Effect.forkIn(procScope))
     yield* Effect.gen(function* () {
-      const code = yield* Effect.orElseSucceed(handle.exitCode, () => null)
+      const exitCode = Effect.orElseSucceed(handle.exitCode, () => null)
+      const code = yield* (input.timeoutMs === undefined
+        ? exitCode.pipe(Effect.map(Option.some))
+        : exitCode.pipe(Effect.timeoutOption(Duration.millis(input.timeoutMs))))
+      if (entry.finished || entry.status !== "running") return
+      if (Option.isNone(code)) {
+        entry.status = "stopping"
+        yield* Effect.uninterruptible(Effect.gen(function* () {
+          const stopped = yield* Effect.exit(handle.kill())
+          // No unbounded drain after a deadline. Freeze capture before final inspection and settlement.
+          yield* Fiber.interrupt(reader)
+          entry.executionTimedOut = true
+          entry.stopConfirmed = Exit.isSuccess(stopped)
+          yield* finish(entry, "error", null, `execution timed out after ${input.timeoutMs} ms${entry.stopConfirmed ? "" : "; process stop not confirmed"}`)
+        }))
+        return
+      }
       // The exit can land before the pipe drains; bounded because a grandchild may keep the pipe open.
       yield* Fiber.await(reader).pipe(Effect.timeout(DRAIN_TIMEOUT), Effect.ignore)
-      if (entry.finished) return
-      yield* finish(entry, code === 0 ? "completed" : "error", code, code === 0 ? undefined : `exit ${code}`)
+      if (entry.finished || entry.status !== "running") return
+      yield* finish(entry, code.value === 0 ? "completed" : "error", code.value, code.value === 0 ? undefined : `exit ${code.value}`)
     }).pipe(Effect.ignore, Effect.forkIn(procScope))
     return { ...snapshot(entry), processID: id }
   })
@@ -216,7 +254,7 @@ const make = Effect.gen(function* () {
   const list: Interface["list"] = Effect.fn("SessionProcess.list")(function* (sessionID, tail) {
     const bytes = tail === undefined ? TAIL_BYTES : Math.max(0, Math.min(tail, RING_BYTES))
     return [...entries.values()]
-      .filter((entry) => entry.sessionID === sessionID && entry.status === "running")
+      .filter((entry) => entry.sessionID === sessionID && !entry.finished)
       .map((entry) => ({
         id: entry.id,
         pid: entry.pid,
@@ -237,8 +275,8 @@ const make = Effect.gen(function* () {
   const wait: Interface["wait"] = Effect.fn("SessionProcess.wait")(function* (sessionID, id, timeout) {
     const entry = entries.get(id)
     if (!entry || entry.sessionID !== sessionID) return { timedOut: false }
-    if (entry.finished) return { info: snapshot(entry), timedOut: false }
-    if (timeout === undefined) return { info: yield* Deferred.await(entry.done), timedOut: false }
+    if (timeout === undefined || (yield* Deferred.isDone(entry.done)))
+      return { info: yield* Deferred.await(entry.done), timedOut: false }
     if (timeout <= 0) return { info: snapshot(entry), timedOut: true }
     const info = yield* Deferred.await(entry.done).pipe(Effect.timeoutOption(timeout))
     if (info._tag === "Some") return { info: info.value, timedOut: false }

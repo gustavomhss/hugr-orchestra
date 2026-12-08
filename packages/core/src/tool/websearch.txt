@@ -1,3 +1,4 @@
 Search the web and return content from the most relevant pages, for current information or anything newer than your training data. The current year is {{year}}; use it in queries about recent events.
 
+- Searches send your query to the selected external search provider (Exa or Parallel). Do not put credentials, private source code, or other sensitive information in queries unless the owner explicitly authorizes that disclosure.
 - `numResults` (8 by default), `type` (`auto`, `fast` or `deep`), `livecrawl` and `contextMaxCharacters` take effect only with search providers that support them.

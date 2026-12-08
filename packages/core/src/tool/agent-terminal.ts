@@ -30,6 +30,7 @@ export type Result = {
 export type TimedOut = {
   readonly timedOut: true
   readonly output: string
+  readonly truncated: boolean
 }
 
 /** What the bash tool tells the model about stdin, which differs once the command runs in a terminal the owner can see. */
@@ -95,8 +96,10 @@ export const run = Effect.fn("AgentTerminal.run")(function* (
   )
   if (exitCode._tag === "None") {
     yield* kill
+    const reason = state.denied ?? inspector.finish()
+    if (reason) return yield* new ToolSafety.Denied({ reason })
     // What the command printed before the limit, start and end, so the model sees how far it got.
-    return { timedOut: true, output: window.text(sanitize) } satisfies TimedOut
+    return { timedOut: true, output: window.text(sanitize), truncated: window.dropped > 0 } satisfies TimedOut
   }
   if (state.denied) {
     yield* kill
