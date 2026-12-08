@@ -34,6 +34,9 @@ for (const variant of [
       await expect(search).toBeFocused()
       await expect(search.locator("..")).toHaveCSS("outline-style", "solid")
       await expect(search.locator("..")).toHaveCSS("outline-width", "2px")
+      await expect(search.locator("..")).toHaveCSS("outline-offset", "2px")
+      const mark = facts.locator(`[data-fact-key="${SYNTHETIC.fact}"] .atk-fact-mark`)
+      await expect(mark).not.toHaveCSS("box-shadow", "none")
       await h.capture("fact-attention-and-search", facts)
       h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.anchor })
       h.healthy(["fact-attention-and-search"])
@@ -77,6 +80,48 @@ test("Atlas scope evidence has an unclipped keyboard disclosure in the real map 
     await expect(summary).toBeFocused()
     h.identities({ scope: SYNTHETIC.scope, target: SYNTHETIC.scope })
     h.healthy(["scope-evidence-focus"])
+    completed = true
+  } finally {
+    await h.finish(completed)
+    await page.close()
+    await fixture.dispose()
+  }
+})
+
+
+test("Atlas keeps selection depth attached to memory and screen identities @production-channel", async ({ page }, info) => {
+  if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+  expect(info.config.metadata.bundle).toBe("production")
+  const variant = { width: 1440, height: 900, theme: "dark" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  let completed = false
+  try {
+    await h.go("memory", {}, "backend")
+    const memory = h.surface("memory-workspace")
+    const backend = memory.locator('[data-memory-seat="backend"]')
+    const other = memory.locator('[data-memory-seat="jimmy"]')
+    await expect(backend).toHaveAttribute("aria-pressed", "true")
+    await expect(backend).not.toHaveCSS("box-shadow", "none")
+    await expect(other).toHaveCSS("box-shadow", "none")
+    await other.click()
+    await expect(other).toHaveAttribute("aria-pressed", "true")
+    await expect(other).not.toHaveCSS("box-shadow", "none")
+    await expect(backend).toHaveCSS("box-shadow", "none")
+    await backend.click()
+    await expect(memory.getByText(SYNTHETIC.projectRule, { exact: true })).toBeVisible()
+    await h.capture("memory-selection-depth", memory)
+    await h.go("explore", { surface: "screens" })
+    const screens = h.surface("screen-workspace")
+    const atlas = screens.getByRole("navigation", { name: "Por tela", exact: true }).getByRole("button", { name: /Atlas/ })
+    await atlas.click()
+    await expect(atlas).toHaveAttribute("aria-current", "page")
+    await expect(atlas).not.toHaveCSS("box-shadow", "none")
+    await expect(screens.locator(".ats-component code")).toHaveText(SYNTHETIC.component)
+    h.identities({ screen: "orchestra:chapter:atlas" })
+    await h.capture("screen-selection-depth", screens)
+    h.healthy(["memory-selection-depth", "screen-selection-depth"])
     completed = true
   } finally {
     await h.finish(completed)

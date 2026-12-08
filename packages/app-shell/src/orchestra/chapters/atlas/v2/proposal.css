@@ -35,6 +35,7 @@
   color: var(--mx-strong);
   background: var(--mx-modal);
   border-color: var(--mx-line);
+  box-shadow: var(--mx-card-shadow);
 }
 .atp-assumptions {
   display: grid;
@@ -83,6 +84,7 @@
 .atp-elements > button[aria-current="true"] {
   border-color: var(--atv-line-strong);
   background: var(--atv-selected);
+  box-shadow: var(--mx-card-shadow);
 }
 .atp-elements > button:hover:not([aria-current="true"]) {
   background: var(--mx-soft);

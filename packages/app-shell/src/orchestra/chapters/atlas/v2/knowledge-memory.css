@@ -92,6 +92,11 @@
   block-size: var(--atm-space-lg);
   flex: none;
 }
+.atk-memory-agent-toggle:hover,
+.atk-memory-agents[data-expanded] .atk-memory-agent-toggle {
+  border-color: var(--mx-rim);
+  background: var(--mx-enabled);
+}
 .atk-memory-agents[data-expanded] .atk-memory-agent-toggle > .wf-ic {
   transform: rotate(90deg);
 }
@@ -125,6 +130,7 @@
   border-color: color-mix(in srgb, var(--mx-blue) 35%, var(--mx-line));
   background: var(--atv-selected);
   color: var(--mx-strong);
+  box-shadow: var(--mx-card-shadow);
 }
 .atk-members > button[aria-pressed="true"] .atk-member-avatar {
   background: var(--mx-enabled);
@@ -212,8 +218,9 @@
 }
 .atk-memory-tasks .atk-task-row:hover { border-color: var(--mx-line); }
 .atk-memory-tasks .atk-task-row[aria-current="page"] {
-  border-color: var(--mx-line);
+  border-color: var(--atv-line-strong);
   background: var(--atv-selected);
+  box-shadow: var(--mx-card-shadow);
 }
 .atk-memory-tasks .atk-task-row .atk-fact-mark {
   inline-size: var(--atm-space-xl);

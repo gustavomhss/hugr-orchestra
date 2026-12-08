@@ -72,6 +72,7 @@
 .ats-browser nav > button[aria-current="page"] {
   background: var(--atv-selected);
   border-color: var(--atv-line-strong);
+  box-shadow: var(--mx-card-shadow);
 }
 .ats-browser nav > button:focus-visible {
   outline-offset: calc(-1 * var(--atv-tight));

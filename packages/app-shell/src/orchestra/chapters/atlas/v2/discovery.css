@@ -63,6 +63,7 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--atv-reader-well);
+  box-shadow: var(--mx-card-shadow);
 }
 .atd-review-entry > svg {
   color: var(--mx-blue);

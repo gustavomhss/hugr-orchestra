@@ -187,11 +187,11 @@
   color: var(--mx-dim);
 }
 .atk-search:focus-within {
-  border-color: var(--mx-blue);
+  border-color: var(--mx-rim);
 }
 .atk-search:has(input:focus-visible) {
   outline: var(--atv-focus) solid var(--mx-blue);
-  outline-offset: var(--atv-tight);
+  outline-offset: var(--atv-focus);
 }
 .atk-search input {
   inline-size: 100%;
@@ -310,7 +310,11 @@
 }
 .atk-fact-open:hover,
 .atk-task-row:hover {
-  background: color-mix(in srgb, var(--mx-soft) 55%, transparent);
+  background: var(--mx-soft);
+}
+.atk-fact-open:active,
+.atk-task-row:active {
+  background: var(--orchestra-overlay-pressed);
 }
 .atk-fact-open > .wf-ic,
 .atk-task-row > .wf-ic {
@@ -325,6 +329,11 @@
   block-size: 36px;
   flex: none;
   color: var(--mx-dim);
+}
+.atk-fact-open > .atk-fact-mark {
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  box-shadow: inset 0 0 0 var(--atv-hairline) var(--mx-line);
 }
 .atk-fact-mark[data-tier="T0"],
 .atk-fact-mark[data-tier="T1"] {
