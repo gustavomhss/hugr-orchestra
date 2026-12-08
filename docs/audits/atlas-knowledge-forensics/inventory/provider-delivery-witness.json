@@ -1,0 +1,53 @@
+{
+  "run_id": 47969905078,
+  "commit": "5736d83a300dc3c87780ace0ec66b88d276af296",
+  "dev": "df35be4d8466db9eca2dec566b91456891145d2f",
+  "job_id": 147153063141,
+  "conclusion": "success",
+  "artifact_id": 16128036524,
+  "artifact_digest": "sha256:cb2e044730f3adb62ec2f92ed6ba4a49d5c4d236d1a5b4e9ad1eb0f1143d5c7f",
+  "groups": [
+    {
+      "name": "Relay binding and current-step isolation",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "Native captured request and compaction",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "Maestro Atlas permissions, anchor, header, restore",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "name": "Hosted SDK delivery and context-only",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "native": {
+    "synthetic": true,
+    "provider": "captured LLM service",
+    "firstRequestExactBody": true,
+    "postCompactionExactBody": false,
+    "postCompactionBaselinePresent": true,
+    "summaryWasDeliberatelyLossy": true,
+    "realExternalModelCalls": 0
+  },
+  "hosted": {
+    "synthetic": true,
+    "provider": "scripted Claude SDK",
+    "firstQuery": true,
+    "changedContextNoNewInputQuery": false,
+    "changedContextNoNewInputStepFinish": "stop",
+    "unchangedDeliveryState": true,
+    "newInputQuery": true,
+    "stepBDeliveredWithNewInput": true,
+    "realExternalModelCalls": 0
+  },
+  "production_changed": false,
+  "model_calls": 0
+}
