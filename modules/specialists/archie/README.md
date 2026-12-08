@@ -1,13 +1,13 @@
 # Planning specialist assets
 
 Authored skill trees for the native `archie` seat (product, architecture, specification and planning): `archie-plan`,
-`archie-work-package` and `archie-workflow`, each a tree of `SKILL.md` nodes. This is an asset module, not a published
+`archie-work-package`, `archie-workflow` and `archie-hook`, each a tree of `SKILL.md` nodes. This is an asset module, not a published
 package, and holds no code.
 
 ## Who uses it
 
 - `Seats.skillSource("archie")` (`modules/maestro/coordination/src/seats/seat.ts`) resolves `skills/` here. The seat
-  definition in `modules/maestro/coordination/src/seats/archie.ts` lists the three roots in `seat.skills`.
+  definition in `modules/maestro/coordination/src/seats/archie.ts` lists the four roots in `seat.skills`.
 - Source runs read the tree in place. Compiled builds embed it through `seatSkillsModule`
   (`modules/maestro/coordination/src/seat-skills-module.ts`), and `modules/maestro/coordination/src/seat-skill-root.ts` extracts it at run time.
   Relative file names and exact UTF-8 bytes define the payload and its cache digest, so do not normalize or trim files.

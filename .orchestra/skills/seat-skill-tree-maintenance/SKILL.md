@@ -46,8 +46,8 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 
 ## Lucy's tree
 
-- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the
-  shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its
+- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`), `lucy-lens` and
+  `lucy-audit`, plus the shared `team-stack`. The host scopes each review Session to its
   route and delivers its entry node, so lucy's prompt names only `lucy-review`.
 - Lucy's leaves cite review catalog ids (`class:`, `lens:`, `pack:`, `rule:`, `overlay:`, `probe:`, `tool:`), never
   commands. `seat-skills-module.ts` runs `ReviewCatalog.check` (`packages/core/src/review/catalog`) when it embeds
