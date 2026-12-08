@@ -143,6 +143,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   min-inline-size: 0;
   padding: 12px 14px;
   border-block-end: 1px solid var(--mx-line);
+  line-height: 1.5;
 }
 
 .rag-evidence-head .rag-path {
@@ -150,6 +151,8 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   margin: 0;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .rag-evidence-note {
@@ -157,6 +160,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   padding: 14px;
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+  line-height: 1.65;
 }
 
 .rag-evidence-note .mx-error {
@@ -176,6 +180,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scroll-padding-block: 8px;
 }
 
 .rag-pass-sources {
@@ -187,6 +192,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px;
   padding: 4px;
+  min-inline-size: 0;
 }
 
 .rag-file-open {
@@ -242,6 +248,9 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .rag-trace-detail > ul {
@@ -271,6 +280,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   margin: 0;
   font-family: var(--mx-mono);
   overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 
 .rag-maintenance-pane :is(.rag-follow, .rag-actions, .mx-note) {
@@ -392,6 +402,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   margin: 0;
+  line-height: 1.6;
 }
 
 .rag-source mark {
@@ -415,6 +426,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 .rag-studio .mx-row strong,
 .rag-studio .mx-row small {
   overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 
 .rag-file-open:active:where(:not(:disabled, [aria-disabled="true"])) {
@@ -423,6 +435,7 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 .rag-file-open small,
 .rag-pick small {
   font-family: var(--mx-mono);
+  line-height: 1.5;
 }
 
 button.rag-pick {
@@ -486,12 +499,15 @@ button.rag-pick:focus-visible {
   gap: 8px;
   align-items: center;
   margin-block-start: 12px;
+  min-inline-size: 0;
 }
 .rag-actions > .mx-btn,
 .rag-segment > .mx-btn {
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 
 .rag-passage {
