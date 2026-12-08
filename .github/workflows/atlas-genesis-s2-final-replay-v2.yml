@@ -59,13 +59,14 @@ jobs:
         with:
           bun-version-file: package.json
 
-      - name: Install isolated Atlas workspace
+      - name: Install and compile isolated Atlas workspace
         working-directory: modules/atlas
         shell: bash
         run: |
           set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
           node scripts/fix-scip-types.mjs
+          ./node_modules/.bin/tsc -b packages/adapter-io
           bun -e "await import('@atlas/knowledge'); await import('@atlas/kernel'); console.log('ATLAS_WORKSPACE_OK')"
 
       - name: Execute finite exact replay gate
