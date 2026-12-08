@@ -205,8 +205,8 @@ export default function Inbox(props: ChapterPageProps) {
                       name={kind === "message" ? "speech-bubble" : kind === "notification" ? "status" : "bullet-list"}
                       size="small"
                     />
-                    {t(`orchestra.inbox.kind.${kind}`)}
-                    <span>{counts()[kind]}</span>
+                    <span class="inbox-view-label">{t(`orchestra.inbox.kind.${kind}`)}</span>
+                    <span class="inbox-view-count">{counts()[kind]}</span>
                   </button>
                 )}
               </For>
