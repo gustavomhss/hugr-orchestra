@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { Either, Schema } from "effect"
+import { Schema } from "effect"
 import { ConfigUpgradeSource } from "@orchestra/core/config/upgrade/source"
 
 const strict = Schema.decodeUnknownEither(ConfigUpgradeSource.Info, {
@@ -15,7 +15,7 @@ test("probe strict legacy diagnostics", () => {
   ] as const
   for (const [name, input] of cases) {
     const result = strict(input)
-    expect(Either.isLeft(result), name).toBe(true)
-    if (Either.isLeft(result)) console.log(`LEGACY_STRICT_PROBE ${name}`, String(result.left), result.left)
+    expect(result._tag, name).toBe("Left")
+    if (result._tag === "Left") console.log(`LEGACY_STRICT_PROBE ${name}`, String(result.left), result.left)
   }
 })
