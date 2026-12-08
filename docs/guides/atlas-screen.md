@@ -134,6 +134,8 @@ Read the selected agent, task, checkpoint and **Stopped at** first. The continua
 
 An empty task collection offers project memory and another agent as next steps. A filtered collection with no matches offers **Clear search**. An unavailable reading has its own explanation. None of these states means that opening the view will create memory.
 
+Agent and task controls show a brief pressed state; the selected record keeps its distinct surface. Keyboard focus stays visible inside full-width task rows.
+
 In a narrow Memory view, the selected agent stays visible beside the project/task choice. Use **Change** to open the other agents, then select one; the controls close and focus returns to the selected-agent summary.
 
 ## Prepare context and resume work
