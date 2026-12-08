@@ -580,6 +580,8 @@
 }
 .fe-dialog::backdrop {
   background: var(--mx-backdrop);
+  -webkit-backdrop-filter: var(--orchestra-scrim-filter);
+  backdrop-filter: var(--orchestra-scrim-filter);
 }
 
 /* Settings */

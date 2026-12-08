@@ -877,7 +877,7 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
   border-radius: var(--orchestra-radius-xl);
   background: var(--orchestra-grain), var(--inbox-float-fill);
   box-shadow: var(--inbox-float-shadow);
-  max-block-size: min(820px, calc(100dvh - 96px));
+  max-block-size: min(820px, calc(100dvh - 48px));
 }
 [data-component="dialog-v2"] [data-slot="dialog-container"].inbox-catalog-dialog {
   max-inline-size: 780px;
@@ -892,12 +892,12 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
   border-inline-start: 2px solid var(--mx-blue);
   background: var(--mx-soft);
 }
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .inbox-catalog-dialog .inbox-source-catalog section > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 500px) {
   .inbox-catalog-dialog .inbox-source-catalog section > div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -909,8 +909,11 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
   margin: 0;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-2xl);
+  font-family: var(--mx-emphasis);
   font-weight: 600;
   letter-spacing: -0.025em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .inbox-dialog [data-slot="dialog-header"] p {
   margin: 8px 0 0;
@@ -920,8 +923,7 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
 }
 .inbox-dialog .mx-dialog-body {
   flex: 1;
-  padding-block: 20px 32px;
-  mask-image: linear-gradient(to bottom, black calc(100% - 12px), transparent);
+  padding-block: 20px 24px;
 }
 .inbox-dialog .mx-dialog-foot {
   flex: none;
@@ -941,7 +943,8 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
 .inbox-settings h3 {
   margin: 0 0 12px;
   color: var(--mx-strong);
-  font-size: var(--orchestra-font-size-md);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.4;
   font-weight: 600;
 }
 .inbox-settings p {
@@ -952,6 +955,7 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
 }
 .inbox-setting {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -970,6 +974,10 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
 }
 .inbox-slack-scope > p[role="status"] {
   margin-block-start: 12px;
+}
+.inbox-setting > :where(span, div, label) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .inbox-setting + .inbox-setting {
   border-block-start: 1px solid var(--mx-line);

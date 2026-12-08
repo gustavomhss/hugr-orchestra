@@ -285,6 +285,15 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.
+  Long titles and descriptions wrap, paired form columns use zero-minimum tracks and stack in narrow windows,
+  and action rows wrap without clipping. Avoid fading actual form fields at scroll boundaries. Direct native
+  dialogs and the Agents, Actions and Relay form owners support a single scroll flow in very short viewports.
+  Actions uses the standard 2xl dialog title and xl radius; Inbox's catalog drops columns earlier rather than
+  squeezing source labels. Preserve each dialog's existing close, submit and focus-return behavior.
+- **Control feedback.** Enabled secondary controls use the shared pressed overlay or inset depth rather than
+  translating their box. Selected colors and status markers remain distinguishable; disabled actions do not
+  gain an interactive hover. Use the shared accent focus ring, drawn inward on clipped collection rows and
+  compact menus. Preserve primary fills and readable labels while pressing. No new material or palette.
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
   hover. A state chip never repeats the value a segmented control on the same row already shows.

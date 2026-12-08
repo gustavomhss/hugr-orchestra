@@ -114,7 +114,7 @@
 .actions-page .ar-capabilities { margin-block-start: 14px; }
 .actions-page .ar-setting-card .mx-card-foot, .actions-page .ar-cache-card .mx-card-foot { display: flex; flex-wrap: wrap; gap: 10px; }
 .actions-page .capability { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-block-end: 1px solid var(--actions-line); }
-.actions-page .actions-dialog { position: fixed; inset-block: 0; inset-inline: 0; margin: auto; inline-size: min(600px, calc(100vw - 32px)); max-block-size: calc(100dvh - 48px); padding: 0; overflow: hidden; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-md); background: var(--actions-modal); color: var(--actions-strong); }
+.actions-page .actions-dialog { position: fixed; inset-block: 0; inset-inline: 0; margin: auto; inline-size: min(600px, calc(100vw - 32px)); max-block-size: calc(100dvh - 48px); padding: 0; overflow: hidden; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-xl); background: var(--actions-modal); color: var(--actions-strong); }
 .actions-page .actions-dialog:not([open]) { display: none; }
 .actions-page .actions-dialog form { display: flex; flex-direction: column; inline-size: 100%; min-block-size: 0; max-block-size: calc(100dvh - 50px); margin: 0; }
 .actions-page .actions-dialog-fields, .actions-page .actions-dialog form > fieldset { min-inline-size: 0; min-block-size: 0; margin: 0; padding: 0; border: 0; }
@@ -258,11 +258,11 @@
 .actions-page .actions-dialog[open] { display: flex; }
 .actions-page .actions-dialog .dialog-head, .actions-page .actions-dialog .mx-dialog-head { flex: none; }
 .actions-page .actions-dialog .dialog-head > div, .actions-page .actions-dialog .mx-dialog-head > div { min-inline-size: 0; flex: 1; }
-.actions-page .actions-dialog .dialog-head h2, .actions-page .actions-dialog .mx-dialog-head h2 { font-size: var(--orchestra-font-size-xl); line-height: 1.4; }
-.actions-page .actions-dialog .dialog-head p, .actions-page .actions-dialog .mx-dialog-head p { margin-block-start: 5px; font-size: var(--orchestra-font-size-xs); line-height: 1.65; }
+.actions-page .actions-dialog .dialog-head h2, .actions-page .actions-dialog .mx-dialog-head h2 { font-size: var(--orchestra-font-size-2xl); line-height: 1.35; overflow-wrap: anywhere; }
+.actions-page .actions-dialog .dialog-head p, .actions-page .actions-dialog .mx-dialog-head p { margin-block-start: 5px; font-size: var(--orchestra-font-size-sm); line-height: 1.65; overflow-wrap: anywhere; }
 .actions-page .actions-dialog .ad-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: var(--orchestra-radius-md); }
 .actions-page .actions-dialog .ad-mark.ad-danger { color: var(--actions-bad); }
-.actions-page .actions-dialog .mx-field { min-inline-size: 0; margin: 0; gap: 7px; font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-dialog .mx-field { min-inline-size: 0; margin: 0; gap: 7px; font-size: var(--orchestra-font-size-sm); }
 .actions-page .actions-dialog .mx-field :is(input, select):not([type="checkbox"]) { block-size: 34px; min-inline-size: 0; border-radius: var(--orchestra-radius-md); font-size: var(--orchestra-font-size-sm); }
 .actions-page .actions-dialog .mx-field textarea { min-block-size: 88px; padding-block: 9px; resize: vertical; }
 .actions-page .actions-dialog .check-field { align-items: flex-start; gap: 9px; font-size: var(--orchestra-font-size-sm); line-height: 1.55; }

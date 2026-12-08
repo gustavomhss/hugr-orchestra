@@ -4,6 +4,7 @@
   margin: auto;
   inline-size: min(680px, calc(100vw - 32px));
   max-inline-size: calc(100vw - 32px);
+  max-block-size: min(862px, calc(100dvh - 48px));
   box-sizing: border-box;
   container-type: inline-size;
 }
@@ -11,7 +12,7 @@
   display: flex;
   min-inline-size: 0;
   min-block-size: 0;
-  max-block-size: min(860px, calc(100dvh - 48px));
+  max-block-size: min(860px, calc(100dvh - 50px));
   flex-direction: column;
   margin: 0;
 }
@@ -155,7 +156,7 @@
   grid-column: 1 / -1;
   max-inline-size: 48ch;
   margin-block-start: 8px;
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -179,7 +180,6 @@
 }
 .agents-dialog .mx-dialog-body {
   padding: 22px 24px;
-  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
 }
 .agents-dialog .agents-fieldset {
   display: flex;
@@ -191,7 +191,7 @@
   margin: 0;
 }
 .agents-dialog .mx-field > span:first-child {
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--orchestra-font-size-sm);
   font-weight: 500;
 }
 .agents-dialog .mx-field :is(input, select, textarea),
@@ -332,7 +332,6 @@
   .agents-dialog .mx-dialog-body {
     flex: none;
     overflow: visible;
-    mask-image: none;
   }
   .agents-dialog .mx-dialog-foot {
     position: sticky;
@@ -347,6 +346,25 @@
   .agents-dialog .mx-dialog-foot .mx-btn.primary {
     inline-size: 100%;
     min-inline-size: 0;
+  }
+}
+/* When height rather than width is scarce, keep every control reachable
+   without a sticky action bar covering the final fields. */
+@media (max-height: 480px) {
+  .agents-dialog {
+    max-block-size: calc(100dvh - 24px);
+  }
+  .agents-dialog form {
+    max-block-size: calc(100dvh - 26px);
+    overflow-y: auto;
+    scroll-padding-block: 12px;
+  }
+  .agents-dialog .mx-dialog-body {
+    flex: none;
+    overflow: visible;
+  }
+  .agents-dialog .mx-dialog-foot {
+    position: static;
   }
 }
 @container (max-width: 280px) {

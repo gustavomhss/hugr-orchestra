@@ -6,7 +6,7 @@
 .actions-page .actions-dialog::backdrop { background: var(--mx-backdrop); -webkit-backdrop-filter: var(--orchestra-scrim-filter); backdrop-filter: var(--orchestra-scrim-filter); }
 
 /* Header: provider/scope eyebrow, title, close glyph. */
-.actions-page .actions-dialog .dialog-head h2 { margin: 0; font: 600 16px/1.4 var(--mx-emphasis); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.actions-page .actions-dialog .dialog-head h2 { margin: 0; font: 600 var(--orchestra-font-size-2xl)/1.35 var(--mx-emphasis); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .actions-page .actions-dialog .ad-eyebrow { margin-block-end: 5px; color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); line-height: 1.5; }
 .actions-page .actions-dialog .ad-mark { flex: none; }
 .actions-page .actions-dialog .mx-btn.icon { inline-size: 30px; flex: none; padding: 0; }
@@ -15,7 +15,7 @@
 
 /* Fields. */
 .actions-page .actions-dialog .ad-group legend { padding: 0; color: var(--actions-strong); font-weight: 500; }
-.actions-page .actions-dialog .mx-field > :is(span, label) { color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.5; }
+.actions-page .actions-dialog .mx-field > :is(span, label) { color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.5; overflow-wrap: anywhere; }
 .actions-page .actions-dialog .ad-required { margin-inline-start: 4px; color: var(--actions-dim); }
 /* Scope-catalog alerts keep their own colour. */
 .actions-page .actions-dialog .mx-field small:not([role="alert"]) { color: var(--actions-dim); }
@@ -41,5 +41,18 @@
 
 /* Footer: error on the start side, actions on the end side. */
 .actions-page .actions-dialog .ad-error { min-inline-size: 0; color: var(--actions-bad); font-size: var(--orchestra-font-size-xs); line-height: 1.6; overflow-wrap: anywhere; }
-.actions-page .actions-dialog .mx-dialog-foot > .ad-footer-actions { margin-inline-start: auto; }
-.actions-page .actions-dialog .ad-footer-actions .mx-btn { min-block-size: 34px; font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-dialog .mx-dialog-foot > .ad-footer-actions { margin-inline-start: auto; min-inline-size: 0; justify-content: flex-end; }
+.actions-page .actions-dialog .ad-footer-actions .mx-btn { min-block-size: 34px; font-size: var(--orchestra-font-size-sm); }
+
+/* Compact heights must not squeeze the scrollable fields between long localized
+   headings and wrapped actions. Keep the native form as the one scroll owner. */
+@media (max-height: 480px) {
+  .actions-page .actions-dialog { max-block-size: calc(100dvh - 24px); }
+  .actions-page .actions-dialog form { max-block-size: calc(100dvh - 26px); overflow-y: auto; scroll-padding-block: 12px; }
+  .actions-page .actions-dialog form > fieldset { flex: none; }
+  .actions-page .actions-dialog .dialog-body { flex: none; overflow: visible; }
+}
+@media (max-width: 520px) {
+  .actions-page .actions-dialog :is(.dialog-head, .dialog-body, .mx-dialog-foot) { padding-inline: 16px; }
+  .actions-page .actions-dialog .mx-dialog-foot > .ad-footer-actions { flex-wrap: wrap; }
+}

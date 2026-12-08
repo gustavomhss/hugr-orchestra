@@ -175,11 +175,26 @@ html[data-color-scheme="light"] body[data-new-layout] {
   display: flex;
   min-block-size: 0;
   max-block-size: calc(100vh - 66px);
+  max-block-size: calc(100dvh - 66px);
   flex-direction: column;
   margin: 0;
 }
 .wf-scope .mx-dialog-foot {
   align-items: center;
+}
+@media (max-height: 480px) {
+  .wf-scope dialog.mx-dialog:where(:has(> form):not(.wf-ndv)) {
+    max-block-size: calc(100dvh - 24px);
+  }
+  .wf-scope dialog.mx-dialog:where(:not(.wf-ndv)) > form {
+    max-block-size: calc(100dvh - 26px);
+    overflow-y: auto;
+    scroll-padding-block: 12px;
+  }
+  .wf-scope dialog.mx-dialog:where(:not(.wf-ndv)) > form > .mx-dialog-body {
+    flex: none;
+    overflow: visible;
+  }
 }
 .wf-scope .mx-dialog.wide {
   container: relay-create / inline-size;
@@ -892,7 +907,8 @@ html[data-color-scheme="light"] .wf-editor {
   inset-block: 0;
   inset-inline-end: 0;
   display: flex;
-  inline-size: 340px;
+  inline-size: min(340px, 100%);
+  min-inline-size: 0;
   flex-direction: column;
   border-inline-start: 1px solid var(--mx-line);
   background: var(--mx-modal);
@@ -916,14 +932,20 @@ html[data-color-scheme="light"] .wf-editor {
   gap: 10px;
   padding: 16px 16px 12px;
 }
+.wf-drawer-head > div {
+  min-inline-size: 0;
+}
 .wf-drawer-head h2 {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 600 var(--orchestra-font-size-lg) var(--mx-emphasis);
   letter-spacing: -0.015em;
 }
 .wf-drawer-head p {
   margin: 3px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
