@@ -45,7 +45,15 @@ export function sendMenuCommand(win: BrowserWindow, id: string) {
 }
 
 export function sendDeepLinks(win: BrowserWindow, urls: string[]) {
-  win.webContents.send("deep-link", urls)
+  if (!isMainWindow(win) || win.isDestroyed() || win.webContents.isDestroyed() || win.webContents.isCrashed()) return false
+  if (!isRendererOrigin(safeWindowURL(win), rendererDevUrl(app.isPackaged, process.env.ELECTRON_RENDERER_URL))) return false
+  try {
+    win.webContents.send("deep-link", urls)
+    return true
+  } catch {
+    // A renderer may disappear between the readiness check and IPC send.
+    return false
+  }
 }
 
 let backgroundColor: string | undefined
