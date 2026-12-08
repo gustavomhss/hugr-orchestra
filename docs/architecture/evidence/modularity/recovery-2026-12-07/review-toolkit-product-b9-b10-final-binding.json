@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "status": "B9_AND_B10_EXACT_P28_BINDINGS_APPROVED_WRAPPER_AND_RUNTIME_PENDING",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "parents": [
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "APPROVAL_AND_PREDECESSOR_INSPECTION_FREEZE_PUBLISHED_SOURCE_AUTHORSHIP_PERMITTED_SCOPED_EVIDENCE_RETAINS_ACTUAL_IDENTITIES"
+  },
+  "b9": {
+    "sourceCarrier": "6b9e990b250dd847185e60ea05c7a995a33b136e",
+    "sourceReview": "f277ff0f679e6641020a5790502c026790d47314",
+    "main": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+    "config": "2a6116d67e9e299b452b054d76545c43c13374de",
+    "manifest": "2593f4f97b8ea9fe98a6a2dfe3fb9092ec1a6683",
+    "bindingReceipt": "a9f005dd4b9d01120b4c01dce8fa7f5904fa9d03",
+    "wholeConfigInverse": true,
+    "onlyChangedSourcePin": "packages/core/generated/backend-toolkit/provenance.json",
+    "currentProvenance": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+    "actualCurrentPins": 65,
+    "helperWorkerResolverLogicUnchanged": true,
+    "manifestCaseCountCorrected": 24
+  },
+  "b10": {
+    "sourceCarrier": "230a724b9769478fef2a3a9abedec7f38936ec76",
+    "sourceReview": "166ffdd8596e66f72448111eee35a04fe3905957",
+    "previousBindingReview": "69486acc24314346dc4451059b839269d6392b9e",
+    "helper": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
+    "config": "60252cd7a497fee207ef01ac467dfbca977fc78a",
+    "manifest": "7a13a3572661e8744742030152f604b688672e85",
+    "onlyFields": [
+      "CONFIG.expectedCommit",
+      "CONFIG.expectedTree"
+    ],
+    "wholeHelperForwardAndInverse": true,
+    "unchangedCurrentPins": 31,
+    "probeRestoreDeadlinesUnchanged": true
+  },
+  "all96TreeModeBlobByteBindingsVerified": true,
+  "operationalQ": {
+    "parent": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "path": ".github/workflows/modular-toolkit-controls.yml",
+    "review": "PENDING",
+    "serial": true,
+    "requireFreshProcessRestorationBeforeB10": true
+  },
+  "limitations": [
+    "Source/binding reviews do not prove runtime.",
+    "B9's complete canonical guard must retain real failed findings and overall failure until actual approval exists; scoped graph evidence never clears that requirement.",
+    "No local product/helper execution and no reserved final runs."
+  ]
+}

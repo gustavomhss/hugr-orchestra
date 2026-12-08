@@ -230,6 +230,11 @@
       "bytes": 51737
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b9-b10-final-binding.json",
+      "sha256": "ab90cf9e3a049fd116291eab07172fa5f7bd078ca7264258798edc46d768a3f5",
+      "bytes": 2621
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b9-source.json",
       "sha256": "4c9e115bd2668a8410a4c98c985ac7df60afddd7373638924a6c14c4dcceacfd",
       "bytes": 4313
@@ -455,6 +460,21 @@
       "bytes": 10035
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-freeze-config.json",
+      "sha256": "36adc88ea6d051516f6fb35fa8ac01535333b8f4ed7638394ebf4807cccb3f59",
+      "bytes": 10035
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-freeze-rebind.json",
+      "sha256": "da003b95d24f9a7f16c1c6a96c14c9d23fa7c7eb157fd8ec9079962df2fd6dce",
+      "bytes": 8415
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-freeze.mjs",
+      "sha256": "e6fb907b0e30b739ab6b612003f6633b6cbf47024851a9c2c5acbb2e78dc3d70",
+      "bytes": 57566
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-config.json",
       "sha256": "0709e721703fda0d9744c3b0e9c9c39237e5d1ed870a8333a24bfee11c149db0",
       "bytes": 10035
@@ -518,6 +538,21 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8.mjs",
       "sha256": "afcdd3ea39d21403a429eccbc000a150d35382a013612fa3805d50526bf4ad8a",
       "bytes": 54251
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-bound-config.json",
+      "sha256": "469684fc54afaa3a8e6f9a637172d30d62538f0b48c7c5d81522757642eba72c",
+      "bytes": 100288
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-bound-manifest.json",
+      "sha256": "0a3b68617b588f1c6b80aca5a526eaaa21ac5780236f6262a61db78c69a50823",
+      "bytes": 42774
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-final-binding.json",
+      "sha256": "50bf5b0b3a2fa3d3cc8e497cb5f1d19586bb47ff5acdfab4842651ec3a198885",
+      "bytes": 20816
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-resolver.ts.txt",

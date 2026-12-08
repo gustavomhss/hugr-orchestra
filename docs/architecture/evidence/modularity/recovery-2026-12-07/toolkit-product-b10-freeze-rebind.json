@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "status": "CONFIG_REBIND_ONLY_SOURCE_REVIEW_PENDING_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "before": {
+    "blob": "93604aa1b2a42bca856902bbb7659fa775b61f54",
+    "sha256": "f28bda4f7287079060301dda0a9a804eebe7210ef546bd6cd96ff1390a5d61f7",
+    "bytes": 57566,
+    "expectedCommit": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "expectedTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "independentSourceReviewBlob": "166ffdd8596e66f72448111eee35a04fe3905957",
+    "previousRootRebindReviewBlob": "69486acc24314346dc4451059b839269d6392b9e"
+  },
+  "after": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10.mjs",
+    "blob": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
+    "sha256": "e6fb907b0e30b739ab6b612003f6633b6cbf47024851a9c2c5acbb2e78dc3d70",
+    "bytes": 57566,
+    "configArtifact": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",
+      "blob": "60252cd7a497fee207ef01ac467dfbca977fc78a",
+      "sha256": "36adc88ea6d051516f6fb35fa8ac01535333b8f4ed7638394ebf4807cccb3f59",
+      "bytes": 10035
+    }
+  },
+  "edits": [
+    {
+      "field": "expectedCommit",
+      "before": "\"expectedCommit\":\"0bf8900e2026612cf42c2427d9c3b7b6c0af74a9\"",
+      "after": "\"expectedCommit\":\"28dd5c6330b53f7310c72318cfd1bd0b635505ef\""
+    },
+    {
+      "field": "expectedTree",
+      "before": "\"expectedTree\":\"bcfd22e50597f5a45b85e79867c0a4812cfa08c1\"",
+      "after": "\"expectedTree\":\"b03dc9cab4a1ee919f92545fc2fb325b0a3758d3\""
+    }
+  ],
+  "forwardAndInverseExact": true,
+  "allOtherHelperBytesUnchanged": true,
+  "probeUnchanged": true,
+  "pinArrayUnchanged": true,
+  "sourcePinsCurrentTree": [
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "nix/node_modules.nix",
+      "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "nix/scripts/dependency_measurement.py",
+      "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "script/toolchain-registry.json",
+      "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "turbo.json",
+      "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/script/test/dependency-inputs.test.ts",
+      "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "package.json",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "flake.nix",
+      "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "nix/orchestra.nix",
+      "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/script/package.json",
+      "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "apps/cli/package.json",
+      "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/script/src/skill-inventory.ts",
+      "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+      "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "mode": "100644",
+      "pass": true
+    }
+  ],
+  "reuse": "The original31 immutable source blobs, modes and declared hashes are unchanged. This binding reads their entries on the currentP28dd tree; the reviewed body/restore/payload/command and total deadlines are byte-exact.",
+  "runtimeInterface": {
+    "qualify": "await qualify({root,evidence,expectedCommit,expectedTree,freeze})",
+    "restore": "await restore({root,evidence}) from an independent Node process",
+    "sequential": true,
+    "beforeB10": "The B9 independent restoration step must explicitly return RESTORED_AND_VERIFIED before B10 may start. always() alone does not authorize continuation.",
+    "afterB10": "Always invoke this helper's restore from a fresh Node process and require RESTORED; NO_JOURNAL does not prove a mutated run was restored.",
+    "scope": "Real Turbo dry runs and metadata/generation footprint controls. No test execution under mutations and no Nix build claim."
+  },
+  "qualificationPaths": [
+    ".github/workflows/modular-toolkit-controls.yml"
+  ],
+  "operationalWorkflow": "Not authored or dispatched by this rebind receipt",
+  "newSourceOrBehavior": false,
+  "localProductExecution": false,
+  "referenceMutation": false,
+  "dispatch": false
+}
