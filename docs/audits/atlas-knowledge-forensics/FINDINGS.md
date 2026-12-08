@@ -231,3 +231,8 @@ The native runner's `session/runner/llm.ts` accepts host step-finish accounting 
 ### Next acceptance gate
 
 Create a remediation worklist prioritizing F23 (full integrated witness and no phantom step settlement), F22 (required knowledge residency and exact post-compaction receipt), F21/F14 (coherent ownership completeness), F06–F11 (reader integrity), then full recovered-corpus publication and actual cross-seat consumption. Keep the historical custody and source requalification gates independent. Q2/F20 remain unqualified until actual installed candidate and real corpus/model-bound delivery receipts exist. Audit branch only; no dev edits, merge, mining, promotion or activation.
+
+
+## Scope correction — owner clarification (2026-12-07 BRT)
+
+Claude Code is not part of the product under qualification. F23 and hosted-adapter-specific portions of the preceding witness are **OUT_OF_PRODUCT_SCOPE**, retained solely as historical experimental evidence. No further hosted-adapter tests or remediation in this campaign; no launch blocker inferred from that code. Native Relay, delegated Own, compaction, currentness, and recovered-corpus delivery remain in scope. [Native remediation worklist](NATIVE-REMEDIATION-WORKLIST.md) supersedes the preceding prioritization.
