@@ -32,10 +32,13 @@
   cursor: pointer;
 }
 
-.zen-linux button:not(:disabled):hover {
+.zen-linux button:not(:disabled):hover:where(:not([aria-disabled="true"])) {
   background: var(--surface-raised-stronger);
 }
 
+.zen-linux button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed, var(--surface-raised-stronger));
+}
 .zen-linux button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -56,13 +59,14 @@
 }
 
 .zen-linux button:focus-visible {
-  outline: 2px solid var(--text-strong);
+  outline: 2px solid var(--orchestra-accent, var(--text-strong));
   outline-offset: -2px;
 }
 
 .zen-linux-open {
   display: flex;
   flex: 1;
+  min-inline-size: 0;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
@@ -83,12 +87,12 @@
 .zen-linux-apps button {
   display: block;
   inline-size: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .zen-linux p {
+  line-height: 1.5;
   margin-block: 0;
   margin-inline: 8px;
   overflow-wrap: anywhere;

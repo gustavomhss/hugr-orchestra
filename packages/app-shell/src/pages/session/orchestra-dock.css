@@ -74,7 +74,7 @@
   cursor: pointer;
 }
 
-:is(.orchestra-dock-tabs [role="tab"], .orchestra-dock-icon-button:not(:disabled), .orchestra-dock-back):hover {
+:is(.orchestra-dock-tabs [role="tab"], .orchestra-dock-icon-button, .orchestra-dock-back):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-rail-tab-hover-background, var(--surface-raised-base-hover));
   color: var(--orchestra-rail-tab-hover, var(--text-strong));
 }
@@ -207,7 +207,7 @@
   flex: 1;
   overflow: hidden;
   color: var(--orchestra-task-meta, var(--text-weak));
-  font: 11.5px / 16px var(--font-family-mono);
+  font: var(--orchestra-font-size-xs) / 16px var(--mx-mono, var(--font-family-mono));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
