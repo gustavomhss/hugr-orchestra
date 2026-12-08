@@ -1,0 +1,73 @@
+name: Atlas Genesis retained artifact recovery v2
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-retained-artifact-recovery-v2.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Extract and validate corrected scanner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          source = Path('.github/workflows/atlas-genesis-transport-recovery.yml').read_text()
+          marker = "          python3 - <<'PY'\n"
+          start = source.index(marker) + len(marker)
+          end = source.index("\n          PY", start)
+          lines = source[start:end].splitlines()
+          script = "\n".join(line[10:] if line.startswith("          ") else line for line in lines) + "\n"
+          before = "nonlocal scanned_members, scanned_uncompressed_bytes, saved_structural"
+          after = "global scanned_members, scanned_uncompressed_bytes, saved_structural"
+          if script.count(before) != 1:
+              raise SystemExit(f'expected one scanner defect, found {script.count(before)}')
+          script = script.replace(before, after)
+          target = Path('/tmp/atlas-genesis-retained-artifact-recovery.py')
+          target.write_text(script)
+          print(f'extracted {len(script.encode())} bytes to {target}')
+          PY
+          python3 -m py_compile /tmp/atlas-genesis-retained-artifact-recovery.py
+
+      - name: Scan retained Actions artifacts for exact Genesis preimages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-retained-artifact-recovery"
+          mkdir -p "$OUT/frozen" "$OUT/matches" "$OUT/candidates"
+          export OUT
+
+          PROOF=f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
+          ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          git cat-file -e "$PROOF^{commit}" || git fetch --no-tags origin "$PROOF"
+          git show "$PROOF:$ROOT/integration/delta-20261129/oracle-frozen.json" > "$OUT/frozen/oracle-frozen.json"
+          git show "$PROOF:$ROOT/integration/delta-20261129/native-binding-vectors.json" > "$OUT/frozen/native-binding-vectors.json"
+          git show "$PROOF:$ROOT/integration/delta-results-20261129/union-rebind-proposal.json" > "$OUT/frozen/union-rebind-proposal.json"
+
+          python3 /tmp/atlas-genesis-retained-artifact-recovery.py
+          cat "$OUT/report.md"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: atlas-genesis-retained-artifact-recovery-v2
+          path: ${{ runner.temp }}/atlas-genesis-retained-artifact-recovery
+          if-no-files-found: warn
+          retention-days: 30
