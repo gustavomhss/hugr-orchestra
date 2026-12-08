@@ -101,6 +101,7 @@ import { diffs as list } from "@/utils/diffs"
 import { formatServerError } from "@/utils/server-errors"
 import { legacySessionHref, requireServerKey, sessionHref } from "@/utils/session-route"
 import { createSessionOwnership } from "./session/session-ownership"
+import { captureFocusRestoration, deepActiveElement } from "./session/session-focus"
 import { createSessionLineage } from "./session/session-lineage"
 import { createSessionVcsReview } from "./session/session-vcs-review"
 import { SessionCapabilitiesProvider } from "./session/capabilities"
@@ -782,14 +783,6 @@ export default function Page() {
     return /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName) || target.isContentEditable
   }
 
-  const deepActiveElement = () => {
-    let current: Element | null = document.activeElement
-    while (current instanceof HTMLElement && current.shadowRoot?.activeElement) {
-      current = current.shadowRoot.activeElement
-    }
-    return current instanceof HTMLElement ? current : undefined
-  }
-
   const handleKeyDown = (event: KeyboardEvent) => {
     if (maestroOpen()) return
     const path = event.composedPath()
@@ -882,13 +875,12 @@ export default function Page() {
   let chatFocusFrame: number | undefined
   const focusChat = (messageID?: string) => {
     const owner = sessionOwnership.capture()
-    const origin = document.activeElement
+    const canRestoreFocus = captureFocusRestoration()
     if (chatFocusFrame !== undefined) cancelAnimationFrame(chatFocusFrame)
     chatFocusFrame = requestAnimationFrame(() => {
       chatFocusFrame = undefined
       if (!owner.current() || maestroOpen() || dialog.active) return
-      // A deferred restoration must not override focus the user moved after requesting it.
-      if (document.activeElement !== origin && document.activeElement !== document.body) return
+      if (!canRestoreFocus()) return
       if (messageID && location.hash !== `#${anchor(messageID)}`) return
       const target = messageID
         ? (document.getElementById(anchor(messageID)) ?? scroller)
@@ -1981,13 +1973,12 @@ export default function Page() {
           const sessionID = params.id!
           const owner = sessionOwnership.capture()
           const current = () => owner.current() && maestroOpen()
-          const origin = typeof document === "undefined" ? undefined : document.activeElement
+          const canRestoreFocus = captureFocusRestoration()
           let workspace!: HTMLDivElement
           onMount(() => {
             const frame = requestAnimationFrame(() => {
               if (!current() || dialog.active) return
-              // Opening the lazy workspace must not override focus the user has moved in the meantime.
-              if (document.activeElement !== origin && document.activeElement !== document.body) return
+              if (!canRestoreFocus()) return
               workspace.focus({ preventScroll: true })
             })
             onCleanup(() => cancelAnimationFrame(frame))
