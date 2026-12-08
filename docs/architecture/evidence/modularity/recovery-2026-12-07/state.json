@@ -821,13 +821,17 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "SOURCE_UNDER_ROOT_REVIEW_TWO_SMALL_FINDINGS_PENDING_CORRECTION",
-    "candidate": "ed01941096e41304d6dc4a016e738e5ec23101c1",
+    "status": "SOURCE_APPROVED_EXACT_LINUX_DATA_INSPECTION_READY",
+    "candidate": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
     "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
     "base": "df35be4d8466db9eca2dec566b91456891145d2f",
     "fullDataLifecycleRatified": false,
     "assetsRead": false,
-    "assetsExecuted": false
+    "assetsExecuted": false,
+    "tree": "760e1587a36263b012a72953918a5d1e75ae4f83",
+    "authorManifest": "8f0115cd714c0585638314b54c98dcfd547cbbb3",
+    "rootAdmissionFile": "predecessor-inspection-root-admission.json",
+    "publicTransportSchema": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8"
   },
   "finalWorkflowCurrentSources": {
     "fresh": {

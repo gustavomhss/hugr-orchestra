@@ -211,6 +211,46 @@
       "bytes": 7551
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-archive-data.py",
+      "bytes": 28565,
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection-config.json",
+      "bytes": 10848,
+      "sha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection-public-schema.json",
+      "bytes": 12110,
+      "sha256": "3bfb28645ccb6cd471447b3c1d64cea6d6848daaee1ee6934ae5b6bcea0cc722"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection-public-transport.mjs",
+      "bytes": 20466,
+      "sha256": "77a83498b9dc7b726698f220bc1301467e04a7b1393a862296fe726867695e05"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection-root-admission.json",
+      "bytes": 31754,
+      "sha256": "ac74adf7ab33e33ce5a9194fd9a416409c6faac45e752424ebff90e8e522ed3a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection-source-manifest.json",
+      "bytes": 85180,
+      "sha256": "f03b1b32533e3be372d4807ecebe008232a4c8f89e86e82ad9af460d1db8b919"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection-source.workflow.json",
+      "bytes": 146075,
+      "sha256": "8e46319934f09e495d7768de79f9b4cfd8c6ec247346ef9bf46b307b2b0a61bf"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/predecessor-inspection.mjs",
+      "bytes": 90610,
+      "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preload-cache-template.workflow.json",
       "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
       "bytes": 47041
@@ -457,8 +497,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 36329,
-      "sha256": "bc17ebb26ede324e6b3cab548092d9e53b7e48bbf1ca301de4c7d2e85c59e71b"
+      "bytes": 36582,
+      "sha256": "8885d64a9fc9cb113a4e32c3903ac7c47a871230ca0103cbdc2e0a6f473c7659"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
