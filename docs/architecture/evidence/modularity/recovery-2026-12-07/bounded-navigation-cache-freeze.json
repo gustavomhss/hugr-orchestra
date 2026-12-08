@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "status": "FROZEN_PENDING_INDEPENDENT_REVIEW_BEFORE_AUTHORSHIP",
+  "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+  "tree": "8605dfade9c40979e45f586bb888d78885b908d9",
+  "parent": "ef2470a347dea207ef2ce44b966573d8595435c1",
+  "parentTree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+  "central": {
+    "bytes": 448275,
+    "sha256": "f0a4c7173b8df556a5081974e74e2a921ddbd7f97ca3fd56ef7decc486831ada",
+    "blob": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+    "previousBlob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+    "appendBytes": 2717
+  },
+  "companions": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
+      "bytes": 4879,
+      "sha256": "63fb642e7f9fa1539703b03b1ffd23bfdbebae3355e230e01678c0afe0c3c3a4",
+      "blob": "cae37309b86ac5ae907488ee1d9c834d5e38f709"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json",
+      "bytes": 3798,
+      "sha256": "1bcfc99ac02b1d99070aa140ff7c97ea4ee3b3f9ff5495d20e90e78728c8b3c0",
+      "blob": "bc0f8d91bb24441f01840256e3c0173747f0bf10"
+    }
+  ],
+  "sourceWriters": 2,
+  "sourceAuthored": false,
+  "refCreated": false,
+  "runtimeExecuted": false
+}

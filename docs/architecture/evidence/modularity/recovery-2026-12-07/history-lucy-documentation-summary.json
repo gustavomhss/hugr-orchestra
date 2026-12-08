@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "status": "SOURCE_CLASSIFIED_RETAIN_UNCHANGED_NO_GLOBAL_CLOSURE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/finish_qualification",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    ]
+  },
+  "fullReceipt": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-lucy-documentation-source-classification.json",
+    "blob": "77961155fa8b6c361d81f015f37675050a528d09",
+    "sha256": "9b7b570478a06d321244aeb55ca18784271b5889b108b5ef26af75c10f7c254a",
+    "bytes": 603709
+  },
+  "scope": {
+    "files": 119,
+    "bytes": 2085841,
+    "selection": "exact supplied docs/specs/lucy/ slice",
+    "fullBodiesFetchedAndHashed": 119,
+    "currentBindingsExact": 119,
+    "retained": 119,
+    "deleted": 0,
+    "archived": 0,
+    "rewritten": 0,
+    "global90CClosed": false
+  },
+  "categories": {
+    "design-and-plan": {
+      "files": 3,
+      "bytes": 172024
+    },
+    "acceptance-matrix": {
+      "files": 1,
+      "bytes": 6435
+    },
+    "normative-contract": {
+      "files": 13,
+      "bytes": 259194
+    },
+    "bounded-qualification-record": {
+      "files": 9,
+      "bytes": 102631
+    },
+    "source-fact-record": {
+      "files": 17,
+      "bytes": 204137
+    },
+    "status-and-reconciliation-ledger": {
+      "files": 5,
+      "bytes": 211019
+    },
+    "artifact-source-data": {
+      "files": 2,
+      "bytes": 23580
+    },
+    "structured-status-ledger": {
+      "files": 1,
+      "bytes": 376402
+    },
+    "research-answer": {
+      "files": 34,
+      "bytes": 674906
+    },
+    "research-question": {
+      "files": 34,
+      "bytes": 55513
+    }
+  },
+  "checked": 729,
+  "failed": 0,
+  "findings": [
+    "All 119 selected current blobs, sizes and modes match the original inventory exactly.",
+    "The retained family contains 13 contract/acceptance specifications, 3 design/campaign plans, 1 acceptance matrix, 9 bounded qualification records, 17 source-fact records, 5 status/reconciliation documents, 3 structured data/ledger files and 34 question/answer pairs.",
+    "Current lucy-ownership and lucy-maintenance guidance explicitly links the retained design/build-plan documents. The separate user guide distinguishes the campaign build from an installed-app update.",
+    "The Q1 index links 83 tools to 14 source cards; the cards explicitly distinguish source facts from runtime qualification and integration.",
+    "The dated structured checkpoint retains final_go:false, 15 acceptance-spine observations, 29 coverage rows, 83 original tools and four additional requirements.",
+    "Research Answers contain 468 parsed claim rows and 952 retained evidence references; these facts describe the saved documents, not current external truth."
+  ],
+  "referenceScan": {
+    "candidateBodies": 119,
+    "currentSupportReaders": 6,
+    "recognizedEdges": 639,
+    "targetsWithRecognizedMention": 71,
+    "globalReaderSearch": false,
+    "noMentionIsNotUnused": true
+  },
+  "coverage": {
+    "completeBodiesRetrievedAndHashed": {
+      "files": 119,
+      "bytes": 2085841,
+      "checks": [
+        "Git blob SHA-1",
+        "SHA-256",
+        "UTF-8 byte count"
+      ],
+      "treeChecks": [
+        "path",
+        "blob",
+        "mode",
+        "type",
+        "size"
+      ],
+      "retrieval": "GitHub MCP at immutable blobs independently bound to P357"
+    },
+    "semanticClassification": "All 119 receive a content-grounded nominal role and retention reason. For Markdown, openings, heading structure and scope/status text were inspected; research Answers were inspected through openings/headings and complete structured Claims arrays; all three data JSON bodies were parsed and their schema/counts/provenance/state boundaries inspected.",
+    "notClaimed": [
+      "A comprehensive correctness audit of every sentence",
+      "Reverification of every external research claim or primary link",
+      "A repository-wide reader or producer search",
+      "Proof that all historical paths still resolve in current production",
+      "Current runtime success from old GREEN records",
+      "Authorization to archive or delete",
+      "Closing all 3440 original nominal candidates"
+    ],
+    "externalReaderCoverage": "Six current support documents were fetched and hashed. Ownership/maintenance and the guide indexes were read for explicit current navigation. docs/guides/review.md was structurally scanned and its opening/scope passages inspected; this is not a re-qualification of every behavior it describes."
+  },
+  "classificationAuthority": "Nominal documentary role and retention only. No source correction, archival, deletion, restoration, runtime re-execution or final campaign acceptance is authorized.",
+  "controls": {
+    "productExecution": false,
+    "externalResearchRepeated": false,
+    "branchesChanged": false
+  }
+}

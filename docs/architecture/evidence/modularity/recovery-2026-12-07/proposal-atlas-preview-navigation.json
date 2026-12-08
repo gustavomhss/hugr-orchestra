@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "status": "FROZEN_BOUNDED_DOCUMENT_CORRECTION_BEFORE_AUTHORSHIP",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "writer": {
+    "path": "specs/atlas-ui/mock/README.md",
+    "blob": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+    "sha256": "0fd2333efe409ce83e4907a54257c7907ce6e7224710c2c378395e075856b29b",
+    "bytes": 4694,
+    "mode": "100644"
+  },
+  "finding": "The preview README names a historical continuity input under specs/backend-specialist/evidence, but this path is absent in the current source tree. The checked-in archive index records its original revision and external recovery bundle. The generator accepts an explicit source directory and does not require a product-code change.",
+  "exactOperation": {
+    "type": "insert_after_unique_paragraph",
+    "anchor": "Memory is real too. `extract-spawns.py` turns the five live continuity runs in `specs/backend-specialist/evidence/continuity-live-2026-10-10` into `data-spawns.js`: Backend's task units with every invocation, the seat transcript, the checkpoints (refused ones too) and the checkpoints Atlas handed back on resume. The Awareness facets and the empty orientation reflect what the code produces today.",
+    "insertion": "\n\nThe continuity input directory has since been removed from the current source tree. The [Backend evidence index](../../../docs/archives/backend-evidence.json) records its original revision and recovery bundle; the [recovery guide](../../../docs/archives/README.md#backend-specialist-evidence) describes how to recover it. To regenerate this historical snapshot, pass the recovered `continuity-live-2026-10-10` directory as the first argument to `extract-spawns.py`.",
+    "anchorOccurrences": 1,
+    "bytesAdded": 467,
+    "preserveEveryOtherByte": true
+  },
+  "proofs": {
+    "currentSpecsTree": "c98e4a16ce59e87e07a446dcea463cf3ab10121b",
+    "currentSpecsChildren": [
+      "atlas-ui",
+      "relay-langgraph"
+    ],
+    "inputPrefixAbsent": "specs/backend-specialist",
+    "prototypeProducer": {
+      "path": "specs/atlas-ui/mock/extract-spawns.py",
+      "blob": "5202064cd60c7323665515707a581c553114b897",
+      "sourceArgument": "sys.argv[1]",
+      "outputArgument": "sys.argv[2]"
+    },
+    "archiveIndex": {
+      "path": "docs/archives/backend-evidence.json",
+      "blob": "83621ff3da2133986203e24053ad02ab8b549621",
+      "sourceRevision": "0ff924411761fb41419ba95c1f997188bd902a3e"
+    },
+    "recoveryGuide": {
+      "path": "docs/archives/README.md",
+      "blob": "d0a4e15ca4b8a8889f7c855089a44c45c2553b32",
+      "anchor": "backend-specialist-evidence"
+    },
+    "historicalInput": {
+      "path": "specs/backend-specialist/evidence/continuity-live-2026-10-10",
+      "revision": "0ff924411761fb41419ba95c1f997188bd902a3e",
+      "observedAttemptDirectories": [
+        {
+          "path": "specs/backend-specialist/evidence/continuity-live-2026-10-10/attempt-A",
+          "tree": "e473c17038160741e01215c02ac1d236a4842e22"
+        },
+        {
+          "path": "specs/backend-specialist/evidence/continuity-live-2026-10-10/attempt-B",
+          "tree": "74ed346899ef803b4b8cd7f81af5d7eff2365120"
+        },
+        {
+          "path": "specs/backend-specialist/evidence/continuity-live-2026-10-10/attempt-C",
+          "tree": "6435ff6d8bf4bdc57f6a17d6d816eb6418343102"
+        },
+        {
+          "path": "specs/backend-specialist/evidence/continuity-live-2026-10-10/attempt-D",
+          "tree": "34b33380667cdf0530c3a33eee4954ddfafcf735"
+        },
+        {
+          "path": "specs/backend-specialist/evidence/continuity-live-2026-10-10/attempt-E",
+          "tree": "d57dd227ab5551439f4c5495194e8fbbc5518349"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "productCodeChange": false,
+    "archiveIndexReceiptRewrite": false,
+    "archiveRemoval": false,
+    "externalRestorePerformed": false,
+    "externalRetentionAvailabilityVerified": false,
+    "runOrGeneratorExecuted": false,
+    "refOrProductBlobCreated": false
+  },
+  "next": "Root may freeze this exact single writer and insertion before any product-document authorship. Existing historical source paths and the dataset bytes remain unchanged.",
+  "freezeAuthority": {
+    "coordinator": "/root",
+    "parent": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "parentTree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+    "originalReadProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "originalProposalBlob": "817c8b898c8e52eed1b86597f59de7eb6867d39b",
+    "completeReadmeAndProducerAndRecoveryGuideRead": true,
+    "allFourCurrentSourceBindingsRevalidated": true,
+    "sourceAuthorshipRequiresIndependentFreezeReview": true,
+    "onlyFrozenInsertionAllowed": true,
+    "postimageAndWholeInverseReviewRequired": true
+  }
+}

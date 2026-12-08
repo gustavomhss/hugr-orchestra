@@ -1,0 +1,2047 @@
+{
+  "format": 1,
+  "status": "SOURCE_AUTHORED_INDEPENDENT_REVIEW_REQUIRED_RUNTIME_NOT_RUN",
+  "kind": "final-linux-workflows-mechanical-base-rebind",
+  "author": "/root/finish_a36",
+  "repository": "gustavomhss/hugr-orchestra",
+  "authorization": "Parent authorized mechanical df35 -> 7a base rebind of the approved c6ff fresh and a00 cold workflows on P357, with unchanged logic, chunks, controls and budgets; bare commits only.",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    ],
+    "liveBaseBefore": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "liveBaseAfter": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+  },
+  "authority": {
+    "path": "AGENTS.md",
+    "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "allowedCommitType": "test",
+    "branchOrRefCreated": false
+  },
+  "sourceApprovalReferences": [
+    {
+      "kind": "incoming-reconciliation-review",
+      "commit": "ced74da61d0c7a00f4c714cded8a4f2e2e7c9bb3",
+      "blob": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+      "sha256": "6d7c7be68262e16fb6e509f729d133ab21093fc89c78e50828ea68a0a489f694"
+    },
+    {
+      "kind": "fresh-materialization-review",
+      "commit": "17302b38749b62de1f8dd83ad94f8a5a3643271e",
+      "blob": "196eff7734ea06b74b26a0ce71dd57fbf86db331",
+      "sha256": "a5a817d4aa9cf73bfe23526986a2595dba6ab5b1c0df168aeb0fd56502dfe186"
+    },
+    {
+      "kind": "cold-full-source-review",
+      "blob": "b8a901f87eeebc728eac1da7b6033e5ca70ac161"
+    },
+    {
+      "kind": "cold-prior-rebind-review",
+      "blob": "baa70f6fe5a658bf327de857517671f99c4c5d3c"
+    }
+  ],
+  "priorPreimageLocations": {
+    "fresh": {
+      "commit": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
+      "mode": "100644"
+    },
+    "cold": {
+      "commit": "e98e115202c52ab71321c3c6bb842063a4ff8592",
+      "path": ".github/workflows/modular-final-cold-linux.yml",
+      "blob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
+      "mode": "100644"
+    }
+  },
+  "productCommits": {
+    "fresh": {
+      "commit": "72fb21ff9b2e7bbe4872ac3bf05fedd8fea6f2ca",
+      "tree": "3e4774f095d51947ed4320a54f2b114eb870cd71",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "mode": "100644",
+      "blob": "28849c013f353424ec872028d3a0d700c2f8e681",
+      "message": "test(modularity): rebind installed qualification to reconciled base"
+    },
+    "cold": {
+      "commit": "7596f0d42ca343cc40a82e38aa35cd3f7e9058a2",
+      "tree": "87c1653e4d6dc869b297102841e56e11c1c65576",
+      "parent": "72fb21ff9b2e7bbe4872ac3bf05fedd8fea6f2ca",
+      "path": ".github/workflows/modular-final-cold-linux.yml",
+      "mode": "100644",
+      "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+      "message": "test(modularity): rebind cold qualification to reconciled base"
+    }
+  },
+  "workflowPostimages": [
+    {
+      "kind": "fresh",
+      "commit": "72fb21ff9b2e7bbe4872ac3bf05fedd8fea6f2ca",
+      "tree": "3e4774f095d51947ed4320a54f2b114eb870cd71",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "mode": "100644",
+      "blob": "28849c013f353424ec872028d3a0d700c2f8e681",
+      "message": "test(modularity): rebind installed qualification to reconciled base",
+      "before": {
+        "sha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+        "bytes": 123818
+      },
+      "after": {
+        "sha256": "9e44b6eac187db07d7460e564a294e2bfd64cd79b70adbe5b7f4e2e76797eecf",
+        "bytes": 123818
+      },
+      "counts": [
+        {
+          "kind": "base",
+          "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+          "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+          "count": 4
+        },
+        {
+          "kind": "identity checksum",
+          "before": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "after": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "count": 0
+        },
+        {
+          "kind": "resolver checksum",
+          "before": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+          "after": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+          "count": 3
+        },
+        {
+          "kind": "installed aggregate checksum",
+          "before": "e937eb1134c949a9cf8a927f7339c01bdbdbb7f5126836bc74e383f2694e0c2e",
+          "after": "fd2c72df39e575b6fc778c0da4d741bac87bd562636c73f845469bf1f6c47b08",
+          "count": 1
+        }
+      ],
+      "jobs": 6,
+      "steps": 34,
+      "runs": 20,
+      "maxRun": 16303,
+      "changedRuns": [
+        {
+          "job": "plan",
+          "index": 2,
+          "name": "Materialize reviewed identity helper",
+          "bytesBefore": 9036,
+          "bytesAfter": 9036,
+          "sha256Before": "d4602027d68a7f90e0df2d95cb25c5025f9a55a1c81fcb603d5d5cf631fcc12f",
+          "sha256After": "7434d0ee04f4b15ff2abc63a4179a660a9421aa8525dc627eaa57cec30dcb4ba",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "instrument",
+          "index": 5,
+          "name": "Materialize reviewed guard-approvals.mjs 1/2",
+          "bytesBefore": 16285,
+          "bytesAfter": 16285,
+          "sha256Before": "6f59445e3ca18098c58bec74d0af8ca71675bcf6ef6dc69d2c040ce4a5a9385f",
+          "sha256After": "822631464f33bf19b25a585190df93d1c4e45d3f3f076028f46a62b86e4f3c48",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "instrument",
+          "index": 6,
+          "name": "Materialize reviewed guard-approvals.mjs 2/2",
+          "bytesBefore": 6857,
+          "bytesAfter": 6857,
+          "sha256Before": "a64d577fa1292083f60b186fe4852870a24479d1231b9cc409b540b7e9da0d3e",
+          "sha256After": "2c1450d87af3906d035ffe0276379b06c7c84e7db1775fdd7f7297912ce80402",
+          "edits": [
+            {
+              "kind": "resolver checksum",
+              "before": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+              "after": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "aggregate",
+          "index": 2,
+          "name": "Materialize reviewed identity helper",
+          "bytesBefore": 9036,
+          "bytesAfter": 9036,
+          "sha256Before": "d4602027d68a7f90e0df2d95cb25c5025f9a55a1c81fcb603d5d5cf631fcc12f",
+          "sha256After": "7434d0ee04f4b15ff2abc63a4179a660a9421aa8525dc627eaa57cec30dcb4ba",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "aggregate",
+          "index": 6,
+          "name": "Materialize reviewed guard-approvals.mjs 1/2",
+          "bytesBefore": 16285,
+          "bytesAfter": 16285,
+          "sha256Before": "6f59445e3ca18098c58bec74d0af8ca71675bcf6ef6dc69d2c040ce4a5a9385f",
+          "sha256After": "822631464f33bf19b25a585190df93d1c4e45d3f3f076028f46a62b86e4f3c48",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "aggregate",
+          "index": 7,
+          "name": "Materialize reviewed guard-approvals.mjs 2/2",
+          "bytesBefore": 6857,
+          "bytesAfter": 6857,
+          "sha256Before": "a64d577fa1292083f60b186fe4852870a24479d1231b9cc409b540b7e9da0d3e",
+          "sha256After": "2c1450d87af3906d035ffe0276379b06c7c84e7db1775fdd7f7297912ce80402",
+          "edits": [
+            {
+              "kind": "resolver checksum",
+              "before": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+              "after": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "aggregate",
+          "index": 8,
+          "name": "Materialize reviewed installed-aggregate.mjs 1/2",
+          "bytesBefore": 16303,
+          "bytesAfter": 16303,
+          "sha256Before": "bf695ccad1d2e2d7f9a83de57d523ffd8cf7450056c6dbe876e82b33004b4cc2",
+          "sha256After": "e9b93e508bcb214645c2d6696f99d447e3b0f7886277436e0e3ceea8b039a187",
+          "edits": [
+            {
+              "kind": "resolver checksum",
+              "before": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+              "after": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "aggregate",
+          "index": 9,
+          "name": "Materialize reviewed installed-aggregate.mjs 2/2",
+          "bytesBefore": 5466,
+          "bytesAfter": 5466,
+          "sha256Before": "9ee7ac896dc0eeaa10d4602fa71a95d07b5fb7c39a96abcd575dc26cd0c877cb",
+          "sha256After": "646882dfe56ec64d35fa9b5d7b523f5c66f6cb447b224346ecda197801302bc8",
+          "edits": [
+            {
+              "kind": "installed aggregate checksum",
+              "before": "e937eb1134c949a9cf8a927f7339c01bdbdbb7f5126836bc74e383f2694e0c2e",
+              "after": "fd2c72df39e575b6fc778c0da4d741bac87bd562636c73f845469bf1f6c47b08",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "copyBindings": [
+        {
+          "job": "plan",
+          "name": "identity.mjs",
+          "steps": [
+            {
+              "index": 2,
+              "name": "Materialize reviewed identity helper",
+              "operator": ">",
+              "tag": "MODULAR_FINAL_IDENTITY"
+            }
+          ],
+          "bytesBefore": 8768,
+          "bytesAfter": 8768,
+          "beforeSHA": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "afterSHA": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "plan",
+          "name": "installed-plan.mjs",
+          "steps": [
+            {
+              "index": 5,
+              "name": "Materialize reviewed installed-plan helper",
+              "operator": ">",
+              "tag": "MODULAR_INSTALLED_PLAN"
+            }
+          ],
+          "bytesBefore": 1144,
+          "bytesAfter": 1144,
+          "beforeSHA": "2f4a33fd44b2235276b2cb2cd8a773b5589eaa7ec84b3b51976442ba7024c212",
+          "afterSHA": "2f4a33fd44b2235276b2cb2cd8a773b5589eaa7ec84b3b51976442ba7024c212",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "instrument",
+          "name": "guard-approvals.mjs",
+          "steps": [
+            {
+              "index": 5,
+              "name": "Materialize reviewed guard-approvals.mjs 1/2",
+              "operator": ">",
+              "tag": "MODULAR_FINAL_GUARD_RESOLVER_1"
+            },
+            {
+              "index": 6,
+              "name": "Materialize reviewed guard-approvals.mjs 2/2",
+              "operator": ">>",
+              "tag": "MODULAR_FINAL_GUARD_RESOLVER_2"
+            }
+          ],
+          "bytesBefore": 22318,
+          "bytesAfter": 22318,
+          "beforeSHA": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+          "afterSHA": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "instrument",
+          "name": "guard-runner.mjs",
+          "steps": [
+            {
+              "index": 7,
+              "name": "Materialize reviewed guard-runner.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_FINAL_GUARD_RUNNER_1"
+            }
+          ],
+          "bytesBefore": 12124,
+          "bytesAfter": 12124,
+          "beforeSHA": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+          "afterSHA": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "identity.mjs",
+          "steps": [
+            {
+              "index": 2,
+              "name": "Materialize reviewed identity helper",
+              "operator": ">",
+              "tag": "MODULAR_FINAL_IDENTITY"
+            }
+          ],
+          "bytesBefore": 8768,
+          "bytesAfter": 8768,
+          "beforeSHA": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "afterSHA": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "archive.mjs",
+          "steps": [
+            {
+              "index": 5,
+              "name": "Materialize reviewed archive helper",
+              "operator": ">",
+              "tag": "MODULAR_FINAL_ARCHIVE"
+            }
+          ],
+          "bytesBefore": 5027,
+          "bytesAfter": 5027,
+          "beforeSHA": "78b81d951d6138ffc6b55408b321700823724de9993775ebb58b3c61e4ef9858",
+          "afterSHA": "78b81d951d6138ffc6b55408b321700823724de9993775ebb58b3c61e4ef9858",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "guard-approvals.mjs",
+          "steps": [
+            {
+              "index": 6,
+              "name": "Materialize reviewed guard-approvals.mjs 1/2",
+              "operator": ">",
+              "tag": "MODULAR_FINAL_GUARD_RESOLVER_1"
+            },
+            {
+              "index": 7,
+              "name": "Materialize reviewed guard-approvals.mjs 2/2",
+              "operator": ">>",
+              "tag": "MODULAR_FINAL_GUARD_RESOLVER_2"
+            }
+          ],
+          "bytesBefore": 22318,
+          "bytesAfter": 22318,
+          "beforeSHA": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+          "afterSHA": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "installed-aggregate.mjs",
+          "steps": [
+            {
+              "index": 8,
+              "name": "Materialize reviewed installed-aggregate.mjs 1/2",
+              "operator": ">",
+              "tag": "MODULAR_INSTALLED_AGGREGATE_1"
+            },
+            {
+              "index": 9,
+              "name": "Materialize reviewed installed-aggregate.mjs 2/2",
+              "operator": ">>",
+              "tag": "MODULAR_INSTALLED_AGGREGATE_2"
+            }
+          ],
+          "bytesBefore": 20845,
+          "bytesAfter": 20845,
+          "beforeSHA": "e937eb1134c949a9cf8a927f7339c01bdbdbb7f5126836bc74e383f2694e0c2e",
+          "afterSHA": "fd2c72df39e575b6fc778c0da4d741bac87bd562636c73f845469bf1f6c47b08",
+          "changed": true,
+          "inverseExact": true
+        }
+      ],
+      "inverseExact": true,
+      "nonRunStructureExact": true,
+      "chunkBoundariesExact": true
+    },
+    {
+      "kind": "cold",
+      "commit": "7596f0d42ca343cc40a82e38aa35cd3f7e9058a2",
+      "tree": "87c1653e4d6dc869b297102841e56e11c1c65576",
+      "parent": "72fb21ff9b2e7bbe4872ac3bf05fedd8fea6f2ca",
+      "path": ".github/workflows/modular-final-cold-linux.yml",
+      "mode": "100644",
+      "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+      "message": "test(modularity): rebind cold qualification to reconciled base",
+      "before": {
+        "sha256": "fefe805e015d3547bf0024401e7a27930087600987242a675f3bf1b0805750f3",
+        "bytes": 252151
+      },
+      "after": {
+        "sha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9",
+        "bytes": 252151
+      },
+      "counts": [
+        {
+          "kind": "base",
+          "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+          "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+          "count": 4
+        },
+        {
+          "kind": "identity checksum",
+          "before": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "after": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "count": 4
+        },
+        {
+          "kind": "resolver checksum",
+          "before": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+          "after": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+          "count": 0
+        },
+        {
+          "kind": "installed aggregate checksum",
+          "before": "e937eb1134c949a9cf8a927f7339c01bdbdbb7f5126836bc74e383f2694e0c2e",
+          "after": "fd2c72df39e575b6fc778c0da4d741bac87bd562636c73f845469bf1f6c47b08",
+          "count": 0
+        }
+      ],
+      "jobs": 15,
+      "steps": 188,
+      "runs": 119,
+      "maxRun": 16766,
+      "changedRuns": [
+        {
+          "job": "admit",
+          "index": 2,
+          "name": "Materialize identity.mjs 1/1",
+          "bytesBefore": 9184,
+          "bytesAfter": 9184,
+          "sha256Before": "34a861ec56807497c42fb1df7bbae71790aabb113e62013ca212ae38bb42b67a",
+          "sha256After": "637c73f4e8c1f429e72a2e96df7d1e46bc7c2ecca386ebba0f52852fe74cf07d",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            },
+            {
+              "kind": "identity checksum",
+              "before": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+              "after": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "nix",
+          "index": 2,
+          "name": "Materialize identity.mjs 1/1",
+          "bytesBefore": 9184,
+          "bytesAfter": 9184,
+          "sha256Before": "34a861ec56807497c42fb1df7bbae71790aabb113e62013ca212ae38bb42b67a",
+          "sha256After": "637c73f4e8c1f429e72a2e96df7d1e46bc7c2ecca386ebba0f52852fe74cf07d",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            },
+            {
+              "kind": "identity checksum",
+              "before": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+              "after": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "plan",
+          "index": 5,
+          "name": "Materialize identity.mjs 1/1",
+          "bytesBefore": 9184,
+          "bytesAfter": 9184,
+          "sha256Before": "34a861ec56807497c42fb1df7bbae71790aabb113e62013ca212ae38bb42b67a",
+          "sha256After": "637c73f4e8c1f429e72a2e96df7d1e46bc7c2ecca386ebba0f52852fe74cf07d",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            },
+            {
+              "kind": "identity checksum",
+              "before": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+              "after": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "job": "aggregate",
+          "index": 2,
+          "name": "Materialize identity.mjs 1/1",
+          "bytesBefore": 9184,
+          "bytesAfter": 9184,
+          "sha256Before": "34a861ec56807497c42fb1df7bbae71790aabb113e62013ca212ae38bb42b67a",
+          "sha256After": "637c73f4e8c1f429e72a2e96df7d1e46bc7c2ecca386ebba0f52852fe74cf07d",
+          "edits": [
+            {
+              "kind": "base",
+              "before": "df35be4d8466db9eca2dec566b91456891145d2f",
+              "after": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+              "count": 1
+            },
+            {
+              "kind": "identity checksum",
+              "before": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+              "after": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "copyBindings": [
+        {
+          "job": "admit",
+          "name": "identity.mjs",
+          "steps": [
+            {
+              "index": 2,
+              "name": "Materialize identity.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_IDENTITY_MJS"
+            }
+          ],
+          "bytesBefore": 8768,
+          "bytesAfter": 8768,
+          "beforeSHA": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "afterSHA": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "nix",
+          "name": "identity.mjs",
+          "steps": [
+            {
+              "index": 2,
+              "name": "Materialize identity.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_IDENTITY_MJS"
+            }
+          ],
+          "bytesBefore": 8768,
+          "bytesAfter": 8768,
+          "beforeSHA": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "afterSHA": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "nix",
+          "name": "archives.mjs",
+          "steps": [
+            {
+              "index": 3,
+              "name": "Materialize archives.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_ARCHIVES_MJS"
+            }
+          ],
+          "bytesBefore": 5184,
+          "bytesAfter": 5184,
+          "beforeSHA": "ad0b531a1ab91be4c721bd9b89546766091cc02aae41b1fccb9bf1300b530ed7",
+          "afterSHA": "ad0b531a1ab91be4c721bd9b89546766091cc02aae41b1fccb9bf1300b530ed7",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "nix",
+          "name": "nix-original.mjs",
+          "steps": [
+            {
+              "index": 4,
+              "name": "Materialize nix-original.mjs 1/2",
+              "operator": ">",
+              "tag": "MODULAR_NIX_ORIGINAL_MJS"
+            },
+            {
+              "index": 5,
+              "name": "Materialize nix-original.mjs 2/2",
+              "operator": ">>",
+              "tag": "MODULAR_NIX_ORIGINAL_MJS"
+            }
+          ],
+          "bytesBefore": 18692,
+          "bytesAfter": 18692,
+          "beforeSHA": "9e21fb456f769f0519b3c1f3bcdbdb431cd79582bbe4a138b3296166a43bf909",
+          "afterSHA": "9e21fb456f769f0519b3c1f3bcdbdb431cd79582bbe4a138b3296166a43bf909",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "workspace-bootstrap",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 3,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "plan",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "plan",
+          "name": "identity.mjs",
+          "steps": [
+            {
+              "index": 5,
+              "name": "Materialize identity.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_IDENTITY_MJS"
+            }
+          ],
+          "bytesBefore": 8768,
+          "bytesAfter": 8768,
+          "beforeSHA": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "afterSHA": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "plan",
+          "name": "cold-plan.mjs",
+          "steps": [
+            {
+              "index": 6,
+              "name": "Materialize cold-plan.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_PLAN_MJS"
+            }
+          ],
+          "bytesBefore": 2696,
+          "bytesAfter": 2696,
+          "beforeSHA": "91d1e14c558d6125d053481e8444f8528170666fc6719906f2f31dd096d24860",
+          "afterSHA": "91d1e14c558d6125d053481e8444f8528170666fc6719906f2f31dd096d24860",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "atlas-scope",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "atlas",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "omni",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "unit-rest",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "e2e",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "typecheck",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "omni-release",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "omni-packages",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "omni-full-qa",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "omni-registry",
+          "name": "cold-lane.mjs",
+          "steps": [
+            {
+              "index": 1,
+              "name": "Materialize cold-lane.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_COLD_LANE_MJS"
+            }
+          ],
+          "bytesBefore": 3947,
+          "bytesAfter": 3947,
+          "beforeSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "afterSHA": "4f5a4abec8d288483b5e0689905d76291b9bca17725d8dcb5b60e56fdb9f5e6b",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "identity.mjs",
+          "steps": [
+            {
+              "index": 2,
+              "name": "Materialize identity.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_IDENTITY_MJS"
+            }
+          ],
+          "bytesBefore": 8768,
+          "bytesAfter": 8768,
+          "beforeSHA": "8b43ebf53168da936fd8f1d65004b6f2258cf2d20536076d2959aa4bf5fd5865",
+          "afterSHA": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+          "changed": true,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "archives.mjs",
+          "steps": [
+            {
+              "index": 3,
+              "name": "Materialize archives.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_ARCHIVES_MJS"
+            }
+          ],
+          "bytesBefore": 5184,
+          "bytesAfter": 5184,
+          "beforeSHA": "ad0b531a1ab91be4c721bd9b89546766091cc02aae41b1fccb9bf1300b530ed7",
+          "afterSHA": "ad0b531a1ab91be4c721bd9b89546766091cc02aae41b1fccb9bf1300b530ed7",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "omni-evidence.mjs",
+          "steps": [
+            {
+              "index": 4,
+              "name": "Materialize omni-evidence.mjs 1/1",
+              "operator": ">",
+              "tag": "MODULAR_OMNI_EVIDENCE_MJS"
+            }
+          ],
+          "bytesBefore": 14848,
+          "bytesAfter": 14848,
+          "beforeSHA": "549160cd6c3ccad7358ffa53a9fc1735fa9eb773df1d91b844632ca7f339084a",
+          "afterSHA": "549160cd6c3ccad7358ffa53a9fc1735fa9eb773df1d91b844632ca7f339084a",
+          "changed": false,
+          "inverseExact": true
+        },
+        {
+          "job": "aggregate",
+          "name": "cold-aggregate.mjs",
+          "steps": [
+            {
+              "index": 5,
+              "name": "Materialize cold-aggregate.mjs 1/2",
+              "operator": ">",
+              "tag": "MODULAR_COLD_AGGREGATE_MJS"
+            },
+            {
+              "index": 6,
+              "name": "Materialize cold-aggregate.mjs 2/2",
+              "operator": ">>",
+              "tag": "MODULAR_COLD_AGGREGATE_MJS"
+            }
+          ],
+          "bytesBefore": 20115,
+          "bytesAfter": 20115,
+          "beforeSHA": "07c9bc5c28b35bea3b3537d7422ff6390562fca8c62adcb4975b0f1f3f1bdc97",
+          "afterSHA": "07c9bc5c28b35bea3b3537d7422ff6390562fca8c62adcb4975b0f1f3f1bdc97",
+          "changed": false,
+          "inverseExact": true
+        }
+      ],
+      "inverseExact": true,
+      "nonRunStructureExact": true,
+      "chunkBoundariesExact": true
+    }
+  ],
+  "standaloneHelpers": [
+    {
+      "name": "identity.mjs",
+      "blob": "199872389bee91bd63a4626aa2b3c0c7994f0eba",
+      "sha256": "be45617df4cb80cc8d823a33df99e1f49f4d3eff813a5f090492e251ac3e6093",
+      "bytes": 8768,
+      "exact": true
+    },
+    {
+      "name": "guard-approvals.mjs",
+      "blob": "a16d1f28a48aa9b75994b5d8800ffbd80c137478",
+      "sha256": "12fa1a97edf51362b19b8a3696e1b714b191f8f1f26dcdd29b5d8a6b31e47c61",
+      "bytes": 22318,
+      "exact": true
+    },
+    {
+      "name": "installed-aggregate.mjs",
+      "blob": "0b34ed47ae6c2b544122fc9cafa30633c537289e",
+      "sha256": "fd2c72df39e575b6fc778c0da4d741bac87bd562636c73f845469bf1f6c47b08",
+      "bytes": 20845,
+      "exact": true
+    }
+  ],
+  "sourceBindings": {
+    "records": 68,
+    "uniquePaths": 66,
+    "cold": 46,
+    "fresh": 22,
+    "proofRef": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+    "measuredCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "measuredTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "bindings": [
+      {
+        "path": "nix/toolchain-sources.json",
+        "exists": true,
+        "blob": "90dd6fc6427f1d21c7a7ccf08becd674133b1cfc",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 10607,
+        "parentTree": "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "nix/check-distribution.sh",
+        "exists": true,
+        "blob": "6256c3936ff1fe82957148185fa7fc3126b7b18c",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 9490,
+        "parentTree": "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/atlas-platform-consumer.yml",
+        "exists": true,
+        "blob": "10c81c0b8440b19921afca20e2bfc13e59a03dca",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7619,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/atlas-platform-delivery.yml",
+        "exists": true,
+        "blob": "744c56bf4bdc1c53ed6c38efa4873c5fa40b747b",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 17769,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/atlas-platform-producer.yml",
+        "exists": true,
+        "blob": "ac30232a2bcd158a7bca6e5bdbc26600519d3150",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 18613,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "exists": true,
+        "blob": "ee11c5cada267630482741772f89f3dde8be85de",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 49593,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/typecheck.yml",
+        "exists": true,
+        "blob": "3659bb5cffb928341ad392359202440746643bbf",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 2542,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/omni-release-linux.yml",
+        "exists": true,
+        "blob": "68f3c3b23cb76bf9b7ef5d75acc4db20c7fcfe1d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 15775,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": ".github/workflows/nix-distribution.yml",
+        "exists": true,
+        "blob": "f46f9c6db20067a495eff609e2c544ceb5efe401",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11138,
+        "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "exists": true,
+        "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 1911,
+        "parentTree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "nix/scripts/complete-distribution.py",
+        "exists": true,
+        "blob": "4c548a7a46241e97251d6f57a712b8c21f78c8f4",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 19359,
+        "parentTree": "a4829119932dfa039a42323206ee948965a122cf",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "nix/scripts/archive-distribution-evidence.py",
+        "exists": true,
+        "blob": "af3fbe890d19985a903cbe9089ca487657b74be6",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3793,
+        "parentTree": "a4829119932dfa039a42323206ee948965a122cf",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "nix/scripts/probe-distribution-completion.py",
+        "exists": true,
+        "blob": "16170dcd4ea3ed3e4d99fddae590e986a41d122d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13446,
+        "parentTree": "a4829119932dfa039a42323206ee948965a122cf",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "nix/scripts/probe-distribution.ts",
+        "exists": true,
+        "blob": "5c55ab30734758b9d6b789fcf6a61d35688ca31a",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13631,
+        "parentTree": "a4829119932dfa039a42323206ee948965a122cf",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "docs/guides/omni-standalone.md",
+        "exists": true,
+        "blob": "dab40e2610985308305a0a00dd87a5e457f6f667",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11114,
+        "parentTree": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "nix/scripts/verify-distribution.ts",
+        "exists": true,
+        "blob": "dea1c13145a27881c776bc4723668d3e57733723",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 20376,
+        "parentTree": "a4829119932dfa039a42323206ee948965a122cf",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": ".github/actions/models-snapshot/action.yml",
+        "exists": true,
+        "blob": "3a725b81819f15c6d5638337fbfd13397af9a6a6",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3277,
+        "parentTree": "606eaf2a2701910b0df941f457333857fc8eda42",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": ".github/actions/omni-binaries/action.yml",
+        "exists": true,
+        "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4849,
+        "parentTree": "4006726a50d47a2154c858ac14c2d4ac76b9421a",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control",
+          "cold-control"
+        ]
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "exists": true,
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 8850,
+        "parentTree": "4e77e270bdf841c1ec1edf8fade22c3bb50f4652",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control",
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/script/src/models-snapshot.ts",
+        "exists": true,
+        "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 2844,
+        "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "packages/script/src/test-plan.ts",
+        "exists": true,
+        "blob": "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 26105,
+        "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/script/src/test-stability.ts",
+        "exists": true,
+        "blob": "b45f893ab13c070a12c9052942a0d69cee407ddf",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 5813,
+        "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/app-shell/script/e2e-shard.ts",
+        "exists": true,
+        "blob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 2254,
+        "parentTree": "e1da6dbae3db1895ccb8c50b2817e22ba0d3198c",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/ci.mjs",
+        "exists": true,
+        "blob": "e2a9221b8c438719c0d997d9936ef6609a18514a",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 12957,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/build-artifacts.mjs",
+        "exists": true,
+        "blob": "8905e1dee36f4ba6b149979cd8f856c9c938a197",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 14547,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/contracts-ci.mjs",
+        "exists": true,
+        "blob": "f5864b39b3720818af3bfde88d65625dce4908b1",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6531,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/registry-preflight.mjs",
+        "exists": true,
+        "blob": "f23c9d51d05b96192a5176c8052b951a3ceee737",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4318,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/sdk-ci.mjs",
+        "exists": true,
+        "blob": "a6cc3e1d9ced1d76a46429bdb1c3c0b4fe6420a1",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11276,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/k4-ci.mjs",
+        "exists": true,
+        "blob": "4ef594673ca62995d4ba80010bfe845490014970",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 14822,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/qa-ci.mjs",
+        "exists": true,
+        "blob": "9b350858dd5ac6532d10796348d4f01d71c85264",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7874,
+        "parentTree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/script/src/test-timings.json",
+        "exists": true,
+        "blob": "f93912c79aacda72f1d0d9d7d75daacb52967725",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 84448,
+        "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/build-driver.ts",
+        "exists": true,
+        "blob": "929212e30e1e4a04b49c354e389211968ab34509",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 1862,
+        "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+        "exists": true,
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 2944,
+        "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/run.ts",
+        "exists": true,
+        "blob": "d07f591506708036ac795f29c646854b29448d3d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 14791,
+        "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/build.ts",
+        "exists": true,
+        "blob": "e135c6ae7132ec2710294a54efc32bfb8c56c938",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6911,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "exists": true,
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4797,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/install.rpm.sh",
+        "exists": true,
+        "blob": "99acdccfb5e147752bd1c593ce3861348241c017",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 2606,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/install.trust.ts",
+        "exists": true,
+        "blob": "5cf7a3eda82cd39ef0bfea2aeb2297e04b3e98eb",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 17052,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/install.ts",
+        "exists": true,
+        "blob": "4424943aa278e05be4a886552c1eb5f653b9ff62",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 5097,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+        "exists": true,
+        "blob": "df1e7cfcce374848fe656ab953291140bf7876c8",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3336,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/package.manifest.ts",
+        "exists": true,
+        "blob": "dddb47a040502cd231dd4d68221005955ec2ccbb",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7176,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/package.ts",
+        "exists": true,
+        "blob": "044badd9b29db27bc476e1b989502eb2d6dcb3ad",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 10963,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/platforms.ts",
+        "exists": true,
+        "blob": "b7d35c45a566d3fc6ffe5c61489b040b9aafd2ad",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 2136,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-platform-delivery/signing.ts",
+        "exists": true,
+        "blob": "aaeb308502cb31557caf902e082a778067b5958c",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4418,
+        "parentTree": "84770711283889145fd3d046feaa871780badb14",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/journey.ts",
+        "exists": true,
+        "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 25341,
+        "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "exists": true,
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6516,
+        "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "fresh-control"
+        ]
+      },
+      {
+        "path": "packages/app-shell/e2e/utils/flaky-reporter.ts",
+        "exists": true,
+        "blob": "8a159ff2fe4acd3f19fc0a92de8b0b2e282b0d37",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4157,
+        "parentTree": "a40a2f299d810d730850ad97128976e37008a8d2",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/qa-ci/qualification.mjs",
+        "exists": true,
+        "blob": "72768e9dca0be034d685e8f2e651e39e077e61f6",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 9924,
+        "parentTree": "c53c8aadb9566e6e29f19460fbf97675c6f6ad35",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/qa-ci/identity.mjs",
+        "exists": true,
+        "blob": "80248e6a1dcae177638aef85f4dac28cdd6560ee",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3899,
+        "parentTree": "c53c8aadb9566e6e29f19460fbf97675c6f6ad35",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/contracts-ci/validation.mjs",
+        "exists": true,
+        "blob": "0cc08baf8b476752971505dd7db7a1da9b9123f4",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 9469,
+        "parentTree": "bde4b6d58f3933fe9b6d3be27224a5e3dd563416",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/scripts/contracts-ci/environment.mjs",
+        "exists": true,
+        "blob": "475a40e353c6bf8a499463e4a1d67638267f0176",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7833,
+        "parentTree": "bde4b6d58f3933fe9b6d3be27224a5e3dd563416",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/qa/installed-sdk/acceptance.mjs",
+        "exists": true,
+        "blob": "db73b26cc2db0753765460293a777331955cc10b",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13316,
+        "parentTree": "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/npm-names.cjs",
+        "exists": true,
+        "blob": "373f3383c583aa9a57076048e5f40187803a59aa",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 376,
+        "parentTree": "71449f0e515700da4121d1949cdbae65b76bb678",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/qa/workloads/agent.json",
+        "exists": true,
+        "blob": "d750f1c7b67783ebf7310532ae5efc4ce7ff319d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 1761,
+        "parentTree": "95992232bf5e2b08e4a4dce545a039eba9ed0049",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/qa/workloads/shells.json",
+        "exists": true,
+        "blob": "2bfb094dbe43a6b907f4a31a264444585b8ad6a0",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3368,
+        "parentTree": "95992232bf5e2b08e4a4dce545a039eba9ed0049",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+        "exists": true,
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 24556,
+        "parentTree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/qa/installed-sdk/identity.mjs",
+        "exists": true,
+        "blob": "3ba61eb16fe69dc0580dcc7bb7b75a0d21a2f87d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6605,
+        "parentTree": "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/qa/installed-sdk/fixture.py",
+        "exists": true,
+        "blob": "707041c7741d78029a7bf116529102efda994de6",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 9342,
+        "parentTree": "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/qa/installed-sdk/worker-policy.mjs",
+        "exists": true,
+        "blob": "10873b28fb25169af0fd5d3840648769ba7ca060",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 8296,
+        "parentTree": "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/index.js",
+        "exists": true,
+        "blob": "78ff156198e7c411b72cb60980def804a538378f",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 19854,
+        "parentTree": "71449f0e515700da4121d1949cdbae65b76bb678",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/index.d.ts",
+        "exists": true,
+        "blob": "65690bd6074c0df73509a7ccd1159ad06006b088",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 10695,
+        "parentTree": "71449f0e515700da4121d1949cdbae65b76bb678",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+        "exists": true,
+        "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11836,
+        "parentTree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/npm/pack.mjs",
+        "exists": true,
+        "blob": "06b1b552ccf8647d17c07932e344405447c36b54",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 14129,
+        "parentTree": "b21267308fae9cdfe365ad6828177ecdf8dff121",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/npm/verify.mjs",
+        "exists": true,
+        "blob": "bc553c801bb5ebe589b9a9669d5d7bcfbc4fb7c0",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 20479,
+        "parentTree": "b21267308fae9cdfe365ad6828177ecdf8dff121",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/npm/vendor-conpty.mjs",
+        "exists": true,
+        "blob": "6d859345f0570c2ab5b6322078df4813117e63c4",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3631,
+        "parentTree": "b21267308fae9cdfe365ad6828177ecdf8dff121",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/npm/package.json",
+        "exists": true,
+        "blob": "c7429eec3a06fe0b5c7fc39cdc78fe03864c9d36",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 1322,
+        "parentTree": "b21267308fae9cdfe365ad6828177ecdf8dff121",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "groups": [
+          "cold-control"
+        ]
+      }
+    ],
+    "retention": "Both child commits add only previously absent workflow paths, none included in this control population."
+  },
+  "writerAbsences": {
+    "rootTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "githubTree": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+    "workflowsTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+    "complete": true,
+    "paths": [
+      ".github/workflows/modular-final-installed-linux.yml",
+      ".github/workflows/modular-final-cold-linux.yml"
+    ]
+  },
+  "composeReadback": {
+    "mergeBase": "35797b320201efbb64230f08e948b61a736e0a21",
+    "aheadBy": 2,
+    "behindBy": 0,
+    "files": [
+      {
+        "path": ".github/workflows/modular-final-installed-linux.yml",
+        "blob": "28849c013f353424ec872028d3a0d700c2f8e681",
+        "mode": "100644",
+        "status": "added"
+      },
+      {
+        "path": ".github/workflows/modular-final-cold-linux.yml",
+        "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+        "mode": "100644",
+        "status": "added"
+      }
+    ],
+    "actualTree": "87c1653e4d6dc869b297102841e56e11c1c65576"
+  },
+  "supersededBareMetadataDrafts": [
+    {
+      "commit": "b7762449f7b783b79a512f2cf11e2e150813c586",
+      "tree": "3e4774f095d51947ed4320a54f2b114eb870cd71",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "reason": "Unused bare commit message used ci, which is not in the AGENTS allowed type list. Recreated as test without any source tree change.",
+      "refCreated": false,
+      "dispatched": false
+    },
+    {
+      "commit": "1bc215547e55f4d3ebb689559d0fb836d713440e",
+      "tree": "87c1653e4d6dc869b297102841e56e11c1c65576",
+      "parent": "b7762449f7b783b79a512f2cf11e2e150813c586",
+      "reason": "Unused bare commit message used ci, which is not in the AGENTS allowed type list. Recreated as test without any source tree change.",
+      "refCreated": false,
+      "dispatched": false
+    }
+  ],
+  "firstFailure": null,
+  "staticConclusions": [
+    "Both target workflow paths are absent in the reconciled product parent; only those two workflow additions are composed.",
+    "The reconciled parent is the reviewed merge of preserved working source and the exact incoming dev head.",
+    "Fresh changes exactly four base literals, three resolver digest references and one derived installed-aggregate digest.",
+    "Cold changes exactly four base literals and four identity helper digests.",
+    "The extra installed-aggregate digest update is required by the already-approved chunk materializer checksum; it does not change its logic.",
+    "Both complete inverse transforms recover the exact preimage byte streams.",
+    "Every non-run JSON value is identical, including job graph, permissions, conditions, env, assertions expressed outside materialized bodies, matrices, timeouts, retries, steps and action pins.",
+    "All run changes are restricted to the enumerated literal substitutions; command bodies retain their complete inverse.",
+    "All helper create/append boundaries, delimiters, chunk order and guards are identical.",
+    "All six identity copies are byte-identical after rebind; both resolver copies are byte-identical after rebind.",
+    "Unrelated helper bodies are byte-identical; installed-aggregate changes only the expected resolver digest.",
+    "Fresh has six jobs, 34 steps and 20 run values, with largest run 16303 characters.",
+    "Cold has 15 jobs, 188 steps and 119 run values, with largest run 16766 characters.",
+    "All run values remain below 21000 characters.",
+    "The 46 cold and 22 fresh control records retain their exact 66 unique path/blob/mode bindings in the reconciled parent, as independently proven in the incoming review.",
+    "The two workflow additions do not overlap any of the 66 unique control paths; their bindings remain exact in both child trees.",
+    "All three updated standalone helper blobs and both workflow postimages have exact MCP byte readbacks.",
+    "Final Git commit metadata was recreated without changing either tree to use the allowed test(modularity) conventional type; unused bare drafts are explicitly identified.",
+    "Git readback confirms single-parent fresh and cold commits; the composed comparison is exactly two additions with no deletions.",
+    "This is authored source for independent review; it does not execute or approve runtime qualifications."
+  ],
+  "runtimeBoundary": {
+    "status": "NOT_RUN",
+    "productionE2eObligation": {
+      "sourceReview": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+      "cases": 7,
+      "paths": [
+        {
+          "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+          "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+          "cases": 5
+        },
+        {
+          "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+          "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+          "cases": 2
+        }
+      ],
+      "note": "The unchanged default cold E2E shard enumeration discovers these files but its default channel filter excludes these seven production-channel cases. A separate canonical production request on the final admitted product remains required; no coverage is inferred from another source or from the installed journey."
+    },
+    "fullGuard": "Unchanged full-base guard remains required; this source rebind does not supply or infer protected-path approval.",
+    "noLocalExecution": true,
+    "noRefMutation": true,
+    "noDispatch": true
+  },
+  "independentReviewPending": "Root must review this exact mechanical delta, helper identities and commit composition before any scoped caller rebind or final qualification dispatch."
+}

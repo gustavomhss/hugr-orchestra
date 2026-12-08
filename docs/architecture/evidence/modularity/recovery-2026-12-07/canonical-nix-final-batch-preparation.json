@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "kind": "canonical-nix-final-batch-preparation",
+  "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewedSource": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "sources": [
+    {
+      "path": "nix/check-distribution.sh",
+      "blob": "6256c3936ff1fe82957148185fa7fc3126b7b18c",
+      "mode": "100644",
+      "bytes": 9490,
+      "bodyRead": true,
+      "identity": {
+        "bytes": 9490,
+        "sha256": "527602fb74eddd1f5fcf72a6022792b56da16262b606cbd5c55936f05776a6c2",
+        "blob": "6256c3936ff1fe82957148185fa7fc3126b7b18c"
+      }
+    },
+    {
+      "path": "nix/toolchain-sources.json",
+      "blob": "90dd6fc6427f1d21c7a7ccf08becd674133b1cfc",
+      "mode": "100644",
+      "bytes": 10607,
+      "bodyRead": true,
+      "identity": {
+        "bytes": 10607,
+        "sha256": "b1490ab0aa554b45c16628c47953a4dbaff1838e754d9ac906d6635c5734f5d8",
+        "blob": "90dd6fc6427f1d21c7a7ccf08becd674133b1cfc"
+      }
+    },
+    {
+      "path": ".github/workflows/nix-distribution.yml",
+      "blob": "f46f9c6db20067a495eff609e2c544ceb5efe401",
+      "mode": "100644",
+      "bytes": 11138,
+      "bodyRead": true,
+      "identity": {
+        "bytes": 11138,
+        "sha256": "154af13402f19e62993ea6531413f9915adf97e226f6280b417c411e5f5dcb78",
+        "blob": "f46f9c6db20067a495eff609e2c544ceb5efe401"
+      }
+    },
+    {
+      "path": "nix/scripts/complete-distribution.py",
+      "blob": "4c548a7a46241e97251d6f57a712b8c21f78c8f4",
+      "mode": "100644",
+      "bytes": 19359,
+      "bodyRead": true,
+      "identity": {
+        "bytes": 19359,
+        "sha256": "e4328a4e8753b7121c377d9398ba372a51c762c5594ab923c1e59f51c5ae7676",
+        "blob": "4c548a7a46241e97251d6f57a712b8c21f78c8f4"
+      }
+    }
+  ],
+  "requestDocument": {
+    "path": "nix/distribution.md",
+    "bytes": 19194,
+    "sha256": "280415b791fe57e0ec04089d9877f48d6c475067101bfc9c1bf11eaa902f1758",
+    "blob": "fc0711682c0dadd298ce4f2fc157a5a9dcfdfb22",
+    "currentRequest": {
+      "ready": false,
+      "phase": "verify",
+      "sourceParent": "a860fc4e20c40b6d74fd03d17b45cf9bb7670795",
+      "measurementRun": 38143403159,
+      "measurementAttempt": 1
+    },
+    "currentlyActive": false
+  },
+  "branch": {
+    "name": "nix-validation",
+    "matchingRefObserved": [],
+    "modified": false
+  },
+  "realProtocol": {
+    "requestPath": "nix/distribution.md",
+    "requestMarkerUnique": true,
+    "measure": {
+      "request": {
+        "ready": true,
+        "phase": "measure",
+        "sourceParent": "<final committed parent>",
+        "measurementRun": null,
+        "measurementAttempt": null
+      },
+      "allowedChangedPaths": [
+        "nix/distribution.md"
+      ],
+      "singleActualParentRequired": true
+    },
+    "verify": {
+      "request": {
+        "ready": true,
+        "phase": "verify",
+        "sourceParent": "<successful measurement source>",
+        "measurementRun": "<actual measurement run ID>",
+        "measurementAttempt": "<actual selected attempt>"
+      },
+      "allowedChangedPaths": [
+        "nix/distribution.md",
+        "nix/hashes.json"
+      ],
+      "mustBeDirectChildOfMeasurementSource": true,
+      "hashFields": "Only the four independently measured matching nodeModules system fields; no invented value."
+    }
+  },
+  "canonicalSystems": [
+    "x86_64-linux",
+    "aarch64-linux",
+    "x86_64-darwin",
+    "aarch64-darwin"
+  ],
+  "executionScope": {
+    "session": "Linux GitHub Actions only",
+    "canonicalGraph": "Four native systems including two Darwin lanes",
+    "scopeResolution": "A real owner decision or separately supplied admissible same-source canonical evidence is needed before this graph can be launched or considered complete. No partial matrix or weaker checker is prepared."
+  },
+  "unchangedRequiredEvidence": [
+    "Actual run/selected attempt/workflow/repository/head and exact native job/artifact sets from the API.",
+    "Successful independent measurement completion and full immutable completion-control records.",
+    "Equal package dependency fingerprint at measurement and verification, with exact strict-child hash/request delta.",
+    "Native CLI and Desktop consumer builds, toolchain reach/hash/source controls, PTY and native addon checks, Omni CLI/Desktop pairs, references/closure, and Darwin identity where declared.",
+    "All three shipped tree-sitter bundles: cli, cliStaged and desktop, each containing and loading core/TypeScript/Python bindings; unchanged output negative controls.",
+    "Finite native/completion archive records with original failures preserved."
+  ],
+  "next": [
+    "Finish all source corrections and compose the final workflows before assigning a final source SHA/tree.",
+    "Resolve the existing four-native execution scope with the real owner while preserving current user constraints.",
+    "Freeze and review the concrete request-only measurement child, then execute canonical measure only when authorized and ready.",
+    "Read actual source-bound candidates and independent completion before creating the four-hash verification child."
+  ],
+  "actions": {
+    "requestActivated": false,
+    "branchCreatedOrUpdated": false,
+    "nixExecuted": false,
+    "hashesChanged": false,
+    "nonLinuxExecution": false,
+    "finalPassClaim": false
+  }
+}

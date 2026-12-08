@@ -86,6 +86,16 @@
       "bytes": 3555
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/bounded-navigation-cache-freeze.json",
+      "bytes": 1275,
+      "sha256": "1d08b26d8d00efa9ce5b56f5ae4f1a4ed8036e5d893f65f867010e899c7c3cb1"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/canonical-nix-final-batch-preparation.json",
+      "bytes": 5426,
+      "sha256": "a1b6db8345a5fa1b2757fd1060de42ca94d99644ea52b424fb7d36de1c13a8a3"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
       "sha256": "f201730d7a4baecaa26fa60c8f418717faeddf913400022486d4808aa788f5cc",
       "bytes": 15208
@@ -196,6 +206,21 @@
       "bytes": 121803
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-linux-7a-rebind-inverses.json",
+      "bytes": 2805,
+      "sha256": "8724e76f8417471c9f9d4cb1acf5c4f3e674854c97d54fad0596f18c2b305a13"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-linux-7a-rebind-manifest.json",
+      "bytes": 73613,
+      "sha256": "fb3f6875186477746255d59bcf4313853a60ab277750abe51924525a875950f2"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-linux-7a-root-review.json",
+      "bytes": 4164,
+      "sha256": "b43eb233b1128cbaae8412caf425dc8cdb77a3ca97e00e850b31fb394b77906c"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-qualification-source-decisions.json",
       "sha256": "73c311456e15380594b42e06ee3f910259bf41d0bca3afcf5128ce06f0a0989d",
       "bytes": 5194
@@ -219,6 +244,26 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-atlas-ui-source-classification.json",
       "bytes": 267375,
       "sha256": "1620fff7637f8acba3374d7eed924f843e06e4abe0c966d8aef0ae22f7364dc1"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-lucy-documentation-source-classification.json",
+      "bytes": 603709,
+      "sha256": "9b7b570478a06d321244aeb55ca18784271b5889b108b5ef26af75c10f7c254a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-lucy-documentation-summary.json",
+      "bytes": 5078,
+      "sha256": "03c22c2d0b6be9a585985d7156895889e9b6c3dfcb1e8edee124ac314c563d32"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-nix-recovery-tooling-classification.json",
+      "bytes": 21329,
+      "sha256": "dd4fb9424d6169d1f030bc0038ff1e00d41bd3f7a0b0285d9d6ca0c24784b035"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-relay-source-classification.json",
+      "bytes": 241272,
+      "sha256": "dfcf74896389a69764f363a8117f179e4d95efe95c92b4d4827b858830cd8ce8"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specialists-source-classification.json",
@@ -426,6 +471,16 @@
       "bytes": 47041
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
+      "bytes": 4879,
+      "sha256": "63fb642e7f9fa1539703b03b1ffd23bfdbebae3355e230e01678c0afe0c3c3a4"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json",
+      "bytes": 3798,
+      "sha256": "1bcfc99ac02b1d99070aa140ff7c97ea4ee3b3f9ff5495d20e90e78728c8b3c0"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-data-lifecycle-linux.json",
       "sha256": "76a261762cd479ca4ee9ef91de72ed230b4494789f9161565ffa6126e8069a9b",
       "bytes": 82224
@@ -444,6 +499,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-atlas-ui.json",
       "bytes": 409415,
       "sha256": "ec04e1aa53c9ed1406fdf43a71fae4a1c608a8108e7a0fd0908c638a03858b2b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-relay-lucy-recovery.json",
+      "bytes": 472583,
+      "sha256": "9360ce436ca2ef5e1d8a4af78d57510c7ea74439decdf01487f4ea65c9b33b27"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-approval-inspection-freeze.json",
@@ -722,8 +782,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 47120,
-      "sha256": "e64ddd816f230b30624bef6f3b4643ffbab5abb1836feea28e2c7b09863636f0"
+      "bytes": 49865,
+      "sha256": "8d66270226baed29642b8fb95740060f1d72450d3bfacf103dd28d4a373bbb0d"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

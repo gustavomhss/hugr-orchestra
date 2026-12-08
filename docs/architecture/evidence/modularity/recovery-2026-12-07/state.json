@@ -201,17 +201,37 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 1789,
-      "remaining": 1651,
+      "classified": 2038,
+      "remaining": 1402,
       "specialists": 169,
-      "atlasUi": 162
+      "atlasUi": 162,
+      "relayAdditional": 120,
+      "lucyDocumentation": 119,
+      "nixRecoveryTooling": 10
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-atlas-ui.json",
-    "currentWholeInventoryReplaced": false
+    "originalRemainderReceipt": "remaining-nominal-after-relay-lucy-recovery.json",
+    "currentWholeInventoryReplaced": false,
+    "latestClassifications": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-relay-source-classification.json",
+        "blob": "1b92ca8c247a85c060998d77d7512776f892c4e8",
+        "paths": 120
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-lucy-documentation-source-classification.json",
+        "blob": "77961155fa8b6c361d81f015f37675050a528d09",
+        "paths": 119
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-nix-recovery-tooling-classification.json",
+        "blob": "d5e939531e857efd38646826e2678b1ee44c4b96",
+        "paths": 10
+      }
+    ]
   },
   "finalWorkflowFreeze": {
     "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
@@ -976,7 +996,10 @@
     },
     "status": "REBOUND_SOURCES_APPROVED_PENDING_ROOT_COMPOSITION",
     "refCreated": false,
-    "finalRunsLaunched": false
+    "finalRunsLaunched": false,
+    "rootReview": "final-linux-7a-root-review.json",
+    "authorManifest": "final-linux-7a-rebind-manifest.json",
+    "inverseReceipt": "final-linux-7a-rebind-inverses.json"
   },
   "incomingReconciliation": {
     "sha": "35797b320201efbb64230f08e948b61a736e0a21",
@@ -1127,5 +1150,51 @@
     "runLaunched": false,
     "originalPreflightRemainsFailed": true,
     "originalOperationalRemainsFailed": true
+  },
+  "nixFinalPreparation": {
+    "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",
+    "file": "canonical-nix-final-batch-preparation.json",
+    "requestActive": false,
+    "canonicalSystems": [
+      "x86_64-linux",
+      "aarch64-linux",
+      "x86_64-darwin",
+      "aarch64-darwin"
+    ],
+    "executionScopeUnresolved": true,
+    "refAbsentAtRead": true
+  },
+  "boundedNavigationAndCacheFreeze": {
+    "format": 1,
+    "status": "FROZEN_PENDING_INDEPENDENT_REVIEW_BEFORE_AUTHORSHIP",
+    "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+    "tree": "8605dfade9c40979e45f586bb888d78885b908d9",
+    "parent": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "parentTree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+    "central": {
+      "bytes": 448275,
+      "sha256": "f0a4c7173b8df556a5081974e74e2a921ddbd7f97ca3fd56ef7decc486831ada",
+      "blob": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+      "previousBlob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+      "appendBytes": 2717
+    },
+    "companions": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
+        "bytes": 4879,
+        "sha256": "63fb642e7f9fa1539703b03b1ffd23bfdbebae3355e230e01678c0afe0c3c3a4",
+        "blob": "cae37309b86ac5ae907488ee1d9c834d5e38f709"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json",
+        "bytes": 3798,
+        "sha256": "1bcfc99ac02b1d99070aa140ff7c97ea4ee3b3f9ff5495d20e90e78728c8b3c0",
+        "blob": "bc0f8d91bb24441f01840256e3c0173747f0bf10"
+      }
+    ],
+    "sourceWriters": 2,
+    "sourceAuthored": false,
+    "refCreated": false,
+    "runtimeExecuted": false
   }
 }
