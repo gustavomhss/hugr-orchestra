@@ -201,19 +201,20 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 2038,
-      "remaining": 1402,
+      "classified": 2156,
+      "remaining": 1284,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
       "lucyDocumentation": 119,
-      "nixRecoveryTooling": 10
+      "nixRecoveryTooling": 10,
+      "maestro": 118
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-relay-lucy-recovery.json",
+    "originalRemainderReceipt": "remaining-nominal-after-maestro.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -230,6 +231,11 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-nix-recovery-tooling-classification.json",
         "blob": "d5e939531e857efd38646826e2678b1ee44c4b96",
         "paths": 10
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-maestro-source-classification.json",
+        "blob": "5adcce4dc615bc770e9f3e67a5c0ea3354b03817",
+        "paths": 118
       }
     ]
   },
@@ -1192,7 +1198,6 @@
         "operation": "add"
       },
       "branch": "modular-predecessor-diagnostic",
-      "qualifiedHistoricalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
       "diagnosticQMustHaveSoleParent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
       "writerAbsentInParent": true,
       "branchAbsentAtFreeze": true,
@@ -1211,7 +1216,8 @@
         "blob": "ed4a3242fd9cefdd7ff9e26a7b0e1a7026a669b9",
         "checks": 13,
         "file": "review-artifact-diagnostic-freeze.json"
-      }
+      },
+      "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21"
     },
     "proposal": "86b33aab24b9bbc04b7d8537ff828f18871db543",
     "proposalReview": "034dca25c156c7b454a721df001ae3b078346c3b",

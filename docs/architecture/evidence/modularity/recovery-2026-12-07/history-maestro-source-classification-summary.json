@@ -1,0 +1,289 @@
+{
+  "format": 1,
+  "status": "BOUNDED_SOURCE_CLASSIFICATION_COMPLETE_RETAIN_CURRENT",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_qualification",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    ],
+    "maestroTree": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+    "treeAncestry": [
+      {
+        "parent": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "entry": {
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+        }
+      },
+      {
+        "parent": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+        "entry": {
+          "path": "maestro",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/cd17503e5f9f5742fa7b8faad636a676c99142cd"
+        }
+      }
+    ],
+    "subtreeTruncated": false,
+    "subtreeEntries": 579,
+    "subtreeBlobEntries": 506
+  },
+  "completeReceipt": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-maestro-source-classification.json",
+    "blob": "5adcce4dc615bc770e9f3e67a5c0ea3354b03817",
+    "sha256": "63ae44b14ae98179529ef54891c713737ab7406d1ff4dd2fe9e99d8fd1e88d17",
+    "bytes": 755979
+  },
+  "population": {
+    "original": {
+      "blob": "1e9211053eb1f16ee42409ad06191d65269d2f35",
+      "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b",
+      "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+      "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+      "nominalUnscopedCandidates": 3440
+    },
+    "remainingReceipt": {
+      "blob": "3d5199e493827b1e7c2ee2cb0ab2d751efd8045e",
+      "sha256": "ec04e1aa53c9ed1406fdf43a71fae4a1c608a8108e7a0fd0908c638a03858b2b",
+      "bytes": 409415
+    },
+    "selector": "Exact remaining rows whose original path starts with modules/maestro/; no selection from totals or names alone.",
+    "files": 118,
+    "originalBytes": 761692,
+    "currentBytes": 761684,
+    "exactOriginalBlobModeSizeFiles": 117,
+    "currentExistingRetargetFiles": 1,
+    "addedToProduct": 0,
+    "deletedFromProduct": 0,
+    "supportOnlySources": 48,
+    "coordination": "The root assigned these exact 118 remaining paths; finish_a36 confirmed they do not overlap its Relay120 or other active slice. The root must calculate the global union separately."
+  },
+  "categoryCounts": {
+    "module-navigation-document": {
+      "files": 2,
+      "bytes": 8113
+    },
+    "arsenal-runtime-implementation": {
+      "files": 11,
+      "bytes": 41263
+    },
+    "host-integration-contract": {
+      "files": 1,
+      "bytes": 10819
+    },
+    "automated-test-source": {
+      "files": 24,
+      "bytes": 279889
+    },
+    "packaged-playbook-source": {
+      "files": 51,
+      "bytes": 204350
+    },
+    "packaged-playbook-contract": {
+      "files": 1,
+      "bytes": 7309
+    },
+    "coordination-runtime-implementation": {
+      "files": 17,
+      "bytes": 162839
+    },
+    "seat-prompt-source": {
+      "files": 9,
+      "bytes": 26337
+    },
+    "test-fixture-source": {
+      "files": 2,
+      "bytes": 20765
+    }
+  },
+  "keyFindings": [
+    {
+      "id": "MAESTRO_RUNTIME_SOURCE",
+      "files": 28,
+      "detail": "Eleven Arsenal and seventeen coordination implementation files declare real source APIs. Reader/import references, public exports or registered lazy-handler mappings support their current roles."
+    },
+    {
+      "id": "REQUIRED_PLAYBOOK_INPUTS",
+      "files": 52,
+      "detail": "The exact 52 candidate playbook files equal PlaybookContent.files as independently expanded from its literal names, guide arrays and fixed extra paths. seatSkillsModule reads and validates that tree, and the CLI build consumes seatSkillsFiles. This is a source relationship, not an executed bundle or installed-runtime proof."
+    },
+    {
+      "id": "PROMPTS_WITH_DECLARED_READERS",
+      "files": 9,
+      "detail": "All nine prompts are imported by the corresponding seat source and represented in Seats.all. Four definitions explicitly set staffed:false; retained prompt declarations are not proof those seats are staffed. The live seat is direct-only."
+    },
+    {
+      "id": "TESTS_AND_FIXTURES",
+      "files": 26,
+      "detail": "Twenty-four Bun test files and two shared fixture sources contain concrete declarations/assertions and bound imports. Test declaration counts are lexical metadata, not run results."
+    },
+    {
+      "id": "CURRENT_MODULE_DOCUMENTATION",
+      "files": 3,
+      "detail": "Two READMEs contain canonical module-contract navigation, and the Arsenal governance binding contract is explicitly linked by its README."
+    },
+    {
+      "id": "PRESERVED_PRODUCT_RETARGET",
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+      "detail": "The sole difference from the original population is the already-present Backend owner retarget in two occurrences. The complete current body equals the original after exactly those two substitutions; this classification made no further edit."
+    }
+  ],
+  "verification": {
+    "staticChecks": 675,
+    "completeCandidateBodies": 118,
+    "candidateCurrentBytes": 761684,
+    "supportSources": 48,
+    "playbookInventoryExact": 52,
+    "wholeTeamRetargetInverse": true
+  },
+  "disposition": {
+    "retainCurrent": 118,
+    "delete": 0,
+    "archive": 0,
+    "rewrite": 0,
+    "restore": 0,
+    "productWrite": false,
+    "refsMutated": false,
+    "sourceAuthorship": false
+  },
+  "scopeLimits": {
+    "globalInventoryClosure": false,
+    "allRepositoryReaders": false,
+    "deadCodeConclusion": false,
+    "testPassClaim": false,
+    "installedProductClaim": false,
+    "full90CClosure": false,
+    "externalStatementReverification": false
+  },
+  "candidatePaths": [
+    "modules/maestro/arsenal/README.md",
+    "modules/maestro/arsenal/src/engine/apply-plan.ts",
+    "modules/maestro/arsenal/src/governance/HOST-BINDINGS.md",
+    "modules/maestro/arsenal/src/onboard/plan.ts",
+    "modules/maestro/arsenal/src/plan.ts",
+    "modules/maestro/arsenal/src/tools/enrich-plan.ts",
+    "modules/maestro/arsenal/src/tools/plan-check.ts",
+    "modules/maestro/arsenal/src/tools/plan-compiler.ts",
+    "modules/maestro/arsenal/src/tools/plan-to-barrel.ts",
+    "modules/maestro/arsenal/src/tools/plan-to-briefs.ts",
+    "modules/maestro/arsenal/src/tools/plan-to-dag.ts",
+    "modules/maestro/arsenal/src/tools/plan-to-gates.ts",
+    "modules/maestro/arsenal/src/tools/plan-to-policy.ts",
+    "modules/maestro/arsenal/test/evidence.governance.test.ts",
+    "modules/maestro/arsenal/test/review-plan.test.ts",
+    "modules/maestro/coordination/README.md",
+    "modules/maestro/coordination/playbooks/frame-request/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-modernization/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-modernization/evidence-contract.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/agents/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/agents/custom/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/agents/skills/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/engines/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/engines/claude-mode/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/engines/models/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/engines/relay/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/errors/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/errors/app/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/errors/config/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/errors/mcp/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/setup/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/setup/backups/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/setup/composer/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/setup/config/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/setup/credentials/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/setup/permissions/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/start/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/start/architecture/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/start/install/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/start/orchestra/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/arsenal/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/atlas/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/capabilities/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/diagnostics/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/dock/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/mcp/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/tools/terminal/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/work/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/work/hygiene/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/work/merge-queue/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/work/sessions/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/work/workflows/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-plan/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-repo/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-repo/arsenal-operators/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-repo/maintenance/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-repo/maintenance/reviewer-brief/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-run/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-run/governed/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-run/loop/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-run/verify/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-run/verify/review-checks/SKILL.md",
+    "modules/maestro/coordination/playbooks/maestro-skill-evaluation/SKILL.md",
+    "modules/maestro/coordination/src/context-tool-plan.ts",
+    "modules/maestro/coordination/src/seats/prompt/archie.txt",
+    "modules/maestro/coordination/src/seats/prompt/backend.txt",
+    "modules/maestro/coordination/src/seats/prompt/billy.txt",
+    "modules/maestro/coordination/src/seats/prompt/frankie.txt",
+    "modules/maestro/coordination/src/seats/prompt/jimmy.txt",
+    "modules/maestro/coordination/src/seats/prompt/live.txt",
+    "modules/maestro/coordination/src/seats/prompt/lucy.txt",
+    "modules/maestro/coordination/src/seats/prompt/patty.txt",
+    "modules/maestro/coordination/src/seats/prompt/rosie.txt",
+    "modules/maestro/coordination/src/v2/governance/evidence.ts",
+    "modules/maestro/coordination/src/v2/governance/research.ts",
+    "modules/maestro/coordination/src/v2/governance/resume-admission.ts",
+    "modules/maestro/coordination/src/v2/research-inquiry-source.ts",
+    "modules/maestro/coordination/src/v2/tools/research-denied.ts",
+    "modules/maestro/coordination/src/v2/tools/research-descriptions.ts",
+    "modules/maestro/coordination/src/v2/tools/research-history.ts",
+    "modules/maestro/coordination/src/v2/tools/research-index.ts",
+    "modules/maestro/coordination/src/v2/tools/research-inquire.ts",
+    "modules/maestro/coordination/src/v2/tools/research.ts",
+    "modules/maestro/coordination/src/v2/tools/review-engagement-evidence.ts",
+    "modules/maestro/coordination/src/v2/workflow/review-compliance-evidence.ts",
+    "modules/maestro/coordination/src/v2/workflow/review-engagement-evidence.ts",
+    "modules/maestro/coordination/src/v2/workflow/review-history-evidence.ts",
+    "modules/maestro/coordination/src/v2/workflow/review-pr-evidence.ts",
+    "modules/maestro/coordination/src/v2/workflow/review-scoped-probe-evidence.ts",
+    "modules/maestro/coordination/test/context-tool-plan.test.ts",
+    "modules/maestro/coordination/test/fixture/lucy-fix-review-evidence.ts",
+    "modules/maestro/coordination/test/fixture/lucy-history.ts",
+    "modules/maestro/coordination/test/lucy-audit-variant-witness.test.ts",
+    "modules/maestro/coordination/test/lucy-audit-variants.test.ts",
+    "modules/maestro/coordination/test/lucy-c03-evidence.test.ts",
+    "modules/maestro/coordination/test/lucy-engagement-evidence.test.ts",
+    "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+    "modules/maestro/coordination/test/lucy-history-admission-deadline.test.ts",
+    "modules/maestro/coordination/test/lucy-history-boundaries.test.ts",
+    "modules/maestro/coordination/test/lucy-history-bounds.test.ts",
+    "modules/maestro/coordination/test/lucy-history-evidence.test.ts",
+    "modules/maestro/coordination/test/lucy-history-fix-proof.test.ts",
+    "modules/maestro/coordination/test/lucy-history-lifetime.test.ts",
+    "modules/maestro/coordination/test/lucy-history-public.test.ts",
+    "modules/maestro/coordination/test/lucy-history-quota.test.ts",
+    "modules/maestro/coordination/test/lucy-history-scopes.test.ts",
+    "modules/maestro/coordination/test/lucy-history-tail-proof.test.ts",
+    "modules/maestro/coordination/test/lucy-pr-evidence.test.ts",
+    "modules/maestro/coordination/test/lucy-receipt.test.ts",
+    "modules/maestro/coordination/test/v2-research-tools.test.ts",
+    "modules/maestro/coordination/test/v2-research.test.ts",
+    "modules/maestro/coordination/test/v2-resume-admission.test.ts",
+    "modules/maestro/coordination/test/v2-workflow-plan-e2e.test.ts"
+  ],
+  "readScope": "All candidate source roles were inspected through complete short-file bodies or relevant headers, exported APIs, import declarations, test titles/assertions, prompt definitions, playbook descriptions/headings and contract/navigation sections. The review did not audit every implementation line for correctness or reverify every factual statement in the prose."
+}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "status": "ADMITTED_SOURCE_CLASSIFICATION_ONLY",
+  "source": "35797b320201efbb64230f08e948b61a736e0a21",
+  "receipt": {
+    "bytes": 755979,
+    "sha256": "63ae44b14ae98179529ef54891c713737ab7406d1ff4dd2fe9e99d8fd1e88d17",
+    "blob": "5adcce4dc615bc770e9f3e67a5c0ea3354b03817"
+  },
+  "summary": {
+    "bytes": 15352,
+    "sha256": "96202a4e7b8da92f91236edb014a1cca66ef79d960e102cc01645d49d7d6518c",
+    "blob": "b28e48beca96df4bd7eedcf2350a994f2c43017b"
+  },
+  "carrier": "251073e6ebc494c3488d2c5fe6516b460e118067",
+  "paths": 118,
+  "originalRowsExact": true,
+  "currentTreeBindingsExact": true,
+  "sourceBodiesIndependentlyReviewedBy": "finish_qualification",
+  "staticChecks": 675,
+  "runtimeClaim": false,
+  "wholeCurrentInventoryClaim": false
+}

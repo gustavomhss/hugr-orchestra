@@ -296,6 +296,21 @@
       "sha256": "03c22c2d0b6be9a585985d7156895889e9b6c3dfcb1e8edee124ac314c563d32"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-maestro-root-admission.json",
+      "bytes": 770,
+      "sha256": "cc6881334e9b90d7bfc5d5fa1317c2e849dc11d19b2b1a2d83deaaa9460b8494"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-maestro-source-classification-summary.json",
+      "bytes": 15352,
+      "sha256": "96202a4e7b8da92f91236edb014a1cca66ef79d960e102cc01645d49d7d6518c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-maestro-source-classification.json",
+      "bytes": 755979,
+      "sha256": "63ae44b14ae98179529ef54891c713737ab7406d1ff4dd2fe9e99d8fd1e88d17"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-nix-recovery-tooling-classification.json",
       "bytes": 21329,
       "sha256": "dd4fb9424d6169d1f030bc0038ff1e00d41bd3f7a0b0285d9d6ca0c24784b035"
@@ -544,6 +559,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-atlas-ui.json",
       "bytes": 409415,
       "sha256": "ec04e1aa53c9ed1406fdf43a71fae4a1c608a8108e7a0fd0908c638a03858b2b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-maestro.json",
+      "bytes": 431605,
+      "sha256": "9dfcbdc4e157f531fa12058927e586a40144f94e7c5c25b4fa50ed618f91635a"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-relay-lucy-recovery.json",
@@ -847,8 +867,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 53469,
-      "sha256": "16efc2b745d924672f7e54ccb303623d87a4f55a51283b1f7b9f2cfd13022312"
+      "bytes": 53688,
+      "sha256": "9b72de371779e3d6af402efe6ceb739a340da6f31b64c6bf1a98911b4520ece9"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
