@@ -36,7 +36,7 @@ jobs:
           sparse-checkout: runs/42012088507-1/production
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          ref: cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30
           path: candidate
           persist-credentials: false
           sparse-checkout: modules/atlas
@@ -66,7 +66,7 @@ jobs:
             "$audit" historical-runtime historical-checkpoints "$scratch/restore" "$receipts/mining.json"
           node "$audit/experiments/verify-authoritative-read-repair.mjs" \
             candidate "$scratch/restore" "$scratch/witness" "$receipts/read-repair.json"
-          test "$(git -C candidate rev-parse HEAD)" = cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          test "$(git -C candidate rev-parse HEAD)" = cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
