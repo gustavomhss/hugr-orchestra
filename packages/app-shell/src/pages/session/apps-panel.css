@@ -45,8 +45,7 @@
 
 body[data-new-layout] :is(.zen-browser-shell, .zen-tab-menu) {
   --zen-font: var(--orchestra-font-family-sans);
-  /* The mock's fields do not inherit the page font, so they render in the browser default. */
-  --zen-input-font: Arial, sans-serif;
+  --zen-input-font: var(--orchestra-font-family-sans);
   --zen-shell-background: transparent;
   --zen-panel: rgba(19, 27, 36, 0.55);
   --zen-page: rgba(19, 27, 36, 0.42);
@@ -173,6 +172,13 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 
+.zen-dock-modes button:hover:where(:not(:disabled, [aria-disabled="true"])):where(:not(.is-active)) {
+  background: var(--orchestra-overlay-hover, var(--surface-raised-base-hover));
+  color: var(--mx-strong, var(--text-strong));
+}
+.zen-dock-modes button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed, var(--surface-raised-stronger)), var(--orchestra-overlay-pressed, var(--surface-raised-stronger)));
+}
 .zen-dock-modes button.is-active {
   color: var(--mx-strong, var(--text-strong));
   background: var(--mx-raised, var(--surface-raised-stronger));
@@ -192,7 +198,6 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   --zen-tab-radius: var(--orchestra-radius-md);
   --zen-panel-radius: var(--orchestra-radius-xl);
   --zen-workspace-indicator-height: 44px;
-  --zen-active-tab-scale: 0.985;
   font-family: var(--zen-font);
   display: flex;
   width: 100%;
@@ -305,6 +310,11 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   white-space: nowrap;
 }
 
+.zen-workspace-indicator-name:focus-visible {
+  outline: 2px solid var(--zen-focus);
+  outline-offset: 2px;
+  border-radius: var(--orchestra-radius-xs);
+}
 .zen-workspace-indicator-name option {
   color: var(--zen-text);
   background: var(--zen-option);
@@ -326,8 +336,8 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   cursor: pointer;
 }
 
-.zen-sidebar-toggle:hover,
-.zen-profile-add:hover {
+.zen-sidebar-toggle:hover:where(:not(:disabled, [aria-disabled="true"])),
+.zen-profile-add:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--zen-control-hover-text);
   background: var(--zen-control-hover);
 }
@@ -366,7 +376,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   cursor: pointer;
 }
 
-.zen-profile-form button:hover {
+.zen-profile-form button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--zen-control-hover-text);
   background: var(--zen-control-hover);
 }
@@ -408,7 +418,8 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
   cursor: pointer;
 }
 
-.zen-tab:hover,
+.zen-tab:hover:where(:not(:disabled, [aria-disabled="true"])),
+.zen-new-tab:hover:where(:not(:disabled, [aria-disabled="true"])),
 .zen-tab.is-active {
   color: var(--zen-text);
   background: var(--zen-hover);
@@ -419,7 +430,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
 .zen-nav-button:focus-visible,
 .zen-open-button:focus-visible {
   outline: 2px solid var(--zen-focus);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
 /* The mock's fields show no ring; keyboard focus still needs a visible one. */
@@ -429,7 +440,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
 }
 
 .zen-tab.is-active {
-  transform: scale(var(--zen-active-tab-scale));
+  box-shadow: inset 0 0 0 1px var(--zen-popover-border);
 }
 
 .zen-tab-icon {
@@ -479,6 +490,7 @@ html[data-color-scheme="light"] body[data-new-layout] :is(.zen-browser-shell, .z
 }
 
 .zen-tab-pinmark {
+  flex: none;
   color: var(--zen-muted);
   font-size: var(--orchestra-font-size-2xs);
   opacity: 0.75;
@@ -589,6 +601,9 @@ input + .zen-tool-group {
 }
 
 .zen-nav-button:disabled,
+.zen-new-tab:disabled,
+.zen-profile-add:disabled,
+.zen-profile-form button:disabled,
 .zen-open-button:disabled,
 .zen-tab-menu button:disabled {
   cursor: default;
@@ -601,6 +616,7 @@ input + .zen-tool-group {
 
 .zen-error {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
@@ -617,6 +633,7 @@ input + .zen-tool-group {
 
 .zen-tab-crash {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 8px 11px;
@@ -632,9 +649,10 @@ input + .zen-tool-group {
   z-index: 5;
   top: 42px;
   right: 6px;
-  width: 230px;
-  max-height: 300px;
+  width: min(230px, calc(100% - 12px));
+  max-height: min(300px, calc(100% - 48px));
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 5px;
   border: 1px solid var(--zen-popover-border);
   border-radius: var(--orchestra-radius-lg);
@@ -650,7 +668,7 @@ input + .zen-tool-group {
   text-transform: uppercase;
 }
 
-/* As in the mock, every button in the popover, a download's Open or Cancel included, is a full-width row. */
+/* Bookmarks and history use full-width rows; downloads keep their explicit action beside the filename or wrap it beneath. */
 .zen-library button,
 .zen-download {
   display: flex;
@@ -671,20 +689,35 @@ input + .zen-tool-group {
   cursor: pointer;
 }
 
-.zen-library button:hover {
+.zen-library button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--zen-popover-hover);
+}
+.zen-library :is(button, .zen-download) > span {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.zen-download {
+  flex-wrap: wrap;
+}
+.zen-download .zen-open-button {
+  width: auto;
+  flex: none;
+  height: 28px;
+  min-width: 28px;
+  margin-inline-start: auto;
   background: var(--zen-popover-hover);
 }
 
-.zen-download .zen-open-button {
-  height: 28px;
-  min-width: 28px;
-}
-
 .zen-library small {
-  flex: none;
-  margin-left: auto;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 45%;
+  overflow-wrap: anywhere;
+  margin-inline-start: auto;
   color: var(--zen-popover-dim);
-  font: 10.5px var(--zen-mono);
+  font: var(--orchestra-font-size-xs) / 1.4 var(--zen-mono);
 }
 
 .zen-library p {
@@ -701,6 +734,8 @@ input + .zen-tool-group {
   top: 42px;
   right: 6px;
   display: flex;
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 12px);
   align-items: center;
   gap: 4px;
   padding: 5px 6px;
@@ -712,6 +747,8 @@ input + .zen-tool-group {
 
 .zen-findbar input {
   width: 150px;
+  min-width: 0;
+  flex: 1 1 150px;
   height: 24px;
   padding: 0 8px;
   border: 0;
@@ -724,15 +761,18 @@ input + .zen-tool-group {
 }
 
 .zen-findbar span {
+  flex: none;
   min-width: 38px;
+  font-variant-numeric: tabular-nums;
   color: var(--zen-popover-dim);
-  font: 10.5px var(--zen-mono);
+  font: var(--orchestra-font-size-xs) / 1.4 var(--zen-mono);
   text-align: center;
 }
 
 .zen-findbar button {
   width: 24px;
   height: 24px;
+  flex: none;
   padding: 0;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
@@ -742,7 +782,7 @@ input + .zen-tool-group {
   cursor: pointer;
 }
 
-.zen-findbar button:hover {
+.zen-findbar button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--zen-control-hover);
 }
 
@@ -792,6 +832,7 @@ input + .zen-tool-group {
 }
 
 .zen-empty-state strong {
+  overflow-wrap: anywhere;
   color: var(--zen-empty-strong);
   font-size: var(--orchestra-font-size-md);
 }
@@ -803,7 +844,11 @@ input + .zen-tool-group {
   font-family: var(--zen-font);
   font-weight: 400;
   display: flex;
-  min-width: 132px;
+  min-width: min(132px, calc(100vw - 16px));
+  max-width: min(300px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
   flex-direction: column;
   padding: 4px;
   border: 1px solid var(--zen-popover-border);
@@ -813,7 +858,9 @@ input + .zen-tool-group {
 }
 
 .zen-tab-menu button {
+  flex: none;
   padding: 6px 9px;
+  overflow-wrap: anywhere;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
   color: var(--zen-popover-text);
@@ -828,6 +875,10 @@ input + .zen-tool-group {
   background: var(--zen-control-hover);
 }
 
+.zen-browser-shell :is(.zen-tab, .zen-new-tab, .zen-nav-button, .zen-open-button, .zen-sidebar-toggle, .zen-profile-add, .zen-profile-form button, .zen-findbar button, .zen-library button):active:where(:not(:disabled, [aria-disabled="true"])),
+.zen-tab-menu button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed, var(--zen-control-hover));
+}
 .zen-sidebar-toggle:focus-visible,
 .zen-profile-add:focus-visible,
 .zen-profile-form button:focus-visible,
@@ -835,7 +886,7 @@ input + .zen-tool-group {
 .zen-findbar button:focus-visible,
 .zen-library button:focus-visible {
   outline: 2px solid var(--zen-focus);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
 /* The cockpit's compact Dock card: one column, the tab list as a scrolling strip above the address
@@ -876,10 +927,6 @@ input + .zen-tool-group {
   min-height: 28px;
   flex: 0 1 150px;
   padding: 3px 8px;
-}
-
-.zen-browser-shell.is-compact .zen-tab.is-active {
-  transform: none;
 }
 
 .zen-browser-shell.is-compact .zen-new-tab {
@@ -938,7 +985,7 @@ input + .zen-tool-group {
   }
 
   .zen-findbar input {
-    width: min(150px, 32vw);
+    width: min(150px, 32cqw);
   }
 }
 

@@ -1,5 +1,10 @@
-[data-component="tag"] {
+[data-component="tag"]:where([data-size]) {
+  box-sizing: border-box;
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
   align-items: center;
   justify-content: center;
   user-select: none;
@@ -10,7 +15,7 @@
   color: var(--text-base);
 
   &[data-size="normal"] {
-    height: 18px;
+    min-block-size: 18px;
     padding: 0 6px;
 
     /* text-12-medium */
@@ -18,12 +23,12 @@
     font-size: var(--font-size-small);
     font-style: normal;
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-large); /* 166.667% */
+    line-height: 1.4;
     letter-spacing: var(--letter-spacing-normal);
   }
 
   &[data-size="large"] {
-    height: 22px;
+    min-block-size: 22px;
     padding: 0 8px;
 
     /* text-14-medium */
@@ -31,7 +36,7 @@
     font-size: 14px;
     font-style: normal;
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-large); /* 142.857% */
+    line-height: 1.4;
     letter-spacing: var(--letter-spacing-normal);
   }
 }

@@ -35,6 +35,15 @@
   background-color: var(--v2-overlay-simple-overlay-hover);
 }
 
+[data-component="file-tree-v2"] [data-slot="file-tree-v2-row"]:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: -2px;
+}
+
+[data-component="file-tree-v2"] [data-slot="file-tree-v2-row"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-color: var(--v2-overlay-simple-overlay-pressed);
+}
+
 [data-component="file-tree-v2"] [data-slot="file-tree-v2-row"][data-selected] {
   color: var(--v2-text-text-base);
   background-color: var(--v2-overlay-simple-overlay-pressed);
@@ -55,7 +64,7 @@
   opacity: 0;
 }
 
-[data-component="file-tree-v2"]:hover [data-slot="file-tree-v2-guide"] {
+[data-component="file-tree-v2"]:is(:hover, :focus-within) [data-slot="file-tree-v2-guide"] {
   opacity: 0.5;
 }
 

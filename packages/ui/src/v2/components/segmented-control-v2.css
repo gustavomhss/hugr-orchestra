@@ -55,8 +55,13 @@
 
 [data-slot="segmented-control-v2-item"]:where(:focus-visible) {
   outline: 2px solid var(--v2-border-border-focus);
-  outline-offset: 1px;
+  outline-offset: -2px;
   z-index: 2;
+}
+
+[data-slot="segmented-control-v2-item"]:where(:hover:not(:disabled, [aria-disabled="true"], [data-pressed])) {
+  background-color: var(--v2-overlay-simple-overlay-hover);
+  color: var(--v2-text-text-base);
 }
 
 [data-slot="segmented-control-v2-item"]:where([data-pressed]) {
@@ -66,15 +71,23 @@
   z-index: 1;
 }
 
+[data-slot="segmented-control-v2-item"]:where(:active:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--v2-overlay-simple-overlay-pressed), var(--v2-overlay-simple-overlay-pressed));
+}
+
 [data-slot="segmented-control-v2-item-label"] {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  display: block;
+  text-align: center;
   padding: 0;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="segmented-control-v2-item"] {
+    transition: none;
+  }
 }

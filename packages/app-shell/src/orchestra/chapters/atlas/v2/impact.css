@@ -58,6 +58,8 @@
 }
 .ati-progress > div {
   flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .ati-progress strong {
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
@@ -69,6 +71,8 @@
 }
 .ati-error {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 10px;
   border-inline-start: 3px solid var(--mx-bad);
   padding: 12px 18px;
@@ -92,11 +96,15 @@
 }
 .ati-revisions {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   align-items: center;
   gap: 12px;
   margin-block-start: 10px;
 }
 .ati-revisions code {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 400 var(--orchestra-font-size-lg) / 1.5 var(--mx-mono);
 }
@@ -105,10 +113,15 @@
 }
 .ati-summary {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   gap: 28px;
 }
 .ati-summary > span {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   gap: 5px;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
@@ -205,11 +218,13 @@
   max-inline-size: 420px;
 }
 .ati-toolbar > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-start: auto;
   padding-block: 10px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
-  white-space: nowrap;
+  white-space: normal;
 }
 .ati-layout {
   display: grid;
@@ -236,7 +251,7 @@
   background: transparent;
   cursor: pointer;
 }
-.ati-row:hover {
+.ati-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 .ati-row[aria-current="true"] {
@@ -244,8 +259,11 @@
   background: var(--atv-selected);
   box-shadow: var(--mx-card-shadow);
 }
-.ati-row:active {
-  background: var(--orchestra-overlay-pressed);
+.ati-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
+.ati-page .ati-row:focus-visible {
+  outline-offset: -2px;
 }
 .ati-row > .wf-ic {
   flex: none;
@@ -313,10 +331,13 @@
 }
 .ati-detail-tabs {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 0 20px;
   border-block-end: 1px solid var(--mx-line);
 }
 .ati-detail-tabs button {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   border: 0;
   border-block-end: 2px solid transparent;
   padding: 10px 0;
@@ -329,6 +350,9 @@
   border-color: var(--mx-blue);
   color: var(--mx-strong);
 }
+.ati-detail-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) { color: var(--mx-strong); }
+.ati-detail-tabs button:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
+.ati-page .ati-detail-tabs button:focus-visible { outline-offset: -2px; }
 .ati-detail-tabs button:disabled {
   opacity: 0.45;
   cursor: default;
@@ -341,6 +365,9 @@
 }
 .ati-witness-label {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   justify-content: space-between;
   gap: 15px;
 }
@@ -388,11 +415,13 @@
   display: grid;
   list-style: none;
   margin: 0;
-  padding: 0 0 0 10px;
+  padding: 0;
+  padding-inline-start: 10px;
 }
 .ati-path li {
   position: relative;
-  padding: 10px 0 10px 18px;
+  padding-block: 10px;
+  padding-inline-start: 18px;
   border-inline-start: 1px solid var(--mx-line);
   color: var(--mx-strong);
 }
@@ -431,8 +460,10 @@
 .ati-diff pre {
   margin: 0;
   padding: 18px 0;
-  max-block-size: 600px;
+  max-block-size: min(600px, 60dvh);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   color: var(--mx-strong);
   font: 400 var(--orchestra-font-size-xs) / 1.75 var(--mx-mono);
   tab-size: 2;
@@ -622,8 +653,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .ati-results {
-    max-block-size: 370px;
+    max-block-size: min(370px, 55dvh);
     overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
     padding-inline-end: 0;
   }
   .ati-detail {

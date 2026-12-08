@@ -1,0 +1,34 @@
+name: Atlas Genesis bundle
+on:
+  push:
+    branches: [atlas-genesis-bundle]
+  pull_request:
+    paths:
+      - 'packages/core/src/atlas-genesis*.ts'
+      - 'packages/core/test/atlas-genesis*.test.ts'
+      - 'apps/cli/src/commands/handlers/genesis.ts'
+      - 'apps/desktop/src/main/server.ts'
+      - '.github/workflows/atlas-genesis-bundle.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    env:
+      CI: true
+      ORCHESTRA_OMNI_CONTROL: declared
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Test registry and portable install
+        run: |
+          (cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)
+          (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)
+      - name: Typecheck affected workspaces
+        run: |
+          bun run --cwd packages/core typecheck
+          bun run --cwd apps/cli typecheck
+          bun run --cwd apps/desktop typecheck

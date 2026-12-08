@@ -1,7 +1,11 @@
 [data-component="dropdown-menu-content"],
 [data-component="dropdown-menu-sub-content"] {
-  min-width: 8rem;
-  overflow: hidden;
+  min-width: min(8rem, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-block-size: min(calc(100dvh - 24px), var(--kb-popper-content-available-height, calc(100dvh - 24px)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: var(--radius-md);
   border: 1px solid color-mix(in oklch, var(--border-base) 50%, transparent);
   background-clip: padding-box;
@@ -33,6 +37,7 @@
   [data-slot="dropdown-menu-sub-trigger"] {
     position: relative;
     display: flex;
+    min-inline-size: 0;
     align-items: center;
     gap: 8px;
     padding: 4px 8px;
@@ -48,8 +53,15 @@
     letter-spacing: var(--letter-spacing-normal);
     color: var(--text-strong);
 
-    &[data-highlighted] {
+    &[data-highlighted]:where(:not([data-disabled], [aria-disabled="true"])) {
       background: var(--surface-raised-base-hover);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--v2-border-border-focus, var(--border-strong-base));
+      outline-offset: -2px;
+    }
+    &:active:where(:not([data-disabled], [aria-disabled="true"])) {
+      background: var(--v2-overlay-simple-overlay-pressed, var(--surface-base-active));
     }
 
     &[data-disabled] {
@@ -83,9 +95,13 @@
 
   [data-slot="dropdown-menu-item-label"] {
     flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   [data-slot="dropdown-menu-item-description"] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     font-size: var(--font-size-x-small);
     color: var(--text-weak);
   }
@@ -98,6 +114,7 @@
 
   [data-slot="dropdown-menu-group-label"] {
     display: block;
+    overflow-wrap: anywhere;
     padding: 4px 8px;
     font-family: var(--font-family-sans);
     font-size: var(--font-size-x-small);

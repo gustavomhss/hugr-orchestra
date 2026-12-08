@@ -55,6 +55,7 @@ html[data-color-scheme="light"] body[data-mx-kit] {
   flex: 1;
   overflow: auto;
   color-scheme: dark;
+  min-inline-size: 0;
 }
 
 /* The app body is 13px/24px at weight 440; the mock's pages and dialogs inherit 16px/normal/400.
@@ -72,18 +73,27 @@ html[data-color-scheme="light"] .mx-dialog {
   color-scheme: light;
 }
 .mx-page .mx-inner {
-  inline-size: min(1020px, calc(100% - 72px));
+  inline-size: min(1020px, calc(100% - clamp(32px, 8%, 72px)));
   margin: 0 auto;
   padding: 52px 0 72px;
+  min-inline-size: 0;
+  box-sizing: border-box;
 }
 .mx-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   margin-block-end: 28px;
+  min-inline-size: 0;
+  row-gap: 16px;
+}
+.mx-heading > div {
+  min-inline-size: 0;
 }
 .mx-eyebrow {
+  overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-xs);
   font-family: var(--mx-emphasis);
@@ -94,6 +104,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-heading h1 {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-4xl);
   letter-spacing: -0.035em;
@@ -103,6 +114,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-heading p {
   margin: 9px 0 0;
+  overflow-wrap: anywhere;
   max-inline-size: 540px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-md);
@@ -110,14 +122,16 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
+  min-inline-size: 0;
 }
 .mx-search {
   min-inline-size: 0;
   flex: 1;
-  max-inline-size: 360px;
+  max-inline-size: min(360px, 100%);
   block-size: 34px;
   padding: 0 11px;
   border: 1px solid var(--mx-line);
@@ -127,15 +141,17 @@ html[data-color-scheme="light"] .mx-dialog {
   font: inherit;
   font-size: var(--orchestra-font-size-sm);
   outline: none;
+  box-sizing: border-box;
 }
 .mx-search:focus {
-  outline: 1px solid var(--mx-blue);
+  outline: 2px solid var(--mx-blue);
   outline-offset: 1px;
 }
 .mx-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 12px;
+  min-inline-size: 0;
 }
 .mx-card {
   display: flex;
@@ -161,6 +177,7 @@ html[data-color-scheme="light"] .mx-dialog {
   align-items: center;
   gap: 10px;
   min-block-size: 32px;
+  min-inline-size: 0;
 }
 .mx-mark {
   display: grid;
@@ -179,6 +196,9 @@ html[data-color-scheme="light"] .mx-dialog {
   display: block;
 }
 .mx-card h3 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
   font-size: var(--orchestra-font-size-lg);
   letter-spacing: -0.015em;
   margin: 0;
@@ -188,6 +208,7 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-card p {
   margin: 12px 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.65;
@@ -199,6 +220,9 @@ html[data-color-scheme="light"] .mx-dialog {
   align-items: center;
   color: var(--mx-dim);
   font: var(--orchestra-font-size-xs) var(--mx-sans);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .mx-badge {
   display: inline-flex;
@@ -210,6 +234,10 @@ html[data-color-scheme="light"] .mx-dialog {
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-2xs)/15px var(--mx-sans);
   letter-spacing: 0.01em;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .mx-badge.good {
   color: var(--mx-good);
@@ -235,11 +263,18 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-card-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding-block-start: 12px;
   margin-block-start: auto;
+  min-inline-size: 0;
+}
+.mx-card-foot > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* Card actions are secondary to the card's content: no fill until hovered. */
 .mx-card-foot .mx-btn:not(.primary, .danger, :hover) {
@@ -261,7 +296,7 @@ html[data-color-scheme="light"] .mx-dialog {
   cursor: pointer;
   white-space: nowrap;
 }
-.mx-btn:hover {
+.mx-btn:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-raised);
   border-color: var(--mx-blue);
 }
@@ -273,7 +308,14 @@ html[data-color-scheme="light"] .mx-dialog {
 .mx-btn.danger {
   color: var(--mx-bad);
 }
-.mx-btn:disabled {
+.mx-btn:active:where(:not(:disabled, [aria-disabled="true"])):where(:not(.primary)) {
+  background-color: var(--orchestra-overlay-pressed);
+  border-color: var(--mx-rim);
+}
+.mx-btn.primary:active:where(:not(:disabled, [aria-disabled="true"])) {
+  box-shadow: inset 0 0 0 1px var(--orchestra-overlay-pressed);
+}
+.mx-btn:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.4;
   cursor: default;
 }
@@ -326,6 +368,9 @@ html[data-color-scheme="light"] .mx-dialog {
 [dir="rtl"] .mx-toggle[aria-checked="true"]::before {
   transform: translateX(-13px);
 }
+.mx-toggle:active:where(:not(:disabled, [aria-disabled="true"])) {
+  box-shadow: inset 0 0 0 1px var(--mx-rim);
+}
 .mx-toggle:disabled {
   opacity: 0.4;
   cursor: default;
@@ -336,12 +381,15 @@ html[data-color-scheme="light"] .mx-dialog {
   font-family: var(--mx-emphasis);
   font-weight: 600;
   color: var(--mx-strong);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .mx-table {
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   overflow: hidden;
   background: var(--mx-raised);
+  min-inline-size: 0;
 }
 .mx-row {
   display: flex;
@@ -360,13 +408,17 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-row strong {
   display: block;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   font-weight: 600;
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 .mx-row small {
   display: block;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   margin-block-start: 4px;
@@ -385,6 +437,8 @@ html[data-color-scheme="light"] .mx-dialog {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .mx-empty::before {
   content: "";
@@ -427,6 +481,8 @@ html[data-color-scheme="light"] .mx-dialog {
   font-family: var(--mx-emphasis);
   font-weight: 600;
   font-size: var(--orchestra-font-size-md);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .mx-empty p {
   margin: 0;
@@ -442,12 +498,14 @@ html[data-color-scheme="light"] .mx-dialog {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .mx-error {
   margin: 0 0 15px;
   color: var(--mx-bad);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .mx-log {
   margin: 14px 0 0;
@@ -456,14 +514,21 @@ html[data-color-scheme="light"] .mx-dialog {
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-raised);
   color: var(--mx-dim);
-  font: 11px/1.7 var(--mx-mono);
+  font: var(--orchestra-font-size-xs)/1.7 var(--mx-mono);
   white-space: pre-wrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* Dialog: render inside the app's Dialog/portal and apply these classes to its content. */
 .mx-dialog {
+  --mx-dialog-height: calc(100dvh - 64px);
   inline-size: min(680px, calc(100vw - 48px));
   max-block-size: calc(100vh - 64px);
+  max-block-size: var(--mx-dialog-height);
+  box-sizing: border-box;
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -476,21 +541,29 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-dialog-head {
   display: flex;
+  flex: none;
   justify-content: space-between;
   align-items: flex-start;
   gap: 20px;
   padding: 22px 24px 18px;
   border-block-end: 1px solid var(--mx-line);
+  min-inline-size: 0;
+}
+.mx-dialog-head > :where(div, h2) {
+  min-inline-size: 0;
 }
 .mx-dialog-head h2 {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-2xl);
   font-family: var(--mx-emphasis);
   font-weight: 600;
   letter-spacing: -0.025em;
+  line-height: 1.35;
 }
 .mx-dialog-head p {
   margin: 7px 0 0;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
   line-height: 1.6;
@@ -502,16 +575,20 @@ html[data-color-scheme="light"] .mx-dialog {
   block-size: 28px;
   flex: none;
   place-items: center;
-  margin: -6px -6px 0 0;
+  margin-block: -6px 0;
+  margin-inline: 0 -6px;
   border-radius: var(--orchestra-radius-sm);
   color: var(--mx-dim);
   transition:
     background var(--orchestra-duration-fast) var(--orchestra-ease-out),
     color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.mx-dialog-head .mx-link:has(> svg:only-child):hover {
+.mx-dialog-head .mx-link:has(> svg:only-child):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
+}
+.mx-dialog-head .mx-link:has(> svg:only-child):active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .mx-dialog-head .mx-link:has(> svg:only-child):focus-visible {
   outline-offset: 0;
@@ -520,19 +597,37 @@ html[data-color-scheme="light"] .mx-dialog {
   padding: 22px 24px;
   overflow: auto;
   min-block-size: 0;
+  min-inline-size: 0;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+  scrollbar-width: thin;
 }
 .mx-dialog-foot {
   display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   gap: 8px;
   padding: 14px 24px;
   border-block-start: 1px solid var(--mx-line);
   background: var(--mx-soft);
+  min-inline-size: 0;
+}
+.mx-dialog-foot > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.mx-dialog-foot .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .mx-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 17px;
+  min-inline-size: 0;
 }
 .mx-field {
   display: flex;
@@ -544,6 +639,8 @@ html[data-color-scheme="light"] .mx-dialog {
 .mx-field > span {
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .mx-field input,
 .mx-field select,
@@ -560,6 +657,8 @@ html[data-color-scheme="light"] .mx-dialog {
   font-family: inherit;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
+  box-sizing: border-box;
+  max-inline-size: 100%;
 }
 .mx-field textarea {
   block-size: auto;
@@ -567,6 +666,7 @@ html[data-color-scheme="light"] .mx-dialog {
   resize: vertical;
   font-size: var(--orchestra-font-size-md);
   line-height: 1.6;
+  max-inline-size: 100%;
 }
 /* Code, commands, JSON and env values opt out of spellcheck, and only those get monospace. */
 .mx-field textarea[spellcheck="false"] {
@@ -579,17 +679,61 @@ html[data-color-scheme="light"] .mx-dialog {
 .mx-field select:focus {
   border-color: var(--mx-blue);
 }
+.mx-field :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), textarea, select):focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
 .mx-field option {
   background: var(--mx-modal);
   color: var(--mx-strong);
 }
+@media (max-width: 520px) {
+  :where(.mx-dialog) .mx-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.mx-dialog) :is(.mx-dialog-head, .mx-dialog-body, .mx-dialog-foot) {
+    padding-inline: 16px;
+  }
+}
+/* Simple editor forms become the only scroll owner when height is scarce. */
+@media (max-height: 480px) {
+  .mx-dialog:is(.cicd-dialog, .env-dialog, .orchestra-mcp-dialog, .schedule-dialog, .ws-dialog, .providers-dialog,
+    .plugins-dialog, .shortcuts-dialog) {
+    --mx-dialog-height: calc(100dvh - 24px);
+    & > form,
+    & [data-slot="dialog-content"] > form {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-padding-block: 12px;
+    }
+    & form > .mx-dialog-body {
+      flex: none;
+      overflow: visible;
+    }
+  }
+}
+/* Direct native dialogs can scroll as one surface when a fixed head and foot
+   would leave no usable body. Specialized form owners retain their scroll contract. */
+@media (max-height: 480px) {
+  dialog.mx-dialog:where(:has(> .mx-dialog-body):not(.wf-ndv)) {
+    max-block-size: calc(100dvh - 24px);
+    overflow: auto;
+  }
+  :where(dialog.mx-dialog:has(> .mx-dialog-body):not(.wf-ndv)) > .mx-dialog-body {
+    flex: none;
+    overflow: visible;
+  }
+}
+
 .mx-menu {
-  min-inline-size: 180px;
+  min-inline-size: min(180px, calc(100vw - 24px));
   padding: 5px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-modal);
   box-shadow: var(--mx-pop-shadow);
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 24px);
 }
 .mx-menu button {
   display: flex;
@@ -603,9 +747,26 @@ html[data-color-scheme="light"] .mx-dialog {
   font-size: var(--orchestra-font-size-sm);
   text-align: start;
   cursor: pointer;
+  min-inline-size: 0;
+  min-block-size: 30px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.5;
 }
-.mx-menu button:hover {
+.mx-menu button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
+}
+.mx-menu button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.mx-menu button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.mx-menu button:disabled {
+  cursor: default;
+  opacity: 0.5;
 }
 .mx-menu button.danger {
   color: var(--mx-bad);

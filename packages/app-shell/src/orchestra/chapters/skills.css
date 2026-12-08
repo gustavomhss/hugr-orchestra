@@ -1,4 +1,7 @@
 /* Skills uses the chapter kit's cards and float dialog; these rules only arrange their content. */
+[data-mx-page="orchestra-skills"] > .mx-inner {
+  container: skills-catalog / inline-size;
+}
 .skills-catalog-toolbar {
   display: flex;
   flex-direction: column;
@@ -7,6 +10,7 @@
 }
 .skills-catalog-toolbar .mx-toolbar {
   margin: 0;
+  min-inline-size: 0;
 }
 .skills-catalog-toolbar .mx-search {
   flex: 1;
@@ -28,6 +32,10 @@
 }
 .skills-source-filter {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -40,7 +48,7 @@
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
   cursor: pointer;
 }
-.skills-source-filter:hover {
+.skills-source-filter:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
@@ -48,6 +56,9 @@
   border-color: var(--mx-line);
   background: var(--mx-soft);
   color: var(--mx-strong);
+}
+.skills-source-filter:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .skills-source-filter:disabled {
   opacity: 0.55;
@@ -65,10 +76,13 @@
   font-variant-numeric: tabular-nums;
 }
 .skills-source-count {
+  flex: none;
   min-inline-size: 1ch;
   text-align: end;
 }
 .skills-results {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-start: auto;
 }
 .orchestra-skills-grid {
@@ -164,12 +178,16 @@
 .skills-dialog-frame,
 .orchestra-skills-dialog form {
   display: flex;
+  min-inline-size: 0;
   min-block-size: 0;
   flex-direction: column;
   margin: 0;
 }
 .skills-dialog-frame {
-  max-block-size: calc(100dvh - 66px);
+  max-block-size: calc(var(--mx-dialog-height, calc(100dvh - 64px)) - 2px);
+}
+.skills-dialog-frame > form {
+  flex: 1 1 auto;
 }
 .orchestra-skills-dialog .mx-dialog-head,
 .orchestra-skills-dialog .mx-dialog-foot,
@@ -197,6 +215,7 @@
   border-block-end: 1px solid var(--mx-line);
 }
 .skills-reader-label {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
 }
@@ -231,6 +250,7 @@
 .orchestra-skills-dialog .skills-reader-content [data-component="markdown"] :is(h3, h4, h5, h6) {
   font-size: var(--orchestra-font-size-lg);
 }
+/* The shared Markdown renderer owns table layout; this reader only sets its type scale. */
 .skills-reader-content [data-component="markdown"] table {
   font-size: inherit;
 }
@@ -259,7 +279,7 @@
   outline: 2px solid var(--orchestra-accent);
   outline-offset: 2px;
 }
-@media (max-width: 640px) {
+@container skills-catalog (max-width: 600px) {
   .skills-catalog-toolbar .mx-toolbar {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -274,11 +294,31 @@
   .skills-results {
     margin-inline-start: 0;
   }
+}
+@media (max-width: 640px) {
   .orchestra-skills-dialog[data-mode="read"] {
     inline-size: calc(100vw - 32px);
   }
   .skills-reader-toolbar,
   .orchestra-skills-dialog .mx-dialog-body {
     padding: 18px 20px;
+  }
+}
+@media (max-height: 480px) {
+  .orchestra-skills-dialog {
+    --mx-dialog-height: calc(100dvh - 24px);
+  }
+  .skills-dialog-frame {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  .skills-dialog-frame > form,
+  .orchestra-skills-dialog .mx-dialog-body {
+    flex: none;
+    overflow: visible;
+  }
+  .skills-reader-source {
+    min-block-size: min(180px, 40dvh);
   }
 }

@@ -4,13 +4,16 @@
   --card-pad-l: 10px;
 
   width: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   position: relative;
   background: transparent;
   border: none;
   border-radius: var(--radius-md);
-  padding: var(--card-pad-y) var(--card-pad-r) var(--card-pad-y) var(--card-pad-l);
+  padding-block: var(--card-pad-y);
+  padding-inline: var(--card-pad-l) var(--card-pad-r);
 
   /* text-14-regular */
   font-family: var(--font-family-sans);
@@ -39,10 +42,9 @@
   &::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: var(--card-line-pad);
-    bottom: var(--card-line-pad);
-    width: 2px;
+    inset-inline-start: 0;
+    inset-block: var(--card-line-pad);
+    inline-size: 2px;
     border-radius: 2px;
     background-color: var(--card-accent);
   }
@@ -50,11 +52,14 @@
   :where([data-card="title"], [data-slot="card-title"]) {
     color: var(--v2-text-text-base);
     font-weight: var(--font-weight-medium);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   :where([data-slot="card-title"]) {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    min-inline-size: 0;
     gap: var(--card-gap);
   }
 
@@ -89,7 +94,8 @@
   }
 
   :where([data-card="actions"], [data-slot="card-actions"]) {
-    padding-left: var(--card-indent);
+    padding-inline-start: var(--card-indent);
+    min-inline-size: 0;
   }
 }
 

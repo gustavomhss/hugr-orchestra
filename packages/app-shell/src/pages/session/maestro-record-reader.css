@@ -96,15 +96,22 @@
 }
 .maestro-record-source {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 6px;
   margin-inline-start: auto;
   font-size: var(--orchestra-font-size-xs);
   text-align: start;
 }
-.maestro-record-source:hover {
+.maestro-record-source:hover:where(:not(:disabled, [aria-disabled="true"])) {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.maestro-record-source:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+  border-radius: var(--orchestra-radius-xs);
 }
 .orchestra-governance-time {
   color: var(--mx-dim);
@@ -150,6 +157,7 @@
   padding-inline-start: 18px;
   color: var(--mx-dim);
 }
+.maestro-plan-section li { overflow-wrap: anywhere; }
 .maestro-plan-section li + li {
   margin-block-start: 6px;
 }
@@ -223,6 +231,15 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
+.orchestra-governance-details summary:hover,
+.orchestra-governance-output summary:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.orchestra-governance-details summary:active,
+.orchestra-governance-output summary:active {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-governance-workspace summary::-webkit-details-marker {
   display: none;
 }
@@ -243,6 +260,8 @@
   gap: 16px;
 }
 .orchestra-governance-facts dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
@@ -297,6 +316,7 @@
 }
 .orchestra-governance-finding-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
 }

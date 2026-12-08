@@ -21,6 +21,12 @@
   gap: 14px;
 }
 
+.board-discussion-channels {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 4px 14px;
+}
+
 .board-discussion-toolbar {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -41,6 +47,9 @@
   cursor: pointer;
 }
 
+.board-discussion-channels button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--orchestra-text);
+}
 .board-discussion-channels button[aria-pressed="true"] {
   color: var(--orchestra-text);
   font-weight: 600;
@@ -96,7 +105,7 @@
   background: var(--mx-soft);
 }
 
-.board-discussion-record:hover {
+.board-discussion-record:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 .board-discussion-glyph {
@@ -113,6 +122,9 @@
   block-size: 18px;
   stroke: currentColor;
   stroke-width: 1.2;
+}
+.board-discussion-record:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .board-discussion-record-main {
   display: grid;
@@ -132,12 +144,15 @@
 
 .board-discussion-record-meta b,
 .board-discussion-comment b {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-text);
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
 }
 .board-discussion-record-meta time {
   margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
 }
 .board-discussion-excerpt {
   display: -webkit-box;
@@ -236,6 +251,8 @@
   padding-block: 6px;
 }
 .board-discussion-reader-head b {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-text);
   font-size: var(--orchestra-font-size-md);
 }
@@ -243,7 +260,8 @@
   margin-inline-start: auto;
 }
 .board-discussion-document {
-  max-block-size: min(var(--discussion-reader-height), 55vh);
+  max-block-size: min(var(--discussion-reader-height), 55dvh);
+  min-inline-size: 0;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -267,6 +285,10 @@
 .board-discussion-document code {
   font-family: var(--mx-mono);
   font-size: var(--orchestra-font-size-sm);
+}
+.board-discussion-channels button:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-discussion-older:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .board-discussion-channels button:focus-visible,
 .board-discussion-record:focus-visible,

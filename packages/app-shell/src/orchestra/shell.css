@@ -271,9 +271,11 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 .orchestra-navigation {
+  min-inline-size: 0;
   min-block-size: 0;
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   /* Rows scrolling under the brand or the profile card fade out instead of being cut; the padding lets the
      first and last rows rest clear of the fades. */
   padding-block: 8px 28px;
@@ -306,11 +308,14 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   position: relative;
 }
 
-.orchestra-nav-button:hover {
+.orchestra-nav-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-sidebar-hover-background);
   color: var(--orchestra-sidebar-hover-text);
 }
 
+.orchestra-nav-button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-nav-button:disabled {
   opacity: 0.5;
   cursor: default;
@@ -323,6 +328,9 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 /* A rounded pill inside the row, so the marker never meets the corner radius. */
+.orchestra-nav-button[aria-current="page"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed)), var(--orchestra-sidebar-active-background);
+}
 .orchestra-nav-button[aria-current="page"]::before {
   content: "";
   position: absolute;
@@ -364,6 +372,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 .orchestra-nav-button kbd {
+  flex: none;
   margin-inline-start: auto;
   padding-block: 1px;
   padding-inline: 5px;
@@ -392,6 +401,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 .orchestra-nav-group-chevron {
+  flex: none;
   inline-size: 12px;
   block-size: 12px;
   margin-inline-start: auto;
@@ -488,10 +498,14 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   flex-shrink: 0;
 }
 
-.orchestra-profile:hover {
+.orchestra-profile:hover:where(:not(:disabled, [aria-disabled="true"])) {
   border-color: var(--orchestra-sidebar-profile-hover-border);
 }
 
+.orchestra-profile:active:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: var(--orchestra-sidebar-profile-hover-border);
+  box-shadow: inset 0 0 0 1px var(--orchestra-overlay-pressed), var(--orchestra-sidebar-profile-shadow);
+}
 .orchestra-profile-avatar [data-slot="project-avatar-surface"] {
   inline-size: 100%;
   block-size: 100%;
@@ -540,6 +554,8 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 .orchestra-sidebar-footer {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-block: 1px 0;
   margin-inline: 10px;
   color: var(--orchestra-sidebar-footer);
@@ -550,10 +566,13 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 
 .orchestra-profile-menu {
   z-index: 40;
-  min-inline-size: 230px;
+  min-inline-size: min(230px, calc(100vw - 24px));
   max-inline-size: min(360px, calc(100vw - 24px));
-  max-block-size: min(340px, calc(100dvh - 96px));
+  max-block-size: min(340px, calc(100dvh - 24px), var(--kb-popper-content-available-height, 100dvh));
+  box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding-block: 6px;
   padding-inline: 6px;
   border: 1px solid var(--glass-border);
@@ -564,6 +583,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 .orchestra-profile-group {
+  overflow-wrap: anywhere;
   padding-block: 7px 3px;
   padding-inline: 9px;
   color: var(--v2-text-text-faint);
@@ -582,10 +602,13 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   cursor: pointer;
 }
 
-.orchestra-profile-item[data-highlighted] {
+.orchestra-profile-item[data-highlighted]:where(:not([data-disabled], [aria-disabled="true"])) {
   background: var(--v2-overlay-simple-overlay-hover);
 }
 
+.orchestra-profile-item:active:where(:not([data-disabled], [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-profile-item[data-disabled] {
   opacity: 0.5;
   cursor: default;
@@ -604,6 +627,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 .orchestra-profile-empty {
+  overflow-wrap: anywhere;
   margin-block: 0;
   margin-inline: 0;
   padding-block: 9px;

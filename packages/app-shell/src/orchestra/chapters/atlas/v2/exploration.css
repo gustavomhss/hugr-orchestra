@@ -163,6 +163,7 @@
 }
 .atv-explorer-search {
   display: flex;
+  min-inline-size: 0;
   flex: 1;
   flex-direction: column;
   min-block-size: 0;
@@ -172,11 +173,13 @@
   padding: 17px 18px 14px;
 }
 .atv-explorer-search > header h2 {
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--atv-control);
   font-weight: 600;
 }
 .atv-explorer-search > header p {
+  overflow-wrap: anywhere;
   margin-block-start: 3px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
@@ -198,6 +201,8 @@
 }
 .atv-explorer-search-proof {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 8px;
@@ -222,6 +227,7 @@
 }
 .atv-relation-endpoint {
   display: grid;
+  min-inline-size: 0;
   grid-template-columns: minmax(0, 1fr) auto;
   inline-size: 100%;
   gap: 4px 8px;
@@ -239,6 +245,8 @@
 }
 .atv-relation-endpoint code {
   grid-column: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atv-relation-endpoint .wf-ic {
@@ -267,6 +275,8 @@
 }
 .atv-relation-row > span {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   flex-basis: 100%;
   align-items: center;
   flex-wrap: wrap;
@@ -279,10 +289,12 @@
   overflow-wrap: anywhere;
 }
 .atv-relation-row small {
+  overflow-wrap: anywhere;
   font-size: var(--atv-meta);
 }
 .atv-relation-witnesses {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 12px 0 0;
   padding: 0;
@@ -290,13 +302,18 @@
 }
 .atv-relation-witnesses li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: 5px;
   padding: 11px 12px;
   border-inline-start: 2px solid var(--atv-line-strong);
-  border-radius: 0 var(--orchestra-radius-sm) var(--orchestra-radius-sm) 0;
+  border-start-end-radius: var(--orchestra-radius-sm);
+  border-end-end-radius: var(--orchestra-radius-sm);
   background: var(--atv-canvas);
 }
 .atv-relation-witnesses button {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 0;
   border: 0;
   background: none;
@@ -308,6 +325,9 @@
 }
 .atv-relation-witnesses li > span {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 6px;
   color: var(--mx-dim);
@@ -333,6 +353,8 @@
 }
 .atv-object-relations summary h3 {
   flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
 }
 .atv-object-relations summary > span {

@@ -80,3 +80,12 @@ export const AllExamples = {
     </div>
   ),
 }
+
+export const NarrowWidth = {
+  render: () => (
+    <div style={{ width: "92px", display: "grid", gap: "12px" }}>
+      <KeybindV2 keys={["Ctrl", "Shift", "Page Down"]} />
+      <KeybindV2 keys={["Alt", "Shift", "Page Up"]} variant="ghost" />
+    </div>
+  ),
+}

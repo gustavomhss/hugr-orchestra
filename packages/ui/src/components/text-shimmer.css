@@ -108,6 +108,7 @@
 
   [data-component="text-shimmer"] [data-slot="text-shimmer-char-shimmer"] {
     animation: none !important;
+    opacity: 0 !important;
     color: inherit;
     -webkit-text-fill-color: currentColor;
     background-image: none;

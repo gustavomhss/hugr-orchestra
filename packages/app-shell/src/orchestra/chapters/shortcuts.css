@@ -3,8 +3,25 @@
    container defaults would otherwise win on size and paint). */
 .shortcuts-keys {
   display: inline-flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   gap: 6px;
+}
+
+[data-shortcut-id].mx-row {
+  flex-wrap: wrap;
+}
+[data-shortcut-id].mx-row > .mx-grow {
+  flex: 1 1 160px;
+}
+[data-shortcut-id].mx-row > .mx-btn,
+.shortcuts-keys > kbd {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .shortcuts-ic {
@@ -21,7 +38,7 @@
 [data-component="dialog-v2"] [data-slot="dialog-container"].shortcuts-dialog {
   align-items: stretch;
   inline-size: min(680px, calc(100vw - 48px));
-  max-block-size: calc(100vh - 64px);
+  max-block-size: var(--mx-dialog-height, calc(100dvh - 64px));
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xl);
   background: var(--mx-modal);
@@ -37,18 +54,19 @@
   flex-direction: column;
   inline-size: 100%;
   min-block-size: 0;
-  max-block-size: calc(100vh - 66px);
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   margin: 0;
 }
 
 .shortcuts-dialog .shortcuts-close {
   display: grid;
+  flex: none;
   place-items: center;
-  inline-size: 20px;
-  block-size: 20px;
-  margin-block-start: -2px;
-  margin-inline-end: -2px;
-  border-radius: var(--orchestra-radius-xs);
+  inline-size: 28px;
+  block-size: 28px;
+  margin-block-start: -6px;
+  margin-inline-end: -6px;
+  border-radius: var(--orchestra-radius-sm);
 }
 
 body:has(.shortcuts-dialog) [data-component="dialog-overlay"] {

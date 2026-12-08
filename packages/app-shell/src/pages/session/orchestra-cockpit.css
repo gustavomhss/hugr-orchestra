@@ -33,6 +33,7 @@
 
 .orchestra-cockpit [data-slot="activity-filter"] {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding-inline: 11px;
 }
@@ -44,6 +45,12 @@
   font-size: var(--orchestra-font-size-sm);
 }
 
+.orchestra-cockpit [data-slot="activity-filter"] button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-hover);
+}
+.orchestra-cockpit [data-slot="activity-filter"] button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-cockpit [data-slot="activity-filter"] [aria-pressed="true"] {
   color: var(--orchestra-accent);
 }
@@ -169,8 +176,11 @@ body[data-new-layout] [data-session-layout="surface"] .orchestra-cockpit [data-s
   cursor: pointer;
 }
 
-.orchestra-cockpit button[data-slot="activity-row"]:hover {
+.orchestra-cockpit button[data-slot="activity-row"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
+}
+.orchestra-cockpit button[data-slot="activity-row"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 
 .orchestra-cockpit [data-slot="activity-mark"] {

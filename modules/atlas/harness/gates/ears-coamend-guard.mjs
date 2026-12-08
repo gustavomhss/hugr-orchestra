@@ -11,15 +11,16 @@
 //   • NO CORPUS (empty tree — the `gate-directory` fitness probe copies `harness/` alone): the working
 //     tree read finds zero REQ blocks and this FAILS before it ever looks for git. That is the sibling
 //     behaviour every gate here has, and it is what makes this file a real gate.
-//   • NO BASE (shallow clone / detached history / `origin/master` absent): under CI this FAILS — a diff
-//     gate that green-passes because it could not fetch history is misconfigured, not satisfied
-//     (`ci.yml` sets `fetch-depth: 0` precisely so this branch is never taken on a real PR). Run locally
-//     off CI with a corpus present but no resolvable base, it prints SKIPPED and exits 0: there is genuinely
-//     no delta to judge, and the LOGIC is proven by the pure-core teeth regardless of git.
+//   • NO BASE (shallow clone / detached history / PR-base or default-branch refs absent): under CI this
+//     FAILS — a diff gate that green-passes because it could not fetch history is misconfigured, not
+//     satisfied (`ci.yml` sets `fetch-depth: 0` precisely so this branch is never taken on a real PR).
+//     Run locally off CI with a corpus present but no resolvable base, it prints SKIPPED and exits 0: there
+//     is genuinely no delta to judge, and the LOGIC is proven by the pure-core teeth regardless of git.
 //
-// Base is `git merge-base origin/master HEAD` (the fork point of a PR branch; on master itself it is HEAD,
-// so the diff is empty and the gate is a no-op). Overridable by `EARS_COAMEND_BASE` for the git teeth, and
-// the repo ROOT by `EARS_COAMEND_ROOT`, the same seams the sibling gates expose.
+// Base discovery first honors GitHub's PR base (`GITHUB_BASE_REF`), then the remote default (`origin/HEAD`),
+// then the repository's supported default-branch names (`origin/dev`, `origin/main`, `origin/master`).
+// The first resolvable merge-base wins. `EARS_COAMEND_BASE` remains an explicit commit/ref override for
+// deterministic qualification and git teeth; `EARS_COAMEND_ROOT` overrides the repo ROOT.
 //
 // STATED LIMIT (not a bug — the honest boundary): the base is read at the CURRENT filenames. A commit that
 // RENAMES a requirement file AND changes a clause in it reads those REQs as new (absent at base) and skips
@@ -39,15 +40,33 @@ const REQ_DIR = join(ROOT, "docs", "requirements")
 
 /** Strict Git reads; only default base discovery retains the local missing-base policy. */
 function git(args) {
-  return execFileSync("git", ["--no-replace-objects", "-C", ROOT, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+  return execFileSync("git", ["--no-replace-objects", "-C", ROOT, ...args], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  })
+}
+
+function defaultBaseRefs() {
+  const githubBase = process.env.GITHUB_BASE_REF?.trim()
+  return [
+    githubBase ? `origin/${githubBase}` : null,
+    "origin/HEAD",
+    "origin/dev",
+    "origin/main",
+    "origin/master",
+  ].filter((ref, index, refs) => ref !== null && refs.indexOf(ref) === index)
 }
 
 function defaultBase() {
-  try {
-    return git(["merge-base", "origin/master", "HEAD"]).trim() || null
-  } catch {
-    return null
+  for (const ref of defaultBaseRefs()) {
+    try {
+      const sha = git(["merge-base", ref, "HEAD"]).trim()
+      if (sha) return { ref, sha }
+    } catch {
+      // Try the next declared base ref. CI remains fail-closed if none resolve.
+    }
   }
+  return null
 }
 
 /** The REQ-owner corpus files that exist in the working tree, relative to the current Atlas root. */
@@ -88,7 +107,9 @@ function revisionCorpus(base, files) {
       return git(["show", `${source.revision}:${path}`])
     }, files)
     if (corpus.size === 0) {
-      console.log(`ears-coamend-guard: FIRST-IMPORT / NEW-CORPUS — no prior REQ blocks at ${source.revision.slice(0, 8)}; new requirements have no amendments to compare.`)
+      console.log(
+        `ears-coamend-guard: FIRST-IMPORT / NEW-CORPUS — no prior REQ blocks at ${source.revision.slice(0, 8)}; new requirements have no amendments to compare.`,
+      )
     }
     return corpus
   } catch (error) {
@@ -96,7 +117,9 @@ function revisionCorpus(base, files) {
       console.log(`ears-coamend-guard: FIRST-IMPORT — Atlas absent at valid base ${base}; current requirements are new.`)
       return new Map()
     }
-    console.error(`ears-coamend-guard: FAIL — cannot read base corpus: ${error instanceof Error ? error.message : String(error)}`)
+    console.error(
+      `ears-coamend-guard: FAIL — cannot read base corpus: ${error instanceof Error ? error.message : String(error)}`,
+    )
     process.exit(1)
   }
 }
@@ -119,12 +142,16 @@ if (head.size === 0) {
 }
 
 // ── (2) base resolution ──────────────────────────────────────────────────────────────────────────────
-const base = (process.env.EARS_COAMEND_BASE ?? defaultBase()) || null
+const explicitBase = process.env.EARS_COAMEND_BASE?.trim()
+const discoveredBase = explicitBase ? { ref: "EARS_COAMEND_BASE", sha: explicitBase } : defaultBase()
+const base = discoveredBase?.sha ?? null
 if (base === null) {
   if (process.env.CI) {
     console.error(
-      "ears-coamend-guard: FAIL — could not resolve a base (git merge-base origin/master HEAD). " +
-        "On CI this means the checkout is shallow; set actions/checkout fetch-depth: 0 so the diff has history.",
+      "ears-coamend-guard: FAIL — could not resolve a merge base against " +
+        `${defaultBaseRefs().join(", ")}. ` +
+        "Ensure the PR base/default branch ref and full history are fetched (actions/checkout fetch-depth: 0), " +
+        "or set EARS_COAMEND_BASE explicitly.",
     )
     process.exit(1)
   }
@@ -155,5 +182,6 @@ if (violations.length > 0) {
   process.exit(1)
 }
 console.log(
-  `ears-coamend-guard: OK — ${head.size} REQ blocks; every normative-clause changed since ${base.slice(0, 8)} co-amended its EARS phrase.`,
+  `ears-coamend-guard: OK — ${head.size} REQ blocks; every normative-clause changed since ${base.slice(0, 8)} ` +
+    `co-amended its EARS phrase (base: ${discoveredBase.ref}).`,
 )

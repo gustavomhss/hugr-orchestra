@@ -110,7 +110,8 @@
     height: 24px;
     padding: 0 8px;
     &[data-icon] {
-      padding: 0 12px 0 4px;
+      padding-block: 0;
+      padding-inline: 4px 12px;
     }
 
     font-size: var(--font-size-small);
@@ -131,7 +132,8 @@
     line-height: 28px;
     padding: 0 6px;
     &[data-icon] {
-      padding: 0 12px 0 4px;
+      padding-block: 0;
+      padding-inline: 4px 12px;
     }
 
     font-size: var(--font-size-small);
@@ -150,7 +152,8 @@
     padding: 6px 12px;
 
     &[data-icon] {
-      padding: 0 12px 0 8px;
+      padding-block: 0;
+      padding-inline: 8px 12px;
     }
 
     gap: 8px;
@@ -166,6 +169,11 @@
 
   &:focus {
     outline: none;
+  }
+
+  &:focus-visible:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+    outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+    outline-offset: -2px;
   }
 }
 

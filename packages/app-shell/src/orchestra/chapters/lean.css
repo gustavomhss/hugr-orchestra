@@ -6,6 +6,9 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
+.lean-page {
+  container: lean-metrics / inline-size;
+}
 .lean-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -41,7 +44,9 @@
   min-inline-size: 0;
 }
 .lean-caption p {
+  min-inline-size: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .lean-table thead th {
   color: var(--mx-dim);
@@ -79,7 +84,8 @@
 }
 .lean-detail h3 {
   margin: 0;
-  font: var(--orchestra-font-size-sm) var(--mx-emphasis);
+  overflow-wrap: anywhere;
+  font: 600 var(--orchestra-font-size-lg) / 1.4 var(--mx-emphasis);
 }
 .lean-executions {
   padding: 0;
@@ -128,8 +134,10 @@
 }
 .lean-caption {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   margin: 12px 0 28px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
@@ -137,7 +145,8 @@
 }
 .lean-category {
   margin: 0;
-  inline-size: 160px;
+  inline-size: min(160px, 100%);
+  min-inline-size: 0;
 }
 .lean-notice {
   color: var(--mx-dim);
@@ -145,7 +154,9 @@
   line-height: 1.6;
 }
 .lean-table-wrap {
+  min-inline-size: 0;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 .lean-table {
   inline-size: 100%;
@@ -182,12 +193,24 @@
   align-items: center;
   gap: 10px;
   inline-size: 100%;
+  min-inline-size: 0;
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   text-align: start;
   font-size: var(--orchestra-font-size-md);
 }
+.lean-item:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--mx-blue);
+}
+.lean-item:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.lean-item:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--orchestra-radius-sm);
+}
 .lean-item .mx-mark {
+  flex: none;
   inline-size: 28px;
   block-size: 28px;
   color: var(--mx-dim);
@@ -222,10 +245,16 @@
   outline: 2px solid var(--mx-blue);
   outline-offset: 3px;
 }
-@media (max-width: 900px) {
+@container lean-metrics (max-width: 740px) {
   .lean-summary {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 20px;
+  }
+}
+@container lean-metrics (max-width: 320px) {
+  .lean-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }
 @media (max-width: 600px) {
@@ -233,10 +262,11 @@
     inline-size: calc(100% - 32px);
     padding-block: 24px;
   }
-  [data-mx-page="orchestra-lean"] .mx-heading,
-  .lean-caption {
+  [data-mx-page="orchestra-lean"] .mx-heading {
     flex-wrap: wrap;
   }
+}
+@container lean-metrics (max-width: 600px) {
   .lean-summary {
     padding: 18px;
   }
@@ -250,5 +280,9 @@
   }
   .lean-item .mx-mark {
     display: none;
+  }
+  .lean-toolbar > .mx-search {
+    flex: 1 1 180px;
+    max-inline-size: none;
   }
 }

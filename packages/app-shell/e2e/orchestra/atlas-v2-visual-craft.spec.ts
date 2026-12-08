@@ -105,7 +105,31 @@ test("Atlas keeps selection depth attached to memory and screen identities @prod
     await expect(backend).toHaveAttribute("aria-pressed", "true")
     await expect(backend).not.toHaveCSS("box-shadow", "none")
     await expect(other).toHaveCSS("box-shadow", "none")
-    await other.click()
+    await other.hover()
+    const otherBounds = await other.boundingBox()
+    expect(otherBounds).not.toBeNull()
+    // Resolve the token through the browser: palettes may supply hex while
+    // computed background-color is serialized as rgb()/rgba().
+    const pressedColor = await other.evaluate((element) => {
+      const probe = document.createElement("span")
+      probe.style.cssText = "display:none;background-color:var(--orchestra-overlay-pressed)"
+      element.append(probe)
+      try {
+        return getComputedStyle(probe).backgroundColor
+      } finally {
+        probe.remove()
+      }
+    })
+    expect(pressedColor).not.toBe("rgba(0, 0, 0, 0)")
+    await page.mouse.down()
+    try {
+      await expect(other).toHaveCSS("background-color", pressedColor)
+      await expect(backend).toHaveAttribute("aria-pressed", "true")
+      await expect(backend).not.toHaveCSS("box-shadow", "none")
+      expect(await other.boundingBox()).toEqual(otherBounds)
+    } finally {
+      await page.mouse.up()
+    }
     await expect(other).toHaveAttribute("aria-pressed", "true")
     await expect(other).not.toHaveCSS("box-shadow", "none")
     await expect(backend).toHaveCSS("box-shadow", "none")

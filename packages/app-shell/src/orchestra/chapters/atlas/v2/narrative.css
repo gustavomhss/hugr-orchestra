@@ -38,6 +38,7 @@
 }
 .atn-header p,
 .atn-flow-header p {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xl);
   line-height: 1.65;
@@ -59,12 +60,15 @@
 }
 .atn-section-heading {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   margin-block: 34px 14px;
 }
 .atn-section-heading h2 {
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
 }
@@ -88,7 +92,7 @@
   cursor: pointer;
   color: var(--mx-strong);
 }
-.atn-guide:hover {
+.atn-guide:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 .atn-guide,
@@ -97,8 +101,8 @@
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.atn-guide:active,
-.atn-step-nav > button:active {
+.atn-guide:active:where(:not(:disabled, [aria-disabled="true"])),
+.atn-step-nav > button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
 .atn-guide > span:not(.atn-ordinal):not(.atn-count) {
@@ -108,10 +112,12 @@
   min-inline-size: 0;
 }
 .atn-guide strong {
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
 }
 .atn-guide small {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
 }
@@ -121,6 +127,8 @@
   font: 400 var(--orchestra-font-size-sm) / 1.6 var(--mx-mono);
 }
 .atn-ordinal {
+  flex: none;
+  font-variant-numeric: tabular-nums;
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-sm) / 1 var(--mx-mono);
 }
@@ -130,6 +138,7 @@
   white-space: nowrap;
 }
 .atn-empty {
+  overflow-wrap: anywhere;
   padding: 28px 10px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-lg);
@@ -158,12 +167,14 @@
 }
 .atn-step-nav {
   display: flex;
+  min-inline-size: 0;
   flex-direction: column;
   gap: var(--atv-small);
   align-self: start;
 }
 .atn-step-nav > button {
   display: flex;
+  min-inline-size: 0;
   align-items: baseline;
   gap: 14px;
   text-align: start;
@@ -175,7 +186,7 @@
   min-block-size: var(--atv-touch-height);
   padding: var(--atv-gap);
 }
-.atn-step-nav > button:hover {
+.atn-step-nav > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
@@ -188,6 +199,7 @@
 .atn-step-nav > button[aria-current="step"] > span {
   color: var(--mx-blue);
 }
+.atlas-v2 .atn-guide:focus-visible,
 .atlas-v2 .atn-step-nav > button:focus-visible {
   outline-offset: calc(-1 * var(--atv-tight));
 }
@@ -195,6 +207,8 @@
   font: 400 var(--atv-meta) / 1.6 var(--mx-mono);
 }
 .atn-step-nav strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
 }
 .atn-step-content {
@@ -202,18 +216,22 @@
   max-inline-size: 800px;
 }
 .atn-step-content h2 {
+  overflow-wrap: anywhere;
   margin-block: 12px 18px;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-3xl) / 1.25 var(--mx-emphasis);
   letter-spacing: -0.025em;
 }
 .atn-step-explanation {
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-xl);
   line-height: 1.75;
   max-inline-size: 68ch;
 }
 .atn-object-source {
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   margin-block: var(--atv-section-gap) var(--atv-inset);
   padding: var(--atv-gutter);
   border: 1px solid var(--mx-line);
@@ -258,6 +276,8 @@
 }
 .atn-reading summary {
   display: flex;
+  gap: var(--atv-gap);
+  overflow-wrap: anywhere;
   justify-content: space-between;
   align-items: center;
   padding-block: 14px;
@@ -275,6 +295,8 @@
   margin: 0;
 }
 .atn-reading dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atn-reading dd {
@@ -291,12 +313,14 @@
 }
 .atn-step-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   padding-block-start: 12px;
 }
 .atn-step-controls > span {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-sm) var(--mx-mono);
 }
@@ -323,6 +347,9 @@
   border-radius: var(--orchestra-radius-md);
 }
 .atn-import textarea {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: 200px;
   font-family: var(--mx-mono);
   font-size: var(--orchestra-font-size-sm);
@@ -342,8 +369,11 @@
   }
   .atn-step-nav {
     display: flex;
+    min-inline-size: 0;
     flex-direction: row;
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
     padding-block-end: 7px;
   }
   .atn-step-nav > button {
@@ -355,4 +385,9 @@
   .atn-count {
     display: none;
   }
+}
+@container atlas-narrative (max-width: 440px) {
+  .atn-reading dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .atn-reading dd { margin-block-end: 8px; }
+  .atn-step-controls { gap: 8px; }
 }

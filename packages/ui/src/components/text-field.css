@@ -1,5 +1,6 @@
 [data-component="input"] {
   width: 100%;
+  min-inline-size: 0;
 
   [data-slot="input-input"] {
     width: 100%;
@@ -29,6 +30,9 @@
     gap: 8px;
 
     [data-slot="input-label"] {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
       color: var(--text-weak);
 
       /* text-12-medium */
@@ -45,6 +49,8 @@
       align-items: start;
       justify-content: space-between;
       width: 100%;
+      min-inline-size: 0;
+      box-sizing: border-box;
       padding-inline-end: 4px;
 
       border-radius: var(--radius-md);
@@ -119,7 +125,18 @@
       }
     }
 
+    [data-slot="input-description"] {
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
+      color: var(--text-weak);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-small);
+      line-height: var(--line-height-normal);
+    }
+
     [data-slot="input-error"] {
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
       color: var(--text-on-critical-base);
 
       /* text-12-medium */
