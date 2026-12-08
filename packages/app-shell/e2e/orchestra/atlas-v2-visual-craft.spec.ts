@@ -129,3 +129,50 @@ test("Atlas keeps selection depth attached to memory and screen identities @prod
     await fixture.dispose()
   }
 })
+
+
+test("Atlas query and revision comparison retain primary reading surfaces and selection identity @production-channel", async ({ page }, info) => {
+  if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+  expect(info.config.metadata.bundle).toBe("production")
+  const variant = { width: 1440, height: 900, theme: "light" as const }
+  await page.setViewportSize({ width: variant.width, height: variant.height })
+  const fixture = await setupSyntheticAtlas(page, variant.theme)
+  const h = createCaptureHarness(page, info, fixture, variant)
+  let completed = false
+  try {
+    await h.go("queries")
+    const query = h.surface("queries-workspace")
+    await expect(query.locator(".atv-query-composer")).not.toHaveCSS("box-shadow", "none")
+    await query.getByRole("button", { name: "Executar leitura", exact: true }).click()
+    const answer = query.locator(".atv-answer")
+    await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
+    await expect(answer.locator(`button[data-fact-key="${SYNTHETIC.fact}"]`)).toBeVisible()
+    await expect(answer).not.toHaveCSS("box-shadow", "none")
+    await h.capture("query-reading-depth", answer)
+    await h.go("explore", { surface: "changes", impact: SYNTHETIC.anchor })
+    const impact = h.surface("impact-workspace")
+    await impact.getByLabel("Base", { exact: true }).fill(SYNTHETIC.base)
+    await impact.getByLabel("Destino", { exact: true }).fill(SYNTHETIC.head)
+    await impact.getByLabel("Origem da mudança", { exact: true }).fill(SYNTHETIC.scope)
+    await impact.getByRole("button", { name: "Comparar revisões", exact: true }).click()
+    const objects = impact.getByRole("list", { name: "Objetos incluídos na comparação", exact: true })
+    await expect(objects.getByRole("listitem")).toHaveCount(6)
+    const consumer = objects.getByRole("button").filter({ has: page.locator("code").filter({ hasText: SYNTHETIC.consumer }) })
+    await consumer.click()
+    await expect(consumer).toHaveAttribute("aria-current", "true")
+    await expect(consumer).not.toHaveCSS("box-shadow", "none")
+    const detail = impact.getByRole("complementary", { name: "Motivo e evidência da inclusão", exact: true })
+    await expect(detail.locator(".ati-witness-revision")).toHaveText(SYNTHETIC.base.slice(0, 12))
+    await expect(detail.locator(".ati-path")).toContainText(SYNTHETIC.consumer)
+    await expect(detail.locator(".ati-path")).toContainText(SYNTHETIC.anchor)
+    await expect(objects.locator(".ati-row:not([aria-current=true])").first()).toHaveCSS("box-shadow", "none")
+    h.identities({ comparison: "synthetic-impact-result", base: SYNTHETIC.base, head: SYNTHETIC.head, target: SYNTHETIC.scope })
+    await h.capture("impact-reading-depth", impact)
+    h.healthy(["query-reading-depth", "impact-reading-depth"])
+    completed = true
+  } finally {
+    await h.finish(completed)
+    await page.close()
+    await fixture.dispose()
+  }
+})

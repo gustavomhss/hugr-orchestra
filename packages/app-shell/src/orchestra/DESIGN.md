@@ -367,6 +367,15 @@ or the preparation decision. Interactive records can use `--mx-rim` and `--mx-po
 Keep shadows clear of adjacent content; internal metadata groups use fill, spacing and hairlines. These are
 local content treatments derived from existing tokens, with no additional backdrop filter or global palette.
 
+The visual craft follow-up applies the same elevation to query composition and results, operational cards,
+and selected agents, tasks, flow steps, proposal elements, screen and impact entries. An unselected list
+entry remains flat. Library cards lift on hover or keyboard focus and settle on press; passive context wells
+do not lift. Facts distinguish recorded candidate, held, drifted and retired states with quiet compact
+badges while ordinary authority labels remain text. Activity uses quiet chips only for actual active filters.
+Icon wells use the shared soft face and an inset hairline. Search uses one clear focus outline around the
+control; clipped evidence disclosures draw their ring inward. Preserve the existing map geometry, viewport
+breakpoints, semantic identities and action order. No decorative glows, new palette or nested glass.
+
 | Local tokens | Owner and concrete values | Material role |
 | --- | --- | --- |
 | `--atm-*` | `chapters/atlas/v2/knowledge-memory.css`: spacing 4/6/8/12/16/20/24px, 40px desktop and 44px touch controls, 28px avatars, 288px task list, 248px minimum agent group and 600px maximum; 1px line, 2px focus with 3px offset. | `--atm-surface` mixes 90% `--mx-modal` with `--mx-raised`; `--atm-list-surface` mixes 64% modal with `--mx-soft`. One frame contains selection and reading. |

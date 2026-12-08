@@ -99,6 +99,10 @@
 .atv-ownership-action-details[open] > :not(summary) {
   margin-block-start: var(--ato-small);
 }
+.atv-ownership-scope-details > summary:hover,
+.atv-ownership-action-details > summary:hover {
+  color: var(--mx-blue);
+}
 
 .atv-ownership-action-details {
   flex-basis: 100%;
@@ -240,6 +244,9 @@
   cursor: pointer;
 }
 
+.atv-document-origin > summary:hover {
+  color: var(--mx-blue);
+}
 .atv-document-origin[open] > :not(summary) {
   margin-block-start: var(--ato-small);
 }
