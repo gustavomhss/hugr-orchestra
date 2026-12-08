@@ -95,6 +95,11 @@ export function requestCancellationServer() {
     hostname: "127.0.0.1",
     port: 0,
     fetch: async (request) => {
+      // Streamable HTTP explicitly permits a request/response-only server. The SDK client treats 405
+      // as the expected signal that no standalone GET/SSE channel exists. Keeping this fixture POST-only
+      // isolates request cancellation and prevents an unrelated long-lived listener from owning teardown.
+      if (request.method === "GET") return new Response(null, { status: 405, headers: { allow: "POST, DELETE" } })
+
       const id = request.headers.get("mcp-session-id")
       const known = id ? sessions.get(id) : undefined
       if (request.method === "POST") {
@@ -123,8 +128,7 @@ export function requestCancellationServer() {
     state,
     observedAbort: observedAbort.promise,
     async [Symbol.asyncDispose]() {
-      // Server.close owns its attached transport. Closing the SDK endpoint first terminates the
-      // standalone SSE request; only then can Bun stop the HTTP listener without waiting on it.
+      // Server.close owns its attached transport. Close every MCP endpoint before the HTTP listener.
       const closed = await Promise.allSettled(Array.from(connections).map((connection, index) =>
         bounded(connection.server.close(), `MCP connection ${index + 1}`),
       ))
