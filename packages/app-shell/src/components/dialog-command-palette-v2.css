@@ -32,7 +32,7 @@
 
 .command-palette-v2-search {
   flex-shrink: 0;
-  padding: 6px;
+  padding: 8px;
 }
 
 .command-palette-v2-search [data-component="text-input-v2"] {
@@ -77,8 +77,8 @@
 .command-palette-v2-results {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 6px 6px 8px;
+  gap: 12px;
+  padding: 4px 8px 8px;
 }
 
 .command-palette-v2-group {
@@ -89,11 +89,11 @@
 
 .command-palette-v2-group-title {
   overflow-wrap: anywhere;
-  margin: 6px 0;
+  margin: 4px 0;
   padding: 0 12px;
   color: var(--v2-text-text-muted);
-  font-size: 13px;
-  font-weight: 440;
+  font-size: 12px;
+  font-weight: 530;
   line-height: 16px;
   letter-spacing: -0.04px;
   user-select: none;
@@ -115,8 +115,8 @@
   background: transparent;
   color: var(--v2-text-text-base);
   text-align: start;
-  cursor: default;
-  scroll-margin: 6px 0;
+  cursor: pointer;
+  scroll-margin-block: 6px;
 }
 
 .command-palette-v2-row[data-active] {
@@ -142,6 +142,8 @@
 }
 
 .command-palette-v2-row-icon {
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
   color: var(--v2-icon-icon-muted);
 }
@@ -182,6 +184,8 @@
 .command-palette-v2-meta {
   flex-shrink: 0;
   max-inline-size: 32%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .command-palette-v2-file-path {
@@ -217,13 +221,13 @@
   display: grid;
   min-height: 120px;
   place-items: center;
-  padding: 12px;
+  padding: 20px;
   text-align: center;
   overflow-wrap: anywhere;
   color: var(--v2-text-text-muted);
   font-size: 13px;
   font-weight: 440;
-  line-height: 16px;
+  line-height: 1.5;
   letter-spacing: -0.04px;
 }
 
@@ -241,7 +245,7 @@
   .command-palette-v2-row-text {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1px;
+    gap: 2px;
   }
 
   .command-palette-v2-title,
