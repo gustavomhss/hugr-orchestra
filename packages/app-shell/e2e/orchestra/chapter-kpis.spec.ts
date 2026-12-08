@@ -162,6 +162,12 @@ for (const scheme of ["dark", "light"] as const) {
     await model.hover()
     expect(await model.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(passiveBackground)
     await expect(models.last()).toHaveCSS("border-bottom-width", "0px")
+    const rankingBottomGap = await models.last().evaluate((element) => {
+      const card = element.closest(".home-block")!
+      return card.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom
+    })
+    expect(rankingBottomGap).toBeGreaterThanOrEqual(0)
+    expect(rankingBottomGap).toBeLessThanOrEqual(2)
     expect(requests.map((url) => [url.origin, url.pathname, url.searchParams.get("location[directory]")])).toEqual([
       [serverA, "/api/activity/session", directory],
     ])
