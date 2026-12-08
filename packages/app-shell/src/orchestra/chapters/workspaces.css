@@ -12,6 +12,14 @@
 .orchestra-workspaces .mx-heading > div {
   min-inline-size: 0;
 }
+.orchestra-workspaces .mx-grid > .mx-card[data-active="true"] {
+  border-color: color-mix(in srgb, var(--mx-blue) 42%, var(--mx-line));
+}
+.orchestra-workspaces .mx-card[data-active="true"] .mx-mark {
+  color: var(--mx-blue);
+  background: var(--mx-enabled);
+  border-color: color-mix(in srgb, var(--mx-blue) 34%, var(--mx-line));
+}
 .orchestra-workspaces .mx-card-top h3 {
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -20,6 +28,7 @@
 .orchestra-workspaces .mx-card-foot {
   flex-wrap: wrap;
   min-inline-size: 0;
+  gap: 8px;
 }
 .orchestra-workspaces :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge, .mx-heading .mx-btn) {
   max-inline-size: 100%;
