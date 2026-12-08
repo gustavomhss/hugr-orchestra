@@ -4,6 +4,7 @@
   display: flex;
   block-size: 100%;
   min-block-size: 0;
+  min-inline-size: 0;
   flex-direction: column;
   gap: 10px;
 }
@@ -20,6 +21,8 @@
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 4px;
   scrollbar-width: thin;
 }
 
@@ -41,6 +44,7 @@
 .orchestra-cockpit [data-slot="activity-filter"] button {
   min-block-size: 28px;
   padding-inline: 6px;
+  border-radius: var(--orchestra-radius-sm);
   color: var(--orchestra-task-meta);
   font-size: var(--orchestra-font-size-sm);
 }
@@ -53,6 +57,8 @@
 }
 .orchestra-cockpit [data-slot="activity-filter"] [aria-pressed="true"] {
   color: var(--orchestra-accent);
+  background: var(--orchestra-overlay-hover);
+  font-weight: 560;
 }
 
 body[data-new-layout] [data-session-layout="surface"] .orchestra-cockpit [data-component="tasks-panel"] {
@@ -79,8 +85,11 @@ body[data-new-layout]
 .orchestra-cockpit :is([data-slot="tasks-title"], [data-slot="activity-title"]) {
   margin: 0;
   color: var(--orchestra-task-title);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-lg);
   font-weight: 560;
+  line-height: 1.4;
 }
 
 .orchestra-cockpit [data-slot="tasks-count"] {
@@ -117,8 +126,10 @@ body[data-new-layout]
   display: flex;
   margin: 0;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   padding: 10px 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   border-block-end: 1px solid var(--orchestra-task-rule);
   color: var(--orchestra-task-meta);
   font-size: var(--orchestra-font-size-sm);
@@ -155,6 +166,7 @@ body[data-new-layout] [data-session-layout="surface"] .orchestra-cockpit [data-s
 .orchestra-cockpit [data-slot="activity-row"] {
   display: grid;
   inline-size: 100%;
+  min-inline-size: 0;
   min-block-size: 40px;
   grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
@@ -221,6 +233,7 @@ body[data-new-layout] [data-session-layout="surface"] .orchestra-cockpit [data-s
 .orchestra-cockpit [data-slot="activity-meta"] {
   color: var(--orchestra-task-meta);
   font-size: var(--orchestra-font-size-xs);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
