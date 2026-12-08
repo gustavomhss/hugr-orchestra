@@ -138,7 +138,7 @@ async function keychainKey(fallback: string, signal: AbortSignal) {
 
 /** Serialize initializers with the existing crash-released OS lease; publish complete bytes without overwriting a winner. */
 export const initializeFileKey = (requested: string, create = true) => Effect.scoped(Effect.gen(function* () {
-  const directory = yield* Effect.try(() => {
+  const directory = yield* Effect.try({ try: () => {
     const parent = path.dirname(path.resolve(requested))
     if (create) mkdirSync(parent, { recursive: true, mode: 0o700 })
     const canonical = realpathSync(parent)
@@ -146,21 +146,21 @@ export const initializeFileKey = (requested: string, create = true) => Effect.sc
     if (!info.isDirectory() || (process.platform !== "win32" && (info.uid !== process.getuid?.() || (info.mode & 0o022) !== 0)))
       throw new Error("Credential key directory must be owned by your user and not writable by group or others")
     return canonical
-  })
+  }, catch: (error) => error })
   const file = path.join(directory, path.basename(requested))
   const locks = path.join(directory, ".credential-key-locks")
-  yield* Effect.try(() => {
+  yield* Effect.try({ try: () => {
     mkdirSync(locks, { recursive: true, mode: 0o700 })
     const info = lstatSync(locks)
     if (!info.isDirectory() || (process.platform !== "win32" && (info.uid !== process.getuid?.() || (info.mode & 0o077) !== 0)))
       throw new Error("Credential key lock directory must be private")
-  })
+  }, catch: (error) => error })
   const identity = createHash("sha256").update(path.basename(file)).digest("hex")
   yield* Flock.exclusive(`credential-file:${identity}`, { dir: locks, timeoutMs: 10_000 })
   const staged = path.join(locks, `${identity}.pending`)
   // Refuse to mint or discard an unpublished recovery candidate when sealed data has lost its key.
-  if (create) yield* Effect.tryPromise(() => refuseNewKey(file))
-  return yield* Effect.try(() => {
+  if (create) yield* Effect.tryPromise({ try: () => refuseNewKey(file), catch: (error) => error })
+  return yield* Effect.try({ try: () => {
     const previous = present(staged)
     if (previous) {
       const destination = present(file)
@@ -186,7 +186,7 @@ export const initializeFileKey = (requested: string, create = true) => Effect.sc
       } finally { unlinkSync(staged) }
     }
     return loadFileKey(file)
-  })
+  }, catch: (error) => error })
 }))
 
 function present(file: string) {
