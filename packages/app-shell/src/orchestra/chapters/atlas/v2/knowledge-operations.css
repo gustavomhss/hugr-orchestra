@@ -41,7 +41,13 @@
   font-size: var(--atv-control);
   line-height: 1.5;
 }
-.atk-active-filters > li { overflow-wrap: anywhere; }
+.atk-active-filters > li {
+  padding: calc(var(--atk-tight-gap) / 2) var(--atk-inline-gap);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-enabled);
+  font-size: var(--atv-meta);
+  overflow-wrap: anywhere;
+}
 .atk-activity-filter-toggle {
   display: none;
   align-items: center;
@@ -112,6 +118,9 @@
   place-items: center;
   inline-size: var(--atk-mark-size);
   block-size: var(--atk-mark-size);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  box-shadow: inset 0 0 0 var(--atk-line-size) var(--mx-line);
   color: var(--mx-dim);
 }
 .atk-event-mark > .wf-ic {
@@ -292,6 +301,7 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
   margin-block-end: 20px;
 }
 .atlas-v2 .atk-operation-panel > p {

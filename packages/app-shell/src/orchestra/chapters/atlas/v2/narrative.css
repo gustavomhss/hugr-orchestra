@@ -183,6 +183,7 @@
   background: var(--atv-selected);
   border-color: var(--atv-line-strong);
   color: var(--mx-strong);
+  box-shadow: var(--mx-card-shadow);
 }
 .atn-step-nav > button[aria-current="step"] > span {
   color: var(--mx-blue);
