@@ -1,16 +1,16 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "798e6d5d7431b019504424d93a5a2b839907e90d",
-    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
     "parents": [
-      "6abfe2213ec734f860174075da3e924512a34cce"
+      "798e6d5d7431b019504424d93a5a2b839907e90d"
     ],
     "branch": "modular-toolkit-shared",
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_AND_TS_CONFIG_CORRECTED_LINUX_REGEN_AND_TESTS_PENDING"
+    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -241,8 +241,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "884ae6864ef7df0e61a8c7783f2c8c5b523faf7787f0e468093f85ca6e77e801",
-      "bytes": 23072
+      "sha256": "0099bbb420aacac0c461c069d946ebb1fe44ab7954e924addb57d1ecfe2f3868",
+      "bytes": 23877
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",

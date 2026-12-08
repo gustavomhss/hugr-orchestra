@@ -5,16 +5,16 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "798e6d5d7431b019504424d93a5a2b839907e90d",
-    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
     "parents": [
-      "6abfe2213ec734f860174075da3e924512a34cce"
+      "798e6d5d7431b019504424d93a5a2b839907e90d"
     ],
     "branch": "modular-toolkit-shared",
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_AND_TS_CONFIG_CORRECTED_LINUX_REGEN_AND_TESTS_PENDING"
+    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -412,7 +412,7 @@
     "test": "modules/backend-toolkit/test/generation.test.ts",
     "implementation": "modules/backend-toolkit/script/generate.ts",
     "message": "projection:unmatched-loader:require-call",
-    "status": "SOURCE_CORRECTED_LINUX_REGEN_AND_CANONICAL_TEST_PENDING",
+    "status": "SOURCE_AND_GENERATED_PROVENANCE_CORRECTED_NEW_CANONICAL_TEST_PENDING",
     "retries": 0,
     "testAssertionsChanged": false,
     "correction": {
@@ -461,8 +461,28 @@
       "materializedMode": "0600",
       "canonicalBaseBlob": "452573b766b631cee71ad1e1ed4854af85523cc2"
     },
-    "runtime": "SOURCE_REVIEWED_LAUNCH_NEXT",
-    "derivedOutputsAdopted": false
+    "runtime": "PASS",
+    "derivedOutputsAdopted": true,
+    "run": {
+      "id": 47950692840,
+      "job": 147087683553,
+      "attempt": 1,
+      "conclusion": "success",
+      "artifactId": 16118284769
+    },
+    "publishedProduct": {
+      "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+      "parents": [
+        "798e6d5d7431b019504424d93a5a2b839907e90d"
+      ],
+      "branch": "modular-toolkit-shared",
+      "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+    },
+    "rootAdmissionBlob": "10151ece45dcedd1259fb09e67e66e2ca7bb45fc"
   },
   "devReconciliationHistory": [
     {
@@ -549,6 +569,6 @@
     "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
     "sourceReviewBlob": "d251126a592f630ac1550eda98b6a4e7929b1d82",
     "option": "allowImportingTsExtensions:true",
-    "actualRuntime": "PENDING"
+    "actualRuntime": "PASS_BOTH_PACKAGE_TYPECHECKS"
   }
 }
