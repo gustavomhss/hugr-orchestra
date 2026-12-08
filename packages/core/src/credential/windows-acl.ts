@@ -146,6 +146,38 @@ export function childEnvironment(source: Readonly<Record<string, string | undefi
   return env
 }
 
+function describeSpawnFailure(result: {
+  readonly exitCode: number | null
+  readonly signalCode?: string | number | null
+  readonly exitedDueToTimeout?: boolean
+  readonly exitedDueToMaxBuffer?: boolean
+}) {
+  if (result.exitedDueToTimeout) return "timed out"
+  if (result.exitedDueToMaxBuffer) return "exceeded the output limit"
+  if (result.signalCode) return `was terminated by ${result.signalCode}`
+  return `failed with exit ${String(result.exitCode)}`
+}
+
+function refreshSpawnSyncTimeoutClock(root: string) {
+  const executable = path.win32.join(root, "System32", "cmd.exe")
+  if (!existsSync(executable)) throw new Error("Windows command processor is unavailable for credential ACL validation")
+
+  // Bun 1.3.x can start a Windows spawnSync timeout from a stale libuv loop clock after an idle interval,
+  // producing an immediate false timeout. This static, no-timeout child refreshes the clock immediately
+  // before the bounded PowerShell call. Remove after the repository moves to Bun 1.4.0 or newer.
+  const result = Bun.spawnSync({
+    cmd: [executable, "/d", "/c", "exit", "0"],
+    env: childEnvironment(),
+    stdin: "ignore",
+    stdout: "ignore",
+    stderr: "pipe",
+    maxBuffer: 4 * 1024,
+    windowsHide: true,
+  })
+  if (result.exitCode !== 0)
+    throw new Error(`Credential key Windows ACL preflight ${describeSpawnFailure(result)}`)
+}
+
 function run(target: string, kind: Kind, mode: Mode): Snapshot {
   if (process.platform !== "win32") throw new Error("Windows ACL validation requires Windows")
   if (typeof Bun === "undefined") throw new Error("Windows ACL validation requires the Bun runtime")
@@ -154,6 +186,7 @@ function run(target: string, kind: Kind, mode: Mode): Snapshot {
   const executable = path.win32.join(root, "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
   if (!existsSync(executable)) throw new Error("Windows PowerShell is unavailable for credential ACL validation")
 
+  refreshSpawnSyncTimeoutClock(root)
   const result = Bun.spawnSync({
     cmd: [executable, "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
     env: {
@@ -170,7 +203,7 @@ function run(target: string, kind: Kind, mode: Mode): Snapshot {
     windowsHide: true,
   })
   if (result.exitCode !== 0)
-    throw new Error(`Credential key Windows ACL ${mode} failed with exit ${result.exitCode}`)
+    throw new Error(`Credential key Windows ACL ${mode} ${describeSpawnFailure(result)}`)
   const text = Buffer.from(result.stdout).toString("utf8").replace(/^\uFEFF/, "").trim()
   if (!text || text.length > 64 * 1024) throw new Error("Credential key Windows ACL response is missing or oversized")
   let parsed: unknown

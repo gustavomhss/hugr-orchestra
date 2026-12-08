@@ -1,5 +1,15 @@
 import { expect, test } from "bun:test"
-import { childEnvironment, validateSnapshot, type Snapshot } from "../src/credential/windows-acl"
+import { mkdtempSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import {
+  childEnvironment,
+  protectPrivatePath,
+  validateSnapshot,
+  type Snapshot,
+} from "../src/credential/windows-acl"
+
+const testWindows = process.platform === "win32" ? test : test.skip
 
 const current = "S-1-5-21-100-200-300-1001"
 const safe: Snapshot = {
@@ -83,3 +93,25 @@ test("rejects malformed snapshots and access rules rather than interpreting them
   expect(() => validateSnapshot({ ...safe, kind: "directory" },
     { kind: "file", requireProtected: true })).toThrow("identity or DACL")
 })
+
+testWindows("refreshes Bun's Windows spawnSync timeout clock before bounded ACL work", () => {
+  const seed = Bun.spawnSync({
+    cmd: [process.execPath, "-e", ""],
+    stdin: "ignore",
+    stdout: "ignore",
+    stderr: "pipe",
+    windowsHide: true,
+  })
+  expect(seed.exitCode).toBe(0)
+
+  // Bun 1.3.x keeps a cached clock for the isolated Windows spawnSync loop. Age that clock beyond
+  // the production watchdog so this test fails immediately without the preflight refresh.
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10_250)
+
+  const directory = mkdtempSync(path.join(tmpdir(), "orchestra-acl-timeout-"))
+  try {
+    expect(protectPrivatePath(directory, "directory").protected).toBe(true)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+}, 30_000)
