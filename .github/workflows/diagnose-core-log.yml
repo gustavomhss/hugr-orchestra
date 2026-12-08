@@ -1,0 +1,74 @@
+name: diagnose-core-log
+
+on:
+  push:
+    branches:
+      - ci-diagnose-core-log-1965-r1
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Read failure annotations
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/147222585776/annotations?per_page=100" \
+            -o /tmp/annotations.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open('/tmp/annotations.json', encoding='utf-8'))
+          print('CORE_FAILURE_ANNOTATIONS')
+          for item in data:
+              print(json.dumps({
+                  'path': item.get('path'),
+                  'start_line': item.get('start_line'),
+                  'end_line': item.get('end_line'),
+                  'annotation_level': item.get('annotation_level'),
+                  'title': item.get('title'),
+                  'message': item.get('message'),
+                  'raw_details': item.get('raw_details'),
+              }, ensure_ascii=False))
+          PY
+
+      - name: Read causal tail from original job log
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-all-errors \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/147222585776/logs" \
+            -o /tmp/core-job.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          path = Path('/tmp/core-job.log')
+          text = path.read_text(encoding='utf-8-sig', errors='replace')
+          lines = text.splitlines()
+          marker = re.compile(r'(?:\(fail\)|\bfail(?:ed|ure)?\b|error:|assertion|panic|timed out|expect\(|expected|received|##\[error\]|not ok)', re.I)
+          hits = [i for i, line in enumerate(lines) if marker.search(line)]
+          selected = set(range(max(0, len(lines) - 500), len(lines)))
+          for hit in hits[-200:]:
+              selected.update(range(max(0, hit - 8), min(len(lines), hit + 16)))
+          print(f'CORE_CAUSAL_LOG bytes={path.stat().st_size} lines={len(lines)} hits={len(hits)}')
+          previous = -2
+          for index in sorted(selected):
+              if index > previous + 1:
+                  print('---')
+              print(f'{index + 1}: {lines[index]}')
+              previous = index
+          PY
