@@ -44,7 +44,10 @@ const review = Schema.decodeUnknownSync(AtlasReview)({
     deferred: 0,
   },
 })
-type Genesis = typeof AtlasGenesisKnowledgeResult.Type | "unavailable"
+type GenesisError =
+  | { status: 404; body: { error: string } }
+  | { status: 503; body: { _tag: "ServiceUnavailableError"; message: string } }
+type Genesis = typeof AtlasGenesisKnowledgeResult.Type | "unavailable" | GenesisError
 type RequestRecord = { method: string; path: string; url: string; body: unknown; failure?: string }
 type ResponseRecord = RequestRecord & { status: number; digest: string; disposition: string }
 type Hold = {
@@ -113,8 +116,8 @@ async function setupChapter(page: Page) {
   page.on("request", observe)
   page.on("requestfailed", failed)
   page.on("pageerror", pageError)
-  async function reply(route: Route, data: unknown, status = 200) {
-    const body = status === 200 ? { location, data } : { error: data }
+  async function reply(route: Route, data: unknown, status = 200, raw = false) {
+    const body = raw ? data : status === 200 ? { location, data } : { error: data }
     await route.fulfill({
       status,
       contentType: "application/json",
@@ -136,6 +139,7 @@ async function setupChapter(page: Page) {
     if (method === "OPTIONS") return route.fallback()
     let data: unknown
     let status = 200
+    let raw = false
     let held: Hold | undefined
     if (method === "GET" && ["/api/atlas/snapshot", "/api/atlas/review"].includes(path)) {
       status = unsupported ? 404 : 200
@@ -146,8 +150,14 @@ async function setupChapter(page: Page) {
       for (const hold of holds) if (hold.started && !hold.released) hold.superseded = true
       const ordinal = requests.filter((record) => record.path === path).length
       raceEvents.push(`requested:${ordinal}`)
-      data = genesis === "unavailable" ? "Synthetic Genesis verification failed" : genesis
-      status = genesis === "unavailable" ? 503 : 200
+      if (typeof genesis === "object" && "status" in genesis) {
+        data = genesis.body
+        status = genesis.status
+        raw = true
+      } else {
+        data = genesis === "unavailable" ? "Synthetic Genesis verification failed" : genesis
+        status = genesis === "unavailable" ? 503 : 200
+      }
       if (held) {
         held.started = true
         held.requested.resolve()
@@ -172,7 +182,7 @@ async function setupChapter(page: Page) {
     }
     responses.push(response)
     try {
-      await reply(route, data, status)
+      await reply(route, data, status, raw)
       response.disposition = "fulfilled"
     } catch (error) {
       if (!held?.superseded || request.failure()?.errorText !== "net::ERR_ABORTED") {

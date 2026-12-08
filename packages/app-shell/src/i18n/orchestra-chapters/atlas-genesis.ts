@@ -18,6 +18,11 @@ export const ATLAS_GENESIS_COPY = {
   "orchestra.atlas.genesis.knowledge.count": "{{count}} approved Genesis documents",
   "orchestra.atlas.genesis.knowledge.loading": "Verifying the Genesis knowledge index…",
   "orchestra.atlas.genesis.knowledge.unavailable": "Could not verify the Genesis knowledge index.",
+  "orchestra.atlas.genesis.knowledge.unsupported": "This server does not provide the Genesis library reader.",
+  "orchestra.atlas.genesis.knowledge.unsupportedHint":
+    "Update or restart Orchestra to use an approved Genesis corpus. Repository facts remain available.",
+  "orchestra.atlas.genesis.knowledge.verificationBlocked":
+    "No Genesis document was shown because verification did not complete.",
   "orchestra.atlas.genesis.knowledge.origin": "Original evidence and approval",
   "orchestra.atlas.genesis.knowledge.reviews": "Native bindings to original reviews",
   "orchestra.atlas.genesis.knowledge.root": "Genesis ROOT",

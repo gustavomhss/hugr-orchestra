@@ -7,7 +7,7 @@ import {
   AtlasGenesisKnowledge,
   AtlasGenesisKnowledgeResult,
 } from "@orchestra/schema/atlas-screen"
-import { Effect, Option, Schema } from "effect"
+import { Effect, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Unavailable } from "./atlas"
 import { Flag } from "./flag/flag"
@@ -21,6 +21,13 @@ const Configuration = Schema.Struct({
   executable: AbsolutePath,
   request: AbsolutePath,
 })
+type GenesisConfiguration = typeof Configuration.Type
+
+const ConfigurationRegistry = Schema.Struct({
+  schema: Schema.Literal("orchestra-atlas-genesis-registry/v1"),
+  projects: Schema.Array(Configuration).check(Schema.isMaxLength(64)),
+})
+const ConfigurationFile = Schema.Union([Configuration, ConfigurationRegistry])
 
 const Generation = Schema.Struct({
   kind: Schema.Literal("generation"),
@@ -34,27 +41,36 @@ const Generation = Schema.Struct({
   })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),
 })
 
-const decodeProject = Schema.decodeUnknownOption(Schema.Struct({ project: AbsolutePath }))
-const decodeConfiguration = Schema.decodeUnknownEffect(Configuration)
+const decodeConfigurationFile = Schema.decodeUnknownEffect(ConfigurationFile)
 const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))
 
-const configurationForProject = Effect.fn("Atlas.genesisConfiguration")(function* (project: string) {
-  const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG
+export const resolveAtlasGenesisConfiguration = Effect.fn("Atlas.genesisConfiguration")(function* (
+  project: string,
+  configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG,
+) {
   if (!configurationFile || !isAbsolute(configurationFile)) return undefined
   const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))
-  const candidate = Option.getOrUndefined(decodeProject(raw))
-  if (!candidate) return undefined
-  const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))
-  if (!configuredProject) return undefined
-  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))
-  if (configuredProject !== requestedProject) return undefined
-  return yield* decodeConfiguration(raw).pipe(
+  if (raw === undefined) return undefined
+  const decoded = yield* decodeConfigurationFile(raw).pipe(
     Effect.mapError(() => new Unavailable({ message: "Invalid Genesis reader configuration" })),
   )
+  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))
+  if (!requestedProject) return undefined
+  const configurations: ReadonlyArray<GenesisConfiguration> = "projects" in decoded ? decoded.projects : [decoded]
+  const resolved = yield* Effect.forEach(configurations, (configuration: GenesisConfiguration) =>
+    Effect.promise(() => realpath(configuration.project)
+      .then((configuredProject) => ({ configuredProject, configuration }))
+      .catch(() => undefined)),
+  )
+  const matches = resolved.filter((candidate) => candidate?.configuredProject === requestedProject)
+  if (matches.length > 1) {
+    return yield* new Unavailable({ message: "Genesis reader configuration selects the project more than once" })
+  }
+  return matches[0]?.configuration
 })
 
 const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
-  configuration: typeof Configuration.Type,
+  configuration: GenesisConfiguration,
   processes: AppProcess.Interface,
 ) {
   const executable = basename(configuration.executable)
@@ -98,7 +114,7 @@ export const readAtlasGenesisKnowledge = Effect.fn("Atlas.genesisKnowledge")(fun
   project: string,
   processes: AppProcess.Interface,
 ): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {
-  const configuration = yield* configurationForProject(project)
+  const configuration = yield* resolveAtlasGenesisConfiguration(project)
   if (!configuration) return { kind: "not-configured" }
 
   const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe(
