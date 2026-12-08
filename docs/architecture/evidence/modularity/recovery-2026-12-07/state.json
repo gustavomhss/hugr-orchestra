@@ -1638,6 +1638,28 @@
       "sourceCauseEstablished": false,
       "authorshipStatus": "RESTRICTED_DRAFT_REPORTED_COMPLETE_SOURCE_PACKET_NOT_YET_SUBMITTED",
       "completeSourceReviewed": false
+    },
+    "b10ObservationSourceV1": {
+      "status": "BLOCKED_SOURCE_REVIEW_NOT_RUN",
+      "qualification": "3349dd96e064486aeef224fcb256ed8162d22acd",
+      "tree": "7e4dc00dc55deb1a33fc4a2a6d735a72c71dff51",
+      "independentReview": {
+        "file": "review-b10-operand-observation-source-independent.json",
+        "blob": "12a3edd84f626cfa102ed7765a36ba9baf664aee",
+        "bytes": 25742,
+        "sha256": "06a17ebbe06c923826ce4fe5f632fcedb7141d84a5de6c915a296455a09b126d",
+        "carrier": "721e53df222cbccea7885583e65795ec88e4ebaa"
+      },
+      "openFindings": [
+        "B10-R1",
+        "B10-R2",
+        "B10-R3",
+        "B10-R4",
+        "B10-R5"
+      ],
+      "titleCorrectionRequired": true,
+      "refCreated": false,
+      "runCreated": false
     }
   },
   "specialistNavigation": {
@@ -2985,5 +3007,14 @@
     "status": "BARE_NOT_PUBLISHED_NOT_FINAL",
     "changes": 9,
     "finalWorkflowControlsUnchanged": 66
+  },
+  "portugueseHandoff": {
+    "file": "retomada-frangonildo.md",
+    "bytes": 6217,
+    "sha256": "8b5b1a17bfa252f26f715f1fecd18b570b1baa0c97cac427970a5eb5f98722f3",
+    "blob": "4b311a4aef54540872de280066601986c9a31480",
+    "working": "35797b320201efbb64230f08e948b61a736e0a21",
+    "dev": "41719f974faa72531e08caffb08496f024b1f189",
+    "asOfDebianRun": 48033393997
   }
 }

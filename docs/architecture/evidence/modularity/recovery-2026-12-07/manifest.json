@@ -1211,6 +1211,11 @@
       "sha256": "7faa22419d829dcec80861d5cca7c5ab2439b753f3f8107af98b404a0ef2d49c"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/retomada-frangonildo.md",
+      "bytes": 6217,
+      "sha256": "8b5b1a17bfa252f26f715f1fecd18b570b1baa0c97cac427970a5eb5f98722f3"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-approval-inspection-freeze.json",
       "sha256": "e3360495ab219045c2563f95babe54867c95020955a2acbe1497855f0f6a4632",
       "bytes": 9505
@@ -1279,6 +1284,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-observation-proposal-v3-delta-independent.json",
       "bytes": 16092,
       "sha256": "623a05bca9985cea0132995b19a3a21eb495752c794595a7da4994aebe150534"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-operand-observation-source-independent.json",
+      "bytes": 25742,
+      "sha256": "06a17ebbe06c923826ce4fe5f632fcedb7141d84a5de6c915a296455a09b126d"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-operand-proposal-v2-concept-independent.json",
@@ -1752,8 +1762,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 124680,
-      "sha256": "527fe6ba489adb4d04d0d476faf3b8ae62b40c4ad99958fc9ce8fca190ac7a34"
+      "bytes": 125824,
+      "sha256": "f4a97d0ba4c319ba13352698845c0c88357ec3f85cda66fdd445f9030cb677fd"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

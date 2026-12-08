@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentB10OperandObservationSourceReview",
+  "session": "frangonildo",
+  "repo": "gustavomhss/hugr-orchestra",
+  "status": "BLOCKED_SOURCE_REVIEW_NOT_RUN",
+  "sourceAdmission": false,
+  "execution": false,
+  "productQualification": "NOT_QUALIFIED",
+  "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+  "historicalTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+  "actualQualification": {
+    "sha": "3349dd96e064486aeef224fcb256ed8162d22acd",
+    "tree": "7e4dc00dc55deb1a33fc4a2a6d735a72c71dff51",
+    "parents": [
+      "4571d9f3a15685756f8c0fb6d71287535e849183"
+    ],
+    "message": "ci(modularity): observe existing B10 Git comparisons"
+  },
+  "actualFreeze": {
+    "sha": "4571d9f3a15685756f8c0fb6d71287535e849183",
+    "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "message": "docs(modularity): freeze first-control B10 observation"
+  },
+  "actualQualificationDelta": {
+    "ahead": 1,
+    "behind": 0,
+    "files": [
+      [
+        ".github/workflows/modular-b10-observe.yml",
+        "032804dc09a6302292690d701818269c14190d7c",
+        "added"
+      ]
+    ]
+  },
+  "actualAuthorCarrier": {
+    "sha": "e092501385c3ff40d0437dd03701f9af9d9c51bc",
+    "tree": "949dee5a1ea25df803edfada2b1c6070436c7dc7",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "message": "docs(modularity): retain B10 observation source and exact inverses"
+  },
+  "actualAuthorCarrierDelta": {
+    "ahead": 1,
+    "behind": 0,
+    "files": [
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/controller-carrier.mjs",
+        "5bd780f451832446b474fa2120bbd02a7054c369",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/controller-readable.mjs",
+        "c801b1e1817e602bd82498e873365375a9a9a819",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/instrumented-helper.mjs",
+        "6cb4a3143205973104f173578d18cb88c2231ba0",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/observation-plan.json",
+        "66cc2564fc5b0453f35459943ab316feeb107381",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/runtime-payload-manifest.json",
+        "8a39bff806d2021f6c32c53f4f8e5dae23e1fa9b",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/source-inverse.json",
+        "c76a01ae08ceaf0eb1a9c7bf2559652687ff0625",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/source-packet.json",
+        "995efefd897b64d711d659de6364474b5bb099ef",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/supervisor-readable.py",
+        "3e573a2351d1568dd0443774b518fc89d041412b",
+        "added"
+      ],
+      [
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/b10-observation-source/workflow-source.yml",
+        "032804dc09a6302292690d701818269c14190d7c",
+        "added"
+      ]
+    ]
+  },
+  "independentSourceIdentities": {
+    "contract": {
+      "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+      "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851",
+      "bytes": 64395,
+      "mode": "100644"
+    },
+    "central": {
+      "blob": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+      "sha256": "90f9aa3450bbb8bd5fc2053f5ba4cfb51b0dd572ad020161e6a6e8f59790ceba",
+      "bytes": 453205,
+      "mode": "100644"
+    },
+    "original": {
+      "blob": "24160551834151616c6079c337218c0da67e0009",
+      "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+      "bytes": 57566,
+      "mode": "100644"
+    },
+    "helper": {
+      "blob": "6cb4a3143205973104f173578d18cb88c2231ba0",
+      "sha256": "0b5a99748b24d1c081766e7b8c7310a7279dd8ecfb58b02b435aab4478b50b5b",
+      "bytes": 62899,
+      "mode": "100644"
+    },
+    "controller": {
+      "blob": "5bd780f451832446b474fa2120bbd02a7054c369",
+      "sha256": "f42c0a21a9305726f7b7db279e9e2f33f8d8307a47df26406c7f92dc91873cf5",
+      "bytes": 87084,
+      "mode": "100644"
+    },
+    "nodeSource": {
+      "blob": "c801b1e1817e602bd82498e873365375a9a9a819",
+      "sha256": "fde45cc96b43ca002c7abd73ee37ba061be22bc063b967ce5cfd49d39b66fb00",
+      "bytes": 39404,
+      "mode": "100644"
+    },
+    "python": {
+      "blob": "3e573a2351d1568dd0443774b518fc89d041412b",
+      "sha256": "f5a16d08169bf902a78d7e2a3db83022c1e26c995bae0a152ea3be73b97ef1a2",
+      "bytes": 35662,
+      "mode": "100644"
+    },
+    "plan": {
+      "blob": "66cc2564fc5b0453f35459943ab316feeb107381",
+      "sha256": "4390502cce24c22f6611814986400c2c0b75926e85cab7b7183060fb00ce94db",
+      "bytes": 45819,
+      "mode": "100644"
+    },
+    "workflow": {
+      "blob": "032804dc09a6302292690d701818269c14190d7c",
+      "sha256": "29182be8475833a0e02fe739300f68b7f8f3f91bf2e772324e2931b9e6182a14",
+      "bytes": 494468,
+      "mode": "100644"
+    },
+    "manifest": {
+      "blob": "8a39bff806d2021f6c32c53f4f8e5dae23e1fa9b",
+      "sha256": "b7c21be68cc645c51a13705246865406599cbf989ceb67aa1788cd45f675386d",
+      "bytes": 5078,
+      "mode": "100644"
+    },
+    "packet": {
+      "blob": "995efefd897b64d711d659de6364474b5bb099ef",
+      "sha256": "1c89baef751c9b721ae75c4156a5c27a0ed5299bd962cdbe961904c38e5ffd53",
+      "bytes": 52346,
+      "mode": "100644"
+    },
+    "inverse": {
+      "blob": "c76a01ae08ceaf0eb1a9c7bf2559652687ff0625",
+      "sha256": "e300776180bd89c6233b3fd65193e3e685f6cd902ba90a50cf41568e4e78c7c6",
+      "bytes": 121335,
+      "mode": "100644"
+    }
+  },
+  "structuralEvidence": {
+    "hunks": [
+      {
+        "name": "finally restore context",
+        "originalLines": [
+          640,
+          643
+        ],
+        "exact": true
+      },
+      {
+        "name": "ordinary restore context",
+        "originalLines": [
+          622,
+          624
+        ],
+        "exact": true
+      },
+      {
+        "name": "control loop entry",
+        "originalLines": [
+          563,
+          565
+        ],
+        "exact": true
+      },
+      {
+        "name": "stable comparison",
+        "originalLines": [
+          349,
+          353
+        ],
+        "exact": true
+      },
+      {
+        "name": "remember",
+        "originalLines": [
+          302,
+          310
+        ],
+        "exact": true
+      },
+      {
+        "name": "restore catch",
+        "originalLines": [
+          283,
+          287
+        ],
+        "exact": true
+      },
+      {
+        "name": "full comparison",
+        "originalLines": [
+          272,
+          274
+        ],
+        "exact": true
+      },
+      {
+        "name": "observer support declarations",
+        "originalLines": [
+          13,
+          20
+        ],
+        "exact": true
+      }
+    ],
+    "sourceWholeInverse": true,
+    "sourceWholeForward": true,
+    "exactParts": 25,
+    "payloads": [
+      {
+        "blob": "6cb4a3143205973104f173578d18cb88c2231ba0",
+        "bytes": 62899,
+        "name": "b10/toolkit-product-b10.mjs",
+        "sha256": "0b5a99748b24d1c081766e7b8c7310a7279dd8ecfb58b02b435aab4478b50b5b"
+      },
+      {
+        "blob": "5bd780f451832446b474fa2120bbd02a7054c369",
+        "bytes": 87084,
+        "name": "b10-observe-controller.mjs",
+        "sha256": "f42c0a21a9305726f7b7db279e9e2f33f8d8307a47df26406c7f92dc91873cf5"
+      },
+      {
+        "blob": "66cc2564fc5b0453f35459943ab316feeb107381",
+        "bytes": 45819,
+        "name": "b10-observe-plan.json",
+        "sha256": "4390502cce24c22f6611814986400c2c0b75926e85cab7b7183060fb00ce94db"
+      }
+    ],
+    "embeddedPythonBytes": 35662,
+    "runPopulation": 30,
+    "maxLiteral": 16627,
+    "blockSpecs": [
+      [
+        "Start bounded observation clock",
+        8583
+      ],
+      [
+        "Materialize authenticated part 01",
+        16365
+      ],
+      [
+        "Materialize authenticated part 02",
+        16366
+      ],
+      [
+        "Materialize authenticated part 03",
+        16366
+      ],
+      [
+        "Materialize authenticated part 04",
+        16366
+      ],
+      [
+        "Materialize authenticated part 05",
+        16366
+      ],
+      [
+        "Materialize authenticated part 06",
+        16366
+      ],
+      [
+        "Materialize authenticated part 07",
+        16366
+      ],
+      [
+        "Materialize authenticated part 08",
+        12850
+      ],
+      [
+        "Materialize authenticated part 09",
+        16366
+      ],
+      [
+        "Materialize authenticated part 10",
+        16366
+      ],
+      [
+        "Materialize authenticated part 11",
+        16366
+      ],
+      [
+        "Materialize authenticated part 12",
+        16366
+      ],
+      [
+        "Materialize authenticated part 13",
+        16366
+      ],
+      [
+        "Materialize authenticated part 14",
+        16366
+      ],
+      [
+        "Materialize authenticated part 15",
+        16366
+      ],
+      [
+        "Materialize authenticated part 16",
+        16366
+      ],
+      [
+        "Materialize authenticated part 17",
+        16366
+      ],
+      [
+        "Materialize authenticated part 18",
+        16366
+      ],
+      [
+        "Materialize authenticated part 19",
+        12330
+      ],
+      [
+        "Materialize authenticated part 20",
+        16366
+      ],
+      [
+        "Materialize authenticated part 21",
+        16366
+      ],
+      [
+        "Materialize authenticated part 22",
+        16366
+      ],
+      [
+        "Materialize authenticated part 23",
+        16366
+      ],
+      [
+        "Materialize authenticated part 24",
+        16366
+      ],
+      [
+        "Materialize authenticated part 25",
+        11922
+      ],
+      [
+        "Assemble exactly three authenticated payloads",
+        6716
+      ],
+      [
+        "Admit frozen source and toolchain",
+        16624
+      ],
+      [
+        "Observe the first original B10 control",
+        16626
+      ],
+      [
+        "Restore independently and project closed observations",
+        16627
+      ]
+    ],
+    "trees": [
+      {
+        "section": "qToEffectiveFreeze",
+        "path": ".github/workflows",
+        "old": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "next": "389e7c5226b65b5949030bbf8313590f74968045"
+      },
+      {
+        "section": "qToEffectiveFreeze",
+        "path": ".github",
+        "old": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+        "next": "945c0aaa4c23d4ec889c175157469fd9e257041b"
+      },
+      {
+        "section": "qToEffectiveFreeze",
+        "path": "",
+        "old": "e10c9428e311d1a134a2773760c56448d655e37b",
+        "next": "7e4dc00dc55deb1a33fc4a2a6d735a72c71dff51"
+      },
+      {
+        "section": "effectiveFreezeToHistoricalProduct",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+        "old": "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea",
+        "next": "fbf971a18539fe06e7489e763884420f84304cd9"
+      },
+      {
+        "section": "effectiveFreezeToHistoricalProduct",
+        "path": "docs/architecture/evidence/modularity",
+        "old": "c953e8f82b28ef3c664454e975493d68af5e1bae",
+        "next": "301733344ca9bfda63e3dee16f63ba7e2812008f"
+      },
+      {
+        "section": "effectiveFreezeToHistoricalProduct",
+        "path": "docs/architecture/evidence",
+        "old": "dabd4cbb679be74715ed837c156fc931f3bc844e",
+        "next": "3186f9e4383ad894464646a440da892b55d546ca"
+      },
+      {
+        "section": "effectiveFreezeToHistoricalProduct",
+        "path": "docs/architecture",
+        "old": "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+        "next": "a869723d1d1d255f4649c5e914e94ebbc8804248"
+      },
+      {
+        "section": "effectiveFreezeToHistoricalProduct",
+        "path": "docs",
+        "old": "00abfffa66afebff5dd214105028bc6d539440cb",
+        "next": "215075ef51430a25ec2625069057d4af34ab89f3"
+      },
+      {
+        "section": "effectiveFreezeToHistoricalProduct",
+        "path": "",
+        "old": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "next": "e10c9428e311d1a134a2773760c56448d655e37b"
+      }
+    ]
+  },
+  "pinChecks": [
+    {
+      "status": "fulfilled",
+      "value": [
+        "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        31
+      ]
+    },
+    {
+      "status": "fulfilled",
+      "value": [
+        "e10c9428e311d1a134a2773760c56448d655e37b",
+        31
+      ]
+    },
+    {
+      "status": "fulfilled",
+      "value": [
+        "7e4dc00dc55deb1a33fc4a2a6d735a72c71dff51",
+        31
+      ]
+    }
+  ],
+  "controlsPassed": [
+    {
+      "name": "topology",
+      "evidence": "Actual Q is a single child of F; F is a single child of P. The only Q path is a new regular 100644 workflow; the external source carrier is a single child of P with the nine named source/evidence files."
+    },
+    {
+      "name": "tree-identities",
+      "evidence": "Independent Git tree binary rehash of 18 pre/post states across three Q/F and six F/P ancestor levels. Central prefix physically reread, exact prefix/suffix identities checked against the frozen contract."
+    },
+    {
+      "name": "pin-population",
+      "evidence": "31 × three current tree lookups in P/F/Q: every tracked path, type, mode, size, object agreed. Disjoint workflow/central scope remains explicit."
+    },
+    {
+      "name": "source-equivalence",
+      "evidence": "Eight exact nonoverlapping anchored splices reverse the entire source to the historical 57566 bytes; forward recovers all 62899. Original definitions/selected transformation, retained stable and full comparisons, label, physical-before-Git assertion, original overall/command timeouts and both terminal assertions are visible."
+    },
+    {
+      "name": "single-control",
+      "evidence": "Loop checks the first real control ID, one canonical PASS before stop at control two, reference-backed getter on cases/journal/final restore. No synthetic passing cases, overwrite of assertions or filtered control array."
+    },
+    {
+      "name": "closed-observation",
+      "evidence": "Original AssertionError object is captured before observation IO and rethrown by the instrumented equality. Exact in-memory stable/full shapes match 9/11 public field names and actual assertion outcome; full gitState is evaluated once, comparison emits no raw operands. Sparse schedule of seven fixed slots; no observer Git requery."
+    },
+    {
+      "name": "scope-boundary",
+      "evidence": "Binding requires same caught assertion, actual 1/expected 4, strictEqual, first matching helper frame line 780 column 10, original stable line text, only real case PASS, no prior FIRST and original finally returned RESTORED. Original INCOMPLETE summary is corroboration only. A runtime stack spelling mismatch fails closed; no Bun behavior claimed."
+    },
+    {
+      "name": "token-and-permission",
+      "evidence": "Contents-read exact named push, frozen checkout/settings/action and versions; no extra request to live refs or diagnostic network, independent node exactly 24.15.0, Bun exact 1.3.14. From T to G=2370s, exclusive outer 40min. Setup 2/20 min; stock command 90/5/100s."
+    },
+    {
+      "name": "materialization",
+      "evidence": "Read owner, 25 single-part steps, complete assembler, three supervisor entries, full embedded Python supervisor and full 636-line standalone Node source. Decoded each part as bytes, independently checked digest/offset/complete payload equality and embedded Python's entire 35662 bytes; never executed any repository text. 30 shell literals, max 16627 bytes below exclusive 17000. 25 parts, three payloads, no fourth."
+    },
+    {
+      "name": "deadline-and-fallback",
+      "evidence": "Main and final clocks sampled on entry; body term/kill/bookkeeping and T/F/D reservations present, canonical first-error/write exclusivity, fixed owner, fixed 109 evidence file rules + four declared directory modes, bounded fallback and restoration material retention reviewed. Concrete defect exceptions listed separately."
+    },
+    {
+      "name": "terminal",
+      "evidence": "Recognized scope boundary still exits nonzero; seven trusted equalities, expected prior real failure, unique control, three distinct restore results, actual main outcome and cleanup required before limited NO_DIFFERENCE_OBSERVED. Nothing promotes overall B10 to qualified."
+    },
+    {
+      "name": "independence",
+      "evidence": "Independent source inspection and immutable Git metadata/hash reads only. No project, test, diagnostic, asset, helper, embedded script, or Git command executed; no ref/branch/workflow run created. Existing historical failure remains distinct from static findings here."
+    }
+  ],
+  "openFindings": [
+    {
+      "id": "B10-R1",
+      "title": "Do not signal a session established solely by a numeric SID after its recorded leader disappears.",
+      "source": [
+        "supervisor-readable.py:132–149,150–170",
+        "all inline fallback members/send/stop blocks"
+      ],
+      "evidence": "session() accepts a missing recorded leader; process rows are gathered from the current machine based on numerical SID and a start lower bound. validate_journal checks stored row shapes but session()/signal_rows does not require a missing-leader member to match any previously authenticated row. The immediate second read of a member proves present identity, not continuity from the historical supervised session. The inline fallback has the same authority condition.",
+      "impact": "A nonempty numerical session without a verifiable recorded birth can receive signals. It consequently cannot support VERIFIED_STOPPED/permission to delete or a claim of ownership.",
+      "repair": "Require the live recorded leader start/PID/PGID/SID as authority for discovering new members. A proven empty session can complete. When birth cannot be authenticated, retain unknown members and owned property with failure; never signal an unknown member. An alternative limited to independently authenticated historical journal members needs explicit complete identity and scope review."
+    },
+    {
+      "id": "B10-R2",
+      "title": "Enforce the pre-existing mutation arm at restoration entry.",
+      "source": [
+        "controller-readable.mjs:441–468",
+        "instrumented-helper.mjs:59–79,755–763",
+        "original helper:513–538"
+      ],
+      "evidence": "restoreStart validates arm(context, ROLE === 'qualify'). arm creates the marker when absent and context.journalReady is true. Original code sets journalReady before baseline generator/metadata/dry/snapshot and before entry into observationControl. A baseline error in that interval takes original finally to restoreStart, which forms a new arm although no control was armed. If a prior arm disappears during qualification, the same branch can recreate it. Once the hook returns, original restore writes each of seven backup paths.",
+      "impact": "The restoration path can create the authorization whose earlier existence it is supposed to verify. A valid backup/journal is necessary but does not replace the independent mutation-arm requirement.",
+      "repair": "Create the reviewed arm only at the authenticated pre-mutation entry. Require an existing matching arm at every source-restoration entry, including the in-process finally. For a genuinely unarmed path, preserve primary and backup material, do not perform tracked restoration, and represent its limits without claiming a successful restore. Keep the original source assertions and control definitions unchanged."
+    },
+    {
+      "id": "B10-R3",
+      "title": "Make the supervisor's FIRST effective across cleanup and process boundaries.",
+      "source": [
+        "supervisor-readable.py:214–237,431–447,463–521",
+        "controller-readable.mjs:159–182"
+      ],
+      "evidence": "SUPERVISOR_FIRST is assigned on the exception path before cleanup but is never read for precedence, closing, or output anywhere in the supervisor. The existing body-supervision record writes only the later error code after child cleanup. The public first_value() reads only the separate closed record produced by the worker. A parent watchdog can fire, then stop() can initiate termination, after which the worker may persist an operation/restore failure. Nothing binds that later record against the already-known watchdog; if no worker record survives, the projector emits UNAVAILABLE even when the supervisor could preserve its own prior observation.",
+      "impact": "The proposed phase/source attribution is not always demonstrably first. The original historical root cause remains unknown.",
+      "repair": "Preserve a previously authenticated closed FIRST, and, when there is no earlier valid record, latch and attempt exclusive bounded persistence of the supervisor's own closed failure before cleanup/termination can introduce a secondary error. Close ambiguities or persistence failures as FIRST_UNAVAILABLE rather than making a false cross-process order claim. Do not emit error text, private values, or digests."
+    },
+    {
+      "id": "B10-R4",
+      "title": "An authenticated nested bootstrap must not extend its inherited phase deadline.",
+      "source": [
+        "inline B10_BOUND wrapper near BCLOCK(prep), BINVENTORY and scope passed to exec",
+        "supervisor-readable.py:12–17,89–107"
+      ],
+      "evidence": "The outer finalizer computes D and arms min(BOOT+10s,D−15s); after authentication and inventory it enters the embedded supervisor. The first supervisor arm unconditionally uses BOOT+10s, replacing the outer timer before re-reading owner and re-deriving D. In a late finalizer D−15s can be earlier. During that interval the directory checks and reads may consume reserved time. Admit similarly may already have a tighter aggregate preparation deadline from the outer layer.",
+      "impact": "The earlier bound is not enforced throughout the bootstrap. A later check can refuse success but cannot return time already taken from cleanup/flush.",
+      "repair": "Carry the already authenticated absolute prep/admission cutoff into the nested scope (or never replace the shorter armed deadline), clamp every initial arm before any blocking read, and preserve independent group termination/cleanup and public flush in their existing reservations. No increase of caps."
+    },
+    {
+      "id": "B10-R5",
+      "title": "Only a completely validated prior completion may suppress restoration and cleanup.",
+      "source": [
+        "supervisor-readable.py:451–462 (completion fast path),329–414 (normal validators)"
+      ],
+      "evidence": "The duplicate-completion fast path checks envelope keys/binding, some terminal tags, ordered sequences, the keys/kind of comparison records, and size. It does not validate closed comparison field values, their phases/enums/partition, comparison outcome consistency, FIRST's schema/enums, or the terminal restoration/process/TEMP status enums. For example an invalid ordinaryRestore value with correct keys passes this fast path and returns 1 without the normal restoration or cleanup, or the fallback.",
+      "impact": "Returning nonzero avoids a false green but malformed evidence still suppresses the independent lifecycle. The contract permits suppression only for a validated completion.",
+      "repair": "Require full public protocol/binding/population/closed FIRST/status validation and prior completion consistency before suppressing the work. Malformed evidence remains failure and must go through the authenticated bounded cleanup/failure path, without manufacturing a second source restore or discarding an authoritative first error."
+    }
+  ],
+  "metadataCorrectionRequired": {
+    "title": "Nonconforming Q commit title",
+    "actual": "ci(modularity): observe existing B10 Git comparisons",
+    "rule": {
+      "source": {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "size": 16583,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      "rule": [
+        "Use a short branch name of at most three words, separated by hyphens. Do not use slashes or type prefixes such as `feat/` or `fix/`.",
+        "Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional; use the affected package or area when helpful, e.g. `core`, `orchestra`, `tui`, `app`, `desktop`, `sdk`, or `plugin`."
+      ],
+      "workflow": {
+        "path": ".github/workflows/modular-b10-observe.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "032804dc09a6302292690d701818269c14190d7c",
+        "size": 494468,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/032804dc09a6302292690d701818269c14190d7c"
+      }
+    },
+    "repair": "Create the alternate unreferenced Q with test(modularity): ... or another explicitly admitted type. Do not rewrite a published ref."
+  },
+  "limits": [
+    "These findings concern possible control flow in the proposed diagnostic and are not an observed cause of any historical B10 failure.",
+    "The two historical comparisons still have no public operand classification. No new run occurred, no product behavior was inferred, and authorization to publish or run this Q was not granted."
+  ]
+}
