@@ -58,7 +58,7 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 
 | Part | What it does | Read more |
 | --- | --- | --- |
-| Agents | Maestro plus product and architecture, backend, research and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
+| Agents | Maestro plus product and architecture, backend, research, code review and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
 | Workflows and Relay | Procedures you write once; each step opens only after its checks pass, and every outcome is ledgered | [Workflows and Relay](docs/guides/relay.md), [running workflows](docs/guides/workflows.md) |
 | Coordination | Project board, checks and merge queue, Guardrails | [Coordination](docs/guides/coordination.md), [merge queue](docs/guides/merge-queue.md) |
 | Context | Continuity (early summaries, masking, recall) and Lean (shorter tool output) | [Context](docs/guides/context.md) |
@@ -72,7 +72,7 @@ When something fails: [desktop startup](docs/guides/desktop-startup.md), [app er
 
 ## Limits today
 
-- Five seats (frontend, code review, security review, documentation, process audit) have a prompt but no skill tree yet.
+- Four specialist seats (frontend, security review, documentation and process audit) have definitions and prompts but are not staffed. The code review seat (`lucy`) is staffed and has a packaged skill tree.
 - Builds are unsigned: the system asks before the first launch, and unsigned macOS builds do not update in place.
 - Workflows are linear, and steps that wait for a human cannot run yet.
 
