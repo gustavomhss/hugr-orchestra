@@ -46,6 +46,7 @@
 }
 
 .plugins-dialog [data-slot="dialog-header"] h2 {
+  min-inline-size: 0;
   margin: 0;
   font-size: var(--orchestra-font-size-2xl);
   font-family: var(--mx-emphasis);
@@ -57,6 +58,7 @@
 
 .plugins-dialog [data-slot="dialog-header"] p {
   margin: 7px 0 0;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
   line-height: 1.6;

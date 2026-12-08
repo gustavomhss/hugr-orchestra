@@ -187,6 +187,7 @@
   gap: 6px;
 }
 .agent-facts dt {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
@@ -315,6 +316,8 @@
 }
 textarea.agent-prompt {
   inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
   min-block-size: 280px;
   padding: 12px 14px;
   border: 1px solid var(--mx-line);
@@ -442,6 +445,9 @@ textarea.agent-prompt:focus-visible {
 }
 .agent-stats > div {
   display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   align-items: baseline;
   gap: 8px;
 }
@@ -488,6 +494,8 @@ textarea.agent-prompt:focus-visible {
   box-shadow: var(--mx-pop-shadow);
 }
 .agent-savebar > :first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-inline-end: auto;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
@@ -503,6 +511,8 @@ textarea.agent-prompt:focus-visible {
   justify-content: flex-start;
 }
 .agent-leave p {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: var(--orchestra-font-size-sm);
 }

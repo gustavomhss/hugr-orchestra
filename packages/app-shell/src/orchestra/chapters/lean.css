@@ -44,7 +44,9 @@
   min-inline-size: 0;
 }
 .lean-caption p {
+  min-inline-size: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .lean-table thead th {
   color: var(--mx-dim);
@@ -132,8 +134,10 @@
 }
 .lean-caption {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   margin: 12px 0 28px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
@@ -141,7 +145,8 @@
 }
 .lean-category {
   margin: 0;
-  inline-size: 160px;
+  inline-size: min(160px, 100%);
+  min-inline-size: 0;
 }
 .lean-notice {
   color: var(--mx-dim);
@@ -188,6 +193,7 @@
   align-items: center;
   gap: 10px;
   inline-size: 100%;
+  min-inline-size: 0;
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   text-align: start;
@@ -204,6 +210,7 @@
   border-radius: var(--orchestra-radius-sm);
 }
 .lean-item .mx-mark {
+  flex: none;
   inline-size: 28px;
   block-size: 28px;
   color: var(--mx-dim);
@@ -255,10 +262,11 @@
     inline-size: calc(100% - 32px);
     padding-block: 24px;
   }
-  [data-mx-page="orchestra-lean"] .mx-heading,
-  .lean-caption {
+  [data-mx-page="orchestra-lean"] .mx-heading {
     flex-wrap: wrap;
   }
+}
+@container lean-metrics (max-width: 600px) {
   .lean-summary {
     padding: 18px;
   }
@@ -272,5 +280,9 @@
   }
   .lean-item .mx-mark {
     display: none;
+  }
+  .lean-toolbar > .mx-search {
+    flex: 1 1 180px;
+    max-inline-size: none;
   }
 }
