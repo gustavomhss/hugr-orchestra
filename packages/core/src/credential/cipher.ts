@@ -1,7 +1,7 @@
 export * as CredentialCipher from "./cipher"
 
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { closeSync, constants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Context, Effect, Layer, Option } from "effect"
 import { makeGlobalNode } from "../effect/app-node"
@@ -60,7 +60,7 @@ function load() {
     const file = Flag.ORCHESTRA_CREDENTIAL_KEY_FILE
     if (file) {
       yield* Effect.promise(() => refuseNewKey(file))
-      return [fileKey(file)]
+      return [loadFileKey(file)]
     }
     const { Global } = yield* Effect.promise(() => import("../global"))
     const fallback = path.join(Global.Path.data, "credential.key")
@@ -68,13 +68,13 @@ function load() {
       Effect.timeout("10 seconds"),
       Effect.option,
     )
-    if (Option.isSome(keychain)) return [keychain.value, ...(existsSync(fallback) ? [fileKey(fallback)] : [])]
+    if (Option.isSome(keychain)) return [keychain.value, ...(existsSync(fallback) ? [loadFileKey(fallback)] : [])]
     yield* Effect.logWarning(
       "OS keychain unavailable: stored credentials are encrypted with a key file in the data directory, which is weaker",
       { path: fallback },
     )
     yield* Effect.promise(() => refuseNewKey(fallback))
-    return [fileKey(fallback)]
+    return [loadFileKey(fallback)]
   })
 }
 
@@ -115,7 +115,7 @@ function keys() {
   if (loaded) return loaded
   const file = Flag.ORCHESTRA_CREDENTIAL_KEY_FILE
   if (!file) throw new Error("The credential key is not loaded; build the CredentialCipher layer first")
-  loaded = [fileKey(file)]
+  loaded = [loadFileKey(file)]
   return loaded
 }
 
@@ -134,7 +134,7 @@ async function keychainKey(fallback: string, signal: AbortSignal) {
   })
 }
 
-function fileKey(file: string) {
+export function loadFileKey(file: string) {
   if (!existsSync(file)) {
     mkdirSync(path.dirname(file), { recursive: true })
     // "wx" never replaces a key another process created first.
@@ -144,7 +144,29 @@ function fileKey(file: string) {
       if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error
     }
   }
-  return decodeKey(readFileSync(file, "utf8"))
+  const before = lstatSync(file)
+  if (!before.isFile()) throw new Error("Credential key must be a regular file, not a link or special file")
+  // Validate the opened descriptor, not just the path. Nonblocking open also prevents a raced FIFO from hanging startup.
+  const descriptor = openSync(file, constants.O_RDONLY |
+    (process.platform === "win32" ? 0 : constants.O_NOFOLLOW | constants.O_NONBLOCK))
+  try {
+    const info = fstatSync(descriptor)
+    if (!info.isFile() || info.dev !== before.dev || info.ino !== before.ino || info.nlink !== 1)
+      throw new Error("Credential key file identity changed or has additional links")
+    if (process.platform !== "win32" && ((info.mode & 0o077) !== 0 || info.uid !== process.getuid?.()))
+      throw new Error("Credential key file must be owned by your user and have no group or other permissions. Restore private permissions (0600) without replacing the key.")
+    const bytes = Buffer.alloc(129)
+    let offset = 0
+    while (offset < bytes.length) {
+      const count = readSync(descriptor, bytes, offset, bytes.length - offset, null)
+      if (count === 0) break
+      offset += count
+    }
+    if (offset === bytes.length) throw new Error("Credential key file exceeds the maximum encoded key size")
+    return decodeKey(bytes.subarray(0, offset).toString("utf8"))
+  } finally {
+    closeSync(descriptor)
+  }
 }
 
 function decodeKey(text: string) {
