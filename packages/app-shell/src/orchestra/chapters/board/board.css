@@ -103,7 +103,9 @@
 }
 
 .board-head h1 {
+  min-inline-size: 0;
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-4xl);
@@ -124,6 +126,8 @@
 
 .board-title-row {
   display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -579,12 +583,16 @@
 
 .board-card-title {
   display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
 .board-now {
   display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
@@ -1143,11 +1151,15 @@
 }
 
 .board-props dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-muted);
 }
 
 .board-props dd {
+  min-inline-size: 0;
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
 }
 
@@ -1640,8 +1652,10 @@ textarea.board-input {
 
 .board-replay-events {
   display: flex;
+  min-inline-size: 0;
   gap: 4px;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
   margin: 0;
   padding: 0 24px 0 0;
   list-style: none;
@@ -1660,6 +1674,7 @@ textarea.board-input {
 }
 
 .board-replay-events .board-option {
+  flex: none;
   flex-wrap: nowrap;
   inline-size: auto;
   white-space: nowrap;

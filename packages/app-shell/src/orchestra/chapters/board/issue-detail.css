@@ -50,10 +50,13 @@
 
 .board-detail .board-detail-main {
   display: block;
+  min-inline-size: 0;
 }
 
 .board-issue-header {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: var(--issue-sm);
   padding: var(--issue-md) var(--issue-edge);
   border-radius: var(--orchestra-radius-lg) var(--orchestra-radius-lg) 0 0;
@@ -67,6 +70,8 @@
 }
 
 .board-issue-header .board-id {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-size: var(--issue-code-size);
   font-weight: 500;
@@ -74,6 +79,9 @@
 }
 
 .board-issue-header .board-chip {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
   block-size: auto;
   min-block-size: 24px;
   font-size: var(--issue-code-size);
@@ -173,6 +181,7 @@
 }
 
 .board-detail .board-issue-panel:not([hidden]) {
+  min-inline-size: 0;
   margin: 0;
   padding: var(--issue-md) var(--issue-edge) var(--issue-xl);
   border: 0;

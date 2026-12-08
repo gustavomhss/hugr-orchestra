@@ -29,11 +29,14 @@
 
 .money-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: 16px;
 }
 
 .money-quiet {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-sm);
 }
@@ -92,6 +95,7 @@
 
 .money-state {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
@@ -141,6 +145,8 @@
 
 .money-row {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -153,6 +159,7 @@
 
 .money-share {
   flex: 1;
+  min-inline-size: 12px;
   block-size: 4px;
   overflow: hidden;
   border-radius: var(--orchestra-radius-full);
@@ -221,6 +228,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.money-actions > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Decisions */

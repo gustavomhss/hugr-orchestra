@@ -21,6 +21,12 @@
   gap: 14px;
 }
 
+.board-discussion-channels {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 4px 14px;
+}
+
 .board-discussion-toolbar {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -138,12 +144,15 @@
 
 .board-discussion-record-meta b,
 .board-discussion-comment b {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-text);
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
 }
 .board-discussion-record-meta time {
   margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
 }
 .board-discussion-excerpt {
   display: -webkit-box;
@@ -242,6 +251,8 @@
   padding-block: 6px;
 }
 .board-discussion-reader-head b {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--orchestra-text);
   font-size: var(--orchestra-font-size-md);
 }
@@ -249,7 +260,8 @@
   margin-inline-start: auto;
 }
 .board-discussion-document {
-  max-block-size: min(var(--discussion-reader-height), 55vh);
+  max-block-size: min(var(--discussion-reader-height), 55dvh);
+  min-inline-size: 0;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
