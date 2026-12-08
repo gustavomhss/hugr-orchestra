@@ -542,7 +542,7 @@
 .board-project:focus-visible,
 .board-row:focus-visible,
 .board-icon-button:focus-visible {
-  outline: 2px solid var(--mx-rim);
+  outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
 }
 
@@ -894,10 +894,14 @@
   cursor: pointer;
 }
 
-.board-icon-button:hover {
+.board-icon-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 
+.board-icon-button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+  color: var(--mx-strong);
+}
 .board-icon-button svg {
   inline-size: 14px;
   block-size: 14px;
@@ -1229,6 +1233,9 @@
   background: var(--mx-raised);
 }
 
+.board-option:active:not(:disabled):where(:not([aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .board-option:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
@@ -1399,8 +1406,8 @@ textarea.board-input {
   color: var(--mx-strong);
 }
 
-.board-intake-theme:hover,
-.board-needs:hover {
+.board-intake-theme:hover:where(:not(:disabled, [aria-disabled="true"])),
+.board-needs:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 
@@ -1431,6 +1438,15 @@ textarea.board-input {
   gap: 8px;
 }
 
+.board-intake-theme:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-needs:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.board-intake-theme:focus-visible,
+.board-needs:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
 /* The Needs-you chip carries the Ask card's warm accent so it reads as the same thing. */
 .board-needs {
   color: var(--orchestra-warm);

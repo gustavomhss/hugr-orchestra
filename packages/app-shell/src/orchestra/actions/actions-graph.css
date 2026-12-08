@@ -16,7 +16,8 @@
 .actions-page .actions-matrix-node::before { transform: translate(4px, -4px); opacity: .5; }
 .actions-page .actions-matrix-node::after { z-index: -2; transform: translate(8px, -8px); opacity: .22; }
 .actions-page .actions-matrix-count { position: absolute; inset-inline-end: -8px; inset-block-end: -6px; z-index: 3; min-inline-size: 24px; block-size: 17px; padding: 0 4px; border: 1px solid var(--actions-cv-node-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-modal); color: var(--actions-blue); font: 10px/15px var(--mx-mono, monospace); cursor: pointer; }
-.actions-page .actions-matrix-count:hover { border-color: var(--actions-blue); }
+.actions-page .actions-matrix-count:hover:where(:not(:disabled, [aria-disabled="true"])) { border-color: var(--actions-blue); }
+.actions-page .actions-matrix-count:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--actions-soft); box-shadow: inset 0 1px 3px var(--actions-line); }
 .actions-page .actions-matrix-count:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; }
 .actions-page .actions-node-result { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px; margin-block-start: 2px; }
 .actions-page .actions-node-result small { display: inline; }

@@ -25,8 +25,8 @@
   cursor: pointer;
   transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out), color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.fe-nav button:hover,
-.fe-tabs button:hover {
+.fe-nav button:hover:where(:not(:disabled, [aria-disabled="true"])),
+.fe-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
 }
 .fe-nav button[aria-current="page"],
@@ -34,6 +34,11 @@
   background: var(--mx-raised);
   color: var(--mx-strong);
   box-shadow: var(--mx-highlight);
+}
+.fe-nav button:active:where(:not(:disabled, [aria-disabled="true"])),
+.fe-tabs button:active:where(:not(:disabled, [aria-disabled="true"])),
+.fe-states button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .fe-nav button:focus-visible,
 .fe-tabs button:focus-visible,
@@ -324,8 +329,14 @@
 .fe-table-item:last-child .fe-table-row {
   border-block-end: 0;
 }
-.fe-table-row:hover {
+.fe-table-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
+}
+.fe-table-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.fe-table-row:focus-visible {
+  outline-offset: -2px;
 }
 .fe-cell-main strong {
   display: block;
@@ -476,7 +487,7 @@
   cursor: pointer;
   transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.fe-states button:hover {
+.fe-states button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
 }
 .fe-states button[aria-pressed="true"] {
@@ -510,7 +521,7 @@
   text-align: start;
   cursor: pointer;
 }
-.fe-jump:hover {
+.fe-jump:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
   text-decoration: underline;
 }

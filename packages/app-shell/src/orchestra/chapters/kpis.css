@@ -76,9 +76,16 @@
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-xs);
 }
+.home-range button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-hover);
+  color: var(--orchestra-text);
+}
 .home-range button[aria-pressed="true"] {
   background: var(--orchestra-surface-active);
   color: var(--orchestra-text);
+}
+.home-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .home-grid {
   display: grid;
@@ -276,8 +283,14 @@
   background: transparent;
   text-align: start;
 }
-.home-row:hover {
+.home-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
+}
+.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.orchestra-home-dashboard .home-row:focus-visible {
+  outline-offset: -2px;
 }
 .home-row > div {
   min-inline-size: 0;
@@ -432,6 +445,12 @@
   background: transparent;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+}
+.home-foot button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--mx-strong);
+}
+.home-foot button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .home-foot button:disabled {
   opacity: 0.5;

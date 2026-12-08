@@ -108,9 +108,12 @@
   background: transparent;
   color: var(--orchestra-body);
 }
-.wf-plan .wf-plan-gap.last .wf-plan-plus:hover {
+.wf-plan .wf-plan-gap.last .wf-plan-plus:hover:where(:not(:disabled, [aria-disabled="true"])) {
   border-color: var(--mx-line);
   background: var(--mx-soft);
+}
+.wf-plan .wf-plan-gap.last .wf-plan-plus:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 
 /* Workflows preserve the Studio outline and inspector; the editor gets every remaining pixel. */
@@ -265,8 +268,11 @@
 .wf-plan-context + .wf-plan-context {
   border-block-start: 1px solid var(--mx-line);
 }
-.wf-plan-context:hover {
+.wf-plan-context:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
+}
+.wf-plan-context:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .wf-plan-context:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -525,9 +531,12 @@
   font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
   cursor: pointer;
 }
-.wf-rule-more:hover {
+.wf-rule-more:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
+}
+.wf-rule-more:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .wf-rule-more:focus-visible {
   outline: 2px solid var(--mx-blue);

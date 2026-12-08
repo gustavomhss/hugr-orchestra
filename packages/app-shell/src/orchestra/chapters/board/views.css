@@ -27,7 +27,7 @@
   cursor: pointer;
 }
 
-.board-segments button:hover {
+.board-segments button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--orchestra-text);
 }
 
@@ -36,6 +36,10 @@
   color: var(--orchestra-text);
 }
 
+.board-segments button:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-filter:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
 .board-segments button:focus-visible,
 .board-filter:focus-visible,
 .board-table-row:focus-visible,
@@ -45,7 +49,7 @@
 .board-timeline-label:focus-visible,
 .board-timeline-epic-name:focus-visible,
 .board-overview-title:focus-visible {
-  outline: 2px solid var(--mx-rim);
+  outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
 }
 
@@ -243,7 +247,7 @@
   cursor: pointer;
 }
 
-.board-filter:hover {
+.board-filter:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--orchestra-text);
   background: var(--orchestra-overlay-hover);
 }
@@ -361,10 +365,19 @@
   cursor: pointer;
 }
 
-.board-table-row:hover {
+.board-table-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 
+.board-table-row:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-table-fold:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-epic-item:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
+.board-table-row:focus-visible,
+.board-table-fold:focus-visible {
+  outline-offset: -2px;
+}
 .board-table-row.board-open {
   background: color-mix(in srgb, var(--mx-blue) 10%, transparent);
   box-shadow: inset 2px 0 0 var(--mx-blue);
@@ -464,7 +477,7 @@
   cursor: pointer;
 }
 
-.board-table-fold:hover {
+.board-table-fold:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--orchestra-text);
   background: var(--orchestra-overlay-hover);
 }

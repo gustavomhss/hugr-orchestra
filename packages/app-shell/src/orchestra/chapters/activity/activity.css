@@ -107,7 +107,7 @@
   cursor: pointer;
 }
 
-[data-mx-page="activity"] .activity-tab:hover {
+[data-mx-page="activity"] .activity-tab:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
@@ -118,6 +118,9 @@
   box-shadow: inset 0 -2px var(--mx-strong);
 }
 
+[data-mx-page="activity"] .activity-tab:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 [data-mx-page="activity"] .activity-tab:focus-visible {
   outline: 2px solid var(--mx-strong);
   outline-offset: -2px;

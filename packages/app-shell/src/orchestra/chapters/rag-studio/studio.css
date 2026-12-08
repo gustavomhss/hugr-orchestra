@@ -44,7 +44,7 @@
   cursor: pointer;
 }
 
-.rag-tabs button:hover {
+.rag-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
   background: var(--mx-soft);
 }
@@ -55,6 +55,10 @@
   color: var(--mx-strong);
 }
 
+.rag-tabs button:active:where(:not(:disabled, [aria-disabled="true"])),
+button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
 .rag-tabs button:focus-visible,
 .rag-file-open:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -202,7 +206,7 @@
   flex: 1 1 6rem;
 }
 
-.rag-file-open:hover {
+.rag-file-open:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 
@@ -402,6 +406,9 @@
   overflow-wrap: anywhere;
 }
 
+.rag-file-open:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .rag-file-open small,
 .rag-pick small {
   font-family: var(--mx-mono);
@@ -422,7 +429,7 @@ button.rag-pick {
   border-block-start: 0;
 }
 
-button.rag-pick:hover {
+button.rag-pick:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 
@@ -431,7 +438,10 @@ button.rag-pick[aria-pressed="true"] {
   color: var(--mx-strong);
 }
 
-button.rag-pick:focus-visible,
+button.rag-pick:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .rag-segment .mx-btn:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
