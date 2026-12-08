@@ -882,10 +882,13 @@ export default function Page() {
   let chatFocusFrame: number | undefined
   const focusChat = (messageID?: string) => {
     const owner = sessionOwnership.capture()
+    const origin = document.activeElement
     if (chatFocusFrame !== undefined) cancelAnimationFrame(chatFocusFrame)
     chatFocusFrame = requestAnimationFrame(() => {
       chatFocusFrame = undefined
       if (!owner.current() || maestroOpen() || dialog.active) return
+      // A deferred restoration must not override focus the user moved after requesting it.
+      if (document.activeElement !== origin && document.activeElement !== document.body) return
       if (messageID && location.hash !== `#${anchor(messageID)}`) return
       const target = messageID
         ? (document.getElementById(anchor(messageID)) ?? scroller)
