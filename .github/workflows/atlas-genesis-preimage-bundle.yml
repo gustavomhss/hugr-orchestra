@@ -1,0 +1,88 @@
+name: Atlas Genesis preimage bundle
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-preimage-bundle.yml
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Collect exact historical preimage sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --prune --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          OUT="$RUNNER_TEMP/atlas-genesis-preimage-bundle"
+          mkdir -p "$OUT/S2" "$OUT/S4" "$OUT/proof" "$OUT/matches"
+          ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+
+          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/native-package.json" > "$OUT/S2/native-package-donor.json"
+          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/resume-20261128/prepare-01/prepared.json" > "$OUT/S2/prepare-01.json"
+          git show f4cfb1171db8674534edf06ac89e259ac5653830:"$ROOT/s4/runtime/own-20261128/run-46157343932/prepared.json" > "$OUT/S4/original-release-prepared.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/runtime/own-20261128/run-46164268380/prepared.json" > "$OUT/S4/current-driver-prepared.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/runtime/own-20261128/run-46164268380/target-transport.json" > "$OUT/S4/current-driver-target-transport.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/native-package.json" > "$OUT/S4/native-package-donor.json"
+
+          PROOF=f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
+          for path in \
+            integration/closeout-20261129/s4-delta.json \
+            integration/rebind-20261129/s4-rebound-readback.json \
+            integration/delta-20261129/oracle-frozen.json \
+            integration/delta-20261129/native-binding-vectors.json \
+            integration/delta-20261129/membership-staged.json \
+            integration/delta-results-20261129/union-rebind-proposal.json; do
+            mkdir -p "$OUT/proof/$(dirname "$path")"
+            git show "$PROOF:$ROOT/$path" > "$OUT/proof/$path"
+          done
+
+          export OUT
+          python3 - <<'PY'
+          from __future__ import annotations
+          import hashlib, json, os, pathlib, subprocess
+          out=pathlib.Path(os.environ['OUT'])
+          targets={
+            'S2-donor-prepared':'4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3',
+            'S4-donor-prepared':'bcb6da9b9690534d21c841ada9bd498854d09ed37ed084a9579cec91ec4f7839',
+            'S4-donor-transport':'ec63e7c10608a9b33ffe556176c9f1610f41311b8663c6ab8e434bd974c6ee07',
+          }
+          commits=['d8420d53b4ad568b5e129ef47915fdef433fd3c5','1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db','f4ee28a6f9dbcd7e303a02091baa19e18ff78c27']
+          matches=[]
+          for commit in commits:
+            paths=subprocess.check_output(['git','ls-tree','-r','--name-only',commit],text=True).splitlines()
+            for path in paths:
+              if not path.lower().endswith(('.json','.jsonl','.txt','.md','.ts','.js','.mjs','.py','.yaml','.yml')): continue
+              try:
+                size=int(subprocess.check_output(['git','cat-file','-s',f'{commit}:{path}'],text=True).strip())
+              except subprocess.CalledProcessError: continue
+              if size<=0 or size>2_000_000: continue
+              raw=subprocess.check_output(['git','show',f'{commit}:{path}'])
+              digest=hashlib.sha256(raw).hexdigest()
+              for label,target in targets.items():
+                if digest==target:
+                  dest=out/'matches'/f'{label}--{commit}--{pathlib.PurePosixPath(path).name}'
+                  dest.write_bytes(raw)
+                  matches.append({'label':label,'sha256':digest,'commit':commit,'path':path,'bytes':len(raw),'saved_as':dest.relative_to(out).as_posix()})
+          report={'schema':'atlas-genesis-preimage-bundle/v1','targets':targets,'matches':matches}
+          (out/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+          print(json.dumps(report,indent=2,sort_keys=True))
+          PY
+
+          sha256sum "$OUT"/S2/* "$OUT"/S4/* > "$OUT/sha256sums.txt"
+          cat "$OUT/sha256sums.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-genesis-preimage-bundle
+          path: ${{ runner.temp }}/atlas-genesis-preimage-bundle
+          if-no-files-found: error
+          retention-days: 30
