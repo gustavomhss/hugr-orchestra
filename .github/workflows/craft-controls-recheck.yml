@@ -1,0 +1,69 @@
+name: craft controls recheck (temporary)
+on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths: ['.github/workflows/craft-controls-recheck.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: controls ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [virtual-lists, editors, settings]
+    env:
+      CI: 'true'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 24fe7e858b1ec1c3aa94b4c7f732e784ef7b4bec
+          persist-credentials: false
+      - name: Verify exact source
+        run: |
+          test "$(git rev-parse HEAD)" = 24fe7e858b1ec1c3aa94b4c7f732e784ef7b4bec
+          git rev-parse HEAD
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+      - uses: ./.github/actions/ripgrep
+      - name: Read browser version
+        id: version
+        run: echo "version=$(node -p 'require("./package.json").workspaces.catalog["@playwright/test"]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: browser
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
+      - name: Install browser dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+      - name: Install Chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+      - name: Verify virtual list geometry and file browsing
+        if: matrix.group == 'virtual-lists'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/regression/model-picker-virtual-list.spec.ts e2e/regression/file-browser-sidebar-tab-switch.spec.ts e2e/regression/open-file-expand-folder.spec.ts
+      - name: Verify editor and review controls
+        if: matrix.group == 'editors'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/regression/review-line-comment.spec.ts e2e/regression/review-tab-switch.spec.ts e2e/regression/review-terminal-stacked.spec.ts e2e/regression/session-timeline-context-resize.spec.ts
+      - name: Verify settings and keyboard controls
+        if: matrix.group == 'settings'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/regression/remote-session-settings.spec.ts e2e/orchestra/chapter-settings.spec.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: craft-controls-recheck-${{ matrix.group }}-24fe7e85
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: warn
+          retention-days: 7
