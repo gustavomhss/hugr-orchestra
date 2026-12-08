@@ -346,7 +346,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   secondary presses use inset depth, and progress labels and numerical values have separate emphasis.
   Dialogs, popovers and notifications keep long copy and close controls inside their available width.
   V2 model menus and file-tree rows retain their 28px virtual row contract; tree icons keep their intrinsic
-  width and selection gains an inset rim rather than a geometry change. File-tree chevrons and resize
+  width and selection gains an inset rim rather than a geometry change. Filtered file results prioritize the
+  filename over its directory; even a filename longer than the available row truncates within its reading
+  width. Full paths remain available on hover. Row insets follow the interface direction, while the path
+  itself preserves its directory/filename order and isolates each text segment. File-tree chevrons and resize
   affordances respect reduced motion. Tab close actions share hover, pressed, disabled and keyboard
   feedback; the tab strip's decorative rule never intercepts a pointer. Line-comment editors use a
   direction-isolated path in mention suggestions, bounded scroll, and a visible input caret.
