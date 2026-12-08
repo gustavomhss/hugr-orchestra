@@ -414,6 +414,40 @@ test("Genesis refresh supersedes an in-flight generation and shows verification 
   }
 })
 
+test("Genesis distinguishes an unsupported reader from an unconfigured workspace", async ({ page }) => {
+  await setup(page, {
+    atlas: true,
+    requests: [],
+    genesis: async () => ({ status: 404, body: { error: "Not Found" } }),
+  })
+  await openAtlas(page)
+  await page.goto("/orchestra/atlas/explore?surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
+  const main = page.locator(".atlas-main")
+  await expect(main.getByRole("alert")).toHaveText("This server does not provide the Genesis library reader.")
+  await expect(main).toContainText("Update or restart Orchestra to use an approved Genesis corpus.")
+  await expect(main).not.toContainText("No approved Genesis corpus is configured for this workspace.")
+})
+
+test("Genesis exposes a safe verification reason without rendering documents", async ({ page }) => {
+  const reason = "Genesis carrier returned a different generation"
+  await setup(page, {
+    atlas: true,
+    requests: [],
+    genesis: async () => ({
+      status: 503,
+      body: { _tag: "ServiceUnavailableError", message: reason },
+    }),
+  })
+  await openAtlas(page)
+  await page.goto("/orchestra/atlas/explore?surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
+  const main = page.locator(".atlas-main")
+  await expect(main.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
+  await expect(main).toContainText(reason)
+  await expect(main).toContainText("No Genesis document was shown because verification did not complete.")
+  await expect(main.locator("summary")).toHaveCount(0)
+  await expect(main.getByRole("button", { name: "Try again" })).toBeVisible()
+})
+
 test("a failed reasoning read says so and offers a retry", async ({ page }) => {
   const requests: string[] = []
   await setup(page, { atlas: true, requests, failReasoning: true })
@@ -438,7 +472,7 @@ async function setup(page: Page, input: {
   requests: string[]
   failReasoning?: boolean
   empty?: boolean
-  genesis?: () => Promise<{ data?: unknown; status?: number }>
+  genesis?: () => Promise<{ data?: unknown; status?: number; body?: unknown }>
 }) {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.addInitScript(
@@ -480,6 +514,7 @@ async function setup(page: Page, input: {
         const result = await input.genesis?.()
         if (!result) return json(route, { location, data: { kind: "not-configured" } })
         // The browser may cancel a superseded route before its delayed fixture responds.
+        if (result.body !== undefined) return json(route, result.body, result.status)
         return json(route, { location, data: result.data }, result.status).catch((error: unknown) => {
           if (route.request().failure()?.errorText !== "net::ERR_ABORTED") throw error
         })
