@@ -116,11 +116,15 @@ export function withDrift(repoPath: string, pending: readonly PendingFact[]): re
     if (pair.before === "" && pair.after === "") {
       return { ...row.fact, drift: unavailableDrift("source unavailable at recorded revision and HEAD") }
     }
+    const reason =
+      pair.before === ""
+        ? "source absent at recorded revision"
+        : pair.after === ""
+          ? "source absent at HEAD"
+          : undefined
     return {
       ...row.fact,
-      drift: driftOf(repoPath, row.rev, file, {
-        reason: pair.before === "" ? "source absent at recorded revision" : pair.after === "" ? "source absent at HEAD" : undefined,
-      }),
+      drift: driftOf(repoPath, row.rev, file, reason === undefined ? {} : { reason }),
     }
   })
 }
