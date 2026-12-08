@@ -4,6 +4,10 @@ on:
   push:
     branches: [launch-legacy-trusted-projects-r1]
 
+concurrency:
+  group: launch-legacy-trusted-projects-r1
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -28,28 +32,23 @@ jobs:
 
           source = Path('packages/core/src/config/upgrade/source.ts')
           text = source.read_text()
-          marker = '''  ).annotate({ description: "MCP (Model Context Protocol) server configurations" }),
-            formatter: Schema.optional(ConfigUpgradeFormatter.Info).annotate({'''
-          replacement = '''  ).annotate({ description: "MCP (Model Context Protocol) server configurations" }),
-            trusted_projects: Schema.optional(Schema.mutable(Schema.Array(Schema.String))).annotate({
-              description:
-                "Absolute project paths whose own configuration may start local MCP servers; effective only in the global document.",
-            }),
-            formatter: Schema.optional(ConfigUpgradeFormatter.Info).annotate({'''
+          marker = '  formatter: Schema.optional(ConfigUpgradeFormatter.Info).annotate({'
+          insertion = '''  trusted_projects: Schema.optional(Schema.mutable(Schema.Array(Schema.String))).annotate({
+            description:
+              "Absolute project paths whose own configuration may start local MCP servers; effective only in the global document.",
+          }),
+          '''
           if text.count(marker) != 1:
             raise SystemExit(f'legacy source insertion point changed: {text.count(marker)}')
-          source.write_text(text.replace(marker, replacement))
+          source.write_text(text.replace(marker, insertion + marker))
 
           upgrade = Path('packages/core/src/config/upgrade/upgrade.ts')
           text = upgrade.read_text()
-          marker = '''    mcp: mcp(info),
-            compaction: info.compaction && {'''
-          replacement = '''    mcp: mcp(info),
-            trusted_projects: info.trusted_projects,
-            compaction: info.compaction && {'''
+          marker = '    compaction: info.compaction && {'
+          insertion = '    trusted_projects: info.trusted_projects,\n'
           if text.count(marker) != 1:
             raise SystemExit(f'legacy migration insertion point changed: {text.count(marker)}')
-          upgrade.write_text(text.replace(marker, replacement))
+          upgrade.write_text(text.replace(marker, insertion + marker))
 
           test = Path('packages/core/test/config/config-legacy-strict-input.test.ts')
           text = test.read_text()
