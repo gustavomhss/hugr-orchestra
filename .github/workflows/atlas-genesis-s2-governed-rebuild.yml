@@ -1,0 +1,128 @@
+name: Atlas Genesis S2 governed rebuild packet
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-s2-governed-rebuild.yml
+      - script/atlas-genesis-s2-final-replay.py
+      - script/atlas-genesis-s2-governed-rebuild.py
+
+permissions:
+  contents: read
+
+jobs:
+  packet:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pinned native runtime
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout governed rebuild drivers
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: recovery/atlas-genesis-stores-r1
+          path: recovery-driver
+          persist-credentials: false
+          sparse-checkout: |
+            script/atlas-genesis-s2-final-replay.py
+            script/atlas-genesis-s2-governed-rebuild.py
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout exact S2 source archive
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: genesis-interfaces-resume
+          path: donor
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/archives/native-final-preparation-and-source-root.zip
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout activation custody
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 71913cee9fda0f5b865fdc5a3162c5137546a003
+          path: activation-repo
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/activation-20261129
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+
+      - name: Setup pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+
+      - name: Install and compile isolated Atlas workspace
+        working-directory: modules/atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/fix-scip-types.mjs
+          ./node_modules/.bin/tsc -b packages/adapter-io
+          bun -e "await import('@atlas/knowledge'); await import('@atlas/kernel'); console.log('ATLAS_WORKSPACE_OK')"
+
+      - name: Reproduce finite hold and build review packet
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /workspace/scratch/7b5d6430f420
+          sudo chown -R "$(id -u):$(id -g)" /workspace
+
+          ROOT="$RUNNER_TEMP/atlas-genesis-s2-governed"
+          REPLAY="$ROOT/replay"
+          PACKET="$ROOT/packet"
+          PREFIX=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          REPLAY_DRIVER=recovery-driver/script/atlas-genesis-s2-final-replay.py
+
+          # The archive expands at genesis-s2/runtime-work/source-root under the selected parent.
+          sed -i 's/parent = root.parents\[2\]/parent = root.parents[1]/' "$REPLAY_DRIVER"
+          grep -Fq 'parent = root.parents[1]' "$REPLAY_DRIVER"
+
+          python3 "$REPLAY_DRIVER" \
+            --archive "$GITHUB_WORKSPACE/donor/$PREFIX/s2/archives/native-final-preparation-and-source-root.zip" \
+            --activation "$GITHUB_WORKSPACE/activation-repo/$PREFIX/integration/activation-20261129" \
+            --atlas-runtime "$GITHUB_WORKSPACE/modules/atlas" \
+            --out "$REPLAY"
+
+          jq -e '.verdict == "HOLD_NON_PORTABLE" and .no_more_historical_search == true and .next == "GOVERNED_REBUILD"' "$REPLAY/final-gate.json"
+
+          python3 recovery-driver/script/atlas-genesis-s2-governed-rebuild.py \
+            --replay-dir "$REPLAY" \
+            --source-root /workspace/scratch/7b5d6430f420/genesis-s2/runtime-work/source-root \
+            --out "$PACKET"
+
+          jq -e '
+            .status == "PENDING_INDEPENDENT_REVIEW" and
+            .historical_search_closed == true and
+            .published == false and
+            .activated == false and
+            .model_calls == 0 and
+            .classification_counts.CARRY_FORWARD_EXACT_VECTOR == 5 and
+            .classification_counts.CARRY_FORWARD_SEMANTIC_ONLY == 5 and
+            .classification_counts.FRESH_SEMANTIC_AND_BINDING_REVIEW == 3
+          ' "$PACKET/packet-receipt.json"
+
+          test ! -e "$PACKET/review/J1-response.json"
+          test ! -e "$PACKET/review/J2-response.json"
+          test "$(find "$PACKET/cas" -type f | wc -l)" -eq 69
+          echo "ATLAS_GENESIS_S2_GOVERNED_REBUILD_PACKET_READY"
+
+      - name: Upload governed rebuild packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-s2-governed-rebuild
+          path: ${{ runner.temp }}/atlas-genesis-s2-governed
+          if-no-files-found: error
+          retention-days: 30
