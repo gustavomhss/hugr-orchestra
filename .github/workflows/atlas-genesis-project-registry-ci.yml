@@ -26,6 +26,8 @@ jobs:
         run: bun typecheck
       - name: Run focused registry tests
         working-directory: packages/core
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
         run: bun test --timeout 30000 test/atlas-genesis-configuration.test.ts
       - name: Run repository guards
         run: bun run check:guards --base origin/dev
