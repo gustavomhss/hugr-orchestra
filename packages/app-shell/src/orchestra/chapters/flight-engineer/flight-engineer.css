@@ -42,6 +42,7 @@
 .fe-tabs button[aria-pressed="true"] {
   background: var(--mx-raised);
   color: var(--mx-strong);
+  font-weight: 600;
   box-shadow: var(--mx-highlight);
 }
 .fe-nav button:active:where(:not(:disabled, [aria-disabled="true"])),
@@ -88,6 +89,7 @@
   margin: 8px 0 0;
   overflow-wrap: anywhere;
   color: var(--mx-dim);
+  line-height: 1.65;
 }
 .fe-start {
   display: flex;
@@ -104,6 +106,7 @@
 }
 .fe-protect {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: var(--orchestra-font-size-sm);
@@ -137,12 +140,17 @@
 .fe-line strong {
   display: block;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .fe-line small {
   display: block;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .fe-ico {
   display: grid;
@@ -168,6 +176,8 @@
 .fe-tip-grid p {
   margin: 0;
   color: var(--mx-dim);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .fe-tip-grid strong {
   display: block;
@@ -178,8 +188,10 @@
 
 .fe-run-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
 }
 .fe-timer {
   color: var(--mx-strong);
@@ -187,6 +199,7 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .fe-run-title {
   margin-block-start: 8px;
@@ -241,6 +254,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 8px;
   margin-block-end: 6px;
 }
 .fe-meter-head strong {
@@ -250,6 +264,7 @@
 .fe-meter-head small {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  font-variant-numeric: tabular-nums;
 }
 .fe-meter-track {
   block-size: 6px;
@@ -417,6 +432,9 @@
 .fe-detail-meta {
   margin: 4px 0 0;
   color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .fe-section {
   margin-block-start: 16px;
@@ -456,6 +474,8 @@
 .fe-item-main p {
   margin: 0;
   color: var(--mx-strong);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .fe-item-meta {
   display: flex;
@@ -586,7 +606,7 @@
 }
 .fe-receipt dl {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
   gap: 4px 24px;
   margin: 12px 0 16px;
 }
@@ -637,9 +657,10 @@
   font-weight: 500;
 }
 .fe-setting p {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.55;
 }
 .fe-setting .fe-problem {
   color: var(--mx-bad);
