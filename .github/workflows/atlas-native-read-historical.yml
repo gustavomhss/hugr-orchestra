@@ -1,0 +1,75 @@
+name: Atlas native read repair on recovered staging (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-native-read-historical.yml
+      - docs/audits/atlas-knowledge-forensics/experiments/verify-authoritative-read-repair.mjs
+permissions:
+  contents: read
+concurrency:
+  group: atlas-native-read-historical-isolated
+  cancel-in-progress: false
+jobs:
+  historical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          path: audit-input
+          persist-credentials: false
+          sparse-checkout: docs/audits/atlas-knowledge-forensics
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: c9b8e54cbf2c6c2c4bb59bbda2dc878430a54085
+          path: historical-runtime
+          persist-credentials: false
+          sparse-checkout: |
+            modules/atlas
+            script/atlas-genesis
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: d17066d00961c523e5da4d41327168d275183e2c
+          path: historical-checkpoints
+          persist-credentials: false
+          sparse-checkout: runs/42012088507-1/production
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: modules/atlas
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Compile pinned historical kernel
+        working-directory: historical-runtime/modules/atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/tsc -b packages/kernel
+      - name: Compile exact native read candidate
+        working-directory: candidate/modules/atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/fix-scip-types.mjs
+          ./node_modules/.bin/tsc -b packages/adapter-io
+      - name: Restore exact checkpoint and verify repaired reader
+        run: |
+          set -euo pipefail
+          audit=audit-input/docs/audits/atlas-knowledge-forensics
+          scratch=$(mktemp -d "$RUNNER_TEMP/atlas-read-repair.XXXXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          receipts="$RUNNER_TEMP/atlas-read-repair-receipts"
+          install -d -m 700 "$receipts"
+          node "$audit/tools/verify-native-mining.mjs" \
+            "$audit" historical-runtime historical-checkpoints "$scratch/restore" "$receipts/mining.json"
+          node "$audit/experiments/verify-authoritative-read-repair.mjs" \
+            candidate "$scratch/restore" "$scratch/witness" "$receipts/read-repair.json"
+          test "$(git -C candidate rev-parse HEAD)" = cb3a2399b04254f04c032ddb9b29a8055a2aef70
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-native-read-repair-historical
+          path: ${{ runner.temp }}/atlas-read-repair-receipts/*.json
+          if-no-files-found: error
