@@ -1,0 +1,54 @@
+name: Preserve qualified Atlas output as Git blob
+on:
+  push:
+    branches: [modular-atlas-blob]
+    paths: [.github/workflows/modular-atlas-blob.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  blob:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download exact immutable qualification artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "/repos/gustavomhss/hugr-orchestra/actions/artifacts/16134332477/zip" > "$RUNNER_TEMP/atlas.zip"
+          echo "36fe90ade47a1a21a382e52ba40d6515e23404510807005ab1911a00b483da7b  $RUNNER_TEMP/atlas.zip" | sha256sum --check
+      - name: Verify complete provenance and prepare only the changed blob
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          with zipfile.ZipFile(root / "atlas.zip") as z:
+              p = json.loads(z.read("provenance.json"))
+              assert p["qualified"] is True and p["stage"] == "qualified"
+              assert p["snapshot"] == "c4730b35ef5d7f51e22c5b225d85886b509ced65"
+              assert p["runID"] == "47984223924" and p["runAttempt"] == "1"
+              assert p["first"] == p["second"] == p["artifactFiles"]
+              assert len(p["second"]) == len(p["before"]) == 24
+              assert [f["path"] for f in p["before"]] == [f["path"] for f in p["second"]]
+              assert [b["path"] for a,b in zip(p["before"],p["second"]) if a != b] == ["src/generated/surface.js"]
+              assert len(set(z.namelist())) == 25 and set(z.namelist()) == {"provenance.json", *(f["path"] for f in p["second"])}
+              assert all(c["exitCode"] == 0 for c in p["commands"])
+              for f in p["second"]:
+                  data = z.read(f["path"])
+                  assert len(data) == f["bytes"] and hashlib.sha256(data).hexdigest() == f["sha256"]
+              data = z.read("src/generated/surface.js")
+              assert len(data) == 641405
+              assert hashlib.sha256(data).hexdigest() == "e89a1f914fff7a05df0b8855a148c0d0131806d938e3c0771f05497c149b7fad"
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest() == "b3ffa697ed1807521d1f3122cd087694a201292c"
+              (root / "blob.json").write_text(json.dumps({"content": base64.b64encode(data).decode("ascii"), "encoding": "base64"}))
+          PY
+      - name: Store verified bytes only, without changing any ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api --method POST '/repos/gustavomhss/hugr-orchestra/git/blobs' --input "$RUNNER_TEMP/blob.json" --jq '.sha')"
+          test "$sha" = "b3ffa697ed1807521d1f3122cd087694a201292c"
+          echo "Verified Git blob: $sha; no refs changed."
