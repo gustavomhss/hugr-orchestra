@@ -1,0 +1,82 @@
+name: modular Atlas incremental qualification
+on:
+  push:
+    branches: [modular-atlas-proof]
+    paths: [.github/workflows/modular-atlas-proof.yml]
+permissions:
+  contents: read
+jobs:
+  atlas:
+    name: atlas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: modules/atlas
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: f4971dc718a9edbb165b31bf12e5c0f01ba322a5
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+
+      # modules/atlas/.github/workflows/ci.yml documents Atlas's standalone
+      # contract. This host-level job makes that contract reachable in this repo.
+      - name: Install Atlas dependencies
+        run: npm ci
+
+      - name: Typecheck Atlas
+        run: npm run typecheck
+
+      - name: Set Atlas EARS baseline
+        env:
+          BASE_SHA: 01aa6d107a590a2e5deef1e7e1c81b6f824448da
+        run: node ../../script/atlas-baseline.mjs "$BASE_SHA"
+
+      - name: Run Atlas guards
+        run: |
+          npm run godfile-guard
+          npm run layer-guard
+          npm run reference-model-guard
+          npm run spec-conformance-guard
+          npm run id-integrity
+          npm run command-doc-guard
+          npm run wiring-guard
+          npm run adr-citation-guard
+          npm run req-clause-guard
+          npm run ears-coamend-guard
+          npm run doc-transcript-guard
+          npm run service-gate-guard
+          npm run own-snapshot-guard
+
+      - name: Test Own snapshot materializer
+        run: node --test scripts/materialize-own-snapshot.test.mjs
+
+      - name: Test Atlas historical source roots
+        run: node --test scripts/git-source-root.test.mjs scripts/own-history.test.mjs
+
+      - name: Test Own snapshot gate
+        run: npm test -- harness/gates/own-snapshot-guard.test.mjs
+
+      # The atlas-genesis workflow's scripts (frontier gate, judge): plain node:test, no install.
+      - name: Test atlas-genesis scripts
+        working-directory: ${{ github.workspace }}
+        run: node --test script/atlas-genesis/*.test.mjs
+
+      - name: Test Atlas product suite
+        run: npm test
+
+      - name: Verify exact integrated source and unchanged tracked bytes
+        working-directory: ${{ github.workspace }}
+        run: |
+          test "$(git rev-parse HEAD)" = f4971dc718a9edbb165b31bf12e5c0f01ba322a5
+          test "$(git rev-parse HEAD^{tree})" = 980ef99ebea2ba9327ef9775a8832f9c4c8fc1ac
+          git diff --exit-code
