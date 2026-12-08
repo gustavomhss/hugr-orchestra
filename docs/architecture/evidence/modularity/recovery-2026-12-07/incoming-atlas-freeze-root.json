@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "status": "DOCUMENTARY_RECONCILIATION_FREEZE_CREATED_PENDING_INDEPENDENT_REVIEW",
+  "commit": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+  "tree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+  "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+  "parentTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+  "central": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "bytes": 454200,
+    "sha256": "9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff",
+    "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+    "appendBytes": 3560
+  },
+  "companion": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+    "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+    "bytes": 38610,
+    "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
+  },
+  "sourceWriters": 20,
+  "refCreated": false,
+  "runtimeExecuted": false,
+  "rootVerification": {
+    "status": "PASS",
+    "wholePrefixBytes": 450640,
+    "appendBytes": 3560,
+    "wholePrefixInverseExact": true,
+    "actualCommit": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+    "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "onlyTwoDocumentPaths": true
+  },
+  "sourceAuthored": false
+}

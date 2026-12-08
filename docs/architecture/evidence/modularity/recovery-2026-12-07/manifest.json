@@ -431,6 +431,16 @@
       "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+      "bytes": 38610,
+      "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+      "bytes": 4925,
+      "sha256": "bfdc8303132e0808e718b1589f1becca304325a567d28fa1333d8a1f04d6fda4"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-approvals.mjs",
       "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
       "bytes": 22318
@@ -551,6 +561,11 @@
       "bytes": 1876
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/incoming-atlas-freeze-root.json",
+      "bytes": 1287,
+      "sha256": "97ba8d103e7f54fce28f774f62e0b1a2b16beb0dbb422de2dd8fd30f5052053f"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/incoming-atlas-pointer-preservation.json",
       "sha256": "31e1896533cc448022e5ed9c949769738af221365c694a061380447bd474c514",
       "bytes": 3251
@@ -559,6 +574,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-followup-freeze-root.json",
       "bytes": 2231,
       "sha256": "660caac68b218913e50d89cd403e7e5a52df0f3eefda779390a2eb273004ee40"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/omni-current-locators-root-review.json",
+      "bytes": 5343,
+      "sha256": "f32fd13220b561be8bfb3448cc2079bcd7f3e5bd2d378915ba9599affe756932"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/omni-fixtures.json",
@@ -1222,8 +1242,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 75099,
-      "sha256": "7712656fe7aaa1a9ed36fde8e1578d4e423197246a984b96b555ecd9efaab29f"
+      "bytes": 80813,
+      "sha256": "b065b961d6db5379233038732123c7ff562c9dbb98f4b7f93a6bc82dd148b68b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

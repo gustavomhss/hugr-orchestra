@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "status": "BOUNDED_OMNI_LOCATOR_SOURCE_REVIEW_PENDING_INDEPENDENT_ADMISSION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "freeze": {
+    "commit": "f0482e0c7793dcd687be5905068a7160081bd56e",
+    "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+    "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "parentTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "central": {
+      "bytes": 452424,
+      "sha256": "c84c1ed2227ed5f41c2a383e4b49ebe11bb93ccf0974e293fcc99436a8efc9a9",
+      "blob": "a24b67997220af5f73d0562f29a7af2ba3c8d128",
+      "appendBytes": 1784
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+      "bytes": 4925,
+      "sha256": "bfdc8303132e0808e718b1589f1becca304325a567d28fa1333d8a1f04d6fda4",
+      "blob": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791"
+    },
+    "sourceWriters": 3,
+    "refCreated": false,
+    "runtimeExecuted": false
+  },
+  "freezeRootVerification": {
+    "status": "PASS",
+    "commit": "f0482e0c7793dcd687be5905068a7160081bd56e",
+    "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+    "onlyTwoDocumentWriters": true,
+    "wholePriorPrefixPreserved": true,
+    "prefixBytes": 450640,
+    "appendBytes": 1784,
+    "refCreated": false
+  },
+  "source": {
+    "commit": "2b277dd6974bb320f4c26d6a34a7a35435ed8950",
+    "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+    "parent": "f0482e0c7793dcd687be5905068a7160081bd56e",
+    "parentTree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+    "files": [
+      {
+        "path": "native/omni/skills/omni-core-change/SKILL.md",
+        "mode": "100644",
+        "bytes": 6942,
+        "sha256": "b1562ead1525b467ab802e7471bf963d98b84028e04e345d8e463631e17f1b4b",
+        "blob": "a54dfe6b30eaa7f493de515eb57e82a452f76caf",
+        "preimage": {
+          "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+          "bytes": 6944,
+          "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de"
+        },
+        "inverse": {
+          "startByte": 537,
+          "deleteBytes": 11,
+          "restoreLiteral": "packages/omni",
+          "preimageWhole": {
+            "bytes": 6944,
+            "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de",
+            "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f"
+          },
+          "exact": true
+        }
+      },
+      {
+        "path": "native/omni/skills/omni-gates/SKILL.md",
+        "mode": "100644",
+        "bytes": 6625,
+        "sha256": "79d6487a1164dfb0708035671b0d70fadcf60182897f2b3cbd9b336f2a1ed6b7",
+        "blob": "6c67bb44b2ce15cae23dce988f88d7f095fd514f",
+        "preimage": {
+          "blob": "968426a62d9183077b3f5256129139e909ffce34",
+          "bytes": 6627,
+          "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab"
+        },
+        "inverse": {
+          "startByte": 896,
+          "deleteBytes": 11,
+          "restoreLiteral": "packages/omni",
+          "preimageWhole": {
+            "bytes": 6627,
+            "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab",
+            "blob": "968426a62d9183077b3f5256129139e909ffce34"
+          },
+          "exact": true
+        }
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+        "mode": "100644",
+        "bytes": 3442,
+        "sha256": "2c716e15addd5d5ba13fd6d692d8c36d2c4af82d31159b62dfe7df72e9c12568",
+        "blob": "6847f91e88bd41abf2dbce39eaeffdb62286ab88",
+        "preimage": {
+          "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+          "bytes": 3444,
+          "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff"
+        },
+        "inverse": {
+          "startByte": 80,
+          "deleteBytes": 11,
+          "restoreLiteral": "packages/omni",
+          "preimageWhole": {
+            "bytes": 3444,
+            "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff",
+            "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26"
+          },
+          "exact": true
+        }
+      }
+    ],
+    "refCreated": false,
+    "runtimeExecuted": false
+  },
+  "sourceActualParentAndTreeVerified": true,
+  "exactThreePathDelta": true,
+  "fullPostimagesReadBack": true,
+  "fullFileInversesExact": true,
+  "wholeSourceTreeInverse": {
+    "actual": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+    "expected": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+    "exact": true
+  },
+  "historicalMirrorUnchanged": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+  "canonicalValidatorUnchanged": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+  "lockUnchanged": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+  "allOtherBytesUnchanged": true,
+  "reviewLimits": [
+    "Only three current location descriptions change. The correction does not revalidate the remaining historical or instructional prose.",
+    "The project skill-check was read as source, never executed in the root environment. No personal skills were installed or altered.",
+    "Linux runtime qualification and independent postimage review remain required for their separate acceptance claims. No source ref has moved."
+  ],
+  "executedTests": 0,
+  "refCreated": false,
+  "runtimeExecuted": false,
+  "globalQualification": false
+}
