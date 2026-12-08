@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "status": "APPROVED_FOR_CANONICAL_MAESTRO_QUALIFICATION_REFERENCE",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+    }
+  },
+  "qualification": {
+    "commit": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+    "tree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+    "parents": [
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+    ],
+    "proposedBranch": "ci-run-linux-mxdzr6lw-df77293",
+    "refCreated": false,
+    "dispatched": false,
+    "branchProtocol": "Unchanged canonical ci-run-linux-<base36-time>-<Q7>; no custom workflow or trigger.",
+    "changes": [
+      {
+        "path": ".ci-run.json",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+          "mode": "100644"
+        }
+      }
+    ],
+    "request": {
+      "package": "maestro",
+      "directory": "modules/maestro/coordination",
+      "packageSelector": "packages/maestro",
+      "runner": "bun",
+      "args": [
+        "./test/toolkit-product-b8-qualification.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "requestArtifact": {
+      "path": ".ci-run.json",
+      "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+      "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+      "bytes": 205,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+      "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+      "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+      "bytes": 89689,
+      "mode": "100644"
+    },
+    "inverse": "Remove the two exact qualification additions to recover P's full tree.",
+    "helper": {
+      "path": "toolkit-product-b8.mjs",
+      "blob": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445",
+      "sha256": "4ddaaad6dfb6cddcb6bf338820c033a10d565be5db86ea2ca6647feaf65cedef",
+      "bytes": 57104,
+      "mode": "100644",
+      "repositoryPath": null,
+      "location": "Private wrapper-owned directory under RUNNER_TEMP",
+      "modeAtMaterialization": "0600",
+      "payloadVerifiedBeforeImport": true
+    }
+  },
+  "rootVerification": {
+    "fourBodiesRehashed": true,
+    "helperPayloadExact": true,
+    "wrapperCompleteRead": true,
+    "configRequestExact": true,
+    "envEmpty": true,
+    "singleParentAndTwoAdds": true,
+    "actualPins": [
+      {
+        "label": "b8-0",
+        "path": ".ci-run.json",
+        "entry": {
+          "path": ".ci-run.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+          "size": 205,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d25a1a37088de3cbe3e281d42a888f406012eeca"
+        }
+      },
+      {
+        "label": "b8-2",
+        "path": ".github/workflows/test-ci.yml",
+        "entry": {
+          "path": "test-ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+          "size": 22356,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a245135c6e892559c17ab3dd0b01c6445b9eb558"
+        }
+      },
+      {
+        "label": "b8-4",
+        "path": "modules/maestro/coordination/bunfig.toml",
+        "entry": {
+          "path": "bunfig.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+          "size": 147,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d79dc6e54b6d043bd05b0064f921062696bd6b80"
+        }
+      },
+      {
+        "label": "b8-3",
+        "path": "packages/script/src/test-ci-request.ts",
+        "entry": {
+          "path": "test-ci-request.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+          "size": 17084,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a963eb8de2b4dd70f4b18e77147ab337040b7227"
+        }
+      },
+      {
+        "label": "b8-1",
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "entry": {
+          "path": "toolkit-product-b8-qualification.test.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+          "size": 89689,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cadd63b60099e88e1326d4ac8b44d1ab759faf02"
+        }
+      }
+    ]
+  },
+  "independentReview": {
+    "blob": "a3e11e154b16238a2f4f4ea8d4b2966094a53467",
+    "sha256": "e99d7fd0c17300d5fd2ecb89d2ff07afd9a4fee78c175c195b254281243fa3d8",
+    "bytes": 24423,
+    "checks": 48
+  },
+  "closedFinding": "Finalizer checks its110-second internal deadline after mandatory cleanup, before writing or emitting a PASS-capable receipt.",
+  "runtime": "NOT_RUN",
+  "conditions": [
+    "Actual unchanged canonical Linux test-ci workflow, eight120-second cases, normal preloads and empty request environment.",
+    "Complete stream/source/cleanup verification and actual canonical control verdict are still required.",
+    "This is a skills payload/extraction/recovery/grants witness, not the full installed product gate."
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "format": 1,
+  "kind": "Independent bounded review of B8 canonical partition, final binding and wrapper",
+  "reviewer": "finish_a36",
+  "author": "finish_a45_a46",
+  "status": "SOURCE_APPROVED_FOR_CANONICAL_CI_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+    }
+  },
+  "qualification": {
+    "commit": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+    "tree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+    "parents": [
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+    ],
+    "proposedBranch": "ci-run-linux-mxdzr6lw-df77293",
+    "refCreated": false,
+    "dispatched": false,
+    "branchProtocol": "Unchanged canonical ci-run-linux-<base36-time>-<Q7>; no custom workflow or trigger.",
+    "changes": [
+      {
+        "path": ".ci-run.json",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+          "mode": "100644"
+        }
+      }
+    ],
+    "request": {
+      "package": "maestro",
+      "directory": "modules/maestro/coordination",
+      "packageSelector": "packages/maestro",
+      "runner": "bun",
+      "args": [
+        "./test/toolkit-product-b8-qualification.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "requestArtifact": {
+      "path": ".ci-run.json",
+      "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+      "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+      "bytes": 205,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+      "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+      "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+      "bytes": 89689,
+      "mode": "100644"
+    },
+    "inverse": "Remove the two exact qualification additions to recover P's full tree.",
+    "helper": {
+      "path": "toolkit-product-b8.mjs",
+      "blob": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445",
+      "sha256": "4ddaaad6dfb6cddcb6bf338820c033a10d565be5db86ea2ca6647feaf65cedef",
+      "bytes": 57104,
+      "mode": "100644",
+      "repositoryPath": null,
+      "location": "Private wrapper-owned directory under RUNNER_TEMP",
+      "modeAtMaterialization": "0600",
+      "payloadVerifiedBeforeImport": true
+    }
+  },
+  "authorManifest": {
+    "blob": "a0a76ff89aedb18e3e41e411a127a2544d744f63",
+    "sha256": "e661e08047aff71d61f229ecafc070e630f2569cb1f80ef6bf3afb573d5036aa",
+    "bytes": 47190
+  },
+  "basis": {
+    "reviewBlob": "474d7acd8bc12b5a1579a917464a8a7ddf3a8b70",
+    "sha256": "5a7f5331a2c0092641d276d2ef75f549093b1e1e2a19561a89dda8fc2c2960ea",
+    "bytes": 51737,
+    "status": "SOURCE_APPROVED_WITH_REQUIRED_REBIND_AND_WRAPPER_REVIEW_BEFORE_RUNTIME",
+    "originalHelper": {
+      "blob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+      "sha256": "afcdd3ea39d21403a429eccbc000a150d35382a013612fa3805d50526bf4ad8a",
+      "bytes": 54251
+    },
+    "scope": "The original helper was authored by this reviewer and independently reviewed by root. This new review covers the other author's bounded partition/wrapper and rebind; it does not replace root's original independent product-API review."
+  },
+  "bodyReadSet": [
+    {
+      "name": "helper",
+      "blob": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445",
+      "sha256": "4ddaaad6dfb6cddcb6bf338820c033a10d565be5db86ea2ca6647feaf65cedef",
+      "bytes": 57104
+    },
+    {
+      "name": "wrapper",
+      "blob": "cadae264193892cdfc9f515fe044e67ca97d8c2c",
+      "sha256": "c9b583495db904346597e77d29db3249ad8168fae3327b6f4d391d40425e4c3f",
+      "bytes": 89496
+    },
+    {
+      "name": "request",
+      "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+      "bytes": 205
+    },
+    {
+      "name": "inverses",
+      "blob": "501fca8f7fc08279a59297d06ade4941ce89e080",
+      "sha256": "5e8cffa9260274d9074088578c975b7225b0415c38e798b326c5960256a408e1",
+      "bytes": 78917
+    },
+    {
+      "name": "manifest",
+      "blob": "3f1c386ab34c778a3eab947e2de51b4ddbc164e5",
+      "sha256": "61092b341c2efb41f932bb099878732302160480aa0bbd083ff497c79d852674",
+      "bytes": 44805
+    },
+    {
+      "name": "corrected-wrapper",
+      "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+      "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+      "bytes": 89689
+    },
+    {
+      "name": "corrected-author-manifest",
+      "blob": "a0a76ff89aedb18e3e41e411a127a2544d744f63",
+      "sha256": "e661e08047aff71d61f229ecafc070e630f2569cb1f80ef6bf3afb573d5036aa",
+      "bytes": 47190
+    }
+  ],
+  "unchangedBodies": {
+    "phaseBodies": [
+      {
+        "name": "admission-and-pins",
+        "sha256": "93746f624823351f4e7ef7b6d3f49b7af333d7bfd6408da77ef0ec4cffeb0630",
+        "bytes": 1065,
+        "byteExact": true
+      },
+      {
+        "name": "backend-61-source-identity",
+        "sha256": "902f33252524790e201dc935adc80a9d847870e6b90fb0c720c40cd15940b922",
+        "bytes": 1647,
+        "byteExact": true
+      },
+      {
+        "name": "canonical-producers-and-guide-delta",
+        "sha256": "1e2c2a4089047e1c202bc05f3010e5b601bf5577086c1a4b2c184e50ce6c291b",
+        "bytes": 4021,
+        "byteExact": true
+      },
+      {
+        "name": "inventory-and-source-grants",
+        "sha256": "1af70c7dfab1d3b42e7b506c7ee77184686307977ac3a72dc752c04e02e35b69",
+        "bytes": 2012,
+        "byteExact": true
+      },
+      {
+        "name": "cli-installed-materialization",
+        "sha256": "3ebb3cee3d46f6c6c029f42265c876a0638ea4d9cf00cb2e05e27a38d427bd79",
+        "bytes": 1037,
+        "byteExact": true
+      },
+      {
+        "name": "embedded-build",
+        "sha256": "649ad06f0499d5abfed217224fbdd61c6edfa1609d7c74a7af4d1e903933147d",
+        "bytes": 3001,
+        "byteExact": true
+      },
+      {
+        "name": "embedded-installed-tree-and-grants",
+        "sha256": "d18f7a35b6e3bfd06b876a256557d1893762e022e71edb086d255c5e32c15c4c",
+        "bytes": 262,
+        "byteExact": true
+      },
+      {
+        "name": "embedded-real-payload-recovery",
+        "sha256": "d61dbc833dd088ced518707b10fe9a7c0cbb9ec9177c872dc04f6faf54f95578",
+        "bytes": 1399,
+        "byteExact": true
+      }
+    ],
+    "embedded": {
+      "sha256": "ea2d54e68d36cbb5aae62acdd5da3399ab5a0468ad1165fbf50ff9da7f15bcbc",
+      "bytes": 3653
+    },
+    "builder": {
+      "sha256": "d1506db45baa913e81c4d96fefddcf052e9b5aad1a54d5b09614373cd84eb8dd",
+      "bytes": 1230
+    },
+    "wholeHelperForwardAndInverseExact": true,
+    "inverseEdits": 15
+  },
+  "currentBindings": {
+    "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "pins": 28,
+    "proof": [
+      {
+        "path": ".gitattributes",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "915ce934d259a43b145226de3d79f0b774785cff",
+        "bytes": 3502
+      },
+      {
+        "path": "bun.lock",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "bytes": 498182
+      },
+      {
+        "path": "script/skill-source-registry.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "bytes": 4623
+      },
+      {
+        "path": "packages/core/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "bytes": 39810
+      },
+      {
+        "path": "packages/script/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "bytes": 2010
+      },
+      {
+        "path": "apps/cli/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "bytes": 1322
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "bytes": 5213
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "bytes": 22356
+      },
+      {
+        "path": "modules/backend-toolkit/skills",
+        "mode": "040000",
+        "type": "tree",
+        "blob": "c6392b7fb232f256c89edab50e39f8521cfa01f4",
+        "bytes": null
+      },
+      {
+        "path": "modules/specialists/backend/skills",
+        "absent": true,
+        "absentAt": "modules/specialists/backend"
+      },
+      {
+        "path": "apps/cli/script/packaged-skills.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7b6aa98ff6fa5b97034cb3bab52dbaedd2186194",
+        "bytes": 1016
+      },
+      {
+        "path": "apps/cli/script/build.ts",
+        "mode": "100755",
+        "type": "blob",
+        "blob": "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+        "bytes": 15911
+      },
+      {
+        "path": "packages/core/src/packaged-skills.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3bfc1a1d220557ca18addd33166ffe38bc5fc735",
+        "bytes": 7627
+      },
+      {
+        "path": "packages/core/src/global.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+        "bytes": 2166
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "bytes": 1965
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "bytes": 8836
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "bytes": 17084
+      },
+      {
+        "path": "modules/maestro/coordination/bunfig.toml",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+        "bytes": 147
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "bytes": 8797
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-root.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+        "bytes": 10150
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skills-module.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a3ed7947dbf9b8a632ca1deae91a0fc1e94c94b3",
+        "bytes": 2287
+      },
+      {
+        "path": "modules/maestro/coordination/src/playbook-content.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bb65a4d61108a42f89d8b5424757936efc480351",
+        "bytes": 2013
+      },
+      {
+        "path": "modules/maestro/coordination/src/roster.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+        "bytes": 12226
+      },
+      {
+        "path": "packages/core/src/installation/version.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1156468417e2e34a69eedcc28c853c49fd53c77d",
+        "bytes": 444
+      },
+      {
+        "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+        "bytes": 15151
+      },
+      {
+        "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+        "bytes": 4575
+      },
+      {
+        "path": "modules/maestro/coordination/src/seats/seat.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8cf300e7c4f8945e8fff80254eb7fe1a281a936c",
+        "bytes": 7450
+      },
+      {
+        "path": "modules/maestro/coordination/src/seats/index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a4f0ecf5b5144f91837571286f91fc552be0c826",
+        "bytes": 2398
+      },
+      {
+        "path": "modules/maestro/coordination/src/seats/backend.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+        "bytes": 1599
+      },
+      {
+        "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+        "bytes": 8141
+      }
+    ],
+    "fetched": 12,
+    "reused": 15,
+    "qEntries": [
+      {
+        "path": ".ci-run.json",
+        "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+        "mode": "100644",
+        "bytes": 205
+      },
+      {
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+        "mode": "100644",
+        "bytes": 89689
+      }
+    ],
+    "newBodies": [
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "mode": "100644",
+        "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+        "bytes": 22356
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "mode": "100644",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084
+      },
+      {
+        "path": "modules/maestro/coordination/bunfig.toml",
+        "blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+        "mode": "100644",
+        "sha256": "2e1b6526ff0096eef2e62f996ffb0455efe05d432c9a2f9497ab5c4eecbfc5d3",
+        "bytes": 147
+      }
+    ],
+    "reusedOriginalPins": 25,
+    "statement": "The 25 original source metadata entries and 61 skill records are byte-identical to the root-approved basis. All 28 current path/blob/mode/size bindings were independently followed through nonrecursive Git trees. The unchanged skill subtree binds all 61 files without rehashing every body again."
+  },
+  "closedFinding": {
+    "id": "B8-finalization-deadline",
+    "severity": "source blocker before dispatch",
+    "finding": "The original wrapper could finish its last cleanup operation beyond the declared110s internal budget and still emit PASS before the canonical120s limit.",
+    "correction": {
+      "finding": "Independent reviewer identified missing post-cleanup check of the declared110000ms finalization budget.",
+      "beforeWrapper": {
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "blob": "cadae264193892cdfc9f515fe044e67ca97d8c2c",
+        "sha256": "c9b583495db904346597e77d29db3249ad8168fae3327b6f4d391d40425e4c3f",
+        "bytes": 89496,
+        "mode": "100644"
+      },
+      "afterWrapper": {
+        "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+        "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+        "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+        "bytes": 89689,
+        "mode": "100644"
+      },
+      "edit": {
+        "before": "    } catch (error) { failure(error); finalizationErrors.push(message(error)) }\n    fs.writeFileSync(path.join(evidence, \"b8-wrapper.json\"),",
+        "after": "    } catch (error) { failure(error); finalizationErrors.push(message(error)) }\n    if (Date.now() >= deadline) {\n      const error = new Error(\"B8 finalization exceeded its internal110000ms budget\")\n      failure(error)\n      finalizationErrors.push(message(error))\n    }\n    fs.writeFileSync(path.join(evidence, \"b8-wrapper.json\"),",
+        "sourceBlob": "cadae264193892cdfc9f515fe044e67ca97d8c2c",
+        "targetBlob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+        "inverseExact": true
+      },
+      "discardedNeverLaunched": {
+        "commit": "011d325859cab9eb59617aa9129dede27d7a7012",
+        "tree": "c6a95bbe3c71f23cebc252d08fe27552f5803804",
+        "branch": "ci-run-linux-mxdzd24l-011d325",
+        "neverLaunched": true
+      },
+      "behavior": "Cleanup remains mandatory. A late completion now preserves/sets firstFailure and emitsFAIL before transport; no deadline or assertion is weakened.",
+      "helperUnchanged": "bfa9595d59d5eb0e979fe7ef7d6720ac0a8ef445"
+    },
+    "verdict": "Resolved by post-cleanup deadline check; no timeout increase, no cleanup bypass, first failure retained."
+  },
+  "openFindings": [],
+  "conclusions": [
+    "All eight original proof bodies, their assertions and embedded producer/probe templates are byte-exact. No behavioral work was moved to module setup.",
+    "Each canonical test advances the generator once and invokes its yielded closure within120s; the internal case deadline is110s and every child remains capped at90s or remaining case budget.",
+    "On any failed phase or wrapper validation, later tests reject before next(). afterAll throws the preserved failure into the suspended generator, which runs its original catch/finally.",
+    "Admission failure before first yield is inside the helper's protected region once owned work exists. Setup failure before iterator execution invokes wrapper finish; an unstarted generator has not allocated helper work.",
+    "Cleanup removes only initially absent proof cache namespaces and the helper-owned work; wrapper-owned files are removed except evidence. Source and canonical request evidence are compared before and after.",
+    "The corrected finalizer now marks a deadline failure after mandatory cleanup and before writing or transporting a PASS-capable wrapper receipt.",
+    "Actual push/ref/repository/after/deletion, Q parent and two additions, exact P/tree/base/freeze, 28 source pins and canonical compact request evidence are checked.",
+    "Canonical Maestro bunfig/preloads, request env={}, GITHUB_ACTIONS=false and CI=true remain intact; no private override or artificial verdict is created.",
+    "The transport carries only two JSON receipts with hashes/chunks. It requires actual canonical job, all8 cases, cleanup/source checks and actual canonical control verdict; frames alone do not admit runtime.",
+    "This is a skills payload/extraction/recovery/grants witness and does not substitute for the full installed product gate."
+  ],
+  "staticChecks": [
+    {
+      "id": "helper-source-hash-and-size",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "wrapper-source-hash-and-size",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "original-approved-source-body",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "whole-file-forward-and-inverse-15-edits",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "eight-phase-bodies-exact",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "embedded-template-exact",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "builder-template-exact",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "wrapper-decoded-payload-exact",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "request-compact-byte-exact",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "Q-exact-single-parent",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "Q-tree-bound",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "Q-only-two-additions",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "25-original-pins-byte-metadata-unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "61-original-skills-metadata-unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "guide-transform-unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "all-28-pins-at-current-tree",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "skill-subtree-current-is-approved-original",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "old-backend-skills-root-absent",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "canonical-request-env-empty",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "helper-mode-check-preserves-CLI-executable",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "canonical-preloads-unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "canonical-45-minute-job-unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "fresh-child-90s-capped-to-case",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "case-body-post-deadline-check",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "wrapper-case-post-deadline-check",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "canonical-eight-tests-each-120s",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "only-successful-case-advances-once",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "error-afterAll-throws-into-generator-not-next-phase",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "setup-catch-invokes-finalizer",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "helper-work-removed-even-if-other-cleanup-fails",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "wrapper-removes-only-own-files-except-evidence",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "real-push-repo-ref-after-not-deleted-admission",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "canonical-GITHUB_ACTIONS-false-preserved",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "history-fetch-bounded-real-Q-with-refs-unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "canonical-request-writer-exact-and-only-untracked",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "request-evidence-is-in-wrapper-snapshot",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "transport-only-two-JSON-receipts",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "transport-not-runtime-admission-by-itself",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "installed-product-limit-explicit",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "no-local-execution-or-ref",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "corrected-wrapper-full-body-hash",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "corrected-wrapper-deadline-edit-forward-inverse",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "mandatory-cleanup-precedes-final-deadline-check",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "deadline-failure-precedes-wrapper-receipt-and-transport",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "first-failure-preserved",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "corrected-Q-single-parent-and-two-adds",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "corrected-Q-two-paths-mode-and-blobs",
+      "status": "PASS_STATIC"
+    },
+    {
+      "id": "original-root-independent-review-read",
+      "status": "PASS_STATIC"
+    }
+  ],
+  "localExecution": false,
+  "runtime": "NOT_RUN",
+  "referenceMutation": false,
+  "dispatch": false,
+  "remainingAdmission": "Root may dispatch the reviewed Q through the unchanged canonical test-ci protocol; runtime still requires the real job evidence and all eight passing cases plus cleanup."
+}
