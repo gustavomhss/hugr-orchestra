@@ -1,7 +1,7 @@
 import path from "path"
 import fs from "fs/promises"
 import { describe, expect } from "bun:test"
-import { Effect, Layer } from "effect"
+import { Cause, Effect, Exit, Layer } from "effect"
 import { Config } from "@orchestra/core/config"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -14,7 +14,7 @@ const read = (text: string) => Effect.acquireUseRelease(
   (tmp) => Effect.gen(function* () {
     const file = path.join(tmp.path, "orchestra.jsonc")
     yield* Effect.promise(() => fs.writeFile(file, text))
-    return yield* Config.readDocument(file).pipe(Effect.either)
+    return yield* Config.readDocument(file).pipe(Effect.exit)
   }),
   (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
 ).pipe(Effect.provide(LayerNode.compile(FSUtil.node)))
@@ -28,10 +28,10 @@ describe("strict config admission", () => {
         '{"permissions":[{"action":"bash","resource":"*","effect":"deny","extra":"synthetic-private-value"}]}',
       ]) {
         const result = yield* read(text)
-        expect(result._tag).toBe("Left")
-        if (result._tag === "Left") {
-          expect(result.left.message).toContain("unrecognized configuration property")
-          expect(result.left.message).not.toContain("synthetic-private-value")
+        expect(Exit.isFailure(result)).toBe(true)
+        if (Exit.isFailure(result)) {
+          expect(Cause.pretty(result.cause)).toContain("unrecognized configuration property")
+          expect(Cause.pretty(result.cause)).not.toContain("synthetic-private-value")
         }
       }
     }),
@@ -45,30 +45,30 @@ describe("strict config admission", () => {
         '{"snapshot":false,"snapshot":true}',
       ]) {
         const result = yield* read(text)
-        expect(result._tag).toBe("Left")
-        if (result._tag === "Left") expect(result.left.message).toContain("duplicate configuration properties")
+        expect(Exit.isFailure(result)).toBe(true)
+        if (Exit.isFailure(result)) expect(Cause.pretty(result.cause)).toContain("duplicate configuration properties")
       }
     }),
   )
   it.live("keeps valid JSONC and explicitly extensible provider request fields", () =>
     Effect.gen(function* () {
       const result = yield* read('/* config */ {"providers":{"custom":{"request":{"body":{"vendor_option":true,}}}},}')
-      expect(result._tag).toBe("Right")
-      if (result._tag === "Right") expect(result.right?.info.providers?.custom?.request?.body).toEqual({ vendor_option: true })
+      expect(Exit.isSuccess(result)).toBe(true)
+      if (Exit.isSuccess(result)) expect(result.value?.info.providers?.custom?.request?.body).toEqual({ vendor_option: true })
     }),
   )
   it.live("validates current permission rules embedded in a legacy config", () =>
     Effect.gen(function* () {
       const valid = yield* read('{"permission":{"bash":"deny"},"permissions":[{"action":"read","resource":"*","effect":"ask"}]}')
-      expect(valid._tag).toBe("Right")
-      if (valid._tag === "Right") expect(valid.right?.info.permissions).toEqual([
+      expect(Exit.isSuccess(valid)).toBe(true)
+      if (Exit.isSuccess(valid)) expect(valid.value?.info.permissions).toEqual([
         { action: "bash", resource: "*", effect: "deny" },
         { action: "read", resource: "*", effect: "ask" },
       ])
       for (const text of [
         '{"permission":{"bash":"deny"},"permissions":"allow"}',
         '{"permission":{"bash":"deny"},"permissions":[{"action":"read","resource":"*","effect":"ask","extra":true}]}',
-      ]) expect((yield* read(text))._tag).toBe("Left")
+      ]) expect(Exit.isFailure(yield* read(text))).toBe(true)
     }),
   )
 })
