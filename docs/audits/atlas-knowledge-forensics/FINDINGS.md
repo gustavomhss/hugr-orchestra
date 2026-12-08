@@ -172,3 +172,7 @@ Baseline: `6fd538bb559c0bbb832065f6e5af94dd8026b09c`. Status: OPEN. P0/P1 are pr
 ## Interpretation correction — owner clarification
 
 Codebase churn before stabilization was expected. The source-drift count is an update worklist, not a semantic quality score or proof of knowledge loss. Synchronize at a stable baseline first, then enable merge-driven maintenance and required CI integrity checks. No CI activation or code change in this audit.
+
+## Additional historical custody cross-check (not a new code finding)
+
+F03/F20: the separate, unmerged [November mining campaign](NATIVE-MINING-CUSTODY.md) has recoverable checkpoint material. Exact staging endpoints independently count 9 -> 272 unique node/claim pairs and 18 -> 365 declared CAS paths. The original production run failed and the PR is OPEN; exact historical offline replay is not governed publication. Do not treat candidates as facts or infer the current population. The 295-envelope tree is located; the full independent chain restore and actual installed-store census remain open.
