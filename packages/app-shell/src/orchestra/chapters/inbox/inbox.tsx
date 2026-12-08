@@ -340,7 +340,7 @@ export default function Inbox(props: ChapterPageProps) {
                           >
                             <span class="inbox-row-top">
                               <SourceMark source={item.source} />
-                              <span class="inbox-row-actor">{item.actor}</span>
+                              <span class="inbox-row-actor" title={item.actor}><bdi dir="auto">{item.actor}</bdi></span>
                               <Show when={store.kind === "all"}>
                                 <span class="inbox-kind" data-kind={itemKind(item)}>
                                   <Icon
@@ -367,15 +367,15 @@ export default function Inbox(props: ChapterPageProps) {
                               </Show>
                             </span>
                             <Show when={item.title}>
-                              <span class="inbox-row-title">{item.title}</span>
+                              <span class="inbox-row-title"><bdi dir="auto">{item.title}</bdi></span>
                             </Show>
                             <Show when={preferences.preview}>
                               <span class="inbox-row-preview">
-                                {item.source === "whatsapp"
+                                <bdi dir="auto">{item.source === "whatsapp"
                                   ? t("orchestra.inbox.whatsappHint")
                                   : itemKind(item) === "notification"
                                     ? (item.context ?? item.snippet)
-                                    : item.snippet}
+                                    : item.snippet}</bdi>
                               </span>
                             </Show>
                             <span class="inbox-row-meta">

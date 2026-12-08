@@ -124,9 +124,9 @@ export function InboxDetail(props: {
             </span>
           </Show>
           <div>
-            <h2>{item.actor}</h2>
+            <h2><bdi dir="auto">{item.actor}</bdi></h2>
             <p>
-              {item.context ?? t("orchestra.inbox.via", { source: t(`orchestra.inbox.source.${item.source}`) })}
+              <bdi dir="auto">{item.context ?? t("orchestra.inbox.via", { source: t(`orchestra.inbox.source.${item.source}`) })}</bdi>
             </p>
           </div>
         </header>
@@ -134,10 +134,10 @@ export function InboxDetail(props: {
           <span class="inbox-detail-notice">{t(`orchestra.inbox.notice.${item.notice}`)}</span>
         </Show>
         <Show when={item.title}>
-          <h3 class="inbox-item-title">{item.title}</h3>
+          <h3 class="inbox-item-title"><bdi dir="auto">{item.title}</bdi></h3>
         </Show>
         <p class="inbox-message">
-          {item.source === "whatsapp" ? t("orchestra.inbox.whatsappBody") : item.snippet}
+          <bdi dir="auto">{item.source === "whatsapp" ? t("orchestra.inbox.whatsappBody") : item.snippet}</bdi>
         </p>
         <Show when={item.personId || item.commitmentId}>
           <div class="inbox-context">
@@ -156,15 +156,15 @@ export function InboxDetail(props: {
                     <h3>{t("orchestra.inbox.confirmTitle")}</h3>
                     <dl>
                       <dt>{t("orchestra.inbox.to")}</dt>
-                      <dd>{item.source === "mail" ? item.actor : store.confirmation?.thread}</dd>
+                      <dd><bdi dir="auto">{item.source === "mail" ? item.actor : store.confirmation?.thread}</bdi></dd>
                     </dl>
                     <Show when={item.source === "mail"}>
                       <dl>
                         <dt>{t("orchestra.inbox.thread")}</dt>
-                        <dd>{store.confirmation?.thread}</dd>
+                        <dd><bdi dir="auto">{store.confirmation?.thread}</bdi></dd>
                       </dl>
                     </Show>
-                    <p class="inbox-confirm-text">{store.confirmation?.text}</p>
+                    <p class="inbox-confirm-text"><bdi dir="auto">{store.confirmation?.text}</bdi></p>
                     <div class="inbox-composer-actions">
                       <button
                         type="button"
