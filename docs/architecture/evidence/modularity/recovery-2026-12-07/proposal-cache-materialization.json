@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "status": "FROZEN_MATERIALIZATION_ONLY_CORRECTION_BEFORE_AUTHORSHIP",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": {
+    "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde"
+  },
+  "writer": {
+    "path": ".github/workflows/modular-preload-cache-proof.yml",
+    "mode": "100644",
+    "currentPreimage": "ABSENT",
+    "scope": "An unbound prepared template only; final Q requires exact final product bindings and independent admission before its ref."
+  },
+  "preimage": {
+    "kind": "previously reviewed workflow template",
+    "blob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+    "bytes": 47041,
+    "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+    "driver": {
+      "bytes": 24370,
+      "sha256": "118d92f98630bd08eac6d7d33b7f891af867ba9530611610b3b1cd56fa8eb3c3",
+      "blob": "b3f28b98a35e79b2ea7876bfceb65763802fc92f"
+    },
+    "configuration": {
+      "bytes": 5091,
+      "sha256": "7d55b40398c14637860ac7689aba7a40cace39493747fabaf15910ffa4155afb",
+      "blob": "6dad07fee5ceeeaf221ec3b5f994b9cc58df4e1b"
+    }
+  },
+  "issue": {
+    "step": "Materialize reviewed driver outside checkout",
+    "stepId": "materialize",
+    "runCharacters": 30551,
+    "perRunLimit": 21000
+  },
+  "exactCorrection": {
+    "replaceOneMaterializeStepWith": 3,
+    "driverParts": 2,
+    "split": "One newline boundary near the middle of the complete witness.mjs literal; first part uses overwrite and second append, with distinct noncolliding single-quoted heredoc delimiters.",
+    "lastStep": "Retain the original config literal and original Python byte/hash validation unchanged; retain original materialize step id on this final materialization step.",
+    "maxRunCharacters": 17000,
+    "allOtherWorkflowValuesUnchanged": true,
+    "allOtherRunsUnchanged": true,
+    "helperBytesUnchanged": true,
+    "configBytesUnchanged": true,
+    "oldMaterializationReconstructable": true,
+    "setupNodeVersion": "Preserve the already-existing explicit node-version 24.15.0 input to the canonical setup action.",
+    "failurePropagation": "Each part keeps default success gating and set -euo pipefail; any failed part prevents the final materialize success, admission and witness. Existing always-final step must still reject materialize != success."
+  },
+  "requiredReview": [
+    "Reconstruct driver and config from the three workflow run literals and match original byte lengths, SHA-256 and Git blob hashes.",
+    "Reconstruct the original whole materializer by removing only the inserted shell/step boundaries.",
+    "Compare every other workflow value and run body byte-for-byte.",
+    "Verify each run remains below 17000 characters before and after binding.",
+    "Revalidate source pins and concrete final product/tree/base/lock before creating any runtime qualification ref."
+  ],
+  "preserved": {
+    "jobMinutes": 45,
+    "witnessSeconds": 1800,
+    "retries": 0,
+    "assertions": true,
+    "mutationSet": true,
+    "restoreAndBoundaryGates": true,
+    "privateControlPolicy": true,
+    "canonicalSetupBlob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+    "executionOnly": "Linux GitHub Actions"
+  },
+  "limits": {
+    "newProductRuntimeLogic": false,
+    "sourceOrHelpersExecuted": false,
+    "refCreationAuthorizedByThisFreeze": false,
+    "heavyRunAuthorized": false,
+    "finalQualificationClaim": false
+  },
+  "sourceBindings": [
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "bytes": 8850
+    }
+  ],
+  "writerAbsence": {
+    "path": ".github/workflows/modular-preload-cache-proof.yml",
+    "tree": "28e791c10f69e2be0302ad0347019d108138cc07",
+    "absent": true
+  }
+}

@@ -3424,3 +3424,42 @@ new product test or heavy matrix. It does not close the remaining history census
 external recovery, protected-path review, real human exercise or final Linux gates.
 Preserve each prior runtime receipt at its actual source identity. Keep this
 source amendment isolated until the current operational publication checks finish.
+
+## 90-C bounded Atlas preview recovery navigation freeze — 7 December 2026
+
+Freeze one documentation writer, `specs/atlas-ui/mock/README.md`, from blob
+`d9e1c78058494d400302e472cc6b79caa2f68a55` before authorship. The exact unique
+anchor and 467-byte insertion are in [the Atlas preview companion](evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json).
+The insertion explains that the historical continuity input was removed, links
+the existing recovery index and guide, and names the extractor's existing first
+argument for a recovered input directory. Preserve every other byte and mode.
+The coordinator read the complete README, producer and recovery guide, checked
+the archive index and rebound all four paths in this parent. No producer, captured
+dataset, recovery index or product logic changes. Do not claim a new external
+restore or present availability of the owner's retention directory. Require
+independent freeze and postimage review and whole-byte inverse reconstruction;
+this documentation correction requires no new product test.
+
+## Bounded preload-cache materialization correction freeze — 7 December 2026
+
+The previously reviewed cache template at blob
+`63c64f7263ec811121b30c2636683a8141cea1f1` has one 30,551-character run value,
+above the accepted 21,000-character per-step limit. Before authoring the wrapper
+correction, freeze the sole writer `.github/workflows/modular-preload-cache-proof.yml`
+and the exact scope in [the cache materialization companion](evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json).
+Split only that materialization into three sequential steps: two literal pieces
+of the same driver and the unchanged config plus byte/hash validator. Preserve
+all helper/config bytes, every other run and workflow value, default failure
+propagation and the original final materialize step id. Every run must remain
+below 17,000 characters, including after final binding. The existing canonical
+setup already requests Node 24.15.0; preserve it and all assertions, budgets,
+restoration gates and private-control handling. Reconstruct the old complete
+materializer and independently review exact payload hashes before admitting it.
+
+This freeze is based on specialist-navigation candidate
+`ef2470a347dea207ef2ce44b966573d8595435c1`, tree
+`dbced0850ca83f045d3c46da737afb8fcbdc9bde`. The parent navigation changes have
+independent postimage approval. Neither bounded correction creates a runtime ref,
+executes code, grants protected-path approval, ratifies 90-B or supplies the real
+90-E human exercise. Revalidate final source identities before scoped execution;
+full cold and fresh installed runs remain behind their existing gates.
