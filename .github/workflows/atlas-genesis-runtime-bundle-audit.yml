@@ -1,0 +1,78 @@
+name: Atlas Genesis runtime bundle audit
+
+on:
+  push:
+    branches: [audit/atlas-genesis-runtime-bundle]
+    paths: [.github/workflows/atlas-genesis-runtime-bundle-audit.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build exact runtime and donor inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas-genesis-runtime-audit.txt"
+          exec > >(tee "$out") 2>&1
+          echo 'ATLAS_GENESIS_RUNTIME_AUDIT_V1'
+          echo "HEAD=$(git rev-parse HEAD)"
+          echo "TREE=$(git rev-parse HEAD^{tree})"
+          echo
+          echo '## Runtime identifiers'
+          git grep -n -I -E 'ORCHESTRA_ATLAS_GENESIS_CONFIG|genesisKnowledge|genesis/knowledge|GenesisKnowledge|active-selection|efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf' HEAD -- . ':!docs/archives' || true
+          echo
+          echo '## Tracked paths containing genesis'
+          git ls-tree -r --name-only HEAD | grep -i genesis | sort || true
+          echo
+          echo '## Desktop resource and boot paths'
+          git ls-tree -r --name-only HEAD apps/desktop | grep -E '(^|/)(package.json|electron-builder.config.ts|prebuild.ts|resource-paths.ts|src/main/.*\.ts|scripts/.*\.ts)$' | sort
+          echo
+          echo '## Desktop resources configuration excerpts'
+          git show HEAD:apps/desktop/electron-builder.config.ts | grep -n -C 4 -E 'extraResources|resources|asar|files:' || true
+          echo
+          echo '## Desktop boot environment excerpts'
+          for file in $(git grep -l -I -E 'ORCHESTRA_|process\.env|resourcesPath|userData|app\.getPath' HEAD -- apps/desktop/src/main apps/desktop/scripts 2>/dev/null || true); do
+            echo "### $file"
+            git show "HEAD:$file" | grep -n -C 3 -E 'ORCHESTRA_|process\.env|resourcesPath|userData|app\.getPath' || true
+          done
+          echo
+          echo '## Atlas/Genesis runtime source files'
+          git grep -l -I -E 'ORCHESTRA_ATLAS_GENESIS_CONFIG|genesisKnowledge|genesis/knowledge|GenesisKnowledge' HEAD -- modules packages apps script 2>/dev/null | sort || true
+          echo
+          echo '## Accepted selection / package references'
+          git grep -n -I -E '190 documents|190 approved|efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf|active-selection' HEAD -- . 2>/dev/null || true
+          echo
+          echo '## Tracked native Atlas data'
+          git ls-tree -r --name-only HEAD .atlas modules/atlas | grep -E '(^|/)(cas|generations|carrier|config|selection|manifest|receipt|binding|approval|genesis)' | sort || true
+          echo
+          echo '## Donor branches'
+          branches=(genesis-core-resume genesis-interfaces-resume genesis-s3-resume genesis-runtime-resume genesis-knowledge-resume)
+          for branch in "${branches[@]}"; do
+            git fetch -q origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            sha=$(git rev-parse "refs/remotes/origin/$branch")
+            echo "### $branch $sha"
+            git ls-tree -r --name-only "$sha" | grep -Ei '(^|/)(\.atlas/(cas|generations)|.*carrier.*|.*active-selection.*|.*selection.*|.*manifest.*|.*genesis.*)' | sort | head -n 1000 || true
+          done
+          echo
+          echo '## Counts'
+          printf 'tracked_files='; git ls-tree -r --name-only HEAD | wc -l
+          printf 'desktop_files='; git ls-tree -r --name-only HEAD apps/desktop | wc -l
+          printf 'genesis_named_paths='; git ls-tree -r --name-only HEAD | grep -ic genesis || true
+          echo 'ATLAS_GENESIS_RUNTIME_AUDIT_END'
+          mkdir -p "$RUNNER_TEMP/atlas-genesis-runtime-audit"
+          cp "$out" "$RUNNER_TEMP/atlas-genesis-runtime-audit/inventory.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-runtime-audit
+          path: ${{ runner.temp }}/atlas-genesis-runtime-audit/inventory.txt
+          if-no-files-found: error
