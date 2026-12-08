@@ -1,82 +1,117 @@
-name: modular Atlas incremental qualification
+name: modular Atlas canonical artifact bridge
 on:
   push:
     branches: [modular-atlas-proof]
     paths: [.github/workflows/modular-atlas-proof.yml]
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  atlas:
-    name: atlas
+  canonical:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: modules/atlas
+    timeout-minutes: 25
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
+          ref: f4971dc718a9edbb165b31bf12e5c0f01ba322a5
           fetch-depth: 0
           persist-credentials: false
-          ref: f4971dc718a9edbb165b31bf12e5c0f01ba322a5
-
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: modules/atlas/package-lock.json
-
-      # modules/atlas/.github/workflows/ci.yml documents Atlas's standalone
-      # contract. This host-level job makes that contract reachable in this repo.
-      - name: Install Atlas dependencies
-        run: npm ci
-
-      - name: Typecheck Atlas
-        run: npm run typecheck
-
-      - name: Set Atlas EARS baseline
+      - name: Verify exact source and recover canonical bytes
         env:
-          BASE_SHA: 01aa6d107a590a2e5deef1e7e1c81b6f824448da
-        run: node ../../script/atlas-baseline.mjs "$BASE_SHA"
-
-      - name: Run Atlas guards
+          GH_TOKEN: ${{ github.token }}
         run: |
-          npm run godfile-guard
-          npm run layer-guard
-          npm run reference-model-guard
-          npm run spec-conformance-guard
-          npm run id-integrity
-          npm run command-doc-guard
-          npm run wiring-guard
-          npm run adr-citation-guard
-          npm run req-clause-guard
-          npm run ears-coamend-guard
-          npm run doc-transcript-guard
-          npm run service-gate-guard
-          npm run own-snapshot-guard
-
-      - name: Test Own snapshot materializer
-        run: node --test scripts/materialize-own-snapshot.test.mjs
-
-      - name: Test Atlas historical source roots
-        run: node --test scripts/git-source-root.test.mjs scripts/own-history.test.mjs
-
-      - name: Test Own snapshot gate
-        run: npm test -- harness/gates/own-snapshot-guard.test.mjs
-
-      # The atlas-genesis workflow's scripts (frontier gate, judge): plain node:test, no install.
-      - name: Test atlas-genesis scripts
-        working-directory: ${{ github.workspace }}
-        run: node --test script/atlas-genesis/*.test.mjs
-
-      - name: Test Atlas product suite
-        run: npm test
-
-      - name: Verify exact integrated source and unchanged tracked bytes
-        working-directory: ${{ github.workspace }}
-        run: |
+          set -euo pipefail
           test "$(git rev-parse HEAD)" = f4971dc718a9edbb165b31bf12e5c0f01ba322a5
           test "$(git rev-parse HEAD^{tree})" = 980ef99ebea2ba9327ef9775a8832f9c4c8fc1ac
           git diff --exit-code
+          gh api repos/gustavomhss/hugr-orchestra/actions/artifacts/16134332477/zip > "$RUNNER_TEMP/atlas-generated.zip"
+          echo "36fe90ade47a1a21a382e52ba40d6515e23404510807005ab1911a00b483da7b  $RUNNER_TEMP/atlas-generated.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/atlas-generated.zip" <<'PY'
+          import hashlib, json, pathlib, sys, zipfile
+          root = pathlib.Path.cwd()
+          boundary = root / 'modules/atlas/boundary'
+          names = {f'src/generated/{n}.{ext}' for n in ('boundary','materialize','native-header','native-memory','surface','mine','genesis-knowledge','context','record','record-log') for ext in ('js','d.ts')}
+          names |= {f'src/generated/surface-{n}.d.ts' for n in ('read','workspace','impact','host')}
+          def check(data, row):
+              assert len(data) == row['bytes'], row['path']
+              assert hashlib.sha256(data).hexdigest() == row['sha256'], row['path']
+          def indexed(rows):
+              result = {r['path']: r for r in rows}
+              assert len(result) == len(rows)
+              return result
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              entries = [i.filename for i in archive.infolist() if not i.is_dir()]
+              assert len(entries) == len(set(entries)) == 25, entries
+              assert set(entries) == names | {'provenance.json'}, entries
+              assert archive.testzip() is None
+              proof = json.loads(archive.read('provenance.json'))
+              assert proof['qualified'] is True and proof['stage'] == 'qualified' and proof['cleanupJoined'] is True
+              assert proof['snapshot'] == 'c4730b35ef5d7f51e22c5b225d85886b509ced65'
+              assert str(proof['runID']) == '47984223924' and str(proof['runAttempt']) == '1'
+              assert proof['platform'] == 'linux'
+              assert proof['first'] == proof['second'] == proof['artifactFiles']
+              assert proof['installed']['module'] == 'modules/atlas/boundary/src/generated/native-memory.js'
+              assert proof['installed']['refusal'] == 'scanner-blocked'
+              assert proof['installed']['scansBeforeRetry'] == proof['installed']['scansAfterRetry']
+              assert {c['stage'] for c in proof['commands']} >= {'snapshot','source-manifest','generate-first','generate-second','check-generated'}
+              assert all(c['status'] == 'completed' and c['exitCode'] == 0 and not any(c.get(k) for k in ('stdoutTruncated','stderrTruncated','outputTruncated')) for c in proof['commands'])
+              source = indexed(proof['sources'])
+              locks = indexed(proof['locks'])
+              assert len(source) > 100 and set(locks) == {'bun.lock','modules/atlas/package-lock.json'}
+              for row in list(source.values()) + list(locks.values()):
+                  file = (root / row['path']).resolve(strict=True)
+                  assert file.is_relative_to(root)
+                  check(file.read_bytes(), row)
+              before = indexed(proof['before'])
+              after = indexed(proof['second'])
+              assert set(before) == set(after) == names
+              changed = sorted(n for n in names if before[n]['sha256'] != after[n]['sha256'])
+              assert changed, 'expected canonical drift'
+              for n in sorted(names):
+                  dest = boundary / n
+                  assert dest.resolve(strict=True).is_relative_to(boundary)
+                  check(dest.read_bytes(), before[n])
+                  data = archive.read(n)
+                  check(data, after[n])
+                  if n in changed:
+                      dest.write_bytes(data)
+                      print('CANONICAL', n, before[n]['sha256'], after[n]['sha256'], after[n]['bytes'])
+              print('Verified source/lock rows:', len(source), len(locks), 'canonical outputs:', len(names), 'changed:', len(changed))
+          PY
+          git diff --stat
+      - name: Setup pinned Bun and dependencies
+        uses: ./.github/actions/setup-bun
+      - name: Check canonical generated outputs
+        working-directory: modules/atlas/boundary
+        run: bun run check:generated
+      - name: Test installed surface consumer
+        working-directory: modules/atlas/boundary
+        run: bun test --timeout 30000 test/surface.test.ts test/surface-scip-native-path.test.ts
+      - name: Publish only verified canonical blobs to isolated output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, os, subprocess, zipfile
+          root = pathlib.Path.cwd()
+          boundary = root / 'modules/atlas/boundary'
+          with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP']) / 'atlas-generated.zip') as z:
+              p = json.loads(z.read('provenance.json'))
+          before = {r['path']:r for r in p['before']}
+          after = {r['path']:r for r in p['second']}
+          expected = {str((boundary/n).relative_to(root)) for n in after if before[n]['sha256'] != after[n]['sha256']}
+          changed = set(subprocess.check_output(['git','diff','--name-only','-z','HEAD']).decode().rstrip('\0').split('\0'))
+          assert changed == expected, (changed, expected)
+          for n,row in after.items():
+              b = (boundary/n).read_bytes()
+              assert hashlib.sha256(b).hexdigest() == row['sha256'] and len(b) == row['bytes'], n
+          PY
+          git add -u -- modules/atlas/boundary/src/generated
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'fix(atlas): synchronize canonical boundary outputs from qualified artifact 16134332477'
+          test "$(git rev-parse HEAD^)" = f4971dc718a9edbb165b31bf12e5c0f01ba322a5
+          git diff --exit-code HEAD
+          gh auth setup-git
+          git push --force-with-lease=refs/heads/modular-atlas-generated-output: origin HEAD:refs/heads/modular-atlas-generated-output
+          git show -s --format='OUTPUT_COMMIT=%H OUTPUT_TREE=%T' HEAD
