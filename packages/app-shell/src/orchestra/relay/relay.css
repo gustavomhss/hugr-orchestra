@@ -101,14 +101,14 @@ html[data-color-scheme="light"] body[data-new-layout] {
   inline-size: 30px;
   padding: 0;
 }
-.wf-scope .mx-btn.primary:hover {
+.wf-scope .mx-btn.primary:hover:where(:not(:disabled, [aria-disabled="true"])) {
   border-color: var(--mx-blue);
   filter: brightness(1.06);
 }
-.wf-scope .mx-btn:active:not(:disabled) {
-  transform: translateY(0.5px);
+.wf-scope .mx-btn:active:where(:not(:disabled, [aria-disabled="true"])) {
+  box-shadow: inset 0 1px 3px var(--mx-line);
 }
-.wf-scope .mx-link:hover {
+.wf-scope .mx-link:hover:where(:not(:disabled, [aria-disabled="true"])) {
   text-decoration: underline;
 }
 .wf-scope .mx-link:disabled {
@@ -209,13 +209,16 @@ html[data-color-scheme="light"] body[data-new-layout] {
   font-size: var(--orchestra-font-size-xs);
   cursor: pointer;
 }
-.wf-range button:hover {
+.wf-range button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--orchestra-body);
 }
 .wf-range button[aria-pressed="true"],
 .wf-range button[aria-selected="true"] {
   background: var(--orchestra-surface-active);
   color: var(--orchestra-text);
+}
+.wf-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .wf-range button:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -267,7 +270,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
   white-space: nowrap;
   cursor: pointer;
 }
-.wf-tab:hover {
+.wf-tab:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
   color: var(--orchestra-body);
 }
@@ -276,6 +279,9 @@ html[data-color-scheme="light"] body[data-new-layout] {
   background: var(--orchestra-surface-active);
   color: var(--orchestra-text);
   box-shadow: var(--mx-highlight);
+}
+.wf-tab:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .wf-tab:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -957,10 +963,13 @@ html[data-color-scheme="light"] .wf-editor {
   text-align: start;
   cursor: pointer;
 }
-.wf-pick:hover,
+.wf-pick:hover:where(:not(:disabled, [aria-disabled="true"])),
 .wf-pick[aria-selected="true"] {
   background: var(--mx-soft);
   border-color: var(--mx-line);
+}
+.wf-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .wf-pick:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -1202,6 +1211,14 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-seg button[aria-selected="true"] {
   background: var(--mx-enabled);
   color: var(--mx-strong);
+}
+.wf-mini-seg button:hover:where(:not(:disabled, [aria-disabled="true"])),
+.wf-seg button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--mx-strong);
+}
+.wf-mini-seg button:active:where(:not(:disabled, [aria-disabled="true"])),
+.wf-seg button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .wf-mini-seg button:focus-visible,
 .wf-seg button:focus-visible {
@@ -1556,12 +1573,15 @@ html[data-color-scheme="light"] .wf-editor {
   text-align: start;
   cursor: pointer;
 }
-.wf-run:hover {
+.wf-run:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 .wf-run[aria-selected="true"] {
   background: var(--wf-run-selected);
   box-shadow: inset 2px 0 var(--wf-run-accent);
+}
+.wf-run:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .wf-run:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -1927,10 +1947,17 @@ html[data-color-scheme="light"] .wf-editor {
   font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
   cursor: pointer;
 }
+.wf-viewbar button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
 .wf-viewbar button[aria-pressed="true"] {
   background: var(--mx-raised);
   color: var(--mx-strong);
   box-shadow: inset 0 0 0 1px var(--mx-line);
+}
+.wf-viewbar button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .wf-viewbar button:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -2411,12 +2438,15 @@ html[data-color-scheme="light"] .wf-editor {
   text-align: start;
   cursor: pointer;
 }
-.wf-outline-row > button:hover {
+.wf-outline-row > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 .wf-outline-row.open > button {
   background: var(--mx-soft);
   box-shadow: inset 2px 0 0 var(--mx-blue);
+}
+.wf-outline-row > button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .wf-outline-row > button:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -2688,7 +2718,7 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-xs);
   cursor: pointer;
 }
-.wf-chip:hover {
+.wf-chip:hover:where(:not(:disabled, [aria-disabled="true"])) {
   border-color: var(--mx-blue);
 }
 .wf-chip:focus-visible {

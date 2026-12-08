@@ -123,6 +123,9 @@
   color: var(--orchestra-text);
 }
 
+.board-issue-actions > summary:active {
+  background: var(--orchestra-overlay-pressed);
+}
 .board-issue-actions > summary:focus-visible {
   outline: 2px solid var(--orchestra-accent);
   outline-offset: -2px;
@@ -527,6 +530,9 @@
 
 .board-detail .board-issue-property-group > summary:hover {
   background: var(--issue-inset);
+}
+.board-detail :is(.board-question, .board-issue-property-group) > summary:active {
+  background: var(--orchestra-overlay-pressed);
 }
 
 .board-detail .board-issue-branch-details > summary {

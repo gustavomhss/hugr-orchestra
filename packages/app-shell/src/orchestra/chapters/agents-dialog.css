@@ -174,7 +174,7 @@
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
 }
-.agents-dialog .mx-dialog-head > .mx-link.agents-close:hover {
+.agents-dialog .mx-dialog-head > .mx-link.agents-close:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 .agents-dialog .mx-dialog-body {
@@ -298,12 +298,15 @@
   border: 1px solid transparent;
   background: var(--agent-soft);
 }
-.agents-avatar-pick:hover {
+.agents-avatar-pick:hover:where(:not(:has(input:disabled))) {
   border-color: var(--mx-rim);
 }
 .agents-avatar-pick:has(input:checked) {
   border-color: var(--mx-blue);
   box-shadow: inset 0 0 0 1px var(--mx-blue);
+}
+.agents-avatar-pick:active:where(:not(:has(input:disabled))) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .agents-avatar-current {
   flex-wrap: wrap;

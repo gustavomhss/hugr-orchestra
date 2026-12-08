@@ -41,6 +41,9 @@
   cursor: pointer;
 }
 
+.board-discussion-channels button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--orchestra-text);
+}
 .board-discussion-channels button[aria-pressed="true"] {
   color: var(--orchestra-text);
   font-weight: 600;
@@ -96,7 +99,7 @@
   background: var(--mx-soft);
 }
 
-.board-discussion-record:hover {
+.board-discussion-record:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 .board-discussion-glyph {
@@ -113,6 +116,9 @@
   block-size: 18px;
   stroke: currentColor;
   stroke-width: 1.2;
+}
+.board-discussion-record:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .board-discussion-record-main {
   display: grid;
@@ -267,6 +273,10 @@
 .board-discussion-document code {
   font-family: var(--mx-mono);
   font-size: var(--orchestra-font-size-sm);
+}
+.board-discussion-channels button:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-discussion-older:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .board-discussion-channels button:focus-visible,
 .board-discussion-record:focus-visible,

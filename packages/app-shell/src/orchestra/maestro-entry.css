@@ -116,13 +116,13 @@
   text-align: start;
   cursor: pointer;
 }
-.maestro-conversation:hover {
+.maestro-conversation:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 .maestro-conversation [data-component="icon"] {
   color: inherit;
 }
-.maestro-conversation:hover > [data-component="icon"] {
+.maestro-conversation:is(:hover, :focus-visible):where(:not(:disabled, [aria-disabled="true"])) > [data-component="icon"] {
   color: var(--mx-blue);
 }
 .maestro-conversation-mark {
@@ -191,6 +191,9 @@
 .maestro-entry-search:focus-within {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
+}
+.maestro-conversation:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .maestro-conversation:focus-visible {
   outline-offset: -2px;

@@ -126,7 +126,7 @@
   font-size: var(--orchestra-font-size-sm);
 }
 
-.gr-select-field select:hover {
+.gr-select-field select:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: color-mix(in srgb, var(--mx-strong) 8%, transparent);
 }
 
@@ -447,7 +447,7 @@
   transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 
-.gr-row:hover {
+.gr-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 
@@ -459,9 +459,12 @@
     inset 0 0 0 1px color-mix(in srgb, var(--mx-blue) 26%, transparent);
 }
 
+.gr-row:active:where(:not(:disabled, [aria-disabled="true"])):where(:not([aria-current="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .gr-row:focus-visible {
-  outline: 1.5px solid color-mix(in srgb, var(--mx-blue) 80%, transparent);
-  outline-offset: -1.5px;
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 
 .gr-row-top {
@@ -606,10 +609,13 @@
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 
-.gr-fired-row:hover {
+.gr-fired-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 
+.gr-fired-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .gr-fired-row:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: -2px;
@@ -978,7 +984,7 @@
   transition: background var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 
-.gr-rule:hover {
+.gr-rule:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 
@@ -991,9 +997,12 @@
   box-shadow: inset 2px 0 0 var(--mx-blue);
 }
 
+.gr-rule:active:where(:not(:disabled, [aria-disabled="true"])):where(:not([aria-current="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .gr-rule:focus-visible {
-  outline: 1.5px solid color-mix(in srgb, var(--mx-blue) 80%, transparent);
-  outline-offset: -1.5px;
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 
 .gr-rule .gr-chip {
@@ -1112,10 +1121,13 @@
   cursor: pointer;
 }
 
-.gr-review-row:hover {
+.gr-review-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 
+.gr-review-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .gr-review-row:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: -2px;
@@ -1137,10 +1149,13 @@
   cursor: pointer;
 }
 
-.gr-tag:hover {
+.gr-tag:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: color-mix(in srgb, var(--mx-strong) 10%, transparent);
 }
 
+.gr-tag:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .gr-tag:focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 1px;

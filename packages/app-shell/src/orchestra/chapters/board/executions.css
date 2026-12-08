@@ -15,11 +15,18 @@
   font-weight: 500;
 }
 
+.board-issue-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--orchestra-text);
+}
 .board-issue-tabs button[aria-selected="true"] {
   color: var(--orchestra-text);
   border-block-end-color: var(--orchestra-accent);
 }
 
+.board-issue-tabs button:active:where(:not(:disabled, [aria-disabled="true"])),
+.board-execution summary:active {
+  background: var(--orchestra-overlay-pressed);
+}
 .board-issue-tabs button:focus-visible,
 .board-execution summary:focus-visible {
   outline: 2px solid var(--orchestra-accent);
@@ -97,6 +104,12 @@
   color: var(--orchestra-text);
   cursor: pointer;
   list-style: none;
+}
+.board-execution summary:hover {
+  background: var(--orchestra-overlay-hover);
+}
+.board-execution summary:active {
+  background: var(--orchestra-overlay-pressed);
 }
 .board-execution summary::-webkit-details-marker { display: none; }
 .board-execution summary::after { content: "+"; color: var(--orchestra-muted); }

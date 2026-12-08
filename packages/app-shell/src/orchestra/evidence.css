@@ -56,7 +56,7 @@ body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-tablist"] >
   white-space: nowrap;
 }
 
-body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-tablist"] > button:hover {
+body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-tablist"] > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-rail-tab-hover-background, var(--orchestra-overlay-hover));
   color: var(--orchestra-rail-tab-hover, var(--orchestra-body));
 }
@@ -67,6 +67,9 @@ body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-tablist"] >
   color: var(--orchestra-rail-tab-active-text, var(--orchestra-text));
 }
 
+body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-tablist"] > button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 body[data-new-layout] [data-orchestra-evidence] :is(button, [tabindex]):focus-visible {
   outline: 2px solid var(--orchestra-accent);
   outline-offset: 1px;
@@ -232,12 +235,12 @@ body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-actions"] >
   font-size: var(--orchestra-font-size-sm);
 }
 
-body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-actions"] > button:hover {
+body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-actions"] > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover);
   color: var(--orchestra-text);
 }
 
-body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-actions"] > button:active {
+body[data-new-layout] [data-orchestra-evidence] [data-slot="evidence-actions"] > button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
 
