@@ -2,7 +2,7 @@ import { describe, expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber, Metric, Option, Schema, Stream } from "effect"
 import { FetchHttpClient } from "effect/unstable/http"
 import { LLM, LLMError, LLMEvent } from "../src"
-import { OpenAIChat } from "../src/protocols"
+import { Gemini, OpenAIChat } from "../src/protocols"
 import { Auth, Endpoint, Framing, LLMClient, Protocol, RequestExecutor, Route } from "../src/route"
 import { testEffect } from "./lib/effect"
 import { runtimeLayer } from "./lib/http"
@@ -78,6 +78,24 @@ describe("normalized stream terminals", () => {
     Effect.gen(function* () {
       const server = yield* serve(() => response(incomplete))
       const exit = yield* LLMClient.stream(request(server.url)).pipe(Stream.runCollect, Effect.exit)
+      expect(errorOf(exit).reason).toMatchObject({
+        _tag: "InvalidProviderOutput",
+        message: "Provider stream ended without a terminal finish event",
+      })
+    }),
+  )
+
+  it.live("Gemini usage alone is not a terminal observation", () =>
+    Effect.gen(function* () {
+      const server = yield* serve(() => response([
+        { candidates: [{ content: { role: "model", parts: [{ text: "partial" }] } }] },
+        { usageMetadata: { promptTokenCount: 4, candidatesTokenCount: 1 } },
+      ]))
+      const input = LLM.request({
+        model: Gemini.route.with({ endpoint: { baseURL: server.url.toString() }, auth: Auth.none }).model({ id: "fixture" }),
+        prompt: "Use the local fixture",
+      })
+      const exit = yield* LLMClient.stream(input).pipe(Stream.runCollect, Effect.exit)
       expect(errorOf(exit).reason).toMatchObject({
         _tag: "InvalidProviderOutput",
         message: "Provider stream ended without a terminal finish event",
