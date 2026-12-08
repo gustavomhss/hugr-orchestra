@@ -45,4 +45,26 @@ test.describe("touch reading controls", () => {
     }
     await page.screenshot({ path: info.outputPath("touch-copy-controls.png"), animations: "disabled" })
   })
+
+  test("composer attachment removal remains visible and usable on touch", async ({ page }, info) => {
+    await setupTimeline(page, { messages: [userMessage(), assistantMessage()], reducedMotion: true })
+    const composer = page.locator('[data-component="prompt-input-v2"]')
+    const editor = composer.locator('[data-component="prompt-input"]')
+    await expect(editor).toBeVisible()
+    await editor.fill("Keep this draft")
+    await page.locator('[data-component="session-prompt-dock"] input[type="file"]').setInputFiles({
+      name: "review.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Review attachment"),
+    })
+    const attachments = composer.locator('[data-component="prompt-input-v2-attachments"]')
+    await expect(attachments.getByText("review.txt", { exact: true })).toBeVisible()
+    const remove = attachments.locator('[data-slot="prompt-attachment-remove"]')
+    await expect(remove).toBeVisible()
+    await expect(remove).toHaveCSS("opacity", "1")
+    await page.screenshot({ path: info.outputPath("touch-attachment-remove.png"), animations: "disabled" })
+    await remove.tap()
+    await expect(attachments).toHaveCount(0)
+    await expect(editor).toHaveText("Keep this draft")
+  })
 })
