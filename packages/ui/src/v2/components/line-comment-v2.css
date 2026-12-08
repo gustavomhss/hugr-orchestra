@@ -10,7 +10,7 @@
   font-variant-numeric: tabular-nums;
   min-width: 0;
   width: 100%;
-  max-width: 400px;
+  max-inline-size: 400px;
 }
 
 [data-component="line-comment-v2"] *,
@@ -102,11 +102,11 @@
   outline-offset: 2px;
 }
 
-[data-slot="line-comment-v2-overflow"]:is(:hover, [data-state="hover"]) {
+[data-slot="line-comment-v2-overflow"]:is(:hover, [data-state="hover"]):where(:not(:disabled, [aria-disabled="true"])) {
   background-color: var(--v2-overlay-simple-overlay-hover);
 }
 
-[data-slot="line-comment-v2-overflow"]:is(:active, [data-state="pressed"]) {
+[data-slot="line-comment-v2-overflow"]:is(:active, [data-state="pressed"]):where(:not(:disabled, [aria-disabled="true"])) {
   background-color: var(--v2-overlay-simple-overlay-pressed);
 }
 
@@ -156,6 +156,8 @@
   padding: 8px;
   margin: 0;
   resize: vertical;
+  scrollbar-width: thin;
+  caret-color: currentColor;
   border: 1px solid var(--v2-border-border-base);
   border-radius: 6px;
   background:
@@ -171,7 +173,8 @@
 }
 
 [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-textarea"]::placeholder {
-  color: var(--v2-text-text-faint);
+  color: var(--v2-text-text-muted);
+  opacity: 1;
   user-select: none;
 }
 
@@ -223,7 +226,9 @@
   width: 100%;
   overflow: auto;
   overscroll-behavior: contain;
-  margin-top: 8px;
+  scrollbar-width: thin;
+  scroll-padding-block: 4px;
+  margin-block-start: 8px;
   padding: 4px;
   border: 0.5px solid var(--v2-border-border-muted);
   border-radius: 6px;
@@ -236,6 +241,7 @@
   gap: 8px;
   width: 100%;
   min-width: 0;
+  min-block-size: 28px;
   padding: 6px 8px;
   border: 0;
   border-radius: 4px;
@@ -262,6 +268,8 @@
   min-width: 0;
   font-size: 12px;
   line-height: 16px;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-mention-dir"] {
@@ -275,6 +283,7 @@
 [data-component="line-comment-v2"][data-variant="editor"] [data-slot="line-comment-v2-mention-file"] {
   color: var(--v2-text-text-base);
   min-inline-size: 0;
+  font-weight: 530;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
