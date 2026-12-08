@@ -120,7 +120,7 @@
     grid-column: 3;
   }
 
-  :is([data-close-button], [data-slot="toast-v2-close-button"]):hover {
+  :is([data-close-button], [data-slot="toast-v2-close-button"]):hover:where(:not(:disabled, [aria-disabled="true"])) {
     background: var(--v2-overlay-simple-overlay-hover);
     color: var(--v2-icon-icon-base);
   }
@@ -146,6 +146,7 @@
   [data-title],
   [data-slot="toast-v2-title"] {
     color: var(--v2-text-text-base);
+    text-wrap: pretty;
     overflow-wrap: anywhere;
     white-space: normal;
     font-size: 13px;
@@ -160,7 +161,7 @@
   [data-description],
   [data-slot="toast-v2-description"] {
     color: var(--v2-text-text-muted);
-    text-wrap-style: pretty;
+    text-wrap: pretty;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -181,6 +182,7 @@
     min-inline-size: 0;
     max-inline-size: 100%;
     gap: 8px;
+    align-items: center;
   }
 
   &:has(> [data-icon]) [data-slot="toast-v2-actions"] {
@@ -195,6 +197,7 @@
     min-height: 24px;
     height: auto;
     max-inline-size: 100%;
+    padding-block: 2px;
     white-space: normal;
     overflow-wrap: anywhere;
     font-size: 13px;
@@ -211,6 +214,7 @@
     gap: 12px;
     width: 100%;
     min-inline-size: 0;
+    box-sizing: border-box;
   }
 
   > [data-slot="toast-v2-header"] {
