@@ -290,7 +290,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   role and ownership form one identity block. Four configuration facts use two columns where space permits;
   capabilities follow in compact groups on the same 20px column gap and content gutters. Light mode uses the
   shared text and card-shadow tokens. Only an explicitly opened profile is marked as the current route;
-  the default desktop preview uses a separate visual selection without claiming navigation state.
+  the default desktop preview uses a separate visual selection without claiming navigation state. Selected tabs use
+  stronger type, metadata wraps within its column, and long capability tags and prompt content stay bounded.
 - **Capability catalogs.** Tools and Toolkit use compact, bounded cards inside the existing profile surface,
   with shared lg radius, content fills and card shadows; there is no extra glass layer. A tool’s exact identifier
   and short purpose lead, and an explicit disclosure reveals the full description. Toolkit separates identity,
@@ -318,6 +319,14 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
   hover. A state chip never repeats the value a segmented control on the same row already shows.
+- **Board reading.** Lane counts and receipts use tabular figures. Project tiles may shrink below 280px in narrow
+  containers, while issue headers and actions retain wrapping labels. The issue action menu uses the shared
+  popover elevation and a bounded scroll region. Execution totals use xl emphasis; discussion dates, excerpts
+  and document tables remain subordinate to the author's identity and content.
+- **Flight Engineer.** Selected meeting navigation is emphasized without new colors. Permission options keep a
+  clear selected/disabled distinction, elapsed time and audio readings use tabular figures, and destructive
+  recovery confirmation uses a quiet inset frame distinct from routine actions. Long settings and receipt values
+  wrap rather than displacing controls. Recording-state colors and actions remain unchanged.
 - **Inbox.** A standalone primary destination at `/orchestra/inbox`, not a meeting tab. The chapter column is
   at most 1240px, with 40px top / 28px bottom padding. One split surface: a 380px attention list, a single hairline,
   and an item/action pane with 32px padding. At 1000px container width the list is 320px and pane padding 24px;
@@ -325,7 +334,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   marks 22px and person initials 42px. The item pane shows only the ingested snippet, never conversation history.
   Everything / Messages / Notifications are event-kind filters; Needs you / All items is an independent attention
   filter. A provider can contribute both kinds. Contacts are neither messages nor notifications. Tab counts follow
-  source and search filters. Messages foreground the person, circular initials and the reply. Notifications foreground
+  source and search filters. Active filters use stronger type; previews use line clamping rather than a horizontal
+  fade so text remains readable in either direction. Metadata uses tabular figures and source labels wrap.
+  Messages foreground the person, circular initials and the reply. Notifications foreground
   the event title (24px), affected work, a square 42px event mark, and one contextual primary action: review PR/MR,
   inspect checks/pipeline, open issue/card/decision/deliverable, view release, or watch video. The source-aware primary
   action can also be an item-id handoff for a known commitment; the Board, channel updates, calendar and contact doors
