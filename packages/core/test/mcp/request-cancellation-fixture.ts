@@ -1,0 +1,128 @@
+import { Server } from "@modelcontextprotocol/sdk/server/index.js"
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
+import { CallToolRequestSchema, ListToolsRequestSchema, isInitializeRequest } from "@modelcontextprotocol/sdk/types.js"
+
+export function requestCancellationServer() {
+  const state = {
+    slow: true,
+    started: 0,
+    aborted: 0,
+    committed: 0,
+    completed: 0,
+  }
+  const observedAbort = Promise.withResolvers<void>()
+  type Connection = {
+    server: Server
+    transport: WebStandardStreamableHTTPServerTransport
+  }
+  const connections = new Set<Connection>()
+  const sessions = new Map<string, Connection>()
+
+  const openSession = async () => {
+    const instance = new Server(
+      { name: "request-cancellation-fixture", version: "1" },
+      { capabilities: { tools: {} } },
+    )
+    instance.setRequestHandler(ListToolsRequestSchema, async () => ({
+      tools: [{
+        name: "probe",
+        description: "request cancellation oracle",
+        inputSchema: { type: "object", properties: {} },
+      }],
+    }))
+    instance.setRequestHandler(CallToolRequestSchema, async (_request, extra) => {
+      state.started++
+      if (!state.slow) {
+        state.completed++
+        return { content: [{ type: "text", text: "quick result" }] }
+      }
+
+      await new Promise<void>((resolve) => {
+        let settled = false
+        const settle = () => {
+          if (settled) return
+          settled = true
+          resolve()
+        }
+        const timer = setTimeout(() => {
+          state.committed++
+          settle()
+        }, 1_200)
+        const abort = () => {
+          clearTimeout(timer)
+          state.aborted++
+          observedAbort.resolve()
+          settle()
+        }
+        if (extra.signal.aborted) abort()
+        else extra.signal.addEventListener("abort", abort, { once: true })
+      })
+      state.completed++
+      return {
+        content: [{ type: "text", text: state.committed ? "late result" : "cancelled result" }],
+      }
+    })
+
+    const transport = new WebStandardStreamableHTTPServerTransport({
+      sessionIdGenerator: () => crypto.randomUUID(),
+      keepAliveMs: 0,
+      enableJsonResponse: true,
+      onsessioninitialized: (id) => sessions.set(id, connection),
+      onsessionclosed: (id) => sessions.delete(id),
+    })
+    const connection: Connection = { server: instance, transport }
+    connections.add(connection)
+    instance.onclose = () => {
+      if (transport.sessionId) sessions.delete(transport.sessionId)
+    }
+    await instance.connect(transport)
+    return connection
+  }
+
+  const server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    fetch: async (request) => {
+      const id = request.headers.get("mcp-session-id")
+      const known = id ? sessions.get(id) : undefined
+      if (request.method === "POST") {
+        const message: unknown = await request.clone().json()
+        const connection = known ?? (!id && isInitializeRequest(message) ? await openSession() : undefined)
+        if (!connection) return new Response("Unknown MCP session", { status: 404 })
+        try {
+          return await connection.transport.handleRequest(request)
+        } catch (error) {
+          if (request.signal.aborted) return new Response(null, { status: 499 })
+          throw error
+        }
+      }
+      if (!known) return new Response("Unknown MCP session", { status: 404 })
+      try {
+        return await known.transport.handleRequest(request)
+      } catch (error) {
+        if (request.signal.aborted) return new Response(null, { status: 499 })
+        throw error
+      }
+    },
+  })
+
+  return {
+    url: `${server.url.origin}/mcp`,
+    state,
+    observedAbort: observedAbort.promise,
+    async [Symbol.asyncDispose]() {
+      const closed = await Promise.allSettled(
+        Array.from(connections).flatMap((connection) => [
+          Promise.resolve().then(() => connection.server.close()),
+          Promise.resolve().then(() => connection.transport.close()),
+        ]),
+      )
+      connections.clear()
+      sessions.clear()
+      const stopped = await Promise.allSettled([Promise.resolve().then(() => server.stop(true))])
+      const failures = [...closed, ...stopped].filter((result) => result.status === "rejected")
+      if (failures.length)
+        throw new AggregateError(failures.map((result) => result.reason), "MCP cancellation fixture cleanup failed")
+    },
+  }
+}
