@@ -8,8 +8,8 @@
 /* Dropdown surface (Type=menu) — overrides shared menu-v2 defaults for selects only. */
 [data-component="menu-v2-content"][data-slot="select-v2-content"] {
   padding: 0;
-  min-width: 160px;
-  max-width: 23rem;
+  min-width: min(160px, calc(100vw - 24px));
+  max-width: min(23rem, calc(100vw - 24px));
   overflow: hidden;
   z-index: 60;
   pointer-events: auto;
@@ -56,6 +56,8 @@
   padding-inline: 0 6px;
   gap: 8px;
   width: 280px;
+  max-width: 100%;
+  min-width: 0;
   height: 28px;
   border: 0;
   border-radius: 6px;
@@ -94,8 +96,15 @@
   outline-color: transparent;
 }
 
+[data-component="select-v2"]:where(:active):not([data-disabled], [data-invalid], [data-expanded]) {
+  background:
+    linear-gradient(0deg, var(--v2-overlay-simple-overlay-pressed), var(--v2-overlay-simple-overlay-pressed)),
+    var(--v2-background-bg-base);
+}
+
 [data-component="select-v2"]:where(:focus-within):not([data-disabled], [data-invalid]):not([data-expanded]) {
-  outline-color: var(--v2-border-border-focus);
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 0;
   box-shadow: none;
 }
 
@@ -241,9 +250,11 @@
   list-style: none;
   min-width: 0;
   width: 100%;
-  max-height: 12rem;
+  max-height: min(12rem, calc(100dvh - 24px));
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 4px;
   outline: none;
   white-space: nowrap;
 
