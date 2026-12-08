@@ -2,6 +2,7 @@
 """Bounded review corpus collection. No historical CAS identity reconstruction."""
 from __future__ import annotations
 import base64, hashlib, io, json, pathlib, re, subprocess, sys, zipfile
+from collections import Counter
 
 ROOT = "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh"
 DEV = "40f57470e8e11c831d47afe42ebfbfceb477e501"
@@ -170,5 +171,35 @@ if raw and sha(raw)==cli["sha256"]:
 report={"schema":"genesis-requalification-material/v1","status":"PENDING_FRESH_REVIEW","source_revision":DEV,"pins":PINS,"expected_total":190,"available_total":sum(len(v) for v in records.values()),"lanes":{},"problems":problems,"archive_inventory":archive_inventory,"published":False,"activated":False}
 for lane,rows in records.items():
     report["lanes"][lane]={"expected":COUNTS[lane],"available":len(rows),"missing_keys":sorted(set(expected.get(lane,{}))-set(rows)) if lane in expected else None,"documents":list(rows.values())}
+# Coverage and reference comparison are mechanical gates, not semantic approval.
+review_dir=OUT/"review-packets"
+review_dir.mkdir(exist_ok=True)
+all_docs=[document for row in report["lanes"].values() for document in row["documents"]]
+for document in all_docs:
+    raw=(OUT/document["body"]).read_bytes()
+    if sha(raw)!=document["body_sha256"] or len(raw)!=document["bytes"]:
+        raise RuntimeError("collected body integrity failure: "+document["key"])
+    if document["material_kind"]!="PACKAGE_BODY":
+        raise RuntimeError("non-package body cannot satisfy complete corpus recovery: "+document["key"])
+    document["source_reference_summary"]=dict(Counter(ref["status"] for ref in document["source_refs"]))
+    document["review_priority"]="RECHECK_CHANGED_REFERENCES" if not document["source_refs"] or any(ref["status"]!="UNCHANGED" for ref in document["source_refs"]) else "RECHECK_UNCHANGED_REFERENCES"
+    document["required_reviews"]=["J1","J2"]
+    document["new_approvals"]=[]
+report["reference_summary"]=dict(Counter(ref["status"] for document in all_docs for ref in document["source_refs"]))
+report["review_priorities"]=dict(Counter(document["review_priority"] for document in all_docs))
+report["distinct_reference_paths"]=len({ref["path"] for document in all_docs for ref in document["source_refs"]})
+report["body_bytes"]=sum(document["bytes"] for document in all_docs)
+complete=report["available_total"]==190 and not problems and all(row["available"]==row["expected"] and not row["missing_keys"] for row in report["lanes"].values())
+report["collection_gate"]="PASS" if complete else "FAIL"
+for lane,row in report["lanes"].items():
+    save(review_dir/(lane+".json"),{
+        "schema":"genesis-fresh-review-packet/v1","lane":lane,"source_revision":DEV,
+        "expected_documents":row["expected"],"status":"PENDING_FRESH_REVIEW",
+        "instructions":"Verify each original body against current source at source_revision. Review changed and missing references first. Do not infer new approval from historical body provenance or matching reference digests. Return independently signed per-document decisions for J1/J2; no publication is authorized by this packet.",
+        "documents":row["documents"],
+    })
 save(OUT/"review-inventory.json",report)
+print(json.dumps({"collection_gate":report["collection_gate"],"body_bytes":report["body_bytes"],"distinct_reference_paths":report["distinct_reference_paths"],"reference_summary":report["reference_summary"],"review_priorities":report["review_priorities"],"approved":0,"published":False},ensure_ascii=False))
+if not complete:
+    raise RuntimeError("incomplete or conflicting review corpus")
 print(json.dumps({"expected":190,"available":report["available_total"],"lanes":{k:{x:v[x] for x in ("expected","available")} for k,v in report["lanes"].items()},"errors":problems[:20],"archive_inventory":archive_inventory},ensure_ascii=False))
