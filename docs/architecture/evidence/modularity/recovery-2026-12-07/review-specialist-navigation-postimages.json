@@ -1,0 +1,574 @@
+{
+  "format": 1,
+  "status": "APPROVED_EXACT_NAVIGATION_POSTIMAGES_PENDING_ROOT_INTEGRATION_AFTER_OPERATIONAL_CHECKS",
+  "kind": "independent-specialist-navigation-postimage-review",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/finish_qualification",
+  "author": "/root",
+  "candidate": {
+    "sha": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "node_id": "C_kwDOU78kOtoAKGVmMjQ3MGEzNDdkZWEyMDdlZjJjZTQ0Yjk2NjU3M2Q4NTk1NDM1YzE",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/ef2470a347dea207ef2ce44b966573d8595435c1",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/ef2470a347dea207ef2ce44b966573d8595435c1",
+    "author": {
+      "name": "gustavomhss",
+      "email": "gmhelmold@gmail.com",
+      "date": "2026-12-08T03:12:21Z"
+    },
+    "committer": {
+      "name": "gustavomhss",
+      "email": "gmhelmold@gmail.com",
+      "date": "2026-12-08T03:12:21Z"
+    },
+    "tree": {
+      "sha": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/dbced0850ca83f045d3c46da737afb8fcbdc9bde"
+    },
+    "message": "docs(modularity): correct specialist skill navigation",
+    "parents": [
+      {
+        "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "compare": {
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "base": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+    "head": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b"
+    },
+    "merge_base_commit": {
+      "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b"
+    },
+    "files": [
+      {
+        "filename": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "modules/specialists/archie/README.md",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      }
+    ]
+  },
+  "authority": {
+    "freezeCommit": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+    "freezeTree": "3f7379f3684b9055012d2a5be193df6e856d408b",
+    "centralBlob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+    "companionBlob": "05ef0d5b914582d6f1a041215e2e0156e964198e",
+    "freezeReview": {
+      "commit": "840a20cd6d1b1b14f9f72c3d67211886a5a9ed2f",
+      "blob": "13a0118db9985a624dffd9407faac411b97cbab5",
+      "sha256": "77e078e03c4b1f6e490807fd1432d3d9f7181b06f476ee9dae78275e648eed9f",
+      "bytes": 47347
+    }
+  },
+  "sourceMapAndExactTransforms": [
+    {
+      "path": "modules/specialists/archie/README.md",
+      "before": {
+        "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+        "sha256": "5c6e97374ae4151f55a111792389d89edc99e32ccd9859351d4247fbaa6f8392",
+        "bytes": 1624,
+        "mode": "100644"
+      },
+      "after": {
+        "blob": "9e55b649c24af106dbc9b359ec1c4cbaeaa3ef91",
+        "sha256": "29da165591d4a74cd212c374650981af20a0a34044dbe15537e2890835975fa2",
+        "bytes": 1638,
+        "mode": "100644"
+      },
+      "changes": [
+        {
+          "before": "`archie-work-package` and `archie-workflow`, each a tree of `SKILL.md` nodes. This is an asset module, not a published",
+          "after": "`archie-work-package`, `archie-workflow` and `archie-hook`, each a tree of `SKILL.md` nodes. This is an asset module, not a published",
+          "reason": "Name the fourth root already declared by the native seat.",
+          "beforeLine": 4,
+          "afterLineCount": 1,
+          "beforeLineCount": 1,
+          "byteDelta": 15
+        },
+        {
+          "before": "lists the three roots in `seat.skills`.",
+          "after": "lists the four roots in `seat.skills`.",
+          "reason": "Match the four existing seat entry roots.",
+          "beforeLine": 10,
+          "afterLineCount": 1,
+          "beforeLineCount": 1,
+          "byteDelta": -1
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "before": {
+        "blob": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+        "sha256": "6065998706aa20e06a6ceb35bffe280cba2cc94e3547ece3f25913836bcaa481",
+        "bytes": 4449,
+        "mode": "100644"
+      },
+      "after": {
+        "blob": "d83140875b930d8ce24e88abcc07e6a50b75898b",
+        "sha256": "974069d625642becfbaace81a507e660ca1a320c7bb9373590ec8f3212372909",
+        "bytes": 4414,
+        "mode": "100644"
+      },
+      "changes": [
+        {
+          "before": "- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the\n  shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its",
+          "after": "- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`), `lucy-lens` and\n  `lucy-audit`, plus the shared `team-stack`. The host scopes each review Session to its",
+          "reason": "Describe the shipped audit root as current while preserving the following scope and prompt guidance.",
+          "beforeLine": 49,
+          "afterLineCount": 2,
+          "beforeLineCount": 2,
+          "byteDelta": -35
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "currentTreeBindings": [
+    {
+      "path": "modules/specialists/archie/README.md",
+      "blob": "9e55b649c24af106dbc9b359ec1c4cbaeaa3ef91",
+      "mode": "100644",
+      "bytes": 1638,
+      "parentTree": "d321c0027153979a7da36f3b5c9f093f02b2148d",
+      "root": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "chain": [
+        {
+          "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "path": "modules/specialists",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5"
+        },
+        {
+          "tree": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5",
+          "path": "modules/specialists/archie",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d321c0027153979a7da36f3b5c9f093f02b2148d"
+        },
+        {
+          "tree": "d321c0027153979a7da36f3b5c9f093f02b2148d",
+          "path": "modules/specialists/archie/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9e55b649c24af106dbc9b359ec1c4cbaeaa3ef91"
+        }
+      ]
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "blob": "d83140875b930d8ce24e88abcc07e6a50b75898b",
+      "mode": "100644",
+      "bytes": 4414,
+      "parentTree": "0e8876f28c2226186fb31b6b4db5b9103f886cd3",
+      "root": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "chain": [
+        {
+          "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+          "path": ".orchestra",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ad855dc4cceb66b7581ada5f37e8121f62eb7b29"
+        },
+        {
+          "tree": "ad855dc4cceb66b7581ada5f37e8121f62eb7b29",
+          "path": ".orchestra/skills",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9195dc7345e1a6c8da1b8f52e192f1ad16e946e5"
+        },
+        {
+          "tree": "9195dc7345e1a6c8da1b8f52e192f1ad16e946e5",
+          "path": ".orchestra/skills/seat-skill-tree-maintenance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e8876f28c2226186fb31b6b4db5b9103f886cd3"
+        },
+        {
+          "tree": "0e8876f28c2226186fb31b6b4db5b9103f886cd3",
+          "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d83140875b930d8ce24e88abcc07e6a50b75898b"
+        }
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/archie.ts",
+      "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+      "mode": "100644",
+      "bytes": 1584,
+      "parentTree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+      "root": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "chain": [
+        {
+          "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "path": "modules/maestro",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd17503e5f9f5742fa7b8faad636a676c99142cd"
+        },
+        {
+          "tree": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+          "path": "modules/maestro/coordination",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e75092f253562b4a8674a1062a21a18fdf6a14bd"
+        },
+        {
+          "tree": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+          "path": "modules/maestro/coordination/src",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07"
+        },
+        {
+          "tree": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+          "path": "modules/maestro/coordination/src/seats",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "55af65160a15bb1e2fa005062721c22a4b52fc06"
+        },
+        {
+          "tree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af38c8c79a079aeaac76e3222f8447cbc222db8d"
+        }
+      ]
+    },
+    {
+      "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "blob": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8",
+      "mode": "100644",
+      "bytes": 3710,
+      "parentTree": "2306b39a775fccbfc7d09ce97cbe57cbb1812bcf",
+      "root": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "chain": [
+        {
+          "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "path": "modules/specialists",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5"
+        },
+        {
+          "tree": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5",
+          "path": "modules/specialists/archie",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d321c0027153979a7da36f3b5c9f093f02b2148d"
+        },
+        {
+          "tree": "d321c0027153979a7da36f3b5c9f093f02b2148d",
+          "path": "modules/specialists/archie/skills",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b36332789e109f69fa8c683e52d4e5b4fb3c9f0c"
+        },
+        {
+          "tree": "b36332789e109f69fa8c683e52d4e5b4fb3c9f0c",
+          "path": "modules/specialists/archie/skills/archie-hook",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2306b39a775fccbfc7d09ce97cbe57cbb1812bcf"
+        },
+        {
+          "tree": "2306b39a775fccbfc7d09ce97cbe57cbb1812bcf",
+          "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8"
+        }
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/lucy.ts",
+      "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+      "mode": "100644",
+      "bytes": 1138,
+      "parentTree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+      "root": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "chain": [
+        {
+          "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "path": "modules/maestro",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd17503e5f9f5742fa7b8faad636a676c99142cd"
+        },
+        {
+          "tree": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+          "path": "modules/maestro/coordination",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e75092f253562b4a8674a1062a21a18fdf6a14bd"
+        },
+        {
+          "tree": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+          "path": "modules/maestro/coordination/src",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07"
+        },
+        {
+          "tree": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+          "path": "modules/maestro/coordination/src/seats",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "55af65160a15bb1e2fa005062721c22a4b52fc06"
+        },
+        {
+          "tree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+          "path": "modules/maestro/coordination/src/seats/lucy.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "051fec44a1e7cff98ed82b2d4a4811b440769492"
+        }
+      ]
+    },
+    {
+      "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "blob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+      "mode": "100644",
+      "bytes": 525,
+      "parentTree": "0d394cc68b9fbb865e0a861f730a586b0ce1f9b8",
+      "root": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+      "chain": [
+        {
+          "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "path": "modules/specialists",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5"
+        },
+        {
+          "tree": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5",
+          "path": "modules/specialists/lucy",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9690ccdad541f263f9c07d7342abe153fad834ed"
+        },
+        {
+          "tree": "9690ccdad541f263f9c07d7342abe153fad834ed",
+          "path": "modules/specialists/lucy/skills",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e8c0151582d33e66c48961455caf00e7588f98ec"
+        },
+        {
+          "tree": "e8c0151582d33e66c48961455caf00e7588f98ec",
+          "path": "modules/specialists/lucy/skills/lucy-audit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0d394cc68b9fbb865e0a861f730a586b0ce1f9b8"
+        },
+        {
+          "tree": "0d394cc68b9fbb865e0a861f730a586b0ce1f9b8",
+          "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "50cb0c3c869a8285520e6918ee2e55674ae09495"
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "review": [
+    "Both complete preimages were reread at the exact freeze commit, rehashed and compared to the companion pins and original source bodies.",
+    "Both complete postimages were read at the exact candidate commit. Applying only the three frozen strings reproduces each whole postimage; reversing them reproduces each whole preimage.",
+    "The actual Git comparison contains exactly the two frozen modified paths and no additional writer. Both retain mode100644.",
+    "Archie now names the already-existing fourth root and counts four. Lucy now describes its already-existing audit root as current.",
+    "The complete suffix following the Lucy session-scope sentence is byte-identical, including prompt guidance, catalog checks and gates.",
+    "The four supporting seat/skill source bindings remain byte-identical in the candidate tree. This is documentation navigation only; it changes no runtime grant, seat payload, manifest, generated output, lock or test policy.",
+    "The conventional docs(modularity) message and sole parent freeze are valid. Root must preserve the hold until the current operational publication checks finish."
+  ],
+  "checks": [
+    {
+      "name": "frozen-preimage:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "before-literal-once:0:0",
+      "passed": true
+    },
+    {
+      "name": "before-literal-once:0:1",
+      "passed": true
+    },
+    {
+      "name": "complete-forward:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "after-literal-once:0:1",
+      "passed": true
+    },
+    {
+      "name": "after-literal-once:0:0",
+      "passed": true
+    },
+    {
+      "name": "complete-inverse:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "expected-byte-delta:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "frozen-preimage:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "before-literal-once:1:0",
+      "passed": true
+    },
+    {
+      "name": "complete-forward:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "after-literal-once:1:0",
+      "passed": true
+    },
+    {
+      "name": "complete-inverse:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "expected-byte-delta:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "source-commit-parent-and-tree",
+      "passed": true
+    },
+    {
+      "name": "source-conventional-message",
+      "passed": true
+    },
+    {
+      "name": "source-exact-two-modifications",
+      "passed": true
+    },
+    {
+      "name": "source-three-literals-entire-byte-delta",
+      "passed": true
+    },
+    {
+      "name": "session-prompt-guidance-exact",
+      "passed": true
+    },
+    {
+      "name": "current-postimage-tree-binding:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "current-postimage-tree-binding:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "current-postimage-tree-binding:modules/maestro/coordination/src/seats/archie.ts",
+      "passed": true
+    },
+    {
+      "name": "current-postimage-tree-binding:modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "current-postimage-tree-binding:modules/maestro/coordination/src/seats/lucy.ts",
+      "passed": true
+    },
+    {
+      "name": "current-postimage-tree-binding:modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "passed": true
+    }
+  ],
+  "result": {
+    "passedChecks": 25,
+    "sourceFindings": 0,
+    "postimagesApproved": true,
+    "runtime": "NOT_RUN",
+    "productExecuted": false,
+    "helperExecuted": false,
+    "refUpdated": false,
+    "workflowDispatched": false
+  },
+  "limits": [
+    "No new product tests or heavy matrix are required by this bounded navigation freeze. Existing full guard and final qualification obligations are not waived.",
+    "This review closes only these exact two navigation postimages. It does not close history census, external recovery, protected-path review, the real human exercise or final Linux gates.",
+    "Integration and any future source reconciliation remain root actions after the held operational round."
+  ],
+  "method": "GitHub MCP exact source/commit/tree reads and pure V8 UTF8/hash/string transformations. No product/helper/command execution, ref update or workflow dispatch."
+}

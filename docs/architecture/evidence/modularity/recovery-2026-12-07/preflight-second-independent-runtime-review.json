@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "status": "FAILED_ORIGINAL_RUN_CAUSE_NOT_YET_EXPORTED",
+  "kind": "independent-public-preflight-recheck-extraction",
+  "repository": "gustavomhss/hugr-orchestra",
+  "originalRun": {
+    "id": 47975204553,
+    "attempt": 1,
+    "event": "push",
+    "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "branch": "modular-predecessor-recheck",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553",
+    "job": {
+      "id": 147170804787,
+      "name": "inspect",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Create owned temporary reader directories",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Materialize inspect.mjs part 1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Materialize inspect.mjs part 2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Materialize inspect.mjs part 3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Materialize inspect.mjs part 4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Materialize inspect.mjs part 5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Materialize inspect.mjs part 6",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Materialize inspect.mjs part 7",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Materialize inspect.mjs part 8",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Materialize archive-data.py part 1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Materialize archive-data.py part 2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Materialize archive-data.py part 3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Materialize config.json part 1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Verify helper bytes and parse their syntax",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Install independent system data readers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Inspect original predecessor assets as data",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 20,
+          "name": "Require independent teardown and original source preservation",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 21,
+          "name": "Retain original small evidence and inspection failures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 22,
+          "name": "Require complete inspection without ratifying the lifecycle pair",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 43,
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 44,
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 45,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "source": {
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "qualificationTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "workflow": {
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "mode": "100644",
+      "operation": "add",
+      "gitBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+      "bytes": 146075
+    },
+    "branchProposed": "modular-predecessor-recheck",
+    "branchCreated": false,
+    "workflowDispatched": false,
+    "directCompare": {
+      "files": [
+        {
+          "path": ".github/workflows/modular-predecessor-inspect.yml",
+          "status": "added",
+          "blob": "623cef05caf8d34657c616280e536fa56cdb83b2"
+        }
+      ],
+      "totalCommits": 1,
+      "actualReadback": true
+    },
+    "absentPreimage": {
+      "rootTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "absent": true,
+      "proof": "Direct single-parent GitHub compare P35797 -> Q734891 reports exactly this path as added; actual Q tree reports mode100644."
+    },
+    "workingRefEqualityRequired": false,
+    "identityRequirements": [
+      "Real push repository/id and exact ref; non-deleted event.after = GITHUB_SHA = checked out Q.",
+      "GITHUB_WORKFLOW_SHA = real Q; workflow ref/path and job are fixed.",
+      "Q has exactly one parent P and exactly the single workflow addition, mode100644.",
+      "P/tree, freeze ancestor and fixed base ancestor are verified using Git objects.",
+      "Read-only Actions run/attempt metadata, live operational Q ref and live dev base are independently checked.",
+      "Original source/tag/release identities and all twelve selected asset IDs/names/sizes/digests are checked."
+    ],
+    "actualTreeChain": [
+      {
+        "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "565468820d8fa9e401d7642f481f4f2591eaca7c",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/565468820d8fa9e401d7642f481f4f2591eaca7c"
+        }
+      },
+      {
+        "tree": "565468820d8fa9e401d7642f481f4f2591eaca7c",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f084ea5094decf804906dbee42d24ee03db83dba",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f084ea5094decf804906dbee42d24ee03db83dba"
+        }
+      },
+      {
+        "tree": "f084ea5094decf804906dbee42d24ee03db83dba",
+        "entry": {
+          "path": "modular-predecessor-inspect.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "623cef05caf8d34657c616280e536fa56cdb83b2",
+          "size": 146075,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/623cef05caf8d34657c616280e536fa56cdb83b2"
+        }
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16130855422,
+    "name": "predecessor-inspection-47975204553-1",
+    "size": 102619,
+    "digest": "sha256:197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553/artifacts/16130855422",
+    "zipDownloadedByThisReviewer": false,
+    "fullArtifactParsedByThisReviewer": false,
+    "digestSource": "GitHub artifact API and actual upload-artifact output agree; not a local ZIP hash claim."
+  },
+  "transport": {
+    "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+    "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+    "frames": 20,
+    "includedMembers": 11,
+    "allowedMembers": 16,
+    "wireBytes": 99198,
+    "header": {
+      "schemaVersion": 1,
+      "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+      "encoding": "base64",
+      "sourceQ": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "run": 47975204553,
+      "attempt": 1,
+      "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+      "envelope": {
+        "bytes": 13059,
+        "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747",
+        "gitBlob": "6801d0d8b3f6dd35a6419465905cefe08e918788",
+        "parts": 3
+      },
+      "streamOrder": [
+        "envelope",
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "totalFrames": 20,
+      "maximumWireBytesIncludingHeaderFramesFooter": 4194304
+    },
+    "footer": {
+      "schemaVersion": 1,
+      "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+      "transport": "COMPLETE_FOR_DECLARED_SUBSET",
+      "bodyHashScope": "Exact UTF8 BEGIN and DATA lines including LF; END is excluded from its own hash.",
+      "bodyBytes": 98459,
+      "bodySha256": "3f3b936102acd43bdf14fa8c79bc1a5885525b048b438816d8a238d956dc0311",
+      "bodyGitBlob": "48d609c282f53dd0103e8541e3cba2d0d3e572d3",
+      "totalFrames": 20,
+      "allowedMembers": 16,
+      "includedMembers": 11,
+      "payloadBytes": 56166,
+      "envelopeSha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747",
+      "originalInspectionStatus": "FAILED",
+      "sourceQ": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "run": 47975204553,
+      "attempt": 1,
+      "supportsProposedLifecyclePair": "UNRATIFIED",
+      "wireBytes": 99198
+    },
+    "verification": "Exact emitted public protocol lines and decoded declared streams were revalidated as data only.",
+    "rawLogPersisted": false,
+    "rawLogHashed": false,
+    "privateValuesOrDigestsExported": false
+  },
+  "publicArtifacts": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/public-envelope.json",
+      "blob": "6801d0d8b3f6dd35a6419465905cefe08e918788",
+      "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747",
+      "bytes": 13059,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/inspection-receipt.public.json",
+      "blob": "0464fc5013902e3a09cde97ce3a222a6b65edf8c",
+      "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343",
+      "bytes": 24875,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/original-schema-associations.json",
+      "blob": "a3a2f665bd31755aebd163a22f250994b1df42d7",
+      "sha256": "7749e639b56ab321e8002c8fb9f6f820c04e8589c37efa6d3d579ce83cafa4c0",
+      "bytes": 1607,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/cli-delivered-identity.json",
+      "blob": "3711e285c6318392e8baece146c65cadd0e86b53",
+      "sha256": "62834706e9fe4cbd39d5edc6a54ac808516943666e09d5ebd66ee702a498500d",
+      "bytes": 511,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/twelve-asset-measurements.json",
+      "blob": "24394b9bd9c1dd56caf4676c800574d434ae07aa",
+      "sha256": "66eccc67bc194405dfa15d00f2a31a09907a0cc07f02c97853fdc17d8c6c0b66",
+      "bytes": 4725,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/original-public-metadata.json",
+      "blob": "bf5af9f4603efeee8fafefac14716417de4f093b",
+      "sha256": "a6ffbca0c24e570227b63346917c066cbea84767e55aa6c36e735c23a6f0d88a",
+      "bytes": 6015,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/cli-validation.public.json",
+      "blob": "965946b842afd0977908ac69922471c65ca04070",
+      "sha256": "1772bf5262fc2a0406423e99ae025b4858d6f4818ed8f8bcdaaf4ff84cd41833",
+      "bytes": 7633,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/desktop-validation.public.json",
+      "blob": "b44d697ba4723bdcebb49787fcc7bcf0beda06d0",
+      "sha256": "554e5ecdb33054fd6313c64733e8aada0de0777cd1b63b9bf3f881649a5866c0",
+      "bytes": 7637,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/cli-models-manifest.public.json",
+      "blob": "4526e3e453c767af27ea9aba28769bb397862dd3",
+      "sha256": "547e1f534fc63c31645cd8bffa5c4752e3efb6f65d51541f431d7d4bd872694a",
+      "bytes": 709,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/desktop-models-manifest.public.json",
+      "blob": "cdabd87d5c0f892184cccc2adbf13d3852e50d99",
+      "sha256": "fc055d28eb339a134ad54e69b449395763f4687ea5077d9deab62252a4fc2a16",
+      "bytes": 713,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/cli-checksums.original",
+      "blob": "53aa2fa4b4ca23e1373677f0ec79738bd4202963",
+      "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+      "bytes": 852,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/desktop-checksums.original",
+      "blob": "36183ce6fd87109c93845fb3de8550d6d6a0d6af",
+      "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+      "bytes": 889,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/public-transport.txt",
+      "blob": "ef3e4e93fa954691b8bd1bfa64a822e37f98041a",
+      "sha256": "5c5a741c75c41bac3305f2d7a0843a50e9c972c71a28509f41ba4456f5c24687",
+      "bytes": 99198,
+      "mode": "100644"
+    }
+  ],
+  "firstFailure": {
+    "code": "READER_COMMAND_FAILED",
+    "phase": "independent-data-readers",
+    "time": "2026-12-08T03:02:43.832Z",
+    "command": {
+      "number": 32,
+      "executable": "/usr/bin/python3",
+      "phase": "independent-data-readers",
+      "started": 1796698963796,
+      "individualLimitMs": 60000,
+      "exited": true,
+      "exitCode": 1,
+      "expectedExitCode": 0,
+      "signal": null,
+      "elapsedMs": 36,
+      "stdoutBytes": 0,
+      "stderrBytes": 98,
+      "gone": true,
+      "stderrDiagnosticTruncated": false
+    },
+    "sourceMapping": {
+      "nodeBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "pythonBlob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "function": "inspectDeb",
+      "operation": "archive",
+      "role": "debian-outer",
+      "readerSpecNumber": 4,
+      "sourceCall": "python(\"archive\", { file: asset(\"desktop-deb\").file, role: \"debian-outer\", extractRoot }, \"debian-outer-members\")",
+      "evidence": "Tools/self-check/CLI calls26-31 completed; inspectData then calls inspectDeb. The first Debian outer archive reader is command32.",
+      "status": "Source order and public command outcomes agree; original argv is not re-exported."
+    },
+    "innerPythonCode": "NOT_AVAILABLE_IN_FIXED_PUBLIC_PROJECTION",
+    "doNotInfer": "The 98-byte diagnostic length does not identify its content. No cause or correction is claimed before the original receipt field is read."
+  },
+  "actualProgress": {
+    "sourceAdmissionComplete": true,
+    "sourcePinCount": 14,
+    "metadata": {
+      "elapsedMs": 511,
+      "limitMs": 30000,
+      "actualRunBound": true,
+      "completePagination": true
+    },
+    "acquisition": {
+      "elapsedMs": 47564,
+      "limitMs": 720000,
+      "totalBytes": 1076682462,
+      "wholeDeadlineNotReset": true
+    },
+    "verifiedAssetCount": 12,
+    "dataSectionsPresent": {
+      "schemas": true,
+      "cli": true,
+      "debian": false,
+      "rpm": false,
+      "appimage": false
+    },
+    "specs": 4,
+    "imageReads": 0,
+    "previousStdoutCaptureFailureRecovered": true
+  },
+  "cleanup": {
+    "complete": true,
+    "attempts": [
+      {
+        "started": "2026-12-08T03:02:43.834Z",
+        "finished": "2026-12-08T03:02:47.351Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 6757,
+        "readerDeadlineExceeded": false
+      },
+      {
+        "started": "2026-12-08T03:02:47.410Z",
+        "finished": "2026-12-08T03:02:50.624Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 10030,
+        "readerDeadlineExceeded": false
+      }
+    ],
+    "trackedBefore": {
+      "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "trackedEntries": 22408,
+      "treeListingSha256": "7eb314ec6fc441ff23a8b0118cdaeb53bf3a5adbf5e9177e44403668c3ed061a",
+      "unchanged": true
+    },
+    "trackedAfter": {
+      "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "trackedEntries": 22408,
+      "treeListingSha256": "7eb314ec6fc441ff23a8b0118cdaeb53bf3a5adbf5e9177e44403668c3ed061a",
+      "unchanged": true
+    },
+    "readersIncludingCleanupMs": 10030,
+    "budgetMs": 300000
+  },
+  "conclusions": {
+    "preflight": "FAILED",
+    "debianOuterInspection": "FAILED_BEFORE_RESULT",
+    "debianControlAndData": "NOT_REACHED",
+    "rpm": "NOT_REACHED",
+    "appimage": "NOT_REACHED",
+    "lifecyclePair": "UNRATIFIED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "assetsExecuted": false,
+    "sourceProductExecuted": false,
+    "compatibility": "UNRESOLVED"
+  },
+  "failureHistory": {
+    "firstRun": 47970249292,
+    "firstFailure": "ACTUAL_Q_HEAD",
+    "firstDiagnosisBlob": "102f914d9283ea3e906db811b6a1c118d90e9d2e",
+    "collectorCorrectionBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+    "sameFailure": false,
+    "explanation": "The corrected collector observed complete Git identities and the run progressed through acquisition and CLI inspection. This run fails in the first Debian outer-archive reader."
+  },
+  "next": {
+    "proposal": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-recheck-47975204553/artifact-diagnostic-proposal.json",
+      "blob": "8349bebb302e9bd0d660969e52adafccd7ef2f7c",
+      "sha256": "9107a42c28b6af284c76dbba799fcc62b7946ab5d7c6b682444e78f1954e9e92",
+      "bytes": 13790,
+      "status": "PROPOSED_PENDING_ROOT_FREEZE"
+    },
+    "requiredEvidence": "Only the validated error code inside command32.stderrData of the already-produced original inspection-receipt.json.",
+    "repeatAcquisition": false,
+    "productEdits": false,
+    "refOrDispatchByReviewer": false
+  },
+  "checks": [
+    {
+      "id": "api-run",
+      "pass": true
+    },
+    {
+      "id": "api-job",
+      "pass": true
+    },
+    {
+      "id": "artifact",
+      "pass": true
+    },
+    {
+      "id": "frame-count",
+      "pass": true
+    },
+    {
+      "id": "line-bounds",
+      "pass": true
+    },
+    {
+      "id": "wire-size",
+      "pass": true
+    },
+    {
+      "id": "body-hash",
+      "pass": true
+    },
+    {
+      "id": "header-footer",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-1",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-1",
+      "pass": true
+    },
+    {
+      "id": "frame-content-1",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-2",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-2",
+      "pass": true
+    },
+    {
+      "id": "frame-content-2",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-3",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-3",
+      "pass": true
+    },
+    {
+      "id": "frame-content-3",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-4",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-4",
+      "pass": true
+    },
+    {
+      "id": "frame-content-4",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-5",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-5",
+      "pass": true
+    },
+    {
+      "id": "frame-content-5",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-6",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-6",
+      "pass": true
+    },
+    {
+      "id": "frame-content-6",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-7",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-7",
+      "pass": true
+    },
+    {
+      "id": "frame-content-7",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-8",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-8",
+      "pass": true
+    },
+    {
+      "id": "frame-content-8",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-9",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-9",
+      "pass": true
+    },
+    {
+      "id": "frame-content-9",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-10",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-10",
+      "pass": true
+    },
+    {
+      "id": "frame-content-10",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-11",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-11",
+      "pass": true
+    },
+    {
+      "id": "frame-content-11",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-12",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-12",
+      "pass": true
+    },
+    {
+      "id": "frame-content-12",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-13",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-13",
+      "pass": true
+    },
+    {
+      "id": "frame-content-13",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-14",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-14",
+      "pass": true
+    },
+    {
+      "id": "frame-content-14",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-15",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-15",
+      "pass": true
+    },
+    {
+      "id": "frame-content-15",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-16",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-16",
+      "pass": true
+    },
+    {
+      "id": "frame-content-16",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-17",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-17",
+      "pass": true
+    },
+    {
+      "id": "frame-content-17",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-18",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-18",
+      "pass": true
+    },
+    {
+      "id": "frame-content-18",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-19",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-19",
+      "pass": true
+    },
+    {
+      "id": "frame-content-19",
+      "pass": true
+    },
+    {
+      "id": "frame-prefix-20",
+      "pass": true
+    },
+    {
+      "id": "frame-sequence-20",
+      "pass": true
+    },
+    {
+      "id": "frame-content-20",
+      "pass": true
+    },
+    {
+      "id": "stream-envelope:null",
+      "pass": true
+    },
+    {
+      "id": "stream-member:0",
+      "pass": true
+    },
+    {
+      "id": "stream-member:1",
+      "pass": true
+    },
+    {
+      "id": "stream-member:2",
+      "pass": true
+    },
+    {
+      "id": "stream-member:7",
+      "pass": true
+    },
+    {
+      "id": "stream-member:8",
+      "pass": true
+    },
+    {
+      "id": "stream-member:9",
+      "pass": true
+    },
+    {
+      "id": "stream-member:10",
+      "pass": true
+    },
+    {
+      "id": "stream-member:11",
+      "pass": true
+    },
+    {
+      "id": "stream-member:12",
+      "pass": true
+    },
+    {
+      "id": "stream-member:13",
+      "pass": true
+    },
+    {
+      "id": "stream-member:14",
+      "pass": true
+    },
+    {
+      "id": "public-slots",
+      "pass": true
+    },
+    {
+      "id": "member-binding-0",
+      "pass": true
+    },
+    {
+      "id": "member-binding-1",
+      "pass": true
+    },
+    {
+      "id": "member-binding-2",
+      "pass": true
+    },
+    {
+      "id": "member-binding-7",
+      "pass": true
+    },
+    {
+      "id": "member-binding-8",
+      "pass": true
+    },
+    {
+      "id": "member-binding-9",
+      "pass": true
+    },
+    {
+      "id": "member-binding-10",
+      "pass": true
+    },
+    {
+      "id": "member-binding-11",
+      "pass": true
+    },
+    {
+      "id": "member-binding-12",
+      "pass": true
+    },
+    {
+      "id": "member-binding-13",
+      "pass": true
+    },
+    {
+      "id": "member-binding-14",
+      "pass": true
+    },
+    {
+      "id": "source-admission",
+      "pass": true
+    },
+    {
+      "id": "original-failure",
+      "pass": true
+    },
+    {
+      "id": "first-command-failure",
+      "pass": true
+    },
+    {
+      "id": "prior-command-success",
+      "pass": true
+    },
+    {
+      "id": "asset-acquisition",
+      "pass": true
+    },
+    {
+      "id": "observed-scope",
+      "pass": true
+    },
+    {
+      "id": "cleanup",
+      "pass": true
+    },
+    {
+      "id": "tracked-unchanged",
+      "pass": true
+    },
+    {
+      "id": "no-product-execution",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_PENDING_ROOT_FREEZE",
+  "kind": "bounded-original-artifact-diagnostic-proposal",
+  "repository": "gustavomhss/hugr-orchestra",
+  "authority": {
+    "requestedBy": "root",
+    "productAuthorship": false,
+    "workflowAuthorship": false,
+    "refOrDispatch": false,
+    "scope": "Read one existing diagnostic artifact in Linux Actions; no repeated asset acquisition or product execution."
+  },
+  "currentImmutableProduct": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "finalParentAuthority": "Root freezes the single workflow writer and supplies the immutable Q parent before authorship."
+  },
+  "writers": [
+    {
+      "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+      "mode": "100644",
+      "operation": "add"
+    }
+  ],
+  "branch": "modular-predecessor-diagnostic",
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "pythonMajorMinor": [
+      3,
+      12
+    ],
+    "dependencies": "Python standard library only; actual interpreter version recorded; no pip, Bun install, product import or asset execution.",
+    "helperLocation": "Fresh owned RUNNER_TEMP directory; no helper is added as a product source."
+  },
+  "input": {
+    "run": 47975204553,
+    "attempt": 1,
+    "job": 147170804787,
+    "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "branch": "modular-predecessor-recheck",
+    "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+    "artifact": {
+      "id": 16130855422,
+      "name": "predecessor-inspection-47975204553-1",
+      "size": 102619,
+      "digest": "sha256:197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553/artifacts/16130855422"
+    },
+    "receipt": {
+      "path": "inspection-receipt.json",
+      "bytes": 49167,
+      "sha256": "f650d14d1a0d6a3eb5dde0b00367984ee52129265ca69a782ab390e3916c460e",
+      "blob": "989d6cb715039aadc917ac9ca8df7ee7f8e47264"
+    },
+    "publicEnvelope": {
+      "blob": "6801d0d8b3f6dd35a6419465905cefe08e918788",
+      "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747"
+    },
+    "existingProjection": {
+      "blob": "0464fc5013902e3a09cde97ce3a222a6b65edf8c",
+      "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343"
+    }
+  },
+  "admission": [
+    "Actual repository/name/id, push event, exact literal ref, deleted=false, event.after=GITHUB_SHA=actual checked-out Q.",
+    "Actual Q has one expected immutable parent P, P tree matches, and Q-P adds exactly the frozen workflow path with mode100644.",
+    "Source helper bytes are reconstructed from the actual Q workflow; all payload lengths, SHA256 and Git blob identities match before execution.",
+    "Read-only APIs confirm the original run/attempt/job/head/branch/workflow and failure conclusion; artifact metadata binds exact ID/name/run/head/byte size/digest and is not expired.",
+    "This historical diagnostic does not claim freshness of the original assets or any final qualification."
+  ],
+  "download": {
+    "apiOrigin": "https://api.github.com",
+    "authenticatedRequests": "Only fixed repository API paths.",
+    "redirect": "One authenticated artifact API request may return a temporary HTTPS redirect; Authorization is never forwarded to the redirected download request. Redirect URL remains transient and is never printed or persisted.",
+    "retries": 0,
+    "expectedBytes": 102619,
+    "expectedSha256": "197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+    "maximumBytes": 262144
+  },
+  "archive": {
+    "readMode": "BytesIO, no extraction; fixed member only.",
+    "maxMembers": 128,
+    "maxExpandedBytes": 8388608,
+    "allowedMethods": [
+      0,
+      8
+    ],
+    "deny": [
+      "encrypted members",
+      "duplicate normalized names",
+      "absolute paths",
+      "backslashes",
+      "NUL/control characters",
+      "dot or parent traversal segments",
+      "symlinks or special files"
+    ],
+    "readOnlyMember": "inspection-receipt.json",
+    "checks": [
+      "ZIP central/local records and fixed member are coherent.",
+      "Member declared size, actual decompressed size and CRC32 agree.",
+      "Member exact SHA256/Git blob/byte length match the existing public envelope.",
+      "Strict UTF-8 JSON rejects duplicate keys and nonfinite values."
+    ]
+  },
+  "receiptValidation": {
+    "identity": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "repositoryId": 1405035578,
+      "q": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "qTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+      "p": "35797b320201efbb64230f08e948b61a736e0a21",
+      "pTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "ref": "refs/heads/modular-predecessor-recheck",
+      "event": "push",
+      "eventAfter": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "run": 47975204553,
+      "attempt": 1,
+      "job": "inspect",
+      "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+      "workflowSha": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "qParents": [
+        "35797b320201efbb64230f08e948b61a736e0a21"
+      ]
+    },
+    "configSha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+    "helperBinding": {
+      "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+      "workflowBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "workflowSha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+      "files": [
+        {
+          "name": "inspect.mjs",
+          "bytes": 90610,
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+          "gitBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+          "chunks": 8,
+          "copiedFromActualWorkflow": true
+        },
+        {
+          "name": "archive-data.py",
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+          "gitBlob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+          "chunks": 3,
+          "copiedFromActualWorkflow": true
+        },
+        {
+          "name": "config.json",
+          "bytes": 10848,
+          "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+          "gitBlob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+          "chunks": 1,
+          "copiedFromActualWorkflow": true
+        }
+      ]
+    },
+    "expectedFailure": {
+      "code": "READER_COMMAND_FAILED",
+      "phase": "independent-data-readers",
+      "time": "2026-12-08T03:02:43.832Z"
+    },
+    "command": 32,
+    "expectedExitCode": 0,
+    "observedExitCode": 1,
+    "stdoutBytes": 0,
+    "stderrBytes": 98,
+    "stderrDiagnosticTruncated": false,
+    "expectedSpec": "reader-4.json",
+    "roleFromPinnedSourceOrder": "debian-outer",
+    "cleanupComplete": true,
+    "trackedEntries": 22408,
+    "trackedTreeListingSha256": "7eb314ec6fc441ff23a8b0118cdaeb53bf3a5adbf5e9177e44403668c3ed061a"
+  },
+  "publicProjection": {
+    "source": "Only commands[number=32].stderrData is parsed in memory, after the complete original receipt identity is proven.",
+    "stderrSchema": {
+      "exactKeys": [
+        "schemaVersion",
+        "status",
+        "error",
+        "cleanupFailures"
+      ],
+      "schemaVersion": 1,
+      "status": "FAILED",
+      "error": "One fixed allowed code.",
+      "cleanupFailures": "An array containing only ARCHIVE_CLOSE or ARCHIVE_OUTPUT_CLOSE."
+    },
+    "literalInspectionErrorCodes": [
+      "ABSOLUTE_INPUT_REQUIRED",
+      "APPIMAGE_ELF",
+      "APPIMAGE_FILESYSTEM_OFFSET",
+      "APPIMAGE_TYPE2",
+      "ARCHIVE_ALLOCATION",
+      "ARCHIVE_CHANGED_BETWEEN_PASSES",
+      "ARCHIVE_CLOSE",
+      "ARCHIVE_DATA",
+      "ARCHIVE_HEADER",
+      "ARCHIVE_MEMBERS_CHANGED",
+      "ARCHIVE_NATIVE_SUPPORT",
+      "ARCHIVE_OPEN",
+      "ARCHIVE_PATH_ENCODING",
+      "ARCHIVE_ROLE",
+      "ARCHIVE_SKIP",
+      "ASAR_COMPONENT",
+      "ASAR_DEPTH",
+      "ASAR_DIRECTORY",
+      "ASAR_FILE_BOUND",
+      "ASAR_FILE_COUNT",
+      "ASAR_FILE_SIZE",
+      "ASAR_HEADER_BOUND",
+      "ASAR_HEADER_DECLARED_SIZE",
+      "ASAR_HEADER_INCOMPLETE",
+      "ASAR_HEADER_LIMIT",
+      "ASAR_HEADER_SHORT",
+      "ASAR_ITEM",
+      "ASAR_LINK_SHAPE",
+      "ASAR_MAIN",
+      "ASAR_MAIN_ENTRY",
+      "ASAR_OFFSET",
+      "ASAR_OVERLAP",
+      "ASAR_PACKAGE",
+      "ASAR_PACKAGE_READ",
+      "ASAR_PACKAGE_SHAPE",
+      "ASAR_PACKAGE_SIZE",
+      "ASAR_PICKLE_SIZE",
+      "ASAR_TREE",
+      "ASAR_UNPACKED",
+      "CYCLE_NEGATIVE_ACCEPTED",
+      "CYCLE_NEGATIVE_REASON",
+      "DEBIAN_AR_MEMBERS",
+      "DEBIAN_BINARY_MEMBER",
+      "DEBIAN_EXTRACTION_ROOT",
+      "DEBIAN_TAR_MEMBER",
+      "DUPLICATE_JSON_KEY",
+      "DUPLICATE_JSON_NEGATIVE_ACCEPTED",
+      "DUPLICATE_MEMBER",
+      "ELF_ENCODING",
+      "ELF_FINAL_NOBITS",
+      "ELF_SECTION_PAST_FILESYSTEM",
+      "ELF_SECTION_TABLE",
+      "ELF_SECTION_TABLE_READ",
+      "EMPTY_MEMBER",
+      "EXPANSION_LIMIT",
+      "EXTRACTED_FILE_IDENTITY",
+      "EXTRACTED_FILE_MODE",
+      "HARDLINK_DATA",
+      "HARDLINK_TARGET_TYPE",
+      "INPUT_OUTSIDE_PRIVATE_ROOT",
+      "INPUT_SYMLINK",
+      "INPUT_TYPE_OR_SIZE",
+      "JSON_SIZE",
+      "LAUNCHER_RETENTION_LIMIT",
+      "LIBARCHIVE_LOCATION",
+      "LIBARCHIVE_REVIEWED_VERSION",
+      "LINK_CONTROL",
+      "LINK_CYCLE",
+      "LINK_DEPTH",
+      "LINK_ESCAPE",
+      "LINK_NAME",
+      "LINK_TARGET_NOT_IN_PACKAGE",
+      "LINK_TARGET_TYPE",
+      "MEMBER_ABSOLUTE_OR_AMBIGUOUS",
+      "MEMBER_CONTROL_CHARACTER",
+      "MEMBER_COUNT",
+      "MEMBER_EXCESS_DATA",
+      "MEMBER_MODE",
+      "MEMBER_NAME_SIZE",
+      "MEMBER_SHORT_DATA",
+      "MEMBER_SIZE",
+      "MEMBER_TRAVERSAL",
+      "MISSING_LINK_TARGET",
+      "NONFINITE_JSON",
+      "NON_DIRECTORY_ANCESTOR",
+      "PATH_NEGATIVE_ACCEPTED",
+      "PYTHON_REVIEWED_VERSION",
+      "READER_ARGUMENTS",
+      "READER_OPERATION",
+      "READER_SPEC",
+      "SELECTED_TEXT_SIZE",
+      "SHORT_ELF",
+      "SPECIAL_ARCHIVE_ENTRY",
+      "SPECIAL_MEMBER",
+      "SQUASHFS_BYTES",
+      "SQUASHFS_HEADER",
+      "SQUASHFS_MAGIC",
+      "SQUASHFS_TABLE_BOUND",
+      "SQUASH_LINK_FORMAT",
+      "SQUASH_LISTING_GRAMMAR",
+      "SQUASH_MODE"
+    ],
+    "standardExceptionCodes": [
+      "READER_ARGUMENTERROR",
+      "READER_ATTRIBUTEERROR",
+      "READER_BROKENPIPEERROR",
+      "READER_EOFERROR",
+      "READER_FILEEXISTSERROR",
+      "READER_FILENOTFOUNDERROR",
+      "READER_INDEXERROR",
+      "READER_INTERRUPTEDERROR",
+      "READER_ISADIRECTORYERROR",
+      "READER_JSONDECODEERROR",
+      "READER_KEYERROR",
+      "READER_KEYBOARDINTERRUPT",
+      "READER_MEMORYERROR",
+      "READER_NAMEERROR",
+      "READER_NOTADIRECTORYERROR",
+      "READER_NOTIMPLEMENTEDERROR",
+      "READER_OSERROR",
+      "READER_OVERFLOWERROR",
+      "READER_PERMISSIONERROR",
+      "READER_RECURSIONERROR",
+      "READER_RUNTIMEERROR",
+      "READER_STOPITERATION",
+      "READER_SYSTEMERROR",
+      "READER_SYSTEMEXIT",
+      "READER_TIMEOUTERROR",
+      "READER_TYPEERROR",
+      "READER_UNICODEDECODEERROR",
+      "READER_UNICODEENCODEERROR",
+      "READER_VALUEERROR",
+      "READER_ZERODIVISIONERROR"
+    ],
+    "fallback": "Any unlisted or malformed code fails the diagnostic without exporting the original string.",
+    "exportFields": [
+      "Fixed run/job/attempt/head/artifact/member identities",
+      "First-failure phase and fixed command number/expected and actual exit",
+      "Validated Python error code and allowed cleanup codes",
+      "Admission/hash/cleanup concordance booleans",
+      "Explicit diagnostic-only status"
+    ],
+    "neverExport": [
+      "argv",
+      "raw stdout",
+      "raw stderr",
+      "environment",
+      "signed download URL",
+      "archive contents other than the selected fixed code projection",
+      "private control values or their digests"
+    ],
+    "maximumPublicReceiptBytes": 16384,
+    "transport": "Delimited Base64 frames of the public receipt only, at most6144 bytes per payload frame, with length/SHA256/Git blob checks and a completion frame; also upload the same public receipt artifact."
+  },
+  "deadlines": {
+    "jobMinutes": 5,
+    "helperTotalMs": 180000,
+    "metadataTotalMs": 45000,
+    "artifactDownloadMs": 60000,
+    "zipAndJsonMs": 15000,
+    "retries": 0,
+    "finalBudgetCheck": "After mandatory cleanup and immediately before a success diagnostic is written.",
+    "firstFailure": "Preserved across all validation and cleanup failures."
+  },
+  "cleanup": {
+    "zipAndReceipt": "Held only in memory; source ZIP/receipt/argv/stderr are not copied into evidence.",
+    "temporaryFiles": "Only the exact fresh owned helper namespace may be removed; unknown paths/identity mismatches refuse deletion.",
+    "checkout": "Snapshot tracked bytes/HEAD and verify unchanged.",
+    "mandatory": "Cleanup runs on all paths; a separate workflow cleanup step checks ownership if the controller is interrupted."
+  },
+  "outcome": {
+    "successMeaning": "Exact original diagnostic code was recovered and validated.",
+    "preflightRemains": "FAILED",
+    "lifecyclePair": "UNRATIFIED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "operationalB9B10B11": "Independent; no change to its running Q."
+  },
+  "pythonErrorProducer": {
+    "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+    "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+    "scope": "Top-level except BaseException, lines546-550, read through MCP; only named code and cleanup code array emitted."
+  }
+}

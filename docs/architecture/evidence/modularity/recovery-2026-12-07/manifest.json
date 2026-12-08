@@ -11,7 +11,7 @@
     "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "RECONCILED_SOURCE_HELD_FOR_OPERATIONAL_PUBLICATION_CHECKS"
+    "status": "RECONCILED_SOURCE_HELD_PENDING_OPERATIONAL_DIAGNOSTIC"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -69,6 +69,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-recovery.json",
       "sha256": "b7b1acbfdb8eb7ddf06a0cd0f8352571b6bee068c5de239cb312ac5687d2e936",
       "bytes": 7505
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/atlas-ui-recovery-navigation-proposal.json",
+      "bytes": 4310,
+      "sha256": "93f41b57b129cd1bd7f49c003f9b5ca339e48faa47d2a41474c6d9ad7a8a3166"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/audio-emitted-linux-recovered.json",
@@ -141,6 +146,11 @@
       "bytes": 1989
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/existing-artifact-diagnostic-initial-proposal.json",
+      "bytes": 13790,
+      "sha256": "9107a42c28b6af284c76dbba799fcc62b7946ab5d7c6b682444e78f1954e9e92"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-approval-materialization-correction.json",
       "bytes": 25872,
       "sha256": "2bab91d85edc7017de7c9db45830d6bd0286eba0df9f1cf22f517da61db8c5c8"
@@ -204,6 +214,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
       "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
       "bytes": 12124
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-atlas-ui-source-classification.json",
+      "bytes": 267375,
+      "sha256": "1620fff7637f8acba3374d7eed924f843e06e4abe0c966d8aef0ae22f7364dc1"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specialists-source-classification.json",
@@ -376,6 +391,11 @@
       "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-independent-runtime-review.json",
+      "bytes": 26625,
+      "sha256": "2d22807c3e49781a5ae6a6ee412edd5d5bcced01784ce803cb527b9cbd541590"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-inspection-receipt.public.json",
       "bytes": 24875,
       "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343"
@@ -419,6 +439,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
       "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
       "bytes": 14261
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-atlas-ui.json",
+      "bytes": 409415,
+      "sha256": "ec04e1aa53c9ed1406fdf43a71fae4a1c608a8108e7a0fd0908c638a03858b2b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-approval-inspection-freeze.json",
@@ -476,6 +501,11 @@
       "bytes": 3774
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-linux-7a-rebind.json",
+      "bytes": 223329,
+      "sha256": "2220cfc574bceacd6256f26b372411f2a30f1649523e76dcd776ce8dea00df1b"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-atlas-visual-craft-7a75643.json",
       "bytes": 174224,
       "sha256": "6d7c7be68262e16fb6e509f729d133ab21093fc89c78e50828ea68a0a489f694"
@@ -509,6 +539,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-specialist-navigation-freeze.json",
       "bytes": 47347,
       "sha256": "77e078e03c4b1f6e490807fd1432d3d9f7181b06f476ee9dae78275e648eed9f"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-specialist-navigation-postimages.json",
+      "bytes": 21064,
+      "sha256": "621de15d0d05dda8934467fb30864404d2d6fd10eba6831288c3a24a7452fc35"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b6-reader-cd8bac62.json",
@@ -687,8 +722,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 44488,
-      "sha256": "63fd41cdcca610a95d24615c618ea161cc5d34d3de354c000accd6e714621f39"
+      "bytes": 47120,
+      "sha256": "e64ddd816f230b30624bef6f3b4643ffbab5abb1836feea28e2c7b09863636f0"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
@@ -839,6 +874,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-reconciled-source-manifest.json",
       "bytes": 117116,
       "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-terminal-api.json",
+      "bytes": 3641,
+      "sha256": "21dd8e07d1a81130366da4145eb4543e57eaf6a48a63be6b7e2367f9d0709179"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",

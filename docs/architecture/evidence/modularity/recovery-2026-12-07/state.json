@@ -15,7 +15,7 @@
     "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "RECONCILED_SOURCE_HELD_FOR_OPERATIONAL_PUBLICATION_CHECKS"
+    "status": "RECONCILED_SOURCE_HELD_PENDING_OPERATIONAL_DIAGNOSTIC"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -52,7 +52,7 @@
     "Fresh installed workflow source independently reviewed; exact3literal base rebind verified; runtime not launched."
   ],
   "pending": [
-    "Finish canonical-control reader for successful B57(10 tests) and B8(8 tests), then execute reviewed B9/B10/B11 scoped evidence while preserving the actual pending protected gate.",
+    "Diagnose the preserved preflight and operational failures from their exact existing artifacts; correct and independently review only proven source defects, then obtain the still-missing B57/B8 reader and B9/B10/B11 evidence.",
     "Preload-cache runtime hash witness after final source inputs settle",
     "90-C complete current file and recovery classification",
     "90-E real unfamiliar human exercise",
@@ -201,13 +201,17 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 1627,
-      "remaining": 1813,
-      "specialists": 169
+      "classified": 1789,
+      "remaining": 1651,
+      "specialists": 169,
+      "atlasUi": 162
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
-    "specialistReceipt": "history-specialists-source-classification.json"
+    "specialistReceipt": "history-specialists-source-classification.json",
+    "atlasUiReceipt": "history-atlas-ui-source-classification.json",
+    "originalRemainderReceipt": "remaining-nominal-after-atlas-ui.json",
+    "currentWholeInventoryReplaced": false
   },
   "finalWorkflowFreeze": {
     "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
@@ -253,7 +257,14 @@
   "cacheWitness": {
     "source": "ce993ac640eb194b0b4d095fb38d6ff88ee11a7c",
     "workflowBlob": "63c64f7263ec811121b30c2636683a8141cea1f1",
-    "status": "SOURCE_TEMPLATE_APPROVED_FINAL_BINDING_AND_EXECUTION_PENDING"
+    "status": "SOURCE_MATERIALIZER_LENGTH_FIX_REQUIRED_BEFORE_FINAL_BINDING",
+    "sourceIssue": {
+      "stepRunChars": 30551,
+      "platformLimit": 21000,
+      "logicChangeRequired": false,
+      "required": "Split literal materialization while preserving exact helper bytes, then independently review the wrapper."
+    },
+    "runtime": "NOT_RUN"
   },
   "finalQualificationDependencies": {
     "linuxCallerSigning": "Functional Linux target through unchanged canonical reusable workflows; original multi-platform planner unchanged",
@@ -941,30 +952,31 @@
   },
   "finalWorkflowCurrentSources": {
     "fresh": {
-      "sha": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
-      "tree": "1dc5c900434ac323953ee962bd647aa8ba6ce779",
-      "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
-      "workflowBlob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
-      "workflowSha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
-      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
-      "status": "SOURCE_PENDING_INDEPENDENT_MATERIALIZATION_REVIEW",
-      "refCreated": false,
+      "sha": "72fb21ff9b2e7bbe4872ac3bf05fedd8fea6f2ca",
+      "tree": "3e4774f095d51947ed4320a54f2b114eb870cd71",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "workflowBlob": "28849c013f353424ec872028d3a0d700c2f8e681",
+      "workflowSha256": "9e44b6eac187db07d7460e564a294e2bfd64cd79b70adbe5b7f4e2e76797eecf",
       "workflowBytes": 123818
     },
     "cold": {
-      "sha": "e98e115202c52ab71321c3c6bb842063a4ff8592",
-      "tree": "f107f54a599ec3a6e224d753546e3a0a3eb0eba1",
-      "parent": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
-      "workflowBlob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
-      "workflowSha256": "fefe805e015d3547bf0024401e7a27930087600987242a675f3bf1b0805750f3",
-      "workflowBytes": 252151,
-      "refCreated": false,
-      "status": "SOURCE_PENDING_ROOT_REVIEW_NEW_PARENT_ONLY"
+      "sha": "7596f0d42ca343cc40a82e38aa35cd3f7e9058a2",
+      "tree": "87c1653e4d6dc869b297102841e56e11c1c65576",
+      "parent": "72fb21ff9b2e7bbe4872ac3bf05fedd8fea6f2ca",
+      "workflowBlob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+      "workflowSha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9",
+      "workflowBytes": 252151
     },
-    "rootColdReviewFile": "final-cold-current-base-root-review.json",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "bothSourceApproved": true,
-    "finalRunsLaunched": false,
-    "rebindRequiredForIncomingBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    "independentReview": {
+      "blob": "61db57cac6ae41c1ed2cab9fec179a2e15098b1c",
+      "checks": 797,
+      "file": "review-final-linux-7a-rebind.json"
+    },
+    "status": "REBOUND_SOURCES_APPROVED_PENDING_ROOT_COMPOSITION",
+    "refCreated": false,
+    "finalRunsLaunched": false
   },
   "incomingReconciliation": {
     "sha": "35797b320201efbb64230f08e948b61a736e0a21",
@@ -983,7 +995,7 @@
     "actualRef": "refs/heads/modular-toolkit-shared"
   },
   "operationalControls": {
-    "status": "OPERATIONAL_QUALIFICATION_RUNNING",
+    "status": "FAILED_DIAGNOSTIC_PENDING",
     "product": "35797b320201efbb64230f08e948b61a736e0a21",
     "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
     "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
@@ -995,7 +1007,7 @@
     "sourceChecks": 303,
     "rootAdmissionFile": "toolkit-operational-reconciled-root-admission.json",
     "refCreated": true,
-    "runtime": "in_progress",
+    "runtime": "completed",
     "workingRefMustRemain": "35797b320201efbb64230f08e948b61a736e0a21",
     "run": 47976737119,
     "attempt": 1,
@@ -1004,17 +1016,53 @@
     "observedFailedSteps": [
       {
         "number": 36,
-        "name": "Read actual B5-B7 and B8 canonical controls"
+        "name": "Read actual B5-B7 and B8 canonical controls",
+        "status": "completed",
+        "conclusion": "failure"
       },
       {
         "number": 37,
-        "name": "B9 scoped graphs and readers plus complete canonical guard"
+        "name": "B9 scoped graphs and readers plus complete canonical guard",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 39,
+        "name": "B10 isolated input footprint controls",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 40,
+        "name": "Independently restore B10 in a fresh Node process",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 44,
+        "name": "Retain full gate outcome and transport public evidence",
+        "status": "completed",
+        "conclusion": "failure"
       }
     ],
-    "noIntegralResultYet": true
+    "noIntegralResultYet": false,
+    "conclusion": "failure",
+    "fullPass": false,
+    "b11Executed": false,
+    "publicationChecksExecuted": false,
+    "terminalApiFile": "toolkit-operational-terminal-api.json",
+    "artifact": {
+      "id": 16131555975,
+      "name": "toolkit-product-controls-47976737119-1",
+      "bytes": 14346918,
+      "digest": "sha256:168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765",
+      "expired": false,
+      "contentsNotYetRead": true,
+      "completeness": "PARTIAL_EXPORT_REPORTED_BY_INDEPENDENT_LOG_REVIEW_NOT_FULL_RUN_EVIDENCE"
+    }
   },
   "specialistNavigation": {
-    "status": "SOURCE_CORRECTIONS_AUTHORED_PENDING_POSTIMAGE_REVIEW_NOT_PUBLISHED",
+    "status": "SOURCE_AND_POSTIMAGES_APPROVED_PENDING_INTEGRATION",
     "freeze": {
       "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
       "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
@@ -1048,6 +1096,36 @@
     "sourceTree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
     "sourceWriters": 2,
     "literalChanges": 3,
-    "workingRefMoved": false
+    "workingRefMoved": false,
+    "postimageReview": {
+      "blob": "b2d6c826159e499d9c428883f7ae84e5c1446777",
+      "checks": 25,
+      "file": "review-specialist-navigation-postimages.json"
+    }
+  },
+  "atlasPreviewNavigation": {
+    "status": "PROPOSED_NOT_FROZEN_NOT_AUTHORED",
+    "proposalBlob": "817c8b898c8e52eed1b86597f59de7eb6867d39b",
+    "writer": "specs/atlas-ui/mock/README.md",
+    "bytesAdded": 467
+  },
+  "existingArtifactDiagnostic": {
+    "status": "PROPOSAL_EXTENSION_PENDING_BEFORE_FREEZE_OR_AUTHORSHIP",
+    "initialProposal": {
+      "blob": "8349bebb302e9bd0d660969e52adafccd7ef2f7c",
+      "file": "existing-artifact-diagnostic-initial-proposal.json"
+    },
+    "preflightRuntimeReview": {
+      "blob": "70e7b722da1c97b11e09b14429f3372ad533a072",
+      "file": "preflight-second-independent-runtime-review.json"
+    },
+    "inputs": [
+      16130855422,
+      16131555975
+    ],
+    "sourceAuthored": false,
+    "runLaunched": false,
+    "originalPreflightRemainsFailed": true,
+    "originalOperationalRemainsFailed": true
   }
 }

@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "kind": "operational-terminal-api-observation",
+  "status": "FAILED_DIAGNOSTIC_PENDING",
+  "source": {
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "qualification": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "branch": "modular-toolkit-controls",
+    "workflow": ".github/workflows/modular-toolkit-controls.yml"
+  },
+  "run": 47976737119,
+  "attempt": 1,
+  "job": 147175840812,
+  "conclusion": "failure",
+  "steps": [
+    {
+      "number": 36,
+      "name": "Read actual B5-B7 and B8 canonical controls",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 37,
+      "name": "B9 scoped graphs and readers plus complete canonical guard",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 38,
+      "name": "Independently restore and verify B9 before any B10 mutation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 39,
+      "name": "B10 isolated input footprint controls",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 40,
+      "name": "Independently restore B10 in a fresh Node process",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 41,
+      "name": "Confirm exact published candidate before published checks",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 42,
+      "name": "B11 published frozen install and generation checks",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 43,
+      "name": "Confirm exact publication after the published-check attempt",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 44,
+      "name": "Retain full gate outcome and transport public evidence",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 45,
+      "name": "Upload exact public evidence bytes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 46,
+      "name": "Upload partial materialization cleanup status",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 91,
+      "name": "Post Canonical frozen dependency setup",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 92,
+      "name": "Post Checkout exact qualification commit and source history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 93,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16131555975,
+    "name": "toolkit-product-controls-47976737119-1",
+    "bytes": 14346918,
+    "digest": "sha256:168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765",
+    "expired": false,
+    "contentsNotYetRead": true,
+    "completeness": "PARTIAL_EXPORT_REPORTED_BY_INDEPENDENT_LOG_REVIEW_NOT_FULL_RUN_EVIDENCE"
+  },
+  "runtimeInterpretation": {
+    "b9RestoreStepSucceeded": true,
+    "b10RestoreStepFailed": true,
+    "b11NotRun": true,
+    "publicationBeforeAndAfterNotRun": true,
+    "originalFailurePreserved": true,
+    "innerCausesUnresolved": true,
+    "noIntegralPass": true,
+    "noPrivateLogRetainedOrHashed": true
+  },
+  "next": "Read exact existing artifacts under a separately frozen and reviewed bounded Linux diagnostic; no test or asset-acquisition rerun is authorized merely to read the original error."
+}
