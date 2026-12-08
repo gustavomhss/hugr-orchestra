@@ -43,7 +43,10 @@ describe("surface read-git — unavailable repository currentness", () => {
   it("overrides stored FRESH when HEAD is unavailable, while an already unknown row stays unknown", () => {
     const root = mkdtempSync(join(tmpdir(), "atlas-no-git-"))
     dirs.push(root)
-    const [fresh, unknown] = withDrift(root, [pending("FRESH"), pending(null)])
+    const rows = withDrift(root, [pending("FRESH"), pending(null)])
+    expect(rows).toHaveLength(2)
+    const fresh = rows[0]!
+    const unknown = rows[1]!
     expect(fresh.drift).toEqual({ hunks: [], stat: "repository HEAD unavailable", commits: [] })
     expect("drift" in unknown).toBe(false)
   })
