@@ -336,6 +336,11 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   bounded scrolling and readable secondary descriptions. Legacy button icons retain their intrinsic size,
   secondary presses use inset depth, and progress labels and numerical values have separate emphasis.
   Dialogs, popovers and notifications keep long copy and close controls inside their available width.
+  V2 model menus and file-tree rows retain their 28px virtual row contract; tree icons keep their intrinsic
+  width and selection gains an inset rim rather than a geometry change. File-tree chevrons and resize
+  affordances respect reduced motion. Tab close actions share hover, pressed, disabled and keyboard
+  feedback; the tab strip's decorative rule never intercepts a pointer. Line-comment editors use a
+  direction-isolated path in mention suggestions, bounded scroll, and a visible input caret.
   No new global palette or shell material.
 - **Operational reading planes.** CI/CD, MCP, Schedule, Workspaces, Skills and Providers cards use a local
   mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
