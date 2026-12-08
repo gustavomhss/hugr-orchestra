@@ -186,6 +186,13 @@ html[data-color-scheme="light"] .mx-dialog {
   [data-mx-page="orchestra-providers"]
 ) .mx-table {
   background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+}
+:where(.mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-env"],
+  [data-mx-page="orchestra-shortcuts"],
+  [data-mx-page="orchestra-providers"]
+)) .mx-table {
   box-shadow: var(--mx-card-shadow);
 }
 /* Cards are not links, so hover only firms the rim and lifts the shadow; nothing moves. */
