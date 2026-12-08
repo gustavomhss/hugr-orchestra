@@ -287,8 +287,8 @@ export default function Inbox(props: ChapterPageProps) {
                 <Show
                   when={!store.failed}
                   fallback={
-                    <div class="inbox-empty small" role="alert">
-                      <Icon name="warning" />
+                    <div class="inbox-empty small" role="alert" data-state="error">
+                      <span class="inbox-empty-mark" aria-hidden="true"><Icon name="warning" /></span>
                       <h2>{t("orchestra.inbox.failed")}</h2>
                       <button type="button" class="inbox-button outlined" onClick={refresh}>
                         {t("orchestra.inbox.retry")}
@@ -299,8 +299,8 @@ export default function Inbox(props: ChapterPageProps) {
                   <Show
                     when={visible().length > 0}
                     fallback={
-                      <div class="inbox-empty small" role="status">
-                        <InboxMark />
+                      <div class="inbox-empty small" role="status" data-state={store.loading ? "loading" : store.query || store.source !== "all" ? "filtered" : "empty"}>
+                        <span class="inbox-empty-mark" aria-hidden="true"><InboxMark /></span>
                         <h2>
                           {t(
                             store.loading
@@ -420,7 +420,7 @@ export default function Inbox(props: ChapterPageProps) {
                 keyed
                 fallback={
                   <div class="inbox-empty inbox-idle">
-                    <InboxMark />
+                    <span class="inbox-empty-mark" aria-hidden="true"><InboxMark /></span>
                     <h2>{t("orchestra.inbox.select")}</h2>
                     <p>{t("orchestra.inbox.selectBody")}</p>
                   </div>

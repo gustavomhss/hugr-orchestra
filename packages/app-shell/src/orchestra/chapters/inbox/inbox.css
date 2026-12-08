@@ -268,6 +268,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-view-count {
   flex: none;
+  min-inline-size: 2ch;
+  text-align: center;
   padding: 0 6px;
   border-radius: var(--orchestra-radius-xs);
   background: var(--mx-soft);
@@ -1038,6 +1040,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 .inbox-empty {
   display: flex;
   flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-wrap: anywhere;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1046,26 +1051,50 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   text-align: center;
   color: var(--mx-dim);
 }
-.inbox-empty > svg {
-  inline-size: 36px;
-  block-size: 36px;
-  margin-block-end: 8px;
+.inbox-empty-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--inbox-card-fill);
+  box-shadow: var(--mx-highlight);
   color: var(--mx-blue);
+}
+.inbox-empty-mark > svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+.inbox-empty[data-state="error"] .inbox-empty-mark {
+  color: var(--mx-bad);
+}
+.inbox-empty[data-state="loading"] .inbox-empty-mark {
+  color: var(--mx-dim);
 }
 .inbox-empty h2 {
   margin: 0;
+  max-inline-size: 100%;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-lg);
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .inbox-empty p {
-  max-inline-size: 36ch;
+  max-inline-size: min(36ch, 100%);
   margin: 0;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.7;
 }
 .inbox-empty.small {
-  padding: 32px 24px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 28px 20px;
+}
+.inbox-empty.small > .inbox-button {
+  margin-block-start: 4px;
 }
 .inbox-idle {
   background: var(--mx-soft);
@@ -1423,13 +1452,20 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
     align-items: stretch;
   }
   .inbox-views button {
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-rows: 1fr 20px;
+    align-items: center;
+    justify-items: center;
     gap: 4px;
-    min-block-size: 42px;
+    min-block-size: 60px;
     padding: 6px 4px;
     font-size: var(--orchestra-font-size-sm);
+    line-height: 1.35;
     text-align: center;
+  }
+  .inbox-view-count {
+    align-self: end;
+    line-height: 20px;
   }
   .inbox-views button > [data-component="icon"] {
     display: none;
