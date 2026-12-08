@@ -267,13 +267,15 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   `header.mx-heading` holding a `div` with `.mx-eyebrow`, the h1 and the sentence, then the action. The eyebrow
   appears once per view: a breadcrumb shows only on contextual pages, never above a chapter's own eyebrow.
 - **Sidebar overflow.** The chapter list scrolls under a fade mask (8px top, 32px bottom) with matching block
-  padding, so no entry is clipped flat against the chrome. Composer chips (28px) name a mode in one word; the full
+  padding, so no entry is clipped flat against the chrome. The decorative mask is disabled while keyboard
+  focus is inside the navigation, and bottom padding matches the 32px fade. Composer chips (28px) name a mode in one word; the full
   sentence lives in the picker. Composer text and its placeholder stay inside the editor grid; accessory
   icons do not shrink. Evidence receipts keep tabular numbers, bounded action labels and their existing
   inset-only elevation in virtual rows. Review segments distinguish selection through weight as well as fill.
 - **Session reading.** Copy, task and file review actions keep their existing allocated space and become
   visible without hover on touch devices; keyboard focus also reveals them. Reduced-motion mode disables
-  their decorative transitions. Markdown tables and code blocks expose thin native scrolling and remain
+  their decorative transitions. Composer attachment removal is visible on touch, on card hover or keyboard
+  focus; focus also suppresses the attachment scroll fades. Markdown tables and code blocks expose thin native scrolling and remain
   inside the reading column. Error copy controls, attachments, diagnostic locations and task labels use
   direction-aware spacing. Long diagnostic text and question labels wrap without compressing their icons.
   The Read inspection card uses its own available width for the metadata grid. Question and permission
