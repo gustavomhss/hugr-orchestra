@@ -47,10 +47,7 @@
 }
 
 [data-component="keybind-v2"] [data-slot="keybind-v2-label"] {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  display: block;
   min-inline-size: 12px;
   max-inline-size: 100%;
   min-block-size: 11px;
@@ -61,6 +58,7 @@
   font-weight: 530;
   font-size: 11px;
   line-height: 1.25;
+  white-space: normal;
   text-align: center;
   letter-spacing: 0.05px;
   text-transform: uppercase;

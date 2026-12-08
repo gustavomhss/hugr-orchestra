@@ -250,8 +250,8 @@
 .orchestra-skills-dialog .skills-reader-content [data-component="markdown"] :is(h3, h4, h5, h6) {
   font-size: var(--orchestra-font-size-lg);
 }
+/* The shared Markdown renderer owns table layout; this reader only sets its type scale. */
 .skills-reader-content [data-component="markdown"] table {
-  display: block;
   font-size: inherit;
 }
 .skills-reader-content :is(pre, table) {

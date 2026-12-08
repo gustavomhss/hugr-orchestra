@@ -363,8 +363,8 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
             }}
             role="combobox"
             aria-autocomplete="list"
-            aria-expanded={suggestionsOpen()}
-            aria-controls="directory-picker-v2-suggestions"
+            aria-expanded={suggestionsOpen() && currentSuggestions().length > 0}
+            aria-controls={suggestionsOpen() && currentSuggestions().length > 0 ? "directory-picker-v2-suggestions" : undefined}
             aria-activedescendant={
               suggestionsOpen() && activeSuggestion() >= 0 && activeSuggestion() < currentSuggestions().length
                 ? `directory-picker-v2-suggestion-${activeSuggestion()}`

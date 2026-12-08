@@ -46,9 +46,17 @@
       0 0 0 2px var(--v2-border-border-focus);
   }
 
+  /* Only visible cards scroll. A collapsed card behind the front keeps its clipped stack shape. */
   &[data-expanded="true"],
-  &[data-front="true"]:focus-within {
-    overflow: auto;
+  &[data-front="true"] {
+    overflow-x: hidden;
+    overflow-y: auto;
+    grid-auto-rows: max-content;
+  }
+
+  &[data-expanded="true"] :is([data-content], [data-slot="toast-v2-content"]),
+  &[data-front="true"] :is([data-content], [data-slot="toast-v2-content"]) {
+    overflow: visible;
   }
 
   &[data-expanded="false"][data-front="false"] > * {
@@ -108,7 +116,7 @@
     justify-content: center;
   }
 
-  &:has(> [data-icon]) > [data-close-button] {
+  &:has(> [data-icon]) > :is([data-close-button], [data-slot="toast-v2-close-button"]) {
     grid-column: 3;
   }
 
@@ -153,6 +161,7 @@
   [data-slot="toast-v2-description"] {
     color: var(--v2-text-text-muted);
     text-wrap-style: pretty;
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: break-word;
     font-size: 13px;
@@ -176,6 +185,10 @@
 
   &:has(> [data-icon]) [data-slot="toast-v2-actions"] {
     grid-column: 2;
+  }
+
+  &:has(> [data-slot="toast-v2-header"]) > [data-slot="toast-v2-actions"] {
+    grid-column: 1 / -1;
   }
 
   [data-slot="toast-v2-actions"] [data-component="button-v2"] {
@@ -245,6 +258,6 @@
 
   .toast-v2 {
     width: 100%;
-    max-height: min(420px, calc(100dvh - 32px));
+    max-height: min(420px, calc(100dvh - 64px));
   }
 }
