@@ -315,8 +315,8 @@ const layer = Layer.effect(
               client.callTool(
                 { name: def.name, arguments: isObject(input) ? input : {} },
                 CallToolResultSchema,
-                // The MCP SDK only sends a progress token when `onprogress` is set, which enables timeout resets.
-                { signal, timeout, resetTimeoutOnProgress: true, onprogress: () => {} },
+                // Request progress without allowing server notifications to extend the configured deadline.
+                { signal, timeout, resetTimeoutOnProgress: false, onprogress: () => {} },
               ),
             )
             if ("toolResult" in result) return yield* Effect.fail(new Error("MCP tool returned no content"))
