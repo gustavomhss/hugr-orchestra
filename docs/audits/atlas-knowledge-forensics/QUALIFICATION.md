@@ -1,0 +1,69 @@
+# Recovery, synchronization and go-live qualification
+
+Baseline: `6fd538bb559c0bbb832065f6e5af94dd8026b09c`. **Proposed execution contract, not an implementation or production acceptance.**
+
+Owner direction, 2026-12-07: codebase drift during rapid development was expected; establish a synchronized Atlas baseline as development stabilizes, then use merges to maintain knowledge and enable CI integrity gates. Preserve all historical work. Do not enable blocking guards on the unreconciled baseline, and do not treat a changed source hash as a false claim.
+
+## Q0 — Preserve and recover (blocking)
+
+- S1–S4: 108/108 selected body paths exist and match manifest byte sizes; 16/16 independently hashed representative bodies match their historical SHA-256 and Git blob. Remaining 92 exact-byte checks open. S3 L4 entry must resolve relative to the selected manifest: selected 8,318 bytes (sample hash verified), not older 7,764-byte alternate.
+- S5: 112/112 archive parts present, declared decoded lengths total 2,679,664 bytes. Eight selected parts have verified encoded and decoded SHA-256. Full archive reconstruction, hash and 300-member verification remain open. Recover by reading pinned parts in manifest order, verifying encoded digest, strict base64, decoded digest/length, then total archive digest. Reject unsafe/duplicate paths and unexpected members before extraction. Verify 82 selected bodies against original manifest and approvals.
+- Locate original native fact exports, logs, archive/artifact IDs and local stores; do not infer a lost population from document counts or a 404. Retain historical refs, review receipts, failed attempts, source revisions, dependency IDs, CAS closure and exact provenance.
+- Request/arrange authorized read-only census from actual installation and project roots, without transmitting private raw stores to unapproved destinations. Record active generation, numbered and mirror state, project and runtime identities, config digest (not secrets), portable event counts, CAS integrity, unique facts/claims/candidates/retired/abstained/quarantined by tier/family/slot, selector rows, native query readback and static Own coverage. Unknown is not zero.
+- Do not overwrite production stores, reuse a foreign legacy projection, regenerate absent artifacts blindly, or replay untrusted bytes into governed state.
+
+Exit: every known source has explicit custody disposition; all retrievable selected bodies are independently verified; unresolved objects recorded with search evidence. Historical and current populations remain distinct.
+
+## Q1 — Synchronize to stable source (blocking)
+
+The S1–S4 scan covers 2,582 path references counted by domain in packages/modules/apps/docs: 1,870 unchanged, 680 modified, 32 missing at original path. 388 reference identities outside the scoped comparison were excluded. Directly affected artifacts: 71/108; same-package build closure: 104/108. S5 source drift and cross-scope dependency closure still unqualified.
+
+1. Freeze target commit/tree after agreed stabilization. Enumerate current file/symbol graph with index coverage by language and explicit unsupported/unresolved states. Map renamed files/symbols by evidence, not guessed basename.
+2. Reconcile all source references including S5 and previously excluded roots; distinguish content change, mechanical path migration, semantic change, removal, unverifiable source. Propagate actual declared build and cross-domain dependency closure; navigation links alone do not cause semantic invalidation.
+3. Reuse exact accepted bodies when unchanged and revalidated. Repair citations and re-ground mechanical changes through governed mechanisms. Review semantic changes and reconstruct only genuinely affected sections/artifacts. Preserve previous generation with original hashes and decisions.
+4. Reconcile document, observation, fact, claim and ownership unit IDs. A document does not have to become a fact, and not every fact has to be injected into a skill. Every mapping or exclusion needs a typed purpose, source and reason.
+5. Publish a candidate generation through native prepare/binding/review/publish/read gates. Bind release source identity, documentary manifest roots, governed fact snapshot/export and Own projection. Do not present historical donor freshness as current checkout freshness.
+
+Exit: candidate release readback proves full intended lineage; no unaccounted source references; all required current facts/artifacts requalified or explicitly held/excluded. No historical approval is silently transferred to changed bytes.
+
+## Q2 — Reader coherence and delivery (blocking)
+
+Implement/reproduce F01–F18 in the findings register. Preserve native trust, proof, review, content-addressed identity and authorization semantics.
+
+- Facts and native retrieval: select authoritative generation, reconcile or label mirrors, verify semantic CAS identity, surface partial/unavailable state, preserve all claim and staged revision identities, distinguish historical freshness from live source verification. Do not use inspection-only rows as governing agent instructions.
+- Library: distinguish intentional unconfigured state from error; preserve format and unsupported-record counters; qualify actual source excerpts, generation identity and search coverage.
+- Own: independent canonical unit oracle, source and relationship coverage, meaningful actionable role/contracts/invariants/gotchas, bounded verified progressive drill. Do not assert COMPLETE from the materialized file set itself. Measure actual serialized and model prompt budgets.
+- Consumers: verify shipped seat tool permissions and path binding, actual retrieved content, loaded skill/context identity and agent task outcome; no claims based merely on directory presence.
+- Portable publication and restart: verify exact source-to-destination ID reconciliation and refusals on fresh clone/restart, preserving review and authority. Publishing a static briefing is not a full fact export.
+
+Exit: deterministic positive/negative witnesses in CI and actual installed candidate, real recovered corpus, immutable receipts and independent review of critical semantics. No fixture-only qualification as production proof.
+
+## Q3 — Quality and operational value
+
+- Enumerate the entire real corpus; inspect every artifact and fact family, classify true/false/unverifiable, actionable/trivial, duplicate/conflicting, source-grounded/current, granularity and ownership relevance. Independently review every critical governing claim; use explicit statistically grounded sampling only for residual lower-risk population, not as substitute for census or truth proof.
+- Measure discovery and use with held-out real tasks; compare equal model/budget baseline without Atlas versus Atlas plus identical underlying tools. Track answer correctness, acceptance/tests, false governing assumptions, token/time/tool cost, retrabalho and abstention. Use each actual seat; collect exact retrieved/consumed identities. Proposed first study: 100 stratified real tasks across domains and seat responsibilities.
+- Quality target to settle before benchmark: zero known false governing facts served as current, zero broken required pointers, exact accounting of all omissions, no negative regression in task correctness; establish savings/latency goals prospectively.
+
+## Q4 — Activate merge-driven maintenance only after Q0–Q3
+
+Owner direction is to use merges to update the knowledge and activate CI integrity protection after synchronization. The following is a proposed safe implementation sequence, not a statement of existing behavior.
+
+1. Activate a stable qualified baseline and its complete expected-unit/source dependency inventory. Dry-run the maintenance planner against recent representative merges without writing or activating changes.
+2. On each prospective PR merge tree, compute deterministic impact from base -> candidate code (paths, blobs, symbols, source anchors, reverse build dependency closure; handle adds/removes/renames, index holes). Do not let the same generator declare its own expected coverage. Distinguish no-impact proof from skipped/unknown.
+3. For affected knowledge, construct incremental candidate updates before merge where practical, including semantic revalidation and source bindings. CI must verify prospective merge tree and derived artifact consistency; if semantic review pending, hold affected current governing claims, not silently approve stale content.
+4. After actual merge, reconcile real merged tree/commit and activation identity. Serialize/coalesce maintenance work by target tree; reject stale parent or superseded candidate. Publish updates atomically at generation level; consumers can keep prior historical generation explicitly labeled or refuse affected claims until current generation is verified. No silent stale-current interval.
+5. When post-merge work is needed, use the existing governed repair/PR flow (not direct mutation of dev), with explicit activation/readback receipt. Preserve old generation for rollback. Avoid recursive knowledge-only maintenance loops by deterministic change classification.
+6. Enable required CI after synchronized baseline and dry-run acceptance: source anchor and reference integrity, expected-unit coverage, no dangling pointers, portable fact closure, exact generated artifacts, source revision binding, proof/authority/freshness semantics, dependency-closure review, all relevant root and embedded module paths. Verify actual required status configuration separately; a skipped/green job is not a pass.
+7. Monitor merge-to-current-generation latency, queue lag, blocked units, stale facts, retrieval hit/miss and agent use. Record every unresolved issue. CI must have explicit refusal states; never widen authority to improve coverage.
+
+## Qualification and handoff
+
+| Gate | Required evidence | Current state |
+|---|---|---|
+| Q0 custody | exact historical bytes + native population census | PARTIAL |
+| Q1 sync | all five domains and cross-domain closure requalified | OPEN |
+| Q2 delivery | native negative/positive tests, real corpus through all consumers | NOT RUN |
+| Q3 value | whole-population classification + held-out agent results | NOT RUN |
+| Q4 maintenance | dry run, merge/restart qualification, required CI policy | NOT ENABLED |
+
+The present branch is documentation and inventories only. No production mutation, no re-mining, no CI activation, no independent model review, no merge. The whole 2,662-file module inventory is retained; it does not assert that every line or every function has been reviewed. Scope expansion and unexecuted evidence remain explicit.
