@@ -267,7 +267,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   appears once per view: a breadcrumb shows only on contextual pages, never above a chapter's own eyebrow.
 - **Sidebar overflow.** The chapter list scrolls under a fade mask (8px top, 32px bottom) with matching block
   padding, so no entry is clipped flat against the chrome. Composer chips (28px) name a mode in one word; the full
-  sentence lives in the picker.
+  sentence lives in the picker. Composer text and its placeholder stay inside the editor grid; accessory
+  icons do not shrink. Evidence receipts keep tabular numbers, bounded action labels and their existing
+  inset-only elevation in virtual rows. Review segments distinguish selection through weight as well as fill.
 - **Search and transient surfaces.** The command palette uses a shared 8px search/results inset, 12px group
   headings, compact metadata, and 36px-minimum result rows. Directory suggestions retain at least 28px per row.
   Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact
@@ -301,6 +303,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   actions and metadata wrap. Content wraps in compact windows, focus stays inside the surface,
   and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
   uses the same card rhythm and source filters, with a reading view before editing and exact source available.
+  Directory identities and skill headings use the emphasis face, with wrapped metadata and consistent counts.
+  The RAG source inventory and Guardrails findings retain their existing scroll owners and virtual row sizes;
+  source and error descriptions wrap, and financial receipts emphasize amounts with tabular figures.
+  Wallpaper and palette pickers use the same selected-tile treatment and bounded labels.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.
@@ -316,7 +322,11 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   gain an interactive hover. Use the shared accent focus ring, drawn inward on clipped collection rows and
   compact menus. Preserve primary fills and readable labels while pressing. Shared toolbar and empty-state
   actions wrap long labels without squeezing their icons; disabled toggles and menu items share the same
-  feedback for native and ARIA-disabled states. No new material or palette.
+  feedback for native and ARIA-disabled states. Legacy menus and select options use a 28px minimum row,
+  bounded scrolling and readable secondary descriptions. Legacy button icons retain their intrinsic size,
+  secondary presses use inset depth, and progress labels and numerical values have separate emphasis.
+  Dialogs, popovers and notifications keep long copy and close controls inside their available width.
+  No new material or palette.
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
   hover. A state chip never repeats the value a segmented control on the same row already shows.
