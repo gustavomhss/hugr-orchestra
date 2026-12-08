@@ -1,0 +1,140 @@
+name: Atlas Genesis S5 proof recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-s5-proof-recovery.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  recover-s5:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    env:
+      SOURCE_COMMIT: b9a94e462fe89d312be6c0a60cb444e922ae9745
+      PROOF_DIR: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations
+      ARCHIVE_SHA256: 3ee945c42f921562b8c7da1ca3cd2957d6ca197dce56b89fb8abbc3611b339dc
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reassemble and inspect the exact 104-part proof archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          git cat-file -e "$SOURCE_COMMIT^{commit}" || git fetch --no-tags origin "$SOURCE_COMMIT"
+          OUT="$RUNNER_TEMP/atlas-genesis-s5-proof"
+          mkdir -p "$OUT/extracted"
+          export OUT
+          python3 - <<'PY'
+          from __future__ import annotations
+          import base64, hashlib, json, os, pathlib, re, subprocess, zipfile
+
+          commit = os.environ['SOURCE_COMMIT']
+          proof_dir = os.environ['PROOF_DIR']
+          out = pathlib.Path(os.environ['OUT'])
+          expected_archive = os.environ['ARCHIVE_SHA256']
+          paths = subprocess.check_output(['git','ls-tree','-r','--name-only',commit,'--',proof_dir], text=True).splitlines()
+          parts = sorted(path for path in paths if re.search(r'/proof-[0-9]{2,3}\.json$', path))
+          if len(parts) != 104:
+              raise RuntimeError(f'expected 104 proof parts, got {len(parts)}')
+          archive = bytearray()
+          part_records = []
+          for index, path in enumerate(parts, 1):
+              raw = subprocess.check_output(['git','show',f'{commit}:{path}'])
+              wrapper = json.loads(raw)
+              body = base64.b64decode(wrapper['data'], validate=True)
+              if len(body) != wrapper['bytes']:
+                  raise RuntimeError(f'part byte count mismatch: {path}')
+              digest = hashlib.sha256(body).hexdigest()
+              if digest != wrapper['sha256']:
+                  raise RuntimeError(f'part digest mismatch: {path}')
+              archive.extend(body)
+              part_records.append({'index': index, 'path': path, 'bytes': len(body), 'sha256': digest})
+          archive_bytes = bytes(archive)
+          archive_digest = hashlib.sha256(archive_bytes).hexdigest()
+          if archive_digest != expected_archive:
+              raise RuntimeError(f'archive digest mismatch: {archive_digest}')
+          archive_path = out / 's5-proof.zip'
+          archive_path.write_bytes(archive_bytes)
+          targets = {
+              'old_manifest': '31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99',
+              'final_manifest': '41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921',
+              'old_candidate': '42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e',
+              'final_candidate': 'ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578',
+          }
+          with zipfile.ZipFile(archive_path) as zf:
+              infos = zf.infolist()
+              for info in infos:
+                  path = pathlib.PurePosixPath(info.filename)
+                  if path.is_absolute() or '..' in path.parts:
+                      raise RuntimeError(f'unsafe archive member: {info.filename}')
+              zf.extractall(out / 'extracted')
+          members = []
+          exact_paths = {name: [] for name in targets}
+          cas_paths = []
+          text_mentions = {name: [] for name in targets}
+          for info in infos:
+              name = info.filename
+              leaf = pathlib.PurePosixPath(name).name
+              members.append({'path': name, 'bytes': info.file_size})
+              if '/.atlas/cas/' in f'/{name}' or name.startswith('.atlas/cas/'):
+                  cas_paths.append(name)
+              for label, identity in targets.items():
+                  if leaf == identity:
+                      exact_paths[label].append(name)
+              if info.is_dir() or info.file_size > 64 * 1024 * 1024:
+                  continue
+              if pathlib.PurePosixPath(name).suffix.lower() not in {'.json','.jsonl','.md','.txt','.stdout','.stderr'}:
+                  continue
+              text = zf.read(info).decode('utf-8', errors='ignore')
+              for label, identity in targets.items():
+                  if identity in text:
+                      text_mentions[label].append(name)
+          report = {
+              'schema': 'atlas-genesis-s5-proof-recovery/v1',
+              'source_commit': commit,
+              'parts': part_records,
+              'archive_sha256': archive_digest,
+              'archive_bytes': len(archive_bytes),
+              'members': len(members),
+              'cas_paths': cas_paths,
+              'cas_path_count': len(cas_paths),
+              'exact_paths': exact_paths,
+              'text_mentions': {key: sorted(set(value)) for key, value in text_mentions.items()},
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          lines = [
+              '# Atlas Genesis S5 proof recovery', '',
+              f'- Parts verified: {len(parts)}',
+              f'- Archive bytes: {len(archive_bytes)}',
+              f'- Archive SHA-256: `{archive_digest}`',
+              f'- Members: {len(members)}',
+              f'- CAS paths: {len(cas_paths)}',
+              '', '## Exact object paths',
+          ]
+          for label, paths in exact_paths.items():
+              lines.append(f'- {label}: {len(paths)}')
+              lines.extend(f'  - `{path}`' for path in paths)
+          lines += ['', '## Identity mentions']
+          for label, paths in report['text_mentions'].items():
+              lines.append(f'- {label}: {len(paths)}')
+              lines.extend(f'  - `{path}`' for path in paths[:30])
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print(json.dumps({
+              'parts': len(parts), 'archive_bytes': len(archive_bytes), 'members': len(members),
+              'cas_paths': len(cas_paths), 'exact_paths': {k: len(v) for k,v in exact_paths.items()},
+          }, sort_keys=True))
+          PY
+          find "$OUT" -maxdepth 2 -type f -printf '%s %p\n' | sort -n | tail -n 100
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-s5-proof-recovery
+          path: ${{ runner.temp }}/atlas-genesis-s5-proof
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
