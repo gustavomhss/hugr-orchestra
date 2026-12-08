@@ -9,6 +9,7 @@
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+  flex: none;
 }
 
 [data-component="dialog-v2"] [data-slot="dialog-container"].plugins-dialog {
@@ -19,6 +20,8 @@
   border-radius: var(--orchestra-radius-xl);
   background: var(--mx-modal);
   box-shadow: var(--mx-shadow);
+  max-inline-size: calc(100vw - 32px);
+  min-inline-size: 0;
 }
 
 [data-component="dialog-v2"] [data-slot="dialog-container"].plugins-dialog [data-slot="dialog-content"] {
@@ -30,8 +33,9 @@
   flex-direction: column;
   inline-size: 100%;
   min-block-size: 0;
-  max-block-size: calc(var(--mx-dialog-height) - 2px);
+  max-block-size: calc(var(--mx-dialog-height, calc(100dvh - 64px)) - 2px);
   margin: 0;
+  min-inline-size: 0;
 }
 
 /* The shared header, painted as the mock's `.mx-dialog-head`. */
@@ -40,9 +44,11 @@
   [data-slot="dialog-content"]
   [data-slot="dialog-header"] {
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
   padding: 22px 24px 18px;
   border-block-end: 1px solid var(--mx-line);
+  align-items: flex-start;
+  min-inline-size: 0;
 }
 
 .plugins-dialog [data-slot="dialog-header"] h2 {
@@ -54,6 +60,7 @@
   line-height: 1.35;
   overflow-wrap: anywhere;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .plugins-dialog [data-slot="dialog-header"] p {
@@ -62,6 +69,7 @@
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 /* Shared 20px close control (24px target) in the mock's link colour and glyph weight. */

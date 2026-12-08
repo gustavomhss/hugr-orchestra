@@ -5,6 +5,7 @@
   min-height: 0;
   overflow: hidden;
   background: var(--v2-background-bg-base);
+  min-inline-size: 0;
 }
 
 [data-component="session-review-v2"] [data-slot="session-review-v2-body"] {
@@ -12,6 +13,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  min-inline-size: 0;
 }
 
 [data-component="session-review-v2-sidebar-root"] {
@@ -66,6 +68,7 @@
   padding-block: 12px;
   padding-inline: 8px 16px;
   flex-shrink: 0;
+  min-inline-size: 0;
 }
 
 [data-component="session-review-v2-sidebar-root"] [data-slot="session-review-v2-sidebar-title"] {
@@ -76,6 +79,7 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--text-strong, var(--v2-text-text-base));
+  line-height: 1.4;
 }
 
 [data-component="session-review-v2-sidebar-root"]
@@ -104,7 +108,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  margin-top: 3px;
+  margin-block-start: 3px;
 }
 
 [data-component="session-review-v2-sidebar-root"] [data-slot="session-review-v2-sidebar-tree"] {
@@ -214,13 +218,15 @@
   padding: 10px 12px;
   padding-inline-start: 8px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--border-weaker-base, var(--v2-border-border-weak));
+  min-inline-size: 0;
+  border-block-end: 1px solid var(--border-weaker-base, var(--v2-border-border-weak));
 }
 
 [data-component="session-review-v2"] [data-slot="session-review-v2-toolbar-group"] {
   display: flex;
   align-items: center;
   gap: 0px;
+  min-inline-size: 0;
 }
 
 [data-component="session-review-v2"] .session-review-v2-toolbar-group--start {
@@ -242,6 +248,7 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--text-strong, var(--v2-text-text-base));
+  line-height: 1.4;
 }
 
 [data-component="session-review-v2"] [data-slot="session-review-v2-toolbar-title"] [data-component="select-v2-root"] {
@@ -257,7 +264,7 @@
   font-style: normal;
   font-weight: 440;
   font-size: 11px;
-  line-height: 100%;
+  line-height: 1.4;
   letter-spacing: 0.05px;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums lining-nums;
@@ -265,7 +272,7 @@
     "tnum" on,
     "lnum" on;
   font-variation-settings: "slnt" 0;
-  color: var(--v2-grey-600);
+  color: var(--v2-text-text-muted);
   white-space: nowrap;
 }
 
@@ -315,7 +322,8 @@
   gap: 8px;
   padding: 8px 16px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--border-weaker-base, var(--v2-border-border-weak));
+  min-inline-size: 0;
+  border-block-end: 1px solid var(--border-weaker-base, var(--v2-border-border-weak));
 }
 
 [data-component="session-review-v2"] [data-slot="session-review-v2-file-title"] {
@@ -398,7 +406,7 @@
   flex: none;
   font-size: 13px;
   font-weight: 530;
-  line-height: 1;
+  line-height: 1.4;
   letter-spacing: -0.04px;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--v2-text-text-base);
@@ -409,7 +417,7 @@
   flex: none;
   font-size: 13px;
   font-weight: 440;
-  line-height: 1;
+  line-height: 1.4;
   letter-spacing: -0.04px;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--v2-text-text-muted);
@@ -423,6 +431,8 @@
   --line-comment-z: 5;
   --line-comment-popover-z: 30;
   --line-comment-open-z: 6;
+  min-inline-size: 0;
+  overscroll-behavior: contain;
 }
 
 [data-component="session-review-v2"] .session-review-v2-toolbar-group--segments {
@@ -446,7 +456,8 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  padding-bottom: 160px;
+  padding-block-end: clamp(24px, 15dvh, 160px);
+  min-inline-size: 0;
 }
 
 [data-slot="session-review-v2-empty-no-git"] {
@@ -457,8 +468,9 @@
   justify-content: center;
   gap: 16px;
   padding: 24px;
-  padding-bottom: 160px;
   text-align: center;
+  padding-block-end: clamp(24px, 15dvh, 160px);
+  min-inline-size: 0;
 }
 
 [data-slot="session-review-v2-empty-no-git"] [data-component="file-icon"] {
@@ -471,21 +483,24 @@
   flex: none;
   font-size: 13px;
   font-weight: 530;
-  line-height: 100%;
+  line-height: 1.4;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-base);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 [data-slot="session-review-v2-empty-no-git-description"] {
   flex: none;
   margin: 0 0 4px;
-  max-width: 360px;
   font-size: 13px;
   font-weight: 440;
-  line-height: 20px;
+  line-height: 1.6;
   text-align: center;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-muted);
+  overflow-wrap: anywhere;
+  max-inline-size: min(360px, 100%);
 }
 
 [data-slot="session-review-v2-empty-changes"] {
@@ -496,8 +511,9 @@
   justify-content: center;
   gap: 16px;
   padding: 24px;
-  padding-bottom: 160px;
   text-align: center;
+  padding-block-end: clamp(24px, 15dvh, 160px);
+  min-inline-size: 0;
 }
 
 [data-slot="session-review-v2-empty-changes"] [data-slot="icon-svg"] {
@@ -507,21 +523,33 @@
 
 [data-slot="session-review-v2-empty-changes-title"] {
   flex: none;
-  margin-top: 4px;
   font-size: 13px;
   font-weight: 530;
-  line-height: 100%;
+  line-height: 1.4;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-base);
+  margin-block-start: 4px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 [data-slot="session-review-v2-empty-changes-description"] {
   flex: none;
-  max-width: 282px;
   font-size: 13px;
   font-weight: 440;
-  line-height: 20px;
+  line-height: 1.6;
   text-align: center;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-muted);
+  max-inline-size: min(282px, 100%);
+  overflow-wrap: anywhere;
+}
+
+[data-component="session-review-v2-sidebar-root"] [data-slot="session-review-v2-sidebar-tree"]:has(:focus-visible)::before,
+[data-component="session-review-v2-sidebar-root"] [data-slot="session-review-v2-sidebar-tree"]:has(:focus-visible)::after {
+  animation: none;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-component="session-review-v2-sidebar-root"] [data-slot="session-review-v2-sidebar"][data-transition]:not([data-resizing]) { transition: none; }
 }
