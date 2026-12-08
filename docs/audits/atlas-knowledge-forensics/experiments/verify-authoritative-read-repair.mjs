@@ -9,7 +9,7 @@ const candidate = resolve(candidateArg)
 const restored = resolve(restoredArg)
 const work = resolve(workArg)
 const receipt = resolve(receiptArg)
-const expectedCandidate = "cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30"
+const expectedCandidate = "d060eb56942709d496ba94332728e92dc838dea0"
 const expectedStaging = "886718d6d90f5a583dbab10d9785bed0b18b62763596e12810a8715c9bccc314"
 const assert = (value, code) => {
   if (!value) throw new Error(code)
