@@ -158,3 +158,9 @@
     transform: scale(0.96);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-component="dropdown-menu-content"], [data-component="dropdown-menu-sub-content"]):is([data-expanded], [data-closed]) {
+    animation: none;
+  }
+}
