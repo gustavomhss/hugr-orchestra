@@ -239,7 +239,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Home metrics.** Keep chart baselines aligned within each grid row, even when a note wraps. Give dashboard
   header and footer actions a 28px minimum height. Only actionable session rows receive hover/pressed feedback;
   passive model rows do not, and the last row has no redundant bottom divider. Running status must not force
-  its session title outside the available width.
+  its session title outside the available width. Ranking cards align at the top and size independently to
+  their visible rows, rather than stretching a short model list to match a longer session list.
 - **Lean summary.** Four equal tiles (`repeat(4, minmax(0, 1fr))`, gap 24px, top aligned), each value 3xl in
   `--mx-strong` with -0.04em tracking; no divider between tiles. Narrow metrics containers use two columns,
   then one, instead of compressing values. Its empty state is `.mx-empty` stripped of its
@@ -292,7 +293,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   role and ownership form one identity block. Four configuration facts use two columns where space permits;
   capabilities follow in compact groups on the same 20px column gap and content gutters. Light mode uses the
   shared text and card-shadow tokens. Only an explicitly opened profile is marked as the current route;
-  the default desktop preview uses a separate visual selection without claiming navigation state. Selected tabs use
+  the default desktop preview uses a separate visual selection without claiming navigation state. Compact roster
+  rows use 10px vertical padding and 2px internal text gaps while retaining 40px portraits and existing type.
+  Compact profile tabs leave 16px before the next content group. Selected tabs use
   stronger type, metadata wraps within its column, and long capability tags and prompt content stay bounded.
 - **Capability catalogs.** Tools and Toolkit use compact, bounded cards inside the existing profile surface,
   with shared lg radius, content fills and card shadows; there is no extra glass layer. A tool’s exact identifier
