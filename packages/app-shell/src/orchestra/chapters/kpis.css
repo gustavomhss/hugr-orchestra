@@ -104,6 +104,9 @@
   margin-top: 30px;
 }
 .home-kpi {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
   position: relative;
   padding: 19px 20px 18px;
   border: 1px solid var(--orchestra-border-muted);
@@ -176,7 +179,7 @@
   align-items: center;
   gap: 8px;
   min-block-size: 14px;
-  margin-top: 12px;
+  margin-block: 12px 13px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   white-space: nowrap;
@@ -193,6 +196,7 @@
   line-clamp: 2;
 }
 .home-delta {
+  flex: none;
   color: var(--orchestra-success);
   font-variant-numeric: tabular-nums;
 }
@@ -206,8 +210,9 @@
   display: flex;
   align-items: end;
   gap: 2px;
-  height: 26px;
-  margin-top: 13px;
+  block-size: 26px;
+  flex: none;
+  margin-block-start: auto;
 }
 .home-bars i {
   flex: 1;
@@ -279,14 +284,17 @@
   font-weight: 600;
 }
 .home-block-head button {
-  padding: 1px 6px;
+  min-block-size: 28px;
+  padding: 4px 6px;
   border: 0;
+  border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
 .home-block-head button:disabled {
   cursor: default;
+  opacity: 0.5;
 }
 .home-rows {
   display: flex;
@@ -304,10 +312,13 @@
   background: transparent;
   text-align: start;
 }
-.home-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
+.home-row:last-child {
+  border-block-end: 0;
+}
+button.home-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
-.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+button.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
 }
 .orchestra-home-dashboard .home-row:focus-visible {
@@ -329,6 +340,7 @@
   white-space: nowrap;
 }
 .home-row-title > bdi {
+  display: block;
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -387,8 +399,13 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-left: 8px;
+  flex: 0 1 auto;
+  max-inline-size: 50%;
+  min-inline-size: 0;
+  margin-inline-start: 0;
   padding: 1px 7px;
+  white-space: normal;
+  overflow-wrap: anywhere;
   border-radius: var(--orchestra-radius-full);
   color: var(--orchestra-success);
   background: color-mix(in srgb, var(--orchestra-success) 13%, transparent);
@@ -398,6 +415,7 @@
 }
 .home-live::before {
   content: "";
+  flex: none;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -462,8 +480,10 @@
   max-inline-size: 100%;
 }
 .home-foot button {
-  padding: 1px 6px;
+  min-block-size: 28px;
+  padding: 4px 6px;
   border: 0;
+  border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
@@ -517,6 +537,7 @@
   .orchestra-home-dashboard {
     block-size: auto;
     overflow: visible;
+    mask-image: none;
   }
   .home-inner {
     inline-size: 100%;
