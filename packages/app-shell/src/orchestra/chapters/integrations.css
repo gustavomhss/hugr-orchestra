@@ -1,5 +1,7 @@
 .integrations-screen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: 14px;
   font-size: var(--orchestra-font-size-md);
 }
@@ -15,6 +17,8 @@
 }
 .integrations-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: 14px;
 }
 .integrations-section > .mx-btn {
@@ -30,8 +34,20 @@
   align-items: center;
   gap: 8px;
 }
+.integrations-controls > p {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.integrations-controls > .mx-btn,
+.integrations-section > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .integrations-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 0;
   padding-inline-start: 0;
@@ -43,9 +59,26 @@
 .integrations-select {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 6px 10px;
   text-align: start;
   max-inline-size: 100%;
+  padding-block: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.integrations-select > bdi {
+  min-inline-size: 0;
+}
+.integrations-select[aria-pressed="true"] {
+  background: var(--mx-enabled);
+  border-color: var(--mx-blue);
+}
+.integrations-list > .mx-card:has(> .integrations-select) {
+  gap: 10px;
+}
+.integrations-list .mx-card > .mx-meta {
+  margin-block-end: 0;
 }
 .integrations-screen code,
 .integrations-dialog code {
@@ -54,6 +87,8 @@
 .integrations-auth,
 .integrations-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: 12px;
 }
 .integrations-auth {
@@ -89,7 +124,10 @@
 .integrations-dialog {
   inline-size: min(100%, 480px);
   max-block-size: calc(100dvh - 32px);
+  min-inline-size: 0;
+  box-sizing: border-box;
   overflow: auto;
+  scrollbar-width: thin;
   overscroll-behavior: contain;
   scroll-padding-block: 12px;
   pointer-events: auto;

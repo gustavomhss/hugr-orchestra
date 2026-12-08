@@ -18,6 +18,18 @@
 .orchestra-mcp-card > p {
   overflow-wrap: anywhere;
 }
+.orchestra-mcp-card .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 6px;
+}
+.orchestra-mcp-card :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 /* V2 servers do not report an endpoint; keep the mock's rhythm between the title and badges. */
 .orchestra-mcp-card > .mx-card-top + .mx-meta {
@@ -63,4 +75,5 @@
 
 .orchestra-mcp-dialog .orchestra-mcp-dialog-note {
   margin: 0 0 16px;
+  overflow-wrap: anywhere;
 }

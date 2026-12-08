@@ -49,6 +49,8 @@
 
 .settings-v2-tab-body {
   display: flex;
+  min-inline-size: 0;
+  box-sizing: border-box;
   flex-direction: column;
   gap: 36px;
   width: 100%;
@@ -75,7 +77,8 @@
   padding-bottom: 8px;
   font-size: 15px;
   font-weight: 640;
-  line-height: 1;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
   color: var(--v2-text-text-base);
 }
 
@@ -198,7 +201,8 @@
 .settings-v2-nav-footer > span {
   font-size: 11px;
   font-weight: 440;
-  line-height: 1;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
   color: var(--v2-text-text-faint);
 }
 
@@ -210,7 +214,8 @@
   padding: 24px clamp(16px, 6cqi, 40px) 0;
   font-size: 12px;
   font-weight: 440;
-  line-height: 1;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   color: var(--v2-text-text-faint);
   user-select: none;
 }
@@ -279,15 +284,21 @@
 .settings-v2-models-group-header {
   display: flex;
   align-items: center;
-  height: 28px;
+  min-inline-size: 0;
+  min-block-size: 28px;
+  margin: 0;
 }
 
 .settings-v2-models-group-trigger {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 28px;
-  padding: 4px 8px 4px 4px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  padding-block: 4px;
+  padding-inline: 4px 8px;
+  text-align: start;
   border: 0;
   border-radius: var(--orchestra-radius-xs);
   background: transparent;
@@ -324,6 +335,7 @@
 
 .settings-v2-models-group-label {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   gap: 8px;
 }
@@ -357,12 +369,10 @@
 
 .settings-v2-models [data-slot="settings-v2-row-title"] {
   min-width: 0;
-  overflow: hidden;
   font-size: 13px;
   font-weight: 440;
-  line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .settings-v2-models-status {
@@ -431,7 +441,10 @@
 
 .settings-v2-servers-actions {
   display: flex;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
@@ -547,6 +560,11 @@
   .settings-v2-tab-header--stacked > .settings-v2-tab-header-row,
   .settings-v2-servers-header .settings-v2-tab-header-row { flex-wrap: wrap; }
   .settings-v2-servers-actions { margin-inline-start: auto; }
+  .settings-v2-models [data-slot="settings-v2-row-control"] > div {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
 }
 @media (max-width: 420px) {
   .settings-v2-server-dialog [data-slot="dialog-body"] .grid-cols-2 {

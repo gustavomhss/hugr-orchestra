@@ -23,9 +23,34 @@
 
 .providers-message {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.providers-message > span {
+  flex: 1 1 160px;
+  min-inline-size: 0;
+}
+.mx-card[data-provider-id] .mx-card-top h3 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.mx-card[data-provider-id] .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 6px;
+}
+.mx-card[data-provider-id] :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge),
+.mx-row[data-provider-id] > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mx-row[data-provider-id] {
+  flex-wrap: wrap;
 }
 
 /* Mock `.mx-dialog form` and its close icon for the Disconnect question; the dialog stack's layer ignores
@@ -66,6 +91,7 @@
 }
 .providers-claude-description {
   margin: -6px 0 12px;
+  overflow-wrap: anywhere;
 }
 .providers-claude .mx-row {
   flex-wrap: wrap;
