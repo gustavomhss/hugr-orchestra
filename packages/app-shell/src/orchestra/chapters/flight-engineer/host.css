@@ -94,7 +94,11 @@
 }
 .fe-keys kbd {
   display: inline-block;
+  box-sizing: border-box;
   min-inline-size: 20px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 1px 6px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xs);
@@ -143,6 +147,8 @@
   border: 0;
 }
 .fe-modal legend {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   padding: 0;
   margin-block-end: 8px;
   color: var(--mx-strong);
@@ -219,6 +225,7 @@
 }
 .fe-perms li {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
