@@ -378,7 +378,7 @@ let menuTrigger = null as null | ((id: string) => void)
 window.api.onMenuCommand((id) => {
   menuTrigger?.(id)
 })
-listenForDeepLinks(window, window.api)
+listenForDeepLinks(window, window.api, () => showToast({ variant: "error", title: requestFailed() }))
 
 // A plain surface: the comet splash covers loading in the windows that open with the app and leaves once this is gone.
 function LoadingSplash() {
