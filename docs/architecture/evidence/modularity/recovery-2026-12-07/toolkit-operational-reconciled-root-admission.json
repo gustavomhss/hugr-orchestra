@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "kind": "toolkit-operational-reconciled-root-admission",
+  "status": "APPROVED_FOR_EXACT_LINUX_EXECUTION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "publishedRef": "refs/heads/modular-toolkit-shared",
+    "workingRefMustRemainExactUntilAfterPublishedCheck": true
+  },
+  "qualification": {
+    "commit": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "tree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "message": "test(modularity): qualify operational controls",
+    "branch": "modular-toolkit-controls",
+    "workflow": {
+      "path": ".github/workflows/modular-toolkit-controls.yml",
+      "bytes": 455205,
+      "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+      "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+      "mode": "100644"
+    }
+  },
+  "sourceReview": {
+    "historicalIndependent": "6a1338ff1d97225dc8f70c8900e94d1c258f695a",
+    "historicalChecks": 265,
+    "currentIndependent": {
+      "bytes": 109347,
+      "sha256": "d870f7e363e7e1e65cc904d6bbfb424de573d730d62bad5ead31aa7bf514b481",
+      "blob": "aff53f5307c1942beb1e22e89cde7b9ae35465f8"
+    },
+    "currentChecks": 303,
+    "authorManifest": {
+      "bytes": 117116,
+      "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9",
+      "blob": "4b5680693848e22c92c8beefddc428e8e7ddac1f"
+    },
+    "authorInverses": {
+      "bytes": 19146,
+      "sha256": "f55dc7b4dcfa7a8a8fd35bd1afbebceef88b57d4c2b68b2e08f965117f20ee47",
+      "blob": "265fc9ae50ac6d00c22fd4b68bea034329d645dd"
+    },
+    "sourceLogicUnchanged": true,
+    "rootPriorFullCallerAndReaderReviewRetained": true,
+    "incomingIndependent": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+    "sourcePins": 110,
+    "uniquePaths": 83,
+    "rootCurrentWorkflowHashAndActualGitObjectReadback": true
+  },
+  "materialization": {
+    "payloads": 7,
+    "payloadBytes": 294505,
+    "parts": 28,
+    "runBodies": 41,
+    "maxRunCharacters": 17077,
+    "wholeInverseExact": true
+  },
+  "retainedSemantics": [
+    "Actual Q/GITHUB_SHA, repository, push event, exact branch, event.after, not-deleted, sole parent P, exact P/tree/base/freeze and one-workflow delta are required. No event/source identity is forged.",
+    "Every helper is materialized and verified outside the product checkout; ownership/readiness/partial-cleanup rules remain unchanged.",
+    "B9 retains its original scoped cases and complete canonical guard. A full guard failure stays FAIL; scoped evidence cannot become integral qualification.",
+    "A fresh Node process must restore and independently verify B9 with RESTORED_AND_VERIFIED before B10 may mutate. A fresh Node process must restore B10 with RESTORED. Missing journals are not accepted as restoration.",
+    "The original B57/B8 reader and utility preserve exact run/job/attempt/source bindings, original canonical control functions, private per-subprocess cache and finally cleanup. No historical run is repinned to P357.",
+    "B11 checks actual published working-ref equality before and after the real frozen-install/generator/skill-inventory checks. GH credentials remain only in read-only API steps and never in the published product-command step.",
+    "All canonical commands, deadlines, total budgets and failure handling remain unchanged. The final B11 deadline check remains after finally and provenance validation; the first failure stays primary.",
+    "Integral failure status, public evidence framing, complete selected JSON records and source-restoration checks remain required. A published-check success does not imply global closure."
+  ],
+  "deadlines": {
+    "workflowAggregateMinutes": 120,
+    "canonicalTestDeadlinesChanged": false,
+    "setupStepMinutes": 20,
+    "readerStepMinutes": 15,
+    "readerPerCommandSeconds": 90,
+    "B9StepMinutes": 35,
+    "B9InternalTotalSeconds": 1800,
+    "B9InternalCommandSeconds": 180,
+    "B9InternalMeasurementSeconds": 240,
+    "B10StepMinutes": 20,
+    "B10InternalTotalSeconds": 900,
+    "B10InternalCommandSeconds": 90,
+    "independentRestoration": "Outside experimental deadlines; no separate step timeout, still subject to the aggregate Actions job limit",
+    "publicationApiStepMinutes": 3,
+    "publishedStepMinutes": 12,
+    "publishedInternalTotalSeconds": 600,
+    "publishedPerCommandSeconds": 300,
+    "finishStepMinutes": 10,
+    "noExistingTestAssertionsSelectionsOrTimeoutsChanged": true,
+    "materializationRunCeilingCharacters": 21000,
+    "materializationRunTargetCharacters": 18000,
+    "materializationRunObservedMaximumCharacters": 17077,
+    "publishedFinalDeadlineCheck": "After unchanged() finally and provenance validation, before result construction; first failure preserved,600/300 unchanged."
+  },
+  "integralGuardApproval": false,
+  "actualProtectedPathsStillPending": true,
+  "workingRefHold": "35797b320201efbb64230f08e948b61a736e0a21",
+  "newRuntime": "NOT_RUN",
+  "refCreated": false,
+  "heavyFinalRunsAuthorized": false,
+  "scope": "Only canonical B57/B8 control reading and the reviewed B9/B10/B11 scoped operational sequence; all failures and exact original source identities remain authoritative."
+}

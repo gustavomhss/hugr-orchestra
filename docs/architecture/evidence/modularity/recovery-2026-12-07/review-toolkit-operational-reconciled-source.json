@@ -1,0 +1,3343 @@
+{
+  "format": 1,
+  "status": "APPROVED_EXACT_REBOUND_SOURCE_FOR_ROOT_ADMISSION_RUNTIME_NOT_RUN",
+  "kind": "independent-toolkit-operational-rebind-review",
+  "reviewer": "/root/finish_qualification",
+  "author": "/root/finish_a45_a46",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9"
+  },
+  "qualification": {
+    "commit": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "tree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "message": "test(modularity): qualify operational controls",
+    "proposedBranch": "modular-toolkit-controls",
+    "path": ".github/workflows/modular-toolkit-controls.yml",
+    "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+    "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+    "bytes": 455205,
+    "mode": "100644",
+    "actualCommit": {
+      "sha": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+      "node_id": "C_kwDOU78kOtoAKDYxZDYwMzYxZTMxZjdhN2VjNjNhNWJmMDA2MGJhMTZhMDJjZDY1Yjc",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T03:05:03Z"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T03:05:03Z"
+      },
+      "tree": {
+        "sha": "71ecd523f013d9457642f9c70d5de6d895142077",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/71ecd523f013d9457642f9c70d5de6d895142077"
+      },
+      "message": "test(modularity): qualify operational controls",
+      "parents": [
+        {
+          "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/35797b320201efbb64230f08e948b61a736e0a21",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "sourceTreeComparison": {
+      "repository_full_name": "gustavomhss/hugr-orchestra",
+      "base": "35797b320201efbb64230f08e948b61a736e0a21",
+      "head": "2c991acece0aeb2e88e8628f51f0aff5366fa6e9",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "too_large": null,
+      "base_commit": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/35797b320201efbb64230f08e948b61a736e0a21",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+      },
+      "merge_base_commit": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/35797b320201efbb64230f08e948b61a736e0a21",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+      },
+      "files": [
+        {
+          "filename": ".github/workflows/modular-toolkit-controls.yml",
+          "status": "added",
+          "additions": 751,
+          "deletions": 0,
+          "changes": 751,
+          "previous_filename": null
+        }
+      ]
+    },
+    "comparisonBasis": "The exact tree and parent were independently compared for the metadata-only prior Q2c991. Current Q61d603 has the identical tree and single parent; the source delta remains one added workflow.",
+    "currentTreeBinding": [
+      {
+        "tree": "71ecd523f013d9457642f9c70d5de6d895142077",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "409ace1b17c67765c09c51075b63a2199dd7d68c",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/409ace1b17c67765c09c51075b63a2199dd7d68c"
+        }
+      },
+      {
+        "tree": "409ace1b17c67765c09c51075b63a2199dd7d68c",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "927ba61854b578b785e63d6310149ff26bc49590",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/927ba61854b578b785e63d6310149ff26bc49590"
+        }
+      },
+      {
+        "tree": "927ba61854b578b785e63d6310149ff26bc49590",
+        "entry": {
+          "path": "modular-toolkit-controls.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+          "size": 455205,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/0625ddddf88a38ebf741a9ea9d87b0109397506b"
+        }
+      }
+    ]
+  },
+  "priorApprovedSemanticReview": {
+    "blob": "6a1338ff1d97225dc8f70c8900e94d1c258f695a",
+    "sha256": "a56b1dcd486c8aff9d113bea340c9c780d5b617623eff66af21628710d9eb865",
+    "bytes": 72052,
+    "carrier": "4ef0fc5d60459d12e24b8ecff629e4d2891a0a75",
+    "qualifiedSource": "4da9cfd2b9f8b0a86a030ae613aa3819da19f71b",
+    "reviewedProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "checks": 265,
+    "reuseBasis": "Complete primary and derived source inversions prove preservation of every behavior outside the explicitly rebound P/tree/base and derived source identities. The previous review is not relabeled as a runtime result or current-product execution."
+  },
+  "findings": [],
+  "resolvedMetadata": [
+    {
+      "id": "CONVENTIONAL_COMMIT_MESSAGE",
+      "authority": {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      "beforeCommit": "2c991acece0aeb2e88e8628f51f0aff5366fa6e9",
+      "beforeMessage": "Qualify reconciled Toolkit operational controls",
+      "afterCommit": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+      "afterMessage": "test(modularity): qualify operational controls",
+      "treeAndParentIdentical": true
+    },
+    {
+      "id": "MANIFEST_CURRENT_PARENT_LABEL",
+      "before": "Single parent P933, exact P/freeze trees, base ancestry and origin/dev",
+      "requiredAfter": "Single parent P357, exact P/freeze trees, base ancestry and origin/dev",
+      "codeAlreadyUsesCurrentP": true,
+      "status": "RESOLVED_METADATA_ONLY",
+      "after": "Single parent P357, exact P/freeze trees, base ancestry and origin/dev"
+    }
+  ],
+  "sourceMap": [
+    {
+      "path": "toolkit-product-controls.mjs",
+      "key": "caller",
+      "before": {
+        "key": "caller",
+        "path": "toolkit-product-controls.mjs",
+        "blob": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+        "sha256": "22f5cfa509b4ac044a30f7044b4635c3b0c262ca34765a2d5cd9f29d0114ae4a",
+        "bytes": 34430,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "caller",
+        "path": "toolkit-product-controls.mjs",
+        "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+        "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+        "bytes": 34430,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "b9/toolkit-product-b9-config.json",
+      "key": "b9-config",
+      "before": {
+        "key": "b9-config",
+        "path": "b9/toolkit-product-b9-config.json",
+        "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+        "sha256": "0bbb4fcd31667b4fb2e1e8fd06a0705c4b8146bd642641601bd2df990f554140",
+        "bytes": 100288,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "b9-config",
+        "path": "b9/toolkit-product-b9-config.json",
+        "blob": "93fcc5f65d84caa5e277270f60218bd04c75054f",
+        "sha256": "92be68f952db732726e33cec2d98943b60acfd500ee9f1cfcbed9d22e41ecf52",
+        "bytes": 100288,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "b10/toolkit-product-b10.mjs",
+      "key": "b10-helper",
+      "before": {
+        "key": "b10-helper",
+        "path": "b10/toolkit-product-b10.mjs",
+        "blob": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+        "sha256": "ffa687bd7eb0e82b6d655f966dd26dffcad5fa1dd4f60bba50e795ecfd92e83f",
+        "bytes": 57566,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "b10-helper",
+        "path": "b10/toolkit-product-b10.mjs",
+        "blob": "24160551834151616c6079c337218c0da67e0009",
+        "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+        "bytes": 57566,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "b10/toolkit-product-b10-config.json",
+      "key": "b10-config",
+      "before": {
+        "key": "b10-config",
+        "path": "b10/toolkit-product-b10-config.json",
+        "blob": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+        "sha256": "64389023c95713eefbc188c4c278347e3fc7f3681ff1210eab5f425014b9e0a0",
+        "bytes": 10035,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "b10-config",
+        "path": "b10/toolkit-product-b10-config.json",
+        "blob": "e66a2ba0202f672c6eea1a89419b6fb19c4ef441",
+        "sha256": "a0c1b850040f6ac63c56d411d8d6b8744aaa8c875d24535a602a2b82ede0a301",
+        "bytes": 10035,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-plan.json",
+      "key": "plan",
+      "before": {
+        "key": "plan",
+        "path": "materialization-plan.json",
+        "blob": "a2a0aa3bf018b3c95bc1fff98aba979852e20a51",
+        "sha256": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+        "bytes": 6874,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "plan",
+        "path": "materialization-plan.json",
+        "blob": "b4cbc549636e3b933dd3f534d566558c25003f19",
+        "sha256": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5",
+        "bytes": 6874,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-transfer.mjs",
+      "key": "transfer",
+      "before": {
+        "key": "transfer",
+        "path": "materialization-transfer.mjs",
+        "blob": "a5062a44048fdaa5fc47cbd38c4019c46d5d3296",
+        "sha256": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+        "bytes": 2532,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "transfer",
+        "path": "materialization-transfer.mjs",
+        "blob": "f0b13f7ca0ab1c51b4a9b48f8a4884ca10fdd897",
+        "sha256": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8",
+        "bytes": 2532,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-initialize.mjs",
+      "key": "initialize",
+      "before": {
+        "key": "initialize",
+        "path": "materialization-initialize.mjs",
+        "blob": "bb0657baee7dcc053bb355d51822d36212b93e3e",
+        "sha256": "c935b5acf81d727d537e48872df22576a0537e9274cdd72ce4fb54fede826941",
+        "bytes": 14370,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "initialize",
+        "path": "materialization-initialize.mjs",
+        "blob": "44c51122387a4eef4db86b3e7e0fb4e427169e94",
+        "sha256": "e4f22af641ebd71ebe7768d53c7d257081795d694a0f4775b2bdec6520e0ed99",
+        "bytes": 14370,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-complete.mjs",
+      "key": "complete",
+      "before": {
+        "key": "complete",
+        "path": "materialization-complete.mjs",
+        "blob": "5745e5a185d3040e3af34be564e42b57a8b80b3a",
+        "sha256": "f3805abb89f9d2be94bcd13964a038473069b930853230193bed0fd185c8ad26",
+        "bytes": 8399,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "complete",
+        "path": "materialization-complete.mjs",
+        "blob": "f6588335e4f16104ff0102f9412d6462779fbc64",
+        "sha256": "e1c03b202f9b150a9c93627b6e7d36f36dc6cdf0ba09117d6245103fd0e018cf",
+        "bytes": 8399,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-cleanup.mjs",
+      "key": "cleanup",
+      "before": {
+        "key": "cleanup",
+        "path": "materialization-cleanup.mjs",
+        "blob": "5e06109e785c0e4f0122beeb1983569610fad8b7",
+        "sha256": "12bb3c35fe05896e9ff28207a2334eb8f8e4c7789eb2afe5a2a5d5fd2131aefb",
+        "bytes": 6080,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "cleanup",
+        "path": "materialization-cleanup.mjs",
+        "blob": "daeb616f499958e917ed4ffa45eeca240751134a",
+        "sha256": "8ccc3a7197f8d3e3a34765ffff3eecd88fcbfeef3967f6cb3cf65307659983dc",
+        "bytes": 6080,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".github/workflows/modular-toolkit-controls.yml",
+      "key": "workflow",
+      "before": {
+        "key": "workflow",
+        "path": ".github/workflows/modular-toolkit-controls.yml",
+        "blob": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+        "sha256": "b8093d0f5f42d5ef2731bcbe49185e228a5dddac0d18610acd5451c49c6efff8",
+        "bytes": 455205,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "workflow",
+        "path": ".github/workflows/modular-toolkit-controls.yml",
+        "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+        "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+        "bytes": 455205,
+        "mode": "100644"
+      }
+    }
+  ],
+  "payloads": [
+    {
+      "file": "toolkit-product-controls.mjs",
+      "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+      "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+      "bytes": 34430
+    },
+    {
+      "file": "b9/toolkit-product-b9.mjs",
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596
+    },
+    {
+      "file": "b9/toolkit-product-b9-worker.mjs",
+      "blob": "f378d31af452b96e544ddda35276c4b88d0470c8",
+      "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+      "bytes": 18288
+    },
+    {
+      "file": "b9/toolkit-product-b9-config.json",
+      "blob": "93fcc5f65d84caa5e277270f60218bd04c75054f",
+      "sha256": "92be68f952db732726e33cec2d98943b60acfd500ee9f1cfcbed9d22e41ecf52",
+      "bytes": 100288
+    },
+    {
+      "file": "b9/toolkit-product-b9-resolver.ts.txt",
+      "blob": "f2a85a5ca78bd7afb019659af82ec90e2a417def",
+      "sha256": "aef636b7859c88cf4dbe1fe4ae99df90c39f4cb9e757b76f15a5fe017ab01951",
+      "bytes": 2010
+    },
+    {
+      "file": "b10/toolkit-product-b10.mjs",
+      "blob": "24160551834151616c6079c337218c0da67e0009",
+      "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+      "bytes": 57566
+    },
+    {
+      "file": "reader/toolkit-canonical-run-controls.mjs",
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+      "bytes": 14327
+    }
+  ],
+  "exactMechanicalDelta": {
+    "b9ConfigurationFields": [
+      "expectedCommit",
+      "expectedTree",
+      "expectedBase"
+    ],
+    "b10ConfigurationFields": [
+      "expectedCommit",
+      "expectedTree"
+    ],
+    "callerConfigurationFields": [
+      "product",
+      "productTree",
+      "base",
+      "helpers[b9-config].blob",
+      "helpers[b9-config].sha256",
+      "helpers[b10-helper].blob",
+      "helpers[b10-helper].sha256"
+    ],
+    "completePrimaryInverses": true,
+    "derivedPlan": "Only source.product/source.productTree/source.base; caller/B9config/B10helper payload source identities and their three changed Base64-part hashes. Lengths, order, modes, names and chunk boundaries remain identical.",
+    "bootstrap": [
+      {
+        "key": "transfer",
+        "before": "a5062a44048fdaa5fc47cbd38c4019c46d5d3296",
+        "after": "f0b13f7ca0ab1c51b4a9b48f8a4884ca10fdd897",
+        "fullInverseExact": true,
+        "edits": [
+          {
+            "label": "plan-sha",
+            "beforeCharacters": 64,
+            "afterCharacters": 64,
+            "beforeSha256": "9240f688836deb19a9909247af7fbc814fbd3eabd658b755675c429e8f934743",
+            "afterSha256": "d0f1fd338e5e592ef56d7c133dc6bb37ee039fbf6029d9aa050ad04a3eac59d3",
+            "before": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+            "after": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5"
+          }
+        ]
+      },
+      {
+        "key": "initialize",
+        "before": "bb0657baee7dcc053bb355d51822d36212b93e3e",
+        "after": "44c51122387a4eef4db86b3e7e0fb4e427169e94",
+        "fullInverseExact": true,
+        "edits": [
+          {
+            "label": "embedded-plan",
+            "beforeCharacters": 6873,
+            "afterCharacters": 6873,
+            "beforeSha256": "054a32f8a7e5dd64173d8b45af41b98619dc02847198323c2025d9c666883ad7",
+            "afterSha256": "d1cbd97470e5fe065311b9f9ff4e1b5ad1214f04db7cd27008c2336f4067d3f0",
+            "sourceExpression": "JSON.stringify(JSON.parse(materialization-plan.json))"
+          },
+          {
+            "label": "embedded-transfer-source",
+            "beforeCharacters": 2637,
+            "afterCharacters": 2637,
+            "beforeSha256": "7b7485cf1b6d498b526eb92b35447814c9813770acbf8a89a249f56956335c4f",
+            "afterSha256": "9a974fa1f22777468e543ac13b4bf5fd64aeadb142757ca7b81eb88fb547da36",
+            "sourceExpression": "JSON.stringify(materialization-transfer.mjs complete UTF8 source)"
+          },
+          {
+            "label": "outer-plan-sha",
+            "beforeCharacters": 83,
+            "afterCharacters": 83,
+            "beforeSha256": "a8787bc9c130682aa2753bf3846742eeb15e3e4f94a482b57d9431c631775754",
+            "afterSha256": "cdcdcade0b5a2bc3aeb55a371fa074591186ea0575d2e4a0792d23ac2a03039f",
+            "before": "const PLAN_SHA = \"781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3\"",
+            "after": "const PLAN_SHA = \"cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5\""
+          },
+          {
+            "label": "outer-transfer-sha",
+            "beforeCharacters": 87,
+            "afterCharacters": 87,
+            "beforeSha256": "4097fbd0bffb2232bc006c27110663f614201997356d5eca2682179c89320ad1",
+            "afterSha256": "dd8798df55a4d842b6326d1a130bfeff2616f1dea57250e2f755a4f2999d6444",
+            "before": "const TRANSFER_SHA = \"9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b\"",
+            "after": "const TRANSFER_SHA = \"c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8\""
+          }
+        ]
+      },
+      {
+        "key": "complete",
+        "before": "5745e5a185d3040e3af34be564e42b57a8b80b3a",
+        "after": "f6588335e4f16104ff0102f9412d6462779fbc64",
+        "fullInverseExact": true,
+        "edits": [
+          {
+            "label": "plan-sha",
+            "beforeCharacters": 64,
+            "afterCharacters": 64,
+            "beforeSha256": "9240f688836deb19a9909247af7fbc814fbd3eabd658b755675c429e8f934743",
+            "afterSha256": "d0f1fd338e5e592ef56d7c133dc6bb37ee039fbf6029d9aa050ad04a3eac59d3",
+            "before": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+            "after": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5"
+          },
+          {
+            "label": "transfer-sha",
+            "beforeCharacters": 64,
+            "afterCharacters": 64,
+            "beforeSha256": "60f50f62bdbed17b0df52cdbf85df35f952b3c12230b29e8cd62ea34717bbdde",
+            "afterSha256": "85e98dd902c6d42324ecfd456a36f1ba9a00bcc89f51179688dd270c91b970bd",
+            "before": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+            "after": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8"
+          }
+        ]
+      },
+      {
+        "key": "cleanup",
+        "before": "5e06109e785c0e4f0122beeb1983569610fad8b7",
+        "after": "daeb616f499958e917ed4ffa45eeca240751134a",
+        "fullInverseExact": true,
+        "edits": [
+          {
+            "label": "plan-sha",
+            "beforeCharacters": 64,
+            "afterCharacters": 64,
+            "beforeSha256": "9240f688836deb19a9909247af7fbc814fbd3eabd658b755675c429e8f934743",
+            "afterSha256": "d0f1fd338e5e592ef56d7c133dc6bb37ee039fbf6029d9aa050ad04a3eac59d3",
+            "before": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+            "after": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5"
+          },
+          {
+            "label": "transfer-sha",
+            "beforeCharacters": 64,
+            "afterCharacters": 64,
+            "beforeSha256": "60f50f62bdbed17b0df52cdbf85df35f952b3c12230b29e8cd62ea34717bbdde",
+            "afterSha256": "85e98dd902c6d42324ecfd456a36f1ba9a00bcc89f51179688dd270c91b970bd",
+            "before": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+            "after": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8"
+          },
+          {
+            "label": "published-product",
+            "beforeCharacters": 40,
+            "afterCharacters": 40,
+            "beforeSha256": "fba06566ba33e53c8cbba0bced9409dc7dd60c87a4d7bab560c7a117a92382af",
+            "afterSha256": "4135a89283b233b5acbc7db92e3ccbf4a8f2e535ea5b95c0c15ca77eead12b2d",
+            "before": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+            "after": "35797b320201efbb64230f08e948b61a736e0a21"
+          }
+        ]
+      }
+    ],
+    "workflow": {
+      "oldPlanSha": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+      "newPlanSha": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5",
+      "oldTransferSha": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+      "newTransferSha": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8",
+      "changedPayloads": [
+        "toolkit-product-controls.mjs",
+        "b9/toolkit-product-b9-config.json",
+        "b10/toolkit-product-b10.mjs"
+      ],
+      "changedPartIds": [
+        "part-0000",
+        "part-0011",
+        "part-0021"
+      ],
+      "changedRuns": 31,
+      "unchangedOperationalRuns": 10,
+      "wholeWorkflowInverse": true
+    },
+    "executableLogicChanged": false,
+    "testsChanged": false,
+    "deadlinesChanged": false,
+    "permissionsChanged": false,
+    "environmentsChanged": false,
+    "triggerChanged": false,
+    "branchChanged": false
+  },
+  "sourcePinContinuity": {
+    "method": "The 110 pin records are independently extracted from caller/B9/B10 configurations and compared byte-for-byte with the prior approved configurations. The actual complete GitHub compare from P933 to P357 contains exactly16 disjoint paths. The corrected prior root receipt establishes83 full path/mode bindings at P933; identity continuity follows from the complete disjoint tree delta. This review does not claim fresh full-body reads or fresh83-path traversal at P357.",
+    "pinRecords": 110,
+    "uniquePaths": 83,
+    "pins": [
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508
+      },
+      {
+        "path": "modules/app-dock/package.json",
+        "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+        "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+        "bytes": 928,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/atlas/boundary/package.json",
+        "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+        "bytes": 1952,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/app-shell/package.json",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "bytes": 4720,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+        "bytes": 630,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/capability-assets/package.json",
+        "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+        "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+        "bytes": 467,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "bytes": 1322,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/client/package.json",
+        "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+        "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+        "bytes": 1006,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/codemode/package.json",
+        "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+        "sha256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+        "bytes": 686,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/continuity/package.json",
+        "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+        "sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+        "bytes": 800,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "bytes": 39810,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+        "bytes": 3724,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/effect-drizzle-sqlite/package.json",
+        "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+        "sha256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+        "bytes": 791,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/engine-adapters/claude-code/package.json",
+        "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+        "sha256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+        "bytes": 1032,
+        "mode": "100644"
+      },
+      {
+        "path": "tooling/http-recorder/package.json",
+        "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+        "sha256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+        "bytes": 1536,
+        "mode": "100644"
+      },
+      {
+        "path": "tooling/httpapi-codegen/package.json",
+        "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+        "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+        "bytes": 545,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/janitor/package.json",
+        "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+        "sha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+        "bytes": 598,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/llm/package.json",
+        "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "sha256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+        "bytes": 2171,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+        "bytes": 1965,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/arsenal/package.json",
+        "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+        "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+        "bytes": 681,
+        "mode": "100644"
+      },
+      {
+        "path": "native/omni/bindings/node/package.json",
+        "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+        "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59",
+        "bytes": 977,
+        "mode": "100644"
+      },
+      {
+        "path": "native/omni/campaign/package.json",
+        "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+        "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+        "bytes": 358,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/plugin/package.json",
+        "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+        "sha256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+        "bytes": 1521,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/protocol/package.json",
+        "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+        "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+        "bytes": 3951,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/rag-studio/package.json",
+        "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+        "sha256": "448e0e4c64e11ecfa4c62b01424f787ce26d5db4e6ed7b1b05f1337bd48e291d",
+        "bytes": 565,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/relay/package.json",
+        "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+        "sha256": "2c170cfeb7ffe71122cbbfda05cee86f96fab903c5c00b7479e4cd9adbf7a6c8",
+        "bytes": 1586,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/schema/package.json",
+        "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+        "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+        "bytes": 6860,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/sdk-next/package.json",
+        "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+        "bytes": 677,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "bytes": 2010,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/server/package.json",
+        "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+        "sha256": "db55eb2162ae0eaf332617f8b94a940f4bd4be39fb0e377cf52b634b9aa5ddbb",
+        "bytes": 2550,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/session-ui/package.json",
+        "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+        "sha256": "355f9d9ffb4c6cc9fd3fa3e6bda98051c7dd47c5064e9125d1846979ca45cdbf",
+        "bytes": 3867,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/storybook/package.json",
+        "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+        "sha256": "21416fd86cda9dd11c4f8e96ce9484d254b9add394b99730f9be1dad8325f537",
+        "bytes": 955,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/tui/package.json",
+        "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+        "sha256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+        "bytes": 2766,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/ui/package.json",
+        "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+        "sha256": "109d0dedace83e627bd09c1d21b158fa035f635084d007eaae21f7abe68c6fed",
+        "bytes": 10370,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/web/package.json",
+        "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+        "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+        "bytes": 575,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/module-architecture.ts",
+        "mode": "100644",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+        "bytes": 24696
+      },
+      {
+        "path": "packages/script/src/check-module-dependencies.ts",
+        "mode": "100644",
+        "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "sha256": "a6bfdeb833c7581c5688e388a16074a07f29772a01246a4afc0bd9981971af81",
+        "bytes": 6500
+      },
+      {
+        "path": "packages/script/src/check-module-boundaries.ts",
+        "mode": "100644",
+        "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+        "sha256": "495f8f02eae01b31657df40dda22b0282c596fc3a021bc821496ad64bd320e59",
+        "bytes": 37501
+      },
+      {
+        "path": "script/module-architecture.json",
+        "mode": "100644",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+        "bytes": 34483
+      },
+      {
+        "path": "script/module-registry.json",
+        "mode": "100644",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "bytes": 4129
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "mode": "100644",
+        "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+        "sha256": "3894d9c92b32e49b5732c6d40943a7f04f821056dc453baf8de382e943d89849",
+        "bytes": 68
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "mode": "100644",
+        "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "sha256": "9c84bd435f99fc0b3b17e0b52bf39767b53aaac15918541518d29f8bc675a23f",
+        "bytes": 442
+      },
+      {
+        "path": "script/boundary-ledger.json",
+        "mode": "100644",
+        "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "sha256": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+        "bytes": 20
+      },
+      {
+        "path": "script/guards/run.ts",
+        "mode": "100644",
+        "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+        "sha256": "2dfe91f11b237588f8f07e6119ab7ed28d3b6f524060519734517ce5d2bf83c7",
+        "bytes": 11882
+      },
+      {
+        "path": "packages/script/src/check-module-admission.ts",
+        "mode": "100644",
+        "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "sha256": "0e8ca507a5504306c13f3528181c09480058a1ca88d833421bc58f1b99a289b6",
+        "bytes": 4492
+      },
+      {
+        "path": "script/guards/engine.ts",
+        "mode": "100644",
+        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+        "sha256": "6f16d7b83c63f590569815e5bbb26488be3dd31063788af4488e0680fb720fe1",
+        "bytes": 5573
+      },
+      {
+        "path": "modules/backend-toolkit/src/runtimes/index.ts",
+        "mode": "100644",
+        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+        "sha256": "38dacd888cd4e4622e7ea958cfcdfb145e02a74e6ab01c72bb400d29bf6886aa",
+        "bytes": 342
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "mode": "100644",
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+        "bytes": 733
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "mode": "100644",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "bytes": 145
+      },
+      {
+        "path": "packages/script/src/test-guard.ts",
+        "mode": "100644",
+        "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+        "sha256": "9028f435539512533da5abaf84fc561d2699ee15602c05b81b1394d3915e5057",
+        "bytes": 1018
+      },
+      {
+        "path": "modules/backend-toolkit/bunfig.toml",
+        "mode": "100644",
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+        "bytes": 106
+      },
+      {
+        "path": "script/guards/diff.ts",
+        "mode": "100644",
+        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+        "sha256": "a783cf3a5dbf7527bd240b4cc147dd7e2fe9acae73428a1e70d6493dde8c419e",
+        "bytes": 7910
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/index.ts",
+        "mode": "100644",
+        "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+        "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+        "bytes": 17225
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "mode": "100644",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "bytes": 11748
+      },
+      {
+        "path": "modules/backend-toolkit/src/manifest.ts",
+        "mode": "100644",
+        "blob": "b466d405904512c788f0cde9040922220718902f",
+        "sha256": "7b43b261bab99913b42fa17267cbee2f1c13dbe38f63e7dacf610cbd8a748995",
+        "bytes": 355
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "mode": "100644",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+        "bytes": 46924
+      },
+      {
+        "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+        "mode": "100644",
+        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+        "sha256": "9f1a33f197a60fb853704ffe82e35d925d91030d5c1ac6900155a2dbdf860463",
+        "bytes": 11247
+      },
+      {
+        "path": "script/guards/rule.ts",
+        "mode": "100644",
+        "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+        "sha256": "707473799508f7f8959ac6c0b8804e49ccdc2f1b64b11d8354beb4d62c343949",
+        "bytes": 10290
+      },
+      {
+        "path": "modules/backend-toolkit/src/catalog.ts",
+        "mode": "100644",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+        "bytes": 1990
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "mode": "100644",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "bytes": 430789
+      },
+      {
+        "path": "modules/backend-toolkit/script/projection.ts",
+        "mode": "100644",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+        "bytes": 7508
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/project-version.ts",
+        "mode": "100644",
+        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "sha256": "2d7dcd920cb3733c0bcff72c2cf30c710fe7c49306349c8cf148b58e2cb306a6",
+        "bytes": 11946
+      },
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "mode": "100644",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+        "bytes": 22596
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "mode": "100644",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+        "bytes": 362235
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "mode": "100644",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850
+      },
+      {
+        "path": "nix/node_modules.nix",
+        "mode": "100644",
+        "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+        "sha256": "052fab1d1f33331638ee3fc71cdf29a4b208733ea26700ffa379cb84a624fe03",
+        "bytes": 5179
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "mode": "100644",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+        "bytes": 630
+      },
+      {
+        "path": "nix/scripts/dependency_measurement.py",
+        "mode": "100644",
+        "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "sha256": "aac251592301758dc7ac3770f5e78df30866ae65f31663a14358eb004ee4b02a",
+        "bytes": 16826
+      },
+      {
+        "path": "script/toolchain-registry.json",
+        "mode": "100644",
+        "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+        "sha256": "24501d39b902f99ed1b4be678686808ebacb74418c4af070da5752df0aaec1ee",
+        "bytes": 170
+      },
+      {
+        "path": "turbo.json",
+        "mode": "100644",
+        "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+        "sha256": "c27782ad9965596e8990cc62996ab91b0d067c18f97cd51d8748e93d315da8df",
+        "bytes": 10314
+      },
+      {
+        "path": "packages/script/test/dependency-inputs.test.ts",
+        "mode": "100644",
+        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "sha256": "85c415377b6c1c254725a0362328657c56a5fc9b2cc2875393b86052988498cc",
+        "bytes": 6628
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/index.ts",
+        "mode": "100644",
+        "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+        "sha256": "3c8635476fbf5968eda66ecb91ad1e14a3efd09a9029baa619f06c31c71cef8f",
+        "bytes": 70
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "mode": "100644",
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+        "bytes": 733
+      },
+      {
+        "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+        "mode": "100644",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+        "bytes": 6807
+      },
+      {
+        "path": "modules/backend-toolkit/script/projection.ts",
+        "mode": "100644",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+        "bytes": 7508
+      },
+      {
+        "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+        "mode": "100644",
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "sha256": "0a6db1cf8a8689413e40b7edc2cb7a46ac55454d6872ce9a5fc2da99147b20db",
+        "bytes": 998
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508
+      },
+      {
+        "path": "script/module-registry.json",
+        "mode": "100644",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "bytes": 4129
+      },
+      {
+        "path": "flake.nix",
+        "mode": "100644",
+        "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+        "sha256": "8555f64b47efacd8f95e039ac9f221b4f97731d55c8c0f51235dd53a852d8f57",
+        "bytes": 2363
+      },
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "mode": "100644",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+        "bytes": 22596
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "mode": "100644",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "bytes": 145
+      },
+      {
+        "path": "nix/orchestra.nix",
+        "mode": "100644",
+        "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+        "sha256": "74425e8025ecaade3038f4974d98e003cbb7a16fc24b370c4036d252b1a58e86",
+        "bytes": 10663
+      },
+      {
+        "path": "modules/backend-toolkit/src/catalog.ts",
+        "mode": "100644",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+        "bytes": 1990
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "mode": "100644",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+        "bytes": 46924
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "mode": "100644",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "bytes": 11748
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "bytes": 39810,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "bytes": 2010,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "bytes": 1322,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+        "bytes": 8836,
+        "mode": "100644"
+      },
+      {
+        "path": "script/skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+        "bytes": 4623,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+        "bytes": 5213,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f",
+        "bytes": 8797,
+        "mode": "100644"
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "mode": "100644",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "bytes": 430789
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "mode": "100644",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+        "bytes": 362235
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850,
+        "mode": "100644"
+      },
+      {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508,
+        "mode": "100644"
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+        "bytes": 22596,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+        "bytes": 46924,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "bytes": 430789,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "bytes": 11748,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "bytes": 145,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+        "bytes": 5213,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+        "bytes": 8836,
+        "mode": "100644"
+      },
+      {
+        "path": "script/skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+        "bytes": 4623,
+        "mode": "100644"
+      },
+      {
+        "path": "script/skill-inventory.ts",
+        "blob": "5b4277945b2cad78d666b59af1bb5fb90e24696c",
+        "sha256": "df600f67c0d5efe2cc69922b67753d1ddd65813ac6a61a69a30bfa7a48f0ac81",
+        "bytes": 857,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084,
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+        "bytes": 22356,
+        "mode": "100644"
+      }
+    ],
+    "actualIncomingComparison": {
+      "repository_full_name": "gustavomhss/hugr-orchestra",
+      "base": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "head": "35797b320201efbb64230f08e948b61a736e0a21",
+      "status": "ahead",
+      "ahead_by": 5,
+      "behind_by": 0,
+      "total_commits": 5,
+      "too_large": null,
+      "base_commit": {
+        "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/93367c324f62d4d503e6e50fd8301ea51db5003a",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/93367c324f62d4d503e6e50fd8301ea51db5003a"
+      },
+      "merge_base_commit": {
+        "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/93367c324f62d4d503e6e50fd8301ea51db5003a",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/93367c324f62d4d503e6e50fd8301ea51db5003a"
+      },
+      "files": [
+        {
+          "filename": "docs/guides/atlas-screen.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+          "status": "added",
+          "additions": 178,
+          "deletions": 0,
+          "changes": 178,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/DESIGN.md",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 2,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 1,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 9,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        }
+      ]
+    },
+    "actualReconciledProduct": {
+      "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+      "node_id": "C_kwDOU78kOtoAKDM1Nzk3YjMyMDIwMWVmYmI2NDIzMGYwOGU5NDhiNjFhNzM2ZTBhMjE",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/35797b320201efbb64230f08e948b61a736e0a21",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T02:39:55Z"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T02:39:55Z"
+      },
+      "tree": {
+        "sha": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+      },
+      "message": "Merge current dev visual craft into modular toolkit candidate\n\nPreserve all sixteen incoming paths and both source histories. Qualification remains source-bound and pending on this reconciled product.",
+      "parents": [
+        {
+          "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/93367c324f62d4d503e6e50fd8301ea51db5003a",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/93367c324f62d4d503e6e50fd8301ea51db5003a"
+        },
+        {
+          "sha": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "overlap": [],
+    "historicalCorrectedRootBindingReceipt": {
+      "blob": "fcf1abe5bf4896e3fc7ef69f47dc067fef3663d1",
+      "sha256": "36b90d7a827534fae61ea91b606798a860dd3cf01bf35cacb11cee8c426e81fe",
+      "bytes": 29560,
+      "source": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "supersedesMetadataOnly": "cb13bd5650ecab3f42450334e29fb141818bd5f7"
+    }
+  },
+  "transport": {
+    "payloadFiles": 7,
+    "payloadBytes": 294505,
+    "parts": 28,
+    "changedPartIds": [
+      "part-0000",
+      "part-0011",
+      "part-0021"
+    ],
+    "unchangedParts": 25,
+    "runBodies": 41,
+    "maximumRunCharacters": 17077,
+    "maximumRunBytes": 17077,
+    "changedDerivedRunBodies": 31,
+    "unchangedOperationalRunBodies": 10,
+    "allStepMetadataAndOutsideRunBytesPreserved": true,
+    "completeWorkflowInverseTo097d": true,
+    "runInventory": [
+      {
+        "id": "initialize",
+        "name": "Initialize exclusive TEMP transport ownership",
+        "characters": 14427,
+        "bytes": 14427,
+        "sha256": "59ffad28ce69bb7e805e9eccfdbff1ad7e5fe423ebff3a93b6cff615af5cf341"
+      },
+      {
+        "id": "transfer_0000",
+        "name": "Transport reviewed payload part-0000",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "7ecbf77cab7619d47c0b0e7f31328d80544959c10035eaef15da9c8884fa5f68"
+      },
+      {
+        "id": "transfer_0001",
+        "name": "Transport reviewed payload part-0001",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "587002d028736ff10f12326dc4e76aebdd64d8730961baca16c4527dabd11f38"
+      },
+      {
+        "id": "transfer_0002",
+        "name": "Transport reviewed payload part-0002",
+        "characters": 13833,
+        "bytes": 13833,
+        "sha256": "9c0303f7c6c5ddfec218a8640d7a35d875ff7c2256f97aedd5aefee98f4571c9"
+      },
+      {
+        "id": "transfer_0003",
+        "name": "Transport reviewed payload part-0003",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "ddfe7e6c0b4c3268575265b9b8943fd952cdb6a1177ce82328f3741f0d8e8700"
+      },
+      {
+        "id": "transfer_0004",
+        "name": "Transport reviewed payload part-0004",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "119ac094269db6ab70e66672de4e367df71fca9bc06c31bcc0e2c52c8e4250d6"
+      },
+      {
+        "id": "transfer_0005",
+        "name": "Transport reviewed payload part-0005",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "b059228605d8bfe84608fd90c73c1af5844951619a5427d850538b8d8062bb90"
+      },
+      {
+        "id": "transfer_0006",
+        "name": "Transport reviewed payload part-0006",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "16fedcb6b7e3a5d3bb6f394cb5bc0014a132c14f76392cd06bf01d2958787dd0"
+      },
+      {
+        "id": "transfer_0007",
+        "name": "Transport reviewed payload part-0007",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "287f1d0e15faa75c0cbfbc2f6978440c763580d53eaffbe430ccf06bcc0e9d9c"
+      },
+      {
+        "id": "transfer_0008",
+        "name": "Transport reviewed payload part-0008",
+        "characters": 8900,
+        "bytes": 8900,
+        "sha256": "12afc2d5af8b1b6bb22638af23aeb020dc803ff3c37c22291751fcb567b9eea0"
+      },
+      {
+        "id": "transfer_0009",
+        "name": "Transport reviewed payload part-0009",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "36a38e9050b9e95f2b3babebaef18e9fe59f0919e67b5f9b554938ce5e3961b2"
+      },
+      {
+        "id": "transfer_0010",
+        "name": "Transport reviewed payload part-0010",
+        "characters": 8691,
+        "bytes": 8691,
+        "sha256": "85106b0e48b51b4030d4897521112c6af5aa4ee481e6b09210098bf688b017f2"
+      },
+      {
+        "id": "transfer_0011",
+        "name": "Transport reviewed payload part-0011",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "eb80ea13573eac6043c6f45ef6a4805cfdf6e754f1e29ac1b16e816557e0b796"
+      },
+      {
+        "id": "transfer_0012",
+        "name": "Transport reviewed payload part-0012",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "8ea775bbd873a6d77dfb47d77862d5a9fbc8d458e6f8e576eb06d4eac1d0731c"
+      },
+      {
+        "id": "transfer_0013",
+        "name": "Transport reviewed payload part-0013",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "cb766da729f087ad095426776a4268c39bc8d36ad9a5b2e7ec41abf5a63a06db"
+      },
+      {
+        "id": "transfer_0014",
+        "name": "Transport reviewed payload part-0014",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "6d4d99f49b2bfda6c68181c441794f2e1640a34364ba7df17cb54de73b1cab5e"
+      },
+      {
+        "id": "transfer_0015",
+        "name": "Transport reviewed payload part-0015",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "e4dc55511ca2a250ccca3a0cca005e2394ef89b0d05585fad2edd43734ad6570"
+      },
+      {
+        "id": "transfer_0016",
+        "name": "Transport reviewed payload part-0016",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "f55cfc3dc42b27a2e002523af0ce6c9ade29c49be94555ed837b499e734120b3"
+      },
+      {
+        "id": "transfer_0017",
+        "name": "Transport reviewed payload part-0017",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "bee7b4da198324b1289a587d1d33ba0393fecfea5d08254a8874d4eb7d1befb5"
+      },
+      {
+        "id": "transfer_0018",
+        "name": "Transport reviewed payload part-0018",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "4b2c19c512c7019ae8114a3ca852da68eab4f3117d876c55914449b937f77e97"
+      },
+      {
+        "id": "transfer_0019",
+        "name": "Transport reviewed payload part-0019",
+        "characters": 3338,
+        "bytes": 3338,
+        "sha256": "4d8f1b33658fda4a3a394c6d3e566f4ba8a6b823d7197cf29c664d77f09e04de"
+      },
+      {
+        "id": "transfer_0020",
+        "name": "Transport reviewed payload part-0020",
+        "characters": 3370,
+        "bytes": 3370,
+        "sha256": "79b92344a5658c4bc3b5c625ce465c3a5e5910c0e9c8872a4aa05918293355c2"
+      },
+      {
+        "id": "transfer_0021",
+        "name": "Transport reviewed payload part-0021",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "84862829ba0022c77d0858ed5086539344362cc494abe10386d664c492a47118"
+      },
+      {
+        "id": "transfer_0022",
+        "name": "Transport reviewed payload part-0022",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "980844ebfec13f980481b0231c14ea753fee690d67af075edbf4906218e1b0e4"
+      },
+      {
+        "id": "transfer_0023",
+        "name": "Transport reviewed payload part-0023",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "ac4e4c09d745b559f7e2d318830b9ceca1585e22b4a65d58ca266dc476ff6d56"
+      },
+      {
+        "id": "transfer_0024",
+        "name": "Transport reviewed payload part-0024",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "f0c7f408ab6cd2d7fdbd20fdd5e9f1ce5756648902939309ed399fb0f854ff0e"
+      },
+      {
+        "id": "transfer_0025",
+        "name": "Transport reviewed payload part-0025",
+        "characters": 11912,
+        "bytes": 11912,
+        "sha256": "60f75f0b62f20289e16fb0626774643a59eea63315ddd030fb9ebd6f6a0896e5"
+      },
+      {
+        "id": "transfer_0026",
+        "name": "Transport reviewed payload part-0026",
+        "characters": 17077,
+        "bytes": 17077,
+        "sha256": "ab3c6b224c89be74ae72c679d394a4b3c72086ce824d8b38149091b9e70ff1e3"
+      },
+      {
+        "id": "transfer_0027",
+        "name": "Transport reviewed payload part-0027",
+        "characters": 3410,
+        "bytes": 3410,
+        "sha256": "4dd249e0b755069560a0e089644202190903341b3f76bc45bb972ea04d87a71b"
+      },
+      {
+        "id": "materialize",
+        "name": "Verify and complete TEMP payloads and source identity",
+        "characters": 8456,
+        "bytes": 8456,
+        "sha256": "75c11c307d79c8feb8ddbe11e2a7921d9f7a32f07b0f26b63de88118849974a7"
+      },
+      {
+        "id": "partial_cleanup",
+        "name": "Clean only verified partial materialization after failure",
+        "characters": 6137,
+        "bytes": 6137,
+        "sha256": "9e0661afa2c37548705a63475fc2e5161081159190a50ee0705eedd84d3c99b4"
+      },
+      {
+        "id": "admission",
+        "name": "Admit complete qualification bundle through the reviewed caller",
+        "characters": 127,
+        "bytes": 127,
+        "sha256": "57f291369cdbb0645b1a6e5775e44a1f3acda8db806f8322fd8745891d8bdeb8"
+      },
+      {
+        "id": "reader",
+        "name": "Read actual B5-B7 and B8 canonical controls",
+        "characters": 138,
+        "bytes": 138,
+        "sha256": "f85b1b6ef744b3f1dd89933e081f9bfbaa190eb898ac2560b769e1e10e2a3ce7"
+      },
+      {
+        "id": "b9",
+        "name": "B9 scoped graphs and readers plus complete canonical guard",
+        "characters": 134,
+        "bytes": 134,
+        "sha256": "a8227ff65d13f4826af929284615b98989e906a0055727b422d18558b099d4f7"
+      },
+      {
+        "id": "b9_restore",
+        "name": "Independently restore and verify B9 before any B10 mutation",
+        "characters": 130,
+        "bytes": 130,
+        "sha256": "654e54a47693a72be4dd4576883a88002bab7a40304905b02ea1646c86f2b533"
+      },
+      {
+        "id": "b10",
+        "name": "B10 isolated input footprint controls",
+        "characters": 135,
+        "bytes": 135,
+        "sha256": "d3f7a4b6e95c73777749dfcb90148a59ea0bf4d2995ced7f15e82b8ec31c8b52"
+      },
+      {
+        "id": "b10_restore",
+        "name": "Independently restore B10 in a fresh Node process",
+        "characters": 131,
+        "bytes": 131,
+        "sha256": "1a5dba5d1e4b7621b054c93c15a71b85eb42e8ced996d7cee504d836dc5d28bd"
+      },
+      {
+        "id": "publication_before",
+        "name": "Confirm exact published candidate before published checks",
+        "characters": 138,
+        "bytes": 138,
+        "sha256": "e54f9252a3ba3c756fe7b73c2db764cc06905b37247efe42939dec03d3069146"
+      },
+      {
+        "id": "published",
+        "name": "B11 published frozen install and generation checks",
+        "characters": 141,
+        "bytes": 141,
+        "sha256": "b972fefde291885e4f01236dcb76720a31586f400d938d588555bc499c82e801"
+      },
+      {
+        "id": "publication_after",
+        "name": "Confirm exact publication after the published-check attempt",
+        "characters": 137,
+        "bytes": 137,
+        "sha256": "15dcc22d8d1ceca0ceb0fbd4346cd84576b93c1c90413d3791493be47cb220a1"
+      },
+      {
+        "id": "finish",
+        "name": "Retain full gate outcome and transport public evidence",
+        "characters": 126,
+        "bytes": 126,
+        "sha256": "8b85da7436bc2307753fc0be9df1a4bbe1c8b7b7867b5f51a1e422136ac3f229"
+      }
+    ]
+  },
+  "retainedSemantics": [
+    "Actual Q/GITHUB_SHA, repository, push event, exact branch, event.after, not-deleted, sole parent P, exact P/tree/base/freeze and one-workflow delta are required. No event/source identity is forged.",
+    "Every helper is materialized and verified outside the product checkout; ownership/readiness/partial-cleanup rules remain unchanged.",
+    "B9 retains its original scoped cases and complete canonical guard. A full guard failure stays FAIL; scoped evidence cannot become integral qualification.",
+    "A fresh Node process must restore and independently verify B9 with RESTORED_AND_VERIFIED before B10 may mutate. A fresh Node process must restore B10 with RESTORED. Missing journals are not accepted as restoration.",
+    "The original B57/B8 reader and utility preserve exact run/job/attempt/source bindings, original canonical control functions, private per-subprocess cache and finally cleanup. No historical run is repinned to P357.",
+    "B11 checks actual published working-ref equality before and after the real frozen-install/generator/skill-inventory checks. GH credentials remain only in read-only API steps and never in the published product-command step.",
+    "All canonical commands, deadlines, total budgets and failure handling remain unchanged. The final B11 deadline check remains after finally and provenance validation; the first failure stays primary.",
+    "Integral failure status, public evidence framing, complete selected JSON records and source-restoration checks remain required. A published-check success does not imply global closure."
+  ],
+  "historicalReadOnlyRuntimeBindings": [
+    {
+      "id": "B5-B7",
+      "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+      "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+      "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+      "qualificationTree": "f63051b9f485cea5176724b6911142c3c0515118",
+      "request": "B5-B7",
+      "runId": 47956746694,
+      "attempt": 1,
+      "jobId": 147108513916,
+      "conclusion": "success"
+    },
+    {
+      "id": "B8",
+      "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+      "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+      "qualificationTree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+      "request": "B8",
+      "runId": 47959171794,
+      "attempt": 1,
+      "jobId": 147116766965,
+      "conclusion": "success"
+    }
+  ],
+  "authorPacket": {
+    "manifest": {
+      "blob": "4b5680693848e22c92c8beefddc428e8e7ddac1f",
+      "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9",
+      "bytes": 117116
+    },
+    "inverses": {
+      "blob": "265fc9ae50ac6d00c22fd4b68bea034329d645dd",
+      "sha256": "f55dc7b4dcfa7a8a8fd35bd1afbebceef88b57d4c2b68b2e08f965117f20ee47",
+      "bytes": 19146
+    },
+    "carrier": "918c06f2746536e8859ed394900476f9f2ca2891",
+    "carrierTree": "87d45b5e51b8315f12989b228ac8d76d7b6ad852",
+    "carrierParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "priorMetadataOnlyManifest": {
+      "blob": "825cd5fcae6e352a3d78de4037a97831a04be8ce",
+      "sha256": "ffc21ac8f721f0b557ebd6fa45885c8253198abbf0bcd1196e117ff9b466dcd7",
+      "bytes": 117116
+    },
+    "priorMetadataOnlyInverses": {
+      "blob": "45d8ee005a5d691cd60b51bc3f3093ac0ca2906e",
+      "sha256": "d071b4c7801034b6ff81f4ef8cef20076f32565687ec7f8a9c2ec14724e62016",
+      "bytes": 19146
+    },
+    "metadataInversesWholeBodyExact": true,
+    "sourceWorkflowAndHelpersUnchanged": true,
+    "actualCarrierCommit": {
+      "sha": "918c06f2746536e8859ed394900476f9f2ca2891",
+      "node_id": "C_kwDOU78kOtoAKDkxOGMwNmYyNzQ2NTM2ZTg4NTllZDM5NDkwMDQ3NmY5ZjJjYTI4OTE",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/918c06f2746536e8859ed394900476f9f2ca2891",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/918c06f2746536e8859ed394900476f9f2ca2891",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T03:06:23Z"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T03:06:23Z"
+      },
+      "tree": {
+        "sha": "87d45b5e51b8315f12989b228ac8d76d7b6ad852",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/87d45b5e51b8315f12989b228ac8d76d7b6ad852"
+      },
+      "message": "docs(modularity): retain operational qualification bindings",
+      "parents": [
+        {
+          "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/35797b320201efbb64230f08e948b61a736e0a21",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "actualCarrierComparison": {
+      "repository_full_name": "gustavomhss/hugr-orchestra",
+      "base": "35797b320201efbb64230f08e948b61a736e0a21",
+      "head": "918c06f2746536e8859ed394900476f9f2ca2891",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "too_large": null,
+      "base_commit": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/35797b320201efbb64230f08e948b61a736e0a21",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+      },
+      "merge_base_commit": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/35797b320201efbb64230f08e948b61a736e0a21",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+      },
+      "files": [
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/b10/toolkit-product-b10-config.json",
+          "status": "added",
+          "additions": 284,
+          "deletions": 0,
+          "changes": 284,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/b10/toolkit-product-b10.mjs",
+          "status": "added",
+          "additions": 661,
+          "deletions": 0,
+          "changes": 661,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/b9/toolkit-product-b9-config.json",
+          "status": "added",
+          "additions": 2797,
+          "deletions": 0,
+          "changes": 2797,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/b9/toolkit-product-b9-resolver.ts.txt",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/b9/toolkit-product-b9-worker.mjs",
+          "status": "added",
+          "additions": 285,
+          "deletions": 0,
+          "changes": 285,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/b9/toolkit-product-b9.mjs",
+          "status": "added",
+          "additions": 902,
+          "deletions": 0,
+          "changes": 902,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/materialization-cleanup.mjs",
+          "status": "added",
+          "additions": 87,
+          "deletions": 0,
+          "changes": 87,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/materialization-complete.mjs",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0,
+          "changes": 105,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/materialization-initialize.mjs",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0,
+          "changes": 71,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/materialization-plan.json",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/materialization-transfer.mjs",
+          "status": "added",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/reader/toolkit-canonical-new-run-controls-author-manifest.json",
+          "status": "added",
+          "additions": 196,
+          "deletions": 0,
+          "changes": 196,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/reader/toolkit-canonical-run-controls.mjs",
+          "status": "added",
+          "additions": 285,
+          "deletions": 0,
+          "changes": 285,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/toolkit-product-controls.mjs",
+          "status": "added",
+          "additions": 605,
+          "deletions": 0,
+          "changes": 605,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/toolkit-product-operational-author-manifest.json",
+          "status": "added",
+          "additions": 3479,
+          "deletions": 0,
+          "changes": 3479,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-caller/toolkit-product-operational-inversions.json",
+          "status": "added",
+          "additions": 494,
+          "deletions": 0,
+          "changes": 494,
+          "previous_filename": null
+        }
+      ]
+    },
+    "manifestAndInversesPathReadbackExact": true
+  },
+  "checks": [
+    {
+      "name": "b9-exact-three-field-set",
+      "passed": true
+    },
+    {
+      "name": "b9-field-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "b9-unique-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "b9-field-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "b9-unique-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "b9-field-expectedBase",
+      "passed": true
+    },
+    {
+      "name": "b9-unique-expectedBase",
+      "passed": true
+    },
+    {
+      "name": "b9-entire-inverse",
+      "passed": true
+    },
+    {
+      "name": "b10-exact-two-field-set",
+      "passed": true
+    },
+    {
+      "name": "b10-helper-unique-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "b10-config-unique-expectedCommit",
+      "passed": true
+    },
+    {
+      "name": "b10-helper-unique-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "b10-config-unique-expectedTree",
+      "passed": true
+    },
+    {
+      "name": "b10-entire-helper-inverse",
+      "passed": true
+    },
+    {
+      "name": "b10-entire-external-config-inverse",
+      "passed": true
+    },
+    {
+      "name": "caller-config-change-fields",
+      "passed": true
+    },
+    {
+      "name": "caller-unique-product",
+      "passed": true
+    },
+    {
+      "name": "caller-unique-productTree",
+      "passed": true
+    },
+    {
+      "name": "caller-unique-base",
+      "passed": true
+    },
+    {
+      "name": "caller-helper-unchanged-otherfields-b9/toolkit-product-b9-config.json",
+      "passed": true
+    },
+    {
+      "name": "caller-helper-unique-b9/toolkit-product-b9-config.json-blob",
+      "passed": true
+    },
+    {
+      "name": "caller-helper-unique-b9/toolkit-product-b9-config.json-sha256",
+      "passed": true
+    },
+    {
+      "name": "caller-helper-unchanged-otherfields-b10/toolkit-product-b10.mjs",
+      "passed": true
+    },
+    {
+      "name": "caller-helper-unique-b10/toolkit-product-b10.mjs-blob",
+      "passed": true
+    },
+    {
+      "name": "caller-helper-unique-b10/toolkit-product-b10.mjs-sha256",
+      "passed": true
+    },
+    {
+      "name": "caller-only-B9-config-and-B10-helper-digests",
+      "passed": true
+    },
+    {
+      "name": "caller-whole-inverse",
+      "passed": true
+    },
+    {
+      "name": "all-source-pins-preserved",
+      "passed": true
+    },
+    {
+      "name": "incoming16-disjoint-from110-pin-records",
+      "passed": true,
+      "details": {
+        "uniquePaths": 83
+      }
+    },
+    {
+      "name": "same45steps41runs",
+      "passed": true
+    },
+    {
+      "name": "all-run-bodies-under18000",
+      "passed": true,
+      "details": {
+        "max": 17077
+      }
+    },
+    {
+      "name": "direct-plan-copy",
+      "passed": true
+    },
+    {
+      "name": "direct-transfer-copy",
+      "passed": true
+    },
+    {
+      "name": "transfer-only-plan-digest",
+      "passed": true
+    },
+    {
+      "name": "initialize-whole-inverse",
+      "passed": true
+    },
+    {
+      "name": "direct-bootstrap-copy-initialize",
+      "passed": true
+    },
+    {
+      "name": "direct-bootstrap-copy-materialize",
+      "passed": true
+    },
+    {
+      "name": "direct-bootstrap-copy-partial_cleanup",
+      "passed": true
+    },
+    {
+      "name": "complete-only-plan-transfer-digests",
+      "passed": true
+    },
+    {
+      "name": "cleanup-only-plan-transfer-and-source",
+      "passed": true
+    },
+    {
+      "name": "payload-descriptor-only-digests-toolkit-product-controls.mjs",
+      "passed": true
+    },
+    {
+      "name": "payload-descriptor-only-digests-b9/toolkit-product-b9-config.json",
+      "passed": true
+    },
+    {
+      "name": "payload-descriptor-only-digests-b10/toolkit-product-b10.mjs",
+      "passed": true
+    },
+    {
+      "name": "part-descriptor-only-digest-part-0000",
+      "passed": true
+    },
+    {
+      "name": "part-descriptor-only-digest-part-0011",
+      "passed": true
+    },
+    {
+      "name": "part-descriptor-only-digest-part-0021",
+      "passed": true
+    },
+    {
+      "name": "plan-whole-inverse",
+      "passed": true
+    },
+    {
+      "name": "exact-three-changed-payloads",
+      "passed": true
+    },
+    {
+      "name": "exact-three-changed-parts",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-0",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-0",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-0",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-1",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-1",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-1",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-2",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-2",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-2",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-3",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-3",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-3",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-4",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-4",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-4",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-5",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-5",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-5",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-6",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-6",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-6",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-7",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-7",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-7",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-8",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-8",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-8",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-9",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-9",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-9",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-10",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-10",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-10",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-11",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-11",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-11",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-12",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-12",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-12",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-13",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-13",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-13",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-14",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-14",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-14",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-15",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-15",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-15",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-16",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-16",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-16",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-17",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-17",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-17",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-18",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-18",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-18",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-19",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-19",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-19",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-20",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-20",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-20",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-21",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-21",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-21",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-22",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-22",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-22",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-23",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-23",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-23",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-24",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-24",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-24",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-25",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-25",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-25",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-26",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-26",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-26",
+      "passed": true
+    },
+    {
+      "name": "transfer-envelope-27",
+      "passed": true
+    },
+    {
+      "name": "transfer-part-hash-27",
+      "passed": true
+    },
+    {
+      "name": "loader-only-derived-digest-and-part-27",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-toolkit-product-controls.mjs",
+      "passed": true
+    },
+    {
+      "name": "payload-direct-mcp-copy-toolkit-product-controls.mjs",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-b9/toolkit-product-b9.mjs",
+      "passed": true
+    },
+    {
+      "name": "payload-entire-preservation-b9/toolkit-product-b9.mjs",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-b9/toolkit-product-b9-worker.mjs",
+      "passed": true
+    },
+    {
+      "name": "payload-entire-preservation-b9/toolkit-product-b9-worker.mjs",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-b9/toolkit-product-b9-config.json",
+      "passed": true
+    },
+    {
+      "name": "payload-direct-mcp-copy-b9/toolkit-product-b9-config.json",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-b9/toolkit-product-b9-resolver.ts.txt",
+      "passed": true
+    },
+    {
+      "name": "payload-entire-preservation-b9/toolkit-product-b9-resolver.ts.txt",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-b10/toolkit-product-b10.mjs",
+      "passed": true
+    },
+    {
+      "name": "payload-direct-mcp-copy-b10/toolkit-product-b10.mjs",
+      "passed": true
+    },
+    {
+      "name": "whole-payload-reconstructed-reader/toolkit-canonical-run-controls.mjs",
+      "passed": true
+    },
+    {
+      "name": "payload-entire-preservation-reader/toolkit-canonical-run-controls.mjs",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-0",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-1",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-1",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-2",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-2",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-3",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-3",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-4",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-4",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-5",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-5",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-6",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-6",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-7",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-7",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-8",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-8",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-9",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-9",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-10",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-10",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-11",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-11",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-12",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-12",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-13",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-13",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-14",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-14",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-15",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-15",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-16",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-16",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-17",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-17",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-18",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-18",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-19",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-19",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-20",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-20",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-21",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-21",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-22",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-22",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-23",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-23",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-24",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-24",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-25",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-25",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-26",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-26",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-27",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-27",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-28",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-28",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-29",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-29",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-30",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-30",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-31",
+      "passed": true
+    },
+    {
+      "name": "only-derived-run-group-31",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-32",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-33",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-34",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-35",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-36",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-37",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-38",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-39",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-40",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-41",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-42",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-43",
+      "passed": true
+    },
+    {
+      "name": "step-metadata-and-outside-run-preserved-44",
+      "passed": true
+    },
+    {
+      "name": "whole-workflow-inverse",
+      "passed": true
+    },
+    {
+      "name": "31derived-and10-operational-runs",
+      "passed": true
+    },
+    {
+      "name": "qualification-actual-commit",
+      "passed": true
+    },
+    {
+      "name": "qualification-single-parent-current-product",
+      "passed": true
+    },
+    {
+      "name": "qualification-actual-tree",
+      "passed": true
+    },
+    {
+      "name": "qualification-only-authorized-path",
+      "passed": true
+    },
+    {
+      "name": "qualification-current-tree-mode-blob-bytes",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-count",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:initialize",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0000",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0001",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0002",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0003",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0004",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0005",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0006",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0007",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0008",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0009",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0010",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0011",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0012",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0013",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0014",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0015",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0016",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0017",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0018",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0019",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0020",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0021",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0022",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0023",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0024",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0025",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0026",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:transfer_0027",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:materialize",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:partial_cleanup",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:admission",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:reader",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:b9",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:b9_restore",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:b10",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:b10_restore",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:publication_before",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:published",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:publication_after",
+      "passed": true
+    },
+    {
+      "name": "author-run-inventory-matches:finish",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:caller",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:b9-config",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:b10-helper",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:b10-config",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:plan",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:transfer",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:initialize",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:complete",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:cleanup",
+      "passed": true
+    },
+    {
+      "name": "author-current-source-mapping:workflow",
+      "passed": true
+    },
+    {
+      "name": "author-inverse-configuration-equals-manifest",
+      "passed": true
+    },
+    {
+      "name": "author-payload-count-bytes",
+      "passed": true
+    },
+    {
+      "name": "author-current-inverse-summary-agrees",
+      "passed": true
+    },
+    {
+      "name": "author-inverse-tree-bound-current-Q",
+      "passed": true
+    },
+    {
+      "name": "author-historical-reader-unchanged",
+      "passed": true
+    },
+    {
+      "name": "author-deadlines-unchanged",
+      "passed": true
+    },
+    {
+      "name": "author-step-sequence-preserved-except-two-source-binding-descriptions",
+      "passed": true
+    },
+    {
+      "name": "current-Q-conventional-commit-message",
+      "passed": true
+    },
+    {
+      "name": "current-Q-metadata-only-exact-tree-and-sole-parent",
+      "passed": true
+    },
+    {
+      "name": "manifest-110-pins-equal-independently-extracted-config-records",
+      "passed": true
+    },
+    {
+      "name": "manifest-83-unique-paths-exact",
+      "passed": true
+    },
+    {
+      "name": "manifest-current-incoming-paths-match-actual-compare",
+      "passed": true
+    },
+    {
+      "name": "current-pin-incoming-path-disjoint",
+      "passed": true
+    },
+    {
+      "name": "manifest-actual-reconciliation-tree-and-ordered-parents",
+      "passed": true
+    },
+    {
+      "name": "final-author-inverse-metadata-only-whole-body",
+      "passed": true
+    },
+    {
+      "name": "final-author-manifest-metadata-only-whole-body",
+      "passed": true
+    },
+    {
+      "name": "final-author-current-q-bound",
+      "passed": true
+    },
+    {
+      "name": "final-author-inverses-blob-sha-bytes-bound",
+      "passed": true
+    },
+    {
+      "name": "final-author-current-parent-label-corrected",
+      "passed": true
+    },
+    {
+      "name": "author-final-carrier-parent-tree-and16-paths",
+      "passed": true
+    },
+    {
+      "name": "author-final-carrier-manifest-inverses-full-readback",
+      "passed": true
+    }
+  ],
+  "result": {
+    "passedChecks": 303,
+    "sourceFindings": 0,
+    "runtime": "NOT_RUN",
+    "productOrHelperExecutedByReviewer": false,
+    "refsUpdatedByReviewer": false,
+    "workflowDispatchedByReviewer": false
+  },
+  "pendingRootActions": [
+    "Retain this exact source review and the final author packet, then check live product/base/ref admission before creating the one operational branch.",
+    "Run the exact Q in Linux Actions and retain all failures, originals, independent restoration receipts and complete public evidence.",
+    "Keep P357 fixed throughout both publication API checks. Root must independently classify the complete runtime inventories and cases.",
+    "Protected-path approval, full cold/fresh-installed gates, the cross-version lifecycle and other outstanding contract gates remain separate."
+  ],
+  "method": "GitHub MCP immutable source and metadata reads plus pure V8 UTF8/Base64/JSON/hash/string inspection. No product/controller/helper test execution. No ref mutation or dispatch."
+}

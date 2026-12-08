@@ -456,6 +456,11 @@
       "sha256": "a56b1dcd486c8aff9d113bea340c9c780d5b617623eff66af21628710d9eb865"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-operational-reconciled-source.json",
+      "bytes": 109347,
+      "sha256": "d870f7e363e7e1e65cc904d6bbfb424de573d730d62bad5ead31aa7bf514b481"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-incoming-binding.json",
       "sha256": "6045e01f5f4c1fd93e378f0d31ed69951e462e15a649bf684a49e04b6ea92378",
       "bytes": 2364
@@ -607,8 +612,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 42047,
-      "sha256": "1fcd1a58bad115121425718ae6e475cef5708c040c06a482397b98b0751df27f"
+      "bytes": 42547,
+      "sha256": "73733813eb69adbd183e6445dc71d68ac239586d66df9bd6c4bf8c1c9976b6d8"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
@@ -739,6 +744,21 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-root-review.json",
       "sha256": "f8eaa1e6b965323f2d28183329d7719e25759befe4aabde610d34ba7c94001d5",
       "bytes": 3292
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-reconciled-root-admission.json",
+      "bytes": 5553,
+      "sha256": "d641ca5c514a254521ce55b76ca299e89777ac5909916c586b75b063b9ecb417"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-reconciled-source-inverses.json",
+      "bytes": 19146,
+      "sha256": "f55dc7b4dcfa7a8a8fd35bd1afbebceef88b57d4c2b68b2e08f965117f20ee47"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-reconciled-source-manifest.json",
+      "bytes": 117116,
+      "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",

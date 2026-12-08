@@ -956,12 +956,20 @@
     "actualRef": "refs/heads/modular-toolkit-shared"
   },
   "operationalControls": {
-    "status": "SOURCE_APPROVED_HISTORICAL_P933_CURRENT_REBIND_PENDING",
-    "qualification": "4da9cfd2b9f8b0a86a030ae613aa3819da19f71b",
-    "independentReview": "6a1338ff1d97225dc8f70c8900e94d1c258f695a",
-    "sourceChecks": 265,
+    "status": "SOURCE_APPROVED_RECONCILED_LINUX_OPERATIONAL_READY",
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "qualification": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "qualificationTree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "workflowBlob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+    "branch": "modular-toolkit-controls",
+    "independentReview": "aff53f5307c1942beb1e22e89cde7b9ae35465f8",
+    "sourceChecks": 303,
+    "rootAdmissionFile": "toolkit-operational-reconciled-root-admission.json",
     "refCreated": false,
-    "runtime": "NOT_RUN"
+    "runtime": "NOT_RUN",
+    "workingRefMustRemain": "35797b320201efbb64230f08e948b61a736e0a21"
   },
   "specialistNavigation": {
     "status": "FROZEN_SOURCE_REVIEW_PENDING_AUTHORED_CORRECTION_NOT_STARTED",

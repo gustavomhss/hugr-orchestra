@@ -1,0 +1,494 @@
+{
+  "format": 1,
+  "status": "MECHANICAL_REBIND_INVERSES_VERIFIED_NOT_RUN",
+  "source": {
+    "p": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+  },
+  "qualification": {
+    "commit": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "tree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "sourceTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "workflow": {
+      "path": ".github/workflows/modular-toolkit-controls.yml",
+      "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+      "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+      "bytes": 455205,
+      "mode": "100644"
+    },
+    "branchProposed": "modular-toolkit-controls",
+    "branchCreated": false,
+    "dispatched": false
+  },
+  "prior": {
+    "source": {
+      "p": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "q": "4da9cfd2b9f8b0a86a030ae613aa3819da19f71b"
+    },
+    "workflow": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+    "caller": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+    "manifest": "84cc5aafe82e10af4a8832b1d7e65612a84dae4d",
+    "inversions": "d44af94d84ae7062f931d2dd5adf932092bf59bf",
+    "carrier": "59b44d13b29da63f72722a91f55a4ab9d0da00bc",
+    "independentReview": "6a1338ff1d97225dc8f70c8900e94d1c258f695a",
+    "correctedRootBindingReview": "fcf1abe5bf4896e3fc7ef69f47dc067fef3663d1"
+  },
+  "sourceMap": [
+    {
+      "path": "toolkit-product-controls.mjs",
+      "key": "caller",
+      "before": {
+        "key": "caller",
+        "path": "toolkit-product-controls.mjs",
+        "blob": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+        "sha256": "22f5cfa509b4ac044a30f7044b4635c3b0c262ca34765a2d5cd9f29d0114ae4a",
+        "bytes": 34430,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "caller",
+        "path": "toolkit-product-controls.mjs",
+        "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+        "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+        "bytes": 34430,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "b9/toolkit-product-b9-config.json",
+      "key": "b9-config",
+      "before": {
+        "key": "b9-config",
+        "path": "b9/toolkit-product-b9-config.json",
+        "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+        "sha256": "0bbb4fcd31667b4fb2e1e8fd06a0705c4b8146bd642641601bd2df990f554140",
+        "bytes": 100288,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "b9-config",
+        "path": "b9/toolkit-product-b9-config.json",
+        "blob": "93fcc5f65d84caa5e277270f60218bd04c75054f",
+        "sha256": "92be68f952db732726e33cec2d98943b60acfd500ee9f1cfcbed9d22e41ecf52",
+        "bytes": 100288,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "b10/toolkit-product-b10.mjs",
+      "key": "b10-helper",
+      "before": {
+        "key": "b10-helper",
+        "path": "b10/toolkit-product-b10.mjs",
+        "blob": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+        "sha256": "ffa687bd7eb0e82b6d655f966dd26dffcad5fa1dd4f60bba50e795ecfd92e83f",
+        "bytes": 57566,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "b10-helper",
+        "path": "b10/toolkit-product-b10.mjs",
+        "blob": "24160551834151616c6079c337218c0da67e0009",
+        "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+        "bytes": 57566,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "b10/toolkit-product-b10-config.json",
+      "key": "b10-config",
+      "before": {
+        "key": "b10-config",
+        "path": "b10/toolkit-product-b10-config.json",
+        "blob": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+        "sha256": "64389023c95713eefbc188c4c278347e3fc7f3681ff1210eab5f425014b9e0a0",
+        "bytes": 10035,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "b10-config",
+        "path": "b10/toolkit-product-b10-config.json",
+        "blob": "e66a2ba0202f672c6eea1a89419b6fb19c4ef441",
+        "sha256": "a0c1b850040f6ac63c56d411d8d6b8744aaa8c875d24535a602a2b82ede0a301",
+        "bytes": 10035,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-plan.json",
+      "key": "plan",
+      "before": {
+        "key": "plan",
+        "path": "materialization-plan.json",
+        "blob": "a2a0aa3bf018b3c95bc1fff98aba979852e20a51",
+        "sha256": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+        "bytes": 6874,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "plan",
+        "path": "materialization-plan.json",
+        "blob": "b4cbc549636e3b933dd3f534d566558c25003f19",
+        "sha256": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5",
+        "bytes": 6874,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-transfer.mjs",
+      "key": "transfer",
+      "before": {
+        "key": "transfer",
+        "path": "materialization-transfer.mjs",
+        "blob": "a5062a44048fdaa5fc47cbd38c4019c46d5d3296",
+        "sha256": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+        "bytes": 2532,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "transfer",
+        "path": "materialization-transfer.mjs",
+        "blob": "f0b13f7ca0ab1c51b4a9b48f8a4884ca10fdd897",
+        "sha256": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8",
+        "bytes": 2532,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-initialize.mjs",
+      "key": "initialize",
+      "before": {
+        "key": "initialize",
+        "path": "materialization-initialize.mjs",
+        "blob": "bb0657baee7dcc053bb355d51822d36212b93e3e",
+        "sha256": "c935b5acf81d727d537e48872df22576a0537e9274cdd72ce4fb54fede826941",
+        "bytes": 14370,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "initialize",
+        "path": "materialization-initialize.mjs",
+        "blob": "44c51122387a4eef4db86b3e7e0fb4e427169e94",
+        "sha256": "e4f22af641ebd71ebe7768d53c7d257081795d694a0f4775b2bdec6520e0ed99",
+        "bytes": 14370,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-complete.mjs",
+      "key": "complete",
+      "before": {
+        "key": "complete",
+        "path": "materialization-complete.mjs",
+        "blob": "5745e5a185d3040e3af34be564e42b57a8b80b3a",
+        "sha256": "f3805abb89f9d2be94bcd13964a038473069b930853230193bed0fd185c8ad26",
+        "bytes": 8399,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "complete",
+        "path": "materialization-complete.mjs",
+        "blob": "f6588335e4f16104ff0102f9412d6462779fbc64",
+        "sha256": "e1c03b202f9b150a9c93627b6e7d36f36dc6cdf0ba09117d6245103fd0e018cf",
+        "bytes": 8399,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "materialization-cleanup.mjs",
+      "key": "cleanup",
+      "before": {
+        "key": "cleanup",
+        "path": "materialization-cleanup.mjs",
+        "blob": "5e06109e785c0e4f0122beeb1983569610fad8b7",
+        "sha256": "12bb3c35fe05896e9ff28207a2334eb8f8e4c7789eb2afe5a2a5d5fd2131aefb",
+        "bytes": 6080,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "cleanup",
+        "path": "materialization-cleanup.mjs",
+        "blob": "daeb616f499958e917ed4ffa45eeca240751134a",
+        "sha256": "8ccc3a7197f8d3e3a34765ffff3eecd88fcbfeef3967f6cb3cf65307659983dc",
+        "bytes": 6080,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".github/workflows/modular-toolkit-controls.yml",
+      "key": "workflow",
+      "before": {
+        "key": "workflow",
+        "path": ".github/workflows/modular-toolkit-controls.yml",
+        "blob": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+        "sha256": "b8093d0f5f42d5ef2731bcbe49185e228a5dddac0d18610acd5451c49c6efff8",
+        "bytes": 455205,
+        "mode": "100644"
+      },
+      "after": {
+        "key": "workflow",
+        "path": ".github/workflows/modular-toolkit-controls.yml",
+        "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+        "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+        "bytes": 455205,
+        "mode": "100644"
+      }
+    }
+  ],
+  "configuration": {
+    "b9": {
+      "before": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+      "after": "93fcc5f65d84caa5e277270f60218bd04c75054f",
+      "fields": [
+        "expectedCommit",
+        "expectedTree",
+        "expectedBase"
+      ]
+    },
+    "b10": {
+      "before": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+      "after": "e66a2ba0202f672c6eea1a89419b6fb19c4ef441",
+      "helperBefore": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+      "helperAfter": "24160551834151616c6079c337218c0da67e0009",
+      "fields": [
+        "expectedCommit",
+        "expectedTree"
+      ]
+    },
+    "caller": {
+      "before": "3a4befcae124a426d05598a37b8e2dd2a75840ec",
+      "after": "24132550a8f87e306d139bd1c86f45e364eea1be",
+      "fields": [
+        "product",
+        "productTree",
+        "base",
+        "helpers[b9-config].blob",
+        "helpers[b9-config].sha256",
+        "helpers[b10-helper].blob",
+        "helpers[b10-helper].sha256"
+      ]
+    },
+    "old": {
+      "p": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "q": "4da9cfd2b9f8b0a86a030ae613aa3819da19f71b"
+    },
+    "next": {
+      "p": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    },
+    "fullInversesExact": true
+  },
+  "plan": {
+    "before": "a2a0aa3bf018b3c95bc1fff98aba979852e20a51",
+    "after": "b4cbc549636e3b933dd3f534d566558c25003f19",
+    "sourceFields": [
+      "source.product",
+      "source.productTree",
+      "source.base"
+    ],
+    "payloadFields": "Derived identities for the caller, B9 config and B10 helper only; all lengths/modes/order are unchanged.",
+    "algorithm": "UTF8 bytes to canonical Base64, split every16384 characters in fixed seven-payload order, global part-NNNN IDs; plan is compact JSON plus LF.",
+    "partCount": 28,
+    "changedParts": [
+      {
+        "id": "part-0000",
+        "payload": "toolkit-product-controls.mjs",
+        "index": 0,
+        "chars": 16384,
+        "beforeSha256": "864d4ff498baf7b7cb74aa6329794054df9268ef8e6047030c7bc71efd99175f",
+        "afterSha256": "024d3a91130909e663eb86a30c2aa0e3228a5d1b0686f68c28ddc574c9108c10"
+      },
+      {
+        "id": "part-0011",
+        "payload": "b9/toolkit-product-b9-config.json",
+        "index": 0,
+        "chars": 16384,
+        "beforeSha256": "f7aacb5cca22bafe943fe106e6106711ed1a9ca72ee10123a0dec09ac047a3d5",
+        "afterSha256": "7b1a68f4aa460efcd128de9854d2e7a69bae41cf45e6b50143c9ef6889f51a28"
+      },
+      {
+        "id": "part-0021",
+        "payload": "b10/toolkit-product-b10.mjs",
+        "index": 0,
+        "chars": 16384,
+        "beforeSha256": "d0525a0582aae583811a07303c61f70496fdec11f4f5e68f0406acea4aa4dfb7",
+        "afterSha256": "38b72818068389a95e67fbabd900a5403a1c54ab3bd14382b5841e66dcf91b85"
+      }
+    ],
+    "unchangedPartCount": 25,
+    "oldPlanReconstructedExactlyFromPriorSevenSources": true
+  },
+  "bootstrap": [
+    {
+      "key": "transfer",
+      "before": "a5062a44048fdaa5fc47cbd38c4019c46d5d3296",
+      "after": "f0b13f7ca0ab1c51b4a9b48f8a4884ca10fdd897",
+      "fullInverseExact": true,
+      "edits": [
+        {
+          "label": "plan-sha",
+          "beforeCharacters": 64,
+          "afterCharacters": 64,
+          "beforeSha256": "9240f688836deb19a9909247af7fbc814fbd3eabd658b755675c429e8f934743",
+          "afterSha256": "d0f1fd338e5e592ef56d7c133dc6bb37ee039fbf6029d9aa050ad04a3eac59d3",
+          "before": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+          "after": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5"
+        }
+      ]
+    },
+    {
+      "key": "initialize",
+      "before": "bb0657baee7dcc053bb355d51822d36212b93e3e",
+      "after": "44c51122387a4eef4db86b3e7e0fb4e427169e94",
+      "fullInverseExact": true,
+      "edits": [
+        {
+          "label": "embedded-plan",
+          "beforeCharacters": 6873,
+          "afterCharacters": 6873,
+          "beforeSha256": "054a32f8a7e5dd64173d8b45af41b98619dc02847198323c2025d9c666883ad7",
+          "afterSha256": "d1cbd97470e5fe065311b9f9ff4e1b5ad1214f04db7cd27008c2336f4067d3f0",
+          "sourceExpression": "JSON.stringify(JSON.parse(materialization-plan.json))"
+        },
+        {
+          "label": "embedded-transfer-source",
+          "beforeCharacters": 2637,
+          "afterCharacters": 2637,
+          "beforeSha256": "7b7485cf1b6d498b526eb92b35447814c9813770acbf8a89a249f56956335c4f",
+          "afterSha256": "9a974fa1f22777468e543ac13b4bf5fd64aeadb142757ca7b81eb88fb547da36",
+          "sourceExpression": "JSON.stringify(materialization-transfer.mjs complete UTF8 source)"
+        },
+        {
+          "label": "outer-plan-sha",
+          "beforeCharacters": 83,
+          "afterCharacters": 83,
+          "beforeSha256": "a8787bc9c130682aa2753bf3846742eeb15e3e4f94a482b57d9431c631775754",
+          "afterSha256": "cdcdcade0b5a2bc3aeb55a371fa074591186ea0575d2e4a0792d23ac2a03039f",
+          "before": "const PLAN_SHA = \"781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3\"",
+          "after": "const PLAN_SHA = \"cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5\""
+        },
+        {
+          "label": "outer-transfer-sha",
+          "beforeCharacters": 87,
+          "afterCharacters": 87,
+          "beforeSha256": "4097fbd0bffb2232bc006c27110663f614201997356d5eca2682179c89320ad1",
+          "afterSha256": "dd8798df55a4d842b6326d1a130bfeff2616f1dea57250e2f755a4f2999d6444",
+          "before": "const TRANSFER_SHA = \"9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b\"",
+          "after": "const TRANSFER_SHA = \"c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8\""
+        }
+      ]
+    },
+    {
+      "key": "complete",
+      "before": "5745e5a185d3040e3af34be564e42b57a8b80b3a",
+      "after": "f6588335e4f16104ff0102f9412d6462779fbc64",
+      "fullInverseExact": true,
+      "edits": [
+        {
+          "label": "plan-sha",
+          "beforeCharacters": 64,
+          "afterCharacters": 64,
+          "beforeSha256": "9240f688836deb19a9909247af7fbc814fbd3eabd658b755675c429e8f934743",
+          "afterSha256": "d0f1fd338e5e592ef56d7c133dc6bb37ee039fbf6029d9aa050ad04a3eac59d3",
+          "before": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+          "after": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5"
+        },
+        {
+          "label": "transfer-sha",
+          "beforeCharacters": 64,
+          "afterCharacters": 64,
+          "beforeSha256": "60f50f62bdbed17b0df52cdbf85df35f952b3c12230b29e8cd62ea34717bbdde",
+          "afterSha256": "85e98dd902c6d42324ecfd456a36f1ba9a00bcc89f51179688dd270c91b970bd",
+          "before": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+          "after": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8"
+        }
+      ]
+    },
+    {
+      "key": "cleanup",
+      "before": "5e06109e785c0e4f0122beeb1983569610fad8b7",
+      "after": "daeb616f499958e917ed4ffa45eeca240751134a",
+      "fullInverseExact": true,
+      "edits": [
+        {
+          "label": "plan-sha",
+          "beforeCharacters": 64,
+          "afterCharacters": 64,
+          "beforeSha256": "9240f688836deb19a9909247af7fbc814fbd3eabd658b755675c429e8f934743",
+          "afterSha256": "d0f1fd338e5e592ef56d7c133dc6bb37ee039fbf6029d9aa050ad04a3eac59d3",
+          "before": "781f245114d1bb988f18a74a12668bf3b39dff70d746ed540bad31f9592035e3",
+          "after": "cc0659c325e4a93e1050cac71f13fadcd550aff97508ed2529f9609db8d279a5"
+        },
+        {
+          "label": "transfer-sha",
+          "beforeCharacters": 64,
+          "afterCharacters": 64,
+          "beforeSha256": "60f50f62bdbed17b0df52cdbf85df35f952b3c12230b29e8cd62ea34717bbdde",
+          "afterSha256": "85e98dd902c6d42324ecfd456a36f1ba9a00bcc89f51179688dd270c91b970bd",
+          "before": "9fe484be2bec2047913a48988847391a73f162c54b5c986f2c824316f0e9672b",
+          "after": "c9cbbf8323cac5c1eeb55de22de8e9dba391f66ea9411adf8643b8b4a0fd17e8"
+        },
+        {
+          "label": "published-product",
+          "beforeCharacters": 40,
+          "afterCharacters": 40,
+          "beforeSha256": "fba06566ba33e53c8cbba0bced9409dc7dd60c87a4d7bab560c7a117a92382af",
+          "afterSha256": "4135a89283b233b5acbc7db92e3ccbf4a8f2e535ea5b95c0c15ca77eead12b2d",
+          "before": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+          "after": "35797b320201efbb64230f08e948b61a736e0a21"
+        }
+      ]
+    }
+  ],
+  "workflow": {
+    "before": "097d329bce2bfe6e0e8394fee9b84f0ff376c74c",
+    "after": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+    "transformations": [
+      "Replace the exact ten-space-indented initializer, complete verifier and partial-cleanup bodies with their mechanically rebound sources.",
+      "Replace the transfer loader's derived transfer-source SHA256 only, in each of the28 identical loaders.",
+      "Replace only the Base64 body of part-0000, part-0011 and part-0021. Preserve four4096-character lines per changed part and all existing heredoc envelopes."
+    ],
+    "wholeInverseExact": true,
+    "unchangedBytesOutsideTheseSubstitutions": true,
+    "runCount": 41,
+    "changedRuns": 31,
+    "unchangedRuns": 10,
+    "maximumRunCharacters": 17077,
+    "maximumRunBytes": 17077,
+    "workflowTotalBytes": 455205,
+    "allRunLengthsAndOrderingUnchanged": true
+  },
+  "preserved": {
+    "B9MainWorkerResolver": true,
+    "B10CodeProbeRestoreOutsideConfig": true,
+    "canonicalHistoricalReader": true,
+    "historicalB57B8SourcesAndRuns": true,
+    "all110SourcePins": true,
+    "allDeadlinesAndByteLimits": true,
+    "firstFailure": true,
+    "restorationBeforeB10": true,
+    "fullGuardCannotPassByScopedEvidence": true,
+    "publishedCheckCannotPassGlobalClosure": true,
+    "sourcePublicationEqualityBeforeAndAfter": true
+  },
+  "qRollback": {
+    "operation": "Delete only the added workflow in an unreachable tree object; no ref mutation.",
+    "qualificationTree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "returnedProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "expectedProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "exact": true
+  },
+  "method": "Pure source/JSON/Base64/hash transformations plus GitHub immutable metadata/text reads. No product/helper/controller/command execution; no ref or dispatch.",
+  "checks": {
+    "count": 161,
+    "allPassed": true
+  }
+}
