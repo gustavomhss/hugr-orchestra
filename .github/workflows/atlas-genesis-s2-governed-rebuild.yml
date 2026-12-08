@@ -7,6 +7,7 @@ on:
       - .github/workflows/atlas-genesis-s2-governed-rebuild.yml
       - script/atlas-genesis-s2-final-replay.py
       - script/atlas-genesis-s2-governed-rebuild.py
+      - script/atlas-genesis-s2-mechanical-verify.mjs
 
 permissions:
   contents: read
@@ -32,6 +33,7 @@ jobs:
           sparse-checkout: |
             script/atlas-genesis-s2-final-replay.py
             script/atlas-genesis-s2-governed-rebuild.py
+            script/atlas-genesis-s2-mechanical-verify.mjs
           sparse-checkout-cone-mode: false
 
       - name: Checkout exact S2 source archive
@@ -83,6 +85,7 @@ jobs:
           REPLAY="$ROOT/replay"
           PACKET="$ROOT/packet"
           PREFIX=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          SOURCE_ROOT=/workspace/scratch/7b5d6430f420/genesis-s2/runtime-work/source-root
           REPLAY_DRIVER=recovery-driver/script/atlas-genesis-s2-final-replay.py
 
           # The archive expands at genesis-s2/runtime-work/source-root under the selected parent.
@@ -99,7 +102,7 @@ jobs:
 
           python3 recovery-driver/script/atlas-genesis-s2-governed-rebuild.py \
             --replay-dir "$REPLAY" \
-            --source-root /workspace/scratch/7b5d6430f420/genesis-s2/runtime-work/source-root \
+            --source-root "$SOURCE_ROOT" \
             --out "$PACKET"
 
           jq -e '
@@ -112,6 +115,28 @@ jobs:
             .classification_counts.CARRY_FORWARD_SEMANTIC_ONLY == 5 and
             .classification_counts.FRESH_SEMANTIC_AND_BINDING_REVIEW == 3
           ' "$PACKET/packet-receipt.json"
+
+          node recovery-driver/script/atlas-genesis-s2-mechanical-verify.mjs \
+            --packet "$PACKET" \
+            --source-root "$SOURCE_ROOT" \
+            --atlas-runtime "$GITHUB_WORKSPACE/modules/atlas" \
+            --out "$PACKET/mechanical-binding-receipt.json"
+
+          jq -e '
+            .status == "PASS_MECHANICALLY_BOUND_PENDING_INDEPENDENT_REVIEW" and
+            .failures == [] and
+            .counts.cas_objects == 69 and
+            .counts.entries == 13 and
+            .counts.input_references == 818 and
+            .counts.unique_input_files == 626 and
+            .counts.bodies_verified == 13 and
+            .counts.results_verified == 13 and
+            .historical_search_closed == true and
+            .independent_review_pending == true and
+            .published == false and
+            .activated == false and
+            .model_calls == 0
+          ' "$PACKET/mechanical-binding-receipt.json"
 
           test ! -e "$PACKET/review/J1-response.json"
           test ! -e "$PACKET/review/J2-response.json"
