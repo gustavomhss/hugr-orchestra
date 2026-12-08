@@ -1,13 +1,17 @@
 .atw-perspectives {
   display: flex;
+  min-inline-size: 0;
+  scrollbar-width: thin;
   gap: 24px;
   padding-inline: var(--atw-gutter);
   border-block-end: 1px solid var(--mx-line);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--atw-gutter);
   background: color-mix(in srgb, var(--mx-modal) 55%, transparent);
 }
 .atw-perspectives button {
+  flex: none;
   min-block-size: 44px;
   padding: 9px 0 7px;
   border: 0;

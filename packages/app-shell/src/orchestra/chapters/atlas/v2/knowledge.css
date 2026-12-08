@@ -59,6 +59,7 @@
   block-size: 23px;
 }
 .atlas-v2 .atk-heading p {
+  overflow-wrap: anywhere;
   max-inline-size: 66ch;
   margin-block-start: 12px;
   color: var(--mx-dim);
@@ -66,7 +67,8 @@
   line-height: 1.65;
 }
 .atk-heading-actions {
-  flex: none;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   flex-wrap: wrap;
   max-inline-size: 100%;
 }
@@ -77,6 +79,7 @@
 }
 .atk-source-language > summary {
   display: flex;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: var(--atw-control-gap, 12px);
   min-block-size: var(--atv-control-height, 36px);
@@ -87,6 +90,7 @@
 }
 .atk-source-language > summary::-webkit-details-marker { display: none; }
 .atk-source-language > p {
+  overflow-wrap: anywhere;
   margin-block-start: var(--atw-control-gap, 12px);
   max-inline-size: var(--atk-reading-width, 76ch);
 }
@@ -105,6 +109,7 @@
 }
 .atk-translation {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atw-control-gap, 12px);
   min-inline-size: 0;
   margin-block-start: var(--atw-control-gap, 12px);
@@ -116,6 +121,7 @@
 }
 .atk-translation :is(p, h3, h4) { margin: 0; }
 .atk-translation p {
+  overflow-wrap: anywhere;
   max-inline-size: var(--atk-reading-width, 76ch);
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-md);
@@ -150,6 +156,7 @@
   border-block: 1px solid var(--mx-line);
 }
 .atk-stats > div {
+  min-inline-size: 0;
   padding-inline: 24px;
   border-inline-start: 1px solid var(--mx-line);
 }
@@ -158,10 +165,12 @@
   border: 0;
 }
 .atk-stats dt {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
 .atk-stats dd {
+  overflow-wrap: anywhere;
   margin-block-start: 5px;
   font-size: var(--orchestra-font-size-2xl);
   font-weight: 550;
@@ -169,6 +178,8 @@
 }
 .atk-toolbar {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   align-items: end;
   gap: 16px;
   margin-block-end: 18px;
@@ -177,8 +188,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1;
-  min-inline-size: 180px;
+  flex: 1 1 180px;
+  min-inline-size: min(180px, 100%);
   min-block-size: 44px;
   padding-inline: 14px;
   border: 1px solid var(--atv-line-strong);
@@ -210,14 +221,20 @@
 }
 .atk-select {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   gap: 5px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
-  min-inline-size: 140px;
+  min-inline-size: min(140px, 100%);
 }
 .atk-select select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: 44px;
-  padding: 8px 32px 8px 12px;
+  padding-block: 8px;
+  padding-inline: 12px 32px;
   border: 1px solid var(--atv-line-strong);
   border-radius: var(--orchestra-radius-md);
   color: var(--mx-strong);

@@ -10,6 +10,7 @@
 }
 .orchestra-agents {
   display: flex;
+  min-inline-size: 0;
   flex: 1;
   min-block-size: 0;
   color: var(--mx-strong);
@@ -40,6 +41,8 @@
   flex-wrap: wrap;
 }
 .agents-heading h1 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   font: 600 var(--orchestra-font-size-2xl) / 1.3 var(--mx-emphasis);
   letter-spacing: -0.025em;
@@ -56,6 +59,9 @@
 }
 .orchestra-agents .mx-btn {
   display: inline-flex;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -111,6 +117,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 16px 10px;
+  scroll-padding-block: 16px;
   border-inline-end: 1px solid var(--mx-line);
   scrollbar-width: thin;
 }
@@ -155,6 +162,9 @@
   gap: 4px;
 }
 .agents-filters button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-block-size: 30px;
   padding: 5px 8px;
   border: 0;
@@ -238,6 +248,7 @@
   font: 600 var(--orchestra-font-size-sm) / 1.4 var(--mx-sans);
 }
 .agent-row-title bdi {
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 .agent-row-title .agents-ic {
@@ -246,6 +257,7 @@
   color: var(--mx-dim);
 }
 .agent-role {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
 }
@@ -254,6 +266,7 @@
 }
 .agent-row .agent-desc {
   display: -webkit-box;
+  overflow-wrap: anywhere;
   overflow: hidden;
   margin-block-start: 3px;
   color: var(--mx-dim);
@@ -263,6 +276,7 @@
   -webkit-line-clamp: 2;
 }
 .agent-row-state {
+  overflow-wrap: anywhere;
   margin-block-start: 4px;
   color: var(--mx-blue);
   font-size: var(--orchestra-font-size-2xs);
@@ -296,6 +310,8 @@
 }
 .agents-empty :is(h2, h3, p) {
   margin: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
 }
@@ -308,6 +324,7 @@
   margin: 0;
 }
 .agents-filter-empty {
+  overflow-wrap: anywhere;
   padding-block: 20px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);

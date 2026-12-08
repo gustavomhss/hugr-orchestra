@@ -29,6 +29,7 @@
 }
 .cicd-dialog-form {
   display: flex;
+  min-inline-size: 0;
   min-block-size: 0;
   max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
@@ -38,6 +39,8 @@
 /* Mock `.mx-choice`. */
 .cicd-choice {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   gap: 9px;
   align-items: center;
   padding: 8px 10px;
@@ -51,7 +54,8 @@
 /* The app's reset zeroes input margins; the mock keeps the native checkbox margin. */
 .cicd-choice input {
   flex: none;
-  margin: 3px 3px 3px 4px;
+  margin-block: 3px;
+  margin-inline: 4px 3px;
   accent-color: var(--cicd-accent);
 }
 
@@ -66,16 +70,42 @@
   outline: 2px solid var(--mx-blue);
   outline-offset: -2px;
 }
+.mx-page[data-mx-page="cicd"] :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge, .mx-row .mx-btn) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .mx-page[data-mx-page="cicd"] .mx-card h3,
 .mx-page[data-mx-page="cicd"] .mx-card p,
 .mx-page[data-mx-page="cicd"] .mx-row strong {
+  min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+.mx-page[data-mx-page="cicd"] .mx-toolbar {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.mx-page[data-mx-page="cicd"] .mx-toolbar .mx-search {
+  flex: 1 1 180px;
+  min-inline-size: 0;
+}
+.mx-page[data-mx-page="cicd"] .mx-row {
+  flex-wrap: wrap;
 }
 .mx-page[data-mx-page="cicd"] .mx-search::placeholder {
   color: var(--mx-dim);
 }
 .cicd-dialog .mx-log {
+  max-inline-size: 100%;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   overflow-wrap: anywhere;
+}
+.mx-page[data-mx-page="cicd"] .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 6px;
 }
 .cicd-dialog .mx-log:focus-visible,
 .mx-page[data-mx-page="cicd"] .mx-search:focus-visible {

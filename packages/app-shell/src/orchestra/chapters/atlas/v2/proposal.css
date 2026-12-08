@@ -1,5 +1,7 @@
 .atp-context {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -18,6 +20,9 @@
   border-radius: var(--orchestra-radius-md);
 }
 .atp-context nav > button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   border: 1px solid transparent;
   background: transparent;
   color: var(--mx-dim);
@@ -51,10 +56,13 @@
   border-block-end: 1px solid var(--mx-line);
 }
 .atp-assumptions h2 {
+  overflow-wrap: anywhere;
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-emphasis);
   color: var(--mx-strong);
 }
 .atp-assumptions ul {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   padding-inline-start: 18px;
   color: var(--mx-dim);
@@ -69,12 +77,14 @@
 }
 .atp-elements {
   display: flex;
+  min-inline-size: 0;
   flex-direction: column;
   gap: 8px;
   align-self: start;
 }
 .atp-elements > button {
   display: flex;
+  min-inline-size: 0;
   align-items: flex-start;
   gap: 13px;
   padding: 18px 14px;
@@ -115,12 +125,14 @@
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-emphasis);
 }
 .atp-elements > button > .wf-ic {
+  flex: none;
   inline-size: 12px;
   block-size: 12px;
   margin-block-start: 5px;
   transform: rotate(-90deg);
 }
 .atp-status {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 400 var(--atv-meta) / 1.5 var(--mx-sans);
 }
@@ -139,11 +151,14 @@
   letter-spacing: -0.025em;
 }
 .atp-detail > p {
+  max-inline-size: 76ch;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xl);
   line-height: 1.8;
 }
 .atp-detail h3 {
+  overflow-wrap: anywhere;
   margin-block: 26px 14px;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-emphasis);
@@ -157,6 +172,8 @@
 }
 .atp-criteria li {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   gap: 10px;
   align-items: flex-start;
   color: var(--mx-strong);
@@ -175,6 +192,8 @@
 }
 .atp-relations button {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 9px;
   padding: 13px 0;
@@ -200,6 +219,8 @@
   font-weight: 500;
 }
 .atp-mapping {
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   margin-block: 14px;
   padding: 18px;
   border: 1px solid var(--mx-line);
@@ -229,6 +250,7 @@
   overflow-wrap: anywhere;
 }
 .atp-mapping p {
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.7;
@@ -279,6 +301,7 @@
   cursor: pointer;
 }
 .atp-confirm-criteria input {
+  flex: none;
   margin-block-start: 6px;
   accent-color: var(--mx-blue);
 }
@@ -291,6 +314,8 @@
     min-inline-size: 0;
     flex-direction: row;
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
     padding-block-end: 7px;
   }
   .atp-elements > button {
