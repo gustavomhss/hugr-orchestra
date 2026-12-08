@@ -1213,10 +1213,84 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
 .inbox-setting + .inbox-setting {
   border-block-start: 1px solid var(--mx-line);
 }
+.inbox-sources-dialog {
+  container: inbox-sources / inline-size;
+}
+[data-component="dialog-v2"] [data-slot="dialog-container"].inbox-sources-dialog {
+  inline-size: min(920px, calc(100vw - 32px));
+  max-inline-size: calc(100vw - 32px);
+}
+.inbox-source-workbench {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: start;
+  min-inline-size: 0;
+}
+.inbox-source-directory,
+.inbox-source-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  min-inline-size: 0;
+}
+.inbox-source-directory {
+  position: sticky;
+  inset-block-start: 8px;
+}
+.inbox-account-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.inbox-account-error > p {
+  flex: 1 1 160px;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .inbox-account-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  min-inline-size: 0;
+  gap: 6px;
+  max-block-size: min(430px, 48dvh);
+  padding: 3px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 4px;
+}
+.inbox-source-reader > .inbox-work-source {
+  min-inline-size: 0;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.inbox-sources-dialog .inbox-settings > section {
+  min-inline-size: 0;
+  padding: 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+}
+.inbox-sources-dialog .inbox-settings > section h3 {
+  font-family: var(--mx-emphasis);
+}
+@container inbox-sources (max-width: 650px) {
+  .inbox-source-workbench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .inbox-source-directory {
+    position: static;
+  }
+  .inbox-account-list {
+    max-block-size: min(230px, 32dvh);
+  }
 }
 .inbox-account-list button {
   display: grid;
