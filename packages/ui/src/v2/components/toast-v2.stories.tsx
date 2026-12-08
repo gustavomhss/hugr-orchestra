@@ -149,3 +149,28 @@ export const AllExamples = {
     </div>
   ),
 }
+
+export const LongPersistentNotification = {
+  render: () => (
+    <div>
+      <mod.ToastV2.Region />
+      <ButtonV2
+        onClick={() =>
+          mod.showToastV2({
+            title: "Workflow evidence available",
+            description: Array.from({ length: 20 }, (_, index) =>
+              `Step ${index + 1}: validation complete; evidence retained for inspection.`,
+            ).join("\n"),
+            persistent: true,
+            actions: [
+              { label: "Review complete evidence", onClick: "dismiss" },
+              { label: "Dismiss notification", variant: "secondary", onClick: "dismiss" },
+            ],
+          })
+        }
+      >
+        Show long notification
+      </ButtonV2>
+    </div>
+  ),
+}
