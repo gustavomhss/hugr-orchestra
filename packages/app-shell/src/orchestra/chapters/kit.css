@@ -169,6 +169,25 @@ html[data-color-scheme="light"] .mx-dialog {
     border-color var(--orchestra-duration-base) var(--orchestra-ease-out),
     box-shadow var(--orchestra-duration-base) var(--orchestra-ease-out);
 }
+/* Operational and configuration surfaces need a stable reading plane over any wallpaper.
+   Keep this treatment local: the shell, maps, canvas cards and existing dialog materials are unchanged. */
+.mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-mcp"],
+  [data-mx-page="orchestra-schedule"],
+  [data-mx-page="workspaces"],
+  [data-mx-page="orchestra-skills"],
+  [data-mx-page="orchestra-providers"]
+) .mx-grid > .mx-card,
+.mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-env"],
+  [data-mx-page="orchestra-shortcuts"],
+  [data-mx-page="orchestra-providers"]
+) .mx-table {
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
+}
 /* Cards are not links, so hover only firms the rim and lifts the shadow; nothing moves. */
 .mx-card:hover,
 .mx-card:focus-within {
