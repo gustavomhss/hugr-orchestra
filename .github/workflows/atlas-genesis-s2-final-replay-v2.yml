@@ -1,0 +1,91 @@
+name: Atlas Genesis S2 final replay gate v2
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-s2-final-replay-v2.yml
+      - script/atlas-genesis-s2-final-replay.py
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pinned native runtime
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout finite replay driver
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: recovery/atlas-genesis-stores-r1
+          path: recovery-driver
+          persist-credentials: false
+          sparse-checkout: script/atlas-genesis-s2-final-replay.py
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout exact S2 source archive
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: genesis-interfaces-resume
+          path: donor
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/archives/native-final-preparation-and-source-root.zip
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout activation custody
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 71913cee9fda0f5b865fdc5a3162c5137546a003
+          path: activation-repo
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/activation-20261129
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+
+      - name: Setup pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+
+      - name: Install isolated Atlas workspace
+        working-directory: modules/atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/fix-scip-types.mjs
+          bun -e "await import('@atlas/knowledge'); await import('@atlas/kernel'); console.log('ATLAS_WORKSPACE_OK')"
+
+      - name: Execute finite exact replay gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /workspace/scratch/7b5d6430f420
+          sudo chown -R "$(id -u):$(id -g)" /workspace
+          PREFIX=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          python3 recovery-driver/script/atlas-genesis-s2-final-replay.py \
+            --archive "$GITHUB_WORKSPACE/donor/$PREFIX/s2/archives/native-final-preparation-and-source-root.zip" \
+            --activation "$GITHUB_WORKSPACE/activation-repo/$PREFIX/integration/activation-20261129" \
+            --atlas-runtime "$GITHUB_WORKSPACE/modules/atlas" \
+            --out "$RUNNER_TEMP/atlas-genesis-s2-final-replay-v2"
+
+      - name: Upload replay evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-s2-final-replay-v2
+          path: ${{ runner.temp }}/atlas-genesis-s2-final-replay-v2
+          if-no-files-found: error
+          retention-days: 30
