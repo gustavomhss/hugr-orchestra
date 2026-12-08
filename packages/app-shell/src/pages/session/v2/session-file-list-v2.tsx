@@ -114,7 +114,7 @@ export function SessionFileListV2(props: {
                   style={{
                     position: "absolute",
                     top: "0",
-                    left: "0",
+                    "inset-inline-start": "0",
                     width: "100%",
                     height: `${item().size}px`,
                     transform: `translateY(${item().start}px)`,
@@ -129,7 +129,8 @@ export function SessionFileListV2(props: {
                     data-path={path}
                     data-selected={selected() ? "" : undefined}
                     data-highlighted={highlightedRow() ? "" : undefined}
-                    style="padding-left: 8px"
+                    style="padding-inline-start: 8px"
+                    title={path}
                     onFocus={() => setFocused(path)}
                     onBlur={() => setFocused(undefined)}
                     onClick={() => props.onFileClick(path)}
@@ -139,13 +140,13 @@ export function SessionFileListV2(props: {
                       <FileIcon node={{ path, type: "file" }} class="size-4 filetree-icon filetree-icon--color" />
                       <FileIcon node={{ path, type: "file" }} class="size-4 filetree-icon filetree-icon--mono" mono />
                     </span>
-                    <span class="flex min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap">
+                    <span data-slot="file-tree-v2-search-path" dir="ltr" class="flex min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap">
                       <Show when={directory()}>
                         {(value) => (
-                          <span class="text-12-medium text-text-muted truncate min-w-0 shrink">{value()}</span>
+                          <span class="text-12-medium text-text-muted truncate min-w-0 shrink"><bdi dir="auto">{value()}</bdi></span>
                         )}
                       </Show>
-                      <span class="text-12-medium text-text-base truncate min-w-0 shrink-0">{filename()}</span>
+                      <span data-slot="file-tree-v2-search-filename" class="text-12-medium text-text-base truncate min-w-0 max-w-full shrink-0"><bdi dir="auto">{filename()}</bdi></span>
                     </span>
                     <Show when={kind()}>
                       {(value) => (
