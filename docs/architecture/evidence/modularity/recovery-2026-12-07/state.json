@@ -1,0 +1,725 @@
+{
+  "format": 1,
+  "status": "ACTIVE_SCOPED_QUALIFICATION_AND_FINAL_INSTRUMENT_COMPLETION",
+  "task": "Frangonildo session recovery and modular closure",
+  "repository": "gustavomhss/hugr-orchestra",
+  "date": "2026-12-07",
+  "working": {
+    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "parents": [
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "APPROVAL_AND_PREDECESSOR_INSPECTION_FREEZE_PUBLISHED_SOURCE_AUTHORSHIP_PERMITTED_SCOPED_EVIDENCE_RETAINS_ACTUAL_IDENTITIES"
+  },
+  "originalIntegration": {
+    "branch": "modular-closure",
+    "commit": "70c6999891179bbdf1e2be843854d8d8f8e8c60c",
+    "unchanged": true
+  },
+  "completed": [
+    "Shared Toolkit source published and scoped Linux qualification passed",
+    "Unused SQLite workspace removed; generated lock integrated; retained adapters qualified",
+    "Six fixture corrections and three navigation/exercise documents published",
+    "Ten incoming Atlas dev paths preserved exactly",
+    "Distribution, hosted/source and Omni fixture qualifications passed",
+    "Backend product contract frozen before source authorship after independent review",
+    "Settings development and production: 8 cases each, zero retries or skipped cases; six R18 controls and exact restoration passed",
+    "Read-only artifact recovery verified both input ZIPs, required members and all 72 transport frames; no tests repeated",
+    "All 53 nominal retired-SQLite references in 13 files classified from 11 fully fetched, pinned bodies",
+    "Independent Backend skill/source review approved 132 paths (647 checks); two producer additions approved (58 checks)",
+    "Final Linux workflow identity contract frozen and independently reviewed before authorship",
+    "All 218 Backend Toolkit source writers independently approved and integrated; corrected pack-reader assertion includes a non-empty directory check",
+    "Latest dev reconciliation preserved 22 incoming Atlas paths; all 218 Backend source pins and the central contract verified after composition",
+    "Three missing research-index rows frozen, independently reviewed, inserted and published with exact inverse and unchanged destinations",
+    "Recovered A36 cache witness source template independently approved; actual bindings and Linux execution remain pending",
+    "Bounded positive-reader classification retained 42 campaign members, 423 Relay candidates and 78 already-scoped Backend research files",
+    "B2/B3/B4 passed in one Linux Actions run: generated lock, real producers, fresh-process determinism, independent installed bootstrap and foreign-workspace rejection",
+    "All six returned byte streams independently verified and published; prior 34 workspace and 1955 package lock records preserved",
+    "Five canonical Linux consumer requests independently reviewed against 25 exact test files and 12 runner controls",
+    "Original audio qualification logs recovered:45/45AAC bodies in actual Web and Desktop outputs; initial Desktop parser failure retained alongside corrected separate proof",
+    "Five B6 canonical Linux runs completed:224testspassed/1failed; all actual run/branch/source identities checked; canonical runtime control reader still pending",
+    "Atlas725 and AppShell268 nominal members classified and retained; original inventory binding and current AppShell drift explicitly preserved",
+    "B8 source helper independently reviewed; executable-script pin corrected,147metadata bindings verified; rebind/wrapper/runtime still pending",
+    "Preserved three additional incoming Atlas paths from dev84c448 with zero overlap; prior source/lock/derived bytes remained exact.",
+    "Second scanner diagnostic completed72actual observations; supported option restores only require-call records in these fixtures.",
+    "Minimal one-path scanner correction independently reviewed and published; original test assertions and first failure retained.",
+    "Fresh installed workflow source independently reviewed; exact3literal base rebind verified; runtime not launched."
+  ],
+  "pending": [
+    "Complete independently reviewed B5/B7-B11 scoped witnesses; original B6 scanner failure is corrected, current provenance and both affected typechecks passed, and the new canonical generator request passed all13 unchanged tests.",
+    "Preload-cache runtime hash witness after final source inputs settle",
+    "90-C complete current file and recovery classification",
+    "90-E real unfamiliar human exercise",
+    "Real authorized review of the concrete final protected-path set; recompute after all additions",
+    "Final complete cold Linux and fresh installed Linux gates; integration only after green",
+    "Integrate the two reviewed final qualification workflows before fixing the final candidate identity",
+    "Complete the explicit cross-version and recovery 90-B obligations separately from fresh installed coverage",
+    "Canonical Nix final-batch preparation, actual measurement/hash checkpoint/verify evidence and execution scope; preserve owner-held admission and all three tree-sitter probes"
+  ],
+  "environment": {
+    "localExecutor": "offline",
+    "repositoryAccess": "GitHub MCP",
+    "productExecution": "Linux GitHub Actions only",
+    "latestDiskJournalUpdated": false
+  },
+  "proposalB": {
+    "commit": "0e93a454313ed33d89ed390d1eb6eea100a3b43f",
+    "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+    "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+    "status": "COMPLETE_SOURCE_AND_DERIVED_BYTES_INTEGRATED_B5_TO_B11_PENDING",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "independentReviewCommit": "6c4347f7aa7c4586c0e6cdbd7c436e1f9553505a",
+    "sourceWriters": 218,
+    "extraReader": ".orchestra/skills/maestro-ownership/SKILL.md",
+    "productAndCentralPaths": 225,
+    "finalAuthorSource": "42afceb450cc4cd9423ecb45036b7ad20d07092a",
+    "integratedSource": {
+      "sha": "2137d652c8486396610f6a1973706d985e4f8bb8",
+      "tree": "2e4ecfc7f4ea62016804c83f55eedb4bd3006ce9",
+      "parent": "c1712fc9212ee333c1c6d767b79755419fb2e001",
+      "reviewSource": "42afceb450cc4cd9423ecb45036b7ad20d07092a",
+      "changedPaths": 218,
+      "centralPreserved": "c3ab897189be206cea064316fe71f071516c93bf",
+      "qualified": false
+    },
+    "authorManifest": {
+      "blob": "2c6facc897e08b24f4c98255c4767a337c612ac0",
+      "sha256": "6add95b46e21c01fc4ec1189cf4676f94b97b9c78adec5ac574abeab905d4fc1"
+    },
+    "authorElements": {
+      "blob": "1173c06d880f61cb66325c2ba1fd1b09595da18a",
+      "sha256": "06682625ec4080e6adb99ceff89b112c4e45c72ba23831313b86c0bb1aa4d32b"
+    }
+  },
+  "humanExercise": {
+    "path": "docs/architecture/evidence/modularity/cold-human-exercise.md",
+    "status": "PREPARED_NOT_RUN"
+  },
+  "latestQualification": {
+    "run": 47936074769,
+    "job": 147036920248,
+    "product": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "status": "PASS_B2_B3_B4",
+    "publishedExactBytes": "32df0b78768028b36204048ed806046f14362851",
+    "latestConsumerRuns": "toolkit-product-consumer-linux-first-attempt.json",
+    "consumerStatus": "ORIGINAL_FAILURE_PRESERVED_AND_REPLACEMENT_PRODUCT_13_PASS_ON_ACTUAL_P525",
+    "canonicalControlReader": {
+      "run": 47948027536,
+      "job": 147078504954,
+      "step": 14,
+      "readerBlob": "cd8bac627ec0e5e56d8648c20c47f5f592f69412",
+      "status": "PASS_FOR_FIVE_ORIGINAL_ATTEMPT1_LOGS",
+      "receiptBlob": "710a5db7e6ee1c513c511af8dad99a007663d0ea"
+    },
+    "correctedProducer": {
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "qualification": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+      "run": 47952068347,
+      "job": 147092446663,
+      "attempt": 1,
+      "pass": 13,
+      "fail": 0,
+      "expectCalls": 95,
+      "files": 2,
+      "receiptBlob": "79dce6e0188e24bb394e360af668d667e3eaf2ca"
+    }
+  },
+  "artifactRecovery": {
+    "status": "PASS_READ_ONLY_RECOVERY",
+    "qualificationCommit": "6edf0161fd95858f6435e4f7fd87bd55e4e5a52b",
+    "run": 47924879748,
+    "job": 146997406862,
+    "productExecution": false,
+    "allFramesVerified": true
+  },
+  "sqliteReaders": {
+    "status": "CLASSIFIED_AT_MEASURED_P",
+    "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "occurrences": 53,
+    "files": 13,
+    "unclassified": 0
+  },
+  "backendSourceCheckpoints": {
+    "frozenProductContract": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "skills132": {
+      "commit": "031b552d4cda89b8daa2fc3f9199ea4de5caeec4",
+      "tree": "e5ab6e872bce3cd799a4b928be97650a9a5217ac",
+      "review": "ff210381ceb10dd3e866e1f9e91822133932388e",
+      "checks": 647
+    },
+    "producers2": {
+      "commit": "c2265991af0b931a73b01b9b1be14f2861b1a0a0",
+      "tree": "d4a642b7bd8d19a6e594302f40b262f5d46002e8",
+      "review": "34e2f0ce64c1590ba173788db47ee367d50efe2f",
+      "checks": 58
+    },
+    "source82": {
+      "commit": "7ed79593758f3356946dfdbaaab754c8b4c14e3d",
+      "tree": "20320b5c14fd2b2d945e7a0b4f41450ddbcc9604",
+      "status": "SUPERSEDED_REVIEW_ONLY_NOT_PUBLISHED"
+    },
+    "sourceReviewOnly": true,
+    "noDerivedOutputAuthored": false,
+    "core80": {
+      "review": "06638e8b28b979575d22b733f51d579f65702e08",
+      "blob": "2fe68b6c07ba15b30761753182ea36f78446a3e1",
+      "checks": 360,
+      "status": "APPROVED_CORRECTED_SOURCE"
+    },
+    "generation4": {
+      "source": "42afceb450cc4cd9423ecb45036b7ad20d07092a",
+      "review": "6d6100ae2942d637a543930c47f26cc3b1b07a1d",
+      "blob": "5bead7f9d53a696f9295fb00805a04768330c127",
+      "checks": 273,
+      "status": "APPROVED_SOURCE_RUNTIME_NOT_RUN"
+    },
+    "derived": {
+      "commit": "32df0b78768028b36204048ed806046f14362851",
+      "tree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+      "run": 47936074769,
+      "job": 147036920248,
+      "generatedFiles": 6,
+      "sha256AndGitBlobsVerified": true
+    }
+  },
+  "historyInventory": {
+    "product": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "currentCandidates": 8045,
+    "currentNominalUnscoped": 3440,
+    "semanticClassificationComplete": false,
+    "archivalRemoval": false,
+    "externalRestoreVerified": false,
+    "boundedNominalClassifications": {
+      "campaign": 42,
+      "relay": 423,
+      "atlasDocs": 725,
+      "appShell": 268,
+      "classified": 1458,
+      "remaining": 1982
+    },
+    "backendResearchAlreadyScoped": 78,
+    "classificationIsSourceOnly": true
+  },
+  "finalWorkflowFreeze": {
+    "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
+    "tree": "08b0adb458dcf949fe8f328df8d6b60fc4a933a8",
+    "centralBlob": "c3ab897189be206cea064316fe71f071516c93bf",
+    "centralSha256": "b9754776b23158a1568d50f892d73158592398a30c27f38e138ec28eab82d5e1",
+    "writes": [
+      ".github/workflows/modular-final-cold-linux.yml",
+      ".github/workflows/modular-final-installed-linux.yml"
+    ],
+    "branches": [
+      "qualification-cold-linux",
+      "qualification-installed-linux"
+    ],
+    "independentReview": "Approved before publication; both new workflows must be part of final P before execution",
+    "finalRunsLaunched": false
+  },
+  "devReconciliation": {
+    "sha": "10c9f22a1837c43ab1d931201a3bb770454862fa",
+    "tree": "0178c13c90df7726560b0d7136c6cf5080acd7d8",
+    "parents": [
+      "2137d652c8486396610f6a1973706d985e4f8bb8",
+      "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+    ],
+    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+    "incomingPaths": 22,
+    "overlaps": 0
+  },
+  "navigationCorrection": {
+    "freeze": "06b91c1fbefb8ab34ff6868296903e3734040e13",
+    "source": "270c22c65c30bdfedb6ddd17fc81d63aa0da751c",
+    "reviewer": "/root",
+    "checks": 15,
+    "addedLines": 3,
+    "mode": "100644",
+    "status": "APPROVED_AND_PUBLISHED"
+  },
+  "cacheWitness": {
+    "source": "ce993ac640eb194b0b4d095fb38d6ff88ee11a7c",
+    "workflowBlob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+    "status": "SOURCE_TEMPLATE_APPROVED_FINAL_BINDING_AND_EXECUTION_PENDING"
+  },
+  "finalQualificationDependencies": {
+    "linuxCallerSigning": "Functional Linux target through unchanged canonical reusable workflows; original multi-platform planner unchanged",
+    "nix": "Canonical source-bound verify evidence required; no extracted substitute",
+    "ninetyB": "Original12asset data inspection frozen; full cross-version pair remains unratified until actual launcher/data evidence and separate lifecycle design review.",
+    "heavyRunsLaunched": false,
+    "protectedPaths": {
+      "changedPathsAtCurrentBase": [
+        "script/check-module-admission.ts",
+        "script/check-module-boundaries.ts",
+        "script/check-module-dependencies.ts",
+        "script/godfile.ts",
+        "script/spawn-allowlist.json",
+        "script/guards/rules/local-tests-escape.toml",
+        "script/guards/rules/protected-paths.toml"
+      ],
+      "freshStandaloneGuardDoesNotReadPrApproval": true,
+      "status": "BOUNDED_REAL_PR_APPROVAL_CONSUMPTION_FROZEN_SOURCE_AUTHORSHIP_PENDING",
+      "realHumanApprovalStillRequired": true,
+      "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+    }
+  },
+  "consumerRequests": {
+    "source": "32df0b78768028b36204048ed806046f14362851",
+    "review": "7380ad49534f51a6f816d55e05ac6feeaeaa67ee",
+    "requests": [
+      {
+        "key": "core18",
+        "sha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+        "branch": "ci-run-linux-mxdv48k7-201b53a",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "b1b164c870f4ddb652f1c701a661c5af8fab2244",
+        "requestBlob": "5785ba43fe3dff702e5ec3eef35a82ea34941a81",
+        "status": "ROOT_SCOPE_METADATA_VERIFIED",
+        "mode": "100644"
+      },
+      {
+        "key": "loopback",
+        "sha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+        "branch": "ci-run-linux-mxdv48k7-a3007ce",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "c3608548d9a46d32cac2c8c04dcbc26243b0229d",
+        "requestBlob": "db96cfe2573953dc53c5887d24d7a3736c47f533",
+        "status": "ROOT_SCOPE_METADATA_VERIFIED",
+        "mode": "100644"
+      },
+      {
+        "key": "maestro3",
+        "sha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+        "branch": "ci-run-linux-mxdv48k7-557b543",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "fb40f5483aecb46a8947f651bcb320913d2ae95f",
+        "requestBlob": "ab7f0dc039ad52b992ccdf7ad641efa906f6cac8",
+        "status": "ROOT_SCOPE_METADATA_VERIFIED",
+        "mode": "100644"
+      },
+      {
+        "key": "script1",
+        "sha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+        "branch": "ci-run-linux-mxdv48k7-70b102d",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "951fbc344d31417a5cdc7f943dc17689a384e95e",
+        "requestBlob": "7e70c8ee880c90078fce385570eca46f195fd6c8",
+        "status": "ROOT_SCOPE_METADATA_VERIFIED",
+        "mode": "100644"
+      },
+      {
+        "key": "product2",
+        "sha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+        "branch": "ci-run-linux-mxdv48k7-d570239",
+        "parent": "32df0b78768028b36204048ed806046f14362851",
+        "tree": "b0e8006e9a68bf7ae917527706c540d418547bf3",
+        "requestBlob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+        "status": "ROOT_SCOPE_METADATA_VERIFIED",
+        "mode": "100644"
+      }
+    ],
+    "status": "FOUR_ORIGINAL_CONSUMER_PASSES_ADMITTED_AND_NEW_PRODUCT_REQUEST_PASS",
+    "runs": [
+      {
+        "key": "core18",
+        "run": 47939350258,
+        "job": 147048399132,
+        "sha": "201b53ac7621759e8fd36ee5aa1e0cbba3a965bd",
+        "reportedTests": {
+          "pass": 174,
+          "fail": 0,
+          "expect": 897,
+          "files": 18
+        },
+        "conclusion": "success",
+        "controlValidation": "pass"
+      },
+      {
+        "key": "loopback",
+        "run": 47939353581,
+        "job": 147048410711,
+        "sha": "a3007cefd618ffc973001a88cfbecb8482298da6",
+        "reportedTests": {
+          "pass": 3,
+          "fail": 0,
+          "expect": 78,
+          "files": 1
+        },
+        "conclusion": "success",
+        "controlValidation": "pass"
+      },
+      {
+        "key": "maestro3",
+        "run": 47939356951,
+        "job": 147048420982,
+        "sha": "557b543aee127fc20e92ab95e4e637d2a95117b2",
+        "reportedTests": {
+          "pass": 31,
+          "fail": 0,
+          "expect": 280,
+          "files": 3
+        },
+        "conclusion": "success",
+        "controlValidation": "not applicable"
+      },
+      {
+        "key": "script1",
+        "run": 47939358935,
+        "job": 147048427693,
+        "sha": "70b102d7c5ba4916fc0a396dbd895a0fa6b64558",
+        "reportedTests": {
+          "pass": 4,
+          "fail": 0,
+          "expect": 7,
+          "files": 1
+        },
+        "conclusion": "success",
+        "controlValidation": "NOT_REQUIRED_BY_CANONICAL_PRELOAD_APPLICABILITY"
+      },
+      {
+        "key": "product2",
+        "run": 47939365100,
+        "job": 147048447978,
+        "sha": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+        "reportedTests": {
+          "pass": 12,
+          "fail": 1,
+          "expect": 91,
+          "files": 2
+        },
+        "conclusion": "failure",
+        "controlValidation": "NOT_REQUIRED_BY_CANONICAL_PRELOAD_APPLICABILITY"
+      }
+    ],
+    "receipt": "toolkit-product-consumer-linux-first-attempt.json",
+    "totals": {
+      "pass": 224,
+      "fail": 1,
+      "expectCalls": 1353,
+      "selectedFiles": 25
+    },
+    "canonicalReader": {
+      "run": 47948027536,
+      "job": 147078504954,
+      "attempt": 1,
+      "step": 14,
+      "status": "PASS",
+      "receipt": "toolkit-b6-original-reader-linux.json",
+      "testsRerun": false,
+      "originalProductFailurePreserved": true
+    },
+    "recovery": {
+      "id": 47952068347,
+      "attempt": 1,
+      "job": 147092446663,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47952068347",
+      "headSha": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+      "headBranch": "ci-run-linux-mxdy4bbu-058a3c9",
+      "path": ".github/workflows/test-ci.yml",
+      "event": "push",
+      "conclusion": "success",
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "report": {
+        "pass": 13,
+        "fail": 0,
+        "expectCalls": 95,
+        "files": 2,
+        "milliseconds": 333,
+        "allOriginalDeclarationsObserved": true,
+        "cases": [
+          {
+            "name": "strict data projection > rejects accessors and toJSON without invoking them",
+            "milliseconds": 1.19
+          },
+          {
+            "name": "strict data projection > rejects values that would be lost or changed by JSON",
+            "milliseconds": 0.25
+          },
+          {
+            "name": "strict data projection > rejects cycles but accepts repeated noncyclic data",
+            "milliseconds": 0.16
+          },
+          {
+            "name": "strict data projection > computed keys roundtrip as own data without changing the prototype",
+            "milliseconds": 1.23
+          },
+          {
+            "name": "strict data projection > keeps shared objects by reference and accepts a future valid catalog entry",
+            "milliseconds": 41.31
+          },
+          {
+            "name": "source-bound generation > uses Bun's value scan while ignoring strings, regexes, comments and erased types",
+            "milliseconds": 1.32
+          },
+          {
+            "name": "source-bound generation > rejects every nonliteral supported loader form before any source loads",
+            "milliseconds": 1.5
+          },
+          {
+            "name": "source-bound generation > audits the real value closure without following erased Core facade types",
+            "milliseconds": 37.32
+          },
+          {
+            "name": "source-bound generation > detects duplicate and missing source catalog entries",
+            "milliseconds": 19.26
+          },
+          {
+            "name": "source-bound generation > hashes actual untracked and changed bytes, including shared notice closure and lock",
+            "milliseconds": 133.09
+          },
+          {
+            "name": "source-bound generation > rejects source symlinks and a Core resolution in another checkout",
+            "milliseconds": 33.81
+          },
+          {
+            "name": "source-bound generation > enforces the nonexecutable output mode wherever the filesystem exposes executable bits",
+            "milliseconds": 4.55
+          },
+          {
+            "name": "source-bound generation > check mode leaves stale, missing and extra outputs unchanged",
+            "milliseconds": 6.29
+          }
+        ]
+      },
+      "receipt": "toolkit-canonical-product2-recovery-linux.json"
+    },
+    "qualifiedObservationTotals": {
+      "pass": 225,
+      "fail": 0,
+      "expectCalls": 1357,
+      "files": 25,
+      "sourceScope": "four original consumer requests plus the new repaired-source product request; historical first-attempt failure remains separately retained"
+    }
+  },
+  "audioRecovery": {
+    "receipt": "audio-emitted-linux-recovered.json",
+    "status": "ORIGINAL_LINUX_RESULTS_RECOVERED_WITH_INITIAL_DESKTOP_FAILURE_PRESERVED",
+    "product": "94fd7da087729bf0eafa57314fbb37223cf9041a",
+    "independentArchiveRehashThisPass": false
+  },
+  "b8Witness": {
+    "source": "45dbabe4d847f0fa6b5071dba13f6ca5fff9a48b",
+    "helperBlob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
+    "review": "SOURCE_APPROVED_REBIND_AND_WRAPPER_PENDING",
+    "runtime": "NOT_RUN"
+  },
+  "activeSourceIssue": {
+    "run": 47939365100,
+    "job": 147048447978,
+    "case": "source-bound generation > uses Bun's value scan while ignoring strings, regexes, comments and erased types",
+    "test": "modules/backend-toolkit/test/generation.test.ts",
+    "implementation": "modules/backend-toolkit/script/generate.ts",
+    "message": "projection:unmatched-loader:require-call",
+    "status": "CLOSED_BY_SOURCE_FIX_AND_NEW_CANONICAL_13_PASS_RUN",
+    "retries": 0,
+    "testAssertionsChanged": false,
+    "correction": {
+      "commit": "6abfe2213ec734f860174075da3e924512a34cce",
+      "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "reviewBlob": "5d5c0c37d1ecf36b9bcd9874e2160a8eaeb0843e"
+    },
+    "resolution": {
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "run": 47952068347,
+      "job": 147092446663,
+      "pass": 13,
+      "fail": 0,
+      "expectCalls": 95,
+      "originalFailureRetained": true
+    }
+  },
+  "latestScannerDiagnostic": {
+    "run": 47945738470,
+    "job": 147070618684,
+    "attempt": 1,
+    "observations": 72,
+    "status": "DIAGNOSTIC_COMPLETE",
+    "product": "32df0b78768028b36204048ed806046f14362851"
+  },
+  "narrowRecovery": {
+    "qualification": {
+      "commit": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+      "tree": "d7e80baa63820e3d56c067e3b93fd7b13f2ceb6f",
+      "branch": "modular-toolkit-typecheck",
+      "trigger": "push",
+      "branchAbsentAtAuthorReadback": true,
+      "delta": [
+        {
+          "path": ".github/workflows/modular-toolkit-product-render.yml",
+          "action": "add",
+          "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+          "mode": "100644"
+        }
+      ]
+    },
+    "sourceReviewed": true,
+    "workflow": {
+      "path": ".github/workflows/modular-toolkit-product-render.yml",
+      "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+      "sha256": "fed7bd19cf7fae26c6536405b7d24b66b9e3e0d232fdf996a2d429f6218a34aa",
+      "bytes": 33262
+    },
+    "helper": {
+      "runtimePath": "RUNNER_TEMP/toolkit-product-render-driver.mjs",
+      "blob": "8ae5c7aa70bf443ee405f8bd1e9802d3033c6e41",
+      "sha256": "b0bae26e2e0cb5913cd78637a0ad18d4fe78ae0328ac3ac2208a7216008c8185",
+      "bytes": 22329,
+      "payloadChunks": 3,
+      "materializedMode": "0600",
+      "canonicalBaseBlob": "452573b766b631cee71ad1e1ed4854af85523cc2"
+    },
+    "runtime": "PASS",
+    "derivedOutputsAdopted": true,
+    "run": {
+      "id": 47950692840,
+      "job": 147087683553,
+      "attempt": 1,
+      "conclusion": "success",
+      "artifactId": 16118284769
+    },
+    "publishedProduct": {
+      "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+      "parents": [
+        "798e6d5d7431b019504424d93a5a2b839907e90d"
+      ],
+      "branch": "modular-toolkit-shared",
+      "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+    },
+    "rootAdmissionBlob": "10151ece45dcedd1259fb09e67e66e2ca7bb45fc"
+  },
+  "devReconciliationHistory": [
+    {
+      "sha": "10c9f22a1837c43ab1d931201a3bb770454862fa",
+      "tree": "0178c13c90df7726560b0d7136c6cf5080acd7d8",
+      "parents": [
+        "2137d652c8486396610f6a1973706d985e4f8bb8",
+        "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+      ],
+      "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+      "incomingPaths": 22,
+      "overlaps": 0
+    },
+    {
+      "sha": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+      "tree": "2582125d9356b540e739b6fb8e4b91395cc312f9",
+      "parents": [
+        "32df0b78768028b36204048ed806046f14362851",
+        "84c4482e42757b04b9def1f91a82df098ced8209"
+      ],
+      "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "incomingPaths": 3,
+      "overlaps": 0
+    },
+    {
+      "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+      "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+      "parents": [
+        "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+        "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+      ],
+      "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "incomingPaths": 4,
+      "overlaps": 0,
+      "receipt": "incoming-native-map-dev-reconciliation.json",
+      "receiptBlob": "11ee37f4ab9d96bf39a4337a41f567c07ae684b9"
+    }
+  ],
+  "finalWorkflowSourceReviews": {
+    "installed": {
+      "sourceBlob": "72c198caa0598f485523e48550eb4154242d35e6",
+      "originalReview": "eb23bed2c3c230e5e07015848fd99f8b0939db5c",
+      "baseRebind": "EXACT_THREE_LITERAL_SUBSTITUTIONS_VERIFIED",
+      "runtime": "NOT_RUN"
+    },
+    "cold": {
+      "sourceBlob": "695cfb383d630c29e4ed961785800a4fcd786689",
+      "originalReview": "b8a901f87eeebc728eac1da7b6033e5ca70ac161",
+      "rebindReview": "baa70f6fe5a658bf327de857517671f99c4c5d3c",
+      "status": "ROOT_SOURCE_AND_EXACT_REBIND_REVIEW_PASSED",
+      "runtime": "NOT_RUN"
+    }
+  },
+  "narrowRecoveryHistory": [
+    {
+      "qualification": {
+        "sha": "f864d3d7847092720d6ac207bc371917057e3a46",
+        "tree": "d911bbcd7e5c36689b46109bbb7cee750d36f878",
+        "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+        "branch": "modular-toolkit-render",
+        "path": ".github/workflows/modular-toolkit-product-render.yml",
+        "blob": "f9577ff27d0d8ce8412764c1a47035fa67ce9d21",
+        "sha256": "b44ada3b57244ec6e24e78f6e968fb6d9319638802bf9c54dbe773b7eb5273a2",
+        "bytes": 54387
+      },
+      "sourceReviewed": true,
+      "runtime": "FAIL_PRODUCT_TYPECHECK_TS5097",
+      "run": {
+        "id": 47948027536,
+        "job": 147078504954,
+        "attempt": 1,
+        "conclusion": "failure",
+        "artifactId": 16117127217
+      },
+      "diagnosticOutputsAdopted": false,
+      "successfulStages": [
+        "frozen install and lock fingerprint",
+        "first real projection render",
+        "second fresh-process real projection render",
+        "projection --check",
+        "skill inventory --check",
+        "Core package typecheck",
+        "original B6 canonical evidence reader"
+      ],
+      "failure": {
+        "stage": "Backend Toolkit package typecheck",
+        "code": "TS5097",
+        "file": "packages/core/src/omni.ts",
+        "line": 1,
+        "message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+        "repair": "Minimal existing Toolkit tsconfig writer under independent review; then repeat affected narrow qualification on new source."
+      }
+    }
+  ],
+  "typecheckCorrection": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "sourceReviewBlob": "d251126a592f630ac1550eda98b6a4e7929b1d82",
+    "option": "allowImportingTsExtensions:true",
+    "actualRuntime": "PASS_BOTH_PACKAGE_TYPECHECKS"
+  },
+  "approvalInspectionFreeze": {
+    "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "central": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "independentReview": "07574c5bad67f319ec2111388b150fac06a4e423",
+    "guardSource": "AUTHORSHIP_PENDING",
+    "preflightSource": "AUTHORSHIP_IN_PROGRESS",
+    "runtime": "NOT_RUN"
+  },
+  "b9Witness": {
+    "source": "b667af8ab03ae4bd2762f420897be79afd06dc13",
+    "helper": "48ddc0c367ec737c29a8b4ce6a8627fda13d020a",
+    "review": "ROOT_READ_MAIN_WORKER_RESOLVER_BINDINGS_IN_PROGRESS_FIXES_REQUIRED",
+    "findings": [
+      "Canonical full guard fails before graph collection while seven protected-path approvals remain genuinely pending; retain failure and full gate while separating independent diagnostic collection.",
+      "New physical self-cycles are reported but not rejected by the comparator; extend existing no-new-cycle obligation to selfEdges before approval."
+    ],
+    "runtime": "NOT_RUN"
+  },
+  "b10Witness": {
+    "source": "bcd455ccef122c9f9bb68a1849d8c5eedd7aac9a",
+    "helper": "93604aa1b2a42bca856902bbb7659fa775b61f54",
+    "review": "69486acc24314346dc4451059b839269d6392b9e",
+    "status": "SOURCE_AND_INCOMING_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
+    "runtime": "NOT_RUN"
+  }
+}

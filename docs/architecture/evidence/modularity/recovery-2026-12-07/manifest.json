@@ -1,17 +1,16 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
-    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
     "parents": [
-      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
-      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
     ],
     "branch": "modular-toolkit-shared",
     "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
-    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "INCOMING_NATIVE_MAP_FIXES_PRESERVED_TOOLKIT_SCOPED_EVIDENCE_RETAINS_ORIGINAL_SOURCE"
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "APPROVAL_AND_PREDECESSOR_INSPECTION_FREEZE_PUBLISHED_SOURCE_AUTHORSHIP_PERMITTED_SCOPED_EVIDENCE_RETAINS_ACTUAL_IDENTITIES"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -319,6 +318,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/sqlite-nominal-readers.json",
       "sha256": "4c6d56e4936ed024fcefede6c063e56c07dfcaa2597b8ddfc471f7ad9eb104bc",
       "bytes": 25423
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
+      "sha256": "0102cddf4beb14a8b66ed348501137b2a2a1ef319a80fc7c567b0e0e8cf6c66c",
+      "bytes": 30171
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b6-original-reader-linux.json",
