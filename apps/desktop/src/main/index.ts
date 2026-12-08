@@ -86,7 +86,7 @@ const startup = { windowsRestored: false, windows: undefined as typeof import(".
 
 const deepLinks = createDeepLinkDelivery(process.argv, (target, urls) => {
   const win = BrowserWindow.getAllWindows().find((window) => window.webContents.id === target)
-  if (win && !win.isDestroyed()) startup.windows?.sendDeepLinks(win, urls)
+  return !!win && startup.windows?.sendDeepLinks(win, urls) === true
 })
 
 function useEnvProxy() {
@@ -267,7 +267,7 @@ const main = Effect.gen(function* () {
   app.on("second-instance", (_event: Event, argv: string[]) => {
     const urls = argv.filter((arg: string) => arg.startsWith("orchestra://"))
     if (urls.length) {
-      logger.log("deep link received via second-instance", { urls })
+      logger.log("deep link received via second-instance", { count: urls.length })
       emitDeepLinks(urls)
     }
     const windows = startup.windows
@@ -282,14 +282,15 @@ const main = Effect.gen(function* () {
 
   app.on("open-url", (event: Event, url: string) => {
     event.preventDefault()
-    logger.log("deep link received via open-url", { url })
+    logger.log("deep link received via open-url")
     emitDeepLinks([url])
   })
   app.on("browser-window-created", (_event, win) => {
     const id = win.webContents.id
-    win.webContents.on("did-start-navigation", (_event, _url, _inPlace, mainFrame) => {
-      if (mainFrame) deepLinks.pause(id)
+    win.webContents.on("did-start-navigation", (_event, _url, inPlace, mainFrame) => {
+      if (mainFrame && !inPlace) deepLinks.pause(id)
     })
+    win.webContents.on("render-process-gone", () => deepLinks.pause(id))
     win.on("closed", () => deepLinks.pause(id))
   })
 
