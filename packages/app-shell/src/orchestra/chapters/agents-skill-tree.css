@@ -14,6 +14,7 @@
 .agent-skill-browser-head {
   display: grid;
   gap: 6px;
+  min-inline-size: 0;
 }
 .agent-skill-toolbar {
   display: flex;
@@ -56,7 +57,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+  font: 600 var(--orchestra-font-size-sm) / 1.5 var(--mx-emphasis);
 }
 .agent-skill-count {
   display: inline-flex;
@@ -70,6 +71,7 @@
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
   font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
 }
 .agent-skill-list,
 .agent-skill-children {
@@ -105,6 +107,7 @@
   color: var(--mx-strong);
   cursor: pointer;
   list-style: none;
+  line-height: 1.5;
 }
 .agent-skill-summary::-webkit-details-marker {
   display: none;
@@ -137,7 +140,7 @@
 }
 .agent-skill-label strong {
   color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-md) / 1.5 var(--mx-sans);
+  font: 600 var(--orchestra-font-size-md) / 1.45 var(--mx-emphasis);
   overflow-wrap: anywhere;
 }
 .agent-skill-preview {
@@ -183,6 +186,7 @@
   font: var(--orchestra-font-size-sm) / 1.65 var(--mx-sans);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+  line-height: 1.7;
 }
 .agent-skill-condition {
   padding: 10px 12px;
@@ -202,6 +206,7 @@
   min-inline-size: 0;
   margin: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .agent-skill-location code {
   font: var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
@@ -215,12 +220,14 @@
 .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary {
   padding: var(--agent-skill-row-space) 10px;
   border-radius: var(--orchestra-radius-sm);
+  min-inline-size: 0;
 }
 .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary .agent-skill-symbol {
   inline-size: 16px;
   block-size: 16px;
   background: transparent;
   color: var(--mx-dim);
+  flex: none;
 }
 .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-content {
   padding: 0 10px 14px;
