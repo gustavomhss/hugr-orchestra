@@ -279,6 +279,7 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   inside the reading column. A code copy control mounts exactly one icon for idle, success or failure,
   retains the same frame, and cannot intercept clicks while invisible. Session title and brief resolve
   their own direction, as does the Composer placeholder, without flipping the surrounding layout.
+  The desktop brief aligns to the conversation's leading edge even when its authored text runs in the opposite direction.
   Timeline fades yield to keyboard focus. Error copy controls, attachments, diagnostic locations and task labels use
   direction-aware spacing. Long diagnostic text and question labels wrap without compressing their icons.
   The Read inspection card uses its own available width for the metadata grid. Question and permission
@@ -535,7 +536,11 @@ explicit disclosure. A short display name never replaces an object's full identi
 
 Overview, guided paths, proposals and query workspaces share the frame gutter. Secondary reading groups
 use the existing 24px section rhythm, with 12px path/status metadata. Discovery headings use the shared
-font-size roles and adapt to the Atlas container. Scrollable step and proposal navigation draws focus inside
+font-size roles and adapt to the Atlas container. Genesis evidence labels take at most 42% of the metadata grid;
+its compact layout stacks labels over values. Question actions and answer details wrap without reducing checkbox size.
+Screens use adaptive directory columns with a 200px preferred minimum, a full-width empty state, and bounded scrolling.
+The perspective bar retains horizontal navigation, but no individual translated label exceeds its visible width.
+Scrollable step and proposal navigation draws focus inside
 the selected row's bounds. Result recovery keeps search focus and the investigation identity; an empty
 fact collection offers no filter reset until a filter is active.
 
