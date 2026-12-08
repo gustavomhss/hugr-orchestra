@@ -1,0 +1,37 @@
+
+// Audit-only scratch extension. The production adapter is exercised using the scripted SDK seam.
+test("ATLAS_FORENSIC: changed step context with no new user message never opens the SDK", async () => {
+  const stored: { value: unknown } = { value: undefined }
+  const state = {
+    get: Effect.sync(() => stored.value),
+    update: (fn: (value: unknown) => unknown) => Effect.sync(() => void (stored.value = fn(stored.value))),
+  }
+  const history = [user("msg_audit_relay", "Execute approved workflow")] as unknown as ExecutionHost.Turn["history"]
+  const submitted: unknown[] = []
+  during = async (options) => {
+    submitted.push(await options.hooks?.UserPromptSubmit?.[0]?.hooks[0]?.(
+      { hook_event_name: "UserPromptSubmit", prompt: "Go", session_id: "claude-1", transcript_path: "", cwd: "/project" } as HookInput,
+      undefined, { signal: new AbortController().signal },
+    ))
+  }
+  script = [done]
+  const before = calls.length
+  await collect(turnOf({ context: ["AUDIT_STEP_A"], history, state }))
+  expect(calls.length - before).toBe(1)
+  expect(JSON.stringify(submitted)).toContain("AUDIT_STEP_A")
+  const firstState = JSON.stringify(stored.value)
+  const skipped = await collect(turnOf({ context: ["AUDIT_STEP_B"], history, state }))
+  expect(calls.length - before).toBe(1)
+  expect(JSON.stringify(stored.value)).toBe(firstState)
+  expect(JSON.stringify(submitted)).not.toContain("AUDIT_STEP_B")
+  expect(skipped.map((event) => event.type)).toEqual(["step-start", "step-finish"])
+  expect(skipped.at(-1)).toMatchObject({ reason: "stop" })
+  await collect(turnOf({ context: ["AUDIT_STEP_B"], history: [...history, user("msg_audit_new", "Next")] as ExecutionHost.Turn["history"], state }))
+  expect(calls.length - before).toBe(2)
+  expect(JSON.stringify(submitted)).toContain("AUDIT_STEP_B")
+  console.log("ATLAS_FORENSIC_HOSTED=" + JSON.stringify({
+    synthetic: true, provider: "scripted Claude SDK", firstQuery: true, changedContextNoNewInputQuery: false,
+    changedContextNoNewInputStepFinish: "stop", unchangedDeliveryState: true,
+    newInputQuery: true, stepBDeliveredWithNewInput: true, realExternalModelCalls: 0
+  }))
+})
