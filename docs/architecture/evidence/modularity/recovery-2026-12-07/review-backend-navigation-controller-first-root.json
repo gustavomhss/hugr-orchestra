@@ -1,0 +1,277 @@
+{
+  "format": 1,
+  "status": "FIRST_BACKEND_PRODUCER_CONTROLLER_REVIEW_BLOCKED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": "Static independent root reading only; no controller or product execution",
+  "controller": {
+    "bytes": 62055,
+    "sha256": "1e9e87e09a5047eb6c0888b3e6f22739f3eeaab06c85259d0b77c69141d32d6b",
+    "blob": "dc08b8b0d8fa95c202f9ac4911db4e96a5fe521d"
+  },
+  "runtimeConfig": {
+    "bytes": 12639,
+    "sha256": "44c735e111b37f4057dbbdf15b5be6592cef722839080f303933936fa6fdb249",
+    "blob": "cdb1ee82685f24e7dfefc841d4625b49244d124d"
+  },
+  "source": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+  "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+  "completeControllerRead": {
+    "bytes": 62055,
+    "lines": 1168,
+    "sections": [
+      {
+        "name": "Failure",
+        "line": 34
+      },
+      {
+        "name": "need",
+        "line": 38
+      },
+      {
+        "name": "tick",
+        "line": 42
+      },
+      {
+        "name": "alarm_handler",
+        "line": 46
+      },
+      {
+        "name": "cancel_handler",
+        "line": 49
+      },
+      {
+        "name": "arm",
+        "line": 52
+      },
+      {
+        "name": "phase",
+        "line": 60
+      },
+      {
+        "name": "reject_constant",
+        "line": 69
+      },
+      {
+        "name": "unique_pairs",
+        "line": 72
+      },
+      {
+        "name": "finite_float",
+        "line": 79
+      },
+      {
+        "name": "strict_json",
+        "line": 84
+      },
+      {
+        "name": "packed",
+        "line": 93
+      },
+      {
+        "name": "identity",
+        "line": 97
+      },
+      {
+        "name": "is_sha",
+        "line": 101
+      },
+      {
+        "name": "integer",
+        "line": 104
+      },
+      {
+        "name": "safe_name",
+        "line": 107
+      },
+      {
+        "name": "read_regular",
+        "line": 110
+      },
+      {
+        "name": "atomic",
+        "line": 134
+      },
+      {
+        "name": "owned_json",
+        "line": 155
+      },
+      {
+        "name": "record_failure",
+        "line": 158
+      },
+      {
+        "name": "runtime_identity",
+        "line": 163
+      },
+      {
+        "name": "own",
+        "line": 173
+      },
+      {
+        "name": "process_environment",
+        "line": 255
+      },
+      {
+        "name": "process_record",
+        "line": 262
+      },
+      {
+        "name": "members",
+        "line": 271
+      },
+      {
+        "name": "journal",
+        "line": 287
+      },
+      {
+        "name": "stop_group",
+        "line": 290
+      },
+      {
+        "name": "execute",
+        "line": 306
+      },
+      {
+        "name": "git",
+        "line": 395
+      },
+      {
+        "name": "path_in_checkout",
+        "line": 400
+      },
+      {
+        "name": "tree_entries",
+        "line": 412
+      },
+      {
+        "name": "physical",
+        "line": 444
+      },
+      {
+        "name": "checkout_snapshot",
+        "line": 483
+      },
+      {
+        "name": "git_metadata",
+        "line": 514
+      },
+      {
+        "name": "metadata_equal",
+        "line": 533
+      },
+      {
+        "name": "graph",
+        "line": 539
+      },
+      {
+        "name": "NoRedirect",
+        "line": 561
+      },
+      {
+        "name": "api_get",
+        "line": 565
+      },
+      {
+        "name": "api_identity",
+        "line": 585
+      },
+      {
+        "name": "registry_inverse",
+        "line": 627
+      },
+      {
+        "name": "readme_inverse",
+        "line": 639
+      },
+      {
+        "name": "toolchains",
+        "line": 656
+      },
+      {
+        "name": "check_first",
+        "line": 670
+      },
+      {
+        "name": "check_commands",
+        "line": 675
+      },
+      {
+        "name": "commands_pass",
+        "line": 689
+      },
+      {
+        "name": "check_state",
+        "line": 695
+      },
+      {
+        "name": "arm_record",
+        "line": 724
+      },
+      {
+        "name": "run",
+        "line": 729
+      },
+      {
+        "name": "ensure_temp_directory",
+        "line": 822
+      },
+      {
+        "name": "check_baseline",
+        "line": 830
+      },
+      {
+        "name": "restore_readme",
+        "line": 856
+      },
+      {
+        "name": "remaining_children",
+        "line": 881
+      },
+      {
+        "name": "cleanup_population",
+        "line": 895
+      },
+      {
+        "name": "emit",
+        "line": 944
+      },
+      {
+        "name": "finalize",
+        "line": 968
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "FINALIZER_CLEANUP_AND_PROJECTION_RESERVE",
+      "status": "BLOCKING",
+      "source": "finalize, cleanup_population, tick",
+      "assessment": "Finalizer graph/tree walk/physical checkout/Git metadata verification may consume the entire absolute deadline. Then cleanup_population's tick rejects immediately, leaving no time for mandatory owned cleanup or projection.",
+      "required": "Allocate explicit remaining deadlines for verification, removal and public projection inside the unchanged360-second total and60-second finalizer reserve."
+    },
+    {
+      "id": "TERMINAL_FIRST_FAILURE_AT_MAIN_DEADLINE",
+      "status": "BLOCKING",
+      "source": "run finally/save, atomic, tick",
+      "assessment": "If the main300-second work deadline expires, save in finally still calls atomic/tick under the expired deadline. A first failure may not reach durable state and can be replaced by a boot failure.",
+      "required": "Preserve closed first-failure/command state in a tightly bounded terminal bookkeeping path inside the already reserved finalizer time, without allowing more producer work or late success."
+    }
+  ],
+  "positiveObservations": [
+    "Only the two frozen canonical producer commands, no test/build or manual README rendering.",
+    "Exact registry and generated README inverse plus one-row restriction.",
+    "All tracked physical bytes/modes checked; real Git index/HEAD/refs/status/untracked compared.",
+    "Owned child process groups journaled and cleaned; output is bounded and subprocess raw output is not published.",
+    "Generated README is restored to the exact original through a fresh independent finalizer; no broad Git reset or unknown-path removal.",
+    "Actual source graph/API identities and Linux/toolchain checks precede producer invocation."
+  ],
+  "pending": [
+    "Revised controller and complete old/new inverse",
+    "Root binding of all45 configuration source inputs/34 aliases",
+    "Actual Q single-parent/single-writer/workflow materialization review",
+    "Source review retention before any ref/run"
+  ],
+  "productSourceApprovalUnchanged": true,
+  "workingRefMoved": false,
+  "qualificationRunStarted": false
+}

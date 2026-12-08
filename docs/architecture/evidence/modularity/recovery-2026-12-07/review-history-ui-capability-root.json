@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "status": "ROOT_EXACT_ORIGINAL_UNION_ADMISSION",
+  "priorClassified": 2705,
+  "added": 113,
+  "classifiedAfter": 2818,
+  "remainingAfter": 622,
+  "allOriginalAndCurrentBindings": 226,
+  "disjoint": true,
+  "allRetained": true,
+  "sourceTarget": "35797b320201efbb64230f08e948b61a736e0a21",
+  "receipts": [
+    {
+      "name": "census-90c-capability-assets.json",
+      "paths": 38,
+      "blob": "7d4c76e740b6e39406102c0c8a960b9243d6c85c",
+      "carrier": "098c0fdeabaeb4421686e5cd3b16047044d22ee1",
+      "tree": "7b55c6567c72110bfac1843fdd2cffcf5b482bb8"
+    },
+    {
+      "name": "history-specs-ui-classification.json",
+      "paths": 75,
+      "blob": "2abfa9dc4d129350ea24c905a7beb490e5eb8cd8",
+      "carrier": "b18d5f0ae5cb0f91a2e2c9e7e4b8fc93a1d25582",
+      "tree": "90a0ff6dfabb8f5f3eb410e789a3c196b1eae76c"
+    }
+  ],
+  "metadataOnly": 37,
+  "limits": [
+    "This admits113 original-inventory paths; it is not a whole-current-tree or runtime qualification.",
+    "37 UI image bodies remain metadata-only. Their exact immutable Git objects/modes/sizes match both trees; no new SHA256 was assigned or visual correctness claimed.",
+    "Capability source-qualified catalog entries remain distinct from runtime/seat availability."
+  ]
+}

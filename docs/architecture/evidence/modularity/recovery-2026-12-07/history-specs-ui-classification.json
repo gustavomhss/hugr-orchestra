@@ -1,0 +1,4436 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-nominal-source-classification",
+  "status": "BOUNDED_CLASSIFICATION_COMPLETE_RETAIN_ALL",
+  "repository": "gustavomhss/hugr-orchestra",
+  "slice": "docs/specs one-box, orchestra-visual and projects-board; 75 disjoint original nominal candidates",
+  "originalInventory": {
+    "blob": "1e9211053eb1f16ee42409ad06191d65269d2f35",
+    "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b",
+    "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "nominalUnscopedCandidates": 3440
+  },
+  "remainingAdmission": {
+    "bytes": 285015,
+    "sha256": "6b4df38eaf82b6e13dcc13fbdd61e42506f05dce58c43eae8fbbecdfd222a948",
+    "blob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+    "scope": "Exact rows from the 826-candidate remainder; no other docs/specs, prior Backend research or previously classified Atlas documents counted."
+  },
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "latestDevClaim": false
+  },
+  "treeBindings": {
+    "original": {
+      "label": "original",
+      "tree": "915624368f5182b80b0efcfc90fd6e3e1a4fe1fc",
+      "proof": [
+        {
+          "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+          "path": "docs",
+          "sha": "34a966af877de9a230924e4dd8ed8a0b8ae39692",
+          "mode": "040000"
+        },
+        {
+          "tree": "34a966af877de9a230924e4dd8ed8a0b8ae39692",
+          "path": "specs",
+          "sha": "915624368f5182b80b0efcfc90fd6e3e1a4fe1fc",
+          "mode": "040000"
+        }
+      ]
+    },
+    "current": {
+      "label": "current",
+      "tree": "09decd45cd8c0a548de6f1422c3c763fd79eb321",
+      "proof": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": "docs",
+          "sha": "00abfffa66afebff5dd214105028bc6d539440cb",
+          "mode": "040000"
+        },
+        {
+          "tree": "00abfffa66afebff5dd214105028bc6d539440cb",
+          "path": "specs",
+          "sha": "09decd45cd8c0a548de6f1422c3c763fd79eb321",
+          "mode": "040000"
+        }
+      ]
+    },
+    "recursiveTreeTruncated": false,
+    "allSelectedOriginalRowsBound": true,
+    "allSelectedCurrentEntriesBound": true
+  },
+  "population": {
+    "originalCandidates": 75,
+    "currentPresent": 75,
+    "originalExact": 75,
+    "changedFromOriginal": 0,
+    "originalBytes": 9623291,
+    "currentBytes": 9623291,
+    "textBodiesRead": 38,
+    "textBytesRead": 567434,
+    "binaryMetadataOnly": 37,
+    "binaryBytes": 9055857
+  },
+  "method": "All selected original/current path, Git blob, byte-size and mode bindings were checked against immutable Git trees. Complete UTF-8 bodies were rehashed and semantically inspected within the stated bounded read set. Binary objects stayed in Git and were classified through exact metadata and documented source references.",
+  "roleCounts": {
+    "frozen Inbox interface contract": 1,
+    "feature module design": 1,
+    "feature acceptance requirement catalog": 1,
+    "frozen design review iteration": 1,
+    "feature behavior specification": 1,
+    "dated implementation and acceptance campaign ledger": 1,
+    "dated closure and remaining-gates ledger": 1,
+    "historical Sources visual fixture capture": 20,
+    "historical capture reproduction source": 2,
+    "synthetic visual fixture entrypoint": 1,
+    "historical bounded acceptance or review receipt": 10,
+    "historical full-app synthetic-content capture": 4,
+    "historical QA execution ledger": 1,
+    "baseline-pinned QA story catalog": 1,
+    "historical isolated preview capture": 3,
+    "provider application configuration reference": 1,
+    "dated chapter scope decisions": 1,
+    "historical coverage reconciliation": 1,
+    "historical delivery and check ledger": 1,
+    "historical campaign recovery entry": 1,
+    "historical visual migration plan": 1,
+    "dated Relay implementation checkpoint": 1,
+    "historical Relay closure contract": 1,
+    "baseline-scoped Relay work plan": 1,
+    "historical verification handoff": 1,
+    "frozen feature interface and data contract": 1,
+    "dated visual acceptance receipt": 1,
+    "feature journey and acceptance story catalog": 1,
+    "mock catalog and canonical fixture data": 1,
+    "historical feature implementation plan": 1,
+    "feature documentation index": 1,
+    "historical visual acceptance image": 1,
+    "historical approved mock contact sheet": 9
+  },
+  "records": [
+    {
+      "path": "docs/specs/one-box/CONTRACT.md",
+      "original": {
+        "blob": "37325ec1658ad3cd43d66dc33a2743e82ad42e73",
+        "sha256": "38e3790e793131f35c0561cf0ea7462b4d1dd9e0234c959e4ceb1fb28eb52d57",
+        "bytes": 1824,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 1824,
+        "sha256": "38e3790e793131f35c0561cf0ea7462b4d1dd9e0234c959e4ceb1fb28eb52d57",
+        "blob": "37325ec1658ad3cd43d66dc33a2743e82ad42e73",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "frozen Inbox interface contract",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox contract"
+        },
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/DESIGN.md",
+          "line": 40,
+          "target": "docs/specs/one-box/CONTRACT.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 17,
+          "target": "docs/specs/one-box/CONTRACT.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/SPEC.md",
+          "line": 3,
+          "target": "docs/specs/one-box/CONTRACT.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/DESIGN.md",
+      "original": {
+        "blob": "3729cfba6589926ebe93f2db98689fe28dd2c28e",
+        "sha256": "67ea4e9ca935dbc1986833b548f6b5767419a3cfaa5919f15207b36385d9a34f",
+        "bytes": 6036,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 6036,
+        "sha256": "67ea4e9ca935dbc1986833b548f6b5767419a3cfaa5919f15207b36385d9a34f",
+        "blob": "3729cfba6589926ebe93f2db98689fe28dd2c28e",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "feature module design",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox — module design"
+        },
+        "headingObservations": [
+          {
+            "line": 7,
+            "text": "## What the module is"
+          },
+          {
+            "line": 13,
+            "text": "## Where it lives"
+          },
+          {
+            "line": 26,
+            "text": "## Decisions that are not left to an agent"
+          },
+          {
+            "line": 38,
+            "text": "## What is frozen"
+          },
+          {
+            "line": 42,
+            "text": "## What is out of this design"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 15,
+          "target": "docs/specs/one-box/DESIGN.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/REQUIREMENTS.md",
+      "original": {
+        "blob": "82a2619fee04c0fa807d426e74f85e6750420145",
+        "sha256": "41650092f48e31a813bc20fa27d8ea652a7fe393427fd0f9797be64a5ceb1641",
+        "bytes": 5889,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 5889,
+        "sha256": "41650092f48e31a813bc20fa27d8ea652a7fe393427fd0f9797be64a5ceb1641",
+        "blob": "82a2619fee04c0fa807d426e74f85e6750420145",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "feature acceptance requirement catalog",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox — requirements"
+        },
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 13,
+          "target": "docs/specs/one-box/REQUIREMENTS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 14,
+          "target": "docs/specs/one-box/REQUIREMENTS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 16,
+          "target": "docs/specs/one-box/REQUIREMENTS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 55,
+          "target": "docs/specs/one-box/REQUIREMENTS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/SPEC.md",
+          "line": 3,
+          "target": "docs/specs/one-box/REQUIREMENTS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 780,
+          "target": "docs/specs/one-box/REQUIREMENTS.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/REVIEW.md",
+      "original": {
+        "blob": "92124e29936bdec944fea2004f2fe2643dfa6644",
+        "sha256": "bef05cda9f828e4ceb5d0e27eda9dc9f5c630d468e5d73f60ccb8aa5e60e94f5",
+        "bytes": 4659,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 4659,
+        "sha256": "bef05cda9f828e4ceb5d0e27eda9dc9f5c630d468e5d73f60ccb8aa5e60e94f5",
+        "blob": "92124e29936bdec944fea2004f2fe2643dfa6644",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "frozen design review iteration",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Review R1"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Goal"
+          },
+          {
+            "line": 9,
+            "text": "## Seams"
+          },
+          {
+            "line": 22,
+            "text": "## What a finding is"
+          },
+          {
+            "line": 30,
+            "text": "## Stop"
+          },
+          {
+            "line": 34,
+            "text": "## R1 disposition"
+          },
+          {
+            "line": 53,
+            "text": "## R1b"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/SPEC.md",
+      "original": {
+        "blob": "5d35493f1d4748ff94ad07e5eafcaabab4c563c4",
+        "sha256": "9b4971cb96a466c26b38795837f432284c2bac1249ab6a9b274c479976996e21",
+        "bytes": 5540,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 5540,
+        "sha256": "9b4971cb96a466c26b38795837f432284c2bac1249ab6a9b274c479976996e21",
+        "blob": "5d35493f1d4748ff94ad07e5eafcaabab4c563c4",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "feature behavior specification",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox — spec"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Item"
+          },
+          {
+            "line": 17,
+            "text": "## Rank"
+          },
+          {
+            "line": 21,
+            "text": "## Join"
+          },
+          {
+            "line": 27,
+            "text": "## Triage"
+          },
+          {
+            "line": 33,
+            "text": "## Reply"
+          },
+          {
+            "line": 45,
+            "text": "## Sources"
+          },
+          {
+            "line": 60,
+            "text": "## Door"
+          },
+          {
+            "line": 66,
+            "text": "## Surface and seat"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 14,
+          "target": "docs/specs/one-box/SPEC.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 17,
+          "target": "docs/specs/one-box/SPEC.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/WPS.md",
+      "original": {
+        "blob": "76273967ad1a5d0c8d6d8cc05f28e41c4f036896",
+        "sha256": "2015e0608db9c9937083dc33956d7380f31385e158ffe0f83029d5b7db23e5ad",
+        "bytes": 99937,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 99937,
+        "sha256": "2015e0608db9c9937083dc33956d7380f31385e158ffe0f83029d5b7db23e5ad",
+        "blob": "76273967ad1a5d0c8d6d8cc05f28e41c4f036896",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "dated implementation and acceptance campaign ledger",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox — wave plan"
+        },
+        "headingObservations": [
+          {
+            "line": 3,
+            "text": "## Active campaign — local verification and external acceptance"
+          },
+          {
+            "line": 5,
+            "text": "### Independent review — substitute reviewer waived by owner"
+          },
+          {
+            "line": 17,
+            "text": "### Natural Slack expiry — completed, 2026-11-08"
+          },
+          {
+            "line": 26,
+            "text": "### Continued without a milestone stop — interaction and native acceptance"
+          },
+          {
+            "line": 41,
+            "text": "### Post-approval technical continuation — current status"
+          },
+          {
+            "line": 62,
+            "text": "### Owner approval — revised material depth"
+          },
+          {
+            "line": 69,
+            "text": "### Owner steering — replace the overly transparent, flat finish"
+          },
+          {
+            "line": 90,
+            "text": "### Continued campaign — isolated provider failure and measured glass samples"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/REVIEW.md",
+          "line": 16,
+          "target": "docs/specs/one-box/WPS.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/closure-backlog.md",
+      "original": {
+        "blob": "350e2c22671a208c85c9a1158962427ee020da20",
+        "sha256": "2f9ef5f4845dcce4f59372e696a1d4f83bd4de735f0750a2c45119d5f185dbd0",
+        "bytes": 11968,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 11968,
+        "sha256": "2f9ef5f4845dcce4f59372e696a1d4f83bd4de735f0750a2c45119d5f185dbd0",
+        "blob": "350e2c22671a208c85c9a1158962427ee020da20",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "dated closure and remaining-gates ledger",
+      "disposition": "retain",
+      "rationale": "Preserve the document's demand/contract links and chronology. Earlier owner decisions, local tests, live samples and remaining gates stay scoped to their recorded source and session.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox closure backlog — 2026-11-08"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Done"
+          },
+          {
+            "line": 16,
+            "text": "## Still open without inventing evidence"
+          },
+          {
+            "line": 82,
+            "text": "## Live acceptance addendum — 2026-11-09 (this session, inbox-clean branch, PR #1350)"
+          },
+          {
+            "line": 115,
+            "text": "## Stop rule"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 15,
+          "target": "docs/specs/one-box/closure-backlog.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/calendar-sources-dark.png",
+      "original": {
+        "blob": "5d72ac1277b2d0df139f6b3c20276f7649578a40",
+        "bytes": 144221,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5d72ac1277b2d0df139f6b3c20276f7649578a40",
+        "bytes": 144221,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/calendar-sources-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/calendar-sources-light.png",
+      "original": {
+        "blob": "6f98dace5a2730f94c3bd735e0a09f2b9481b9a7",
+        "bytes": 152181,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "6f98dace5a2730f94c3bd735e0a09f2b9481b9a7",
+        "bytes": 152181,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/calendar-sources-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/capture.mjs",
+      "original": {
+        "blob": "e7d078ef2273df0639c06e44ef67c75e3810b0d9",
+        "sha256": "fe8cef9909a86cfa9f2fe0be81acfbfa5ac1ce5711cd167fc034aa2d73782329",
+        "bytes": 2648,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 2648,
+        "sha256": "fe8cef9909a86cfa9f2fe0be81acfbfa5ac1ce5711cd167fc034aa2d73782329",
+        "blob": "e7d078ef2273df0639c06e44ef67c75e3810b0d9",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical capture reproduction source",
+      "disposition": "retain",
+      "rationale": "Complete source read as data. It uses an explicitly isolated preview or synthetic HTTP fixture and names its output images; it was not executed.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": null,
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 663,
+          "target": "docs/specs/one-box/evidence/capture.mjs",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "original": {
+        "blob": "84ad64ae3b63cafb272a47baa69f0a308403020f",
+        "sha256": "d859b8f1c4ce8109ae9a33d85bc9a5e0fd8160ada7ce46dce351f306544fae7a",
+        "bytes": 4942,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 4942,
+        "sha256": "d859b8f1c4ce8109ae9a33d85bc9a5e0fd8160ada7ce46dce351f306544fae7a",
+        "blob": "84ad64ae3b63cafb272a47baa69f0a308403020f",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical capture reproduction source",
+      "disposition": "retain",
+      "rationale": "Complete source read as data. It uses an explicitly isolated preview or synthetic HTTP fixture and names its output images; it was not executed.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": null,
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 449,
+          "target": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-discord-dark.png",
+      "original": {
+        "blob": "647fc847503c7cb4007ffb8fc38a73b609b9858c",
+        "bytes": 79386,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "647fc847503c7cb4007ffb8fc38a73b609b9858c",
+        "bytes": 79386,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 403,
+          "target": "docs/specs/one-box/evidence/communication-discord-dark.png",
+          "kind": "documented-closed-capture-family"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 75,
+          "lineEnd": 93,
+          "target": "docs/specs/one-box/evidence/communication-discord-dark.png",
+          "kind": "literal-loop-output-template",
+          "interpretation": "Static declared source/theme pairs; recipe was not executed."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-discord-light.png",
+      "original": {
+        "blob": "5929303da688deee2aaa5018fb2fa134e8d40528",
+        "bytes": 81988,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5929303da688deee2aaa5018fb2fa134e8d40528",
+        "bytes": 81988,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 403,
+          "target": "docs/specs/one-box/evidence/communication-discord-light.png",
+          "kind": "documented-closed-capture-family"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 75,
+          "lineEnd": 93,
+          "target": "docs/specs/one-box/evidence/communication-discord-light.png",
+          "kind": "literal-loop-output-template",
+          "interpretation": "Static declared source/theme pairs; recipe was not executed."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-mail-dark.png",
+      "original": {
+        "blob": "5a1de1f342d6817d7b8132dfc4fdd6c682102ea5",
+        "bytes": 64613,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5a1de1f342d6817d7b8132dfc4fdd6c682102ea5",
+        "bytes": 64613,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 403,
+          "target": "docs/specs/one-box/evidence/communication-mail-dark.png",
+          "kind": "documented-closed-capture-family"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 75,
+          "lineEnd": 93,
+          "target": "docs/specs/one-box/evidence/communication-mail-dark.png",
+          "kind": "literal-loop-output-template",
+          "interpretation": "Static declared source/theme pairs; recipe was not executed."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-mail-light.png",
+      "original": {
+        "blob": "bfa7bf5c11abb287c76721320af64ab0c27e342d",
+        "bytes": 66935,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "bfa7bf5c11abb287c76721320af64ab0c27e342d",
+        "bytes": 66935,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 403,
+          "target": "docs/specs/one-box/evidence/communication-mail-light.png",
+          "kind": "documented-closed-capture-family"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 75,
+          "lineEnd": 93,
+          "target": "docs/specs/one-box/evidence/communication-mail-light.png",
+          "kind": "literal-loop-output-template",
+          "interpretation": "Static declared source/theme pairs; recipe was not executed."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-teams-dark.png",
+      "original": {
+        "blob": "aed939421ca6084a46ca5728588d2057895e3f5c",
+        "bytes": 68507,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "aed939421ca6084a46ca5728588d2057895e3f5c",
+        "bytes": 68507,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 403,
+          "target": "docs/specs/one-box/evidence/communication-teams-dark.png",
+          "kind": "documented-closed-capture-family"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 75,
+          "lineEnd": 93,
+          "target": "docs/specs/one-box/evidence/communication-teams-dark.png",
+          "kind": "literal-loop-output-template",
+          "interpretation": "Static declared source/theme pairs; recipe was not executed."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication-teams-light.png",
+      "original": {
+        "blob": "d743c6040e685d8f513d5affe879dc41c489e10e",
+        "bytes": 70944,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "d743c6040e685d8f513d5affe879dc41c489e10e",
+        "bytes": 70944,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 403,
+          "target": "docs/specs/one-box/evidence/communication-teams-light.png",
+          "kind": "documented-closed-capture-family"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 75,
+          "lineEnd": 93,
+          "target": "docs/specs/one-box/evidence/communication-teams-light.png",
+          "kind": "literal-loop-output-template",
+          "interpretation": "Static declared source/theme pairs; recipe was not executed."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/communication.fixture.html",
+      "original": {
+        "blob": "acb41f830a30823f182afa4bc1eeee4852ccfe4b",
+        "sha256": "ac6664f78b88bc6472a4d85064d33e1201d5898a41960a79201e47cb7da3232a",
+        "bytes": 333,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 333,
+        "sha256": "ac6664f78b88bc6472a4d85064d33e1201d5898a41960a79201e47cb7da3232a",
+        "blob": "acb41f830a30823f182afa4bc1eeee4852ccfe4b",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "synthetic visual fixture entrypoint",
+      "disposition": "retain",
+      "rationale": "A capture source reads this HTML under its documented working directory; its module reference binds the current app-shell fixture source. It is not a live-provider or CI acceptance proof.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": null,
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+          "line": 70,
+          "target": "docs/specs/one-box/evidence/communication.fixture.html",
+          "kind": "source-literal-cwd-reference",
+          "interpretation": "Relative resolve under documented packages/app-shell working directory."
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/contrast-live-samples.md",
+      "original": {
+        "blob": "f6d327f2b10ef0fdd44921a5deb0620cfed18dfe",
+        "sha256": "37af7306564889594111a2828fc84bd55230608ac6b0541272d166d821daa330",
+        "bytes": 3339,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 3339,
+        "sha256": "37af7306564889594111a2828fc84bd55230608ac6b0541272d166d821daa330",
+        "blob": "f6d327f2b10ef0fdd44921a5deb0620cfed18dfe",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox glass contrast — sampled live browser measurements"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## Instrument and scope"
+          },
+          {
+            "line": 24,
+            "text": "## Observed samples"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 105,
+          "target": "docs/specs/one-box/evidence/contrast-live-samples.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/credential-live-sampling.md",
+      "original": {
+        "blob": "253b5f7ab0e1e7ddfc0c1af793a74562da94c7d3",
+        "sha256": "8faf7e9fd92d3e978cbb09cfccd23def6e0a546a354bdae8b070ac7d84466d7a",
+        "bytes": 1896,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 1896,
+        "sha256": "8faf7e9fd92d3e978cbb09cfccd23def6e0a546a354bdae8b070ac7d84466d7a",
+        "blob": "253b5f7ab0e1e7ddfc0c1af793a74562da94c7d3",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Actual task grant — bounded non-disclosure/storage sample"
+        },
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 57,
+          "target": "docs/specs/one-box/evidence/credential-live-sampling.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/feed-sources-dark.png",
+      "original": {
+        "blob": "a2f7eedc51f02d64e3b47a6fbd42df7079f0ff07",
+        "bytes": 125425,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "a2f7eedc51f02d64e3b47a6fbd42df7079f0ff07",
+        "bytes": 125425,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/feed-sources-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/feed-sources-light.png",
+      "original": {
+        "blob": "93606096acfb1f5fb920ceb9589709d0dd0dc77e",
+        "bytes": 132122,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "93606096acfb1f5fb920ceb9589709d0dd0dc77e",
+        "bytes": 132122,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/feed-sources-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/full-app-acceptance.md",
+      "original": {
+        "blob": "dd69e3b844f02a4d72c5d4e3032a579daa97867c",
+        "sha256": "267ccbd66cf3b5c1678907fd7435138d613cf9b9b89f289b69bc01a12b300f2a",
+        "bytes": 4505,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 4505,
+        "sha256": "267ccbd66cf3b5c1678907fd7435138d613cf9b9b89f289b69bc01a12b300f2a",
+        "blob": "dd69e3b844f02a4d72c5d4e3032a579daa97867c",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Full-app Inbox acceptance — isolated local web app"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## Isolation"
+          },
+          {
+            "line": 19,
+            "text": "## Observed behavior and independent local oracles"
+          },
+          {
+            "line": 43,
+            "text": "## Captures"
+          },
+          {
+            "line": 52,
+            "text": "## Cleanup"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 226,
+          "target": "docs/specs/one-box/evidence/full-app-acceptance.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/full-app-inbox-dark.png",
+      "original": {
+        "blob": "82dad2f8c823811035d70ceaa2c3fd9a2c552ea6",
+        "bytes": 570351,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "82dad2f8c823811035d70ceaa2c3fd9a2c552ea6",
+        "bytes": 570351,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical full-app synthetic-content capture",
+      "disposition": "retain",
+      "rationale": "The full-app acceptance receipt names this image and states its separate web-app, synthetic-data and provider/native limits. Binary bytes were not downloaded or visually judged.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+          "line": 45,
+          "target": "docs/specs/one-box/evidence/full-app-inbox-dark.png",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/full-app-inbox-light.png",
+      "original": {
+        "blob": "a25f00635f4dd9b6a20f626fab14e36199254bb5",
+        "bytes": 596312,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "a25f00635f4dd9b6a20f626fab14e36199254bb5",
+        "bytes": 596312,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical full-app synthetic-content capture",
+      "disposition": "retain",
+      "rationale": "The full-app acceptance receipt names this image and states its separate web-app, synthetic-data and provider/native limits. Binary bytes were not downloaded or visually judged.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+          "line": 46,
+          "target": "docs/specs/one-box/evidence/full-app-inbox-light.png",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/full-app-inbox-narrow.png",
+      "original": {
+        "blob": "3e0ca0d5ba613ca9c9eb432c76a86398a72ad06a",
+        "bytes": 365294,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "3e0ca0d5ba613ca9c9eb432c76a86398a72ad06a",
+        "bytes": 365294,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical full-app synthetic-content capture",
+      "disposition": "retain",
+      "rationale": "The full-app acceptance receipt names this image and states its separate web-app, synthetic-data and provider/native limits. Binary bytes were not downloaded or visually judged.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+          "line": 47,
+          "target": "docs/specs/one-box/evidence/full-app-inbox-narrow.png",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/full-app-sources-light.png",
+      "original": {
+        "blob": "cc9c1bd2c25699894ffbeb36b378b217359f5e36",
+        "bytes": 387232,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "cc9c1bd2c25699894ffbeb36b378b217359f5e36",
+        "bytes": 387232,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical full-app synthetic-content capture",
+      "disposition": "retain",
+      "rationale": "The full-app acceptance receipt names this image and states its separate web-app, synthetic-data and provider/native limits. Binary bytes were not downloaded or visually judged.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+          "line": 48,
+          "target": "docs/specs/one-box/evidence/full-app-sources-light.png",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/independent-review.md",
+      "original": {
+        "blob": "b7f23889d18a0e5803872a28612bdd16c5138e24",
+        "sha256": "ec161362f4f5631fb2fce16f8d0d19cccc56371445215868e875721309acae70",
+        "bytes": 3529,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 3529,
+        "sha256": "ec161362f4f5631fb2fce16f8d0d19cccc56371445215868e875721309acae70",
+        "blob": "b7f23889d18a0e5803872a28612bdd16c5138e24",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Independent Inbox review — 2026-11-08"
+        },
+        "headingObservations": [
+          {
+            "line": 3,
+            "text": "## Verdict"
+          },
+          {
+            "line": 7,
+            "text": "## Findings"
+          },
+          {
+            "line": 22,
+            "text": "## Review scope and limits"
+          },
+          {
+            "line": 28,
+            "text": "## Waiver note"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 13,
+          "target": "docs/specs/one-box/evidence/independent-review.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/interaction-live-acceptance.md",
+      "original": {
+        "blob": "0b3b337ef960d9fa2d832f358e4c34381e35c9c9",
+        "sha256": "e6eb18688dfd638c718337a3ac0506fbfd390e250fd663398f98a92f45de1784",
+        "bytes": 2502,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 2502,
+        "sha256": "e6eb18688dfd638c718337a3ac0506fbfd390e250fd663398f98a92f45de1784",
+        "blob": "0b3b337ef960d9fa2d832f358e4c34381e35c9c9",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Actual Inbox interactions — keyboard and unsaved credentials"
+        },
+        "headingObservations": [
+          {
+            "line": 7,
+            "text": "## Keyboard"
+          },
+          {
+            "line": 15,
+            "text": "## Unsaved credential handling"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 33,
+          "target": "docs/specs/one-box/evidence/interaction-live-acceptance.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/native-app-acceptance.md",
+      "original": {
+        "blob": "bc56851534c1e77cd85653c39667f6107ab9b31c",
+        "sha256": "76d6c97656fb6bfe9b3d97ae9b2651e42fb8b62a3efe54e76e2f5cb246e5570a",
+        "bytes": 5995,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 5995,
+        "sha256": "76d6c97656fb6bfe9b3d97ae9b2651e42fb8b62a3efe54e76e2f5cb246e5570a",
+        "blob": "bc56851534c1e77cd85653c39667f6107ab9b31c",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Native desktop Inbox acceptance — isolated build"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## Isolation and ownership"
+          },
+          {
+            "line": 20,
+            "text": "## Project admission boundary"
+          },
+          {
+            "line": 30,
+            "text": "## Observed native behavior and independent API oracles"
+          },
+          {
+            "line": 54,
+            "text": "## Diagnostics, boundaries and cleanup"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 39,
+          "target": "docs/specs/one-box/evidence/native-app-acceptance.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-gitlab-dark.png",
+      "original": {
+        "blob": "a481d02dfb0c8b384be52d193a9ebb13c72ea0b5",
+        "bytes": 129827,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "a481d02dfb0c8b384be52d193a9ebb13c72ea0b5",
+        "bytes": 129827,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-gitlab-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-gitlab-light.png",
+      "original": {
+        "blob": "737d0cdcf775419f453a7804506842b43d61805b",
+        "bytes": 137791,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "737d0cdcf775419f453a7804506842b43d61805b",
+        "bytes": 137791,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-gitlab-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-pagerduty-dark.png",
+      "original": {
+        "blob": "8040ee39cf70b50754c94c1345f1847cecf6cd70",
+        "bytes": 132838,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "8040ee39cf70b50754c94c1345f1847cecf6cd70",
+        "bytes": 132838,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-pagerduty-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-pagerduty-light.png",
+      "original": {
+        "blob": "f95ddecb4c2d371a713709843730870a2c3938b7",
+        "bytes": 141108,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f95ddecb4c2d371a713709843730870a2c3938b7",
+        "bytes": 141108,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-pagerduty-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-sentry-dark.png",
+      "original": {
+        "blob": "0acefd022d6eb912d07c0e161794d2ec96b7ff0d",
+        "bytes": 130211,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "0acefd022d6eb912d07c0e161794d2ec96b7ff0d",
+        "bytes": 130211,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-sentry-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-sentry-light.png",
+      "original": {
+        "blob": "fd4cdec0d69fd2d075346af495e9289213b7c026",
+        "bytes": 138533,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "fd4cdec0d69fd2d075346af495e9289213b7c026",
+        "bytes": 138533,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-sentry-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-trello-dark.png",
+      "original": {
+        "blob": "c0845ea70d501a34e13c3c4d3208ba13fbe2e6fa",
+        "bytes": 129015,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "c0845ea70d501a34e13c3c4d3208ba13fbe2e6fa",
+        "bytes": 129015,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-trello-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/notification-trello-light.png",
+      "original": {
+        "blob": "b9be1d44611cdc605092ab61a3e3b14a77966d5d",
+        "bytes": 137556,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b9be1d44611cdc605092ab61a3e3b14a77966d5d",
+        "bytes": 137556,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/notification-trello-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/provider-contract-review.md",
+      "original": {
+        "blob": "33657c4834668ec8ec1691ebab44cdd405245033",
+        "sha256": "7a93c54c637970ddba230d73fe717c5b7696642e8eb8e84a796dc3e241009ca3",
+        "bytes": 4884,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 4884,
+        "sha256": "7a93c54c637970ddba230d73fe717c5b7696642e8eb8e84a796dc3e241009ca3",
+        "blob": "33657c4834668ec8ec1691ebab44cdd405245033",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox provider contract review — 6 November 2026"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## Trello notification shape"
+          },
+          {
+            "line": 24,
+            "text": "## Sentry substatus and project selection"
+          },
+          {
+            "line": 38,
+            "text": "## Scope and evidence limits"
+          },
+          {
+            "line": 40,
+            "text": "## Teams reaction timestamps — continued contract review"
+          },
+          {
+            "line": 61,
+            "text": "## Scope and evidence limits (original receipt)"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 213,
+          "target": "docs/specs/one-box/evidence/provider-contract-review.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+      "original": {
+        "blob": "a84c5d27e82bb82f7dcad7e65855611a26c8452e",
+        "sha256": "f11c4cfc1a3d2c34ee28d60a112b7d0dd04a46904f808aea2b40971a90285604",
+        "bytes": 6729,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 6729,
+        "sha256": "f11c4cfc1a3d2c34ee28d60a112b7d0dd04a46904f808aea2b40971a90285604",
+        "blob": "a84c5d27e82bb82f7dcad7e65855611a26c8452e",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Public feeds — genuine network acceptance"
+        },
+        "headingObservations": [
+          {
+            "line": 3,
+            "text": "## Subsequent real recovery — 2026-11-06"
+          },
+          {
+            "line": 26,
+            "text": "## RSS and Atom"
+          },
+          {
+            "line": 37,
+            "text": "## YouTube — failed live acceptance, not silently substituted"
+          },
+          {
+            "line": 64,
+            "text": "## Continued diagnosis and failure-isolation acceptance"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 87,
+          "target": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 105,
+          "target": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 132,
+          "target": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/qa-receipts.md",
+      "original": {
+        "blob": "6a23794b9ab13b728bb1d3ec3215e615e2514013",
+        "sha256": "63e5c0162132ee10e62c3a1a13145595ebf154e8311c98be3c8b832cb4a75f21",
+        "bytes": 16491,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 16491,
+        "sha256": "63e5c0162132ee10e62c3a1a13145595ebf154e8311c98be3c8b832cb4a75f21",
+        "blob": "6a23794b9ab13b728bb1d3ec3215e615e2514013",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical QA execution ledger",
+      "disposition": "retain",
+      "rationale": "The ledger distinguishes mock/local/live, source pins, failures and subsequent observations. Preserve original failed rows and limits; no current QA result is inferred.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# QA execution receipts — 2026-11-09"
+        },
+        "headingObservations": [
+          {
+            "line": 37,
+            "text": "## Consolidated batch — 2026-11-09 (3 parallel subagents, hermetic, no QA-instance contact for A/B)"
+          },
+          {
+            "line": 39,
+            "text": "### MOCK group A"
+          },
+          {
+            "line": 59,
+            "text": "### LOCAL group B"
+          },
+          {
+            "line": 75,
+            "text": "### LIVE group C (QA instance, read-only)"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/closure-backlog.md",
+          "line": 55,
+          "target": "docs/specs/one-box/evidence/qa-receipts.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/qa-stories-astra.md",
+      "original": {
+        "blob": "2b0f20aab1d56644ffe8e1bd95033a3e1d41ea0b",
+        "sha256": "ab49050db26db2e8361c26859468d6b36825e2e4b7abfabc3f86ff180829bb51",
+        "bytes": 39739,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 39739,
+        "sha256": "ab49050db26db2e8361c26859468d6b36825e2e4b7abfabc3f86ff180829bb51",
+        "blob": "2b0f20aab1d56644ffe8e1bd95033a3e1d41ea0b",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "baseline-pinned QA story catalog",
+      "disposition": "retain",
+      "rationale": "The file records its origin and earlier commit. Its stories are reference data; this census neither executes them nor treats them as completed current checks.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# QA test stories — 2026-11-09"
+        },
+        "headingObservations": [
+          {
+            "line": 10,
+            "text": "## Execution and proof rules"
+          },
+          {
+            "line": 18,
+            "text": "## Three pin-specific warnings"
+          },
+          {
+            "line": 24,
+            "text": "## 1. Preparation and per-source connection"
+          },
+          {
+            "line": 26,
+            "text": "### QA-1 — Identifiable execution outside the design preview · LOCAL"
+          },
+          {
+            "line": 36,
+            "text": "### QA-2 — Saved credential is not validated access · LIVE/MOCK"
+          },
+          {
+            "line": 46,
+            "text": "### QA-3 — Slack OAuth PKCE with human identity · MOCK; LIVE only with existing grant"
+          },
+          {
+            "line": 56,
+            "text": "### QA-4 — Slack: cancel, replay and invalid callback · MOCK"
+          },
+          {
+            "line": 66,
+            "text": "### QA-5 — Jira: Basic across UI, contract, credential and acquisition · LIVE/MOCK (PRIORITY)"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/closure-backlog.md",
+          "line": 54,
+          "target": "docs/specs/one-box/evidence/qa-stories-astra.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/recovered-inbox-dark.png",
+      "original": {
+        "blob": "62a69d51a29f62144d702443628d3a4274df9821",
+        "bytes": 612040,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "62a69d51a29f62144d702443628d3a4274df9821",
+        "bytes": 612040,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical isolated preview capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger and capture recipe name this recovery-preview image. It remains a synthetic-fixture capture, not live-provider or current qualification evidence.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 661,
+          "target": "docs/specs/one-box/evidence/recovered-inbox-dark.png",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/capture.mjs",
+          "line": 26,
+          "target": "docs/specs/one-box/evidence/recovered-inbox-dark.png",
+          "kind": "source-literal-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/recovered-inbox-light.png",
+      "original": {
+        "blob": "b2b1dfe4a5f4b3f9d691d0617f3aaeccffff584f",
+        "bytes": 635885,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b2b1dfe4a5f4b3f9d691d0617f3aaeccffff584f",
+        "bytes": 635885,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical isolated preview capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger and capture recipe name this recovery-preview image. It remains a synthetic-fixture capture, not live-provider or current qualification evidence.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 661,
+          "target": "docs/specs/one-box/evidence/recovered-inbox-light.png",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/capture.mjs",
+          "line": 26,
+          "target": "docs/specs/one-box/evidence/recovered-inbox-light.png",
+          "kind": "source-literal-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/recovered-sources-dark.png",
+      "original": {
+        "blob": "63560dc43ef75bfb354dbae75fbf8d2658e6fa71",
+        "bytes": 481900,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "63560dc43ef75bfb354dbae75fbf8d2658e6fa71",
+        "bytes": 481900,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical isolated preview capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger and capture recipe name this recovery-preview image. It remains a synthetic-fixture capture, not live-provider or current qualification evidence.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 661,
+          "target": "docs/specs/one-box/evidence/recovered-sources-dark.png",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/evidence/capture.mjs",
+          "line": 26,
+          "target": "docs/specs/one-box/evidence/recovered-sources-dark.png",
+          "kind": "source-literal-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+      "original": {
+        "blob": "475b42fd63d472a466f50e296bda62174312394d",
+        "sha256": "c142ea1ac8aeabbb0b21b31d996379b13045ec7cc9e3cb971fa6a60f60a927af",
+        "bytes": 9656,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 9656,
+        "sha256": "c142ea1ac8aeabbb0b21b31d996379b13045ec7cc9e3cb971fa6a60f60a927af",
+        "blob": "475b42fd63d472a466f50e296bda62174312394d",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Slack live acceptance — owner Chrome, isolated backend"
+        },
+        "headingObservations": [
+          {
+            "line": 3,
+            "text": "## Natural Slack expiry — 2026-11-08"
+          },
+          {
+            "line": 20,
+            "text": "## Subsequent expiry and Location checks — 2026-11-06"
+          },
+          {
+            "line": 33,
+            "text": "## Extended live verification — supersedes the remaining-refresh/restart limits below"
+          },
+          {
+            "line": 76,
+            "text": "## Observed production flow"
+          },
+          {
+            "line": 97,
+            "text": "## Limits and retained state"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 24,
+          "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 88,
+          "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 125,
+          "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 160,
+          "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/visual-depth-revision.md",
+      "original": {
+        "blob": "cf98b297bf6bd49392696a86535c2dc0870b9d5f",
+        "sha256": "63f00d3353a85b0af47f9c1dac6e1a3a98ad262a25126e810e4e947ae4f0a6fd",
+        "bytes": 4034,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 4034,
+        "sha256": "63f00d3353a85b0af47f9c1dac6e1a3a98ad262a25126e810e4e947ae4f0a6fd",
+        "blob": "cf98b297bf6bd49392696a86535c2dc0870b9d5f",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical bounded acceptance or review receipt",
+      "disposition": "retain",
+      "rationale": "Keep the exact documented instrument, source, date and explicit limits. Source statements of pass, approval or recovery remain historical claims with their original scope.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Inbox material-depth revision — 2026-11-06"
+        },
+        "headingObservations": [
+          {
+            "line": 11,
+            "text": "## Diagnosis and implementation"
+          },
+          {
+            "line": 28,
+            "text": "## Actual verification"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 78,
+          "target": "docs/specs/one-box/evidence/visual-depth-revision.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/youtube-sources-dark.png",
+      "original": {
+        "blob": "aa64e0bc44f25c8b3e63dff03d0bd4b1f7e58397",
+        "bytes": 123952,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "aa64e0bc44f25c8b3e63dff03d0bd4b1f7e58397",
+        "bytes": 123952,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/youtube-sources-dark.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/evidence/youtube-sources-light.png",
+      "original": {
+        "blob": "64f7dc86328969d32498eae308a38d3416cf6b85",
+        "bytes": 130756,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "64f7dc86328969d32498eae308a38d3416cf6b85",
+        "bytes": 130756,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Sources visual fixture capture",
+      "disposition": "retain",
+      "rationale": "The wave ledger names the closed provider/theme capture family; communication images also have a bound capture template. Retain without claiming live accounts, CI E2E or current visual acceptance.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 262,
+          "lineEnd": 263,
+          "target": "docs/specs/one-box/evidence/youtube-sources-light.png",
+          "kind": "documented-closed-capture-family"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/one-box/slack-manifest.json",
+      "original": {
+        "blob": "e194098da5156c90ddbd4d28670956c9ca7e0e1d",
+        "sha256": "2d1f2e91abf15a847747baf2c97672703aa9196e182bd8c72c0e8e9f7c2ef3e1",
+        "bytes": 541,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 541,
+        "sha256": "2d1f2e91abf15a847747baf2c97672703aa9196e182bd8c72c0e8e9f7c2ef3e1",
+        "blob": "e194098da5156c90ddbd4d28670956c9ca7e0e1d",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "provider application configuration reference",
+      "disposition": "retain",
+      "rationale": "The parsed object declares display metadata, OAuth/PKCE scopes and application settings. No account, grant or provider configuration was created or changed.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": null,
+        "headingObservations": [],
+        "jsonShape": {
+          "type": "object",
+          "keys": [
+            "display_information",
+            "oauth_config",
+            "settings"
+          ],
+          "entries": null
+        }
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/one-box/WPS.md",
+          "line": 862,
+          "target": "docs/specs/one-box/slack-manifest.json",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+      "original": {
+        "blob": "4df245072a3d5abcc3375f35486fe7d3f381b328",
+        "sha256": "4f38f664c22235e4f69570e76fdcb66d66bcaa57468d1a60948371735721d7fd",
+        "bytes": 6750,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 6750,
+        "sha256": "4f38f664c22235e4f69570e76fdcb66d66bcaa57468d1a60948371735721d7fd",
+        "blob": "4df245072a3d5abcc3375f35486fe7d3f381b328",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "dated chapter scope decisions",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra — escopo dos chapters C01–C13"
+        },
+        "headingObservations": [
+          {
+            "line": 8,
+            "text": "## Decisão por chapter"
+          },
+          {
+            "line": 29,
+            "text": "## Costura comum (congelada antes da onda 1)"
+          },
+          {
+            "line": 48,
+            "text": "## Aceite comum de cada chapter"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 14,
+          "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/DELIVERY.md",
+          "line": 13,
+          "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 13,
+          "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 341,
+          "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "line": 16,
+          "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+          "kind": "markdown-link"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/COVERAGE.md",
+      "original": {
+        "blob": "7c330bdbd9ed803741fc5278c8c8d1265d32d84b",
+        "sha256": "8a33f52aae6b34424775f869a5f799c19281360af727db593d7d8902291c5dd2",
+        "bytes": 121540,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 121540,
+        "sha256": "8a33f52aae6b34424775f869a5f799c19281360af727db593d7d8902291c5dd2",
+        "blob": "7c330bdbd9ed803741fc5278c8c8d1265d32d84b",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical coverage reconciliation",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra — reconciliação de cobertura (#215)"
+        },
+        "headingObservations": [
+          {
+            "line": 24,
+            "text": "## Situação atual (atualizada em 2026-10-04, depois da onda B)"
+          },
+          {
+            "line": 26,
+            "text": "### Hospedagem e CI"
+          },
+          {
+            "line": 41,
+            "text": "### Correções da onda 2, integradas em `dev`"
+          },
+          {
+            "line": 59,
+            "text": "### Cockpit: ondas A e B"
+          },
+          {
+            "line": 80,
+            "text": "### Cobertura do cockpit depois da onda B (2026-10-04)"
+          },
+          {
+            "line": 101,
+            "text": "### Pendências abertas"
+          },
+          {
+            "line": 131,
+            "text": "## #130 — Fundação visual, contratos e orçamentos"
+          },
+          {
+            "line": 133,
+            "text": "#### #130 [OV-E1] Fundação visual, contratos e orçamentos"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 15,
+          "target": "docs/specs/orchestra-visual/COVERAGE.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 151,
+          "target": "docs/specs/orchestra-visual/COVERAGE.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 272,
+          "target": "docs/specs/orchestra-visual/COVERAGE.md",
+          "kind": "markdown-link"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/DELIVERY.md",
+      "original": {
+        "blob": "fb420c75e0833fb6b8572c242e591d0274b588ac",
+        "sha256": "4ed2d7a0c44a087b40923ffdae59d918589d3d2c26a98d79e434db33be161f8b",
+        "bytes": 4662,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 4662,
+        "sha256": "4ed2d7a0c44a087b40923ffdae59d918589d3d2c26a98d79e434db33be161f8b",
+        "blob": "fb420c75e0833fb6b8572c242e591d0274b588ac",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical delivery and check ledger",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra identity — delivery"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Current status (2026-10-04)"
+          },
+          {
+            "line": 29,
+            "text": "## History: verified delivery"
+          },
+          {
+            "line": 45,
+            "text": "## History: checks"
+          },
+          {
+            "line": 61,
+            "text": "## History: final screenshots and evidence"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 533,
+          "target": "docs/specs/orchestra-visual/DELIVERY.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 226,
+          "target": "docs/specs/orchestra-visual/DELIVERY.md",
+          "kind": "markdown-link"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/HANDOFF.md",
+      "original": {
+        "blob": "8d9eb41264a2a9aab160ff158af753e39a58843c",
+        "sha256": "67c79514ebcf5e354c0ee40122b3a658c7a942320535aaeab62bd2decd429cb8",
+        "bytes": 39256,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 39256,
+        "sha256": "67c79514ebcf5e354c0ee40122b3a658c7a942320535aaeab62bd2decd429cb8",
+        "blob": "8d9eb41264a2a9aab160ff158af753e39a58843c",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical campaign recovery entry",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra — estado da campanha e retomada"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## 1. Resumo executivo"
+          },
+          {
+            "line": 41,
+            "text": "## 2. Onde trabalhar e quais referências usar"
+          },
+          {
+            "line": 76,
+            "text": "### Histórico da entrega"
+          },
+          {
+            "line": 91,
+            "text": "## 3. Autoridade visual e decisões congeladas"
+          },
+          {
+            "line": 134,
+            "text": "## 4. O que já existe no produto"
+          },
+          {
+            "line": 183,
+            "text": "## 5. Verificação: resultado local e CI são distintos"
+          },
+          {
+            "line": 185,
+            "text": "### Candidato da onda B, `607c2bf4c6`"
+          },
+          {
+            "line": 214,
+            "text": "### Local, candidato de implementação"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 39,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 120,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 139,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 208,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 238,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 533,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/DELIVERY.md",
+          "line": 3,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/DELIVERY.md",
+          "line": 20,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/MIGRATION.md",
+          "line": 3,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "line": 3,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "line": 24,
+          "target": "docs/specs/orchestra-visual/HANDOFF.md",
+          "kind": "markdown-link"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/MIGRATION.md",
+      "original": {
+        "blob": "4eb03cf096e7ea6c408b4f577ae6bb9d2e65859f",
+        "sha256": "07672b4a66a53a4e7b6281400e12c6710714e6b402a79084bc213fad62469c9a",
+        "bytes": 8333,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 8333,
+        "sha256": "07672b4a66a53a4e7b6281400e12c6710714e6b402a79084bc213fad62469c9a",
+        "blob": "4eb03cf096e7ea6c408b4f577ae6bb9d2e65859f",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical visual migration plan",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra visual identity migration"
+        },
+        "headingObservations": [
+          {
+            "line": 7,
+            "text": "## History: baseline and reference"
+          },
+          {
+            "line": 24,
+            "text": "## Frozen visual contract"
+          },
+          {
+            "line": 53,
+            "text": "## History: execution waves and isolation"
+          },
+          {
+            "line": 79,
+            "text": "## History: integration on `dev` (2026-10-01)"
+          },
+          {
+            "line": 95,
+            "text": "## Acceptance"
+          },
+          {
+            "line": 109,
+            "text": "## Status"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/RELAY-ACTIVE.md",
+      "original": {
+        "blob": "cca38456e55ae299e33222d8fdf38a5c11557fc5",
+        "sha256": "37db5aba1e0c44099c5192390f600cc6f08cdc9939992c0608510cfec8e76c8b",
+        "bytes": 27585,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 27585,
+        "sha256": "37db5aba1e0c44099c5192390f600cc6f08cdc9939992c0608510cfec8e76c8b",
+        "blob": "cca38456e55ae299e33222d8fdf38a5c11557fc5",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "dated Relay implementation checkpoint",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Relay closure — active implementation checkpoint"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## Owner execution cadence"
+          },
+          {
+            "line": 13,
+            "text": "## Current repair wave and qualification hold"
+          },
+          {
+            "line": 21,
+            "text": "### Actual resumed qualification and fixture-only repairs"
+          },
+          {
+            "line": 68,
+            "text": "### Actual focal CI and fresh Nix measurement"
+          },
+          {
+            "line": 147,
+            "text": "### Remaining Core / background seam"
+          },
+          {
+            "line": 262,
+            "text": "### Nix and pilot qualification"
+          },
+          {
+            "line": 281,
+            "text": "## Historical ready pin and validation handoff"
+          },
+          {
+            "line": 298,
+            "text": "### Cold source-review receipts"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/RELAY-CLOSURE-WAVE.md",
+      "original": {
+        "blob": "363dc90ae0cc08ddddfab60f6bdba629cc3d97e5",
+        "sha256": "a3fc5d603e7d5aff0fed57b4a848d02aa122161b2fa13e337104a505e72d9b1c",
+        "bytes": 7745,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 7745,
+        "sha256": "a3fc5d603e7d5aff0fed57b4a848d02aa122161b2fa13e337104a505e72d9b1c",
+        "blob": "363dc90ae0cc08ddddfab60f6bdba629cc3d97e5",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical Relay closure contract",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Relay closure wave — 2026-10-08"
+        },
+        "headingObservations": [
+          {
+            "line": 18,
+            "text": "## Frozen V1 admission contract"
+          },
+          {
+            "line": 46,
+            "text": "### Cold-review refinement: atomic critical transition"
+          },
+          {
+            "line": 70,
+            "text": "### Replication trust boundary"
+          },
+          {
+            "line": 78,
+            "text": "## Verification and landing"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/RELAY-NEXT.md",
+      "original": {
+        "blob": "66dfa94244fc9a698ab2b56b4ea5de508cd85294",
+        "sha256": "91d6d0957b3c9978a90d3c6fef4e60dd53c59e583b7e5cb5bd363867f8b5e1cb",
+        "bytes": 13179,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 13179,
+        "sha256": "91d6d0957b3c9978a90d3c6fef4e60dd53c59e583b7e5cb5bd363867f8b5e1cb",
+        "blob": "66dfa94244fc9a698ab2b56b4ea5de508cd85294",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "baseline-scoped Relay work plan",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Relay completion: Maestro-only campaign"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Owner decisions"
+          },
+          {
+            "line": 13,
+            "text": "## Existing behavior versus new work"
+          },
+          {
+            "line": 22,
+            "text": "## Work packages"
+          },
+          {
+            "line": 24,
+            "text": "### W1 — UI authoring and observation policy"
+          },
+          {
+            "line": 31,
+            "text": "### W2 — durable prompt reminders"
+          },
+          {
+            "line": 42,
+            "text": "### W3 — receipt-only Location catch-up"
+          },
+          {
+            "line": 52,
+            "text": "### W4 — macOS icon"
+          },
+          {
+            "line": 59,
+            "text": "### W5 — Nix preparation and final closure"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "original": {
+        "blob": "10308c2bcb753f96e16e50407e5f26691d2de4f0",
+        "sha256": "7b6ad05cc7f7f5acac8bfad08cd5342dd9ca780b80b35db2fa57f0612c0ee6bd",
+        "bytes": 11246,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 11246,
+        "sha256": "7b6ad05cc7f7f5acac8bfad08cd5342dd9ca780b80b35db2fa57f0612c0ee6bd",
+        "blob": "10308c2bcb753f96e16e50407e5f26691d2de4f0",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical verification handoff",
+      "disposition": "retain",
+      "rationale": "Retain the explicit historical baselines, old repository/worktree references, limits and source-specific failures. The dates and older approvals do not change current execution rules.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra identity — verification handoff"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Current status (2026-10-04)"
+          },
+          {
+            "line": 35,
+            "text": "## History: implemented identity"
+          },
+          {
+            "line": 54,
+            "text": "## History: executed checks on the identity PR candidate"
+          },
+          {
+            "line": 89,
+            "text": "## History: performance evidence and reach"
+          },
+          {
+            "line": 115,
+            "text": "## History: evidence locations"
+          },
+          {
+            "line": 134,
+            "text": "## History: work isolation"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/orchestra-visual/COVERAGE.md",
+          "line": 533,
+          "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/DELIVERY.md",
+          "line": 50,
+          "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/HANDOFF.md",
+          "line": 226,
+          "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/orchestra-visual/MIGRATION.md",
+          "line": 130,
+          "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/CONTRACT.md",
+      "original": {
+        "blob": "c4925bfd1a3f65fcf81e248db1ad37eac1d9c734",
+        "sha256": "d3e0e98fd6a5d561c58b7685044a18968eb1216c9dce3cedf4350242183d0306",
+        "bytes": 26389,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 26389,
+        "sha256": "d3e0e98fd6a5d561c58b7685044a18968eb1216c9dce3cedf4350242183d0306",
+        "blob": "c4925bfd1a3f65fcf81e248db1ad37eac1d9c734",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "frozen feature interface and data contract",
+      "disposition": "retain",
+      "rationale": "Read in its recorded source context. Dated approvals, draft labels and execution plans are historical source content, not present-session authorization or a new product gate.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Projects board: contract"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## 1. Rules the contract enforces"
+          },
+          {
+            "line": 25,
+            "text": "## 2. Names"
+          },
+          {
+            "line": 33,
+            "text": "## 3. Data model (core SQLite, drizzle, snake_case)"
+          },
+          {
+            "line": 37,
+            "text": "### board_project"
+          },
+          {
+            "line": 58,
+            "text": "### board_epic"
+          },
+          {
+            "line": 63,
+            "text": "### board_issue"
+          },
+          {
+            "line": 91,
+            "text": "### board_dependency"
+          },
+          {
+            "line": 96,
+            "text": "### board_step"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/PLAN.md",
+          "line": 3,
+          "target": "docs/specs/projects-board/CONTRACT.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/projects-board/README.md",
+          "line": 10,
+          "target": "docs/specs/projects-board/CONTRACT.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/J1-ACCEPTANCE.md",
+      "original": {
+        "blob": "e9b07b9b4dd5acc092e2bcd7e4087ca023ac491c",
+        "sha256": "8064e3f2ddc58d11f2b70d6cfe1f5ff9d7b38d3b0bbcad9a55702fdcab13dfdc",
+        "bytes": 1001,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 1001,
+        "sha256": "8064e3f2ddc58d11f2b70d6cfe1f5ff9d7b38d3b0bbcad9a55702fdcab13dfdc",
+        "blob": "e9b07b9b4dd5acc092e2bcd7e4087ca023ac491c",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "dated visual acceptance receipt",
+      "disposition": "retain",
+      "rationale": "Read in its recorded source context. Dated approvals, draft labels and execution plans are historical source content, not present-session authorization or a new product gate.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# J1 visual acceptance"
+        },
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/JOURNEYS.md",
+      "original": {
+        "blob": "0636ce7fe9a7d9f548c42aa51650022ea4275204",
+        "sha256": "49299f38e0e5c9184ee124918b711a4731e6dd1cb5f1f157232ecf7e0ac1fbf8",
+        "bytes": 36780,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 36780,
+        "sha256": "49299f38e0e5c9184ee124918b711a4731e6dd1cb5f1f157232ecf7e0ac1fbf8",
+        "blob": "0636ce7fe9a7d9f548c42aa51650022ea4275204",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "feature journey and acceptance story catalog",
+      "disposition": "retain",
+      "rationale": "Read in its recorded source context. Dated approvals, draft labels and execution plans are historical source content, not present-session authorization or a new product gate.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Orchestra Projects: user journeys and stories"
+        },
+        "headingObservations": [
+          {
+            "line": 5,
+            "text": "## Ground rules (apply to every journey)"
+          },
+          {
+            "line": 18,
+            "text": "## J1. Morning check-in"
+          },
+          {
+            "line": 35,
+            "text": "## J2. Watch the board live"
+          },
+          {
+            "line": 47,
+            "text": "## J3. Inspect a card (peek and page)"
+          },
+          {
+            "line": 58,
+            "text": "## J4. Answer a question (Needs you)"
+          },
+          {
+            "line": 71,
+            "text": "## J5. Attach context to a card"
+          },
+          {
+            "line": 84,
+            "text": "## J6. Steer a card with a note"
+          },
+          {
+            "line": 94,
+            "text": "## J7. Undo or contest a Maestro action"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 59,
+          "target": "docs/specs/projects-board/JOURNEYS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/projects-board/PLAN.md",
+          "line": 3,
+          "target": "docs/specs/projects-board/JOURNEYS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/projects-board/README.md",
+          "line": 11,
+          "target": "docs/specs/projects-board/JOURNEYS.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/MOCKS.md",
+      "original": {
+        "blob": "4a67591f651f219dafa2b9cfe9b0db0836599f71",
+        "sha256": "f48bdbfa6c778ba10e22798b41d909be3c372a93f2ac908faba12ee995535a15",
+        "bytes": 6773,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 6773,
+        "sha256": "f48bdbfa6c778ba10e22798b41d909be3c372a93f2ac908faba12ee995535a15",
+        "blob": "4a67591f651f219dafa2b9cfe9b0db0836599f71",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "mock catalog and canonical fixture data",
+      "disposition": "retain",
+      "rationale": "Read in its recorded source context. Dated approvals, draft labels and execution plans are historical source content, not present-session authorization or a new product gate.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Projects board: approved mocks and canonical data"
+        },
+        "headingObservations": [
+          {
+            "line": 23,
+            "text": "## Hierarchy (Orchestra's answer to Jira)"
+          },
+          {
+            "line": 38,
+            "text": "## Canonical data (use exactly, so screens agree)"
+          },
+          {
+            "line": 56,
+            "text": "## v7 additions (differentiators + J21-J33)"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/CONTRACT.md",
+          "line": 346,
+          "target": "docs/specs/projects-board/MOCKS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/projects-board/PLAN.md",
+          "line": 3,
+          "target": "docs/specs/projects-board/MOCKS.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/projects-board/README.md",
+          "line": 12,
+          "target": "docs/specs/projects-board/MOCKS.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/PLAN.md",
+      "original": {
+        "blob": "404edc0bb97a8aa33cbf62fc305f1ce7a5c44eff",
+        "sha256": "359c442dcef55415cc2b6c7cb6e25c7143f334a59a5c318f1e7921f836cc6002",
+        "bytes": 7670,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 7670,
+        "sha256": "359c442dcef55415cc2b6c7cb6e25c7143f334a59a5c318f1e7921f836cc6002",
+        "blob": "404edc0bb97a8aa33cbf62fc305f1ce7a5c44eff",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical feature implementation plan",
+      "disposition": "retain",
+      "rationale": "Read in its recorded source context. Dated approvals, draft labels and execution plans are historical source content, not present-session authorization or a new product gate.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Projects board: build plan"
+        },
+        "headingObservations": [
+          {
+            "line": 6,
+            "text": "## 1. What the mocks do not cover (gaps found before code)"
+          },
+          {
+            "line": 52,
+            "text": "## 2. Slices (each is one PR to `dev`, chapter behind the existing WIP mark until slice C)"
+          },
+          {
+            "line": 66,
+            "text": "## 3. How it gets built"
+          },
+          {
+            "line": 74,
+            "text": "## 4. Deliberately left out of v1 (no over-engineering)"
+          },
+          {
+            "line": 88,
+            "text": "## 5. Owner decisions (2026-10-25)"
+          }
+        ],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/CONTRACT.md",
+          "line": 3,
+          "target": "docs/specs/projects-board/PLAN.md",
+          "kind": "inline-code-reference"
+        },
+        {
+          "source": "docs/specs/projects-board/README.md",
+          "line": 9,
+          "target": "docs/specs/projects-board/PLAN.md",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/README.md",
+      "original": {
+        "blob": "8f05f563832657906016f81d1231171121ec8c83",
+        "sha256": "b1af5103b0bd58b41655f41cd80fadb8dfbbe72de281584da558786342bad8de",
+        "bytes": 909,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 909,
+        "sha256": "b1af5103b0bd58b41655f41cd80fadb8dfbbe72de281584da558786342bad8de",
+        "blob": "8f05f563832657906016f81d1231171121ec8c83",
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "feature documentation index",
+      "disposition": "retain",
+      "rationale": "Read in its recorded source context. Dated approvals, draft labels and execution plans are historical source content, not present-session authorization or a new product gate.",
+      "bodyInspection": {
+        "method": "Complete bytes rehashed; bounded semantic inspection of opening, headings, source status and reference roles. The two small capture sources and HTML/configuration were read in full.",
+        "bodyRead": true,
+        "title": {
+          "line": 1,
+          "text": "# Projects board"
+        },
+        "headingObservations": [],
+        "jsonShape": null
+      },
+      "boundedIncomingReferences": [],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/j1-visual-acceptance.webp",
+      "original": {
+        "blob": "54bc20e2b5df39efb5c86c5479843478dcf8006e",
+        "bytes": 145808,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "54bc20e2b5df39efb5c86c5479843478dcf8006e",
+        "bytes": 145808,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical visual acceptance image",
+      "disposition": "retain",
+      "rationale": "The J1 acceptance document links this exact image and records its own dated human review; this census does not rejudge the visual or reuse that approval.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/J1-ACCEPTANCE.md",
+          "line": 9,
+          "target": "docs/specs/projects-board/j1-visual-acceptance.webp",
+          "kind": "markdown-link"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v5.jpg",
+      "original": {
+        "blob": "5ee9cf2a67f66ef375ab8a5960eccea902f890b9",
+        "bytes": 414243,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5ee9cf2a67f66ef375ab8a5960eccea902f890b9",
+        "bytes": 414243,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 8,
+          "target": "docs/specs/projects-board/mocks/v5.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v6-epic.jpg",
+      "original": {
+        "blob": "b562b2ca6a3634e6904792f8f20be2ee06a5d866",
+        "bytes": 376121,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b562b2ca6a3634e6904792f8f20be2ee06a5d866",
+        "bytes": 376121,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 10,
+          "target": "docs/specs/projects-board/mocks/v6-epic.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v6-inbox.jpg",
+      "original": {
+        "blob": "29221ce3bd0bdeb28fa71542f10a76e53c51fbca",
+        "bytes": 324962,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "29221ce3bd0bdeb28fa71542f10a76e53c51fbca",
+        "bytes": 324962,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 12,
+          "target": "docs/specs/projects-board/mocks/v6-inbox.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v6-issue.jpg",
+      "original": {
+        "blob": "2de282155caf6dacaf58af4ae5e9a70654d10249",
+        "bytes": 334652,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "2de282155caf6dacaf58af4ae5e9a70654d10249",
+        "bytes": 334652,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 9,
+          "target": "docs/specs/projects-board/mocks/v6-issue.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v6-list.jpg",
+      "original": {
+        "blob": "b34288c80f0781f7b674a5bca776fd92603c7813",
+        "bytes": 255081,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b34288c80f0781f7b674a5bca776fd92603c7813",
+        "bytes": 255081,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 11,
+          "target": "docs/specs/projects-board/mocks/v6-list.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v7-decide.jpg",
+      "original": {
+        "blob": "04ab612be46e126f4f13143e0e9f6e604b9f572d",
+        "bytes": 254517,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "04ab612be46e126f4f13143e0e9f6e604b9f572d",
+        "bytes": 254517,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 15,
+          "target": "docs/specs/projects-board/mocks/v7-decide.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v7-money.jpg",
+      "original": {
+        "blob": "59dcd9224ae93e5a71942f7c723255850ea2f55c",
+        "bytes": 267793,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "59dcd9224ae93e5a71942f7c723255850ea2f55c",
+        "bytes": 267793,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 14,
+          "target": "docs/specs/projects-board/mocks/v7-money.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v7-proof.jpg",
+      "original": {
+        "blob": "303b580e1e6f982de95913b6bd66498146da4db0",
+        "bytes": 357684,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "303b580e1e6f982de95913b6bd66498146da4db0",
+        "bytes": 357684,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 13,
+          "target": "docs/specs/projects-board/mocks/v7-proof.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    },
+    {
+      "path": "docs/specs/projects-board/mocks/v7-watch.jpg",
+      "original": {
+        "blob": "50ac46e6cce9e72751bbfb3031be37ce576fcb41",
+        "bytes": 358073,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "50ac46e6cce9e72751bbfb3031be37ce576fcb41",
+        "bytes": 358073,
+        "mode": "100644"
+      },
+      "comparison": "ORIGINAL_EXACT",
+      "role": "historical approved mock contact sheet",
+      "disposition": "retain",
+      "rationale": "MOCKS.md enumerates the v5/v6/v7 sheet and the feature it depicts. Retain it with the canonical mock-data reference.",
+      "bodyInspection": {
+        "method": "Bound exact Git tree metadata and documented readers; no binary download, extraction, new content digest or visual judgment.",
+        "bodyRead": false
+      },
+      "boundedIncomingReferences": [
+        {
+          "source": "docs/specs/projects-board/MOCKS.md",
+          "line": 16,
+          "target": "docs/specs/projects-board/mocks/v7-watch.jpg",
+          "kind": "inline-code-reference"
+        }
+      ],
+      "noIncomingReferenceDoesNotEstablishObsolescence": true
+    }
+  ],
+  "readerEdges": [
+    {
+      "source": "docs/specs/one-box/DESIGN.md",
+      "line": 3,
+      "target": "docs/specs/live-seat/one-box.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/DESIGN.md",
+      "line": 40,
+      "target": "docs/specs/one-box/CONTRACT.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REQUIREMENTS.md",
+      "line": 3,
+      "target": "docs/specs/live-seat/one-box.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 13,
+      "target": "docs/specs/live-seat/one-box.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 13,
+      "target": "docs/specs/one-box/REQUIREMENTS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 14,
+      "target": "docs/specs/one-box/REQUIREMENTS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 14,
+      "target": "docs/specs/one-box/SPEC.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 15,
+      "target": "docs/specs/one-box/DESIGN.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 16,
+      "target": "docs/specs/one-box/REQUIREMENTS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 16,
+      "target": "docs/specs/one-box/WPS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 17,
+      "target": "docs/specs/one-box/SPEC.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 17,
+      "target": "docs/specs/one-box/CONTRACT.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 36,
+      "target": "docs/specs/live-seat/one-box.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/REVIEW.md",
+      "line": 55,
+      "target": "docs/specs/one-box/REQUIREMENTS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/SPEC.md",
+      "line": 3,
+      "target": "docs/specs/one-box/REQUIREMENTS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/SPEC.md",
+      "line": 3,
+      "target": "docs/specs/one-box/CONTRACT.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 13,
+      "target": "docs/specs/one-box/evidence/independent-review.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 15,
+      "target": "docs/specs/one-box/closure-backlog.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 24,
+      "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 33,
+      "target": "docs/specs/one-box/evidence/interaction-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 39,
+      "target": "docs/specs/one-box/evidence/native-app-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 57,
+      "target": "docs/specs/one-box/evidence/credential-live-sampling.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 78,
+      "target": "docs/specs/one-box/evidence/visual-depth-revision.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 87,
+      "target": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 88,
+      "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 105,
+      "target": "docs/specs/one-box/evidence/contrast-live-samples.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 105,
+      "target": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 125,
+      "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 132,
+      "target": "docs/specs/one-box/evidence/public-feeds-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 160,
+      "target": "docs/specs/one-box/evidence/slack-live-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 213,
+      "target": "docs/specs/one-box/evidence/provider-contract-review.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 222,
+      "target": "docs/specs/one-box/evidence",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 226,
+      "target": "docs/specs/one-box/evidence/full-app-acceptance.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 449,
+      "target": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 647,
+      "target": "docs/specs/one-box/evidence",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 661,
+      "target": "docs/specs/one-box/evidence/recovered-inbox-dark.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 661,
+      "target": "docs/specs/one-box/evidence/recovered-inbox-light.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 661,
+      "target": "docs/specs/one-box/evidence/recovered-sources-dark.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 663,
+      "target": "docs/specs/one-box/evidence/capture.mjs",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 780,
+      "target": "docs/specs/one-box/REQUIREMENTS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 780,
+      "target": "docs/specs/live-seat/one-box.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 862,
+      "target": "docs/specs/one-box/slack-manifest.json",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/closure-backlog.md",
+      "line": 51,
+      "target": "docs/specs/one-box/evidence",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/closure-backlog.md",
+      "line": 54,
+      "target": "docs/specs/one-box/evidence/qa-stories-astra.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/closure-backlog.md",
+      "line": 55,
+      "target": "docs/specs/one-box/evidence/qa-receipts.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/closure-backlog.md",
+      "line": 69,
+      "target": "docs/specs/one-box/evidence",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/capture.mjs",
+      "line": 26,
+      "target": "docs/specs/one-box/evidence/recovered-inbox-dark.png",
+      "kind": "source-literal-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/capture.mjs",
+      "line": 26,
+      "target": "docs/specs/one-box/evidence/recovered-sources-dark.png",
+      "kind": "source-literal-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/capture.mjs",
+      "line": 26,
+      "target": "docs/specs/one-box/evidence/recovered-inbox-light.png",
+      "kind": "source-literal-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+      "line": 45,
+      "target": "docs/specs/one-box/evidence/full-app-inbox-dark.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+      "line": 46,
+      "target": "docs/specs/one-box/evidence/full-app-inbox-light.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+      "line": 47,
+      "target": "docs/specs/one-box/evidence/full-app-inbox-narrow.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/full-app-acceptance.md",
+      "line": 48,
+      "target": "docs/specs/one-box/evidence/full-app-sources-light.png",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 14,
+      "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 39,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 120,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 139,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 208,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 218,
+      "target": "docs/specs/orchestra-visual",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 238,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 465,
+      "target": "docs/specs/orchestra-visual",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 533,
+      "target": "docs/specs/orchestra-visual/DELIVERY.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 533,
+      "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/COVERAGE.md",
+      "line": 533,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/DELIVERY.md",
+      "line": 3,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/DELIVERY.md",
+      "line": 13,
+      "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/DELIVERY.md",
+      "line": 20,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/DELIVERY.md",
+      "line": 50,
+      "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 13,
+      "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 15,
+      "target": "docs/specs/orchestra-visual/COVERAGE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 151,
+      "target": "docs/specs/orchestra-visual/COVERAGE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 226,
+      "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 226,
+      "target": "docs/specs/orchestra-visual/DELIVERY.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 272,
+      "target": "docs/specs/orchestra-visual/COVERAGE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/HANDOFF.md",
+      "line": 341,
+      "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/MIGRATION.md",
+      "line": 3,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/MIGRATION.md",
+      "line": 130,
+      "target": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "line": 3,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "line": 16,
+      "target": "docs/specs/orchestra-visual/CHAPTERS-SCOPE.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/orchestra-visual/VERIFICATION.md",
+      "line": 24,
+      "target": "docs/specs/orchestra-visual/HANDOFF.md",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/projects-board/CONTRACT.md",
+      "line": 3,
+      "target": "docs/specs/projects-board/PLAN.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/CONTRACT.md",
+      "line": 182,
+      "target": "docs/specs/maestro-lead/merge-queue.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/CONTRACT.md",
+      "line": 346,
+      "target": "docs/specs/projects-board/MOCKS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/J1-ACCEPTANCE.md",
+      "line": 9,
+      "target": "docs/specs/projects-board/j1-visual-acceptance.webp",
+      "kind": "markdown-link"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 4,
+      "target": "docs/specs/projects-board/mocks",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 8,
+      "target": "docs/specs/projects-board/mocks/v5.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 9,
+      "target": "docs/specs/projects-board/mocks/v6-issue.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 10,
+      "target": "docs/specs/projects-board/mocks/v6-epic.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 11,
+      "target": "docs/specs/projects-board/mocks/v6-list.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 12,
+      "target": "docs/specs/projects-board/mocks/v6-inbox.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 13,
+      "target": "docs/specs/projects-board/mocks/v7-proof.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 14,
+      "target": "docs/specs/projects-board/mocks/v7-money.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 15,
+      "target": "docs/specs/projects-board/mocks/v7-decide.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 16,
+      "target": "docs/specs/projects-board/mocks/v7-watch.jpg",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/MOCKS.md",
+      "line": 59,
+      "target": "docs/specs/projects-board/JOURNEYS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/PLAN.md",
+      "line": 3,
+      "target": "docs/specs/projects-board/MOCKS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/PLAN.md",
+      "line": 3,
+      "target": "docs/specs/projects-board/mocks",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/PLAN.md",
+      "line": 3,
+      "target": "docs/specs/projects-board/JOURNEYS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/PLAN.md",
+      "line": 3,
+      "target": "docs/specs/projects-board/CONTRACT.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/PLAN.md",
+      "line": 56,
+      "target": "docs/specs/projects-board",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/README.md",
+      "line": 9,
+      "target": "docs/specs/projects-board/PLAN.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/README.md",
+      "line": 10,
+      "target": "docs/specs/projects-board/CONTRACT.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/README.md",
+      "line": 11,
+      "target": "docs/specs/projects-board/JOURNEYS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/README.md",
+      "line": 12,
+      "target": "docs/specs/projects-board/MOCKS.md",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/projects-board/README.md",
+      "line": 13,
+      "target": "docs/specs/projects-board/mocks",
+      "kind": "inline-code-reference"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/calendar-sources-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/calendar-sources-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 403,
+      "target": "docs/specs/one-box/evidence/communication-discord-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 75,
+      "lineEnd": 93,
+      "target": "docs/specs/one-box/evidence/communication-discord-dark.png",
+      "kind": "literal-loop-output-template",
+      "interpretation": "Static declared source/theme pairs; recipe was not executed."
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 403,
+      "target": "docs/specs/one-box/evidence/communication-discord-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 75,
+      "lineEnd": 93,
+      "target": "docs/specs/one-box/evidence/communication-discord-light.png",
+      "kind": "literal-loop-output-template",
+      "interpretation": "Static declared source/theme pairs; recipe was not executed."
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 403,
+      "target": "docs/specs/one-box/evidence/communication-mail-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 75,
+      "lineEnd": 93,
+      "target": "docs/specs/one-box/evidence/communication-mail-dark.png",
+      "kind": "literal-loop-output-template",
+      "interpretation": "Static declared source/theme pairs; recipe was not executed."
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 403,
+      "target": "docs/specs/one-box/evidence/communication-mail-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 75,
+      "lineEnd": 93,
+      "target": "docs/specs/one-box/evidence/communication-mail-light.png",
+      "kind": "literal-loop-output-template",
+      "interpretation": "Static declared source/theme pairs; recipe was not executed."
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 403,
+      "target": "docs/specs/one-box/evidence/communication-teams-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 75,
+      "lineEnd": 93,
+      "target": "docs/specs/one-box/evidence/communication-teams-dark.png",
+      "kind": "literal-loop-output-template",
+      "interpretation": "Static declared source/theme pairs; recipe was not executed."
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 403,
+      "target": "docs/specs/one-box/evidence/communication-teams-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 75,
+      "lineEnd": 93,
+      "target": "docs/specs/one-box/evidence/communication-teams-light.png",
+      "kind": "literal-loop-output-template",
+      "interpretation": "Static declared source/theme pairs; recipe was not executed."
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/feed-sources-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/feed-sources-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-gitlab-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-gitlab-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-pagerduty-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-pagerduty-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-sentry-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-sentry-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-trello-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/notification-trello-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/youtube-sources-dark.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/WPS.md",
+      "line": 262,
+      "lineEnd": 263,
+      "target": "docs/specs/one-box/evidence/youtube-sources-light.png",
+      "kind": "documented-closed-capture-family"
+    },
+    {
+      "source": "docs/specs/one-box/evidence/communication-capture.mjs",
+      "line": 70,
+      "target": "docs/specs/one-box/evidence/communication.fixture.html",
+      "kind": "source-literal-cwd-reference",
+      "interpretation": "Relative resolve under documented packages/app-shell working directory."
+    }
+  ],
+  "supportRead": {
+    "path": "packages/app-shell/script/inbox-communication.fixture.tsx",
+    "mode": "100644",
+    "bytes": 4773,
+    "sha256": "e19af56670c9c50d8770e3a228bb058bf13c2ab19f7f0a323689c626fbeb5f50",
+    "blob": "7f19d51bd7b54bb5cb79e5fe88f6e9ff4d7e3dc7",
+    "role": "Current app-shell visual fixture referenced by the retained HTML; source body identifies synthetic visual support and imports the real Sources component.",
+    "notCountedInOriginalSlice": true
+  },
+  "observations": [
+    "All 37 retained image objects have a bounded source reference: exact filename, catalog row, acceptance link or explicitly enumerated provider/theme family.",
+    "Inbox capture source, its HTML entrypoint and current app-shell fixture remain distinguishable from live-provider acceptance and from full app or native acceptance.",
+    "The visual campaign and Relay handoffs are dated, baseline-scoped records. Removed monolith references retain historical context and point readers toward the current source-path map.",
+    "The Projects Board journey document retains a draft header while its README records a later owner approval; both original source statements are preserved as chronology, not newly ratified authority.",
+    "Historical pass/approval statements, failures, unverified cases and later supersession rows were not converted into current qualification."
+  ],
+  "limits": {
+    "binaryBodiesDownloaded": false,
+    "binaryObjectsExtracted": false,
+    "binaryVisualsRejudged": false,
+    "newBinaryDigestsCalculated": false,
+    "sourceOrRecipeExecuted": false,
+    "currentRuntimeGateClaimed": false,
+    "historicalInstructionsApplied": false,
+    "privateControlsOrRawLogDigestsExported": false,
+    "externalFactsReverified": false,
+    "globalNoReaderClaim": false,
+    "latestCurrentTreeInventoryClaim": false
+  },
+  "mutations": {
+    "productChanges": [],
+    "deletions": [],
+    "moves": [],
+    "externalRestores": [],
+    "refsCreatedOrMoved": [],
+    "classificationOnly": true
+  },
+  "remainingDocsSpecs": "250 original rows remain within the separately reserved 325-path docs/specs slice. Later aggregate must use path union and not double-count this checkpoint."
+}

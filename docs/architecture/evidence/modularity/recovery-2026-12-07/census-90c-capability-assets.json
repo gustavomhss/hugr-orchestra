@@ -1,0 +1,2029 @@
+{
+  "format": 1,
+  "status": "READ_ONLY_CLASSIFIED_NO_PRODUCT_CHANGE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": {
+    "prefix": "modules/capability-assets/",
+    "originalCandidateCount": 38,
+    "readSet": "Exact original remainder candidates under this prefix; support files excluded from classified count.",
+    "remainder": {
+      "blob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+      "sha256": "6b4df38eaf82b6e13dcc13fbdd61e42506f05dce58c43eae8fbbecdfd222a948",
+      "bytes": 285015
+    },
+    "originalCommit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "originalTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "currentCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "currentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "excluded": "Previously classified families and 4506 recovery-retained paths were not added."
+  },
+  "summary": {
+    "selected": 38,
+    "unchanged": 38,
+    "changed": 0,
+    "missing": 0,
+    "textFiles": 38,
+    "binaryFiles": 0,
+    "fullTextBytes": 206472,
+    "categories": {
+      "current-module-documentation": 1,
+      "adapted-capability-source": 14,
+      "skill-reference": 18,
+      "skill-template": 4,
+      "development-dependency-input": 1
+    },
+    "retained": 38,
+    "deleteCandidates": 0,
+    "externalRestoreCandidates": 0
+  },
+  "findings": [
+    "Twelve skill bodies have explicit source-qualified catalog destinations; platform-cli and vault-operations are additional adapted bodies documented by the module README.",
+    "The package exports catalog and sources only and has no runtime dependencies. The README explicitly says no seat/skill root currently loads this assets tree. This receipt does not claim a repository-wide absence-of-import proof.",
+    "Eighteen companion references have exact parent-skill routes. Four text templates are routed as a directory by the GitHub skill.",
+    "requirements-dev.txt is a development dependency input for pytest/Google-client code observed in the bounded downloader test reader; it is not a generated or disposable evidence file.",
+    "All 38 original/current paths, modes, sizes and blobs agree. All full UTF-8 byte sequences independently match the original inventory SHA256 and Git blob identity."
+  ],
+  "limits": {
+    "fullBytesNotFullSemanticAudit": true,
+    "semanticInspection": "Per-file openings, heading index, terminal context, exact parent routes; full small templates/README/selected support sources as recorded.",
+    "notClaimed": [
+      "Runtime readiness",
+      "End-to-end provider acceptance",
+      "Whole-repository reference census",
+      "Safety or freshness of every external CLI recipe",
+      "Exhaustive content validation of all companion scripts"
+    ],
+    "noProductExecution": true,
+    "noDeletion": true,
+    "noExternalRestore": true,
+    "noRefMutation": true,
+    "noPrivateRuntimeLogsUsed": true
+  },
+  "supportingSources": [
+    {
+      "path": "modules/capability-assets/package.json",
+      "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+      "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+      "bytes": 467,
+      "mode": "100644",
+      "containingTree": "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+      "fullTextRetrievedAndHashed": true,
+      "semanticRead": {
+        "full": true
+      }
+    },
+    {
+      "path": "modules/capability-assets/src/catalog.ts",
+      "blob": "9ce9a7e101908063bc4bff5120c8e86ad2526df8",
+      "sha256": "86eb83ae1d7883e40da31921bfbfb1d0a529a50670f6941e8fca3426116d422e",
+      "bytes": 11769,
+      "mode": "100644",
+      "containingTree": "5b0ce600f58ba844802bd84bd1cdb174e9fb887e",
+      "fullTextRetrievedAndHashed": true,
+      "semanticRead": {
+        "full": true
+      }
+    },
+    {
+      "path": "modules/capability-assets/src/providers.ts",
+      "blob": "28c4af1a40443eb176f794e93335e52fb4097023",
+      "sha256": "7914ab60e5cc31c2a5c52470f85c5875a04e181536b5375134b7d29e16cce51a",
+      "bytes": 2857,
+      "mode": "100644",
+      "containingTree": "5b0ce600f58ba844802bd84bd1cdb174e9fb887e",
+      "fullTextRetrievedAndHashed": true,
+      "semanticRead": {
+        "full": true
+      }
+    },
+    {
+      "path": "modules/capability-assets/src/sources.ts",
+      "blob": "c9823e4e18f9a405b72929a9dac472c75715729b",
+      "sha256": "b4d75e9b463e74ed39bcf925d02a050ee79b72acc8a96400aced9090dfc54dda",
+      "bytes": 1364,
+      "mode": "100644",
+      "containingTree": "5b0ce600f58ba844802bd84bd1cdb174e9fb887e",
+      "fullTextRetrievedAndHashed": true,
+      "semanticRead": {
+        "full": true
+      }
+    },
+    {
+      "path": "modules/capability-assets/test/catalog.test.ts",
+      "blob": "06aee8dd85234ddf128071d1ba4af1d59607e357",
+      "sha256": "703c19cb63c95667c6703f0084506c18215dc60aafc1e2b8c60ab319d5ed3cae",
+      "bytes": 13145,
+      "mode": "100644",
+      "containingTree": "70c849ea95e0ff0cedbfafa52f23d904268b41ee",
+      "fullTextRetrievedAndHashed": true,
+      "semanticRead": {
+        "full": true
+      }
+    },
+    {
+      "path": "modules/capability-assets/test/test_drive_download.py",
+      "blob": "763eff19b6f782088a5ad9fbeafd348506b1ab80",
+      "sha256": "3f679a8a462ce0780fa14bb2ab1db3870705de9c130829f0570d75cccd0b7635",
+      "bytes": 20845,
+      "mode": "100644",
+      "containingTree": "70c849ea95e0ff0cedbfafa52f23d904268b41ee",
+      "fullTextRetrievedAndHashed": true,
+      "semanticRead": {
+        "full": false,
+        "firstLines": 90,
+        "functionDeclarationIndex": "all"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "modules/capability-assets/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c0c1f947e9ced6e7c67e5b113927272e2b2ec849",
+        "bytes": 3317,
+        "containingTree": "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+        "sha256": "29b1e897388210be29292bbbb7ca06ecc577ec71c81d16430f634fd2c5679f7f"
+      },
+      "current": {
+        "path": "modules/capability-assets/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c0c1f947e9ced6e7c67e5b113927272e2b2ec849",
+        "bytes": 3317,
+        "containingTree": "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+        "sha256": "29b1e897388210be29292bbbb7ca06ecc577ec71c81d16430f634fd2c5679f7f"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-documentation",
+      "role": "Explains data-only catalog, provenance, adaptations, consumers and pending qualification.",
+      "lifecycle": "Current module entry and module-contract navigation; retains source-qualified versus shipped/runtime distinction.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/package.json",
+          "relation": "Explicit data-only exports corroborate README scope."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Closed 32-entry source catalog; source-qualified status and reserved destinations."
+        },
+        {
+          "path": "modules/capability-assets/src/sources.ts",
+          "relation": "Pending evidence and upstream pins corroborate documented lifecycle."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/api-discovery/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/api-discovery/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "452ee4350bbd4026f84c14780e668cef7d3ddd15",
+        "bytes": 6128,
+        "containingTree": "74e1f3577bff6c212b04e79e5105618ef799b902",
+        "sha256": "5b53ed2b03f4e67465bb399e33f030f29e542123f651ce9d7c6d7e0596f55914"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/api-discovery/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "452ee4350bbd4026f84c14780e668cef7d3ddd15",
+        "bytes": 6128,
+        "containingTree": "74e1f3577bff6c212b04e79e5105618ef799b902",
+        "sha256": "5b53ed2b03f4e67465bb399e33f030f29e542123f651ce9d7c6d7e0596f55914"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "HAR capture and authenticated HTTP replay recipes",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A01."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/document-pdf/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/document-pdf/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7ba9b2dfaf0637699c64a460392cc1654f39efba",
+        "bytes": 7132,
+        "containingTree": "a6fd1d0d576572b5165f32533e6fd5004255c3a4",
+        "sha256": "e4c9ccea5d9d0ddb4bc3ccc251ef8ac5f5b27bcc77bc043caa6b8e253a3403ce"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/document-pdf/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7ba9b2dfaf0637699c64a460392cc1654f39efba",
+        "bytes": 7132,
+        "containingTree": "a6fd1d0d576572b5165f32533e6fd5004255c3a4",
+        "sha256": "e4c9ccea5d9d0ddb4bc3ccc251ef8ac5f5b27bcc77bc043caa6b8e253a3403ce"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "PDF read/edit and script fallback recipes",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A03."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/document-sheets/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/document-sheets/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "51223581668b7eea1a65bf77cf7d1acba1f924d8",
+        "bytes": 7020,
+        "containingTree": "0d6fe7363fb10b699b768f1fa280e37f956f75e1",
+        "sha256": "856cbdf8798d9b5f7da605799c5fa079c613b3399e931449a662f2a1036e158f"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/document-sheets/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "51223581668b7eea1a65bf77cf7d1acba1f924d8",
+        "bytes": 7020,
+        "containingTree": "0d6fe7363fb10b699b768f1fa280e37f956f75e1",
+        "sha256": "856cbdf8798d9b5f7da605799c5fa079c613b3399e931449a662f2a1036e158f"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Spreadsheet read/edit and reference-aware restructuring recipes",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A04."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/document-sheets/references/restructuring.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/document-sheets/references/restructuring.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "66f0bef1771db7e2d74c2db06fb7ff24fcb60a52",
+        "bytes": 3688,
+        "containingTree": "a104e2cb349013075af99e2650c3d151cc59b17a",
+        "sha256": "cef18a6ce1835c0c95c447db57491ec9b84a75d6137e0002499eb626abc77626"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/document-sheets/references/restructuring.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "66f0bef1771db7e2d74c2db06fb7ff24fcb60a52",
+        "bytes": 3688,
+        "containingTree": "a104e2cb349013075af99e2650c3d151cc59b17a",
+        "sha256": "cef18a6ce1835c0c95c447db57491ec9b84a75d6137e0002499eb626abc77626"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Reference-aware restructuring (xlsx_restructure.py).",
+      "lifecycle": "Maintained companion of the document-sheets adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/document-sheets/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            90
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/edge-preview/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/edge-preview/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "12f2202230f891d78594bffa7bdf08485fe540ff",
+        "bytes": 8141,
+        "containingTree": "aaad6b1565a04b8568cc814211bcac88ac9a9cc5",
+        "sha256": "f895524c9ed42f677ffcb9535a150539c81a86c4e6aff807553e72340ceb7320"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/edge-preview/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "12f2202230f891d78594bffa7bdf08485fe540ff",
+        "bytes": 8141,
+        "containingTree": "aaad6b1565a04b8568cc814211bcac88ac9a9cc5",
+        "sha256": "f895524c9ed42f677ffcb9535a150539c81a86c4e6aff807553e72340ceb7320"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Temporary Worker deployment and verification playbook",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A07."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e16e58d174091a9f8885775ef380cb4ae092b6f2",
+        "bytes": 6131,
+        "containingTree": "a3cdd899a292b3df8f74f5b002be87313afa194d",
+        "sha256": "87c0b714dd85e3508e822944875e1f00ce75174e2353d8daf925c54917fb8083"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e16e58d174091a9f8885775ef380cb4ae092b6f2",
+        "bytes": 6131,
+        "containingTree": "a3cdd899a292b3df8f74f5b002be87313afa194d",
+        "sha256": "87c0b714dd85e3508e822944875e1f00ce75174e2353d8daf925c54917fb8083"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "GitHub task routing, operational references and templates",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A05."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/auth.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/auth.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1bd3d9c0583ae6ee90253dd378ac04ec419667eb",
+        "bytes": 10900,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "51da33f3b14fd3c14060fdd2248aa0d1955034253cde8958b57f429bc4e40c79"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/auth.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1bd3d9c0583ae6ee90253dd378ac04ec419667eb",
+        "bytes": 10900,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "51da33f3b14fd3c14060fdd2248aa0d1955034253cde8958b57f429bc4e40c79"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub Authentication Setup.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            27,
+            46
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/ci-troubleshooting.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/ci-troubleshooting.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "46220de18992598ea22d4c44f4a9bfd38534891e",
+        "bytes": 4936,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "5605f7ed636108b471bac2ebe499db1ae971e8f33b342bccfdc2115ce272df3d"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/ci-troubleshooting.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "46220de18992598ea22d4c44f4a9bfd38534891e",
+        "bytes": 4936,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "5605f7ed636108b471bac2ebe499db1ae971e8f33b342bccfdc2115ce272df3d"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: CI Troubleshooting Quick Reference.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            35
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/code-review.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/code-review.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "78f653461c7f5328d5fb5e2488bf249921c7b018",
+        "bytes": 12976,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "99b3d48fd9347fec10ff77b36f9e9008eb4d28f526d365412c090335bdad1599"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/code-review.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "78f653461c7f5328d5fb5e2488bf249921c7b018",
+        "bytes": 12976,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "99b3d48fd9347fec10ff77b36f9e9008eb4d28f526d365412c090335bdad1599"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub Code Review.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            31
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/conventional-commits.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/conventional-commits.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9c7532f27ca3117e709e2ffafde5b4041fe1a056",
+        "bytes": 2417,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "2d71a3b701b08c2e5ed5248d17928eb11e27d7b357f9e2dca27caee9cc017aab"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/conventional-commits.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9c7532f27ca3117e709e2ffafde5b4041fe1a056",
+        "bytes": 2417,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "2d71a3b701b08c2e5ed5248d17928eb11e27d7b357f9e2dca27caee9cc017aab"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Conventional Commits Quick Reference.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            36
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal attribution/context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1800,
+        "headingLimit": 24,
+        "endingMaxLines": 8,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/github-api-cheatsheet.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/github-api-cheatsheet.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0158db0995d801dad4c1753195d692c15fc4ab46",
+        "bytes": 6048,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "28e16ff6b1df226be66d2986a6e756c29bfda12602c6772eeafd5c8a53ced106"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/github-api-cheatsheet.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0158db0995d801dad4c1753195d692c15fc4ab46",
+        "bytes": 6048,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "28e16ff6b1df226be66d2986a6e756c29bfda12602c6772eeafd5c8a53ced106"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub REST API Cheatsheet.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            36
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 20,
+        "openingMaxChars": 1450,
+        "headingLimit": 18,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/issue-to-pr.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/issue-to-pr.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f6da3e8db1f8054244a1ad580adf75e2fe2b631f",
+        "bytes": 5622,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "f588f0cd18ab6ff8cc1f1ffb090c2562006d312bbe0dcf7ddcea3c8e59d854f2"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/issue-to-pr.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f6da3e8db1f8054244a1ad580adf75e2fe2b631f",
+        "bytes": 5622,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "f588f0cd18ab6ff8cc1f1ffb090c2562006d312bbe0dcf7ddcea3c8e59d854f2"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub Issue to Pull Request.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            30
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 20,
+        "openingMaxChars": 1450,
+        "headingLimit": 18,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/issues.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/issues.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d86c4a8aed63c0970d49194815d994820a00879a",
+        "bytes": 8738,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "85482ebea46484464b3ce50390cfff59fca481e8f28d851c40fc31564dfdbd27"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/issues.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d86c4a8aed63c0970d49194815d994820a00879a",
+        "bytes": 8738,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "85482ebea46484464b3ce50390cfff59fca481e8f28d851c40fc31564dfdbd27"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub Issues Management.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            28
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 20,
+        "openingMaxChars": 1450,
+        "headingLimit": 18,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/pr-workflow.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/pr-workflow.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f4478353a56ba0499bc98af42a2bb4adfb0ad344",
+        "bytes": 9465,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "b26b7398631448d35e1f52f416d38a8fe503746cb0a275806ef2ef4497e27749"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/pr-workflow.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f4478353a56ba0499bc98af42a2bb4adfb0ad344",
+        "bytes": 9465,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "b26b7398631448d35e1f52f416d38a8fe503746cb0a275806ef2ef4497e27749"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub Pull Request Workflow.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            29
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 20,
+        "openingMaxChars": 1450,
+        "headingLimit": 18,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/repo-management.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/repo-management.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f411dc309f5a11a26d2c9f35a66a9e291c542bea",
+        "bytes": 13401,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "621f162c03639f1ae271f6fa9069f0cbfb729f7e019d54ae23c63049fad43984"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/repo-management.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f411dc309f5a11a26d2c9f35a66a9e291c542bea",
+        "bytes": 13401,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "621f162c03639f1ae271f6fa9069f0cbfb729f7e019d54ae23c63049fad43984"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: GitHub Repository Management.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            32
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 20,
+        "openingMaxChars": 1450,
+        "headingLimit": 18,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/references/review-output-template.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/review-output-template.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7f540aa37a44c80258252cc8a940ced15565c80c",
+        "bytes": 2462,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "8e3f5213799e390e139462913420bf6c053bbf37a568845298353f3d816b682c"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/references/review-output-template.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7f540aa37a44c80258252cc8a940ced15565c80c",
+        "bytes": 2462,
+        "containingTree": "b97d1d5e39a14fd04bf5d742b8c4407f12b44697",
+        "sha256": "8e3f5213799e390e139462913420bf6c053bbf37a568845298353f3d816b682c"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Review Output Template.",
+      "lifecycle": "Maintained companion of the github-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            37
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 20,
+        "openingMaxChars": 1450,
+        "headingLimit": 18,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/templates/bug-report.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/bug-report.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c07a782f0c1508ca256af627fa13654a547698b3",
+        "bytes": 469,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "4b3144ccf47a85dcec889c7610d6b739a7ae6f19aa8d4709942112ef09e11a5b"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/bug-report.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c07a782f0c1508ca256af627fa13654a547698b3",
+        "bytes": 469,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "4b3144ccf47a85dcec889c7610d6b739a7ae6f19aa8d4709942112ef09e11a5b"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-template",
+      "role": "Reusable bug report form.",
+      "lifecycle": "Text template retained with the GitHub adaptation; no publishing action performed.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Parent routing lists templates/ for PR bodies, bug report and feature request.",
+          "lineNumbers": [
+            35
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/templates/feature-request.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/feature-request.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "449ad82d548d3767e48c0808fa2b3850a9236e15",
+        "bytes": 598,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "43962f5a398b4badeeb94280299ba4511940ad0e32afcfce5f2a6e1afd21c7a8"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/feature-request.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "449ad82d548d3767e48c0808fa2b3850a9236e15",
+        "bytes": 598,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "43962f5a398b4badeeb94280299ba4511940ad0e32afcfce5f2a6e1afd21c7a8"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-template",
+      "role": "Reusable feature request form.",
+      "lifecycle": "Text template retained with the GitHub adaptation; no publishing action performed.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Parent routing lists templates/ for PR bodies, bug report and feature request.",
+          "lineNumbers": [
+            35
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/templates/pr-body-bugfix.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/pr-body-bugfix.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c80f220c8f275168fc31e08d9b4db7ff7abc7392",
+        "bytes": 513,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "e8c31915b87dba0454d7520a3aa45ef8650fd0e50e48e277db855ff919e6251a"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/pr-body-bugfix.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c80f220c8f275168fc31e08d9b4db7ff7abc7392",
+        "bytes": 513,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "e8c31915b87dba0454d7520a3aa45ef8650fd0e50e48e277db855ff919e6251a"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-template",
+      "role": "Reusable pr body bugfix form.",
+      "lifecycle": "Text template retained with the GitHub adaptation; no publishing action performed.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Parent routing lists templates/ for PR bodies, bug report and feature request.",
+          "lineNumbers": [
+            35
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/github-operations/templates/pr-body-feature.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/pr-body-feature.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "495aa162400a7a9b68b335cff835ceeea7993e90",
+        "bytes": 580,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "875e815da6e0e3df2763a85c9c2a56a776461da39d4181a1487333c0bf5b9276"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/github-operations/templates/pr-body-feature.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "495aa162400a7a9b68b335cff835ceeea7993e90",
+        "bytes": 580,
+        "containingTree": "15597195a7e40e818efd931f3342f0563b4379cf",
+        "sha256": "875e815da6e0e3df2763a85c9c2a56a776461da39d4181a1487333c0bf5b9276"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-template",
+      "role": "Reusable pr body feature form.",
+      "lifecycle": "Text template retained with the GitHub adaptation; no publishing action performed.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/github-operations/SKILL.md",
+          "relation": "Parent routing lists templates/ for PR bodies, bug report and feature request.",
+          "lineNumbers": [
+            35
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/mail-operations/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/mail-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "988996b44614ce17cb8f7d2abfcea2482b208275",
+        "bytes": 4402,
+        "containingTree": "5683dbb71142a2ab6962b027a67add7a6b980450",
+        "sha256": "10a0e6efe5b5c2cf04f7e924a9e8e29c49adc9395fec9cac2698b5b44e8ea2f6"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/mail-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "988996b44614ce17cb8f7d2abfcea2482b208275",
+        "bytes": 4402,
+        "containingTree": "5683dbb71142a2ab6962b027a67add7a6b980450",
+        "sha256": "10a0e6efe5b5c2cf04f7e924a9e8e29c49adc9395fec9cac2698b5b44e8ea2f6"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "IMAP/SMTP CLI operations with composition/configuration companions",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A11."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/mail-operations/references/configuration.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/mail-operations/references/configuration.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "872edf67fd7b9cd40d82b09d9b8b18384c35f487",
+        "bytes": 4093,
+        "containingTree": "910f4ca6f7b80e846f43da78a68c178aeafe01b6",
+        "sha256": "6bfec57ee471754f4733c7fe8791af6c733ddd487f49dcb7d8857dd1dbe8de17"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/mail-operations/references/configuration.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "872edf67fd7b9cd40d82b09d9b8b18384c35f487",
+        "bytes": 4093,
+        "containingTree": "910f4ca6f7b80e846f43da78a68c178aeafe01b6",
+        "sha256": "6bfec57ee471754f4733c7fe8791af6c733ddd487f49dcb7d8857dd1dbe8de17"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Himalaya Configuration Reference.",
+      "lifecycle": "Maintained companion of the mail-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/mail-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            12,
+            29
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/mail-operations/references/message-composition.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/mail-operations/references/message-composition.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2dbd7a99d481092b0c1217e2975585677cadae6f",
+        "bytes": 3799,
+        "containingTree": "910f4ca6f7b80e846f43da78a68c178aeafe01b6",
+        "sha256": "84d889972f5f4243d891405b83e67bddc7e835b2c4e434efd77fdc6bca9fe307"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/mail-operations/references/message-composition.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2dbd7a99d481092b0c1217e2975585677cadae6f",
+        "bytes": 3799,
+        "containingTree": "910f4ca6f7b80e846f43da78a68c178aeafe01b6",
+        "sha256": "84d889972f5f4243d891405b83e67bddc7e835b2c4e434efd77fdc6bca9fe307"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Message Composition with MML (MIME Meta Language).",
+      "lifecycle": "Maintained companion of the mail-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/mail-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            13,
+            77
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/mcp-client-build/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/mcp-client-build/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cb168a0d464bb8c47adfc6e1c620048faca51071",
+        "bytes": 5666,
+        "containingTree": "ef2c5d84a57015370bcb3c582abd32ff576a16f1",
+        "sha256": "ba57ddc665e8e4f2240d7f809d755ed815b8eaf9bd43a6325e8542a4b4d2ac82"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/mcp-client-build/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cb168a0d464bb8c47adfc6e1c620048faca51071",
+        "bytes": 5666,
+        "containingTree": "ef2c5d84a57015370bcb3c582abd32ff576a16f1",
+        "sha256": "ba57ddc665e8e4f2240d7f809d755ed815b8eaf9bd43a6325e8542a4b4d2ac82"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "MCP discovery, calls and typed-client generation playbook",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A12."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/notion-operations/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/notion-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9cff50fee0a1eda5e2cc665604a7a314d246334b",
+        "bytes": 5081,
+        "containingTree": "9d95bee185df0da81835b454556813cd3e881112",
+        "sha256": "5120e8447ecb16d5a2691a74e65b9441feb0dcc63cc8b95a78b150b9558652d5"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/notion-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9cff50fee0a1eda5e2cc665604a7a314d246334b",
+        "bytes": 5081,
+        "containingTree": "9d95bee185df0da81835b454556813cd3e881112",
+        "sha256": "5120e8447ecb16d5a2691a74e65b9441feb0dcc63cc8b95a78b150b9558652d5"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Notion CLI/API page and data-source operations",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A10."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/office-operations/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/office-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2b3bbfb458c4e23c08014eac3b817cf515b4517d",
+        "bytes": 13522,
+        "containingTree": "29769f8fc36b9a90c6775d2b40bce99736be881d",
+        "sha256": "d327d4c8450d1db394a4a13f36a821fcb57f327d653aed3bb08baee784be540a"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/office-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2b3bbfb458c4e23c08014eac3b817cf515b4517d",
+        "bytes": 13522,
+        "containingTree": "29769f8fc36b9a90c6775d2b40bce99736be881d",
+        "sha256": "d327d4c8450d1db394a4a13f36a821fcb57f327d653aed3bb08baee784be540a"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Google Workspace helper usage, output contracts and brief composition",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A02."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/office-operations/references/daily-brief.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/office-operations/references/daily-brief.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "aced18f4505320f55fceeaa89c21401471512f43",
+        "bytes": 3217,
+        "containingTree": "c8c86530e89a986d80f50f183081133887c09005",
+        "sha256": "d4b78bad4121fea470dfe1aa92b2fc0ae2368af6ffbdd0b29ef40c7c8f99067c"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/office-operations/references/daily-brief.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "aced18f4505320f55fceeaa89c21401471512f43",
+        "bytes": 3217,
+        "containingTree": "c8c86530e89a986d80f50f183081133887c09005",
+        "sha256": "d4b78bad4121fea470dfe1aa92b2fc0ae2368af6ffbdd0b29ef40c7c8f99067c"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Daily Brief (Gmail + Calendar).",
+      "lifecycle": "Maintained companion of the office-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/office-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            16
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/office-operations/references/gmail-search-syntax.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/office-operations/references/gmail-search-syntax.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f662346791b62eff1bd9907f4b48c95f5ce4ca55",
+        "bytes": 2150,
+        "containingTree": "c8c86530e89a986d80f50f183081133887c09005",
+        "sha256": "340b78000fba67b9c5373978185446eb549a474870decf8c439edb03b3883bc5"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/office-operations/references/gmail-search-syntax.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f662346791b62eff1bd9907f4b48c95f5ce4ca55",
+        "bytes": 2150,
+        "containingTree": "c8c86530e89a986d80f50f183081133887c09005",
+        "sha256": "340b78000fba67b9c5373978185446eb549a474870decf8c439edb03b3883bc5"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Gmail Search Syntax.",
+      "lifecycle": "Maintained companion of the office-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/office-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            14,
+            244
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/office-operations/references/output-format.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/office-operations/references/output-format.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a05fee4eed170d4217c3df60acc5fd333761416",
+        "bytes": 1317,
+        "containingTree": "c8c86530e89a986d80f50f183081133887c09005",
+        "sha256": "720033cb537c62f916e7a4436641a87cc75a8bf4d8ecc7e1cc131db4393050b7"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/office-operations/references/output-format.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a05fee4eed170d4217c3df60acc5fd333761416",
+        "bytes": 1317,
+        "containingTree": "c8c86530e89a986d80f50f183081133887c09005",
+        "sha256": "720033cb537c62f916e7a4436641a87cc75a8bf4d8ecc7e1cc131db4393050b7"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: Output formats.",
+      "lifecycle": "Maintained companion of the office-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/office-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            15,
+            239
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 6,
+        "endingMaxChars": 450,
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/platform-cli/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/platform-cli/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e278c3cb9b5132fbf49b88808dc036008ae31011",
+        "bytes": 12559,
+        "containingTree": "a1fe89ddc7bdecedfce26c436086fee4e84038b8",
+        "sha256": "082feb7b846e339db7249ea228b93103f304cc94b7c4bf7345232a093300f685"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/platform-cli/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e278c3cb9b5132fbf49b88808dc036008ae31011",
+        "bytes": 12559,
+        "containingTree": "a1fe89ddc7bdecedfce26c436086fee4e84038b8",
+        "sha256": "082feb7b846e339db7249ea228b93103f304cc94b7c4bf7345232a093300f685"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "CLI fallback guide for six hosted platform integrations",
+      "lifecycle": "Additional adapted source documented by module README; outside the twelve catalog skill entries.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/resource-watch/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/resource-watch/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c9f7b04b28436e546458ef4fd23ac0313c385808",
+        "bytes": 5884,
+        "containingTree": "528571065eb87813554da76ef0a173958df048b9",
+        "sha256": "5f40311befe7053c9bcb7618424450a99d9bfb1f0c2a10bde4720325915123ff"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/resource-watch/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c9f7b04b28436e546458ef4fd23ac0313c385808",
+        "bytes": 5884,
+        "containingTree": "528571065eb87813554da76ef0a173958df048b9",
+        "sha256": "5f40311befe7053c9bcb7618424450a99d9bfb1f0c2a10bde4720325915123ff"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Feed/API watermark and recurring watcher recipes",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A09."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/site-publish/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/site-publish/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4355a5d003ec2c3dd74e761b9125d31e09d20296",
+        "bytes": 9627,
+        "containingTree": "dbf103ad6747ab949be031accd2418e2e1ed0c3c",
+        "sha256": "ae9b2d0ee123575ca4af21f43e007580841d90e37f252f48c2ad5b71e33ff7b0"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/site-publish/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4355a5d003ec2c3dd74e761b9125d31e09d20296",
+        "bytes": 9627,
+        "containingTree": "dbf103ad6747ab949be031accd2418e2e1ed0c3c",
+        "sha256": "ae9b2d0ee123575ca4af21f43e007580841d90e37f252f48c2ad5b71e33ff7b0"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Static-site preview, deployment, verification and rollback playbook",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A06."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/stack-provision/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/stack-provision/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dce714b424f03a12ea79910908c8a9dbf47be684",
+        "bytes": 5179,
+        "containingTree": "f43f943783d0b111b77c9a57225d850d9e9b95ea",
+        "sha256": "7fa4e9a7a3f72634a869a2814c92e2253c6be0fa02954721e6f8dea1c3ed2b41"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/stack-provision/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dce714b424f03a12ea79910908c8a9dbf47be684",
+        "bytes": 5179,
+        "containingTree": "f43f943783d0b111b77c9a57225d850d9e9b95ea",
+        "sha256": "7fa4e9a7a3f72634a869a2814c92e2253c6be0fa02954721e6f8dea1c3ed2b41"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Provider provisioning and lifecycle playbook",
+      "lifecycle": "Source-qualified catalog adaptation; not established as a shipped seat root by this review.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        },
+        {
+          "path": "modules/capability-assets/src/catalog.ts",
+          "relation": "Explicit destination in A08."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/vault-operations/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/vault-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "225397d4129347806fa178f51da30c80eba43d8e",
+        "bytes": 6348,
+        "containingTree": "33464b9db7a6bc65666c0a8fecbff554c69baf40",
+        "sha256": "119035c52322fa0aa05366e7e8ce86e8a996c1900d97150f449bbe1d6e032cff"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/vault-operations/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "225397d4129347806fa178f51da30c80eba43d8e",
+        "bytes": 6348,
+        "containingTree": "33464b9db7a6bc65666c0a8fecbff554c69baf40",
+        "sha256": "119035c52322fa0aa05366e7e8ce86e8a996c1900d97150f449bbe1d6e032cff"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "adapted-capability-source",
+      "role": "Secret-consumption CLI playbook and setup/examples companions",
+      "lifecycle": "Additional adapted source documented by module README; outside the twelve catalog skill entries.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/README.md",
+          "relation": "Lists adapted skill bodies and explicitly records no seat integration yet."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/vault-operations/references/cli-examples.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/vault-operations/references/cli-examples.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "857ce6999a15609a61915d453c619bcf333f42ef",
+        "bytes": 913,
+        "containingTree": "bbd55da983d489c52fad9ef998c5bfb583e581c1",
+        "sha256": "6618cd7c4a7764ddb88818d0a1648d934cc6323e36a65286fd8fae42d5d9389b"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/vault-operations/references/cli-examples.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "857ce6999a15609a61915d453c619bcf333f42ef",
+        "bytes": 913,
+        "containingTree": "bbd55da983d489c52fad9ef998c5bfb583e581c1",
+        "sha256": "6618cd7c4a7764ddb88818d0a1648d934cc6323e36a65286fd8fae42d5d9389b"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: op CLI examples.",
+      "lifecycle": "Maintained companion of the vault-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/vault-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            15
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/assets/skills/vault-operations/references/get-started.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/assets/skills/vault-operations/references/get-started.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "851c6d471da33fdec2a4730887c87cf64c8aceb4",
+        "bytes": 1985,
+        "containingTree": "bbd55da983d489c52fad9ef998c5bfb583e581c1",
+        "sha256": "dbed843923d3ef50ddc6c899309cb201afaf51dcecf4da34f1f5f9f7f84ebc65"
+      },
+      "current": {
+        "path": "modules/capability-assets/assets/skills/vault-operations/references/get-started.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "851c6d471da33fdec2a4730887c87cf64c8aceb4",
+        "bytes": 1985,
+        "containingTree": "bbd55da983d489c52fad9ef998c5bfb583e581c1",
+        "sha256": "dbed843923d3ef50ddc6c899309cb201afaf51dcecf4da34f1f5f9f7f84ebc65"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "skill-reference",
+      "role": "Companion reference: 1Password CLI get-started (summary).",
+      "lifecycle": "Maintained companion of the vault-operations adapted source; same unshipped/source-qualified boundary.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/assets/skills/vault-operations/SKILL.md",
+          "relation": "Exact relative reference routed by the parent skill.",
+          "lineNumbers": [
+            14,
+            56
+          ]
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/capability-assets/requirements-dev.txt",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/capability-assets/requirements-dev.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3c51066799dea65727ff2585936f5d9a51013a6b",
+        "bytes": 48,
+        "containingTree": "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+        "sha256": "4b9c46bcc494e4de4ec1e9b45f72c253c81a82256658476ed3518d0d87854977"
+      },
+      "current": {
+        "path": "modules/capability-assets/requirements-dev.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3c51066799dea65727ff2585936f5d9a51013a6b",
+        "bytes": 48,
+        "containingTree": "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+        "sha256": "4b9c46bcc494e4de4ec1e9b45f72c253c81a82256658476ed3518d0d87854977"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "development-dependency-input",
+      "role": "Pins pytest and Google API Python client for development tests.",
+      "lifecycle": "Retained active development input; no installation or test execution claimed.",
+      "readerEvidence": [
+        {
+          "path": "modules/capability-assets/test/test_drive_download.py",
+          "relation": "Imports pytest and googleapiclient, loads the actual office-operations helper, and declares loopback downloader regression cases."
+        }
+      ],
+      "readLimits": {
+        "semanticMethod": "opening, Markdown heading index, and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1600,
+        "headingLimit": 22,
+        "endingMaxLines": 7,
+        "endingMaxChars": 500,
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    }
+  ]
+}

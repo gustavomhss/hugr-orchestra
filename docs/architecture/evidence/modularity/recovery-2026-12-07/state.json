@@ -201,8 +201,8 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 2705,
-      "remaining": 735,
+      "classified": 2818,
+      "remaining": 622,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
@@ -213,13 +213,15 @@
       "repositoryInstructions": 97,
       "auditDocumentation": 116,
       "guidesAndPublicationMedia": 107,
-      "architectureDocumentation": 91
+      "architectureDocumentation": 91,
+      "capabilityAssets": 38,
+      "uiSpecification": 75
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-architecture.json",
+    "originalRemainderReceipt": "remaining-nominal-after-ui-capability.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -266,6 +268,16 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-architecture-documentation-classification.json",
         "blob": "01b1533f2e2c836e28f988fb0150d256b5bda2fa",
         "paths": 91
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-capability-assets.json",
+        "blob": "7d4c76e740b6e39406102c0c8a960b9243d6c85c",
+        "paths": 38
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-ui-classification.json",
+        "blob": "2abfa9dc4d129350ea24c905a7beb490e5eb8cd8",
+        "paths": 75
       }
     ]
   },
@@ -1494,7 +1506,15 @@
       "bytes": 20012,
       "sha256": "1c501632a0b1a7363db5f0d9a5a7691484f48faf895718b6e217f8ab0df0de4d",
       "blob": "ff5ae695f07056b8266550cc396016005c9fcfbe"
-    }
+    },
+    "producerFirstControllerReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-controller-first-root.json",
+      "bytes": 6690,
+      "sha256": "6e1673113963c8cd33caf54be6705ee0d0bf55e60581776a6f3f9e4e385e2bc6",
+      "blob": "3a80d558dcaff3d111b0c2ab856559f3462081b3",
+      "status": "FIRST_BACKEND_PRODUCER_CONTROLLER_REVIEW_BLOCKED"
+    },
+    "producerStatus": "BOUNDED_CONTROLLER_DEADLINE_CORRECTIONS_IN_PROGRESS"
   },
   "incomingDevPending": {
     "priorBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
