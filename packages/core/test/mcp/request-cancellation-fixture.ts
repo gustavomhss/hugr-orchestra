@@ -79,8 +79,8 @@ export function requestCancellationServer() {
       sessionIdGenerator: () => crypto.randomUUID(),
       keepAliveMs: 0,
       enableJsonResponse: true,
-      onsessioninitialized: (id) => sessions.set(id, connection),
-      onsessionclosed: (id) => sessions.delete(id),
+      onsessioninitialized: (id) => { sessions.set(id, connection) },
+      onsessionclosed: (id) => { sessions.delete(id) },
     })
     const connection: Connection = { server: instance, transport }
     connections.add(connection)
