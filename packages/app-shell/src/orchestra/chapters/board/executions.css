@@ -12,13 +12,17 @@
 
 .board-issue-tabs button {
   flex: 0 0 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-block-size: 40px;
   padding-block: 12px;
   border-block-end: 2px solid transparent;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-sm);
   font-weight: 500;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: start;
   line-height: 1.5;
 }
 
