@@ -1,0 +1,31 @@
+name: modular surface installed qualification
+on:
+  push:
+    branches: [modular-surface-proof]
+    paths: [.github/workflows/modular-surface-proof.yml]
+permissions:
+  contents: read
+jobs:
+  surface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: f00d58401c110f22531812e08c4d8bc3a1d655c3
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Verify exact generated blob and canonical generator
+        working-directory: modules/atlas/boundary
+        run: |
+          set -euo pipefail
+          echo "e89a1f914fff7a05df0b8855a148c0d0131806d938e3c0771f05497c149b7fad  src/generated/surface.js" | sha256sum -c -
+          bun run check:generated
+      - name: Test installed Atlas boundary
+        working-directory: modules/atlas/boundary
+        run: bun run test
+      - name: Verify exact product tree
+        run: |
+          test "$(git rev-parse HEAD)" = f00d58401c110f22531812e08c4d8bc3a1d655c3
+          test "$(git rev-parse HEAD^{tree})" = ab2b5cf274e93005bece63dfd6e44b80f199e135
+          git diff --exit-code
