@@ -1,0 +1,2153 @@
+{
+  "schemaVersion": 2,
+  "kind": "Backend admission snapshot observation scope proposal",
+  "status": "DOCUMENTARY_V2_READY_FOR_REVIEW_NOT_A_FREEZE_OR_EXECUTABLE_AUTHORIZATION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "proposedDocumentPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+  "immutableSources": [
+    {
+      "role": "Frozen V4 controller",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "mode": "100644",
+      "readScope": "Complete fetched bytes rehashed; physical/tree/checkout-snapshot, run admission, failure latch, timers and finalizer validation source read as data. No controller execution."
+    },
+    {
+      "role": "Canonical setup action",
+      "path": ".github/actions/setup-bun/action.yml",
+      "bytes": 8850,
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "readScope": "Complete 8850-byte source read as data and rehashed. No action or delegated command execution."
+    },
+    {
+      "role": "Historical CONFIG, preserved byte for byte in a future diagnostic",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    {
+      "role": "Historical V4 workflow, retained without modification",
+      "bytes": 195177,
+      "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+      "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+    },
+    {
+      "role": "Historical Backend freeze companion",
+      "bytes": 18482,
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a",
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a"
+    },
+    {
+      "role": "Central contract at R; exact future append preimage",
+      "path": "docs/architecture/modularity-contracts.md",
+      "bytes": 450640,
+      "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c"
+    }
+  ],
+  "runtimeReportFromRoot": {
+    "source": "Root's complete validation of the closed Backend runtime receipt; this child has not independently reread that newly persisted receipt.",
+    "run": "48006937190",
+    "job": "147275333863",
+    "attempt": 1,
+    "qualification": "4c551242897d15f924d8e86353b4c72dc614ed54",
+    "qualificationTree": "82f632d3f6a37c4231479e981369c28a9385725b",
+    "sourceCommit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+    "receiptReportedBytes": 8313,
+    "receiptReportedSha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821",
+    "conclusion": "failure",
+    "firstFailure": {
+      "stage": "SOURCE_ADMISSION",
+      "code": "TRACKED_FILE_MODE"
+    },
+    "commands": [],
+    "sourceAdmissionPassed": false,
+    "producerStepOutcome": "failure",
+    "generatedReadmeAvailable": false,
+    "cleanupReported": "Owned helper/state/population cleanup completed and original README confirmed.",
+    "globalRestorationReported": false,
+    "finalizationFailures": [
+      "PRODUCER_STEP_NOT_SUCCESSFUL",
+      "COMMAND_TIMEOUT"
+    ],
+    "unobserved": [
+      "failing tracked entry",
+      "which predicate clause failed",
+      "observed file kind",
+      "observed S_IMODE",
+      "observed nlink"
+    ],
+    "receiptBlob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68",
+    "wire": {
+      "blob": "4daf7c36196f3aa703c0a46b163c70b36fcb041b",
+      "bytes": 11814,
+      "sha256": "5c39f1360137e924b556108ffcba9187f80dfaa36726e369fb5743a69c7a7821"
+    },
+    "retentionCommit": "1b9ba8f821be55eb0cda915719bfc6d3ef031e9c",
+    "causalLimit": "The failed historical item, clause and operand remain UNKNOWN. A result from Q_obs describes only Q_obs and cannot identify or repair the missing operand from run 48006937190."
+  },
+  "sourceFindings": [
+    {
+      "id": "F01",
+      "finding": "There is no apparent decimal/octal or string-to-mode conversion defect in this predicate.",
+      "evidence": [
+        {
+          "firstLine": 454,
+          "lastLine": 466,
+          "utf8Start": 19098,
+          "utf8Bytes": 799,
+          "sha256": "560b6e54467970d377528f6256c7b45a17e6635b188ba8f5546da22cf6035a1f"
+        },
+        {
+          "firstLine": 471,
+          "lastLine": 482,
+          "utf8Start": 19984,
+          "utf8Bytes": 571,
+          "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818"
+        }
+      ],
+      "reasoning": "tree_entries admits blob modes 100644, 100755 and 120000. The symlink branch handles 120000 separately. In the regular branch, the exact string 100755 selects the Python octal literal 0o755; the only other admitted regular mode selects 0o644. stat.S_IMODE(info.st_mode) is compared with those permission-bit literals. The input type/kind and numeric domains are not accidentally mixed.",
+      "limit": "This is source reasoning, not evidence that the runtime operand matched."
+    },
+    {
+      "id": "F02",
+      "finding": "TRACKED_FILE_MODE is a composite rejection, not proof of a permission-only failure.",
+      "evidence": [
+        {
+          "firstLine": 471,
+          "lastLine": 482,
+          "utf8Start": 19984,
+          "utf8Bytes": 571,
+          "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818"
+        }
+      ],
+      "predicateOriginal": "    need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1\n         and stat.S_IMODE(info.st_mode) == (0o755 if mode == \"100755\" else 0o644), \"TRACKED_FILE_MODE\")",
+      "clauses": [
+        "regular file",
+        "exactly one hard link",
+        "exact permission bits: 0755 for Git 100755, otherwise 0644"
+      ],
+      "reasoning": "The same Failure code covers any false clause. The current receipt lacks the item and the three operands. It cannot distinguish a non-regular item, multiple links, zero/invalid links, different ordinary permission bits or special permission bits.",
+      "limit": "Do not infer chmod, a hardlink, a symlink, a specific path or a responsible command from the code alone."
+    },
+    {
+      "id": "F03",
+      "finding": "The controller reaches this physical predicate before arming or executing either producer command.",
+      "evidence": [
+        {
+          "firstLine": 770,
+          "lastLine": 789,
+          "utf8Start": 37977,
+          "utf8Bytes": 1219,
+          "sha256": "74078babd76739e822f055c37e9604d63174e887bb7a483b2eccfe1a27203cf6"
+        },
+        {
+          "firstLine": 796,
+          "lastLine": 815,
+          "utf8Start": 39675,
+          "utf8Bytes": 1155,
+          "sha256": "6a6fa11ebee472745e0e77455c9639972159505634ae8f3648195b60f3c874de"
+        }
+      ],
+      "reasoning": "Source graph, tree population and metadata are checked before checkout_snapshot(entries). Full admission, the baseline/armed record and WRITE_PRODUCER occur later. A failure at the first admission snapshot is consistent with the root-reported empty commands array and unarmed source.",
+      "limit": "This rules out this controller's canonical write/check commands as preceding actions in that attempt. It does not identify an earlier external writer."
+    },
+    {
+      "id": "F04",
+      "finding": "The frozen setup source contains no explicit chmod, umask or direct hardlink operation on tracked source; it delegates work that this two-source review does not expand.",
+      "evidence": [
+        {
+          "firstLine": 88,
+          "lastLine": 121,
+          "utf8Start": 4182,
+          "utf8Bytes": 1468,
+          "sha256": "33d837959f8dcc9186419d3d7c62839899f99733259086996ab71da5517f9a03"
+        },
+        {
+          "firstLine": 123,
+          "lastLine": 162,
+          "utf8Start": 5651,
+          "utf8Bytes": 1925,
+          "sha256": "b1a4f26ea1654c9276370aa0fb62abddb4749b0e5e695cf0cf7038d72c80ae32"
+        }
+      ],
+      "reasoning": "The action restores installed trees under declared node_modules paths, may restore Bun's package cache, and invokes frozen Bun install or frozen install with ignore-scripts on a cache hit. Its final git diff covers package manifests and Bun locks. These instructions do not establish a complete post-setup physical-mode/link-count invariant for every tracked path.",
+      "limit": "No delegated installer/lifecycle/cache behavior was executed or newly reviewed. The source does not establish that setup changed this item, that any change was legitimate, or even whether the failed item was covered by these operations."
+    },
+    {
+      "id": "F05",
+      "finding": "A clean metadata status before the physical scan does not substitute for the predicate's three actual operands.",
+      "evidence": [
+        {
+          "firstLine": 784,
+          "lastLine": 789,
+          "utf8Start": 38868,
+          "utf8Bytes": 328,
+          "sha256": "834063c75a58d4dcd8d9b1fa80daad075820c87bfe83871461f97a680dac61a3"
+        },
+        {
+          "firstLine": 510,
+          "lastLine": 533,
+          "utf8Start": 21755,
+          "utf8Bytes": 1283,
+          "sha256": "df376311275559642ae6cfab21ff98f012fd67b48ff1a5d193f84fa79fa0ee8f"
+        }
+      ],
+      "reasoning": "The controller first checks the status/untracked strings, then applies the separate physical kind/link-count/permission predicate to every tracked entry. The strings do not publish the rejected lstat fields. This review therefore cannot backfill them from a clean-status assertion.",
+      "limit": "Do not treat the status check as proof that nlink == 1 or exact S_IMODE held."
+    },
+    {
+      "id": "F06",
+      "finding": "The finalizer timeout does not identify or erase the earlier admission failure.",
+      "evidence": [
+        {
+          "firstLine": 1076,
+          "lastLine": 1095,
+          "utf8Start": 54466,
+          "utf8Bytes": 614,
+          "sha256": "bd3715d285da2baf282ffdc7611519e91ed84c0be45158c3dfc74feb13d69991"
+        },
+        {
+          "firstLine": 1151,
+          "lastLine": 1174,
+          "utf8Start": 58120,
+          "utf8Bytes": 1182,
+          "sha256": "871109683ae727f16e1e8157fb628640f765ab1d2b5cc3faec67d5a0815a7f9e"
+        }
+      ],
+      "reasoning": "Finalization independently rebuilds/verifies graph/tree/physical state within its earlier verification subdeadline, followed by cleanup and projection reserves. A COMMAND_TIMEOUT can prevent complete restoration validation even when the original README and owned TEMP cleanup were confirmed.",
+      "limit": "This source review does not attribute that timeout to a specific command and does not promote partial cleanup into a globally restored checkout."
+    },
+    {
+      "id": "F07",
+      "finding": "The existing FIRST latch can preserve the admission failure before any new observer IO.",
+      "evidence": [
+        {
+          "firstLine": 163,
+          "lastLine": 166,
+          "utf8Start": 4692,
+          "utf8Bytes": 120,
+          "sha256": "05868156871dab5be8c05d049e5662fd47a4ca1040f3523214e931426322f4fa"
+        },
+        {
+          "firstLine": 839,
+          "lastLine": 850,
+          "utf8Start": 42302,
+          "utf8Bytes": 684,
+          "sha256": "ed77b4dc9f4639aae8b3e6e4651b4e6868b40e8888aed1c03eb4ba0a5432388c"
+        }
+      ],
+      "reasoning": "record_failure sets FIRST in memory only when it is absent. A future narrowly placed capture must call it on the original TRACKED_FILE_MODE exception before observation classification or persistence, then rethrow the same primary failure.",
+      "limit": "No hook has been authored. An observer error must remain separately classified and cannot replace FIRST."
+    }
+  ],
+  "conclusion": {
+    "apparentModeConversionBug": false,
+    "physicalPredicateUnchanged": true,
+    "particularClauseIdentified": false,
+    "trackedItemIdentified": false,
+    "setupMutationEstablished": false,
+    "setupMutationLegitimacyEstablished": false,
+    "cause": "UNKNOWN",
+    "safeNextStep": "Root and peer review this complete documentary scope and inverse. Root may then create and review the effective two-document F_obs; executable authorship requires that separate approval. No executable, freeze, branch, ref or run is created by this proposal."
+  },
+  "prospectiveObservation": {
+    "status": "DOCUMENTARY_PROPOSAL_ONLY_REQUIRES_SEPARATE_SCOPE_FREEZE",
+    "purpose": "Identify the first failing regular-file predicate in a newly authorized admission attempt using fields already obtained by the existing lstat and frozen Git entry.",
+    "scope": "Exactly the first regular-file predicate rejection in the one diagnostic snapshot of actual Q_obs, under the separate F_obs authority and new workflow. All meanings and terminal behavior are closed below.",
+    "point": {
+      "firstLine": 471,
+      "lastLine": 482,
+      "utf8Start": 19984,
+      "utf8Bytes": 571,
+      "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818"
+    },
+    "originalPredicate": "The original two-line need block, including whitespace and TRACKED_FILE_MODE, is retained byte-identically and keeps its short-circuit semantics. It is relocated into a single same-indentation helper and invoked at the original regular branch point, using the same existing info and mode; no changed predicate, repair or extra stat is permitted.",
+    "zeroNewFilesystemOrGitReads": true,
+    "zeroNewOperandHashes": true,
+    "captureOrder": [
+      "The unchanged path validation and existing single leaf lstat produce info. entry remains the same frozen Git entry; mode remains its original entry mode. The diagnostic iterator passes only already known zero-based ordinal/tree/context in memory.",
+      "Invoke the relocated byte-identical original need block first. It remains the only regular-file type/nlink/mode admission predicate and still raises the original Failure(TRACKED_FILE_MODE).",
+      "Catch that same Failure at the original physical branch boundary. Immediately call the original record_failure to latch FIRST in memory, before classification, JSON, filesystem writes, observer error handling, cleanup or context exit.",
+      "Attempt a write-once, bounded, run/Q/plan-bound observe-first record. If it fails, retain the original in-memory FIRST, classify the observer persistence problem separately and skip operand publication; the main terminal gets an independent bounded attempt to retain FIRST.",
+      "If FIRST persistence succeeded and the capture is the first eligible rejection, compute the twelve-key object only from retained info/entry/ordinal/tree. Validate finite types and byte cap without any new source stat/open/Git/readlink or operand hash.",
+      "Persist the bound observe-object once, then the closed OBSERVED status. If classification, schema, deadline or IO fails, retain original FIRST, mark only the proven secondary observation failure, and do not resume the snapshot.",
+      "Rethrow the exact original Failure object. Main final bookkeeping records that primary and any known observer status; later phase rearming or cleanup cannot become the primary failure."
+    ],
+    "locator": {
+      "context": "ADMISSION_Q_TRACKED_TREE",
+      "tree": "Actual Q_obs tree already obtained and admitted by the separate diagnostic graph; root later binds that exact tree to the immutable Q manifest.",
+      "ordinal": "Zero-based index in the existing entries array, which tree_entries sorts by path. Bounds are 0 <= ordinal < len(entries), with a future freeze maximum of 100000 entries; no path is printed.",
+      "expectedBlob": "entry.blob, already present in that frozen entry; exactly lowercase 40 hex.",
+      "expectedMode": "entry.mode, exactly 100644 or 100755 for this predicate.",
+      "lookup": "Root can recover the path from frozen Git metadata using the set context, ordinal and expected blob/mode. The diagnostic does not emit an arbitrary filename or reread the tree."
+    },
+    "observedOperands": {
+      "kindEnum": [
+        "REGULAR",
+        "DIRECTORY",
+        "SYMLINK",
+        "FIFO",
+        "SOCKET",
+        "BLOCK_DEVICE",
+        "CHAR_DEVICE",
+        "OTHER"
+      ],
+      "permissionBits": "stat.S_IMODE(info.st_mode), integer from 0 through 4095, including special permission bits. This is the retained operand, not a fresh stat.",
+      "nlink": "info.st_nlink, a nonnegative safe integer no greater than 9007199254740991. A value outside the schema is OBSERVATION_SCHEMA_FAILED, never silently coerced or truncated.",
+      "booleans": {
+        "regularFile": "stat.S_ISREG(info.st_mode)",
+        "singleLink": "info.st_nlink == 1",
+        "permissionBitsEqual": "stat.S_IMODE(info.st_mode) == (0o755 if mode == \"100755\" else 0o644), with the original string-mode selection"
+      },
+      "shortCircuit": "The original conjunction remains short-circuiting. Any booleans computed after its failure are classifications of already obtained stat fields, not claims that every later original clause executed before failure."
+    },
+    "exactObservationKeys": [
+      "context",
+      "tree",
+      "ordinal",
+      "expectedBlob",
+      "expectedMode",
+      "observedKind",
+      "observedPermissionBits",
+      "observedNlink",
+      "regularFile",
+      "singleLink",
+      "permissionBitsEqual",
+      "originalPredicateRetained"
+    ],
+    "constant": {
+      "context": "ADMISSION_Q_TRACKED_TREE",
+      "originalPredicateRetained": true
+    },
+    "maximumObservations": 1,
+    "maximumObservationUtf8Bytes": 1024,
+    "observationStatusEnum": [
+      "NOT_ENTERED_PROVEN",
+      "TARGET_ACTIVE",
+      "OBSERVER_NOT_TRIGGERED",
+      "OBSERVED",
+      "OBSERVATION_SCHEMA_FAILED",
+      "OBSERVATION_PERSISTENCE_FAILED",
+      "OBSERVATION_DEADLINE_FAILED",
+      "UNKNOWN_OR_PARTIAL"
+    ],
+    "statusKeys": [
+      "schemaVersion",
+      "kind",
+      "binding",
+      "sequence",
+      "status",
+      "secondary"
+    ],
+    "observationFailureCodeEnum": [
+      "NONE",
+      "SCHEMA",
+      "IO",
+      "DEADLINE",
+      "UNKNOWN_OR_PARTIAL"
+    ],
+    "secondaryFailure": "Observation failure must be separately recorded under closed fields. FIRST remains SOURCE_ADMISSION/TRACKED_FILE_MODE when that is the captured original cause.",
+    "publication": "One object at most, nested in the separate new receipt-only public protocol. A projector error is a finalization/protocol failure, not an invented observer IO event. The V4 historical schema, wire and receipt are untouched.",
+    "forbiddenPublicData": [
+      "filename or absolute path",
+      "PID",
+      "UID",
+      "inode/device identifiers",
+      "raw file bytes",
+      "new source/private-value/log hashes",
+      "environment names or values",
+      "raw control namespace",
+      "error text/stack",
+      "command stdout/stderr"
+    ],
+    "failureToPersist": "A missing or partial bound record proves neither NOT_REACHED nor IO nor NO_RECURRENCE. Preserve PRIMARY_UNAVAILABLE and UNKNOWN_OR_PARTIAL as applicable. A valid earlier FIRST may survive independently; no missing operand is reconstructed.",
+    "budgets": "Do not enlarge the reviewed global/job/setup/command/finalizer deadlines or cleanup/projection reserves. Every observer operation is charged to its existing phase. Future source review must prove FIRST is latched before a secondary deadline and that cleanup remains independently reachable.",
+    "noFutureExecutionAuthorized": true,
+    "scopeLimit": "The only positive diagnostic result concerns a completed new-Q snapshot. Source admission remains NOT_PERFORMED, producerPassed is false and qualification is always NOT_QUALIFIED. Missing data or a different first failure is never no recurrence.",
+    "predicateRelocation": {
+      "original": "    need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1\n         and stat.S_IMODE(info.st_mode) == (0o755 if mode == \"100755\" else 0o644), \"TRACKED_FILE_MODE\")",
+      "forwardRequirement": "The exact quoted two-line block appears once, with identical bytes and indentation, in a new helper whose parameters are the retained info and original mode. The old physical site calls this helper, catches only its original Failure for this diagnostic context, and immediately latches it. There is no second weaker predicate or condition that bypasses the helper.",
+      "contextGuard": "Observation is enabled only by an explicit in-memory diagnostic context during observe_checkout_snapshot. Any physical call outside it still invokes the original predicate and receives no observation. The production dispatcher is dormant; no finalizer calls physical.",
+      "inverseRequirement": "The future full-controller inverse must move the exact block back to its original location, remove the hook/context/helper/new diagnostic functions and recover all69339 original bytes and their original Git blob/SHA256. This documentary proposal does not claim that an executable inverse has already been authored or tested.",
+      "noIntrospection": "No traceback-frame inspection, trace hook, monkeypatching of need/stat, alternate comparison, exception-code substitution or reread is authorized."
+    }
+  },
+  "futureInverseRequirements": {
+    "originalController": {
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+    },
+    "originalConfig": {
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    "originalWorkflow": {
+      "bytes": 195177,
+      "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+      "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+    },
+    "preservation": "Historical objects are immutable; the future diagnostic is separate. This proposal and its inverse contain no executable patch, controller bytes, workflow source, freeze or Q.",
+    "controller": "Before source approval retain every old/new span for predicate relocation, physical context hook and new diagnostic-only functions/entrypoints. Apply the inverse and verify the entire69339-byte original controller identity. Byte-identical original graph/run/finalize/CONFIG consumers and two-line predicate must be demonstrated, not inferred from a summary.",
+    "config": "Historical config.json inverse is identity: exact12758 original bytes/blob/SHA256. New observe-config.json is an additional TEMP payload; its inverse removes that whole payload and every new call-site/plan reference. Do not describe a changed historical CONFIG as preserved.",
+    "workflow": "The new workflow is a distinct sole Q_obs-to-F_obs addition. Its Git inverse removes only that100644 entry and reconstructs the exact F_obs tree. It is not a patch to the old production workflow; retain old workflow unchanged. For source comparison, record full old/new wrapper templates, payloads and assembly rather than claiming a file-level inverse alone proves lifecycle preservation.",
+    "plan": "Retain exact canonical three-payload plan, every ordered part byte/hash, config/OBS_CONFIG whole identities, owner/materializer/main/finalizer constants and the full list of additions/removals relative to V4. Reverse the diagnostic payload/part/schema/prefix changes to the exact V4 plan and wrapper templates; verify without executing fetched code.",
+    "freeze": "F_obs-to-R inverse removes only the exact companion and the exact central append after preimage/postimage checks, reconstructing every affected Git tree and R's complete tree. Q_obs-to-R combines the separately verified one-workflow and two-document inverses; it is not a one-file inverse.",
+    "document": "The separate V2.1-to-V2 inverse recovers all107412 bytes of V2. The retained V2-to-V1 inverse then recovers all18711 bytes of V1. Both operations are documentary only and verified on complete bodies. V1, V2 and their prior reviews remain immutable; neither inverse becomes a third F_obs writer.",
+    "testedExecutableInverse": false,
+    "requiredBeforeRefOrRun": [
+      "Approved and retained actual F_obs central append and companion.",
+      "Complete source/CONFIG/OBS_CONFIG/workflow/plan/part readback and hash verification.",
+      "Whole-controller, config, plan/template and complete tree inverses.",
+      "All normal/fallback literal UTF8 sizes strictly below17000.",
+      "Peer and root source review including FIRST-before-IO, exact same info/entry, state transitions, every extra population leaf and all deadline boundaries.",
+      "Root's independent Q/run/projector admission; no implicit launch."
+    ]
+  },
+  "performed": {
+    "documentaryOnly": true,
+    "fetchedSourceReadAsData": true,
+    "ownJavaScriptUsedOnlyForMetadataAndHashes": true,
+    "controllerOrSetupExecuted": false,
+    "physicalOperandsInvented": false,
+    "filenameGuessed": false,
+    "executableAuthored": false,
+    "assertionChanged": false,
+    "refCreated": false,
+    "runCreated": false,
+    "hostUsed": false,
+    "proposalRevisionOnly": true,
+    "effectiveFreezeCreated": false,
+    "sourceOrWorkflowAuthored": false,
+    "configChanged": false,
+    "sourceAssertionsRelaxed": false,
+    "metadataReadsAddedAtObservation": false,
+    "historicalRunRelabeled": false,
+    "peerAcceptanceOfV2Claimed": false,
+    "documentaryInverseChecked": true
+  },
+  "predecessor": {
+    "bytes": 18711,
+    "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa",
+    "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110",
+    "preservedByteForByte": true
+  },
+  "documentaryReview": {
+    "bytes": 34708,
+    "sha256": "921b4c1fde0364e5cde20179da06a43f42c03824cb5888a6be5526b313433c55",
+    "blob": "2a732cdb24ff9e39893dac96ddf95174d2ec05d6",
+    "carrier": "98256d41c94ca52a33134ffad921245b8e1a7fc9",
+    "tree": "ac3f7aabc6511e5006536b921cf43cfb9279830e",
+    "result": "23 PASS; BOC1 through BOC4 were open before this revision. This proposal addresses them; it does not claim peer or root acceptance of this revision."
+  },
+  "authorityAndTopology": {
+    "historical": {
+      "source": {
+        "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+      },
+      "freeze": {
+        "commit": "2b1da80085f251ba16620dede884cd039426b825",
+        "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+        "parent": "d3e187fdefdd672e3830d716161f477359ccde34",
+        "companion": {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+          "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+          "bytes": 18482,
+          "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+        }
+      },
+      "qualification": {
+        "commit": "4c551242897d15f924d8e86353b4c72dc614ed54",
+        "tree": "82f632d3f6a37c4231479e981369c28a9385725b",
+        "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+      },
+      "historicalWorkflow": ".github/workflows/modular-backend-navigation.yml",
+      "historicalBranch": "modular-backend-navigation"
+    },
+    "proposed": {
+      "freezeSymbol": "F_obs",
+      "freezeCommit": null,
+      "freezeTree": null,
+      "freezeParentsOnly": [
+        "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+      ],
+      "qualificationSymbol": "Q_obs",
+      "qualificationCommit": null,
+      "qualificationTree": null,
+      "qualificationParentsOnly": [
+        "F_obs"
+      ],
+      "branch": "modular-backend-observe",
+      "workflowPath": ".github/workflows/modular-backend-observe.yml",
+      "workflowName": "Modular Backend observation",
+      "jobId": "observe",
+      "jobName": "Backend source admission observation"
+    },
+    "unresolvedIdentityRule": "Nulls name future immutable objects, not wildcard admission values. Root must create F_obs, review and retain its actual commit/tree/central/companion identities before authoring the future controller, OBS_CONFIG or workflow. Exact Q_obs/tree/workflow/plan identities are added to the review manifest after bare object creation and before any ref/run; they are never invented or embedded circularly in their own content.",
+    "freezeWriters": [
+      {
+        "status": "M",
+        "mode": "100644",
+        "path": "docs/architecture/modularity-contracts.md",
+        "preimage": {
+          "bytes": 450640,
+          "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+          "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c"
+        },
+        "rule": "Preserve the complete existing 450640-byte prefix; append only the reviewed Backend observation decision with this companion's exact identity. Root must retain the exact appended bytes and inverse."
+      },
+      {
+        "status": "A",
+        "mode": "100644",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+        "rule": "Exactly this reviewed V2 body as companion, unless a separately reviewed documentary revision supersedes it before freeze. Verify absence at R. No executable payload or executable source is added to F_obs."
+      }
+    ],
+    "qualificationWriters": [
+      {
+        "status": "A",
+        "mode": "100644",
+        "path": ".github/workflows/modular-backend-observe.yml",
+        "rule": "The sole Q_obs writer; verify absence at F_obs. All controller/config/OBS_CONFIG/parts are inline authenticated payloads materialized only in owned TEMP, not extra tracked files."
+      }
+    ],
+    "noHistoricalMutation": "The old freeze, R, V4 Q, old workflow, old branch and failed run remain immutable evidence. The new branch name is reserved for a later root decision; this document does not create or authorize its ref or run.",
+    "exactAdmission": [
+      "Verify actual runtime HEAD equals the Q_obs head supplied by the workflow runtime and bound by the root review manifest; verify Q_obs has exactly one parent F_obs, not merely that F_obs is an ancestor.",
+      "Verify F_obs has exactly one parent R=a578c8fa11d9d2ad105518c962df1dccfe435f87, and exact frozen F_obs and R trees.",
+      "Verify the entire F_obs-to-R delta is exactly M central plus A companion, both 100644, with exact old/new entry identities, full central prefix and append, and companion identity.",
+      "Verify the entire Q_obs-to-F_obs delta is exactly A .github/workflows/modular-backend-observe.yml, mode100644; bind its actual entry and Q tree to the root-reviewed Q manifest. Runtime self-description never substitutes for that independent manifest.",
+      "Retain and independently prove the historical R tree, R's sole parent old freeze2b1da800, old freeze's exact tree and sole parent d3e187fdefdd672e3830d716161f477359ccde34, and the exact old-freeze-to-R single M registry delta.",
+      "Use explicit parents-only vectors [F_obs] and [R]. If a Git command includes the commit itself, its complete lines are [Q_obs,F_obs] and [F_obs,R]; do not confuse these two representations.",
+      "Confirm the two new documentary paths and new workflow do not replace any of the 45 historical source-input pins or the old freeze companion. The entire new Q tracked population, including the new documents and workflow, is still scanned physically."
+    ],
+    "graphImplementationBoundary": "Keep the original graph() source byte-identical and dormant. Add a separate diagnostic graph admission with exact additional F_obs/Q_obs assertions and the unchanged historical checks. Do not call original graph() with forged actual.head, patched CONFIG.source, patched CONFIG.freeze or an ancestor-only replacement for an exact-parent check.",
+    "preRunGate": "Root must inspect actual bare Q objects, full source, inverse, payload plan, workflow, literal caps and the closed projector after a separate source review. No automatic launch or ref creation follows from documentary or source approval."
+  },
+  "configurationAndCallSites": {
+    "historicalConfig": {
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "file": "config.json",
+      "changesAllowed": [],
+      "preservation": "Complete original CONFIG remains byte-identical. source=R, freeze=2b1da800, branch/workflow/job=historical producer, all 45 pins/34 aliases/registry/README/toolchains/limits/commands retain their original meanings and values. Those historical workflow names do not become the new runtime identity."
+    },
+    "diagnosticConfig": {
+      "file": "observe-config.json",
+      "separateVariable": "OBS_CONFIG",
+      "schemaVersion": 1,
+      "kind": "BackendAdmissionObservationConfig",
+      "maximumBytes": 32768,
+      "exactTopLevelKeys": [
+        "schemaVersion",
+        "kind",
+        "repository",
+        "historical",
+        "scopeFreeze",
+        "workflow",
+        "ownership",
+        "limits",
+        "protocol",
+        "population",
+        "authority"
+      ],
+      "requiredBindings": [
+        "historical holds the exact original controller and CONFIG identities, R/tree, old freeze/tree/parent/companion, sourceInputCount45 and workspaceAliasCount34; validate against CONFIG instead of overriding it.",
+        "scopeFreeze holds actual F_obs commit/tree/sole-parent R and the exact central preimage/postimage/append and companion identities after F_obs approval. It contains no invented future SHA.",
+        "workflow fixes the new branch/path/name/jobId/jobName/event push/Linux runner and root-manifest requirement. Q head/tree are runtime and external-review bindings, not self-referential constants embedded in Q's own workflow.",
+        "ownership fixes the new prefix, exact owner schema, three payloads, part rules and every cleanup leaf/cap.",
+        "limits preserves global/main/setup/job/command/bookkeeping/finalizer reserves and may impose stricter diagnostic public caps only. The original CONFIG limits are not edited.",
+        "protocol fixes the new schemas, finite vocabularies, receipt-only stream and projector rules in this proposal.",
+        "authority permits only diagnostic graph/pre-target metadata/one physical snapshot/private record writes/owned cleanup; producer calls, arming, source writes, API and README publication are false."
+      ],
+      "selfReferenceRule": "OBS_CONFIG does not contain its own digest, the enclosing plan digest, or Q_obs/workflow identity that would hash its own content. These are supplied by the authenticated plan, runtime owner and root's independent post-authorship manifest."
+    },
+    "exhaustiveHistoricalConfigReferenceMap": [
+      {
+        "function": "own",
+        "originalLines": [
+          233,
+          234,
+          235,
+          236,
+          237
+        ],
+        "disposition": "Dormant unchanged. New diagnostic ownership uses separate owner schema/prefix and OBS_CONFIG, but validates historical CONFIG source/freeze/limits against their real original identities."
+      },
+      {
+        "function": "execute",
+        "originalLines": [
+          329
+        ],
+        "disposition": "Reused unchanged for read-only Git subprocesses with public=False; reads the unchanged combinedCommandBytes cap. No write/check/toolchain producer invocation is reachable."
+      },
+      {
+        "function": "checkout_snapshot",
+        "originalLines": [
+          514,
+          515,
+          520,
+          525,
+          533,
+          535,
+          536,
+          539
+        ],
+        "disposition": "Dormant unchanged. New diagnostic snapshot preserves the physical/hash/pin/population checks but takes the observation workflow special-path binding from OBS_CONFIG; it has no README replacement argument."
+      },
+      {
+        "function": "metadata_equal",
+        "originalLines": [
+          563
+        ],
+        "disposition": "Dormant unchanged; no post-target metadata comparison or finalizer Git verification is authorized."
+      },
+      {
+        "function": "graph",
+        "originalLines": [
+          569,
+          571,
+          572,
+          574,
+          576,
+          578,
+          580,
+          581,
+          582,
+          583
+        ],
+        "disposition": "Dormant unchanged; separate diagnostic graph proves F_obs/R and Q_obs/F_obs while retaining all historical exact-parent/tree/writer checks."
+      },
+      {
+        "function": "api_get",
+        "originalLines": [
+          594,
+          600,
+          601,
+          604,
+          605
+        ],
+        "disposition": "Dormant unchanged; no token, API call or runtime API admission is authorized in this diagnostic."
+      },
+      {
+        "function": "api_identity",
+        "originalLines": [
+          616,
+          617,
+          621,
+          623,
+          624,
+          625,
+          631,
+          632,
+          634,
+          635,
+          639,
+          648,
+          650,
+          651,
+          652
+        ],
+        "disposition": "Dormant unchanged; root performs independent API run/job/step binding outside the diagnostic. This function is not called with new names or parents."
+      },
+      {
+        "function": "registry_inverse",
+        "originalLines": [
+          655,
+          656,
+          658,
+          660,
+          661,
+          663
+        ],
+        "disposition": "Dormant unchanged; execution stops before its original post-snapshot call. Registry bytes remain covered by the physical scan and frozen input pin."
+      },
+      {
+        "function": "readme_inverse",
+        "originalLines": [
+          667,
+          668,
+          669,
+          670,
+          677
+        ],
+        "disposition": "Dormant unchanged; there is no generated README or authorized transformation."
+      },
+      {
+        "function": "toolchains",
+        "originalLines": [
+          688,
+          690
+        ],
+        "disposition": "Dormant unchanged; no Bun/Node version command after the target. Canonical setup and Python bootstrap remain pinned; do not claim controller-observed Bun/Node versions."
+      },
+      {
+        "function": "check_commands",
+        "originalLines": [
+          712
+        ],
+        "disposition": "Dormant unchanged; diagnostic public record has producerCommands=[] by construction and no old command-validation claim."
+      },
+      {
+        "function": "commands_pass",
+        "originalLines": [
+          719
+        ],
+        "disposition": "Dormant unchanged; no producer pass evaluation occurs."
+      },
+      {
+        "function": "check_state",
+        "originalLines": [
+          739,
+          740,
+          741,
+          745,
+          746
+        ],
+        "disposition": "Dormant unchanged; separate diagnostic bound-state and receipt schemas use real new workflow names and cannot imply full source admission."
+      },
+      {
+        "function": "arm_record",
+        "originalLines": [
+          754
+        ],
+        "disposition": "Dormant unchanged; no arm leaf or baseline may be created."
+      },
+      {
+        "function": "run",
+        "originalLines": [
+          777,
+          778,
+          779,
+          782,
+          794,
+          796,
+          797,
+          804,
+          812,
+          815,
+          817,
+          827,
+          829,
+          844,
+          849,
+          850
+        ],
+        "disposition": "Dormant unchanged; new diagnostic entrypoint stops after its distinct target snapshot and cannot reach this production entrypoint."
+      },
+      {
+        "function": "check_baseline",
+        "originalLines": [
+          873,
+          880,
+          891
+        ],
+        "disposition": "Dormant unchanged; diagnostic has no restoration baseline."
+      },
+      {
+        "function": "restore_readme",
+        "originalLines": [
+          896,
+          897,
+          917
+        ],
+        "disposition": "Dormant unchanged and unreachable from normal or fallback paths. Diagnostic performs no source write/restore/chmod/truncate."
+      },
+      {
+        "function": "emit",
+        "originalLines": [
+          989,
+          991,
+          996,
+          998,
+          1001,
+          1003
+        ],
+        "disposition": "Dormant unchanged; new receipt-only protocol has no README stream."
+      },
+      {
+        "function": "finalize",
+        "originalLines": [
+          1106,
+          1117,
+          1118,
+          1121,
+          1130,
+          1132,
+          1144,
+          1191,
+          1193,
+          1194,
+          1230,
+          1232,
+          1233,
+          1236,
+          1237,
+          1240,
+          1243,
+          1245,
+          1250
+        ],
+        "disposition": "Dormant unchanged; new diagnostic finalizer validates owned records and cleans TEMP, without original graph/checkout/API/README restoration work."
+      }
+    ],
+    "newReadSites": [
+      "observe_own: validate CONFIG identity/source/freeze/limits/toolchain Python and all OBS_CONFIG historical bindings; no mutation.",
+      "observe_graph: read CONFIG source/freeze/registry for historical invariant checks; read OBS_CONFIG for new F_obs/central/companion/workflow.",
+      "observe_checkout_snapshot: read original sourceInputs, old companion, README/registry special pins; use OBS_CONFIG workflowPath for the third special path. Require exactly45 historical inputs plus the old companion and all Q entries.",
+      "read-only execution and timer helpers: unchanged CONFIG command-output/whole/bookkeeping limits. Diagnostic adds no looser limit.",
+      "observe_main/finalizer/projector: use separately frozen diagnostic schemas; original output/producer/restoration claims are never reused."
+    ],
+    "snapshotPreservation": "The original checkout_snapshot source remains byte-identical and dormant. The new diagnostic snapshot checks every returned blob against the same entry, exact historical pin bytes/blob/mode and complete pin population. It uses the same entries sorted by tree_entries and the same physical(info) path; the sole special-set rebinding is explicit new workflow metadata. No generated replacement is accepted.",
+    "source45ChangeProof": "Before freeze/source approval, compare the three proposed new paths against every sourceInputs path and old companion. At actual F/Q review, verify all45 pins against R and Q and retain entry metadata. Count34 aliases remains a historical CONFIG fact; the post-snapshot alias loop is not executed or claimed.",
+    "tokenRule": "No GH_TOKEN or GITHUB_TOKEN is supplied to diagnostic controller/finalizer. Preserve removal of such inherited values. Git checkout uses persist-credentials:false. No production API helper is reachable."
+  },
+  "workflowAndMaterialization": {
+    "event": "push",
+    "branch": "modular-backend-observe",
+    "workflowPath": ".github/workflows/modular-backend-observe.yml",
+    "workflowName": "Modular Backend observation",
+    "jobId": "observe",
+    "jobName": "Backend source admission observation",
+    "runner": "ubuntu-24.04",
+    "permissions": {
+      "contents": "read"
+    },
+    "jobTimeoutMinutes": 15,
+    "checkout": {
+      "action": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+      "ref": "${{ github.sha }}",
+      "fetchDepth": 0,
+      "persistCredentials": false
+    },
+    "setup": {
+      "action": "./.github/actions/setup-bun",
+      "pin": {
+        "bytes": 8850,
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675"
+      },
+      "timeoutMinutes": 7,
+      "nodeVersion": "24.15.0",
+      "bunVersion": "1.3.14",
+      "pythonMajorMinor": [
+        3,
+        12
+      ],
+      "installFlags": "--frozen-lockfile",
+      "allowLockfileUpdate": false,
+      "changesAllowed": []
+    },
+    "stepOrder": [
+      "checkout",
+      "canonical setup",
+      "owner",
+      "declared payload parts",
+      "assemble",
+      "observe",
+      "finalize"
+    ],
+    "nativeStepLimits": {
+      "ownerMinutes": 1,
+      "eachPartMinutes": 1,
+      "assembleMinutes": 1,
+      "observeMinutes": 5,
+      "finalizeMinutes": 1
+    },
+    "finalizerGate": "always() and owner.outcome in success/failure/cancelled. Ownership absence or a partial/invalid owner is explicit failure, never permission to remove. Pass the actual owner/assemble/observe outcomes as separate closed inputs; no continue-on-error.",
+    "materializedPayloads": [
+      {
+        "name": "controller.py",
+        "identity": "Derived controller finalized only after F_obs approval",
+        "maximumBytes": 131072
+      },
+      {
+        "name": "config.json",
+        "identity": {
+          "bytes": 12758,
+          "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+          "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+        },
+        "maximumBytes": 32768
+      },
+      {
+        "name": "observe-config.json",
+        "identity": "Separate OBS_CONFIG finalized only after F_obs approval",
+        "maximumBytes": 32768
+      }
+    ],
+    "plan": {
+      "exactKeys": [
+        "controller",
+        "config",
+        "observeConfig",
+        "pieces"
+      ],
+      "payloadIdentityKeys": [
+        "blob",
+        "bytes",
+        "sha256"
+      ],
+      "partIdentityKeys": [
+        "name",
+        "bytes",
+        "sha256"
+      ],
+      "partsMinimum": 3,
+      "partsMaximum": 32,
+      "partMaximumBytes": 9000,
+      "partNameFamilies": [
+        "controller.part-NNN",
+        "config.part-NNN",
+        "observe-config.part-NNN"
+      ],
+      "rules": "Each family uses contiguous zero-based three-digit indices, exact declared byte counts and SHA256, and exact order. Reassembly produces each whole payload identity; the original CONFIG must also equal d778cf7503d36b6f29fe0a6be873592dbef6b974. No extra payload or undeclared part is accepted.",
+      "canonicalHash": "SHA256 of strict canonical JSON with sorted keys, compact separators and UTF8. This hash authenticates public executable/config metadata, not private operands or logs."
+    },
+    "executionNamespace": "Future wrapper compiles the authenticated derived controller under __name__='backend_observe', so the original __main__ production dispatcher stays dormant. The wrapper explicitly invokes only the new observe_main or observe_finalize entrypoint with the authenticated owner/plan/config bindings. No original run()/finalize() call or production-mode argument is reachable.",
+    "wrapperPreservation": "Retain isolated Python -I -B, exact runtime/run/attempt/repository/head admission, exclusive owner creation, timers, bounded materialization, piece hashes, signal handling and independent finalization. New schema/prefix/entrypoints/plan/population replace only the production-specific wrapper bindings. No finalizer source-write/restore branch is copied into the diagnostic fallback.",
+    "literalMaximumUtf8BytesExclusive": 17000,
+    "noExecutableHere": true
+  },
+  "exactStopAndOutcomes": {
+    "targetScope": "One complete diagnostic checkout snapshot of the actual new Q_obs tree, after diagnostic graph and clean pre-target metadata admission, using the original45 pins plus the old companion. This is a bounded snapshot result, not original source admission.",
+    "sequence": [
+      "Authenticate owner, plan, all three payloads and diagnostic config under the main deadline; validate isolated runtime and the new workflow identity.",
+      "Enforce single invocation, exact owned population and empty process-tmp; initialize bound diagnostic state.",
+      "Prove the separate diagnostic graph, obtain Q tree and sorted entries once through the existing tree_entries routine.",
+      "Read the original pre-target git_metadata once; assert actual head and empty status/untracked using the unchanged read-only helpers. Do not publish its values or private hashes.",
+      "Write a bound TARGET_ENTERED lifecycle transition before invoking the one diagnostic snapshot. For each original regular predicate use the retained entry, ordinal and the one existing leaf lstat.",
+      "If every entry, byte hash, mode/type/link constraint, pin and special-path population passes, mark the complete target snapshot passed and stop immediately. This is the counterpart of the end of original run line789. Check the active body deadline immediately before accepting the passed transition; bookkeeping time cannot turn a target completion after B into success.",
+      "Write the bounded terminal under the existing three-second bookkeeping policy, then exit. No subsequent original admission or producer block is entered."
+    ],
+    "originalFollowingWorkNotPerformed": [
+      "registry_inverse at original line790",
+      "workspace-alias verification at lines791-795",
+      "separate README backup/preimage read at lines796-797",
+      "Bun/Node toolchain subprocess checks at lines798-799",
+      "runtime GitHub API admission at lines800-801",
+      "post-admission metadata_equal at line802",
+      "baseline/readme.original/armed creation at lines803-812",
+      "canonical write and check commands and every output/inverse assertion after line812",
+      "original production finalizer, README restore or post-run whole-checkout/Git-metadata verification"
+    ],
+    "immutableNonClaims": {
+      "qualification": "NOT_QUALIFIED",
+      "fullSourceAdmission": "NOT_PERFORMED",
+      "sourceAdmissionPassed": false,
+      "producerPassed": false,
+      "producerCommands": [],
+      "readmePublication": false,
+      "historicalRestoration": "UNCHANGED_FALSE",
+      "historicalCause": "UNKNOWN"
+    },
+    "outcomes": [
+      {
+        "id": "RECURRENCE_OBSERVED",
+        "requires": "Authenticated complete main terminal for this Q, original FIRST SOURCE_ADMISSION/TRACKED_FILE_MODE, exactly one valid bound object and OBSERVED status, actual main outcome failure; finalizer validates the closed records and cleanup.",
+        "mainDeclaredExit": 1,
+        "mainStepOutcome": "failure",
+        "finalizerDeclaredExit": 1,
+        "requiredActualFinalizerOutcome": "failure",
+        "jobConclusion": "failure",
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "The composite predicate rejected the recorded new-Q item. Its recorded operands identify that new rejection only."
+      },
+      {
+        "id": "NO_RECURRENCE",
+        "requires": "Authenticated complete main terminal proves the entire diagnostic Q snapshot and all45 pins passed, no FIRST, no observation, OBSERVER_NOT_TRIGGERED transition, main exit0 and actual main success; normal finalizer completes all owned cleanup and closed protocol with exit0 and actual success. Root additionally binds API outcomes and exact Q metadata.",
+        "mainDeclaredExit": 0,
+        "mainStepOutcome": "success",
+        "finalizerDeclaredExit": 0,
+        "requiredActualFinalizerOutcome": "success",
+        "jobConclusion": "success only for this diagnostic",
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "No target predicate rejection occurred in this complete new-Q diagnostic snapshot. This does not prove original source admission, producer success, restoration, or any operand from the old run."
+      },
+      {
+        "id": "FAILED_BEFORE_TARGET",
+        "requires": "A valid bound terminal explicitly records targetState NOT_ENTERED and a captured pre-target failure; actual main failure. Absence of a file is insufficient.",
+        "mainDeclaredExit": 1,
+        "mainStepOutcome": "failure",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "Target not reached is proved only by this completed transition record."
+      },
+      {
+        "id": "OTHER_TARGET_FAILURE",
+        "requires": "A valid bound main failure after TARGET_ENTERED with original FIRST other than TRACKED_FILE_MODE, or an explicitly captured target failure before a valid mode observation. No inferred cause from object absence.",
+        "mainDeclaredExit": 1,
+        "mainStepOutcome": "failure",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "The complete diagnostic snapshot did not pass; the preserved finite primary code is reported."
+      },
+      {
+        "id": "OBSERVATION_UNAVAILABLE",
+        "requires": "Original mode failure is proven but first/object/status persistence or validation is incomplete, invalid or failed; retain valid original FIRST and any separately proven secondary state. Missing status does not invent a specific IO failure.",
+        "mainDeclaredExit": 1,
+        "mainStepOutcome": "failure",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "The new run rejected the predicate but has no complete accepted operand object."
+      },
+      {
+        "id": "MAIN_UNAVAILABLE",
+        "requires": "Main record is absent, partial, invalid or conflicting, or runtime outcome contradicts a claimed completed result. Report actual main outcome and PRIMARY_UNAVAILABLE unless a valid independent first record establishes it.",
+        "mainDeclaredExit": null,
+        "mainStepOutcome": "actual success/failure/cancelled/skipped",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "Neither no recurrence nor target not reached may be inferred."
+      },
+      {
+        "id": "CANCELLED",
+        "requires": "Actual main outcome cancelled, or a captured main CANCELLED failure with actual failure. Retain any already valid FIRST; native exit is null unless an authenticated terminal records it.",
+        "mainDeclaredExit": null,
+        "mainStepOutcome": "actual cancelled or failure",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "Cancellation cannot be promoted by cleanup."
+      },
+      {
+        "id": "NOT_STARTED",
+        "requires": "The actual main outcome is skipped and prerequisite step outcomes explain nonexecution. Target state remains NOT_STARTED_BY_RUNNER, not a filesystem inference.",
+        "mainDeclaredExit": null,
+        "mainStepOutcome": "skipped",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "Authenticated owned TEMP can be cleaned; no snapshot was proven."
+      },
+      {
+        "id": "FINALIZATION_FAILED",
+        "requires": "A finalizer integrity, preparation, child, population, cleanup or projection failure prevents a completed diagnostic result. Preserve separately proven main facts without promoting the overall result.",
+        "mainDeclaredExit": "0/1/null from valid main or unavailable",
+        "mainStepOutcome": "actual outcome",
+        "finalizerDeclaredExit": 1,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "A main snapshot pass remains a limited main fact; it does not make overall NO_RECURRENCE."
+      },
+      {
+        "id": "BOOT_FAILURE",
+        "requires": "Authentication/bootstrap/protocol preparation cannot establish the full receipt; emit only the fixed bounded failure alternative when possible.",
+        "mainDeclaredExit": "2 if the authenticated main bootstrap reaches that return; otherwise null",
+        "mainStepOutcome": "actual outcome",
+        "finalizerDeclaredExit": 2,
+        "qualification": "NOT_QUALIFIED",
+        "meaning": "No authenticated observation or successful cleanup is inferred from the line."
+      }
+    ],
+    "decisionPrecedence": [
+      "Unauthenticated bootstrap: BOOT_FAILURE.",
+      "Actual cancellation/skipped status or invalid main record prevents promotion regardless of cleanup.",
+      "Finalization failure dominates overall result while retaining validated limited main facts.",
+      "Only a valid completed mode-rejection record yields RECURRENCE_OBSERVED or OBSERVATION_UNAVAILABLE.",
+      "Only completed full target snapshot plus successful main, normal finalizer, protocol and root outcome binding yields NO_RECURRENCE."
+    ],
+    "ownOutcomeLimit": "A finalizer can publish its declared exit but cannot observe its own future GitHub step outcome. Root must compare the declared exit and complete protocol with the actual finalizer step and job conclusion. A kill after END and before normal exit still prevents acceptance.",
+    "sourceReadOnly": "README is only one tracked input inside the diagnostic snapshot. No original backup, baseline, arm, generated file, write, chmod, truncate, restore or README stream is authorized. A forbidden producer leaf is an integrity failure, not a grant of restoration authority."
+  },
+  "recordAndFirstProtocol": {
+    "allSchemasClosed": true,
+    "canonicalEncoding": "Strict UTF8 JSON, sorted keys, compact separators, no duplicate keys, nonfinite numbers, extra keys, alternate coercions or trailing data. Bool is not accepted as int. All identity strings are lowercase hex of their exact lengths.",
+    "binding": {
+      "exactKeys": [
+        "repository",
+        "run",
+        "attempt",
+        "head",
+        "historicalSource",
+        "historicalSourceTree",
+        "historicalFreeze",
+        "scopeFreeze",
+        "scopeFreezeTree",
+        "planSha256",
+        "historicalConfigSha256",
+        "observeConfigSha256"
+      ],
+      "constraints": {
+        "repository": "gustavomhss/hugr-orchestra",
+        "run": "positive decimal string of at most20 digits",
+        "attempt": 1,
+        "head": "actual Q_obs lowercase40hex",
+        "historicalSource": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "historicalSourceTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "historicalFreeze": "2b1da80085f251ba16620dede884cd039426b825",
+        "scopeFreeze": "actual reviewed F_obs40hex",
+        "scopeFreezeTree": "actual reviewed F_obs tree40hex",
+        "planSha256": "authenticated inline plan64hex",
+        "historicalConfigSha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+        "observeConfigSha256": "authenticated separate config64hex"
+      },
+      "rule": "Every private record carries exactly this binding, validated against owner, inline plan and FULL_AUTH config. No record from the old Q/run or a different attempt is accepted."
+    },
+    "commonRecordKeys": [
+      "schemaVersion",
+      "kind",
+      "binding",
+      "sequence"
+    ],
+    "sequenceRule": "sequence is a nonnegative safe integer0..8. Frozen transitions use values below; it is not a timestamp or a count inferred from directory order. Single invocation prevents overwrite of terminal/FIRST/object.",
+    "files": [
+      {
+        "name": "observe-state.json",
+        "kind": "BackendObserveState",
+        "additionalExactKeys": [
+          "targetState",
+          "sourceSnapshotPassed",
+          "sourcePinsVerified",
+          "tree",
+          "entryCount"
+        ],
+        "sequence": [
+          0,
+          1,
+          2
+        ],
+        "targetStateEnum": [
+          "NOT_ENTERED",
+          "TARGET_ENTERED",
+          "SNAPSHOT_PASSED"
+        ],
+        "sourceSnapshotPassed": "false except completed sequence2",
+        "sourcePinsVerified": "0 except sequence2 exactly45",
+        "rule": "Sequence0 is initialization; sequence1 is durably recorded before the one snapshot; sequence2 only after all checks returned. A state file by itself never proves a completed main result.",
+        "tree": "null before diagnostic graph admission; otherwise the actual lowercase40hex Q tree already obtained.",
+        "entryCount": "null before graph/entries admission; otherwise integer1..100000 equal to the existing sorted entries population."
+      },
+      {
+        "name": "observe-first.json",
+        "kind": "BackendObserveFirst",
+        "additionalExactKeys": [
+          "first"
+        ],
+        "sequence": [
+          3
+        ],
+        "rule": "Write once at the first captured main failure, before observer IO. first exactly stage/code and non-null; object and terminal must agree if present."
+      },
+      {
+        "name": "observe-object.json",
+        "kind": "BackendObserveObject",
+        "additionalExactKeys": [
+          "object"
+        ],
+        "sequence": [
+          4
+        ],
+        "rule": "Write once; object exactly the twelve-key <=1024-byte schema. There is no path, raw operand digest or secondary object."
+      },
+      {
+        "name": "observe-status.json",
+        "kind": "BackendObserveStatus",
+        "additionalExactKeys": [
+          "status",
+          "secondary"
+        ],
+        "sequence": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "rule": "0 NOT_ENTERED_PROVEN is an initialized transition only;1 TARGET_ACTIVE;2 OBSERVER_NOT_TRIGGERED only after full snapshot;5 OBSERVED or a captured finite observer failure. Missing record is UNKNOWN_OR_PARTIAL, not any of those events."
+      },
+      {
+        "name": "observe-terminal.json",
+        "kind": "BackendObserveTerminal",
+        "additionalExactKeys": [
+          "completed",
+          "declaredExit",
+          "targetState",
+          "sourceSnapshotPassed",
+          "sourcePinsVerified",
+          "first",
+          "observationStatus",
+          "observationSecondary",
+          "tree",
+          "entryCount"
+        ],
+        "sequence": [
+          6
+        ],
+        "rule": "Write once in bounded main final bookkeeping; completed is true only when this complete terminal is durably written; declaredExit is0 or1. Exit0 requires snapshot passed,45pins,null FIRST and OBSERVER_NOT_TRIGGERED. Exit1 preserves the original FIRST. Actual runner outcome must still agree.",
+        "tree": "null before diagnostic graph admission; otherwise the actual lowercase40hex Q tree already obtained.",
+        "entryCount": "null before graph/entries admission; otherwise integer1..100000 equal to the existing sorted entries population."
+      },
+      {
+        "name": "observe-late.json",
+        "kind": "BackendObserveLate",
+        "additionalExactKeys": [
+          "failure"
+        ],
+        "sequence": [
+          7
+        ],
+        "rule": "Optional single bounded record for an actually captured bookkeeping/deadline failure, never a replacement FIRST. failure is a closed code. Its absence does not prove no late failure."
+      }
+    ],
+    "primary": {
+      "exactKeys": [
+        "stage",
+        "code"
+      ],
+      "stageEnum": [
+        "BOOTSTRAP",
+        "SOURCE_ADMISSION",
+        "MAIN_FINALIZATION"
+      ],
+      "historicalFiniteCodeVocabulary": [
+        "API_COMMIT_BINDING",
+        "API_ENCODING",
+        "API_JOB_BINDING",
+        "API_JOB_POPULATION",
+        "API_JOB_REBINDING",
+        "API_METADATA_DEADLINE",
+        "API_REQUEST_DEADLINE",
+        "API_REQUEST_FAILED",
+        "API_RESPONSE",
+        "API_RESPONSE_SIZE",
+        "API_ROUTE_OR_TOKEN",
+        "API_RUN_BINDING",
+        "ARMED_WITHOUT_BASELINE",
+        "ARM_IDENTITY",
+        "BASELINE_CHECKOUT_SCHEMA",
+        "BASELINE_FILE_IDENTITY",
+        "BASELINE_METADATA_SCHEMA",
+        "BASELINE_MISSING",
+        "BASELINE_SCHEMA",
+        "BASELINE_TREE_BINDING",
+        "BOOKKEEPING_DEADLINE",
+        "CANCELLED",
+        "CHECKOUT_FINALIZATION_FAILED",
+        "CHECKOUT_HEAD",
+        "CHECK_CHANGED_CHECKOUT",
+        "CHECK_CHANGED_README",
+        "CHILD_CLEANUP_FAILED",
+        "CHILD_JOURNAL_IDENTITY",
+        "CHILD_JOURNAL_NOT_EMPTY",
+        "CHILD_JOURNAL_SCHEMA",
+        "CHILD_SESSION",
+        "CHILD_START_IDENTITY",
+        "CLEANUP_DEADLINE",
+        "COMMAND_DEADLINE",
+        "COMMAND_EXIT",
+        "COMMAND_INTERNAL",
+        "COMMAND_OUTPUT_LIMIT",
+        "COMMAND_RECORD_POPULATION",
+        "COMMAND_RECORD_SCHEMA",
+        "COMMAND_TIMEOUT",
+        "COMMAND_WITHOUT_ARM",
+        "CONFIG_IDENTITY",
+        "CONTROL_ARGUMENTS",
+        "CONTROL_MODE",
+        "CONTROL_PAYLOAD_IDENTITY",
+        "DEADLINE_EXPIRED",
+        "FILE_CHANGED_DURING_READ",
+        "FILE_SIZE",
+        "FILE_TYPE_OR_SIZE",
+        "FINALIZER_BOOTSTRAP_DEADLINE",
+        "FINALIZER_CLOCK_IDENTITY",
+        "FINALIZER_CLOCK_SCHEMA",
+        "FINALIZER_PAYLOADS",
+        "FINALIZER_VERIFICATION_DEADLINE",
+        "FINAL_TREE_IDENTITY",
+        "FIRST_FAILURE_RECORD_IDENTITY",
+        "FIRST_FAILURE_RECORD_SCHEMA",
+        "FIRST_FAILURE_SCHEMA",
+        "FREEZE_PARENT",
+        "FREEZE_TREE",
+        "GENERATED_CAPTURE_IDENTITY",
+        "GENERATED_CAPTURE_INVALID",
+        "GENERATED_DELTA_IDENTITY",
+        "GENERATED_TRACKED_POPULATION",
+        "GENERATED_WORKTREE_IDENTITY",
+        "GIT_METADATA_CHANGED",
+        "GRAPH_FINALIZATION_FAILED",
+        "HEAD_FORMAT",
+        "HEAD_IDENTITY",
+        "INPUT_MODE_CHANGED",
+        "INPUT_PIN_CHANGED",
+        "INPUT_POPULATION",
+        "JSON_DUPLICATE_KEY",
+        "JSON_INVALID",
+        "JSON_NONFINITE",
+        "LATE_DEADLINE_SCHEMA",
+        "LINUX_REQUIRED",
+        "MATERIALIZATION_INCOMPLETE",
+        "OWNED_CLEANUP_FAILED",
+        "OWNED_CLEANUP_INCOMPLETE",
+        "OWNED_DIRECTORY",
+        "OWNED_DIRECTORY_MODE",
+        "OWNED_FILE_CHANGED",
+        "OWNED_FILE_TYPE_OR_SIZE",
+        "OWNED_NAME",
+        "OWNED_POPULATION",
+        "OWNED_TARGET_TYPE",
+        "OWNED_TEMP_EXISTS",
+        "OWNED_WRITE",
+        "OWNER_CLOCK",
+        "OWNER_IDENTITY",
+        "OWNER_SCHEMA",
+        "PARTS_SCHEMA",
+        "PART_BYTES",
+        "PART_IDENTITY",
+        "PART_NAME",
+        "PART_ORDER",
+        "PART_PLAN_HASH",
+        "PLAN_IDENTITY",
+        "PLAN_SCHEMA",
+        "PROCESS_GROUP_NOT_EXITED",
+        "PROCESS_ID_REUSED",
+        "PROCESS_OWNERSHIP",
+        "PROCESS_TEMP_POPULATION",
+        "PROCESS_TEMP_TYPE",
+        "PRODUCER_NOT_QUALIFIED",
+        "PRODUCER_STEP_NOT_SUCCESSFUL",
+        "PRODUCER_STEP_OUTCOME_MISSING",
+        "PUBLIC_FRAME_SIZE",
+        "PUBLIC_POPULATION_SIZE",
+        "PUBLIC_PROJECTION_DEADLINE",
+        "PUBLIC_WIRE_SIZE",
+        "PYTHON_VERSION",
+        "Q_PARENT",
+        "Q_TREE",
+        "Q_TREE_FORMAT",
+        "Q_WRITER_POPULATION",
+        "README_LINE_POPULATION",
+        "README_OUTPUT_SIZE",
+        "README_PREIMAGE",
+        "README_RESTORATION_FAILED",
+        "README_ROW_DELTA",
+        "README_ROW_SIZE",
+        "README_WHOLE_INVERSE",
+        "REAL_GIT_DIRECTORY",
+        "REAL_INDEX_PATH",
+        "REGISTRY_POSTIMAGE",
+        "REGISTRY_TARGET",
+        "REGISTRY_WHOLE_INVERSE",
+        "REPOSITORY_IDENTITY",
+        "RESTORED_CHECKOUT_CHANGED",
+        "RESTORE_BACKUP_CHANGED",
+        "RESTORE_GIT_PREIMAGE",
+        "RESTORE_ORIGINAL_IDENTITY",
+        "RESTORE_READBACK",
+        "RESTORE_TARGET_TYPE",
+        "RESTORE_WRITE",
+        "RUN_IDENTITY",
+        "RUN_METADATA_SCHEMA",
+        "RUN_NOT_FINISHED",
+        "RUN_STATE_MISSING",
+        "RUN_STATE_SCHEMA",
+        "R_PARENT",
+        "R_TREE",
+        "R_WRITER_POPULATION",
+        "SINGLE_INVOCATION",
+        "SOURCE_NOT_CLEAN",
+        "SPECIAL_PATH_POPULATION",
+        "TOOLCHAIN_PYTHON",
+        "TOOLCHAIN_SCHEMA",
+        "TOOLCHAIN_VERSION",
+        "TRACKED_BYTES_CHANGED",
+        "TRACKED_FILE_CHANGED",
+        "TRACKED_FILE_GREW",
+        "TRACKED_FILE_MODE",
+        "TRACKED_FILE_RACE",
+        "TRACKED_PARENT",
+        "TRACKED_PATH",
+        "TRACKED_SYMLINK_MODE",
+        "TREE_DIRECTORY",
+        "TREE_DUPLICATE_PATH",
+        "TREE_ENTRY",
+        "TREE_ENTRY_KIND",
+        "TREE_IDENTITY",
+        "UNARMED_README_CHANGED",
+        "UNEXPECTED_BOOT_FAILURE",
+        "UNEXPECTED_CONTROLLER_FAILURE",
+        "UNEXPECTED_FINALIZER_FAILURE",
+        "WHOLE_DEADLINE",
+        "WORKFLOW_ENVIRONMENT",
+        "WORKSPACE_ALIAS_BINDING"
+      ],
+      "diagnosticAdditionalCodeVocabulary": [
+        "OBS_CONFIG_SCHEMA",
+        "OBS_CONFIG_BINDING",
+        "OBS_SCOPE_PARENT",
+        "OBS_SCOPE_TREE",
+        "OBS_SCOPE_WRITER_POPULATION",
+        "OBS_CENTRAL_PREFIX",
+        "OBS_CENTRAL_APPEND",
+        "OBS_COMPANION_IDENTITY",
+        "OBS_Q_PARENT",
+        "OBS_Q_WRITER_POPULATION",
+        "OBS_WORKFLOW_ENVIRONMENT",
+        "OBS_PLAN_BINDING",
+        "OBS_OWNER_SCHEMA",
+        "OBS_RECORD_SCHEMA",
+        "OBS_RECORD_BINDING",
+        "OBS_RECORD_CONFLICT",
+        "OBS_STATE_TRANSITION",
+        "OBS_OBJECT_SCHEMA",
+        "OBS_OBJECT_BINDING",
+        "OBS_OBJECT_POPULATION",
+        "OBS_OBJECT_SIZE",
+        "OBS_PRODUCER_LEAF_FORBIDDEN",
+        "OBS_MAIN_OUTCOME",
+        "OBS_TARGET_INCOMPLETE",
+        "OBS_INVENTORY_INCOMPLETE",
+        "OBS_AUTHENTICATION_FAILED",
+        "OBS_PROTOCOL_FAILED"
+      ],
+      "unrecognizedMapping": "UNEXPECTED_CONTROLLER_FAILURE only for an actually caught unrecognized main exception; never use it to fabricate a missing FIRST. The target original code/stage remain SOURCE_ADMISSION/TRACKED_FILE_MODE."
+    },
+    "observerSecondary": {
+      "exactKeys": [
+        "kind",
+        "code"
+      ],
+      "kindEnum": [
+        "NONE",
+        "SCHEMA",
+        "IO",
+        "DEADLINE",
+        "UNKNOWN_OR_PARTIAL"
+      ],
+      "codeEnum": [
+        "NONE",
+        "OBS_OBJECT_SCHEMA",
+        "OBS_OBJECT_SIZE",
+        "OWNED_WRITE",
+        "OWNED_FILE_CHANGED",
+        "OWNED_TARGET_TYPE",
+        "BOOKKEEPING_DEADLINE",
+        "WHOLE_DEADLINE",
+        "COMMAND_DEADLINE",
+        "UNKNOWN_OR_PARTIAL"
+      ],
+      "rule": "Use NONE/NONE for no observed secondary. Use only a code actually captured; an interrupted write or missing record with no captured code is UNKNOWN_OR_PARTIAL/UNKNOWN_OR_PARTIAL. Closed mapping may classify an actual OSError as IO/OWNED_WRITE without publishing error text."
+    },
+    "observationValidation": [
+      "All twelve object keys and their existing V1 types/enums/ranges remain unchanged. regularFile must equal kind==REGULAR; singleLink must equal observedNlink==1; permissionBitsEqual must compare observedPermissionBits with493 for100755 or420 for100644. At least one of the three booleans must be false.",
+      "originalPredicateRetained is true, expectedMode is100644/100755, tree equals the admitted actual Q tree, ordinal0..99999 and below entries length. mode/blob must match the same retained entry; the observer does not reread metadata.",
+      "Fresh finalizer validates the bound object and its consistency with the bound terminal/FIRST/Q-tree state, without Git. Root projector validates ordinal/blob/mode against the independently retained exact Q tree entries; rejection never triggers a repair or reread of filesystem operands.",
+      "An object with no valid original mode FIRST or no OBSERVED status remains unaccepted partial data. It cannot become a second attempt to observe the item.",
+      "On main exit0 the complete terminal must assert no FIRST and no observation; any object, first or failure status is a conflict and blocks NO_RECURRENCE.",
+      "For an object, bind its tree and ordinal bounds to valid bound TARGET_ENTERED-or-later state/terminal tree and entryCount. A missing/conflicting tree/count is unaccepted partial observation. Root still verifies the frozen Q entries independently; no finalizer Git reconstruction is permitted."
+    ],
+    "freshFinalizerOrder": [
+      "Authenticate TEMP ownership and capture bounded population inventory before any long verification; define fallback before the authentication boundary.",
+      "Complete FULL_AUTH, then validate bound FIRST and terminal before considering any secondary preparation/cleanup fault as a reportable main first cause.",
+      "A valid bound write-once FIRST is primary evidence; a completed bound terminal can independently retain the same FIRST. If both are valid they must agree. Conflicting candidates are an integrity failure and primary availability is UNAVAILABLE; no later cause is substituted.",
+      "If a complete exit0 terminal with actual main success proves null FIRST, public primary availability is NONE_PROVEN for MAIN only. If failure/partial state lacks a valid captured primary, availability is UNAVAILABLE with primary null.",
+      "Record finalizer/preparation/cleanup failures separately. They never overwrite a proven main FIRST, and never fabricate a historical or main FIRST when unavailable.",
+      "All state reads/validation end by D−15. Finalizer does not persist new private record files, so its inventory remains read-only until cleanup.",
+      "Initialized sequence0 state/status without a completed terminal cannot prove target not entered: publish UNKNOWN_OR_PARTIAL for the observation/target instead. A saved TARGET_ENTERED state proves only that transition, not completion or a missing IO failure."
+    ],
+    "publicPrimaryAvailabilityEnum": [
+      "PROVEN",
+      "NONE_PROVEN",
+      "UNAVAILABLE"
+    ],
+    "hardKillLimit": "In-memory FIRST cannot survive process loss by itself. A hard kill before a committed first/terminal record may leave no authenticated primary; report UNAVAILABLE without reconstruction. A .next file is partial, never promoted to a committed record.",
+    "noRetries": true
+  },
+  "ownershipPopulationAndFallback": {
+    "prefix": "backend-observe-",
+    "directoryRule": "Exactly RUNNER_TEMP/backend-observe-<run>-<attempt>, exclusively created by the frozen owner step, real directory mode0700 with expected effective UID and authenticated stable directory identity. No symlink or substituted parent is accepted. UID/inode/device checks remain private and are never published.",
+    "ownerSchema": {
+      "schemaVersion": 1,
+      "kind": "BackendObserveOwner",
+      "exactKeys": [
+        "schemaVersion",
+        "kind",
+        "repository",
+        "historicalSource",
+        "historicalFreeze",
+        "scopeFreeze",
+        "scopeFreezeTree",
+        "head",
+        "run",
+        "attempt",
+        "started",
+        "deadline",
+        "plan",
+        "planSha256"
+      ],
+      "clock": "finite monotonic started captured at the beginning of owner bootstrap after setup; deadline exactly started+360",
+      "bindings": "Compare every static identity and plan to independently inline frozen wrapper constants, actual runtime and approved OBS_CONFIG when available. planSha256 is computed from the exact canonical public plan; no local partial owner can grant itself authority."
+    },
+    "files": {
+      "immutable": [
+        {
+          "name": "owner.json",
+          "maximumBytes": 32768
+        },
+        {
+          "name": "controller.py",
+          "maximumBytes": 131072
+        },
+        {
+          "name": "config.json",
+          "maximumBytes": 32768
+        },
+        {
+          "name": "observe-config.json",
+          "maximumBytes": 32768
+        }
+      ],
+      "parts": {
+        "families": [
+          "controller.part-NNN",
+          "config.part-NNN",
+          "observe-config.part-NNN"
+        ],
+        "totalMaximum": 32,
+        "eachMaximumBytes": 9000,
+        "onlyDeclaredNames": true
+      },
+      "runtime": [
+        {
+          "name": "observe-state.json",
+          "maximumBytes": 16384
+        },
+        {
+          "name": "observe-terminal.json",
+          "maximumBytes": 16384
+        },
+        {
+          "name": "observe-first.json",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "observe-status.json",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "observe-object.json",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "observe-late.json",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "children.json",
+          "maximumBytes": 16384
+        }
+      ],
+      "atomicNext": [
+        {
+          "name": "observe-state.json.next",
+          "maximumBytes": 16384
+        },
+        {
+          "name": "observe-terminal.json.next",
+          "maximumBytes": 16384
+        },
+        {
+          "name": "observe-first.json.next",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "observe-status.json.next",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "observe-object.json.next",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "observe-late.json.next",
+          "maximumBytes": 4096
+        },
+        {
+          "name": "children.json.next",
+          "maximumBytes": 16384
+        }
+      ],
+      "directory": {
+        "name": "process-tmp",
+        "mode": "0700",
+        "empty": true
+      }
+    },
+    "ordinaryFileRules": "Every removable regular leaf is mode0600, nlink1, expected effective UID, bounded by its fixed name cap, and revalidated against the authenticated inventory before unlink. Payload identity is required before execution/record trust; partial bytes may be removed only under TEMP_AUTH and the exact fixed population rules. No content is printed.",
+    "maximumDeclaredRootEntries": 51,
+    "forbiddenProducerLeaves": [
+      "baseline.json",
+      "armed.json",
+      "readme.original",
+      "generated.readme",
+      "state.json",
+      "failure.json"
+    ],
+    "forbiddenMeaning": "Those production leaves are outside the diagnostic allowlist. Their presence fails population integrity and preserves them as unknown; it does not authorize readback, restore or source mutation. Other undeclared names are handled identically.",
+    "authenticationLevels": [
+      {
+        "name": "UNAUTHENTICATED",
+        "requires": "No validated canonical directory+owner+inline exact plan and runtime binding.",
+        "authority": "No deletion, signalling, payload execution, state acceptance or source action. Emit only fixed unauthenticated failure if possible."
+      },
+      {
+        "name": "TEMP_AUTH",
+        "requires": "Exact canonical directory/owner identities, owner schema and clocks, actual run/attempt/head, historical source/freeze, actual scope F/tree, exact inline plan/payload/part names/caps and planSha all validated. Fallback and its complete fixed population table already exist in memory.",
+        "authority": "Inventory and removal of verified owned known TEMP leaves/empty process-tmp only, including bounded partial materialization. This does not authenticate payload execution or FIRST/operands. Unknown or unsafe leaves and owner when removal is incomplete remain."
+      },
+      {
+        "name": "FULL_AUTH",
+        "requires": "TEMP_AUTH plus all three whole payload identities and declared parts recovered/validated, historical CONFIG exact, separate OBS_CONFIG exact schema/bindings, and frozen entrypoint selection.",
+        "authority": "Run the new diagnostic controller or validate its closed records. Still no source writes/README restore/producer/API authority. No partial or invalid payload is executed."
+      }
+    ],
+    "partialMaterialization": "TEMP_AUTH is an explicit cleanup-only boundary. Missing/invalid payloads are reported as materialization/authentication failure and are never trusted or executed. A known bounded partial file can be removed because the already authenticated owner and inline plan authorize that exact leaf, not because its contents authenticated themselves. Owner/plan/directory failure permits no removal. Partial or invalid FIRST/object records are never accepted as evidence merely because cleanup is permitted.",
+    "earlyInventory": [
+      "Immediately after TEMP_AUTH and before payload hashing/reconstruction or any long state verification, enumerate the one owned directory with a bounded cap; retain a snapshot of names, fixed cap/type and private file identities plus process-tmp emptiness. No recursive walk.",
+      "At most51 declared entries can exist. Stop on overflow/unsafe type/unknown entry and record an inventory/population failure; preserve unknown contents and owner. A complete known snapshot is required for an owned-directory-removed claim.",
+      "After inventory, preparation is read-only; errors stay in memory. No finalizer .next or state leaf is newly created. At cleanup, revalidate directory/owner and each remembered known leaf before deletion; newly arrived or changed names cannot be removed by inference.",
+      "An interrupted bounded inventory can authorize removal only of individually authenticated known leaves already checked, under the same table, while cleanup-complete remains false and owner is retained. It never justifies recursive removal."
+    ],
+    "children": {
+      "file": "children.json",
+      "maximumEntries": 1,
+      "exactEntryKeys": [
+        "pid",
+        "pgid",
+        "start",
+        "kind"
+      ],
+      "kindEnum": [
+        "git"
+      ],
+      "ownership": "Use original process identity rules: positive private PID/start, pgid==pid, matching /proc start, session==pgid and matching owned group. Check PID/start/PGID/SID again before signalling; reject PID reuse or foreign descendants. Never publish these operands.",
+      "partialRule": "Only a valid bound owned journal plus actual process identity authorizes signalling. Missing, malformed or partial journal does not invent a child; report unverified process cleanup when an interrupted main could have left one. Never signal arbitrary PID/group.",
+      "termination": "Original bounded TERM then KILL policy, at most2.5 seconds and at most0.35 seconds TERM grace, always clipped by active cleanup deadline. Confirm no owned members remain before claiming exit.",
+      "publicCommandScope": "Read-only Git subprocesses are private execution records, not producer commands. No Bun write/check or toolchain subprocess is authorized.",
+      "binding": "children.json retains the original at-most-one-entry array format used by the unchanged journal helper. Its authority comes from the authenticated owner/plan/directory, exact known file identity and actual PID/start/PGID/SID revalidation, not a fabricated per-entry run field. It is never accepted outside that owned runtime context."
+    },
+    "cleanupOrder": [
+      "Revalidate TEMP_AUTH directory/owner/inline plan under D−5. If authentication itself fails, do not signal or unlink. A population/inventory error is a distinct failure and does not by itself invalidate an otherwise proved process-ownership binding.",
+      "In an independent guarded attempt, read only the bounded known children.json under authenticated ownership, validate journal and PID/start/PGID/SID, and terminate only proved owned Git groups within the inherited grace and D−5. Make this attempt even if earlier inventory or preparation failed; absence, corruption or identity mismatch grants no signalling authority.",
+      "In a separate guarded attempt after child handling, revalidate the early inventory and remove only individually authenticated declared leaves and exact permitted .next leaves. Inventory failure cannot skip the prior independent child attempt, and successful child cleanup cannot authorize unsafe unlink.",
+      "Remove process-tmp only if the exact owned directory is still empty; unknown contents remain and fail cleanup.",
+      "Rescan the small owned root to detect unknown/new entries. Remove owner.json last only after all other known population and child cleanup succeeded and no unknown/unsafe entry remains.",
+      "Remove the now-empty owned directory. Report process, inventory and removal facets independently; absent proof is UNVERIFIED, not removed.",
+      "Use only bounded flat filesystem operations for the declared directory and process-tmp; no helper subprocess or per-tracked-directory walk/fsync is introduced into the reserve."
+    ],
+    "fallback": {
+      "definedBefore": "TEMP_AUTH and before any potentially long payload/state preparation.",
+      "triggers": "An exception/deadline after TEMP_AUTH during preparation or an incomplete/invalid normal-finalizer protocol invokes the independent fixed-population cleanup path. Preserve any already validated FIRST and proven main facts; unavailable evidence stays unavailable.",
+      "limits": "Same effective D and D−15/D−5/D boundaries. It cannot reset the local clock, extend a step, run Git/API/producer, hash/read tracked source, or read/write/restore README.",
+      "result": "Only FINALIZATION_FAILED or BOOT_FAILURE, always NOT_QUALIFIED and nonzero. After TEMP_AUTH but before FULL_AUTH, a closed bound failure receipt may use only inline immutable bindings, actual step outcomes, proven cleanup facts and main/first/observation UNAVAILABLE or UNKNOWN_OR_PARTIAL with no object. It cannot read or trust unauthenticated payload/state records. No NO_RECURRENCE/PASS is emitted by fallback.",
+      "idempotence": "If normal finalizer returns0 or1 with a complete self-consistent closed protocol and matching declared result, do not invoke fallback or repeat cleanup. Missing END, inconsistent declaration or unexpected exception is failure, not an invitation to reconstruct a positive result.",
+      "afterOwnerRemoval": "If normal cleanup already removed ownership before a projection failure, fallback does not recreate ownership, rerun cleanup or touch source. It may emit only a bounded failure alternative from authenticated in-memory binding if time remains.",
+      "inlineProjection": "The fallback's closed schema, bindings, caps and vocabulary are inline reviewed constants defined before TEMP_AUTH. A payload cannot redefine them. If those constants and owner/plan do not suffice for a truthful complete receipt, emit only the fixed boot-failure line; no invented FIRST or cleanup success.",
+      "independentCleanupGuards": "After TEMP_AUTH, preparation/inventory failure reaches two separate guarded cleanup attempts under the same D−5: owned-child termination first when its journal and live PID/start/PGID/SID can be authenticated, then inventory-dependent unlink. Catch each failure independently so neither masks MAIN FIRST or skips the other safe attempt. Expired time is reported; no extension or unsafe signalling/deletion is allowed."
+    },
+    "finalizerAuthority": "Owned TEMP validation/child cleanup/projection only. No graph(), tree_entries(), git_metadata(), checkout_snapshot(), physical(), API, original finalize(), baseline or restore_readme() call is reachable."
+  },
+  "budgets": {
+    "unchangedHistoricalLimits": {
+      "wholeSeconds": 360,
+      "finalizerReserveSeconds": 60,
+      "commandSeconds": 90,
+      "combinedCommandBytes": 1048576,
+      "readmeBytes": 65536,
+      "publicBytes": 131072,
+      "wireBytes": 262144,
+      "frameBytes": 6144,
+      "framePayloadBytes": 4096,
+      "apiSeconds": 45,
+      "apiRequestSeconds": 15,
+      "apiResponseBytes": 1048576,
+      "bookkeepingSeconds": 3,
+      "cleanupSeconds": 10,
+      "projectionSeconds": 5,
+      "finalizerInternalSeconds": 55
+    },
+    "jobMinutes": 15,
+    "setupMinutes": 7,
+    "commandMaximumSeconds": 90,
+    "gitDefaultSeconds": 20,
+    "mainNativeMinutes": 5,
+    "finalizerNativeMinutes": 1,
+    "wholeSeconds": 360,
+    "bookkeepingSeconds": 3,
+    "finalizerReserveSeconds": 60,
+    "finalizerLocalSeconds": 55,
+    "cleanupSeconds": 10,
+    "projectionSeconds": 5,
+    "nominalNativeFinalizerMarginSeconds": 5,
+    "retries": 0,
+    "origins": {
+      "job": "External GitHub job timeout starts according to runner scheduling and includes checkout/setup/steps; it is not the controller monotonic clock.",
+      "setup": "Separate external7-minute setup ceiling; Bun1.3.14/Node24.15/Python3.12/frozen lock remain unchanged.",
+      "owner": "S is monotonic time captured with the minimal time import at the beginning of the owner bootstrap after setup, before other imports, ownership creation and materialization; global G=S+360.",
+      "body": "All owner/materialization/assembly/diagnostic graph/metadata/snapshot/observation work must stop at B=G−60=S+300. No per-part or command timeout resets B.",
+      "bookkeeping": "Main final bookkeeping is at most3 seconds and no later than min(B+3, currentTime+3), consuming part of the existing60-second reserve if B was reached. It never authorizes late target success.",
+      "finalizer": "Capture local F_boot immediately with the minimal time import before other imports, ownership/payload/state preparation or execution. Effective D=min(G,F_boot+55). Bootstrap starts with provisional F_boot+40 preparation limit, then clips it to G−15 as soon as authenticated global time is available.",
+      "prep": "Every finalizer import after clock capture, owner/plan authentication, inventory, payload recovery/validation and state/FIRST read ends by D−15. No own() or preparation arm may borrow the later15 seconds.",
+      "cleanup": "Independent cleanup deadline D−5, reserving10 seconds after preparation.",
+      "projection": "Closed output must finish by D, reserving5 seconds after cleanup. Native step limit remains60 seconds."
+    },
+    "effectiveReserveLimit": "If dispatch is delayed, main bookkeeping consumed reserve, external cancellation occurs, or G is already close, the min formula reduces the actual available time. Do not claim ten/five real seconds remain when the runner reaches a phase late; report failure/partial availability. No extension follows from historical COMMAND_TIMEOUT.",
+    "jobArithmetic": "The setup ceiling420 plus global controller360 totals780 seconds within the external900-second job ceiling, leaving a nominal120 seconds for checkout, dispatch/import and runner overhead outside those clocks. This is a sum of ceilings, not a single monotonic guarantee covering pre-owner work. If external overhead consumes the margin, the job can kill cleanup/projection; no success may be inferred.",
+    "observerCharge": "All new capture/schema/JSON/owned writes are charged to the existing current main phase and bookkeeping cap; no retry or extra target read. Finalizer schema validation is charged to D−15.",
+    "noLongVerificationInReserve": "No subprocess, Git/API call, full source scan or README operation is authorized in finalizer preparation or its cleanup/projection reserve. Owned one-directory inventory and authenticated process termination remain bounded.",
+    "firstPriority": "Failure is latched before observation and before phase restoration. Any expired arm/tick, bookkeeping, observer or cleanup error stays secondary to the latched original; a hard kill may still make persisted FIRST unavailable.",
+    "noCleanupGuaranteeAfterKill": true
+  },
+  "publicProtocol": {
+    "family": "BACKEND_OBSERVE_PUBLIC_V1",
+    "version": 1,
+    "historicalProtocolUnchanged": true,
+    "maximumObservationObjects": 1,
+    "maximumObservationObjectBytes": 1024,
+    "streams": [
+      {
+        "name": "receipt",
+        "maximumBytes": 8192,
+        "encoding": "canonical UTF8 JSON",
+        "purpose": "Closed diagnostic result only. No README, logs, source or second file stream."
+      }
+    ],
+    "maximumCombinedPublicBytes": 8192,
+    "maximumWireBytes": 16384,
+    "maximumFrameBytes": 6144,
+    "maximumDataPayloadBytes": 4096,
+    "maximumDataFrames": 2,
+    "maximumTotalFrames": 4,
+    "framing": {
+      "linePrefix": "BACKEND_OBSERVE_PUBLIC_V1 ",
+      "begin": {
+        "exactKeys": [
+          "frame",
+          "schemaVersion",
+          "binding",
+          "streams"
+        ],
+        "frame": "BEGIN",
+        "schemaVersion": 1,
+        "binding": "Exact record binding authenticated by TEMP_AUTH inline constants, owner and plan. FULL_AUTH is additionally required to trust any controller-produced FIRST/target/object record.",
+        "streams": "Exactly one descriptor with keys name,bytes,sha256,parts; name receipt, bytes1..8192,sha256 lowercase64hex of the closed public receipt only,parts1..2 exactly ceil(bytes/4096)."
+      },
+      "data": {
+        "exactKeys": [
+          "frame",
+          "stream",
+          "index",
+          "data"
+        ],
+        "frame": "DATA",
+        "stream": "receipt",
+        "index": "0 then optionally1, no duplicates or gaps",
+        "data": "Canonical base64 of the next at-most4096 public receipt bytes; no whitespace or alternate alphabet."
+      },
+      "end": {
+        "exactKeys": [
+          "frame",
+          "schemaVersion",
+          "binding",
+          "streams"
+        ],
+        "frame": "END",
+        "schemaVersion": 1,
+        "binding": "Byte-equivalent to BEGIN binding.",
+        "streams": "Byte-equivalent to BEGIN descriptor."
+      },
+      "outputRule": "One BEGIN, contiguous ordered DATA frames and one END, all compact sorted-key JSON with newline. Emit no raw exception, command output, source byte, path or private hash. No second protocol session is accepted.",
+      "digestLimit": "Only hashes of frozen public code/config/Git metadata and the actual bounded public receipt stream may be published. No new hashes of physical operand tuples, private Git snapshots, logs or private values are computed for observation/publication."
+    },
+    "bootFailureAlternative": {
+      "prefix": "BACKEND_OBSERVE_BOOT_FAILURE_V1 ",
+      "maximumLineBytes": 512,
+      "exactKeys": [
+        "schemaVersion",
+        "kind",
+        "code",
+        "qualification"
+      ],
+      "schemaVersion": 1,
+      "kind": "BackendObserveBootFailure",
+      "codeEnum": [
+        "UNAUTHENTICATED",
+        "MATERIALIZATION_FAILED",
+        "PREPARATION_FAILED",
+        "CLEANUP_FAILED",
+        "PROJECTION_FAILED",
+        "DEADLINE",
+        "UNEXPECTED"
+      ],
+      "qualification": "NOT_QUALIFIED",
+      "rule": "A single fixed closed failure line only when a complete authenticated receipt cannot be emitted. It conveys no accepted run binding, FIRST, operand, cleanup success or NO_RECURRENCE. Root correlates the actual run separately. A partial normal wire plus a failure line still fails normal protocol acceptance."
+    },
+    "receiptSchema": {
+      "exactTopLevelKeys": [
+        "schemaVersion",
+        "kind",
+        "binding",
+        "scope",
+        "workflow",
+        "main",
+        "first",
+        "observation",
+        "diagnostic",
+        "producer",
+        "cleanup",
+        "verification",
+        "finalizer"
+      ],
+      "schemaVersion": 1,
+      "kind": "BackendAdmissionSnapshotObservationReceipt",
+      "binding": "Exact twelve-field binding from authenticated owner and inline public plan/static source/scope constants. TEMP_AUTH fallback may emit only unavailable main evidence; FULL_AUTH additionally verifies CONFIG/OBS_CONFIG and is required before accepting records.",
+      "scope": {
+        "exactKeys": [
+          "targetContext",
+          "targetTree",
+          "entryCount",
+          "historicalQualification",
+          "historicalRun"
+        ],
+        "targetContext": "ADMISSION_Q_TRACKED_TREE",
+        "targetTree": "valid bound40hex tree or null if unavailable; never guessed",
+        "entryCount": "bound integer1..100000 or null",
+        "historicalQualification": "4c551242897d15f924d8e86353b4c72dc614ed54",
+        "historicalRun": "48006937190"
+      },
+      "workflow": {
+        "exactKeys": [
+          "branch",
+          "path",
+          "name",
+          "jobId",
+          "jobName",
+          "runner",
+          "event"
+        ],
+        "branch": "modular-backend-observe",
+        "path": ".github/workflows/modular-backend-observe.yml",
+        "name": "Modular Backend observation",
+        "jobId": "observe",
+        "jobName": "Backend source admission observation",
+        "runner": "ubuntu-24.04",
+        "event": "push"
+      },
+      "main": {
+        "exactKeys": [
+          "ownerStepOutcome",
+          "assembleStepOutcome",
+          "stepOutcome",
+          "recordIntegrity",
+          "declaredExit",
+          "targetState",
+          "snapshotPassed",
+          "sourcePinsVerified"
+        ],
+        "stepOutcomeEnum": [
+          "success",
+          "failure",
+          "cancelled",
+          "skipped"
+        ],
+        "recordIntegrityEnum": [
+          "COMPLETE",
+          "MISSING",
+          "PARTIAL",
+          "INVALID",
+          "CONFLICTING",
+          "UNAVAILABLE"
+        ],
+        "declaredExit": "0 or1 from a valid completed main terminal; otherwise null. Native bootstrap exit2 is conveyed only by the fixed boot-failure alternative or independently observed by root; this design has no exit2 private terminal.",
+        "targetStateEnum": [
+          "NOT_STARTED_BY_RUNNER",
+          "NOT_ENTERED_PROVEN",
+          "TARGET_ENTERED_PROVEN",
+          "SNAPSHOT_PASSED_PROVEN",
+          "UNKNOWN_OR_PARTIAL"
+        ],
+        "snapshotPassed": "true only from the completed target transition with exact bindings; otherwise false or null when unavailable",
+        "sourcePinsVerified": "45 only for completed snapshot;0 for proven not-entered;null for incomplete/unavailable rather than inventing partial count"
+      },
+      "first": {
+        "exactKeys": [
+          "scope",
+          "availability",
+          "primary"
+        ],
+        "scope": "MAIN",
+        "availabilityEnum": [
+          "PROVEN",
+          "NONE_PROVEN",
+          "UNAVAILABLE"
+        ],
+        "primary": "Exact stage/code object from validated record, or null. NONE_PROVEN requires complete successful main and no conflicting first record; UNAVAILABLE never invents FINALIZER_PREP as the original primary."
+      },
+      "observation": {
+        "exactKeys": [
+          "status",
+          "object",
+          "secondary"
+        ],
+        "statusEnum": [
+          "NOT_ENTERED_PROVEN",
+          "TARGET_ACTIVE",
+          "OBSERVER_NOT_TRIGGERED",
+          "OBSERVED",
+          "OBSERVATION_SCHEMA_FAILED",
+          "OBSERVATION_PERSISTENCE_FAILED",
+          "OBSERVATION_DEADLINE_FAILED",
+          "UNKNOWN_OR_PARTIAL"
+        ],
+        "object": "The exact twelve-key object <=1024 bytes only when validated with FIRST/status/tree/count; otherwise null.",
+        "secondary": "Exact kind/code object and vocabularies from recordAndFirstProtocol; no fabricated IO reason."
+      },
+      "diagnostic": {
+        "exactKeys": [
+          "result",
+          "qualification",
+          "resultScope"
+        ],
+        "resultEnum": [
+          "RECURRENCE_OBSERVED",
+          "NO_RECURRENCE",
+          "FAILED_BEFORE_TARGET",
+          "OTHER_TARGET_FAILURE",
+          "OBSERVATION_UNAVAILABLE",
+          "MAIN_UNAVAILABLE",
+          "CANCELLED",
+          "NOT_STARTED",
+          "FINALIZATION_FAILED"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "resultScope": "NEW_Q_DIAGNOSTIC_SNAPSHOT_ONLY"
+      },
+      "producer": {
+        "exactKeys": [
+          "sourceAdmissionPassed",
+          "producerPassed",
+          "commands",
+          "armingAuthorized",
+          "sourceWritesAuthorized",
+          "readmePublicationAuthorized"
+        ],
+        "sourceAdmissionPassed": false,
+        "producerPassed": false,
+        "commands": [],
+        "armingAuthorized": false,
+        "sourceWritesAuthorized": false,
+        "readmePublicationAuthorized": false
+      },
+      "cleanup": {
+        "exactKeys": [
+          "authentication",
+          "inventory",
+          "children",
+          "knownLeaves",
+          "processTemp",
+          "owner",
+          "directory",
+          "unknownPopulation",
+          "failures"
+        ],
+        "authenticationEnum": [
+          "TEMP_AUTH",
+          "FULL_AUTH"
+        ],
+        "inventoryEnum": [
+          "COMPLETE",
+          "PARTIAL",
+          "INVALID"
+        ],
+        "childrenEnum": [
+          "EXIT_CONFIRMED",
+          "EMPTY_CONFIRMED",
+          "UNVERIFIED"
+        ],
+        "knownLeavesEnum": [
+          "REMOVED",
+          "PARTIAL",
+          "UNVERIFIED"
+        ],
+        "processTempEnum": [
+          "REMOVED",
+          "ABSENT_CONFIRMED",
+          "RETAINED",
+          "UNVERIFIED"
+        ],
+        "ownerEnum": [
+          "REMOVED_LAST",
+          "RETAINED",
+          "UNVERIFIED"
+        ],
+        "directoryEnum": [
+          "REMOVED",
+          "RETAINED",
+          "UNVERIFIED"
+        ],
+        "unknownPopulationEnum": [
+          "ABSENT_CONFIRMED",
+          "PRESENT",
+          "UNVERIFIED"
+        ],
+        "failures": "At most8 unique actual cleanup codes from finalizationFailureCodes in first-seen order. If a ninth occurs, retain first7 plus OBS_FAILURE_POPULATION_LIMIT and fail; main FIRST remains separate."
+      },
+      "verification": {
+        "exactKeys": [
+          "fullSourceAdmission",
+          "finalWholeCheckout",
+          "finalGitMetadata",
+          "readmeRestoration",
+          "historicalRestoration",
+          "toolchainObservation"
+        ],
+        "fullSourceAdmission": "NOT_PERFORMED",
+        "finalWholeCheckout": "NOT_PERFORMED",
+        "finalGitMetadata": "NOT_PERFORMED",
+        "readmeRestoration": "NOT_AUTHORIZED_NOT_PERFORMED",
+        "historicalRestoration": "UNCHANGED_FALSE",
+        "toolchainObservation": "CANONICAL_SETUP_PINNED_PYTHON_BOOTSTRAP_ONLY"
+      },
+      "finalizer": {
+        "exactKeys": [
+          "route",
+          "declaredExit",
+          "elapsedMs",
+          "globalElapsedMs",
+          "failureCodes"
+        ],
+        "routeEnum": [
+          "NORMAL",
+          "FALLBACK"
+        ],
+        "declaredExit": "0 or1;0 only normal NO_RECURRENCE with complete cleanup/protocol. Unauthenticated boot uses the separate line/exit2.",
+        "elapsedMs": "integer0..60000 measured if available, otherwise null; value above55000 cannot qualify success",
+        "globalElapsedMs": "integer0..900000 measured if available, otherwise null; value above360000 cannot qualify success",
+        "failureCodes": "At most8 unique actual finalizer preparation/record/cleanup/protocol codes from finalizationFailureCodes in first-seen order; overflow retains first7 plus OBS_FAILURE_POPULATION_LIMIT. Includes cleanup failures but never overwrites MAIN FIRST."
+      }
+    },
+    "finalizationFailureCodes": [
+      "OBS_AUTHENTICATION_FAILED",
+      "MATERIALIZATION_INCOMPLETE",
+      "OBS_RECORD_SCHEMA",
+      "OBS_RECORD_BINDING",
+      "OBS_RECORD_CONFLICT",
+      "OBS_OBJECT_SCHEMA",
+      "OBS_OBJECT_BINDING",
+      "OBS_OBJECT_POPULATION",
+      "OBS_MAIN_OUTCOME",
+      "OBS_TARGET_INCOMPLETE",
+      "OBS_INVENTORY_INCOMPLETE",
+      "OBS_PRODUCER_LEAF_FORBIDDEN",
+      "OWNED_POPULATION",
+      "OWNED_FILE_CHANGED",
+      "OWNED_FILE_TYPE_OR_SIZE",
+      "PROCESS_TEMP_POPULATION",
+      "CHILD_JOURNAL_SCHEMA",
+      "CHILD_JOURNAL_IDENTITY",
+      "PROCESS_OWNERSHIP",
+      "PROCESS_ID_REUSED",
+      "PROCESS_GROUP_NOT_EXITED",
+      "CHILD_CLEANUP_FAILED",
+      "OWNED_CLEANUP_FAILED",
+      "OWNED_CLEANUP_INCOMPLETE",
+      "FINALIZER_BOOTSTRAP_DEADLINE",
+      "FINALIZER_VERIFICATION_DEADLINE",
+      "CLEANUP_DEADLINE",
+      "PUBLIC_PROJECTION_DEADLINE",
+      "WHOLE_DEADLINE",
+      "OBS_PROTOCOL_FAILED",
+      "OBS_FAILURE_POPULATION_LIMIT",
+      "UNEXPECTED_FINALIZER_FAILURE"
+    ],
+    "rootProjector": [
+      "Parse only this new fixed protocol prefix. Enforce total/frame/payload caps, one receipt stream, one BEGIN/END pair, matching binding/descriptors, ordered unique DATA, strict canonical base64, exact byte count and public-stream SHA256.",
+      "Parse strict canonical UTF8 JSON with every nested exact key set/type/range/enum. Reject duplicate keys, booleans in integer fields, extra values, nonfinite numbers and trailing bytes.",
+      "Independently bind the actual Actions repository/run/attempt/head/event/branch/workflow/path/job name plus real owner/assemble/main/finalizer outcomes and job conclusion. A declared exit or END line does not replace the actual finalizer outcome.",
+      "Bind root-reviewed Q/tree/workflow/plan to actual Q with exact parentF; bind actualF/tree/central/companion and exact parentR; verify full tree deltas and original CONFIG/source45 identities. No API metadata fetch is added inside the diagnostic observer or finalizer.",
+      "For a valid observation, recover its item from immutable Q metadata by tree context and ordinal, check expected blob/mode and range, and re-evaluate the published booleans from the published scalar operands. Do not infer an old-run item or fetch new physical operands.",
+      "Accept NO_RECURRENCE only if the full outcome table holds: new-Q complete snapshot,45pins, no FIRST/object/conflict, main actual success, normal finalizer exit0 and actual success, complete protocol, owned cleanup complete and no failures. The qualification field must still equal NOT_QUALIFIED.",
+      "A valid original FIRST takes precedence over secondary faults. Any unavailable/partial/missing record remains unavailable; neither observer absence nor successful cleanup proves target not reached or no recurrence.",
+      "Reject any README stream, source bytes, arbitrary filename, process identity, environment value, raw exception/output or private/log digest. Fixed workflow/config paths are public metadata only.",
+      "No positive acceptance follows from boot-failure line, incomplete wire, fallback result, cancelled/failed main, failed finalizer or forced timeout. Preserve the failed historical run and restoration status unchanged."
+    ],
+    "dynamicSchemaForbidden": "No new enum, field, fallback shortcut or output stream may be introduced during future source authorship without another documentary revision and review.",
+    "recordCount": "Exactly one diagnostic receipt stream and at most one nested operand object; private lifecycle records are not extra public observation records."
+  },
+  "conditionsAddressed": [
+    {
+      "id": "BOC1",
+      "sections": [
+        "authorityAndTopology",
+        "configurationAndCallSites",
+        "workflowAndMaterialization",
+        "futureInverseRequirements"
+      ],
+      "resolution": "Exact R→F_obs two-document and F_obs→Q_obs one-workflow topology, separate config and graph, exhaustive original CONFIG-reference map, no historical rebinding."
+    },
+    {
+      "id": "BOC2",
+      "sections": [
+        "exactStopAndOutcomes",
+        "prospectiveObservation"
+      ],
+      "resolution": "Stop immediately after the sole diagnostic snapshot; all later original admission/producer/arming/restore work excluded; finite main/finalizer/result table; NO_RECURRENCE tied only to new-Q complete snapshot and independent actual outcomes."
+    },
+    {
+      "id": "BOC3",
+      "sections": [
+        "recordAndFirstProtocol",
+        "publicProtocol"
+      ],
+      "resolution": "Separate versioned bounded receipt-only protocol and strict projector; exact closed object, bound FIRST/status/partial-state treatment, real main/finalizer outcomes and no missing-data inference."
+    },
+    {
+      "id": "BOC4",
+      "sections": [
+        "ownershipPopulationAndFallback",
+        "budgets",
+        "futureInverseRequirements"
+      ],
+      "resolution": "Exact population and .next caps, TEMP_AUTH/FULL_AUTH distinction, early retained inventory, independent read-only preparation/cleanup/fallback, unchanged360/55/60 limits and D−15/D−5/D reserves."
+    }
+  ],
+  "staticDocumentChecks": {
+    "method": "Own JavaScript operated only on fetched source/config text and documentary JSON as data; no repository code or command was executed.",
+    "historicalConfigReferenceFunctionsCovered": 19,
+    "historicalConfigReferenceLinesCovered": 113,
+    "historicalPins": 45,
+    "historicalAliases": 34,
+    "proposedPathsDisjointFromHistoricalPinsAndCompanion": true,
+    "originalPredicateExactOccurrenceCount": 1,
+    "sampleMaximumWidthObjectUtf8Bytes": 379,
+    "noteOnObjectWidth": "This is a schema-width check using arbitrary example scalar maxima, not an observed operand or a diagnostic record.",
+    "maximumDeclaredRootEntries": 51,
+    "setupPlusControllerSeconds": 780,
+    "externalJobSeconds": 900,
+    "nominalOtherOverheadSeconds": 120,
+    "requiredPrivateNamesMatchNormalAndFallback": "The proposal supplies one normative population table for both; actual future source must prove both implementations use it.",
+    "futureSourceNotTested": true,
+    "conservativeReceiptShapeBytes": 3597,
+    "receiptShapeScope": "Sizing only: fields use long allowed values together without claiming cross-field semantic validity or an observed run.",
+    "maximumDataFrameBase64Characters": 5464,
+    "publicReceiptCapBytes": 8192
+  },
+  "revision": "V2.1",
+  "previousRevision": {
+    "bytes": 107412,
+    "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214",
+    "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853",
+    "preservedByteForByte": true,
+    "inverseToV1": {
+      "bytes": 121715,
+      "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67",
+      "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb"
+    }
+  }
+}

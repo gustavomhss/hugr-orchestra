@@ -1102,7 +1102,13 @@
       "outcome": "MATCHES_ZERO_TYPE_MECHANISM",
       "originalFailureUnchanged": true,
       "sourceCorrectionAuthored": false,
-      "full90BQualified": false
+      "full90BQualified": false,
+      "independentReview": {
+        "file": "review-joint-diagnostic-v2-runtime-independent.json",
+        "blob": "167a754df6a30d784da998b23f2fb17b7ffc1624",
+        "bytes": 51925,
+        "sha256": "28ad4de417aecf2822ea6b190108e94a8945debdc4eb2bb6acad10d1b0282089"
+      }
     }
   },
   "finalWorkflowCurrentSources": {
@@ -1814,6 +1820,18 @@
         },
         "independentReviewPending": true
       }
+    },
+    "jointDiagnosticV2RuntimeIndependentReview": {
+      "file": "review-joint-diagnostic-v2-runtime-independent.json",
+      "blob": "167a754df6a30d784da998b23f2fb17b7ffc1624",
+      "bytes": 51925,
+      "sha256": "28ad4de417aecf2822ea6b190108e94a8945debdc4eb2bb6acad10d1b0282089",
+      "passedChecks": 38,
+      "diagnosticConclusion": "failure",
+      "callbackOriginProven": false,
+      "b9MemberObserved": false,
+      "debianCurrentZeroTypeMechanismConfirmed": true,
+      "originalFailureUnchanged": true
     }
   },
   "nixFinalPreparation": {
@@ -2122,7 +2140,7 @@
       "pendingCondition": "Authenticate and terminate known groups in an independent guard through D-minus5; an invalid population must not suppress that attempt. Inventory/unlink remains separately authenticated."
     },
     "observationProposalV21": {
-      "status": "DOCUMENTARY_SCOPE_APPROVED_CONCRETE_FREEZE_PENDING",
+      "status": "CONCRETE_FREEZE_APPROVED_RESTRICTED_AUTHORSHIP_ADMITTED_AFTER_THIS_RETENTION",
       "proposal": {
         "file": "triage-backend-v4-tracked-file-mode-v2.1.json",
         "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
@@ -2145,10 +2163,45 @@
       },
       "serializationPrecision": "BEGIN/END.streams is a one-element array with the exact receipt descriptor; arrays equal; DATA.stream=receipt.",
       "originalFailureCause": "UNKNOWN",
-      "freezeCreated": false,
+      "freezeCreated": true,
       "sourceAuthored": false,
       "refCreated": false,
-      "runCreated": false
+      "runCreated": false,
+      "freeze": {
+        "sha": "4b44ce24b5e23e9f2c685d82a0289b011f59a272",
+        "tree": "fd993159276d20cb113d45e33df894b540eb5530",
+        "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "central": {
+          "path": "docs/architecture/modularity-contracts.md",
+          "blob": "a2c03610d36a632f774a8f1db1a8401416d9ee85",
+          "bytes": 460666,
+          "sha256": "c1457ca1840f5c37ec116c42f21d6b3ab2ebac5ae32f1adeeb46834eff64f2cf"
+        },
+        "append": {
+          "bytes": 10026,
+          "blob": "dc2bb8620d03a2a758f88f1e4739e9d24d08b530",
+          "sha256": "36c5d9bfb88bc33c73bf42c5970c2a60ce3261b65f9da9508e9357454eef3a64"
+        },
+        "companion": {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+          "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+          "bytes": 108939,
+          "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99"
+        }
+      },
+      "concreteRootReview": {
+        "file": "review-backend-observation-freeze-root.json",
+        "blob": "4a2cb9f966495203b79d9e169d444b6ee5ab0184",
+        "bytes": 65697,
+        "sha256": "116a1a1d6c76cc3f0a49101be9d5bc56d8edf97f62556e20231bd9a635d028aa"
+      },
+      "concreteIndependentReview": {
+        "file": "review-backend-observation-freeze-independent.json",
+        "blob": "849573464f76571f68136a06f4d1cebb5b7eb407",
+        "bytes": 17520,
+        "sha256": "c5483e47e5fa82b95c0fa3a952bd861840f100fc21d04b58e4fa604b01ac5ef4"
+      },
+      "restrictedAuthor": "finish_a45_a46"
     }
   },
   "incomingDevPending": {

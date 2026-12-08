@@ -1,0 +1,360 @@
+{
+  "format": 1,
+  "kind": "independent-concrete-backend-observation-freeze-review",
+  "verdict": "CONCRETE_FREEZE_APPROVED_FOR_RESTRICTED_AUTHORSHIP_AFTER_RETENTION",
+  "reviewer": "/root/review_diagnostic",
+  "repository": "gustavomhss/hugr-orchestra",
+  "summary": "20 verificações PASS; zero findings abertos. O freeze concreto contém somente os dois documentos previstos, incorpora exatamente V2.1 e a precisão acordada de framing, e tem inversa completa até R. A aprovação permite à raiz reter o freeze/review e prosseguir com a autoria restrita; não aprova fonte inexistente, ref, execução, correção do predicate ou qualificação de produto.",
+  "counts": {
+    "pass": 20,
+    "fail": 0,
+    "openFindings": 0
+  },
+  "freeze": {
+    "commit": "4b44ce24b5e23e9f2c685d82a0289b011f59a272",
+    "tree": "fd993159276d20cb113d45e33df894b540eb5530",
+    "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+  },
+  "parent": {
+    "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "soleParent": "2b1da80085f251ba16620dede884cd039426b825"
+  },
+  "treeProof": {
+    "freeze": {
+      "commit": "4b44ce24b5e23e9f2c685d82a0289b011f59a272",
+      "tree": "fd993159276d20cb113d45e33df894b540eb5530",
+      "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+    },
+    "parent": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "soleParent": "2b1da80085f251ba16620dede884cd039426b825"
+    },
+    "writers": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+        "status": "added",
+        "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "status": "modified",
+        "blob": "a2c03610d36a632f774a8f1db1a8401416d9ee85",
+        "mode": "100644"
+      }
+    ],
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+      "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+      "bytes": 108939,
+      "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99",
+      "exactApprovedV21": true
+    },
+    "centralBefore": {
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+      "bytes": 450640,
+      "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4"
+    },
+    "centralAfter": {
+      "blob": "a2c03610d36a632f774a8f1db1a8401416d9ee85",
+      "bytes": 460666,
+      "sha256": "c1457ca1840f5c37ec116c42f21d6b3ab2ebac5ae32f1adeeb46834eff64f2cf"
+    },
+    "append": {
+      "bytes": 10026,
+      "sha256": "36c5d9bfb88bc33c73bf42c5970c2a60ce3261b65f9da9508e9357454eef3a64"
+    },
+    "wholePrefixExact": true,
+    "actualTreesRehashed": 6,
+    "wholeInverseExact": true,
+    "wholeForwardExact": true,
+    "reconstructedBeforeTrees": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+        "before": "409add82f67a303dbc24835ac75b35ae0f9d66b7",
+        "after": "68ae26f4b2232b15aaa4e8e47e3b7575669be0df",
+        "entriesBefore": 6,
+        "entriesAfter": 7
+      },
+      {
+        "path": "docs/architecture/evidence/modularity",
+        "before": "fd25fd4ac6f24f54581819195033bea0c7b0d94f",
+        "after": "4b93d1077c6fa784ceb99705592a60a24929386b",
+        "entriesBefore": 37,
+        "entriesAfter": 37
+      },
+      {
+        "path": "docs/architecture/evidence",
+        "before": "0bde45215255603ca3ca88a4f192cc1746f35086",
+        "after": "66d0b2c1b36c5a640ac7a371883cce0d6dd1bc36",
+        "entriesBefore": 1,
+        "entriesAfter": 1
+      },
+      {
+        "path": "docs/architecture",
+        "before": "41a9eb1294461b17f4bf985874bf486b1102ded5",
+        "after": "77d94e66a611db4aaecf28c1ab55b56ccfba6c3e",
+        "entriesBefore": 12,
+        "entriesAfter": 12
+      },
+      {
+        "path": "docs",
+        "before": "6565f433f68a99aab57becc83b204edff8378109",
+        "after": "dc98eb4898fb5bcdbec4fc8f35c42de8683c4038",
+        "entriesBefore": 9,
+        "entriesAfter": 9
+      },
+      {
+        "path": "",
+        "before": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "after": "fd993159276d20cb113d45e33df894b540eb5530",
+        "entriesBefore": 45,
+        "entriesAfter": 45
+      }
+    ],
+    "newCompanionAbsentBefore": true,
+    "workflowAbsence": {
+      "github": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+      "workflows": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+      "workflowEntries": 50,
+      "newObservationWorkflowAbsent": true
+    },
+    "otherSourceAndWorkflowTreesUnchanged": true
+  },
+  "approvedScope": {
+    "proposal": {
+      "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+      "bytes": 108939,
+      "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99",
+      "revision": "V2.1",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json"
+    },
+    "review": {
+      "blob": "15825da8da92b446845041bbde8f9727721f0e5a",
+      "bytes": 45223,
+      "sha256": "5b4b4d6e4623424002c9d1f49ba84b97373eb68fb388a9b5ae8bb86a5258db0b",
+      "carrier": "8a2af3a566392acde45374dcb5caae5f5e92701c",
+      "tree": "b37a931389b61566baab470e5407bdd12b2ec9eb",
+      "checks": 40
+    },
+    "inverseV21ToV2": {
+      "blob": "584e0747c3efeea87b389eceac4dcc14a06be0d8",
+      "bytes": 35959,
+      "sha256": "d1248ea844f77cd8e44c5ae548fe57370ce4c87c0e4bda0394077d0fa9556f74"
+    },
+    "inverseV2ToV1": {
+      "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb",
+      "bytes": 121715,
+      "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67"
+    },
+    "completeInverseChainPreviouslyVerified": true,
+    "scopeConditions": [
+      "BOC1 closed",
+      "BOC2 closed",
+      "BOC3 closed with framing now explicit in central",
+      "BOC4 closed in V2.1 independent child guard"
+    ]
+  },
+  "append": {
+    "bytes": 10026,
+    "sha256": "36c5d9bfb88bc33c73bf42c5970c2a60ce3261b65f9da9508e9357454eef3a64",
+    "entireTextRead": true,
+    "beginning": "Backend source-admission observation — concrete scope V2.1",
+    "completeExistingPrefixBytes": 450640,
+    "completePostimageBytes": 460666,
+    "onlySuffixAdded": true
+  },
+  "agreedFraming": {
+    "actualCentralContains": true,
+    "beginStreams": {
+      "type": "array",
+      "length": 1,
+      "descriptorKeys": [
+        "name",
+        "bytes",
+        "sha256",
+        "parts"
+      ],
+      "name": "receipt"
+    },
+    "endStreams": "Byte-equivalent array and descriptor",
+    "dataStream": "receipt",
+    "newStream": false,
+    "newCap": false
+  },
+  "pathDisjointProof": {
+    "historicalPins": 45,
+    "historicalAliases": 34,
+    "newPaths": [
+      "docs/architecture/modularity-contracts.md",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+      ".github/workflows/modular-backend-observe.yml"
+    ],
+    "overlapWith45PinsAndOldCompanion": [],
+    "verificationMethod": "Reused exact approved CONFIG metadata; actual F/R whole-tree inverse proves no other path changed. Previously completed historical pin/source review was not re-run or recounted as a new gate."
+  },
+  "appendixReview": {
+    "incorporation": "Exact V2.1 body/hash/size/path and peer scope-review identity, normative whole proposal and historical inverse evidence retained.",
+    "firstAndPredicate": "Original regular-file predicate remains byte-identical once with retained info/mode; capture original Failure and FIRST before observer; bounded one-object publication and same exception rethrow; no reconstruction from absent or partial records.",
+    "stopAndAuthority": "Only explicit diagnostic graph, original pre-target read-only metadata and one physical tracked-tree snapshot. Stop before registry inverse, aliases, toolchain, runtime API, baseline/backup/arm, producers and README actions. Historical CONFIG and dormant graph/snapshot/run/finalize stay byte-identical.",
+    "cleanup": "TEMP_AUTH before payload/state trust; FULL_AUTH for execution/record validation. Inventory before long preparation, fixed51 entries, known child termination separately guarded even on inventory failure, bounded exact unlink in another guard, unknowns retained and owner last.",
+    "clocks": "Owner starts before materialization; G=S+360, B=G-60; main bookkeeping at most3s. Fresh local bootstrap clock before imports; D=min(G,F_boot+55), preparation D-15, cleanup D-5, projection D, native60; no extension/retry.",
+    "resultScope": "RECURRENCE only with authenticated original FIRST/object and main failure. NO_RECURRENCE requires full new-Q snapshot+45pins, normal successful finalization, no conflict, complete cleanup/protocol and actual success. Always NOT_QUALIFIED; old failed runs/restoration stay unchanged.",
+    "futureGates": "Root retains actual F and this independent review before source authorship. New Q single-parent F and one workflow; whole controller/config/OBS_CONFIG/plan/parts/template/tree inverses, strict literal bound and peer/root source review precede ref/run."
+  },
+  "checks": [
+    {
+      "id": "BF-01-concrete-commit",
+      "status": "PASS",
+      "detail": "O commit real Fobs4b44ce24b5e23e9f2c685d82a0289b011f59a272 aponta para fd993159276d20cb113d45e33df894b540eb5530 e tem somente R como pai.",
+      "evidence": "treeProof.freeze"
+    },
+    {
+      "id": "BF-02-immediate-parent",
+      "status": "PASS",
+      "detail": "A API de R confirma a578c8fa11d9d2ad105518c962df1dccfe435f87/tree686a33da… e pai único old freeze2b1da800…. Não foi usado ancestral genérico no lugar de pai exato.",
+      "evidence": "treeProof.parent"
+    },
+    {
+      "id": "BF-03-exact-two-document-delta",
+      "status": "PASS",
+      "detail": "Compare real é ahead1/behind0/total1 e contém exatamente M central e A companion; nenhuma fonte, workflow, configuração executável ou terceira evidência foi adicionada a F.",
+      "evidence": "treeProof.writers"
+    },
+    {
+      "id": "BF-04-entry-types-and-modes",
+      "status": "PASS",
+      "detail": "As entradas concretas da central e companion são blobs100644, verificadas nas árvores rehashadas.",
+      "evidence": "treeProof"
+    },
+    {
+      "id": "BF-05-whole-central-identities",
+      "status": "PASS",
+      "detail": "Os corpos completos anterior e posterior foram lidos e rehashados por bytes UTF-8, SHA256 e Git blob; tamanhos450640 e460666 conferem.",
+      "evidence": "treeProof.centralBefore/centralAfter"
+    },
+    {
+      "id": "BF-06-prefix-and-append",
+      "status": "PASS",
+      "detail": "O corpo novo começa pelo corpo anterior integral e idêntico. Só os10026 bytes finais foram acrescentados, com SHA36c5d9bfb88bc33c73bf42c5970c2a60ce3261b65f9da9508e9357454eef3a64; o apêndice inteiro foi lido.",
+      "evidence": "treeProof.wholePrefixExact; append"
+    },
+    {
+      "id": "BF-07-exact-v21-companion",
+      "status": "PASS",
+      "detail": "O caminho de família v2 contém exatamente o corpo aprovado V2.1 f0f1370fb1d6a56d01cd554b512f7edfd1941998/108939B. O apêndice distingue expressamente V2.1 de V2/V1.",
+      "evidence": "treeProof.companion; approvedScope"
+    },
+    {
+      "id": "BF-08-reviewed-scope-incorporated",
+      "status": "PASS",
+      "detail": "O apêndice incorpora a proposta inteira como normativa e liga o parecer independente15825da8/45223B/40PASS. As inversas4+22 continuam evidência fora dos dois writers do freeze.",
+      "evidence": "approvedScope; appendixReview"
+    },
+    {
+      "id": "BF-09-six-complete-trees",
+      "status": "PASS",
+      "detail": "Rehashei as seis árvores concretas completas desde recovery até a raiz, sem aceitar listagem truncada.",
+      "evidence": "treeProof.actualTreesRehashed"
+    },
+    {
+      "id": "BF-10-whole-inverse-and-forward",
+      "status": "PASS",
+      "detail": "Remover o companion e restaurar apenas a central recompõe, por seis árvores, exatamente R tree686a33da…. O forward recompõe exatamente F treefd993159…. Nenhum outro path é necessário.",
+      "evidence": "treeProof.reconstructedBeforeTrees"
+    },
+    {
+      "id": "BF-11-preexisting-absence",
+      "status": "PASS",
+      "detail": "A inversa confirma ausência prévia do companion. As árvores concretas .github/workflows mostram ausência do novo modular-backend-observe.yml; esse ramo inteiro é preservado em R/F.",
+      "evidence": "treeProof.newCompanionAbsentBefore; treeProof.workflowAbsence"
+    },
+    {
+      "id": "BF-12-original-source-preservation",
+      "status": "PASS",
+      "detail": "As duas paths do freeze e a futura path do workflow não sobrepõem os45 pins nem companion antigo. A inversa completa preserva os demais source/workflow trees; CONFIG/34aliases continuam fatos do corpo histórico já revisado.",
+      "evidence": "pathDisjointProof; treeProof.otherSourceAndWorkflowTreesUnchanged"
+    },
+    {
+      "id": "BF-13-framing-clarification-concrete",
+      "status": "PASS",
+      "detail": "O apêndice fixa BEGIN.streams e END.streams como arrays de exatamente um descriptor fechado name/bytes/sha256/parts, name receipt, byte-equivalentes; DATA.stream também receipt. Não há novo stream/cap.",
+      "evidence": "agreedFraming"
+    },
+    {
+      "id": "BF-14-original-first-and-absence",
+      "status": "PASS",
+      "detail": "Predicate byte-idêntico uma vez, mesmos info/mode, FIRST antes de classificação/IO, mesmo Failure relançado e partial/absence sem inferência são cláusulas normativas do freeze.",
+      "evidence": "appendixReview.firstAndPredicate"
+    },
+    {
+      "id": "BF-15-exact-stop-and-nonwriters",
+      "status": "PASS",
+      "detail": "O alcance termina após o snapshot diagnóstico. Grafo/snapshot produtivos ficam dormentes; não há API/token, produtor, toolchain observation, arm, backup, README write/restore/publication ou source mutation.",
+      "evidence": "appendixReview.stopAndAuthority"
+    },
+    {
+      "id": "BF-16-independent-cleanup",
+      "status": "PASS",
+      "detail": "TEMP_AUTH/FULL_AUTH, inventário antes da preparação longa, população51 e dois blocos independentes de child cleanup e inventory/unlink estão expressos. Journal inválido não autoriza signalling; owner é o último.",
+      "evidence": "appendixReview.cleanup"
+    },
+    {
+      "id": "BF-17-clipped-clocks",
+      "status": "PASS",
+      "detail": "O apêndice mantém setup7min/job15min, S/global360/B300, bookkeeping3, local55/native60 e D-15/D-5/D. Não promete reserva útil após atraso/kill e não acrescenta retries ou tempo.",
+      "evidence": "appendixReview.clocks"
+    },
+    {
+      "id": "BF-18-no-historical-requalification",
+      "status": "PASS",
+      "detail": "Fracasso V4, FIRST antigo e restauração histórica incompleta permanecem intactos. Até NO_RECURRENCE é limitado ao novo Q e mantém NOT_QUALIFIED/sourceAdmissionPassed=false/producerPassed=false.",
+      "evidence": "appendixReview.resultScope"
+    },
+    {
+      "id": "BF-19-next-q-gates",
+      "status": "PASS",
+      "detail": "Q futuro precisa ter somente F como pai e somente o novo workflow como writer. Autoria só após revisão e retenção deste F; source/plan/literals<17000/inversas/projetor/revisão raiz-peer e admissão ref/run continuam separados.",
+      "evidence": "appendixReview.futureGates"
+    },
+    {
+      "id": "BF-20-metadata-only-review",
+      "status": "PASS",
+      "detail": "O revisor usou apenas GitHub MCP, leitura de documentos/código já aprovado e JavaScript próprio de metadata/hash/inversão. Não criou executável/ref/run nem executou helper/produto.",
+      "evidence": "performed"
+    }
+  ],
+  "remainingGates": {
+    "permittedAfterRootRetention": "Restricted diagnostic source/OBS_CONFIG/workflow authorship exactly within this concrete freeze.",
+    "sourceReviewRequired": true,
+    "actualQRequired": true,
+    "sourceOrRuntimeApprovalGranted": false,
+    "refOrRunApprovalGranted": false,
+    "productQualificationGranted": false,
+    "rawLogsOrPrivateOperandsAuthorized": false,
+    "identityBinding": "Use actual F4b44ce24b5e23e9f2c685d82a0289b011f59a272/treefd993159276d20cb113d45e33df894b540eb5530 and exact central/companion identities; no placeholder/null admitted as identity.",
+    "requiredProofs": [
+      "Approved and retained actual F_obs central append and companion.",
+      "Complete source/CONFIG/OBS_CONFIG/workflow/plan/part readback and hash verification.",
+      "Whole-controller, config, plan/template and complete tree inverses.",
+      "All normal/fallback literal UTF8 sizes strictly below17000.",
+      "Peer and root source review including FIRST-before-IO, exact same info/entry, state transitions, every extra population leaf and all deadline boundaries.",
+      "Root's independent Q/run/projector admission; no implicit launch."
+    ]
+  },
+  "performed": {
+    "gitHubReadOnlyForReviewedObjects": true,
+    "completeDocumentsRehashed": true,
+    "wholeTreeInverseCalculated": true,
+    "wholeTreeForwardCalculated": true,
+    "ownMetadataJavaScriptOnly": true,
+    "sourceChanged": false,
+    "helperOrProductExecuted": false,
+    "refCreated": false,
+    "runCreated": false,
+    "hostProbed": false,
+    "rawRuntimeLogsReadStoredOrHashed": false
+  }
+}

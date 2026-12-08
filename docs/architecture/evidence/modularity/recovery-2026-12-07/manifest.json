@@ -471,6 +471,11 @@
       "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-observation-v2.1-central-append.md",
+      "bytes": 10026,
+      "sha256": "36c5d9bfb88bc33c73bf42c5970c2a60ce3261b65f9da9508e9357454eef3a64"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
       "bytes": 38610,
       "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
@@ -1021,6 +1026,11 @@
       "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+      "bytes": 108939,
+      "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-architecture.json",
       "bytes": 259856,
       "sha256": "175e962f73f83d1c66894e86595a3b85580ba45f5afee65409bed2d29b6aed3b"
@@ -1191,6 +1201,16 @@
       "sha256": "92008e8d482c73f91766ad7830405110ade1026b26db6f27dcf8349f2d958cb5"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-observation-freeze-independent.json",
+      "bytes": 17520,
+      "sha256": "c5483e47e5fa82b95c0fa3a952bd861840f100fc21d04b58e4fa604b01ac5ef4"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-observation-freeze-root.json",
+      "bytes": 65697,
+      "sha256": "116a1a1d6c76cc3f0a49101be9d5bc56d8edf97f62556e20231bd9a635d028aa"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-observation-proposal-independent.json",
       "bytes": 34708,
       "sha256": "921b4c1fde0364e5cde20179da06a43f42c03824cb5888a6be5526b313433c55"
@@ -1304,6 +1324,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-genesis-source-root.json",
       "bytes": 7017,
       "sha256": "87c32dfc545f0df77bc44e6397a0e2c783ff084bfffb682a1504ed964241b69b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-diagnostic-v2-runtime-independent.json",
+      "bytes": 51925,
+      "sha256": "28ad4de417aecf2822ea6b190108e94a8945debdc4eb2bb6acad10d1b0282089"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-diagnostic-v2-runtime-root.json",
@@ -1557,8 +1582,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 105094,
-      "sha256": "5edef59d2bfb5d0ad03535314b3b5bdf534cc7d281e40ce25588331179e44e77"
+      "bytes": 107538,
+      "sha256": "d8b3a6323ebd1727b96ce4ad00aeb35fc6e4164c5a46968a3140311bf56d95fc"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

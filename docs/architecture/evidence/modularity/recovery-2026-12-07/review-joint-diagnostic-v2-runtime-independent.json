@@ -1,0 +1,1401 @@
+{
+  "format": 1,
+  "kind": "independent-joint-diagnostic-v2-runtime-and-reader-source-review",
+  "reviewer": "/root/review_diagnostic",
+  "repository": "gustavomhss/hugr-orchestra",
+  "verdict": "COMPLETE_CLOSED_EVIDENCE_VALIDATED_DIAGNOSTIC_REMAINS_FAILED",
+  "summary": "38 verificações de evidência/fonte PASS. O run único de attempt1 falhou, com FIRST no reader, B9 não observado e mecanismo Debian permission-only/type0 observado. Fonte, prazos e cleanup reportados são positivos. A guarda exata de reportLines e a causa de download B9 não foram estabelecidas; nenhuma correção do reader foi provada ou aplicada.",
+  "counts": {
+    "evidenceAndSourceChecksPassed": 38,
+    "evidenceChecksFailed": 0,
+    "productQualificationEstablished": false
+  },
+  "qualification": {
+    "qualification": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+    "tree": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+    "soleParent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "workflow": {
+      "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+      "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07",
+      "bytes": 335199,
+      "mode": "100644"
+    },
+    "retainedApproval": "5c3e8e598e3563e970146e31b2560f188769c638"
+  },
+  "sourceReview": {
+    "blob": "abfea235db70fbcb8c2be7c5247facb50b0dcc9d",
+    "bytes": 71672,
+    "sha256": "e3c4dea1b4d22f6ba7ef292c5bcd645f35aea424c8e40aeb336f95379b4a4d02",
+    "carrier": "2a172dc11ce6d23ce0669cc0c3e7df087738a75d",
+    "result": "60 PASS, source-only; this runtime did not retroactively change that source-review scope."
+  },
+  "rootRuntimeReview": {
+    "blob": "ec9e5dc75195d1222bdf597e10ca4cbdff8aca8f",
+    "bytes": 13129,
+    "sha256": "8b01aae5bedc5c9916b785809b3079504b3bed514c980c0c007d4964b354e0ce"
+  },
+  "retentionProof": {
+    "commit": "8048ebbd0c5a1e562b54dd9b5981cc5d4295cc9c",
+    "tree": "e5f14c251312dab96775b70d1e95f0c3877cb2f5",
+    "parent": "5c3e8e598e3563e970146e31b2560f188769c638",
+    "requiredFiles": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-runtime-summary.json",
+        "blob": "57afee732ddd0efa49932236e803c1566594b825"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-runtime-reader.json",
+        "blob": "b6ceb84b44f41ba578e654550fdbeeb9a9abf6b4"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-runtime-b9.json",
+        "blob": "36a7ed20311043a68cbc1ac518382884e9bf785d"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-runtime-debian.json",
+        "blob": "32704b28544136da2be0a14c8bb61a096f40ec3e"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-runtime-cleanup.json",
+        "blob": "6199907b89faa525444f9f243ead67984f33c5df"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-runtime-wire.txt",
+        "blob": "1f56c107c936e7d78c71cf00e63e39755e09b03e"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-diagnostic-v2-runtime-root.json",
+        "blob": "ec9e5dc75195d1222bdf597e10ca4cbdff8aca8f"
+      }
+    ],
+    "allRequiredPathsAddedWithExactBlobs": true,
+    "otherRetainedDocumentationNotReReviewed": true
+  },
+  "apiProof": {
+    "run": {
+      "id": 48019427405,
+      "attempt": 1,
+      "head": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+      "branch": "modular-predecessor-triage",
+      "event": "push",
+      "path": ".github/workflows/modular-predecessor-triage.yml",
+      "workflowId": 445226838,
+      "repository": "gustavomhss/hugr-orchestra",
+      "repositoryId": 1405035578,
+      "status": "completed",
+      "conclusion": "failure",
+      "createdAt": "2026-12-08T08:25:26Z",
+      "updatedAt": "2026-12-08T08:26:15Z"
+    },
+    "job": {
+      "id": 147316516333,
+      "name": "joint-diagnostic",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Checkout exact qualification",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Install the pinned Bun runtime",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Initialize authenticated ownership and clock",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Materialize reviewed payload part 01",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Materialize reviewed payload part 02",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Materialize reviewed payload part 03",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Materialize reviewed payload part 04",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Materialize reviewed payload part 05",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Materialize reviewed payload part 06",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Materialize reviewed payload part 07",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Materialize reviewed payload part 08",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Materialize reviewed payload part 09",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Materialize reviewed payload part 10",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Materialize reviewed payload part 11",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Materialize reviewed payload part 12",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Materialize reviewed payload part 13",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Materialize reviewed payload part 14",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Materialize reviewed payload part 15",
+          "conclusion": "success"
+        },
+        {
+          "number": 20,
+          "name": "Materialize reviewed payload part 16",
+          "conclusion": "success"
+        },
+        {
+          "number": 21,
+          "name": "Materialize reviewed payload part 17",
+          "conclusion": "success"
+        },
+        {
+          "number": 22,
+          "name": "Materialize reviewed payload part 18",
+          "conclusion": "success"
+        },
+        {
+          "number": 23,
+          "name": "Verify complete source and payload identities",
+          "conclusion": "success"
+        },
+        {
+          "number": 24,
+          "name": "Observe the three frozen questions",
+          "conclusion": "failure"
+        },
+        {
+          "number": 25,
+          "name": "Finalize with independent cleanup and clock",
+          "conclusion": "failure"
+        },
+        {
+          "number": 26,
+          "name": "Upload only the five closed projections",
+          "conclusion": "success"
+        },
+        {
+          "number": 51,
+          "name": "Post Install the pinned Bun runtime",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 52,
+          "name": "Post Checkout exact qualification",
+          "conclusion": "success"
+        },
+        {
+          "number": 53,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "artifact": {
+      "id": 16147874402,
+      "name": "predecessor-triage-48019427405-1",
+      "bytes": 10115,
+      "digest": "sha256:b1d0832fac34afa341bf637e3d21c77c26e9d9f3e69fcc0a803c9782f50f5e52",
+      "expired": false,
+      "head": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+      "run": 48019427405
+    },
+    "method": "Read-only API metadata; attempt1 endpoint plus matching unique job identity from latest-attempt first-page wrapper; no raw log or artifact download",
+    "closedPacketVerification": "COMPLETE_CLOSED_PACKET_VERIFIED_IN_THIS_REVIEW"
+  },
+  "closedProof": {
+    "closedProtocol": {
+      "frames": 7,
+      "manifest": 1,
+      "chunks": 5,
+      "complete": 1,
+      "files": [
+        {
+          "blob": "57afee732ddd0efa49932236e803c1566594b825",
+          "bytes": 1609,
+          "chunks": 1,
+          "path": "diagnostic-summary.json",
+          "sha256": "5f582fc24eab1d39b53337682fa39ec86ad525ed0fb9d2f809ef5eda732eb49a"
+        },
+        {
+          "blob": "b6ceb84b44f41ba578e654550fdbeeb9a9abf6b4",
+          "bytes": 4599,
+          "chunks": 1,
+          "path": "canonical-reader-substeps.json",
+          "sha256": "21f3b0d249400ff5652aca0b7fdb55ef9219b27871f2c23b6055597452839923"
+        },
+        {
+          "blob": "36a7ed20311043a68cbc1ac518382884e9bf785d",
+          "bytes": 261,
+          "chunks": 1,
+          "path": "b9-failure-classification.json",
+          "sha256": "368297f8c0309691e7feaa127a96914f13b1df7cca7b727c0cd69df5b24dd021"
+        },
+        {
+          "blob": "32704b28544136da2be0a14c8bb61a096f40ec3e",
+          "bytes": 2536,
+          "chunks": 1,
+          "path": "debian-entry-observation.json",
+          "sha256": "f7e67c362cab0d91ccf652045437574a15b781c5e356926e3c3ba4f72b2eb90c"
+        },
+        {
+          "blob": "6199907b89faa525444f9f243ead67984f33c5df",
+          "bytes": 380,
+          "chunks": 1,
+          "path": "cleanup.json",
+          "sha256": "0a09eb29a852435af422b2abc8bdf658aa3c859d9c395e153387fa79081a1e32"
+        }
+      ],
+      "decodedBytes": 9385,
+      "wire": {
+        "blob": "1f56c107c936e7d78c71cf00e63e39755e09b03e",
+        "bytes": 15465,
+        "sha256": "00e1944159012c253b4b27fca53d4d22468295580d32002aac215cbcd2ff35b6"
+      },
+      "canonicalJSONAndBase64": true,
+      "descriptorsMatch": true,
+      "wholeBodiesEqual": true,
+      "allCaps": true
+    },
+    "schemas": {
+      "fiveFilesClosed": true,
+      "sourceIdentityBound": true,
+      "readerRequestsBound": true,
+      "firstConsistent": true,
+      "phaseResults": [
+        "PASS",
+        "FAIL",
+        "FAIL",
+        "PASS"
+      ],
+      "b8NotReached": true,
+      "b9Observation": null,
+      "debianComplete": true,
+      "cleanupAuthenticated": true
+    },
+    "debianArithmetic": {
+      "members": 3,
+      "rawEnvelopeBytes": 294917192,
+      "expectedAssetBytes": 294917192,
+      "rawNativeModes": [
+        420,
+        420,
+        420
+      ],
+      "nativeFiletype": [
+        0,
+        0,
+        0
+      ],
+      "linksAbsent": true,
+      "rawNativeConcordance": true,
+      "originalBinaryEquivalence": false
+    },
+    "status": "VALID_COMPLETE_CLOSED_EVIDENCE_FOR_FAILED_RUN",
+    "rawRuntimeLogReadStoredOrHashed": false
+  },
+  "summaryProjection": {
+    "assetsExecuted": false,
+    "authorityFreeze": "b1a8861c2222492248b2af79b82911daac9939be",
+    "authorityTree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "cleanupVerified": true,
+    "deadlineVerified": true,
+    "firstFailure": {
+      "code": "COMMAND_FAILED",
+      "operation": "READER",
+      "phase": "CANONICAL_READER_DIAGNOSTIC"
+    },
+    "format": 1,
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "identity": {
+      "attempt": 1,
+      "job": 147316516333,
+      "qualification": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+      "run": 48019427405,
+      "tree": "7864f7943702aeeadda8ba15cf88c2cf106573ab"
+    },
+    "metadataBytes": 405831,
+    "metadataCalls": 27,
+    "newQualificationDeclared": false,
+    "originalFailuresChanged": false,
+    "phases": [
+      {
+        "childTerminationVerified": true,
+        "durationMs": 8215,
+        "firstFailure": null,
+        "phase": "SHARED_ADMISSION_AND_MATERIALIZATION",
+        "privateCleanupVerified": true,
+        "status": "PASS"
+      },
+      {
+        "childTerminationVerified": true,
+        "durationMs": 6118,
+        "firstFailure": {
+          "code": "COMMAND_FAILED",
+          "operation": "READER",
+          "phase": "CANONICAL_READER_DIAGNOSTIC"
+        },
+        "phase": "CANONICAL_READER_DIAGNOSTIC",
+        "privateCleanupVerified": true,
+        "status": "FAIL"
+      },
+      {
+        "childTerminationVerified": true,
+        "durationMs": 526,
+        "firstFailure": {
+          "code": "NETWORK_REJECTED",
+          "operation": "DOWNLOAD",
+          "phase": "B9_EXISTING_ARTIFACT_DIAGNOSTIC"
+        },
+        "phase": "B9_EXISTING_ARTIFACT_DIAGNOSTIC",
+        "privateCleanupVerified": true,
+        "status": "FAIL"
+      },
+      {
+        "childTerminationVerified": true,
+        "durationMs": 5210,
+        "firstFailure": null,
+        "phase": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+        "privateCleanupVerified": true,
+        "status": "PASS"
+      }
+    ],
+    "productChanges": false,
+    "sourceVerified": true,
+    "status": "FAIL",
+    "testsRerun": false
+  },
+  "readerProjection": {
+    "canonical": {
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "path": "packages/script/src/test-ci-request.ts",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+    },
+    "firstFailure": {
+      "errorKind": "OTHER",
+      "exitCode": 0,
+      "request": "B5-B7",
+      "signal": null,
+      "status": "ASSERTION_REJECTED",
+      "substep": "CANONICAL_REPORT_LINES"
+    },
+    "format": 1,
+    "originalFailureChanged": false,
+    "phase": "CANONICAL_READER_DIAGNOSTIC",
+    "privateValuesAndDigestsRetained": false,
+    "productQualificationDeclared": false,
+    "rawLogsRetained": false,
+    "requests": [
+      {
+        "applicable": null,
+        "attempt": 1,
+        "commands": [
+          {
+            "durationMs": 2028,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 12854,
+            "substep": "RUN_API"
+          },
+          {
+            "durationMs": 251,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 1455,
+            "substep": "PRODUCT_COMMIT_API"
+          },
+          {
+            "durationMs": 270,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 1184,
+            "substep": "QUALIFICATION_COMMIT_API"
+          },
+          {
+            "durationMs": 441,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 99708,
+            "substep": "EXACT_DELTA_API"
+          },
+          {
+            "durationMs": 233,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 1286,
+            "substep": "REQUEST_SOURCE_API"
+          },
+          {
+            "durationMs": 280,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 120513,
+            "substep": "WRAPPER_SOURCE_API"
+          },
+          {
+            "durationMs": 230,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 31929,
+            "substep": "CANONICAL_WORKFLOW_API"
+          },
+          {
+            "durationMs": 240,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 24728,
+            "substep": "CANONICAL_RULES_API"
+          },
+          {
+            "durationMs": 560,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 7530,
+            "substep": "JOB_ATTEMPT_API"
+          },
+          {
+            "durationMs": 1477,
+            "exitCode": 0,
+            "signal": null,
+            "stderrBytes": 0,
+            "stdoutBytes": 173656,
+            "substep": "JOB_LOG_COMMAND"
+          }
+        ],
+        "concordance": {
+          "currentConfig": false,
+          "historicalConfig": false,
+          "source": true
+        },
+        "firstFailure": {
+          "errorKind": "OTHER",
+          "exitCode": 0,
+          "request": "B5-B7",
+          "signal": null,
+          "status": "ASSERTION_REJECTED",
+          "substep": "CANONICAL_REPORT_LINES"
+        },
+        "jobId": 147108513916,
+        "lastCommand": {
+          "durationMs": 1477,
+          "exitCode": 0,
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 173656
+        },
+        "originalConclusion": "success",
+        "privateCache": {
+          "created": true,
+          "removed": true
+        },
+        "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+        "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+        "qualificationTree": "f63051b9f485cea5176724b6911142c3c0515118",
+        "request": "B5-B7",
+        "runId": 47956746694,
+        "status": "ASSERTION_REJECTED",
+        "steps": [
+          {
+            "durationMs": 2029,
+            "status": "PASS",
+            "substep": "RUN_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "RUN_ASSERTIONS"
+          },
+          {
+            "durationMs": 252,
+            "status": "PASS",
+            "substep": "PRODUCT_COMMIT_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "ANCESTRY_AND_TREE_ASSERTIONS"
+          },
+          {
+            "durationMs": 271,
+            "status": "PASS",
+            "substep": "QUALIFICATION_COMMIT_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "ANCESTRY_AND_TREE_ASSERTIONS"
+          },
+          {
+            "durationMs": 442,
+            "status": "PASS",
+            "substep": "EXACT_DELTA_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "EXACT_DELTA_ASSERTIONS"
+          },
+          {
+            "durationMs": 233,
+            "status": "PASS",
+            "substep": "REQUEST_SOURCE_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "REQUEST_BYTES_ASSERTIONS"
+          },
+          {
+            "durationMs": 280,
+            "status": "PASS",
+            "substep": "WRAPPER_SOURCE_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "WRAPPER_BYTES_ASSERTIONS"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "REQUEST_BYTES_ASSERTIONS"
+          },
+          {
+            "durationMs": 230,
+            "status": "PASS",
+            "substep": "CANONICAL_WORKFLOW_API"
+          },
+          {
+            "durationMs": 241,
+            "status": "PASS",
+            "substep": "CANONICAL_RULES_API"
+          },
+          {
+            "durationMs": 561,
+            "status": "PASS",
+            "substep": "JOB_ATTEMPT_API"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "CANONICAL_JOB_SELECTION"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "EXACT_JOB_ASSERTIONS"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "PRIVATE_CACHE_CREATE"
+          },
+          {
+            "durationMs": 1478,
+            "status": "PASS",
+            "substep": "JOB_LOG_COMMAND"
+          },
+          {
+            "durationMs": 0,
+            "status": "PASS",
+            "substep": "PRIVATE_CACHE_CLEANUP"
+          },
+          {
+            "durationMs": 2,
+            "errorKind": "OTHER",
+            "status": "ASSERTION_REJECTED",
+            "substep": "CANONICAL_REPORT_LINES"
+          }
+        ],
+        "verdict": "NOT_REACHED"
+      },
+      {
+        "applicable": null,
+        "attempt": 1,
+        "commands": [],
+        "concordance": {
+          "currentConfig": false,
+          "historicalConfig": false,
+          "source": false
+        },
+        "firstFailure": null,
+        "jobId": 147116766965,
+        "lastCommand": null,
+        "originalConclusion": "success",
+        "privateCache": {
+          "created": false,
+          "removed": false
+        },
+        "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+        "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+        "qualificationTree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+        "request": "B8",
+        "runId": 47959171794,
+        "status": "NOT_REACHED",
+        "steps": [],
+        "verdict": "NOT_REACHED"
+      }
+    ],
+    "status": "ASSERTION_REJECTED",
+    "testsRerun": false
+  },
+  "b9Projection": {
+    "firstFailure": {
+      "code": "NETWORK_REJECTED",
+      "operation": "DOWNLOAD",
+      "phase": "B9_EXISTING_ARTIFACT_DIAGNOSTIC"
+    },
+    "format": 1,
+    "newQualificationDeclared": false,
+    "observation": null,
+    "phase": "B9_EXISTING_ARTIFACT_DIAGNOSTIC",
+    "privateCleanupVerified": true,
+    "status": "FAIL"
+  },
+  "debianProjection": {
+    "firstFailure": null,
+    "format": 1,
+    "newQualificationDeclared": false,
+    "observation": {
+      "asset": {
+        "bytes": 294917192,
+        "id": 814151442,
+        "releaseId": 463852711,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206"
+      },
+      "assetsExecuted": false,
+      "cleanup": {
+        "fileDescriptorClosed": true,
+        "nativeHandleClosed": true
+      },
+      "format": 1,
+      "formatClass": "AR_GNU",
+      "fullAssetAuthenticated": true,
+      "library": {
+        "bytes": 854168,
+        "locationConcordant": true,
+        "originalBinaryEquivalenceClaimed": false,
+        "sha256": "2d8605282b26359a0994017373bff09fc7c9a6ed9ab7e1a4fd980b8ffcf1cd40",
+        "versionConcordant": true,
+        "versionNumber": 3007002
+      },
+      "memberNamesPublished": false,
+      "membersExtracted": false,
+      "nativeCount": 3,
+      "nativeMembers": [
+        {
+          "compression": "NONE",
+          "filetype": 0,
+          "filetypeEqualsMaskedMode": true,
+          "hardlinkPresent": false,
+          "mode": 420,
+          "modeConcordant": true,
+          "nameConcordant": true,
+          "ordinal": 1,
+          "originalKindGuardResult": "REJECTS_SPECIAL_ARCHIVE_ENTRY",
+          "role": "DEBIAN_BINARY",
+          "size": 4,
+          "sizeConcordant": true,
+          "symlinkPresent": false
+        },
+        {
+          "compression": "XZ",
+          "filetype": 0,
+          "filetypeEqualsMaskedMode": true,
+          "hardlinkPresent": false,
+          "mode": 420,
+          "modeConcordant": true,
+          "nameConcordant": true,
+          "ordinal": 2,
+          "originalKindGuardResult": "REJECTS_SPECIAL_ARCHIVE_ENTRY",
+          "role": "CONTROL",
+          "size": 14096,
+          "sizeConcordant": true,
+          "symlinkPresent": false
+        },
+        {
+          "compression": "XZ",
+          "filetype": 0,
+          "filetypeEqualsMaskedMode": true,
+          "hardlinkPresent": false,
+          "mode": 420,
+          "modeConcordant": true,
+          "nameConcordant": true,
+          "ordinal": 3,
+          "originalKindGuardResult": "REJECTS_SPECIAL_ARCHIVE_ENTRY",
+          "role": "DATA",
+          "size": 294902904,
+          "sizeConcordant": true,
+          "symlinkPresent": false
+        }
+      ],
+      "newQualificationDeclared": false,
+      "observationComplete": true,
+      "originalFailureChanged": false,
+      "outcome": "MATCHES_ZERO_TYPE_MECHANISM",
+      "phase": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+      "rawCount": 3,
+      "rawFramingValidated": true,
+      "rawMembers": [
+        {
+          "compression": "NONE",
+          "dataOffset": 68,
+          "headerOffset": 8,
+          "nextHeaderOffset": 72,
+          "ordinal": 1,
+          "paddingConcordant": true,
+          "rawMode": 420,
+          "rawTypeBits": 0,
+          "role": "DEBIAN_BINARY",
+          "size": 4
+        },
+        {
+          "compression": "XZ",
+          "dataOffset": 132,
+          "headerOffset": 72,
+          "nextHeaderOffset": 14228,
+          "ordinal": 2,
+          "paddingConcordant": true,
+          "rawMode": 420,
+          "rawTypeBits": 0,
+          "role": "CONTROL",
+          "size": 14096
+        },
+        {
+          "compression": "XZ",
+          "dataOffset": 14288,
+          "headerOffset": 14228,
+          "nextHeaderOffset": 294917192,
+          "ordinal": 3,
+          "paddingConcordant": true,
+          "rawMode": 420,
+          "rawTypeBits": 0,
+          "role": "DATA",
+          "size": 294902904
+        }
+      ],
+      "reason": "CONCORDANT_PERMISSION_ONLY_MODE",
+      "status": "PASS",
+      "typeNormalizationApplied": false,
+      "unsupportedStructure": false
+    },
+    "phase": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+    "privateCleanupVerified": true,
+    "status": "PASS"
+  },
+  "cleanupProjection": {
+    "deadlineVerified": true,
+    "firstFailure": {
+      "code": "COMMAND_FAILED",
+      "operation": "READER",
+      "phase": "CANONICAL_READER_DIAGNOSTIC"
+    },
+    "format": 1,
+    "newQualificationDeclared": false,
+    "noUnownedRemoval": true,
+    "ownerAuthenticated": true,
+    "preparationCompleted": true,
+    "privateStateRemoved": true,
+    "processesVerified": true,
+    "secondaryCodes": [],
+    "status": "AUTHENTICATED_CLEAN",
+    "trackedSourceVerified": true
+  },
+  "sourceAnalysis": {
+    "canonical": {
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "bytes": 17084,
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+    },
+    "originalReader": {
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "bytes": 14327,
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8"
+    },
+    "currentReader": {
+      "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+      "bytes": 23257,
+      "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5"
+    },
+    "signaturesAgree": true,
+    "callSites": {
+      "canonical": {
+        "firstLine": 194,
+        "lastLine": 214,
+        "utf8Start": 11912,
+        "utf8Bytes": 1443,
+        "sha256": "c1c16c81e62884f47c4754dc5e885e37cc24cb002f60738e6c5fc39445a43d4e"
+      },
+      "original": {
+        "firstLine": 195,
+        "lastLine": 207,
+        "utf8Start": 9240,
+        "utf8Bytes": 890,
+        "sha256": "0d92e41d13d0e2804bd71a219fd387af8e152181dee8f2028917252c31a8114a"
+      },
+      "current": {
+        "firstLine": 419,
+        "lastLine": 448,
+        "utf8Start": 20035,
+        "utf8Bytes": 1929,
+        "sha256": "4871e550b737f8e88f17deedfa0f2d69d7281ca7d046dabdf19a4b573f51aedf"
+      }
+    },
+    "originalCommand": {
+      "firstLine": 258,
+      "lastLine": 281,
+      "utf8Start": 13097,
+      "utf8Bytes": 1129,
+      "sha256": "f382b58125eecbc2775eb683bd3bb695f2927dae2ed296189467724928c5cfa2"
+    },
+    "currentCommand": {
+      "firstLine": 137,
+      "lastLine": 192,
+      "utf8Start": 5952,
+      "utf8Bytes": 1989,
+      "sha256": "6fef20575b143874e8b22ab7a3346bf812679ef2b0b2259eb4ebe6386451b139"
+    },
+    "stepWrapper": {
+      "firstLine": 98,
+      "lastLine": 135,
+      "utf8Start": 4634,
+      "utf8Bytes": 1316,
+      "sha256": "b38b62f1c683baa496a62a671bae1cdfa875e9e52e1156a62dc5429d2b613e07"
+    },
+    "outerReaderCatch": {
+      "firstLine": 453,
+      "lastLine": 482,
+      "utf8Start": 22184,
+      "utf8Bytes": 1071,
+      "sha256": "7a53c7f6076925ff71082721267a800e60dc27063a193848a50a61ac0db2cc03"
+    },
+    "classification": [
+      {
+        "enum": "EMPTY_JOB_LOG",
+        "canonicalLine": 195,
+        "condition": "!log.trim()",
+        "errorKind": "OTHER for the explicit new Error"
+      },
+      {
+        "enum": "MISSING_SUCCESSFUL_RUN_TESTS_STEP",
+        "canonicalLine": 207,
+        "condition": "successful job lacks exactly one successful Run tests step",
+        "errorKind": "OTHER for the explicit new Error"
+      },
+      {
+        "enum": "MISSING_RUN_TESTS_LOG",
+        "canonicalLine": 209,
+        "condition": "no row whose tab field1 is Run tests",
+        "errorKind": "OTHER for the explicit new Error"
+      },
+      {
+        "enum": "MISSING_RUN_TESTS_ENDGROUP",
+        "canonicalLine": 211,
+        "condition": "Run tests texts lack exact endgroup marker",
+        "errorKind": "OTHER for the explicit new Error"
+      },
+      {
+        "enum": "EMPTY_RUN_TESTS_OUTPUT",
+        "canonicalLine": 213,
+        "condition": "no nonblank Run tests text after first endgroup",
+        "errorKind": "OTHER for the explicit new Error"
+      },
+      {
+        "enum": "UNCLASSIFIED",
+        "canonicalLine": null,
+        "condition": "any other caught cause; no inference",
+        "errorKind": "retained existing finite classification"
+      }
+    ],
+    "assertionThatMayEliminateOneGuard": {
+      "currentLines": [
+        398,
+        408
+      ],
+      "requires": "closed runtime proves EXACT_JOB_ASSERTIONS PASS for frozen success input; this object is unmodified before canonical call",
+      "eliminatesOnly": "MISSING_SUCCESSFUL_RUN_TESTS_STEP if the canonical callback was entered"
+    },
+    "limits": [
+      "stdout byte length greater than zero alone does not prove trimmed string, tab labels, grouping or later nonblank output.",
+      "Generic firstFailure exitCode is copied from current.lastCommand; here it is not a return value from reportLines.",
+      "Controller COMMAND_FAILED is a closed mapping for nondeadline/noncleanup reader errors, not evidence that gh exited nonzero.",
+      "Substep includes pre/post bookkeeping; a persisted substep failure alone is not an exception-origin discriminator.",
+      "No current operand/log/error message has been read, hashed or reconstructed."
+    ],
+    "minimalProspectiveObservation": {
+      "status": "DOCUMENTARY_IDEA_REQUIRES_SEPARATE_FREEZE",
+      "location": "Catch only around the single unchanged reportLines(job, log) call inside its callback.",
+      "primary": "Latch the original first cause before classification or IO, then rethrow the same exception.",
+      "data": "At most one bound closed enum matching only the five exact source-defined Error messages computed with the already retained job name; UNCLASSIFIED otherwise. Never publish/hash the message or log.",
+      "origin": "Canonical-call catcher establishes origin explicitly; absence does not imply bookkeeping or no call.",
+      "preservation": "Unchanged canonical function, same job/log arguments, exact job-only attempt command, no extra API/file read, no alternate parser, no retries or controlVerdict change.",
+      "oldRun": "Current projection cannot be retroactively enriched without an authorized future observation."
+    },
+    "runtimeFacts": {
+      "readerProjection": {
+        "blob": "b6ceb84b44f41ba578e654550fdbeeb9a9abf6b4",
+        "bytes": 4599,
+        "sha256": "21f3b0d249400ff5652aca0b7fdb55ef9219b27871f2c23b6055597452839923"
+      },
+      "first": {
+        "errorKind": "OTHER",
+        "exitCode": 0,
+        "request": "B5-B7",
+        "signal": null,
+        "status": "ASSERTION_REJECTED",
+        "substep": "CANONICAL_REPORT_LINES"
+      },
+      "jobLogCommand": {
+        "durationMs": 1477,
+        "exitCode": 0,
+        "signal": null,
+        "stderrBytes": 0,
+        "stdoutBytes": 173656,
+        "substep": "JOB_LOG_COMMAND"
+      },
+      "exactJobAssertions": {
+        "durationMs": 0,
+        "status": "PASS",
+        "substep": "EXACT_JOB_ASSERTIONS"
+      },
+      "failingTrace": {
+        "durationMs": 2,
+        "errorKind": "OTHER",
+        "status": "ASSERTION_REJECTED",
+        "substep": "CANONICAL_REPORT_LINES"
+      },
+      "privateCleanup": {
+        "durationMs": 0,
+        "status": "PASS",
+        "substep": "PRIVATE_CACHE_CLEANUP"
+      },
+      "originalConclusion": "success",
+      "b8": "NOT_REACHED",
+      "canonicalVerdict": "NOT_REACHED",
+      "applicability": null
+    },
+    "established": {
+      "signatureMismatch": false,
+      "jobCommandSucceeded": true,
+      "canonicalAcceptanceReached": false,
+      "canonicalCallbackExceptionProven": false,
+      "explicitGuardIdentified": false
+    },
+    "narrowing": {
+      "ifCanonicalCallbackThrew": "MISSING_SUCCESSFUL_RUN_TESTS_STEP is excluded by the successful unchanged exact job assertions and success input; four explicit log-content guards plus unclassified callback errors remain.",
+      "wrapperBoundary": "The failed trace row is from step's catch covering the operation and its post-operation snapshot. Initial snapshot is outside that catch and would leave the row NOT_REACHED in this source; the closed row is ASSERTION_REJECTED. A post-operation snapshot error remains possible.",
+      "bytesLimit": "173656 stdout bytes proves nonempty byte output from gh, not the canonical trimmed/step/group/output predicates."
+    }
+  },
+  "debianSourceAnalysis": {
+    "helper": {
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "bytes": 28565,
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+    },
+    "anchor": {
+      "firstLine": 321,
+      "lastLine": 326,
+      "utf8Bytes": 400,
+      "sha256": "41c6a4b25b8cd05f4c5565056670a5f08867f61e16750133629115c62eee317a"
+    },
+    "mechanism": "archive_entry_filetype==0 has no entry in the original map; hardlink absence does not override kind; need(kind is not None) rejects. This applies deterministically to the observed current fields.",
+    "originalBinaryEquivalenceEstablished": false,
+    "historicalRunCauseRelabeled": false,
+    "formatCorrectionAuthored": false
+  },
+  "checks": [
+    {
+      "id": "JR-01-actual-run",
+      "status": "PASS",
+      "detail": "API do attempt1 confirmou run48019427405, repositório, Q7c560, branch, path, evento push, completed/failure.",
+      "source": "apiProof.run"
+    },
+    {
+      "id": "JR-02-actual-job",
+      "status": "PASS",
+      "detail": "A API de jobs retornou o job único147316516333 joint-diagnostic, completed/failure, ligado ao mesmo run; a identidade coincide com o job revisado do attempt1.",
+      "source": "apiProof.job"
+    },
+    {
+      "id": "JR-03-step-outcomes",
+      "status": "PASS",
+      "detail": "Checkout/setup/owner/18 partes/montagem passaram; observe e finalizer falharam; upload passou. A falha do job não foi promovida pelo transporte.",
+      "source": "apiProof.job.steps"
+    },
+    {
+      "id": "JR-04-source-binding",
+      "status": "PASS",
+      "detail": "Q/tree/workflow/freeze coincidem com o parecer de fonte final; nenhuma nova variante foi tratada como o executável aprovado.",
+      "source": "sourceReview; qualification"
+    },
+    {
+      "id": "JR-05-retained-evidence",
+      "status": "PASS",
+      "detail": "Os sete caminhos necessários no E8048 têm blobs exatos no compare real e estão ligados ao commit/árvore de retenção informados.",
+      "source": "retentionProof"
+    },
+    {
+      "id": "JR-06-five-file-identities",
+      "status": "PASS",
+      "detail": "Os cinco JSON completos foram rehashados independentemente por UTF-8/SHA256/Git; os tamanhos1609/4599/261/2536/380 totalizam9385 bytes.",
+      "source": "closedProof.closedProtocol.files"
+    },
+    {
+      "id": "JR-07-canonical-json",
+      "status": "PASS",
+      "detail": "Todos os cinco corpos e os sete frames são JSON canônico com schemas/chaves/tipos/valores fechados; o roundtrip exato também rejeita conteúdo extra ou representação duplicada/não canônica.",
+      "source": "closedProof"
+    },
+    {
+      "id": "JR-08-complete-framing",
+      "status": "PASS",
+      "detail": "Um manifest, cinco chunks e um complete, nesta ordem; as identidades e descriptors de abertura/fechamento são iguais.",
+      "source": "closedProof.closedProtocol"
+    },
+    {
+      "id": "JR-09-canonical-base64",
+      "status": "PASS",
+      "detail": "Cada chunk tem base64 canônico, index0/offset0 no arquivo correto e decodifica para os bytes completos do JSON retido separadamente.",
+      "source": "closedProof.closedProtocol"
+    },
+    {
+      "id": "JR-10-wire-identity",
+      "status": "PASS",
+      "detail": "O wire fechado tem15465 bytes, blob1f56c107 e SHA00e19441… exatos; só foi rehashado depois de confirmar os sete frames e seus dados públicos fechados.",
+      "source": "closedProof.closedProtocol.wire"
+    },
+    {
+      "id": "JR-11-caps-and-fixed-population",
+      "status": "PASS",
+      "detail": "Cinco nomes fixos, caps por arquivo, total139264, chunks6144 e wire393216 respeitados. Não existe stream extra ou bytes de log anexados.",
+      "source": "closedProof"
+    },
+    {
+      "id": "JR-12-summary-authorities",
+      "status": "PASS",
+      "detail": "Resumo liga run/attempt/job/Q/tree ao freeze e produto históricos exatos, sourceVerified/cleanupVerified/deadlineVerified positivos e statusFAIL.",
+      "source": "summaryProjection"
+    },
+    {
+      "id": "JR-13-phase-statuses",
+      "status": "PASS",
+      "detail": "As quatro fases estão na ordem congelada e reportam PASS/FAIL/FAIL/PASS. Durações8215/6118/526/5210ms estão nos respectivos limites.",
+      "source": "summaryProjection.phases"
+    },
+    {
+      "id": "JR-14-first-preserved",
+      "status": "PASS",
+      "detail": "O FIRST global READER/COMMAND_FAILED concorda entre resumo, cleanup e primeira fase falha; a falha posterior B9 não o substitui.",
+      "source": "summaryProjection; cleanupProjection"
+    },
+    {
+      "id": "JR-15-runtime-cleanup",
+      "status": "PASS",
+      "detail": "AUTHENTICATED_CLEAN, ownership/preparação/processos/estado privado/fonte/prazo positivos e secondaryCodes vazio são coerentes com cada fase ter childTermination/privateCleanup positivos.",
+      "source": "cleanupProjection"
+    },
+    {
+      "id": "JR-16-no-product-promotion",
+      "status": "PASS",
+      "detail": "testsRerun/assetsExecuted/productChanges/originalFailuresChanged/newQualificationDeclared permanecem false. Cleanup/protocolo completos não aprovam B9/B10/B11 ou a qualificação global.",
+      "source": "summaryProjection; historicalScope"
+    },
+    {
+      "id": "JR-17-reader-source-and-inputs",
+      "status": "PASS",
+      "detail": "O reader fecha o blob/hash canônico e os dois requests, jobs, attempts, produtos e árvores históricos exatos; ambos os inputs históricos continuam conclusion success.",
+      "source": "readerProjection; runtimeConfig"
+    },
+    {
+      "id": "JR-18-b57-frontier",
+      "status": "PASS",
+      "detail": "B5-B7 passou API/grafo/fontes/job/cache e JOB_LOG_COMMAND, e falhou na linha CANONICAL_REPORT_LINES em2ms, com ASSERTION_REJECTED/OTHER. Aplicabilidade e veredito permanecem NOT_REACHED.",
+      "source": "readerProjection.requests[0]"
+    },
+    {
+      "id": "JR-19-gh-command-not-failed",
+      "status": "PASS",
+      "detail": "O último gh retornou exit0, sem sinal, stderr0 e stdout173656 bytes. O COMMAND_FAILED global é uma classificação do reader, não uma constatação de exit não zero desse comando.",
+      "source": "readerProjection; sourceAnalysis"
+    },
+    {
+      "id": "JR-20-b8-not-reached",
+      "status": "PASS",
+      "detail": "B8 tem commands/steps vazios, firstFailure/lastCommand nulos, cache não criado e status/verdict NOT_REACHED. Isso não reclassifica a execução histórica B8.",
+      "source": "readerProjection.requests[1]"
+    },
+    {
+      "id": "JR-21-b9-boundary-only",
+      "status": "PASS",
+      "detail": "B9 tem DOWNLOAD/NETWORK_REJECTED, observation null e cleanup privado positivo. Nenhum membro ou classe de mensagem foi observado; status/provider/causa de rede não são inferidos.",
+      "source": "b9Projection"
+    },
+    {
+      "id": "JR-22-debian-asset-authenticated",
+      "status": "PASS",
+      "detail": "A observação Debian liga asset814151442/release463852711 aos294917192 bytes e SHA congelado, com fullAssetAuthenticated true.",
+      "source": "debianProjection.observation.asset"
+    },
+    {
+      "id": "JR-23-debian-header-envelope",
+      "status": "PASS",
+      "detail": "Três cabeçalhos AR brutos e nativos correspondem em ordem/roles/modos/tamanhos. A aritmética dos offsets parte de8, usa headers60 e termina exatamente no tamanho do asset.",
+      "source": "closedProof.debianArithmetic"
+    },
+    {
+      "id": "JR-24-debian-zero-type",
+      "status": "PASS",
+      "detail": "Os três modos são420, bits de tipo0 e getters filetype0, sem links; filetypeEqualsMaskedMode e concordâncias são positivos. Isso sustenta MATCHES_ZERO_TYPE_MECHANISM nesta observação.",
+      "source": "debianProjection; closedProof.debianArithmetic"
+    },
+    {
+      "id": "JR-25-native-guard-source",
+      "status": "PASS",
+      "detail": "O helper original faz lookup de filetype em regular/directory/symlink e rejeita kind ausente, salvo override de hardlink. Aplicado aos campos atuais0/sem hardlink, rejeita os três; não estabelece identidade do binário antigo.",
+      "source": "debianSourceAnalysis"
+    },
+    {
+      "id": "JR-26-library-scope",
+      "status": "PASS",
+      "detail": "A biblioteca observada tem854168 bytes/versionNumber3007002 e identidade pública autorizada; originalBinaryEquivalenceClaimed=false foi mantido. Handles fechados, sem extração/execução/normalização.",
+      "source": "debianProjection.observation.library/cleanup"
+    },
+    {
+      "id": "JR-27-artifact-api",
+      "status": "PASS",
+      "detail": "A API confirmou o único artefato16147874402, nome correto,10115 bytes, digest público, não expirado e ligado ao mesmo Q/run. A conferência foi somente de metadata; o ZIP não foi baixado.",
+      "source": "apiProof.artifact"
+    },
+    {
+      "id": "JR-28-canonical-signature",
+      "status": "PASS",
+      "detail": "reportLines recebe(job, log); f74f original e6c7d atual usam essa ordem. Não há correção de assinatura demonstrada.",
+      "source": "sourceAnalysis.callSites"
+    },
+    {
+      "id": "JR-29-string-command-path",
+      "status": "PASS",
+      "detail": "Ambos os callers pedem encoding utf8 a spawnSync e retornam stdout. A falha publicada é OTHER, não TYPE_ERROR. Isso não prova o conteúdo exigido pelo parser.",
+      "source": "sourceAnalysis.originalCommand/currentCommand"
+    },
+    {
+      "id": "JR-30-explicit-guards",
+      "status": "PASS",
+      "detail": "A função canônica tem cinco rejeições explícitas para log vazio, step bem-sucedido ausente, linhas ausentes, marcador ausente e saída posterior vazia. Nenhum texto de erro real foi observado/retido.",
+      "source": "sourceAnalysis.classification"
+    },
+    {
+      "id": "JR-31-one-guard-excluded-conditionally",
+      "status": "PASS",
+      "detail": "EXACT_JOB_ASSERTIONS PASS e input success verificaram o mesmo job/único Run tests bem-sucedido. Se reportLines foi invocado, essa guarda está satisfeita; não é causa válida para a exceção do callback neste estado.",
+      "source": "sourceAnalysis.narrowing"
+    },
+    {
+      "id": "JR-32-wrapper-origin-limit",
+      "status": "PASS",
+      "detail": "A linha failed vem do catch que inclui callback e snapshot posterior. OTHER não identifica qual deles lançou; o snapshot inicial fica fora desse catch. Não há prova suficiente para mudar parser ou formato.",
+      "source": "sourceAnalysis.stepWrapper; runtimeFacts.failingTrace"
+    },
+    {
+      "id": "JR-33-last-command-exit-semantics",
+      "status": "PASS",
+      "detail": "fail copia exitCode de current.lastCommand; exit0 em firstFailure não é retorno de reportLines. Os asserts de relógio seriam ERR_ASSERTION/ASSERTION, distinto do OTHER publicado.",
+      "source": "sourceAnalysis.stepWrapper/currentCommand"
+    },
+    {
+      "id": "JR-34-no-content-inference",
+      "status": "PASS",
+      "detail": "173656 bytes não demonstram trim não vazio, tabs corretos, presença do endgroup ou conteúdo após ele. Sem logs/erro bruto, a guarda exata continua não identificada.",
+      "source": "sourceAnalysis.limits"
+    },
+    {
+      "id": "JR-35-minimal-missing-observation",
+      "status": "PASS",
+      "detail": "A observação proposta envolve catch da chamada canônica original, latch FIRST antes de classificação/IO, um enum fechado das cinco mensagens exatas ou UNCLASSIFIED, e rethrow do mesmo erro; ausência continua UNAVAILABLE.",
+      "source": "missingObservation"
+    },
+    {
+      "id": "JR-36-preserved-canonical-semantics",
+      "status": "PASS",
+      "detail": "A proposta não autoriza trocar argumentos, relaxar reportLines, renomear steps, fabricar endgroup, reinterpretar log, alterar controlVerdict, mudar comando ou tentar alternativa.",
+      "source": "missingObservation.preservation"
+    },
+    {
+      "id": "JR-37-no-raw-log-operation",
+      "status": "PASS",
+      "detail": "Esta revisão leu somente código, metadata da API e projeções/wire públicos fechados retidos. Não buscou, guardou, publicou ou hasheou log bruto, mensagem real do erro, conteúdo do membro B9 ou operandos privados.",
+      "source": "methods; performed"
+    },
+    {
+      "id": "JR-38-next-scope-required",
+      "status": "PASS",
+      "detail": "Não foi editada fonte nem criado ref/run/rerun. O erro específico do reader e a causa de download B9 permanecem abertos; qualquer nova observação ou correção exige escopo congelado e revisão próprios.",
+      "source": "conclusion"
+    }
+  ],
+  "missingObservation": {
+    "status": "PROPOSED_INFORMATION_ONLY_REQUIRES_SEPARATE_FREEZE",
+    "provenCorrection": "NONE",
+    "reason": "A substep with generic OTHER cannot distinguish the explicit canonical guard from a post-call bookkeeping failure. The actual exception message was correctly not retained, so the current evidence cannot be retroactively enriched.",
+    "placement": "Only the single unchanged reportLines(job, log) call inside the CANONICAL_REPORT_LINES callback.",
+    "primary": "Latch the same original first failure before classification or persistence; classification/serialization/observer failure stays secondary; rethrow the same original exception.",
+    "population": "At most one new bound closed diagnostic observation for the first eligible callback exception. No log bytes, error text, stack, job name, snippets or new digest are emitted.",
+    "binding": "New diagnostic Q/run/attempt and the exact historical request/run/job/attempt already admitted. Do not bind an observation to another job or infer it from an absent record.",
+    "output": "Finite enum matching only an exact source-defined message built from the already retained job name, or UNCLASSIFIED. The callback catcher establishes its own origin; absent/partial observation is UNAVAILABLE, not proof of another cause.",
+    "proposedGuardEnum": [
+      "EMPTY_JOB_LOG",
+      "MISSING_SUCCESSFUL_RUN_TESTS_STEP",
+      "MISSING_RUN_TESTS_LOG",
+      "MISSING_RUN_TESTS_ENDGROUP",
+      "EMPTY_RUN_TESTS_OUTPUT",
+      "UNCLASSIFIED"
+    ],
+    "canonicalFunctionUnchanged": true,
+    "preservation": [
+      "Same job/log argument order and identities.",
+      "Same exact job-only --attempt command and original command limits.",
+      "No additional API/filesystem read, no alternative command and no product test rerun.",
+      "No log/exception digest, no copied message, no private control values.",
+      "No changed reportLines, requireTestJobs, preloadsControl or controlVerdict body.",
+      "No acceptance relaxation, synthetic log line/marker or case-count change.",
+      "No deadline extension, retry, unchecked new population or FIRST overwrite."
+    ],
+    "authorshipOrExecutionAuthorizedByThisReview": false,
+    "fullFutureScopeNeeded": "Root must decide the exact schema/record location, origin/availability semantics, population, lifecycle and inverse in a separate documentary freeze before source."
+  },
+  "historicalScope": {
+    "originalOperationalRunStillFailed": true,
+    "originalPreflightRunStillFailed": true,
+    "originalB57B8PassesNotRequalified": true,
+    "b9Qualified": false,
+    "b10Qualified": false,
+    "b11Qualified": false,
+    "full90BQualified": false,
+    "finalColdFreshRunsLaunched": false,
+    "productTestsRerun": false,
+    "originalBinaryEquivalenceEstablished": false,
+    "originalDebianFailureChanged": false,
+    "oldReaderFailuresBackfilled": false
+  },
+  "conclusions": {
+    "execution": "FAILURE",
+    "sourceVerification": "REPORTED_PASS_AND_CLOSED_EVIDENCE_CONSISTENT",
+    "cleanup": "AUTHENTICATED_CLEAN_WITH_COMPLETE_CLOSED_EVIDENCE",
+    "protocol": "COMPLETE_AND_VALID",
+    "reader": {
+      "signature": "CORRECT",
+      "ghLogCommand": "SUCCESS",
+      "frontier": "CANONICAL_REPORT_LINES",
+      "callbackOrigin": "NOT_PROVEN",
+      "specificGuard": "NOT_IDENTIFIED",
+      "canonicalVerdict": "NOT_REACHED",
+      "b8": "NOT_REACHED",
+      "patch": "NONE_PROVEN"
+    },
+    "b9": {
+      "frontier": "DOWNLOAD",
+      "code": "NETWORK_REJECTED",
+      "memberObservation": "NONE",
+      "networkCause": "NOT_IDENTIFIED"
+    },
+    "debian": {
+      "result": "MATCHES_ZERO_TYPE_MECHANISM_IN_THIS_OBSERVATION",
+      "guardRejectsObservedCurrentHeaders": true,
+      "assetAuthenticated": true,
+      "originalBinaryEquivalence": false,
+      "productQualification": false
+    },
+    "unresolved": [
+      "Exact canonical guard or post-call bookkeeping cause for reader OTHER.",
+      "HTTP/provider/redirect/transport cause of B9 NETWORK_REJECTED.",
+      "Binary equivalence with the original libarchive runtime; original failed run remains immutable."
+    ],
+    "next": "Root decides narrowly frozen follow-up scope. This review creates no executable change or rerun."
+  },
+  "methods": [
+    "Read-only GitHub API run-attempt/jobs/artifact metadata, independently bound to exact Q and job.",
+    "Full public JSON/wire rehash and independent own-JavaScript validation of canonical JSON/base64, closed schemas, field ranges, order, descriptors, caps and whole file bytes.",
+    "Read-only original/current caller and frozen canonical/helper source; source spans hashed as public code only.",
+    "Use of previously approved exact source/plan/tree identities; no product/helper compilation or evaluation.",
+    "No independent raw-log download: provenance of the retained closed wire is supplied by the root extraction/retention; its internal consistency and API binding were independently verified."
+  ],
+  "performed": {
+    "sourceEdited": false,
+    "executableAuthored": false,
+    "refCreated": false,
+    "runCreated": false,
+    "rerunRequested": false,
+    "productTestsExecuted": false,
+    "productOrHelperCodeExecuted": false,
+    "rawRuntimeLogReadStoredHashedOrPrinted": false,
+    "rawExceptionMessageReadStoredHashedOrPrinted": false,
+    "artifactZipDownloaded": false,
+    "artifactMetadataRead": true,
+    "closedPublicWireHashed": true,
+    "closedProjectionsHashed": true,
+    "publicSourceSpansHashed": true,
+    "privateValueDigestCreated": false,
+    "hostUsed": false
+  }
+}
