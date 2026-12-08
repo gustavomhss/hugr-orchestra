@@ -67,6 +67,8 @@ LR-14 tranche 1: [draft PR #1942](https://github.com/gustavomhss/hugr-orchestra/
 
 All six LR rows now have implementation tranches in isolated draft PRs; none is fully closed. Reconcile scoped PRs with the exact current parent before merge; no duplicate writes or blanket PASS. The sandbox chapter remains open in #1933.
 
+LR-13 tranche 1 Linux verification: [run 47966976539](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47966976539) passed 38 tests / 0 failures (4 files), including actual PTY timeout and output preservation. Omni control reports 9 spawns, zero delegated; [Guardrail](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47966967104/job/147143115164) and Atlas guard passed on `84a038a65a2f16624876ecadf33033b6c9df095b`. This is scoped evidence, not full process tree, background deadline, cancellation or native platform closure.
+
 ## Source and historical receipts
 
 - `modules/maestro/coordination/src/seats/{index,lucy,jimmy,live,patty,billy,rosie,frankie}.ts`; `seat-skills-module.ts` and `seat-skill-content.ts` in the parent directory; `packages/core/src/skill.ts` filters available skills by permission and session scope.
