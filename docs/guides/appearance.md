@@ -29,7 +29,7 @@ Profile and project images that fail to load return to the initial without chang
 
 ## Motion and scrolling
 
-Orchestra follows the operating system's reduced-motion preference. Tool counts remain readable during rapid updates; they show the final digit without animation when reduced motion is enabled. Keyboard scrolling also avoids smooth animation in that mode. An invisible custom scroll thumb does not intercept clicks, and on touch devices the thumb remains visible when content overflows.
+Orchestra follows the operating system's reduced-motion preference. Menus, popovers and hover cards appear without entrance or exit animation when that preference is enabled. In segmented controls, the arrow keys move focus in the visible reading direction and skip disabled options without changing the selection. Tool counts remain readable during rapid updates; they show the final digit without animation when reduced motion is enabled. Keyboard scrolling also avoids smooth animation in that mode. An invisible custom scroll thumb does not intercept clicks, and on touch devices the thumb remains visible when content overflows.
 
 ## Fonts
 

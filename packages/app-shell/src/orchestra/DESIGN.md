@@ -369,8 +369,14 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   and their sticky fades yield while a tab is keyboard-focused. Project and user avatars keep the
   original frame and return to a grapheme-aware initial if an image fails; the unread dot and its
   knockout use the inline-end corner in either direction. Progress rings and text reveals respect
-  reduced motion, while text shimmer remains legible with system forced colors.
-  No new global palette or shell material.
+  reduced motion, while text shimmer remains legible with system forced colors. Legacy context menus,
+  dropdowns, popovers and hover cards also disable entrance/exit animations under reduced motion.
+  Expanded context submenus retain their keyboard outline. Sticky list-header fades yield to focused descendants.
+  Read-only, invalid and disabled legacy fields keep their own interaction feedback; inline editing retains a visible
+  keyboard outline. Indeterminate progress follows the reading direction, with motion removed when requested.
+  Segmented arrow keys follow the visual direction, skip disabled options, and move focus without changing selection.
+  Desktop menus bound their width to the viewport, wrap translated labels and shortcut text, and use logical
+  spacing for submenu arrows and shortcut columns. No new global palette or shell material.
 - **Operational reading planes.** CI/CD, MCP, Schedule, Workspaces, Skills and Providers cards use a local
   mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
   existing card shadow. This keeps details legible over wallpaper, without changing Atlas or Relay canvas
@@ -383,6 +389,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   existing map geometry; labels, long source paths, evidence and saved-query controls use bounded reading
   columns and the shared emphasis face. Genesis and reading-library lists keep their source identity and
   selected filter distinguishable. Actions source tools and resource metadata use the same reading scale.
+  Source actions and long workflow labels remain contained, including in compact views; job inspector metadata
+  uses bounded label columns so the recorded value remains readable.
   Relay receipts, findings, authoring disclosures and key/value tables keep readable titles, wrapped
   evidence and tabular numbers. Empty editor columns use a quiet solid border instead of a dashed frame.
   Dock's native view geometry remains unchanged; menu text, error copy and field carets follow the
@@ -396,7 +404,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Board reading.** Lane counts and receipts use tabular figures. Project tiles may shrink below 280px in narrow
   containers, while issue headers and actions retain wrapping labels. The issue action menu uses the shared
   popover elevation and a bounded scroll region. Execution totals use xl emphasis; discussion dates, excerpts
-  and document tables remain subordinate to the author's identity and content.
+  and document tables remain subordinate to the author's identity and content. Discussion metadata wraps,
+  budget amounts keep a bounded column, proof and settings fields do not expand their containing sheets,
+  and execution tabs wrap long labels without pushing the issue panel beyond its available width.
 - **Flight Engineer.** Selected meeting navigation is emphasized without new colors. Permission options keep a
   clear selected/disabled distinction, elapsed time and audio readings use tabular figures, and destructive
   recovery confirmation uses a quiet inset frame distinct from routine actions. Long settings and receipt values
