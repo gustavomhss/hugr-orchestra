@@ -1,0 +1,157 @@
+{
+  "scope": "Focused additional historical branch root .atlas search. Branch names are moving refs; directory entry Git hashes are retained. Not an exhaustive branch or device search.",
+  "rows": [
+    {
+      "ref": "snapshot-genesis-20261109",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    },
+    {
+      "ref": "genesis-checkpoints",
+      "state": "UNAVAILABLE",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "ref": "genesis-claim-staging",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    },
+    {
+      "ref": "genesis-facts-contract",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    },
+    {
+      "ref": "genesis-realdata-eval",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    },
+    {
+      "ref": "genesis-staged-metrics",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    },
+    {
+      "ref": "genesis-landing",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    },
+    {
+      "ref": "atlas-genesis-ledger",
+      "state": "READ",
+      "children": [
+        {
+          "name": "members",
+          "type": "dir",
+          "sha": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+          "size": 0
+        },
+        {
+          "name": "project",
+          "type": "dir",
+          "sha": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+          "size": 0
+        }
+      ],
+      "nativeProjection": [],
+      "cas": false,
+      "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2"
+    }
+  ]
+}
