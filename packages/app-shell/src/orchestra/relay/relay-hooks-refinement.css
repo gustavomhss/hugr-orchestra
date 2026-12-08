@@ -218,6 +218,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
 }
 .hk-order li {
   display: flex;
@@ -227,6 +229,7 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-raised);
+  min-inline-size: 0;
 }
 .hk-order li:focus-within {
   border-color: var(--mx-rim);
@@ -235,6 +238,8 @@
   min-inline-size: 20px;
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
+  flex: none;
+  font-variant-numeric: tabular-nums;
 }
 .hk-order-name {
   flex: 1;
@@ -267,6 +272,7 @@
   align-items: flex-start;
   gap: 10px;
   margin-block-end: 18px;
+  min-inline-size: 0;
 }
 .hk-activity-hook {
   min-inline-size: min(180px, 100%);
@@ -299,10 +305,14 @@
 }
 .hk-activity-time {
   white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .hk-session-link {
   display: block;
   margin-block-start: 4px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 .hk-activity-row .wf-actions {
   align-self: start;
@@ -327,11 +337,12 @@
 }
 .hk-test-result {
   margin-block-start: 6px;
-  padding: 18px;
+  padding: clamp(12px, 3cqi, 18px);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-raised);
   box-shadow: var(--mx-card-shadow);
+  min-inline-size: 0;
 }
 .hk-test-result-head {
   display: flex;
@@ -381,6 +392,7 @@
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
+  flex-wrap: wrap;
 }
 .hk-test-node {
   overflow-wrap: anywhere;
@@ -406,9 +418,11 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
+  min-inline-size: 0;
 }
 .hk-test-message h3 {
   margin: 0 0 6px;
+  overflow-wrap: anywhere;
 }
 .hk-test-message p {
   margin: 0;
@@ -484,3 +498,8 @@
     inline-size: 100%;
   }
 }
+
+/* Local simulation evidence is readable without changing its result or status. */
+.hk-test-path { min-inline-size: 0; }
+.hk-test-result-head > div { flex: 1; }
+.hk-order .mx-btn { flex: none; }

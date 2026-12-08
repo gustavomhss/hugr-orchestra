@@ -222,7 +222,7 @@ export function Receipt(props: {
           <Show when={!external()}> · {copy.t("orchestra.workflows.receipt.budgetMeta", { count: budget() })}</Show>
         </span>
       </div>
-      <div class="mx-table wf-steps">
+      <div class="mx-table wf-steps" role="region" tabindex="0" aria-label={copy.t("orchestra.workflows.receipt.steps")}>
         <div class="mx-row wf-steps-head" aria-hidden="true">
           <span />
           <span>{copy.t("orchestra.workflows.receipt.head.step")}</span>
