@@ -1,0 +1,339 @@
+{
+  "format": 1,
+  "kind": "backend-navigation-v4-root-source-review",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_SOURCE_PENDING_FINAL_LIVE_ADMISSION_AND_LINUX_EXECUTION",
+  "sourceFreeze": {
+    "commit": "2b1da80085f251ba16620dede884cd039426b825",
+    "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+    "companion": {
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+      "bytes": 18482,
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+    }
+  },
+  "approvedSource": {
+    "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "freezeReview": "4d1c26c3e1da92040d96459c8c49c4c527a4158b",
+    "sourceReview": "ff5ae695f07056b8266550cc396016005c9fcfbe"
+  },
+  "runtime": {
+    "commit": "4c551242897d15f924d8e86353b4c72dc614ed54",
+    "tree": "82f632d3f6a37c4231479e981369c28a9385725b",
+    "parents": [
+      "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+    ],
+    "branch": "modular-backend-navigation",
+    "branchStateNotRecheckedByAuthor": true,
+    "onlyWriter": {
+      "path": ".github/workflows/modular-backend-navigation.yml",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 195177,
+      "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+      "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+    },
+    "sourceInverseTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+  },
+  "sourceBodies": {
+    "controller": {
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+    },
+    "config": {
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    "workflow": {
+      "path": ".github/workflows/modular-backend-navigation.yml",
+      "mode": "100644",
+      "status": "added",
+      "bytes": 195177,
+      "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+      "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+    }
+  },
+  "independentReview": {
+    "file": "review-backend-navigation-v4-independent.json",
+    "blob": "3c8d14431b76446b0fde9e22fab956dfeb8c13d8",
+    "bytes": 35527,
+    "sha256": "a358eee65ef49dc40932d1f49376df576e899c5cb1779c01076f05b00c51ea13",
+    "carrier": "6351d121692c83a8ee35286c1d703ec8a178ca2a",
+    "tree": "8bfb16fe46ee9d9ee27f104e955f0f7233b2a9c4",
+    "passedChecks": 32,
+    "findings": 0
+  },
+  "rootMetadataProof": {
+    "stepProof": [
+      {
+        "id": "owner",
+        "current": {
+          "bytes": 4579,
+          "sha256": "0dae76f94b2f9863496251d946f257c40711fdec29704b087454912fbf88dc6d",
+          "blob": "e6f5e15acde88df289ae5ee2452015e0bec47b68"
+        },
+        "inverse": {
+          "bytes": 4579,
+          "sha256": "3462ed29116343c3e4de0f2b239ba8a13fcf850b8843bea911fb1e722d68fc01",
+          "blob": "9e211bfed4debadb508756057d5900557f592699"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_000",
+        "current": {
+          "bytes": 15939,
+          "sha256": "4dca099afc6137fadb816bc1f7b1f860c4fabfcdf45c65b6e76faef7fff30cb9",
+          "blob": "e05d162142b7fdf677756e09ba7af0964089a29c"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "9f54eaa656a07b211f82be1634f3935e070290901af37c4646fe9daf0027c2af",
+          "blob": "02ee84d61e718bdaa59e23d668e587272e61ad8a"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_001",
+        "current": {
+          "bytes": 15939,
+          "sha256": "d6eee91fb0c8f1f43eba938875466e3b350cc2f29d2ab67be3c040790b260d44",
+          "blob": "b01b6db770e390eae6718739b6ee05b880785180"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "66b02d69e6798721bd79f0eb6f38e8db3982cdacdd04b434b0343572a7d8595c",
+          "blob": "7dedb17ea2d64d76e5ec807122f057468e4592a4"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_002",
+        "current": {
+          "bytes": 15939,
+          "sha256": "f5c2c1e0ad861a5f0e6b44886b6a7de5649cf8359f293016d7315ed55be4422a",
+          "blob": "16e8cf95e6cd52a1a45ae5759bdb0dd51e6c583e"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "02f147b39eff9dcbc6ca9fa63b6bce3c2a87005d428ff02b64881d93406b954a",
+          "blob": "c9555d78f047ab12a8722cb750aafcb306b737ff"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_003",
+        "current": {
+          "bytes": 15939,
+          "sha256": "a57e7aa19966e092b431e4289fe1864ff443fa773f3e098c93d11e24c63d8740",
+          "blob": "ea95b70edcb9bc6769c480aef3a4a04c542cb7aa"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "9c5eded8cce5c847f4cc93a59b7a597f41170215e8e6e87768ad4a2bf66d8c3a",
+          "blob": "447a75847e2e9190a25c74618ab7df37991be23e"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_004",
+        "current": {
+          "bytes": 15939,
+          "sha256": "3af1812f1bf23ef92699e433c61f5a517003340536f74d18c160b0f5661fd0b2",
+          "blob": "d936fcff3dc9a1a7d6e5c744319426dc0c507914"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "ec5be4a9c8d5386802598492dfa962d094c657e54e7ce895a8a9d2a46f29280e",
+          "blob": "7ea5ccd2bec3d4a83fb60d5a90a7c559b340404a"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_005",
+        "current": {
+          "bytes": 15939,
+          "sha256": "73eb0051389dc95760f51167d27d2071442b4873d4bff398239dc0a549a31e93",
+          "blob": "892b95d8ffba63a66367e7420f79a9361e1138dd"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "3a7ecbe26966de5a7c7d3158d1bc8d06d5da8e981930dafb3ecc385da4fe43b5",
+          "blob": "acefe3f344c4ec76cf8647413ebfd906a1824d25"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_006",
+        "current": {
+          "bytes": 15939,
+          "sha256": "d8de4b247e6aebcfa399691048f9c3e08622195eaec36dffe1c281d55999d934",
+          "blob": "6fbc03c34a057e44ebb736b41344004291948aac"
+        },
+        "inverse": {
+          "bytes": 15939,
+          "sha256": "67de134c88d7018b79556b08c24ce090bfba6d2249271c0c33c82b7bb8d2447b",
+          "blob": "5d300215b549002d798a8722307b4b3d60c28719"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_controller_part_007",
+        "current": {
+          "bytes": 12391,
+          "sha256": "3e91efdbd4d817f9dad5701f966119b45ad5c61250b157850bc6b023b53caa82",
+          "blob": "ea7899fe129dac69f0594996a84db38dc451600d"
+        },
+        "inverse": {
+          "bytes": 12391,
+          "sha256": "666a5c24f8b3d1e445fcfa8391cc5e298d341e05d9305d12dad3618070ecc1c4",
+          "blob": "1008c643ce2062b0fbd78612aa886538c485f54b"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_config_part_000",
+        "current": {
+          "bytes": 15931,
+          "sha256": "43153dbb9d56a74edb583b53ebeea825fd016b12a6b8ca76c00d628832de2579",
+          "blob": "b9252c8169be45cadaf8a142ddc74c9279349f64"
+        },
+        "inverse": {
+          "bytes": 15931,
+          "sha256": "6393f94c529097e84e9aecae7618cd14e7fe871aa74ab8ed4adf2fdf791e6f1f",
+          "blob": "5de436b834b1343ef6955df1d808c6d46281a728"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "part_config_part_001",
+        "current": {
+          "bytes": 8943,
+          "sha256": "a02a8cec9e467fae3159666051e99f2b26bf1d101e26026e9ba25bc5b49d4947",
+          "blob": "a6633f78c5e462d043f2c52984f333215293e4ae"
+        },
+        "inverse": {
+          "bytes": 8943,
+          "sha256": "423a9827bd58b4551b1b17cc9c11e19c5a8fd245b0fe1de65c0e356500ec691b",
+          "blob": "9e487950909c94db915c8770d45f8fe655d6caef"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "assemble",
+        "current": {
+          "bytes": 4377,
+          "sha256": "09e848fb4041901c050c64b1ba2e90437a6d7a99a77046568d9fdd012889f97a",
+          "blob": "0da1e74408469052d5f72ac605171ac10376c035"
+        },
+        "inverse": {
+          "bytes": 4377,
+          "sha256": "818b31054d014b7569f90132228a23c5f05c36627e16c37ce51bd72d1cd71d9f",
+          "blob": "d40e0b2776e9bcc917f9fba9624838e8b487fb75"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "producer",
+        "current": {
+          "bytes": 1261,
+          "sha256": "39bce82c91d34f58194227179d68d33aa6a8f96e0aaba99e9ce6c5686890a040",
+          "blob": "a088f5ab132c3d0a3473edd282170e293799a17f"
+        },
+        "inverse": {
+          "bytes": 1261,
+          "sha256": "5bd50d97af95281871c00b5e1c2e12f6be80ba55c423014fc7bf9b5f9c0a8369",
+          "blob": "f28f70a56044a51be027959f94cd8abb47d2b0a3"
+        },
+        "identityOnly": true
+      },
+      {
+        "id": "finalize",
+        "current": {
+          "bytes": 16981,
+          "sha256": "6dd29cfb19bf2d50c1f9708052d351dd12784a540eea512e66196d6561660890",
+          "blob": "b031bae7d829f75cbb9501b175a83add21cee9d3"
+        },
+        "inverse": {
+          "bytes": 5832,
+          "sha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d",
+          "blob": "365473567aa7ed61f9d4bce95998ef2d25453d7d"
+        },
+        "identityOnly": false
+      }
+    ],
+    "controllerInverse": {
+      "bytes": 69338,
+      "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd",
+      "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52"
+    },
+    "workflowInverse": {
+      "bytes": 181488,
+      "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a",
+      "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219"
+    },
+    "wholeTreeInverse": {
+      "actual": "82f632d3f6a37c4231479e981369c28a9385725b",
+      "inverse": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "workflows": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+      "github": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd"
+    },
+    "payloadParts": 10,
+    "maxRunBytes": 16981,
+    "sourceExecuted": false
+  },
+  "semanticReview": {
+    "completedBeforeSessionReset": true,
+    "completeNewFinalizerRead": true,
+    "controllerChangedLineAndEntrypointRead": true,
+    "allOtherControllerBytesFromReviewedV3": true,
+    "refetchedWholeSourceIdentitiesAfterReset": true,
+    "independentPayloadAndWorkflowAndTreeInversesRepeatedAfterReset": true,
+    "preparationDeadline": "D-15",
+    "cleanupDeadline": "D-5",
+    "projectionDeadline": "D",
+    "effectiveDeadline": "min(owner.started + 360, bootstrap.started + 55)",
+    "initialPreparationSeconds": 40,
+    "ownershipBeforeCleanup": "Exact directory/marker/plan/controller/config identities; before authentication the closed failure record never deletes or restores.",
+    "fallback": "Already-defined credential-free independent fallback handles post-auth preparation, compile, own and state failures. It preserves validated FIRST, only handles journal-bound processes, restores the armed original README and removes only known owned temporary files. Unknown populations are retained; fallback emits FAILED only.",
+    "normalExit": "A complete authenticated controller exit 0/1, its matching result and deadline are required to avoid repeated cleanup.",
+    "gateIncludesCancelled": true,
+    "readmeOnlyMutation": true,
+    "gitMetadataOnlyVerifiedNotRepaired": true,
+    "noBroadenedBudgetsOrCommands": true
+  },
+  "frozenCounts": {
+    "sourceInputs": 45,
+    "workspaceAliases": 34
+  },
+  "limits": {
+    "wholeSeconds": 360,
+    "finalizerReserveSeconds": 60,
+    "commandSeconds": 90,
+    "combinedCommandBytes": 1048576,
+    "readmeBytes": 65536,
+    "publicBytes": 131072,
+    "wireBytes": 262144,
+    "frameBytes": 6144,
+    "framePayloadBytes": 4096,
+    "apiSeconds": 45,
+    "apiRequestSeconds": 15,
+    "apiResponseBytes": 1048576,
+    "bookkeepingSeconds": 3,
+    "cleanupSeconds": 10,
+    "projectionSeconds": 5,
+    "finalizerInternalSeconds": 55
+  },
+  "priorBlockedVersionsPreserved": [
+    1,
+    2,
+    3
+  ],
+  "runtimeExecuted": false,
+  "generatedReadmeAvailable": false,
+  "productRefMoved": false,
+  "globalQualification": false
+}

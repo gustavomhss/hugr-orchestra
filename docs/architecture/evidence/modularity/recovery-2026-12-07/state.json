@@ -66,7 +66,13 @@
     "localExecutor": "offline",
     "repositoryAccess": "GitHub MCP",
     "productExecution": "Linux GitHub Actions only",
-    "latestDiskJournalUpdated": false
+    "latestDiskJournalUpdated": false,
+    "lastTemporarySessionReset": {
+      "recoveredFromEvidenceCommit": "c743f670857b88f83f588bb05ebaa40b56544ff8",
+      "evidenceDirectoryAndManifestReverified": true,
+      "sourceBodiesRefetchedByImmutableIdentity": true,
+      "hostProbe": false
+    }
   },
   "proposalB": {
     "commit": "0e93a454313ed33d89ed390d1eb6eea100a3b43f",
@@ -1521,7 +1527,7 @@
     "finalWorkflowControlsUnchanged": 66
   },
   "backendNavigation": {
-    "status": "SOURCE_CORRECTION_APPROVED_LINUX_PRODUCER_AUTHORSHIP_IN_PROGRESS",
+    "status": "SOURCE_APPROVED_PRODUCER_V4_READY_FOR_LINUX",
     "proposal": {
       "bytes": 6890,
       "sha256": "00bdcb908c6d663a19a113097387232c2eee8dd031d6a56ce6e364e807691026",
@@ -1603,7 +1609,7 @@
       "blob": "3a80d558dcaff3d111b0c2ab856559f3462081b3",
       "status": "FIRST_BACKEND_PRODUCER_CONTROLLER_REVIEW_BLOCKED"
     },
-    "producerStatus": "V3_SOURCE_REVIEW_BLOCKED_ONE_PREPARATION_RESERVE_FINDING_V4_PENDING",
+    "producerStatus": "V4_ROOT_AND_INDEPENDENT_SOURCE_REVIEWS_APPROVED_RUNTIME_NOT_RUN",
     "producerSecondControllerReview": {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-root.json",
       "bytes": 7800,
@@ -1665,6 +1671,40 @@
       "sha256": "62df2e85f25dd82b1917030ec596fe66128261618f7e664259afebd689f1e0e0",
       "positiveChecks": 28,
       "blockingFindings": 1
+    },
+    "producerFourthQualification": {
+      "commit": "4c551242897d15f924d8e86353b4c72dc614ed54",
+      "tree": "82f632d3f6a37c4231479e981369c28a9385725b",
+      "parents": [
+        "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+      ],
+      "branch": "modular-backend-navigation",
+      "branchStateNotRecheckedByAuthor": true,
+      "onlyWriter": {
+        "path": ".github/workflows/modular-backend-navigation.yml",
+        "mode": "100644",
+        "status": "added",
+        "bytes": 195177,
+        "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+        "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+      },
+      "sourceInverseTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "producerFourthRootReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v4-root.json",
+      "bytes": 12418,
+      "sha256": "95e34dc96d18a62210f9c8d01dd3ff799bfa6db091658089cbe6e475ecd5e809",
+      "blob": "c74c980720cd2f2d332729fbaa5d03002624b9fd"
+    },
+    "producerFourthIndependentReview": {
+      "file": "review-backend-navigation-v4-independent.json",
+      "blob": "3c8d14431b76446b0fde9e22fab956dfeb8c13d8",
+      "bytes": 35527,
+      "sha256": "a358eee65ef49dc40932d1f49376df576e899c5cb1779c01076f05b00c51ea13",
+      "carrier": "6351d121692c83a8ee35286c1d703ec8a178ca2a",
+      "tree": "8bfb16fe46ee9d9ee27f104e955f0f7233b2a9c4",
+      "passedChecks": 32,
+      "findings": 0
     }
   },
   "incomingDevPending": {

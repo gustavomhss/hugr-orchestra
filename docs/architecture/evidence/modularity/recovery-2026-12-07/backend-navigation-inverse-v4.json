@@ -1,0 +1,436 @@
+{
+  "format": 1,
+  "version": 4,
+  "status": "V4_SOURCE_INVERSES_VERIFIED_NO_RUNTIME_EXECUTION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "runtimeCommit": "4c551242897d15f924d8e86353b4c72dc614ed54",
+  "runtimeTree": "82f632d3f6a37c4231479e981369c28a9385725b",
+  "sourceCommit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+  "sourceTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+  "workflowPath": ".github/workflows/modular-backend-navigation.yml",
+  "workflow": {
+    "bytes": 195177,
+    "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+    "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+  },
+  "productTreeInverse": {
+    "operation": "Remove the sole added workflow path from Q; retain every other entry unchanged.",
+    "actualGitTreeCreated": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "equalsFrozenR": true,
+    "onlyWriterPath": ".github/workflows/modular-backend-navigation.yml",
+    "mode": "100644"
+  },
+  "previousVersion": {
+    "runtime": {
+      "commit": "c08f321ee1ad7cfd41690433e864531d2b695f71",
+      "tree": "945e7119b4dc4a78d5bc469d89edda52c600a8ad",
+      "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "workflow": {
+        "bytes": 181488,
+        "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a",
+        "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219"
+      }
+    },
+    "controller": {
+      "bytes": 69338,
+      "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd",
+      "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52"
+    },
+    "config": {
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    "workflow": {
+      "bytes": 181488,
+      "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a",
+      "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219"
+    },
+    "carrier": "fefb6ccd79f92a011ba981d855470c73b3eb64fe"
+  },
+  "controllerRevisionInverse": {
+    "operation": "Replace exactly one current literal with its preceding V3 literal.",
+    "from": "        arm(FINALIZER_CLOCK[\"deadline\"] - 15, \"FINALIZER_BOOTSTRAP_DEADLINE\")",
+    "to": "        arm(FINALIZER_CLOCK[\"deadline\"] - 5, \"FINALIZER_BOOTSTRAP_DEADLINE\")",
+    "occurrences": 1,
+    "result": {
+      "bytes": 69338,
+      "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd",
+      "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52"
+    },
+    "wholeBytesEqual": true,
+    "allOtherControllerBytesIdentical": true
+  },
+  "configRevisionInverse": {
+    "operation": "Identity; V4 config is byte identical to V3.",
+    "result": {
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    "wholeBytesEqual": true
+  },
+  "workflowRevisionInverse": {
+    "operation": "Regenerate old payload bindings from the inverse controller and unchanged config, then restore only the previous finalize run literal.",
+    "partBytes": 9000,
+    "previousPlan": {
+      "controller": {
+        "bytes": 69338,
+        "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd",
+        "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52"
+      },
+      "config": {
+        "bytes": 12758,
+        "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+        "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+      },
+      "pieces": [
+        {
+          "name": "controller.part-000",
+          "bytes": 9000,
+          "sha256": "136b32c00d77f8980f6e1002f3f3f364c0768b00b38c626554dc513dcc5db379"
+        },
+        {
+          "name": "controller.part-001",
+          "bytes": 9000,
+          "sha256": "819ea0a18a871afff0fdec85a00962152d30bc9e0fbb45a21a583acb5a8ee7c0"
+        },
+        {
+          "name": "controller.part-002",
+          "bytes": 9000,
+          "sha256": "b2dd195047b2bf87159de69aa06b5303c0695ca38791ac4dba30d0dc9c00b7a7"
+        },
+        {
+          "name": "controller.part-003",
+          "bytes": 9000,
+          "sha256": "6cb410393f10bf1b3afc9420613c1bc7d49fd2a06f0079585cf0430a550ab89b"
+        },
+        {
+          "name": "controller.part-004",
+          "bytes": 9000,
+          "sha256": "aaed2061b245975fecf0910e869c9b5cd40d60a7a7a52ae04a77f5b226bca172"
+        },
+        {
+          "name": "controller.part-005",
+          "bytes": 9000,
+          "sha256": "e85efdcbfdef6ccf426e400a7b95bf5a46a904d469211750e5d7c510fde11532"
+        },
+        {
+          "name": "controller.part-006",
+          "bytes": 9000,
+          "sha256": "a7ea85dcb535001d08bd05539648c6ab8f24a4b4c742f2dd09cdbd94f9731940"
+        },
+        {
+          "name": "controller.part-007",
+          "bytes": 6338,
+          "sha256": "68d38a27a91b7613eb1934e0643927fb86b86405a9a8b72707ba3b63806f8b94"
+        },
+        {
+          "name": "config.part-000",
+          "bytes": 9000,
+          "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683"
+        },
+        {
+          "name": "config.part-001",
+          "bytes": 3758,
+          "sha256": "e74b54724341b54a5532ac728307408810952e621368a5766b1e3256988ba771"
+        }
+      ]
+    },
+    "currentPlan": {
+      "controller": {
+        "bytes": 69339,
+        "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+        "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+      },
+      "config": {
+        "bytes": 12758,
+        "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+        "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+      },
+      "pieces": [
+        {
+          "name": "controller.part-000",
+          "bytes": 9000,
+          "sha256": "1a4a6f553cb6decd59398fc824d4ee52c50737871bc2de09eed8e5ce889152d2"
+        },
+        {
+          "name": "controller.part-001",
+          "bytes": 9000,
+          "sha256": "57bfc6c01393cd1f9094e031b905d814428fe49fee502012c1a78dfbf807de9b"
+        },
+        {
+          "name": "controller.part-002",
+          "bytes": 9000,
+          "sha256": "7bd0dd9cd57db1f7ed3c18032def4f2f7fb9b9883e96ded59bf317a587579916"
+        },
+        {
+          "name": "controller.part-003",
+          "bytes": 9000,
+          "sha256": "c3e19a1e084c9bfdccdee787d41b12d58b80f4d1bc05373aa82100386b330b7a"
+        },
+        {
+          "name": "controller.part-004",
+          "bytes": 9000,
+          "sha256": "178e4acbab1ed5aa2b7f3f2f2a6c0867631a33324fda9ffcf8c33c487e2de206"
+        },
+        {
+          "name": "controller.part-005",
+          "bytes": 9000,
+          "sha256": "e28e1b02dcfb8b037b339b9442b4a0baa6dff7deb9b7b5be2819353563d3f4ba"
+        },
+        {
+          "name": "controller.part-006",
+          "bytes": 9000,
+          "sha256": "0358445d8be0665394249123646c436cb95608cc91f24d7271aee00cfe343a63"
+        },
+        {
+          "name": "controller.part-007",
+          "bytes": 6339,
+          "sha256": "a18b1f4aa4b8c011b1d6514aebe7c092c42d5545db6869b906565ac874a55e14"
+        },
+        {
+          "name": "config.part-000",
+          "bytes": 9000,
+          "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683"
+        },
+        {
+          "name": "config.part-001",
+          "bytes": 3758,
+          "sha256": "e74b54724341b54a5532ac728307408810952e621368a5766b1e3256988ba771"
+        }
+      ]
+    },
+    "previousPlanSha256": "ad7f8b8213062d4b37b8c4d91798c94fbacddd8a6949c97ce41d063d2c06c4f9",
+    "currentPlanSha256": "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377",
+    "steps": [
+      "UTF-8 encode the restored controller and unchanged config, split each into ordered 9000-byte parts, and encode each part using canonical base64.",
+      "Reconstruct the sorted compact JSON plan and verify the whole previous plan SHA-256.",
+      "For each of the thirteen non-finalize run literals, rebind the exact JSON-quoted canonical plan, plan SHA-256, whole controller SHA-256 and byte count, per-part SHA-256 values and literal DATA base64 values from current to previous identities.",
+      "Replace the complete finalize run literal with the base64-decoded previousFinalizerLiteralBase64 below; decode as UTF-8 only after verifying its byte identity.",
+      "Retain the entire YAML outside those fourteen run literals byte for byte, including the owner success/failure/cancelled gate.",
+      "Verify the resulting whole workflow identity against V3. The author also replaced all fourteen entire run literals with their V3 counterparts and obtained exactly the same workflow bytes."
+    ],
+    "previousFinalizerLiteralBase64": "cHl0aG9uMyAtSSAtQiAtIDw8J1BZJwppbXBvcnQgdGltZQpGSU5BTElaRVJfU1RBUlRFRCA9IHRpbWUubW9ub3RvbmljKCkKaW1wb3J0IHNpZ25hbAoKZGVmIGJvb3RzdHJhcF9zdG9wKF9udW1iZXIsIF9mcmFtZSk6CiAgICByYWlzZSBSdW50aW1lRXJyb3IoIkZJTkFMSVpFUl9MT0NBTF9ERUFETElORSIpCgpzaWduYWwuc2lnbmFsKHNpZ25hbC5TSUdBTFJNLCBib290c3RyYXBfc3RvcCkKc2lnbmFsLnNpZ25hbChzaWduYWwuU0lHVEVSTSwgYm9vdHN0cmFwX3N0b3ApCnNpZ25hbC5zaWduYWwoc2lnbmFsLlNJR0lOVCwgYm9vdHN0cmFwX3N0b3ApCnNpZ25hbC5zZXRpdGltZXIoc2lnbmFsLklUSU1FUl9SRUFMLCBtYXgoMC4wMDEsIEZJTkFMSVpFUl9TVEFSVEVEICsgNTUgLSB0aW1lLm1vbm90b25pYygpKSkKCmltcG9ydCBiYXNlNjQKaW1wb3J0IGhhc2hsaWIKaW1wb3J0IGpzb24KaW1wb3J0IG1hdGgKaW1wb3J0IG9zCmltcG9ydCBwYXRobGliCmltcG9ydCBzaWduYWwKaW1wb3J0IHN0YXQKaW1wb3J0IHN5cwppbXBvcnQgdGltZQoKUExBTl9TSEEgPSAiYWQ3ZjhiODIxMzA2MmQ0YjM3YjhjNGQ5MTc5OGM5NGZiYWNkZGQ4YTY5NDljOTdjZTQxZDA2M2QyYzA2YzRmOSIKCmRlZiBzdG9wKF9udW1iZXIsIF9mcmFtZSk6CiAgICByYWlzZSBSdW50aW1lRXJyb3IoIkZJTkFMSVpBVElPTl9ERUFETElORSIpCgpkZWYgdW5pcXVlKHBhaXJzKToKICAgIHZhbHVlID0ge30KICAgIGZvciBrZXksIGl0ZW0gaW4gcGFpcnM6CiAgICAgICAgaWYga2V5IGluIHZhbHVlOgogICAgICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoIk9XTkVSX0RVUExJQ0FURV9LRVkiKQogICAgICAgIHZhbHVlW2tleV0gPSBpdGVtCiAgICByZXR1cm4gdmFsdWUKCmRlZiByZWFkX3JlZ3VsYXIocGF0aCwgY2FwKToKICAgIGZkID0gb3Mub3BlbihwYXRoLCBvcy5PX1JET05MWSB8IG9zLk9fTk9GT0xMT1cgfCBvcy5PX05PTkJMT0NLKQogICAgdHJ5OgogICAgICAgIGluZm8gPSBvcy5mc3RhdChmZCkKICAgICAgICBpZiBub3Qgc3RhdC5TX0lTUkVHKGluZm8uc3RfbW9kZSkgb3IgaW5mby5zdF9ubGluayAhPSAxIG9yIGluZm8uc3Rfc2l6ZSA+IGNhcDoKICAgICAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJPV05FRF9GSUxFX1RZUEUiKQogICAgICAgIHJhdyA9IGIiIgogICAgICAgIHdoaWxlIGxlbihyYXcpIDw9IGNhcDoKICAgICAgICAgICAgcGFydCA9IG9zLnJlYWQoZmQsIG1pbig2NTUzNiwgY2FwICsgMSAtIGxlbihyYXcpKSkKICAgICAgICAgICAgaWYgbm90IHBhcnQ6CiAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICByYXcgKz0gcGFydAogICAgICAgIGlmIGxlbihyYXcpID4gY2FwIG9yIGxlbihyYXcpICE9IGluZm8uc3Rfc2l6ZToKICAgICAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJPV05FRF9GSUxFX1NJWkUiKQogICAgICAgIHJldHVybiByYXcKICAgIGZpbmFsbHk6CiAgICAgICAgb3MuY2xvc2UoZmQpCgpydW4gPSBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1JVTl9JRCIsICIiKQphdHRlbXB0ID0gb3MuZW52aXJvbi5nZXQoIkdJVEhVQl9SVU5fQVRURU1QVCIsICIiKQpoZWFkID0gb3MuZW52aXJvbi5nZXQoIkdJVEhVQl9TSEEiLCAiIikKaWYgbm90IHJ1bi5pc2RpZ2l0KCkgb3IgaW50KHJ1bikgPD0gMCBvciBhdHRlbXB0ICE9ICIxIiBvciBsZW4oaGVhZCkgIT0gNDA6CiAgICByYWlzZSBSdW50aW1lRXJyb3IoIlJVTl9JREVOVElUWSIpCnRlbXAgPSBwYXRobGliLlBhdGgob3MuZW52aXJvblsiUlVOTkVSX1RFTVAiXSkucmVzb2x2ZShzdHJpY3Q9VHJ1ZSkKb3duZWQgPSB0ZW1wIC8gKCJiYWNrZW5kLW5hdmlnYXRpb24tIiArIHJ1biArICItIiArIGF0dGVtcHQpCmlmIG5vdCBvd25lZC5pc19kaXIoKSBvciBvd25lZC5pc19zeW1saW5rKCkgb3Igc3RhdC5TX0lNT0RFKG93bmVkLnN0YXQoKS5zdF9tb2RlKSAhPSAwbzcwMDoKICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigiT1dORURfRElSRUNUT1JZIikKb3duZXIgPSBqc29uLmxvYWRzKHJlYWRfcmVndWxhcihvd25lZCAvICJvd25lci5qc29uIiwgMzI3NjgpLmRlY29kZSgidXRmLTgiKSwgb2JqZWN0X3BhaXJzX2hvb2s9dW5pcXVlKQppZiBzZXQob3duZXIpICE9IHsic2NoZW1hVmVyc2lvbiIsInJlcG9zaXRvcnkiLCJzb3VyY2UiLCJmcmVlemUiLCJoZWFkIiwicnVuIiwiYXR0ZW1wdCIsInN0YXJ0ZWQiLCJkZWFkbGluZSIsInBsYW4ifToKICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigiT1dORVJfU0NIRU1BIikKaWYgbm90IChvd25lclsic2NoZW1hVmVyc2lvbiJdID09IDEgYW5kIG93bmVyWyJyZXBvc2l0b3J5Il0gPT0gImd1c3Rhdm9taHNzL2h1Z3Itb3JjaGVzdHJhIgogICAgICAgIGFuZCBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1JFUE9TSVRPUlkiKSA9PSBvd25lclsicmVwb3NpdG9yeSJdCiAgICAgICAgYW5kIG93bmVyWyJzb3VyY2UiXSA9PSAiYTU3OGM4ZmExMWQ5ZDJhZDEwNTUxOGM5NjJkZjFkY2NmZTQzNWY4NyIKICAgICAgICBhbmQgb3duZXJbImZyZWV6ZSJdID09ICIyYjFkYTgwMDg1ZjI1MWJhMTY2MjBkZWRlODg0Y2QwMzk0MjZiODI1IgogICAgICAgIGFuZCBvd25lclsiaGVhZCJdID09IGhlYWQgYW5kIG93bmVyWyJydW4iXSA9PSBpbnQocnVuKSBhbmQgb3duZXJbImF0dGVtcHQiXSA9PSAxKToKICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigiT1dORVJfSURFTlRJVFkiKQpjbG9jayA9IG93bmVyWyJzdGFydGVkIl0KZGVhZGxpbmUgPSBvd25lclsiZGVhZGxpbmUiXQppZiBub3QgKHR5cGUoY2xvY2spIGluIChpbnQsIGZsb2F0KSBhbmQgdHlwZShkZWFkbGluZSkgaW4gKGludCwgZmxvYXQpCiAgICAgICAgYW5kIG1hdGguaXNmaW5pdGUoY2xvY2spIGFuZCBtYXRoLmlzZmluaXRlKGRlYWRsaW5lKSBhbmQgMCA8IGNsb2NrIDw9IHRpbWUubW9ub3RvbmljKCkKICAgICAgICBhbmQgZGVhZGxpbmUgPT0gY2xvY2sgKyAzNjAgYW5kIHRpbWUubW9ub3RvbmljKCkgPCBkZWFkbGluZSk6CiAgICByYWlzZSBSdW50aW1lRXJyb3IoIk9XTkVSX0NMT0NLIikKZGVhZGxpbmUgPSBtaW4oZGVhZGxpbmUsIEZJTkFMSVpFUl9TVEFSVEVEICsgNTUpCmlmIHRpbWUubW9ub3RvbmljKCkgPj0gZGVhZGxpbmU6CiAgICByYWlzZSBSdW50aW1lRXJyb3IoIkZJTkFMSVpFUl9MT0NBTF9ERUFETElORSIpCnBsYW4gPSBvd25lclsicGxhbiJdCnBsYW5fcmF3ID0ganNvbi5kdW1wcyhwbGFuLCBzb3J0X2tleXM9VHJ1ZSwgc2VwYXJhdG9ycz0oIiwiLCAiOiIpLCBlbnN1cmVfYXNjaWk9RmFsc2UsIGFsbG93X25hbj1GYWxzZSkuZW5jb2RlKCJ1dGYtOCIpCmlmIGhhc2hsaWIuc2hhMjU2KHBsYW5fcmF3KS5oZXhkaWdlc3QoKSAhPSBQTEFOX1NIQToKICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigiUExBTl9JREVOVElUWSIpCnNpZ25hbC5zaWduYWwoc2lnbmFsLlNJR0FMUk0sIHN0b3ApCnNpZ25hbC5zaWduYWwoc2lnbmFsLlNJR1RFUk0sIHN0b3ApCnNpZ25hbC5zaWduYWwoc2lnbmFsLlNJR0lOVCwgc3RvcCkKc2lnbmFsLnNldGl0aW1lcihzaWduYWwuSVRJTUVSX1JFQUwsIG1heCgwLjAwMSwgZGVhZGxpbmUgLSB0aW1lLm1vbm90b25pYygpKSkKCmZvciBuYW1lIGluICgiR0hfVE9LRU4iLCAiR0lUSFVCX1RPS0VOIik6CiAgICBpZiBvcy5lbnZpcm9uLnBvcChuYW1lLCAiIik6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJGSU5BTElaRVJfTVVTVF9IQVZFX05PX1RPS0VOIikKd29ya3NwYWNlID0gcGF0aGxpYi5QYXRoKG9zLmVudmlyb25bIkdJVEhVQl9XT1JLU1BBQ0UiXSkucmVzb2x2ZShzdHJpY3Q9VHJ1ZSkKcGF0aCA9IHdvcmtzcGFjZQpmb3IgY29tcG9uZW50IGluICgiLmdpdGh1YiIsICJ3b3JrZmxvd3MiKToKICAgIHBhdGggPSBwYXRoIC8gY29tcG9uZW50CiAgICBpdGVtID0gcGF0aC5sc3RhdCgpCiAgICBpZiBub3Qgc3RhdC5TX0lTRElSKGl0ZW0uc3RfbW9kZSkgb3Igc3RhdC5TX0lTTE5LKGl0ZW0uc3RfbW9kZSk6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJXT1JLRkxPV19QQVJFTlRfVFlQRSIpCndvcmtmbG93ID0gcmVhZF9yZWd1bGFyKHBhdGggLyAibW9kdWxhci1iYWNrZW5kLW5hdmlnYXRpb24ueW1sIiwgMjYyMTQ0KS5kZWNvZGUoInV0Zi04IiwgInN0cmljdCIpCmltcG9ydCByZQptYXRjaGVzID0gcmUuZmluZGFsbChyJyg/bSleWyBcdF0qIyBCQUNLRU5EX1BBWUxPQUQgKFthLXowLTkuLV0rKVxuWyBcdF0qREFUQSA9ICIoW0EtWmEtejAtOSsvPV0rKSJbIFx0XSokJywgd29ya2Zsb3cpCnBhcnRzID0ge30KZm9yIG5hbWUsIHRleHQgaW4gbWF0Y2hlczoKICAgIGlmIG5hbWUgaW4gcGFydHM6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJXT1JLRkxPV19EVVBMSUNBVEVfUEFZTE9BRCIpCiAgICBwYXJ0c1tuYW1lXSA9IHRleHQKaWYgc2V0KHBhcnRzKSAhPSB7cGllY2VbIm5hbWUiXSBmb3IgcGllY2UgaW4gcGxhblsicGllY2VzIl19OgogICAgcmFpc2UgUnVudGltZUVycm9yKCJXT1JLRkxPV19QQVlMT0FEX1BPUFVMQVRJT04iKQpyZWNvdmVyZWQgPSB7ImNvbnRyb2xsZXIiOiBiIiIsICJjb25maWciOiBiIiJ9CmZvciBwaWVjZSBpbiBwbGFuWyJwaWVjZXMiXToKICAgIHRleHQgPSBwYXJ0c1twaWVjZVsibmFtZSJdXQogICAgaWYgbGVuKHRleHQpID4gMTIwMDA6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJXT1JLRkxPV19QQVJUX0VOQ09ESU5HX1NJWkUiKQogICAgcmF3ID0gYmFzZTY0LmI2NGRlY29kZSh0ZXh0LCB2YWxpZGF0ZT1UcnVlKQogICAgaWYgbGVuKHJhdykgIT0gcGllY2VbImJ5dGVzIl0gb3IgaGFzaGxpYi5zaGEyNTYocmF3KS5oZXhkaWdlc3QoKSAhPSBwaWVjZVsic2hhMjU2Il06CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJXT1JLRkxPV19QQVJUX0lERU5USVRZIikKICAgIGtpbmQgPSBwaWVjZVsibmFtZSJdLnNwbGl0KCIuIilbMF0KICAgIHJlY292ZXJlZFtraW5kXSArPSByYXcKZm9yIGtpbmQsIHJhdyBpbiByZWNvdmVyZWQuaXRlbXMoKToKICAgIHZhbHVlID0geyJieXRlcyI6IGxlbihyYXcpLCAic2hhMjU2IjogaGFzaGxpYi5zaGEyNTYocmF3KS5oZXhkaWdlc3QoKSwKICAgICAgICAgICAgICJibG9iIjogaGFzaGxpYi5zaGExKGIiYmxvYiAiICsgc3RyKGxlbihyYXcpKS5lbmNvZGUoImFzY2lpIikgKyBiIlwwIiArIHJhdykuaGV4ZGlnZXN0KCl9CiAgICBpZiB2YWx1ZSAhPSBwbGFuW2tpbmRdOgogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigiV09SS0ZMT1dfUEFZTE9BRF9JREVOVElUWSIpCnN5cy5hcmd2ID0gW3N0cihvd25lZCAvICJjb250cm9sbGVyLnB5IiksICJmaW5hbGl6ZSIsICJkZDMxMTkxNTUwZjBmYTgyOGRhMGZhMWQ4NzBkNmY0YjZiODY4NGIxNjBjMTRkMTVkNDQyZWRhYWQ4Y2ExYWNkIiwgImNhYTQ1MjUyOWZhMjI1Y2Y1OTRmY2ZlYmU5ZWZlMzZkNWRlMDRhNDFiMjZlNjk5YzU5ODhlZGRhNTAyYjRiODIiLCAiYWQ3ZjhiODIxMzA2MmQ0YjM3YjhjNGQ5MTc5OGM5NGZiYWNkZGQ4YTY5NDljOTdjZTQxZDA2M2QyYzA2YzRmOSJdCmV4ZWMoY29tcGlsZShyZWNvdmVyZWRbImNvbnRyb2xsZXIiXS5kZWNvZGUoInV0Zi04IiwgInN0cmljdCIpLCAiPHJldmlld2VkLWJhY2tlbmQtZmluYWxpemVyPiIsICJleGVjIiksCiAgICAgeyJfX25hbWVfXyI6ICJfX21haW5fXyIsICJfX2ZpbGVfXyI6IHN0cihvd25lZCAvICJjb250cm9sbGVyLnB5IiksCiAgICAgICJSRVZJRVdFRF9GSU5BTElaRVJfUEFZTE9BRFMiOiByZWNvdmVyZWQsCiAgICAgICJSRVZJRVdFRF9GSU5BTElaRVJfQ0xPQ0siOiB7InN0YXJ0ZWQiOiBGSU5BTElaRVJfU1RBUlRFRCwgImRlYWRsaW5lIjogZGVhZGxpbmV9fSkKUFkK",
+    "previousFinalizerLiteral": {
+      "bytes": 5832,
+      "sha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d",
+      "blob": "365473567aa7ed61f9d4bce95998ef2d25453d7d"
+    },
+    "currentFinalizerLiteral": {
+      "bytes": 16981,
+      "sha256": "6dd29cfb19bf2d50c1f9708052d351dd12784a540eea512e66196d6561660890",
+      "blob": "b031bae7d829f75cbb9501b175a83add21cee9d3"
+    },
+    "runTemplateComparison": [
+      {
+        "id": "owner",
+        "previous": {
+          "bytes": 4579,
+          "sha256": "3462ed29116343c3e4de0f2b239ba8a13fcf850b8843bea911fb1e722d68fc01",
+          "blob": "9e211bfed4debadb508756057d5900557f592699"
+        },
+        "current": {
+          "bytes": 4579,
+          "sha256": "0dae76f94b2f9863496251d946f257c40711fdec29704b087454912fbf88dc6d",
+          "blob": "e6f5e15acde88df289ae5ee2452015e0bec47b68"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_000",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "9f54eaa656a07b211f82be1634f3935e070290901af37c4646fe9daf0027c2af",
+          "blob": "02ee84d61e718bdaa59e23d668e587272e61ad8a"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "4dca099afc6137fadb816bc1f7b1f860c4fabfcdf45c65b6e76faef7fff30cb9",
+          "blob": "e05d162142b7fdf677756e09ba7af0964089a29c"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_001",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "66b02d69e6798721bd79f0eb6f38e8db3982cdacdd04b434b0343572a7d8595c",
+          "blob": "7dedb17ea2d64d76e5ec807122f057468e4592a4"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "d6eee91fb0c8f1f43eba938875466e3b350cc2f29d2ab67be3c040790b260d44",
+          "blob": "b01b6db770e390eae6718739b6ee05b880785180"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_002",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "02f147b39eff9dcbc6ca9fa63b6bce3c2a87005d428ff02b64881d93406b954a",
+          "blob": "c9555d78f047ab12a8722cb750aafcb306b737ff"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "f5c2c1e0ad861a5f0e6b44886b6a7de5649cf8359f293016d7315ed55be4422a",
+          "blob": "16e8cf95e6cd52a1a45ae5759bdb0dd51e6c583e"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_003",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "9c5eded8cce5c847f4cc93a59b7a597f41170215e8e6e87768ad4a2bf66d8c3a",
+          "blob": "447a75847e2e9190a25c74618ab7df37991be23e"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "a57e7aa19966e092b431e4289fe1864ff443fa773f3e098c93d11e24c63d8740",
+          "blob": "ea95b70edcb9bc6769c480aef3a4a04c542cb7aa"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_004",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "ec5be4a9c8d5386802598492dfa962d094c657e54e7ce895a8a9d2a46f29280e",
+          "blob": "7ea5ccd2bec3d4a83fb60d5a90a7c559b340404a"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "3af1812f1bf23ef92699e433c61f5a517003340536f74d18c160b0f5661fd0b2",
+          "blob": "d936fcff3dc9a1a7d6e5c744319426dc0c507914"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_005",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "3a7ecbe26966de5a7c7d3158d1bc8d06d5da8e981930dafb3ecc385da4fe43b5",
+          "blob": "acefe3f344c4ec76cf8647413ebfd906a1824d25"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "73eb0051389dc95760f51167d27d2071442b4873d4bff398239dc0a549a31e93",
+          "blob": "892b95d8ffba63a66367e7420f79a9361e1138dd"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_006",
+        "previous": {
+          "bytes": 15939,
+          "sha256": "67de134c88d7018b79556b08c24ce090bfba6d2249271c0c33c82b7bb8d2447b",
+          "blob": "5d300215b549002d798a8722307b4b3d60c28719"
+        },
+        "current": {
+          "bytes": 15939,
+          "sha256": "d8de4b247e6aebcfa399691048f9c3e08622195eaec36dffe1c281d55999d934",
+          "blob": "6fbc03c34a057e44ebb736b41344004291948aac"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_controller_part_007",
+        "previous": {
+          "bytes": 12391,
+          "sha256": "666a5c24f8b3d1e445fcfa8391cc5e298d341e05d9305d12dad3618070ecc1c4",
+          "blob": "1008c643ce2062b0fbd78612aa886538c485f54b"
+        },
+        "current": {
+          "bytes": 12391,
+          "sha256": "3e91efdbd4d817f9dad5701f966119b45ad5c61250b157850bc6b023b53caa82",
+          "blob": "ea7899fe129dac69f0594996a84db38dc451600d"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_config_part_000",
+        "previous": {
+          "bytes": 15931,
+          "sha256": "6393f94c529097e84e9aecae7618cd14e7fe871aa74ab8ed4adf2fdf791e6f1f",
+          "blob": "5de436b834b1343ef6955df1d808c6d46281a728"
+        },
+        "current": {
+          "bytes": 15931,
+          "sha256": "43153dbb9d56a74edb583b53ebeea825fd016b12a6b8ca76c00d628832de2579",
+          "blob": "b9252c8169be45cadaf8a142ddc74c9279349f64"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "part_config_part_001",
+        "previous": {
+          "bytes": 8943,
+          "sha256": "423a9827bd58b4551b1b17cc9c11e19c5a8fd245b0fe1de65c0e356500ec691b",
+          "blob": "9e487950909c94db915c8770d45f8fe655d6caef"
+        },
+        "current": {
+          "bytes": 8943,
+          "sha256": "a02a8cec9e467fae3159666051e99f2b26bf1d101e26026e9ba25bc5b49d4947",
+          "blob": "a6633f78c5e462d043f2c52984f333215293e4ae"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "assemble",
+        "previous": {
+          "bytes": 4377,
+          "sha256": "818b31054d014b7569f90132228a23c5f05c36627e16c37ce51bd72d1cd71d9f",
+          "blob": "d40e0b2776e9bcc917f9fba9624838e8b487fb75"
+        },
+        "current": {
+          "bytes": 4377,
+          "sha256": "09e848fb4041901c050c64b1ba2e90437a6d7a99a77046568d9fdd012889f97a",
+          "blob": "0da1e74408469052d5f72ac605171ac10376c035"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "producer",
+        "previous": {
+          "bytes": 1261,
+          "sha256": "5bd50d97af95281871c00b5e1c2e12f6be80ba55c423014fc7bf9b5f9c0a8369",
+          "blob": "f28f70a56044a51be027959f94cd8abb47d2b0a3"
+        },
+        "current": {
+          "bytes": 1261,
+          "sha256": "39bce82c91d34f58194227179d68d33aa6a8f96e0aaba99e9ce6c5686890a040",
+          "blob": "a088f5ab132c3d0a3473edd282170e293799a17f"
+        },
+        "logicEqualAfterExactPayloadBindings": true
+      },
+      {
+        "id": "finalize",
+        "previous": {
+          "bytes": 5832,
+          "sha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d",
+          "blob": "365473567aa7ed61f9d4bce95998ef2d25453d7d"
+        },
+        "current": {
+          "bytes": 16981,
+          "sha256": "6dd29cfb19bf2d50c1f9708052d351dd12784a540eea512e66196d6561660890",
+          "blob": "b031bae7d829f75cbb9501b175a83add21cee9d3"
+        },
+        "logicEqualAfterExactPayloadBindings": false
+      }
+    ],
+    "nonRunWorkflowByteIdentical": true,
+    "result": {
+      "bytes": 181488,
+      "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a",
+      "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219"
+    },
+    "wholeBytesEqual": true
+  },
+  "currentPayloadPlanSha256": "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377",
+  "actualGeneratedReadmeInversePending": true,
+  "sourceCompiledOrExecuted": false,
+  "refCreated": false,
+  "runtimeExecuted": false
+}

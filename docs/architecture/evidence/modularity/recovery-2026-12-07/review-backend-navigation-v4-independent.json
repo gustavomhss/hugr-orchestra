@@ -1,0 +1,909 @@
+{
+  "format": 1,
+  "kind": "INDEPENDENT_BACKEND_PRODUCER_V4_SOURCE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "verdict": "APPROVED_V4_SOURCE_PENDING_ROOT_LIVE_ADMISSION_AND_LINUX_EXECUTION",
+  "subject": {
+    "runtime": {
+      "commit": "4c551242897d15f924d8e86353b4c72dc614ed54",
+      "tree": "82f632d3f6a37c4231479e981369c28a9385725b",
+      "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "workflow": {
+        "path": ".github/workflows/modular-backend-navigation.yml",
+        "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8",
+        "bytes": 195177,
+        "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0"
+      }
+    },
+    "controller": {
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    "config": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "manifest": {
+      "blob": "665b2ea2cd532ffc4c0103a532651f4c5bc39f49",
+      "bytes": 33283,
+      "sha256": "02d86e21166e61e7eb3a63898f002960889928ad19048bcebff6a08e672eaeed"
+    },
+    "inverse": {
+      "blob": "68033579bed96315c1a0c63ff7cc33d65c445d49",
+      "bytes": 24744,
+      "sha256": "9ecfc3786529a8ed27385e8c0e09435485354cc135325278a615c2fb7d9c04dc"
+    },
+    "carrier": {
+      "commit": "b1494499e8580ffebffc3302fa191c01256b4b40",
+      "tree": "335f40dd8738ac040a2f717b54075a752f410a21",
+      "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+    }
+  },
+  "authority": {
+    "sourceFreeze": {
+      "commit": "2b1da80085f251ba16620dede884cd039426b825",
+      "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+      "companion": {
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "bytes": 18482,
+        "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+      }
+    },
+    "approvedSource": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "freezeReview": "4d1c26c3e1da92040d96459c8c49c4c527a4158b",
+      "sourceReview": "ff5ae695f07056b8266550cc396016005c9fcfbe"
+    },
+    "limits": {
+      "wholeSeconds": 360,
+      "finalizerReserveSeconds": 60,
+      "commandSeconds": 90,
+      "combinedCommandBytes": 1048576,
+      "readmeBytes": 65536,
+      "publicBytes": 131072,
+      "wireBytes": 262144,
+      "frameBytes": 6144,
+      "framePayloadBytes": 4096,
+      "apiSeconds": 45,
+      "apiRequestSeconds": 15,
+      "apiResponseBytes": 1048576,
+      "bookkeepingSeconds": 3,
+      "cleanupSeconds": 10,
+      "projectionSeconds": 5,
+      "finalizerInternalSeconds": 55
+    },
+    "canonicalCommands": {
+      "write": [
+        "bun",
+        "run",
+        "script/module-readme.ts",
+        "core",
+        "--write"
+      ],
+      "check": [
+        "bun",
+        "run",
+        "script/module-readme.ts",
+        "core",
+        "--check"
+      ]
+    }
+  },
+  "priorIndependentReviews": {
+    "v2": {
+      "bytes": 76344,
+      "sha256": "c4a548f75d05666ee40f2dde54baefaf6675dbd2e0e22354f4ad22f85be9d475",
+      "blob": "65ec275e6279a3fa4f0bd2113a6800224c573e7c"
+    },
+    "v3": {
+      "blob": "eca148a7e4d1e97605bdbb6466e387001edc3e1d",
+      "bytes": 62626,
+      "sha256": "62df2e85f25dd82b1917030ec596fe66128261618f7e664259afebd689f1e0e0"
+    },
+    "priorBlockersPreservedAsHistory": true,
+    "onlyV3ResidualAddressedHere": true
+  },
+  "reviewMethod": {
+    "sourceReading": "Read the entire new finalizer literal and all relevant controller ownership, state, cleanup and footer paths. Proved the entire controller differs from the fully reviewed V3 by only one exact literal; all other sections, including prior FIRST fixes, remain byte-identical.",
+    "verification": "GitHub MCP source/metadata reads and reviewer-authored V8 byte/hash/JSON/text/tree helpers only. No repository generator, helper, controller, validator, test or compile was run.",
+    "priorScope": "Forty-five source pins and thirty-four aliases were independently bound in earlier V2/V3 reviews; exact V4 config equality retains them. No moving dev or branch status is inferred from immutable identities.",
+    "lineReferences": "Finalizer references below are 1-based within the complete finalize run literal. Controller references are 1-based in the complete controller blob."
+  },
+  "checks": [
+    {
+      "id": "B4-01",
+      "status": "PASS",
+      "title": "Exact source bodies",
+      "evidence": "Fetched complete controller, config, workflow, manifest and inverse. Independently recomputed each Git blob, UTF-8 byte count and SHA-256."
+    },
+    {
+      "id": "B4-02",
+      "status": "PASS",
+      "title": "Concrete Q authority",
+      "evidence": "Actual Git commit and compare prove Q has sole parent R and adds only the declared ordinary 100644 workflow."
+    },
+    {
+      "id": "B4-03",
+      "status": "PASS",
+      "title": "Separate documentary carrier",
+      "evidence": "Actual carrier has sole parent R and exactly the four declared V4 packet files. It is separate from the executable Q."
+    },
+    {
+      "id": "B4-04",
+      "status": "PASS",
+      "title": "Whole Q inverse",
+      "evidence": "Rehashed the three changed Q tree nodes. Removing only the workflow reconstructs the exact frozen R root, .github and workflows trees."
+    },
+    {
+      "id": "B4-05",
+      "status": "PASS",
+      "title": "Controller delta is one line",
+      "evidence": "Every controller byte except own(finalize)'s D minus 5 to D minus 15 literal is identical to V3. The exact inverse restores all 69338 V3 bytes and both hashes."
+    },
+    {
+      "id": "B4-06",
+      "status": "PASS",
+      "title": "Configuration unchanged",
+      "evidence": "All 12758 config bytes are identical to V3. Forty-five source inputs, thirty-four aliases, canonical commands, source/freeze authority and every limit are preserved."
+    },
+    {
+      "id": "B4-07",
+      "status": "PASS",
+      "title": "Plan identity",
+      "evidence": "Parsed the owner plan as data, proved its sorted compact 1510-byte representation and exact SHA-256, and matched the inverse/manifest plans."
+    },
+    {
+      "id": "B4-08",
+      "status": "PASS",
+      "title": "Ten parts and whole payloads",
+      "evidence": "All ten literal parts have the exact declared names/order/bytes/digests. Reconstructed byte arrays equal the complete current controller/config bodies."
+    },
+    {
+      "id": "B4-09",
+      "status": "PASS",
+      "title": "Thirteen unchanged templates",
+      "evidence": "Reversing only exact authenticated plan, hash, size and base64 bindings restores each of the thirteen non-finalizer literals byte for byte to V3."
+    },
+    {
+      "id": "B4-10",
+      "status": "PASS",
+      "title": "Finalizer and workflow inverse",
+      "evidence": "The base64-carried prior finalizer decodes to the exact reviewed V3 literal. Restoring all fourteen old literals yields the complete V3 workflow identity; all YAML outside those literals is already identical."
+    },
+    {
+      "id": "B4-11",
+      "status": "PASS",
+      "title": "Per-literal budget",
+      "evidence": "All fourteen extracted run literal byte counts/digests match the manifest. The complete finalizer is 16981 UTF-8 bytes, below the exclusive 17000-byte ceiling; the embedded Python is 16955 ASCII bytes."
+    },
+    {
+      "id": "B4-12",
+      "status": "PASS",
+      "title": "Clock starts before preparation",
+      "evidence": "Finalizer captures monotonic start after importing time and arms start plus 40 seconds before other preparation imports/reads. The clock origin is not reset by payload recovery."
+    },
+    {
+      "id": "B4-13",
+      "status": "PASS",
+      "title": "Clipped effective deadline",
+      "evidence": "After exact owner clock validation, D is min(owner.started plus 360, bootstrap.started plus 55). Preparation rearms to D minus 15, preserving 10 seconds for cleanup, 5 for projection and 5 within the one-minute Actions step."
+    },
+    {
+      "id": "B4-14",
+      "status": "PASS",
+      "title": "Controller preparation reserve",
+      "evidence": "own(finalize) now arms D minus 15. Recovered-payload checks, config, own and state preparation inherit that deadline. The prior V3 D minus 5 admission of preparation is removed."
+    },
+    {
+      "id": "B4-15",
+      "status": "PASS",
+      "title": "Independent fallback exists before trust",
+      "evidence": "All fallback functions are defined before AUTHENTICATED can be assigned and before controller compile/exec. A failed controller bootstrap does not need a second load/compile or partially initialized controller cleanup."
+    },
+    {
+      "id": "B4-16",
+      "status": "PASS",
+      "title": "Authentication boundary",
+      "evidence": "The boundary follows directory mode/uid/type, run/attempt/head/repository, finite exact global/local clocks, fixed plan digest, all whole recovered payload identities, config/source/freeze bindings and strict closed enum parsing, followed by owner/directory revalidation."
+    },
+    {
+      "id": "B4-17",
+      "status": "PASS",
+      "title": "Identity revalidation",
+      "evidence": "Fallback compares directory device/inode/mode/uid, complete owner file stamp and exact owner bytes/parsed value, plus canonical plan digest. These internal marker values are never published."
+    },
+    {
+      "id": "B4-18",
+      "status": "PASS",
+      "title": "Authenticated exceptions reach cleanup",
+      "evidence": "The outer BaseException capture dispatches the already defined fallback for post-authentication compile/exec/own/bootstrap failure. It first arms D minus 5, then attempts authorized cleanup and arms D for projection."
+    },
+    {
+      "id": "B4-19",
+      "status": "PASS",
+      "title": "No unsafe pre-auth cleanup",
+      "evidence": "Missing, partial or invalid ownership/payload authentication yields a fixed FAILED preparation record with cleanupAuthorized and publicReadmeAvailable false. No deletion or README restoration is attempted before the boundary."
+    },
+    {
+      "id": "B4-20",
+      "status": "PASS",
+      "title": "Primary failure precedence",
+      "evidence": "The prior execute/phase FIRST corrections remain byte-identical. Fallback accepts only exact known state-record shapes bound to actual run/attempt/head and closed stage/code enums, preserving first-failure records before secondary fallback errors."
+    },
+    {
+      "id": "B4-21",
+      "status": "PASS",
+      "title": "Bounded owned-group termination",
+      "evidence": "Fallback permits at most one exact journal record of the existing five kinds, checks PID/PGID/start and current session/group membership, excludes its own PID/group, and keeps the existing 2.5-second termination and 0.35-second TERM grace within D minus 5."
+    },
+    {
+      "id": "B4-22",
+      "status": "PASS",
+      "title": "Pinned README-only restoration",
+      "evidence": "Only packages/core/README.md can be restored. Real parents, regular single-link current-user target, no-follow/nonblocking descriptor identity, an actual/source/freeze-bound baseline, exact mutation arm, whole pinned backup and 0644 mode are required. Without arm only an original-byte/mode read check is permitted."
+    },
+    {
+      "id": "B4-23",
+      "status": "PASS",
+      "title": "Exact temporary population",
+      "evidence": "Removal covers only capped known filenames, their .next forms and authenticated plan pieces. The only removable directory is the known empty 0700 current-user process-tmp. Unknown names/types/oversized or changed files are preserved, and owner remains when unknown population is observed."
+    },
+    {
+      "id": "B4-24",
+      "status": "PASS",
+      "title": "Fallback remains independent",
+      "evidence": "Fallback invokes no subprocess, Git, API, token, canonical producer or controller. It does not reset HEAD, refs, index, status or other tracked paths."
+    },
+    {
+      "id": "B4-25",
+      "status": "PASS",
+      "title": "Normal exit not retried",
+      "evidence": "A controller SystemExit of 0 or 1 is accepted only when corroborated by its result and still inside D; this authenticated source produces that result after its normal publication. It does not repeat cleanup after a completed normal protocol."
+    },
+    {
+      "id": "B4-26",
+      "status": "PASS",
+      "title": "Closed failure projection",
+      "evidence": "The fallback publishes only the fixed FAILED schema, closed flags/codes and actual source/run bindings in at most 6144 bytes. restorationPassed, fullCheckoutVerification and publicReadmeAvailable are always false. No generated README, raw exception, process text or private log digest is emitted."
+    },
+    {
+      "id": "B4-27",
+      "status": "PASS",
+      "title": "Failure of fallback cannot pass",
+      "evidence": "Failed identity revalidation, cleanup timeout, unknown population, restoration failure or publication failure stays failed. A missing fallback record or incomplete normal wire cannot be used as qualification evidence."
+    },
+    {
+      "id": "B4-28",
+      "status": "PASS",
+      "title": "Cancelled owner gate retained",
+      "evidence": "The always gate still includes owner success, failure and cancelled; the one-minute finalizer timeout and empty token environment are unchanged."
+    },
+    {
+      "id": "B4-29",
+      "status": "PASS",
+      "title": "Normal protocol and producer unchanged",
+      "evidence": "The authenticated canonical write/check commands, limits, output handling, full tracked/Git checks, whole README inverse and normal closed protocol remain identical to the previously reviewed V3 controller."
+    },
+    {
+      "id": "B4-30",
+      "status": "PASS",
+      "title": "Freeze and pins retained",
+      "evidence": "Config equality carries the already independently bound freeze, prepared source, canonical producer/shim/library/setup, source input count and alias identities. No API/source-admission criterion is weakened."
+    },
+    {
+      "id": "B4-31",
+      "status": "PASS",
+      "title": "All previous blockers addressed",
+      "evidence": "V2 local-step-clock, primary-failure precedence and cancelled-owner findings remain fixed. V3's single preparation/cleanup-reserve blocker is addressed by D minus 15 preparation and the authenticated independent fallback."
+    },
+    {
+      "id": "B4-32",
+      "status": "PASS",
+      "title": "Actual execution remains pending",
+      "evidence": "This is complete source/metadata review, not a runtime result. Root must still admit the live branch/run/job/dependencies and require complete closed evidence plus successful cleanup and actual terminal API outcomes before consuming any generated README."
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "passed": 32,
+    "blocked": 0,
+    "controllerChangedLines": 1,
+    "configByteChanges": 0,
+    "unchangedRunTemplatesAfterExactBindings": 13,
+    "runLiterals": 14,
+    "maximumRunLiteralBytes": 16981
+  },
+  "concreteDeltas": {
+    "controller": [
+      {
+        "line": 215,
+        "before": "        arm(FINALIZER_CLOCK[\"deadline\"] - 5, \"FINALIZER_BOOTSTRAP_DEADLINE\")",
+        "after": "        arm(FINALIZER_CLOCK[\"deadline\"] - 15, \"FINALIZER_BOOTSTRAP_DEADLINE\")"
+      }
+    ],
+    "nonRunWorkflowBytesIdentical": true,
+    "allOtherControllerBytesIdentical": true
+  },
+  "authenticationAndClockEvidence": {
+    "completeFinalizerRead": true,
+    "preparationLine": 30,
+    "effectiveClockLine": 320,
+    "clippedPreparationLine": 321,
+    "ownerControllerDeadlineLine": 215,
+    "authenticationLine": 359,
+    "firstExecutionLine": 364,
+    "predefinedFallbackLine": 259,
+    "cleanupDeadlineLine": 265,
+    "projectionDeadlineLine": 285,
+    "unauthenticatedNoDeleteLine": 377,
+    "normalExitNoRetryLines": [
+      368,
+      371
+    ],
+    "firstFailureSources": [
+      "first-failure.json",
+      "terminal.json",
+      "late-deadline.json",
+      "state.json",
+      "FIRST",
+      "first"
+    ],
+    "closedFailureCodeCount": 171
+  },
+  "reviewedFailurePaths": [
+    {
+      "path": "Before authentication",
+      "effect": "Fixed FAILED preparation projection; no deletion, restoration or generated README."
+    },
+    {
+      "path": "After authentication, during compile/exec/own/state preparation",
+      "effect": "Already defined outer fallback, revalidated authority, cleanup until D-5, FAILED projection until D."
+    },
+    {
+      "path": "Normal controller verification expires",
+      "effect": "Existing controller cleanup reserve and closed failure protocol remain; any escaping incomplete bootstrap additionally reaches the independent fallback."
+    },
+    {
+      "path": "Normal controller protocol completes with 0 or 1",
+      "effect": "Exact result accepted within D without repeating cleanup."
+    },
+    {
+      "path": "Unknown files or ownership changes",
+      "effect": "Unknown population preserved; no passing cleanup or full-checkout claim."
+    }
+  ],
+  "payloadAndWholeInverses": {
+    "plan": {
+      "bytes": 1510,
+      "sha256": "ae361d9612121a55b80075f5d0719d8d31317b2fa5dc60d5ba171085c4a5f377",
+      "canonical": true
+    },
+    "parts": [
+      {
+        "name": "controller.part-000",
+        "bytes": 9000,
+        "sha256": "1a4a6f553cb6decd59398fc824d4ee52c50737871bc2de09eed8e5ce889152d2",
+        "verified": true
+      },
+      {
+        "name": "controller.part-001",
+        "bytes": 9000,
+        "sha256": "57bfc6c01393cd1f9094e031b905d814428fe49fee502012c1a78dfbf807de9b",
+        "verified": true
+      },
+      {
+        "name": "controller.part-002",
+        "bytes": 9000,
+        "sha256": "7bd0dd9cd57db1f7ed3c18032def4f2f7fb9b9883e96ded59bf317a587579916",
+        "verified": true
+      },
+      {
+        "name": "controller.part-003",
+        "bytes": 9000,
+        "sha256": "c3e19a1e084c9bfdccdee787d41b12d58b80f4d1bc05373aa82100386b330b7a",
+        "verified": true
+      },
+      {
+        "name": "controller.part-004",
+        "bytes": 9000,
+        "sha256": "178e4acbab1ed5aa2b7f3f2f2a6c0867631a33324fda9ffcf8c33c487e2de206",
+        "verified": true
+      },
+      {
+        "name": "controller.part-005",
+        "bytes": 9000,
+        "sha256": "e28e1b02dcfb8b037b339b9442b4a0baa6dff7deb9b7b5be2819353563d3f4ba",
+        "verified": true
+      },
+      {
+        "name": "controller.part-006",
+        "bytes": 9000,
+        "sha256": "0358445d8be0665394249123646c436cb95608cc91f24d7271aee00cfe343a63",
+        "verified": true
+      },
+      {
+        "name": "controller.part-007",
+        "bytes": 6339,
+        "sha256": "a18b1f4aa4b8c011b1d6514aebe7c092c42d5545db6869b906565ac874a55e14",
+        "verified": true
+      },
+      {
+        "name": "config.part-000",
+        "bytes": 9000,
+        "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683",
+        "verified": true
+      },
+      {
+        "name": "config.part-001",
+        "bytes": 3758,
+        "sha256": "e74b54724341b54a5532ac728307408810952e621368a5766b1e3256988ba771",
+        "verified": true
+      }
+    ],
+    "controller": {
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    "config": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "configExactToV3": true,
+    "controllerInverse": {
+      "blob": "e231ca0f24a09fc1cdd00fffc40d51f23f5d8f52",
+      "bytes": 69338,
+      "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd"
+    },
+    "thirteenBindingInverses": [
+      {
+        "index": 0,
+        "id": "owner",
+        "current": {
+          "blob": "e6f5e15acde88df289ae5ee2452015e0bec47b68",
+          "bytes": 4579,
+          "sha256": "0dae76f94b2f9863496251d946f257c40711fdec29704b087454912fbf88dc6d"
+        },
+        "previous": {
+          "blob": "9e211bfed4debadb508756057d5900557f592699",
+          "bytes": 4579,
+          "sha256": "3462ed29116343c3e4de0f2b239ba8a13fcf850b8843bea911fb1e722d68fc01"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 1,
+        "id": "part_controller_part_000",
+        "current": {
+          "blob": "e05d162142b7fdf677756e09ba7af0964089a29c",
+          "bytes": 15939,
+          "sha256": "4dca099afc6137fadb816bc1f7b1f860c4fabfcdf45c65b6e76faef7fff30cb9"
+        },
+        "previous": {
+          "blob": "02ee84d61e718bdaa59e23d668e587272e61ad8a",
+          "bytes": 15939,
+          "sha256": "9f54eaa656a07b211f82be1634f3935e070290901af37c4646fe9daf0027c2af"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 2,
+        "id": "part_controller_part_001",
+        "current": {
+          "blob": "b01b6db770e390eae6718739b6ee05b880785180",
+          "bytes": 15939,
+          "sha256": "d6eee91fb0c8f1f43eba938875466e3b350cc2f29d2ab67be3c040790b260d44"
+        },
+        "previous": {
+          "blob": "7dedb17ea2d64d76e5ec807122f057468e4592a4",
+          "bytes": 15939,
+          "sha256": "66b02d69e6798721bd79f0eb6f38e8db3982cdacdd04b434b0343572a7d8595c"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 3,
+        "id": "part_controller_part_002",
+        "current": {
+          "blob": "16e8cf95e6cd52a1a45ae5759bdb0dd51e6c583e",
+          "bytes": 15939,
+          "sha256": "f5c2c1e0ad861a5f0e6b44886b6a7de5649cf8359f293016d7315ed55be4422a"
+        },
+        "previous": {
+          "blob": "c9555d78f047ab12a8722cb750aafcb306b737ff",
+          "bytes": 15939,
+          "sha256": "02f147b39eff9dcbc6ca9fa63b6bce3c2a87005d428ff02b64881d93406b954a"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 4,
+        "id": "part_controller_part_003",
+        "current": {
+          "blob": "ea95b70edcb9bc6769c480aef3a4a04c542cb7aa",
+          "bytes": 15939,
+          "sha256": "a57e7aa19966e092b431e4289fe1864ff443fa773f3e098c93d11e24c63d8740"
+        },
+        "previous": {
+          "blob": "447a75847e2e9190a25c74618ab7df37991be23e",
+          "bytes": 15939,
+          "sha256": "9c5eded8cce5c847f4cc93a59b7a597f41170215e8e6e87768ad4a2bf66d8c3a"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 5,
+        "id": "part_controller_part_004",
+        "current": {
+          "blob": "d936fcff3dc9a1a7d6e5c744319426dc0c507914",
+          "bytes": 15939,
+          "sha256": "3af1812f1bf23ef92699e433c61f5a517003340536f74d18c160b0f5661fd0b2"
+        },
+        "previous": {
+          "blob": "7ea5ccd2bec3d4a83fb60d5a90a7c559b340404a",
+          "bytes": 15939,
+          "sha256": "ec5be4a9c8d5386802598492dfa962d094c657e54e7ce895a8a9d2a46f29280e"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 6,
+        "id": "part_controller_part_005",
+        "current": {
+          "blob": "892b95d8ffba63a66367e7420f79a9361e1138dd",
+          "bytes": 15939,
+          "sha256": "73eb0051389dc95760f51167d27d2071442b4873d4bff398239dc0a549a31e93"
+        },
+        "previous": {
+          "blob": "acefe3f344c4ec76cf8647413ebfd906a1824d25",
+          "bytes": 15939,
+          "sha256": "3a7ecbe26966de5a7c7d3158d1bc8d06d5da8e981930dafb3ecc385da4fe43b5"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 7,
+        "id": "part_controller_part_006",
+        "current": {
+          "blob": "6fbc03c34a057e44ebb736b41344004291948aac",
+          "bytes": 15939,
+          "sha256": "d8de4b247e6aebcfa399691048f9c3e08622195eaec36dffe1c281d55999d934"
+        },
+        "previous": {
+          "blob": "5d300215b549002d798a8722307b4b3d60c28719",
+          "bytes": 15939,
+          "sha256": "67de134c88d7018b79556b08c24ce090bfba6d2249271c0c33c82b7bb8d2447b"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 8,
+        "id": "part_controller_part_007",
+        "current": {
+          "blob": "ea7899fe129dac69f0594996a84db38dc451600d",
+          "bytes": 12391,
+          "sha256": "3e91efdbd4d817f9dad5701f966119b45ad5c61250b157850bc6b023b53caa82"
+        },
+        "previous": {
+          "blob": "1008c643ce2062b0fbd78612aa886538c485f54b",
+          "bytes": 12391,
+          "sha256": "666a5c24f8b3d1e445fcfa8391cc5e298d341e05d9305d12dad3618070ecc1c4"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 9,
+        "id": "part_config_part_000",
+        "current": {
+          "blob": "b9252c8169be45cadaf8a142ddc74c9279349f64",
+          "bytes": 15931,
+          "sha256": "43153dbb9d56a74edb583b53ebeea825fd016b12a6b8ca76c00d628832de2579"
+        },
+        "previous": {
+          "blob": "5de436b834b1343ef6955df1d808c6d46281a728",
+          "bytes": 15931,
+          "sha256": "6393f94c529097e84e9aecae7618cd14e7fe871aa74ab8ed4adf2fdf791e6f1f"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 10,
+        "id": "part_config_part_001",
+        "current": {
+          "blob": "a6633f78c5e462d043f2c52984f333215293e4ae",
+          "bytes": 8943,
+          "sha256": "a02a8cec9e467fae3159666051e99f2b26bf1d101e26026e9ba25bc5b49d4947"
+        },
+        "previous": {
+          "blob": "9e487950909c94db915c8770d45f8fe655d6caef",
+          "bytes": 8943,
+          "sha256": "423a9827bd58b4551b1b17cc9c11e19c5a8fd245b0fe1de65c0e356500ec691b"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 11,
+        "id": "assemble",
+        "current": {
+          "blob": "0da1e74408469052d5f72ac605171ac10376c035",
+          "bytes": 4377,
+          "sha256": "09e848fb4041901c050c64b1ba2e90437a6d7a99a77046568d9fdd012889f97a"
+        },
+        "previous": {
+          "blob": "d40e0b2776e9bcc917f9fba9624838e8b487fb75",
+          "bytes": 4377,
+          "sha256": "818b31054d014b7569f90132228a23c5f05c36627e16c37ce51bd72d1cd71d9f"
+        },
+        "inverseExact": true
+      },
+      {
+        "index": 12,
+        "id": "producer",
+        "current": {
+          "blob": "a088f5ab132c3d0a3473edd282170e293799a17f",
+          "bytes": 1261,
+          "sha256": "39bce82c91d34f58194227179d68d33aa6a8f96e0aaba99e9ce6c5686890a040"
+        },
+        "previous": {
+          "blob": "f28f70a56044a51be027959f94cd8abb47d2b0a3",
+          "bytes": 1261,
+          "sha256": "5bd50d97af95281871c00b5e1c2e12f6be80ba55c423014fc7bf9b5f9c0a8369"
+        },
+        "inverseExact": true
+      }
+    ],
+    "previousFinalizer": {
+      "blob": "365473567aa7ed61f9d4bce95998ef2d25453d7d",
+      "bytes": 5832,
+      "sha256": "8df87845486d5592d47b94fa7fb98a0b1c80b66c5ef00256b56af49bc1cc035d"
+    },
+    "currentFinalizer": {
+      "blob": "b031bae7d829f75cbb9501b175a83add21cee9d3",
+      "bytes": 16981,
+      "sha256": "6dd29cfb19bf2d50c1f9708052d351dd12784a540eea512e66196d6561660890"
+    },
+    "currentEmbeddedPython": {
+      "blob": "a72d9f5f041a3e2c792b9ce601efda65bedbc39f",
+      "bytes": 16955,
+      "sha256": "3b8cb270c00a3eed2d26d934960536bebbb56979860d91873b6ca07f8bb0482a"
+    },
+    "manifestRuns": [
+      {
+        "index": 0,
+        "id": "owner",
+        "bytes": 4579,
+        "sha256": "0dae76f94b2f9863496251d946f257c40711fdec29704b087454912fbf88dc6d",
+        "declaredMatch": true
+      },
+      {
+        "index": 1,
+        "id": "part_controller_part_000",
+        "bytes": 15939,
+        "sha256": "4dca099afc6137fadb816bc1f7b1f860c4fabfcdf45c65b6e76faef7fff30cb9",
+        "declaredMatch": true
+      },
+      {
+        "index": 2,
+        "id": "part_controller_part_001",
+        "bytes": 15939,
+        "sha256": "d6eee91fb0c8f1f43eba938875466e3b350cc2f29d2ab67be3c040790b260d44",
+        "declaredMatch": true
+      },
+      {
+        "index": 3,
+        "id": "part_controller_part_002",
+        "bytes": 15939,
+        "sha256": "f5c2c1e0ad861a5f0e6b44886b6a7de5649cf8359f293016d7315ed55be4422a",
+        "declaredMatch": true
+      },
+      {
+        "index": 4,
+        "id": "part_controller_part_003",
+        "bytes": 15939,
+        "sha256": "a57e7aa19966e092b431e4289fe1864ff443fa773f3e098c93d11e24c63d8740",
+        "declaredMatch": true
+      },
+      {
+        "index": 5,
+        "id": "part_controller_part_004",
+        "bytes": 15939,
+        "sha256": "3af1812f1bf23ef92699e433c61f5a517003340536f74d18c160b0f5661fd0b2",
+        "declaredMatch": true
+      },
+      {
+        "index": 6,
+        "id": "part_controller_part_005",
+        "bytes": 15939,
+        "sha256": "73eb0051389dc95760f51167d27d2071442b4873d4bff398239dc0a549a31e93",
+        "declaredMatch": true
+      },
+      {
+        "index": 7,
+        "id": "part_controller_part_006",
+        "bytes": 15939,
+        "sha256": "d8de4b247e6aebcfa399691048f9c3e08622195eaec36dffe1c281d55999d934",
+        "declaredMatch": true
+      },
+      {
+        "index": 8,
+        "id": "part_controller_part_007",
+        "bytes": 12391,
+        "sha256": "3e91efdbd4d817f9dad5701f966119b45ad5c61250b157850bc6b023b53caa82",
+        "declaredMatch": true
+      },
+      {
+        "index": 9,
+        "id": "part_config_part_000",
+        "bytes": 15931,
+        "sha256": "43153dbb9d56a74edb583b53ebeea825fd016b12a6b8ca76c00d628832de2579",
+        "declaredMatch": true
+      },
+      {
+        "index": 10,
+        "id": "part_config_part_001",
+        "bytes": 8943,
+        "sha256": "a02a8cec9e467fae3159666051e99f2b26bf1d101e26026e9ba25bc5b49d4947",
+        "declaredMatch": true
+      },
+      {
+        "index": 11,
+        "id": "assemble",
+        "bytes": 4377,
+        "sha256": "09e848fb4041901c050c64b1ba2e90437a6d7a99a77046568d9fdd012889f97a",
+        "declaredMatch": true
+      },
+      {
+        "index": 12,
+        "id": "producer",
+        "bytes": 1261,
+        "sha256": "39bce82c91d34f58194227179d68d33aa6a8f96e0aaba99e9ce6c5686890a040",
+        "declaredMatch": true
+      },
+      {
+        "index": 13,
+        "id": "finalize",
+        "bytes": 16981,
+        "sha256": "6dd29cfb19bf2d50c1f9708052d351dd12784a540eea512e66196d6561660890",
+        "declaredMatch": true
+      }
+    ],
+    "nonRunWorkflowExact": true,
+    "restoredWorkflow": {
+      "blob": "c86606d5de4dc756161b1d0b189efc04a1c8f219",
+      "bytes": 181488,
+      "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a"
+    },
+    "wholeWorkflowInverseExact": true
+  },
+  "actualQTreeInverse": {
+    "checks": [
+      {
+        "sha": "82f632d3f6a37c4231479e981369c28a9385725b",
+        "computed": "82f632d3f6a37c4231479e981369c28a9385725b",
+        "entries": 45
+      },
+      {
+        "sha": "858873d8332411ed61fc006ad635c2c9fc41e10d",
+        "computed": "858873d8332411ed61fc006ad635c2c9fc41e10d",
+        "entries": 6
+      },
+      {
+        "sha": "34c1031f36eab94b4246126cf6e6bbaa44d06f20",
+        "computed": "34c1031f36eab94b4246126cf6e6bbaa44d06f20",
+        "entries": 51
+      }
+    ],
+    "actualWriter": {
+      "path": "modular-backend-navigation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8",
+      "size": 195177,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+    },
+    "restoredWorkflowTree": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+    "restoredGithubTree": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+    "restoredRoot": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "exact": true
+  },
+  "actualQDelta": [
+    {
+      "path": ".github/workflows/modular-backend-navigation.yml",
+      "status": "added",
+      "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+    }
+  ],
+  "actualCarrierDelta": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-config-v4.json",
+      "status": "added",
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-controller-v4.py",
+      "status": "added",
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-inverse-v4.json",
+      "status": "added",
+      "blob": "68033579bed96315c1a0c63ff7cc33d65c445d49"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-wrapper-v4.json",
+      "status": "added",
+      "blob": "665b2ea2cd532ffc4c0103a532651f4c5bc39f49"
+    }
+  ],
+  "fallbackPublicContract": {
+    "prefix": "BACKEND_NAV_FALLBACK_V1",
+    "maximumEntireLineBytes": 6144,
+    "statusOnly": "FAILED",
+    "actualBinding": [
+      "runId",
+      "attempt",
+      "head"
+    ],
+    "fixedFields": [
+      "schemaVersion",
+      "status",
+      "scope",
+      "fallback",
+      "actual",
+      "source",
+      "freeze",
+      "planSha256",
+      "cleanupAuthorized",
+      "firstFailure",
+      "cleanup",
+      "cleanupFailures",
+      "restorationPassed",
+      "fullCheckoutVerification",
+      "publicReadmeAvailable",
+      "finalizerElapsedMs"
+    ],
+    "cleanupFlags": [
+      "ownerRevalidated",
+      "childGroupsExited",
+      "readmeRestoredOrUnchanged",
+      "ownedPopulationRemoved",
+      "unknownPopulationCount"
+    ],
+    "fixedFallbackFailureCodes": [
+      "FINALIZER_PREPARATION_FAILED",
+      "README_RESTORATION_NOT_VERIFIED",
+      "FALLBACK_CLEANUP_INCOMPLETE"
+    ],
+    "firstFailure": "An exact stage/code object from the source-authenticated closed enums, bound to actual run/attempt/head in exact known state-record shapes, takes precedence over secondary fallback errors. If none exists the fixed FINALIZATION/FINALIZER_PREPARATION_FAILED pair is used.",
+    "alwaysFalse": [
+      "restorationPassed",
+      "fullCheckoutVerification",
+      "publicReadmeAvailable"
+    ],
+    "readmeBytesPublished": false,
+    "rawExceptionsPublished": false,
+    "rawProcessLogsPublished": false,
+    "privateLogDigestsPublished": false
+  },
+  "limitsAndAdmission": [
+    "A source review cannot establish that a scheduled Linux run has cleaned up, produced the canonical README or met runtime budgets.",
+    "Absent/partial/invalid initial authority remains a failed non-cleanup path. The receipt does not claim every possible initial ownership failure can be safely removed.",
+    "Fallback restoration is explicitly not full-checkout verification; its records always remain FAILED and cannot admit a generated README.",
+    "A normal stream must satisfy its complete BEGIN/DATA/END protocol and current API binding. A partial stream, fallback, failed producer step, missing cleanup or terminal failure must not be promoted.",
+    "Only public authored source/metadata identities are included; no marker bytes/hash, command output, raw logs, private control value or private content digest is published.",
+    "No source ref/run was created by this reviewer. Root's separate live admission and existing authorization govern any subsequent Actions execution.",
+    "No global qualification, release, protected-path human approval, full 90-B or unfamiliar-human exercise is claimed."
+  ],
+  "runtimeExecuted": false,
+  "sourceCompiled": false,
+  "sourceAuthoredByReviewer": false,
+  "refCreated": false,
+  "runCreated": false,
+  "generatedReadmeAvailable": false,
+  "globalQualification": false
+}

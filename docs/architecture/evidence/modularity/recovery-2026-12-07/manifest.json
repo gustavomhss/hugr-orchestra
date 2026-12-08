@@ -201,6 +201,11 @@
       "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-config-v4.json",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-controller-v1.py",
       "bytes": 62055,
       "sha256": "1e9e87e09a5047eb6c0888b3e6f22739f3eeaab06c85259d0b77c69141d32d6b"
@@ -216,6 +221,11 @@
       "sha256": "dd31191550f0fa828da0fa1d870d6f4b6b8684b160c14d15d442edaad8ca1acd"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-controller-v4.py",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-inverse-v2.json",
       "bytes": 1558,
       "sha256": "8a1dd04c0d4e1f5876d8cdaffa798d993367f6c66bd904c8c8aa3897137dab39"
@@ -224,6 +234,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-inverse-v3.json",
       "bytes": 57839,
       "sha256": "8dcd63ab536664c1e491458058c53f8c6f37ea6d57f01c3d2c2b6ba38ef7408a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-inverse-v4.json",
+      "bytes": 24744,
+      "sha256": "9ecfc3786529a8ed27385e8c0e09435485354cc135325278a615c2fb7d9c04dc"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-root-freeze.json",
@@ -251,6 +266,11 @@
       "sha256": "a2a113ea9683ffe93ff5e07a17213363d1172dd5cbcc26fedcb351b1ba3a638a"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-workflow-v4.yml",
+      "bytes": 195177,
+      "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-wrapper-v2.json",
       "bytes": 13821,
       "sha256": "b2186a479f091801e4b80ba231c07de2ff234f294aa04abde4e2b60a93bb5d77"
@@ -259,6 +279,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-wrapper-v3.json",
       "bytes": 23937,
       "sha256": "af6999f842306b289308fbaf0857b94579eb756c4d903e62bacfe3da6601ac61"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-wrapper-v4.json",
+      "bytes": 33283,
+      "sha256": "02d86e21166e61e7eb3a63898f002960889928ad19048bcebff6a08e672eaeed"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-research-navigation-source.json",
@@ -951,6 +976,16 @@
       "sha256": "40095b3fbb779e1488f11f4b67856c611062a47ac7c8752249fa9b335b0d6504"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v4-independent.json",
+      "bytes": 35527,
+      "sha256": "a358eee65ef49dc40932d1f49376df576e899c5cb1779c01076f05b00c51ea13"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v4-root.json",
+      "bytes": 12418,
+      "sha256": "95e34dc96d18a62210f9c8d01dd3ff799bfa6db091658089cbe6e475ecd5e809"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
       "sha256": "e72f6df756ccf3e4bba796853d3fd131d9e2bf2d6e977e83551248f4d187ae42",
       "bytes": 3388
@@ -1242,8 +1277,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 80813,
-      "sha256": "b065b961d6db5379233038732123c7ff562c9dbb98f4b7f93a6bc82dd148b68b"
+      "bytes": 82530,
+      "sha256": "c8ff3800cf5fc5020a8cda77c92b5d81167ec9539846ee2cbdb0b90fe0b3d890"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",
