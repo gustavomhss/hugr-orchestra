@@ -12,6 +12,7 @@ import { installCliArtifact, isStaleCliInstallName } from "../src/main/cli-insta
 import { writeTreeSitterBundle } from "../src/main/cli-tree-sitter.fixture"
 import { fixtureSignature, writeRipgrepBundle } from "../src/main/cli-ripgrep.fixture"
 import { verifyPackagedCli } from "./cli-packaging"
+import { genesisExecutableName, verifyGenesisArtifact } from "../src/main/genesis-artifact"
 
 // Every test here creates, copies and deletes tens to hundreds of small files, and windows-latest stalls file I/O. In
 // instrumented Windows runs (test-ci 38284863937, 38285164351, 38285411114, 38285164170) a test's slow time was spent
@@ -42,6 +43,7 @@ async function fixture(targets = ["linux-x64-baseline"], binary = (target: strin
       await mkdir(join(dir, "bin"), { recursive: true })
       await writeFile(join(dir, "package.json"), JSON.stringify({ version: "1.18.27" }))
       await writeFile(join(dir, "bin", target.startsWith("windows-") ? "orchestra.exe" : "orchestra"), binary(target))
+      await writeFile(join(dir, "bin", genesisExecutableName(target)), `genesis ${target}`)
       await writeTreeSitterBundle(join(dir, "bin", "tree-sitter"), target)
       await writeRipgrepBundle(join(dir, "bin", "ripgrep"), cliRipgrepKey(target)!)
       await Promise.all(omniCompanions(target).map((name) => writeFile(join(dir, "bin", name), `${name} ${target}`)))
@@ -134,6 +136,7 @@ test("every staged CLI's omni pair lands in omni-<target>/ and a partial bundle 
   const native = await fixture()
   await stageCliArtifacts(native)
   expect((await readdir(native.directory)).sort()).toEqual([
+    "genesis-linux-x64-baseline",
     "manifest.json",
     "omni-linux-x64-baseline",
     "orchestra-linux-x64-baseline",
@@ -223,7 +226,7 @@ test("every staged CLI ships its pinned rg in ripgrep-<target>/, signed by the C
   const input = {
     ...(await fixture(desktopCliTargets("win32", "x64"))),
     // The CLI's own signing hook signs the rg it ships too: it rewrites the bytes a signature would.
-    sign: async (path: string, target: string, kind: "cli" | "ripgrep") => {
+    sign: async (path: string, target: string, kind: "cli" | "ripgrep" | "genesis") => {
       signed.push(`${kind} ${target}`)
       if (kind === "ripgrep") await writeFile(path, `rg ${cliRipgrepKey(target)}`)
     },
@@ -232,7 +235,7 @@ test("every staged CLI ships its pinned rg in ripgrep-<target>/, signed by the C
   await stageCliArtifacts(input)
   expect(signed.toSorted()).toEqual(
     ["linux-arm64", "linux-x64-baseline", "windows-x64-baseline"]
-      .flatMap((target) => [`cli ${target}`, `ripgrep ${target}`])
+      .flatMap((target) => [`cli ${target}`, `genesis ${target}`, `ripgrep ${target}`])
       .toSorted(),
   )
   await verifyPackagedCli(input.directory, "win32", "x64", input.version, checks)
@@ -424,9 +427,9 @@ test("prebuilt handoff verifies producer bytes before native signing and preserv
     dist: join(input.root, "no-local-build"),
     prebuilt: input.directory,
     directory: join(input.root, "consumer"),
-    sign: async (path: string, target: string, kind: "cli" | "ripgrep") => {
+    sign: async (path: string, target: string, kind: "cli" | "ripgrep" | "genesis") => {
       if (kind === "ripgrep") return
-      expect(await readFile(path, "utf8")).toBe(`owned ${target}`)
+      expect(await readFile(path, "utf8")).toBe(`${kind === "genesis" ? "genesis" : "owned"} ${target}`)
       if (target.startsWith("windows-")) await writeFile(path, `signed ${target}`)
     },
   }
@@ -710,4 +713,45 @@ test.skipIf(process.platform !== "win32")("a staged CLI held past the bound fail
   expect(["EPERM", "EBUSY"]).toContain(error?.code)
   expect(await readFile(join(input.directory, "manifest.json"), "utf8")).toBe(before)
   await Promise.all(holds)
+}, STAGING_TIMEOUT)
+
+test("Genesis companion is signed, pinned and verified across staging and prebuilt handoff", async () => {
+  const input = await fixture(desktopCliTargets("win32", "x64"))
+  await stageCliArtifacts({
+    ...input,
+    sign: async (path, target, kind) => {
+      if (kind === "genesis") await writeFile(path, `signed genesis ${target}`)
+    },
+  })
+  for (const target of input.targets) {
+    const companion = await verifyGenesisArtifact(input.directory, target, input.version)
+    expect(basename(companion.path)).toBe(genesisExecutableName(target))
+    expect(await readFile(companion.path, "utf8")).toBe(`signed genesis ${target}`)
+    if (process.platform !== "win32" && !target.startsWith("windows-"))
+      expect((await stat(companion.path)).mode & 0o777).toBe(0o755)
+  }
+  const received = { ...input, prebuilt: input.directory, directory: join(input.root, "consumer") }
+  await stageCliArtifacts(received)
+  await verifyPackagedCli(received.directory, "win32", "x64", input.version, checks)
+  const before = await readFile(join(received.directory, "manifest.json"), "utf8")
+  const target = "linux-arm64"
+  const companion = await verifyGenesisArtifact(input.directory, target, input.version)
+  await writeFile(companion.path, "changed companion")
+  await expect(stageCliArtifacts(received)).rejects.toThrow("digest")
+  await expect(verifyPackagedCli(input.directory, "win32", "x64", input.version, checks)).rejects.toThrow("digest")
+  expect(await readFile(join(received.directory, "manifest.json"), "utf8")).toBe(before)
+  await rm(companion.path)
+  await expect(stageCliArtifacts(received)).rejects.toThrow()
+  expect(await readFile(join(received.directory, "manifest.json"), "utf8")).toBe(before)
+}, STAGING_TIMEOUT)
+
+test("missing Genesis build output preserves previously staged resources", async () => {
+  const input = await fixture()
+  await stageCliArtifacts(input)
+  const target = input.targets[0]!
+  const before = await readFile(join(input.directory, "manifest.json"), "utf8")
+  await rm(join(input.dist, `cli-${target}`, "bin", genesisExecutableName(target)))
+  await expect(stageCliArtifacts(input)).rejects.toThrow()
+  expect(await readFile(join(input.directory, "manifest.json"), "utf8")).toBe(before)
+  expect(await readFile((await verifyGenesisArtifact(input.directory, target, input.version)).path, "utf8")).toBe(`genesis ${target}`)
 }, STAGING_TIMEOUT)

@@ -6,7 +6,7 @@ import { join, resolve } from "node:path"
 export type CliArtifactManifest = {
   schema: 1
   version: string
-  artifacts: ReadonlyArray<{ target: string; file: string; sha256: string }>
+  artifacts: ReadonlyArray<{ target: string; file: string; sha256: string; genesisSha256?: string }>
 }
 
 export function nativeCliTarget(platform: string, arch: string): string {
@@ -44,7 +44,8 @@ export async function readCliManifest(directory: string): Promise<CliArtifactMan
         !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(entry.file) ||
         entry.file === "manifest.json" ||
         typeof entry.sha256 !== "string" ||
-        !/^[a-f0-9]{64}$/.test(entry.sha256)
+        !/^[a-f0-9]{64}$/.test(entry.sha256) ||
+        (entry.genesisSha256 !== undefined && (typeof entry.genesisSha256 !== "string" || !/^[a-f0-9]{64}$/.test(entry.genesisSha256)))
       )
         throw new Error("Invalid CLI artifact target/file/digest")
       if (targets.has(entry.target) || files.has(entry.file.toLowerCase()))

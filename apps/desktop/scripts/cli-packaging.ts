@@ -1,4 +1,5 @@
 import { join } from "node:path"
+import { verifyGenesisArtifact } from "../src/main/genesis-artifact"
 import { RipgrepBundle } from "@orchestra/core/ripgrep/bundle"
 import { requireTreeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
 import {
@@ -29,7 +30,9 @@ export async function verifyPackagedCli(
   if (manifest.version !== version) throw new Error("Desktop package version differs from owned CLI manifest")
   const guests = platform === "win32" ? ["linux-arm64", "linux-x64-baseline"] : []
   const targets = [nativeCliTarget(platform, arch), ...guests]
-  await Promise.all(targets.map((target) => verifyCliArtifact(directory, target)))
+  await Promise.all(targets.flatMap((target) => [
+    verifyCliArtifact(directory, target), verifyGenesisArtifact(directory, target, version),
+  ]))
   await Promise.all(targets.map((target) => requireOmniPair(join(directory, `omni-${target}`), target)))
   if (RipgrepBundle.enabled())
     await Promise.all(
