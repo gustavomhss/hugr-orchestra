@@ -1,0 +1,53 @@
+{
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "product": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+  "productTree": "1dc5c900434ac323953ee962bd647aa8ba6ce779",
+  "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+  "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+  "freezeTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+  "branch": "modular-approval-check",
+  "workflow": ".github/workflows/modular-final-approval-check.yml",
+  "productWorkflow": ".github/workflows/modular-final-installed-linux.yml",
+  "productWorkflowBlob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
+  "productWorkflowSha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+  "centralBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+  "companionBlob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+  "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+  "helpers": {
+    "resolver": {
+      "bytes": 22318,
+      "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+      "blob": "cd527a9381420ac0361db6b5bc3b55788565aa9a"
+    },
+    "runner": {
+      "bytes": 12124,
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+      "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381"
+    },
+    "controls": {
+      "bytes": 16993,
+      "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+      "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e"
+    }
+  },
+  "protectedPaths": [
+    "script/check-module-admission.ts",
+    "script/check-module-boundaries.ts",
+    "script/check-module-dependencies.ts",
+    "script/godfile.ts",
+    "script/guards/rules/local-tests-escape.toml",
+    "script/guards/rules/protected-paths.toml",
+    "script/spawn-allowlist.json"
+  ],
+  "budgets": {
+    "wholeMilliseconds": 600000,
+    "metadataMilliseconds": 30000,
+    "commandMilliseconds": 30000,
+    "cloneMilliseconds": 60000,
+    "controlsMilliseconds": 90000,
+    "engineMilliseconds": 300000,
+    "cleanupCommandMilliseconds": 10000
+  },
+  "expectedControlCases": 44
+}

@@ -1,0 +1,611 @@
+{
+  "format": 1,
+  "kind": "final-approval-literal-materialization-correction",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "author": "root",
+  "status": "READY_FOR_INDEPENDENT_SOURCE_AND_WRAPPER_REVIEW_NO_REFERENCE_OR_EXECUTION",
+  "finding": {
+    "status": "BLOCKS_P_AND_Q_PUBLICATION",
+    "product": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "workflow": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+    "steps": [
+      {
+        "job": "instrument",
+        "index": 5,
+        "name": "Materialize reviewed real approval resolver and full guard runner",
+        "characters": 35219,
+        "bytes": 35219
+      },
+      {
+        "job": "aggregate",
+        "index": 6,
+        "name": "Materialize reviewed real approval receipt validator",
+        "characters": 22745,
+        "bytes": 22745
+      },
+      {
+        "job": "aggregate",
+        "index": 7,
+        "name": "Materialize reviewed installed-aggregate helper",
+        "characters": 21145,
+        "bytes": 21145
+      }
+    ],
+    "limit": 21000,
+    "correction": "Split only literal helper materialization, preserve every helper body and digest, update exact helper extraction and source binding in scoped Q, independently review before reference.",
+    "documentation": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun",
+    "previousRootAdmission": "0f3dc72a5bb4859458f2db05a8b7ce90bedd8bae",
+    "previousIndependentReview": "2f32f78dc842429ad284dad537fb98926115fd57",
+    "previousOperationalAdmissionWithdrawn": true
+  },
+  "authority": {
+    "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "central": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "companion": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+    "writeSet": [
+      ".github/workflows/modular-final-installed-linux.yml",
+      ".github/workflows/modular-final-approval-check.yml"
+    ],
+    "scope": "Correct the literal source materialization of the already frozen approval instrument; resolver, runner and all isolated controls remain exact."
+  },
+  "product": {
+    "sha": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+    "tree": "1dc5c900434ac323953ee962bd647aa8ba6ce779",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "workflowBlob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
+    "workflowSha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "status": "SOURCE_PENDING_INDEPENDENT_MATERIALIZATION_REVIEW",
+    "refCreated": false,
+    "workflowBytes": 123818
+  },
+  "qualification": {
+    "sha": "cee0d2e7e74fcc00882bb4c68f61c256109d1717",
+    "tree": "8327bef7c5ef7d816ad880e2560fcc50ded52e89",
+    "parent": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+    "branch": "modular-approval-check",
+    "workflow": ".github/workflows/modular-final-approval-check.yml",
+    "workflowBlob": "b12f4cacdb1cb4b2cdac590c230b3bf9684d9fe5",
+    "status": "SOURCE_PENDING_INDEPENDENT_REVIEW",
+    "refCreated": false
+  },
+  "coldParentOnly": {
+    "sha": "e98e115202c52ab71321c3c6bb842063a4ff8592",
+    "tree": "f107f54a599ec3a6e224d753546e3a0a3eb0eba1",
+    "parent": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+    "workflowBlob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
+    "workflowSha256": "fefe805e015d3547bf0024401e7a27930087600987242a675f3bf1b0805750f3",
+    "workflowBytes": 252151,
+    "refCreated": false,
+    "status": "SOURCE_PENDING_ROOT_REVIEW_NEW_PARENT_ONLY"
+  },
+  "freshSourceChecks": {
+    "bytes": 123818,
+    "sha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+    "oldBytes": 121803,
+    "wholeInverseExact": true,
+    "unchangedHelperBodies": true,
+    "sourceLogicChanged": false,
+    "changes": [
+      {
+        "job": "instrument",
+        "oldIndex": 5,
+        "oldName": "Materialize reviewed real approval resolver and full guard runner",
+        "oldRunBytes": 35219,
+        "newSteps": [
+          {
+            "name": "Materialize reviewed guard-approvals.mjs 1/2",
+            "runBytes": 16285
+          },
+          {
+            "name": "Materialize reviewed guard-approvals.mjs 2/2",
+            "runBytes": 6857
+          },
+          {
+            "name": "Materialize reviewed guard-runner.mjs 1/1",
+            "runBytes": 12606
+          }
+        ]
+      },
+      {
+        "job": "aggregate",
+        "oldIndex": 6,
+        "oldName": "Materialize reviewed real approval receipt validator",
+        "oldRunBytes": 22745,
+        "newSteps": [
+          {
+            "name": "Materialize reviewed guard-approvals.mjs 1/2",
+            "runBytes": 16285
+          },
+          {
+            "name": "Materialize reviewed guard-approvals.mjs 2/2",
+            "runBytes": 6857
+          }
+        ]
+      },
+      {
+        "job": "aggregate",
+        "oldIndex": 7,
+        "oldName": "Materialize reviewed installed-aggregate helper",
+        "oldRunBytes": 21145,
+        "newSteps": [
+          {
+            "name": "Materialize reviewed installed-aggregate.mjs 1/2",
+            "runBytes": 16303
+          },
+          {
+            "name": "Materialize reviewed installed-aggregate.mjs 2/2",
+            "runBytes": 5466
+          }
+        ]
+      }
+    ],
+    "maxRunBytes": 16303,
+    "maxRunCharacters": 16303,
+    "jobs": 6,
+    "steps": 34,
+    "extraIntegrity": "The split installed aggregate now also checks its existing exact SHA256 after the last literal chunk; no helper body changed."
+  },
+  "scopedChecks": {
+    "controller": {
+      "bytes": 26125,
+      "sha256": "45f35b3a3953325c31eb6460e830db077d0292c9d53ee1dbc08ede58641285a8"
+    },
+    "config": {
+      "bytes": 2078,
+      "sha256": "77f79ace33dd555ee5a9d4894f12712b17d1dc4a9d6f27c29a7e3e6c57c24214"
+    },
+    "workflow": {
+      "bytes": 50070,
+      "sha256": "74cc8694b6008b116ced5bdb223659a31009d98e02a0ff8d82587c8455c8bfb5"
+    },
+    "controllerInverseExact": true,
+    "workflowInverseExact": true,
+    "sourceLogicDelta": "Only read exact ordered literal helper chunks from the newly split committed product workflow; all extracted bodies still require bytes/SHA256/Git blob equality.",
+    "bindingEdits": [
+      "product",
+      "productTree",
+      "productWorkflowBlob",
+      "productWorkflowSha256"
+    ],
+    "unchangedBudgetsAndProofPhases": true,
+    "chunks": [
+      15983,
+      10142
+    ],
+    "steps": [
+      {
+        "index": 0,
+        "name": "Checkout actual qualification source",
+        "bytes": 0,
+        "characters": 0
+      },
+      {
+        "index": 1,
+        "name": "Setup canonical Bun and Node",
+        "bytes": 0,
+        "characters": 0
+      },
+      {
+        "index": 2,
+        "name": "Create owned temporary helper directory",
+        "bytes": 171,
+        "characters": 171
+      },
+      {
+        "index": 3,
+        "name": "Materialize reviewed approval controller 1",
+        "bytes": 16173,
+        "characters": 16173
+      },
+      {
+        "index": 4,
+        "name": "Materialize reviewed approval controller 2",
+        "bytes": 10499,
+        "characters": 10499
+      },
+      {
+        "index": 5,
+        "name": "Materialize isolated resolver controls",
+        "bytes": 17400,
+        "characters": 17400
+      },
+      {
+        "index": 6,
+        "name": "Run isolated controls and actual unapproved base guard",
+        "bytes": 77,
+        "characters": 77
+      },
+      {
+        "index": 7,
+        "name": "Remove remaining owned helper and work paths",
+        "bytes": 1345,
+        "characters": 1345
+      },
+      {
+        "index": 8,
+        "name": "Retain original scoped approval evidence",
+        "bytes": 0,
+        "characters": 0
+      }
+    ]
+  },
+  "scopedIdentities": {
+    "controller": {
+      "blob": "f6b11545439a3dd67d0cc58c2e835d827de653ac",
+      "bytes": 26125,
+      "sha256": "45f35b3a3953325c31eb6460e830db077d0292c9d53ee1dbc08ede58641285a8"
+    },
+    "config": {
+      "blob": "f384696d6c718426083130c446265883f0da818f",
+      "bytes": 2078,
+      "sha256": "77f79ace33dd555ee5a9d4894f12712b17d1dc4a9d6f27c29a7e3e6c57c24214"
+    },
+    "workflow": {
+      "blob": "b12f4cacdb1cb4b2cdac590c230b3bf9684d9fe5",
+      "bytes": 50070,
+      "sha256": "74cc8694b6008b116ced5bdb223659a31009d98e02a0ff8d82587c8455c8bfb5"
+    }
+  },
+  "scopedExactEdits": [
+    {
+      "kind": "config",
+      "before": "{\n  \"repository\": \"gustavomhss/hugr-orchestra\",\n  \"repositoryId\": 1405035578,\n  \"product\": \"4b0a40c7e749ab70630d68990f94123ca9880813\",\n  \"productTree\": \"78ac52b6ce7326ade92927db33764a428bcde938\",\n  \"base\": \"df35be4d8466db9eca2dec566b91456891145d2f\",\n  \"freeze\": \"28dd5c6330b53f7310c72318cfd1bd0b635505ef\",\n  \"freezeTree\": \"b03dc9cab4a1ee919f92545fc2fb325b0a3758d3\",\n  \"branch\": \"modular-approval-check\",\n  \"workflow\": \".github/workflows/modular-final-approval-check.yml\",\n  \"productWorkflow\": \".github/workflows/modular-final-installed-linux.yml\",\n  \"productWorkflowBlob\": \"be7dcefe5a9d985480942f0c41a6ca070e893d68\",\n  \"productWorkflowSha256\": \"12a25d5bc40ee081e9af7d99a7e8d050035e18f787cb5fe276e1f5130bab355c\",\n  \"centralBlob\": \"246132c7d5db8d307e54598241c50885c322a5f0\",\n  \"companionBlob\": \"fe79605837a1f8f085c605aeff6ec30c969b8644\",\n  \"lockBlob\": \"b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9\",\n  \"helpers\": {\n    \"resolver\": {\n      \"bytes\": 22318,\n      \"sha256\": \"d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212\",\n      \"blob\": \"cd527a9381420ac0361db6b5bc3b55788565aa9a\"\n    },\n    \"runner\": {\n      \"bytes\": 12124,\n      \"sha256\": \"3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f\",\n      \"blob\": \"5588f0d2b058e4af59959c370e8c0969e1bde381\"\n    },\n    \"controls\": {\n      \"bytes\": 16993,\n      \"sha256\": \"011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad\",\n      \"blob\": \"ea7ff02ec3e1bc015cd98a86be50f41c8f71022e\"\n    }\n  },\n  \"protectedPaths\": [\n    \"script/check-module-admission.ts\",\n    \"script/check-module-boundaries.ts\",\n    \"script/check-module-dependencies.ts\",\n    \"script/godfile.ts\",\n    \"script/guards/rules/local-tests-escape.toml\",\n    \"script/guards/rules/protected-paths.toml\",\n    \"script/spawn-allowlist.json\"\n  ],\n  \"budgets\": {\n    \"wholeMilliseconds\": 600000,\n    \"metadataMilliseconds\": 30000,\n    \"commandMilliseconds\": 30000,\n    \"cloneMilliseconds\": 60000,\n    \"controlsMilliseconds\": 90000,\n    \"engineMilliseconds\": 300000,\n    \"cleanupCommandMilliseconds\": 10000\n  },\n  \"expectedControlCases\": 44\n}",
+      "after": "{\n  \"repository\": \"gustavomhss/hugr-orchestra\",\n  \"repositoryId\": 1405035578,\n  \"product\": \"eca1bba46b40bc604d8fe72b945ed6786e9ef19c\",\n  \"productTree\": \"1dc5c900434ac323953ee962bd647aa8ba6ce779\",\n  \"base\": \"df35be4d8466db9eca2dec566b91456891145d2f\",\n  \"freeze\": \"28dd5c6330b53f7310c72318cfd1bd0b635505ef\",\n  \"freezeTree\": \"b03dc9cab4a1ee919f92545fc2fb325b0a3758d3\",\n  \"branch\": \"modular-approval-check\",\n  \"workflow\": \".github/workflows/modular-final-approval-check.yml\",\n  \"productWorkflow\": \".github/workflows/modular-final-installed-linux.yml\",\n  \"productWorkflowBlob\": \"c6ff356664607e0db3f1eee35ebe74d55b555bf7\",\n  \"productWorkflowSha256\": \"5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e\",\n  \"centralBlob\": \"246132c7d5db8d307e54598241c50885c322a5f0\",\n  \"companionBlob\": \"fe79605837a1f8f085c605aeff6ec30c969b8644\",\n  \"lockBlob\": \"b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9\",\n  \"helpers\": {\n    \"resolver\": {\n      \"bytes\": 22318,\n      \"sha256\": \"d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212\",\n      \"blob\": \"cd527a9381420ac0361db6b5bc3b55788565aa9a\"\n    },\n    \"runner\": {\n      \"bytes\": 12124,\n      \"sha256\": \"3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f\",\n      \"blob\": \"5588f0d2b058e4af59959c370e8c0969e1bde381\"\n    },\n    \"controls\": {\n      \"bytes\": 16993,\n      \"sha256\": \"011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad\",\n      \"blob\": \"ea7ff02ec3e1bc015cd98a86be50f41c8f71022e\"\n    }\n  },\n  \"protectedPaths\": [\n    \"script/check-module-admission.ts\",\n    \"script/check-module-boundaries.ts\",\n    \"script/check-module-dependencies.ts\",\n    \"script/godfile.ts\",\n    \"script/guards/rules/local-tests-escape.toml\",\n    \"script/guards/rules/protected-paths.toml\",\n    \"script/spawn-allowlist.json\"\n  ],\n  \"budgets\": {\n    \"wholeMilliseconds\": 600000,\n    \"metadataMilliseconds\": 30000,\n    \"commandMilliseconds\": 30000,\n    \"cloneMilliseconds\": 60000,\n    \"controlsMilliseconds\": 90000,\n    \"engineMilliseconds\": 300000,\n    \"cleanupCommandMilliseconds\": 10000\n  },\n  \"expectedControlCases\": 44\n}"
+    },
+    {
+      "kind": "extract",
+      "before": "function extract(run, name, tag) {\n  const marker = 'cat > \"$RUNNER_TEMP/modular-final-helpers/' + name + '\" <<' + \"'\" + tag + \"'\\n\";\n  const pieces = run.split(marker); need(pieces.length === 2, \"HELPER_EXTRACTION\");\n  const end = \"\\n\" + tag + \"\\n\", endings = pieces[1].split(end);\n  need(endings.length === 2, \"HELPER_EXTRACTION\");\n  return endings[0] + \"\\n\";\n}",
+      "after": "function extract(steps, name, tag, chunks) {\n  need(Array.isArray(steps) && Number.isSafeInteger(chunks) && chunks >= 1 && chunks <= 2, \"HELPER_EXTRACTION\");\n  const prefix = \"Materialize reviewed \" + name + \" \";\n  const selected = steps.map((step, index) => ({ step, index }))\n    .filter(({ step }) => typeof step?.name === \"string\" && step.name.startsWith(prefix));\n  need(selected.length === chunks, \"HELPER_EXTRACTION\");\n  let result = \"\";\n  for (let part = 1; part <= chunks; part++) {\n    const item = selected[part - 1];\n    need(item.step.name === prefix + part + \"/\" + chunks && typeof item.step.run === \"string\" &&\n      (part === 1 || item.index === selected[part - 2].index + 1), \"HELPER_EXTRACTION\");\n    const marker = \"cat \" + (part === 1 ? \">\" : \">>\") + ' \"$RUNNER_TEMP/modular-final-helpers/' + name + '\" <<' + \"'\" + tag + \"_\" + part + \"'\\n\";\n    const pieces = item.step.run.split(marker); need(pieces.length === 2, \"HELPER_EXTRACTION\");\n    const end = \"\\n\" + tag + \"_\" + part + \"\\n\", endings = pieces[1].split(end);\n    need(endings.length === 2, \"HELPER_EXTRACTION\");\n    result += endings[0] + \"\\n\";\n  }\n  return result;\n}"
+    },
+    {
+      "kind": "calls",
+      "before": "  const materializations = workflow.jobs.instrument.steps.filter(step => step.name === \"Materialize reviewed real approval resolver and full guard runner\");\n  need(materializations.length === 1, \"PRODUCT_HELPERS\");\n  const resolver = extract(materializations[0].run, \"guard-approvals.mjs\", \"MODULAR_FINAL_GUARD_RESOLVER\");\n  const runner = extract(materializations[0].run, \"guard-runner.mjs\", \"MODULAR_FINAL_GUARD_RUNNER\");",
+      "after": "  const materializations = workflow.jobs.instrument.steps;\n  const resolver = extract(materializations, \"guard-approvals.mjs\", \"MODULAR_FINAL_GUARD_RESOLVER\", 2);\n  const runner = extract(materializations, \"guard-runner.mjs\", \"MODULAR_FINAL_GUARD_RUNNER\", 1);"
+    }
+  ],
+  "scopedControllerDiff": {
+    "oldLines": 317,
+    "newLines": 328,
+    "removed": 14,
+    "added": 25,
+    "hunks": [
+      [
+        {
+          "kind": " ",
+          "old": 2,
+          "new": 2,
+          "text": "  \"repository\": \"gustavomhss/hugr-orchestra\","
+        },
+        {
+          "kind": " ",
+          "old": 3,
+          "new": 3,
+          "text": "  \"repositoryId\": 1405035578,"
+        },
+        {
+          "kind": "-",
+          "old": 4,
+          "text": "  \"product\": \"4b0a40c7e749ab70630d68990f94123ca9880813\","
+        },
+        {
+          "kind": "-",
+          "old": 5,
+          "text": "  \"productTree\": \"78ac52b6ce7326ade92927db33764a428bcde938\","
+        },
+        {
+          "kind": "+",
+          "new": 4,
+          "text": "  \"product\": \"eca1bba46b40bc604d8fe72b945ed6786e9ef19c\","
+        },
+        {
+          "kind": "+",
+          "new": 5,
+          "text": "  \"productTree\": \"1dc5c900434ac323953ee962bd647aa8ba6ce779\","
+        },
+        {
+          "kind": " ",
+          "old": 6,
+          "new": 6,
+          "text": "  \"base\": \"df35be4d8466db9eca2dec566b91456891145d2f\","
+        },
+        {
+          "kind": " ",
+          "old": 7,
+          "new": 7,
+          "text": "  \"freeze\": \"28dd5c6330b53f7310c72318cfd1bd0b635505ef\","
+        }
+      ],
+      [
+        {
+          "kind": " ",
+          "old": 10,
+          "new": 10,
+          "text": "  \"workflow\": \".github/workflows/modular-final-approval-check.yml\","
+        },
+        {
+          "kind": " ",
+          "old": 11,
+          "new": 11,
+          "text": "  \"productWorkflow\": \".github/workflows/modular-final-installed-linux.yml\","
+        },
+        {
+          "kind": "-",
+          "old": 12,
+          "text": "  \"productWorkflowBlob\": \"be7dcefe5a9d985480942f0c41a6ca070e893d68\","
+        },
+        {
+          "kind": "-",
+          "old": 13,
+          "text": "  \"productWorkflowSha256\": \"12a25d5bc40ee081e9af7d99a7e8d050035e18f787cb5fe276e1f5130bab355c\","
+        },
+        {
+          "kind": "+",
+          "new": 12,
+          "text": "  \"productWorkflowBlob\": \"c6ff356664607e0db3f1eee35ebe74d55b555bf7\","
+        },
+        {
+          "kind": "+",
+          "new": 13,
+          "text": "  \"productWorkflowSha256\": \"5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e\","
+        },
+        {
+          "kind": " ",
+          "old": 14,
+          "new": 14,
+          "text": "  \"centralBlob\": \"246132c7d5db8d307e54598241c50885c322a5f0\","
+        },
+        {
+          "kind": " ",
+          "old": 15,
+          "new": 15,
+          "text": "  \"companionBlob\": \"fe79605837a1f8f085c605aeff6ec30c969b8644\","
+        }
+      ],
+      [
+        {
+          "kind": " ",
+          "old": 108,
+          "new": 108,
+          "text": "  return bytes;"
+        },
+        {
+          "kind": " ",
+          "old": 109,
+          "new": 109,
+          "text": "}"
+        },
+        {
+          "kind": "-",
+          "old": 110,
+          "text": "function extract(run, name, tag) {"
+        },
+        {
+          "kind": "-",
+          "old": 111,
+          "text": "  const marker = 'cat > \"$RUNNER_TEMP/modular-final-helpers/' + name + '\" <<' + \"'\" + tag + \"'\\n\";"
+        },
+        {
+          "kind": "-",
+          "old": 112,
+          "text": "  const pieces = run.split(marker); need(pieces.length === 2, \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "-",
+          "old": 113,
+          "text": "  const end = \"\\n\" + tag + \"\\n\", endings = pieces[1].split(end);"
+        },
+        {
+          "kind": "-",
+          "old": 114,
+          "text": "  need(endings.length === 2, \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "-",
+          "old": 115,
+          "text": "  return endings[0] + \"\\n\";"
+        },
+        {
+          "kind": "+",
+          "new": 110,
+          "text": "function extract(steps, name, tag, chunks) {"
+        },
+        {
+          "kind": "+",
+          "new": 111,
+          "text": "  need(Array.isArray(steps) && Number.isSafeInteger(chunks) && chunks >= 1 && chunks <= 2, \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "+",
+          "new": 112,
+          "text": "  const prefix = \"Materialize reviewed \" + name + \" \";"
+        },
+        {
+          "kind": "+",
+          "new": 113,
+          "text": "  const selected = steps.map((step, index) => ({ step, index }))"
+        },
+        {
+          "kind": "+",
+          "new": 114,
+          "text": "    .filter(({ step }) => typeof step?.name === \"string\" && step.name.startsWith(prefix));"
+        },
+        {
+          "kind": "+",
+          "new": 115,
+          "text": "  need(selected.length === chunks, \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "+",
+          "new": 116,
+          "text": "  let result = \"\";"
+        },
+        {
+          "kind": "+",
+          "new": 117,
+          "text": "  for (let part = 1; part <= chunks; part++) {"
+        },
+        {
+          "kind": "+",
+          "new": 118,
+          "text": "    const item = selected[part - 1];"
+        },
+        {
+          "kind": "+",
+          "new": 119,
+          "text": "    need(item.step.name === prefix + part + \"/\" + chunks && typeof item.step.run === \"string\" &&"
+        },
+        {
+          "kind": "+",
+          "new": 120,
+          "text": "      (part === 1 || item.index === selected[part - 2].index + 1), \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "+",
+          "new": 121,
+          "text": "    const marker = \"cat \" + (part === 1 ? \">\" : \">>\") + ' \"$RUNNER_TEMP/modular-final-helpers/' + name + '\" <<' + \"'\" + tag + \"_\" + part + \"'\\n\";"
+        },
+        {
+          "kind": "+",
+          "new": 122,
+          "text": "    const pieces = item.step.run.split(marker); need(pieces.length === 2, \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "+",
+          "new": 123,
+          "text": "    const end = \"\\n\" + tag + \"_\" + part + \"\\n\", endings = pieces[1].split(end);"
+        },
+        {
+          "kind": "+",
+          "new": 124,
+          "text": "    need(endings.length === 2, \"HELPER_EXTRACTION\");"
+        },
+        {
+          "kind": "+",
+          "new": 125,
+          "text": "    result += endings[0] + \"\\n\";"
+        },
+        {
+          "kind": "+",
+          "new": 126,
+          "text": "  }"
+        },
+        {
+          "kind": "+",
+          "new": 127,
+          "text": "  return result;"
+        },
+        {
+          "kind": " ",
+          "old": 116,
+          "new": 128,
+          "text": "}"
+        },
+        {
+          "kind": " ",
+          "old": 117,
+          "new": 129,
+          "text": "async function actualMetadata(q, tree) {"
+        }
+      ],
+      [
+        {
+          "kind": " ",
+          "old": 231,
+          "new": 243,
+          "text": "  need(blob(workflowBytes) === CONFIG.productWorkflowBlob && hash(workflowBytes) === CONFIG.productWorkflowSha256, \"PRODUCT_WORKFLOW_BYTES\");"
+        },
+        {
+          "kind": " ",
+          "old": 232,
+          "new": 244,
+          "text": "  const workflow = JSON.parse(workflowBytes.toString(\"utf8\"));"
+        },
+        {
+          "kind": "-",
+          "old": 233,
+          "text": "  const materializations = workflow.jobs.instrument.steps.filter(step => step.name === \"Materialize reviewed real approval resolver and full guard runner\");"
+        },
+        {
+          "kind": "-",
+          "old": 234,
+          "text": "  need(materializations.length === 1, \"PRODUCT_HELPERS\");"
+        },
+        {
+          "kind": "-",
+          "old": 235,
+          "text": "  const resolver = extract(materializations[0].run, \"guard-approvals.mjs\", \"MODULAR_FINAL_GUARD_RESOLVER\");"
+        },
+        {
+          "kind": "-",
+          "old": 236,
+          "text": "  const runner = extract(materializations[0].run, \"guard-runner.mjs\", \"MODULAR_FINAL_GUARD_RUNNER\");"
+        },
+        {
+          "kind": "+",
+          "new": 245,
+          "text": "  const materializations = workflow.jobs.instrument.steps;"
+        },
+        {
+          "kind": "+",
+          "new": 246,
+          "text": "  const resolver = extract(materializations, \"guard-approvals.mjs\", \"MODULAR_FINAL_GUARD_RESOLVER\", 2);"
+        },
+        {
+          "kind": "+",
+          "new": 247,
+          "text": "  const runner = extract(materializations, \"guard-runner.mjs\", \"MODULAR_FINAL_GUARD_RUNNER\", 1);"
+        },
+        {
+          "kind": " ",
+          "old": 237,
+          "new": 248,
+          "text": "  fs.writeFileSync(path.join(controls, \"guard-approvals.mjs\"), checkedBody(resolver, CONFIG.helpers.resolver), { flag: \"wx\", mode: 0o600 });"
+        },
+        {
+          "kind": " ",
+          "old": 238,
+          "new": 249,
+          "text": "  fs.writeFileSync(path.join(controls, \"guard-runner.mjs\"), checkedBody(runner, CONFIG.helpers.runner), { flag: \"wx\", mode: 0o600 });"
+        }
+      ]
+    ]
+  },
+  "preserved": {
+    "resolver": {
+      "blob": "cd527a9381420ac0361db6b5bc3b55788565aa9a",
+      "bytes": 22318,
+      "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212"
+    },
+    "runner": {
+      "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+      "bytes": 12124,
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f"
+    },
+    "controls": {
+      "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+      "bytes": 16993,
+      "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad"
+    },
+    "installedAggregate": {
+      "bytes": 20845,
+      "sha256": "e937eb1134c949a9cf8a927f7339c01bdbdbb7f5126836bc74e383f2694e0c2e"
+    },
+    "completeBaseEngine": true,
+    "isolatedCases": 44,
+    "allOtherFreshStepsByteExact": true,
+    "allOtherQStepsByteExact": true,
+    "deadlinesAssertionsRetriesUnchanged": true,
+    "ownerMarkerFixPreserved": true,
+    "actualGuardFailureStillRequired": true
+  },
+  "sequencing": {
+    "publishedWorkingStill": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "operationalPublicationCheckBeforeProductMove": true,
+    "newPAndQMustPassIndependentReview": true,
+    "oldPAndQMustNotBePublished": true,
+    "heavyFinalRefsNotAuthorizedByThisCorrection": true
+  },
+  "runtime": "NOT_RUN"
+}

@@ -775,7 +775,7 @@
     "controlReader": "PENDING_IN_ACTUAL_LINUX_WORKFLOW"
   },
   "finalGuardApprovalSource": {
-    "status": "SOURCE_AND_SCOPED_WRAPPER_APPROVED_WAITING_OPERATIONAL_PUBLICATION_CHECK",
+    "status": "MATERIALIZATION_LIMIT_FINDING_CORRECTED_PENDING_INDEPENDENT_REVIEW",
     "historicalReview": "77ae975979c045bb70795662a5ce37c18d430e22",
     "bareProduct": {
       "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
@@ -811,10 +811,14 @@
     "controlsExecuted": false,
     "independentReview": "2f32f78dc842429ad284dad537fb98926115fd57",
     "rootAdmissionFile": "approval-check-root-admission.json",
-    "sourceProduct": "4b0a40c7e749ab70630d68990f94123ca9880813",
-    "qualification": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "sourceProduct": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+    "qualification": "cee0d2e7e74fcc00882bb4c68f61c256109d1717",
     "runtime": "NOT_RUN",
-    "actualProtectedApproval": false
+    "actualProtectedApproval": false,
+    "previousSourceProduct": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "previousQualification": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "correctionFile": "final-approval-materialization-correction.json",
+    "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
     "status": "SOURCE_UNDER_ROOT_REVIEW_TWO_SMALL_FINDINGS_PENDING_CORRECTION",
