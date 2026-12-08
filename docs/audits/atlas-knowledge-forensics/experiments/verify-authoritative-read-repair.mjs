@@ -9,7 +9,7 @@ const candidate = resolve(candidateArg)
 const restored = resolve(restoredArg)
 const work = resolve(workArg)
 const receipt = resolve(receiptArg)
-const expectedCandidate = "cb3a2399b04254f04c032ddb9b29a8055a2aef70"
+const expectedCandidate = "cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30"
 const expectedStaging = "886718d6d90f5a583dbab10d9785bed0b18b62763596e12810a8715c9bccc314"
 const assert = (value, code) => {
   if (!value) throw new Error(code)
@@ -149,6 +149,15 @@ try {
   assert(drift[3].reason?.includes("source absent at HEAD") && drift[4].reason?.includes("source absent at HEAD"), "missing-reason")
   assert(drift[5].reason === "source revision unavailable", "revision-reason")
 
+  const noGitRoot = join(work, "no-git")
+  mkdirSync(noGitRoot, { recursive: true })
+  const noGit = withDrift(noGitRoot, [
+    { rev: baseRevision, fact: { ...factTemplate, file: "src/fresh.ts", storedFreshness: "FRESH" } },
+    { rev: baseRevision, fact: { ...factTemplate, file: "src/unknown.ts", storedFreshness: null } },
+  ])
+  assert(noGit[0].drift?.stat === "repository HEAD unavailable", "no-git-freshness")
+  assert(noGit[1].drift === undefined, "no-git-unknown-invented")
+
   const result = {
     status: "PASS_NATIVE_AUTHORITATIVE_READ_REPAIR_ON_RECOVERED_STAGING",
     candidate: expectedCandidate,
@@ -179,6 +188,10 @@ try {
       positiveControlRestored: true,
     },
     freshness: drift,
+    unavailableRepository: {
+      storedFreshOverridden: noGit[0].drift?.stat === "repository HEAD unavailable",
+      unknownRemainsUnknown: noGit[1].drift === undefined,
+    },
     mirrorControl: { authoritativeRows: mirrorNative.projection.current.size, mirrorRows: mirrorSurface.staging.current.length },
     remainingOpen: {
       secondaryClaimOccurrences: secondaryHidden,
