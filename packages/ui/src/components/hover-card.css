@@ -8,8 +8,9 @@
   z-index: 50;
   min-width: min(200px, calc(100vw - 24px));
   max-width: min(320px, calc(100vw - 24px));
-  max-height: calc(100dvh - 1rem);
-  border-radius: 8px;
+  max-height: min(calc(100dvh - 1rem), var(--kb-popper-content-available-height, calc(100dvh - 1rem)));
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
   background-color: var(--surface-raised-stronger-non-alpha);
   pointer-events: auto;
 
@@ -35,6 +36,7 @@
     padding: 4px;
     box-sizing: border-box;
     max-height: inherit;
+    min-inline-size: 0;
     overflow-x: hidden;
     overflow-y: auto;
     overflow-wrap: anywhere;
