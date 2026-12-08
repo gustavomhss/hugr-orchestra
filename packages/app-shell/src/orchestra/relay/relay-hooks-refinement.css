@@ -6,6 +6,7 @@
 }
 .hk-actions {
   display: flex;
+  min-inline-size: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
@@ -90,6 +91,9 @@
   color: var(--mx-warm);
 }
 .hk-state .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-block-size: 30px;
   padding-inline: 8px;
 }
@@ -109,6 +113,8 @@
   gap: 12px;
 }
 .hk-templates .mx-card-top h3 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-block-start: 4px;
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.45;
@@ -191,6 +197,8 @@
 }
 .hk-damaged p,
 .hk-damaged small {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
 }
 .hk-damaged small {
@@ -303,6 +311,8 @@
 /* Local sample results never imply publication, installation or a real decision. */
 .hk-test {
   display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .hk-test > .mx-field,
@@ -376,6 +386,8 @@
   overflow-wrap: anywhere;
 }
 .hk-test-branch {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 1px 6px;
   border-radius: var(--orchestra-radius-xs);
   background: var(--mx-soft);

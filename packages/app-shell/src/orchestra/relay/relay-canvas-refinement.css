@@ -721,7 +721,12 @@
   position: absolute;
   z-index: 8;
   display: flex;
-  min-inline-size: 168px;
+  min-inline-size: min(168px, 100%);
+  max-inline-size: min(320px, 100%);
+  max-block-size: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   flex-direction: column;
   padding: 4px;
   border: 1px solid var(--mx-line);
@@ -730,6 +735,9 @@
   box-shadow: var(--mx-pop-shadow);
 }
 .wf-ctx button {
+  flex: none;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 7px 10px;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
@@ -787,6 +795,8 @@
   white-space: nowrap;
 }
 .wf-banner small {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
@@ -909,6 +919,20 @@
 @container relay-canvas (max-width: 600px) {
   .wf-minimap {
     display: none;
+  }
+  .wf-banner {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .wf-banner > span:not(.wf-dot) {
+    flex: 1 1 120px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .wf-banner > .mx-btn {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
