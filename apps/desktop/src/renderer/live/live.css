@@ -217,7 +217,7 @@ button {
 }
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 .btn {
@@ -232,7 +232,7 @@ input:focus-visible {
   white-space: nowrap;
   transition: background var(--duration-fast) var(--ease-out);
 }
-.btn:hover,
+.btn:hover:where(:not(:disabled, [aria-disabled="true"])),
 .btn.hover {
   background: var(--surface-hover);
   color: var(--text);
@@ -253,6 +253,15 @@ input:focus-visible {
 .btn.failed {
   opacity: 0.55;
 }
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn:not(.primary):active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--surface);
+  box-shadow: inset 0 1px 2px var(--line);
+}
 .ib {
   flex: none;
   width: 30px;
@@ -263,8 +272,12 @@ input:focus-visible {
   color: var(--muted);
   transition: background var(--duration-fast) var(--ease-out);
 }
-.ib:hover {
+.ib:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--surface-hover);
+}
+button.ib:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--surface);
+  box-shadow: inset 0 1px 2px var(--line);
 }
 .ib.on {
   color: var(--accent);
@@ -273,8 +286,10 @@ input:focus-visible {
 .ib.stop {
   color: var(--danger);
 }
-.ib:disabled {
+.ib:disabled,
+.ib[aria-disabled="true"] {
   opacity: 0.4;
+  cursor: not-allowed;
 }
 svg {
   width: 16px;
@@ -427,8 +442,13 @@ svg.s12 {
   box-shadow: var(--highlight);
   color: var(--faint);
 }
+.field:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 .field input {
   flex: 1;
+  caret-color: currentColor;
   min-width: 0;
   border: 0;
   background: none;
@@ -441,12 +461,24 @@ svg.s12 {
 }
 .qa {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin-top: 10px;
 }
+.qa .btn,
+.note .act .btn,
+.sugg .act .btn {
+  height: auto;
+  min-height: 30px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
 .qa .btn {
-  height: 34px;
+  min-height: 34px;
   justify-content: center;
   border: 1px solid var(--line);
 }
@@ -672,4 +704,11 @@ svg.s12 {
   grid-column: 3;
   display: flex;
   gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .ib {
+    transition: none;
+  }
 }
