@@ -328,7 +328,7 @@ def main():
         raw, disposition = resolve_exact(body_path, body["sha256"], body["byte_length"])
         if raw is not None:
             raw.decode("utf-8", "strict")
-        bodies.append({"key": art["key"], "path": body_path, "layer": art["layer"], "bytes": body["byte_length"], "sha256": body["sha256"], "validity": art["validity"], "buildDependencies": art["build_dependencies"], "restorationLockMatch": locked, **disposition})
+        bodies.append({"key": art["key"], "path": body_path, "layer": art["layer"], "bytes": body["byte_length"], "sha256": body["sha256"], "validity": art["validity"], "buildDependencies": art["build_dependencies"], "scope": art.get("scope", transport.get("scope")), "title": art.get("title"), "inputKeys": art["input_keys"], "navigation": art["navigation"], "restorationLockMatch": locked, **disposition})
         for ref in art["source_refs"]:
             source_refs.append({"artifact": art["key"], "path": ref["path"], "commit": ref["commit"], "gitBlob": ref["git_blob_sha"], "sha256": ref["sha256"]})
         need(len(art["semantic_review_refs"]) >= 2, "missing-semantic-review-refs")
@@ -361,7 +361,7 @@ def main():
         "candidateId": prepared["candidate_id"], "transportSha256": sha(transport_raw),
         "preparedSha256": sha(prepared_raw), "observations": len(candidate["observations"]),
         "restorationLockEntries": len(lock_files), "restorationLockCustody": lock_counts,
-        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references), "predecessorArchives": [{"folder": x["folder"], "members": x["members"], "parts": x["parts"], "archiveSha256": x["archiveSha256"]} for x in predecessor_receipts], "partialPreparationMembers": len(partial_rows), "catalogDonorFiles": len(donor_rows),
+        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references), "explicitCommitReferenceOccurrences": sum(bool(x["commit"]) for x in references), "payloadPathReferenceOccurrences": sum(not x["commit"] for x in references), "explicitReferenceCommits": sorted({x["commit"] for x in references if x["commit"]}), "sourceRevision": transport["source_revision"], "sourceScope": transport["scope"], "predecessorArchives": [{"folder": x["folder"], "members": x["members"], "parts": x["parts"], "archiveSha256": x["archiveSha256"]} for x in predecessor_receipts], "partialPreparationMembers": len(partial_rows), "catalogDonorFiles": len(donor_rows),
         "sourceCoverageCounts": coverage_counts, "sourceReferenceOccurrences": len(source_refs),
         "uniqueSourcePaths": len({x["path"] for x in source_refs}), "modelCalls": 0, "activated": False,
         "memberReceipts": metadata, "bodyReceipts": bodies, "referenceReceipts": references,
@@ -372,6 +372,7 @@ def main():
         f.write("\n")
     summary = {k: v for k, v in result.items() if k not in ("memberReceipts", "bodyReceipts", "referenceReceipts", "sourceReferences", "sourceCoverage", "restorationLockReceipts", "predecessorArchiveReceipts", "partialPreparationReceipts", "catalogDonorReceipts")}
     print("ATLAS_FORENSICS_S5=" + json.dumps(summary, separators=(",", ":")))
+    print("ATLAS_FORENSICS_LOCK_GAPS=" + json.dumps([x for x in lock_receipts if x["state"] == "MISSING_OR_DIVERGENT"], separators=(",", ":")))
     if not body_complete or lock_matched != 82:
         print("ATLAS_FORENSICS_S5_GAPS=" + json.dumps([b for b in bodies if b["state"] == "MISSING_OR_DIVERGENT" or not b["restorationLockMatch"]], separators=(",", ":")))
         sys.exit(2)
