@@ -325,6 +325,11 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   Directory identities and skill headings use the emphasis face, with wrapped metadata and consistent counts.
   The RAG source inventory and Guardrails findings retain their existing scroll owners and virtual row sizes;
   source and error descriptions wrap, and financial receipts emphasize amounts with tabular figures.
+  Guardrails filename cells preserve the basename before the directory, with ellipsis for unusually long
+  basenames; the full path remains in its existing title. Rule paths and approval tags wrap within the card.
+  RAG trace metadata and Activity Docker provenance cap the label column at 45% to keep the value readable;
+  RAG trace metadata stacks below 380px and compact form actions wrap. Lean item labels and preserve badges
+  may wrap without displacing numeric columns or changing their values.
   Wallpaper and palette pickers use the same selected-tile treatment and bounded labels.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
@@ -393,7 +398,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Flight Engineer.** Selected meeting navigation is emphasized without new colors. Permission options keep a
   clear selected/disabled distinction, elapsed time and audio readings use tabular figures, and destructive
   recovery confirmation uses a quiet inset frame distinct from routine actions. Long settings and receipt values
-  wrap rather than displacing controls. Recording-state colors and actions remain unchanged.
+  wrap rather than displacing controls. Permission legends and keycaps remain bounded by the available width.
+  Recording-state colors and actions remain unchanged.
 - **Inbox.** A standalone primary destination at `/orchestra/inbox`, not a meeting tab. The chapter column is
   at most 1240px, with 40px top / 28px bottom padding. One split surface: a 380px attention list, a single hairline,
   and an item/action pane with 32px padding. At 1000px container width the list is 320px and pane padding 24px;
