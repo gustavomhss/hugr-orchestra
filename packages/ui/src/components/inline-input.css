@@ -20,4 +20,9 @@
     outline: none;
     box-shadow: var(--inline-input-shadow, 0 0 0 1px var(--border-interactive-focus));
   }
+
+  &:focus-visible:not(:disabled) {
+    outline: 2px solid var(--v2-border-border-focus, var(--border-interactive-focus));
+    outline-offset: -2px;
+  }
 }
