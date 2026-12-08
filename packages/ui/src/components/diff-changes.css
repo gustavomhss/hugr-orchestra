@@ -1,8 +1,9 @@
-[data-component="diff-changes"] {
+[data-component="diff-changes"]:where([data-variant]) {
   display: flex;
   direction: ltr;
   unicode-bidi: isolate;
   gap: 8px;
+  font-variant-numeric: tabular-nums;
   justify-content: flex-end;
   align-items: center;
 

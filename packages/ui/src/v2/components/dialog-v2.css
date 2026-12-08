@@ -45,6 +45,7 @@
       flex: 1;
       overflow: auto;
       overscroll-behavior: contain;
+      scroll-padding-block: 12px;
       background: transparent;
 
       scrollbar-width: thin;
@@ -226,6 +227,16 @@
 
   &[data-size="x-large"] [data-slot="dialog-container"] {
     width: min(calc(100vw - 32px), 980px);
-    height: min(calc(100vh - 92px), 600px);
+    height: min(calc(100dvh - 92px), 600px);
+  }
+}
+
+/* A short window must retain a usable body between wrapped headers and actions. */
+@media (max-height: 480px) {
+  [data-component="dialog-v2"] [data-slot="dialog-body"] {
+    min-block-size: min(120px, 35dvh);
+  }
+  [data-component="dialog-v2"] :is([data-slot="dialog-header"], [data-slot="dialog-footer"]) {
+    padding-block: 12px;
   }
 }

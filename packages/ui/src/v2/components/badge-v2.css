@@ -1,12 +1,16 @@
-[data-component="tag"] {
+[data-component="tag"]:where([data-variant]:not([data-size])) {
   box-sizing: border-box;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 16px;
+  min-block-size: 16px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   padding: 0 4px;
+  overflow-wrap: anywhere;
+  white-space: normal;
   user-select: none;
 
   border-radius: 2px;
@@ -16,7 +20,7 @@
   font-style: normal;
   font-weight: 530;
   font-size: 11px;
-  line-height: 1;
+  line-height: 1.25;
   letter-spacing: 0.05px;
   color: var(--v2-text-text-muted);
   font-variant-numeric: tabular-nums;

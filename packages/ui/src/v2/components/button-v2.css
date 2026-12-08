@@ -6,7 +6,10 @@
 
 [data-component="button-v2"] {
   position: relative;
+  box-sizing: border-box;
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -50,15 +53,20 @@
 }
 
 [data-component="button-v2"][data-icon][data-size="small"] {
-  padding-left: 9px;
+  padding-inline-start: 9px;
 }
 
 [data-component="button-v2"][data-icon][data-size="normal"] {
-  padding-left: 11px;
+  padding-inline-start: 11px;
 }
 
 [data-component="button-v2"][data-icon][data-size="large"] {
-  padding-left: 15px;
+  padding-inline-start: 15px;
+}
+
+[data-component="button-v2"] > [data-component="icon"],
+[data-component="button-v2"] > svg {
+  flex: none;
 }
 
 [data-component="button-v2"] [data-slot="icon-svg"] {

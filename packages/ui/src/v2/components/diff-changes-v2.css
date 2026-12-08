@@ -1,8 +1,9 @@
-[data-component="diff-changes"] {
+[data-component="diff-changes"]:where(:not([data-variant])) {
   display: flex;
   direction: ltr;
   unicode-bidi: isolate;
   gap: 8px;
+  font-variant-numeric: tabular-nums;
   justify-content: flex-end;
   align-items: center;
 
@@ -11,7 +12,8 @@
     font-size: 11px;
     font-style: normal;
     font-weight: 440;
-    line-height: 1;
+    line-height: 1.25;
+    white-space: nowrap;
     letter-spacing: 0.05px;
     text-align: right;
   }

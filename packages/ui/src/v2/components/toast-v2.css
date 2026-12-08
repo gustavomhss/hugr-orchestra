@@ -11,11 +11,16 @@
   grid-template-columns: minmax(0, 1fr) 20px;
   column-gap: 12px;
   row-gap: 12px;
+  align-content: start;
+  min-inline-size: 0;
   width: 320px;
   max-width: 100%;
   padding: 12px;
   max-height: min(420px, calc(100dvh - 96px));
   overflow: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
   pointer-events: auto;
   box-sizing: border-box;
   outline: none;
@@ -41,8 +46,9 @@
       0 0 0 2px var(--v2-border-border-focus);
   }
 
-  &[data-expanded="true"] {
-    overflow: visible;
+  &[data-expanded="true"],
+  &[data-front="true"]:focus-within {
+    overflow: auto;
   }
 
   &[data-expanded="false"][data-front="false"] > * {
@@ -72,6 +78,7 @@
     flex-direction: column;
     gap: 4px;
     min-width: 0;
+    max-inline-size: 100%;
     overflow: hidden;
   }
 
@@ -79,7 +86,8 @@
     grid-column: 2;
   }
 
-  > [data-close-button] {
+  > [data-close-button],
+  [data-slot="toast-v2-close-button"] {
     grid-column: 2;
     grid-row: 1;
     position: static;
@@ -104,23 +112,23 @@
     grid-column: 3;
   }
 
-  > [data-close-button]:hover {
+  :is([data-close-button], [data-slot="toast-v2-close-button"]):hover {
     background: var(--v2-overlay-simple-overlay-hover);
     color: var(--v2-icon-icon-base);
   }
 
-  > [data-close-button]:active {
+  :is([data-close-button], [data-slot="toast-v2-close-button"]):active {
     background: var(--v2-overlay-simple-overlay-pressed);
   }
 
-  > [data-close-button]:focus-visible {
+  :is([data-close-button], [data-slot="toast-v2-close-button"]):focus-visible {
     outline: 2px solid var(--v2-border-border-focus);
-    outline-offset: 2px;
+    outline-offset: -1px;
   }
 
   > [data-icon] > *,
   > [data-icon] svg,
-  > [data-close-button] svg {
+  :is([data-close-button], [data-slot="toast-v2-close-button"]) svg {
     width: 16px;
     height: 16px;
     display: block;
@@ -161,6 +169,8 @@
     grid-row: 2;
     display: flex;
     flex-wrap: wrap;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     gap: 8px;
   }
 
@@ -187,6 +197,16 @@
     align-items: flex-start;
     gap: 12px;
     width: 100%;
+    min-inline-size: 0;
+  }
+
+  > [data-slot="toast-v2-header"] {
+    grid-column: 1 / -1;
+  }
+
+  [data-slot="toast-v2-header"] > [data-slot="toast-v2-close-button"] {
+    flex: none;
+    margin-inline-start: auto;
   }
 
   [data-slot="toast-v2-icon"] {
@@ -205,6 +225,7 @@
     flex-direction: column;
     gap: 4px;
     min-width: 0;
+    max-inline-size: 100%;
     overflow: hidden;
   }
 }
@@ -224,5 +245,6 @@
 
   .toast-v2 {
     width: 100%;
+    max-height: min(420px, calc(100dvh - 32px));
   }
 }
