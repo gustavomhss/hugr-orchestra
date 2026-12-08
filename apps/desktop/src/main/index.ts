@@ -109,7 +109,8 @@ function useSystemCertificates() {
 function emitDeepLinks(urls: string[]) {
   if (urls.length === 0) return
   const win = startup.windows?.getLastFocusedWindow()
-  deepLinks.enqueue(urls, win?.webContents.id)
+  const rejected = deepLinks.enqueue(urls, win?.webContents.id)
+  if (rejected) logger.warn("Deep links rejected by admission limits", { count: rejected })
 }
 
 async function killSidecar() {
@@ -180,6 +181,7 @@ const main = Effect.gen(function* () {
   }
   initializeOldLayoutEligibility(app.getPath("userData"))
   logger = initLogging()
+  if (deepLinks.initialRejected) logger.warn("Initial deep links rejected by admission limits", { count: deepLinks.initialRejected })
   logger.log("app starting", {
     version: app.getVersion(),
     packaged: app.isPackaged,
