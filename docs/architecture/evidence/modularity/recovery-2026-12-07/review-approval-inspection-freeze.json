@@ -1,0 +1,243 @@
+{
+  "format": 1,
+  "kind": "independent-central-freeze-source-review",
+  "status": "APPROVED_FOR_ROOT_PUBLICATION_BEFORE_BOUNDED_SOURCE_AUTHORSHIP",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_qualification",
+  "source": {
+    "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "parent": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "integrationBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+  },
+  "central": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "before": {
+      "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+      "bytes": 432250
+    },
+    "after": {
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+      "bytes": 443717
+    },
+    "append": {
+      "sha256": "738b7b8e0ba78759d9f4ec5e04654f5e43b5ae33719a563a694cafbec37b4c2f",
+      "bytes": 11467
+    },
+    "prefixExact": true,
+    "wholeInverseExact": true
+  },
+  "treeEntries": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "bytes": 443717
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+      "bytes": 13928
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "bytes": 14261
+    }
+  ],
+  "treeObjects": [
+    "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "4eb5cace7ecd0a6cd3179efaa4bedbf20a310d5c",
+    "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+    "dabd4cbb679be74715ed837c156fc931f3bc844e",
+    "c953e8f82b28ef3c664454e975493d68af5e1bae",
+    "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea"
+  ],
+  "companionReadbacks": [
+    {
+      "k": "companion-0",
+      "blob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+      "sha256": "87d337734c01bf3a9522570891693b0320538ceb08562243bdd4f15ed632dd62",
+      "bytes": 13928,
+      "exact": true
+    },
+    {
+      "k": "companion-1",
+      "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
+      "bytes": 14261,
+      "exact": true
+    }
+  ],
+  "priorProposalReview": {
+    "commit": "95f3754fb78f36916f9e4a74e62b856d6c6594ca",
+    "guard": "a0449f8fb86f58bfdbb7df8e496d178492f7f74b",
+    "inspection": "b75c3b828842d32748ff5d049eb8c1fef7b8496f"
+  },
+  "checks": [
+    {
+      "id": "F01",
+      "result": "PASS",
+      "detail": "Exact reviewed commit has one parent, the reconciled P0bf, and the declared tree."
+    },
+    {
+      "id": "F02",
+      "result": "PASS",
+      "detail": "Central Git blob, SHA256 and443717-byte count independently match."
+    },
+    {
+      "id": "F03",
+      "result": "PASS",
+      "detail": "Central starts with all432250 original UTF8 bytes without any change."
+    },
+    {
+      "id": "F04",
+      "result": "PASS",
+      "detail": "The11467-byte append is the only central change; removing it restores the full preimage string and original blob/SHA256."
+    },
+    {
+      "id": "F05",
+      "result": "PASS",
+      "detail": "Compare reports exactly the central modification and two companion additions, with no other file."
+    },
+    {
+      "id": "F06",
+      "result": "PASS",
+      "detail": "Six Git trees bind the three paths to regular mode100644 blobs."
+    },
+    {
+      "id": "F07",
+      "result": "PASS",
+      "detail": "Both companions were read at the review commit and exactly equal the previously reviewed bodies, including historical DRAFT/identity fields."
+    },
+    {
+      "id": "F08",
+      "result": "PASS",
+      "detail": "The append explicitly ratifies historical companions against P0bf/treebcfd/base6fd rather than rewriting observations or claiming evidence."
+    },
+    {
+      "id": "F09",
+      "result": "PASS",
+      "detail": "Both prior independent proposal receipts are referenced by exact blob and SHA256, with approval/implementation/runtime distinctions retained."
+    },
+    {
+      "id": "F10",
+      "result": "PASS",
+      "detail": "The append establishes the required prior freeze for the sole fresh guard-consumption writer and its separate qualification-only resolver-control workflow."
+    },
+    {
+      "id": "F11",
+      "result": "PASS",
+      "detail": "Actual PR/head/base/repository, current labels/latest events/actor permission, rechecks, bounded GET/pagination and30-second deadline remain mandatory."
+    },
+    {
+      "id": "F12",
+      "result": "PASS",
+      "detail": "The complete immutable base engine always evaluates the real candidate even on resolver failure; empty grants and separate nonzero exits preserve failure."
+    },
+    {
+      "id": "F13",
+      "result": "PASS",
+      "detail": "No automatic label/approval, arbitrary list, merge-context impersonation, candidate fallback, rule narrowing or warning-only behavior is authorized."
+    },
+    {
+      "id": "F14",
+      "result": "PASS",
+      "detail": "The read permission clarification uses supported YAML keys and retains existing contents/actions alongside issue/PR reads."
+    },
+    {
+      "id": "F15",
+      "result": "PASS",
+      "detail": "Positive resolver fixtures cannot clear the actual product guard; source/wrapper review precedes the temporary Q ref."
+    },
+    {
+      "id": "F16",
+      "result": "PASS",
+      "detail": "The fresh incoming refresh explicitly updates journey and adds map-reading, changing21pins to22 while preserving all other controls and canonical interactions/assertions/artifacts."
+    },
+    {
+      "id": "F17",
+      "result": "PASS",
+      "detail": "Both final base/derived-checksum changes require exact forward/inverse review, and later incoming dev changes require renewed preservation/review."
+    },
+    {
+      "id": "F18",
+      "result": "PASS",
+      "detail": "The cold selection remains canonical and explicitly excludes any claim that the two production-channel cases executed."
+    },
+    {
+      "id": "F19",
+      "result": "PASS",
+      "detail": "The preflight remains one temporary workflow over actual P with exactQevent/HEAD/parent/tree/base/freeze ancestry; no product writer is added."
+    },
+    {
+      "id": "F20",
+      "result": "PASS",
+      "detail": "Original schemas, Desktop feed/SHA256SUMS mapping and explicit release version input are accurately ratified; importing product verifiers and all-platform release claims are excluded."
+    },
+    {
+      "id": "F21",
+      "result": "PASS",
+      "detail": "Original asset acquisition/count/hash and safe bounded contained data-reader inspection precede conclusions."
+    },
+    {
+      "id": "F22",
+      "result": "PASS",
+      "detail": "CLI/AppImage/library/installer/script execution, self-extraction/offset command, mounts, package install, product build, dependency scripts and user-data changes are forbidden."
+    },
+    {
+      "id": "F23",
+      "result": "PASS",
+      "detail": "Sandbox-disabling actual launcher evidence is a blocker; undecidable behavior remainsUNRESOLVED and cannot establish four-cell supportability."
+    },
+    {
+      "id": "F24",
+      "result": "PASS",
+      "detail": "The20-minute job,30-second metadata,12-minute whole acquisition,5-minute whole reader and60-second per-reader bounds are preserved with zero retries."
+    },
+    {
+      "id": "F25",
+      "result": "PASS",
+      "detail": "First failure survives deadline/cleanup errors; owned temporary payloads/processes are removed and the tracked checkout is preserved."
+    },
+    {
+      "id": "F26",
+      "result": "PASS",
+      "detail": "Actual public evidence is retained without credentials, environment dumps, signed storage URLs or duplicate gigabyte payload artifacts."
+    },
+    {
+      "id": "F27",
+      "result": "PASS",
+      "detail": "90-B pair/lifecycle/production build remain unratified; source implementation still needs independent review beforeQ."
+    },
+    {
+      "id": "F28",
+      "result": "PASS",
+      "detail": "Full cold/fresh reserved runs, protected-path review, Nix/cache and actual90-E remain separate outstanding gates."
+    },
+    {
+      "id": "F29",
+      "result": "PASS",
+      "detail": "Before publication, actual dev and working refs still resolve to6fd538 and0bf890 respectively; no ref was changed by this reviewer."
+    }
+  ],
+  "blockers": [],
+  "limits": {
+    "scope": "Static append/companions review only. Source authorship can follow root's publication of this reviewed freeze; exact implementations still require independent review before execution.",
+    "protectedApprovalProvided": false,
+    "productImplementationAuthored": false,
+    "productExecuted": false,
+    "assetPayloadDownloaded": false,
+    "workflowDispatched": false,
+    "referenceChanged": false,
+    "full90BQualified": false
+  },
+  "followThrough": "Preflight source may be prepared only after root confirms this freeze is the published working ancestor. Final workflows require their exact allowed source refresh and guard source review before final-candidate integration."
+}

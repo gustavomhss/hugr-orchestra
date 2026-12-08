@@ -16,6 +16,11 @@
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-inspection-freeze-admission.json",
+      "sha256": "40a9fb470ff0870e701a6a78ef26ec8c36c312f30f5b2c67f34b407f993ecf6f",
+      "bytes": 2115
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-recovery.json",
       "sha256": "b7b1acbfdb8eb7ddf06a0cd0f8352571b6bee068c5de239cb312ac5687d2e936",
       "bytes": 7505
@@ -129,6 +134,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
       "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
       "bytes": 14261
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-approval-inspection-freeze.json",
+      "sha256": "e3360495ab219045c2563f95babe54867c95020955a2acbe1497855f0f6a4632",
+      "bytes": 9505
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-reader-corrected.json",

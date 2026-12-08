@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "status": "REVIEWED_FREEZE_READY_FOR_PUBLICATION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "subject": {
+    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "parent": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "central": {
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "bytes": 443717,
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+      "preimage": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "appendBytes": 11467
+    },
+    "paths": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "246132c7d5db8d307e54598241c50885c322a5f0"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fe79605837a1f8f085c605aeff6ec30c969b8644"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f"
+      }
+    ],
+    "refCreated": false
+  },
+  "independentReview": {
+    "blob": "07574c5bad67f319ec2111388b150fac06a4e423",
+    "sha256": "e3360495ab219045c2563f95babe54867c95020955a2acbe1497855f0f6a4632",
+    "bytes": 9505
+  },
+  "rootChecks": {
+    "centralPrefixAndInverse": true,
+    "actualSingleParent": true,
+    "exactThreePathDelta": true,
+    "authorityPinsAndProtectedEntries": 24,
+    "liveProduct": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "liveBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "implementationAuthored": false,
+    "finalRunsLaunched": false
+  },
+  "scope": "Only central append and two exact historical normative companions. Real approval consumption and predecessor data inspection may be authored after publication; exact source reviews remain required."
+}
