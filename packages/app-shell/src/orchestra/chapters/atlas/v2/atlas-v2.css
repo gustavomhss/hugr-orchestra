@@ -278,6 +278,18 @@
 .atv-read-context > summary::-webkit-details-marker {
   display: none;
 }
+.atv-read-context:not(.is-compact) > summary:hover {
+  background: var(--mx-enabled);
+}
+.atv-read-context:not(.is-compact) > summary:focus-visible {
+  /* A full-width disclosure must paint its keyboard ring inside its rounded clip. */
+  outline: var(--atv-focus, 2px) solid var(--mx-blue);
+  outline-offset: calc(-1 * (var(--atv-focus, 2px) + var(--atv-hairline, 1px)));
+  border-radius: var(--orchestra-radius-md);
+}
+.atv-read-context > summary:is(:hover, :focus-visible) .atv-read-reveal {
+  color: var(--mx-strong);
+}
 .atv-coverage,
 .atv-read-revision,
 .atv-read-reveal {
@@ -1533,6 +1545,7 @@
   border: 1px solid var(--atv-line-strong);
   border-radius: var(--orchestra-radius-lg);
   background: var(--atv-paper);
+  box-shadow: var(--mx-card-shadow);
 }
 .atv-query-fields {
   display: flex;
@@ -1562,6 +1575,9 @@
   color: var(--mx-strong);
   font-size: var(--atv-control);
   line-height: 1.5;
+}
+.atv-field :is(select, input):hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--mx-rim);
 }
 .atv-field select {
   padding-inline-end: 32px;
@@ -1603,6 +1619,7 @@
   block-size: 52px;
   border: 1px solid var(--atv-line);
   border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-soft);
   color: var(--mx-dim);
 }
 .atv-query-start-icon > .wf-ic {
@@ -1655,6 +1672,7 @@
   border: 1px solid var(--atv-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--atv-paper);
+  box-shadow: var(--mx-card-shadow);
 }
 .atv-answer-head {
   display: flex;

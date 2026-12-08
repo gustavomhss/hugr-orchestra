@@ -134,6 +134,16 @@
   list-style: none;
   line-height: 1.6;
 }
+.ati-coverage > summary {
+  border-radius: var(--orchestra-radius-md);
+}
+.ati-coverage > summary:hover {
+  background: var(--mx-enabled);
+}
+.ati-coverage[open] > summary {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
 .ati-coverage summary::-webkit-details-marker {
   display: none;
 }
@@ -230,8 +240,12 @@
   background: var(--mx-soft);
 }
 .ati-row[aria-current="true"] {
-  border-color: var(--mx-line);
-  background: var(--mx-enabled);
+  border-color: var(--atv-line-strong);
+  background: var(--atv-selected);
+  box-shadow: var(--mx-card-shadow);
+}
+.ati-row:active {
+  background: var(--orchestra-overlay-pressed);
 }
 .ati-row > .wf-ic {
   flex: none;
