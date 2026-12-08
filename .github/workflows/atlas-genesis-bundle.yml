@@ -8,6 +8,11 @@ on:
       - 'packages/core/test/atlas-genesis*.test.ts'
       - 'apps/cli/src/commands/handlers/genesis*.ts'
       - 'apps/cli/test/genesis-generation-companion.test.ts'
+      - 'apps/cli/script/attach-genesis-artifacts.ts'
+      - 'apps/cli/test/attach-genesis-artifacts.test.ts'
+      - '.github/workflows/release-desktop.yml'
+      - '.github/workflows/omni-desktop-smoke.yml'
+      - 'nix/orchestra.nix'
       - 'apps/desktop/src/main/cli-install.ts'
       - 'apps/desktop/src/main/server.ts'
       - 'apps/desktop/src/main/genesis-artifact.ts'
@@ -35,7 +40,7 @@ jobs:
           (cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)
           (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)
           (cd apps/desktop && bun test scripts/cli-staging.test.ts)
-          (cd apps/cli && bun test test/genesis-generation-companion.test.ts)
+          (cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)
       - name: Typecheck affected workspaces
         run: |
           bun run --cwd packages/core typecheck
