@@ -184,6 +184,7 @@
 }
 .agents-dialog .mx-dialog-body {
   padding: 22px 24px;
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
 }
 .agents-dialog .agents-fieldset {
   display: flex;
@@ -339,6 +340,7 @@
   .agents-dialog .mx-dialog-body {
     flex: none;
     overflow: visible;
+    mask-image: none;
   }
   .agents-dialog .mx-dialog-foot {
     position: sticky;
@@ -369,6 +371,7 @@
   .agents-dialog .mx-dialog-body {
     flex: none;
     overflow: visible;
+    mask-image: none;
   }
   .agents-dialog .mx-dialog-foot {
     position: static;
