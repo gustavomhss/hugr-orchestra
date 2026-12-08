@@ -185,17 +185,22 @@ def main():
     stage = "predecessor-archives"
     for folder, archive_hash, expected_count, expected_parts, expected_bytes in [
         ("requalification-20261128", "ebcfcd6da825e42da21e87c54ff030f7e2c246bec3bbf85a0b45c262556db98a", 291, 52, 1235299),
-        ("requalification-delta-20261128", "7dd21c49e1e95bc9a8a96294dd9b3f00b2afc3fcb2a82b76de7db5c83066c3cf", 127, 45, 1066176)
+        ("requalification-delta-20261128", "7dd21c49e1e95bc9a8a96294dd9b3f00b2afc3fcb2a82b76de7db5c83066c3cf", 127, 45, 1066176),
+        ("closure-20261128", "52dbba1f1f88df47797f60a1b367fb2a48b56ae6915e60786c6daf8e80d3fd0c", 58, 16, 331480)
     ]:
-        raw_status = tracked_read(PIN, base_dir + "/" + folder + "/status.json")
+        closure = folder == "closure-20261128"
+        raw_status = tracked_read(PIN, base_dir + "/" + folder + ("/closure.json" if closure else "/status.json"))
         old_status = json.loads(raw_status)
         ar = old_status["archive"]
-        need(ar["sha256"] == archive_hash and ar["files"] == expected_count and len(ar["parts"]) == expected_parts and ar["bytes"] == expected_bytes, "predecessor-status")
+        declared = {f["archive_path"]: f for f in ar["files"]} if closure else None
+        need(ar["sha256"] == archive_hash and (len(ar["files"]) if closure else ar["files"]) == expected_count and len(ar["parts"]) == expected_parts and ar["bytes"] == expected_bytes, "predecessor-status")
         old_parts = []
         for i, part in enumerate(ar["parts"], 1):
-            need(part["file"] == f"bundle-{i:03d}.json", "predecessor-order")
+            need(part["file"] == (f"bundle-{i:02d}.json" if closure else f"bundle-{i:03d}.json"), "predecessor-order")
             raw = tracked_read(PIN, base_dir + "/" + folder + "/" + part["file"])
-            need(sha(raw) == part["encoded_sha256"], "predecessor-wrapper")
+            need(sha(raw) == (part["encoded_file"]["sha256"] if closure else part["encoded_sha256"]), "predecessor-wrapper")
+            if closure:
+                need(len(raw) == part["encoded_file"]["bytes"], "closure-wrapper-size")
             data = json.loads(raw)
             decoded = base64.b64decode(data["data"], validate=True)
             need(base64.b64encode(decoded).decode() == data["data"] and data["encoding"] == "base64", "predecessor-base64")
@@ -222,10 +227,14 @@ def main():
                     need(crc32 == info.CRC and compressed == info.compress_size and uncompressed == info.file_size, "predecessor-local-size")
                 raw = z.read(info)
                 need(len(raw) == info.file_size, "predecessor-inflated-size")
+                if closure:
+                    need(name in declared and len(raw) == declared[name]["bytes"] and sha(raw) == declared[name]["sha256"], "closure-declared-member")
                 folded.add(name.casefold())
                 old[name] = raw
                 add_material(folder + ":" + name, raw)
             need(z.testzip() is None, "predecessor-crc")
+            if closure:
+                need(set(old) == set(declared), "closure-member-population")
         old_archives[folder] = old
         predecessor_receipts.append({"folder": folder, "archiveSha256": archive_hash, "parts": expected_parts, "members": len(old), "bytes": len(packed), "memberReceipts": [{"name": n, "bytes": len(v), "sha256": sha(v)} for n, v in old.items()]})
 
