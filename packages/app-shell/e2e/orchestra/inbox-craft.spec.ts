@@ -26,9 +26,15 @@ async function openInbox(page: Page, scheme: "dark" | "light") {
       writes.push(request.url())
       return route.fulfill({ status: 400, json: { name: "UnexpectedWrite" }, headers: { "access-control-allow-origin": "*" } })
     }
-    if (new URL(request.url()).pathname !== "/api/inbox") return route.fallback()
+    const path = new URL(request.url()).pathname
+    const data = path === "/api/inbox" ? items
+      : path === "/api/inbox/accounts" ? [{ source: "github", connected: true, state: "synced" }, { source: "jira", connected: true, state: "failed" }]
+      : path === "/api/inbox/slack" ? { connected: false, state: "idle" }
+      : path === "/api/inbox/feeds" ? []
+      : undefined
+    if (data === undefined) return route.fallback()
     return route.fulfill({
-      json: { location: { directory: "/work/compact-navigation", project: { id: "compact-project", directory: "/work/compact-navigation" } }, data: items },
+      json: { location: { directory: "/work/compact-navigation", project: { id: "compact-project", directory: "/work/compact-navigation" } }, data },
       headers: { "access-control-allow-origin": "*" },
     })
   })
@@ -99,3 +105,30 @@ for (const scheme of ["dark", "light"] as const) {
     expect(writes).toEqual([])
   })
 }
+
+test("Inbox preferences and source status remain distinct without provider writes", async ({ page }, info) => {
+  const writes = await openInbox(page, "dark")
+  const root = page.locator(".inbox-page")
+  await root.getByRole("button", { name: "Customize", exact: true }).click()
+  const dialog = page.getByRole("dialog")
+  const compact = dialog.getByRole("switch", { name: "Compact rows", exact: true })
+  await expect(compact).toHaveAttribute("aria-checked", "false")
+  await compact.click()
+  await expect(compact).toHaveAttribute("aria-checked", "true")
+  await page.screenshot({ path: info.outputPath("inbox-preferences.png"), animations: "disabled" })
+  await dialog.getByRole("button", { name: "Done", exact: true }).click()
+  await expect(root.locator(".inbox-workspace")).toHaveAttribute("data-compact", "true")
+  await root.getByRole("button", { name: "Sources", exact: true }).click()
+  const accounts = dialog.locator(".inbox-account-list")
+  await expect(accounts.locator(".inbox-account-status[data-state='connected']")).toHaveText("Credential saved")
+  await expect(accounts.locator("[role='alert']")).toHaveText("Saved, but the last refresh failed.")
+  await expect(dialog.locator(".inbox-connect-heading")).toHaveText("Mail")
+  await accounts.locator("button").filter({ hasText: "Discord" }).click()
+  await expect(dialog.locator(".inbox-connect-heading")).toHaveText("Discord")
+  await expect(dialog.locator("form.inbox-connect input[type=password]")).toBeVisible()
+  await accounts.locator("button").filter({ hasText: "Discord" }).scrollIntoViewIfNeeded()
+  await page.screenshot({ path: info.outputPath("inbox-sources.png"), animations: "disabled" })
+  await dialog.getByRole("button", { name: "Close", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(writes).toEqual([])
+})

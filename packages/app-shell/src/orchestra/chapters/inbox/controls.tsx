@@ -19,7 +19,7 @@ export function InboxPreferences(props: { value: typeof defaults; change: SetSto
   const t = language.t
   const dialog = useDialog()
   return (
-    <DialogV2 fit containerClass="mx-dialog inbox-dialog">
+    <DialogV2 fit containerClass="mx-dialog inbox-dialog inbox-preferences">
       <DialogHeader>
         <div>
           <Dialog.Title>{t("orchestra.inbox.customize")}</Dialog.Title>
@@ -127,16 +127,18 @@ export function AccountSourceRow(props: {
     <button type="button" aria-pressed={props.pressed} disabled={props.busy} onClick={() => props.choose()}>
       <SourceMark source={props.source as Source} />
       <strong>{t(`orchestra.inbox.source.${props.source as Source}`)}</strong>
-      <Show when={failed()}>
-        <span role="alert">{t("orchestra.inbox.acquisitionFailed")}</span>
-      </Show>
-      <Show when={account()?.connected && !failed()}>
-        <Icon name="check" size="small" />
-        <span>{t("orchestra.inbox.stored")}</span>
-      </Show>
-      <Show when={!props.loading() && !account()?.connected}>
-        <span>{t("orchestra.inbox.notConnected")}</span>
-      </Show>
+      <span class="inbox-account-status" data-state={failed() ? "failed" : account()?.connected ? "connected" : props.loading() ? "loading" : "disconnected"}>
+        <Show when={failed()}>
+          <span role="alert">{t("orchestra.inbox.acquisitionFailed")}</span>
+        </Show>
+        <Show when={account()?.connected && !failed()}>
+          <Icon name="check" size="small" />
+          <span>{t("orchestra.inbox.stored")}</span>
+        </Show>
+        <Show when={!props.loading() && !account()?.connected}>
+          <span>{t("orchestra.inbox.notConnected")}</span>
+        </Show>
+      </span>
     </button>
   )
 }
@@ -269,6 +271,10 @@ export function InboxConnections(props: {
             choose={(source) => setStore({ source, token: "", site: "", failed: false })}
           />
           <form id="inbox-connect" class="inbox-connect" autocomplete="off" onSubmit={(event) => void connect(event)}>
+            <h3 class="inbox-connect-heading">
+              <SourceMark source={store.source} />
+              {t(`orchestra.inbox.source.${store.source}`)}
+            </h3>
             <Show when={store.source === "mail" || store.source === "calendar"}>
               <label class="mx-field">
                 <span>{t("orchestra.inbox.account")}</span>
