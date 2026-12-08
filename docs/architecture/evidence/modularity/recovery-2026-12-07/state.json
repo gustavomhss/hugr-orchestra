@@ -201,8 +201,8 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 2818,
-      "remaining": 622,
+      "classified": 3022,
+      "remaining": 418,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
@@ -215,13 +215,15 @@
       "guidesAndPublicationMedia": 107,
       "architectureDocumentation": 91,
       "capabilityAssets": 38,
-      "uiSpecification": 75
+      "uiSpecification": 75,
+      "atlasSourceRemainder": 62,
+      "crossPackageAndAuditRemainder": 142
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-ui-capability.json",
+    "originalRemainderReceipt": "remaining-nominal-after-source-remainders.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -278,6 +280,16 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-ui-classification.json",
         "blob": "2abfa9dc4d129350ea24c905a7beb490e5eb8cd8",
         "paths": 75
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-atlas.json",
+        "blob": "aa212ae77074b382fcbf48c6b46a274fb68565b5",
+        "paths": 62
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-cross-package-source-classification.json",
+        "blob": "538b7abeb3aec9513fc20950fa8df02f369f5d49",
+        "paths": 142
       }
     ]
   },
@@ -1579,6 +1591,14 @@
       },
       "refCreated": false,
       "runtimeExecuted": false
+    },
+    "producerSecondIndependentReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-independent.json",
+      "blob": "65ec275e6279a3fa4f0bd2113a6800224c573e7c",
+      "bytes": 76344,
+      "sha256": "c4a548f75d05666ee40f2dde54baefaf6675dbd2e0e22354f4ad22f85be9d475",
+      "passedChecks": 40,
+      "blockingFindings": 3
     }
   },
   "incomingDevPending": {

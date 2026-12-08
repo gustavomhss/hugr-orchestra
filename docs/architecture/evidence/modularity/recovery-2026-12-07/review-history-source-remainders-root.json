@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "status": "ORIGINAL_PATH_UNION_ADMITTED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": "35797b320201efbb64230f08e948b61a736e0a21",
+  "original": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+  "receipts": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-atlas.json",
+      "blob": "aa212ae77074b382fcbf48c6b46a274fb68565b5",
+      "sha256": "e2ec31690e6e20007a40de7cb6532c16ac4b12a992851e198fdb1b8094746b69",
+      "bytes": 171282,
+      "paths": 62
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-cross-package-source-classification.json",
+      "blob": "538b7abeb3aec9513fc20950fa8df02f369f5d49",
+      "sha256": "d822fecc89e478b0b7a16c4ed8ec4ec5bf5827543a334dc6041c7828c7c107fa",
+      "bytes": 212497,
+      "paths": 142
+    }
+  ],
+  "previousClassified": 2818,
+  "increment": 204,
+  "classified": 3022,
+  "remaining": 418,
+  "atlasRootAdmission": {
+    "candidates": 62,
+    "bindings": 124,
+    "supportBindings": 23,
+    "readerEdges": 123,
+    "duplicatePaths": 0,
+    "overlapWithPriorClassifications": 0,
+    "allOriginalMetadataMatched": true,
+    "allRetained": true
+  },
+  "rootCrossPackage": {
+    "candidatePaths": 142,
+    "textFiles": 122,
+    "textBytes": 3747434,
+    "binaryMetadataFiles": 20,
+    "binaryMetadataBytes": 296544,
+    "sourceTreeBindings": 284,
+    "readerEdges": 59,
+    "supportFiles": 21,
+    "allRetained": true
+  },
+  "limits": [
+    "Original nominal-path accounting only; not the final current whole-tree inventory.",
+    "Atlas author explicitly separates complete-body hashes from bounded semantic inspection.",
+    "Binary metadata does not imply downloaded, visually inspected or rehashed image/archive contents.",
+    "No product source was executed, altered, deleted, archived or externally restored."
+  ]
+}

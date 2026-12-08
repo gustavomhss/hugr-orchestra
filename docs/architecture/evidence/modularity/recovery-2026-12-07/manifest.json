@@ -256,6 +256,11 @@
       "sha256": "a1b6db8345a5fa1b2757fd1060de42ca94d99644ea52b424fb7d36de1c13a8a3"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-atlas.json",
+      "bytes": 171282,
+      "sha256": "e2ec31690e6e20007a40de7cb6532c16ac4b12a992851e198fdb1b8094746b69"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-capability-assets.json",
       "bytes": 84063,
       "sha256": "924565c753343c8906d8d4f4b1fc4cbf3c832eb2b32d1d3ea4e5d81e94172613"
@@ -444,6 +449,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-core-source-classification.json",
       "bytes": 285883,
       "sha256": "9976dfa701e0523c802c4a974552f06af9cb33f4503a76505346490f0df4bcfa"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-cross-package-source-classification.json",
+      "bytes": 212497,
+      "sha256": "d822fecc89e478b0b7a16c4ed8ec4ec5bf5827543a334dc6041c7828c7c107fa"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-guides-publication-media-classification.json",
@@ -781,6 +791,11 @@
       "sha256": "9360ce436ca2ef5e1d8a4af78d57510c7ea74439decdf01487f4ea65c9b33b27"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-source-remainders.json",
+      "bytes": 148710,
+      "sha256": "248dda383cf912cc016e5d46a49c2fa2c5eb98314ff8ab670c5f66f469af08da"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-ui-capability.json",
       "bytes": 220712,
       "sha256": "7faa22419d829dcec80861d5cca7c5ab2439b753f3f8107af98b404a0ef2d49c"
@@ -851,6 +866,11 @@
       "sha256": "6e1673113963c8cd33caf54be6705ee0d0bf55e60581776a6f3f9e4e385e2bc6"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-independent.json",
+      "bytes": 76344,
+      "sha256": "c4a548f75d05666ee40f2dde54baefaf6675dbd2e0e22354f4ad22f85be9d475"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-root.json",
       "bytes": 7800,
       "sha256": "2858cf3c6cd2dec7e799dd514bab862b8e2189337bd8ba735a3a8dc8677c66fb"
@@ -904,6 +924,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-linux-7a-rebind.json",
       "bytes": 223329,
       "sha256": "2220cfc574bceacd6256f26b372411f2a30f1649523e76dcd776ce8dea00df1b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-history-source-remainders-root.json",
+      "bytes": 1875,
+      "sha256": "e05eb25c449ecbf281ee1fbe01abe0311e08ad74e028661f2e430738d3660afc"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-history-ui-capability-root.json",
@@ -1127,8 +1152,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 69712,
-      "sha256": "c65cfca5aa00933ebc0bc391a4edfdba7e8a0fe1cc09bd63718e458d172ecfeb"
+      "bytes": 70601,
+      "sha256": "e1fb4104d33847644c539f15fc5c4569a61fb9ca5449ebb69d5ec8f075fb1623"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

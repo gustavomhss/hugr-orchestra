@@ -1,0 +1,2188 @@
+{
+  "format": 1,
+  "kind": "independent-source-wrapper-review",
+  "status": "BLOCKED_V2_BEFORE_REF_OR_RUN",
+  "summary": "Backend v2 is blocked by three confirmed lifecycle findings. Payload/source identities, exact inverses, canonical producer boundary and closed publication otherwise match the reviewed scope. Review the restricted v3 and actual Q before any execution.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "subject": {
+    "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+    "source": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "qualification": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+    "tree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+    "workflow": {
+      "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd",
+      "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+      "bytes": 178866
+    },
+    "controller": {
+      "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+      "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+      "bytes": 68008
+    },
+    "config": {
+      "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+      "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+      "bytes": 12722
+    }
+  },
+  "method": {
+    "operations": "GitHub MCP read-only retrieval, own V8 hashing/JSON/text/Git-object metadata analysis, and a bare documentary receipt only.",
+    "repositoryOrHelperExecution": false,
+    "pythonCompilation": false,
+    "producerExecution": false,
+    "generatedReadmeAuthorship": false,
+    "hostUsed": false,
+    "refCreated": false,
+    "runCreated": false
+  },
+  "authority": {
+    "companion": {
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a",
+      "bytes": 18482
+    },
+    "central": {
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+      "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+      "bytes": 450640
+    },
+    "freezeReview": {
+      "blob": "4d1c26c3e1da92040d96459c8c49c4c527a4158b",
+      "sha256": "c51733dbbd78d4b255b572b2182719894cbf58dbec9e2e96d5e228f1f0589ea6",
+      "bytes": 44858
+    },
+    "sourceReview": {
+      "blob": "ff5ae695f07056b8266550cc396016005c9fcfbe",
+      "sha256": "1c501632a0b1a7363db5f0d9a5a7691484f48faf895718b6e217f8ab0df0de4d",
+      "bytes": 20012
+    },
+    "v1": {
+      "blob": "dc08b8b0d8fa95c202f9ac4911db4e96a5fe521d",
+      "sha256": "1e9e87e09a5047eb6c0888b3e6f22739f3eeaab06c85259d0b77c69141d32d6b",
+      "bytes": 62055
+    },
+    "v1BlockingReceipt": "Root's contemporaneous review messages; no separate blocking receipt identity supplied."
+  },
+  "checks": [
+    {
+      "id": "ACTUAL_Q_PARENT_TREE",
+      "result": "PASS",
+      "description": "Actual Q is the sole child of R and carries the exact reviewed tree.",
+      "evidence": {
+        "q": "7b5014b3b2b058ac91b577dd8d645d230d2f02a4",
+        "tree": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+        "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87"
+      }
+    },
+    {
+      "id": "ACTUAL_R_PARENT_TREE",
+      "result": "PASS",
+      "description": "Actual R is the sole child of the frozen authority.",
+      "evidence": {
+        "r": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "parent": "2b1da80085f251ba16620dede884cd039426b825"
+      }
+    },
+    {
+      "id": "ACTUAL_FREEZE",
+      "result": "PASS",
+      "description": "Actual freeze parent, tree, companion and central append match the retained documentary authority.",
+      "evidence": {
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a",
+        "bytes": 18482
+      }
+    },
+    {
+      "id": "CENTRAL_PREFIX",
+      "result": "PASS",
+      "description": "Whole central prefix is byte-identical and only the bounded Backend navigation section is appended.",
+      "evidence": {
+        "original": {
+          "blob": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+          "sha256": "f0a4c7173b8df556a5081974e74e2a921ddbd7f97ca3fd56ef7decc486831ada",
+          "bytes": 448275
+        },
+        "current": {
+          "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+          "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+          "bytes": 450640
+        },
+        "appendBytes": 2365
+      }
+    },
+    {
+      "id": "Q_SOLE_WRITER",
+      "result": "PASS",
+      "description": "Actual Q compare and directly rehashed Git trees contain exactly one new 100644 workflow.",
+      "evidence": {
+        "path": ".github/workflows/modular-backend-navigation.yml",
+        "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd",
+        "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+        "bytes": 178866
+      }
+    },
+    {
+      "id": "SOURCE_SOLE_WRITER",
+      "result": "PASS",
+      "description": "Actual R changes exactly one line in the declared registry path; all other Q/R source paths are unchanged by those commits.",
+      "evidence": {
+        "path": "script/module-architecture.json",
+        "additions": 1,
+        "deletions": 1
+      }
+    },
+    {
+      "id": "REGISTRY_WHOLE_INVERSE",
+      "result": "PASS",
+      "description": "Full preimage/postimage literal forward and inverse and every other JSON value agree.",
+      "evidence": {
+        "wholeForward": true,
+        "wholeReverse": true,
+        "allOtherJsonValuesIdentical": true,
+        "before": {
+          "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+          "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+          "bytes": 34483
+        },
+        "after": {
+          "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+          "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294",
+          "bytes": 34513
+        }
+      }
+    },
+    {
+      "id": "Q_TREE_INVERSE",
+      "result": "PASS",
+      "description": "Independently recomputed six actual Git tree hashes, removed only the workflow entry in metadata, and recovered exact R root through all parent trees.",
+      "evidence": {
+        "removedPath": ".github/workflows/modular-backend-navigation.yml",
+        "inverseWorkflowsTree": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+        "inverseGithubTree": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+        "inverseRootTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "exactSourceTree": true
+      }
+    },
+    {
+      "id": "CONTROLLER_IDENTITY",
+      "result": "PASS",
+      "description": "Fetched and rehashed the whole v2 controller.",
+      "evidence": {
+        "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+        "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+        "bytes": 68008
+      }
+    },
+    {
+      "id": "CONFIG_IDENTITY",
+      "result": "PASS",
+      "description": "Fetched and rehashed the whole v2 config.",
+      "evidence": {
+        "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+        "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+        "bytes": 12722
+      }
+    },
+    {
+      "id": "WORKFLOW_IDENTITY",
+      "result": "PASS",
+      "description": "Fetched and rehashed the entire actual workflow.",
+      "evidence": {
+        "blob": "4f5d3ff3a86fd905e7c570b293d457d6cf1547bd",
+        "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638",
+        "bytes": 178866
+      }
+    },
+    {
+      "id": "MANIFEST_AND_INVERSE",
+      "result": "PASS",
+      "description": "Author packet matches actual Q/R, workflow, controller/config and literal plan; actual generated README inverse is honestly pending.",
+      "evidence": {
+        "manifest": {
+          "blob": "d08e67b70851ce936cfe46a52ec12c7bd7b037c3",
+          "sha256": "b2186a479f091801e4b80ba231c07de2ff234f294aa04abde4e2b60a93bb5d77",
+          "bytes": 13821
+        },
+        "inverse": {
+          "blob": "18618b4f338e62ce793c11291dd7e624c83b0d32",
+          "sha256": "8a1dd04c0d4e1f5876d8cdaffa798d993367f6c66bd904c8c8aa3897137dab39",
+          "bytes": 1558
+        }
+      }
+    },
+    {
+      "id": "AUTHOR_CARRIER",
+      "result": "PASS",
+      "description": "Bare author carrier is a sibling of Q on R with exactly the four declared documentary files.",
+      "evidence": {
+        "commit": "0cd2cb174db31e104812ddb2f8ef2ef2246ff886",
+        "tree": "cbe6c6a8e2bb7e2a05a6722fe61955294d19e1eb",
+        "parent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+        "paths": 4
+      }
+    },
+    {
+      "id": "LITERAL_RECONSTRUCTION",
+      "result": "PASS",
+      "description": "All ten ordered canonical Base64 parts reconstruct the complete exact controller/config bytes and both whole identities.",
+      "evidence": [
+        {
+          "kind": "controller",
+          "bytes": 68008,
+          "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+          "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+          "fullExact": true
+        },
+        {
+          "kind": "config",
+          "bytes": 12722,
+          "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+          "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+          "fullExact": true
+        }
+      ]
+    },
+    {
+      "id": "PLAN_BINDING",
+      "result": "PASS",
+      "description": "Owner plan literal has the declared hash; every piece and both payload identities agree with the manifest.",
+      "evidence": {
+        "sha256": "b91c1e077a2e114d698ae0c107352b2baa6cead52dde6ad8980839bfaa1b5e3b",
+        "parts": 10
+      }
+    },
+    {
+      "id": "PART_TEMPLATE_COVERAGE",
+      "result": "PASS",
+      "description": "All ten materialization scripts are identical after replacing only declared part comment/name/data literals.",
+      "evidence": {
+        "templates": 10
+      }
+    },
+    {
+      "id": "LITERAL_CEILING",
+      "result": "PASS",
+      "description": "All fourteen clipped YAML run bodies have the exact declared lengths and stay below 17,000 characters.",
+      "evidence": {
+        "runs": 14,
+        "maximum": 15939,
+        "limit": 17000
+      }
+    },
+    {
+      "id": "INPUT_METADATA_CLOSURE",
+      "result": "PASS",
+      "description": "All 45 config source entries match the authenticated approved R source-review metadata; exactly the reviewed registry override differs from the frozen original entries.",
+      "evidence": {
+        "entries": 45,
+        "overrides": 1,
+        "sourceReview": {
+          "blob": "ff5ae695f07056b8266550cc396016005c9fcfbe",
+          "sha256": "1c501632a0b1a7363db5f0d9a5a7691484f48faf895718b6e217f8ab0df0de4d",
+          "bytes": 20012
+        }
+      }
+    },
+    {
+      "id": "ALIASES_CLOSURE",
+      "result": "PASS",
+      "description": "All 34 alias/path entries are JSON-identical to the frozen authority.",
+      "evidence": {
+        "aliases": 34
+      }
+    },
+    {
+      "id": "CANONICAL_SOURCE_READ",
+      "result": "PASS",
+      "description": "Read full unchanged producer, forwarding shim, reader/render library and canonical setup sources without executing them.",
+      "evidence": [
+        {
+          "name": "canonical-producer",
+          "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+          "sha256": "551489255af2ddc1d46399802426d6d97a3d1c0f14ed37b8262e256d7e3ee0a5",
+          "bytes": 2182
+        },
+        {
+          "name": "canonical-shim",
+          "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+          "sha256": "2c69982e64e7fade39e172799319e4cd9751e1b7a274b3d87dee57b8d66e9880",
+          "bytes": 62
+        },
+        {
+          "name": "canonical-library",
+          "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+          "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+          "bytes": 24696
+        },
+        {
+          "name": "canonical-setup",
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+          "bytes": 8850
+        }
+      ]
+    },
+    {
+      "id": "NO_MANUAL_GENERATION",
+      "result": "PASS",
+      "description": "Controller invokes only the original write then check command and validates the actual produced body; the reviewer authored no README.",
+      "evidence": {
+        "write": [
+          "bun",
+          "run",
+          "script/module-readme.ts",
+          "core",
+          "--write"
+        ],
+        "check": [
+          "bun",
+          "run",
+          "script/module-readme.ts",
+          "core",
+          "--check"
+        ]
+      }
+    },
+    {
+      "id": "WORKFLOW_ENVIRONMENT",
+      "result": "PASS",
+      "description": "Single ubuntu-24.04 job, pinned checkout, exact github.sha, no persisted credentials, canonical setup and immutable Bun/Node/Python expectations match the freeze.",
+      "evidence": {
+        "jobMinutes": 15,
+        "setupMinutes": 7,
+        "commands": 2
+      }
+    },
+    {
+      "id": "TOKEN_BOUNDARY",
+      "result": "PASS",
+      "description": "Only producer controller receives read token; product/Git subprocesses get explicit credential-free environment; finalizer clears and rejects token values.",
+      "evidence": {
+        "permissions": {
+          "contents": "read",
+          "actions": "read"
+        }
+      }
+    },
+    {
+      "id": "OWNED_STATE",
+      "result": "PASS",
+      "description": "Exclusive run/attempt directory, fixed identity, immutable plan hash, 0700 directory and 0600 files precede payload/producer use.",
+      "evidence": {
+        "ownerClockSeconds": 360
+      }
+    },
+    {
+      "id": "PAYLOAD_RECOVERY",
+      "result": "PASS",
+      "description": "Independent finalizer loads exact verified literal bytes from the workflow and can run despite absent/partial materialized helper files.",
+      "evidence": {
+        "payloads": 2,
+        "pieces": 10
+      }
+    },
+    {
+      "id": "NONBLOCKING_READS",
+      "result": "PASS",
+      "description": "Ordinary file reads use no-follow and nonblocking open plus regular-file/size/link-count checks.",
+      "evidence": {
+        "fifoSubstitutionRejected": true
+      }
+    },
+    {
+      "id": "PROCESS_GROUPS",
+      "result": "PASS",
+      "description": "Spawned child groups are identified by pid/start/session, both pipes are collected immediately, total capture is bounded, and owned termination is confirmed.",
+      "evidence": {
+        "commandSeconds": 90,
+        "combinedBytes": 1048576,
+        "terminationReserveSeconds": 3
+      }
+    },
+    {
+      "id": "SOURCE_BEFORE_WRITE",
+      "result": "PASS",
+      "description": "Admission checks actual graph, all tracked bytes/modes, all pins, registry inverse, aliases, clean Git metadata, toolchains and actual run/attempt/job API before arming README mutation.",
+      "evidence": {
+        "frozenEntries": 45,
+        "aliases": 34
+      }
+    },
+    {
+      "id": "FIXED_API",
+      "result": "PASS",
+      "description": "API route population, origin, methods, redirect/proxy behavior, response caps and absolute request/metadata limits are closed.",
+      "evidence": {
+        "metadataSeconds": 45,
+        "requestSeconds": 15,
+        "responseBytes": 1048576
+      }
+    },
+    {
+      "id": "AFTER_WRITE_AND_CHECK",
+      "result": "PASS",
+      "description": "Whole actual README inversion, exact one-row difference and complete tracked/Git metadata comparisons follow each canonical command.",
+      "evidence": {
+        "readmeBytesMaximum": 65536
+      }
+    },
+    {
+      "id": "V1_TERMINAL_RECORD_REPAIR",
+      "result": "PASS",
+      "description": "Bounded separate first-failure/terminal records and late-deadline marker fix the v1 state.next collision/late save path; F2 remains a separate earlier precedence hole.",
+      "evidence": {
+        "bookkeepingSeconds": 3
+      }
+    },
+    {
+      "id": "V1_GLOBAL_PHASE_RESERVES",
+      "result": "PASS",
+      "description": "V2 introduces the global verification/cleanup/flush boundaries 345/355/360 without increasing 360 seconds; F1 remains because these are not yet clipped by the step limit.",
+      "evidence": {
+        "verification": 345,
+        "cleanup": 355,
+        "flush": 360
+      }
+    },
+    {
+      "id": "RESTORATION_AUTHORITY",
+      "result": "PASS",
+      "description": "Only pinned original README bytes/mode can be restored after exact armed-baseline authentication; no reset of refs/index or broad deletion is used.",
+      "evidence": {
+        "path": "packages/core/README.md",
+        "mode": "100644"
+      }
+    },
+    {
+      "id": "BOUNDED_FALLBACK",
+      "result": "PASS",
+      "description": "After verification expires, cleanup can stop owned groups and restore the armed pinned README without Git or generator invocation.",
+      "evidence": {
+        "cleanupSeconds": 10
+      }
+    },
+    {
+      "id": "UNKNOWN_PRESERVATION",
+      "result": "PASS",
+      "description": "Unknown names/types/oversize files are retained and reported; ownership record is retained when unexpected population exists.",
+      "evidence": {
+        "broadReset": false,
+        "recursiveDeletion": false
+      }
+    },
+    {
+      "id": "CLOSED_PUBLICATION",
+      "result": "PASS",
+      "description": "Public receipt uses fixed schemas/closed failure enums and bounded original README stream; command raw text, arbitrary exception strings, environment and raw canonical log hashes are excluded.",
+      "evidence": {
+        "publicBytes": 131072,
+        "wireBytes": 262144,
+        "frameBytes": 6144,
+        "payloadBytes": 4096
+      }
+    },
+    {
+      "id": "PUBLIC_COMPLETION",
+      "result": "PASS",
+      "description": "BEGIN and END envelopes are identical; unique stream indexes, exact bytes and SHA-256 bind all DATA, with alarm/tick retained through flush.",
+      "evidence": {
+        "requiresRootActualApiAdmission": true
+      }
+    },
+    {
+      "id": "NO_FAILURE_PROMOTION",
+      "result": "PASS",
+      "description": "Producer outcome, original first failure, command statuses, materialization and all restoration predicates gate success. Generated output alone cannot authorize source composition.",
+      "evidence": {
+        "heavyFinalQualification": false
+      }
+    },
+    {
+      "id": "COMPLETE_V2_REVIEW",
+      "result": "PASS",
+      "description": "Read all 1,254 nonterminal-empty controller lines and every unique wrapper body; textual comparison covers 56 source sections, eight changed and 48 identical to v1.",
+      "evidence": {
+        "sections": 56,
+        "changed": [
+          "read_regular",
+          "own",
+          "execute",
+          "physical",
+          "run",
+          "restore_readme",
+          "cleanup_population",
+          "finalize"
+        ],
+        "unchanged": 48
+      }
+    },
+    {
+      "id": "LITERAL_ASSOCIATIONS",
+      "result": "PASS",
+      "description": "All retained source associations are exact substring matches in the hashed sources.",
+      "evidence": {
+        "count": 51
+      }
+    }
+  ],
+  "checkCount": 40,
+  "passedChecks": 40,
+  "findings": [
+    {
+      "id": "BACKEND_V2_FINALIZER_STEP_CLOCK",
+      "priority": "P1",
+      "status": "BLOCKING",
+      "title": "Global finalizer deadlines can exceed the one-minute step budget",
+      "source": [
+        {
+          "file": "workflow",
+          "lines": [
+            1332,
+            1341
+          ]
+        },
+        {
+          "file": "workflow",
+          "lines": [
+            1403,
+            1416
+          ]
+        },
+        {
+          "file": "controller",
+          "lines": [
+            199,
+            200
+          ]
+        },
+        {
+          "file": "controller",
+          "lines": [
+            1055,
+            1055
+          ]
+        },
+        {
+          "file": "controller",
+          "lines": [
+            1150,
+            1150
+          ]
+        },
+        {
+          "file": "controller",
+          "lines": [
+            1194,
+            1194
+          ]
+        }
+      ],
+      "mechanism": "The finalizer step has timeout-minutes 1, but bootstrap and controller verification/cleanup/publication use only owner.started + 360 (minus phase reserves). When the main phase finishes well before its 300-second limit, a one-minute step cancellation can occur before any global reserve boundary, interrupting verification without the intended cleanup and flush interval.",
+      "impact": "The advertised 10-second cleanup and 5-second publication intervals are not guaranteed inside the actual finalizer step.",
+      "requiredCorrection": "Start a local monotonic finalizer clock before bootstrap I/O. Use effectiveEnd = min(owner.deadline, bootstrapStart + 55 seconds), propagate/authenticate that exact clock into controller own/finalize, and clip verification, cleanup and flush to effectiveEnd minus 15, minus 5, and effectiveEnd. Retain a 5-second step margin and all existing global/command budgets.",
+      "rootConfirmed": true
+    },
+    {
+      "id": "BACKEND_V2_PRIMARY_FAILURE_PRECEDENCE",
+      "priority": "P2",
+      "status": "BLOCKING",
+      "title": "Phase rearm can replace a captured primary command error",
+      "source": [
+        {
+          "file": "controller",
+          "lines": [
+            52,
+            67
+          ]
+        },
+        {
+          "file": "controller",
+          "lines": [
+            356,
+            397
+          ]
+        },
+        {
+          "file": "controller",
+          "lines": [
+            817,
+            834
+          ]
+        }
+      ],
+      "mechanism": "execute() holds a command error only in local failure, performs cleanup, and relaunches it after the with phase block. phase() finally calls arm(old_deadline); arm performs tick before setting the timer. If cleanup crosses the outer deadline, phase exit raises the outer deadline before the held error is rethrown. run() then stores that secondary deadline as FIRST. COMMAND_EXIT can therefore be replaced even though no success is promoted.",
+      "impact": "Original failure precedence promised by the frozen contract is not preserved on this timing path.",
+      "requiredCorrection": "Record a primary Failure when caught, before cleanup and phase exit, and record the first cleanup-only failure when no primary exists. Preserve propagating failures in phase before restoring an expired outer alarm, without relaxing deadlines or command checks.",
+      "rootConfirmed": true
+    },
+    {
+      "id": "BACKEND_V2_CANCELLED_OWNER_GATE",
+      "priority": "P2",
+      "status": "BLOCKING",
+      "title": "Finalizer excludes a cancelled owner step with complete ownership",
+      "source": [
+        {
+          "file": "workflow",
+          "lines": [
+            98,
+            112
+          ]
+        },
+        {
+          "file": "workflow",
+          "lines": [
+            1332,
+            1334
+          ]
+        }
+      ],
+      "mechanism": "The always() gate accepts owner.outcome success or failure but not cancelled. The ownership-created print occurs after the owner initialization cleanup try. Cancellation after owner.json is complete but before step completion can leave authenticated owned state while skipping the independent finalizer.",
+      "impact": "A bounded startup cancellation can omit the intended independent cleanup even when ownership is authentic and available.",
+      "requiredCorrection": "Include literal owner outcome cancelled in the existing always gate. Retain rejection of absent, partial, mismatched or unauthenticated ownership; this correction does not authorize deleting unknown state.",
+      "rootConfirmed": true
+    }
+  ],
+  "blockingFindings": 3,
+  "literalBindings": {
+    "planSha256": "b91c1e077a2e114d698ae0c107352b2baa6cead52dde6ad8980839bfaa1b5e3b",
+    "planBytes": 1510,
+    "parts": [
+      {
+        "bytes": 9000,
+        "name": "controller.part-000",
+        "sha256": "f0a71414878968e4d607544ad96f3f840999a2b5fcb1e6d4b001045501fde205",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "controller.part-001",
+        "sha256": "8d58261c594bf0bb005f4fd7d82923d5f62626d7ea4523f060809cc69ddfb906",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "controller.part-002",
+        "sha256": "f8c3f45ad6fc118d8d76a85cf0ec660307362fd2c9ae825680fb92582e71c19b",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "controller.part-003",
+        "sha256": "41dffe9494622483f4e35adb3e9da9d4b8309954658cd0ff2b0b9e6ccf45aaea",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "controller.part-004",
+        "sha256": "34d0f8e2b953a27bad6003d5fd7ecc00cb284e3256f7d9c8007dc580135f0fdc",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "controller.part-005",
+        "sha256": "b2ca5d4bac85f626c6a53bdb28b9fdb4778cac7a02c08b1d49b752fca71b9465",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "controller.part-006",
+        "sha256": "6474d0195030ec86e2e00a62c0333f91474ec14c24ab9c97344432574e893fe3",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 5008,
+        "name": "controller.part-007",
+        "sha256": "96c7d01b14be90eec7628a7c6d5d9fe09a22054dc4da83fd78d86251801756d3",
+        "encodedCharacters": 6680,
+        "matched": true
+      },
+      {
+        "bytes": 9000,
+        "name": "config.part-000",
+        "sha256": "a6944b3ca61f9c2d3e43eb33c411fadc94062076a52f35f5fb0903bf8597b683",
+        "encodedCharacters": 12000,
+        "matched": true
+      },
+      {
+        "bytes": 3722,
+        "name": "config.part-001",
+        "sha256": "610f5e0efc355ec54022e6c3ea5c24e417e4c247f3285a8a6e623940b719cb94",
+        "encodedCharacters": 4964,
+        "matched": true
+      }
+    ],
+    "whole": [
+      {
+        "kind": "controller",
+        "bytes": 68008,
+        "sha256": "ae016b58df5c9b59b538b0c4315eb64c911c6577ece2177e65ef018ea1e3013d",
+        "blob": "fa4dd244718e6cc85634339558e337e3d9b6e30e",
+        "fullExact": true
+      },
+      {
+        "kind": "config",
+        "bytes": 12722,
+        "sha256": "18c8ed9c2941bc459f9baac376babfb4fae6ac915529f750b318eb97da64ac88",
+        "blob": "da9a570e4dc70b6a573a5f720f07f105ea8e6229",
+        "fullExact": true
+      }
+    ],
+    "partTemplateExactCopies": 10,
+    "runLiterals": 14,
+    "maxRunCharacters": 15939,
+    "inputBindings": [
+      {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "bytes": 6508,
+        "mode": "100644",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "bytes": 498182,
+        "mode": "100644",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "bytes": 16583,
+        "mode": "100644",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "script/module-readme.ts",
+        "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+        "bytes": 2182,
+        "mode": "100644",
+        "sha256": "551489255af2ddc1d46399802426d6d97a3d1c0f14ed37b8262e256d7e3ee0a5",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "script/module-architecture.ts",
+        "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+        "bytes": 62,
+        "mode": "100644",
+        "sha256": "2c69982e64e7fade39e172799319e4cd9751e1b7a274b3d87dee57b8d66e9880",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "script/module-architecture.json",
+        "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+        "bytes": 34513,
+        "mode": "100644",
+        "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": true
+      },
+      {
+        "path": "script/module-registry.json",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "bytes": 4129,
+        "mode": "100644",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/core/README.md",
+        "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+        "bytes": 8602,
+        "mode": "100644",
+        "sha256": "68716f15d26594e88bd31b8d92c8ea0b21fb6e4835a3d027475e85b772cc8bc0",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/app-dock/package.json",
+        "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+        "bytes": 928,
+        "mode": "100644",
+        "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/app-shell/package.json",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "bytes": 4720,
+        "mode": "100644",
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "bytes": 630,
+        "mode": "100644",
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/capability-assets/package.json",
+        "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+        "bytes": 467,
+        "mode": "100644",
+        "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "bytes": 1322,
+        "mode": "100644",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/client/package.json",
+        "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+        "bytes": 1006,
+        "mode": "100644",
+        "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/codemode/package.json",
+        "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+        "bytes": 686,
+        "mode": "100644",
+        "sha256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/continuity/package.json",
+        "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+        "bytes": 800,
+        "mode": "100644",
+        "sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "bytes": 39810,
+        "mode": "100644",
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "bytes": 3724,
+        "mode": "100644",
+        "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/effect-drizzle-sqlite/package.json",
+        "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+        "bytes": 791,
+        "mode": "100644",
+        "sha256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "tooling/http-recorder/package.json",
+        "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+        "bytes": 1536,
+        "mode": "100644",
+        "sha256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "tooling/httpapi-codegen/package.json",
+        "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+        "bytes": 545,
+        "mode": "100644",
+        "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/janitor/package.json",
+        "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+        "bytes": 598,
+        "mode": "100644",
+        "sha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/llm/package.json",
+        "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "bytes": 2171,
+        "mode": "100644",
+        "sha256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/plugin/package.json",
+        "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+        "bytes": 1521,
+        "mode": "100644",
+        "sha256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/protocol/package.json",
+        "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+        "bytes": 3951,
+        "mode": "100644",
+        "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/rag-studio/package.json",
+        "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+        "bytes": 565,
+        "mode": "100644",
+        "sha256": "448e0e4c64e11ecfa4c62b01424f787ce26d5db4e6ed7b1b05f1337bd48e291d",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/relay/package.json",
+        "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+        "bytes": 1586,
+        "mode": "100644",
+        "sha256": "2c170cfeb7ffe71122cbbfda05cee86f96fab903c5c00b7479e4cd9adbf7a6c8",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/schema/package.json",
+        "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+        "bytes": 6860,
+        "mode": "100644",
+        "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/sdk-next/package.json",
+        "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "bytes": 677,
+        "mode": "100644",
+        "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "bytes": 2010,
+        "mode": "100644",
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/server/package.json",
+        "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+        "bytes": 2550,
+        "mode": "100644",
+        "sha256": "db55eb2162ae0eaf332617f8b94a940f4bd4be39fb0e377cf52b634b9aa5ddbb",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/session-ui/package.json",
+        "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+        "bytes": 3867,
+        "mode": "100644",
+        "sha256": "355f9d9ffb4c6cc9fd3fa3e6bda98051c7dd47c5064e9125d1846979ca45cdbf",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "apps/storybook/package.json",
+        "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+        "bytes": 955,
+        "mode": "100644",
+        "sha256": "21416fd86cda9dd11c4f8e96ce9484d254b9add394b99730f9be1dad8325f537",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/tui/package.json",
+        "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+        "bytes": 2766,
+        "mode": "100644",
+        "sha256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/ui/package.json",
+        "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+        "bytes": 10370,
+        "mode": "100644",
+        "sha256": "109d0dedace83e627bd09c1d21b158fa035f635084d007eaae21f7abe68c6fed",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "apps/web/package.json",
+        "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+        "bytes": 575,
+        "mode": "100644",
+        "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/script/src/module-architecture.ts",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "bytes": 24696,
+        "mode": "100644",
+        "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "bytes": 8850,
+        "mode": "100644",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/atlas/boundary/package.json",
+        "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "bytes": 1952,
+        "mode": "100644",
+        "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/engine-adapters/claude-code/package.json",
+        "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+        "bytes": 1032,
+        "mode": "100644",
+        "sha256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "bytes": 1965,
+        "mode": "100644",
+        "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "modules/maestro/arsenal/package.json",
+        "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+        "bytes": 681,
+        "mode": "100644",
+        "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "native/omni/campaign/package.json",
+        "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+        "bytes": 358,
+        "mode": "100644",
+        "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/README.md",
+        "blob": "e26834e710b97eae9394d0132efdea5130524692",
+        "bytes": 5447,
+        "mode": "100644",
+        "sha256": "13037fb17ebdfa5482076deb1240fa59a7f1aa93a041f73a55e97166502cb78a",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      },
+      {
+        "path": "native/omni/bindings/node/package.json",
+        "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+        "bytes": 977,
+        "mode": "100644",
+        "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59",
+        "reviewedSourceMetadataMatches": true,
+        "frozenOverride": false
+      }
+    ],
+    "aliasesCount": 34,
+    "sourceOverrides": 1
+  },
+  "treeAndRegistryInverses": {
+    "treeNodes": [
+      {
+        "name": "q-root",
+        "sha": "5a75da24811ece6d34d7692686b6f00cedf77ddb",
+        "entries": 45,
+        "rehash": true
+      },
+      {
+        "name": "r-root",
+        "sha": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "entries": 45,
+        "rehash": true
+      },
+      {
+        "name": "q-github",
+        "sha": "fba2cda7f5c3a85440f118680f6699874cb47de7",
+        "entries": 6,
+        "rehash": true
+      },
+      {
+        "name": "r-github",
+        "sha": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+        "entries": 6,
+        "rehash": true
+      },
+      {
+        "name": "q-workflows",
+        "sha": "55ba71f6742239714ab3b54aea4aeb8b53a52717",
+        "entries": 51,
+        "rehash": true
+      },
+      {
+        "name": "r-workflows",
+        "sha": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+        "entries": 50,
+        "rehash": true
+      }
+    ],
+    "workflowInverse": {
+      "removedPath": ".github/workflows/modular-backend-navigation.yml",
+      "inverseWorkflowsTree": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+      "inverseGithubTree": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+      "inverseRootTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "exactSourceTree": true
+    },
+    "registryInverse": {
+      "wholeForward": true,
+      "wholeReverse": true,
+      "allOtherJsonValuesIdentical": true,
+      "before": {
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+        "bytes": 34483
+      },
+      "after": {
+        "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+        "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294",
+        "bytes": 34513
+      }
+    },
+    "functionDiff": {
+      "sections": 56,
+      "changed": [
+        "read_regular",
+        "own",
+        "execute",
+        "physical",
+        "run",
+        "restore_readme",
+        "cleanup_population",
+        "finalize"
+      ],
+      "unchanged": 48
+    }
+  },
+  "sourceSections": [
+    {
+      "name": "<header>",
+      "v1FirstLine": 1,
+      "v2FirstLine": 1,
+      "changed": false,
+      "v1Bytes": 610,
+      "v2Bytes": 610,
+      "v1Sha256": "0d671bed6fc7a63c3a4165d63f8228d5dd0c0b961fb2e19e2e6fc8f3c8794176",
+      "v2Sha256": "0d671bed6fc7a63c3a4165d63f8228d5dd0c0b961fb2e19e2e6fc8f3c8794176"
+    },
+    {
+      "name": "Failure",
+      "v1FirstLine": 34,
+      "v2FirstLine": 34,
+      "changed": false,
+      "v1Bytes": 82,
+      "v2Bytes": 82,
+      "v1Sha256": "05a68114d9b0d6a9fecb13f869db3aed30adad4ef9910fa9c858dd5805122f66",
+      "v2Sha256": "05a68114d9b0d6a9fecb13f869db3aed30adad4ef9910fa9c858dd5805122f66"
+    },
+    {
+      "name": "need",
+      "v1FirstLine": 38,
+      "v2FirstLine": 38,
+      "changed": false,
+      "v1Bytes": 78,
+      "v2Bytes": 78,
+      "v1Sha256": "493a4a60077fa81fe5386491e6235b61ed0d6bd9b05fe5efb7d49a2014b8c27f",
+      "v2Sha256": "493a4a60077fa81fe5386491e6235b61ed0d6bd9b05fe5efb7d49a2014b8c27f"
+    },
+    {
+      "name": "tick",
+      "v1FirstLine": 42,
+      "v2FirstLine": 42,
+      "changed": false,
+      "v1Bytes": 105,
+      "v2Bytes": 105,
+      "v1Sha256": "8253cf99fb25ad539ebb298451d19fd7c594542618099ce13eb9ea81cba796b0",
+      "v2Sha256": "8253cf99fb25ad539ebb298451d19fd7c594542618099ce13eb9ea81cba796b0"
+    },
+    {
+      "name": "alarm_handler",
+      "v1FirstLine": 46,
+      "v2FirstLine": 46,
+      "changed": false,
+      "v1Bytes": 67,
+      "v2Bytes": 67,
+      "v1Sha256": "4c4b6f46871da627055bc22ac3a507e46ab8259166c2291025c9c4cddee1c837",
+      "v2Sha256": "4c4b6f46871da627055bc22ac3a507e46ab8259166c2291025c9c4cddee1c837"
+    },
+    {
+      "name": "cancel_handler",
+      "v1FirstLine": 49,
+      "v2FirstLine": 49,
+      "changed": false,
+      "v1Bytes": 69,
+      "v2Bytes": 69,
+      "v1Sha256": "66b516752166d29a893075cb0ccd604a47f9b53713172455f9577e23b44226f5",
+      "v2Sha256": "66b516752166d29a893075cb0ccd604a47f9b53713172455f9577e23b44226f5"
+    },
+    {
+      "name": "arm",
+      "v1FirstLine": 52,
+      "v2FirstLine": 52,
+      "changed": false,
+      "v1Bytes": 220,
+      "v2Bytes": 220,
+      "v1Sha256": "36fde89ab77be3e6765ea533715305de950edb62d151ef38b156baf332462772",
+      "v2Sha256": "36fde89ab77be3e6765ea533715305de950edb62d151ef38b156baf332462772"
+    },
+    {
+      "name": "phase",
+      "v1FirstLine": 60,
+      "v2FirstLine": 60,
+      "changed": false,
+      "v1Bytes": 226,
+      "v2Bytes": 226,
+      "v1Sha256": "bc20a003bf6a26c448f8aaba7c33609a95afa4a41ddf05e102b59a6ab9613d2c",
+      "v2Sha256": "bc20a003bf6a26c448f8aaba7c33609a95afa4a41ddf05e102b59a6ab9613d2c"
+    },
+    {
+      "name": "reject_constant",
+      "v1FirstLine": 69,
+      "v2FirstLine": 69,
+      "changed": false,
+      "v1Bytes": 66,
+      "v2Bytes": 66,
+      "v1Sha256": "f7553b2f5fa2a2cea917dd99c2dfd9286e737f73414b7f902497d7c7166787a9",
+      "v2Sha256": "f7553b2f5fa2a2cea917dd99c2dfd9286e737f73414b7f902497d7c7166787a9"
+    },
+    {
+      "name": "unique_pairs",
+      "v1FirstLine": 72,
+      "v2FirstLine": 72,
+      "changed": false,
+      "v1Bytes": 171,
+      "v2Bytes": 171,
+      "v1Sha256": "f6399682a64e34cc8ea8998d8d8289f7920a7b392602da62a927a387dfe780ec",
+      "v2Sha256": "f6399682a64e34cc8ea8998d8d8289f7920a7b392602da62a927a387dfe780ec"
+    },
+    {
+      "name": "finite_float",
+      "v1FirstLine": 79,
+      "v2FirstLine": 79,
+      "changed": false,
+      "v1Bytes": 115,
+      "v2Bytes": 115,
+      "v1Sha256": "ffd52af8b2f5e79f3365605bf770f1805a6cb8cd65d7351b218c131863fffb50",
+      "v2Sha256": "ffd52af8b2f5e79f3365605bf770f1805a6cb8cd65d7351b218c131863fffb50"
+    },
+    {
+      "name": "strict_json",
+      "v1FirstLine": 84,
+      "v2FirstLine": 84,
+      "changed": false,
+      "v1Bytes": 309,
+      "v2Bytes": 309,
+      "v1Sha256": "0edfd3a3ce47b98b992714976222766d04ae322208724ed1153bda2d4779ff41",
+      "v2Sha256": "0edfd3a3ce47b98b992714976222766d04ae322208724ed1153bda2d4779ff41"
+    },
+    {
+      "name": "packed",
+      "v1FirstLine": 93,
+      "v2FirstLine": 93,
+      "changed": false,
+      "v1Bytes": 171,
+      "v2Bytes": 171,
+      "v1Sha256": "b1c0c1f2f522c181b45cda9591be5402595fe2b63ddfc529b8121f955de100a2",
+      "v2Sha256": "b1c0c1f2f522c181b45cda9591be5402595fe2b63ddfc529b8121f955de100a2"
+    },
+    {
+      "name": "identity",
+      "v1FirstLine": 97,
+      "v2FirstLine": 97,
+      "changed": false,
+      "v1Bytes": 196,
+      "v2Bytes": 196,
+      "v1Sha256": "cfae7c1a9feff15386255e4933962e766bb770bd8220bca94a59bbb3e83493d4",
+      "v2Sha256": "cfae7c1a9feff15386255e4933962e766bb770bd8220bca94a59bbb3e83493d4"
+    },
+    {
+      "name": "is_sha",
+      "v1FirstLine": 101,
+      "v2FirstLine": 101,
+      "changed": false,
+      "v1Bytes": 130,
+      "v2Bytes": 130,
+      "v1Sha256": "1c746ebc18766608b5bd971aa34d7e8f5f9256349f9e70ada3eed23634a2ce58",
+      "v2Sha256": "1c746ebc18766608b5bd971aa34d7e8f5f9256349f9e70ada3eed23634a2ce58"
+    },
+    {
+      "name": "integer",
+      "v1FirstLine": 104,
+      "v2FirstLine": 104,
+      "changed": false,
+      "v1Bytes": 51,
+      "v2Bytes": 51,
+      "v1Sha256": "df10442f9f317eec71ec88cae67c02667bc5ce718dfb05dd175101afd8798343",
+      "v2Sha256": "df10442f9f317eec71ec88cae67c02667bc5ce718dfb05dd175101afd8798343"
+    },
+    {
+      "name": "safe_name",
+      "v1FirstLine": 107,
+      "v2FirstLine": 107,
+      "changed": false,
+      "v1Bytes": 131,
+      "v2Bytes": 131,
+      "v1Sha256": "03738e5861d88bfc66c2d2bd1fad7c4d6907b9f868c9f99898eaaf070a8e6c80",
+      "v2Sha256": "03738e5861d88bfc66c2d2bd1fad7c4d6907b9f868c9f99898eaaf070a8e6c80"
+    },
+    {
+      "name": "read_regular",
+      "v1FirstLine": 110,
+      "v2FirstLine": 110,
+      "changed": true,
+      "v1Bytes": 875,
+      "v2Bytes": 891,
+      "v1Sha256": "a92342bf8937f996462a028706d69b5cffcee6232492cc7ecb3a9f8b7d7667e9",
+      "v2Sha256": "8359b007c2a8c488dfe2b3892eb854e684b02caac3303947b6b3343c1a705f15"
+    },
+    {
+      "name": "atomic",
+      "v1FirstLine": 134,
+      "v2FirstLine": 134,
+      "changed": false,
+      "v1Bytes": 726,
+      "v2Bytes": 726,
+      "v1Sha256": "ab84f9822f364dba38d6fbe76fe014ba96c91d40d1e55f46eda2d3eff5ceb9db",
+      "v2Sha256": "ab84f9822f364dba38d6fbe76fe014ba96c91d40d1e55f46eda2d3eff5ceb9db"
+    },
+    {
+      "name": "owned_json",
+      "v1FirstLine": 155,
+      "v2FirstLine": 155,
+      "changed": false,
+      "v1Bytes": 90,
+      "v2Bytes": 90,
+      "v1Sha256": "1b0bb6fbbb4281c61efb21190e26bd562d8b7a19c9d6cd8453e861855e642ad9",
+      "v2Sha256": "1b0bb6fbbb4281c61efb21190e26bd562d8b7a19c9d6cd8453e861855e642ad9"
+    },
+    {
+      "name": "record_failure",
+      "v1FirstLine": 158,
+      "v2FirstLine": 158,
+      "changed": false,
+      "v1Bytes": 121,
+      "v2Bytes": 121,
+      "v1Sha256": "f10d38531923df4e645229dd733fa24db04c745e2559cb548af5c7f124c0405a",
+      "v2Sha256": "f10d38531923df4e645229dd733fa24db04c745e2559cb548af5c7f124c0405a"
+    },
+    {
+      "name": "runtime_identity",
+      "v1FirstLine": 163,
+      "v2FirstLine": 163,
+      "changed": false,
+      "v1Bytes": 538,
+      "v2Bytes": 538,
+      "v1Sha256": "d0987702a19e007445da345c9d9e23187a4d4c6d5dc822880e3dede036261da5",
+      "v2Sha256": "d0987702a19e007445da345c9d9e23187a4d4c6d5dc822880e3dede036261da5"
+    },
+    {
+      "name": "own",
+      "v1FirstLine": 173,
+      "v2FirstLine": 173,
+      "changed": true,
+      "v1Bytes": 4849,
+      "v2Bytes": 5077,
+      "v1Sha256": "dc2448d72c81f0e8bc0e4d9853081c75cd6e86e04b3917e21b33312dff6be992",
+      "v2Sha256": "757904dd3bdf739a316dfccfc532f7f6b0d254a4cd0b3a233885c2ca9f5b246d"
+    },
+    {
+      "name": "process_environment",
+      "v1FirstLine": 255,
+      "v2FirstLine": 258,
+      "changed": false,
+      "v1Bytes": 344,
+      "v2Bytes": 344,
+      "v1Sha256": "8ea87de5504e6ceffcc42a825324a8eeceefd7355bfcc7c1721f46bd5bde9cb7",
+      "v2Sha256": "8ea87de5504e6ceffcc42a825324a8eeceefd7355bfcc7c1721f46bd5bde9cb7"
+    },
+    {
+      "name": "process_record",
+      "v1FirstLine": 262,
+      "v2FirstLine": 265,
+      "changed": false,
+      "v1Bytes": 369,
+      "v2Bytes": 369,
+      "v1Sha256": "396294185821c45964380d2099dfa528bbe6fa96793e7c207bdfb34146428fce",
+      "v2Sha256": "396294185821c45964380d2099dfa528bbe6fa96793e7c207bdfb34146428fce"
+    },
+    {
+      "name": "members",
+      "v1FirstLine": 271,
+      "v2FirstLine": 274,
+      "changed": false,
+      "v1Bytes": 645,
+      "v2Bytes": 645,
+      "v1Sha256": "cf1eae41566dda4da4b9e14b1b8b93e4010a897c2a986287b26f39543dd7e2b7",
+      "v2Sha256": "cf1eae41566dda4da4b9e14b1b8b93e4010a897c2a986287b26f39543dd7e2b7"
+    },
+    {
+      "name": "journal",
+      "v1FirstLine": 287,
+      "v2FirstLine": 290,
+      "changed": false,
+      "v1Bytes": 64,
+      "v2Bytes": 64,
+      "v1Sha256": "5ef5beb4c17606106df0920f7a327e952e3537bbdfedd7404f64c5af8710f571",
+      "v2Sha256": "5ef5beb4c17606106df0920f7a327e952e3537bbdfedd7404f64c5af8710f571"
+    },
+    {
+      "name": "stop_group",
+      "v1FirstLine": 290,
+      "v2FirstLine": 293,
+      "changed": false,
+      "v1Bytes": 681,
+      "v2Bytes": 681,
+      "v1Sha256": "22cb63eec1d2882331c4dbc5115d063a768e7e5275b021f8cb747daf48cbb672",
+      "v2Sha256": "22cb63eec1d2882331c4dbc5115d063a768e7e5275b021f8cb747daf48cbb672"
+    },
+    {
+      "name": "execute",
+      "v1FirstLine": 306,
+      "v2FirstLine": 309,
+      "changed": true,
+      "v1Bytes": 4205,
+      "v2Bytes": 4335,
+      "v1Sha256": "17de691a021d7d9f230028f2172b4be86a8f867379d837d31cf295938b9a4336",
+      "v2Sha256": "0f0be2682dc633aaefe6e848c06f6c1218373aed213e1057e06a3b3b70a71ee4"
+    },
+    {
+      "name": "git",
+      "v1FirstLine": 395,
+      "v2FirstLine": 400,
+      "changed": false,
+      "v1Bytes": 240,
+      "v2Bytes": 240,
+      "v1Sha256": "ddb99c2229fc5426f817e2b48d1bd6bcc9f078e9a78e4e1ea697d847e37c0e0d",
+      "v2Sha256": "ddb99c2229fc5426f817e2b48d1bd6bcc9f078e9a78e4e1ea697d847e37c0e0d"
+    },
+    {
+      "name": "path_in_checkout",
+      "v1FirstLine": 400,
+      "v2FirstLine": 405,
+      "changed": false,
+      "v1Bytes": 582,
+      "v2Bytes": 582,
+      "v1Sha256": "055e9fd3a3fb6f28598c0c8ef27cd16add2e798fdc735e5c359a9b698c7e149b",
+      "v2Sha256": "055e9fd3a3fb6f28598c0c8ef27cd16add2e798fdc735e5c359a9b698c7e149b"
+    },
+    {
+      "name": "tree_entries",
+      "v1FirstLine": 412,
+      "v2FirstLine": 417,
+      "changed": false,
+      "v1Bytes": 1328,
+      "v2Bytes": 1328,
+      "v1Sha256": "c5c65ba4c882e00240bcaa4657e36b687527c74e380b9c09e831622700e450e7",
+      "v2Sha256": "c5c65ba4c882e00240bcaa4657e36b687527c74e380b9c09e831622700e450e7"
+    },
+    {
+      "name": "physical",
+      "v1FirstLine": 444,
+      "v2FirstLine": 449,
+      "changed": true,
+      "v1Bytes": 1755,
+      "v2Bytes": 1771,
+      "v1Sha256": "c18c79aaae6f62d0e73f3391135eb1083aedfec4f2a321ce605de5f6a9de6d25",
+      "v2Sha256": "bdc06b916637788c8e57b8818c0d131ba3a1c0ba1de440eb55d16cb1ce98bcf8"
+    },
+    {
+      "name": "checkout_snapshot",
+      "v1FirstLine": 483,
+      "v2FirstLine": 488,
+      "changed": false,
+      "v1Bytes": 1752,
+      "v2Bytes": 1752,
+      "v1Sha256": "7462d85ebfbd45d3140afe47923f2a3b554b39c78334c68d749d5bf8b75cdaaf",
+      "v2Sha256": "7462d85ebfbd45d3140afe47923f2a3b554b39c78334c68d749d5bf8b75cdaaf"
+    },
+    {
+      "name": "git_metadata",
+      "v1FirstLine": 514,
+      "v2FirstLine": 519,
+      "changed": false,
+      "v1Bytes": 1279,
+      "v2Bytes": 1279,
+      "v1Sha256": "a5ffeaa55c72a636eabe3372be68f27743a2c26304c07ae7997c4f7f436b8cf8",
+      "v2Sha256": "a5ffeaa55c72a636eabe3372be68f27743a2c26304c07ae7997c4f7f436b8cf8"
+    },
+    {
+      "name": "metadata_equal",
+      "v1FirstLine": 533,
+      "v2FirstLine": 538,
+      "changed": false,
+      "v1Bytes": 282,
+      "v2Bytes": 282,
+      "v1Sha256": "1232fee7212f60e61343fec4b220272fbc9ae1c33d92d34e3a9b82d4ef14adc8",
+      "v2Sha256": "1232fee7212f60e61343fec4b220272fbc9ae1c33d92d34e3a9b82d4ef14adc8"
+    },
+    {
+      "name": "graph",
+      "v1FirstLine": 539,
+      "v2FirstLine": 544,
+      "changed": false,
+      "v1Bytes": 1521,
+      "v2Bytes": 1521,
+      "v1Sha256": "42dbfcc03c8ef889c9821c38b5a8ca0f719a1c283e27e8bcce0a4f1f01a7b108",
+      "v2Sha256": "42dbfcc03c8ef889c9821c38b5a8ca0f719a1c283e27e8bcce0a4f1f01a7b108"
+    },
+    {
+      "name": "NoRedirect",
+      "v1FirstLine": 561,
+      "v2FirstLine": 566,
+      "changed": false,
+      "v1Bytes": 144,
+      "v2Bytes": 144,
+      "v1Sha256": "975d20c25bbca2b15cbc9724b09e6d06fb66e336b34dc781ee6b629e0c8ff92f",
+      "v2Sha256": "975d20c25bbca2b15cbc9724b09e6d06fb66e336b34dc781ee6b629e0c8ff92f"
+    },
+    {
+      "name": "api_get",
+      "v1FirstLine": 565,
+      "v2FirstLine": 570,
+      "changed": false,
+      "v1Bytes": 1264,
+      "v2Bytes": 1264,
+      "v1Sha256": "5491847154f49e2119959d9218c8446b6c5a1d2fdd04f43c4db5d567d4ec5a95",
+      "v2Sha256": "5491847154f49e2119959d9218c8446b6c5a1d2fdd04f43c4db5d567d4ec5a95"
+    },
+    {
+      "name": "api_identity",
+      "v1FirstLine": 585,
+      "v2FirstLine": 590,
+      "changed": false,
+      "v1Bytes": 2844,
+      "v2Bytes": 2844,
+      "v1Sha256": "62dfd17839c651c34b26ce5dfe6bcba9b77d6921e6c2e85132ab61e4959a3b5d",
+      "v2Sha256": "62dfd17839c651c34b26ce5dfe6bcba9b77d6921e6c2e85132ab61e4959a3b5d"
+    },
+    {
+      "name": "registry_inverse",
+      "v1FirstLine": 627,
+      "v2FirstLine": 632,
+      "changed": false,
+      "v1Bytes": 722,
+      "v2Bytes": 722,
+      "v1Sha256": "d91917f5938bfc98230c7ea4310b4ea190ff3f4c70f87db5ce9a5ae9a44f992b",
+      "v2Sha256": "d91917f5938bfc98230c7ea4310b4ea190ff3f4c70f87db5ce9a5ae9a44f992b"
+    },
+    {
+      "name": "readme_inverse",
+      "v1FirstLine": 639,
+      "v2FirstLine": 644,
+      "changed": false,
+      "v1Bytes": 1205,
+      "v2Bytes": 1205,
+      "v1Sha256": "316e20617fea7d8eb5b7e88d8e16062e3654d2b060cd07f7d8ddce1d6747bcf2",
+      "v2Sha256": "316e20617fea7d8eb5b7e88d8e16062e3654d2b060cd07f7d8ddce1d6747bcf2"
+    },
+    {
+      "name": "toolchains",
+      "v1FirstLine": 656,
+      "v2FirstLine": 661,
+      "changed": false,
+      "v1Bytes": 757,
+      "v2Bytes": 757,
+      "v1Sha256": "25d914a39b42b75acfdd4460eee528942ddaf3fdd0ba3d7042842874a57efa3f",
+      "v2Sha256": "25d914a39b42b75acfdd4460eee528942ddaf3fdd0ba3d7042842874a57efa3f"
+    },
+    {
+      "name": "check_first",
+      "v1FirstLine": 670,
+      "v2FirstLine": 675,
+      "changed": false,
+      "v1Bytes": 237,
+      "v2Bytes": 237,
+      "v1Sha256": "b40164dddd55b94ffdf7164a426ee439fbb5f8b2b54677ef4c2803a17e6e2470",
+      "v2Sha256": "b40164dddd55b94ffdf7164a426ee439fbb5f8b2b54677ef4c2803a17e6e2470"
+    },
+    {
+      "name": "check_commands",
+      "v1FirstLine": 675,
+      "v2FirstLine": 680,
+      "changed": false,
+      "v1Bytes": 981,
+      "v2Bytes": 981,
+      "v1Sha256": "7138cd0843ea7132c3d75ee9716c64d6ca60452fb4de29a5378eaa7b24ba42e0",
+      "v2Sha256": "7138cd0843ea7132c3d75ee9716c64d6ca60452fb4de29a5378eaa7b24ba42e0"
+    },
+    {
+      "name": "commands_pass",
+      "v1FirstLine": 689,
+      "v2FirstLine": 694,
+      "changed": false,
+      "v1Bytes": 309,
+      "v2Bytes": 309,
+      "v1Sha256": "1be7209765c7d9dee0150653e33312b3e31fd9f98b647b3b69ef44decf8e0a69",
+      "v2Sha256": "1be7209765c7d9dee0150653e33312b3e31fd9f98b647b3b69ef44decf8e0a69"
+    },
+    {
+      "name": "check_state",
+      "v1FirstLine": 695,
+      "v2FirstLine": 700,
+      "changed": false,
+      "v1Bytes": 1940,
+      "v2Bytes": 1940,
+      "v1Sha256": "0a53adf0ad2a8839570a84f340e8fab4a406d362b4fa7fbe41205b7c6251f634",
+      "v2Sha256": "0a53adf0ad2a8839570a84f340e8fab4a406d362b4fa7fbe41205b7c6251f634"
+    },
+    {
+      "name": "arm_record",
+      "v1FirstLine": 724,
+      "v2FirstLine": 729,
+      "changed": false,
+      "v1Bytes": 303,
+      "v2Bytes": 303,
+      "v1Sha256": "3a2798b72133267886531248851780f55e9f9a6c0939ded71fb2ab130ed96939",
+      "v2Sha256": "3a2798b72133267886531248851780f55e9f9a6c0939ded71fb2ab130ed96939"
+    },
+    {
+      "name": "run",
+      "v1FirstLine": 729,
+      "v2FirstLine": 734,
+      "changed": true,
+      "v1Bytes": 5406,
+      "v2Bytes": 6343,
+      "v1Sha256": "7b1853652429ef7a4d7e47b98ae70efc5370aecb88c8d27c95ff659e7e7fe0b8",
+      "v2Sha256": "6a5974d2eb6e91ea985f96fd402c42cd1b21700c3ecadc0e0671e6e713381f5e"
+    },
+    {
+      "name": "ensure_temp_directory",
+      "v1FirstLine": 822,
+      "v2FirstLine": 839,
+      "changed": false,
+      "v1Bytes": 306,
+      "v2Bytes": 306,
+      "v1Sha256": "8513e35f56af336d4c242594700df1a042069b4ad486865b74510c9e54261213",
+      "v2Sha256": "8513e35f56af336d4c242594700df1a042069b4ad486865b74510c9e54261213"
+    },
+    {
+      "name": "check_baseline",
+      "v1FirstLine": 830,
+      "v2FirstLine": 847,
+      "changed": false,
+      "v1Bytes": 1799,
+      "v2Bytes": 1799,
+      "v1Sha256": "11815b131450d43b7c11fbed9f63e68247442a9f1937909e192463de26466a4d",
+      "v2Sha256": "11815b131450d43b7c11fbed9f63e68247442a9f1937909e192463de26466a4d"
+    },
+    {
+      "name": "restore_readme",
+      "v1FirstLine": 856,
+      "v2FirstLine": 873,
+      "changed": true,
+      "v1Bytes": 941,
+      "v2Bytes": 957,
+      "v1Sha256": "738e403c63cea4ea9f1a97759bd34f76d26e9e78e9c6e1f203235322e4cfa579",
+      "v2Sha256": "8d771a1e5f276536f8885278a050a4aceb644ac16fe7e47a8eb03c64e764ad00"
+    },
+    {
+      "name": "remaining_children",
+      "v1FirstLine": 881,
+      "v2FirstLine": 898,
+      "changed": false,
+      "v1Bytes": 672,
+      "v2Bytes": 672,
+      "v1Sha256": "c63e10525aba4e3040f9fff3be378173093ef0cad241b2aa43c637b58ecee625",
+      "v2Sha256": "c63e10525aba4e3040f9fff3be378173093ef0cad241b2aa43c637b58ecee625"
+    },
+    {
+      "name": "cleanup_population",
+      "v1FirstLine": 895,
+      "v2FirstLine": 912,
+      "changed": true,
+      "v1Bytes": 2339,
+      "v2Bytes": 2510,
+      "v1Sha256": "4b1378ed50921ddb340243e31cbfa791a5b92697c732887349de2f42a0640125",
+      "v2Sha256": "67360cd4761389861ef9c84885165d33848ccac302617ef731e989393896e9d1"
+    },
+    {
+      "name": "emit",
+      "v1FirstLine": 944,
+      "v2FirstLine": 963,
+      "changed": false,
+      "v1Bytes": 1465,
+      "v2Bytes": 1465,
+      "v1Sha256": "ab09024051d87e9fa3ca0c514b62e2149c0310f295812f4631b5cf2a35851d8d",
+      "v2Sha256": "ab09024051d87e9fa3ca0c514b62e2149c0310f295812f4631b5cf2a35851d8d"
+    },
+    {
+      "name": "finalize",
+      "v1FirstLine": 968,
+      "v2FirstLine": 987,
+      "changed": true,
+      "v1Bytes": 13378,
+      "v2Bytes": 17817,
+      "v1Sha256": "08ef23f3257a6b13d9a0904ab057d704718122d7da79b1db2cc00edb334018ff",
+      "v2Sha256": "5f65591da943b20fcbaed12607cfb7ab80cfc1eecd563fa335124d34d6f22925"
+    }
+  ],
+  "literalAssociations": [
+    {
+      "source": "controller",
+      "firstLine": 57,
+      "literal": "signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))",
+      "purpose": "absolute alarm",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 61,
+      "literal": "old_deadline, old_code = ACTIVE, ALARM_CODE",
+      "purpose": "nested deadline capture",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 67,
+      "literal": "arm(old_deadline, old_code)",
+      "purpose": "F2 external rearm",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 111,
+      "literal": "fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)",
+      "purpose": "nonblocking ordinary reads",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 160,
+      "literal": "if FIRST is None:",
+      "purpose": "first-failure storage",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 195,
+      "literal": "and 0 < started <= time.monotonic() and deadline == started + 360, \"OWNER_CLOCK\")",
+      "purpose": "global clock",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 199,
+      "literal": "arm(deadline - 5 if mode == \"finalize\" else deadline - 60,",
+      "purpose": "F1 unclipped finalizer clock",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 213,
+      "literal": "need(identity(control_raw) == plan[\"controller\"] and identity(config_raw) == plan[\"config\"],",
+      "purpose": "complete payload binding",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 262,
+      "literal": "\"TMPDIR\": str(OWN / \"process-tmp\")}",
+      "purpose": "bounded process environment",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 276,
+      "literal": "need(leader is None or leader[\"start\"] == record[\"start\"], \"PROCESS_ID_REUSED\")",
+      "purpose": "process identity",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 302,
+      "literal": "os.killpg(record[\"pgid\"], signal.SIGKILL)",
+      "purpose": "owned group termination",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 321,
+      "literal": "with phase(seconds, \"COMMAND_DEADLINE\") as hard_end:",
+      "purpose": "command absolute phase",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 341,
+      "literal": "if time.monotonic() >= hard_end - 3:",
+      "purpose": "command cleanup reserve",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 359,
+      "literal": "failure = error",
+      "purpose": "F2 primary held locally",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 396,
+      "literal": "if failure is not None:\n        raise failure",
+      "purpose": "F2 delayed primary raise",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 427,
+      "literal": "raw = git([\"ls-tree\", \"-z\", tree_sha])",
+      "purpose": "bounded tree traversal",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 499,
+      "literal": "need(current[\"blob\"] == expected_blob, \"TRACKED_BYTES_CHANGED\")",
+      "purpose": "all tracked blobs",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 513,
+      "literal": "need(observed_pins == set(pinned) and len(CONFIG[\"sourceInputs\"]) == 45, \"INPUT_POPULATION\")",
+      "purpose": "45 pins",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 542,
+      "literal": "need(after == expected, \"GIT_METADATA_CHANGED\")",
+      "purpose": "exact git state",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 559,
+      "literal": "need(q_delta == (\"A\\0\" + CONFIG[\"workflowPath\"] + \"\\0\").encode(\"utf-8\"), \"Q_WRITER_POPULATION\")",
+      "purpose": "single Q writer",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 576,
+      "literal": "opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())",
+      "purpose": "fixed API, no proxy/redirect",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 599,
+      "literal": "with phase(CONFIG[\"limits\"][\"apiSeconds\"], \"API_METADATA_DEADLINE\"):",
+      "purpose": "metadata budget",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 773,
+      "literal": "and len(aliases) == 34, \"WORKSPACE_ALIAS_BINDING\")",
+      "purpose": "workspace aliases",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 650,
+      "literal": "generated.replace(after, before, 1) == original, \"README_WHOLE_INVERSE\")",
+      "purpose": "full actual README inverse",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 655,
+      "literal": "need(len(differences) == 1 and differences[0][1].rstrip(\"\\n\") == CONFIG[\"readme\"][\"beforeLine\"],",
+      "purpose": "one generated row",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 793,
+      "literal": "execute(CONFIG[\"commands\"][\"write\"], \"write\", CONFIG[\"limits\"][\"commandSeconds\"], public=True)",
+      "purpose": "unchanged write command",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 805,
+      "literal": "execute(CONFIG[\"commands\"][\"check\"], \"check\", CONFIG[\"limits\"][\"commandSeconds\"], public=True)",
+      "purpose": "unchanged check command",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 830,
+      "literal": "atomic(\"first-failure.json\", packed({\"schemaVersion\": 1, \"actual\": actual, \"firstFailure\": FIRST}))",
+      "purpose": "terminal failure preservation",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 831,
+      "literal": "save(finished=True, filename=\"terminal.json\")",
+      "purpose": "separate terminal state",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 834,
+      "literal": "atomic(\"late-deadline.json\", packed({\"schemaVersion\": 1, \"actual\": actual, \"firstFailure\": FIRST}))",
+      "purpose": "late deadline marker",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 874,
+      "literal": "need(identity(original) == CONFIG[\"readme\"][\"preimage\"] and mode == 0o644, \"RESTORE_ORIGINAL_IDENTITY\")",
+      "purpose": "restore exact original",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 933,
+      "literal": "if item.name not in caps:",
+      "purpose": "unknown population preserved",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 946,
+      "literal": "if path.name == \"owner.json\" and unexpected:",
+      "purpose": "ownership retained with unknowns",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 1045,
+      "literal": "if producer_outcome not in (\"success\", \"failure\", \"cancelled\", \"skipped\"):",
+      "purpose": "actual step outcome",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 1055,
+      "literal": "arm(OWNER[\"deadline\"] - 15, \"FINALIZER_VERIFICATION_DEADLINE\")",
+      "purpose": "global 345 verification",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 1150,
+      "literal": "arm(OWNER[\"deadline\"] - 5, \"CLEANUP_DEADLINE\")",
+      "purpose": "global 355 cleanup",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 1194,
+      "literal": "arm(OWNER[\"deadline\"], \"PUBLIC_PROJECTION_DEADLINE\")",
+      "purpose": "global 360 flush",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 1171,
+      "literal": "fallback_original = read_regular(OWN / \"readme.original\", CONFIG[\"limits\"][\"readmeBytes\"])",
+      "purpose": "bounded fallback restoration",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 984,
+      "literal": "sys.stdout.buffer.flush()\n    tick()",
+      "purpose": "alarm through flush",
+      "matched": true
+    },
+    {
+      "source": "controller",
+      "firstLine": 1202,
+      "literal": "passed = operation_passed and restoration_passed and materialization_complete and FIRST is None",
+      "purpose": "no failure promotion",
+      "matched": true
+    },
+    {
+      "source": "workflow",
+      "firstLine": 1336,
+      "literal": "timeout-minutes: 1\n        env:\n          GH_TOKEN: \"\"",
+      "purpose": "F1 one-minute finalizer step",
+      "matched": true
+    },
+    {
+      "source": "workflow",
+      "firstLine": 1334,
+      "literal": "if: ${{ always() && (steps.owner.outcome == 'success' || steps.owner.outcome == 'failure') }}",
+      "purpose": "F3 cancelled owner excluded",
+      "matched": true
+    },
+    {
+      "source": "workflow",
+      "firstLine": 1340,
+      "literal": "BACKEND_PRODUCER_OUTCOME: ${{ steps.producer.outcome }}",
+      "purpose": "independent producer outcome",
+      "matched": true
+    },
+    {
+      "source": "workflow",
+      "firstLine": 1419,
+      "literal": "if os.environ.pop(name, \"\"):",
+      "purpose": "finalizer rejects tokens",
+      "matched": true
+    },
+    {
+      "source": "workflow",
+      "firstLine": 1456,
+      "literal": "\"REVIEWED_FINALIZER_PAYLOADS\": recovered",
+      "purpose": "trusted payload reconstruction",
+      "matched": true
+    },
+    {
+      "source": "canonical-producer",
+      "firstLine": 24,
+      "literal": "if (args.includes(\"--write\")) writeFileSync(file, next)",
+      "purpose": "canonical writer",
+      "matched": true
+    },
+    {
+      "source": "canonical-producer",
+      "firstLine": 29,
+      "literal": "if (args.includes(\"--check\") && stale.length > 0) process.exit(1)",
+      "purpose": "canonical checker",
+      "matched": true
+    },
+    {
+      "source": "canonical-library",
+      "firstLine": 62,
+      "literal": "const manifestText = read(`${entry.path}/package.json`)",
+      "purpose": "canonical manifest closure",
+      "matched": true
+    },
+    {
+      "source": "canonical-library",
+      "firstLine": 298,
+      "literal": "— ${domain.target ?? member.path}",
+      "purpose": "canonical target rendering",
+      "matched": true
+    },
+    {
+      "source": "canonical-setup",
+      "firstLine": 55,
+      "literal": "if: inputs.allow-lockfile-update != 'true'",
+      "purpose": "frozen lock",
+      "matched": true
+    },
+    {
+      "source": "canonical-setup",
+      "firstLine": 155,
+      "literal": "bun install \"${frozen[@]}\" ${{ inputs.install-flags }}",
+      "purpose": "canonical Linux setup",
+      "matched": true
+    }
+  ],
+  "reviewCoverage": {
+    "controllerLines": 1254,
+    "trailingEmptyLine": true,
+    "uniqueWrapperBodies": [
+      "owner",
+      "part template (all 10 exact copies)",
+      "assemble",
+      "producer bootstrap",
+      "independent finalizer bootstrap"
+    ],
+    "canonicalSourceFilesRead": [
+      "script/module-readme.ts",
+      "script/module-architecture.ts",
+      "packages/script/src/module-architecture.ts",
+      ".github/actions/setup-bun/action.yml"
+    ],
+    "readmeGeneratedRuntimeInverse": "PENDING_NOT_EXECUTED"
+  },
+  "limits": [
+    "The 45 config pins were independently compared with the authenticated frozen companion and approved source-review metadata; actual R's sole source delta and Q's sole workflow addition were fetched and checked. This review did not repeat the earlier review's 45 full input-body reads.",
+    "All new controller/wrapper source and literal parts were read and rehashed, but none was compiled or executed. Static review does not constitute runtime qualification.",
+    "Source/registry and transport-tree inverses were verified as whole identities. The produced README body and its runtime inverse remain unavailable until an admitted actual Linux producer run.",
+    "Absent or incomplete owner state remains unauthenticated and must fail closed rather than trigger deletion; including cancelled in the gate does not remove that boundary.",
+    "Public generated README bytes may exist in a failed receipt if producer validation succeeded but restoration failed. Root must require full successful restoration and actual terminal API conclusion before any source composition.",
+    "This decision blocks v2 only. The proposed restricted v3 repairs are not approved until its exact complete source, literals, wrapper, ancestry and output contract have been reviewed."
+  ],
+  "proposedV3Scope": {
+    "globalBudgetSeconds": 360,
+    "commandSeconds": 90,
+    "localFinalizerSeconds": 55,
+    "verificationReserveSeconds": 15,
+    "cleanupSeconds": 10,
+    "projectionSeconds": 5,
+    "stepMarginSeconds": 5,
+    "firstFailureBeforeCleanup": true,
+    "includeCancelledOwner": true,
+    "otherScopeChangeAuthorized": false
+  },
+  "censusIncrement": 0
+}

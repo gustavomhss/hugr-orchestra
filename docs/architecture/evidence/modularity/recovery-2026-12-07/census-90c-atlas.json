@@ -1,0 +1,4304 @@
+{
+  "format": 1,
+  "status": "COMPLETE_SOURCE_CLASSIFICATION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": {
+    "prefix": "modules/atlas/",
+    "originalCandidateCount": 62,
+    "readSet": "Exact original remainder candidates under this prefix; support files excluded from classified count.",
+    "remainder": {
+      "blob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+      "sha256": "6b4df38eaf82b6e13dcc13fbdd61e42506f05dce58c43eae8fbbecdfd222a948",
+      "bytes": 285015
+    },
+    "originalCommit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "originalTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "currentCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "currentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "excluded": "Previously classified families and 4506 recovery-retained paths were not added."
+  },
+  "summary": {
+    "selected": 62,
+    "unchanged": 62,
+    "changed": 0,
+    "missing": 0,
+    "textFiles": 62,
+    "binaryFiles": 0,
+    "fullTextBytes": 380823,
+    "categories": {
+      "repository-authoring-protocol": 15,
+      "generated-source-owned-briefing": 1,
+      "current-architecture-navigation": 1,
+      "historical-measurement-index": 1,
+      "current-documentation-and-optional-runtime-input": 1,
+      "current-module-navigation": 18,
+      "historical-probe-evidence": 6,
+      "probe-documentation": 1,
+      "runtime-prompt-source": 6,
+      "production-history-adapter": 1,
+      "regression-test-source": 7,
+      "test-only-analysis-helper": 1,
+      "test-only-publication-helper": 1,
+      "relocation-regression-test": 1,
+      "development-evidence-auditor": 1
+    },
+    "retained": 62,
+    "deleteCandidates": 0,
+    "externalRestoreCandidates": 0
+  },
+  "findings": [
+    "All62 selected original remainder paths remain at the same names with byte/mode/blob identity in P357.",
+    "The six prompt sources have actual loader/selection code; advisory source also has a bundled-byte equivalence test.",
+    "The history implementation is reexported and reached through the current CLI dispatcher; older inline references to cli.ts were not mistaken for the current composition location.",
+    "Own skill bytes are a source-bound generated projection with a real producer/guard and a relocation regression source.",
+    "Historical measurement and calibration artifacts remain evidence records, not a current completion certificate.",
+    "Two bounded reader limits remain explicit: publication helper importer and dedicated CI invocation of scripts/own-history.test.mjs. Neither justifies deletion or a global unused-file claim."
+  ],
+  "limits": {
+    "fullBytesNotFullSemanticAudit": true,
+    "semanticInspection": "Per-file complete small documents/tests or bounded openings/headings/declared source ranges; actual loader/import/command/discovery links in23 supporting sources.",
+    "notClaimed": [
+      "Runtime success",
+      "Whole-repository reference census",
+      "Every README global assertion",
+      "Current validity of historical benchmark/audit results",
+      "Automatic invocation of every repository skill",
+      "Unused-file proof from a failed/incomplete search"
+    ],
+    "noProductExecution": true,
+    "noDeletion": true,
+    "noExternalRestore": true,
+    "noRefMutation": true,
+    "noPrivateRuntimeLogsUsed": true
+  },
+  "supportingSources": [
+    {
+      "path": "modules/atlas/package.json",
+      "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+      "sha256": "168380cb630bd0aba6a2504d6b207b449153e084c01785c6f76eb84fd667c605",
+      "bytes": 1670,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+        "bytes": 1670,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "previously recorded source/package identity and bounded relevant fields; no full algorithm review claimed"
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/package.json",
+      "blob": "a18f668a4aa10741bc8d9244425cf2c210423336",
+      "sha256": "fbc7951f42ce0465ed53211516ee396aacaf66a0f43b500325330a0aa8c40132",
+      "bytes": 749,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/adapter-io/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a18f668a4aa10741bc8d9244425cf2c210423336",
+        "bytes": 749,
+        "containingTree": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "previously recorded source/package identity and bounded relevant fields; no full algorithm review claimed"
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/cli/package.json",
+      "blob": "a7fe61cdbb50429cd107b55c6f2458013fae0902",
+      "sha256": "1cca36e3549a07f85cf6c5297c3de7a0636f6facc5c6e291a1b90033d83ed240",
+      "bytes": 744,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/cli/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a7fe61cdbb50429cd107b55c6f2458013fae0902",
+        "bytes": 744,
+        "containingTree": "6fa3afa49c02b7ddf6f6a1116014c8730539d17e"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "previously recorded source/package identity and bounded relevant fields; no full algorithm review claimed"
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/index.ts",
+      "blob": "848c74b926f3e412587e011e19e260e3a4b1b1d3",
+      "sha256": "a9c5565578898e6c62d99f3d817b35da9c84f652ca2b0d3d5603ce606efb6b6e",
+      "bytes": 24377,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/adapter-io/src/index.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "848c74b926f3e412587e011e19e260e3a4b1b1d3",
+        "bytes": 24377,
+        "containingTree": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "exact named import/export/call-site matches",
+        "lines": [
+          5,
+          24,
+          388
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/propose-template.ts",
+      "blob": "5c546fb7d666427acf9d04d01c112c8e6db3f031",
+      "sha256": "c04c146fa6cecab665c5cf26536401ae24587c8a19d38a9c381b8c3003ccb15b",
+      "bytes": 9255,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/adapter-io/src/propose-template.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5c546fb7d666427acf9d04d01c112c8e6db3f031",
+        "bytes": 9255,
+        "containingTree": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+      },
+      "readLimits": {
+        "fullSemanticRead": true,
+        "totalLines": 7
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/scripts/materialize-own-snapshot.mjs",
+      "blob": "c2419fbf8a6b25deb6119a060484bd862bfeaa28",
+      "sha256": "9cce6186628ae9eb9b6f5a99a3c7b8ddc936a857fee4b8400f00e22683c71397",
+      "bytes": 10176,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/scripts/materialize-own-snapshot.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c2419fbf8a6b25deb6119a060484bd862bfeaa28",
+        "bytes": 10176,
+        "containingTree": "1ae10828e1a41603de4d12e73ab941d867157508"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "opening7 and up to35/40 matching imports/own/skill/mine source lines",
+        "lines": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14,
+          15,
+          18,
+          33,
+          37,
+          38,
+          39,
+          40,
+          43,
+          44,
+          45,
+          47,
+          48,
+          49,
+          51,
+          52,
+          53,
+          54,
+          58,
+          59,
+          61,
+          64,
+          65,
+          67,
+          77,
+          78,
+          119
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/scripts/git-source-root.mjs",
+      "blob": "8a9eeefe5846518b0a4ea1b5cfeee266e58e7b99",
+      "sha256": "6b101ae995616c7951c0105c41945b7207b865276561ddd72c3fe49c56751a97",
+      "bytes": 3278,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/scripts/git-source-root.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8a9eeefe5846518b0a4ea1b5cfeee266e58e7b99",
+        "bytes": 3278,
+        "containingTree": "1ae10828e1a41603de4d12e73ab941d867157508"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "opening7 and up to35/40 matching imports/own/skill/mine source lines",
+        "lines": [
+          20,
+          21,
+          26
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/vitest.config.ts",
+      "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+      "sha256": "e06dcc93aefffa16fde2f33efaa808b85a28103b68daf804283d6597a178d6e3",
+      "bytes": 2133,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/vitest.config.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+        "bytes": 2133,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+      },
+      "readLimits": {
+        "fullSemanticRead": true,
+        "totalLines": 46
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/cli/src/cli.ts",
+      "blob": "ea25a553d10089e13737e10b981e1763e730afe4",
+      "sha256": "cc2315114a071cfd20830c0e29d1530d8674b1a93c96085df31f7ab68ddd2ef9",
+      "bytes": 41204,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/cli/src/cli.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ea25a553d10089e13737e10b981e1763e730afe4",
+        "bytes": 41204,
+        "containingTree": "d9766252cc6eb181f3b6fabcb74f38a01af69ea9"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "opening7 and up to35/40 matching imports/own/skill/mine source lines",
+        "lines": [
+          5,
+          11,
+          12,
+          13,
+          19,
+          20,
+          22,
+          24,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          65,
+          67,
+          69,
+          70,
+          71,
+          81,
+          85,
+          121,
+          125,
+          127,
+          129,
+          134
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/cli/test/mine-claim-scrub-fitness.test.ts",
+      "blob": "3ae55d649dc7d6d72d2bfc49a52cb394ef5b4c1a",
+      "sha256": "07de93982d929d3b3159de7a6786130e4fcc19c357615d1706b2db39a4405eb4",
+      "bytes": 7386,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/cli/test/mine-claim-scrub-fitness.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ae55d649dc7d6d72d2bfc49a52cb394ef5b4c1a",
+        "bytes": 7386,
+        "containingTree": "492e962577595bc4572834f812817c0c73d44375"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "exact named import/export/call-site matches",
+        "lines": [
+          6,
+          13,
+          19,
+          33,
+          51,
+          70,
+          79,
+          93,
+          112,
+          130,
+          148
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/cli/test/mine-claim-scrub-fitness-rel-neg.test.ts",
+      "blob": "1a136adbb1ff65da1d3c2e289b61cf222dafab02",
+      "sha256": "0cea4568cf6bb9ae19cb67d5f622d2b28e582b2a24d63cc5d5b1d129c7654c91",
+      "bytes": 6117,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/cli/test/mine-claim-scrub-fitness-rel-neg.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1a136adbb1ff65da1d3c2e289b61cf222dafab02",
+        "bytes": 6117,
+        "containingTree": "492e962577595bc4572834f812817c0c73d44375"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "exact named import/export/call-site matches",
+        "lines": [
+          4,
+          13,
+          19,
+          34,
+          52,
+          71,
+          80,
+          95,
+          114
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/harness/gates/own-snapshot-guard.mjs",
+      "blob": "ee783fab4bc348ebd79afc7848ef645f1e9e1f6e",
+      "sha256": "c1d348e8dd41c2c0427acf1c01f2d48f41b7b34b57a21e6f34cbf6a8cb089cb7",
+      "bytes": 6005,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/harness/gates/own-snapshot-guard.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ee783fab4bc348ebd79afc7848ef645f1e9e1f6e",
+        "bytes": 6005,
+        "containingTree": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "opening7 and up to35/40 matching imports/own/skill/mine source lines",
+        "lines": [
+          2,
+          3,
+          4,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          33,
+          62,
+          70,
+          82,
+          85,
+          90,
+          92,
+          95,
+          96,
+          97,
+          98,
+          101,
+          112,
+          116,
+          117,
+          119,
+          122,
+          124,
+          136,
+          142
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+      "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+      "sha256": "f530bfaeff0b0035bab63f94ff868becd417165dd4d0cce006bd9cd9864e0a9a",
+      "bytes": 22857,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+        "bytes": 22857,
+        "containingTree": "d9766252cc6eb181f3b6fabcb74f38a01af69ea9"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "all prompt/load/history/conventions/taste call-site matches",
+        "lines": [
+          8,
+          177,
+          211,
+          261,
+          304,
+          306,
+          307,
+          351,
+          364
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/cli/src/cli-dispatch.ts",
+      "blob": "d39ae5b551f7f934c68ad2a890e1e72cbf7609ec",
+      "sha256": "ada9cf19aefb0e0438318270cea1701c31d10d4b982a06e9638505ff93e24fe6",
+      "bytes": 21552,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/cli/src/cli-dispatch.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d39ae5b551f7f934c68ad2a890e1e72cbf7609ec",
+        "bytes": 21552,
+        "containingTree": "d9766252cc6eb181f3b6fabcb74f38a01af69ea9"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "all prompt/load/history/conventions/taste call-site matches",
+        "lines": [
+          7,
+          15,
+          37,
+          60,
+          94,
+          99,
+          102,
+          110,
+          120,
+          127,
+          138,
+          220
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/propose-template.test.ts",
+      "blob": "76ca90af9092f6b91418ee4e6ab8615bb9d2744d",
+      "sha256": "65ee18f61b8c039b59e6693bf6f359164869f57102b426cfa2906203ad234b90",
+      "bytes": 502,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/adapter-io/test/propose-template.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "76ca90af9092f6b91418ee4e6ab8615bb9d2744d",
+        "bytes": 502,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+      },
+      "readLimits": {
+        "fullSemanticRead": true,
+        "totalLines": 12
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/test/knowledge-publication-crash.test.ts",
+      "blob": "6da73e2bc85745be38f78393d51ade7f671bb505",
+      "sha256": "0646fb7cfa4be441f2e36c259264d1cdba2d7075c7085516f6600b60297e6f3a",
+      "bytes": 2066,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/knowledge-publication-crash.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6da73e2bc85745be38f78393d51ade7f671bb505",
+        "bytes": 2066,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420"
+      },
+      "readLimits": {
+        "fullSemanticRead": true,
+        "totalLines": 43
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/docs/README.md",
+      "blob": "02d8d4c2b883f8371400f66b930453c5cddc2bee",
+      "sha256": "8d63f3a9d410bf69b7243bb4566d777743110590643eb07e74adbaea42e9a771",
+      "bytes": 2515,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/docs/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "02d8d4c2b883f8371400f66b930453c5cddc2bee",
+        "bytes": 2515,
+        "containingTree": "3bbdcb15301e49b268fd74abdea5dbb07776b6a8"
+      },
+      "readLimits": {
+        "fullSemanticRead": true,
+        "totalLines": 29
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/memory/src/awareness.ts",
+      "blob": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+      "sha256": "b0a58bf1d576c80c00970849c1a523bec5bff121c5931cc7411a640a75c331bc",
+      "bytes": 13499,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/memory/src/awareness.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+        "bytes": 13499,
+        "containingTree": "0938b6ab243faa7105ffa90517dc3f430c6aae47"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "all prompt/load/history/conventions/taste call-site matches",
+        "lines": [
+          4,
+          27,
+          28,
+          67
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+      "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+      "sha256": "7696815a4f4ce447998e542483f2ec38e391be3f257390ee0d3ca5bb20eebb13",
+      "bytes": 24053,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+        "bytes": 24053,
+        "containingTree": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "up to50 exact selected reader/loader/protocol reference lines",
+        "lines": [
+          3,
+          13,
+          68,
+          69,
+          73,
+          75,
+          76,
+          80,
+          83,
+          84,
+          88,
+          91,
+          92,
+          96,
+          99,
+          100,
+          104,
+          109,
+          110,
+          111,
+          169,
+          180,
+          204,
+          206,
+          218,
+          221,
+          226,
+          227,
+          285,
+          317
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/awareness-store.ts",
+      "blob": "2e7c2a5ccbb153f9c392b7cab8b31c28f6c5349e",
+      "sha256": "efbccbe213f3656252459e441b9417966ccb4da01a6438650f7fb829847f9127",
+      "bytes": 9185,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/adapter-io/src/awareness-store.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2e7c2a5ccbb153f9c392b7cab8b31c28f6c5349e",
+        "bytes": 9185,
+        "containingTree": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "up to50 exact selected reader/loader/protocol reference lines",
+        "lines": [
+          14,
+          17,
+          18,
+          25,
+          43,
+          56,
+          59,
+          60,
+          61,
+          62,
+          64,
+          67,
+          70,
+          104,
+          106,
+          111,
+          114,
+          117,
+          118,
+          119,
+          121
+        ]
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/test/s26-promote.blackbox.test.ts",
+      "blob": "3cd7f8d3af9b7f3c2cc6e3969a8a5fa8a95339ba",
+      "sha256": "23b44053bc66518281756989ef8a45a9fd986a351b03e3403af2cf9926d3ff20",
+      "bytes": 12892,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/s26-promote.blackbox.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3cd7f8d3af9b7f3c2cc6e3969a8a5fa8a95339ba",
+        "bytes": 12892,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "up to50 exact selected reader/loader/protocol reference lines",
+        "lines": []
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/test/s7-governance.blackbox.test.ts",
+      "blob": "8fe88c362b723e2219575444f7af98693c589533",
+      "sha256": "c8eafc30de75a5b8d7ba65db13bf85a66dfc4bfa4935849aa81650d871dde760",
+      "bytes": 13545,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/s7-governance.blackbox.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8fe88c362b723e2219575444f7af98693c589533",
+        "bytes": 13545,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "up to50 exact selected reader/loader/protocol reference lines",
+        "lines": []
+      },
+      "countedAsCandidate": false
+    },
+    {
+      "path": "modules/atlas/docs/method/README.md",
+      "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+      "sha256": "eff12a73a3d235e1e9936f9fda8619788f87d35f8e331e86a11d83bf65cb0b01",
+      "bytes": 20009,
+      "mode": "100644",
+      "treeBinding": {
+        "path": "modules/atlas/docs/method/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+        "bytes": 20009,
+        "containingTree": "41549d85f01dc578aa3260c9e1ec5f590514a4cb"
+      },
+      "readLimits": {
+        "fullSemanticRead": false,
+        "method": "up to50 exact selected reader/loader/protocol reference lines",
+        "lines": [
+          4,
+          20,
+          22,
+          26,
+          33,
+          34,
+          39,
+          40,
+          45,
+          47,
+          49,
+          52,
+          53,
+          57,
+          58,
+          60,
+          61,
+          66,
+          72,
+          74,
+          75,
+          76,
+          82,
+          87,
+          89,
+          93,
+          104,
+          116,
+          120,
+          121,
+          122,
+          130,
+          132,
+          139,
+          143
+        ]
+      },
+      "countedAsCandidate": false
+    }
+  ],
+  "files": [
+    {
+      "path": "modules/atlas/.claude/skills/agent-dispatch-and-landing/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/agent-dispatch-and-landing/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8cb2911d2938c685135cdfeccc2ad23bee19b4c5",
+        "bytes": 4846,
+        "containingTree": "d344fe46c398e895d2ae782edd608cba84ba6e04",
+        "sha256": "1ed022064282e37dcd385ddb34be38d9a406032a0f63692542d8df3a4d6ab726"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/agent-dispatch-and-landing/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8cb2911d2938c685135cdfeccc2ad23bee19b4c5",
+        "bytes": 4846,
+        "containingTree": "d344fe46c398e895d2ae782edd608cba84ba6e04",
+        "sha256": "1ed022064282e37dcd385ddb34be38d9a406032a0f63692542d8df3a4d6ab726"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Agent task isolation, durable handoff and independent landing verification protocol.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/agent-dispatch-and-landing/SKILL.md",
+          "blob": "8cb2911d2938c685135cdfeccc2ad23bee19b4c5",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/atom-gate/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/atom-gate/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5d0c3bfd2f240f77c3453be7a2736e83989d6a8d",
+        "bytes": 7966,
+        "containingTree": "ef39fc52449102cd49a201d6a10a5f4068ba8c8e",
+        "sha256": "1425e78d7ae6d92f187e4b05b47ca9842f0408a24ff5ee29377b51cfaaea74e5"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/atom-gate/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5d0c3bfd2f240f77c3453be7a2736e83989d6a8d",
+        "bytes": 7966,
+        "containingTree": "ef39fc52449102cd49a201d6a10a5f4068ba8c8e",
+        "sha256": "1425e78d7ae6d92f187e4b05b47ca9842f0408a24ff5ee29377b51cfaaea74e5"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Requirement and requirement-set quality review protocol.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/atom-gate/SKILL.md",
+          "blob": "5d0c3bfd2f240f77c3453be7a2736e83989d6a8d",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/axiomatic-design/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/axiomatic-design/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2c648f431ab4c75ccf177c7544aa9511e0319206",
+        "bytes": 5144,
+        "containingTree": "52c0e89c6e7c4f80f597dd5a7200d787059e165c",
+        "sha256": "37a850fc873e78d724c555f3c1a1a1bcd01710f53a8c72616df32659b769caae"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/axiomatic-design/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2c648f431ab4c75ccf177c7544aa9511e0319206",
+        "bytes": 5144,
+        "containingTree": "52c0e89c6e7c4f80f597dd5a7200d787059e165c",
+        "sha256": "37a850fc873e78d724c555f3c1a1a1bcd01710f53a8c72616df32659b769caae"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Functional-requirement/design-parameter coupling review protocol.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/axiomatic-design/SKILL.md",
+          "blob": "2c648f431ab4c75ccf177c7544aa9511e0319206",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/brownfield-corpus/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/brownfield-corpus/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "75623e4d46650aedc86f4a69054ef6de138b3fd0",
+        "bytes": 4771,
+        "containingTree": "d95496026eedf9656524c8a1170eb4b1b21e13b8",
+        "sha256": "dd54817d315a9ac5d696d7dd2fa9397075e0b71185f9f1952ddcdcf834520bc1"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/brownfield-corpus/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "75623e4d46650aedc86f4a69054ef6de138b3fd0",
+        "bytes": 4771,
+        "containingTree": "d95496026eedf9656524c8a1170eb4b1b21e13b8",
+        "sha256": "dd54817d315a9ac5d696d7dd2fa9397075e0b71185f9f1952ddcdcf834520bc1"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Recover specifications from shipped source with explicit retrospective provenance.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/brownfield-corpus/SKILL.md",
+          "blob": "75623e4d46650aedc86f4a69054ef6de138b3fd0",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/cold-review/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/cold-review/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9f87e22bcba55811730ea6e8a9ca87d171aeee87",
+        "bytes": 13236,
+        "containingTree": "fe816cc7f96d32b6cbb7eb1d8f54c256d660e02d",
+        "sha256": "8cd301d90d0e9b3bc1ccc05cd1072ef5dcca288e9ba0ec7be852511a7872fea7"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/cold-review/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9f87e22bcba55811730ea6e8a9ca87d171aeee87",
+        "bytes": 13236,
+        "containingTree": "fe816cc7f96d32b6cbb7eb1d8f54c256d660e02d",
+        "sha256": "8cd301d90d0e9b3bc1ccc05cd1072ef5dcca288e9ba0ec7be852511a7872fea7"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Independent artifact review against a frozen producing contract.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/cold-review/SKILL.md",
+          "blob": "9f87e22bcba55811730ea6e8a9ca87d171aeee87",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/completeness/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/completeness/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a2752c316c6251bcdba3c331623ad263eb95b6b4",
+        "bytes": 10839,
+        "containingTree": "c580c281ad0f93a54b987eefd9bc205b8ab275ca",
+        "sha256": "fcd1fe7b9ca064cc9dc6d96bb6f14345f28c0966821bbc5450f8e6241cc95107"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/completeness/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a2752c316c6251bcdba3c331623ad263eb95b6b4",
+        "bytes": 10839,
+        "containingTree": "c580c281ad0f93a54b987eefd9bc205b8ab275ca",
+        "sha256": "fcd1fe7b9ca064cc9dc6d96bb6f14345f28c0966821bbc5450f8e6241cc95107"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Coverage, capture, invariant enumeration and nonvacuity review protocol.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/completeness/SKILL.md",
+          "blob": "a2752c316c6251bcdba3c331623ad263eb95b6b4",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/dispatch-prompt/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/dispatch-prompt/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc31b83a59cfda47ef78d432cd34d64f709bcf1a",
+        "bytes": 6924,
+        "containingTree": "32e161fee1dc681eefd42cc04679e66cb19c3488",
+        "sha256": "6b2bdcededc40ffcab5959aee0dde7c718078e4e12ef0836fa949131a584ffe1"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/dispatch-prompt/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc31b83a59cfda47ef78d432cd34d64f709bcf1a",
+        "bytes": 6924,
+        "containingTree": "32e161fee1dc681eefd42cc04679e66cb19c3488",
+        "sha256": "6b2bdcededc40ffcab5959aee0dde7c718078e4e12ef0836fa949131a584ffe1"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Author per-state executor prompts with an explicit input/output contract.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/dispatch-prompt/SKILL.md",
+          "blob": "dc31b83a59cfda47ef78d432cd34d64f709bcf1a",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/ears/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/ears/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ff2098d8cdfc974eeb6c8a67dc047acb57f90123",
+        "bytes": 9502,
+        "containingTree": "9b04a23f452adbf7e9b342bb61fc7cf6bce9d050",
+        "sha256": "6a693cff881b38a5e4c87d341641c404844043ab97f28c0f9a13f68b3c295547"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/ears/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ff2098d8cdfc974eeb6c8a67dc047acb57f90123",
+        "bytes": 9502,
+        "containingTree": "9b04a23f452adbf7e9b342bb61fc7cf6bce9d050",
+        "sha256": "6a693cff881b38a5e4c87d341641c404844043ab97f28c0f9a13f68b3c295547"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Translate ratified invariants into structured requirements.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/ears/SKILL.md",
+          "blob": "ff2098d8cdfc974eeb6c8a67dc047acb57f90123",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/formal-decision/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/formal-decision/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6f39ab7172321539d03386ee21760c02d8a72917",
+        "bytes": 9365,
+        "containingTree": "3db58a4c6fadceee73d92f5b5ab98df205c00830",
+        "sha256": "2a2b09cee4fb6c659adae454ac44cfdc503ef7f6f01870243b81d360ca3611d2"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/formal-decision/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6f39ab7172321539d03386ee21760c02d8a72917",
+        "bytes": 9365,
+        "containingTree": "3db58a4c6fadceee73d92f5b5ab98df205c00830",
+        "sha256": "2a2b09cee4fb6c659adae454ac44cfdc503ef7f6f01870243b81d360ca3611d2"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Choose a verification method and delimit when a formal model is justified.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/formal-decision/SKILL.md",
+          "blob": "6f39ab7172321539d03386ee21760c02d8a72917",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/functional-surface/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/functional-surface/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "536d95c6d420a97fc4dfd5cc51ae58e5e21d9837",
+        "bytes": 8010,
+        "containingTree": "e14935f7c95323ea5fdbbe02871c2256fc93a687",
+        "sha256": "ccea6ec72844643c859ca160ff4628a2f64d95162b8fdcf3b52879bc0bd57c8d"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/functional-surface/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "536d95c6d420a97fc4dfd5cc51ae58e5e21d9837",
+        "bytes": 8010,
+        "containingTree": "e14935f7c95323ea5fdbbe02871c2256fc93a687",
+        "sha256": "ccea6ec72844643c859ca160ff4628a2f64d95162b8fdcf3b52879bc0bd57c8d"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Specify and review a feature's observable functional surface.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/functional-surface/SKILL.md",
+          "blob": "536d95c6d420a97fc4dfd5cc51ae58e5e21d9837",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/gate-authoring/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/gate-authoring/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "200f312831ab211ee4d446609f8dcde27028e217",
+        "bytes": 5845,
+        "containingTree": "eede02341aef3418a3cd5ef275b7d3d6522b1061",
+        "sha256": "3fb07dfe98fde22ec2ac0121af75adb12a2659cd9e5f944c5f5827f59294e2a4"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/gate-authoring/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "200f312831ab211ee4d446609f8dcde27028e217",
+        "bytes": 5845,
+        "containingTree": "eede02341aef3418a3cd5ef275b7d3d6522b1061",
+        "sha256": "3fb07dfe98fde22ec2ac0121af75adb12a2659cd9e5f944c5f5827f59294e2a4"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Author meaningful acceptance gates and their negative controls.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/gate-authoring/SKILL.md",
+          "blob": "200f312831ab211ee4d446609f8dcde27028e217",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/goldens/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/goldens/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "54de33b08dc244b92aa2216aca83c2ba74ed7b1d",
+        "bytes": 7705,
+        "containingTree": "6a451992ab2220e50c7876cd7c71dd0cac1c0911",
+        "sha256": "4c59c73744d43a483e2c1462847dc84d1f1585475e6b16f9e465bc0615336929"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/goldens/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "54de33b08dc244b92aa2216aca83c2ba74ed7b1d",
+        "bytes": 7705,
+        "containingTree": "6a451992ab2220e50c7876cd7c71dd0cac1c0911",
+        "sha256": "4c59c73744d43a483e2c1462847dc84d1f1585475e6b16f9e465bc0615336929"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Specify acceptance scenarios and expected observations with discriminating controls.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/goldens/SKILL.md",
+          "blob": "54de33b08dc244b92aa2216aca83c2ba74ed7b1d",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        },
+        {
+          "path": "modules/atlas/.claude/skills/cold-review/SKILL.md",
+          "blob": "9f87e22bcba55811730ea6e8a9ca87d171aeee87",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            112
+          ]
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 22,
+        "openingMaxChars": 1500,
+        "headingLimit": 16,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/instrument-calibration/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/instrument-calibration/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "57afb016f64fc302ed82b2672c88720e3441b1de",
+        "bytes": 7090,
+        "containingTree": "fd784f1e01deb902fc209f3ad2cd86e40b93a469",
+        "sha256": "ca7d8df311417e3b6ce8d8bafdaab14b0984945f621bc2807d6261618b24fbd6"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/instrument-calibration/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "57afb016f64fc302ed82b2672c88720e3441b1de",
+        "bytes": 7090,
+        "containingTree": "fd784f1e01deb902fc209f3ad2cd86e40b93a469",
+        "sha256": "ca7d8df311417e3b6ce8d8bafdaab14b0984945f621bc2807d6261618b24fbd6"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Calibrate an evidence instrument before trusting its results.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/instrument-calibration/SKILL.md",
+          "blob": "57afb016f64fc302ed82b2672c88720e3441b1de",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/ratification-gate/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/ratification-gate/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fe4dd5b42865809bfde1442b1ed5dbda8e9f59c9",
+        "bytes": 7620,
+        "containingTree": "8cc533bc36541cb91c4cbac9bca9f62c6e5966d3",
+        "sha256": "e1e2ec133159007ecfd2d93bb4b9d6cd1d7b7809b322455a5a880e6b1f3cc2b1"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/ratification-gate/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fe4dd5b42865809bfde1442b1ed5dbda8e9f59c9",
+        "bytes": 7620,
+        "containingTree": "8cc533bc36541cb91c4cbac9bca9f62c6e5966d3",
+        "sha256": "e1e2ec133159007ecfd2d93bb4b9d6cd1d7b7809b322455a5a880e6b1f3cc2b1"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Review design invariants and emit the ratified register.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/ratification-gate/SKILL.md",
+          "blob": "fe4dd5b42865809bfde1442b1ed5dbda8e9f59c9",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.claude/skills/reconciler/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.claude/skills/reconciler/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc4b818b174efd33ac9029d658cff9c72b2ac021",
+        "bytes": 7280,
+        "containingTree": "2940ac3df120c8423134280024972b5b258b5115",
+        "sha256": "fca2e7c1a21aa10c73b224b3eece108ee055bab6e22654f790715f0571861c7f"
+      },
+      "current": {
+        "path": "modules/atlas/.claude/skills/reconciler/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc4b818b174efd33ac9029d658cff9c72b2ac021",
+        "bytes": 7280,
+        "containingTree": "2940ac3df120c8423134280024972b5b258b5115",
+        "sha256": "fca2e7c1a21aa10c73b224b3eece108ee055bab6e22654f790715f0571861c7f"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "repository-authoring-protocol",
+      "role": "Recompute cross-artifact coverage and route unresolved semantic judgments.",
+      "lifecycle": "Tracked reusable authoring/review instructions; no personal skill installation or runtime execution is asserted.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/.claude/skills/reconciler/SKILL.md",
+          "blob": "dc4b818b174efd33ac9029d658cff9c72b2ac021",
+          "relation": "Frontmatter declares the invocable protocol and its intended author/reviewer audience."
+        },
+        {
+          "path": "modules/atlas/docs/method/README.md",
+          "blob": "4d2e7517d41f7ddef2b4f82a4e962fb6dbdb34a8",
+          "relation": "The technique/protocol inventory or state map names this skill."
+        }
+      ],
+      "readerLimit": "This is a source-owned operator/agent protocol. No claim of automatic runtime loading or invocation history.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/.orchestra/skills/own/cGFja2FnZXMvZ2VuZXNpcw/SKILL.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/.orchestra/skills/own/cGFja2FnZXMvZ2VuZXNpcw/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d11fc4a3c3b6f606e72202de296b9cacd0499e92",
+        "bytes": 1213,
+        "containingTree": "439a82a0c6230f39428f8d49bfd32971d33d7529",
+        "sha256": "46eac9481d11a0b84b392f67e67f6eda1ea6eb261fcd327711740e51ac66410f"
+      },
+      "current": {
+        "path": "modules/atlas/.orchestra/skills/own/cGFja2FnZXMvZ2VuZXNpcw/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d11fc4a3c3b6f606e72202de296b9cacd0499e92",
+        "bytes": 1213,
+        "containingTree": "439a82a0c6230f39428f8d49bfd32971d33d7529",
+        "sha256": "46eac9481d11a0b84b392f67e67f6eda1ea6eb261fcd327711740e51ac66410f"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "generated-source-owned-briefing",
+      "role": "Static Own briefing for the Genesis unit, retaining its recorded source/anchor identity.",
+      "lifecycle": "Generated repository skill projection; preserve source-bound historical identities through relocation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/scripts/materialize-own-snapshot.mjs",
+          "blob": "c2419fbf8a6b25deb6119a060484bd862bfeaa28",
+          "relation": "Produces the .orchestra/skills/own tree from the reviewed snapshot."
+        },
+        {
+          "path": "modules/atlas/harness/gates/own-snapshot-guard.mjs",
+          "blob": "ee783fab4bc348ebd79afc7848ef645f1e9e1f6e",
+          "relation": "Reads the projected tree and checks recomposed bytes and source identities."
+        },
+        {
+          "path": "modules/atlas/scripts/own-history.test.mjs",
+          "blob": "39f89ff421cc9313d468d9993ec4ce9a1663d2e6",
+          "relation": "Regression source exercises projection preservation after repository relocation."
+        }
+      ],
+      "readerLimit": "No regeneration or guard execution performed.",
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "openingMaxLines": 35,
+        "openingMaxChars": 1213,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/ARCHITECTURE.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/ARCHITECTURE.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1b21bd845496703843ae1ee16cbd6a7f0565c0eb",
+        "bytes": 8995,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "aaf913cdcaddecd948430d26f32e19eec3bbb984dcbe32ecdcc2301d301e3d58"
+      },
+      "current": {
+        "path": "modules/atlas/ARCHITECTURE.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1b21bd845496703843ae1ee16cbd6a7f0565c0eb",
+        "bytes": 8995,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "aaf913cdcaddecd948430d26f32e19eec3bbb984dcbe32ecdcc2301d301e3d58"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-architecture-navigation",
+      "role": "Atlas layer graph and cross-package invariants.",
+      "lifecycle": "Architecture reference retained with current module navigation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/README.md",
+          "blob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            119
+          ]
+        }
+      ],
+      "readerLimit": "Architecture prose was read as a source contract, not recomputed as a whole-program graph.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/BENCHMARKS.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/BENCHMARKS.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+        "bytes": 19150,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "767714a7874a504f09278e3eba7698ca19e8a25f34803ecf56b7155f248512a7"
+      },
+      "current": {
+        "path": "modules/atlas/BENCHMARKS.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+        "bytes": 19150,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "767714a7874a504f09278e3eba7698ca19e8a25f34803ecf56b7155f248512a7"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-measurement-index",
+      "role": "Benchmark and calibration narrative indexing measured experiments and their supporting reports.",
+      "lifecycle": "Historical evidence with recorded scope; numbers are not requalified as current measurements.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/BENCHMARKS.md",
+          "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+          "relation": "Document links the retained cost sidecar and calibration reports; these exact outgoing references were inspected."
+        }
+      ],
+      "readerLimit": "No model experiment, cost recomputation or external citation verification performed.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/CONVENTIONS.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/CONVENTIONS.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1fd27e96f5875d6a9aa7ceee0654af5a1a491137",
+        "bytes": 2421,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "32e84725d39eba719e2a96e6ae0a2104143035f7a8a8c3815f250edfc340959c"
+      },
+      "current": {
+        "path": "modules/atlas/CONVENTIONS.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1fd27e96f5875d6a9aa7ceee0654af5a1a491137",
+        "bytes": 2421,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "32e84725d39eba719e2a96e6ae0a2104143035f7a8a8c3815f250edfc340959c"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-documentation-and-optional-runtime-input",
+      "role": "Atlas coding conventions, also eligible as the selected repository's grounded taste input.",
+      "lifecycle": "Maintained prose; the generic adapter reads CONVENTIONS.md only at the repository root selected by its caller.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/awareness-store.ts",
+          "blob": "2e7c2a5ccbb153f9c392b7cab8b31c28f6c5349e",
+          "relation": "tasteInput reads and anchors CONVENTIONS.md from repoPath; realAtlasRoot includes the optional facet.",
+          "lines": [
+            56,
+            61,
+            64,
+            117,
+            119
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/memory/src/awareness.ts",
+          "blob": "1cb0e699913a3fc219a7b423a78b0074e6cc6a06",
+          "relation": "Awareness declares the taste facet in its pure input/output vocabulary.",
+          "lines": [
+            27,
+            28,
+            67
+          ]
+        }
+      ],
+      "readerLimit": "The source reader is proved; a live invocation selecting modules/atlas as repoPath is not asserted.",
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "openingMaxLines": 42,
+        "openingMaxChars": 2417,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+        "bytes": 20818,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "b727f72f08cc8c8988b214ba3cf4e50f37f3b779007b13eddf17eeffce370c34"
+      },
+      "current": {
+        "path": "modules/atlas/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+        "bytes": 20818,
+        "containingTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+        "sha256": "b727f72f08cc8c8988b214ba3cf4e50f37f3b779007b13eddf17eeffce370c34"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for Atlas: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/README.md",
+          "blob": "99ad64782349771c09b52d169279ba571f6e0beb",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            19
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/e2e-blackbox/README.md",
+          "blob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/contracts/README.md",
+          "blob": "43ad6c18303f7435d54b589836c3f406268e4871",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/README.md",
+          "blob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/kernel/README.md",
+          "blob": "89cf753db8403bda08535e113c74c04bc7b53669",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/grounding/README.md",
+          "blob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/genesis/README.md",
+          "blob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/index/README.md",
+          "blob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/e2e/README.md",
+          "blob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/knowledge/README.md",
+          "blob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/memory/README.md",
+          "blob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/tools/README.md",
+          "blob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/persist/README.md",
+          "blob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/retrieval/README.md",
+          "blob": "6763f50301432dae47543a5867ba7211bd890a42",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "path": "modules/atlas/docs/README.md",
+          "blob": "02d8d4c2b883f8371400f66b930453c5cddc2bee",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "path": "modules/atlas/README.md",
+          "blob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/boundary/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/boundary/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8e6ed7004d0a19f627cb31571f8fe4511901cd6d",
+        "bytes": 2126,
+        "containingTree": "409296446f83b681f9f2ee6279d130e6f3c242e6",
+        "sha256": "39d6f5d28c159ea0c065905df571b72975684e771a94303c03ed3fb5fcc21d59"
+      },
+      "current": {
+        "path": "modules/atlas/boundary/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8e6ed7004d0a19f627cb31571f8fe4511901cd6d",
+        "bytes": 2126,
+        "containingTree": "409296446f83b681f9f2ee6279d130e6f3c242e6",
+        "sha256": "39d6f5d28c159ea0c065905df571b72975684e771a94303c03ed3fb5fcc21d59"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for boundary: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/README.md",
+          "blob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            15
+          ]
+        },
+        {
+          "path": "modules/atlas/boundary/README.md",
+          "blob": "8e6ed7004d0a19f627cb31571f8fe4511901cd6d",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "openingMaxLines": 50,
+        "openingMaxChars": 2126,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/harness/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+        "bytes": 4464,
+        "containingTree": "13957ad45a030ce489110696dcdac45f48bc184b",
+        "sha256": "5c55b34c8880aa2e6dabf1da13c9e0b9981824c54a8478366c89d2e287cb9fda"
+      },
+      "current": {
+        "path": "modules/atlas/harness/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+        "bytes": 4464,
+        "containingTree": "13957ad45a030ce489110696dcdac45f48bc184b",
+        "sha256": "5c55b34c8880aa2e6dabf1da13c9e0b9981824c54a8478366c89d2e287cb9fda"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for harness: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/docs/README.md",
+          "blob": "02d8d4c2b883f8371400f66b930453c5cddc2bee",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            22
+          ]
+        },
+        {
+          "path": "modules/atlas/harness/README.md",
+          "blob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/a3-cost-sidecar.jsonl",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "asset-or-evidence"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/a3-cost-sidecar.jsonl",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98d4331327407cb3824df702907e214aef78bde2",
+        "bytes": 3953,
+        "containingTree": "d54a25fd5615966703441179ca3ce068bf0faf54",
+        "sha256": "504822f52ffdcf3367087f4c433ebed715c692c42ff3f2803d442bdcdf90f00a"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/a3-cost-sidecar.jsonl",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98d4331327407cb3824df702907e214aef78bde2",
+        "bytes": 3953,
+        "containingTree": "d54a25fd5615966703441179ca3ce068bf0faf54",
+        "sha256": "504822f52ffdcf3367087f4c433ebed715c692c42ff3f2803d442bdcdf90f00a"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-probe-evidence",
+      "role": "Recorded cost/timing sidecar for a historical probe.",
+      "lifecycle": "Retained historical evidence; no claim that recorded success or measurements apply to the current product.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/BENCHMARKS.md",
+          "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            146
+          ]
+        }
+      ],
+      "readerLimit": "Bounded opening/heading/terminal or JSONL structure inspection as recorded; no experiment or adjudication rerun.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 26,
+        "openingMaxChars": 1800,
+        "headingLimit": 26,
+        "endingMaxLines": 6,
+        "endingMaxChars": 400,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/adjudicate/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/adjudicate/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c71cd0ee365ecdf8aabb82681ac93b01b820b6ef",
+        "bytes": 4105,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "af75bc4486e7bbd35390cbe8c56960cde848a9b152d8c66c1a92091a2777ea64"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/adjudicate/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c71cd0ee365ecdf8aabb82681ac93b01b820b6ef",
+        "bytes": 4105,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "af75bc4486e7bbd35390cbe8c56960cde848a9b152d8c66c1a92091a2777ea64"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "probe-documentation",
+      "role": "Entry documentation for harness / probes / adjudicate: owner/surface, use and source navigation.",
+      "lifecycle": "Documentation for retained experiment artifacts.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/harness/probes/adjudicate/README.md",
+          "blob": "c71cd0ee365ecdf8aabb82681ac93b01b820b6ef",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a1-subject.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a1-subject.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "01135a9a9c625b4e1deeb56d5ed9beb8b92135ed",
+        "bytes": 4814,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "0c7ada1bb1211f3c91097f3db1776f0ed83457d566d5e1fa4090ee9d2d3807bb"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a1-subject.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "01135a9a9c625b4e1deeb56d5ed9beb8b92135ed",
+        "bytes": 4814,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "0c7ada1bb1211f3c91097f3db1776f0ed83457d566d5e1fa4090ee9d2d3807bb"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-probe-evidence",
+      "role": "Adjudication/calibration report preserving the experiment, examples and conclusions of its named probe.",
+      "lifecycle": "Retained historical evidence; no claim that recorded success or measurements apply to the current product.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/BENCHMARKS.md",
+          "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            122
+          ]
+        }
+      ],
+      "readerLimit": "Bounded opening/heading/terminal or JSONL structure inspection as recorded; no experiment or adjudication rerun.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a4-planted.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a4-planted.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "52ff66efdfa718b476f963d06a25f25c30fe128f",
+        "bytes": 19720,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "0afd95b8e271a1e86525ef3a79bb986f3eb6dbf19e2df4e4941fb890b60ea4f1"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a4-planted.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "52ff66efdfa718b476f963d06a25f25c30fe128f",
+        "bytes": 19720,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "0afd95b8e271a1e86525ef3a79bb986f3eb6dbf19e2df4e4941fb890b60ea4f1"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-probe-evidence",
+      "role": "Adjudication/calibration report preserving the experiment, examples and conclusions of its named probe.",
+      "lifecycle": "Retained historical evidence; no claim that recorded success or measurements apply to the current product.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/BENCHMARKS.md",
+          "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            48
+          ]
+        }
+      ],
+      "readerLimit": "Bounded opening/heading/terminal or JSONL structure inspection as recorded; no experiment or adjudication rerun.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a4-test-vacuity.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a4-test-vacuity.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ca19be1d086d867f691d7d42542e0f86dccda7c4",
+        "bytes": 9087,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "ea65e57c9b8663cc35d9aec78916e19b2754231097a2182c8cd96d381c91bcc4"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.a4-test-vacuity.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ca19be1d086d867f691d7d42542e0f86dccda7c4",
+        "bytes": 9087,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "ea65e57c9b8663cc35d9aec78916e19b2754231097a2182c8cd96d381c91bcc4"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-probe-evidence",
+      "role": "Adjudication/calibration report preserving the experiment, examples and conclusions of its named probe.",
+      "lifecycle": "Retained historical evidence; no claim that recorded success or measurements apply to the current product.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/BENCHMARKS.md",
+          "blob": "b1be2a2dfc38e739a100ded94314073e7ab7ffdd",
+          "relation": "Verified Markdown link to this exact path.",
+          "lines": [
+            160
+          ]
+        }
+      ],
+      "readerLimit": "Bounded opening/heading/terminal or JSONL structure inspection as recorded; no experiment or adjudication rerun.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/adjudicate/calibration-report.smoke-noisy.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.smoke-noisy.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b3de2fed3a93ef7715e61525a4dd89e56c668660",
+        "bytes": 4867,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "9c9edfca676ccf13cccdd2a1291a5c3f2c2a08de78e5ca8c93a34e9265f4ed8b"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/adjudicate/calibration-report.smoke-noisy.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b3de2fed3a93ef7715e61525a4dd89e56c668660",
+        "bytes": 4867,
+        "containingTree": "801b0f312d0fb0460759fda0c448a61162431f78",
+        "sha256": "9c9edfca676ccf13cccdd2a1291a5c3f2c2a08de78e5ca8c93a34e9265f4ed8b"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-probe-evidence",
+      "role": "Adjudication/calibration report preserving the experiment, examples and conclusions of its named probe.",
+      "lifecycle": "Retained historical evidence; no claim that recorded success or measurements apply to the current product.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/harness/probes/adjudicate/README.md",
+          "blob": "c71cd0ee365ecdf8aabb82681ac93b01b820b6ef",
+          "relation": "The probe family is documented for operator/reviewer inspection; no runtime reader is claimed."
+        }
+      ],
+      "readerLimit": "Bounded opening/heading/terminal or JSONL structure inspection as recorded; no experiment or adjudication rerun.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/harness/probes/history-secret-sweep.json",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "configuration-or-other-data"
+      },
+      "original": {
+        "path": "modules/atlas/harness/probes/history-secret-sweep.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b255973f179e895b1d972933f562d74ca6a035d3",
+        "bytes": 3597,
+        "containingTree": "d54a25fd5615966703441179ca3ce068bf0faf54",
+        "sha256": "1e295d61682e7301ce2e67ad4c738ae00ea6f8e0e41324cf802dc10bf2a4e1c7"
+      },
+      "current": {
+        "path": "modules/atlas/harness/probes/history-secret-sweep.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b255973f179e895b1d972933f562d74ca6a035d3",
+        "bytes": 3597,
+        "containingTree": "d54a25fd5615966703441179ca3ce068bf0faf54",
+        "sha256": "1e295d61682e7301ce2e67ad4c738ae00ea6f8e0e41324cf802dc10bf2a4e1c7"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "historical-probe-evidence",
+      "role": "Tracked result artifact of a historical repository-history secret sweep.",
+      "lifecycle": "Retained historical evidence; no claim that recorded success or measurements apply to the current product.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/harness/probes/history-secret-sweep.json",
+          "blob": "b255973f179e895b1d972933f562d74ca6a035d3",
+          "relation": "Tracked historical audit-result schema; retained for reviewer/provenance use. No executable reader established in this bounded source set."
+        }
+      ],
+      "readerLimit": "Full tracked bytes hashed; only structural/top-level schema inspection was displayed, no raw finding values or digest payload copied. No scan rerun.",
+      "readLimits": {
+        "semanticMethod": "JSON top-level schema and bounded public structural fields only; raw values not reproduced",
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "99ad64782349771c09b52d169279ba571f6e0beb",
+        "bytes": 902,
+        "containingTree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+        "sha256": "ba60a9cd88bd48925c8c304884925b98dcdbca4a6a97d39d406eb3cf4c417e2b"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "99ad64782349771c09b52d169279ba571f6e0beb",
+        "bytes": 902,
+        "containingTree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+        "sha256": "ba60a9cd88bd48925c8c304884925b98dcdbca4a6a97d39d406eb3cf4c417e2b"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / adapter-io: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/README.md",
+          "blob": "99ad64782349771c09b52d169279ba571f6e0beb",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "full text read",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": true,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts/propose-count.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-count.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a790d731c9cbacd1e45068b083491fa71ffd5054",
+        "bytes": 4196,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "6caf5d1409f3d7a3a21b968b958958d6bc29a406e9383cc13b7912132cf77fe9"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-count.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a790d731c9cbacd1e45068b083491fa71ffd5054",
+        "bytes": 4196,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "6caf5d1409f3d7a3a21b968b958958d6bc29a406e9383cc13b7912132cf77fe9"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "runtime-prompt-source",
+      "role": "Source template for the count mining arm; prompt bytes participate in provenance.",
+      "lifecycle": "Runtime source asset resolved from the package root, with explicit per-arm selection.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+          "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+          "relation": "Exact shipped-template path and createPromptFactory file read/digest.",
+          "lines": [
+            68,
+            75,
+            83,
+            91,
+            99,
+            110,
+            218,
+            221,
+            226
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+          "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+          "relation": "Selects the appropriate count/definition/dependency/semantic/enriched/advisory factory.",
+          "lines": [
+            307,
+            311,
+            313,
+            315,
+            317,
+            320,
+            324,
+            326
+          ]
+        }
+      ],
+      "readerLimit": "Loaders and byte-equivalence test source inspected; no model call or prompt execution.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts/propose-definition.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-definition.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e3f1a0fb05c067c3747fcfb7e98412479bcceeef",
+        "bytes": 3509,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "89dbd2a9828cfb07a474e5de18aa98f85b88f5261170900a47df2032deef82a6"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-definition.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e3f1a0fb05c067c3747fcfb7e98412479bcceeef",
+        "bytes": 3509,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "89dbd2a9828cfb07a474e5de18aa98f85b88f5261170900a47df2032deef82a6"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "runtime-prompt-source",
+      "role": "Source template for the definition mining arm; prompt bytes participate in provenance.",
+      "lifecycle": "Runtime source asset resolved from the package root, with explicit per-arm selection.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+          "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+          "relation": "Exact shipped-template path and createPromptFactory file read/digest.",
+          "lines": [
+            68,
+            75,
+            83,
+            91,
+            99,
+            110,
+            218,
+            221,
+            226
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+          "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+          "relation": "Selects the appropriate count/definition/dependency/semantic/enriched/advisory factory.",
+          "lines": [
+            307,
+            311,
+            313,
+            315,
+            317,
+            320,
+            324,
+            326
+          ]
+        }
+      ],
+      "readerLimit": "Loaders and byte-equivalence test source inspected; no model call or prompt execution.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts/propose-dependency.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-dependency.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9a54ebaca536d519dacbb57b7719fdc09f63a347",
+        "bytes": 3788,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "13a772178486ba22b10155250ee0fd0149493fdac4103f8bafe0ff83b22e4a30"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-dependency.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9a54ebaca536d519dacbb57b7719fdc09f63a347",
+        "bytes": 3788,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "13a772178486ba22b10155250ee0fd0149493fdac4103f8bafe0ff83b22e4a30"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "runtime-prompt-source",
+      "role": "Source template for the dependency mining arm; prompt bytes participate in provenance.",
+      "lifecycle": "Runtime source asset resolved from the package root, with explicit per-arm selection.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+          "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+          "relation": "Exact shipped-template path and createPromptFactory file read/digest.",
+          "lines": [
+            68,
+            75,
+            83,
+            91,
+            99,
+            110,
+            218,
+            221,
+            226
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+          "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+          "relation": "Selects the appropriate count/definition/dependency/semantic/enriched/advisory factory.",
+          "lines": [
+            307,
+            311,
+            313,
+            315,
+            317,
+            320,
+            324,
+            326
+          ]
+        }
+      ],
+      "readerLimit": "Loaders and byte-equivalence test source inspected; no model call or prompt execution.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts/propose-enriched.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-enriched.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bd8ccb351e7538d6c9782b82cc837bcbbce9cdb6",
+        "bytes": 6892,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "4f9b18463d5b385a83a0080bb50c45fe3ccb7438f972afec51541bee13b20a71"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-enriched.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bd8ccb351e7538d6c9782b82cc837bcbbce9cdb6",
+        "bytes": 6892,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "4f9b18463d5b385a83a0080bb50c45fe3ccb7438f972afec51541bee13b20a71"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "runtime-prompt-source",
+      "role": "Source template for the enriched mining arm; prompt bytes participate in provenance.",
+      "lifecycle": "Runtime source asset resolved from the package root, with explicit per-arm selection.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+          "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+          "relation": "Exact shipped-template path and createPromptFactory file read/digest.",
+          "lines": [
+            68,
+            75,
+            83,
+            91,
+            99,
+            110,
+            218,
+            221,
+            226
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+          "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+          "relation": "Selects the appropriate count/definition/dependency/semantic/enriched/advisory factory.",
+          "lines": [
+            307,
+            311,
+            313,
+            315,
+            317,
+            320,
+            324,
+            326
+          ]
+        }
+      ],
+      "readerLimit": "Loaders and byte-equivalence test source inspected; no model call or prompt execution.",
+      "readLimits": {
+        "semanticMethod": "opening, heading index and terminal context; bounded source inspection",
+        "openingMaxLines": 25,
+        "openingMaxChars": 1700,
+        "headingLimit": 20,
+        "endingMaxLines": 5,
+        "endingMaxChars": 350,
+        "fullSemanticRead": false,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts/propose-semantic.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-semantic.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1dbec8d9f99e25f70f057da089ecea435de026d9",
+        "bytes": 8771,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "b36dac648ce3f6f895af8419f05b06391fdc5f15e4c1755a726bb0b97ed3e3f1"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose-semantic.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1dbec8d9f99e25f70f057da089ecea435de026d9",
+        "bytes": 8771,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "b36dac648ce3f6f895af8419f05b06391fdc5f15e4c1755a726bb0b97ed3e3f1"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "runtime-prompt-source",
+      "role": "Source template for the semantic mining arm; prompt bytes participate in provenance.",
+      "lifecycle": "Runtime source asset resolved from the package root, with explicit per-arm selection.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+          "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+          "relation": "Exact shipped-template path and createPromptFactory file read/digest.",
+          "lines": [
+            68,
+            75,
+            83,
+            91,
+            99,
+            110,
+            218,
+            221,
+            226
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+          "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+          "relation": "Selects the appropriate count/definition/dependency/semantic/enriched/advisory factory.",
+          "lines": [
+            307,
+            311,
+            313,
+            315,
+            317,
+            320,
+            324,
+            326
+          ]
+        }
+      ],
+      "readerLimit": "Loaders and byte-equivalence test source inspected; no model call or prompt execution.",
+      "readLimits": {
+        "semanticMethod": "opening24 lines, complete heading index, closing12 lines",
+        "fullSemanticRead": false,
+        "totalLines": 114,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts/propose.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d07f2868b5ffa24c3143aa6617a9558cf9a7078e",
+        "bytes": 8681,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "d5588394e49eed73efe381149a3827b359d78f11ca72613870a34c36f0429ad6"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/prompts/propose.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d07f2868b5ffa24c3143aa6617a9558cf9a7078e",
+        "bytes": 8681,
+        "containingTree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5",
+        "sha256": "d5588394e49eed73efe381149a3827b359d78f11ca72613870a34c36f0429ad6"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "runtime-prompt-source",
+      "role": "Source template for the advisory mining arm; prompt bytes participate in provenance.",
+      "lifecycle": "Runtime source asset resolved from the package root, with explicit per-arm selection.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/prompt.ts",
+          "blob": "a2570cc35f192c26b3c232a121470a619232b52e",
+          "relation": "Exact shipped-template path and createPromptFactory file read/digest.",
+          "lines": [
+            68,
+            75,
+            83,
+            91,
+            99,
+            110,
+            218,
+            221,
+            226
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/mine-proposer.ts",
+          "blob": "a492b8add89fb7fc7b6fb60f33150964ce98c54d",
+          "relation": "Selects the appropriate count/definition/dependency/semantic/enriched/advisory factory.",
+          "lines": [
+            307,
+            311,
+            313,
+            315,
+            317,
+            320,
+            324,
+            326
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/propose-template.ts",
+          "blob": "5c546fb7d666427acf9d04d01c112c8e6db3f031",
+          "relation": "Embeds the same advisory source for the bundled boundary."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/propose-template.test.ts",
+          "blob": "76ca90af9092f6b91418ee4e6ab8615bb9d2744d",
+          "relation": "Asserts embedded template equals the shipped Markdown bytes."
+        }
+      ],
+      "readerLimit": "Loaders and byte-equivalence test source inspected; no model call or prompt execution.",
+      "readLimits": {
+        "semanticMethod": "opening24 lines, complete heading index, closing12 lines",
+        "fullSemanticRead": false,
+        "totalLines": 106,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+        "bytes": 22996,
+        "containingTree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+        "sha256": "4fc81768b724f2c726aa4407008c5eff85bd6ad2fcc60f28edca7c3c9f60793c"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+        "bytes": 22996,
+        "containingTree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+        "sha256": "4fc81768b724f2c726aa4407008c5eff85bd6ad2fcc60f28edca7c3c9f60793c"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "production-history-adapter",
+      "role": "HistorySource factory over real Git, with revision/path keyed memoization and ranking-only signals.",
+      "lifecycle": "Runtime adapter used through the public Atlas package surface.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/adapter-io/src/index.ts",
+          "blob": "848c74b926f3e412587e011e19e260e3a4b1b1d3",
+          "relation": "Publicly reexports createHistorySource.",
+          "lines": [
+            24
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/src/cli-dispatch.ts",
+          "blob": "d39ae5b551f7f934c68ad2a890e1e72cbf7609ec",
+          "relation": "Constructs createHistorySource(repo,HEAD) once and passes it to runMineArms.",
+          "lines": [
+            120,
+            127,
+            138
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/git-history-bridge.test.ts",
+          "blob": "94e7f7a0ed650fac9f325d1e54bfb115b2080d6f",
+          "relation": "Imports and exercises the history adapter in a retained regression suite."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/git-history-frontier-szz.test.ts",
+          "blob": "01cc3f81d249061fd0f7b4076850bfca6bba590f",
+          "relation": "Imports and exercises the history adapter in a retained regression suite."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/git-history-memo.test.ts",
+          "blob": "892de65e92fb703cc114b4879f6b82e7a3f4e36f",
+          "relation": "Imports and exercises the history adapter in a retained regression suite."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/git-history-szz.test.ts",
+          "blob": "79c8aa8df70a7d9b2a1a064af9eff1011dc7a69b",
+          "relation": "Imports and exercises the history adapter in a retained regression suite."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/git-history.test.ts",
+          "blob": "8162968a803c14c39dd5764d1b7e4aa6035fa0af",
+          "relation": "Imports and exercises the history adapter in a retained regression suite."
+        }
+      ],
+      "readerLimit": "Source behavior and call sites inspected; no Git subprocess or application runtime executed.",
+      "readLimits": {
+        "semanticMethod": "explicit production/type/export and AST-audit ranges, plus prior declaration/import index",
+        "fullSemanticRead": false,
+        "totalLines": 425,
+        "ranges": [
+          [
+            31,
+            70
+          ],
+          [
+            234,
+            295
+          ],
+          [
+            385,
+            425
+          ]
+        ],
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/git-history-bridge.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-bridge.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "94e7f7a0ed650fac9f325d1e54bfb115b2080d6f",
+        "bytes": 14567,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "6bd7c9439d7ee171f03615d33126882a44635218f54438bfd1c7e4647e6bcc88"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-bridge.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "94e7f7a0ed650fac9f325d1e54bfb115b2080d6f",
+        "bytes": 14567,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "6bd7c9439d7ee171f03615d33126882a44635218f54438bfd1c7e4647e6bcc88"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "Regression coverage for history/index identity, ranked frontier, Unicode paths and degraded repository history.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+          "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+          "relation": "The suite imports the concrete history implementation."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "opening14 lines, up to48 import/export/function/test and I/O/consumer matches, final5 lines",
+        "fullSemanticRead": false,
+        "totalLines": 279,
+        "selectedMatchCount": 32,
+        "selectedPrinted": 32,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/git-history-frontier-szz.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-frontier-szz.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "01cc3f81d249061fd0f7b4076850bfca6bba590f",
+        "bytes": 7046,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "3ee6fb7a8a2e18cd3e66b7e28b19b53b940af2c4fd853d2b495bef7ac9fb2b28"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-frontier-szz.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "01cc3f81d249061fd0f7b4076850bfca6bba590f",
+        "bytes": 7046,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "3ee6fb7a8a2e18cd3e66b7e28b19b53b940af2c4fd853d2b495bef7ac9fb2b28"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "Regression coverage separating churn/coupling frontier admission from a single fix-subject signal.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+          "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+          "relation": "The suite imports the concrete history implementation."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "opening14 lines, up to48 import/export/function/test and I/O/consumer matches, final5 lines",
+        "fullSemanticRead": false,
+        "totalLines": 119,
+        "selectedMatchCount": 18,
+        "selectedPrinted": 18,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/git-history-memo.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-memo.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "892de65e92fb703cc114b4879f6b82e7a3f4e36f",
+        "bytes": 5604,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "7df57a13d7b0d671dae8a8ce2ea08f5716bbb243cbffa9e54e045290559abcf2"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-memo.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "892de65e92fb703cc114b4879f6b82e7a3f4e36f",
+        "bytes": 5604,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "7df57a13d7b0d671dae8a8ce2ea08f5716bbb243cbffa9e54e045290559abcf2"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "Regression coverage for per-input history memoization and unchanged results across instances.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+          "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+          "relation": "The suite imports the concrete history implementation."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "complete test source read",
+        "fullSemanticRead": true,
+        "totalLines": 111,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/git-history-szz.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-szz.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "79c8aa8df70a7d9b2a1a064af9eff1011dc7a69b",
+        "bytes": 6289,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "9a5e4375f41e5cde10d7bae165d158e4b00c5dfd6b4042b5ba46bb50e8dc7439"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history-szz.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "79c8aa8df70a7d9b2a1a064af9eff1011dc7a69b",
+        "bytes": 6289,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "9a5e4375f41e5cde10d7bae165d158e4b00c5dfd6b4042b5ba46bb50e8dc7439"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "Regression coverage for blame-based bug-introducing commit counts and bounded fixes.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+          "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+          "relation": "The suite imports the concrete history implementation."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "complete test source read",
+        "fullSemanticRead": true,
+        "totalLines": 130,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/git-history.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8162968a803c14c39dd5764d1b7e4aa6035fa0af",
+        "bytes": 8490,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "2bcbfac016e86975b4ec130defaab59d7882334816c118fc7aec72fce19af7bd"
+      },
+      "current": {
+        "path": "modules/atlas/packages/adapter-io/test/git-history.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8162968a803c14c39dd5764d1b7e4aa6035fa0af",
+        "bytes": 8490,
+        "containingTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+        "sha256": "2bcbfac016e86975b4ec130defaab59d7882334816c118fc7aec72fce19af7bd"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "Real-Git history-source acceptance and deterministic signals without fact-store writes.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/git-history.ts",
+          "blob": "6b38df9d8857d6d277a318b0b073a9b87b3def76",
+          "relation": "The suite imports the concrete history implementation."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "complete test source read",
+        "fullSemanticRead": true,
+        "totalLines": 148,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/cli/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/cli/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+        "bytes": 799,
+        "containingTree": "6fa3afa49c02b7ddf6f6a1116014c8730539d17e",
+        "sha256": "37156c8e2c8ea1c21128d3595564f205957609a072a503cb0aa4298b623a6ae9"
+      },
+      "current": {
+        "path": "modules/atlas/packages/cli/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+        "bytes": 799,
+        "containingTree": "6fa3afa49c02b7ddf6f6a1116014c8730539d17e",
+        "sha256": "37156c8e2c8ea1c21128d3595564f205957609a072a503cb0aa4298b623a6ae9"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / cli: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/cli/README.md",
+          "blob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/cli/test/mine-claim-scrub-audit.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/cli/test/mine-claim-scrub-audit.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1b441ed306d01d8d6c42628f16ecabeb630496f8",
+        "bytes": 19871,
+        "containingTree": "492e962577595bc4572834f812817c0c73d44375",
+        "sha256": "67b543491142f6ec3e2dffe936db537946db5b13b34fb9bfe878ecb7bef899b3"
+      },
+      "current": {
+        "path": "modules/atlas/packages/cli/test/mine-claim-scrub-audit.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1b441ed306d01d8d6c42628f16ecabeb630496f8",
+        "bytes": 19871,
+        "containingTree": "492e962577595bc4572834f812817c0c73d44375",
+        "sha256": "67b543491142f6ec3e2dffe936db537946db5b13b34fb9bfe878ecb7bef899b3"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "test-only-analysis-helper",
+      "role": "Pure TypeScript AST analyzer shared by scrub/identity fitness tests, with declared limits against compute-and-discard expressions.",
+      "lifecycle": "Test helper, not a standalone suite or a runtime credential gate.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/cli/test/mine-claim-scrub-fitness.test.ts",
+          "blob": "3ae55d649dc7d6d72d2bfc49a52cb394ef5b4c1a",
+          "relation": "Imports auditClaimScrub/auditCheckScrub and checks source/mutants.",
+          "lines": [
+            13
+          ]
+        },
+        {
+          "path": "modules/atlas/packages/cli/test/mine-claim-scrub-fitness-rel-neg.test.ts",
+          "blob": "1a136adbb1ff65da1d3c2e289b61cf222dafab02",
+          "relation": "Imports auditRelationScrub/auditNegationScrub and checks source/mutants.",
+          "lines": [
+            13
+          ]
+        }
+      ],
+      "readerLimit": "Bounded AST source inspection; no audit/test execution or claim that static analysis replaces runtime assertions.",
+      "readLimits": {
+        "semanticMethod": "explicit production/type/export and AST-audit ranges, plus prior declaration/import index",
+        "fullSemanticRead": false,
+        "totalLines": 479,
+        "ranges": [
+          [
+            1,
+            60
+          ],
+          [
+            235,
+            275
+          ],
+          [
+            350,
+            390
+          ],
+          [
+            405,
+            429
+          ],
+          [
+            440,
+            470
+          ]
+        ],
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/cli/test/mine-history-wired.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/cli/test/mine-history-wired.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "826f1c90debdfd8c0ebe05ebc2af3670be2e3787",
+        "bytes": 4320,
+        "containingTree": "492e962577595bc4572834f812817c0c73d44375",
+        "sha256": "307aeb7b393f6f4e673df940099d558b4102495f9ad45801d3e290c3dc78a361"
+      },
+      "current": {
+        "path": "modules/atlas/packages/cli/test/mine-history-wired.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "826f1c90debdfd8c0ebe05ebc2af3670be2e3787",
+        "bytes": 4320,
+        "containingTree": "492e962577595bc4572834f812817c0c73d44375",
+        "sha256": "307aeb7b393f6f4e673df940099d558b4102495f9ad45801d3e290c3dc78a361"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "CLI composition regression proving the real history source is passed to the mine path.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "opening14 lines, up to48 import/export/function/test and I/O/consumer matches, final5 lines",
+        "fullSemanticRead": false,
+        "totalLines": 93,
+        "selectedMatchCount": 9,
+        "selectedPrinted": 9,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/contracts/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/contracts/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "43ad6c18303f7435d54b589836c3f406268e4871",
+        "bytes": 726,
+        "containingTree": "316da8f057e0860e4f3108a7de0f763de9ed6a93",
+        "sha256": "733459b1f39d6dbeb0d63094e026be9dcf2f84838c7be6cee39332c6f5baa4df"
+      },
+      "current": {
+        "path": "modules/atlas/packages/contracts/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "43ad6c18303f7435d54b589836c3f406268e4871",
+        "bytes": 726,
+        "containingTree": "316da8f057e0860e4f3108a7de0f763de9ed6a93",
+        "sha256": "733459b1f39d6dbeb0d63094e026be9dcf2f84838c7be6cee39332c6f5baa4df"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / contracts: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/contracts/README.md",
+          "blob": "43ad6c18303f7435d54b589836c3f406268e4871",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 18,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/e2e-blackbox/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+        "bytes": 679,
+        "containingTree": "25a1529e74e5f6785e3e598865e35b0937ab7514",
+        "sha256": "40a9d0db75040de34c2b690f006387368c2a47faef2ced591b65509991853e7f"
+      },
+      "current": {
+        "path": "modules/atlas/packages/e2e-blackbox/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+        "bytes": 679,
+        "containingTree": "25a1529e74e5f6785e3e598865e35b0937ab7514",
+        "sha256": "40a9d0db75040de34c2b690f006387368c2a47faef2ced591b65509991853e7f"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / e2e-blackbox: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/e2e-blackbox/README.md",
+          "blob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/test/publication-evidence.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/publication-evidence.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "427e18b459d7de0736b5862677b23cfa4aca07d4",
+        "bytes": 3277,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420",
+        "sha256": "6939d99ae7f06c121e2df5ac33a81c63327e57edaf88d2ea0b3dd0da07fda183"
+      },
+      "current": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/publication-evidence.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "427e18b459d7de0736b5862677b23cfa4aca07d4",
+        "bytes": 3277,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420",
+        "sha256": "6939d99ae7f06c121e2df5ac33a81c63327e57edaf88d2ea0b3dd0da07fda183"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "test-only-publication-helper",
+      "role": "Filesystem assertion helper for committed/acknowledged knowledge publication, event logs and CAS bytes.",
+      "lifecycle": "Test-support source exporting expectKnowledgePublication.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/e2e-blackbox/test/publication-evidence.ts",
+          "blob": "427e18b459d7de0736b5862677b23cfa4aca07d4",
+          "relation": "Complete source shows the exported assertion helper, fs reads and Vitest expectations."
+        }
+      ],
+      "readerLimit": "A direct importer was not established in the bounded set of inspected black-box sources. Default-branch search returned no usable result and was not treated as an absence proof. Retain the helper; do not label it dead or qualified.",
+      "readLimits": {
+        "semanticMethod": "complete source read",
+        "fullSemanticRead": true,
+        "totalLines": 54,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox/test/s34-mine-history-frontier.blackbox.test.ts",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/s34-mine-history-frontier.blackbox.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "140d71ee82ed177ab61c9f386448dfff0b183d48",
+        "bytes": 5643,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420",
+        "sha256": "e910fc10870fcee17cc5683fc7dba988cc5157d35acd1c429cec8d1334551dbc"
+      },
+      "current": {
+        "path": "modules/atlas/packages/e2e-blackbox/test/s34-mine-history-frontier.blackbox.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "140d71ee82ed177ab61c9f386448dfff0b183d48",
+        "bytes": 5643,
+        "containingTree": "5762d634744bf831bca8ee4744b4046d6c735420",
+        "sha256": "e910fc10870fcee17cc5683fc7dba988cc5157d35acd1c429cec8d1334551dbc"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "regression-test-source",
+      "role": "Built CLI black-box story distinguishing history-driven frontier from the full structural set.",
+      "lifecycle": "Qualification source, retained with its production seam.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/vitest.config.ts",
+          "blob": "e59214d9ce2afa286449d3858226df4c101e3d1b",
+          "relation": "Actual test include pattern selects this package/test/**/*.test.ts path in its unit or black-box project."
+        },
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "test script invokes vitest run."
+        }
+      ],
+      "readerLimit": "Source/test intent classified; tests not executed and historical inline comments are not independently recertified.",
+      "readLimits": {
+        "semanticMethod": "opening14 lines, up to48 import/export/function/test and I/O/consumer matches, final5 lines",
+        "fullSemanticRead": false,
+        "totalLines": 93,
+        "selectedMatchCount": 15,
+        "selectedPrinted": 15,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/e2e/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/e2e/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+        "bytes": 596,
+        "containingTree": "a50fce7b96b2f2c50a2d1dd16543e6ae9dedc208",
+        "sha256": "c14370b4c0f5eea195717ec93c7454dea835b6b1f03967193f150c1e706add68"
+      },
+      "current": {
+        "path": "modules/atlas/packages/e2e/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+        "bytes": 596,
+        "containingTree": "a50fce7b96b2f2c50a2d1dd16543e6ae9dedc208",
+        "sha256": "c14370b4c0f5eea195717ec93c7454dea835b6b1f03967193f150c1e706add68"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / e2e: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/e2e/README.md",
+          "blob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 18,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/genesis/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/genesis/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+        "bytes": 865,
+        "containingTree": "f2ffdace7bf7c1d4f6a533afbf88acd8d27fd6cf",
+        "sha256": "6e73217102c5c969e188b414cc55c2637e393804358dfec37786e56ab93a1fee"
+      },
+      "current": {
+        "path": "modules/atlas/packages/genesis/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+        "bytes": 865,
+        "containingTree": "f2ffdace7bf7c1d4f6a533afbf88acd8d27fd6cf",
+        "sha256": "6e73217102c5c969e188b414cc55c2637e393804358dfec37786e56ab93a1fee"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / genesis: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/genesis/README.md",
+          "blob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/grounding/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/grounding/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+        "bytes": 777,
+        "containingTree": "c8aa3f3c41812c7ef2f0492671a2359418bc7642",
+        "sha256": "d59238d851f4405913207b1204e7d9d8489e308562e696423bdca66ccf9c6d79"
+      },
+      "current": {
+        "path": "modules/atlas/packages/grounding/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+        "bytes": 777,
+        "containingTree": "c8aa3f3c41812c7ef2f0492671a2359418bc7642",
+        "sha256": "d59238d851f4405913207b1204e7d9d8489e308562e696423bdca66ccf9c6d79"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / grounding: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/grounding/README.md",
+          "blob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 18,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/index/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/index/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+        "bytes": 811,
+        "containingTree": "0c06ee24ecb2470d32d15832a4631b4c513bdf35",
+        "sha256": "c0a3e9efad76b4c805b3020a01d918d12f610c51674c6881097582cb48ffc96c"
+      },
+      "current": {
+        "path": "modules/atlas/packages/index/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+        "bytes": 811,
+        "containingTree": "0c06ee24ecb2470d32d15832a4631b4c513bdf35",
+        "sha256": "c0a3e9efad76b4c805b3020a01d918d12f610c51674c6881097582cb48ffc96c"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / index: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/index/README.md",
+          "blob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 18,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/kernel/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/kernel/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "89cf753db8403bda08535e113c74c04bc7b53669",
+        "bytes": 953,
+        "containingTree": "957c6d1e5331f733614a975444c8d9c9ec973eaa",
+        "sha256": "52940e27352f7f25e384634eaf9c44dc30af3e3a67a069c4927ad5c642e09466"
+      },
+      "current": {
+        "path": "modules/atlas/packages/kernel/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "89cf753db8403bda08535e113c74c04bc7b53669",
+        "bytes": 953,
+        "containingTree": "957c6d1e5331f733614a975444c8d9c9ec973eaa",
+        "sha256": "52940e27352f7f25e384634eaf9c44dc30af3e3a67a069c4927ad5c642e09466"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / kernel: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/kernel/README.md",
+          "blob": "89cf753db8403bda08535e113c74c04bc7b53669",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/knowledge/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/knowledge/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+        "bytes": 846,
+        "containingTree": "5360c6aaeb3911511e9aa2f077df904b2449719f",
+        "sha256": "b614ef7f69d72c6fc9f94e6e3dc9072f1fd941ca22e3dfe7902656a181f2d453"
+      },
+      "current": {
+        "path": "modules/atlas/packages/knowledge/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+        "bytes": 846,
+        "containingTree": "5360c6aaeb3911511e9aa2f077df904b2449719f",
+        "sha256": "b614ef7f69d72c6fc9f94e6e3dc9072f1fd941ca22e3dfe7902656a181f2d453"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / knowledge: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/knowledge/README.md",
+          "blob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/mcp-server/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/mcp-server/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+        "bytes": 1056,
+        "containingTree": "2ed3801b28fe961bd8809ad766b59be4c4560220",
+        "sha256": "4523c1fa7736b4ebff148993cf225b07fe9e043995202784bcbb66e43fa09475"
+      },
+      "current": {
+        "path": "modules/atlas/packages/mcp-server/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+        "bytes": 1056,
+        "containingTree": "2ed3801b28fe961bd8809ad766b59be4c4560220",
+        "sha256": "4523c1fa7736b4ebff148993cf225b07fe9e043995202784bcbb66e43fa09475"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / mcp-server: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/mcp-server/README.md",
+          "blob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 23,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/memory/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/memory/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+        "bytes": 781,
+        "containingTree": "9777363e205036edf89431c0b979e1ef248ff15c",
+        "sha256": "224b40950838c0a1dc733e0575791b29535792790bbef24f4f22b0bd7e46d89b"
+      },
+      "current": {
+        "path": "modules/atlas/packages/memory/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+        "bytes": 781,
+        "containingTree": "9777363e205036edf89431c0b979e1ef248ff15c",
+        "sha256": "224b40950838c0a1dc733e0575791b29535792790bbef24f4f22b0bd7e46d89b"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / memory: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/memory/README.md",
+          "blob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 18,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/persist/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/persist/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+        "bytes": 844,
+        "containingTree": "0e32b90bfcc4f1ada0ace4bae9edda2d9791cec6",
+        "sha256": "19649c86ea0df50833c7bbb4c331ddbe5a82dd4e971c708146de7ff25884a64c"
+      },
+      "current": {
+        "path": "modules/atlas/packages/persist/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+        "bytes": 844,
+        "containingTree": "0e32b90bfcc4f1ada0ace4bae9edda2d9791cec6",
+        "sha256": "19649c86ea0df50833c7bbb4c331ddbe5a82dd4e971c708146de7ff25884a64c"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / persist: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/persist/README.md",
+          "blob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/retrieval/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/retrieval/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6763f50301432dae47543a5867ba7211bd890a42",
+        "bytes": 854,
+        "containingTree": "77e35acdc8cad56abdb2fb2537a4239762acf23e",
+        "sha256": "84decb2b339268010f8b1b29f3b8a24b539d038fe487079fe4febd5e9c2bc3cd"
+      },
+      "current": {
+        "path": "modules/atlas/packages/retrieval/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6763f50301432dae47543a5867ba7211bd890a42",
+        "bytes": 854,
+        "containingTree": "77e35acdc8cad56abdb2fb2537a4239762acf23e",
+        "sha256": "84decb2b339268010f8b1b29f3b8a24b539d038fe487079fe4febd5e9c2bc3cd"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / retrieval: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/retrieval/README.md",
+          "blob": "6763f50301432dae47543a5867ba7211bd890a42",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/packages/tools/README.md",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "document"
+      },
+      "original": {
+        "path": "modules/atlas/packages/tools/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+        "bytes": 819,
+        "containingTree": "b2e196ebb7296a0282d7ec767b354789296f62d3",
+        "sha256": "f02fd5be06376d87e429760f43601b2a7c89b49a273b36b0bfe002354f42f99b"
+      },
+      "current": {
+        "path": "modules/atlas/packages/tools/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+        "bytes": 819,
+        "containingTree": "b2e196ebb7296a0282d7ec767b354789296f62d3",
+        "sha256": "f02fd5be06376d87e429760f43601b2a7c89b49a273b36b0bfe002354f42f99b"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "current-module-navigation",
+      "role": "Entry documentation for packages / tools: owner/surface, use and source navigation.",
+      "lifecycle": "Maintained module/package navigation and operational explanation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/packages/tools/README.md",
+          "blob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+          "relation": "The document names concrete entrypoints/commands or links its parent Atlas navigation."
+        }
+      ],
+      "readerLimit": "Documentation classification does not certify every stated global import absence or historical measurement.",
+      "readLimits": {
+        "semanticMethod": "complete text read",
+        "fullSemanticRead": true,
+        "totalLines": 19,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/scripts/own-history.test.mjs",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/scripts/own-history.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "39f89ff421cc9313d468d9993ec4ce9a1663d2e6",
+        "bytes": 4023,
+        "containingTree": "1ae10828e1a41603de4d12e73ab941d867157508",
+        "sha256": "1c688845a9b0ab5655bf54d972a126000756e31e06260e9d3a933e205946d450"
+      },
+      "current": {
+        "path": "modules/atlas/scripts/own-history.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "39f89ff421cc9313d468d9993ec4ce9a1663d2e6",
+        "bytes": 4023,
+        "containingTree": "1ae10828e1a41603de4d12e73ab941d867157508",
+        "sha256": "1c688845a9b0ab5655bf54d972a126000756e31e06260e9d3a933e205946d450"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "relocation-regression-test",
+      "role": "Node test exercising Own projection identity across relocation and refusing changed current source.",
+      "lifecycle": "Regression source consuming real materializer/guard and compiled snapshot implementation.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/scripts/own-history.test.mjs",
+          "blob": "39f89ff421cc9313d468d9993ec4ce9a1663d2e6",
+          "relation": "Complete node:test declaration and actual script/compiled-implementation paths were inspected."
+        },
+        {
+          "path": "modules/atlas/scripts/materialize-own-snapshot.mjs",
+          "blob": "c2419fbf8a6b25deb6119a060484bd862bfeaa28",
+          "relation": "Concrete projection producer exercised by this test."
+        },
+        {
+          "path": "modules/atlas/harness/gates/own-snapshot-guard.mjs",
+          "blob": "ee783fab4bc348ebd79afc7848ef645f1e9e1f6e",
+          "relation": "Concrete guard exercised by this test."
+        }
+      ],
+      "readerLimit": "The inspected Atlas Vitest include globs do not include scripts/**; a dedicated current CI invocation was not established. This is not an absence/deletion conclusion.",
+      "readLimits": {
+        "semanticMethod": "complete source read",
+        "fullSemanticRead": true,
+        "totalLines": 73,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    },
+    {
+      "path": "modules/atlas/scripts/wp-audit.mjs",
+      "selection": {
+        "remainderBlob": "9f178f80805ab807bd993f523d029ad9fab2b0f7",
+        "originalCandidateKind": "source-code"
+      },
+      "original": {
+        "path": "modules/atlas/scripts/wp-audit.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a06c0afabea0caab81ade455d2073367dff1bc5",
+        "bytes": 5079,
+        "containingTree": "1ae10828e1a41603de4d12e73ab941d867157508",
+        "sha256": "4fcc4f762834f5769ad329936056f8d4ea0f328b62fa2618577e90e51a6601e4"
+      },
+      "current": {
+        "path": "modules/atlas/scripts/wp-audit.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a06c0afabea0caab81ade455d2073367dff1bc5",
+        "bytes": 5079,
+        "containingTree": "1ae10828e1a41603de4d12e73ab941d867157508",
+        "sha256": "4fcc4f762834f5769ad329936056f8d4ea0f328b62fa2618577e90e51a6601e4"
+      },
+      "comparison": "UNCHANGED",
+      "disposition": "RETAIN",
+      "category": "development-evidence-auditor",
+      "role": "Reads tracked work-package/test source and Git subjects to report evidence coverage while explicitly refusing to equate evidence presence with completed work.",
+      "lifecycle": "Operator-invoked source audit.",
+      "readerEvidence": [
+        {
+          "path": "modules/atlas/package.json",
+          "blob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "relation": "wp-audit script invokes node scripts/wp-audit.mjs."
+        }
+      ],
+      "readerLimit": "Complete source read; audit was not executed.",
+      "readLimits": {
+        "semanticMethod": "complete source read",
+        "fullSemanticRead": true,
+        "totalLines": 112,
+        "fullUtf8BytesRetrievedAndHashed": true,
+        "repositoryRuntimeExecuted": false
+      }
+    }
+  ]
+}
