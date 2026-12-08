@@ -116,6 +116,11 @@
       "bytes": 423608
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-atlas-visual-craft.json",
+      "bytes": 11799,
+      "sha256": "ddc4eb056f3d7b40d31540dd20051f7385c5e3715b860f430a6c6b3cadb82c15"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-native-documentation.json",
       "sha256": "2693e76dba9aa96d0a3b629fc6a355f53f1ef628a9304aadc0617c2b7cfa6b7d",
       "bytes": 4216
@@ -396,6 +401,11 @@
       "bytes": 3774
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-atlas-visual-craft-7a75643.json",
+      "bytes": 174224,
+      "sha256": "6d7c7be68262e16fb6e509f729d133ab21093fc89c78e50828ea68a0a489f694"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
       "sha256": "6424f65f3f49f81942660c3e143719c05717da3650ba1755ab1077edcf1ea144",
       "bytes": 1033
@@ -561,6 +571,11 @@
       "bytes": 13182
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/specialist-navigation-freeze.json",
+      "bytes": 982,
+      "sha256": "acca5ea0153423209554c0ec75097671bcb786eae5328b326cd6bd8868dba9c7"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/specialist-navigation-proposal.json",
       "bytes": 5084,
       "sha256": "69401e092796fe2106a1e87044319e10697c2d58e39b9832618c65034b79114f"
@@ -582,8 +597,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 39867,
-      "sha256": "5cdf6e02977e4174d6d6412601d5b731d4b109b929e946b27d773763aa6de06b"
+      "bytes": 41166,
+      "sha256": "9597c504dccda7a4d31a661eb0d5a4421302bf9a3d5994bdd17b6bf57ea4603a"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

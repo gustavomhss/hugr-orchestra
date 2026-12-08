@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "kind": "dev-reconciliation-atlas-visual-craft-root-admission",
+  "status": "APPROVED_EXACT_SOURCE_RECONCILIATION_BEFORE_NONFORCE_PUBLICATION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "previousProduct": {
+    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "parents": [
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "SCOPED_QUALIFICATION_PREPARED_WORKING_PRODUCT_HELD_FOR_PUBLICATION_CHECKS"
+  },
+  "incoming": {
+    "sha": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+    "parents": [
+      "df35be4d8466db9eca2dec566b91456891145d2f",
+      "0ff44d6fad8cc9f0c12790ff7bda368f1829ad42"
+    ]
+  },
+  "candidate": {
+    "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "parents": [
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "BARE_RECONCILIATION_REVIEWED_PENDING_RECEIPT_AND_REF_UPDATE"
+  },
+  "changes": [
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "status": "modified",
+      "sha": "031f8fb169e86a0765a3e34c12716523cf13bdce"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "status": "added",
+      "sha": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+      "status": "modified",
+      "sha": "8577a7cccddc844758dd28c70e8408699ccaae3e"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "status": "modified",
+      "sha": "2853a3bfe3247800cc2a00ed1e75ba96bce57d3f"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "status": "modified",
+      "sha": "b28090397ca081f1648e2a9be799384e56077260"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "status": "modified",
+      "sha": "145906e917ffdd1dd78460b1b17ab10ecd20efa7"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "status": "modified",
+      "sha": "1716604c86ebe2796e55429e2513366c0b83febb"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+      "status": "modified",
+      "sha": "06a7fd2a9950c9444968e25acb93129cf3eff423"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "status": "modified",
+      "sha": "b9aa021025818c785ff03b764d49486e9d9945d4"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "status": "modified",
+      "sha": "7037cd0f691d62f3b918b5fad7695e54ab8b83bf"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "status": "modified",
+      "sha": "e7e1f3052046ffe1b68fff8658753b2dab2539b6"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+      "status": "modified",
+      "sha": "167ae756896c35078dfa700a728d661f0b07da6b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "status": "modified",
+      "sha": "6b94cde6abde91fb9a949352a37d0747282c39cf"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+      "status": "modified",
+      "sha": "83f8b819552d84f72dd1390e4609827a93e524f8"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "status": "modified",
+      "sha": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "status": "modified",
+      "sha": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8"
+    }
+  ],
+  "scope": {
+    "css": 13,
+    "documentation": 2,
+    "newE2E": 1,
+    "productionSourceChanged": true
+  },
+  "rootChecks": {
+    "allSixteenPreimagesEqualInPreviousProductAndOldBase": true,
+    "allSixteenPostimagesEqualIncoming": true,
+    "actualOrderedParentsAndTree": true,
+    "actualFullCompareExactlySixteenPaths": true,
+    "rootSourcePinsVerified": 129,
+    "noForceRequired": true
+  },
+  "independentReview": {
+    "blob": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+    "sha256": "6d7c7be68262e16fb6e509f729d133ab21093fc89c78e50828ea68a0a489f694",
+    "bytes": 174224,
+    "records": 536,
+    "uniqueBindings": 462,
+    "conclusions": 19,
+    "findings": 0
+  },
+  "runtimeBoundary": {
+    "status": "SEVEN_PRODUCTION_CHANNEL_CASES_REQUIRE_SAME_FINAL_SOURCE_EXECUTION",
+    "sourcePins": [
+      {
+        "path": "packages/app-shell/package.json",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "bytes": 4720
+      },
+      {
+        "path": "packages/app-shell/script/e2e-shard.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "sha256": "d0a64a758f15743525c31a44dcd868114b6dab9bc1611b8cf52b06a4c117b026",
+        "bytes": 2254
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+        "bytes": 22356
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084
+      },
+      {
+        "path": "script/test-ci-request.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "c15b923caee7d8d58c5550a95339d6c6cdbebb35",
+        "sha256": "ccd6d87f426b7d325117ad4711e82ddaef2d0bd8eb0f2776f83a1374d45675a9",
+        "bytes": 58
+      },
+      {
+        "path": "packages/app-shell/e2e/playwright.production.config.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+        "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+        "bytes": 1166
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "sha256": "c57408b25cea98f42715190db66537e9b0edd099f6559f1adbfd36d3013e11b7",
+        "bytes": 6838
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "sha256": "5dbe416cf283ed74179782adefae0607e401da6093c1f531d09ae01a663787e2",
+        "bytes": 9709
+      },
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "bytes": 1911
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "blob": "ee11c5cada267630482741772f89f3dde8be85de",
+        "sha256": "4031502ec80831de5065b4c9fdad4db76108a4a8aa0ac833afb28279bf0b7c47",
+        "bytes": 49593
+      }
+    ],
+    "requiredFiles": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "cases": 5,
+        "expansion": "Two viewport/theme variants plus three additional tests"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "cases": 2,
+        "expansion": "Height variants684 and720 at width1024, preserved from PR1930"
+      }
+    ],
+    "existingCold": {
+      "blob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
+      "job": "e2e",
+      "workingDirectory": "packages/app-shell",
+      "step": "Run app e2e tests",
+      "command": "files=$(bun script/e2e-shard.ts <shard> <shards>); mapfile -t selected <<< \"$files\"; bun run test:e2e:local \"${selected[@]}\"",
+      "fileEnumerationIncludesBoth": true,
+      "productionChannelSetByWorkflow": false,
+      "productionCasesExecutedByDefault": false,
+      "reason": "Default playwright.config.ts excludes @production-channel unless ORCHESTRA_CHANNEL is prod; the unchanged cold workflow does not set that channel or choose the production config.",
+      "otherColdJobs": "Typecheck can validate source types but does not execute these cases."
+    },
+    "freshBoundary": "The fresh installed workflow exercises its own installed journey and has no invocation of the two named specs. No execution of these seven cases is inferred from that journey.",
+    "requiredCanonicalRequest": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "config": "e2e/playwright.production.config.ts",
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "args": [
+        "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "e2e/orchestra/atlas-v2-native-map-entry.spec.ts"
+      ]
+    },
+    "canonicalPath": ".github/workflows/test-ci.yml",
+    "canonicalSelectionAndRun": "The existing request validator and playwrightArgs require the production config, exact named files, one worker, zero retries and one repetition. The workflow records playwright-selection.json and playwright-runtime.json. A request-only child must prove its source equals the final admitted product, with no product delta.",
+    "acceptance": "Require exactly the seven named test cases to be selected and to complete on the same final source, with original result/artifact identities retained. Do not import another source's green result.",
+    "workflowModifiedHere": false,
+    "requestCommittedHere": false,
+    "testsRunHere": false
+  },
+  "protectedPaths": {
+    "baseCount": 98,
+    "candidateCount": 98,
+    "rootAgents": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583,
+      "mode": "100644"
+    },
+    "sameSevenDifferences": [
+      "script/check-module-admission.ts",
+      "script/check-module-boundaries.ts",
+      "script/check-module-dependencies.ts",
+      "script/godfile.ts",
+      "script/guards/rules/local-tests-escape.toml",
+      "script/guards/rules/protected-paths.toml",
+      "script/spawn-allowlist.json"
+    ],
+    "approvalCreated": false,
+    "fullGuardSatisfiedByThisReview": false,
+    "referenceReview": "77ae975979c045bb70795662a5ce37c18d430e22"
+  },
+  "priorGreensTransferred": false,
+  "publication": {
+    "branch": "modular-toolkit-shared",
+    "expectedHead": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "newHead": "35797b320201efbb64230f08e948b61a736e0a21",
+    "force": false,
+    "state": "NOT_YET_MOVED"
+  }
+}

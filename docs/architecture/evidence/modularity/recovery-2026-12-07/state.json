@@ -930,9 +930,9 @@
     "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "BARE_EXACT_MERGE_PENDING_FINAL_INDEPENDENT_RECEIPT",
-    "incomingPaths": 16,
-    "sourcePinsRootVerified": 129
+    "status": "REVIEWED_APPROVED_WAITING_NONFORCE_PUBLICATION",
+    "receipt": "dev-reconciliation-atlas-visual-craft.json",
+    "independentReview": "09c0970efa99b791ea1009b5ed2adfb6066d94d1"
   },
   "operationalControls": {
     "status": "SOURCE_APPROVED_HISTORICAL_P933_CURRENT_REBIND_PENDING",
@@ -941,5 +941,34 @@
     "sourceChecks": 265,
     "refCreated": false,
     "runtime": "NOT_RUN"
+  },
+  "specialistNavigation": {
+    "status": "FROZEN_SOURCE_REVIEW_PENDING_AUTHORED_CORRECTION_NOT_STARTED",
+    "freeze": {
+      "sha": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+      "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "central": {
+        "path": "docs/architecture/modularity-contracts.md",
+        "bytes": 445558,
+        "sha256": "f95d3c861d035823246f99eecf985c71a3b01bd8aac8ab2f91ba93f2810b2477",
+        "blob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+        "previousBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "onlyAppendBytes": 1841
+      },
+      "companion": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json",
+        "bytes": 5526,
+        "sha256": "78822142383cf5dd0d079dab107f2e927434cdb9030598e6999ebe61b9e28757",
+        "blob": "05ef0d5b914582d6f1a041215e2e0156e964198e"
+      },
+      "sourceWriters": 2,
+      "literalReplacements": 3,
+      "refCreated": false,
+      "productSourceAuthored": false,
+      "independentFreezeReview": "PENDING"
+    },
+    "workingRefMoved": false
   }
 }

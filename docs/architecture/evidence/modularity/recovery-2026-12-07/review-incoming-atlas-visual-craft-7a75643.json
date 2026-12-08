@@ -1,0 +1,6186 @@
+{
+  "format": 1,
+  "status": "APPROVED_EXACT_SOURCE_RECONCILIATION_RUNTIME_QUALIFICATION_PENDING",
+  "kind": "independent-incoming-and-reconciliation-review",
+  "reviewer": "finish_a36",
+  "repository": "gustavomhss/hugr-orchestra",
+  "subject": {
+    "base": {
+      "commit": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "tree": "e415f2ff3eff8ba195f151e5a5a36414c6117004"
+    },
+    "incoming": {
+      "commit": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "parents": [
+        "df35be4d8466db9eca2dec566b91456891145d2f",
+        "0ff44d6fad8cc9f0c12790ff7bda368f1829ad42"
+      ]
+    },
+    "workingBefore": {
+      "commit": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f"
+    },
+    "reconciliation": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "parents": [
+        "93367c324f62d4d503e6e50fd8301ea51db5003a",
+        "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+      ]
+    },
+    "observedDevRef": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+  },
+  "lineage": [
+    {
+      "commit": "6761647bb10524341c7a725ab8d2d5cb0e609441",
+      "tree": "d989b2175e942fd1570da83291f6d1c8ee29db7b",
+      "parents": [
+        "df35be4d8466db9eca2dec566b91456891145d2f"
+      ]
+    },
+    {
+      "commit": "b7427775e22fd2f4f0ce161675b36e958597f0d7",
+      "tree": "13ccc9a8528bf7c8612d60a0bce63371b1a93695",
+      "parents": [
+        "6761647bb10524341c7a725ab8d2d5cb0e609441"
+      ]
+    },
+    {
+      "commit": "0ff44d6fad8cc9f0c12790ff7bda368f1829ad42",
+      "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "parents": [
+        "b7427775e22fd2f4f0ce161675b36e958597f0d7"
+      ]
+    },
+    {
+      "commit": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "parents": [
+        "df35be4d8466db9eca2dec566b91456891145d2f",
+        "0ff44d6fad8cc9f0c12790ff7bda368f1829ad42"
+      ]
+    }
+  ],
+  "compare": {
+    "incoming": {
+      "status": "ahead",
+      "aheadBy": 4,
+      "behindBy": 0,
+      "mergeBase": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "files": 16
+    },
+    "reconciliation": {
+      "status": "ahead",
+      "aheadBy": 5,
+      "behindBy": 0,
+      "mergeBase": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "files": 16
+    }
+  },
+  "changes": [
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "before": {
+        "blob": "aa63f8896e0da9306447fc7f90d95ac29648cd84",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 22898
+      },
+      "after": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 23193
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "before": null,
+      "after": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 9709
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+      "before": {
+        "blob": "160c6f8020d8fb2fb822ce75556f0ca20a818800",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 12195
+      },
+      "after": {
+        "blob": "8577a7cccddc844758dd28c70e8408699ccaae3e",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 12500
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "before": {
+        "blob": "b6faf2f0e314fd0867c05036a1dcdb23183be559",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 64263
+      },
+      "after": {
+        "blob": "2853a3bfe3247800cc2a00ed1e75ba96bce57d3f",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 64994
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "before": {
+        "blob": "ecde87fd9c24637d93098c8d5c8eba15650c7958",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6388
+      },
+      "after": {
+        "blob": "b28090397ca081f1648e2a9be799384e56077260",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6425
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "before": {
+        "blob": "026fd55e594f8f46f5b56a2dc69f7d25eda3e179",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 43755
+      },
+      "after": {
+        "blob": "145906e917ffdd1dd78460b1b17ab10ecd20efa7",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 44024
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "before": {
+        "blob": "b3dbfcfd46d0fbb62e2dd63ebac1944084e168a1",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 15994
+      },
+      "after": {
+        "blob": "1716604c86ebe2796e55429e2513366c0b83febb",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 16341
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+      "before": {
+        "blob": "1be9afee228badb44da58af015c8314f0e02035d",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11777
+      },
+      "after": {
+        "blob": "06a7fd2a9950c9444968e25acb93129cf3eff423",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 12128
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "before": {
+        "blob": "ae56ce016499cd2948c8e24423fab8ed292d22fa",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 17573
+      },
+      "after": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 17814
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "before": {
+        "blob": "c354169cf5ccb3364f9c986eb6bf1e312fb29c18",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11514
+      },
+      "after": {
+        "blob": "7037cd0f691d62f3b918b5fad7695e54ab8b83bf",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 11864
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "before": {
+        "blob": "53da0f0346d74bfc9b6d7b9e1bc7d01f349033e4",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13783
+      },
+      "after": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 14220
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+      "before": {
+        "blob": "13c33e3856f8ff773ce0832ef0da334d58197854",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 8165
+      },
+      "after": {
+        "blob": "167ae756896c35078dfa700a728d661f0b07da6b",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 8202
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "before": {
+        "blob": "9b98314ec50ada450dc937734166c909dd6a2aa9",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 8508
+      },
+      "after": {
+        "blob": "6b94cde6abde91fb9a949352a37d0747282c39cf",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 8695
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+      "before": {
+        "blob": "c4e1c1cb44533f3cd7b6777fa5b3621f19bc8ea1",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6896
+      },
+      "after": {
+        "blob": "83f8b819552d84f72dd1390e4609827a93e524f8",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6970
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "before": {
+        "blob": "7f5a6dd006663ecd6a9c5bb257fea57a4d4f25b7",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 12370
+      },
+      "after": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 12407
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "before": {
+        "blob": "8f758253086ee0c61a338f5c9e11bedf8ec6f426",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 52953
+      },
+      "after": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 53802
+      }
+    }
+  ],
+  "treeProof": {
+    "incomingDirectories": [
+      {
+        "path": "",
+        "before": "e415f2ff3eff8ba195f151e5a5a36414c6117004",
+        "after": "d97f8b0e69a0749724f723557fcaab312e671929"
+      },
+      {
+        "path": "docs",
+        "before": "3d74dc312101584ebbac00559ee3f62144afa38e",
+        "after": "3f5a01f81c0b33f0467028d956a5de9b9402ab76"
+      },
+      {
+        "path": "packages",
+        "before": "8cfdff0e29c03dee94a2475192927f7a93ebe801",
+        "after": "60a3583ba67613850f34678d537bd23adcbbbd87"
+      },
+      {
+        "path": "docs/guides",
+        "before": "7653b1c4889a47e9ef8678c6cd0693ed1b489ad2",
+        "after": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0"
+      },
+      {
+        "path": "packages/app-shell",
+        "before": "e9cd251554944bb77334655d682e488bfccbe7cc",
+        "after": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+      },
+      {
+        "path": "packages/app-shell/e2e",
+        "before": "502c2e01cf8dffe9312c56a9a42b5df9ad97da09",
+        "after": "40c58655401efd91d18d56776dcb841e12a1006f"
+      },
+      {
+        "path": "packages/app-shell/src",
+        "before": "17a93ac82258ab1fbbeb908dc4211f252de2d2e1",
+        "after": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra",
+        "before": "25157eb0add1231725afa5ccd71675ea78e3bd2f",
+        "after": "3d29b8b885f6609d7c6cc31fba30e03887cb4643"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra",
+        "before": "563f9571597f088191a39cd68a6ae743041df777",
+        "after": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters",
+        "before": "659fd1437e1127c03f325fef073bec7c045a2aa4",
+        "after": "90204daa334df6a5adbc887b07378173d9ba3949"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas",
+        "before": "d2d50833bbf79efd8136956c43c88c92d1a46c1c",
+        "after": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/reading",
+        "before": "100ef742358813c05ecbfaee2b6e6438a40a1070",
+        "after": "4f773c0f372f8e069177eaa198e363f1e7ff532e"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "before": "dd17660fc8e4b39efe2affff9034ebd01ec8c914",
+        "after": "d9b21a7f696336faf828c79040a4b09191263e1b"
+      }
+    ],
+    "reconciliationDirectories": [
+      {
+        "path": "",
+        "before": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+        "after": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+      },
+      {
+        "path": "docs",
+        "before": "d7eb22d579fc6cd9048ebdfafb5088b44b505bfb",
+        "after": "00abfffa66afebff5dd214105028bc6d539440cb"
+      },
+      {
+        "path": "packages",
+        "before": "5ac054852dfe322e8eeabd841ac5f7fd2f07fa2f",
+        "after": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+      },
+      {
+        "path": "docs/guides",
+        "before": "7653b1c4889a47e9ef8678c6cd0693ed1b489ad2",
+        "after": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0"
+      },
+      {
+        "path": "packages/app-shell",
+        "before": "cec14bd3b1ea2dd6731a6a3bda1cc205d7b2b555",
+        "after": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+      },
+      {
+        "path": "packages/app-shell/e2e",
+        "before": "6e67f60eb028c5d16afa4d2f1520d50d0235b076",
+        "after": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+      },
+      {
+        "path": "packages/app-shell/src",
+        "before": "8191caf32c34a9259d18e22f72fb15784e2145d1",
+        "after": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra",
+        "before": "ddc3e7d91bb55cbe55dba200d2d2fe765b336a36",
+        "after": "ae4f0479658aea97d75a5e06d211d747fba32432"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra",
+        "before": "563f9571597f088191a39cd68a6ae743041df777",
+        "after": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters",
+        "before": "659fd1437e1127c03f325fef073bec7c045a2aa4",
+        "after": "90204daa334df6a5adbc887b07378173d9ba3949"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas",
+        "before": "d2d50833bbf79efd8136956c43c88c92d1a46c1c",
+        "after": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/reading",
+        "before": "100ef742358813c05ecbfaee2b6e6438a40a1070",
+        "after": "4f773c0f372f8e069177eaa198e363f1e7ff532e"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "before": "dd17660fc8e4b39efe2affff9034ebd01ec8c914",
+        "after": "d9b21a7f696336faf828c79040a4b09191263e1b"
+      }
+    ],
+    "allTreesNontruncated": true,
+    "completeDeltaEqual": true,
+    "allSixteenPreimagesAndPostimagesEqual": true
+  },
+  "sourceBodyReadbacks": [
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+      "sha256": "d6e2bf61764d3ba759ed938ed0e00aa735f65b45c38483d7094ec2156532fc96",
+      "bytes": 23193
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "aa63f8896e0da9306447fc7f90d95ac29648cd84",
+      "sha256": "c019586131b5d17183936f1a790f6ebbd428cce21f9a4c3b79f4526c2098e6a2",
+      "bytes": 22898
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+      "sha256": "5dbe416cf283ed74179782adefae0607e401da6093c1f531d09ae01a663787e2",
+      "bytes": 9709
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+      "sha256": "eb95a1b00d65ce1294cfdd27edd6ea6c3b265962109ad777a145632bbe78f370",
+      "bytes": 53802
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "8f758253086ee0c61a338f5c9e11bedf8ec6f426",
+      "sha256": "7b4017c593949ee2ca6b51fdd4739a9ee2a3b36a13f085168d9ad2ea04913cc9",
+      "bytes": 52953
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "8577a7cccddc844758dd28c70e8408699ccaae3e",
+      "sha256": "bedcd4bd03a711ed0093851feb3c474b9ed0053a01138f13931986a4729e5224",
+      "bytes": 12500
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "160c6f8020d8fb2fb822ce75556f0ca20a818800",
+      "sha256": "9d67f405ee4a32933c6e2f3a960aeeab18e73746ce14c54258747d01734eee47",
+      "bytes": 12195
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "2853a3bfe3247800cc2a00ed1e75ba96bce57d3f",
+      "sha256": "3f92812a0adae5085db32d4ade54d22b59f64ccf5dee52633a1bc8a00de063ef",
+      "bytes": 64994
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "b6faf2f0e314fd0867c05036a1dcdb23183be559",
+      "sha256": "b9e3fa258274cc1afa761cfef6b5f3d571c460e0ec7bb7a9cc894d63ae63c309",
+      "bytes": 64263
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "b28090397ca081f1648e2a9be799384e56077260",
+      "sha256": "7c6b7f30b654ee390f7d5bad29b457f1f9e6945121bd39565c61a99f7b4e4805",
+      "bytes": 6425
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "ecde87fd9c24637d93098c8d5c8eba15650c7958",
+      "sha256": "3187a97325afbc8ce8e57fcbac065e82cde978a09a9643d8f73c67e9491cd7f2",
+      "bytes": 6388
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "145906e917ffdd1dd78460b1b17ab10ecd20efa7",
+      "sha256": "f8a92842f1c7c5d89fd4f5fb21965d0dbe242e20b193dfccfd1783829097f9c0",
+      "bytes": 44024
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "026fd55e594f8f46f5b56a2dc69f7d25eda3e179",
+      "sha256": "495295fe03c63af2d5ea632a3a2240e43845e3d201aed91cb012fb1b32ead6be",
+      "bytes": 43755
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "1716604c86ebe2796e55429e2513366c0b83febb",
+      "sha256": "248153879faa4d0a2c57603014c3afdcc0ddf586bbae13adc1fcd17cd0465b19",
+      "bytes": 16341
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "b3dbfcfd46d0fbb62e2dd63ebac1944084e168a1",
+      "sha256": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+      "bytes": 15994
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "06a7fd2a9950c9444968e25acb93129cf3eff423",
+      "sha256": "9a387cbabf6d39828f8d23e58b70713d3b1b70f37acb5f249fe44e432d6371d1",
+      "bytes": 12128
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "1be9afee228badb44da58af015c8314f0e02035d",
+      "sha256": "bdc43222fc7f62c1f6f716b794bd56c17d5c905b6ca3363596c121ce8d04fedb",
+      "bytes": 11777
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+      "sha256": "212c0af6b7384bc2f1838e0f443f65fd8272a4a2a567e0299c1fd28b59e726f5",
+      "bytes": 17814
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "ae56ce016499cd2948c8e24423fab8ed292d22fa",
+      "sha256": "f6a625fd3a0d0d07c6a20de55dfaa6de7465f93d75c610d46843ec8629c20a90",
+      "bytes": 17573
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "7037cd0f691d62f3b918b5fad7695e54ab8b83bf",
+      "sha256": "819093973fa65f61cb0c59cc9f1519cf014149986da3baa9d6cd95fd90124225",
+      "bytes": 11864
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "c354169cf5ccb3364f9c986eb6bf1e312fb29c18",
+      "sha256": "a1b9c64af5f4b61937fc3343dcb4cd7b0e27fce2b2e34c091763a81fa2f9a350",
+      "bytes": 11514
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+      "sha256": "351cf9f7735ca401c65e16e54ceac584bdad68cfc1d6fbc209909c94c4077f37",
+      "bytes": 14220
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "53da0f0346d74bfc9b6d7b9e1bc7d01f349033e4",
+      "sha256": "238204678b85f6995fa19e64b5e81b562583224973ab988c312a698a024413e3",
+      "bytes": 13783
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "167ae756896c35078dfa700a728d661f0b07da6b",
+      "sha256": "6a86e79971beb15c525c3d87dec6bb96eee021716cdc75fa2572065de9f612fa",
+      "bytes": 8202
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "13c33e3856f8ff773ce0832ef0da334d58197854",
+      "sha256": "6594022ee570ed68420172212797c85708f17762cfe0a309892f10e5f148d0f5",
+      "bytes": 8165
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "6b94cde6abde91fb9a949352a37d0747282c39cf",
+      "sha256": "1c46bef03442a879b855308b00ea7100e711086eb3ad122fa13c65b646d43eb3",
+      "bytes": 8695
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "9b98314ec50ada450dc937734166c909dd6a2aa9",
+      "sha256": "4a730a865ab350d02ddf7028aaf61df9da9da7bdc847844cda6f3fca2e9dc3ca",
+      "bytes": 8508
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "83f8b819552d84f72dd1390e4609827a93e524f8",
+      "sha256": "d88154a5c5111ad9af85bcb0f12857fcdcba4d0e3e2d46b944f4712d6df3432e",
+      "bytes": 6970
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "c4e1c1cb44533f3cd7b6777fa5b3621f19bc8ea1",
+      "sha256": "95f7fa5fdbb1ef0f271b96c4b77b7387148231972c42bb1f4fc073d2a0b1a75a",
+      "bytes": 6896
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "ref": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+      "sha256": "357091bb126684e8e861915d5535f39c72214d95070b2f2c3218467c00880311",
+      "bytes": 12407
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "blob": "7f5a6dd006663ecd6a9c5bb257fea57a4d4f25b7",
+      "sha256": "7e38dd22b8cf44ff7597cf069f386ecc5bf61b2b6dab0f62bc6b56bbbe5badd3",
+      "bytes": 12370
+    }
+  ],
+  "sourceBodyTotals": {
+    "files": 31,
+    "bytes": 632320,
+    "sha256Recomputed": true,
+    "semanticReview": "Complete diff and new E2E body; unchanged surrounding CSS/documentation source was read for identity, not claimed as a new full product audit."
+  },
+  "declaredPinRecords": 536,
+  "uniqueBindings": 462,
+  "groupCounts": {
+    "toolkit-input-117": 117,
+    "toolkit-generated-output-3": 3,
+    "toolkit-provenance": 1,
+    "cold-control": 46,
+    "fresh-control": 22,
+    "b8-control": 28,
+    "b9-control": 65,
+    "b10-control": 31,
+    "operational-caller-control": 14,
+    "candidate-protected": 98,
+    "new-base-protected": 98,
+    "guard-and-contract-source": 6,
+    "new-base-engine": 7
+  },
+  "pinBindingColumns": [
+    "ref",
+    "path",
+    "blob",
+    "mode",
+    "bytes",
+    "parentTree",
+    "groups"
+  ],
+  "pinBindings": [
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "bun.lock",
+      "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "100644",
+      498182,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "toolkit-input-117",
+        "b8-control",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control",
+        "guard-and-contract-source"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/README.md",
+      "52dd06e97e1aa86bae6abfa4d3a0d1f1305af92e",
+      "100644",
+      7588,
+      "e4982b6fdd954404a6c8e1cb14c0893a5929fd76",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/bunfig.toml",
+      "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+      "100644",
+      106,
+      "e4982b6fdd954404a6c8e1cb14c0893a5929fd76",
+      [
+        "toolkit-input-117",
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/package.json",
+      "e75194b1b85b540970cef67dc25be7909938e870",
+      "100644",
+      630,
+      "e4982b6fdd954404a6c8e1cb14c0893a5929fd76",
+      [
+        "toolkit-input-117",
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/script/generate.ts",
+      "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "100644",
+      22596,
+      "85b3d3d22bfbe108c05b3eb57d2794015c77e635",
+      [
+        "toolkit-input-117",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/script/projection.ts",
+      "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+      "100644",
+      7508,
+      "85b3d3d22bfbe108c05b3eb57d2794015c77e635",
+      [
+        "toolkit-input-117",
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/script/toolkit-floors.ts",
+      "fcc949e8d7f87fd602112085380db47aedda8d89",
+      "100644",
+      18086,
+      "85b3d3d22bfbe108c05b3eb57d2794015c77e635",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/script/toolkit-pack.ts",
+      "787cb57db7125d22dab0297d79f479240a16fca2",
+      "100644",
+      16166,
+      "85b3d3d22bfbe108c05b3eb57d2794015c77e635",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/SKILL.md",
+      "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+      "100644",
+      5863,
+      "3f2bfa81744d4e6f6452270bd02b0003fd3f8d92",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+      "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+      "100644",
+      2039,
+      "8ffa0760a69adb2c613998c3fa8fce3ff4fcedea",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+      "75937ee0aa35f2feaddb73c22a06037706626d3e",
+      "100644",
+      2832,
+      "d28fb263519ffcb853668666c3c20d67f81c7f03",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+      "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+      "100644",
+      2738,
+      "384afe4407513382c06b3e763b60eebe2b46f52b",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+      "640ad745e754d963eeca8cb01a397525e75cea6f",
+      "100644",
+      2661,
+      "abe854660a753a600202fb56635dabf250138562",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+      "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+      "100644",
+      1900,
+      "fc4dc1583a879d96a4028f4ed4663d642c8cd18c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+      "810e68189f856fe30a0bd50267add540889b945e",
+      "100644",
+      2607,
+      "03f4c2c7fa8f7e476d6596c70994e1b2d149886b",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+      "0525983ede8f2e7f269d75be6f195934a6300458",
+      "100644",
+      2366,
+      "e6a35bb34134a0903bef705bb224254a2c71fa14",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+      "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+      "100644",
+      2061,
+      "d8e2ef6c2ed8fb940cea74b98fee6d5e561ff1e5",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+      "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+      "100644",
+      2227,
+      "1a88e8379019578a996f89e4f41334178d053f88",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+      "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+      "100644",
+      2308,
+      "f427ba9c01a9b91df00041c07e5bf2ee31b6a29b",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-check/SKILL.md",
+      "b0fa89cb8ddd253878c4647df83101b9811855a6",
+      "100644",
+      5046,
+      "7b21178d6b15b5658b177daaf2b5d60634b4e2e6",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+      "79005ea2419ec6ec21f9392c87874af4add98166",
+      "100644",
+      2317,
+      "379886dc82b4c488ecb42aeb2e81fdac439438db",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+      "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+      "100644",
+      2644,
+      "90d937a967776f5a156d80da6b2182240360e916",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+      "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+      "100644",
+      2234,
+      "e57a5a439f0d529e067f44c87569d9715a6407e0",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+      "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+      "100644",
+      2717,
+      "c4cc5ad0b3e2158fed0d980798195d6c1a31c074",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+      "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+      "100644",
+      825,
+      "c3416d4e1085e8d1c9fceba9e5311dbe41aa99c9",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+      "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+      "100644",
+      395,
+      "9a12d23f2f0b8d343b2a9521a6aa434d54d2ac92",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+      "100644",
+      4288,
+      "a6801eaeb87898c1f8e614dcfdc0e8e22d8ecea0",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+      "7f195250086f7f1f440b76a5802185c0755ae8ed",
+      "100644",
+      483,
+      "8878776695e03e924fb14a64d4cf8f57bfcae3ed",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "b706f765ca07ff2701e6224075b51d9ac841fb65",
+      "100644",
+      4622,
+      "5e73b9a6d8b137e881f274fbf87e6b173882db99",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+      "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+      "100644",
+      4754,
+      "291de4a3c66f0e8eedc45347ec937efe2e32871b",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "827fc011f91982d14b2b225ffbaf001af99bbd31",
+      "100644",
+      3702,
+      "a398497602efb4633a033497944d4ba1b44269d7",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+      "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+      "100644",
+      520,
+      "aead1bf27e83dd06976c52426ad395c0ffaee957",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+      "2acc80c7bed26804d56453eef67895602bccdac6",
+      "100644",
+      4475,
+      "463d5df8e74a776a2900a9b43a68772c41522e26",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+      "100644",
+      5171,
+      "5eb871e20df2893ae9f3357690c5220eadbdd83d",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+      "195fc7519f2e290e2083b88054da03df12cec91e",
+      "100644",
+      4067,
+      "e38ae89cec6a410e5bc01b5f98fb06722d74dbc0",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+      "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+      "100644",
+      4531,
+      "116da2ead97a70dbcdf5612c5699e68ed7652a43",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+      "320c007206d1c23ea166a929f767573bde3d602d",
+      "100644",
+      4503,
+      "9fca772b54c58595ead2f0a2adfcb3267e82d2ff",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "32b1c177c7be83963c0b3ae35bb45dac533af554",
+      "100644",
+      4819,
+      "ec173cb79849156521a297f79589249fd840cd3c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+      "5a40cd33905135150a45658d31a345ce986d32e3",
+      "100644",
+      4697,
+      "87eab5f8efbac3a427f7fb783f756bdf1f534133",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+      "100644",
+      5224,
+      "0b6c5913eeb7872be307f3859fb836b9019611db",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+      "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+      "100644",
+      443,
+      "b89c2a59cbc2f2550665b4e2f8fb26eb00b8339f",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+      "100644",
+      4123,
+      "f7e59c8008e74bb210c47ffdd424f0db0e9ca5d5",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+      "100644",
+      5491,
+      "c4c97e4de300b2d6adda368320a00d399967910d",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+      "100644",
+      3720,
+      "a9c35f2b82e96c93ee237153fdedc5a5a3ba3792",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "81a2fafb0836362ab48c34d67a92214020ae2add",
+      "100644",
+      3895,
+      "de739f00893f71ace01529c2f38f53a0b0ff6034",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+      "100644",
+      4682,
+      "438e5c18a99fa4d48a4c09236c6581b85ee1acf6",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+      "100644",
+      3317,
+      "5910c7eca623e045ea6237c4ac3941732309deae",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+      "100644",
+      4614,
+      "838c5134dbcc19975e8e02378367cfe6618c545c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+      "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+      "100644",
+      4094,
+      "54798f4893de428607168a49f42544b765d180bc",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+      "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+      "100644",
+      4790,
+      "83a7a78f56333c44fac066af101eb6c9b51e2a64",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+      "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+      "100644",
+      2291,
+      "7dc4107994e479f108f3bb678839ee3539372eda",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+      "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+      "100644",
+      2772,
+      "cc6cfa9fe785edbd90936fa56ad9e8b5f75984c7",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+      "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+      "100644",
+      2748,
+      "a2d9d76bb4f181413e404826fbf81fe0e3a26d65",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+      "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+      "100644",
+      2860,
+      "d5cd1a24a6373082d9e2196911051d70b890e967",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-data/SKILL.md",
+      "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+      "100644",
+      4862,
+      "1023cd2333fb3ff79d1479ce55bb66c5849c6608",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+      "685858d1b4af43536dc343452a6ecde32f8244c1",
+      "100644",
+      2992,
+      "2b9bfbf3213571e0f393c0335573234c8954a815",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+      "64cf7f280af690ec7f812da563032140a0c3d447",
+      "100644",
+      2368,
+      "6ce3f80dda5b6313d7f61cfcc0b9bad94f465b45",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+      "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+      "100644",
+      2370,
+      "446a0a7b333cc26d11e4fc9ec3f89fcc6d417089",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "06074a613a2b778265c44d2e889752dc7d2c73ac",
+      "100644",
+      6807,
+      "149f98cde89e072007a8b5df7d650b139e0b8982",
+      [
+        "toolkit-input-117",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+      "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+      "100644",
+      2230,
+      "7f379ec1ab0525fbbf218d9e04c259fbac3f58d3",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+      "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+      "100644",
+      2634,
+      "17d43e67989d78403adbe6d2451533e184c8a89a",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+      "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+      "100644",
+      1752,
+      "361c9ddb42e15e84da370f0595e714e80924bda5",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+      "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+      "100644",
+      2058,
+      "a9439568e8a1b9e29c7b13b341e8882aba0e673d",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/references/continuity.md",
+      "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+      "100644",
+      4267,
+      "2fe3b4581fb169f4693289c69ebce25c19291486",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+      "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+      "100644",
+      2328,
+      "fcd68fb8300a1548c7900104335b688734ccf4f3",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+      "494d85764933cb54940b806312f8ff36dd2b8f5a",
+      "100644",
+      1947,
+      "16ba72b641018f01ee7465ab31bcdb1c834ecb3b",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+      "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+      "100644",
+      4226,
+      "f7ed1dde7f02686be228adff43d3e43ddfc31f68",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "9f7e44b28d2c24adf218875e68d044033ee195cf",
+      "100644",
+      2624,
+      "149bbedef04f6972c3cf79a230b1e6add9c7a080",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+      "100644",
+      2523,
+      "f2775637fb5f2f03d6b1a619128365d76e4e659b",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/catalog.ts",
+      "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "100644",
+      1990,
+      "5b3109d7bfef7b8f3a0e2e1611fa2b5f280568b5",
+      [
+        "toolkit-input-117",
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+      "100644",
+      11247,
+      "989c2183c4b3ddaf5e3e9deb810ae2750cde2a84",
+      [
+        "toolkit-input-117",
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/manifest.ts",
+      "b466d405904512c788f0cde9040922220718902f",
+      "100644",
+      355,
+      "5b3109d7bfef7b8f3a0e2e1611fa2b5f280568b5",
+      [
+        "toolkit-input-117",
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/buf.ts",
+      "fdf201f657d35be2f298970eb19b988a5167cf86",
+      "100644",
+      1610,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/controller-gen.ts",
+      "55bf77a6e053b7ec32e77f1c0c7ab2ecf410b150",
+      "100644",
+      2915,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+      "4843bece0d3ad44712b170c25e161763caa8172f",
+      "100644",
+      2044,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+      "feab5b5a517a598338b7cc18c863d10b841302d5",
+      "100644",
+      1335,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+      "6385060213d539fb5547b2aa3f342a721f5f2b8c",
+      "100644",
+      6586,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+      "ec10ad95405ed2712bf956538ae0873484d8632c",
+      "100644",
+      2428,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/kiota.ts",
+      "685610bcd4d6ec33390d4882b85658054f2495b9",
+      "100644",
+      1837,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/kopium.ts",
+      "c5c0d2e7d05b7cb869e899d0013c02f13c7fa15b",
+      "100644",
+      1646,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+      "4c258c62096c9a119896f0826836d3653645f0f1",
+      "100644",
+      27939,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+      "08c150c9918b67928ffb4cfec41b11b24dad9bc0",
+      "100644",
+      1390,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+      "cd6e80dc1c798dbd6d39b9e883ad563235b21870",
+      "100644",
+      266885,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/modelina.ts",
+      "edb1cd63c8cb3d378306c5146f6e08643d5a23ff",
+      "100644",
+      1132,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/ogen.ts",
+      "302a4c0f91b4fa0aef370d8c6cb7ae48ab414482",
+      "100644",
+      2104,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "928930908862f17b5df6fb3d8a376d85ed7d5884",
+      "100644",
+      884,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/orval.package-lock.json",
+      "5d4d0621e70301eccc8a5b1fdfc5b942ed62ec93",
+      "100644",
+      50428,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/orval.ts",
+      "6b4fd7175ed5fbc2a0bceaa30849125f6a4634bf",
+      "100644",
+      1142,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+      "3af98bd5a94a817a65de62c2bf685ac117e38b87",
+      "100644",
+      2022,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json",
+      "14948253df8c32134e869f975a8e5f634dc44ad2",
+      "100644",
+      3392,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+      "6b8dc5112e0d5c09493f2700d2a8a44a66de4ee8",
+      "100644",
+      824,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/sqlc.ts",
+      "0e81047fae37ba476358133540d308848f288ee1",
+      "100644",
+      1589,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "9649773f069a32df82c9793475cfecf3e6f963fa",
+      "100644",
+      998,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/packs/sqlx.ts",
+      "bdaa2f4e6147bda107c67aae416b8eb97773eaae",
+      "100644",
+      1729,
+      "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/runtimes/index.ts",
+      "2224e1f29510e00270521872ee969817d6ec1115",
+      "100644",
+      342,
+      "efe5d9e6357c3739db40a36dc87c4627f1512025",
+      [
+        "toolkit-input-117",
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/runtimes/java.ts",
+      "8743a12422490a4e95bcd2580e995975af389dcc",
+      "100644",
+      2196,
+      "efe5d9e6357c3739db40a36dc87c4627f1512025",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/runtimes/python.ts",
+      "a3c52daff300cf8437dec89055038961b67b93cb",
+      "100644",
+      2673,
+      "efe5d9e6357c3739db40a36dc87c4627f1512025",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/src/runtimes/rust.ts",
+      "c50a4a9de00b2afa0b46c8488273fe6aaae8bad4",
+      "100644",
+      2461,
+      "efe5d9e6357c3739db40a36dc87c4627f1512025",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/test/generation.test.ts",
+      "78b16e2ae4e05944657309f0887c3b110bc53374",
+      "100644",
+      10883,
+      "0e17b10037bf4ebb512edca3777a917fd7af4711",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/test/projection.test.ts",
+      "1d1239741a325b27a3666c97a33bb54ad4316ec4",
+      "100644",
+      4739,
+      "0e17b10037bf4ebb512edca3777a917fd7af4711",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/backend-toolkit/tsconfig.json",
+      "7adff76961e683a3d5ceffa12b2e04c2617c232e",
+      "100644",
+      420,
+      "e4982b6fdd954404a6c8e1cb14c0893a5929fd76",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "package.json",
+      "0434d31706671eb6dad449d1a04c62e902975da6",
+      "100644",
+      6508,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "toolkit-input-117",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control",
+        "guard-and-contract-source"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/package.json",
+      "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "100644",
+      39810,
+      "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+      [
+        "toolkit-input-117",
+        "b8-control",
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/notice-sources.ts",
+      "94cf349e1e7b2f6519d73c7fde1ddd1f4ad23178",
+      "100644",
+      1445,
+      "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/target.ts",
+      "53156eea160d269cda6cb8506058c509a3e9984b",
+      "100644",
+      7730,
+      "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/pinned-artifact.ts",
+      "800b27a9db0e2174dbd6de11b3d2bfa5969bdc1f",
+      "100644",
+      9156,
+      "962d57e6588fb5271be422caed223d23ca1472cb",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/manifest.ts",
+      "b859a1424da36c25cf513595c7930bad433a7ffd",
+      "100644",
+      5725,
+      "9d5c0e639b7fa162fb03361215ded14917e9ca9d",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/packs/actionlint.ts",
+      "2ab2537376abdfd0a4657c4038c3aa82b09a243d",
+      "100644",
+      1720,
+      "efb42c4458975ebdf28cc603087c9811993eb47c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/packs/ast-grep.ts",
+      "c59c577e3ac8b36c8cd70f3af5c62145fa72f559",
+      "100644",
+      2166,
+      "efb42c4458975ebdf28cc603087c9811993eb47c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/packs/gitleaks.ts",
+      "ca2e4948a9b81538b5d013c730c041490795794a",
+      "100644",
+      1865,
+      "efb42c4458975ebdf28cc603087c9811993eb47c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/packs/kubeconform.notices.json",
+      "6170d10267fbd335ab7ed1884f8a430d548dd133",
+      "100644",
+      5703,
+      "efb42c4458975ebdf28cc603087c9811993eb47c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/packs/kubeconform.ts",
+      "26c5963f4cb1a6033410ae223b466f58b746f885",
+      "100644",
+      3481,
+      "efb42c4458975ebdf28cc603087c9811993eb47c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/packs/squawk.ts",
+      "fe59f063520d0a445eba6f4dcc5f300159a70c6c",
+      "100644",
+      1730,
+      "efb42c4458975ebdf28cc603087c9811993eb47c",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/runtime.ts",
+      "bd1593cef75350de022b3f6c0d45686d5804f60e",
+      "100644",
+      6607,
+      "9d5c0e639b7fa162fb03361215ded14917e9ca9d",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/runtimes/go.ts",
+      "75c6d31c2ee8e54f9e3cfedf5f30d5449a63a417",
+      "100644",
+      2028,
+      "8beedca9eb4c5a274617e86eee61165c1a96dd80",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/toolkit/runtimes/node.ts",
+      "57a23645371a494e50e62f70ec6e127f102f47c8",
+      "100644",
+      2749,
+      "8beedca9eb4c5a274617e86eee61165c1a96dd80",
+      [
+        "toolkit-input-117"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/toolchain-registry.json",
+      "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+      "100644",
+      170,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "toolkit-input-117",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "5e4a8a76f16046b92235772832d01173179b8c57",
+      "100644",
+      430789,
+      "96ac78532ba342f8575548d1e3e61b8966f00cdb",
+      [
+        "toolkit-generated-output-3",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "41c11087c517d85e92e2467b458fca9874fca50e",
+      "100644",
+      11748,
+      "96ac78532ba342f8575548d1e3e61b8966f00cdb",
+      [
+        "toolkit-generated-output-3",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "100644",
+      145,
+      "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      [
+        "toolkit-generated-output-3",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "100644",
+      46924,
+      "96ac78532ba342f8575548d1e3e61b8966f00cdb",
+      [
+        "toolkit-provenance",
+        "b9-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/toolchain-sources.json",
+      "90dd6fc6427f1d21c7a7ccf08becd674133b1cfc",
+      "100644",
+      10607,
+      "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/check-distribution.sh",
+      "6256c3936ff1fe82957148185fa7fc3126b7b18c",
+      "100644",
+      9490,
+      "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/atlas-platform-consumer.yml",
+      "10c81c0b8440b19921afca20e2bfc13e59a03dca",
+      "100644",
+      7619,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/atlas-platform-delivery.yml",
+      "744c56bf4bdc1c53ed6c38efa4873c5fa40b747b",
+      "100644",
+      17769,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/atlas-platform-producer.yml",
+      "ac30232a2bcd158a7bca6e5bdbc26600519d3150",
+      "100644",
+      18613,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/test.yml",
+      "ee11c5cada267630482741772f89f3dde8be85de",
+      "100644",
+      49593,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/typecheck.yml",
+      "3659bb5cffb928341ad392359202440746643bbf",
+      "100644",
+      2542,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/omni-release-linux.yml",
+      "68f3c3b23cb76bf9b7ef5d75acc4db20c7fcfe1d",
+      "100644",
+      15775,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/nix-distribution.yml",
+      "f46f9c6db20067a495eff609e2c544ceb5efe401",
+      "100644",
+      11138,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/app-shell/playwright.config.ts",
+      "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+      "100644",
+      1911,
+      "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/scripts/complete-distribution.py",
+      "4c548a7a46241e97251d6f57a712b8c21f78c8f4",
+      "100644",
+      19359,
+      "a4829119932dfa039a42323206ee948965a122cf",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/scripts/archive-distribution-evidence.py",
+      "af3fbe890d19985a903cbe9089ca487657b74be6",
+      "100644",
+      3793,
+      "a4829119932dfa039a42323206ee948965a122cf",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/scripts/probe-distribution-completion.py",
+      "16170dcd4ea3ed3e4d99fddae590e986a41d122d",
+      "100644",
+      13446,
+      "a4829119932dfa039a42323206ee948965a122cf",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/scripts/probe-distribution.ts",
+      "5c55ab30734758b9d6b789fcf6a61d35688ca31a",
+      "100644",
+      13631,
+      "a4829119932dfa039a42323206ee948965a122cf",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "docs/guides/omni-standalone.md",
+      "dab40e2610985308305a0a00dd87a5e457f6f667",
+      "100644",
+      11114,
+      "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/scripts/verify-distribution.ts",
+      "dea1c13145a27881c776bc4723668d3e57733723",
+      "100644",
+      20376,
+      "a4829119932dfa039a42323206ee948965a122cf",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/actions/models-snapshot/action.yml",
+      "3a725b81819f15c6d5638337fbfd13397af9a6a6",
+      "100644",
+      3277,
+      "606eaf2a2701910b0df941f457333857fc8eda42",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/actions/omni-binaries/action.yml",
+      "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+      "100644",
+      4849,
+      "4006726a50d47a2154c858ac14c2d4ac76b9421a",
+      [
+        "fresh-control",
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/actions/setup-bun/action.yml",
+      "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "100644",
+      8850,
+      "4e77e270bdf841c1ec1edf8fade22c3bb50f4652",
+      [
+        "fresh-control",
+        "cold-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/models-snapshot.ts",
+      "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "100644",
+      2844,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/test-plan.ts",
+      "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+      "100644",
+      26105,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/test-stability.ts",
+      "b45f893ab13c070a12c9052942a0d69cee407ddf",
+      "100644",
+      5813,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/app-shell/script/e2e-shard.ts",
+      "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+      "100644",
+      2254,
+      "e1da6dbae3db1895ccb8c50b2817e22ba0d3198c",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/ci.mjs",
+      "e2a9221b8c438719c0d997d9936ef6609a18514a",
+      "100644",
+      12957,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/build-artifacts.mjs",
+      "8905e1dee36f4ba6b149979cd8f856c9c938a197",
+      "100644",
+      14547,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/contracts-ci.mjs",
+      "f5864b39b3720818af3bfde88d65625dce4908b1",
+      "100644",
+      6531,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/registry-preflight.mjs",
+      "f23c9d51d05b96192a5176c8052b951a3ceee737",
+      "100644",
+      4318,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/sdk-ci.mjs",
+      "a6cc3e1d9ced1d76a46429bdb1c3c0b4fe6420a1",
+      "100644",
+      11276,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/k4-ci.mjs",
+      "4ef594673ca62995d4ba80010bfe845490014970",
+      "100644",
+      14822,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/qa-ci.mjs",
+      "9b350858dd5ac6532d10796348d4f01d71c85264",
+      "100644",
+      7874,
+      "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/test-timings.json",
+      "f93912c79aacda72f1d0d9d7d75daacb52967725",
+      "100644",
+      84448,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-delivery/build-driver.ts",
+      "929212e30e1e4a04b49c354e389211968ab34509",
+      "100644",
+      1862,
+      "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-delivery/evidence.ts",
+      "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+      "100644",
+      2944,
+      "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-delivery/run.ts",
+      "d07f591506708036ac795f29c646854b29448d3d",
+      "100644",
+      14791,
+      "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/build.ts",
+      "e135c6ae7132ec2710294a54efc32bfb8c56c938",
+      "100644",
+      6911,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+      "100644",
+      4797,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/install.rpm.sh",
+      "99acdccfb5e147752bd1c593ce3861348241c017",
+      "100644",
+      2606,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/install.trust.ts",
+      "5cf7a3eda82cd39ef0bfea2aeb2297e04b3e98eb",
+      "100644",
+      17052,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/install.ts",
+      "4424943aa278e05be4a886552c1eb5f653b9ff62",
+      "100644",
+      5097,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+      "df1e7cfcce374848fe656ab953291140bf7876c8",
+      "100644",
+      3336,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/package.manifest.ts",
+      "dddb47a040502cd231dd4d68221005955ec2ccbb",
+      "100644",
+      7176,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/package.ts",
+      "044badd9b29db27bc476e1b989502eb2d6dcb3ad",
+      "100644",
+      10963,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/platforms.ts",
+      "b7d35c45a566d3fc6ffe5c61489b040b9aafd2ad",
+      "100644",
+      2136,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-platform-delivery/signing.ts",
+      "aaeb308502cb31557caf902e082a778067b5958c",
+      "100644",
+      4418,
+      "84770711283889145fd3d046feaa871780badb14",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-delivery/journey.ts",
+      "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "100644",
+      25341,
+      "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/test/atlas-delivery/map-reading.ts",
+      "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+      "100644",
+      6516,
+      "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      [
+        "fresh-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/app-shell/e2e/utils/flaky-reporter.ts",
+      "8a159ff2fe4acd3f19fc0a92de8b0b2e282b0d37",
+      "100644",
+      4157,
+      "a40a2f299d810d730850ad97128976e37008a8d2",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/qa-ci/qualification.mjs",
+      "72768e9dca0be034d685e8f2e651e39e077e61f6",
+      "100644",
+      9924,
+      "c53c8aadb9566e6e29f19460fbf97675c6f6ad35",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/qa-ci/identity.mjs",
+      "80248e6a1dcae177638aef85f4dac28cdd6560ee",
+      "100644",
+      3899,
+      "c53c8aadb9566e6e29f19460fbf97675c6f6ad35",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/contracts-ci/validation.mjs",
+      "0cc08baf8b476752971505dd7db7a1da9b9123f4",
+      "100644",
+      9469,
+      "bde4b6d58f3933fe9b6d3be27224a5e3dd563416",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/scripts/contracts-ci/environment.mjs",
+      "475a40e353c6bf8a499463e4a1d67638267f0176",
+      "100644",
+      7833,
+      "bde4b6d58f3933fe9b6d3be27224a5e3dd563416",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/qa/installed-sdk/acceptance.mjs",
+      "db73b26cc2db0753765460293a777331955cc10b",
+      "100644",
+      13316,
+      "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/npm-names.cjs",
+      "373f3383c583aa9a57076048e5f40187803a59aa",
+      "100644",
+      376,
+      "71449f0e515700da4121d1949cdbae65b76bb678",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/qa/workloads/agent.json",
+      "d750f1c7b67783ebf7310532ae5efc4ce7ff319d",
+      "100644",
+      1761,
+      "95992232bf5e2b08e4a4dce545a039eba9ed0049",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/qa/workloads/shells.json",
+      "2bfb094dbe43a6b907f4a31a264444585b8ad6a0",
+      "100644",
+      3368,
+      "95992232bf5e2b08e4a4dce545a039eba9ed0049",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "1b5d606716a585cb891cbe60556785a5e758c441",
+      "100644",
+      24556,
+      "ae4f0479658aea97d75a5e06d211d747fba32432",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/qa/installed-sdk/identity.mjs",
+      "3ba61eb16fe69dc0580dcc7bb7b75a0d21a2f87d",
+      "100644",
+      6605,
+      "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/qa/installed-sdk/fixture.py",
+      "707041c7741d78029a7bf116529102efda994de6",
+      "100644",
+      9342,
+      "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/qa/installed-sdk/worker-policy.mjs",
+      "10873b28fb25169af0fd5d3840648769ba7ca060",
+      "100644",
+      8296,
+      "6b42b91d01fe43c25e5716f9e23299517a4982dc",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/index.js",
+      "78ff156198e7c411b72cb60980def804a538378f",
+      "100644",
+      19854,
+      "71449f0e515700da4121d1949cdbae65b76bb678",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/index.d.ts",
+      "65690bd6074c0df73509a7ccd1159ad06006b088",
+      "100644",
+      10695,
+      "71449f0e515700da4121d1949cdbae65b76bb678",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+      "e379d200899e998582fd81f2937216dcae492e7d",
+      "100644",
+      11836,
+      "ae4f0479658aea97d75a5e06d211d747fba32432",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/npm/pack.mjs",
+      "06b1b552ccf8647d17c07932e344405447c36b54",
+      "100644",
+      14129,
+      "b21267308fae9cdfe365ad6828177ecdf8dff121",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/npm/verify.mjs",
+      "bc553c801bb5ebe589b9a9669d5d7bcfbc4fb7c0",
+      "100644",
+      20479,
+      "b21267308fae9cdfe365ad6828177ecdf8dff121",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/npm/vendor-conpty.mjs",
+      "6d859345f0570c2ab5b6322078df4813117e63c4",
+      "100644",
+      3631,
+      "b21267308fae9cdfe365ad6828177ecdf8dff121",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/npm/package.json",
+      "c7429eec3a06fe0b5c7fc39cdc78fe03864c9d36",
+      "100644",
+      1322,
+      "b21267308fae9cdfe365ad6828177ecdf8dff121",
+      [
+        "cold-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/seats/seat.ts",
+      "8cf300e7c4f8945e8fff80254eb7fe1a281a936c",
+      "100644",
+      7450,
+      "55af65160a15bb1e2fa005062721c22a4b52fc06",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/seats/index.ts",
+      "a4f0ecf5b5144f91837571286f91fc552be0c826",
+      "100644",
+      2398,
+      "55af65160a15bb1e2fa005062721c22a4b52fc06",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/seats/backend.ts",
+      "57b6c41492d6baec1704fb2bdc109bb4d656a457",
+      "100644",
+      1599,
+      "55af65160a15bb1e2fa005062721c22a4b52fc06",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/seat-skill-content.ts",
+      "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+      "100644",
+      8797,
+      "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+      [
+        "b8-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/seat-skill-root.ts",
+      "c01632881ed8e61ee0b008fb41d36ef8ceba8afd",
+      "100644",
+      10150,
+      "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/seat-skills-module.ts",
+      "a3ed7947dbf9b8a632ca1deae91a0fc1e94c94b3",
+      "100644",
+      2287,
+      "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/playbook-content.ts",
+      "bb65a4d61108a42f89d8b5424757936efc480351",
+      "100644",
+      2013,
+      "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/src/roster.ts",
+      "2ababb5d4e24f233c604cac12a6eefd631d5f6ce",
+      "100644",
+      12226,
+      "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/cli/script/packaged-skills.ts",
+      "7b6aa98ff6fa5b97034cb3bab52dbaedd2186194",
+      "100644",
+      1016,
+      "232eb8c2047e1f528f676ac65bfe48ef1aaf964b",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/cli/script/build.ts",
+      "1356ee5f7a85c502b68ff47761d167e9e9c6f16d",
+      "100755",
+      15911,
+      "232eb8c2047e1f528f676ac65bfe48ef1aaf964b",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/packaged-skills.ts",
+      "3bfc1a1d220557ca18addd33166ffe38bc5fc735",
+      "100644",
+      7627,
+      "962d57e6588fb5271be422caed223d23ca1472cb",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/global.ts",
+      "ba7790536b60c6075ff37854c4db14909b779183",
+      "100644",
+      2166,
+      "962d57e6588fb5271be422caed223d23ca1472cb",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/installation/version.ts",
+      "1156468417e2e34a69eedcc28c853c49fd53c77d",
+      "100644",
+      444,
+      "0cbb8289101126f0da5ee85bd508d3023f9274a8",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/package.json",
+      "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "100644",
+      1965,
+      "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+      [
+        "b8-control",
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/package.json",
+      "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "100644",
+      2010,
+      "79f0366392c98560f81245c4db592d7b21b65b08",
+      [
+        "b8-control",
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/cli/package.json",
+      "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "100644",
+      1322,
+      "87620108a900ea295ea1dcad0782ae7fb1fe9511",
+      [
+        "b8-control",
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/skill-inventory.ts",
+      "09d787c21c7821e73236e8d4989bc351042c8f71",
+      "100644",
+      8836,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b8-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/skill-source-registry.json",
+      "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+      "100644",
+      4623,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "b8-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "docs/architecture/skills.md",
+      "26a301dd034667ddefa479b2a929ae6c60d697f0",
+      "100644",
+      5213,
+      "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+      [
+        "b8-control",
+        "b10-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".gitattributes",
+      "915ce934d259a43b145226de3d79f0b774785cff",
+      "100644",
+      3502,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+      "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+      "100644",
+      8141,
+      "74d8719f5f46242ba3a9e4f3ad1d6448300bea8f",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/test/seat-skill-root.test.ts",
+      "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+      "100644",
+      15151,
+      "3bfac9b4f825cb4b71379d287de3d31c9b895071",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/test/v2-guide.test.ts",
+      "d41839111ff4b64e6e532dd0df0acbf26c911105",
+      "100644",
+      4575,
+      "3bfac9b4f825cb4b71379d287de3d31c9b895071",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      ".github/workflows/test-ci.yml",
+      "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "100644",
+      22356,
+      "28e791c10f69e2be0302ad0347019d108138cc07",
+      [
+        "b8-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/test-ci-request.ts",
+      "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "100644",
+      17084,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b8-control",
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/coordination/bunfig.toml",
+      "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "100644",
+      147,
+      "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+      [
+        "b8-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/app-dock/package.json",
+      "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+      "100644",
+      928,
+      "7468eb39a104c8030aac6e7dae53743bf00cc0cf",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/atlas/boundary/package.json",
+      "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "100644",
+      1952,
+      "409296446f83b681f9f2ee6279d130e6f3c242e6",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/app-shell/package.json",
+      "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "100644",
+      4720,
+      "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/capability-assets/package.json",
+      "af6ad590fbda4072e1ec499bd763f47773c20321",
+      "100644",
+      467,
+      "cea7daf3eed4d0956d559ee3bf3e93122b3222b1",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/client/package.json",
+      "4cd0244e98ff18b5e65d3c2808196705095b6691",
+      "100644",
+      1006,
+      "4666b5c7afe1a2480fc76e89fcca294b5106c971",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/codemode/package.json",
+      "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "100644",
+      686,
+      "e9feed607c5be50e5097d76f056227504f07f333",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/continuity/package.json",
+      "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+      "100644",
+      800,
+      "8e0b9abd313a2a03c7c38fc12dde92c955e4ca5e",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/desktop/package.json",
+      "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+      "100644",
+      3724,
+      "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/effect-drizzle-sqlite/package.json",
+      "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "100644",
+      791,
+      "b0ad486edfd85a1e2341ea5c62b60c758d2ab037",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/engine-adapters/claude-code/package.json",
+      "6d01691f6d9879e3eaaede46293cffa91b56012a",
+      "100644",
+      1032,
+      "3d532d630d7b16cd72466a164788f3ef49b116a0",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "tooling/http-recorder/package.json",
+      "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "100644",
+      1536,
+      "f4946510b41ef0481b47187a9662302e882069b6",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "tooling/httpapi-codegen/package.json",
+      "df532cc32b5b3f4dd263829de12b90c527423d36",
+      "100644",
+      545,
+      "9f6dd4873b20fd356f05898b4029da24de2d25b8",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/janitor/package.json",
+      "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+      "100644",
+      598,
+      "019a6cc89983e412981f5939422978037c4e7ccd",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/llm/package.json",
+      "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "100644",
+      2171,
+      "dc6c6b68c85956f7b4fa841767fb496a7446e443",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/maestro/arsenal/package.json",
+      "a50f9b80bcd1b29248857274d2a277141404156c",
+      "100644",
+      681,
+      "7c1d8352d970b92eff6e2bc2f0a5da52c68e4847",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/bindings/node/package.json",
+      "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+      "100644",
+      977,
+      "71449f0e515700da4121d1949cdbae65b76bb678",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "native/omni/campaign/package.json",
+      "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "100644",
+      358,
+      "fef16c2a8945eda7a5d648952156ed6bd678de16",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/plugin/package.json",
+      "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "100644",
+      1521,
+      "2bc817d573e633c53acb51b4e78f168445dd98f4",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/protocol/package.json",
+      "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+      "100644",
+      3951,
+      "f36299ec7fc7da126fc1395e70e706893f661af7",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/rag-studio/package.json",
+      "420603033b4159579b36d926e72d5d61d10328fc",
+      "100644",
+      565,
+      "03bf6fef5357b51160a9982f0d7150b87e1401d5",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "modules/relay/package.json",
+      "6365d9a29d5d708a8286b63afed8971674277d90",
+      "100644",
+      1586,
+      "d44cad43e73b2a381f40c830f13e93c4ad02dc14",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/schema/package.json",
+      "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+      "100644",
+      6860,
+      "586eb9253d849db74c39e3d545adad9cdac6a6dc",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/sdk-next/package.json",
+      "7b96125b9aa768181cc99c19028659e6d9e72da3",
+      "100644",
+      677,
+      "1778ecb879ce0e03c9f58b53552398a038ca388b",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/server/package.json",
+      "6a34ab9023cf324bb12f84a6f44067169850b213",
+      "100644",
+      2550,
+      "3286fdf25c5e933e88dbbd471a8cb5277a4f1ea2",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/session-ui/package.json",
+      "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+      "100644",
+      3867,
+      "5421cc33a199821acb7a58431f73b5faba174150",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/storybook/package.json",
+      "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+      "100644",
+      955,
+      "7a57a565291029ba0f548bd2e62ca510021c6a0d",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/tui/package.json",
+      "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+      "100644",
+      2766,
+      "d4fe506e67bea41e58b5c0f45e3313e9d50a36fd",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/ui/package.json",
+      "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+      "100644",
+      10370,
+      "285c75443f21d95a7f5d68f01a8eb57837ffe954",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "apps/web/package.json",
+      "e63f6bb31e454f1cae299f551eea1335b89e7592",
+      "100644",
+      575,
+      "56623717d63cc1b68452c928661262111ab2ddb5",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/module-architecture.ts",
+      "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+      "100644",
+      24696,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/check-module-dependencies.ts",
+      "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+      "100644",
+      6500,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/check-module-boundaries.ts",
+      "5857e899631867ca58dbc97f288fa5982208eb92",
+      "100644",
+      37501,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/module-architecture.json",
+      "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+      "100644",
+      34483,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/module-registry.json",
+      "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "100644",
+      4129,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/check-module-dependencies.ts",
+      "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+      "100644",
+      68,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "b9-control",
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/check-module-boundaries.ts",
+      "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+      "100644",
+      442,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "b9-control",
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/boundary-ledger.json",
+      "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+      "100644",
+      20,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/run.ts",
+      "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "100644",
+      11882,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "b9-control",
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/check-module-admission.ts",
+      "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+      "100644",
+      4492,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/engine.ts",
+      "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "100644",
+      5573,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "b9-control",
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/manifest.ts",
+      "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "100644",
+      733,
+      "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      [
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/test-guard.ts",
+      "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+      "100644",
+      1018,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/diff.ts",
+      "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "100644",
+      7910,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "b9-control",
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/index.ts",
+      "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "100644",
+      17225,
+      "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rule.ts",
+      "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "100644",
+      10290,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "b9-control",
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/project-version.ts",
+      "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+      "100644",
+      11946,
+      "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      [
+        "b9-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "f78d6e3ce656789357088a890fba7de1264db660",
+      "100644",
+      362235,
+      "c953e8f82b28ef3c664454e975493d68af5e1bae",
+      [
+        "b9-control",
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/node_modules.nix",
+      "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+      "100644",
+      5179,
+      "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/scripts/dependency_measurement.py",
+      "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+      "100644",
+      16826,
+      "a4829119932dfa039a42323206ee948965a122cf",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "turbo.json",
+      "14b59746bd21a8909e5e973741333385adf56ffc",
+      "100644",
+      10314,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/test/dependency-inputs.test.ts",
+      "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+      "100644",
+      6628,
+      "ceba3e8ea00650d82e9c074e33dbec24f33d1e0c",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/core/src/backend-toolkit/packs/index.ts",
+      "12690c5890a850e349cf8e26fae1729f77407d5d",
+      "100644",
+      70,
+      "47ea1579abc68ac67c84decbf370a7f7f77797d1",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "flake.nix",
+      "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "100644",
+      2363,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "nix/orchestra.nix",
+      "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+      "100644",
+      10663,
+      "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab",
+      [
+        "b10-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/skill-inventory.ts",
+      "5b4277945b2cad78d666b59af1bb5fb90e24696c",
+      "100644",
+      857,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "operational-caller-control"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "AGENTS.md",
+      "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "100644",
+      16583,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "candidate-protected",
+        "guard-and-contract-source"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "godfile-waivers.json",
+      "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+      "100644",
+      22000,
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/check-module-admission.ts",
+      "f006475c215e91bd3638b63f144108f7cc722c0e",
+      "100644",
+      65,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/check-ripgrep-pins.ts",
+      "2e0fbb6cb5b455b5f813007bb96bb49808916670",
+      "100644",
+      3318,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/check-spawn-imports.ts",
+      "2dbd447ee433f34bf4d0d02e6299bbb44357df86",
+      "100644",
+      3571,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/godfile.ts",
+      "2118b1a67fc7f60aae41cefbaf28e6218a61375d",
+      "100644",
+      765,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/baseline.ts",
+      "df105aa0a5d735ccc6d39790422e99ba1d0eb61a",
+      "100644",
+      3413,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/catalog.ts",
+      "9afae811f7659ec978e7aa395caf8caa8df1cfe6",
+      "100644",
+      2247,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/config.toml",
+      "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "100644",
+      884,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/guards.test.ts",
+      "4d2a8272dfc3ac2dec46d531df22c19741abd892",
+      "100644",
+      38921,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/history.ts",
+      "c6c8c31272494dea310c106c5ae21fa564e19a77",
+      "100644",
+      2630,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/README.md",
+      "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+      "100644",
+      5871,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rule.template.toml",
+      "da2425104d0794ac85036c18d56a15a72f49b1c9",
+      "100644",
+      1884,
+      "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/agent-scratch.toml",
+      "71ce321c30465faaf957a08256bd6b7d007d4173",
+      "100644",
+      866,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/arsenal-evaluator-file.toml",
+      "3d642628553c18c95d99106a5d6b75f76cd16c02",
+      "100644",
+      658,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/binary-added.toml",
+      "64bf8f514688a1bdff706c07a2f70bbe4fcb43ee",
+      "100644",
+      761,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/build-output.toml",
+      "7a6cac05da6c37d592eb7c857b0ced4e8bfdd99c",
+      "100644",
+      786,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/cargo-lockfile-stale.toml",
+      "39b66bd7f74b12cf5ec0bac1ee81a6d9f273fd34",
+      "100644",
+      978,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/client-env-secret.toml",
+      "1ba0cc81f5bc59ba2b78e0f2c7cea46edeb3b1f6",
+      "100644",
+      1110,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/conflict-markers.toml",
+      "361c0e8f68e4b76a834c7e23cc47a7878837fda0",
+      "100644",
+      904,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/dep-git-source.toml",
+      "322b2bf96166972d8bab3f610f5c03fa05eee60b",
+      "100644",
+      1410,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/dep-lifecycle-script.toml",
+      "d4b192a9fb87a045c81ff2685dc41eecebce8f56",
+      "100644",
+      916,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/dep-new-added.toml",
+      "da8680944fcf26c61e2702d88f259d51455a8be2",
+      "100644",
+      1154,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/dep-registry-override.toml",
+      "f2f404cb274e3e6839f9d851e4c7b9e7dd136d02",
+      "100644",
+      1280,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/destructive-shell.toml",
+      "97f26fa09eaea58e3021c6f1685ff960ab514c6e",
+      "100644",
+      1306,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/env-file.toml",
+      "020e8b6e1de549bd948bfdc5d09a9b82883f37fd",
+      "100644",
+      699,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/exec-bit.toml",
+      "7b1f369cdefe4d7e3b24ea036b4a813e76dc565a",
+      "100644",
+      732,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-continue-on-error.toml",
+      "7efda1507f57a80d2cf0a535d05b30b460c53c5a",
+      "100644",
+      743,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-curl-pipe-sh.toml",
+      "a556630bee0e72d7216fc0d4c043878788190a75",
+      "100644",
+      1075,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-deprecated-commands.toml",
+      "4fbb193c694b024cc561a86694eec5323d14ff41",
+      "100644",
+      729,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-env-write.toml",
+      "153727ce7ca3bc746da45fa09dacee73b1a881b8",
+      "100644",
+      966,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-insecure-commands.toml",
+      "96c9dcb29e1a6cbacf262ebd848fa4f49e694557",
+      "100644",
+      779,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-job-disabled.toml",
+      "f96cf195971c73d1635a2736f4abfdbecf3f0774",
+      "100644",
+      697,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-permissions-broad.toml",
+      "94fa4604726d98a4db19e572d79a4ec615a6124b",
+      "100644",
+      1054,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-pull-request-target.toml",
+      "3c4507759782e63168efb381516a87b02f06b463",
+      "100644",
+      858,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-secrets-inherit.toml",
+      "ea9c577993a480020ac32ea3638616a16ae8eaad",
+      "100644",
+      557,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-secrets-tojson.toml",
+      "dce5a4df7051e56f02b845ac9d8bb44870bfd11a",
+      "100644",
+      665,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-template-injection.toml",
+      "bf8798bd84b5b8021484e15852339f97cb8d7d90",
+      "100644",
+      1476,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/gha-unpinned-uses.toml",
+      "0104e23ccdb9d5aa600d8d2f66a7af15528fd7d2",
+      "100644",
+      1086,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/guardrail-ignore-added.toml",
+      "2397fd3107210ef63c4156aa42bfbe2623fe8c00",
+      "100644",
+      876,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/heredoc-residue.toml",
+      "5c3b81ee0f4ee4973f7df9481061bf5aeab7e009",
+      "100644",
+      710,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/hook-bypass.toml",
+      "5c916264ffc1970af8ac01aeb905abc4a60f9a83",
+      "100644",
+      702,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/js-console-log.toml",
+      "e8e6a2075f5bb4e513a0dbb743538396cd4d9cf6",
+      "100644",
+      903,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/js-debugger.toml",
+      "cf4f09cde087b5007bbfcc15dcd04c064f29b7c6",
+      "100644",
+      502,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/js-empty-catch.toml",
+      "7c36bc5a103c4d41d41a71fb5ad4a34e9b2673d4",
+      "100644",
+      751,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/js-loose-assertion.toml",
+      "9de6cf1ccea546b0dfad084eb392063a3f8ff073",
+      "100644",
+      994,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/js-test-focused.toml",
+      "98c95527746fcfaaa657fc410ab7764aa712946c",
+      "100644",
+      1079,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/js-test-skipped.toml",
+      "c8ffa3738f820eaa006f6c4d7640d1942e418e60",
+      "100644",
+      859,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/large-file.toml",
+      "e5011c230e68365b0d7a6a48ed1601cf7fd256a0",
+      "100644",
+      746,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/lint-disable.toml",
+      "92922d6803242a22f381222301e0dfe83a441e3b",
+      "100644",
+      1009,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/llm-elision.toml",
+      "700806025af6cd29eae91331bbe8441843a875c9",
+      "100644",
+      1176,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/local-abs-path.toml",
+      "bb112b6ec7ab79b49c2cba2cf9c52d3d749886e5",
+      "100644",
+      1338,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/local-tests-escape.toml",
+      "d743ed63a7453c002fd06ab0c5524fc50fd33685",
+      "100644",
+      881,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/lockfile-stale.toml",
+      "776d21664e9a8e5dba637e382156236fb9aba54d",
+      "100644",
+      1107,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/merge-artifacts.toml",
+      "cb1d462608b1f2a31dc597abdfb1498f6ca56dd7",
+      "100644",
+      533,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/merge-outside-conveyor.toml",
+      "34fd7095379da22eb10cc3b15b4403149ddcd706",
+      "100644",
+      1338,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/migration-add-required-column.toml",
+      "4e439968ab5834ba0865a23985bf53606c974dac",
+      "100644",
+      1168,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/migration-destructive.toml",
+      "a3d577f6e58033377fbdec8c448e96abcd0f6584",
+      "100644",
+      1118,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/migration-edited.toml",
+      "4edae7f4c28608b8a4e733fcbc757ce8079ff6da",
+      "100644",
+      807,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/os-junk.toml",
+      "6608677698853abc68a374d3cda492678116fc68",
+      "100644",
+      531,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/plugin-legacy-sdk.toml",
+      "f3b3c0815cb199c0c710bf7c60dbe0389c31e1bd",
+      "100644",
+      1005,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/private-key.toml",
+      "5965245bd31124a4fa01524029186851e5dc90df",
+      "100644",
+      1096,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/protected-paths.toml",
+      "1e6340143a7f4f72882663049c4046048d3b3327",
+      "100644",
+      1590,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-assert-trivial.toml",
+      "240a353a8c54e852ec97adfd850ce65569c71896",
+      "100644",
+      564,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-bare-except.toml",
+      "f94826de25ea9d0dd762370317bea154fc88cc17",
+      "100644",
+      663,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-breakpoint.toml",
+      "07cc65869ca235295439ade828408b941b0f8183",
+      "100644",
+      603,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-no-cover.toml",
+      "09ef21a83917463231808c3ec9659cdcc630e0ae",
+      "100644",
+      540,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-noqa-blanket.toml",
+      "2a877abd8d1a66762bed47a9d81186896c1ce922",
+      "100644",
+      517,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-test-skipped.toml",
+      "1117be94b678f5cca115dd46534f422f145aefa6",
+      "100644",
+      1225,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/py-type-ignore.toml",
+      "2e31859c62cb4afa87e7fcae08aabb0e4f6ca46a",
+      "100644",
+      773,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/removed-evaluator.toml",
+      "afbffb67e3c5024ea032b8ff6e0c0a7c1f879ac2",
+      "100644",
+      1361,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/rs-dbg-macro.toml",
+      "8ed4fe04d0e24011eb54f09ee8883c879967c196",
+      "100644",
+      537,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/rs-should-panic-bare.toml",
+      "494cd31fba3605d7f999adbf89940a09b96284a1",
+      "100644",
+      606,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/rs-test-ignored.toml",
+      "7b230401f838cf8f9178beac0921703387bdb2ca",
+      "100644",
+      719,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/rs-todo-macros.toml",
+      "11e157f7c2030892e913ca7f616d30a8cd30ecc3",
+      "100644",
+      637,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/schema-any-mutable.toml",
+      "b77081da607dcf7b04a2f36fc6e0188c15702b45",
+      "100644",
+      1065,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/secret-token.toml",
+      "33d9dbb80c2450bcc741cf505e1426065760a5e2",
+      "100644",
+      1554,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/submodule-added.toml",
+      "0e7eefd3771350aa270e82d2b866c60bd4b7288e",
+      "100644",
+      515,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/symlink-added.toml",
+      "7007ccb6228503d745d3a840f457c50b3c2c1603",
+      "100644",
+      504,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/test-assertions-removed.toml",
+      "c285ddde38cf8b787f08346c7ee969d51d28ee0a",
+      "100644",
+      1009,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/test-declaration-removed.toml",
+      "634b78979fc155d0bc0ad344e70255dbd1a71286",
+      "100644",
+      814,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/test-file-deleted.toml",
+      "d731a5c89af7533405ce0b344d2aa6c6990de78c",
+      "100644",
+      1008,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/test-globalthis.toml",
+      "30235e4d2545a51cf316f00c89cd8716a3239ead",
+      "100644",
+      897,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/test-retry-added.toml",
+      "0c74c829a926f13b8a829f89d9ddfb2b7dc96257",
+      "100644",
+      786,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/test-timeout-raised.toml",
+      "f625a8ddcb51e4723141b2b06809db9b9bc57d3e",
+      "100644",
+      895,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/tls-verify-off.toml",
+      "eab553942de6e47178194b61005f8dc8d6aab44a",
+      "100644",
+      1255,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/ts-any-added.toml",
+      "b7c0a065b5a81688a491bebc60f86775036beced",
+      "100644",
+      946,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/ts-double-cast.toml",
+      "4ca21801be1fbaf49c25af5e17b6ebc821f0462b",
+      "100644",
+      888,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/ts-ignore.toml",
+      "799d1a0a67acba74cf6bbe5d6fd61dfa26c42c76",
+      "100644",
+      888,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/ts-strict-relaxed.toml",
+      "eada84f74fcf4c033de12cedbecfb98bc56c2b63",
+      "100644",
+      876,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/guards/rules/wip-marker.toml",
+      "22040c5bb0c46b6dd4af61a1b6d22eb9b356d706",
+      "100644",
+      925,
+      "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "script/spawn-allowlist.json",
+      "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+      "100644",
+      4997,
+      "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      [
+        "candidate-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "AGENTS.md",
+      "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "100644",
+      16583,
+      "d97f8b0e69a0749724f723557fcaab312e671929",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "godfile-waivers.json",
+      "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+      "100644",
+      22000,
+      "d97f8b0e69a0749724f723557fcaab312e671929",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/check-module-admission.ts",
+      "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+      "100644",
+      4492,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/check-module-boundaries.ts",
+      "27b1bcc6ac49ca77ad445da0e973463025c78539",
+      "100644",
+      37755,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/check-module-dependencies.ts",
+      "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+      "100644",
+      6500,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/check-ripgrep-pins.ts",
+      "2e0fbb6cb5b455b5f813007bb96bb49808916670",
+      "100644",
+      3318,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/check-spawn-imports.ts",
+      "2dbd447ee433f34bf4d0d02e6299bbb44357df86",
+      "100644",
+      3571,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/godfile.ts",
+      "5867f2f37c511155ceeee66a2fa9508d9b132677",
+      "100644",
+      7830,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/baseline.ts",
+      "df105aa0a5d735ccc6d39790422e99ba1d0eb61a",
+      "100644",
+      3413,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/catalog.ts",
+      "9afae811f7659ec978e7aa395caf8caa8df1cfe6",
+      "100644",
+      2247,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/config.toml",
+      "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "100644",
+      884,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected",
+        "new-base-engine"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/diff.ts",
+      "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "100644",
+      7910,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected",
+        "new-base-engine"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/engine.ts",
+      "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "100644",
+      5573,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected",
+        "new-base-engine"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/guards.test.ts",
+      "4d2a8272dfc3ac2dec46d531df22c19741abd892",
+      "100644",
+      38921,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/history.ts",
+      "c6c8c31272494dea310c106c5ae21fa564e19a77",
+      "100644",
+      2630,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/README.md",
+      "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+      "100644",
+      5871,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rule.template.toml",
+      "da2425104d0794ac85036c18d56a15a72f49b1c9",
+      "100644",
+      1884,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rule.ts",
+      "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "100644",
+      10290,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected",
+        "new-base-engine"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/agent-scratch.toml",
+      "71ce321c30465faaf957a08256bd6b7d007d4173",
+      "100644",
+      866,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/arsenal-evaluator-file.toml",
+      "3d642628553c18c95d99106a5d6b75f76cd16c02",
+      "100644",
+      658,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/binary-added.toml",
+      "64bf8f514688a1bdff706c07a2f70bbe4fcb43ee",
+      "100644",
+      761,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/build-output.toml",
+      "7a6cac05da6c37d592eb7c857b0ced4e8bfdd99c",
+      "100644",
+      786,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/cargo-lockfile-stale.toml",
+      "39b66bd7f74b12cf5ec0bac1ee81a6d9f273fd34",
+      "100644",
+      978,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/client-env-secret.toml",
+      "1ba0cc81f5bc59ba2b78e0f2c7cea46edeb3b1f6",
+      "100644",
+      1110,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/conflict-markers.toml",
+      "361c0e8f68e4b76a834c7e23cc47a7878837fda0",
+      "100644",
+      904,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/dep-git-source.toml",
+      "322b2bf96166972d8bab3f610f5c03fa05eee60b",
+      "100644",
+      1410,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/dep-lifecycle-script.toml",
+      "d4b192a9fb87a045c81ff2685dc41eecebce8f56",
+      "100644",
+      916,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/dep-new-added.toml",
+      "da8680944fcf26c61e2702d88f259d51455a8be2",
+      "100644",
+      1154,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/dep-registry-override.toml",
+      "f2f404cb274e3e6839f9d851e4c7b9e7dd136d02",
+      "100644",
+      1280,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/destructive-shell.toml",
+      "97f26fa09eaea58e3021c6f1685ff960ab514c6e",
+      "100644",
+      1306,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/env-file.toml",
+      "020e8b6e1de549bd948bfdc5d09a9b82883f37fd",
+      "100644",
+      699,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/exec-bit.toml",
+      "7b1f369cdefe4d7e3b24ea036b4a813e76dc565a",
+      "100644",
+      732,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-continue-on-error.toml",
+      "7efda1507f57a80d2cf0a535d05b30b460c53c5a",
+      "100644",
+      743,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-curl-pipe-sh.toml",
+      "a556630bee0e72d7216fc0d4c043878788190a75",
+      "100644",
+      1075,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-deprecated-commands.toml",
+      "4fbb193c694b024cc561a86694eec5323d14ff41",
+      "100644",
+      729,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-env-write.toml",
+      "153727ce7ca3bc746da45fa09dacee73b1a881b8",
+      "100644",
+      966,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-insecure-commands.toml",
+      "96c9dcb29e1a6cbacf262ebd848fa4f49e694557",
+      "100644",
+      779,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-job-disabled.toml",
+      "f96cf195971c73d1635a2736f4abfdbecf3f0774",
+      "100644",
+      697,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-permissions-broad.toml",
+      "94fa4604726d98a4db19e572d79a4ec615a6124b",
+      "100644",
+      1054,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-pull-request-target.toml",
+      "3c4507759782e63168efb381516a87b02f06b463",
+      "100644",
+      858,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-secrets-inherit.toml",
+      "ea9c577993a480020ac32ea3638616a16ae8eaad",
+      "100644",
+      557,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-secrets-tojson.toml",
+      "dce5a4df7051e56f02b845ac9d8bb44870bfd11a",
+      "100644",
+      665,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-template-injection.toml",
+      "bf8798bd84b5b8021484e15852339f97cb8d7d90",
+      "100644",
+      1476,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/gha-unpinned-uses.toml",
+      "0104e23ccdb9d5aa600d8d2f66a7af15528fd7d2",
+      "100644",
+      1086,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/guardrail-ignore-added.toml",
+      "2397fd3107210ef63c4156aa42bfbe2623fe8c00",
+      "100644",
+      876,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/heredoc-residue.toml",
+      "5c3b81ee0f4ee4973f7df9481061bf5aeab7e009",
+      "100644",
+      710,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/hook-bypass.toml",
+      "5c916264ffc1970af8ac01aeb905abc4a60f9a83",
+      "100644",
+      702,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/js-console-log.toml",
+      "e8e6a2075f5bb4e513a0dbb743538396cd4d9cf6",
+      "100644",
+      903,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/js-debugger.toml",
+      "cf4f09cde087b5007bbfcc15dcd04c064f29b7c6",
+      "100644",
+      502,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/js-empty-catch.toml",
+      "7c36bc5a103c4d41d41a71fb5ad4a34e9b2673d4",
+      "100644",
+      751,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/js-loose-assertion.toml",
+      "9de6cf1ccea546b0dfad084eb392063a3f8ff073",
+      "100644",
+      994,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/js-test-focused.toml",
+      "98c95527746fcfaaa657fc410ab7764aa712946c",
+      "100644",
+      1079,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/js-test-skipped.toml",
+      "c8ffa3738f820eaa006f6c4d7640d1942e418e60",
+      "100644",
+      859,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/large-file.toml",
+      "e5011c230e68365b0d7a6a48ed1601cf7fd256a0",
+      "100644",
+      746,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/lint-disable.toml",
+      "92922d6803242a22f381222301e0dfe83a441e3b",
+      "100644",
+      1009,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/llm-elision.toml",
+      "700806025af6cd29eae91331bbe8441843a875c9",
+      "100644",
+      1176,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/local-abs-path.toml",
+      "bb112b6ec7ab79b49c2cba2cf9c52d3d749886e5",
+      "100644",
+      1338,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/local-tests-escape.toml",
+      "99c1befc806dfdd571c197c3851520feb2374978",
+      "100644",
+      868,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/lockfile-stale.toml",
+      "776d21664e9a8e5dba637e382156236fb9aba54d",
+      "100644",
+      1107,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/merge-artifacts.toml",
+      "cb1d462608b1f2a31dc597abdfb1498f6ca56dd7",
+      "100644",
+      533,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/merge-outside-conveyor.toml",
+      "34fd7095379da22eb10cc3b15b4403149ddcd706",
+      "100644",
+      1338,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/migration-add-required-column.toml",
+      "4e439968ab5834ba0865a23985bf53606c974dac",
+      "100644",
+      1168,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/migration-destructive.toml",
+      "a3d577f6e58033377fbdec8c448e96abcd0f6584",
+      "100644",
+      1118,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/migration-edited.toml",
+      "4edae7f4c28608b8a4e733fcbc757ce8079ff6da",
+      "100644",
+      807,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/os-junk.toml",
+      "6608677698853abc68a374d3cda492678116fc68",
+      "100644",
+      531,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/plugin-legacy-sdk.toml",
+      "f3b3c0815cb199c0c710bf7c60dbe0389c31e1bd",
+      "100644",
+      1005,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/private-key.toml",
+      "5965245bd31124a4fa01524029186851e5dc90df",
+      "100644",
+      1096,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/protected-paths.toml",
+      "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "100644",
+      1169,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected",
+        "new-base-engine"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-assert-trivial.toml",
+      "240a353a8c54e852ec97adfd850ce65569c71896",
+      "100644",
+      564,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-bare-except.toml",
+      "f94826de25ea9d0dd762370317bea154fc88cc17",
+      "100644",
+      663,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-breakpoint.toml",
+      "07cc65869ca235295439ade828408b941b0f8183",
+      "100644",
+      603,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-no-cover.toml",
+      "09ef21a83917463231808c3ec9659cdcc630e0ae",
+      "100644",
+      540,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-noqa-blanket.toml",
+      "2a877abd8d1a66762bed47a9d81186896c1ce922",
+      "100644",
+      517,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-test-skipped.toml",
+      "1117be94b678f5cca115dd46534f422f145aefa6",
+      "100644",
+      1225,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/py-type-ignore.toml",
+      "2e31859c62cb4afa87e7fcae08aabb0e4f6ca46a",
+      "100644",
+      773,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/removed-evaluator.toml",
+      "afbffb67e3c5024ea032b8ff6e0c0a7c1f879ac2",
+      "100644",
+      1361,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/rs-dbg-macro.toml",
+      "8ed4fe04d0e24011eb54f09ee8883c879967c196",
+      "100644",
+      537,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/rs-should-panic-bare.toml",
+      "494cd31fba3605d7f999adbf89940a09b96284a1",
+      "100644",
+      606,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/rs-test-ignored.toml",
+      "7b230401f838cf8f9178beac0921703387bdb2ca",
+      "100644",
+      719,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/rs-todo-macros.toml",
+      "11e157f7c2030892e913ca7f616d30a8cd30ecc3",
+      "100644",
+      637,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/schema-any-mutable.toml",
+      "b77081da607dcf7b04a2f36fc6e0188c15702b45",
+      "100644",
+      1065,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/secret-token.toml",
+      "33d9dbb80c2450bcc741cf505e1426065760a5e2",
+      "100644",
+      1554,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/submodule-added.toml",
+      "0e7eefd3771350aa270e82d2b866c60bd4b7288e",
+      "100644",
+      515,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/symlink-added.toml",
+      "7007ccb6228503d745d3a840f457c50b3c2c1603",
+      "100644",
+      504,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/test-assertions-removed.toml",
+      "c285ddde38cf8b787f08346c7ee969d51d28ee0a",
+      "100644",
+      1009,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/test-declaration-removed.toml",
+      "634b78979fc155d0bc0ad344e70255dbd1a71286",
+      "100644",
+      814,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/test-file-deleted.toml",
+      "d731a5c89af7533405ce0b344d2aa6c6990de78c",
+      "100644",
+      1008,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/test-globalthis.toml",
+      "30235e4d2545a51cf316f00c89cd8716a3239ead",
+      "100644",
+      897,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/test-retry-added.toml",
+      "0c74c829a926f13b8a829f89d9ddfb2b7dc96257",
+      "100644",
+      786,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/test-timeout-raised.toml",
+      "f625a8ddcb51e4723141b2b06809db9b9bc57d3e",
+      "100644",
+      895,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/tls-verify-off.toml",
+      "eab553942de6e47178194b61005f8dc8d6aab44a",
+      "100644",
+      1255,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/ts-any-added.toml",
+      "b7c0a065b5a81688a491bebc60f86775036beced",
+      "100644",
+      946,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/ts-double-cast.toml",
+      "4ca21801be1fbaf49c25af5e17b6ebc821f0462b",
+      "100644",
+      888,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/ts-ignore.toml",
+      "799d1a0a67acba74cf6bbe5d6fd61dfa26c42c76",
+      "100644",
+      888,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/ts-strict-relaxed.toml",
+      "eada84f74fcf4c033de12cedbecfb98bc56c2b63",
+      "100644",
+      876,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/rules/wip-marker.toml",
+      "22040c5bb0c46b6dd4af61a1b6d22eb9b356d706",
+      "100644",
+      925,
+      "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/guards/run.ts",
+      "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "100644",
+      11882,
+      "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      [
+        "new-base-protected",
+        "new-base-engine"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "script/spawn-allowlist.json",
+      "532e0a09e7ca43777ec6f9792f9429bb73148348",
+      "100644",
+      4984,
+      "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      [
+        "new-base-protected"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "docs/architecture/modularity-contracts.md",
+      "246132c7d5db8d307e54598241c50885c322a5f0",
+      "100644",
+      443717,
+      "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+      [
+        "guard-and-contract-source"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "packages/script/src/guard-merge-approvals.ts",
+      "72754f320d74ba2c7a8a206210077100e9aaf613",
+      "100644",
+      15314,
+      "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      [
+        "guard-and-contract-source"
+      ]
+    ],
+    [
+      "35797b320201efbb64230f08e948b61a736e0a21",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+      "fe79605837a1f8f085c605aeff6ec30c969b8644",
+      "100644",
+      13928,
+      "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea",
+      [
+        "guard-and-contract-source"
+      ]
+    ],
+    [
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      ".github/workflows/guards.yml",
+      "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+      "100644",
+      2743,
+      "cbc6332da063ee543b73b6f3f1dbcfaabd1ac3d5",
+      [
+        "new-base-engine"
+      ]
+    ]
+  ],
+  "sourcePinFailures": [],
+  "incomingSourcePinOverlap": [],
+  "protectedPaths": {
+    "baseCount": 98,
+    "candidateCount": 98,
+    "rootAgents": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583,
+      "mode": "100644"
+    },
+    "sameSevenDifferences": [
+      "script/check-module-admission.ts",
+      "script/check-module-boundaries.ts",
+      "script/check-module-dependencies.ts",
+      "script/godfile.ts",
+      "script/guards/rules/local-tests-escape.toml",
+      "script/guards/rules/protected-paths.toml",
+      "script/spawn-allowlist.json"
+    ],
+    "approvalCreated": false,
+    "fullGuardSatisfiedByThisReview": false,
+    "referenceReview": "77ae975979c045bb70795662a5ce37c18d430e22"
+  },
+  "runtimeBoundary": {
+    "status": "SEVEN_PRODUCTION_CHANNEL_CASES_REQUIRE_SAME_FINAL_SOURCE_EXECUTION",
+    "sourcePins": [
+      {
+        "path": "packages/app-shell/package.json",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "bytes": 4720
+      },
+      {
+        "path": "packages/app-shell/script/e2e-shard.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "sha256": "d0a64a758f15743525c31a44dcd868114b6dab9bc1611b8cf52b06a4c117b026",
+        "bytes": 2254
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+        "bytes": 22356
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084
+      },
+      {
+        "path": "script/test-ci-request.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "c15b923caee7d8d58c5550a95339d6c6cdbebb35",
+        "sha256": "ccd6d87f426b7d325117ad4711e82ddaef2d0bd8eb0f2776f83a1374d45675a9",
+        "bytes": 58
+      },
+      {
+        "path": "packages/app-shell/e2e/playwright.production.config.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+        "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+        "bytes": 1166
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "sha256": "c57408b25cea98f42715190db66537e9b0edd099f6559f1adbfd36d3013e11b7",
+        "bytes": 6838
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "ref": "35797b320201efbb64230f08e948b61a736e0a21",
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "sha256": "5dbe416cf283ed74179782adefae0607e401da6093c1f531d09ae01a663787e2",
+        "bytes": 9709
+      },
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "bytes": 1911
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "blob": "ee11c5cada267630482741772f89f3dde8be85de",
+        "sha256": "4031502ec80831de5065b4c9fdad4db76108a4a8aa0ac833afb28279bf0b7c47",
+        "bytes": 49593
+      }
+    ],
+    "requiredFiles": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "cases": 5,
+        "expansion": "Two viewport/theme variants plus three additional tests"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "cases": 2,
+        "expansion": "Height variants684 and720 at width1024, preserved from PR1930"
+      }
+    ],
+    "existingCold": {
+      "blob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
+      "job": "e2e",
+      "workingDirectory": "packages/app-shell",
+      "step": "Run app e2e tests",
+      "command": "files=$(bun script/e2e-shard.ts <shard> <shards>); mapfile -t selected <<< \"$files\"; bun run test:e2e:local \"${selected[@]}\"",
+      "fileEnumerationIncludesBoth": true,
+      "productionChannelSetByWorkflow": false,
+      "productionCasesExecutedByDefault": false,
+      "reason": "Default playwright.config.ts excludes @production-channel unless ORCHESTRA_CHANNEL is prod; the unchanged cold workflow does not set that channel or choose the production config.",
+      "otherColdJobs": "Typecheck can validate source types but does not execute these cases."
+    },
+    "freshBoundary": "The fresh installed workflow exercises its own installed journey and has no invocation of the two named specs. No execution of these seven cases is inferred from that journey.",
+    "requiredCanonicalRequest": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "config": "e2e/playwright.production.config.ts",
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "args": [
+        "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "e2e/orchestra/atlas-v2-native-map-entry.spec.ts"
+      ]
+    },
+    "canonicalPath": ".github/workflows/test-ci.yml",
+    "canonicalSelectionAndRun": "The existing request validator and playwrightArgs require the production config, exact named files, one worker, zero retries and one repetition. The workflow records playwright-selection.json and playwright-runtime.json. A request-only child must prove its source equals the final admitted product, with no product delta.",
+    "acceptance": "Require exactly the seven named test cases to be selected and to complete on the same final source, with original result/artifact identities retained. Do not import another source's green result.",
+    "workflowModifiedHere": false,
+    "requestCommittedHere": false,
+    "testsRunHere": false
+  },
+  "priorEvidence": [
+    {
+      "role": "protectedReview",
+      "blob": "77ae975979c045bb70795662a5ce37c18d430e22",
+      "sha256": "a5548562340dd4809aff9404e266698c53349b550556db668ff3eab4cc581bf9",
+      "bytes": 96386
+    },
+    {
+      "role": "guardQReview",
+      "blob": "2f32f78dc842429ad284dad537fb98926115fd57",
+      "sha256": "cb2af8546b573c6d2a52456391fdcf9240a0022a1c15e8cdbc7f82fa631f7621",
+      "bytes": 38461
+    },
+    {
+      "role": "materializationReview",
+      "blob": "196eff7734ea06b74b26a0ce71dd57fbf86db331",
+      "sha256": "a5a817d4aa9cf73bfe23526986a2595dba6ab5b1c0df168aeb0fd56502dfe186",
+      "bytes": 49863
+    },
+    {
+      "role": "b8Manifest",
+      "blob": "a0a76ff89aedb18e3e41e411a127a2544d744f63",
+      "sha256": "e661e08047aff71d61f229ecafc070e630f2569cb1f80ef6bf3afb573d5036aa",
+      "bytes": 47190
+    },
+    {
+      "role": "b9",
+      "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+      "sha256": "0bbb4fcd31667b4fb2e1e8fd06a0705c4b8146bd642641601bd2df990f554140",
+      "bytes": 100288
+    },
+    {
+      "role": "b10",
+      "blob": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+      "sha256": "64389023c95713eefbc188c4c278347e3fc7f3681ff1210eab5f425014b9e0a0",
+      "bytes": 10035
+    },
+    {
+      "role": "callerManifest",
+      "blob": "84cc5aafe82e10af4a8832b1d7e65612a84dae4d",
+      "sha256": "dd6e16d0ac7bdee7185dab8c57b3b22d0c4dc798e7245cbf9a9ba12e3b92596c",
+      "bytes": 77895
+    },
+    {
+      "role": "provenance",
+      "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+      "bytes": 46924
+    },
+    {
+      "role": "cold",
+      "blob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
+      "sha256": "fefe805e015d3547bf0024401e7a27930087600987242a675f3bf1b0805750f3",
+      "bytes": 252151
+    },
+    {
+      "role": "fresh",
+      "blob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
+      "sha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+      "bytes": 123818
+    }
+  ],
+  "staticConclusions": [
+    {
+      "id": "lineage",
+      "result": "PASS",
+      "conclusion": "The incoming merge has ordered parents df35 and 0ff44d6. Its tree equals the second-parent candidate exactly; the three source commits form a linear chain from df35, followed by the merge. The compare reports ahead4/behind0 and merge-base df35."
+    },
+    {
+      "id": "reconcile-lineage",
+      "result": "PASS",
+      "conclusion": "The proposed reconciliation has ordered parents P933 and 7a75643; its tree is 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3. API readback reports ahead5/behind0 with merge-base P933."
+    },
+    {
+      "id": "complete-delta",
+      "result": "PASS",
+      "conclusion": "Both complete nontruncated tree walks traverse 13 changed directories and produce the same sixteen file changes. API compare lists exactly the same files and final blobs."
+    },
+    {
+      "id": "preimage-preservation",
+      "result": "PASS",
+      "conclusion": "Every changed-file preimage in P933 equals the preimage in df35, including absence of the new E2E path. Every postimage in the reconciliation equals 7a75643. No candidate source was overwritten."
+    },
+    {
+      "id": "modes",
+      "result": "PASS",
+      "conclusion": "All sixteen final entries are regular Git blobs with mode100644. There are no deletions, symlinks, gitlinks or executable-bit changes in the incoming delta."
+    },
+    {
+      "id": "source-review",
+      "result": "PASS",
+      "conclusion": "All thirteen CSS patches, both documentation patches and the complete 178-line new E2E file were read. The CSS changes are visual focus, hover, selected-state, badge and elevation treatments. No production TypeScript/TSX behavior source, lock, manifest, workflow or authority file is part of this incoming delta."
+    },
+    {
+      "id": "test-boundary",
+      "result": "PASS",
+      "conclusion": "The new file declares five production-channel cases: two viewport/theme variants and three additional cases. It reads synthetic Atlas fixtures and checks the production bundle. This source review does not certify installed-native behavior or rerun those tests."
+    },
+    {
+      "id": "protected-authorities",
+      "result": "PASS",
+      "conclusion": "The full protected populations retain98 base entries and98 candidate entries. Root AGENTS and all guard authorities remain byte/mode identical to their independently reviewed states; all tracked AGENTS files are outside the complete sixteen-path delta."
+    },
+    {
+      "id": "protected-delta-not-approval",
+      "result": "PASS",
+      "conclusion": "The candidate still differs from the new immutable base at the same seven protected paths. This audit creates no grant, fabricates no approval, and does not discharge the complete guard or human-approval requirement."
+    },
+    {
+      "id": "toolkit-provenance",
+      "result": "PASS",
+      "conclusion": "All117 provenance inputs, three recorded generated outputs and the provenance document remain exact in P357. The recorded input digest and Linux producer provenance are preserved; no generator was executed."
+    },
+    {
+      "id": "cold-fresh-controls",
+      "result": "PASS",
+      "conclusion": "All46 cold and22 fresh source-control bindings remain exact in P357."
+    },
+    {
+      "id": "B-controls",
+      "result": "PASS",
+      "conclusion": "All28 B8,65 B9,31 B10 and14 operational-caller source-pin records remain exact. The earlier caller population is110 records over83 paths; the larger audit intentionally deduplicates all groups by ref/tree/path."
+    },
+    {
+      "id": "pin-population",
+      "result": "PASS",
+      "conclusion": "The audit admits536 declared records over462 unique tree/path bindings:363 candidate and99 new-base bindings. Every blob, mode and supplied size matches, with zero overlap against the incoming sixteen paths."
+    },
+    {
+      "id": "cold-discovery-gap",
+      "result": "PASS",
+      "conclusion": "The canonical shard enumerates both relevant spec files. The unchanged cold command uses the default Playwright configuration without a prod channel; that configuration filters production-channel cases out. File enumeration therefore does not prove execution of the seven cases."
+    },
+    {
+      "id": "same-source-production-obligation",
+      "result": "PASS",
+      "conclusion": "A separate canonical production Playwright qualification must select both complete spec paths on the final admitted source, using the existing production config and publicly allowlisted prod channel. It must record selection and actual runtime results, with workers1/retries0/repeat1 as enforced by the canonical request helper."
+    },
+    {
+      "id": "no-borrowed-green",
+      "result": "PASS",
+      "conclusion": "No success reported by the incoming commit message or another campaign is adopted as execution evidence for P357. Typechecking or the installed journey does not by itself prove execution of these seven named Playwright cases."
+    },
+    {
+      "id": "mechanical-rebind-required",
+      "result": "PASS",
+      "conclusion": "The existing fresh/cold materialized bodies remain approved at their old binding. Their fixed base and derived identity/checksum fields, and subsequent scoped Q/product identities, require exact reviewed rebinding before launch."
+    },
+    {
+      "id": "interruption-recovery",
+      "result": "PASS",
+      "conclusion": "The initial V8 state disappeared before the receipt was committed. This durable receipt was rebuilt from the immutable source/review blobs and the same trees; source metadata and bindings were re-read to preserve the detailed proof. Product execution and CI were not repeated."
+    },
+    {
+      "id": "source-only-approval",
+      "result": "PASS",
+      "conclusion": "Approval is limited to exact incoming preservation and the source reconciliation. Runtime qualification, branch publication, workflow dispatch, full guard clearance and global project acceptance remain distinct."
+    }
+  ],
+  "blockers": [],
+  "limitations": {
+    "productExecuted": false,
+    "testsExecuted": false,
+    "buildsExecuted": false,
+    "generatorsExecuted": false,
+    "refsChangedByReviewer": false,
+    "workflowDispatchedByReviewer": false,
+    "noGlobalAcceptanceClaim": true,
+    "allRuntimeRemainsSourceBound": true,
+    "reviewDoesNotApprovePrivateScopeOverrides": true
+  },
+  "requiredNext": [
+    "Coordinator may preserve the exact reviewed reconciliation through its normal non-forced publication check.",
+    "Mechanically rebind fresh/cold and scoped Q identities to the reconciled source and new base; retain all reviewed logic, materializers and budgets.",
+    "Run/review the separate same-final-source production qualification for the two exact spec paths and seven cases.",
+    "Keep the complete protected-path guard and actual approval requirements visible; this preservation review does not bypass them."
+  ]
+}
