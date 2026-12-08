@@ -1,0 +1,114 @@
+name: craft shell recheck (temporary)
+on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths: ['.github/workflows/craft-shell-recheck.yml']
+permissions:
+  contents: read
+jobs:
+  palettes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Check isolated branch and exact source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/orchestra-craft-pass
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 0800a46710ca31f05af549306d25f35d8e7beade HEAD -- . ':!.github/workflows/craft-shell-recheck.yml'
+      - uses: ./.github/actions/setup-bun
+      - name: Generate and verify canonical palettes
+        working-directory: packages/app-shell
+        env:
+          CI: 'true'
+        run: |
+          bun run script/orchestra-palettes.ts
+          bun test src/orchestra/palette/palette.test.ts
+          git hash-object src/orchestra/palette/generated/*.css
+      - name: Commit only permitted generated files and remove temporary workflow
+        run: |
+          set -euo pipefail
+          dir=packages/app-shell/src/orchestra/palette/generated
+          while IFS= read -r file; do
+            case "$file" in
+              "$dir"/palette-amoled.css|"$dir"/palette-github.css|"$dir"/palette-graphite.css|"$dir"/palette-gruvbox.css|"$dir"/palette-nord.css) ;;
+              *) echo "::error::Unexpected change $file"; exit 1;;
+            esac
+          done < <(git diff --name-only)
+          test -z "$(git ls-files --others --exclude-standard)"
+          git add -- "$dir"/palette-{amoled,github,graphite,gruvbox,nord}.css
+          git rm -- .github/workflows/craft-shell-recheck.yml
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(ui): qualify shell craft palette output'
+          git push origin HEAD:refs/heads/orchestra-craft-pass
+  verify:
+    name: shell ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [navigation, composer, identity]
+    env:
+      CI: 'true'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 0800a46710ca31f05af549306d25f35d8e7beade
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 0800a46710ca31f05af549306d25f35d8e7beade
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+      - name: Generate canonical palettes for render
+        working-directory: packages/app-shell
+        run: bun run script/orchestra-palettes.ts
+      - uses: ./.github/actions/ripgrep
+      - name: Read browser version
+        id: version
+        run: echo "version=$(node -p 'require("./package.json").workspaces.catalog["@playwright/test"]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: browser
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
+      - name: Install browser dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+      - name: Install Chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+      - name: Navigation and short windows
+        if: matrix.group == 'navigation'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/compact-navigation.spec.ts e2e/orchestra/compact-navigation-direction.spec.ts
+      - name: Composer and touch controls
+        if: matrix.group == 'composer'
+        working-directory: packages/app-shell
+        run: |
+          bun run typecheck:e2e
+          bun run test:e2e:local e2e/regression/session-timeline-accessibility.spec.ts e2e/regression/prompt-input-v2-command-draft.spec.ts e2e/regression/prompt-thinking-level.spec.ts e2e/regression/review-line-comment.spec.ts
+      - name: Frozen geometry and glass
+        if: matrix.group == 'identity'
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/identity.spec.ts e2e/orchestra/titlebar-native-frame.spec.ts e2e/orchestra/hit-areas.spec.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: craft-shell-recheck-${{ matrix.group }}-0800a467
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: warn
+          retention-days: 7
