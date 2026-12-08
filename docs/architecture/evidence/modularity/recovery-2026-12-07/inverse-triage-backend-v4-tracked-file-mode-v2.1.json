@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "kind": "Backend observation V2.1 process-cleanup independence documentary inverse",
+  "source": {
+    "bytes": 108939,
+    "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99",
+    "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998"
+  },
+  "target": {
+    "bytes": 107412,
+    "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214",
+    "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853"
+  },
+  "targetInverseToV1": {
+    "bytes": 121715,
+    "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67",
+    "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb"
+  },
+  "serialization": "UTF8 JSON.stringify(value,null,2) plus exactly one LF; preserve existing key order. Every operation validates the exact current before value. Replacement preserves the position of an existing key; removal deletes only that top-level key. No arbitrary JSON pointer or executable operation.",
+  "scope": "Only cleanup ordering/independent guards and documentary revision/inverse metadata changed; no executable/freeze/ref/run.",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/futureInverseRequirements",
+      "before": {
+        "originalController": {
+          "bytes": 69339,
+          "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+          "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+        },
+        "originalConfig": {
+          "bytes": 12758,
+          "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+          "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+        },
+        "originalWorkflow": {
+          "bytes": 195177,
+          "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+          "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+        },
+        "preservation": "Historical objects are immutable; the future diagnostic is separate. This proposal and its inverse contain no executable patch, controller bytes, workflow source, freeze or Q.",
+        "controller": "Before source approval retain every old/new span for predicate relocation, physical context hook and new diagnostic-only functions/entrypoints. Apply the inverse and verify the entire69339-byte original controller identity. Byte-identical original graph/run/finalize/CONFIG consumers and two-line predicate must be demonstrated, not inferred from a summary.",
+        "config": "Historical config.json inverse is identity: exact12758 original bytes/blob/SHA256. New observe-config.json is an additional TEMP payload; its inverse removes that whole payload and every new call-site/plan reference. Do not describe a changed historical CONFIG as preserved.",
+        "workflow": "The new workflow is a distinct sole Q_obs-to-F_obs addition. Its Git inverse removes only that100644 entry and reconstructs the exact F_obs tree. It is not a patch to the old production workflow; retain old workflow unchanged. For source comparison, record full old/new wrapper templates, payloads and assembly rather than claiming a file-level inverse alone proves lifecycle preservation.",
+        "plan": "Retain exact canonical three-payload plan, every ordered part byte/hash, config/OBS_CONFIG whole identities, owner/materializer/main/finalizer constants and the full list of additions/removals relative to V4. Reverse the diagnostic payload/part/schema/prefix changes to the exact V4 plan and wrapper templates; verify without executing fetched code.",
+        "freeze": "F_obs-to-R inverse removes only the exact companion and the exact central append after preimage/postimage checks, reconstructing every affected Git tree and R's complete tree. Q_obs-to-R combines the separately verified one-workflow and two-document inverses; it is not a one-file inverse.",
+        "document": "The separate V2.1-to-V2 inverse recovers all107412 bytes of V2. The retained V2-to-V1 inverse then recovers all18711 bytes of V1. Both operations are documentary only and verified on complete bodies. V1, V2 and their prior reviews remain immutable; neither inverse becomes a third F_obs writer.",
+        "testedExecutableInverse": false,
+        "requiredBeforeRefOrRun": [
+          "Approved and retained actual F_obs central append and companion.",
+          "Complete source/CONFIG/OBS_CONFIG/workflow/plan/part readback and hash verification.",
+          "Whole-controller, config, plan/template and complete tree inverses.",
+          "All normal/fallback literal UTF8 sizes strictly below17000.",
+          "Peer and root source review including FIRST-before-IO, exact same info/entry, state transitions, every extra population leaf and all deadline boundaries.",
+          "Root's independent Q/run/projector admission; no implicit launch."
+        ]
+      },
+      "after": {
+        "originalController": {
+          "bytes": 69339,
+          "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+          "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+        },
+        "originalConfig": {
+          "bytes": 12758,
+          "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82",
+          "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974"
+        },
+        "originalWorkflow": {
+          "bytes": 195177,
+          "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0",
+          "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8"
+        },
+        "preservation": "Historical objects are immutable; the future diagnostic is separate. This proposal and its inverse contain no executable patch, controller bytes, workflow source, freeze or Q.",
+        "controller": "Before source approval retain every old/new span for predicate relocation, physical context hook and new diagnostic-only functions/entrypoints. Apply the inverse and verify the entire69339-byte original controller identity. Byte-identical original graph/run/finalize/CONFIG consumers and two-line predicate must be demonstrated, not inferred from a summary.",
+        "config": "Historical config.json inverse is identity: exact12758 original bytes/blob/SHA256. New observe-config.json is an additional TEMP payload; its inverse removes that whole payload and every new call-site/plan reference. Do not describe a changed historical CONFIG as preserved.",
+        "workflow": "The new workflow is a distinct sole Q_obs-to-F_obs addition. Its Git inverse removes only that100644 entry and reconstructs the exact F_obs tree. It is not a patch to the old production workflow; retain old workflow unchanged. For source comparison, record full old/new wrapper templates, payloads and assembly rather than claiming a file-level inverse alone proves lifecycle preservation.",
+        "plan": "Retain exact canonical three-payload plan, every ordered part byte/hash, config/OBS_CONFIG whole identities, owner/materializer/main/finalizer constants and the full list of additions/removals relative to V4. Reverse the diagnostic payload/part/schema/prefix changes to the exact V4 plan and wrapper templates; verify without executing fetched code.",
+        "freeze": "F_obs-to-R inverse removes only the exact companion and the exact central append after preimage/postimage checks, reconstructing every affected Git tree and R's complete tree. Q_obs-to-R combines the separately verified one-workflow and two-document inverses; it is not a one-file inverse.",
+        "document": "A separate deterministic JSON inverse maps this V2 body back to the complete18711-byte V1 body and its original blob/SHA256. V1 and its peer review remain retained byte for byte. Root may retain V2/inverse as evidence; the inverse is not a third F_obs writer.",
+        "testedExecutableInverse": false,
+        "requiredBeforeRefOrRun": [
+          "Approved and retained actual F_obs central append and companion.",
+          "Complete source/CONFIG/OBS_CONFIG/workflow/plan/part readback and hash verification.",
+          "Whole-controller, config, plan/template and complete tree inverses.",
+          "All normal/fallback literal UTF8 sizes strictly below17000.",
+          "Peer and root source review including FIRST-before-IO, exact same info/entry, state transitions, every extra population leaf and all deadline boundaries.",
+          "Root's independent Q/run/projector admission; no implicit launch."
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/ownershipPopulationAndFallback",
+      "before": {
+        "prefix": "backend-observe-",
+        "directoryRule": "Exactly RUNNER_TEMP/backend-observe-<run>-<attempt>, exclusively created by the frozen owner step, real directory mode0700 with expected effective UID and authenticated stable directory identity. No symlink or substituted parent is accepted. UID/inode/device checks remain private and are never published.",
+        "ownerSchema": {
+          "schemaVersion": 1,
+          "kind": "BackendObserveOwner",
+          "exactKeys": [
+            "schemaVersion",
+            "kind",
+            "repository",
+            "historicalSource",
+            "historicalFreeze",
+            "scopeFreeze",
+            "scopeFreezeTree",
+            "head",
+            "run",
+            "attempt",
+            "started",
+            "deadline",
+            "plan",
+            "planSha256"
+          ],
+          "clock": "finite monotonic started captured at the beginning of owner bootstrap after setup; deadline exactly started+360",
+          "bindings": "Compare every static identity and plan to independently inline frozen wrapper constants, actual runtime and approved OBS_CONFIG when available. planSha256 is computed from the exact canonical public plan; no local partial owner can grant itself authority."
+        },
+        "files": {
+          "immutable": [
+            {
+              "name": "owner.json",
+              "maximumBytes": 32768
+            },
+            {
+              "name": "controller.py",
+              "maximumBytes": 131072
+            },
+            {
+              "name": "config.json",
+              "maximumBytes": 32768
+            },
+            {
+              "name": "observe-config.json",
+              "maximumBytes": 32768
+            }
+          ],
+          "parts": {
+            "families": [
+              "controller.part-NNN",
+              "config.part-NNN",
+              "observe-config.part-NNN"
+            ],
+            "totalMaximum": 32,
+            "eachMaximumBytes": 9000,
+            "onlyDeclaredNames": true
+          },
+          "runtime": [
+            {
+              "name": "observe-state.json",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-terminal.json",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-first.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-status.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-object.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-late.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "children.json",
+              "maximumBytes": 16384
+            }
+          ],
+          "atomicNext": [
+            {
+              "name": "observe-state.json.next",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-terminal.json.next",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-first.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-status.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-object.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-late.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "children.json.next",
+              "maximumBytes": 16384
+            }
+          ],
+          "directory": {
+            "name": "process-tmp",
+            "mode": "0700",
+            "empty": true
+          }
+        },
+        "ordinaryFileRules": "Every removable regular leaf is mode0600, nlink1, expected effective UID, bounded by its fixed name cap, and revalidated against the authenticated inventory before unlink. Payload identity is required before execution/record trust; partial bytes may be removed only under TEMP_AUTH and the exact fixed population rules. No content is printed.",
+        "maximumDeclaredRootEntries": 51,
+        "forbiddenProducerLeaves": [
+          "baseline.json",
+          "armed.json",
+          "readme.original",
+          "generated.readme",
+          "state.json",
+          "failure.json"
+        ],
+        "forbiddenMeaning": "Those production leaves are outside the diagnostic allowlist. Their presence fails population integrity and preserves them as unknown; it does not authorize readback, restore or source mutation. Other undeclared names are handled identically.",
+        "authenticationLevels": [
+          {
+            "name": "UNAUTHENTICATED",
+            "requires": "No validated canonical directory+owner+inline exact plan and runtime binding.",
+            "authority": "No deletion, signalling, payload execution, state acceptance or source action. Emit only fixed unauthenticated failure if possible."
+          },
+          {
+            "name": "TEMP_AUTH",
+            "requires": "Exact canonical directory/owner identities, owner schema and clocks, actual run/attempt/head, historical source/freeze, actual scope F/tree, exact inline plan/payload/part names/caps and planSha all validated. Fallback and its complete fixed population table already exist in memory.",
+            "authority": "Inventory and removal of verified owned known TEMP leaves/empty process-tmp only, including bounded partial materialization. This does not authenticate payload execution or FIRST/operands. Unknown or unsafe leaves and owner when removal is incomplete remain."
+          },
+          {
+            "name": "FULL_AUTH",
+            "requires": "TEMP_AUTH plus all three whole payload identities and declared parts recovered/validated, historical CONFIG exact, separate OBS_CONFIG exact schema/bindings, and frozen entrypoint selection.",
+            "authority": "Run the new diagnostic controller or validate its closed records. Still no source writes/README restore/producer/API authority. No partial or invalid payload is executed."
+          }
+        ],
+        "partialMaterialization": "TEMP_AUTH is an explicit cleanup-only boundary. Missing/invalid payloads are reported as materialization/authentication failure and are never trusted or executed. A known bounded partial file can be removed because the already authenticated owner and inline plan authorize that exact leaf, not because its contents authenticated themselves. Owner/plan/directory failure permits no removal. Partial or invalid FIRST/object records are never accepted as evidence merely because cleanup is permitted.",
+        "earlyInventory": [
+          "Immediately after TEMP_AUTH and before payload hashing/reconstruction or any long state verification, enumerate the one owned directory with a bounded cap; retain a snapshot of names, fixed cap/type and private file identities plus process-tmp emptiness. No recursive walk.",
+          "At most51 declared entries can exist. Stop on overflow/unsafe type/unknown entry and record an inventory/population failure; preserve unknown contents and owner. A complete known snapshot is required for an owned-directory-removed claim.",
+          "After inventory, preparation is read-only; errors stay in memory. No finalizer .next or state leaf is newly created. At cleanup, revalidate directory/owner and each remembered known leaf before deletion; newly arrived or changed names cannot be removed by inference.",
+          "An interrupted bounded inventory can authorize removal only of individually authenticated known leaves already checked, under the same table, while cleanup-complete remains false and owner is retained. It never justifies recursive removal."
+        ],
+        "children": {
+          "file": "children.json",
+          "maximumEntries": 1,
+          "exactEntryKeys": [
+            "pid",
+            "pgid",
+            "start",
+            "kind"
+          ],
+          "kindEnum": [
+            "git"
+          ],
+          "ownership": "Use original process identity rules: positive private PID/start, pgid==pid, matching /proc start, session==pgid and matching owned group. Check PID/start/PGID/SID again before signalling; reject PID reuse or foreign descendants. Never publish these operands.",
+          "partialRule": "Only a valid bound owned journal plus actual process identity authorizes signalling. Missing, malformed or partial journal does not invent a child; report unverified process cleanup when an interrupted main could have left one. Never signal arbitrary PID/group.",
+          "termination": "Original bounded TERM then KILL policy, at most2.5 seconds and at most0.35 seconds TERM grace, always clipped by active cleanup deadline. Confirm no owned members remain before claiming exit.",
+          "publicCommandScope": "Read-only Git subprocesses are private execution records, not producer commands. No Bun write/check or toolchain subprocess is authorized.",
+          "binding": "children.json retains the original at-most-one-entry array format used by the unchanged journal helper. Its authority comes from the authenticated owner/plan/directory, exact known file identity and actual PID/start/PGID/SID revalidation, not a fabricated per-entry run field. It is never accepted outside that owned runtime context."
+        },
+        "cleanupOrder": [
+          "Revalidate TEMP_AUTH directory/owner/inline plan under D−5. If authentication itself fails, do not signal or unlink. A population/inventory error is a distinct failure and does not by itself invalidate an otherwise proved process-ownership binding.",
+          "In an independent guarded attempt, read only the bounded known children.json under authenticated ownership, validate journal and PID/start/PGID/SID, and terminate only proved owned Git groups within the inherited grace and D−5. Make this attempt even if earlier inventory or preparation failed; absence, corruption or identity mismatch grants no signalling authority.",
+          "In a separate guarded attempt after child handling, revalidate the early inventory and remove only individually authenticated declared leaves and exact permitted .next leaves. Inventory failure cannot skip the prior independent child attempt, and successful child cleanup cannot authorize unsafe unlink.",
+          "Remove process-tmp only if the exact owned directory is still empty; unknown contents remain and fail cleanup.",
+          "Rescan the small owned root to detect unknown/new entries. Remove owner.json last only after all other known population and child cleanup succeeded and no unknown/unsafe entry remains.",
+          "Remove the now-empty owned directory. Report process, inventory and removal facets independently; absent proof is UNVERIFIED, not removed.",
+          "Use only bounded flat filesystem operations for the declared directory and process-tmp; no helper subprocess or per-tracked-directory walk/fsync is introduced into the reserve."
+        ],
+        "fallback": {
+          "definedBefore": "TEMP_AUTH and before any potentially long payload/state preparation.",
+          "triggers": "An exception/deadline after TEMP_AUTH during preparation or an incomplete/invalid normal-finalizer protocol invokes the independent fixed-population cleanup path. Preserve any already validated FIRST and proven main facts; unavailable evidence stays unavailable.",
+          "limits": "Same effective D and D−15/D−5/D boundaries. It cannot reset the local clock, extend a step, run Git/API/producer, hash/read tracked source, or read/write/restore README.",
+          "result": "Only FINALIZATION_FAILED or BOOT_FAILURE, always NOT_QUALIFIED and nonzero. After TEMP_AUTH but before FULL_AUTH, a closed bound failure receipt may use only inline immutable bindings, actual step outcomes, proven cleanup facts and main/first/observation UNAVAILABLE or UNKNOWN_OR_PARTIAL with no object. It cannot read or trust unauthenticated payload/state records. No NO_RECURRENCE/PASS is emitted by fallback.",
+          "idempotence": "If normal finalizer returns0 or1 with a complete self-consistent closed protocol and matching declared result, do not invoke fallback or repeat cleanup. Missing END, inconsistent declaration or unexpected exception is failure, not an invitation to reconstruct a positive result.",
+          "afterOwnerRemoval": "If normal cleanup already removed ownership before a projection failure, fallback does not recreate ownership, rerun cleanup or touch source. It may emit only a bounded failure alternative from authenticated in-memory binding if time remains.",
+          "inlineProjection": "The fallback's closed schema, bindings, caps and vocabulary are inline reviewed constants defined before TEMP_AUTH. A payload cannot redefine them. If those constants and owner/plan do not suffice for a truthful complete receipt, emit only the fixed boot-failure line; no invented FIRST or cleanup success.",
+          "independentCleanupGuards": "After TEMP_AUTH, preparation/inventory failure reaches two separate guarded cleanup attempts under the same D−5: owned-child termination first when its journal and live PID/start/PGID/SID can be authenticated, then inventory-dependent unlink. Catch each failure independently so neither masks MAIN FIRST or skips the other safe attempt. Expired time is reported; no extension or unsafe signalling/deletion is allowed."
+        },
+        "finalizerAuthority": "Owned TEMP validation/child cleanup/projection only. No graph(), tree_entries(), git_metadata(), checkout_snapshot(), physical(), API, original finalize(), baseline or restore_readme() call is reachable."
+      },
+      "after": {
+        "prefix": "backend-observe-",
+        "directoryRule": "Exactly RUNNER_TEMP/backend-observe-<run>-<attempt>, exclusively created by the frozen owner step, real directory mode0700 with expected effective UID and authenticated stable directory identity. No symlink or substituted parent is accepted. UID/inode/device checks remain private and are never published.",
+        "ownerSchema": {
+          "schemaVersion": 1,
+          "kind": "BackendObserveOwner",
+          "exactKeys": [
+            "schemaVersion",
+            "kind",
+            "repository",
+            "historicalSource",
+            "historicalFreeze",
+            "scopeFreeze",
+            "scopeFreezeTree",
+            "head",
+            "run",
+            "attempt",
+            "started",
+            "deadline",
+            "plan",
+            "planSha256"
+          ],
+          "clock": "finite monotonic started captured at the beginning of owner bootstrap after setup; deadline exactly started+360",
+          "bindings": "Compare every static identity and plan to independently inline frozen wrapper constants, actual runtime and approved OBS_CONFIG when available. planSha256 is computed from the exact canonical public plan; no local partial owner can grant itself authority."
+        },
+        "files": {
+          "immutable": [
+            {
+              "name": "owner.json",
+              "maximumBytes": 32768
+            },
+            {
+              "name": "controller.py",
+              "maximumBytes": 131072
+            },
+            {
+              "name": "config.json",
+              "maximumBytes": 32768
+            },
+            {
+              "name": "observe-config.json",
+              "maximumBytes": 32768
+            }
+          ],
+          "parts": {
+            "families": [
+              "controller.part-NNN",
+              "config.part-NNN",
+              "observe-config.part-NNN"
+            ],
+            "totalMaximum": 32,
+            "eachMaximumBytes": 9000,
+            "onlyDeclaredNames": true
+          },
+          "runtime": [
+            {
+              "name": "observe-state.json",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-terminal.json",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-first.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-status.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-object.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-late.json",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "children.json",
+              "maximumBytes": 16384
+            }
+          ],
+          "atomicNext": [
+            {
+              "name": "observe-state.json.next",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-terminal.json.next",
+              "maximumBytes": 16384
+            },
+            {
+              "name": "observe-first.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-status.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-object.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "observe-late.json.next",
+              "maximumBytes": 4096
+            },
+            {
+              "name": "children.json.next",
+              "maximumBytes": 16384
+            }
+          ],
+          "directory": {
+            "name": "process-tmp",
+            "mode": "0700",
+            "empty": true
+          }
+        },
+        "ordinaryFileRules": "Every removable regular leaf is mode0600, nlink1, expected effective UID, bounded by its fixed name cap, and revalidated against the authenticated inventory before unlink. Payload identity is required before execution/record trust; partial bytes may be removed only under TEMP_AUTH and the exact fixed population rules. No content is printed.",
+        "maximumDeclaredRootEntries": 51,
+        "forbiddenProducerLeaves": [
+          "baseline.json",
+          "armed.json",
+          "readme.original",
+          "generated.readme",
+          "state.json",
+          "failure.json"
+        ],
+        "forbiddenMeaning": "Those production leaves are outside the diagnostic allowlist. Their presence fails population integrity and preserves them as unknown; it does not authorize readback, restore or source mutation. Other undeclared names are handled identically.",
+        "authenticationLevels": [
+          {
+            "name": "UNAUTHENTICATED",
+            "requires": "No validated canonical directory+owner+inline exact plan and runtime binding.",
+            "authority": "No deletion, signalling, payload execution, state acceptance or source action. Emit only fixed unauthenticated failure if possible."
+          },
+          {
+            "name": "TEMP_AUTH",
+            "requires": "Exact canonical directory/owner identities, owner schema and clocks, actual run/attempt/head, historical source/freeze, actual scope F/tree, exact inline plan/payload/part names/caps and planSha all validated. Fallback and its complete fixed population table already exist in memory.",
+            "authority": "Inventory and removal of verified owned known TEMP leaves/empty process-tmp only, including bounded partial materialization. This does not authenticate payload execution or FIRST/operands. Unknown or unsafe leaves and owner when removal is incomplete remain."
+          },
+          {
+            "name": "FULL_AUTH",
+            "requires": "TEMP_AUTH plus all three whole payload identities and declared parts recovered/validated, historical CONFIG exact, separate OBS_CONFIG exact schema/bindings, and frozen entrypoint selection.",
+            "authority": "Run the new diagnostic controller or validate its closed records. Still no source writes/README restore/producer/API authority. No partial or invalid payload is executed."
+          }
+        ],
+        "partialMaterialization": "TEMP_AUTH is an explicit cleanup-only boundary. Missing/invalid payloads are reported as materialization/authentication failure and are never trusted or executed. A known bounded partial file can be removed because the already authenticated owner and inline plan authorize that exact leaf, not because its contents authenticated themselves. Owner/plan/directory failure permits no removal. Partial or invalid FIRST/object records are never accepted as evidence merely because cleanup is permitted.",
+        "earlyInventory": [
+          "Immediately after TEMP_AUTH and before payload hashing/reconstruction or any long state verification, enumerate the one owned directory with a bounded cap; retain a snapshot of names, fixed cap/type and private file identities plus process-tmp emptiness. No recursive walk.",
+          "At most51 declared entries can exist. Stop on overflow/unsafe type/unknown entry and record an inventory/population failure; preserve unknown contents and owner. A complete known snapshot is required for an owned-directory-removed claim.",
+          "After inventory, preparation is read-only; errors stay in memory. No finalizer .next or state leaf is newly created. At cleanup, revalidate directory/owner and each remembered known leaf before deletion; newly arrived or changed names cannot be removed by inference.",
+          "An interrupted bounded inventory can authorize removal only of individually authenticated known leaves already checked, under the same table, while cleanup-complete remains false and owner is retained. It never justifies recursive removal."
+        ],
+        "children": {
+          "file": "children.json",
+          "maximumEntries": 1,
+          "exactEntryKeys": [
+            "pid",
+            "pgid",
+            "start",
+            "kind"
+          ],
+          "kindEnum": [
+            "git"
+          ],
+          "ownership": "Use original process identity rules: positive private PID/start, pgid==pid, matching /proc start, session==pgid and matching owned group. Check PID/start/PGID/SID again before signalling; reject PID reuse or foreign descendants. Never publish these operands.",
+          "partialRule": "Only a valid bound owned journal plus actual process identity authorizes signalling. Missing, malformed or partial journal does not invent a child; report unverified process cleanup when an interrupted main could have left one. Never signal arbitrary PID/group.",
+          "termination": "Original bounded TERM then KILL policy, at most2.5 seconds and at most0.35 seconds TERM grace, always clipped by active cleanup deadline. Confirm no owned members remain before claiming exit.",
+          "publicCommandScope": "Read-only Git subprocesses are private execution records, not producer commands. No Bun write/check or toolchain subprocess is authorized.",
+          "binding": "children.json retains the original at-most-one-entry array format used by the unchanged journal helper. Its authority comes from the authenticated owner/plan/directory, exact known file identity and actual PID/start/PGID/SID revalidation, not a fabricated per-entry run field. It is never accepted outside that owned runtime context."
+        },
+        "cleanupOrder": [
+          "Revalidate TEMP_AUTH and the early inventory under cleanup deadline D−5.",
+          "Validate/terminate only owned journalled Git child groups and confirm exit within the inherited bounds.",
+          "Remove only individually revalidated declared regular leaves and their exact permitted .next leaves; no wildcards, traversal, symlink following or recursive delete.",
+          "Remove process-tmp only if the exact owned directory is still empty; unknown contents remain and fail cleanup.",
+          "Rescan the small owned root to detect unknown/new entries. Remove owner.json last only after all other known population and child cleanup succeeded and no unknown/unsafe entry remains.",
+          "Remove the now-empty owned directory. Report each cleanup facet independently; absent proof is UNVERIFIED, not removed.",
+          "Use only bounded flat filesystem operations for the declared directory and process-tmp; no helper subprocess or per-tracked-directory walk/fsync is introduced into the reserve."
+        ],
+        "fallback": {
+          "definedBefore": "TEMP_AUTH and before any potentially long payload/state preparation.",
+          "triggers": "An exception/deadline after TEMP_AUTH during preparation or an incomplete/invalid normal-finalizer protocol invokes the independent fixed-population cleanup path. Preserve any already validated FIRST and proven main facts; unavailable evidence stays unavailable.",
+          "limits": "Same effective D and D−15/D−5/D boundaries. It cannot reset the local clock, extend a step, run Git/API/producer, hash/read tracked source, or read/write/restore README.",
+          "result": "Only FINALIZATION_FAILED or BOOT_FAILURE, always NOT_QUALIFIED and nonzero. After TEMP_AUTH but before FULL_AUTH, a closed bound failure receipt may use only inline immutable bindings, actual step outcomes, proven cleanup facts and main/first/observation UNAVAILABLE or UNKNOWN_OR_PARTIAL with no object. It cannot read or trust unauthenticated payload/state records. No NO_RECURRENCE/PASS is emitted by fallback.",
+          "idempotence": "If normal finalizer returns0 or1 with a complete self-consistent closed protocol and matching declared result, do not invoke fallback or repeat cleanup. Missing END, inconsistent declaration or unexpected exception is failure, not an invitation to reconstruct a positive result.",
+          "afterOwnerRemoval": "If normal cleanup already removed ownership before a projection failure, fallback does not recreate ownership, rerun cleanup or touch source. It may emit only a bounded failure alternative from authenticated in-memory binding if time remains.",
+          "inlineProjection": "The fallback's closed schema, bindings, caps and vocabulary are inline reviewed constants defined before TEMP_AUTH. A payload cannot redefine them. If those constants and owner/plan do not suffice for a truthful complete receipt, emit only the fixed boot-failure line; no invented FIRST or cleanup success."
+        },
+        "finalizerAuthority": "Owned TEMP validation/child cleanup/projection only. No graph(), tree_entries(), git_metadata(), checkout_snapshot(), physical(), API, original finalize(), baseline or restore_readme() call is reachable."
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/revision",
+      "before": "V2.1"
+    },
+    {
+      "op": "remove",
+      "path": "/previousRevision",
+      "before": {
+        "bytes": 107412,
+        "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214",
+        "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853",
+        "preservedByteForByte": true,
+        "inverseToV1": {
+          "bytes": 121715,
+          "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67",
+          "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "wholeV21ToV2": true,
+    "wholeV2ToV1": true,
+    "finalOriginal": {
+      "bytes": 18711,
+      "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa",
+      "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110"
+    }
+  }
+}

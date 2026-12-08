@@ -1,0 +1,1227 @@
+{
+  "format": 1,
+  "kind": "independent-backend-admission-observation-scope-v2.1-review",
+  "verdict": "DOCUMENTARY_SCOPE_APPROVED_FOR_CONCRETE_FREEZE_REVIEW_ONLY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/review_diagnostic",
+  "summary": "40 verificações documentais PASS; zero findings abertos na versão V2.1 sob a precisão de framing acordada. BOC1–BOC4 estão fechados no desenho. Nenhum freeze efetivo, código diagnóstico, resultado de execução ou qualificação é aprovado por este parecer.",
+  "counts": {
+    "pass": 40,
+    "fail": 0,
+    "openFindings": 0,
+    "closedScopeConditions": 4
+  },
+  "reviewedProposal": {
+    "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+    "bytes": 108939,
+    "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99",
+    "revision": "V2.1",
+    "proposedPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json"
+  },
+  "predecessorV2": {
+    "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853",
+    "bytes": 107412,
+    "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214"
+  },
+  "predecessorV1": {
+    "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110",
+    "bytes": 18711,
+    "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa"
+  },
+  "documentaryInverses": {
+    "v21toV2": {
+      "blob": "584e0747c3efeea87b389eceac4dcc14a06be0d8",
+      "bytes": 35959,
+      "sha256": "d1248ea844f77cd8e44c5ae548fe57370ce4c87c0e4bda0394077d0fa9556f74"
+    },
+    "v2toV1": {
+      "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb",
+      "bytes": 121715,
+      "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67"
+    }
+  },
+  "priorIndependentReview": {
+    "blob": "2a732cdb24ff9e39893dac96ddf95174d2ec05d6",
+    "bytes": 34708,
+    "sha256": "921b4c1fde0364e5cde20179da06a43f42c03824cb5888a6be5526b313433c55",
+    "carrier": "98256d41c94ca52a33134ffad921245b8e1a7fc9",
+    "tree": "ac3f7aabc6511e5006536b921cf43cfb9279830e",
+    "result": "23 PASS; original core accepted with BOC1–BOC4 required before freeze/authorship.",
+    "reuse": "A confirmação independente do protocolo fechado e da API da rodada histórica, os 13 anchors e a leitura anterior das fontes foram preservados; não foi realizado novo fetch/hash de log bruto."
+  },
+  "historicalRuntime": {
+    "run": "48006937190",
+    "job": "147275333863",
+    "attempt": 1,
+    "qualification": "4c551242897d15f924d8e86353b4c72dc614ed54",
+    "tree": "82f632d3f6a37c4231479e981369c28a9385725b",
+    "source": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+    "conclusion": "failure",
+    "first": {
+      "stage": "SOURCE_ADMISSION",
+      "code": "TRACKED_FILE_MODE"
+    },
+    "producerCommands": [],
+    "producerNotRun": true,
+    "generatedReadmeAvailable": false,
+    "ownedCleanupReportedAndPreviouslyChecked": true,
+    "originalReadmeConfirmed": true,
+    "wholeCheckoutRestoration": false,
+    "secondary": [
+      "PRODUCER_STEP_NOT_SUCCESSFUL",
+      "COMMAND_TIMEOUT"
+    ],
+    "cause": "UNKNOWN",
+    "receipt": {
+      "blob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68",
+      "bytes": 8313,
+      "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821"
+    },
+    "rootReview": {
+      "blob": "b5e4d4a1e141974057f0dd6957b26fbe800e8bb3",
+      "bytes": 6390,
+      "sha256": "92008e8d482c73f91766ad7830405110ade1026b26db6f27dcf8349f2d958cb5"
+    },
+    "alreadyPublicClosedWire": {
+      "blob": "4daf7c36196f3aa703c0a46b163c70b36fcb041b",
+      "bytes": 11814,
+      "sha256": "5c39f1360137e924b556108ffcba9187f80dfaa36726e369fb5743a69c7a7821"
+    },
+    "evidenceRetention": "1b9ba8f821be55eb0cda915719bfc6d3ef031e9c",
+    "qualificationOrCauseChangedByThisReview": false
+  },
+  "methods": [
+    "Leitura integral da proposta V2 e do delta V2.1, como dados, via GitHub MCP.",
+    "Rehash independente de todos os corpos documentais finais em UTF-8, SHA-256 e Git blob.",
+    "Inversão determinística de JSON, preservando key order e LF, com validação de cada preimage e do corpo inteiro.",
+    "Mapeamento textual completo dos 113 usos de CONFIG no controller histórico em 19 funções; conferência do bloco original de predicate e das três paths futuras.",
+    "Análise de estados, FIRST, grafo, ownership, prazos e fallback sem executar código de produto ou helper.",
+    "Cálculo em JavaScript próprio de contagens/caps de schemas e frames; exemplos de largura não são observações reais e nenhum digest de operandos foi criado."
+  ],
+  "conditionResolution": [
+    {
+      "id": "BOC1",
+      "status": "CLOSED_DOCUMENTARILY",
+      "resolution": "R→F_obs com central+companion e F_obs→Q_obs com workflow único; pais/árvores/deltas exatos, CONFIG histórico intacto, OBS_CONFIG separado e dispatcher/grafo históricos dormentes.",
+      "concreteGateRemains": "Identidades reais de F, seu apêndice e companion são obrigatórias antes de autoria. Identidades de Q/source/plan e inversas são obrigatórias antes da admissão executável."
+    },
+    {
+      "id": "BOC2",
+      "status": "CLOSED_DOCUMENTARILY",
+      "resolution": "Parada imediatamente após o snapshot completo; tabela finita de resultados e exits/outcomes. NO_RECURRENCE descreve exclusivamente esse Q e nunca o produtor/admissão antiga/restauração."
+    },
+    {
+      "id": "BOC3",
+      "status": "CLOSED_DOCUMENTARILY_WITH_AGREED_FRAMING_PRECISION",
+      "resolution": "Objeto e lifecycle fechados, binding exato, FIRST e terminal independentes, partial/absence sem inferência; receipt-only e projetor estrito.",
+      "concreteGateRemains": "O apêndice do freeze deve fixar streams como array JSON de comprimento 1 conforme acordo abaixo, sem novo campo ou stream."
+    },
+    {
+      "id": "BOC4",
+      "status": "CLOSED_DOCUMENTARILY_IN_V21",
+      "resolution": "TEMP_AUTH/FULL_AUTH, tabela fixa de 51 entradas, inventário anterior à preparação longa, read-only depois, reserva D-15/D-5/D e fallback independente. Terminação de grupos autenticados agora tem guarda independente da validação de inventário/unlink."
+    }
+  ],
+  "additionalFindingClosed": {
+    "id": "BOC4-CHILD-ORDER",
+    "affectedVersion": {
+      "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853",
+      "bytes": 107412,
+      "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214"
+    },
+    "finding": "A ordem V2 revalidava inventário antes da tentativa de terminação, deixando ambíguo se um erro/timeout do inventário poderia pular um grupo cujo journal/processo já estivesse autenticado.",
+    "resolutionVersion": {
+      "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+      "bytes": 108939,
+      "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99"
+    },
+    "resolution": "V2.1 revalida TEMP_AUTH, executa child cleanup em guarda própria sob D-5 e executa unlink dependente de inventário em guarda separada. Cada erro é capturado sem sobrescrever FIRST nem conceder signalling/unlink não autorizado.",
+    "status": "CLOSED"
+  },
+  "agreedFreezeClarification": {
+    "topic": "BEGIN/END streams container",
+    "authorConfirmed": true,
+    "rootInformed": true,
+    "requiredInConcreteAppendix": true,
+    "exactMeaning": {
+      "streamsType": "array",
+      "length": 1,
+      "elementExactKeys": [
+        "name",
+        "bytes",
+        "sha256",
+        "parts"
+      ],
+      "elementName": "receipt",
+      "beginEndArraysAndDescriptor": "byte-equivalent",
+      "dataStream": "receipt"
+    },
+    "scope": "Clarifica o contêiner de um único descriptor já previsto; nenhum campo, enum, segundo stream, cap ou comportamento de execução é acrescentado. O corpo V2.1 permanece byte-idêntico."
+  },
+  "checks": [
+    {
+      "id": "BO21-01-historical-failure-preserved",
+      "status": "PASS",
+      "detail": "O fracasso histórico permanece SOURCE_ADMISSION/TRACKED_FILE_MODE, commands vazio, sem produtor e sem restauração global comprovada. O item, a cláusula e os operandos antigos permanecem desconhecidos.",
+      "evidence": "priorIndependentReview; historicalRuntime"
+    },
+    {
+      "id": "BO21-02-original-predicate",
+      "status": "PASS",
+      "detail": "O bloco original tem uma ocorrência exata de 162 bytes em V4. A proposta exige mover esse mesmo bloco, mesma indentação e curto-circuito, para um helper e provar a inversa inteira de 69339 bytes antes de aprovar fonte.",
+      "evidence": "predicateProof"
+    },
+    {
+      "id": "BO21-03-retained-operands-only",
+      "status": "PASS",
+      "detail": "A observação usa o info obtido pelo lstat existente e entry/mode/ordinal/tree já presentes em memória. Não acrescenta stat/open/readlink/Git/leitura ou hash da tupla observada. O novo preflight de grafo é uma admissão separada e explicitamente delimitada.",
+      "evidence": "proposal.prospectiveObservation; readScopeDistinction"
+    },
+    {
+      "id": "BO21-04-finite-operand-schema",
+      "status": "PASS",
+      "detail": "Tipo finito, S_IMODE 0..4095, nlink inteiro seguro 0..9007199254740991 e três booleans coerentes preservam os domínios; fora do schema falha, sem truncar ou inventar operandos.",
+      "evidence": "proposal.prospectiveObservation.observedOperands; recordAndFirstProtocol.observationValidation"
+    },
+    {
+      "id": "BO21-05-closed-locator",
+      "status": "PASS",
+      "detail": "O objeto não contém filename. Q-tree, ordinal na lista existente, blob e modo esperados permitem à raiz localizar a entrada somente em metadados imutáveis; não identificam o item perdido do run histórico.",
+      "evidence": "proposal.prospectiveObservation.locator"
+    },
+    {
+      "id": "BO21-06-first-before-observer",
+      "status": "PASS",
+      "detail": "O mesmo Failure original é capturado e record_failure é chamado antes de classificar, serializar, persistir ou limpar. O mesmo objeto Failure é relançado; falha do observador é secundária.",
+      "evidence": "proposal.prospectiveObservation.captureOrder"
+    },
+    {
+      "id": "BO21-07-bound-exclusive-records",
+      "status": "PASS",
+      "detail": "FIRST, objeto, status, lifecycle e terminal têm schemas, kinds, sequências e binding fechado a Q/run/attempt/plan/configs. FIRST/objeto/terminal são write-once e as folhas .next não contam como committed records.",
+      "evidence": "proposal.recordAndFirstProtocol"
+    },
+    {
+      "id": "BO21-08-no-missing-data-inference",
+      "status": "PASS",
+      "detail": "Ausência ou registro parcial não prova NOT_ENTERED, IO, inexistência da falha ou NO_RECURRENCE. UNKNOWN_OR_PARTIAL/UNAVAILABLE são estados explícitos; falhas de validação/projeção não fabricam um evento de persistência.",
+      "evidence": "proposal.recordAndFirstProtocol; proposal.exactStopAndOutcomes"
+    },
+    {
+      "id": "BO21-09-independent-primary-fallback",
+      "status": "PASS",
+      "detail": "FIRST válido e terminal completo são fontes independentes da mesma primeira causa; ambos precisam concordar. Conflito é integridade falha. Um null FIRST só é NONE_PROVEN para o main completo bem-sucedido sem conflito.",
+      "evidence": "proposal.recordAndFirstProtocol.freshFinalizerOrder"
+    },
+    {
+      "id": "BO21-10-exact-target-transitions",
+      "status": "PASS",
+      "detail": "TARGET_ENTERED é persistido antes do snapshot; SNAPSHOT_PASSED só após todos os checks dentro do prazo. Estado inicial ou snapshot parcial não equivale a resultado terminal completo.",
+      "evidence": "proposal.recordAndFirstProtocol.files; proposal.exactStopAndOutcomes.sequence"
+    },
+    {
+      "id": "BO21-11-limited-no-recurrence",
+      "status": "PASS",
+      "detail": "NO_RECURRENCE exige snapshot inteiro do Q novo, os 45 pins, ausência de FIRST/objeto/conflitos, main sucesso, finalizador normal sucesso e limpeza/protocolo completos. qualification continua NOT_QUALIFIED e sourceAdmissionPassed/producerPassed permanecem false.",
+      "evidence": "proposal.exactStopAndOutcomes; proposal.publicProtocol.rootProjector"
+    },
+    {
+      "id": "BO21-12-actual-runtime-outcomes",
+      "status": "PASS",
+      "detail": "Os outcomes reais de owner/assemble/main/finalizer e a conclusão do job são conferidos separadamente pela raiz. END e saída declarada não provam o futuro outcome do próprio finalizador; cancelamento/skip/kill não viram sucesso.",
+      "evidence": "proposal.exactStopAndOutcomes.ownOutcomeLimit; proposal.publicProtocol.rootProjector"
+    },
+    {
+      "id": "BO21-13-explicit-topology",
+      "status": "PASS",
+      "detail": "A nova cadeia proposta é R → F_obs → Q_obs, com pais únicos exatos. F contém duas mudanças documentais e Q uma adição de workflow; a história R/old freeze/Q V4 permanece literal, sem relaxar checks para mera ancestralidade.",
+      "evidence": "proposal.authorityAndTopology"
+    },
+    {
+      "id": "BO21-14-frozen-writers-and-preimage",
+      "status": "PASS",
+      "detail": "A central preserva exatamente o prefixo de 450640 bytes de R e recebe apêndice; o companion final fica no caminho v2 já declarado. As três futuras paths não sobrepõem os 45 sourceInputs nem o companion antigo.",
+      "evidence": "proposal.authorityAndTopology; predicateProof"
+    },
+    {
+      "id": "BO21-15-historical-config-identity",
+      "status": "PASS",
+      "detail": "O CONFIG histórico de 12758 bytes permanece byte-identical, incluindo 45 pins, 34 aliases, nomes históricos, comandos e limites. OBS_CONFIG é payload separado, com autoridade própria sem autorreferência de hash.",
+      "evidence": "proposal.configurationAndCallSites; predicateProof.originalConfig"
+    },
+    {
+      "id": "BO21-16-complete-config-reference-map",
+      "status": "PASS",
+      "detail": "Conferi todos os 113 acessos a CONFIG em 19 funções do controller V4; nenhum uso ficou fora do mapa. As novas funções têm seus pontos de leitura enumerados, e consumidores produtivos permanecem dormentes.",
+      "evidence": "configReferenceProof"
+    },
+    {
+      "id": "BO21-17-dormant-original-dispatch",
+      "status": "PASS",
+      "detail": "graph/run/finalize e consumidores produtivos antigos devem ser preservados e dormentes; wrapper usa __name__ backend_observe e chama apenas entrypoints diagnósticos explícitos. Não há rebinding falso de actual.head ou CONFIG.source/freeze.",
+      "evidence": "proposal.configurationAndCallSites; proposal.workflowAndMaterialization.executionNamespace"
+    },
+    {
+      "id": "BO21-18-stop-after-snapshot",
+      "status": "PASS",
+      "detail": "O ponto de parada é a contraparte do fim de run linha 789. Registry inverse, aliases posteriores, README separado/backup, toolchains, API, baseline/arm e comandos de write/check não são executados.",
+      "evidence": "proposal.exactStopAndOutcomes; original V4 run lines 784-815"
+    },
+    {
+      "id": "BO21-19-no-source-or-api-authority",
+      "status": "PASS",
+      "detail": "Controller/finalizer não recebem token, não têm novo acesso API e não podem escrever, chmod, truncar, restaurar ou publicar README/fonte. A existência de folha produtiva proibida é erro de integridade, nunca autorização de restore.",
+      "evidence": "proposal.configurationAndCallSites.tokenRule; proposal.ownershipPopulationAndFallback.finalizerAuthority"
+    },
+    {
+      "id": "BO21-20-pinned-setup-and-native-limits",
+      "status": "PASS",
+      "detail": "Checkout pinado, setup canônico intacto, Python/Bun/Node e frozen lock permanecem os históricos. Job 15 min e setup 7 min são tetos externos distintos; a proposta não promete que os 120 s nominais de overhead sejam um relógio global garantido.",
+      "evidence": "proposal.workflowAndMaterialization; schemaAndBudgetProof"
+    },
+    {
+      "id": "BO21-21-three-authenticated-payloads",
+      "status": "PASS",
+      "detail": "Plano fechado contém controller/config/observeConfig e parts; entre 3 e 32 partes de até 9000 bytes, nomes contíguos e população exata, hashes e payloads inteiros. Todos os futuros literals devem ficar estritamente abaixo de 17000 bytes.",
+      "evidence": "proposal.workflowAndMaterialization.plan"
+    },
+    {
+      "id": "BO21-22-global-inclusive-main-clock",
+      "status": "PASS",
+      "detail": "S nasce no bootstrap owner antes de imports/materialização; G=S+360 e B=G-60. Partes, montagem, grafo, metadata, snapshot e observação consomem B, sem reset por step/comando.",
+      "evidence": "proposal.budgets.origins"
+    },
+    {
+      "id": "BO21-23-bookkeeping-cannot-make-late-pass",
+      "status": "PASS",
+      "detail": "Bookkeeping é no máximo 3 s e dentro da reserva existente. O prazo ativo é checado antes de aceitar SNAPSHOT_PASSED; tempo reservado não converte conclusão tardia do alvo em sucesso.",
+      "evidence": "proposal.budgets; proposal.exactStopAndOutcomes.sequence"
+    },
+    {
+      "id": "BO21-24-local-finalizer-reserves",
+      "status": "PASS",
+      "detail": "O finalizador captura clock local antes dos imports; D=min(G,F_boot+55), preparação D-15, cleanup D-5 e projeção D dentro do step de 60 s. Não há own/state/payload read com permissão para consumir as reservas posteriores.",
+      "evidence": "proposal.budgets.origins"
+    },
+    {
+      "id": "BO21-25-fixed-population51",
+      "status": "PASS",
+      "detail": "A população normativa tem no máximo 51 entradas de raiz: quatro imutáveis, até 32 partes, sete runtime, sete .next e process-tmp. Folhas são 0600/nlink1/UID esperado, com caps fixos; diretórios são 0700.",
+      "evidence": "proposal.ownershipPopulationAndFallback.files; schemaAndBudgetProof"
+    },
+    {
+      "id": "BO21-26-temp-versus-full-auth",
+      "status": "PASS",
+      "detail": "TEMP_AUTH autentica diretório/owner/plano inline e permite somente cleanup de folhas conhecidas, inclusive materialização parcial. FULL_AUTH adiciona três payloads/hash/schema e é obrigatório para executar controller ou confiar em FIRST/objeto.",
+      "evidence": "proposal.ownershipPopulationAndFallback.authenticationLevels"
+    },
+    {
+      "id": "BO21-27-early-read-only-inventory",
+      "status": "PASS",
+      "detail": "Inventário limitado precede payload/state verification longa; preparação posterior é read-only, preservando as identidades. Inventário incompleto não autoriza cleanup-complete nem remoção recursiva; desconhecidos e owner são preservados.",
+      "evidence": "proposal.ownershipPopulationAndFallback.earlyInventory"
+    },
+    {
+      "id": "BO21-28-independent-child-cleanup",
+      "status": "PASS",
+      "detail": "V2.1 fecha a ambiguidade encontrada: após revalidar TEMP_AUTH, terminação do journal autenticado ocorre em guarda independente sob D-5, mesmo se inventário/preparação falhou. Unlink tem guarda própria dependente de inventário; nenhuma das duas cria autoridade para a outra.",
+      "evidence": "proposal.ownershipPopulationAndFallback.cleanupOrder; proposal.ownershipPopulationAndFallback.fallback.independentCleanupGuards"
+    },
+    {
+      "id": "BO21-29-no-unowned-signalling",
+      "status": "PASS",
+      "detail": "Somente journal válido no contexto autenticado e PID/start/PGID/SID reais conferidos podem autorizar TERM/KILL. Journal faltante/parcial, PID reuse ou identidade estrangeira são UNVERIFIED, sem sinais arbitrários.",
+      "evidence": "proposal.ownershipPopulationAndFallback.children"
+    },
+    {
+      "id": "BO21-30-owner-last-and-residual",
+      "status": "PASS",
+      "detail": "Remoção é plana e por nomes fixos revalidados; process-tmp precisa estar vazio. Owner é removido por último apenas após população residual e cleanup de filhos positivos; cada faceta tem estado público independente.",
+      "evidence": "proposal.ownershipPopulationAndFallback.cleanupOrder"
+    },
+    {
+      "id": "BO21-31-independent-fallback-fails-closed",
+      "status": "PASS",
+      "detail": "Fallback existe antes de TEMP_AUTH, usa os mesmos D/caps/população e não recompila fonte para inventar autoridade. Sem FULL_AUTH não aceita records; nunca emite NO_RECURRENCE. Após owner removido, falha de projeção não recria ownership nem repete cleanup.",
+      "evidence": "proposal.ownershipPopulationAndFallback.fallback"
+    },
+    {
+      "id": "BO21-32-single-closed-object",
+      "status": "PASS",
+      "detail": "No máximo um objeto de 12 chaves e 1024 bytes; validação cruza kind/booleans/nlink/permissão/tree/ordinal/modo/blob e exige a falha original comprovada e status OBSERVED. Objeto parcial não vira nova tentativa.",
+      "evidence": "proposal.prospectiveObservation; proposal.recordAndFirstProtocol.observationValidation"
+    },
+    {
+      "id": "BO21-33-receipt-only-protocol",
+      "status": "PASS",
+      "detail": "O novo protocolo publica somente receipt de até 8192 bytes, no máximo dois DATA e quatro frames totais. Não adiciona stream README, logs ou segunda observação; o protocolo V4 permanece intacto.",
+      "evidence": "proposal.publicProtocol"
+    },
+    {
+      "id": "BO21-34-strict-projector-binding",
+      "status": "PASS",
+      "detail": "O projetor exige JSON/base64 canônicos, schemas exatos, ordem/contagem, bytes/digest do receipt fechado, binding a Q/F/R e outcomes reais. A interpretação acordada de streams é array de comprimento exatamente 1, fixada no futuro apêndice.",
+      "evidence": "proposal.publicProtocol.rootProjector; agreedFreezeClarification"
+    },
+    {
+      "id": "BO21-35-public-data-minimization",
+      "status": "PASS",
+      "detail": "O objeto e receipt não publicam filename arbitrário, PID/UID/inode/device, bytes de fonte, ambiente, texto/stack de erro, stdout/stderr ou novo digest de operandos/logs privados. Paths fixos do workflow são apenas metadados públicos.",
+      "evidence": "proposal.prospectiveObservation.forbiddenPublicData; proposal.publicProtocol.framing.digestLimit"
+    },
+    {
+      "id": "BO21-36-documentary-inverse-chain",
+      "status": "PASS",
+      "detail": "As quatro operações V2.1→V2 e as 22 operações V2→V1 validam os preimages exatos e recuperam todos os corpos originais byte a byte; nenhuma dessas inversas executa fonte ou produz um freeze.",
+      "evidence": "deltaProof; inverseV2Proof"
+    },
+    {
+      "id": "BO21-37-restricted-v21-delta",
+      "status": "PASS",
+      "detail": "V2.1 altera semanticamente somente a ordem de cleanup e as guardas independentes do fallback. O restante do delta é metadata de revisão/inversa; os outros 22 campos principais existentes permanecem iguais.",
+      "evidence": "deltaProof"
+    },
+    {
+      "id": "BO21-38-caps-arithmetic",
+      "status": "PASS",
+      "detail": "Amostragem larga apenas de schema cabe nos caps: objeto com LF 380 bytes, receipt de tamanho conservador 3589 bytes; envelope de 8192 bytes exige no máximo 12902 bytes de wire e DATA de 5546 bytes. A tabela fixa soma 51 entradas e os limites históricos são exatos.",
+      "evidence": "schemaAndBudgetProof"
+    },
+    {
+      "id": "BO21-39-documentary-only",
+      "status": "PASS",
+      "detail": "Nenhum controlador, workflow, hook, OBS_CONFIG ou freeze novo foi criado por esta revisão. Não houve ref/run, execução do setup/helper/produto, observação inventada ou hashing de log bruto.",
+      "evidence": "performed; methods"
+    },
+    {
+      "id": "BO21-40-next-concrete-gates",
+      "status": "PASS",
+      "detail": "A aprovação é somente do escopo documental. F concreto com prefixo/apêndice/companion e inversa ainda precisa de review; depois Q/source/wrapper/projector/payloads precisam de review completo e admissão própria antes de qualquer ref/run.",
+      "evidence": "futureConcreteGates"
+    }
+  ],
+  "predicateProof": {
+    "originalController": {
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    "originalConfig": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "originalPredicate": {
+      "occurrences": 1,
+      "firstLine": 481,
+      "utf8Start": 20392,
+      "utf8Bytes": 162,
+      "sha256": "5f524454f9e7dc7a63d0ef194980c12af37f0beb30b227a6ab83008349550b45",
+      "shortCircuitAndOriginalModeBranchUnchangedByNorm": true
+    },
+    "sourceInputs": 45,
+    "workspaceAliases": 34,
+    "proposedPaths": [
+      "docs/architecture/modularity-contracts.md",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+      ".github/workflows/modular-backend-observe.yml"
+    ],
+    "pathOverlap": [],
+    "newMetadataReadScope": "New graph/scope admission is separately explicit; zero-new-read applies to observer use of retained info/entry, not to the entire new diagnostic wrapper.",
+    "futureSourceProofRequired": true
+  },
+  "configReferenceProof": {
+    "historicalController": {
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    "actualReadSites": [
+      {
+        "function": "own",
+        "line": 233
+      },
+      {
+        "function": "own",
+        "line": 234
+      },
+      {
+        "function": "own",
+        "line": 235
+      },
+      {
+        "function": "own",
+        "line": 236
+      },
+      {
+        "function": "own",
+        "line": 237
+      },
+      {
+        "function": "execute",
+        "line": 329
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 514
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 515
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 520
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 525
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 533
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 535
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 536
+      },
+      {
+        "function": "checkout_snapshot",
+        "line": 539
+      },
+      {
+        "function": "metadata_equal",
+        "line": 563
+      },
+      {
+        "function": "graph",
+        "line": 569
+      },
+      {
+        "function": "graph",
+        "line": 571
+      },
+      {
+        "function": "graph",
+        "line": 572
+      },
+      {
+        "function": "graph",
+        "line": 574
+      },
+      {
+        "function": "graph",
+        "line": 576
+      },
+      {
+        "function": "graph",
+        "line": 578
+      },
+      {
+        "function": "graph",
+        "line": 580
+      },
+      {
+        "function": "graph",
+        "line": 581
+      },
+      {
+        "function": "graph",
+        "line": 582
+      },
+      {
+        "function": "graph",
+        "line": 583
+      },
+      {
+        "function": "api_get",
+        "line": 594
+      },
+      {
+        "function": "api_get",
+        "line": 600
+      },
+      {
+        "function": "api_get",
+        "line": 601
+      },
+      {
+        "function": "api_get",
+        "line": 604
+      },
+      {
+        "function": "api_get",
+        "line": 605
+      },
+      {
+        "function": "api_identity",
+        "line": 616
+      },
+      {
+        "function": "api_identity",
+        "line": 617
+      },
+      {
+        "function": "api_identity",
+        "line": 621
+      },
+      {
+        "function": "api_identity",
+        "line": 623
+      },
+      {
+        "function": "api_identity",
+        "line": 624
+      },
+      {
+        "function": "api_identity",
+        "line": 625
+      },
+      {
+        "function": "api_identity",
+        "line": 631
+      },
+      {
+        "function": "api_identity",
+        "line": 632
+      },
+      {
+        "function": "api_identity",
+        "line": 634
+      },
+      {
+        "function": "api_identity",
+        "line": 635
+      },
+      {
+        "function": "api_identity",
+        "line": 639
+      },
+      {
+        "function": "api_identity",
+        "line": 648
+      },
+      {
+        "function": "api_identity",
+        "line": 650
+      },
+      {
+        "function": "api_identity",
+        "line": 651
+      },
+      {
+        "function": "api_identity",
+        "line": 652
+      },
+      {
+        "function": "registry_inverse",
+        "line": 655
+      },
+      {
+        "function": "registry_inverse",
+        "line": 656
+      },
+      {
+        "function": "registry_inverse",
+        "line": 658
+      },
+      {
+        "function": "registry_inverse",
+        "line": 660
+      },
+      {
+        "function": "registry_inverse",
+        "line": 661
+      },
+      {
+        "function": "registry_inverse",
+        "line": 663
+      },
+      {
+        "function": "readme_inverse",
+        "line": 667
+      },
+      {
+        "function": "readme_inverse",
+        "line": 668
+      },
+      {
+        "function": "readme_inverse",
+        "line": 669
+      },
+      {
+        "function": "readme_inverse",
+        "line": 670
+      },
+      {
+        "function": "readme_inverse",
+        "line": 677
+      },
+      {
+        "function": "toolchains",
+        "line": 688
+      },
+      {
+        "function": "toolchains",
+        "line": 690
+      },
+      {
+        "function": "check_commands",
+        "line": 712
+      },
+      {
+        "function": "commands_pass",
+        "line": 719
+      },
+      {
+        "function": "check_state",
+        "line": 739
+      },
+      {
+        "function": "check_state",
+        "line": 740
+      },
+      {
+        "function": "check_state",
+        "line": 741
+      },
+      {
+        "function": "check_state",
+        "line": 745
+      },
+      {
+        "function": "check_state",
+        "line": 746
+      },
+      {
+        "function": "arm_record",
+        "line": 754
+      },
+      {
+        "function": "run",
+        "line": 777
+      },
+      {
+        "function": "run",
+        "line": 778
+      },
+      {
+        "function": "run",
+        "line": 779
+      },
+      {
+        "function": "run",
+        "line": 782
+      },
+      {
+        "function": "run",
+        "line": 794
+      },
+      {
+        "function": "run",
+        "line": 796
+      },
+      {
+        "function": "run",
+        "line": 797
+      },
+      {
+        "function": "run",
+        "line": 804
+      },
+      {
+        "function": "run",
+        "line": 812
+      },
+      {
+        "function": "run",
+        "line": 815
+      },
+      {
+        "function": "run",
+        "line": 817
+      },
+      {
+        "function": "run",
+        "line": 827
+      },
+      {
+        "function": "run",
+        "line": 829
+      },
+      {
+        "function": "run",
+        "line": 844
+      },
+      {
+        "function": "run",
+        "line": 849
+      },
+      {
+        "function": "run",
+        "line": 850
+      },
+      {
+        "function": "check_baseline",
+        "line": 873
+      },
+      {
+        "function": "check_baseline",
+        "line": 880
+      },
+      {
+        "function": "check_baseline",
+        "line": 891
+      },
+      {
+        "function": "restore_readme",
+        "line": 896
+      },
+      {
+        "function": "restore_readme",
+        "line": 897
+      },
+      {
+        "function": "restore_readme",
+        "line": 917
+      },
+      {
+        "function": "emit",
+        "line": 989
+      },
+      {
+        "function": "emit",
+        "line": 991
+      },
+      {
+        "function": "emit",
+        "line": 996
+      },
+      {
+        "function": "emit",
+        "line": 998
+      },
+      {
+        "function": "emit",
+        "line": 1001
+      },
+      {
+        "function": "emit",
+        "line": 1003
+      },
+      {
+        "function": "finalize",
+        "line": 1106
+      },
+      {
+        "function": "finalize",
+        "line": 1117
+      },
+      {
+        "function": "finalize",
+        "line": 1118
+      },
+      {
+        "function": "finalize",
+        "line": 1121
+      },
+      {
+        "function": "finalize",
+        "line": 1130
+      },
+      {
+        "function": "finalize",
+        "line": 1132
+      },
+      {
+        "function": "finalize",
+        "line": 1144
+      },
+      {
+        "function": "finalize",
+        "line": 1191
+      },
+      {
+        "function": "finalize",
+        "line": 1193
+      },
+      {
+        "function": "finalize",
+        "line": 1194
+      },
+      {
+        "function": "finalize",
+        "line": 1230
+      },
+      {
+        "function": "finalize",
+        "line": 1232
+      },
+      {
+        "function": "finalize",
+        "line": 1233
+      },
+      {
+        "function": "finalize",
+        "line": 1236
+      },
+      {
+        "function": "finalize",
+        "line": 1237
+      },
+      {
+        "function": "finalize",
+        "line": 1240
+      },
+      {
+        "function": "finalize",
+        "line": 1243
+      },
+      {
+        "function": "finalize",
+        "line": 1245
+      },
+      {
+        "function": "finalize",
+        "line": 1250
+      }
+    ],
+    "mapExact": true,
+    "functions": 19,
+    "count": 113
+  },
+  "deltaProof": {
+    "proposal": {
+      "blob": "f0f1370fb1d6a56d01cd554b512f7edfd1941998",
+      "bytes": 108939,
+      "sha256": "f4081080260a6c886a235e773f91d71364951ce8e60d2211c1a304aa0f651c99"
+    },
+    "inverse": {
+      "blob": "584e0747c3efeea87b389eceac4dcc14a06be0d8",
+      "bytes": 35959,
+      "sha256": "d1248ea844f77cd8e44c5ae548fe57370ce4c87c0e4bda0394077d0fa9556f74"
+    },
+    "operationCount": 4,
+    "wholeV2Exact": true,
+    "wholeV1ChainExact": true,
+    "changedExistingTopLevel": [
+      "futureInverseRequirements",
+      "ownershipPopulationAndFallback"
+    ],
+    "unchangedExistingTopLevel": [
+      "schemaVersion",
+      "kind",
+      "status",
+      "repository",
+      "proposedDocumentPath",
+      "immutableSources",
+      "runtimeReportFromRoot",
+      "sourceFindings",
+      "conclusion",
+      "prospectiveObservation",
+      "performed",
+      "predecessor",
+      "documentaryReview",
+      "authorityAndTopology",
+      "configurationAndCallSites",
+      "workflowAndMaterialization",
+      "exactStopAndOutcomes",
+      "recordAndFirstProtocol",
+      "budgets",
+      "publicProtocol",
+      "conditionsAddressed",
+      "staticDocumentChecks"
+    ],
+    "addedTopLevel": [
+      "revision",
+      "previousRevision"
+    ],
+    "ownerChanges": [
+      "cleanupOrder",
+      "fallback"
+    ],
+    "fallbackChanges": [
+      "independentCleanupGuards"
+    ]
+  },
+  "inverseV2Proof": {
+    "proposal": {
+      "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853",
+      "bytes": 107412,
+      "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214"
+    },
+    "inverse": {
+      "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb",
+      "bytes": 121715,
+      "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67"
+    },
+    "operations": [
+      {
+        "index": 0,
+        "op": "replace",
+        "path": "/schemaVersion",
+        "exactBefore": true
+      },
+      {
+        "index": 1,
+        "op": "replace",
+        "path": "/kind",
+        "exactBefore": true
+      },
+      {
+        "index": 2,
+        "op": "replace",
+        "path": "/status",
+        "exactBefore": true
+      },
+      {
+        "index": 3,
+        "op": "replace",
+        "path": "/proposedDocumentPath",
+        "exactBefore": true
+      },
+      {
+        "index": 4,
+        "op": "replace",
+        "path": "/immutableSources",
+        "exactBefore": true
+      },
+      {
+        "index": 5,
+        "op": "replace",
+        "path": "/runtimeReportFromRoot",
+        "exactBefore": true
+      },
+      {
+        "index": 6,
+        "op": "replace",
+        "path": "/conclusion",
+        "exactBefore": true
+      },
+      {
+        "index": 7,
+        "op": "replace",
+        "path": "/prospectiveObservation",
+        "exactBefore": true
+      },
+      {
+        "index": 8,
+        "op": "replace",
+        "path": "/futureInverseRequirements",
+        "exactBefore": true
+      },
+      {
+        "index": 9,
+        "op": "replace",
+        "path": "/performed",
+        "exactBefore": true
+      },
+      {
+        "index": 10,
+        "op": "remove",
+        "path": "/predecessor",
+        "exactBefore": true
+      },
+      {
+        "index": 11,
+        "op": "remove",
+        "path": "/documentaryReview",
+        "exactBefore": true
+      },
+      {
+        "index": 12,
+        "op": "remove",
+        "path": "/authorityAndTopology",
+        "exactBefore": true
+      },
+      {
+        "index": 13,
+        "op": "remove",
+        "path": "/configurationAndCallSites",
+        "exactBefore": true
+      },
+      {
+        "index": 14,
+        "op": "remove",
+        "path": "/workflowAndMaterialization",
+        "exactBefore": true
+      },
+      {
+        "index": 15,
+        "op": "remove",
+        "path": "/exactStopAndOutcomes",
+        "exactBefore": true
+      },
+      {
+        "index": 16,
+        "op": "remove",
+        "path": "/recordAndFirstProtocol",
+        "exactBefore": true
+      },
+      {
+        "index": 17,
+        "op": "remove",
+        "path": "/ownershipPopulationAndFallback",
+        "exactBefore": true
+      },
+      {
+        "index": 18,
+        "op": "remove",
+        "path": "/budgets",
+        "exactBefore": true
+      },
+      {
+        "index": 19,
+        "op": "remove",
+        "path": "/publicProtocol",
+        "exactBefore": true
+      },
+      {
+        "index": 20,
+        "op": "remove",
+        "path": "/conditionsAddressed",
+        "exactBefore": true
+      },
+      {
+        "index": 21,
+        "op": "remove",
+        "path": "/staticDocumentChecks",
+        "exactBefore": true
+      }
+    ],
+    "restored": {
+      "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110",
+      "bytes": 18711,
+      "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa"
+    },
+    "entireV1BodyExact": true
+  },
+  "schemaAndBudgetProof": {
+    "method": "Metadata-only maximum-width schema shape; no observed operand, runtime record or private-value digest created",
+    "objectCanonicalBytesWithLF": 380,
+    "conservativeReceiptShapeBytesWithLF": 3589,
+    "maximumDataFrameBytes": 5546,
+    "beginFrameBytes": 906,
+    "endFrameBytes": 904,
+    "maximumWireBytesFor8192ByteReceipt": 12902,
+    "allCapsFit": true,
+    "rootPopulationMaximum": 51,
+    "historicalLimitsExact": true,
+    "oldConfigBytesUnchanged": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "newPathsDisjointFrom45PinsAndOldCompanion": true,
+    "setupPlusGlobal": 780,
+    "externalJobSeconds": 900,
+    "nominalExternalOverheadSeconds": 120,
+    "externalOverheadIsNotAGuarantee": true
+  },
+  "readScopeDistinction": "Zero novas leituras significa zero novas leituras dos operandos no hook de observação. A proposta declara separadamente os reads normativos do novo grafo F/Q e metadata anterior ao alvo, todos antes do snapshot e sem API. Não se afirma que todo o workflow diagnóstico faz zero leituras.",
+  "futureTopology": {
+    "source": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "historicalFreeze": {
+      "commit": "2b1da80085f251ba16620dede884cd039426b825",
+      "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+      "parent": "d3e187fdefdd672e3830d716161f477359ccde34",
+      "companion": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "bytes": 18482,
+        "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+      }
+    },
+    "proposedFreeze": {
+      "commit": null,
+      "tree": null,
+      "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "writers": [
+        {
+          "status": "M",
+          "mode": "100644",
+          "path": "docs/architecture/modularity-contracts.md",
+          "preimage": {
+            "bytes": 450640,
+            "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+            "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c"
+          },
+          "rule": "Preserve the complete existing 450640-byte prefix; append only the reviewed Backend observation decision with this companion's exact identity. Root must retain the exact appended bytes and inverse."
+        },
+        {
+          "status": "A",
+          "mode": "100644",
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-backend-admission-observation-v2.json",
+          "rule": "Exactly this reviewed V2 body as companion, unless a separately reviewed documentary revision supersedes it before freeze. Verify absence at R. No executable payload or executable source is added to F_obs."
+        }
+      ]
+    },
+    "proposedQualification": {
+      "commit": null,
+      "tree": null,
+      "soleParent": "F_obs",
+      "writers": [
+        {
+          "status": "A",
+          "mode": "100644",
+          "path": ".github/workflows/modular-backend-observe.yml",
+          "rule": "The sole Q_obs writer; verify absence at F_obs. All controller/config/OBS_CONFIG/parts are inline authenticated payloads materialized only in owned TEMP, not extra tracked files."
+        }
+      ],
+      "branch": "modular-backend-observe",
+      "event": "push"
+    },
+    "unknownsAreNotWildcards": true,
+    "noAncestorOnlySubstitution": true
+  },
+  "acceptedLimits": [
+    "O run histórico não contém a entrada e os operandos necessários para identificar a causa. A futura observação é sobre outro Q; nem recorrência nem não recorrência reconstroem o item antigo.",
+    "O predicate continua uma conjunção; booleans calculados depois da rejeição classificam campos retidos, sem alegar que cada cláusula original chegou a executar antes da falha.",
+    "A memória FIRST pode ser perdida por hard kill antes de um record committed; UNAVAILABLE é obrigatório quando não existe prova persistida válida.",
+    "TEMP_AUTH não autentica payload inválido ou record. Materialização parcial pode permitir cleanup seguro de folhas fixas, mas nunca execução, aceitação de FIRST/objeto ou resultado positivo.",
+    "Inventário parcial/unknown não permite claim de remoção completa. Terminação requer journal e processo autenticáveis; journal parcial ou PID reuse não concede autoridade.",
+    "Os tetos locais/globais não garantem tempo útil depois de atraso externo, kill ou global já vencido. Não há empréstimo de prazo ou promessa de cleanup universal.",
+    "O novo finalizador não repete graph/checkout/Git metadata nem restaura README. Limpeza de TEMP e um snapshot positivo não equivalem a validação final de checkout ou restauração histórica.",
+    "A proposta está documentalmente aprovada, mas sua implementação futura ainda não existe nem foi validada. Os nulls de F/Q nunca são valores permissivos."
+  ],
+  "futureConcreteGates": [
+    "Reter proposta V2.1 e ambas as inversas com estas identidades.",
+    "Criar F_obs como filho único de R, somente central append e companion V2.1; incluir a precisão de streams no apêndice; conferir prefixo450640, ausência anterior do companion, modos e árvore/inversa completa.",
+    "Obter revisão independente do F concreto antes de controller, OBS_CONFIG ou workflow novo.",
+    "Autorar Q filho único F com somente workflow; provar a preservação do predicate/consumidores históricos, todas as diferenças de wrapper e CONFIG byte-exato, e as inversas inteiras de controller, plano/templates e árvores.",
+    "Rever entrypoints/dormancy, FIRST-before-IO, todos os schemas/estados/população, ambas as rotas de cleanup, clocks desde bootstrap, prova literal<17000 e projetor fechado.",
+    "Reter o Q exato e as revisões antes de qualquer decisão de ref/run. Avaliar API/outcomes/protocolo/cleanup runtime separadamente; não reexecutar o Q V4 original."
+  ],
+  "performed": {
+    "documentaryReviewOnly": true,
+    "proposalBodiesReadAndRehashed": true,
+    "inverseBodiesReadAndRehashed": true,
+    "existingCodeReadAsData": true,
+    "ownMetadataJavaScriptOnly": true,
+    "sourceAuthored": false,
+    "freezeCreated": false,
+    "refsCreated": false,
+    "runsStarted": false,
+    "productOrHelperExecuted": false,
+    "hostProbed": false,
+    "rawRuntimeLogsReadStoredOrHashed": false,
+    "observedOperandsInvented": false,
+    "publicPrivateDataAdded": false
+  },
+  "outcome": {
+    "scopeApproved": true,
+    "concreteFreezeApproved": false,
+    "sourceApproved": false,
+    "runAuthorizedByThisReview": false,
+    "productQualified": false,
+    "openFindings": []
+  }
+}

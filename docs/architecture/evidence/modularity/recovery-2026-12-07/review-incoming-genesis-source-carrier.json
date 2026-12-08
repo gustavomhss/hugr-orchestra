@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-exact-source-carrier-review",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "frangonildo",
+  "reviewer": "/root/finish_a45_a46",
+  "status": "APPROVED_EXACT_SOURCE_CARRIER",
+  "runtimeStatus": "NOT_RUN",
+  "openFindings": [],
+  "scope": "Concrete Genesis source carrier after the approved documentary freeze",
+  "priorReview": {
+    "blob": "3dc5d12aa5f00e736baf789c39148560b10de71b",
+    "sha256": "f8c88d9a6e8ec201f45d72a495536e5a4ccb72b4894b02c73ebac4e8046c3ba0",
+    "bytes": 69566,
+    "carrier": "9b5e4308d42c064b3f9a2848fe84a6de771bbfea",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-genesis-project-selection-freeze.json",
+    "checks": 46,
+    "status": "APPROVED_FOR_EXACT_SOURCE_CARRIER",
+    "preserved": true,
+    "superseded": false
+  },
+  "sourceCarrier": {
+    "commit": "b9ede585364f331a5dad160b5573205d2096d677",
+    "tree": "fc89851112e65d77875c4d36d25d5690e9004415",
+    "orderedParents": [
+      "13df55dbaeb8f86b95438d7a9ef8840b5dfff829"
+    ],
+    "message": "fix(atlas): retain incoming Genesis project selection",
+    "exactlyTwoWriters": true,
+    "files": [
+      {
+        "path": "packages/core/src/atlas-genesis.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "bytes": 6007,
+        "sha256": "4891e152598a88cd6a3bb3c86dbf9a8983d6128ffceb9fab916fac88701c91ce"
+      },
+      {
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "bytes": 3280,
+        "sha256": "f677412dc761d4c5f3cfb651d75914674c1c1de822199b5d074cd599db6374bf"
+      }
+    ]
+  },
+  "authority": {
+    "freeze": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+    "freezeTree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+    "freezeSoleParent": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "central": {
+      "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+      "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412",
+      "bytes": 457540
+    },
+    "companion": {
+      "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+      "sha256": "dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2",
+      "bytes": 16665
+    },
+    "instructions": {
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "priorCompleteReadingPreserved": true
+    }
+  },
+  "incoming": {
+    "commit": "41719f974faa72531e08caffb08496f024b1f189",
+    "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+    "soleParent": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+    "exactPostimages": true,
+    "finalCompositionMustPreserveCommitAncestry": true,
+    "copyingSourceBlobsDoesNotEstablishThatAncestry": true
+  },
+  "completeInverse": {
+    "status": "PASS",
+    "recoveredFreezeRoot": "7dc4afcea05e1acd670cd71caf565b792653b975",
+    "fiveAffectedTrees": [
+      {
+        "directory": "packages/core/src",
+        "from": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+        "to": "962d57e6588fb5271be422caed223d23ca1472cb",
+        "entriesBeforeInverse": 235,
+        "entriesAfterInverse": 235,
+        "changeEntries": {
+          "atlas-genesis.ts": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e"
+        },
+        "removeEntries": [],
+        "entireTreeHash": "962d57e6588fb5271be422caed223d23ca1472cb"
+      },
+      {
+        "directory": "packages/core/test",
+        "from": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+        "to": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+        "entriesBeforeInverse": 544,
+        "entriesAfterInverse": 543,
+        "changeEntries": {},
+        "removeEntries": [
+          "atlas-genesis-configuration.test.ts"
+        ],
+        "entireTreeHash": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+      },
+      {
+        "directory": "packages/core",
+        "from": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+        "to": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+        "entriesBeforeInverse": 11,
+        "entriesAfterInverse": 11,
+        "changeEntries": {
+          "src": "962d57e6588fb5271be422caed223d23ca1472cb",
+          "test": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+        },
+        "removeEntries": [],
+        "entireTreeHash": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+      },
+      {
+        "directory": "packages",
+        "from": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+        "to": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+        "entriesBeforeInverse": 15,
+        "entriesAfterInverse": 15,
+        "changeEntries": {
+          "core": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+        },
+        "removeEntries": [],
+        "entireTreeHash": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+      },
+      {
+        "directory": ".",
+        "from": "fc89851112e65d77875c4d36d25d5690e9004415",
+        "to": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "entriesBeforeInverse": 45,
+        "entriesAfterInverse": 45,
+        "changeEntries": {
+          "packages": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+        },
+        "removeEntries": [],
+        "entireTreeHash": "7dc4afcea05e1acd670cd71caf565b792653b975"
+      }
+    ],
+    "source": {
+      "preimageBlob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+      "preimageBytes": 5311,
+      "preimageSha256": "0084e46e32f0424d9753e277647947b83b107a6c89dc70dab92b12c21998c96b",
+      "wholePostimageReadBack": true,
+      "reverseFourHunksExact": true,
+      "hunksFromPriorReview": [
+        {
+          "oldStart": 7,
+          "oldCount": 7,
+          "newStart": 7,
+          "newCount": 7,
+          "oldLines": [
+            "  AtlasGenesisKnowledge,",
+            "  AtlasGenesisKnowledgeResult,",
+            "} from \"@orchestra/schema/atlas-screen\"",
+            "import { Effect, Option, Schema } from \"effect\"",
+            "import { ChildProcess } from \"effect/unstable/process\"",
+            "import { Unavailable } from \"./atlas\"",
+            "import { Flag } from \"./flag/flag\""
+          ],
+          "newLines": [
+            "  AtlasGenesisKnowledge,",
+            "  AtlasGenesisKnowledgeResult,",
+            "} from \"@orchestra/schema/atlas-screen\"",
+            "import { Effect, Schema } from \"effect\"",
+            "import { ChildProcess } from \"effect/unstable/process\"",
+            "import { Unavailable } from \"./atlas\"",
+            "import { Flag } from \"./flag/flag\""
+          ]
+        },
+        {
+          "oldStart": 21,
+          "oldCount": 6,
+          "newStart": 21,
+          "newCount": 13,
+          "oldLines": [
+            "  executable: AbsolutePath,",
+            "  request: AbsolutePath,",
+            "})",
+            "",
+            "const Generation = Schema.Struct({",
+            "  kind: Schema.Literal(\"generation\"),"
+          ],
+          "newLines": [
+            "  executable: AbsolutePath,",
+            "  request: AbsolutePath,",
+            "})",
+            "type GenesisConfiguration = typeof Configuration.Type",
+            "",
+            "const ConfigurationRegistry = Schema.Struct({",
+            "  schema: Schema.Literal(\"orchestra-atlas-genesis-registry/v1\"),",
+            "  projects: Schema.Array(Configuration).check(Schema.isMaxLength(64)),",
+            "})",
+            "const ConfigurationFile = Schema.Union([Configuration, ConfigurationRegistry])",
+            "",
+            "const Generation = Schema.Struct({",
+            "  kind: Schema.Literal(\"generation\"),"
+          ]
+        },
+        {
+          "oldStart": 34,
+          "oldCount": 27,
+          "newStart": 41,
+          "newCount": 36,
+          "oldLines": [
+            "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+            "})",
+            "",
+            "const decodeProject = Schema.decodeUnknownOption(Schema.Struct({ project: AbsolutePath }))",
+            "const decodeConfiguration = Schema.decodeUnknownEffect(Configuration)",
+            "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+            "",
+            "const configurationForProject = Effect.fn(\"Atlas.genesisConfiguration\")(function* (project: string) {",
+            "  const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG",
+            "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+            "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+            "  const candidate = Option.getOrUndefined(decodeProject(raw))",
+            "  if (!candidate) return undefined",
+            "  const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))",
+            "  if (!configuredProject) return undefined",
+            "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+            "  if (configuredProject !== requestedProject) return undefined",
+            "  return yield* decodeConfiguration(raw).pipe(",
+            "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+            "  )",
+            "})",
+            "",
+            "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+            "  configuration: typeof Configuration.Type,",
+            "  processes: AppProcess.Interface,",
+            ") {",
+            "  const executable = basename(configuration.executable)"
+          ],
+          "newLines": [
+            "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+            "})",
+            "",
+            "const decodeConfigurationFile = Schema.decodeUnknownEffect(ConfigurationFile)",
+            "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+            "",
+            "export const resolveAtlasGenesisConfiguration = Effect.fn(\"Atlas.genesisConfiguration\")(function* (",
+            "  project: string,",
+            "  configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG,",
+            ") {",
+            "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+            "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+            "  if (raw === undefined) return undefined",
+            "  const decoded = yield* decodeConfigurationFile(raw).pipe(",
+            "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+            "  )",
+            "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+            "  if (!requestedProject) return undefined",
+            "  const configurations: ReadonlyArray<GenesisConfiguration> = \"projects\" in decoded ? decoded.projects : [decoded]",
+            "  const resolved = yield* Effect.forEach(configurations, (configuration: GenesisConfiguration) =>",
+            "    Effect.promise(() => realpath(configuration.project)",
+            "      .then((configuredProject) => ({ configuredProject, configuration }))",
+            "      .catch(() => undefined)),",
+            "  )",
+            "  const matches = resolved.filter((candidate) => candidate?.configuredProject === requestedProject)",
+            "  if (matches.length > 1) {",
+            "    return yield* new Unavailable({ message: \"Genesis reader configuration selects the project more than once\" })",
+            "  }",
+            "  return matches[0]?.configuration",
+            "})",
+            "",
+            "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+            "  configuration: GenesisConfiguration,",
+            "  processes: AppProcess.Interface,",
+            ") {",
+            "  const executable = basename(configuration.executable)"
+          ]
+        },
+        {
+          "oldStart": 98,
+          "oldCount": 7,
+          "newStart": 114,
+          "newCount": 7,
+          "oldLines": [
+            "  project: string,",
+            "  processes: AppProcess.Interface,",
+            "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+            "  const configuration = yield* configurationForProject(project)",
+            "  if (!configuration) return { kind: \"not-configured\" }",
+            "",
+            "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+          ],
+          "newLines": [
+            "  project: string,",
+            "  processes: AppProcess.Interface,",
+            "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+            "  const configuration = yield* resolveAtlasGenesisConfiguration(project)",
+            "  if (!configuration) return { kind: \"not-configured\" }",
+            "",
+            "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+          ]
+        }
+      ]
+    },
+    "test": {
+      "absentInFreeze": true,
+      "exactIncomingAddition": true,
+      "inverse": "Remove only packages/core/test/atlas-genesis-configuration.test.ts"
+    },
+    "allOtherTreeEntriesPreserved": true,
+    "documentaryFreezeBytesPreserved": true
+  },
+  "retainedSemanticReview": {
+    "wholeConfigurationValidatedBeforeSelection": true,
+    "note": "The incoming ordering is explicit: validation of the entire readable legacy/registry configuration precedes requested-project realpath selection. This is not a claim that prior error timing remained identical.",
+    "registryMaximumEntries": 64,
+    "duplicateSelectionRejected": true,
+    "legacyShapeRetained": true,
+    "generationReaderBodyExactApartFromEquivalentParameterTypeAlias": true,
+    "commandArgumentsUnchanged": true,
+    "processTimeoutUnchanged": "five minutes",
+    "outputCapsUnchanged": true,
+    "requestKnowledgeTailExactApartFromResolverCallee": true,
+    "previousAtlasReaderAndElevenCaseGateUntouchedByCarrier": true,
+    "sourceTestCount": 4,
+    "sourceTestTitles": [
+      "legacy Genesis configuration still selects its exact project",
+      "Genesis registry selects only the requested real project",
+      "Genesis registry refuses duplicate project selection",
+      "Genesis registry rejects malformed project entries"
+    ],
+    "testsExecuted": false
+  },
+  "independentVerification": {
+    "newChecks": [
+      {
+        "id": "actual-single-parent",
+        "status": "PASS",
+        "detail": {
+          "parents": [
+            "13df55dbaeb8f86b95438d7a9ef8840b5dfff829"
+          ]
+        }
+      },
+      {
+        "id": "actual-tree",
+        "status": "PASS",
+        "detail": {
+          "tree": "fc89851112e65d77875c4d36d25d5690e9004415"
+        }
+      },
+      {
+        "id": "conventional-message",
+        "status": "PASS",
+        "detail": {
+          "message": "fix(atlas): retain incoming Genesis project selection"
+        }
+      },
+      {
+        "id": "compare-one-commit",
+        "status": "PASS",
+        "detail": {
+          "ahead": 1,
+          "behind": 0
+        }
+      },
+      {
+        "id": "exact-two-paths",
+        "status": "PASS",
+        "detail": {
+          "files": [
+            {
+              "path": "packages/core/src/atlas-genesis.ts",
+              "status": "modified",
+              "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29"
+            },
+            {
+              "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+              "status": "added",
+              "blob": "2a1f4a55d07a857119581fc277aae705903219fc"
+            }
+          ]
+        }
+      },
+      {
+        "id": "prior46-preserved",
+        "status": "PASS",
+        "detail": {
+          "receipt": "3dc5d12aa5f00e736baf789c39148560b10de71b",
+          "checkCount": 46,
+          "replaced": false
+        }
+      },
+      {
+        "id": "entry-atlas-genesis.ts",
+        "status": "PASS",
+        "detail": {
+          "path": "packages/core/src/atlas-genesis.ts",
+          "tree": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+          "entry": {
+            "path": "atlas-genesis.ts",
+            "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+            "mode": "100644",
+            "type": "blob",
+            "bytes": 6007
+          }
+        }
+      },
+      {
+        "id": "readback-atlas-genesis.ts",
+        "status": "PASS",
+        "detail": {
+          "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+          "sha256": "4891e152598a88cd6a3bb3c86dbf9a8983d6128ffceb9fab916fac88701c91ce",
+          "bytes": 6007
+        }
+      },
+      {
+        "id": "entry-atlas-genesis-configuration.test.ts",
+        "status": "PASS",
+        "detail": {
+          "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+          "tree": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+          "entry": {
+            "path": "atlas-genesis-configuration.test.ts",
+            "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+            "mode": "100644",
+            "type": "blob",
+            "bytes": 3280
+          }
+        }
+      },
+      {
+        "id": "readback-atlas-genesis-configuration.test.ts",
+        "status": "PASS",
+        "detail": {
+          "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+          "sha256": "f677412dc761d4c5f3cfb651d75914674c1c1de822199b5d074cd599db6374bf",
+          "bytes": 3280
+        }
+      },
+      {
+        "id": "full-tree-current-src",
+        "status": "PASS",
+        "detail": {
+          "sha": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+          "entries": 235
+        }
+      },
+      {
+        "id": "full-tree-freeze-src",
+        "status": "PASS",
+        "detail": {
+          "sha": "962d57e6588fb5271be422caed223d23ca1472cb",
+          "entries": 235
+        }
+      },
+      {
+        "id": "whole-tree-inverse-src",
+        "status": "PASS",
+        "detail": {
+          "actual": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+          "recovered": "962d57e6588fb5271be422caed223d23ca1472cb",
+          "expected": "962d57e6588fb5271be422caed223d23ca1472cb"
+        }
+      },
+      {
+        "id": "full-tree-current-test",
+        "status": "PASS",
+        "detail": {
+          "sha": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+          "entries": 544
+        }
+      },
+      {
+        "id": "full-tree-freeze-test",
+        "status": "PASS",
+        "detail": {
+          "sha": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+          "entries": 543
+        }
+      },
+      {
+        "id": "whole-tree-inverse-test",
+        "status": "PASS",
+        "detail": {
+          "actual": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+          "recovered": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+          "expected": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+        }
+      },
+      {
+        "id": "full-tree-current-core",
+        "status": "PASS",
+        "detail": {
+          "sha": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+          "entries": 11
+        }
+      },
+      {
+        "id": "full-tree-freeze-core",
+        "status": "PASS",
+        "detail": {
+          "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+          "entries": 11
+        }
+      },
+      {
+        "id": "whole-tree-inverse-core",
+        "status": "PASS",
+        "detail": {
+          "actual": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+          "recovered": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+          "expected": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+        }
+      },
+      {
+        "id": "full-tree-current-packages",
+        "status": "PASS",
+        "detail": {
+          "sha": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+          "entries": 15
+        }
+      },
+      {
+        "id": "full-tree-freeze-packages",
+        "status": "PASS",
+        "detail": {
+          "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+          "entries": 15
+        }
+      },
+      {
+        "id": "whole-tree-inverse-packages",
+        "status": "PASS",
+        "detail": {
+          "actual": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+          "recovered": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+          "expected": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+        }
+      },
+      {
+        "id": "full-tree-current-root",
+        "status": "PASS",
+        "detail": {
+          "sha": "fc89851112e65d77875c4d36d25d5690e9004415",
+          "entries": 45
+        }
+      },
+      {
+        "id": "full-tree-freeze-root",
+        "status": "PASS",
+        "detail": {
+          "sha": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "entries": 45
+        }
+      },
+      {
+        "id": "whole-tree-inverse-root",
+        "status": "PASS",
+        "detail": {
+          "actual": "fc89851112e65d77875c4d36d25d5690e9004415",
+          "recovered": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "expected": "7dc4afcea05e1acd670cd71caf565b792653b975"
+        }
+      },
+      {
+        "id": "complete-inverse-to-F",
+        "status": "PASS",
+        "detail": {
+          "recoveredRoot": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "affectedTrees": 5
+        }
+      },
+      {
+        "id": "source-hunk-reverse-114",
+        "status": "PASS",
+        "detail": {
+          "newStart": 114,
+          "newCount": 7
+        }
+      },
+      {
+        "id": "source-hunk-reverse-41",
+        "status": "PASS",
+        "detail": {
+          "newStart": 41,
+          "newCount": 36
+        }
+      },
+      {
+        "id": "source-hunk-reverse-21",
+        "status": "PASS",
+        "detail": {
+          "newStart": 21,
+          "newCount": 13
+        }
+      },
+      {
+        "id": "source-hunk-reverse-7",
+        "status": "PASS",
+        "detail": {
+          "newStart": 7,
+          "newCount": 7
+        }
+      },
+      {
+        "id": "source-complete-reverse",
+        "status": "PASS",
+        "detail": {
+          "recovered": {
+            "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+            "sha256": "0084e46e32f0424d9753e277647947b83b107a6c89dc70dab92b12c21998c96b",
+            "bytes": 5311,
+            "mode": "100644"
+          }
+        }
+      },
+      {
+        "id": "freeze-source-preimage-and-test-absence",
+        "status": "PASS",
+        "detail": {
+          "source": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "testAbsent": true
+        }
+      }
+    ],
+    "newCheckCount": 32,
+    "newPassed": 32,
+    "previous46ChecksPreservedByPinnedReceipt": true,
+    "actualCommitApiRead": true,
+    "actualCompareApiRead": true,
+    "currentAndFreezeFiveCompleteTreesRehashed": true,
+    "completeTreeSerialization": "Git binary tree records using exact modes, names and object bytes; every entry participates, without recursive API truncation.",
+    "candidateChain": {
+      "root": "fc89851112e65d77875c4d36d25d5690e9004415",
+      "packages": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+      "core": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+      "src": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+      "test": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a"
+    },
+    "freezeChain": {
+      "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+      "packages": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+      "core": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+      "src": "962d57e6588fb5271be422caed223d23ca1472cb",
+      "test": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+    },
+    "bothPostimagesFetchedAndRehashedAgain": true,
+    "noProductExecution": true,
+    "noTestsRerun": true,
+    "noHostProbe": true,
+    "noReferenceMutationByReviewer": true,
+    "noDispatch": true
+  },
+  "decision": {
+    "actualCarrierMeetsExactFrozenSourceScope": true,
+    "eligibleForRootCompositionSubjectToExistingGates": true,
+    "thisReviewDoesNotAuthorizeNewSourceChanges": true,
+    "fullQualification": false,
+    "finalProductIdentityFixed": false,
+    "protectedPathApproval": false,
+    "pending": [
+      "Final composition must retain actual incoming commit ancestry",
+      "Recheck live dev before integration",
+      "Recompute current source inventory and final pins/base",
+      "Required cache/Nix and protected-path gates",
+      "Reserved final cold/fresh prerequisites",
+      "Actual unfamiliar-human 90-E exercise"
+    ],
+    "baselineAndPriorRuntimeFailuresPreserved": true
+  },
+  "receiptPlacement": {
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "oneDocumentOnly": true
+  }
+}

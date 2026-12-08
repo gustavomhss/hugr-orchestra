@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "kind": "Joint diagnostic V2 actual Linux runtime admission",
+  "status": "FAILED_DIAGNOSTIC_WITH_COMPLETE_CLOSED_EVIDENCE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run": {
+    "id": 48019427405,
+    "job": 147316516333,
+    "attempt": 1,
+    "head": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+    "branch": "modular-predecessor-triage",
+    "workflow": ".github/workflows/modular-predecessor-triage.yml",
+    "event": "push",
+    "apiStatus": "completed",
+    "apiConclusion": "failure",
+    "jobStatus": "completed",
+    "jobConclusion": "failure",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48019427405",
+    "repositoryId": 1405035578
+  },
+  "source": {
+    "qualification": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+    "tree": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+    "soleParent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "workflow": {
+      "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+      "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07",
+      "bytes": 335199,
+      "mode": "100644"
+    },
+    "retainedApproval": "5c3e8e598e3563e970146e31b2560f188769c638"
+  },
+  "steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "name": "Checkout exact qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "name": "Install the pinned Bun runtime",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "name": "Initialize authenticated ownership and clock",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "name": "Materialize reviewed payload part 01",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Materialize reviewed payload part 02",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "name": "Materialize reviewed payload part 03",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Materialize reviewed payload part 04",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "name": "Materialize reviewed payload part 05",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "name": "Materialize reviewed payload part 06",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Materialize reviewed payload part 07",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "name": "Materialize reviewed payload part 08",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 13,
+      "name": "Materialize reviewed payload part 09",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 14,
+      "name": "Materialize reviewed payload part 10",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 15,
+      "name": "Materialize reviewed payload part 11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 16,
+      "name": "Materialize reviewed payload part 12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 17,
+      "name": "Materialize reviewed payload part 13",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 18,
+      "name": "Materialize reviewed payload part 14",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 19,
+      "name": "Materialize reviewed payload part 15",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 20,
+      "name": "Materialize reviewed payload part 16",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 21,
+      "name": "Materialize reviewed payload part 17",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 22,
+      "name": "Materialize reviewed payload part 18",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 23,
+      "name": "Verify complete source and payload identities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 24,
+      "name": "Observe the three frozen questions",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 25,
+      "name": "Finalize with independent cleanup and clock",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 26,
+      "name": "Upload only the five closed projections",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 51,
+      "name": "Post Install the pinned Bun runtime",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 52,
+      "name": "Post Checkout exact qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 53,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "closedProtocol": {
+    "prefix": "MODULAR_JOINT_TRIAGE_V1 ",
+    "complete": true,
+    "frames": 7,
+    "files": [
+      {
+        "file": "joint-diagnostic-v2-runtime-summary.json",
+        "wirePath": "diagnostic-summary.json",
+        "blob": "57afee732ddd0efa49932236e803c1566594b825",
+        "bytes": 1609,
+        "sha256": "5f582fc24eab1d39b53337682fa39ec86ad525ed0fb9d2f809ef5eda732eb49a"
+      },
+      {
+        "file": "joint-diagnostic-v2-runtime-reader.json",
+        "wirePath": "canonical-reader-substeps.json",
+        "blob": "b6ceb84b44f41ba578e654550fdbeeb9a9abf6b4",
+        "bytes": 4599,
+        "sha256": "21f3b0d249400ff5652aca0b7fdb55ef9219b27871f2c23b6055597452839923"
+      },
+      {
+        "file": "joint-diagnostic-v2-runtime-b9.json",
+        "wirePath": "b9-failure-classification.json",
+        "blob": "36a7ed20311043a68cbc1ac518382884e9bf785d",
+        "bytes": 261,
+        "sha256": "368297f8c0309691e7feaa127a96914f13b1df7cca7b727c0cd69df5b24dd021"
+      },
+      {
+        "file": "joint-diagnostic-v2-runtime-debian.json",
+        "wirePath": "debian-entry-observation.json",
+        "blob": "32704b28544136da2be0a14c8bb61a096f40ec3e",
+        "bytes": 2536,
+        "sha256": "f7e67c362cab0d91ccf652045437574a15b781c5e356926e3c3ba4f72b2eb90c"
+      },
+      {
+        "file": "joint-diagnostic-v2-runtime-cleanup.json",
+        "wirePath": "cleanup.json",
+        "blob": "6199907b89faa525444f9f243ead67984f33c5df",
+        "bytes": 380,
+        "sha256": "0a09eb29a852435af422b2abc8bdf658aa3c859d9c395e153387fa79081a1e32"
+      }
+    ],
+    "decodedBytes": 9385,
+    "wire": {
+      "file": "joint-diagnostic-v2-runtime-wire.txt",
+      "blob": "1f56c107c936e7d78c71cf00e63e39755e09b03e",
+      "bytes": 15465,
+      "sha256": "00e1944159012c253b4b27fca53d4d22468295580d32002aac215cbcd2ff35b6"
+    },
+    "completeDescriptorMatchesManifest": true,
+    "allChunksCanonicalAndWholeFileIdentitiesVerified": true,
+    "actualRunAndQBindingsVerified": true
+  },
+  "actualObservations": {
+    "firstFailure": {
+      "code": "COMMAND_FAILED",
+      "operation": "READER",
+      "phase": "CANONICAL_READER_DIAGNOSTIC"
+    },
+    "phases": [
+      {
+        "childTerminationVerified": true,
+        "durationMs": 8215,
+        "firstFailure": null,
+        "phase": "SHARED_ADMISSION_AND_MATERIALIZATION",
+        "privateCleanupVerified": true,
+        "status": "PASS"
+      },
+      {
+        "childTerminationVerified": true,
+        "durationMs": 6118,
+        "firstFailure": {
+          "code": "COMMAND_FAILED",
+          "operation": "READER",
+          "phase": "CANONICAL_READER_DIAGNOSTIC"
+        },
+        "phase": "CANONICAL_READER_DIAGNOSTIC",
+        "privateCleanupVerified": true,
+        "status": "FAIL"
+      },
+      {
+        "childTerminationVerified": true,
+        "durationMs": 526,
+        "firstFailure": {
+          "code": "NETWORK_REJECTED",
+          "operation": "DOWNLOAD",
+          "phase": "B9_EXISTING_ARTIFACT_DIAGNOSTIC"
+        },
+        "phase": "B9_EXISTING_ARTIFACT_DIAGNOSTIC",
+        "privateCleanupVerified": true,
+        "status": "FAIL"
+      },
+      {
+        "childTerminationVerified": true,
+        "durationMs": 5210,
+        "firstFailure": null,
+        "phase": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+        "privateCleanupVerified": true,
+        "status": "PASS"
+      }
+    ],
+    "sourceVerified": true,
+    "cleanupVerified": true,
+    "deadlineVerified": true,
+    "reader": {
+      "firstFailure": {
+        "errorKind": "OTHER",
+        "exitCode": 0,
+        "request": "B5-B7",
+        "signal": null,
+        "status": "ASSERTION_REJECTED",
+        "substep": "CANONICAL_REPORT_LINES"
+      },
+      "jobLogCommand": {
+        "durationMs": 1477,
+        "exitCode": 0,
+        "signal": null,
+        "stderrBytes": 0,
+        "stdoutBytes": 173656,
+        "substep": "JOB_LOG_COMMAND"
+      },
+      "privateCache": {
+        "created": true,
+        "removed": true
+      },
+      "b8": "NOT_REACHED",
+      "canonicalCallbackCauseEstablished": false,
+      "qualification": "NOT_QUALIFIED",
+      "precision": "CANONICAL_REPORT_LINES is the failing substep. Its wrapper also performs assertions and snapshot IO; OTHER does not distinguish a callback Error from bookkeeping. exitCode 0 belongs to the successful last gh command, not to reportLines."
+    },
+    "b9": {
+      "status": "FAIL",
+      "operation": "DOWNLOAD",
+      "code": "NETWORK_REJECTED",
+      "observation": null,
+      "originalMemberClassified": false,
+      "downloadFailureCauseEstablished": false
+    },
+    "debian": {
+      "status": "PASS",
+      "asset": {
+        "bytes": 294917192,
+        "id": 814151442,
+        "releaseId": 463852711,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206"
+      },
+      "outcome": "MATCHES_ZERO_TYPE_MECHANISM",
+      "reason": "CONCORDANT_PERMISSION_ONLY_MODE",
+      "rawAndNativeCount": 3,
+      "modeDecimal": 420,
+      "typeBits": 0,
+      "originalKindGuardRejectsAllThree": true,
+      "library": {
+        "bytes": 854168,
+        "locationConcordant": true,
+        "originalBinaryEquivalenceClaimed": false,
+        "sha256": "2d8605282b26359a0994017373bff09fc7c9a6ed9ab7e1a4fd980b8ffcf1cd40",
+        "versionConcordant": true,
+        "versionNumber": 3007002
+      },
+      "fullAssetAuthenticated": true,
+      "rawNativeConcordance": true,
+      "membersExtracted": false,
+      "assetsExecuted": false,
+      "typeNormalizationApplied": false,
+      "originalFailureRelabeled": false,
+      "originalBinaryEquivalenceClaimed": false
+    },
+    "cleanup": {
+      "deadlineVerified": true,
+      "firstFailure": {
+        "code": "COMMAND_FAILED",
+        "operation": "READER",
+        "phase": "CANONICAL_READER_DIAGNOSTIC"
+      },
+      "format": 1,
+      "newQualificationDeclared": false,
+      "noUnownedRemoval": true,
+      "ownerAuthenticated": true,
+      "preparationCompleted": true,
+      "privateStateRemoved": true,
+      "processesVerified": true,
+      "secondaryCodes": [],
+      "status": "AUTHENTICATED_CLEAN",
+      "trackedSourceVerified": true
+    },
+    "metadataCalls": 27,
+    "metadataBytes": 405831
+  },
+  "artifact": {
+    "id": 16147874402,
+    "name": "predecessor-triage-48019427405-1",
+    "bytes": 10115,
+    "digest": "sha256:b1d0832fac34afa341bf637e3d21c77c26e9d9f3e69fcc0a803c9782f50f5e52",
+    "expired": false,
+    "workflowRun": {
+      "id": 48019427405,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "modular-predecessor-triage",
+      "head_sha": "7c560cc8519c2029c4b5810b9966bd40400a9e25"
+    },
+    "metadataOnly": true,
+    "zipDownloaded": false
+  },
+  "historicalAndFinalScope": {
+    "originalOperationalRunStillFailed": true,
+    "originalPreflightRunStillFailed": true,
+    "originalB57B8PassesNotRequalified": true,
+    "b9Qualified": false,
+    "b10Qualified": false,
+    "b11Qualified": false,
+    "full90BQualified": false,
+    "finalColdFreshRunsLaunched": false,
+    "productTestsRerun": false
+  },
+  "privacy": {
+    "rawJobLogStored": false,
+    "rawJobLogHashed": false,
+    "rawJobLogPrinted": false,
+    "onlyClosedPublicProtocolRetained": true,
+    "newPrivateValueDigests": false
+  },
+  "next": {
+    "reader": "Independent source/closed-observation analysis before any correction or new observation scope.",
+    "b9": "A network/download boundary is established; no HTTP/provider cause or member content is inferred.",
+    "debian": "Prepare a narrowly governed reader-format correction from the observed permission-only AR headers; preserve the historical failure and other archive guards."
+  },
+  "independentRuntimeReviewPending": true
+}

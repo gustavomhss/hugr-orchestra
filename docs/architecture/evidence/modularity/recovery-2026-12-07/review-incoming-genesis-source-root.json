@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "kind": "Incoming Genesis exact source carrier root admission",
+  "status": "SOURCE_APPROVED_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "b9ede585364f331a5dad160b5573205d2096d677",
+    "tree": "fc89851112e65d77875c4d36d25d5690e9004415",
+    "soleParent": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+    "writers": [
+      {
+        "path": "packages/core/src/atlas-genesis.ts",
+        "sha": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "sha": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "mode": "100644",
+        "type": "blob"
+      }
+    ],
+    "refCreated": false,
+    "runCreated": false,
+    "incomingAncestorStillRequiredAtFinalComposition": "41719f974faa72531e08caffb08496f024b1f189",
+    "independentCarrierReviewPending": true
+  },
+  "freeze": {
+    "sha": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+    "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+    "parent": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+      "bytes": 457540,
+      "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412"
+    },
+    "append": {
+      "blob": "cab11d43f062a2d4106b0f0f40e2846a0756ab6d",
+      "bytes": 3340,
+      "sha256": "812629bd56ba3689ef2705d9392f1bd704fa459c87d965da6a842ae62ebac363"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+      "bytes": 16665,
+      "sha256": "dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2"
+    },
+    "sourceCarried": false,
+    "refCreated": false,
+    "runCreated": false
+  },
+  "actualCommitAndExactTwoPathDelta": true,
+  "wholeSourceBodiesHashed": true,
+  "treeBindings": [
+    {
+      "label": "packages/core/src/atlas-genesis.ts",
+      "path": "packages/core/src/atlas-genesis.ts",
+      "rootTree": "fc89851112e65d77875c4d36d25d5690e9004415",
+      "entry": {
+        "path": "atlas-genesis.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "size": 6007,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29"
+      },
+      "proof": [
+        {
+          "tree": "fc89851112e65d77875c4d36d25d5690e9004415",
+          "path": "packages",
+          "sha": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+          "path": "core",
+          "sha": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+          "path": "src",
+          "sha": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+          "path": "atlas-genesis.ts",
+          "sha": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "label": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "rootTree": "fc89851112e65d77875c4d36d25d5690e9004415",
+      "entry": {
+        "path": "atlas-genesis-configuration.test.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "size": 3280,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2a1f4a55d07a857119581fc277aae705903219fc"
+      },
+      "proof": [
+        {
+          "tree": "fc89851112e65d77875c4d36d25d5690e9004415",
+          "path": "packages",
+          "sha": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+          "path": "core",
+          "sha": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+          "path": "test",
+          "sha": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+          "path": "atlas-genesis-configuration.test.ts",
+          "sha": "2a1f4a55d07a857119581fc277aae705903219fc",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    }
+  ],
+  "completeTreeInverse": {
+    "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+    "proof": [
+      {
+        "path": "packages/core/src/",
+        "before": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+        "after": "962d57e6588fb5271be422caed223d23ca1472cb",
+        "oldEntries": 235,
+        "newEntries": 235
+      },
+      {
+        "path": "packages/core/test/",
+        "before": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+        "after": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+        "oldEntries": 544,
+        "newEntries": 543
+      },
+      {
+        "path": "packages/core/",
+        "before": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+        "after": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+        "oldEntries": 11,
+        "newEntries": 11
+      },
+      {
+        "path": "packages/",
+        "before": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+        "after": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+        "oldEntries": 15,
+        "newEntries": 15
+      },
+      {
+        "path": "/",
+        "before": "fc89851112e65d77875c4d36d25d5690e9004415",
+        "after": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "oldEntries": 45,
+        "newEntries": 45
+      }
+    ]
+  },
+  "earlierFreezeEvidence": "5c3e8e598e3563e970146e31b2560f188769c638",
+  "independentReview": {
+    "file": "review-incoming-genesis-source-carrier.json",
+    "blob": "a56a92c1aea78665ab7b19920c9b4cf3baa11867",
+    "bytes": 24660,
+    "sha256": "d46e594b7d0ad371723fa27db72cb03ac100041a2df70af5abaf8da3f6ad2f63",
+    "carrier": "7d2a9f08078febb466667a1048d984a06fa65b3e",
+    "tree": "eb9fb229ad32e5ff929d05c2e5f7ff79a6a3cc01",
+    "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "actualReadback": true,
+    "newChecks": 32,
+    "priorChecksRetained": 46,
+    "openFindings": 0
+  },
+  "runtimeExecuted": false,
+  "refCreated": false,
+  "actualIncomingAncestryStillRequiredAtFinalComposition": "41719f974faa72531e08caffb08496f024b1f189",
+  "finalProductFixed": false
+}
