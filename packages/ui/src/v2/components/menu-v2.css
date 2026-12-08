@@ -40,7 +40,7 @@
 
 [data-component="menu-v2-item"] {
   --menu-v2-fg: var(--v2-text-text-base);
-  --menu-v2-fg-muted: var(--v2-text-text-faint);
+  --menu-v2-fg-muted: var(--v2-text-text-muted);
   --menu-v2-fg-subtle: var(--v2-text-text-muted);
   --menu-v2-icon: var(--v2-icon-icon-base);
   --menu-v2-accent: var(--v2-text-text-accent);
@@ -58,12 +58,13 @@
   align-items: center;
   gap: 8px;
   min-height: 28px;
+  min-inline-size: 0;
   flex-shrink: 0;
   padding: 4px 12px;
   background: transparent;
   border-radius: 4px;
   outline: none;
-  cursor: default;
+  cursor: pointer;
   user-select: none;
 
   font-variation-settings: "slnt" 0;
@@ -97,9 +98,10 @@
 
     font-size: 11px;
     font-weight: 530;
-    line-height: 1.25;
+    line-height: 1.35;
     letter-spacing: 0.05px;
     color: var(--menu-v2-fg-muted);
+    text-align: end;
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -123,9 +125,10 @@
 
     font-size: 11px;
     font-weight: 530;
-    line-height: 1.25;
+    line-height: 1.35;
     letter-spacing: 0.05px;
     color: var(--menu-v2-fg-subtle);
+    text-align: center;
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -151,7 +154,7 @@
     color: var(--menu-v2-fg-muted);
   }
 
-  &[data-highlighted]:where(:not([data-disabled], [aria-disabled="true"])) {
+  &[data-highlighted]:where(:not([data-disabled], [aria-disabled="true"], :disabled)) {
     background: var(--menu-v2-hover);
   }
 
@@ -160,7 +163,7 @@
     outline-offset: -2px;
   }
 
-  &:active:where(:not([data-disabled], [aria-disabled="true"])) {
+  &:active:where(:not([data-disabled], [aria-disabled="true"], :disabled)) {
     background: var(--v2-overlay-simple-overlay-pressed);
   }
 
@@ -177,9 +180,9 @@
     color: var(--menu-v2-accent);
   }
 
-  &[data-disabled] {
-    pointer-events: none;
+  &:is([data-disabled], [aria-disabled="true"], :disabled) {
     opacity: 0.5;
+    cursor: not-allowed;
   }
 
   /* Model options are positioned by a 28px virtualizer, not by intrinsic content height. */
@@ -192,10 +195,11 @@
 }
 
 [data-slot="menu-v2-separator"] {
-  height: 1px;
+  block-size: 1px;
   flex-shrink: 0;
-  width: calc(100% + 4px);
-  margin: 2px -2px;
+  inline-size: calc(100% + 4px);
+  margin-block: 2px;
+  margin-inline: -2px;
   background: var(--v2-border-border-muted);
   border: none;
 }
