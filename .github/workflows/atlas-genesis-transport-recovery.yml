@@ -1,4 +1,4 @@
-name: Atlas Genesis transport recovery
+name: Atlas Genesis retained artifact recovery
 
 on:
   push:
@@ -13,208 +13,437 @@ permissions:
 jobs:
   recover:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Recover frozen inputs and scan every reachable Git blob
+      - name: Scan retained Actions artifacts for exact Genesis preimages
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch --prune --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
-          OUT="$RUNNER_TEMP/atlas-genesis-transport-recovery"
-          mkdir -p "$OUT/frozen" "$OUT/packages" "$OUT/matches" "$OUT/archives"
+          OUT="$RUNNER_TEMP/atlas-genesis-retained-artifact-recovery"
+          mkdir -p "$OUT/frozen" "$OUT/matches" "$OUT/candidates"
           export OUT
+
           PROOF=f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
           ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
-          for path in \
-            integration/delta-20261129/oracle-frozen.json \
-            integration/delta-20261129/native-binding-vectors.json \
-            integration/delta-20261129/review-packet.json \
-            integration/delta-20261129/membership-staged.json \
-            integration/delta-results-20261129/union-rebind-proposal.json \
-            integration/delta-results-20261129/isolated-root-readback.json \
-            integration/review-20261129/packet-index.json; do
-            mkdir -p "$OUT/frozen/$(dirname "$path")"
-            git show "$PROOF:$ROOT/$path" > "$OUT/frozen/$path"
-          done
-          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/native-package.json" > "$OUT/packages/S2-native-package.json"
-          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/native-package.json" > "$OUT/packages/S4-native-package.json"
-          git show b9a94e462fe89d312be6c0a60cb444e922ae9745:"$ROOT/s5/native-package.json" > "$OUT/packages/S5-initial-native-package.json"
-          git show b9a94e462fe89d312be6c0a60cb444e922ae9745:"$ROOT/s5/runtime/s5-prepared-v1.json" > "$OUT/packages/S5-initial-prepared.json"
+          git cat-file -e "$PROOF^{commit}" || git fetch --no-tags origin "$PROOF"
+          git show "$PROOF:$ROOT/integration/delta-20261129/oracle-frozen.json" > "$OUT/frozen/oracle-frozen.json"
+          git show "$PROOF:$ROOT/integration/delta-20261129/native-binding-vectors.json" > "$OUT/frozen/native-binding-vectors.json"
+          git show "$PROOF:$ROOT/integration/delta-results-20261129/union-rebind-proposal.json" > "$OUT/frozen/union-rebind-proposal.json"
 
           python3 - <<'PY'
           from __future__ import annotations
-          import base64
+
+          import datetime as dt
+          import gzip
           import hashlib
+          import io
           import json
           import os
           import pathlib
           import re
-          import subprocess
+          import shutil
           import tarfile
+          import tempfile
+          import time
+          import urllib.error
+          import urllib.request
+          import zipfile
 
           out = pathlib.Path(os.environ['OUT'])
+          repo = os.environ['GITHUB_REPOSITORY']
+          api = os.environ.get('GITHUB_API_URL', 'https://api.github.com')
+          token = os.environ['GH_TOKEN']
           frozen = out / 'frozen'
-          oracle = json.loads((frozen / 'integration/delta-20261129/oracle-frozen.json').read_text())
-          vectors = json.loads((frozen / 'integration/delta-20261129/native-binding-vectors.json').read_text())
-          proposal = json.loads((frozen / 'integration/delta-results-20261129/union-rebind-proposal.json').read_text())
+
+          oracle = json.loads((frozen / 'oracle-frozen.json').read_text())
+          vectors = json.loads((frozen / 'native-binding-vectors.json').read_text())
+          proposal = json.loads((frozen / 'union-rebind-proposal.json').read_text())
 
           targets: dict[str, list[str]] = {}
-          def add(label: str, digest: str):
-              if re.fullmatch(r'[0-9a-f]{64}', digest):
+          candidate_ids: dict[str, list[str]] = {}
+
+          def add_target(label: str, digest: str | None) -> None:
+              if isinstance(digest, str) and re.fullmatch(r'[0-9a-f]{64}', digest):
                   targets.setdefault(digest, []).append(label)
 
+          def add_candidate(label: str, candidate: str | None) -> None:
+              if isinstance(candidate, str) and re.fullmatch(r'[0-9a-f]{64}', candidate):
+                  candidate_ids.setdefault(candidate, []).append(label)
+
           for lane, spec in oracle['lanes'].items():
-              for phase, transport in spec['transports'].items():
-                  add(f'{lane}.transport.{phase}', transport['sha256'])
+              add_candidate(f'{lane}.donor', spec.get('candidate'))
+              for phase, transport in spec.get('transports', {}).items():
+                  add_target(f'{lane}.transport.{phase}', transport.get('sha256'))
+              for name in ('candidate', 'historical_candidate', 'base_candidate', 'add_candidate'):
+                  add_candidate(f'{lane}.{name}', spec.get(name))
+
           for row in vectors['candidates']:
-              add(f"{row['id']}.prepared", row['prepared_sha256'])
+              add_target(f"{row['id']}.prepared", row.get('prepared_sha256'))
+              add_candidate(row['id'], row.get('candidate_id'))
+
           for lane, spec in proposal['proposals'].items():
-              add(f'{lane}.final-prepared', spec['candidate_prepared_sha256'])
-              add(f'{lane}.recipe-bytes', spec['recipe_bytes_sha256'])
-          add('S5.donor-prepared', 'e2075a6af05e687f9a48f1567cb107ed938d52f34038ebae96c763be391824ca')
-          add('S5.donor-transport', 'e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c')
+              add_target(f'{lane}.final-prepared', spec.get('candidate_prepared_sha256'))
+              add_target(f'{lane}.recipe-bytes', spec.get('recipe_bytes_sha256'))
+              add_candidate(f'{lane}.final', spec.get('candidate'))
+              add_candidate(f'{lane}.final', spec.get('candidate_id'))
 
-          raw_objects = subprocess.check_output(['git', 'rev-list', '--objects', '--all'], text=True)
-          paths_by_oid: dict[str, set[str]] = {}
-          for line in raw_objects.splitlines():
-              oid, _, path = line.partition(' ')
-              if path:
-                  paths_by_oid.setdefault(oid, set()).add(path)
-          oids = list(paths_by_oid)
+          # Donor preimages independently frozen by the recovery campaign.
+          for label, digest in {
+              'S2.donor-prepared': '4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3',
+              'S4.donor-prepared': 'bcb6da9b9690534d21c841ada9bd498854d09ed37ed084a9579cec91ec4f7839',
+              'S4.donor-transport': 'ec63e7c10608a9b33ffe556176c9f1610f41311b8663c6ab8e434bd974c6ee07',
+              'S5.donor-prepared': 'e2075a6af05e687f9a48f1567cb107ed938d52f34038ebae96c763be391824ca',
+              'S5.donor-transport': 'e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c',
+          }.items():
+              add_target(label, digest)
 
-          check = subprocess.Popen(
-              ['git', 'cat-file', '--batch-check=%(objectname) %(objecttype) %(objectsize)'],
-              stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+          for label, candidate in {
+              'S2.donor': 'e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10',
+              'S4.donor': 'b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a',
+              'S5.donor': '42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e',
+              'S2.final': '6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55',
+              'S4.final': '610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661',
+              'S5.final': 'ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578',
+          }.items():
+              add_candidate(label, candidate)
+
+          headers = {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': f'Bearer {token}',
+              'User-Agent': 'atlas-genesis-retained-artifact-recovery',
+              'X-GitHub-Api-Version': '2022-11-28',
+          }
+
+          def request_bytes(url: str, attempts: int = 5) -> bytes:
+              delay = 1.0
+              for attempt in range(1, attempts + 1):
+                  try:
+                      req = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=120) as response:
+                          return response.read()
+                  except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+                      retryable = not isinstance(exc, urllib.error.HTTPError) or exc.code in {403, 408, 429, 500, 502, 503, 504}
+                      if attempt == attempts or not retryable:
+                          raise
+                      time.sleep(delay)
+                      delay = min(delay * 2, 16)
+              raise AssertionError('unreachable')
+
+          def request_json(url: str) -> dict:
+              return json.loads(request_bytes(url))
+
+          all_artifacts: list[dict] = []
+          page = 1
+          while True:
+              payload = request_json(f'{api}/repos/{repo}/actions/artifacts?per_page=100&page={page}')
+              rows = payload.get('artifacts', [])
+              all_artifacts.extend(rows)
+              if len(rows) < 100:
+                  break
+              page += 1
+
+          window_start = dt.datetime.fromisoformat('2026-11-27T00:00:00+00:00')
+          window_end = dt.datetime.fromisoformat('2026-12-01T23:59:59+00:00')
+
+          def timestamp(value: str) -> dt.datetime:
+              return dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+          historical = [
+              row for row in all_artifacts
+              if not row.get('expired')
+              and window_start <= timestamp(row['created_at']) <= window_end
+          ]
+
+          keywords = (
+              'genesis', 'membership', 'root-delta', 'root_', 'root-', 'knowledge-prepare',
+              'isolated-publication', 'governed', 'native-package', 'publication', 'rebuild',
+              'prepared', 'continuity-rag', 'ownership', 'delta-results', 'review-packet',
           )
-          assert check.stdin and check.stdout
-          check.stdin.write('\n'.join(oids) + '\n'); check.stdin.close()
-          candidates = []
-          suffixes = ('.json', '.jsonl', '.b64', '.txt', '.md', '.ts', '.js', '.mjs', '.py', '.yml', '.yaml')
-          for line in check.stdout:
-              parts = line.rstrip().split(' ')
-              if len(parts) != 3 or parts[1] != 'blob':
-                  continue
-              oid, _, size_raw = parts
-              size = int(size_raw)
-              paths = paths_by_oid.get(oid, set())
-              if not (0 < size <= 8_000_000):
-                  continue
-              if not any(path.lower().endswith(suffixes) for path in paths):
-                  continue
-              candidates.append((oid, size, sorted(paths)))
-          if check.wait() != 0:
-              raise RuntimeError('git cat-file --batch-check failed')
+          lane_name = re.compile(r'(^|[-_.])(s2|s4|s5)([-_.]|$)', re.I)
 
-          batch = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-          assert batch.stdin and batch.stdout
-          matches = []
-          scanned_bytes = 0
-          for oid, expected_size, paths in candidates:
-              batch.stdin.write((oid + '\n').encode()); batch.stdin.flush()
-              header = batch.stdout.readline().decode().rstrip().split(' ')
-              if len(header) != 3 or header[1] != 'blob':
-                  raise RuntimeError(f'bad cat-file header for {oid}: {header}')
-              size = int(header[2])
-              raw = batch.stdout.read(size)
-              newline = batch.stdout.read(1)
-              if size != expected_size or newline != b'\n':
-                  raise RuntimeError(f'bad cat-file payload for {oid}')
-              scanned_bytes += size
-              digest = hashlib.sha256(raw).hexdigest()
-              if digest not in targets:
+          def relevance(row: dict) -> int:
+              name = row['name'].lower()
+              score = 0
+              if 'genesis' in name: score += 120
+              if 'membership' in name: score += 100
+              if 'root' in name: score += 60
+              if 'prepared' in name: score += 55
+              if 'publication' in name: score += 50
+              if 'rebuild' in name: score += 45
+              if 'knowledge' in name: score += 35
+              if 'native' in name: score += 30
+              if lane_name.search(name): score += 40
+              return score
+
+          relevant = [
+              row for row in historical
+              if any(word in row['name'].lower() for word in keywords)
+              or lane_name.search(row['name'])
+          ]
+          relevant.sort(key=lambda row: (-relevance(row), row['size_in_bytes'], row['created_at'], row['id']))
+
+          # Exact preimages are sub-megabyte JSON. Permit larger evidence bundles but skip
+          # installed runtimes and release packages that cannot contain producer temp roots.
+          max_artifact_bytes = 96 * 1024 * 1024
+          max_total_bytes = 3 * 1024 * 1024 * 1024
+          selected: list[dict] = []
+          selected_bytes = 0
+          skipped_large: list[dict] = []
+          for row in relevant:
+              size = int(row['size_in_bytes'])
+              if size > max_artifact_bytes:
+                  skipped_large.append(row)
                   continue
-              labels = targets[digest]
-              safe = re.sub(r'[^A-Za-z0-9_.-]+', '_', labels[0])
-              target = out / 'matches' / f'{safe}--{digest}.bin'
+              if selected_bytes + size > max_total_bytes:
+                  continue
+              selected.append(row)
+              selected_bytes += size
+
+          (out / 'artifact-catalog.json').write_text(json.dumps({
+              'schema': 'atlas-genesis-retained-artifact-catalog/v1',
+              'repository': repo,
+              'window': {'start': window_start.isoformat(), 'end': window_end.isoformat()},
+              'repository_artifact_count': len(all_artifacts),
+              'historical_artifact_count': len(historical),
+              'relevant_artifact_count': len(relevant),
+              'selected_artifact_count': len(selected),
+              'selected_zip_bytes': selected_bytes,
+              'selected': selected,
+              'skipped_large': skipped_large,
+          }, indent=2, sort_keys=True) + '\n')
+
+          exact_matches: list[dict] = []
+          candidate_references: list[dict] = []
+          structural_candidates: list[dict] = []
+          scan_errors: list[dict] = []
+          scanned_members = 0
+          scanned_uncompressed_bytes = 0
+          downloaded_zip_bytes = 0
+          saved_exact: set[tuple[str, int, str]] = set()
+          saved_structural = 0
+          max_structural_saved = 300
+
+          def safe_name(value: str) -> str:
+              value = re.sub(r'[^A-Za-z0-9_.-]+', '_', value).strip('._')
+              return value[:180] or 'unnamed'
+
+          def save_exact(raw: bytes, artifact: dict, source: str, digest: str) -> str:
+              key = (digest, artifact['id'], source)
+              if key in saved_exact:
+                  return ''
+              saved_exact.add(key)
+              suffix = pathlib.PurePosixPath(source).suffix
+              target = out / 'matches' / f"{artifact['id']}--{safe_name(artifact['name'])}--{safe_name(source)}--{digest}{suffix}"
               target.write_bytes(raw)
-              matches.append({
-                  'sha256': digest,
-                  'labels': labels,
-                  'git_blob': oid,
-                  'bytes': size,
-                  'paths': paths,
-                  'saved_as': target.relative_to(out).as_posix(),
-              })
-          batch.stdin.close(); batch.wait()
+              return target.relative_to(out).as_posix()
 
-          index = json.loads((frozen / 'integration/review-20261129/packet-index.json').read_text())
-          root = 'modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129'
-          archive = bytearray()
-          for part in index['parts']:
-              raw_b64 = subprocess.check_output(['git', 'show', f"f4ee28a6f9dbcd7e303a02091baa19e18ff78c27:{root}/{part['file']}"])
-              raw = base64.b64decode(raw_b64.strip(), validate=True)
-              if len(raw) != part['raw_bytes'] or hashlib.sha256(raw).hexdigest() != part['raw_sha256']:
-                  raise RuntimeError(f"review packet part mismatch: {part['file']}")
-              archive.extend(raw)
-          archive = bytes(archive)
-          if len(archive) != index['exact_archive_bytes'] or hashlib.sha256(archive).hexdigest() != index['exact_archive_sha256']:
-              raise RuntimeError('review packet archive mismatch')
-          archive_path = out / 'archives' / 'root-review-packet.tar.gz'
-          archive_path.write_bytes(archive)
-          extract = out / 'archives' / 'root-review-packet'
-          extract.mkdir()
-          with tarfile.open(archive_path, 'r:gz') as tf:
-              for member in tf.getmembers():
-                  path = pathlib.PurePosixPath(member.name)
-                  if path.is_absolute() or '..' in path.parts or member.issym() or member.islnk():
-                      raise RuntimeError(f'unsafe archive member {member.name}')
-              tf.extractall(extract)
-          for declared in index['members']:
-              raw = (extract / declared['path']).read_bytes()
-              if len(raw) != declared['bytes'] or hashlib.sha256(raw).hexdigest() != declared['sha256']:
-                  raise RuntimeError(f"review packet member mismatch: {declared['path']}")
+          def inspect_raw(raw: bytes, artifact: dict, source: str, depth: int = 0) -> None:
+              nonlocal scanned_members, scanned_uncompressed_bytes, saved_structural
+              scanned_members += 1
+              scanned_uncompressed_bytes += len(raw)
+              digest = hashlib.sha256(raw).hexdigest()
+              if digest in targets:
+                  exact_matches.append({
+                      'artifact_id': artifact['id'],
+                      'artifact_name': artifact['name'],
+                      'artifact_created_at': artifact['created_at'],
+                      'workflow_run': artifact.get('workflow_run'),
+                      'source': source,
+                      'bytes': len(raw),
+                      'sha256': digest,
+                      'labels': targets[digest],
+                      'saved_as': save_exact(raw, artifact, source, digest),
+                  })
 
-          found = {row['sha256'] for row in matches}
+              text = None
+              if len(raw) <= 16 * 1024 * 1024:
+                  try:
+                      text = raw.decode('utf-8')
+                  except UnicodeDecodeError:
+                      pass
+
+              hits = []
+              if text is not None:
+                  hits = [
+                      {'candidate_id': candidate, 'labels': labels}
+                      for candidate, labels in candidate_ids.items()
+                      if candidate in text
+                  ]
+                  if hits:
+                      candidate_references.append({
+                          'artifact_id': artifact['id'],
+                          'artifact_name': artifact['name'],
+                          'artifact_created_at': artifact['created_at'],
+                          'source': source,
+                          'bytes': len(raw),
+                          'sha256': digest,
+                          'candidate_hits': hits,
+                      })
+
+                  parsed = None
+                  if source.lower().endswith(('.json', '.jsonl')) or raw[:1] in {b'{', b'['}:
+                      try:
+                          parsed = json.loads(text)
+                      except Exception:
+                          parsed = None
+                  if isinstance(parsed, dict):
+                      schema = parsed.get('schema')
+                      keys = set(parsed)
+                      genesis_shape = (
+                          (isinstance(schema, str) and 'genesis' in schema.lower())
+                          or {'candidate_id', 'entries'} <= keys
+                          or {'source_revision', 'scope', 'entries'} <= keys
+                          or {'generation', 'manifests'} <= keys
+                          or {'candidate', 'membership'} <= keys
+                      )
+                      if genesis_shape:
+                          row = {
+                              'artifact_id': artifact['id'],
+                              'artifact_name': artifact['name'],
+                              'artifact_created_at': artifact['created_at'],
+                              'source': source,
+                              'bytes': len(raw),
+                              'sha256': digest,
+                              'schema': schema,
+                              'top_level_keys': sorted(keys),
+                          }
+                          structural_candidates.append(row)
+                          if saved_structural < max_structural_saved and len(raw) <= 8 * 1024 * 1024:
+                              target = out / 'candidates' / f"{artifact['id']}--{safe_name(artifact['name'])}--{safe_name(source)}--{digest}.json"
+                              target.write_bytes(raw)
+                              row['saved_as'] = target.relative_to(out).as_posix()
+                              saved_structural += 1
+
+              if depth >= 2 or len(raw) > 64 * 1024 * 1024:
+                  return
+              lower = source.lower()
+              try:
+                  if raw.startswith(b'PK\x03\x04') or lower.endswith('.zip'):
+                      with zipfile.ZipFile(io.BytesIO(raw)) as nested:
+                          for member in nested.infolist():
+                              if member.is_dir() or member.file_size > 32 * 1024 * 1024:
+                                  continue
+                              inspect_raw(nested.read(member), artifact, f'{source}!/{member.filename}', depth + 1)
+                  elif lower.endswith(('.tar', '.tar.gz', '.tgz', '.tar.bz2', '.tar.xz')):
+                      with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as nested:
+                          for member in nested.getmembers():
+                              if not member.isfile() or member.size > 32 * 1024 * 1024:
+                                  continue
+                              handle = nested.extractfile(member)
+                              if handle is not None:
+                                  inspect_raw(handle.read(), artifact, f'{source}!/{member.name}', depth + 1)
+                  elif lower.endswith('.gz') and not lower.endswith(('.tar.gz', '.tgz')):
+                      inspect_raw(gzip.decompress(raw), artifact, source[:-3], depth + 1)
+              except Exception as exc:
+                  scan_errors.append({
+                      'artifact_id': artifact['id'], 'artifact_name': artifact['name'],
+                      'source': source, 'stage': 'nested-archive', 'error': repr(exc),
+                  })
+
+          for index, artifact in enumerate(selected, 1):
+              print(json.dumps({
+                  'event': 'scan-artifact', 'index': index, 'count': len(selected),
+                  'id': artifact['id'], 'name': artifact['name'],
+                  'bytes': artifact['size_in_bytes'], 'created_at': artifact['created_at'],
+              }, sort_keys=True), flush=True)
+              try:
+                  archive = request_bytes(artifact['archive_download_url'])
+                  downloaded_zip_bytes += len(archive)
+                  with zipfile.ZipFile(io.BytesIO(archive)) as zf:
+                      for member in zf.infolist():
+                          if member.is_dir():
+                              continue
+                          if member.file_size > 64 * 1024 * 1024:
+                              continue
+                          inspect_raw(zf.read(member), artifact, member.filename)
+              except Exception as exc:
+                  scan_errors.append({
+                      'artifact_id': artifact['id'], 'artifact_name': artifact['name'],
+                      'stage': 'artifact', 'error': repr(exc),
+                  })
+
+          found = {row['sha256'] for row in exact_matches}
           report = {
-              'schema': 'atlas-genesis-transport-recovery/v1',
-              'reachable_named_objects': len(oids),
-              'candidate_blobs_scanned': len(candidates),
-              'candidate_blob_bytes_scanned': scanned_bytes,
-              'target_count': len(targets),
-              'matches': matches,
-              'missing': [
+              'schema': 'atlas-genesis-retained-artifact-recovery/v1',
+              'repository': repo,
+              'target_digest_count': len(targets),
+              'target_candidate_count': len(candidate_ids),
+              'repository_artifact_count': len(all_artifacts),
+              'historical_artifact_count': len(historical),
+              'relevant_artifact_count': len(relevant),
+              'selected_artifact_count': len(selected),
+              'downloaded_zip_bytes': downloaded_zip_bytes,
+              'scanned_members': scanned_members,
+              'scanned_uncompressed_bytes': scanned_uncompressed_bytes,
+              'exact_matches': exact_matches,
+              'missing_targets': [
                   {'sha256': digest, 'labels': labels}
                   for digest, labels in targets.items() if digest not in found
               ],
-              'review_packet_archive': {
-                  'bytes': len(archive),
-                  'sha256': hashlib.sha256(archive).hexdigest(),
-                  'members': len(index['members']),
-              },
+              'candidate_references': candidate_references,
+              'structural_candidates': structural_candidates,
+              'scan_errors': scan_errors,
+              'skipped_large': [
+                  {key: row.get(key) for key in ('id', 'name', 'size_in_bytes', 'created_at', 'workflow_run')}
+                  for row in skipped_large
+              ],
           }
           (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+
           lines = [
-              '# Atlas Genesis transport recovery', '',
-              f"- Reachable named objects: {len(oids)}",
-              f"- Candidate blobs scanned: {len(candidates)}",
-              f"- Candidate bytes scanned: {scanned_bytes}",
-              f"- Target digests: {len(targets)}",
-              f"- Exact matches: {len(matches)}",
-              f"- Missing targets: {len(report['missing'])}",
-              f"- Review packet: {len(archive)} bytes / `{hashlib.sha256(archive).hexdigest()}`", '',
-              '## Matches', '',
+              '# Atlas Genesis retained artifact recovery', '',
+              f'- Repository artifacts enumerated: {len(all_artifacts)}',
+              f'- Historical artifacts in window: {len(historical)}',
+              f'- Relevant artifacts: {len(relevant)}',
+              f'- Artifacts scanned: {len(selected)}',
+              f'- Downloaded ZIP bytes: {downloaded_zip_bytes}',
+              f'- Members scanned: {scanned_members}',
+              f'- Uncompressed bytes scanned: {scanned_uncompressed_bytes}',
+              f'- Exact digest matches: {len(exact_matches)}',
+              f'- Missing target digests: {len(report["missing_targets"])}',
+              f'- Candidate-ID references: {len(candidate_references)}',
+              f'- Genesis-shaped JSON files: {len(structural_candidates)}',
+              f'- Scan errors: {len(scan_errors)}', '',
+              '## Exact matches', '',
           ]
-          for row in matches:
-              lines.append(f"- `{row['sha256']}` — {', '.join(row['labels'])}; blob `{row['git_blob']}`; {row['bytes']} bytes; {', '.join(row['paths'])}")
-          lines += ['', '## Missing', '']
-          for row in report['missing']:
+          for row in exact_matches:
+              lines.append(
+                  f"- `{row['sha256']}` — {', '.join(row['labels'])}; "
+                  f"artifact `{row['artifact_name']}` (`{row['artifact_id']}`), member `{row['source']}`, {row['bytes']} bytes"
+              )
+          lines += ['', '## Missing targets', '']
+          for row in report['missing_targets']:
               lines.append(f"- `{row['sha256']}` — {', '.join(row['labels'])}")
+          lines += ['', '## Skipped large artifacts', '']
+          for row in report['skipped_large']:
+              lines.append(f"- `{row['name']}` (`{row['id']}`) — {row['size_in_bytes']} bytes")
           (out / 'report.md').write_text('\n'.join(lines) + '\n')
+
           print(json.dumps({
-              'targets': len(targets), 'matches': len(matches), 'missing': len(report['missing']),
-              'scanned_blobs': len(candidates), 'scanned_bytes': scanned_bytes,
+              'artifacts_enumerated': len(all_artifacts),
+              'historical': len(historical),
+              'relevant': len(relevant),
+              'scanned': len(selected),
+              'exact_matches': len(exact_matches),
+              'missing_targets': len(report['missing_targets']),
+              'candidate_references': len(candidate_references),
+              'structural_candidates': len(structural_candidates),
+              'scan_errors': len(scan_errors),
           }, sort_keys=True))
           PY
+
           cat "$OUT/report.md"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: atlas-genesis-transport-recovery
-          path: ${{ runner.temp }}/atlas-genesis-transport-recovery
+          name: atlas-genesis-retained-artifact-recovery
+          path: ${{ runner.temp }}/atlas-genesis-retained-artifact-recovery
           if-no-files-found: error
           retention-days: 30
