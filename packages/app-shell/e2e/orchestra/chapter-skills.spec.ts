@@ -114,6 +114,9 @@ test(`catalog, filter, exact reader, safe text and keyboard in both directions`,
   await search.fill("")
   await expect(cards).toHaveCount(2)
   await expect(chapter.getByRole("status")).toHaveText("")
+  const filters = chapter.locator(".skills-source-filters")
+  await expect(filters).toHaveCSS("border-top-width", "1px")
+  await expect(filters.locator('[aria-pressed="true"]')).toHaveCount(1)
   await page.screenshot({ path: test.info().outputPath("light.png") })
 
   await page.locator("html").evaluate((element) => element.setAttribute("dir", "rtl"))
