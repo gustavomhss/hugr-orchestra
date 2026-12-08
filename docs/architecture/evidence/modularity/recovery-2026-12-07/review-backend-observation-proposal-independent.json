@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent conceptual review of Backend V4 admission observation proposal and motivating failed runtime",
+  "status": "OBSERVATION_CORE_ACCEPTED_SCOPE_COMPLETION_REQUIRED_BEFORE_FREEZE_OR_AUTHORSHIP",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "reviewScope": "Documentary/source reasoning plus independent re-admission of already public closed runtime evidence. This is not an executable source approval, new freeze or launch.",
+  "reviewedProposal": {
+    "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110",
+    "bytes": 18711,
+    "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa"
+  },
+  "historicalEvidenceCommit": {
+    "commit": "1b9ba8f821be55eb0cda915719bfc6d3ef031e9c",
+    "tree": "f5caf4f3c16fd0d3a22e8dec6d1a1395e2b529be",
+    "bindingSource": "Root's retained E identity; no fresh E tree reconstruction claimed by this conceptual review."
+  },
+  "immutableInputs": {
+    "proposal": {
+      "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110",
+      "bytes": 18711,
+      "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa"
+    },
+    "controller": {
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+    },
+    "config": {
+      "blob": "d778cf7503d36b6f29fe0a6be873592dbef6b974",
+      "bytes": 12758,
+      "sha256": "caa452529fa225cf594fcfebe9efe36d5de04a41b26e699c5988edda502b4b82"
+    },
+    "workflow": {
+      "blob": "afa99bd1be65c5506d9c1f1620d482b020e5e5d8",
+      "bytes": 195177,
+      "sha256": "63ba1b82abae693a2d31336a22eace79fa5d7627d4e10e6b67c473c742b791e0"
+    },
+    "canonicalSetup": {
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "bytes": 8850,
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61"
+    },
+    "publicReceipt": {
+      "blob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68",
+      "bytes": 8313,
+      "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821"
+    },
+    "publicWire": {
+      "blob": "4daf7c36196f3aa703c0a46b163c70b36fcb041b",
+      "bytes": 11814,
+      "sha256": "5c39f1360137e924b556108ffcba9187f80dfaa36726e369fb5743a69c7a7821"
+    },
+    "retainedRootRuntimeReview": {
+      "blob": "b5e4d4a1e141974057f0dd6957b26fbe800e8bb3",
+      "bytes": 6390,
+      "sha256": "92008e8d482c73f91766ad7830405110ade1026b26db6f27dcf8349f2d958cb5"
+    }
+  },
+  "inheritedSourceReview": {
+    "blob": "3c8d14431b76446b0fde9e22fab956dfeb8c13d8",
+    "bytes": 35527,
+    "sha256": "a358eee65ef49dc40932d1f49376df576e899c5cb1779c01076f05b00c51ea13",
+    "checksPassed": 32,
+    "scope": "Prior V4 SOURCE_ONLY_NOT_RUNTIME approval. No new full 45-pin/whole-tree/literal audit is claimed here."
+  },
+  "method": {
+    "completeDocumentsRead": [
+      "proposed observation document",
+      "retained public receipt",
+      "retained root runtime review",
+      "canonical setup action"
+    ],
+    "completeBodiesRehashed": [
+      "proposal",
+      "V4 controller",
+      "V4 config",
+      "V4 workflow",
+      "canonical setup action",
+      "public receipt",
+      "closed public wire",
+      "root runtime review"
+    ],
+    "targetedControllerSourceRead": [
+      "tree mode selection and path order",
+      "physical() original lstat/need",
+      "checkout_snapshot()",
+      "graph() exact ancestry/deltas",
+      "run() admission/order/catch/finally",
+      "FIRST latch",
+      "finalizer verification/cleanup/projection"
+    ],
+    "sourceAnchorProof": {
+      "sources": {
+        "controller": {
+          "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+          "bytes": 69339,
+          "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf"
+        },
+        "setup": {
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "bytes": 8850,
+          "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61"
+        }
+      },
+      "evidence": [
+        {
+          "finding": "F01",
+          "source": "controller",
+          "firstLine": 454,
+          "lastLine": 466,
+          "utf8Start": 19098,
+          "utf8Bytes": 799,
+          "sha256": "560b6e54467970d377528f6256c7b45a17e6635b188ba8f5546da22cf6035a1f",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F01",
+          "source": "controller",
+          "firstLine": 471,
+          "lastLine": 482,
+          "utf8Start": 19984,
+          "utf8Bytes": 571,
+          "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F02",
+          "source": "controller",
+          "firstLine": 471,
+          "lastLine": 482,
+          "utf8Start": 19984,
+          "utf8Bytes": 571,
+          "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F03",
+          "source": "controller",
+          "firstLine": 770,
+          "lastLine": 789,
+          "utf8Start": 37977,
+          "utf8Bytes": 1219,
+          "sha256": "74078babd76739e822f055c37e9604d63174e887bb7a483b2eccfe1a27203cf6",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F03",
+          "source": "controller",
+          "firstLine": 796,
+          "lastLine": 815,
+          "utf8Start": 39675,
+          "utf8Bytes": 1155,
+          "sha256": "6a6fa11ebee472745e0e77455c9639972159505634ae8f3648195b60f3c874de",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F04",
+          "source": "setup",
+          "firstLine": 88,
+          "lastLine": 121,
+          "utf8Start": 4182,
+          "utf8Bytes": 1468,
+          "sha256": "33d837959f8dcc9186419d3d7c62839899f99733259086996ab71da5517f9a03",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F04",
+          "source": "setup",
+          "firstLine": 123,
+          "lastLine": 162,
+          "utf8Start": 5651,
+          "utf8Bytes": 1925,
+          "sha256": "b1a4f26ea1654c9276370aa0fb62abddb4749b0e5e695cf0cf7038d72c80ae32",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F05",
+          "source": "controller",
+          "firstLine": 784,
+          "lastLine": 789,
+          "utf8Start": 38868,
+          "utf8Bytes": 328,
+          "sha256": "834063c75a58d4dcd8d9b1fa80daad075820c87bfe83871461f97a680dac61a3",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F05",
+          "source": "controller",
+          "firstLine": 510,
+          "lastLine": 533,
+          "utf8Start": 21755,
+          "utf8Bytes": 1283,
+          "sha256": "df376311275559642ae6cfab21ff98f012fd67b48ff1a5d193f84fa79fa0ee8f",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F06",
+          "source": "controller",
+          "firstLine": 1076,
+          "lastLine": 1095,
+          "utf8Start": 54466,
+          "utf8Bytes": 614,
+          "sha256": "bd3715d285da2baf282ffdc7611519e91ed84c0be45158c3dfc74feb13d69991",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F06",
+          "source": "controller",
+          "firstLine": 1151,
+          "lastLine": 1174,
+          "utf8Start": 58120,
+          "utf8Bytes": 1182,
+          "sha256": "871109683ae727f16e1e8157fb628640f765ab1d2b5cc3faec67d5a0815a7f9e",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F07",
+          "source": "controller",
+          "firstLine": 163,
+          "lastLine": 166,
+          "utf8Start": 4692,
+          "utf8Bytes": 120,
+          "sha256": "05868156871dab5be8c05d049e5662fd47a4ca1040f3523214e931426322f4fa",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        },
+        {
+          "finding": "F07",
+          "source": "controller",
+          "firstLine": 839,
+          "lastLine": 850,
+          "utf8Start": 42302,
+          "utf8Bytes": 684,
+          "sha256": "ed77b4dc9f4639aae8b3e6e4651b4e6868b40e8888aed1c03eb4ba0a5432388c",
+          "exactStart": true,
+          "exactLength": true,
+          "exactHash": true,
+          "exactLineHash": true
+        }
+      ],
+      "originalPredicateUnique": true,
+      "uniqueAnchors": 12
+    },
+    "runtimeWireProof": {
+      "frameCount": 5,
+      "dataParts": 3,
+      "reconstructed": {
+        "blob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68",
+        "bytes": 8313,
+        "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821"
+      },
+      "begin": {
+        "attempt": 1,
+        "head": "4c551242897d15f924d8e86353b4c72dc614ed54",
+        "runId": 48006937190,
+        "schemaVersion": 1,
+        "streams": [
+          {
+            "bytes": 8313,
+            "name": "receipt",
+            "parts": 3,
+            "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821"
+          }
+        ]
+      },
+      "end": {
+        "attempt": 1,
+        "head": "4c551242897d15f924d8e86353b4c72dc614ed54",
+        "runId": 48006937190,
+        "schemaVersion": 1,
+        "streams": [
+          {
+            "bytes": 8313,
+            "name": "receipt",
+            "parts": 3,
+            "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821"
+          }
+        ]
+      },
+      "exactReceipt": true,
+      "canonicalFramesAndReceipt": true,
+      "closedFrameKeys": true,
+      "orderedIndices": true,
+      "frameByteLengths": [
+        259,
+        5531,
+        5531,
+        231,
+        257
+      ],
+      "frameCap": 6144,
+      "payloadCap": 4096,
+      "wireCap": 262144,
+      "exactDataPayloadLengths": [
+        4096,
+        4096,
+        121
+      ],
+      "runBinding": {
+        "id": 48006937190,
+        "attempt": 1,
+        "head": "4c551242897d15f924d8e86353b4c72dc614ed54",
+        "branch": "modular-backend-navigation",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "failure",
+        "path": ".github/workflows/modular-backend-navigation.yml",
+        "repository": "gustavomhss/hugr-orchestra",
+        "headTree": "82f632d3f6a37c4231479e981369c28a9385725b"
+      },
+      "jobBinding": {
+        "id": 147275333863,
+        "runId": 48006937190,
+        "name": "Backend navigation producer",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out the exact runtime source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Install the canonical frozen toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Establish ownership and the absolute deadline",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Materialize controller.part-000",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Materialize controller.part-001",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Materialize controller.part-002",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Materialize controller.part-003",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Materialize controller.part-004",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Materialize controller.part-005",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Materialize controller.part-006",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Materialize controller.part-007",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Materialize config.part-000",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Materialize config.part-001",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Verify and assemble the frozen payloads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Run the admitted canonical README producer",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 16
+          },
+          {
+            "name": "Independently restore and publish bounded evidence",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          },
+          {
+            "name": "Post Install the canonical frozen toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 33
+          },
+          {
+            "name": "Post Check out the exact runtime source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35
+          }
+        ],
+        "wrapperLimit": "Specialized API exposes latest-attempt first-page jobs; matched exact job id already bound by retained root review. No independent attempts/1 job-page claim."
+      },
+      "noRawJobLogFetched": true
+    },
+    "rawLogFetched": false,
+    "rawLogStored": false,
+    "rawLogHashed": false,
+    "helperCompiled": false,
+    "helperExecuted": false,
+    "productExecuted": false,
+    "hostAccessed": false,
+    "javascriptUsedOnlyFor": "UTF-8/hash/JSON/base64/metadata/source-anchor comparisons"
+  },
+  "establishedRuntime": {
+    "actual": {
+      "attempt": 1,
+      "head": "4c551242897d15f924d8e86353b4c72dc614ed54",
+      "runId": 48006937190
+    },
+    "source": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "freeze": {
+      "commit": "2b1da80085f251ba16620dede884cd039426b825",
+      "companion": {
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "bytes": 18482,
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+        "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+      },
+      "tree": "f3338b21f828205ee4f8b771421745b2000d97e3"
+    },
+    "status": "FAILED",
+    "firstFailure": {
+      "code": "TRACKED_FILE_MODE",
+      "stage": "SOURCE_ADMISSION"
+    },
+    "commands": [],
+    "sourceAdmissionPassed": false,
+    "producerPassed": false,
+    "producerStepOutcome": "failure",
+    "generatedReadme": null,
+    "publicReadmeAvailable": false,
+    "observedToolchain": null,
+    "restoration": {
+      "childGroupsExited": true,
+      "failures": [
+        "PRODUCER_STEP_NOT_SUCCESSFUL",
+        "COMMAND_TIMEOUT"
+      ],
+      "gitMetadataEqualsAdmitted": false,
+      "helperPayloadsRemoved": true,
+      "ownedPopulationRemoved": true,
+      "privateStateRemoved": true,
+      "readmeRestored": true,
+      "trackedCheckoutEqualsAdmitted": false,
+      "trackedCheckoutEqualsQ": false,
+      "unexpectedPopulationCount": 0
+    },
+    "restorationPassed": false,
+    "elapsedMs": 91497,
+    "finalizerElapsedMs": 37026,
+    "causalLimit": {
+      "trackedEntry": "UNKNOWN",
+      "failedPredicateClause": "UNKNOWN",
+      "observedKind": "UNKNOWN",
+      "observedPermissionBits": "UNKNOWN",
+      "observedNlink": "UNKNOWN",
+      "modeConversionBugProven": false,
+      "setupMutationProven": false,
+      "setupMutationLegitimacyProven": false,
+      "globalRestorationProven": false
+    },
+    "disposition": "Retain failed V4 evidence. No README composition or rerun of the original V4 follows."
+  },
+  "originalPredicate": "    need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1\n         and stat.S_IMODE(info.st_mode) == (0o755 if mode == \"100755\" else 0o644), \"TRACKED_FILE_MODE\")",
+  "acceptedObserverContract": {
+    "originalNeedByteIdentical": true,
+    "existingLstatOnly": true,
+    "existingTreeFieldsOnly": true,
+    "inMemoryOrdinalOnly": true,
+    "latchOriginalBeforeObserver": true,
+    "rethrowOriginalFailure": true,
+    "context": "ADMISSION_Q_TRACKED_TREE",
+    "maximumObservations": 1,
+    "maximumObservationUtf8Bytes": 1024,
+    "exactObservationKeys": [
+      "context",
+      "tree",
+      "ordinal",
+      "expectedBlob",
+      "expectedMode",
+      "observedKind",
+      "observedPermissionBits",
+      "observedNlink",
+      "regularFile",
+      "singleLink",
+      "permissionBitsEqual",
+      "originalPredicateRetained"
+    ],
+    "kindEnum": [
+      "REGULAR",
+      "DIRECTORY",
+      "SYMLINK",
+      "FIFO",
+      "SOCKET",
+      "BLOCK_DEVICE",
+      "CHAR_DEVICE",
+      "OTHER"
+    ],
+    "permissionBits": {
+      "minimum": 0,
+      "maximum": 4095
+    },
+    "nlink": {
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "expectedModes": [
+      "100644",
+      "100755"
+    ],
+    "stage": "first SOURCE_ADMISSION checkout snapshot only",
+    "finalizerMayCreateObservation": false,
+    "zeroNewOperandHashes": true,
+    "zeroNewOperandReads": true,
+    "noFilename": true,
+    "noRepairOrNormalization": true,
+    "noProducerAuthorized": true,
+    "observationDescribesNewAttemptOnly": true
+  },
+  "checks": [
+    {
+      "id": "BO01",
+      "status": "PASS",
+      "subject": "Proposal identity",
+      "detail": "The full 18,711-byte proposed document is rehashed to its declared Git blob and SHA-256; it explicitly authorizes no executable, assertion relaxation, correction or rerun."
+    },
+    {
+      "id": "BO02",
+      "status": "PASS",
+      "subject": "Primary source identity",
+      "detail": "The full V4 controller and canonical setup action bytes are rehashed. Thirteen cited ranges, representing twelve unique source anchors, match start offsets, line bounds, byte counts and SHA-256 independently."
+    },
+    {
+      "id": "BO03",
+      "status": "PASS",
+      "subject": "Original predicate",
+      "detail": "The two-line TRACKED_FILE_MODE need expression is present exactly once. Git 100755 selects the octal literal 0755; Git 100644 selects 0644 after the separate 120000 symlink branch. No mode conversion defect is established."
+    },
+    {
+      "id": "BO04",
+      "status": "PASS",
+      "subject": "Composite failure semantics",
+      "detail": "The rejection can be caused by nonregular kind, nlink other than one, or unequal full S_IMODE. The failed receipt exposes none of those three operands and identifies no tracked entry."
+    },
+    {
+      "id": "BO05",
+      "status": "PASS",
+      "subject": "Actual attempt and source",
+      "detail": "Attempt-specific API metadata binds run 48006937190, attempt 1, completed failure, the exact original V4 head/tree, push event, branch, workflow path and repository. Specialized latest-attempt job metadata agrees on job 147275333863 and both failed main/finalizer steps."
+    },
+    {
+      "id": "BO06",
+      "status": "PASS",
+      "subject": "Independent closed wire reconstruction",
+      "detail": "Exactly BEGIN, three DATA frames and END have closed keys, ordered indices and matching identity/stream declaration. Strict base64 decoding reconstructs the entire separately fetched canonical receipt byte for byte; frame, payload and total caps hold."
+    },
+    {
+      "id": "BO07",
+      "status": "PASS",
+      "subject": "Historical FIRST preserved",
+      "detail": "The receipt reports SOURCE_ADMISSION/TRACKED_FILE_MODE. Later PRODUCER_STEP_NOT_SUCCESSFUL and COMMAND_TIMEOUT are finalization failures; they do not replace or explain the earlier rejection."
+    },
+    {
+      "id": "BO08",
+      "status": "PASS",
+      "subject": "No producer preceded failure",
+      "detail": "commands is empty, source admission and producer status are false, observed toolchain/runtime are null and no generated README exists. Source order places the first checkout snapshot before baseline/armed creation and before either canonical producer command."
+    },
+    {
+      "id": "BO09",
+      "status": "PASS",
+      "subject": "Cleanup claims remain separate",
+      "detail": "Owned helper/private population cleanup, child group exit and original README confirmation are positive. Full tracked checkout and Git metadata equality are false/unproved, so restorationPassed remains false."
+    },
+    {
+      "id": "BO10",
+      "status": "PASS",
+      "subject": "No unsupported setup attribution",
+      "detail": "The complete canonical setup action has no explicit tracked-source chmod/umask/hardlink step. Delegated installs, lifecycle code and cache internals are not established as the cause or as legitimate changes. Clean Git status cannot supply missing lstat operands."
+    },
+    {
+      "id": "BO11",
+      "status": "PASS",
+      "subject": "Original need executes first",
+      "detail": "The proposed hook retains the exact need expression and exception code, captures only its Failure and rethrows the same primary exception. It does not weaken the conjunction, normalize modes, chmod, skip nlink or retry."
+    },
+    {
+      "id": "BO12",
+      "status": "PASS",
+      "subject": "Zero new operand acquisition",
+      "detail": "Classification is restricted to retained info from the existing lstat and entry mode/blob already in the verified tree, plus the in-memory iteration ordinal. No new lstat/fstat/readlink/open/Git lookup, operand hash or arbitrary text is part of the observer."
+    },
+    {
+      "id": "BO13",
+      "status": "PASS",
+      "subject": "FIRST ordering contract",
+      "detail": "The original failure must be latched before classification, JSON conversion, observer persistence, cleanup or context exit. Observer schema, IO, deadline and projection failures remain separate secondary outcomes; source verification of this ordering remains mandatory."
+    },
+    {
+      "id": "BO14",
+      "status": "PASS",
+      "subject": "Single closed observation",
+      "detail": "At most one observation, at most 1,024 UTF-8 bytes, with exactly twelve declared keys. Tree, ordinal, public expected blob and Git mode identify the frozen entry without emitting a filename. An object cannot be silently truncated or expanded."
+    },
+    {
+      "id": "BO15",
+      "status": "PASS",
+      "subject": "Finite operand domains",
+      "detail": "Kind is a closed enum; permission bits include special bits with bound 0..4095; nlink is a nonnegative safe integer; mode is 100644 or 100755. Out-of-domain values are a closed observer schema failure."
+    },
+    {
+      "id": "BO16",
+      "status": "PASS",
+      "subject": "Truthful short-circuit interpretation",
+      "detail": "Later booleans are classifications of retained stat fields following the original short-circuit rejection; the proposal does not claim every original clause ran before the failure."
+    },
+    {
+      "id": "BO17",
+      "status": "PASS",
+      "subject": "Single admission context",
+      "detail": "Only the first SOURCE_ADMISSION checkout snapshot may emit the first TRACKED_FILE_MODE observation. Finalizer rescans cannot create additional observations or reconstruct the earlier run."
+    },
+    {
+      "id": "BO18",
+      "status": "PASS",
+      "subject": "No historical rewrite",
+      "detail": "V4 Q/source/failed run and its original receipt remain unchanged. A new successful observation would describe its own separately authorized attempt, not recover a missing historical operand."
+    },
+    {
+      "id": "BO19",
+      "status": "PASS",
+      "subject": "No qualification promotion",
+      "detail": "Admission-only observation is not Backend qualification, README production, composition, source repair or a full-checkout restoration claim. Both generators must remain unreachable."
+    },
+    {
+      "id": "BO20",
+      "status": "PASS",
+      "subject": "Exact future controller inverse",
+      "detail": "Any future observation/context/status edits must include reversible old/new spans recovering the whole 69,339-byte V4 controller; the predicate itself must be byte-identical even in the forward version."
+    },
+    {
+      "id": "BO21",
+      "status": "PASS",
+      "subject": "Budget preservation requirement",
+      "detail": "The proposal forbids borrowing additional job/setup/global/command time or reducing cleanup/projection reserves. Each observer operation is charged to the existing phase; numeric wrapper bindings still require scope completion."
+    },
+    {
+      "id": "BO22",
+      "status": "PASS",
+      "subject": "Public-data boundary",
+      "detail": "The observation disallows filenames, arbitrary paths, process/account/filesystem identity fields, raw errors, raw outputs, environment values, private-control data and new operand hashes. Only the closed public operand object and closed status are proposed."
+    },
+    {
+      "id": "BO23",
+      "status": "PASS",
+      "subject": "Read-only review method",
+      "detail": "Only immutable GitHub source/evidence and metadata were read. The source was not compiled or executed, raw job logs were not fetched or stored, and no source/ref/run mutation was performed by this review."
+    }
+  ],
+  "preFreezeConditions": [
+    {
+      "id": "BOC1",
+      "status": "OPEN_BEFORE_SCOPE_FREEZE_AND_EXECUTABLE_AUTHORSHIP",
+      "subject": "Concrete authority graph and configuration",
+      "evidence": "V4 graph(), lines 566–586, requires Q's only parent to be CONFIG.source.commit; that source's only parent is CONFIG.freeze.commit, and the only Q writer is the configured workflow. The proposal intentionally defers the future source/Q/workflow.",
+      "required": [
+        "Select the exact source baseline and explicit documentary freeze/source/Q parent relationships. Bind the actual freeze commit/tree/companion after creation, without inventing future SHAs.",
+        "Freeze the branch, workflow path/name, job identity, sole executable writer population, action/toolchain/source pins and all allowed CONFIG changes.",
+        "State how the new documentary freeze is checked separately from the historic R/old-freeze invariants if those identities remain unchanged. Do not weaken an exact-parent assertion into an ancestry test implicitly.",
+        "Prove complete forward tree deltas and inverses for the selected topology; the old Q and failed run remain untouched."
+      ],
+      "limit": "This review does not choose or authorize a new branch, source tree, freeze or executable."
+    },
+    {
+      "id": "BOC2",
+      "status": "OPEN_BEFORE_SCOPE_FREEZE_AND_EXECUTABLE_AUTHORSHIP",
+      "subject": "Exact admission-only stop and no-recurrence semantics",
+      "evidence": "The proposed no-recurrence status is not defined. In V4, toolchain/API checks, baseline/backup/state creation and armed.json follow the target snapshot before the write/check commands. The production finalizer expects a producer outcome and generated output.",
+      "required": [
+        "Specify the exact stop point on a successful target snapshot, and whether any remaining admission/toolchain/API checks execute. A passed snapshot alone must not be labeled complete source admission.",
+        "Define the finite terminal outcome, exit status, step outcome and qualification status for observed rejection, no recurrence, failure before target, missing observation, cancellation and secondary observer failure.",
+        "Place the stop before any producer arming or producer command, and specify the read-only handling of README. Do not authorize a write/restore solely because the production finalizer normally supports one.",
+        "Define main/finalizer success truthfully for the limited diagnostic. Neither missing observation nor no recurrence may become Backend qualified or imply the historical predicate passed."
+      ],
+      "limit": "A new NO_RECURRENCE name or exit code is not assigned by this review; root/author must freeze the exact table."
+    },
+    {
+      "id": "BOC3",
+      "status": "OPEN_BEFORE_SCOPE_FREEZE_AND_EXECUTABLE_AUTHORSHIP",
+      "subject": "Closed projection and authenticated FIRST/status transport",
+      "evidence": "The proposed twelve-key object is closed, but the enclosing public protocol version, statuses for missing/partial execution, and exact finalizer treatment are intentionally deferred. An absent status file does not prove NOT_REACHED or a specific IO error.",
+      "required": [
+        "Freeze the enclosing receipt/wire schema version, exact stream/file population, per-file and combined caps, BEGIN/DATA/END identity and the strict root projector. No ad hoc extension of V4 historical schema.",
+        "Bind any stored observation, FIRST and observation-status record to the actual run/attempt/head and authenticated plan/source context before a fresh finalizer accepts it.",
+        "Validate the ordinal/tree/blob/mode against already bound public metadata; keep observer capture free of new operand reads or hashes.",
+        "Define unavailable/partial/missing status without fabricating an event. Preserve original FIRST if latched; invalid, missing or secondary records must not manufacture a different first failure.",
+        "Carry actual main step outcome through terminal/public status. Never promote incomplete, failed or cancelled main state based only on successful cleanup."
+      ],
+      "limit": "A hard kill may prevent any authenticated first-failure/operand record; absence must remain explicit, not reconstructed."
+    },
+    {
+      "id": "BOC4",
+      "status": "OPEN_BEFORE_SCOPE_FREEZE_AND_EXECUTABLE_AUTHORSHIP",
+      "subject": "Wrapper preparation, cleanup population and reserves",
+      "evidence": "V4 cleanup has a fixed owned population, independent authenticated fallback and local/global clocks. New observer/status and atomic temporary leaves change that population even if the target is read-only.",
+      "required": [
+        "List every new observation/status/FIRST or .next leaf, types, modes and byte caps, plus materializer/plan/payload identity changes. Update both normal and independent fallback cleanup from authenticated constants only.",
+        "Preserve partial-materialization handling, authenticated ownership, exact population checks, unknown-file retention, child-group ownership and owner deletion last. No recursive deletion of unknown contents.",
+        "Preserve the 360-second global budget, existing 15-minute job and 7-minute setup ceilings, 90-second command cap, three-second bookkeeping cap, one-minute finalizer step and local bootstrap+55 limit.",
+        "Start the local finalizer clock before imports/payload/ownership/state preparation; effective D is min(global deadline, bootstrap+55), preparation/verification ends at D−15, cleanup at D−5 and closed flush at D, retaining 10/5 seconds and the five-second nominal step margin.",
+        "Keep authenticated preparation failures on the independent cleanup route, without Git/API/producer work in its cleanup reserve. Unauthenticated ownership/payload failure remains explicit without unsafe removal.",
+        "Record owned TEMP cleanup separately from whole-checkout/metadata verification. Do not extend historical positive cleanup into proof of full restoration or promise cleanup after an external hard kill.",
+        "Provide exact full controller/config/workflow/plan inverses and bounded literal checks for the future source review before any run is authorized."
+      ],
+      "limit": "Existing V4 source approval is not a waiver for a new observer leaf, schema, graph, config or wrapper delta."
+    }
+  ],
+  "summary": {
+    "passedChecks": 23,
+    "sourceOrRuntimeDefectNewlyEstablished": 0,
+    "openScopeConditions": 4,
+    "originalFailureCause": "UNKNOWN",
+    "sourceApproval": false,
+    "freezeApproval": false,
+    "runApproval": false
+  },
+  "requiredNextStep": "Root/author may complete the documentary scope only. Review the resulting concrete freeze and new executable source separately; do not rerun the old V4.",
+  "documentaryCarrier": {
+    "baseCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "baseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "onlyPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-observation-proposal-independent.json",
+    "mode": "100644",
+    "removalInverse": "Remove only this exact new evidence path after checking its blob/mode. Product tree and refs are not modified."
+  },
+  "performed": {
+    "documentaryOnly": true,
+    "sourceAuthored": false,
+    "freezeCreated": false,
+    "refCreated": false,
+    "runCreated": false,
+    "privateValuesPublished": false
+  }
+}

@@ -621,6 +621,11 @@
       "sha256": "add37b712daf495ed979a819c10818c983bc35a669b3646f1d5b53213ba98ba7"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-propose-b10-operand-observation-v3.json",
+      "bytes": 30848,
+      "sha256": "e7de4bd23ba939bafd79033546a40fad56bb820d546324a59639c425056b49f5"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-controller-v1.py",
       "bytes": 89540,
       "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2"
@@ -911,6 +916,11 @@
       "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+      "bytes": 64395,
+      "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-architecture.json",
       "bytes": 259856,
       "sha256": "175e962f73f83d1c66894e86595a3b85580ba45f5afee65409bed2d29b6aed3b"
@@ -1011,6 +1021,26 @@
       "sha256": "103187298d5c413f5f6bc496ba87c30af6f9b14a2d652f5238e7ecbcdbda7e1d"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-observation-freeze-independent.json",
+      "bytes": 34217,
+      "sha256": "6516a96c7efbf12bfb0c4a944666b2aa2e09d9e408294f0731544259e5b036e9"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-observation-freeze-root.json",
+      "bytes": 21217,
+      "sha256": "32a320fd01bf7b5db0462ee45a0176880813b32cda6083470e6e232f02e21174"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-observation-proposal-v3-delta-independent.json",
+      "bytes": 16092,
+      "sha256": "623a05bca9985cea0132995b19a3a21eb495752c794595a7da4994aebe150534"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-operand-proposal-v2-concept-independent.json",
+      "bytes": 25191,
+      "sha256": "64d93eed20df02ffe0a4a0ce87b7314a72fa13b9572b40fffc8a1bf71d805c5f"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-current-ownership-navigation-freeze.json",
       "bytes": 44858,
       "sha256": "c51733dbbd78d4b255b572b2182719894cbf58dbec9e2e96d5e228f1f0589ea6"
@@ -1059,6 +1089,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v4-runtime-root.json",
       "bytes": 6390,
       "sha256": "92008e8d482c73f91766ad7830405110ade1026b26db6f27dcf8349f2d958cb5"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-observation-proposal-independent.json",
+      "bytes": 34708,
+      "sha256": "921b4c1fde0364e5cde20179da06a43f42c03824cb5888a6be5526b313433c55"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
@@ -1382,8 +1417,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 87106,
-      "sha256": "44f8dfcbd32681875ee7bddca594f0b69f213ef97cde8842e49fdc2dc2a81cf4"
+      "bytes": 92090,
+      "sha256": "aa37d09ecd547c0f634ac647436b029caa53077f946941e81a4787f2fdecb632"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",
@@ -1789,6 +1824,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-ts5097-source-root-review.json",
       "sha256": "da6fb72693459ad881dcac3bccc4881a608a1df0c7cdcd5024892bbfb47d7ec3",
       "bytes": 2432
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/triage-backend-v4-tracked-file-mode.json",
+      "bytes": 18711,
+      "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa"
     }
   ]
 }

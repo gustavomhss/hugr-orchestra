@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent review of concrete B10 operand observation scope freeze",
+  "status": "APPROVED_CONCRETE_DOCUMENTARY_FREEZE_RESTRICTED_SOURCE_REVIEW_STILL_REQUIRED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "freeze": {
+    "commit": "4571d9f3a15685756f8c0fb6d71287535e849183",
+    "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ]
+  },
+  "product": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "documents": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "mode": "100644",
+      "change": "modified",
+      "before": {
+        "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "bytes": 443717,
+        "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a"
+      },
+      "after": {
+        "blob": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+        "bytes": 453205,
+        "sha256": "90f9aa3450bbb8bd5fc2053f5ba4cfb51b0dd572ad020161e6a6e8f59790ceba"
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+      "mode": "100644",
+      "change": "added",
+      "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+      "bytes": 64395,
+      "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851"
+    }
+  ],
+  "prefixAndAppend": {
+    "prefixBytes": 443717,
+    "prefixIdentity": {
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "bytes": 443717,
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a"
+    },
+    "allPrefixBytesIdentical": true,
+    "appendUtf8Start": 443717,
+    "appendUtf8Bytes": 9488,
+    "appendSha256": "6ce37509eca6192866f7d6ad3471efd9a7c3e3e2f0f4765d223683d44b9dc892",
+    "appendReadInFull": true
+  },
+  "priorApprovedProposalReview": {
+    "blob": "e83053f88ce8297800a88cedece37a172aab4270",
+    "bytes": 16092,
+    "sha256": "623a05bca9985cea0132995b19a3a21eb495752c794595a7da4994aebe150534",
+    "passed": 15,
+    "findings": 0,
+    "scope": "V3 topology delta only; this review supplies the separate concrete F verification."
+  },
+  "method": {
+    "immutableGitHubReadsOnly": true,
+    "commitAndCompareRead": true,
+    "actualParentCommitRead": true,
+    "centralBodyFullyRehashed": true,
+    "centralAppendFullyRead": true,
+    "companionBodyAlreadyFullyReadAndRehashed": true,
+    "sourceNotExecuted": true,
+    "ownJavascriptOnly": "UTF-8/Git blob/SHA256/Git tree serialization and source/document metadata comparisons",
+    "hostUsed": false,
+    "rawLogsFetched": false
+  },
+  "actualWriterPopulation": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+      "status": "added",
+      "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "status": "modified",
+      "blob": "2c65b78ab95ba45ef6eed11729d121a9353151f1"
+    }
+  ],
+  "wholeTreeProof": {
+    "wholeInverseExact": true,
+    "wholeForwardExact": true,
+    "originalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "originalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "freeze": "4571d9f3a15685756f8c0fb6d71287535e849183",
+    "freezeTree": "e10c9428e311d1a134a2773760c56448d655e37b",
+    "treeCount": 6,
+    "trees": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+        "before": "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea",
+        "after": "fbf971a18539fe06e7489e763884420f84304cd9",
+        "entriesBefore": 2,
+        "entriesAfter": 3,
+        "forwardVerified": true,
+        "reverseVerified": true
+      },
+      {
+        "path": "docs/architecture/evidence/modularity",
+        "before": "c953e8f82b28ef3c664454e975493d68af5e1bae",
+        "after": "301733344ca9bfda63e3dee16f63ba7e2812008f",
+        "entriesBefore": 37,
+        "entriesAfter": 37,
+        "forwardVerified": true,
+        "reverseVerified": true
+      },
+      {
+        "path": "docs/architecture/evidence",
+        "before": "dabd4cbb679be74715ed837c156fc931f3bc844e",
+        "after": "3186f9e4383ad894464646a440da892b55d546ca",
+        "entriesBefore": 1,
+        "entriesAfter": 1,
+        "forwardVerified": true,
+        "reverseVerified": true
+      },
+      {
+        "path": "docs/architecture",
+        "before": "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+        "after": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+        "entriesBefore": 12,
+        "entriesAfter": 12,
+        "forwardVerified": true,
+        "reverseVerified": true
+      },
+      {
+        "path": "docs",
+        "before": "00abfffa66afebff5dd214105028bc6d539440cb",
+        "after": "215075ef51430a25ec2625069057d4af34ab89f3",
+        "entriesBefore": 9,
+        "entriesAfter": 9,
+        "forwardVerified": true,
+        "reverseVerified": true
+      },
+      {
+        "path": "",
+        "before": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "after": "e10c9428e311d1a134a2773760c56448d655e37b",
+        "entriesBefore": 45,
+        "entriesAfter": 45,
+        "forwardVerified": true,
+        "reverseVerified": true
+      }
+    ],
+    "companionAbsenceAtParent": true,
+    "workflowAbsenceAtFreeze": true,
+    "workflowAbsenceAtParent": true,
+    "githubTreeUnchanged": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+    "workflowsTree": "28e791c10f69e2be0302ad0347019d108138cc07"
+  },
+  "completePostimageTreesForReplay": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+      "sha": "fbf971a18539fe06e7489e763884420f84304cd9",
+      "entries": [
+        {
+          "path": "proposal-final-guard-approvals.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fe79605837a1f8f085c605aeff6ec30c969b8644"
+        },
+        {
+          "path": "proposal-predecessor-artifact-inspection.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f"
+        },
+        {
+          "path": "propose-b10-operand-observation-v3.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8e0582a87d907800ddf354192c0cbdedbcffeadb"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/evidence/modularity",
+      "sha": "301733344ca9bfda63e3dee16f63ba7e2812008f",
+      "entries": [
+        {
+          "path": "a14-a17-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b52ff9d524ca2af9ce7d5555c315ef1bc0d17cbf"
+        },
+        {
+          "path": "a18-a19-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "66031a982d4534da6b8589df853ac2d0ed8ae6b0"
+        },
+        {
+          "path": "a6-a9-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e8b2ca89223f76346eac37726900333afb82df85"
+        },
+        {
+          "path": "a7-current-lane.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea8eb5106a5c8d011c3fde34bc75a951f682a4b7"
+        },
+        {
+          "path": "baseline-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "090bab0cbdef8c5504643a6ec817b826e5563620"
+        },
+        {
+          "path": "benchmark-comparison.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f38bfaeaa1e9957973ea17007f3b1468a3ca4d4f"
+        },
+        {
+          "path": "benchmark-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ed7e25753adcb25990291cc8c851df765438b7d0"
+        },
+        {
+          "path": "cold-human-exercise.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5d311861c7a33d8180032e75c9146e32b474e53b"
+        },
+        {
+          "path": "consumer-types.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ded83b72db81a22e2527cb0d41165297022f480a"
+        },
+        {
+          "path": "e2e-remainder-cases.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cd820aa85ae7ec8dfff13bb74814e31103c411a"
+        },
+        {
+          "path": "e2e-remainder-events.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "39f46ec1bbb8c6e1ebdd63e0739047d49ee78895"
+        },
+        {
+          "path": "historical-slices.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "244c236f6128daedeca78a0b72889fee3e0557d0"
+        },
+        {
+          "path": "home-abba-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7dcdfda5845be9286a2fb07cec182f68c94bf595"
+        },
+        {
+          "path": "home-abba.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ed67c66e23fd09c285d3a3ece38cf673af791395"
+        },
+        {
+          "path": "home-baseline-repeat.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd3d7392f2808de01e7107de2e4c0a5af8d205ac"
+        },
+        {
+          "path": "home-candidate-repeat.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a6f25808d49616a8ead7cbe7f445ebc32585f1c6"
+        },
+        {
+          "path": "home-f4-only.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e17cb6f41b0628cc99cdd1ec6de725e9e7e907e0"
+        },
+        {
+          "path": "home-pre-f4.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "576c023c69976aeaed5e539cd25a48eaca25cfce"
+        },
+        {
+          "path": "integration-receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "311706894dc4f5a09682ff83239fec37db1c0eae"
+        },
+        {
+          "path": "linux-full-run.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c2dbfb5ca4e67542f8cbc4a3fd9b9055ecc584c2"
+        },
+        {
+          "path": "linux-recovery.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "70f973103bec258af9af7e2f5ff930e8ed1ce59a"
+        },
+        {
+          "path": "navigation-baseline.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b81f2b70ccea73eef986d9bcd16dc018f7bd82ab"
+        },
+        {
+          "path": "navigation-candidate.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e00239792dff84a2651a973ac35318afe9ef6e9a"
+        },
+        {
+          "path": "qualification.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2da4d654374dd44dd45e893c4a3e16eeb0c7cde3"
+        },
+        {
+          "path": "recovery-2026-12-07",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fbf971a18539fe06e7489e763884420f84304cd9"
+        },
+        {
+          "path": "source-review-9fc6c298.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "76160809c0b58e0d0fbacd8de2320882ce8ea9ad"
+        },
+        {
+          "path": "source-review-a14-a16.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ed60d6c7bf4e9c62cb392bf55782c67169498279"
+        },
+        {
+          "path": "source-review-a15.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "db25933d1350bd2dcd62f49d478dc5141678fd9b"
+        },
+        {
+          "path": "source-review-a17.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ff213160598e9bedec872508c747f9569ea1945e"
+        },
+        {
+          "path": "source-review-a18.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3822bf2b5fc7a4d24451a707325d92793951303a"
+        },
+        {
+          "path": "source-review-a19.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "55c445180129090abb6a1884df62060091ec426e"
+        },
+        {
+          "path": "source-review-f766a88f.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91e774db27708cc3a1f2e4967c90fc2c7d43fd03"
+        },
+        {
+          "path": "source-review-f7c70ab3.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea77b36a0f5c8ed0e9e08abbdd2e19f821721ff7"
+        },
+        {
+          "path": "timeline-baseline.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c2144cb0ae66fdd15f58c8e9abec1221878704fe"
+        },
+        {
+          "path": "timeline-candidate.ndjson",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bb0261ed476adab05da14f363b2755d1fa4e17a5"
+        },
+        {
+          "path": "toolkit-product-contract.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f78d6e3ce656789357088a890fba7de1264db660"
+        },
+        {
+          "path": "toolkit-shared-contract.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e7db959ae891dbbc401bb978841d25d43835a4c4"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture/evidence",
+      "sha": "3186f9e4383ad894464646a440da892b55d546ca",
+      "entries": [
+        {
+          "path": "modularity",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "301733344ca9bfda63e3dee16f63ba7e2812008f"
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture",
+      "sha": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+      "entries": [
+        {
+          "path": "evidence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3186f9e4383ad894464646a440da892b55d546ca"
+        },
+        {
+          "path": "modularity-contracts.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c65b78ab95ba45ef6eed11729d121a9353151f1"
+        },
+        {
+          "path": "module-scaffold-exit.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc60b139898dcf89319772e62db1c007a192120d"
+        },
+        {
+          "path": "monolith-map.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ba67f202bbd6dd2bcd6091326729c936ed31afab"
+        },
+        {
+          "path": "phase-plans",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "18dcd421adf57ffb3de9767d862ad166661221fe"
+        },
+        {
+          "path": "repository-organization-amendment.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ce6d7c54a46808c4814ba3a882664186efb1d15"
+        },
+        {
+          "path": "repository-organization-baseline.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b1021b38f88ad47f6c70193d8aff683708242868"
+        },
+        {
+          "path": "repository-organization-contract.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7a94ed6fb2138db15c19281c21f50d1ec083b448"
+        },
+        {
+          "path": "restructure-plan.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6637942abf449621edae098bb731b68a0ff6ebcb"
+        },
+        {
+          "path": "site-sandbox-probe-contract.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5381ed75e16896c17bdc3d50f7e27334f33d1872"
+        },
+        {
+          "path": "skills.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26a301dd034667ddefa479b2a929ae6c60d697f0"
+        },
+        {
+          "path": "source-paths.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "905df1a935c9f4a4743a582ce61b81d608d140b8"
+        }
+      ]
+    },
+    {
+      "path": "docs",
+      "sha": "215075ef51430a25ec2625069057d4af34ab89f3",
+      "entries": [
+        {
+          "path": "architecture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a869723d1d1d255f4649c5e914e94ebbc8804248"
+        },
+        {
+          "path": "archives",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "01052fa0ec41743c7d1b18abfc0548adffee8227"
+        },
+        {
+          "path": "audits",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5867c6248205c5ade8973802cd96c99b2946172b"
+        },
+        {
+          "path": "guardrail",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "594ae097a05acb0e4cfd9529b5ed68f9ca5e8b32"
+        },
+        {
+          "path": "guides",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0"
+        },
+        {
+          "path": "images",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cb808c7f9402dbcd14a2771822e71b51c9e4dddf"
+        },
+        {
+          "path": "qa",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "379492f4002a3741afa3886edbc656f984e2db97"
+        },
+        {
+          "path": "releases",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "00c9fa819c1b7a056a9d78c2c8d256fc9e4c9e6e"
+        },
+        {
+          "path": "specs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "09decd45cd8c0a548de6f1422c3c763fd79eb321"
+        }
+      ]
+    },
+    {
+      "path": "",
+      "sha": "e10c9428e311d1a134a2773760c56448d655e37b",
+      "entries": [
+        {
+          "path": ".atlas-knowledge-run.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ddf829491aeac19df9b8af055df2ff0c8bc4edc2"
+        },
+        {
+          "path": ".atlas-usage-run.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "645ecf3e74f28efc5a5e73115dafd8a732d60b29"
+        },
+        {
+          "path": ".atlas",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "444b296cce40bbea83476cc24d5f8fb1c273b409"
+        },
+        {
+          "path": ".claude",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e"
+        },
+        {
+          "path": ".dockerignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "487e9eb94ae2a3df6f55310fe6225f5e63f66bb2"
+        },
+        {
+          "path": ".editorconfig",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aada95f26a8221428758ea0b22f886f3e5a8da8b"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "915ce934d259a43b145226de3d79f0b774785cff"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f87b0cd6e00813278e36474cf332bae735394518"
+        },
+        {
+          "path": ".gitleaksignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cc01a286fb70faa6d30cf42b60de097e3ffe4c1d"
+        },
+        {
+          "path": ".orchestra",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a6af3b595ed0a5b4193b0c06c7a5d52875449888"
+        },
+        {
+          "path": ".oxlintrc.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4dce1ec7a1dcd8f9837d9f0b047bda69769ce414"
+        },
+        {
+          "path": ".prettierignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc65965b09963d0c3409d1accf4408d1139f84a5"
+        },
+        {
+          "path": ".sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": ".vscode",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a23e0817e01d9c3d8f54220e41685bd81ce20367"
+        },
+        {
+          "path": ".zed",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e70a233bdfd8abac9d81d421ccdce58e409c882"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44f70c2cf4238c02ba440096a75253737316aa60"
+        },
+        {
+          "path": "CONTEXT.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06d6824458dcaf9e207dcabe4dcdff126617dd48"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "05497ee62d60acb7544749b8ce17ffb79c0cc923"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8503aa75d211d2106ccf9ff44bbdf3248744b860"
+        },
+        {
+          "path": "NOTICE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c6241d2c1d7bd91496600b620eef8ac11999d0de"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d803ab2b07aa57af5fe7f8fb1ffa3020c4a2d6d7"
+        },
+        {
+          "path": "SECURITY.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8ce7932938b93a3a6685cfc3fa8b5cdc5123baa"
+        },
+        {
+          "path": "apps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d453ac989122da396991940e0a48833cc1bcdbb5"
+        },
+        {
+          "path": "assets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "99328c12d8f3817cd6c888e74baf9957cd50b154"
+        },
+        {
+          "path": "bun.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9"
+        },
+        {
+          "path": "bunfig.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "215075ef51430a25ec2625069057d4af34ab89f3"
+        },
+        {
+          "path": "flake.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1c8e62bd825d36778e66b707912c537bcc944416"
+        },
+        {
+          "path": "flake.nix",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc4cca157e260229b2ffd776e29b29a1963ab688"
+        },
+        {
+          "path": "godfile-waivers.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd"
+        },
+        {
+          "path": "modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+        },
+        {
+          "path": "native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+        },
+        {
+          "path": "nix",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0434d31706671eb6dad449d1a04c62e902975da6"
+        },
+        {
+          "path": "packages",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+        },
+        {
+          "path": "patches",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d0201748b09a399c116b8f3dca3e8839e9b9817f"
+        },
+        {
+          "path": "perf",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "86244a04c4e68aea08d6ed659df5c4890db4e6c6"
+        },
+        {
+          "path": "schema",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "64fe639aad2e4ff91b2edd706c98be4b0713f67f"
+        },
+        {
+          "path": "script",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188"
+        },
+        {
+          "path": "specs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c98e4a16ce59e87e07a446dcea463cf3ab10121b"
+        },
+        {
+          "path": "tooling",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d5f45cd7f1b67c24325d22dbe3a2f3687efeb1c5"
+        },
+        {
+          "path": "tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d"
+        },
+        {
+          "path": "turbo.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "14b59746bd21a8909e5e973741333385adf56ffc"
+        }
+      ]
+    }
+  ],
+  "workflowAbsenceProof": {
+    "githubTree": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+    "workflowsTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+    "actualWorkflowLeafNames": [
+      "artifact-native.yml",
+      "atlas-assistive.yml",
+      "atlas-boundary-materialize.yml",
+      "atlas-genesis.yml",
+      "atlas-guard.yml",
+      "atlas-knowledge.yml",
+      "atlas-platform-consumer.yml",
+      "atlas-platform-delivery.yml",
+      "atlas-platform-producer.yml",
+      "atlas-runtime-checks.yml",
+      "atlas-usability.yml",
+      "atlas-worklist.yml",
+      "cache-warm.yml",
+      "codeql.yml",
+      "distribution-bundle.yml",
+      "genesis-knowledge-recovery.yml",
+      "guards.yml",
+      "native.yml",
+      "nix-distribution.yml",
+      "nix-eval.yml",
+      "nix-toolchain.yml",
+      "omni-artifacts-proof.yml",
+      "omni-artifacts.yml",
+      "omni-cache-abi.yml",
+      "omni-cli-smoke.yml",
+      "omni-delivery-campaign.yml",
+      "omni-desktop-smoke.yml",
+      "omni-mirror.yml",
+      "omni-release-linux.yml",
+      "omni-service.yml",
+      "omni-session.yml",
+      "omni.yml",
+      "read-evaluation.yml",
+      "release-cli.yml",
+      "release-desktop.yml",
+      "release-promote.yml",
+      "runtime-products.yml",
+      "site-proof-preflight.yml",
+      "site-task-proof.yml",
+      "sol-mac-c6.yml",
+      "sol-mac-registry.yml",
+      "sol-native-package-mac.yml",
+      "storybook.yml",
+      "test-ci.yml",
+      "test.yml",
+      "toolkit-arm.yml",
+      "tree-sitter-artifacts.yml",
+      "typecheck.yml"
+    ],
+    "absentLeaf": "modular-b10-observe.yml",
+    "sameGithubTreeInPAndF": true
+  },
+  "checks": [
+    {
+      "id": "BF01",
+      "status": "PASS",
+      "subject": "Actual freeze ancestry",
+      "detail": "The actual Git commit has exactly P357 as its sole parent and exactly tree e10c9428e311d1a134a2773760c56448d655e37b. P357 was independently fetched and its actual tree is 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3."
+    },
+    {
+      "id": "BF02",
+      "status": "PASS",
+      "subject": "Exact two-document delta",
+      "detail": "Actual compare has ahead_by=1, total_commits=1 and exactly M central contract plus A V3 companion. There is no executable, inverse, review or third path in F."
+    },
+    {
+      "id": "BF03",
+      "status": "PASS",
+      "subject": "Complete central identity",
+      "detail": "The whole 453,205-byte central body matches its Git blob and SHA-256, with no normalization."
+    },
+    {
+      "id": "BF04",
+      "status": "PASS",
+      "subject": "Whole prior prefix unchanged",
+      "detail": "Every byte of the 443,717-byte central preimage is preserved; the suffix is exactly 9,488 UTF-8 bytes and has been read in full."
+    },
+    {
+      "id": "BF05",
+      "status": "PASS",
+      "subject": "Normative companion identity",
+      "detail": "The actual F entry is mode100644/blob8e0582…/64,395B and binds to the complete previously rehashed V3 body, which the central append incorporates in full with exact SHA-256."
+    },
+    {
+      "id": "BF06",
+      "status": "PASS",
+      "subject": "Modes and absence",
+      "detail": "Both document leaves are regular100644. The reconstructed and authenticated P tree has no V3 companion. The actual workflow tree has no modular-b10-observe.yml and is unchanged in P and F."
+    },
+    {
+      "id": "BF07",
+      "status": "PASS",
+      "subject": "Independent whole-tree inverse",
+      "detail": "Six complete postimage Git trees were rehashed using Git's raw entry serialization. Replacing only the central leaf and removing only the companion reconstructs every preimage subtree and the exact actual P tree."
+    },
+    {
+      "id": "BF08",
+      "status": "PASS",
+      "subject": "Independent whole-tree forward proof",
+      "detail": "Reapplying the exact central postimage and companion to the inverse trees reproduces each of the six actual F subtree hashes and its complete root tree."
+    },
+    {
+      "id": "BF09",
+      "status": "PASS",
+      "subject": "Sole-parent notation closed",
+      "detail": "The append explicitly distinguishes commit-plus-parents rows [Q,F]/[F,P] from API parent-only arrays [F]/[P]. Future Q is a sole child of this actual F with exactly one workflow addition."
+    },
+    {
+      "id": "BF10",
+      "status": "PASS",
+      "subject": "Historic CONFIG and pins preserved",
+      "detail": "Original helper CONFIG, 31 pins, PROBE, commands, assertions, budgets, four cases and seven-file restoration allowlist remain byte-identical by contract. Historic P/bee0 bindings remain separate from new effective F authority."
+    },
+    {
+      "id": "BF11",
+      "status": "PASS",
+      "subject": "Baseline and standalone scope truthful",
+      "detail": "The new actual Q baseline includes both F documents and the new workflow. Old origin/dev equality and a B9 receipt are not manufactured; B9/B11/reader/published probes remain excluded."
+    },
+    {
+      "id": "BF12",
+      "status": "PASS",
+      "subject": "FIRST and original assertions effective",
+      "detail": "The central text preserves the original equality expressions, preceding physical assertion, literal four-case terminal assertion and all-cases check. FIRST is captured before secondary IO/cleanup; missing or invalid FIRST is unavailable rather than inferred."
+    },
+    {
+      "id": "BF13",
+      "status": "PASS",
+      "subject": "Limited outcomes unchanged",
+      "detail": "Only existing-skill-comment executes. Seven comparison slots plus one terminal remain the maximum; NOT_QUALIFIED and nonzero qualification outcome are preserved even for a successful restricted case. No historical failure is relabeled."
+    },
+    {
+      "id": "BF14",
+      "status": "PASS",
+      "subject": "Closed protocol unchanged",
+      "detail": "Exact V3 field enums, booleans, schema/identity and line order are normative; at most2,048B per complete prefixed line and16,384B total, no raw compared value/metadata/private digest or broad artifact transport."
+    },
+    {
+      "id": "BF15",
+      "status": "PASS",
+      "subject": "Inclusive budgets and reserves unchanged",
+      "detail": "T begins before checkout/setup; G=T+2370, prebody byT+1380 with990remaining, body≤900 and finalizer min(G,J+85). Preparation≤10, restore≤60, cleanup10 and flush5 remain within the declared global/local/outer clocks; no borrowed time."
+    },
+    {
+      "id": "BF16",
+      "status": "PASS",
+      "subject": "Cleanup authority and physical limits retained",
+      "detail": "Only authenticated groups, exact bounded owned population and original restoration allowlist authorize changes. Unknown/replaced/symlinked property and failed-restore journals/backups remain; authenticated preparation failure must still reach independent cleanup."
+    },
+    {
+      "id": "BF17",
+      "status": "PASS",
+      "subject": "Authoring gate remains separate",
+      "detail": "Only the eight V3 helper regions and standalone wrapper are released for later restricted authorship after this concrete review. Complete source/inverse/materialization/wrapper review and separate live admission remain required before any ref/run."
+    },
+    {
+      "id": "BF18",
+      "status": "PASS",
+      "subject": "Independent diagnostic scope",
+      "detail": "The read-only joint freeze, historical operational source/run, product composition, broader qualification and human review remain outside this freeze. The review performed no executable source, ref or run mutation."
+    }
+  ],
+  "findings": [],
+  "bindingForFutureSource": {
+    "scopeFreeze": "4571d9f3a15685756f8c0fb6d71287535e849183",
+    "scopeFreezeTree": "e10c9428e311d1a134a2773760c56448d655e37b",
+    "qualificationOnlyParent": "4571d9f3a15685756f8c0fb6d71287535e849183",
+    "qualificationOnlyAddition": ".github/workflows/modular-b10-observe.yml",
+    "branch": "modular-b10-observe",
+    "innerConfigUnchanged": {
+      "expectedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "expectedTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9"
+    },
+    "qualificationCreatedByReviewer": false,
+    "sourceApproval": false,
+    "refOrRunApproval": false
+  },
+  "summary": {
+    "passedChecks": 18,
+    "findings": 0,
+    "freezeApproved": true,
+    "executableReviewed": false,
+    "sourceAuthored": false,
+    "refCreated": false,
+    "runCreated": false
+  },
+  "limits": [
+    "This freezes a prospective limited observation. It proves no new runtime operand, producer result, restoration outcome or complete B10 qualification.",
+    "Actual source/Q identity and executable behavior remain a later independent review; no future Q SHA is invented."
+  ],
+  "documentaryCarrier": {
+    "baseCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "baseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-observation-freeze-independent.json",
+    "mode": "100644",
+    "inverse": "Remove only this exact evidence path. This review carrier is separate from F and its two normative documents."
+  }
+}

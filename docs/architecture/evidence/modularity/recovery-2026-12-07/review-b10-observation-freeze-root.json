@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "kind": "Concrete first-control B10 observation freeze: root documentary review",
+  "status": "CONCRETE_DOCUMENTARY_FREEZE_APPROVED_FOR_RESTRICTED_AUTHORSHIP",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "Frangonildo",
+  "product": {
+    "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "freeze": {
+    "sha": "4571d9f3a15685756f8c0fb6d71287535e849183",
+    "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "refCreated": false
+  },
+  "actualDelta": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+      "status": "added",
+      "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "status": "modified",
+      "blob": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+      "mode": "100644"
+    }
+  ],
+  "central": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "preimage": {
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "bytes": 443717,
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a"
+    },
+    "postimage": {
+      "blob": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+      "bytes": 453205,
+      "sha256": "90f9aa3450bbb8bd5fc2053f5ba4cfb51b0dd572ad020161e6a6e8f59790ceba"
+    },
+    "wholePreimagePreserved": true,
+    "append": {
+      "blob": "db839a2ca7bbdd022ad5000f962e465db690776b",
+      "bytes": 9488,
+      "sha256": "6ce37509eca6192866f7d6ad3471efd9a7c3e3e2f0f4765d223683d44b9dc892",
+      "content": "\n## Frangonildo: bounded first-control B10 operand observation\n\nThis amendment freezes only a new, bounded observation of the first original\nB10 control. It does not close B10, replay the historical operational run,\nattribute the historical failure, repair source, or authorize the reserved\ncold/fresh qualification. The historical run 47976737119 remains failed and its\nmissing operand values remain unavailable. The independently reviewed V3\ncompanion is normative in full:\n`docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json`,\nmode `100644`, blob `8e0582a87d907800ddf354192c0cbdedbcffeadb`,\n64,395 UTF-8 bytes, SHA-256\n`dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851`.\nV2 and its reviews remain evidence; the V3 inverse/reviews are retained\nseparately and are not extra writers in this freeze.\n\n### Effective source authority and ancestry\n\nLet P be `35797b320201efbb64230f08e948b61a736e0a21`, tree\n`1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3`. Let F be the actual commit\ncontaining this exact central append and the byte-exact companion, with P as\nits sole parent. These are F's only two changed paths, both mode `100644`.\nThe entire central preimage is preserved: blob\n`246132c7d5db8d307e54598241c50885c322a5f0`, 443,717 UTF-8 bytes, SHA-256\n`ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a`.\nProve companion absence at P, exact append recovery and a complete F-to-P\ntree inverse. Record and independently review actual F/tree before executable\nauthorship. A proposal review alone is insufficient.\n\nAfter that review, Q may have exactly F as its sole parent and add only\n`.github/workflows/modular-b10-observe.yml`, mode `100644`, on the admitted\nbranch `modular-b10-observe`. Prove the workflow absent in F and the complete\none-file Q-to-F tree inverse. No Q, workflow or effective-freeze identity is\nguessed in advance. In the V3 ancestry notation, `[Q,F]` and `[F,P]` are\n`git rev-list --parents -n 1` rows, including the commit itself. The actual\nGit API parent arrays must be exactly `[F]` for Q and `[P]` for F.\n\nThe original helper is blob `24160551834151616c6079c337218c0da67e0009`,\n57,566 bytes, SHA-256\n`9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607`.\nIts entire CONFIG, 31 source pins, PROBE, commands, assertions, budgets,\nfour control definitions and seven-file restoration write allowlist remain\nunchanged. Its historical expectedCommit/tree remain P/P-tree; its historical\nfreeze/tree remain `bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07` and\n`400afd228bda3015fe8f54a603682d0ac2f8b3f9`. Pass those original arguments.\nSeparate outer observation data binds effective scopeFreeze F, its tree,\nqualificationParent F and actual Q/tree, event/ref/run/attempt. Prove both\nexact deltas, ancestry and pin disjointness without weakening inner assertions\nor rewriting refs/environment. Every baseline includes the actual F documents\nand Q workflow; no historical index/ref/fingerprint is substituted.\n\nThe standalone wrapper does not manufacture the old caller's origin/dev\nequality or a B9 restoration receipt. It admits its own fresh checkout and\nretains every internal B10 prerequisite. B9, B11, the historical reader,\npublished-ref probes and the old broad transport are outside this scope.\n\n### Exact experiment, FIRST and limited verdict\n\nExecute only `existing-skill-comment`. Preserve the four original definitions\nand insert the reviewed guard before any second-control mutation. Keep the\noriginal prerequisite, mutation, render/check/provenance, ordinary restore,\nfinally restore and independently supervised fresh Node restore sequence.\nThe two observation sites reuse only the operands of the existing STABLE\nand FULL equality assertions. The existing FULL gitState call may receive\none local binding; there is no extra Git/filesystem read or operand digest.\nThe original preceding physical assertion, equality expressions/messages\nand final `assert.equal(cases.length, 4)` plus all-cases-PASS assertion\nremain effective and in order.\n\nLatch the original exception in memory before classification, formatting or\nIO and rethrow it. Preserve the exclusive, identity-bound closed FIRST record\nacross processes; secondary observer/restore/cleanup failures cannot replace\nit. Missing or invalid FIRST after a failed main process is FIRST_UNAVAILABLE,\nnot a reconstructed cause. A restricted successful first case still reaches\nthe original four-case assertion and leaves the qualification process/job\nnonzero and B10 NOT_QUALIFIED. SCOPE_INCOMPLETE requires proof of that exact\ncaught assertion boundary, one original case PASS, every restricted-scope\nprerequisite and no earlier real FIRST; INCOMPLETE text alone is insufficient.\n\nThe seven comparison slots are baseline, before-render, rendered, ordinary\nrestore, restored, finally restore and independent restore, in the exact\nV3 schedule. Never pad, duplicate or invent a reached phase. Use only the\nV3 nine STABLE or eleven FULL field enums, booleans and declared closed\ncontext; no compared value, index bytes, raw journal, path, status/ref text,\nenvironment name/value, command output/error/stack or new private digest\nmay be projected. Preserve the physical-verification prerequisite for FULL.\n\nEmit only the exact V3 B10_OPERAND_OBSERVATION NDJSON protocol after\nfinalization attempts: at most seven comparison records plus one terminal,\neight records total, 2,048 UTF-8 bytes per complete prefixed line and 16,384\nbytes total including prefixes/newlines. Exact key sets, types, enums,\nidentity and sequence are mandatory. Overflow or unknown fields fail; no\ntruncation can become success. The terminal always says FIRST_EXISTING_CONTROL_ONLY\nand NOT_QUALIFIED. NO_DIFFERENCE_OBSERVED requires all seven original\ncomparisons equal, the first case PASS, independent restore RESTORED and\nonly the proven original four-case scope failure. DIFFERENCE_OBSERVED\nrequires a trustworthy differing-field record and a complete valid protocol;\nrestoration failures stay separately visible. Other failures are closed\nOBSERVATION_FAILED or NOT_REACHED, never global PASS.\n\n### Inclusive Linux lifecycle and cleanup\n\nExecution is restricted to Linux GitHub Actions using the exact pinned\ncheckout/setup/toolchain identities and source admissions in V3, Bun 1.3.14\nfor the original body and Node 24.15.0 for independent restore. No local/host\nexecution, product repair or extra control is authorized. The job ceiling\nis 40 minutes and retries remain zero. Preserve all V3 count/byte/type caps,\nincluding 262,144 decoded payload bytes, at most three payload files and\n32 transport parts; each literal run must be strictly below 17,000 UTF-8\nbytes. Complete source, payloads, parts and wrapper are reviewed before ref/run.\n\nCapture monotonic origin T in the first bootstrap before owner reads/writes\nand checkout/setup; validate common boot/clock identity. Internal G=T+2370s\nincludes checkout 120s, canonical setup 1200s, aggregate bootstrap/admission\n60s (initial 5s plus later 55s), body 900s and final reserve 90s. Complete\npre-body work by T+1380s and require 990s remaining before mutation.\nFor body start M, B=min(M+900s,G-90s): productive work stops by B-10s,\nTERM grace is at most 5s, termination by B-5s, final bookkeeping by B.\nKeep original per-command 90s timeout, 5s grace and 100s parent timeout;\nthe outer deadline is stricter and includes termination.\n\nSample finalizer origin J on its first instruction before any state read;\nD=min(G,J+85s). Authentication/preparation has at most 10s and never passes\nD-15s; independent restore has at most 60s and stops by D-15s. Reserve\ncleanup through D-5s and closed projection through D, with no borrowing\nor deadline extension. Dispatch consumes the global clock. Preparation\nfailure after sufficient authentication must reach independent cleanup;\nbefore authentication, retain unverified property. The nominal 30s job\noverhead margin is not a guarantee against runner loss, cancellation or\nlate scheduling. No complete receipt means no claimed restoration/cleanup.\n\nUse only the V3 authenticated process/TEMP ownership and restoration\nauthorities. Verify PID/start/group/session before termination, bounded\njournals/populations, exact types/modes and the original restoration\nallowlist. No reset, index/ref repair, refresh normalization or unknown\nproperty removal. Keep unknown/replaced/symlinked property, failed-restore\njournals and backups; owner is removed last only when permitted. The\noriginal private evidence is not public authority. No artifact upload or\nadditional broad transport is authorized.\n\n### Admission remains separate from final qualification\n\nOnly the V3 eight declared helper anchor regions and the new standalone\nwrapper may be authored after this concrete freeze is independently reviewed.\nDeliver complete source/wrapper identities, every original-assertion\npreservation proof, literal and materialization bindings, whole helper\ninverse and both complete documentary/workflow tree inverses to root and\nan independent reviewer before creating a ref or running the workflow.\nKeep this diagnostic out of product composition. No source change,\nadditional writer, budget growth, broader control, historical-failure\nrelabeling or human/protected-path approval is implied. All current-source\ninventory, final cold/fresh/cache/Nix qualification, protected-path review\nand the actual unfamiliar-human 90-E exercise remain open under their\nexisting contracts.\n"
+    }
+  },
+  "companion": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+    "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+    "bytes": 64395,
+    "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851",
+    "absentAtProduct": true,
+    "byteExactProposalV3": true
+  },
+  "proposalInverse": {
+    "operationCount": 22,
+    "exactForward": true,
+    "exactInverse": true,
+    "semantic": [
+      {
+        "key": "exactExperimentalScope",
+        "unchanged": true
+      },
+      {
+        "key": "assertionsAndLimitedVerdict",
+        "unchanged": true
+      },
+      {
+        "key": "operandObservation",
+        "unchanged": true
+      },
+      {
+        "key": "observationSchedule",
+        "unchanged": true
+      },
+      {
+        "key": "firstFailureProtocol",
+        "unchanged": true
+      },
+      {
+        "key": "setupAndLifecycle",
+        "unchanged": true
+      },
+      {
+        "key": "inclusiveBudgets",
+        "unchanged": true
+      },
+      {
+        "key": "independentRestorationAndCleanup",
+        "unchanged": true
+      },
+      {
+        "key": "publicProtocol",
+        "unchanged": true
+      },
+      {
+        "key": "futureAuthorshipScope",
+        "unchanged": true
+      }
+    ]
+  },
+  "proposalPeer": {
+    "file": "review-b10-observation-proposal-v3-delta-independent.json",
+    "blob": "e83053f88ce8297800a88cedece37a172aab4270",
+    "bytes": 16092,
+    "sha256": "623a05bca9985cea0132995b19a3a21eb495752c794595a7da4994aebe150534",
+    "carrier": "651f92a415eb2397666da9507369a4704b87632e",
+    "tree": "1bd2bad3db4066807db084f2a342d2b258386ca5",
+    "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "actualOneDocumentDeltaReadBack": true,
+    "passedChecks": 15,
+    "findings": 0,
+    "concreteFreezeApprovedByProposalReview": false
+  },
+  "originalHelper": {
+    "blob": "24160551834151616c6079c337218c0da67e0009",
+    "bytes": 57566,
+    "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+    "completeBodyRefetchedAndHashed": true,
+    "executed": false,
+    "originalConfig": {
+      "expectedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "expectedTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+      "pinCount": 31,
+      "pathsDisjointFromFreezeAndWorkflow": true
+    },
+    "originalAncestryPredicatesReadAsData": true,
+    "originalAssertionsUnchangedRequired": true
+  },
+  "treeBindings": [
+    {
+      "label": "docs/architecture/modularity-contracts.md",
+      "path": "docs/architecture/modularity-contracts.md",
+      "rootTree": "e10c9428e311d1a134a2773760c56448d655e37b",
+      "entry": {
+        "path": "modularity-contracts.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+        "size": 453205,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2c65b78ab95ba45ef6eed11729d121a9353151f1"
+      },
+      "proof": [
+        {
+          "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+          "path": "docs",
+          "sha": "215075ef51430a25ec2625069057d4af34ab89f3",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "215075ef51430a25ec2625069057d4af34ab89f3",
+          "path": "architecture",
+          "sha": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+          "path": "modularity-contracts.md",
+          "sha": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "label": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+      "rootTree": "e10c9428e311d1a134a2773760c56448d655e37b",
+      "entry": {
+        "path": "propose-b10-operand-observation-v3.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+        "size": 64395,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/8e0582a87d907800ddf354192c0cbdedbcffeadb"
+      },
+      "proof": [
+        {
+          "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+          "path": "docs",
+          "sha": "215075ef51430a25ec2625069057d4af34ab89f3",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "215075ef51430a25ec2625069057d4af34ab89f3",
+          "path": "architecture",
+          "sha": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+          "path": "evidence",
+          "sha": "3186f9e4383ad894464646a440da892b55d546ca",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "3186f9e4383ad894464646a440da892b55d546ca",
+          "path": "modularity",
+          "sha": "301733344ca9bfda63e3dee16f63ba7e2812008f",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "301733344ca9bfda63e3dee16f63ba7e2812008f",
+          "path": "recovery-2026-12-07",
+          "sha": "fbf971a18539fe06e7489e763884420f84304cd9",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "fbf971a18539fe06e7489e763884420f84304cd9",
+          "path": "propose-b10-operand-observation-v3.json",
+          "sha": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "label": ".github/workflows/modular-b10-observe.yml",
+      "path": ".github/workflows/modular-b10-observe.yml",
+      "rootTree": "e10c9428e311d1a134a2773760c56448d655e37b",
+      "entry": null,
+      "proof": [
+        {
+          "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+          "path": ".github",
+          "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+          "path": "workflows",
+          "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "28e791c10f69e2be0302ad0347019d108138cc07",
+          "path": "modular-b10-observe.yml",
+          "absent": true
+        }
+      ]
+    }
+  ],
+  "wholeTreeInverse": {
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "proof": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/",
+        "before": "fbf971a18539fe06e7489e763884420f84304cd9",
+        "after": "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea",
+        "oldEntries": 3,
+        "newEntries": 2
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/",
+        "before": "301733344ca9bfda63e3dee16f63ba7e2812008f",
+        "after": "c953e8f82b28ef3c664454e975493d68af5e1bae",
+        "oldEntries": 37,
+        "newEntries": 37
+      },
+      {
+        "path": "docs/architecture/evidence/",
+        "before": "3186f9e4383ad894464646a440da892b55d546ca",
+        "after": "dabd4cbb679be74715ed837c156fc931f3bc844e",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "docs/architecture/",
+        "before": "a869723d1d1d255f4649c5e914e94ebbc8804248",
+        "after": "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+        "oldEntries": 12,
+        "newEntries": 12
+      },
+      {
+        "path": "docs/",
+        "before": "215075ef51430a25ec2625069057d4af34ab89f3",
+        "after": "00abfffa66afebff5dd214105028bc6d539440cb",
+        "oldEntries": 9,
+        "newEntries": 9
+      },
+      {
+        "path": "/",
+        "before": "e10c9428e311d1a134a2773760c56448d655e37b",
+        "after": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "oldEntries": 45,
+        "newEntries": 45
+      }
+    ]
+  },
+  "notation": {
+    "actualApiParentsOfFreeze": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "actualApiParentsOfFutureQ": "[F]",
+    "revListRowsIncludeCurrentCommit": true
+  },
+  "beforeMutation": {
+    "diagnosticBranchAbsent": true,
+    "workingRefAtProduct": true,
+    "workflowAbsentAtProductAndFreeze": true
+  },
+  "executionAuthority": {
+    "restrictedSourceAuthorshipPermittedAfterThisEvidenceRetention": true,
+    "sourceAuthored": false,
+    "qualificationCreated": false,
+    "refCreated": false,
+    "runCreated": false,
+    "productChanged": false,
+    "completeRootAndIndependentSourceReviewStillRequired": true
+  },
+  "historicalOutcome": {
+    "run": 47976737119,
+    "conclusion": "failure",
+    "missingOperandsReconstructed": false,
+    "sourceCauseEstablished": false,
+    "globalB10Qualified": false
+  },
+  "reviewVenue": "Own metadata, UTF-8 identities, JSON documentary inverses and Git tree hashes only. No repository helper or executable source was evaluated.",
+  "independentConcreteFreezeReview": {
+    "file": "review-b10-observation-freeze-independent.json",
+    "blob": "16d283f818e04c4718f88a394ae9df958ffeab13",
+    "bytes": 34217,
+    "sha256": "6516a96c7efbf12bfb0c4a944666b2aa2e09d9e408294f0731544259e5b036e9",
+    "carrier": "72f05a3cc15d7c99692a49abfae6cb99098b4685",
+    "tree": "7315f2add7dbebd1f65d792c409c1811781bef94",
+    "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "actualOneDocumentDeltaReadBack": true,
+    "passedChecks": 18,
+    "findings": 0
+  }
+}

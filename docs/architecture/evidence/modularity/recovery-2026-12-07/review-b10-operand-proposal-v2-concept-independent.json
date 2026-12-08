@@ -1,0 +1,713 @@
+{
+  "format": 1,
+  "kind": "B10_OPERAND_OBSERVATION_DOCUMENTARY_CONCEPT_REVIEW",
+  "status": "APPROVED_FOR_ROOT_CONSIDERATION_OF_SEPARATE_SCOPE_FREEZE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/review_diagnostic",
+  "proposal": {
+    "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee",
+    "bytes": 52004,
+    "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef"
+  },
+  "inverse": {
+    "blob": "9abab263383783f4fe5d243fa89c37f60390f268",
+    "bytes": 6816,
+    "sha256": "add37b712daf495ed979a819c10818c983bc35a669b3646f1d5b53213ba98ba7"
+  },
+  "scope": "Complete documentary design review with targeted immutable source and byte-anchor corroboration; not an authored executable review.",
+  "method": {
+    "completeProposalRead": true,
+    "completeInverseRead": true,
+    "immutableHelperCallerAndClosedProjectionRehashed": true,
+    "sourceReviewScope": "Original equality/gitState/physical, restore, command supervision, snapshot, first-error handling, selected control loop, summary/final assertion and relevant historical caller gates.",
+    "fullOriginalHelperAuditClaimed": false,
+    "all31PinBodiesReadAgain": false,
+    "rawHistoricalLogsReceived": false,
+    "hostUsed": false,
+    "productCodeEvaluatedCompiledOrExecuted": false,
+    "metadataOnly": true
+  },
+  "checks": [
+    {
+      "id": "B10D01",
+      "status": "PASS",
+      "claim": "The complete proposal and inverse were read and independently rehashed.",
+      "evidence": {
+        "proposal": {
+          "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee",
+          "bytes": 52004,
+          "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef"
+        },
+        "inverse": {
+          "blob": "9abab263383783f4fe5d243fa89c37f60390f268",
+          "bytes": 6816,
+          "sha256": "add37b712daf495ed979a819c10818c983bc35a669b3646f1d5b53213ba98ba7"
+        }
+      }
+    },
+    {
+      "id": "B10D02",
+      "status": "PASS",
+      "claim": "The proposal is documentary only and requires a separate future scope freeze before any executable authorship.",
+      "evidence": {
+        "status": "READY_FOR_ROOT_AND_PEER_REVIEW_NOT_A_FREEZE_OR_EXECUTION_AUTHORIZATION",
+        "executableAuthored": false,
+        "freezeCreated": false,
+        "refCreated": false,
+        "runCreated": false
+      }
+    },
+    {
+      "id": "B10D03",
+      "status": "PASS",
+      "claim": "The immutable helper, historical caller and previously closed public projection identities were independently rehashed.",
+      "evidence": [
+        {
+          "key": "original",
+          "blob": "24160551834151616c6079c337218c0da67e0009",
+          "bytes": 57566,
+          "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607"
+        },
+        {
+          "key": "caller",
+          "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+          "bytes": 34430,
+          "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571"
+        },
+        {
+          "key": "projection",
+          "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+          "bytes": 34674,
+          "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4"
+        }
+      ]
+    },
+    {
+      "id": "B10D04",
+      "status": "PASS",
+      "claim": "All fourteen declared source anchors match exact line spans, byte offsets, lengths and SHA-256 in the immutable original helper.",
+      "evidence": [
+        {
+          "name": "observer support declarations",
+          "firstLine": 13,
+          "lastLine": 20,
+          "utf8Start": 12005,
+          "utf8Bytes": 686,
+          "sha256": "40c4780a24696c77c96c5e8c6a696bba85e2198dd4864781c53e134f776c9387"
+        },
+        {
+          "name": "full comparison",
+          "firstLine": 272,
+          "lastLine": 274,
+          "utf8Start": 27757,
+          "utf8Bytes": 266,
+          "sha256": "55af80c3504329455f97d91126ffb8876093d458fa351d8821fcf49c6b61e9e5"
+        },
+        {
+          "name": "restore catch",
+          "firstLine": 283,
+          "lastLine": 287,
+          "utf8Start": 28642,
+          "utf8Bytes": 295,
+          "sha256": "191f5be1f95c3eecc45107e33fd2e547ab9007d9072b35def9718cdacd0d3d14"
+        },
+        {
+          "name": "remember",
+          "firstLine": 302,
+          "lastLine": 310,
+          "utf8Start": 29721,
+          "utf8Bytes": 410,
+          "sha256": "c437badb9e08e10c4d557eb3ba79c9cb984939ed9927ee0321757a5d7b4c2f42"
+        },
+        {
+          "name": "stable comparison",
+          "firstLine": 349,
+          "lastLine": 353,
+          "utf8Start": 33181,
+          "utf8Bytes": 397,
+          "sha256": "ea3bbb6d99b29af2e5009ea10b04353fc80525370b5b7dbeccd2da02cf656459"
+        },
+        {
+          "name": "control loop entry",
+          "firstLine": 563,
+          "lastLine": 565,
+          "utf8Start": 50118,
+          "utf8Bytes": 157,
+          "sha256": "5c6dd6ea81a5e894440cbc59aa2c17633bddf903a1b47d62b6db37c6664ade50"
+        },
+        {
+          "name": "ordinary restore context",
+          "firstLine": 622,
+          "lastLine": 624,
+          "utf8Start": 54858,
+          "utf8Bytes": 136,
+          "sha256": "b4148074266333c9fe138f7aa9c005399643a631cbfaf4255d56ecd698a0f78a"
+        },
+        {
+          "name": "finally restore context",
+          "firstLine": 640,
+          "lastLine": 643,
+          "utf8Start": 55842,
+          "utf8Bytes": 180,
+          "sha256": "c3964f1a065183567e705a6d591f048daef3786bcb4221437917f4158e0a112d"
+        },
+        {
+          "name": "controlArray",
+          "firstLine": 545,
+          "lastLine": 562,
+          "utf8Start": 48703,
+          "utf8Bytes": 1415,
+          "sha256": "7d83bc01e5a355902fcf1846ed1fd67c15094353395d92ac521aac6d74dc4b8a"
+        },
+        {
+          "name": "stableAnchor",
+          "firstLine": 352,
+          "lastLine": 352,
+          "utf8Start": 33382,
+          "utf8Bytes": 68,
+          "sha256": "efc9c4d7962ca23e53136311cab31f4df4c67d99945b87c1e03b1324258245a6"
+        },
+        {
+          "name": "fullAnchor",
+          "firstLine": 274,
+          "lastLine": 274,
+          "utf8Start": 27898,
+          "utf8Bytes": 125,
+          "sha256": "17bd3736e42cb23768830c8e4897a3188abfaec89333093653739e6d9355cddf"
+        },
+        {
+          "name": "precedingTrackedAssertion",
+          "firstLine": 273,
+          "lastLine": 273,
+          "utf8Start": 27814,
+          "utf8Bytes": 84,
+          "sha256": "0423fe3063fdec335b484c952013b5ac93b5f1f12b711e0ab21693e1acc135de"
+        },
+        {
+          "name": "finalFourCaseAssertion",
+          "firstLine": 659,
+          "lastLine": 659,
+          "utf8Start": 57397,
+          "utf8Bytes": 88,
+          "sha256": "050170f71e684ac615f76e7670b70ac9aa28484f74eb1c9fa218f6e8fd6d71c3"
+        },
+        {
+          "name": "summaryLogic",
+          "firstLine": 644,
+          "lastLine": 660,
+          "utf8Start": 56022,
+          "utf8Bytes": 1542,
+          "sha256": "421cfc8ce6d10a7552d264e9f3098a6b55537cc6bcf24a222834cdefa8d6732f"
+        }
+      ]
+    },
+    {
+      "id": "B10D05",
+      "status": "PASS",
+      "claim": "The proposed new Q has a distinct explicit ancestry rule and does not misrepresent the future documentary freeze as the historical helper's ancestor.",
+      "evidence": {
+        "product": "35797b320201efbb64230f08e948b61a736e0a21",
+        "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "branch": "modular-b10-observe",
+        "workflow": ".github/workflows/modular-b10-observe.yml",
+        "QParentRule": "sole child of P357",
+        "futureScopeFreezeSeparateFromHistoricalConfig": true,
+        "nullFutureIdentitiesAreUnassigned": true
+      }
+    },
+    {
+      "id": "B10D06",
+      "status": "PASS",
+      "claim": "The original caller's B9 restoration gate and live origin/dev assertion are explicitly excluded rather than falsely claimed satisfied.",
+      "evidence": {
+        "caller": {
+          "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+          "bytes": 34430,
+          "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571"
+        },
+        "liveBaseLine": 317,
+        "b9GateLines": [
+          399,
+          405
+        ],
+        "newScopeRequiresRootApproval": true,
+        "freshAdmittedCheckoutReplacesNoHistoricalReceipt": true
+      }
+    },
+    {
+      "id": "B10D07",
+      "status": "PASS",
+      "claim": "The first existing control alone may execute; all four definitions, original mutation and final four-case assertion remain.",
+      "evidence": {
+        "selectedControl": "existing-skill-comment",
+        "controlArray": {
+          "firstLine": 545,
+          "lastLine": 562,
+          "utf8Start": 48703,
+          "utf8Bytes": 1415,
+          "sha256": "7d83bc01e5a355902fcf1846ed1fd67c15094353395d92ac521aac6d74dc4b8a"
+        },
+        "finalAssertion": {
+          "firstLine": 659,
+          "lastLine": 659,
+          "utf8Start": 57397,
+          "utf8Bytes": 88,
+          "sha256": "050170f71e684ac615f76e7670b70ac9aa28484f74eb1c9fa218f6e8fd6d71c3",
+          "originalText": "  assert.equal(cases.length, 4); assert.ok(cases.every(item => item.status === \"PASS\"))"
+        },
+        "secondControlMustNotBeEntered": true
+      }
+    },
+    {
+      "id": "B10D08",
+      "status": "PASS",
+      "claim": "Original CONFIG pins, commands, limits and fixed restoration paths remain part of the experiment.",
+      "evidence": {
+        "configuredSourcePins": 31,
+        "expectedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+        "expectedTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "historicalFreeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "totalSeconds": 900,
+        "commandSeconds": 90,
+        "existingInputs": [
+          "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+          "modules/backend-toolkit/src/packs/sqlglot.ts",
+          "modules/backend-toolkit/src/catalog.ts"
+        ],
+        "outputs": [
+          "packages/core/generated/backend-toolkit/defaults.ts",
+          "packages/core/generated/backend-toolkit/compatibility.ts",
+          "packages/core/generated/backend-toolkit/provenance.json",
+          "packages/core/src/backend-toolkit/entry-skills.gen.ts"
+        ],
+        "newSkill": "modules/backend-toolkit/skills/backend-codegen/code/b10-proof/SKILL.md",
+        "allPinBodiesFreshlyReviewedHere": false
+      }
+    },
+    {
+      "id": "B10D09",
+      "status": "PASS",
+      "claim": "The observer reuses the exact already-created operands and adds no Git command, source read or operand digest.",
+      "evidence": {
+        "originalCanonicalEqualityLines": [
+          15,
+          19
+        ],
+        "gitStateLines": [
+          79,
+          91
+        ],
+        "stableComparisonLines": [
+          349,
+          353
+        ],
+        "fullComparisonLines": [
+          272,
+          274
+        ],
+        "newFullOperandEvaluationCount": 1
+      }
+    },
+    {
+      "id": "B10D10",
+      "status": "PASS",
+      "claim": "The nine STABLE and eleven FULL fields map exactly to the original gitState object and stable destructuring.",
+      "evidence": {
+        "mapping": [
+          {
+            "field": "HEAD",
+            "existingOperandMember": "head",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "TREE",
+            "existingOperandMember": "tree",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "HEAD_REFERENCE",
+            "existingOperandMember": "headFile",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "REFS",
+            "existingOperandMember": "refs",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "INDEX_PATH",
+            "existingOperandMember": "index.path",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "INDEX_CONTENT",
+            "existingOperandMember": "index.sha256",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "INDEX_BYTES",
+            "existingOperandMember": "index.bytes",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "INDEX_MODE",
+            "existingOperandMember": "index.mode",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "INDEX_ENTRIES",
+            "existingOperandMember": "entriesSha256",
+            "inStable": true,
+            "inFull": true
+          },
+          {
+            "field": "UNTRACKED",
+            "existingOperandMember": "untracked",
+            "inStable": false,
+            "inFull": true
+          },
+          {
+            "field": "STATUS",
+            "existingOperandMember": "status",
+            "inStable": false,
+            "inFull": true
+          }
+        ],
+        "stableCount": 9,
+        "fullCount": 11,
+        "unknownShapeFails": true
+      }
+    },
+    {
+      "id": "B10D11",
+      "status": "PASS",
+      "claim": "The maximum seven comparisons follows the actual call sites: four STABLE and three existing restore invocations.",
+      "evidence": {
+        "schedule": [
+          {
+            "slot": 1,
+            "phase": "baseline",
+            "comparison": "STABLE_GIT_STATE",
+            "originalLine": 352,
+            "trackedBytesAndModesPreviouslyVerified": null
+          },
+          {
+            "slot": 2,
+            "phase": "existing-skill-comment-before-render",
+            "comparison": "STABLE_GIT_STATE",
+            "originalLine": 352,
+            "trackedBytesAndModesPreviouslyVerified": null
+          },
+          {
+            "slot": 3,
+            "phase": "existing-skill-comment-rendered",
+            "comparison": "STABLE_GIT_STATE",
+            "originalLine": 352,
+            "trackedBytesAndModesPreviouslyVerified": null
+          },
+          {
+            "slot": 4,
+            "phase": "existing-skill-comment-restore",
+            "comparison": "FULL_GIT_STATE",
+            "originalLine": 274,
+            "trackedBytesAndModesPreviouslyVerified": true
+          },
+          {
+            "slot": 5,
+            "phase": "existing-skill-comment-restored",
+            "comparison": "STABLE_GIT_STATE",
+            "originalLine": 352,
+            "trackedBytesAndModesPreviouslyVerified": null
+          },
+          {
+            "slot": 6,
+            "phase": "final-restoration",
+            "comparison": "FULL_GIT_STATE",
+            "originalLine": 274,
+            "trackedBytesAndModesPreviouslyVerified": true
+          },
+          {
+            "slot": 7,
+            "phase": "independent-restore",
+            "comparison": "FULL_GIT_STATE",
+            "originalLine": 274,
+            "trackedBytesAndModesPreviouslyVerified": true
+          }
+        ],
+        "baselineLine": 538,
+        "beforeRenderLine": 577,
+        "renderedLine": 601,
+        "ordinaryRestoreLine": 623,
+        "restoredLine": 632,
+        "finallyRestoreLine": 642,
+        "independentRestoreIsFreshWrapperInvocation": true,
+        "comparisonMaximum": 7,
+        "terminalMaximum": 1
+      }
+    },
+    {
+      "id": "B10D12",
+      "status": "PASS",
+      "claim": "A FULL record is permitted only after the original all-tracked physical comparison passed; it does not by itself prove restore completed.",
+      "evidence": {
+        "physicalAssertionLine": 273,
+        "fullAssertionLine": 274,
+        "restoreSuccessReturnLines": [
+          278,
+          282
+        ],
+        "restoreStatesSeparate": true
+      }
+    },
+    {
+      "id": "B10D13",
+      "status": "PASS",
+      "claim": "The normal restricted path remains INCOMPLETE and nonzero because the literal four-case assertion is retained.",
+      "evidence": {
+        "originalSummaryLines": [
+          644,
+          660
+        ],
+        "oneCasePassIsNotFour": true,
+        "continueOnErrorForbidden": true,
+        "globalB10": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "B10D14",
+      "status": "PASS",
+      "claim": "NO_DIFFERENCE_OBSERVED requires all seven equal comparisons, the original first-case checks, independent RESTORED and only the precisely identified scope assertion failure.",
+      "evidence": {
+        "originalAssertionNotWaived": true,
+        "sourceBoundaryMustBeProved": true,
+        "summaryIncompleteAloneInsufficient": true,
+        "noEarlierRealFirst": true
+      }
+    },
+    {
+      "id": "B10D15",
+      "status": "PASS",
+      "claim": "FIRST is captured before new formatting/IO, stored in a separate closed identity-bound record, and survives later restoration failures by design.",
+      "evidence": {
+        "maximumBytes": 2048,
+        "record": "first-observation-failure.json",
+        "crossProcessValidation": true,
+        "missingRecordAfterMainFailure": "FIRST_UNAVAILABLE",
+        "rawErrorFieldsPublished": false,
+        "expectedScopeDoesNotOverrideEarlierFailure": true
+      }
+    },
+    {
+      "id": "B10D16",
+      "status": "PASS",
+      "claim": "Setup explicitly uses the pinned canonical action with its supported exact Node input and frozen lock behavior.",
+      "evidence": {
+        "setup": {
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "bytes": 8850,
+          "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61"
+        },
+        "supportedNodeVersionInput": true,
+        "node": "24.15.0",
+        "bun": "1.3.14",
+        "turbo": "2.10.2",
+        "linux": "ubuntu-24.04",
+        "python": "3.12",
+        "newInstallRetry": false,
+        "originalFallbackBehaviorUnchanged": true
+      }
+    },
+    {
+      "id": "B10D17",
+      "status": "PASS",
+      "claim": "The global timing arithmetic is internally consistent and starts before checkout/setup.",
+      "evidence": {
+        "checkout": 120,
+        "setup": 1200,
+        "bootstrapAndMaterialization": 60,
+        "body": 900,
+        "finalReserve": 90,
+        "sum": 2370,
+        "externalCeiling": 2400,
+        "nominalMargin": 30,
+        "preBodyDeadlineFromT": 1380,
+        "minimumRemainingBeforeMutation": 990
+      }
+    },
+    {
+      "id": "B10D18",
+      "status": "PASS",
+      "claim": "The original 90-second timeout, 5-second TERM grace and 100-second spawnSync bound are accurately distinguished from an inclusive command wall cap.",
+      "evidence": {
+        "originalHelperLines": [
+          60,
+          64,
+          311,
+          342
+        ],
+        "productiveMainEndsAt": "B-10",
+        "terminationEndsAt": "B-5",
+        "mainBookkeepingEndsAt": "B",
+        "independentReserveBorrowing": false
+      }
+    },
+    {
+      "id": "B10D19",
+      "status": "PASS",
+      "claim": "Fresh finalization has its own clock, complete prep accounting and reserved cleanup/publication intervals.",
+      "evidence": {
+        "effectiveEnd": "min(T+2370,F+85)",
+        "preparation": "min(F+10,D-15)",
+        "restoreMaximum": 60,
+        "cleanupUntil": "D-5",
+        "projectionUntil": "D",
+        "stepSeconds": 120,
+        "entireBootstrapIncluded": true,
+        "postAuthenticationFallbackRequired": true
+      }
+    },
+    {
+      "id": "B10D20",
+      "status": "PASS",
+      "claim": "External scheduling and hard runner loss are explicitly excluded from any unconditional cleanup promise.",
+      "evidence": {
+        "internalClockIsNotPrivateJobTimestamp": true,
+        "nominalMarginNotGuarantee": true,
+        "lateDispatchShortensEffectiveWindow": true,
+        "positiveCleanupRequiresCompleteEvidence": true
+      }
+    },
+    {
+      "id": "B10D21",
+      "status": "PASS",
+      "claim": "Restoration authority requires authenticated ownership/payloads plus the original arm, journal, backups and preimages; no new source/index/ref repair is admitted.",
+      "evidence": {
+        "originalRestoreLines": [
+          230,
+          288
+        ],
+        "fixedAllowlistCount": 7,
+        "NodeIndependent": true,
+        "noJournalNotProof": true,
+        "noResetOrIndexRefresh": true,
+        "guardedPopulation": true,
+        "unknownPropertyRetained": true
+      }
+    },
+    {
+      "id": "B10D22",
+      "status": "PASS",
+      "claim": "The proposed cleanup population and process journals have finite caps and preserve restoration material on unproved restoration.",
+      "evidence": {
+        "processBounds": {
+          "maximumLiveEntries": 256,
+          "maximumJournalEntries": 4096,
+          "maximumJournalBytes": 1048576,
+          "termGraceSeconds": 5
+        },
+        "populationBounds": {
+          "maximumEntries": 1024,
+          "maximumDepth": 8,
+          "maximumPrivateBytes": 536870912
+        },
+        "ownerRemovedLastOnSuccess": true,
+        "backupsRetainedIfRestorationUnproved": true,
+        "unknownEntriesNotDeleted": true
+      }
+    },
+    {
+      "id": "B10D23",
+      "status": "PASS",
+      "claim": "The complete public schema is finite, identity-bound and limited to seven comparisons plus one terminal without raw operands or private digests.",
+      "evidence": {
+        "maximumRecords": 8,
+        "maximumRecordBytes": 2048,
+        "maximumTotalBytes": 16384,
+        "prefixAndNewlineCounted": true,
+        "rawValuesPublished": false,
+        "newOperandHashes": false,
+        "terminalB10Qualification": "NOT_QUALIFIED",
+        "noBroadTransportOrArtifactUpload": true
+      }
+    },
+    {
+      "id": "B10D24",
+      "status": "PASS",
+      "claim": "Comparison/observation results remain separate from restoration, cleanup, process status and global qualification.",
+      "evidence": {
+        "protocolCompleteDoesNotMeanPass": true,
+        "DIFFERENCE_OBSERVEDMayCoexistWithFailedRestoration": true,
+        "NO_DIFFERENCEConditionsStrict": true,
+        "unknownProjectionOrFirst": "OBSERVATION_FAILED",
+        "actualJobExpectedNonzeroOnScopeBoundary": true
+      }
+    },
+    {
+      "id": "B10D25",
+      "status": "PASS",
+      "claim": "The future authoring surface and inverses are bounded and do not falsely claim a source/Q inverse exists now.",
+      "evidence": {
+        "allowedRegions": [
+          "observer support declarations",
+          "full comparison",
+          "restore catch",
+          "remember",
+          "stable comparison",
+          "control loop entry",
+          "ordinary restore context",
+          "finally restore context"
+        ],
+        "maximumPayloadFiles": 3,
+        "maximumDecodedBytes": 262144,
+        "maximumParts": 32,
+        "maximumLiteralBytesExclusive": 17000,
+        "wholeHelperInverse": {
+          "blob": "24160551834151616c6079c337218c0da67e0009",
+          "bytes": 57566,
+          "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607"
+        },
+        "wholeWorkflowInverseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "newExecutableExists": false
+      }
+    }
+  ],
+  "findings": [],
+  "counts": {
+    "passedChecks": 25,
+    "blockingFindings": 0,
+    "nonBlockingFindings": 0
+  },
+  "interpretiveRequirementsAlreadyInProposal": [
+    "The exact retained terminal assertion must be identified as the failing source boundary before SCOPE_INCOMPLETE or NO_DIFFERENCE_OBSERVED; a persisted INCOMPLETE summary alone is insufficient.",
+    "Any failed producer result without a valid closed FIRST remains FIRST_UNAVAILABLE, even if a later restore happens to succeed.",
+    "A future concrete scope freeze must explicitly approve the standalone checkout scope and omission of the old outer B9/live-base gates. No historical receipt or replay claim may substitute for that decision.",
+    "The prospective actual source review must prove FIRST precedence at all new observer/cleanup boundaries, absolute clocks from bootstrap and exact closed deletion populations. These documentary requirements are not yet implementation evidence."
+  ],
+  "futureGates": [
+    "Root creates and binds a separate concrete documentary scope freeze.",
+    "Only then may the restricted source/helper/wrapper be authored.",
+    "Complete authored bodies, configuration, payload parts, run scalars and exact inverses receive peer/root review.",
+    "Actual-Q sole parent/one writer/path absence/whole-tree inverse and live attempt admission precede any ref or run.",
+    "Runtime observations, actual API conclusion and restoration/cleanup receive a separate review; global B10 remains NOT_QUALIFIED."
+  ],
+  "authority": {
+    "readOnlyJointFreezeChanged": false,
+    "currentExecutableAuthoringAuthorized": false,
+    "currentRefAuthorized": false,
+    "currentRunAuthorized": false,
+    "rootOwnsScopeDecision": true
+  },
+  "persistence": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-operand-proposal-v2-concept-independent.json",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "documentOnly": true
+  }
+}

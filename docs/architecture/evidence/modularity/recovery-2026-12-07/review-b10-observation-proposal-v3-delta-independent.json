@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent review of B10 observation proposal V3 topology delta",
+  "status": "APPROVED_FOR_CONCRETE_DOCUMENTARY_FREEZE_REVIEW_ONLY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "currentProposal": {
+    "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+    "bytes": 64395,
+    "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851"
+  },
+  "deltaInverse": {
+    "blob": "3fdc96e066d0b95d5b4dc497951e14ccd77d0c25",
+    "bytes": 30848,
+    "sha256": "e7de4bd23ba939bafd79033546a40fad56bb820d546324a59639c425056b49f5"
+  },
+  "previousProposal": {
+    "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee",
+    "bytes": 52004,
+    "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef"
+  },
+  "inheritedV2Review": {
+    "blob": "eddfd8b3eccf9930960e1b5cfb09c1d4e732bf0a",
+    "bytes": 25191,
+    "sha256": "64d93eed20df02ffe0a4a0ce87b7314a72fa13b9572b40fffc8a1bf71d805c5f",
+    "passed": 25,
+    "findings": 0,
+    "scope": "Documentary concept only; retained without replacing it."
+  },
+  "originalHelper": {
+    "blob": "24160551834151616c6079c337218c0da67e0009",
+    "bytes": 57566,
+    "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607"
+  },
+  "reviewMethod": {
+    "completeV3AndInverseRead": true,
+    "changedDocumentarySectionsRead": true,
+    "targetedOriginalIdentityUseSitesRead": true,
+    "originalSourceNotExecuted": true,
+    "protectedSectionByteComparison": [
+      {
+        "key": "exactExperimentalScope",
+        "bytes": 3031,
+        "sha256": "194ba431ce0ca99a1ff76c286728afa3050501447ad7c542203bea74bcda6565",
+        "byteExact": true
+      },
+      {
+        "key": "assertionsAndLimitedVerdict",
+        "bytes": 3185,
+        "sha256": "3801d17d7583ec06252658f6b9ea6f21aa4b553963ecfa3b76bf90b32627b6fd",
+        "byteExact": true
+      },
+      {
+        "key": "operandObservation",
+        "bytes": 4262,
+        "sha256": "55a35a7c83232fd5d627e70e13729acc1a86d0d4f1e621884406bae33a60b05d",
+        "byteExact": true
+      },
+      {
+        "key": "observationSchedule",
+        "bytes": 2462,
+        "sha256": "05ae046762c2cb67d6a68a7f7f4e0de7f46d993fe5d15a9b3a1a282934eb2906",
+        "byteExact": true
+      },
+      {
+        "key": "firstFailureProtocol",
+        "bytes": 2813,
+        "sha256": "e89f162c3acfcde89c980155f817dbe287eb28c51e3207c8fe33860413197b44",
+        "byteExact": true
+      },
+      {
+        "key": "setupAndLifecycle",
+        "bytes": 3644,
+        "sha256": "43b1e61a19f312d19f3419377350548fb313e89155520e0bf8e5160e344075a2",
+        "byteExact": true
+      },
+      {
+        "key": "inclusiveBudgets",
+        "bytes": 5092,
+        "sha256": "25aa3ff4d1bc74c6508e1a2df74cf041bb5ffcc95f346793af15cebaf960e9d6",
+        "byteExact": true
+      },
+      {
+        "key": "independentRestorationAndCleanup",
+        "bytes": 3295,
+        "sha256": "f92388146d8c86c512835450956f7320003e82650ad7f08789228134287b0e20",
+        "byteExact": true
+      },
+      {
+        "key": "publicProtocol",
+        "bytes": 6955,
+        "sha256": "0f32c666b7b9e3dfec05f0c1e509327889338aa7e53e95ffb6578e1eadce4e4b",
+        "byteExact": true
+      },
+      {
+        "key": "futureAuthorshipScope",
+        "bytes": 5036,
+        "sha256": "8883a8c044ee121d96ca8aa49eab4c231ff5b22e5d75635410d405d19930f024",
+        "byteExact": true
+      }
+    ],
+    "exactInverseProof": {
+      "operations": 22,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "restored": {
+        "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee",
+        "bytes": 52004,
+        "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef"
+      },
+      "protectedSections": [
+        "exactExperimentalScope",
+        "assertionsAndLimitedVerdict",
+        "operandObservation",
+        "observationSchedule",
+        "firstFailureProtocol",
+        "setupAndLifecycle",
+        "inclusiveBudgets",
+        "independentRestorationAndCleanup",
+        "publicProtocol",
+        "futureAuthorshipScope"
+      ],
+      "retainedInnerHelperBindings": {
+        "expectedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+        "expectedTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9"
+      },
+      "pinCount": 31,
+      "threeWritersDisjointFromPins": true,
+      "writers": [
+        "docs/architecture/modularity-contracts.md",
+        "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+        ".github/workflows/modular-b10-observe.yml"
+      ]
+    },
+    "identityUseSourceAnchors": [
+      {
+        "firstLine": 136,
+        "lastLine": 142,
+        "utf8Bytes": 362,
+        "sha256": "0a5932da3dd2d6a3c882cfff79f77d304ef62168a964d3c00f9f1a871f9b6488"
+      },
+      {
+        "firstLine": 237,
+        "lastLine": 241,
+        "utf8Bytes": 409,
+        "sha256": "e17d9c60acf6bea5e44c45688b73cd8c1cb292d81fd0720260d467cd0d88ff9f"
+      },
+      {
+        "firstLine": 460,
+        "lastLine": 475,
+        "utf8Bytes": 1330,
+        "sha256": "e91cc246f1fcd4e0b7c98b4ab0c0cf088403899bc6a9350e1c9c0be2ca4d1a81"
+      },
+      {
+        "firstLine": 511,
+        "lastLine": 521,
+        "utf8Bytes": 1036,
+        "sha256": "23726f757713b9817482f2b78a0b8a614378bc5d211c46a9da7a18df161bd836"
+      },
+      {
+        "firstLine": 537,
+        "lastLine": 541,
+        "utf8Bytes": 430,
+        "sha256": "2c319661150c14b6b5c6a1e5518e4e8d738c8fc866231461932a13587cd0f87a"
+      },
+      {
+        "firstLine": 640,
+        "lastLine": 650,
+        "utf8Bytes": 985,
+        "sha256": "25bd33cb8878975010bb179510dbff0bef76b40bf25d668882b94976aef7e920"
+      }
+    ],
+    "governingBodiesRehashed": {
+      "agents": {
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "bytes": 16583,
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+      },
+      "central": {
+        "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "bytes": 443717,
+        "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a"
+      }
+    },
+    "centralBodyRecovery": "The immutable P357 central preimage was recovered as the exact 443,717-byte UTF-8 prefix of the already authenticated joint freeze central body, then rehashed to blob 246132c7d5db8d307e54598241c50885c322a5f0.",
+    "governingSourceRead": "Central basic freeze/order and qualification rules read; prior immutable AGENTS source knowledge retained. No fresh whole-history contract or all-31-source body audit claimed.",
+    "productCodeCompiled": false,
+    "productCodeExecuted": false,
+    "rawLogsFetched": false,
+    "hostUsed": false
+  },
+  "selectedTopology": {
+    "historicalProduct": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+    },
+    "historicalInnerFreeze": {
+      "commit": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "tree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9"
+    },
+    "futureFreeze": {
+      "commit": null,
+      "tree": null,
+      "parents": [
+        "35797b320201efbb64230f08e948b61a736e0a21"
+      ],
+      "writers": [
+        {
+          "path": "docs/architecture/modularity-contracts.md",
+          "change": "modify",
+          "mode": "100644",
+          "preimage": {
+            "bytes": 443717,
+            "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+            "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+            "mode": "100644"
+          },
+          "allowedDelta": "Append the exact root-reviewed normative B10 observation freeze; preserve every old byte."
+        },
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+          "change": "add",
+          "mode": "100644",
+          "requiredAbsenceAt": "35797b320201efbb64230f08e948b61a736e0a21",
+          "contentBinding": "The exact V3 companion bytes identified by the central append and the external freeze receipt; do not fabricate a self-referential identity."
+        }
+      ]
+    },
+    "futureQualification": {
+      "commit": null,
+      "tree": null,
+      "onlyParent": "concrete future F",
+      "onlyAddition": ".github/workflows/modular-b10-observe.yml",
+      "mode": "100644"
+    },
+    "immutableInnerBindings": {
+      "expectedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "expectedTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9"
+    },
+    "pinCount": 31,
+    "readOnlyJointFreezeUnchanged": true
+  },
+  "notationClarification": {
+    "proposalText": "newOuterPreflight describes vectors [Q,F] and [F,P357].",
+    "exactMeaning": "These are commit-plus-parents rows, as in git rev-list --parents -n 1. The parent-only arrays are [F] for Q and [P357] for F; Q is never its own parent.",
+    "disposition": "The repeated sole-parent rules and root's explicit decision make the intended topology unambiguous. State this exact distinction in the concrete central append and its source review; no semantic broadening is accepted.",
+    "blocking": false
+  },
+  "checks": [
+    {
+      "id": "BT301",
+      "status": "PASS",
+      "subject": "Full V3 and inverse identities",
+      "detail": "Both complete documentary objects match declared Git blobs, byte counts and SHA-256."
+    },
+    {
+      "id": "BT302",
+      "status": "PASS",
+      "subject": "Exact reversible delta",
+      "detail": "All 22 declared pointer operations have exact preimages and postimages. Applying them produces V3 byte for byte; reversing them restores the complete 52,004-byte V2 proposal and its original Git/SHA identities."
+    },
+    {
+      "id": "BT303",
+      "status": "PASS",
+      "subject": "Ten protected sections",
+      "detail": "All ten declared experimental, assertion, observation, FIRST, lifecycle, budget, restoration, public-protocol and future-source sections are byte-identical spans, not merely equivalent parsed values."
+    },
+    {
+      "id": "BT304",
+      "status": "PASS",
+      "subject": "Explicit topology",
+      "detail": "The selected graph is P357 -> F -> Q: F has sole parent P357 and only central append plus V3 companion; Q has sole parent F and only one new diagnostic workflow. Concrete F/Q identities remain honestly unassigned."
+    },
+    {
+      "id": "BT305",
+      "status": "PASS",
+      "subject": "Historic inner assertions",
+      "detail": "Original helper lines 463 and 472–475 compare passed arguments and four frozen CONFIG fields, then test bee0 ancestor-of P357 and P357 ancestor-of HEAD. They contain no immediate-parent assertion. The selected descendant graph preserves both statements literally."
+    },
+    {
+      "id": "BT306",
+      "status": "PASS",
+      "subject": "All identity uses accounted for",
+      "detail": "Source reading covers pinCheck's historical expectedCommit, restore journal.binding, argument validation, source-versus-actual-head admission, baseline and final summary. These do not require replacing CONFIG with F."
+    },
+    {
+      "id": "BT307",
+      "status": "PASS",
+      "subject": "Pinned input disjointness",
+      "detail": "The original CONFIG still contains exactly 31 pins; none is the central contract, V3 companion or diagnostic workflow. The four historic identity values are exact. New F does not silently rebind an original input pin."
+    },
+    {
+      "id": "BT308",
+      "status": "PASS",
+      "subject": "Separate outer authority",
+      "detail": "The new preflight must bind actual event/ref/run/attempt/Q, F/P357 trees, exact F two-document delta and Q single-workflow delta, actual workflow bytes and absence constraints. This establishes new scope authority in addition to the historic inner ancestry."
+    },
+    {
+      "id": "BT309",
+      "status": "PASS",
+      "subject": "Actual new baseline",
+      "detail": "Tracked tree/index/ref/physical baselines include both F documents and Q workflow. Equality uses actual Q rather than old runtime values; documentary additions are not assumed irrelevant to broad fingerprints or task-input maps."
+    },
+    {
+      "id": "BT310",
+      "status": "PASS",
+      "subject": "Restoration allowlist unchanged",
+      "detail": "The actual Q baseline governs verification, while the original seven-file restoration write allowlist and original assertions remain unchanged. There is no source/ref/index repair to imitate the historical run."
+    },
+    {
+      "id": "BT311",
+      "status": "PASS",
+      "subject": "Both tree inverses required",
+      "detail": "Removing Q's one workflow must recover concrete F; undoing F's exact append and companion addition must recover P357 tree 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3. Neither inverse is falsely claimed executed before those objects exist."
+    },
+    {
+      "id": "BT312",
+      "status": "PASS",
+      "subject": "Freeze and source gates retained",
+      "detail": "Root must create/read back and obtain independent review of concrete F before executable authorship; full authored source review and separate live admission remain before any ref or run. The inverse document remains evidence outside F's two writers."
+    },
+    {
+      "id": "BT313",
+      "status": "PASS",
+      "subject": "Limited diagnostic semantics preserved",
+      "detail": "The four-case definition and literal final assertion stay intact, only the first case is selected, maximum comparisons remain seven plus one terminal, FIRST ordering and INCOMPLETE/nonzero semantics are unchanged from reviewed V2."
+    },
+    {
+      "id": "BT314",
+      "status": "PASS",
+      "subject": "Budgets and public boundaries preserved",
+      "detail": "The existing inclusive clock/setup/body/finalizer reserves, finite observer output and prohibition on raw operands/private control data are byte-identical; new authority checks fit the already frozen preflight budget."
+    },
+    {
+      "id": "BT315",
+      "status": "PASS",
+      "subject": "No historical gate substitution",
+      "detail": "Standalone omission of the outer historical B9 gate and origin/dev equality remains explicit. No B9 receipt, historical operand or complete B10 PASS is synthesized, and the separate read-only joint freeze is unaffected."
+    }
+  ],
+  "findings": [],
+  "futureConcreteFreezeChecks": [
+    "Bind actual F/tree, prove sole P357 parent and exactly two documentary writers.",
+    "Authenticate unchanged whole central preimage prefix and exact new append; companion bytes must equal proposal V3 exactly.",
+    "Prove companion absent in P357, modes 100644 and no third inverse/review/executable path in F.",
+    "Reverse the complete F tree to the exact P357 tree, not just the two file contents.",
+    "Use parent-only arrays correctly; bind all frozen scope, time, count and outcome limits to this approved V3.",
+    "Retain source authorship as a distinct later action after concrete freeze review; no ref/run follows from this document."
+  ],
+  "summary": {
+    "passedChecks": 15,
+    "findings": 0,
+    "concreteFreezeReviewed": false,
+    "sourceApproved": false,
+    "refApproved": false,
+    "runApproved": false
+  },
+  "documentaryCarrier": {
+    "baseCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "baseTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-b10-observation-proposal-v3-delta-independent.json",
+    "mode": "100644",
+    "inverse": "Delete only this evidence path after validating its exact identity. It is not part of future F."
+  },
+  "performed": {
+    "documentaryOnly": true,
+    "sourceAuthored": false,
+    "freezeCreated": false,
+    "qualificationCreated": false,
+    "refCreated": false,
+    "runCreated": false
+  }
+}

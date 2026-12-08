@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "kind": "Backend V4 TRACKED_FILE_MODE static triage and restricted prospective observation proposal",
+  "status": "CAUSE_NOT_IDENTIFIED_FROM_CURRENT_EVIDENCE_NO_CORRECTION_OR_RERUN_AUTHORIZED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "proposedDocumentPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/triage-backend-v4-tracked-file-mode.json",
+  "immutableSources": [
+    {
+      "role": "Frozen V4 controller",
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15",
+      "mode": "100644",
+      "readScope": "Complete fetched bytes rehashed; physical/tree/checkout-snapshot, run admission, failure latch, timers and finalizer validation source read as data. No controller execution."
+    },
+    {
+      "role": "Canonical setup action",
+      "path": ".github/actions/setup-bun/action.yml",
+      "bytes": 8850,
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "readScope": "Complete 8850-byte source read as data and rehashed. No action or delegated command execution."
+    }
+  ],
+  "runtimeReportFromRoot": {
+    "source": "Root's complete validation of the closed Backend runtime receipt; this child has not independently reread that newly persisted receipt.",
+    "run": "48006937190",
+    "job": "147275333863",
+    "attempt": 1,
+    "qualification": "4c551242897d15f924d8e86353b4c72dc614ed54",
+    "qualificationTree": "82f632d3f6a37c4231479e981369c28a9385725b",
+    "sourceCommit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "freeze": "2b1da80085f251ba16620dede884cd039426b825",
+    "receiptReportedBytes": 8313,
+    "receiptReportedSha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821",
+    "conclusion": "failure",
+    "firstFailure": {
+      "stage": "SOURCE_ADMISSION",
+      "code": "TRACKED_FILE_MODE"
+    },
+    "commands": [],
+    "sourceAdmissionPassed": false,
+    "producerStepOutcome": "failure",
+    "generatedReadmeAvailable": false,
+    "cleanupReported": "Owned helper/state/population cleanup completed and original README confirmed.",
+    "globalRestorationReported": false,
+    "finalizationFailures": [
+      "PRODUCER_STEP_NOT_SUCCESSFUL",
+      "COMMAND_TIMEOUT"
+    ],
+    "unobserved": [
+      "failing tracked entry",
+      "which predicate clause failed",
+      "observed file kind",
+      "observed S_IMODE",
+      "observed nlink"
+    ]
+  },
+  "sourceFindings": [
+    {
+      "id": "F01",
+      "finding": "There is no apparent decimal/octal or string-to-mode conversion defect in this predicate.",
+      "evidence": [
+        {
+          "firstLine": 454,
+          "lastLine": 466,
+          "utf8Start": 19098,
+          "utf8Bytes": 799,
+          "sha256": "560b6e54467970d377528f6256c7b45a17e6635b188ba8f5546da22cf6035a1f"
+        },
+        {
+          "firstLine": 471,
+          "lastLine": 482,
+          "utf8Start": 19984,
+          "utf8Bytes": 571,
+          "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818"
+        }
+      ],
+      "reasoning": "tree_entries admits blob modes 100644, 100755 and 120000. The symlink branch handles 120000 separately. In the regular branch, the exact string 100755 selects the Python octal literal 0o755; the only other admitted regular mode selects 0o644. stat.S_IMODE(info.st_mode) is compared with those permission-bit literals. The input type/kind and numeric domains are not accidentally mixed.",
+      "limit": "This is source reasoning, not evidence that the runtime operand matched."
+    },
+    {
+      "id": "F02",
+      "finding": "TRACKED_FILE_MODE is a composite rejection, not proof of a permission-only failure.",
+      "evidence": [
+        {
+          "firstLine": 471,
+          "lastLine": 482,
+          "utf8Start": 19984,
+          "utf8Bytes": 571,
+          "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818"
+        }
+      ],
+      "predicateOriginal": "    need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1\n         and stat.S_IMODE(info.st_mode) == (0o755 if mode == \"100755\" else 0o644), \"TRACKED_FILE_MODE\")",
+      "clauses": [
+        "regular file",
+        "exactly one hard link",
+        "exact permission bits: 0755 for Git 100755, otherwise 0644"
+      ],
+      "reasoning": "The same Failure code covers any false clause. The current receipt lacks the item and the three operands. It cannot distinguish a non-regular item, multiple links, zero/invalid links, different ordinary permission bits or special permission bits.",
+      "limit": "Do not infer chmod, a hardlink, a symlink, a specific path or a responsible command from the code alone."
+    },
+    {
+      "id": "F03",
+      "finding": "The controller reaches this physical predicate before arming or executing either producer command.",
+      "evidence": [
+        {
+          "firstLine": 770,
+          "lastLine": 789,
+          "utf8Start": 37977,
+          "utf8Bytes": 1219,
+          "sha256": "74078babd76739e822f055c37e9604d63174e887bb7a483b2eccfe1a27203cf6"
+        },
+        {
+          "firstLine": 796,
+          "lastLine": 815,
+          "utf8Start": 39675,
+          "utf8Bytes": 1155,
+          "sha256": "6a6fa11ebee472745e0e77455c9639972159505634ae8f3648195b60f3c874de"
+        }
+      ],
+      "reasoning": "Source graph, tree population and metadata are checked before checkout_snapshot(entries). Full admission, the baseline/armed record and WRITE_PRODUCER occur later. A failure at the first admission snapshot is consistent with the root-reported empty commands array and unarmed source.",
+      "limit": "This rules out this controller's canonical write/check commands as preceding actions in that attempt. It does not identify an earlier external writer."
+    },
+    {
+      "id": "F04",
+      "finding": "The frozen setup source contains no explicit chmod, umask or direct hardlink operation on tracked source; it delegates work that this two-source review does not expand.",
+      "evidence": [
+        {
+          "firstLine": 88,
+          "lastLine": 121,
+          "utf8Start": 4182,
+          "utf8Bytes": 1468,
+          "sha256": "33d837959f8dcc9186419d3d7c62839899f99733259086996ab71da5517f9a03"
+        },
+        {
+          "firstLine": 123,
+          "lastLine": 162,
+          "utf8Start": 5651,
+          "utf8Bytes": 1925,
+          "sha256": "b1a4f26ea1654c9276370aa0fb62abddb4749b0e5e695cf0cf7038d72c80ae32"
+        }
+      ],
+      "reasoning": "The action restores installed trees under declared node_modules paths, may restore Bun's package cache, and invokes frozen Bun install or frozen install with ignore-scripts on a cache hit. Its final git diff covers package manifests and Bun locks. These instructions do not establish a complete post-setup physical-mode/link-count invariant for every tracked path.",
+      "limit": "No delegated installer/lifecycle/cache behavior was executed or newly reviewed. The source does not establish that setup changed this item, that any change was legitimate, or even whether the failed item was covered by these operations."
+    },
+    {
+      "id": "F05",
+      "finding": "A clean metadata status before the physical scan does not substitute for the predicate's three actual operands.",
+      "evidence": [
+        {
+          "firstLine": 784,
+          "lastLine": 789,
+          "utf8Start": 38868,
+          "utf8Bytes": 328,
+          "sha256": "834063c75a58d4dcd8d9b1fa80daad075820c87bfe83871461f97a680dac61a3"
+        },
+        {
+          "firstLine": 510,
+          "lastLine": 533,
+          "utf8Start": 21755,
+          "utf8Bytes": 1283,
+          "sha256": "df376311275559642ae6cfab21ff98f012fd67b48ff1a5d193f84fa79fa0ee8f"
+        }
+      ],
+      "reasoning": "The controller first checks the status/untracked strings, then applies the separate physical kind/link-count/permission predicate to every tracked entry. The strings do not publish the rejected lstat fields. This review therefore cannot backfill them from a clean-status assertion.",
+      "limit": "Do not treat the status check as proof that nlink == 1 or exact S_IMODE held."
+    },
+    {
+      "id": "F06",
+      "finding": "The finalizer timeout does not identify or erase the earlier admission failure.",
+      "evidence": [
+        {
+          "firstLine": 1076,
+          "lastLine": 1095,
+          "utf8Start": 54466,
+          "utf8Bytes": 614,
+          "sha256": "bd3715d285da2baf282ffdc7611519e91ed84c0be45158c3dfc74feb13d69991"
+        },
+        {
+          "firstLine": 1151,
+          "lastLine": 1174,
+          "utf8Start": 58120,
+          "utf8Bytes": 1182,
+          "sha256": "871109683ae727f16e1e8157fb628640f765ab1d2b5cc3faec67d5a0815a7f9e"
+        }
+      ],
+      "reasoning": "Finalization independently rebuilds/verifies graph/tree/physical state within its earlier verification subdeadline, followed by cleanup and projection reserves. A COMMAND_TIMEOUT can prevent complete restoration validation even when the original README and owned TEMP cleanup were confirmed.",
+      "limit": "This source review does not attribute that timeout to a specific command and does not promote partial cleanup into a globally restored checkout."
+    },
+    {
+      "id": "F07",
+      "finding": "The existing FIRST latch can preserve the admission failure before any new observer IO.",
+      "evidence": [
+        {
+          "firstLine": 163,
+          "lastLine": 166,
+          "utf8Start": 4692,
+          "utf8Bytes": 120,
+          "sha256": "05868156871dab5be8c05d049e5662fd47a4ca1040f3523214e931426322f4fa"
+        },
+        {
+          "firstLine": 839,
+          "lastLine": 850,
+          "utf8Start": 42302,
+          "utf8Bytes": 684,
+          "sha256": "ed77b4dc9f4639aae8b3e6e4651b4e6868b40e8888aed1c03eb4ba0a5432388c"
+        }
+      ],
+      "reasoning": "record_failure sets FIRST in memory only when it is absent. A future narrowly placed capture must call it on the original TRACKED_FILE_MODE exception before observation classification or persistence, then rethrow the same primary failure.",
+      "limit": "No hook has been authored. An observer error must remain separately classified and cannot replace FIRST."
+    }
+  ],
+  "conclusion": {
+    "apparentModeConversionBug": false,
+    "physicalPredicateUnchanged": true,
+    "particularClauseIdentified": false,
+    "trackedItemIdentified": false,
+    "setupMutationEstablished": false,
+    "setupMutationLegitimacyEstablished": false,
+    "cause": "UNKNOWN",
+    "safeNextStep": "Review only the restricted observation proposal below. No executable, assertion relaxation, source repair or rerun follows from this triage."
+  },
+  "prospectiveObservation": {
+    "status": "DOCUMENTARY_PROPOSAL_ONLY_REQUIRES_SEPARATE_SCOPE_FREEZE",
+    "purpose": "Identify the first failing regular-file predicate in a newly authorized admission attempt using fields already obtained by the existing lstat and frozen Git entry.",
+    "scope": "Admission only, ending before either generator command. It cannot produce a README qualification or claim to reconstruct the prior run's missing operand. A separate freeze must bind the exact source/Q/workflow and termination behavior; no future identities are invented here.",
+    "point": {
+      "firstLine": 471,
+      "lastLine": 482,
+      "utf8Start": 19984,
+      "utf8Bytes": 571,
+      "sha256": "7d2e91c0924fbd8eb75b4653f69d59f29e0e7b61cb9b7b9e2f9194e318d20818"
+    },
+    "originalPredicate": "Retain the original need expression and its TRACKED_FILE_MODE code exactly; do not replace it with a weaker executable-bit test, omit nlink, chmod the file or normalize its mode.",
+    "zeroNewFilesystemOrGitReads": true,
+    "zeroNewOperandHashes": true,
+    "captureOrder": [
+      "Keep the existing path validation and the single existing path.lstat(). Keep entry.mode and entry.blob from the already loaded and verified Git tree.",
+      "Attempt the original unchanged need expression first.",
+      "On its Failure, latch the original exception/code with record_failure before any new classification, JSON conversion, persistence, cleanup or context-exit action.",
+      "Use only the retained info and entry to compute the closed kind, S_IMODE, nlink and three clause booleans; pass only an in-memory ordinal/context from the already sorted entries iteration.",
+      "Persist at most one bounded observation and a separate closed observation status. Observer IO/schema/deadline failure is secondary and must not overwrite or relabel the original FIRST.",
+      "Rethrow the same original failure. Do not repair, retry, resume the producer or overwrite a prior observation."
+    ],
+    "locator": {
+      "context": "ADMISSION_Q_TRACKED_TREE",
+      "tree": "The same predeclared/bound public Q tree already verified by graph() for this newly frozen attempt.",
+      "ordinal": "Zero-based index in the existing entries array, which tree_entries sorts by path. Bounds are 0 <= ordinal < len(entries), with a future freeze maximum of 100000 entries; no path is printed.",
+      "expectedBlob": "entry.blob, already present in that frozen entry; exactly lowercase 40 hex.",
+      "expectedMode": "entry.mode, exactly 100644 or 100755 for this predicate.",
+      "lookup": "Root can recover the path from frozen Git metadata using the set context, ordinal and expected blob/mode. The diagnostic does not emit an arbitrary filename or reread the tree."
+    },
+    "observedOperands": {
+      "kindEnum": [
+        "REGULAR",
+        "DIRECTORY",
+        "SYMLINK",
+        "FIFO",
+        "SOCKET",
+        "BLOCK_DEVICE",
+        "CHAR_DEVICE",
+        "OTHER"
+      ],
+      "permissionBits": "stat.S_IMODE(info.st_mode), integer from 0 through 4095, including special permission bits. This is the retained operand, not a fresh stat.",
+      "nlink": "info.st_nlink, a nonnegative safe integer no greater than 9007199254740991. A value outside the schema is OBSERVATION_SCHEMA_FAILED, never silently coerced or truncated.",
+      "booleans": {
+        "regularFile": "stat.S_ISREG(info.st_mode)",
+        "singleLink": "info.st_nlink == 1",
+        "permissionBitsEqual": "stat.S_IMODE(info.st_mode) == (0o755 if mode == \"100755\" else 0o644), with the original string-mode selection"
+      },
+      "shortCircuit": "The original conjunction remains short-circuiting. Any booleans computed after its failure are classifications of already obtained stat fields, not claims that every later original clause executed before failure."
+    },
+    "exactObservationKeys": [
+      "context",
+      "tree",
+      "ordinal",
+      "expectedBlob",
+      "expectedMode",
+      "observedKind",
+      "observedPermissionBits",
+      "observedNlink",
+      "regularFile",
+      "singleLink",
+      "permissionBitsEqual",
+      "originalPredicateRetained"
+    ],
+    "constant": {
+      "context": "ADMISSION_Q_TRACKED_TREE",
+      "originalPredicateRetained": true
+    },
+    "maximumObservations": 1,
+    "maximumObservationUtf8Bytes": 1024,
+    "observationStatusEnum": [
+      "NOT_REACHED",
+      "OBSERVED",
+      "OBSERVATION_SCHEMA_FAILED",
+      "OBSERVATION_PERSISTENCE_FAILED",
+      "OBSERVATION_PROJECTION_FAILED"
+    ],
+    "statusKeys": [
+      "status",
+      "failureCode"
+    ],
+    "observationFailureCodeEnum": [
+      "NONE",
+      "SCHEMA",
+      "IO",
+      "DEADLINE",
+      "PROJECTION"
+    ],
+    "secondaryFailure": "Observation failure must be separately recorded under closed fields. FIRST remains SOURCE_ADMISSION/TRACKED_FILE_MODE when that is the captured original cause.",
+    "publication": "Any new observation/status fields require a separately frozen version of the existing closed result/wire schema and its strict projector. The V4 schema is not extended ad hoc, and no existing historical receipt is rewritten.",
+    "forbiddenPublicData": [
+      "filename or absolute path",
+      "PID",
+      "UID",
+      "inode/device identifiers",
+      "raw file bytes",
+      "new source/private-value/log hashes",
+      "environment names or values",
+      "raw control namespace",
+      "error text/stack",
+      "command stdout/stderr"
+    ],
+    "failureToPersist": "A hard interruption or incomplete observation is not a recovered operand; report the closed missing/failed status and preserve the historical cause as unknown.",
+    "budgets": "Do not enlarge the reviewed global/job/setup/command/finalizer deadlines or cleanup/projection reserves. Every observer operation is charged to its existing phase. Future source review must prove FIRST is latched before a secondary deadline and that cleanup remains independently reachable.",
+    "noFutureExecutionAuthorized": true,
+    "scopeLimit": "Instrument only the first SOURCE_ADMISSION checkout snapshot and only its first TRACKED_FILE_MODE rejection. Later finalizer scans do not produce additional observations. If admission does not reproduce the failure, stop before the generator with a closed limited no-recurrence status; Backend qualification remains NOT_QUALIFIED and no historical operand is inferred."
+  },
+  "futureInverseRequirements": {
+    "originalController": {
+      "bytes": 69339,
+      "sha256": "4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf",
+      "blob": "52edc0434bc778ca4ba24cf2c4618b80f30d7b15"
+    },
+    "preservation": "Keep V4 source, Q and its failed run unchanged. Any later authored diagnostic is a distinct scope/source/Q.",
+    "restrictedHelperInverse": "Retain exact old/new spans for any observation/context/closed-status insertion. Reversing them must reconstruct the full 69339-byte controller blob 52edc0434bc778ca4ba24cf2c4618b80f30d7b15 with SHA-256 4c86670a67ff8f34e6068ae07dd29b93f0b8a2f8cf037be84cb421ab230d33bf.",
+    "predicateInverse": "The original two-line need expression is byte-identical even in the forward diagnostic; no inverse may hide an assertion change.",
+    "documentInverse": "If root later retains this proposed document as a new path, remove only that exact path after verifying its declared blob/mode/bytes. No tree/ref/run mutation has been performed here.",
+    "testedExecutableInverse": false
+  },
+  "performed": {
+    "documentaryOnly": true,
+    "fetchedSourceReadAsData": true,
+    "ownJavaScriptUsedOnlyForMetadataAndHashes": true,
+    "controllerOrSetupExecuted": false,
+    "physicalOperandsInvented": false,
+    "filenameGuessed": false,
+    "executableAuthored": false,
+    "assertionChanged": false,
+    "refCreated": false,
+    "runCreated": false,
+    "hostUsed": false
+  }
+}

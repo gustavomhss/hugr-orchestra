@@ -1216,6 +1216,75 @@
       "sourceAuthored": false,
       "refCreated": false,
       "runtimeExecuted": false
+    },
+    "b10OperandObservationProposalV3": {
+      "status": "CONCRETE_FREEZE_APPROVED_RESTRICTED_AUTHORSHIP_ONLY",
+      "proposal": {
+        "file": "propose-b10-operand-observation-v3.json",
+        "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+        "bytes": 64395,
+        "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851"
+      },
+      "proposalInverse": {
+        "file": "inverse-propose-b10-operand-observation-v3.json",
+        "blob": "3fdc96e066d0b95d5b4dc497951e14ccd77d0c25",
+        "bytes": 30848,
+        "sha256": "e7de4bd23ba939bafd79033546a40fad56bb820d546324a59639c425056b49f5"
+      },
+      "proposalIndependentReview": {
+        "file": "review-b10-observation-proposal-v3-delta-independent.json",
+        "blob": "e83053f88ce8297800a88cedece37a172aab4270",
+        "bytes": 16092,
+        "sha256": "623a05bca9985cea0132995b19a3a21eb495752c794595a7da4994aebe150534",
+        "passedChecks": 15,
+        "findings": 0
+      },
+      "freeze": {
+        "commit": "4571d9f3a15685756f8c0fb6d71287535e849183",
+        "tree": "e10c9428e311d1a134a2773760c56448d655e37b",
+        "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+        "central": {
+          "path": "docs/architecture/modularity-contracts.md",
+          "blob": "2c65b78ab95ba45ef6eed11729d121a9353151f1",
+          "bytes": 453205,
+          "sha256": "90f9aa3450bbb8bd5fc2053f5ba4cfb51b0dd572ad020161e6a6e8f59790ceba"
+        },
+        "companion": {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+          "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb",
+          "bytes": 64395,
+          "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851"
+        },
+        "wholeCentralPrefixInverse": true,
+        "wholeTreeInverse": true,
+        "changedDocumentPaths": 2
+      },
+      "freezeIndependentReview": {
+        "file": "review-b10-observation-freeze-independent.json",
+        "blob": "16d283f818e04c4718f88a394ae9df958ffeab13",
+        "bytes": 34217,
+        "sha256": "6516a96c7efbf12bfb0c4a944666b2aa2e09d9e408294f0731544259e5b036e9",
+        "passedChecks": 18,
+        "findings": 0
+      },
+      "freezeRootReview": {
+        "file": "review-b10-observation-freeze-root.json",
+        "blob": "6ec7564291a6d4bd23712991766f70857e344e38",
+        "bytes": 21217,
+        "sha256": "32a320fd01bf7b5db0462ee45a0176880813b32cda6083470e6e232f02e21174"
+      },
+      "sourceAuthored": false,
+      "refCreated": false,
+      "runCreated": false,
+      "workflowPath": ".github/workflows/modular-b10-observe.yml",
+      "branch": "modular-b10-observe",
+      "originalConfigUnchanged": true,
+      "originalHistoricalFreeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "firstControlOnly": true,
+      "fullB10Qualification": "NOT_QUALIFIED",
+      "historicalRunStillFailed": true,
+      "historicalOperandsRecovered": false,
+      "sourceCauseEstablished": false
     }
   },
   "specialistNavigation": {
@@ -1786,6 +1855,32 @@
         "blob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68"
       },
       "restorationPassed": false
+    },
+    "observationProposal": {
+      "status": "CONCEPT_ACCEPTED_FOUR_SCOPE_CONDITIONS_BEFORE_FREEZE",
+      "proposal": {
+        "file": "triage-backend-v4-tracked-file-mode.json",
+        "blob": "7d216731db2b1f717c3f90efbd7ce1fa84385110",
+        "bytes": 18711,
+        "sha256": "4f9761e03a49741c358c7fd5e5abf9d8083744d7a5db79a0ee701f2bf4080cfa"
+      },
+      "independentReview": {
+        "file": "review-backend-observation-proposal-independent.json",
+        "blob": "2a732cdb24ff9e39893dac96ddf95174d2ec05d6",
+        "bytes": 34708,
+        "sha256": "921b4c1fde0364e5cde20179da06a43f42c03824cb5888a6be5526b313433c55",
+        "passedChecks": 23,
+        "openPreFreezeConditions": 4,
+        "sourceApproval": false,
+        "freezeApproval": false,
+        "runApproval": false
+      },
+      "originalFailureCause": "UNKNOWN",
+      "sourceAuthored": false,
+      "freezeCreated": false,
+      "qualificationCreated": false,
+      "refCreated": false,
+      "runCreated": false
     }
   },
   "incomingDevPending": {
@@ -1955,6 +2050,32 @@
       "sha256": "82fd45c53fab94bcf9ee86680e9750a876f6f9e556d56a6125e0ae3d70704657",
       "blob": "dff252d0c8919ef247690725e8b17298681f353a",
       "passedChecks": 30
+    },
+    "subsequentObservedHead": {
+      "commit": "41719f974faa72531e08caffb08496f024b1f189",
+      "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+      "soleParent": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "previousReviewedIncoming": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "ahead": 1,
+      "behind": 0,
+      "files": [
+        {
+          "path": "packages/core/src/atlas-genesis.ts",
+          "status": "modified",
+          "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29"
+        },
+        {
+          "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+          "status": "added",
+          "blob": "2a1f4a55d07a857119581fc277aae705903219fc"
+        }
+      ],
+      "status": "NEW_TWO_PATH_DEV_DELTA_UNDER_SOURCE_REVIEW_NOT_COMPOSED",
+      "sourceBodiesReadAndHashed": true,
+      "independentReview": false,
+      "freezeCreated": false,
+      "sourceCarried": false,
+      "workingBranchUnchanged": true
     }
   },
   "omniNavigation": {

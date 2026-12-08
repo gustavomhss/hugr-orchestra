@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "kind": "B10 observation V3 documentary delta and complete inverse",
+  "status": "DOCUMENTARY_ONLY_EFFECTIVE_FREEZE_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "before": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v2.json",
+    "mode": "100644",
+    "bytes": 52004,
+    "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef",
+    "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee"
+  },
+  "after": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+    "mode": "100644",
+    "bytes": 64395,
+    "sha256": "dd8691a5b0697570988e9953df72fee66da69305b5df9f32465da133f679d851",
+    "blob": "8e0582a87d907800ddf354192c0cbdedbcffeadb"
+  },
+  "operations": [
+    {
+      "pointer": "/schemaVersion",
+      "operation": "replace",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "pointer": "/kind",
+      "operation": "replace",
+      "before": "Prospective B10 operand observation: concrete documentary proposal",
+      "after": "Prospective B10 operand observation: concrete documentary proposal V3"
+    },
+    {
+      "pointer": "/decisionRequested",
+      "operation": "replace",
+      "before": "Approve or reject this exact restricted observation design for a separate future scope freeze. Executable authorship, source/Q objects, refs and runs remain outside this document's authorization.",
+      "after": "Review this V3 documentary topology amendment and the later concrete effective freeze. Root selected F as the sole child of P357 with exactly central append plus this companion, followed by Q as sole child of F with only the diagnostic workflow. Executable authorship still awaits the actual freeze and its review; this proposal creates neither."
+    },
+    {
+      "pointer": "/currentAuthoring/proposedDocumentPath",
+      "operation": "replace",
+      "before": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v2.json",
+      "after": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json"
+    },
+    {
+      "pointer": "/currentAuthoring/proposedInverseDocumentPath",
+      "operation": "replace",
+      "before": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-propose-b10-operand-observation-v2.json",
+      "after": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-propose-b10-operand-observation-v3.json"
+    },
+    {
+      "pointer": "/currentAuthoring/previousVersionRetained",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 52004,
+        "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef",
+        "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee",
+        "mode": "100644",
+        "byteIdentical": true,
+        "sourceReview": {
+          "blob": "eddfd8b3eccf9930960e1b5cfb09c1d4e732bf0a",
+          "bytes": 25191,
+          "sha256": "64d93eed20df02ffe0a4a0ce87b7314a72fa13b9572b40fffc8a1bf71d805c5f",
+          "scope": "Peer's documentary V2 review: 25 PASS, zero findings; not executable/freeze/ref/run approval."
+        }
+      }
+    },
+    {
+      "pointer": "/immutableInputs",
+      "operation": "replace",
+      "before": [
+        {
+          "key": "original",
+          "role": "Original B10 helper",
+          "bytes": 57566,
+          "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+          "blob": "24160551834151616c6079c337218c0da67e0009",
+          "mode": "100644",
+          "readScope": "Complete 662-line source read as data; CONFIG and PROBE preserved."
+        },
+        {
+          "key": "proposal",
+          "role": "Prior observation proposal",
+          "bytes": 4994,
+          "sha256": "716e9aa482dad3b326fbc7cfc0d91d43912cca1e2ea612ab82bc064ce50f0a7b",
+          "blob": "e051ddc68c63282357b640635bb37a6468f3c769",
+          "mode": "100644",
+          "readScope": "Complete documentary draft read; its pre-assert observation ordering is superseded by this proposal."
+        },
+        {
+          "key": "caller",
+          "role": "Original operational caller",
+          "bytes": 34430,
+          "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+          "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+          "mode": "100644",
+          "readScope": "Complete 606-line source read as data; historical admission, B9 gate, B10 dispatch and broad transport distinguished."
+        },
+        {
+          "key": "workflow",
+          "role": "Original operational workflow",
+          "bytes": 455205,
+          "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+          "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+          "mode": "100644",
+          "readScope": "All executable scaffolding and embedded transfer source read as data; 28 repeated transport launchers normalized identically. Unused B9/reader payloads were not rerun or freshly reviewed."
+        },
+        {
+          "key": "setup",
+          "role": "Canonical setup action",
+          "bytes": 8850,
+          "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "mode": "100644",
+          "readScope": "Complete 8850-byte action read; frozen Linux install and supported explicit Node input retained."
+        },
+        {
+          "key": "manifest",
+          "role": "Original operational manifest",
+          "bytes": 117116,
+          "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9",
+          "blob": "4b5680693848e22c92c8beefddc428e8e7ddac1f",
+          "mode": "100644",
+          "readScope": "Complete bytes rehashed; source, ancestry, payload identities, sequence, admission and deadline metadata read. No claim of a fresh integral review of its historical static-check log."
+        },
+        {
+          "key": "projection",
+          "role": "Historical bounded operational projection",
+          "bytes": 34674,
+          "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+          "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+          "mode": "100644",
+          "readScope": "Complete bytes rehashed; B10 slots, original run binding and evidence limitations read."
+        },
+        {
+          "key": "triage",
+          "role": "Historical operational triage",
+          "bytes": 24640,
+          "sha256": "11328160fb5c295d7dfb0da378f2c5c5dc9aff5acb44e0660cebf7e7f991d640",
+          "blob": "7730a67f399887e6a690ae1281943f5147d91982",
+          "mode": "100644",
+          "readScope": "Complete bytes rehashed; B10 findings, source mapping, historical identity and limitations read."
+        }
+      ],
+      "after": [
+        {
+          "key": "original",
+          "role": "Original B10 helper",
+          "bytes": 57566,
+          "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+          "blob": "24160551834151616c6079c337218c0da67e0009",
+          "mode": "100644",
+          "readScope": "Complete 662-line source read as data; CONFIG and PROBE preserved."
+        },
+        {
+          "key": "proposal",
+          "role": "Prior observation proposal",
+          "bytes": 4994,
+          "sha256": "716e9aa482dad3b326fbc7cfc0d91d43912cca1e2ea612ab82bc064ce50f0a7b",
+          "blob": "e051ddc68c63282357b640635bb37a6468f3c769",
+          "mode": "100644",
+          "readScope": "Complete documentary draft read; its pre-assert observation ordering is superseded by this proposal."
+        },
+        {
+          "key": "caller",
+          "role": "Original operational caller",
+          "bytes": 34430,
+          "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+          "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+          "mode": "100644",
+          "readScope": "Complete 606-line source read as data; historical admission, B9 gate, B10 dispatch and broad transport distinguished."
+        },
+        {
+          "key": "workflow",
+          "role": "Original operational workflow",
+          "bytes": 455205,
+          "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+          "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+          "mode": "100644",
+          "readScope": "All executable scaffolding and embedded transfer source read as data; 28 repeated transport launchers normalized identically. Unused B9/reader payloads were not rerun or freshly reviewed."
+        },
+        {
+          "key": "setup",
+          "role": "Canonical setup action",
+          "bytes": 8850,
+          "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "mode": "100644",
+          "readScope": "Complete 8850-byte action read; frozen Linux install and supported explicit Node input retained."
+        },
+        {
+          "key": "manifest",
+          "role": "Original operational manifest",
+          "bytes": 117116,
+          "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9",
+          "blob": "4b5680693848e22c92c8beefddc428e8e7ddac1f",
+          "mode": "100644",
+          "readScope": "Complete bytes rehashed; source, ancestry, payload identities, sequence, admission and deadline metadata read. No claim of a fresh integral review of its historical static-check log."
+        },
+        {
+          "key": "projection",
+          "role": "Historical bounded operational projection",
+          "bytes": 34674,
+          "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+          "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+          "mode": "100644",
+          "readScope": "Complete bytes rehashed; B10 slots, original run binding and evidence limitations read."
+        },
+        {
+          "key": "triage",
+          "role": "Historical operational triage",
+          "bytes": 24640,
+          "sha256": "11328160fb5c295d7dfb0da378f2c5c5dc9aff5acb44e0660cebf7e7f991d640",
+          "blob": "7730a67f399887e6a690ae1281943f5147d91982",
+          "mode": "100644",
+          "readScope": "Complete bytes rehashed; B10 findings, source mapping, historical identity and limitations read."
+        },
+        {
+          "key": "root-agents-at-P357",
+          "role": "Repository instructions pertinent to topology and execution",
+          "bytes": 16583,
+          "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+          "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "mode": "100644",
+          "path": "AGENTS.md",
+          "sourceCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+          "readScope": "Complete immutable body retrieved; branch naming, execution venue, reporting and guard constraints read. No private-control text is copied into this proposal."
+        },
+        {
+          "key": "central-contract-at-P357",
+          "role": "Central source authority and freeze precedents",
+          "bytes": 443717,
+          "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+          "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+          "mode": "100644",
+          "path": "docs/architecture/modularity-contracts.md",
+          "sourceCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+          "readScope": "Complete bytes rehashed; pertinent rules/precedents at lines 3-17, 120-128, 2958-3015, 3101-3109, 3224-3262, 3341-3347 and 3384-3399 read. No fresh full review of unrelated historical workstreams is claimed."
+        }
+      ]
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/proposedQRule",
+      "operation": "replace",
+      "before": "One new Q, sole parent the declared P357 product. Exactly one added regular 100644 workflow at the proposed path; every other path/mode/blob identical to P357. The path must be proved absent in P357 and the new ref name must be admitted by root before any ref creation.",
+      "after": "F has exactly P357 as its sole parent and contains exactly two documentary changes: append to docs/architecture/modularity-contracts.md and add this byte-exact V3 companion, both mode 100644. Q then has exactly F as its sole parent and adds only .github/workflows/modular-b10-observe.yml, mode 100644. Every other path/mode/blob must match the corresponding parent. Verify the two additions are absent at their declared parents and admit the branch before creating a ref."
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/futureBindings",
+      "operation": "replace",
+      "before": "These null identities are deliberately unassigned. A later approved scope freeze precedes executable authorship; complete authored source/payload/workflow identities and exact Q ancestry then require root and peer review before any ref or run.",
+      "after": "F/F-tree and Q/Q-tree/workflow identities are deliberately unassigned. Root must first create and read back the effective central-append-plus-companion freeze F, retain its approval and obtain review of that concrete freeze before executable authorship. After authorship, complete payload/workflow identities and exact Q ancestry require root and peer review before any ref or run."
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/checkoutShapeDifference",
+      "operation": "replace",
+      "before": "The proposed branch and workflow path differ from the historical Q. Checkout refs and actual workflow bytes may differ; equality is against this new run's untouched baseline. Do not normalize or rewrite refs/index to imitate the old run.",
+      "after": "The new checkout contains the amended central document and the added V3 companion inherited from F, plus the new diagnostic workflow inherited from Q. Its branch, workflow, HEAD/tree, index and refs differ from the historical operational Q. Every original baseline and physical/index/status/ref comparison measures the actual new Q; do not normalize it to P357 or the old run."
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/scopeFreezeRelationship",
+      "operation": "replace",
+      "before": "The future diagnostic scope freeze is a documentary authority binding, separate from the historical CONFIG.freeze ancestry assertion. Do not replace the original helper freeze field or falsely require the future documentary object to be an ancestor of P357.",
+      "after": "The effective observation scope freeze is F and is an actual ancestor and sole parent of Q. The helper's unchanged CONFIG.freeze remains the historical product freeze bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07, ancestral to its unchanged expectedCommit P357. A separately bound preflight proves the new effective F authority and both exact documentary/workflow deltas. This is not a waiver of an effective freeze or a substitute detached proposal."
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/futureSourceFreezeTree",
+      "operation": "add",
+      "before": null,
+      "after": null
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/proposedFreezeParent",
+      "operation": "add",
+      "before": null,
+      "after": "35797b320201efbb64230f08e948b61a736e0a21"
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/proposedFreezeWriteSet",
+      "operation": "add",
+      "before": null,
+      "after": [
+        {
+          "path": "docs/architecture/modularity-contracts.md",
+          "change": "modify",
+          "mode": "100644",
+          "preimage": {
+            "bytes": 443717,
+            "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+            "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+            "mode": "100644"
+          },
+          "allowedDelta": "Append the exact root-reviewed normative B10 observation freeze; preserve every old byte."
+        },
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v3.json",
+          "change": "add",
+          "mode": "100644",
+          "requiredAbsenceAt": "35797b320201efbb64230f08e948b61a736e0a21",
+          "contentBinding": "The exact V3 companion bytes identified by the central append and the external freeze receipt; do not fabricate a self-referential identity."
+        }
+      ]
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/retainedInnerHelperBindings",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "expectedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+        "expectedTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+        "pinCount": 31,
+        "probeBytesUnchanged": true,
+        "configurationBytesUnchanged": true,
+        "callArguments": "Pass expectedCommit=P357, expectedTree=P357-tree and freeze=bee0 to the original helper. Do not pass F through its historical freeze argument."
+      }
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/newOuterPreflight",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bindings": {
+          "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+          "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "historicalProductFreeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+          "historicalProductFreezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+          "scopeFreeze": "exact future F",
+          "scopeFreezeTree": "exact future F tree",
+          "qualificationParent": "exact future F",
+          "qualification": "exact actual new Q",
+          "workflowPath": ".github/workflows/modular-b10-observe.yml",
+          "branch": "modular-b10-observe"
+        },
+        "obligations": [
+          "Authenticate real repository/event/ref/run/attempt/HEAD and the admitted Q, without environment or Git-ref rewriting.",
+          "Require Q's ordered parent vector to be exactly [Q,F], and require F's ordered parent vector to be exactly [F,P357].",
+          "Bind the exact P357 tree, concrete F tree and actual Q tree; verify F and P357 are real ancestors of Q.",
+          "Verify F versus P357 is exactly M central-contract plus A V3-companion, both 100644; authenticate the whole central preimage prefix and exact append, and the byte-exact companion identity.",
+          "Verify Q versus F is exactly A the admitted workflow, mode 100644; require that path absent in F and physical workflow bytes consistent with its admitted Git blob.",
+          "Verify the existing 31 helper pin paths are disjoint from the two F documents and the workflow; their original blob/mode/byte identities remain unchanged. Preserve the original helper's own pinCheck and ancestry assertions.",
+          "Retain the effective F commitment/review before authorship and the complete authored source/workflow review before ref/run. A proposal blob or peer design review alone is insufficient.",
+          "Keep historical base ancestry distinct from any newly frozen observed live-ref identity. Do not reuse the old caller to manufacture its coupled origin/dev equality or a B9 receipt."
+        ],
+        "timing": "These source-authority checks belong to the already budgeted bootstrap/materialization/admission preflight. They add no read at either operand-observation point and do not enlarge any budget.",
+        "originalAssertionCompatibility": "Original line 474 still verifies bee0 is an ancestor of P357. Original line 475 still verifies P357 is an ancestor of HEAD=Q. Both remain true under P357 -> F -> Q without weakening their expressions or changing CONFIG."
+      }
+    },
+    {
+      "pointer": "/prospectiveSourceAndAncestry/baselineConsequences",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "observedSource": "The original helper records historical sourceCommit/sourceTree from unchanged CONFIG and actualHead/actualHeadTree from the new Q. The outer receipt additionally binds effective scopeFreeze F and qualificationParent F; neither identity is substituted for the other.",
+        "wholeTrackedBaseline": "The existing after-setup baseline, index entries, physical inventory, Git metadata and private baseline tree include both F documents and Q's workflow. F modifies one existing tracked document and adds one companion; Q adds one workflow.",
+        "generatorsAndInputs": "The original producer source, 31 pins, lock, outputs, commands and PROBE remain byte-identical. Do not assume that documentary additions have no effect on a broad fingerprint or task-input map: compute the original baseline on actual Q and retain every original comparison and failure.",
+        "privateIndexAndRestoration": "The private baseline tree remains the actual Q tree. Every ordinary/final/independent restoration checks all tracked bytes/modes and original metadata against that new baseline, including the central document, companion and workflow. The original seven-file restoration write allowlist is unchanged.",
+        "historicalLimitation": "No old runtime operand, count, index, ref set or fingerprint is reused as the new actual baseline. A future observation is new evidence only."
+      }
+    },
+    {
+      "pointer": "/inverses/documentary",
+      "operation": "replace",
+      "before": "This is a proposed new document path. Retain the original e051 proposal unchanged. If root later adds this new document to a documentary carrier, the inverse removes exactly this path only after verifying its exact mode/blob/bytes; remove the companion inverse document by the same exact identity rule if it was added. No other documentary or operational object is rewritten.",
+      "after": "Preserve V2 byte-for-byte and publish V3 as a separate documentary object. The companion inverse records the exact field edits and verifies whole V3-to-V2 JSON byte recovery. If root later uses V3 in freeze F, rolling back F is a separate two-document inverse: remove only this exact companion addition and undo only the exact central append to reconstruct P357; never delete the companion alone while claiming a valid unchanged freeze."
+    },
+    {
+      "pointer": "/inverses/futureWorkflowInverse",
+      "operation": "replace",
+      "before": "Delete only the future diagnostic workflow addition from the prospective Q tree; the complete resulting tree must equal P357 tree 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3. No parent rewrite, ref reset or historical Q mutation.",
+      "after": "Delete only the future diagnostic workflow addition from Q to reconstruct the complete concrete F tree. Then, as a separate documentary inverse, remove the exact V3 companion addition and undo only the reviewed central append from F to reconstruct P357 tree 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3. Verify both full-tree identities; no parent rewrite, ref reset or historical Q mutation."
+    },
+    {
+      "pointer": "/decisionsAndAdmissionGates",
+      "operation": "replace",
+      "before": [
+        "Root and peer review this exact documentary proposal, including standalone scope and the live-base/B9-gate differences.",
+        "Root approves a separate scope freeze before executable authorship; the read-only joint freeze is unchanged.",
+        "After that freeze only, author the restricted helper/wrapper and exact payload manifests; retain originals and all inverses.",
+        "Root and peer read complete authored sources and verify source/Q ancestry, preservation of all original assertions and exact inverse before any ref or run.",
+        "Only a separately admitted future Linux run may observe new operands. Its result stays diagnostic and cannot close global B10 or historical failures.",
+        "No question or implicit continuation from this document authorizes a ref, run, source repair or broader control set."
+      ],
+      "after": [
+        "Root selected P357 -> F -> Q. Review this V3 topology amendment; V2 and its documentary peer review remain preserved.",
+        "Root creates the actual effective freeze F as the sole child of P357, with exactly central append plus byte-exact V3 companion, and requests review of that concrete freeze before executable authorship.",
+        "Only after that freeze is effective and reviewed may the restricted helper/wrapper and exact payload manifests be authored; all four historical CONFIG identity fields and 31 pins remain intact.",
+        "Root and peer read complete authored sources and verify the separate outer F authority, Q sole-parent/F two-document ancestry, unchanged original assertions, and both source/documentary inverses before any ref or run.",
+        "Only a separately admitted future Linux run may observe new operands. Its result stays diagnostic and cannot close global B10 or historical failures.",
+        "This V3 document itself creates no freeze/source/Q/ref/run and authorizes no source repair or broader control set."
+      ]
+    },
+    {
+      "pointer": "/topologyDecision",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "selected": "F sole child of P357 with exactly two documentary paths; Q sole child of F with only the diagnostic workflow; original helper CONFIG unchanged.",
+        "governingEvidence": [
+          {
+            "source": "AGENTS.md",
+            "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+            "lines": "6-8; 156-166; 194-197",
+            "rule": "Use the short admitted branch name, execute project verification only through the authorized Actions venue, and preserve existing guard policy. AGENTS supplies no detached-freeze exception."
+          },
+          {
+            "source": "docs/architecture/modularity-contracts.md",
+            "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+            "lines": "11-17; 124",
+            "rule": "Commit the contract before implementation; independent source review precedes scoped execution; qualification identifies its actual source and declared child delta."
+          },
+          {
+            "source": "docs/architecture/modularity-contracts.md",
+            "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+            "lines": "2970-2981; 3003-3015",
+            "rule": "Central freeze plus byte-exact companion supplies source authority; preserve the new central body; an additional semantic/writer scope requires a new bounded central decision before authorship."
+          },
+          {
+            "source": "docs/architecture/modularity-contracts.md",
+            "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+            "lines": "3224-3262; 3343-3347; 3384-3399",
+            "rule": "The established documentary pattern appends the central file and retains exact companions before authorship; the bounded qualification precedent binds the actual freeze ancestry, with review before Q ref."
+          }
+        ],
+        "whyNoInnerRebinding": "The original helper tests ancestry, not the direct parent of HEAD. All uses of expectedCommit/tree/freeze outside those tests are pinCheck, journal binding and source/actual-head receipts. F's two documents are outside the original 31 pin paths, so the explicit new outer preflight can establish F authority while the inner historical source checks remain literal.",
+        "rejectedDetachedShape": "Keeping Q as a sole child of P357 while putting F on a sibling documentary line would leave the effective F outside Q's ancestry. The old helper would still see only bee0/P357 and would not establish F authority. No inspected rule makes a draft or peer review an effective substitute. This shape is not selected or authorized.",
+        "rejectedPartialRebinding": "Passing F as the helper's freeze argument while CONFIG.freeze remains bee0 fails line 463. Replacing only CONFIG.freeze with F while expectedCommit remains P357 fails line 474 because F is a descendant of P357. Do not weaken either assertion.",
+        "unusedAlternative": "If a later separately reviewed design wanted F as the inner source binding too, expectedCommit/expectedTree and freeze/freezeTree plus caller arguments and resulting journal/receipt identities would all need an explicit consistent rebind. Root selected the smaller unchanged-CONFIG design; that alternative is not authorized.",
+        "optionAEffectOnInverse": "Q-to-F is one workflow deletion; F-to-P357 is an independently verified central-append reversal plus companion deletion. Q-to-P357 is no longer described as a one-file inverse.",
+        "noFreezeCreated": true
+      }
+    },
+    {
+      "pointer": "/analysisPerformed/topologyReview",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "rootDecisionRecorded": true,
+        "originalIdentityUseSitesRead": true,
+        "independentSourceCrosscheck": "finish_a45_a46 independently confirmed every use of expectedCommit/tree/freeze in original 24160551 and found no immediate-parent assertion.",
+        "effectiveFreezeStillPending": true
+      }
+    }
+  ],
+  "verification": {
+    "exactV3ToV2Bytes": true,
+    "restored": {
+      "bytes": 52004,
+      "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef",
+      "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee"
+    },
+    "unchangedSemanticSections": [
+      "exactExperimentalScope",
+      "assertionsAndLimitedVerdict",
+      "operandObservation",
+      "observationSchedule",
+      "firstFailureProtocol",
+      "setupAndLifecycle",
+      "inclusiveBudgets",
+      "independentRestorationAndCleanup",
+      "publicProtocol",
+      "futureAuthorshipScope"
+    ],
+    "all31PinPathsDisjointFromTwoFreezeDocsAndWorkflow": true,
+    "originalConfigIdentityFieldsUnchanged": true,
+    "originalAssertFourLiteralUnchanged": true,
+    "budgetsUnchanged": true,
+    "recordLimitUnchanged": true
+  },
+  "carrierRule": "This package creates documentary blobs only. A later F contains exactly central append and V3 companion; this inverse is retained separately in evidence and is not a third F path.",
+  "futureTreeInverses": {
+    "qualification": "Q minus its single admitted workflow addition equals concrete F tree.",
+    "freeze": "F minus exact companion addition and exact central append equals P357 tree 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3.",
+    "state": "Neither F nor Q exists in this package; these are future verification requirements."
+  },
+  "sourceExecutableAuthored": false,
+  "freezeCreated": false,
+  "qualificationCreated": false,
+  "refCreated": false,
+  "runCreated": false
+}
