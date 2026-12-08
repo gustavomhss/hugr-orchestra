@@ -1,0 +1,6250 @@
+{
+  "schemaVersion": 1,
+  "kind": "Merkle comparison for the prepared composition, before final product sources",
+  "scope": "Git metadata only. This is a comparison of two immutable trees; it does not rerun the current inventory classifier and is not final90C.",
+  "source": {
+    "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc"
+  },
+  "target": {
+    "commit": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "tree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078"
+  },
+  "method": "Traverse changed Git trees nonrecursively. Recompute each returned tree identity; skip byte-identical subtrees. Compare all remaining leaf paths and verify old entries for the original nominal population. Empty queue on completion; ordinary compare API filename cap is not used.",
+  "population": {
+    "sourceTrackedFiles": 22383,
+    "sourceTrackedBytes": 433017278,
+    "targetTrackedFiles": 22419,
+    "targetTrackedBytes": 434572009,
+    "counts": {
+      "added": 127,
+      "removed": 91,
+      "modified": 82
+    },
+    "byteDelta": 1554731,
+    "touchedOriginalNominalPaths": 82,
+    "originalNominalPaths": 3440
+  },
+  "evidence": {
+    "completed": true,
+    "remaining": 0,
+    "comparedTreePairs": 209,
+    "sharedIdenticalSubtrees": 332,
+    "freshGitTreeReads": 180
+  },
+  "comparedTreePairs": [
+    {
+      "path": "/",
+      "oldTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+      "newTree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+      "oldEntryCount": 45,
+      "newEntryCount": 45
+    },
+    {
+      "path": ".github/",
+      "oldTree": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+      "newTree": "8ab3574df28537ca75d81721b0e12e917049f45a",
+      "oldEntryCount": 6,
+      "newEntryCount": 6
+    },
+    {
+      "path": ".orchestra/",
+      "oldTree": "a65bcc18d6d54556e3e32789f3034d30afd7e6cb",
+      "newTree": "ad855dc4cceb66b7581ada5f37e8121f62eb7b29",
+      "oldEntryCount": 10,
+      "newEntryCount": 10
+    },
+    {
+      "path": "apps/",
+      "oldTree": "5e3209c4eb4d242a4f2deb7da3ce945a08488cbc",
+      "newTree": "d453ac989122da396991940e0a48833cc1bcdbb5",
+      "oldEntryCount": 4,
+      "newEntryCount": 4
+    },
+    {
+      "path": "docs/",
+      "oldTree": "34a966af877de9a230924e4dd8ed8a0b8ae39692",
+      "newTree": "ed819d35492a27225986d5eeb01095503d29bccc",
+      "oldEntryCount": 9,
+      "newEntryCount": 9
+    },
+    {
+      "path": "modules/",
+      "oldTree": "d117dd0402023afa21952be69b111a99413b4514",
+      "newTree": "9b883525c91b732ebced7d8eed33183ec324f228",
+      "oldEntryCount": 10,
+      "newEntryCount": 11
+    },
+    {
+      "path": "native/",
+      "oldTree": "9878779ca20480365d49b841fdd102ba98572f9d",
+      "newTree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": "packages/",
+      "oldTree": "4abdaf7b8673c493e791b085d37aa05548aadd99",
+      "newTree": "cc626cad4b3cda4fb270dd5667864b3c6ee47013",
+      "oldEntryCount": 15,
+      "newEntryCount": 15
+    },
+    {
+      "path": "script/",
+      "oldTree": "8593c57f631e27e4dcf801c5f862e28270dc69a2",
+      "newTree": "18d76b2ce78acdc7c581e2264e9c05341f8179dc",
+      "oldEntryCount": 56,
+      "newEntryCount": 56
+    },
+    {
+      "path": "specs/",
+      "oldTree": "c98e4a16ce59e87e07a446dcea463cf3ab10121b",
+      "newTree": "fb8a75e05b4fb1bb4ec00702e5cd31788c26fe2c",
+      "oldEntryCount": 2,
+      "newEntryCount": 2
+    },
+    {
+      "path": ".github/workflows/",
+      "oldTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "newTree": "dab716c7510ad618e20df2abcc2c8e99e8048998",
+      "oldEntryCount": 48,
+      "newEntryCount": 50
+    },
+    {
+      "path": ".orchestra/skills/",
+      "oldTree": "ff0b6533fbc74a7a226c932e0c51d7404796419a",
+      "newTree": "9195dc7345e1a6c8da1b8f52e192f1ad16e946e5",
+      "oldEntryCount": 73,
+      "newEntryCount": 73
+    },
+    {
+      "path": "apps/desktop/",
+      "oldTree": "251a39699438c412fb2a7a07389a13b3d3304cb6",
+      "newTree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "oldEntryCount": 17,
+      "newEntryCount": 17
+    },
+    {
+      "path": "docs/architecture/",
+      "oldTree": "47bfa2a0ddc57c8d9cb1d28e3424e2d6bb8933db",
+      "newTree": "3c694fe5120e8af4b72f7edb9a0414b308d74469",
+      "oldEntryCount": 12,
+      "newEntryCount": 12
+    },
+    {
+      "path": "docs/guides/",
+      "oldTree": "f22340e97a881f3c8d7e60d14f62bd3dbea62414",
+      "newTree": "7d198e7c4cdcf4640c503fb7243bc66f0153a808",
+      "oldEntryCount": 79,
+      "newEntryCount": 79
+    },
+    {
+      "path": "docs/specs/",
+      "oldTree": "915624368f5182b80b0efcfc90fd6e3e1a4fe1fc",
+      "newTree": "09decd45cd8c0a548de6f1422c3c763fd79eb321",
+      "oldEntryCount": 29,
+      "newEntryCount": 29
+    },
+    {
+      "path": "modules/atlas/",
+      "oldTree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+      "newTree": "36d622220ccd318372d8311961d685367800fbac",
+      "oldEntryCount": 22,
+      "newEntryCount": 22
+    },
+    {
+      "path": "modules/backend-toolkit/",
+      "oldTree": null,
+      "newTree": "e4982b6fdd954404a6c8e1cb14c0893a5929fd76",
+      "oldEntryCount": 0,
+      "newEntryCount": 8
+    },
+    {
+      "path": "modules/maestro/",
+      "oldTree": "d884d9e6986bd80ac0b0bc127c526ebfce65a464",
+      "newTree": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+      "oldEntryCount": 2,
+      "newEntryCount": 2
+    },
+    {
+      "path": "modules/specialists/",
+      "oldTree": "c13cf548afc111bda1bc83bd62e411307a0de69c",
+      "newTree": "70077e720bfbfef8f0aac6ba240e7826cc4d36d5",
+      "oldEntryCount": 5,
+      "newEntryCount": 4
+    },
+    {
+      "path": "native/omni/",
+      "oldTree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+      "newTree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+      "oldEntryCount": 27,
+      "newEntryCount": 27
+    },
+    {
+      "path": "packages/app-shell/",
+      "oldTree": "a937c4b026c6bcdcc73fb56a21f2615010c6df75",
+      "newTree": "d8a75c2b9a9bfe9e29c50854b292276a23af11ca",
+      "oldEntryCount": 15,
+      "newEntryCount": 15
+    },
+    {
+      "path": "packages/core/",
+      "oldTree": "71ec5d1b669996dd0980885753266a3290123aea",
+      "newTree": "41541860318d2f690f13c8f72d8ffa8b205a9b31",
+      "oldEntryCount": 10,
+      "newEntryCount": 11
+    },
+    {
+      "path": "specs/atlas-ui/",
+      "oldTree": "a604e311cc260eff8447f1cfc0bc2853bf436e4b",
+      "newTree": "59eaadf068696646aac7c36828ac784cce9b7b7b",
+      "oldEntryCount": 8,
+      "newEntryCount": 8
+    },
+    {
+      "path": ".orchestra/skills/maestro-ownership/",
+      "oldTree": "690962df5b5d048d098d8b619515b7013b457252",
+      "newTree": "e635eb666c5366f1aead1a92c79537d6aeaa5dfb",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/",
+      "oldTree": "87b74f38d028d3b624bcd0da5960d243510d8659",
+      "newTree": "0e8876f28c2226186fb31b6b4db5b9103f886cd3",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": "apps/desktop/test/",
+      "oldTree": "192f66e874a5cea44a13a17d63bb04bdfa32aa77",
+      "newTree": "ae9b9bd547defd04d5ebb9c2f546d63814d35c67",
+      "oldEntryCount": 16,
+      "newEntryCount": 16
+    },
+    {
+      "path": "docs/architecture/evidence/",
+      "oldTree": "cca5d3c5cbf4a60dfbcff6ca0c113c342869f085",
+      "newTree": "0a7e0e47b9d915ac021b92308911a9bc839daf34",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": "docs/specs/atlas-2/",
+      "oldTree": "b0d6b269a2286052eeee2a63d986360733964d00",
+      "newTree": "3717f442c3089ce4a029b122c502994395a9b03a",
+      "oldEntryCount": 6,
+      "newEntryCount": 6
+    },
+    {
+      "path": "docs/specs/backend-specialist/",
+      "oldTree": "eb6cb24851ed51011bc7c23b8d36f4f0700d9636",
+      "newTree": "fb07b4e2c85c29cd09037f78eff72c4e878ceb37",
+      "oldEntryCount": 22,
+      "newEntryCount": 22
+    },
+    {
+      "path": "modules/atlas/harness/",
+      "oldTree": "13957ad45a030ce489110696dcdac45f48bc184b",
+      "newTree": "798ffb2aab8a34f81cdda7742311a5c296a57691",
+      "oldEntryCount": 6,
+      "newEntryCount": 6
+    },
+    {
+      "path": "modules/atlas/packages/",
+      "oldTree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+      "newTree": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6",
+      "oldEntryCount": 16,
+      "newEntryCount": 16
+    },
+    {
+      "path": "modules/backend-toolkit/script/",
+      "oldTree": null,
+      "newTree": "85b3d3d22bfbe108c05b3eb57d2794015c77e635",
+      "oldEntryCount": 0,
+      "newEntryCount": 4
+    },
+    {
+      "path": "modules/backend-toolkit/skills/",
+      "oldTree": null,
+      "newTree": "c6392b7fb232f256c89edab50e39f8521cfa01f4",
+      "oldEntryCount": 0,
+      "newEntryCount": 7
+    },
+    {
+      "path": "modules/backend-toolkit/src/",
+      "oldTree": null,
+      "newTree": "5b3109d7bfef7b8f3a0e2e1611fa2b5f280568b5",
+      "oldEntryCount": 0,
+      "newEntryCount": 5
+    },
+    {
+      "path": "modules/backend-toolkit/test/",
+      "oldTree": null,
+      "newTree": "0e17b10037bf4ebb512edca3777a917fd7af4711",
+      "oldEntryCount": 0,
+      "newEntryCount": 2
+    },
+    {
+      "path": "modules/maestro/coordination/",
+      "oldTree": "fd27569da070f26884062771c789dcce03ed41d5",
+      "newTree": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+      "oldEntryCount": 8,
+      "newEntryCount": 8
+    },
+    {
+      "path": "modules/specialists/archie/",
+      "oldTree": "ad39aaf5a0228838d2895823fd203609071ac9d0",
+      "newTree": "d321c0027153979a7da36f3b5c9f093f02b2148d",
+      "oldEntryCount": 2,
+      "newEntryCount": 2
+    },
+    {
+      "path": "modules/specialists/backend/",
+      "oldTree": "b604a209334de71316a34308a77b3f880d694e10",
+      "newTree": null,
+      "oldEntryCount": 2,
+      "newEntryCount": 0
+    },
+    {
+      "path": "native/omni/skills/",
+      "oldTree": "6ce993ca6827c9fdc880952442bd53400f272130",
+      "newTree": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+      "oldEntryCount": 9,
+      "newEntryCount": 9
+    },
+    {
+      "path": "packages/app-shell/e2e/",
+      "oldTree": "6e1e7762ed2e6c3199f7ce65649782e64ddbaf05",
+      "newTree": "360358fde91eb28bd0f1ea13cab2f94a7f1b3ab7",
+      "oldEntryCount": 15,
+      "newEntryCount": 15
+    },
+    {
+      "path": "packages/app-shell/src/",
+      "oldTree": "4b1356906e233975c11fba29497c78527c3ca3e5",
+      "newTree": "50b3c317c71ceea55c77ff9ad0ec42fb031bef30",
+      "oldEntryCount": 37,
+      "newEntryCount": 37
+    },
+    {
+      "path": "packages/core/generated/",
+      "oldTree": null,
+      "newTree": "1e303116bdbf0a865f779dc6b4acd592e02808f5",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "packages/core/script/",
+      "oldTree": "6d62310d825d9deef28b8dbdbcd50588e62eba84",
+      "newTree": "6c6182ba28a0322bf316ba8c89c62a37d8e36079",
+      "oldEntryCount": 9,
+      "newEntryCount": 7
+    },
+    {
+      "path": "packages/core/src/",
+      "oldTree": "f4e6a8aca90d5e5a7023097d6f51e0d228aea0d7",
+      "newTree": "1c33ba9abd8772bf0fffb7bc72eb702f3a9f0cb7",
+      "oldEntryCount": 235,
+      "newEntryCount": 235
+    },
+    {
+      "path": "packages/core/test/",
+      "oldTree": "952dd05a13bad5f984fd791e52fc269a18fdb96d",
+      "newTree": "7b73f131d48d76a74cc6e752e4e2a17cf90ebc9a",
+      "oldEntryCount": 543,
+      "newEntryCount": 544
+    },
+    {
+      "path": "specs/atlas-ui/mock/",
+      "oldTree": "bc0244c9e28763b59dce3f735b3cd2dee3f1fea5",
+      "newTree": "fe9536a6b47f6dbbceedcd0e4f12b6b44f57eaf9",
+      "oldEntryCount": 19,
+      "newEntryCount": 19
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/",
+      "oldTree": "db1a9d1374215f2f24310440190d9b336d44e202",
+      "newTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "oldEntryCount": 23,
+      "newEntryCount": 24
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/",
+      "oldTree": "5911974bac164015879adc6497d77a2bcb9f3cab",
+      "newTree": "150a82437a0ea7c915911ce18d3f9666160be408",
+      "oldEntryCount": 35,
+      "newEntryCount": 37
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/",
+      "oldTree": "8e8d9bce65f7c979b954364b14f99127b2a81d60",
+      "newTree": "4c19132178628d2b409ee956f5713900859f3280",
+      "oldEntryCount": 40,
+      "newEntryCount": 42
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/",
+      "oldTree": "69f3e3dfbe1ca4effe18351c63f6b7ca8ff40077",
+      "newTree": "d95412187e57067c8020dde9e769f5a784bbcf89",
+      "oldEntryCount": 78,
+      "newEntryCount": 78
+    },
+    {
+      "path": "modules/atlas/harness/gates/",
+      "oldTree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+      "newTree": "07e57652a2a2594bebc6b6dbf004838b3c66aaef",
+      "oldEntryCount": 29,
+      "newEntryCount": 30
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/",
+      "oldTree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+      "newTree": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b",
+      "oldEntryCount": 6,
+      "newEntryCount": 6
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/",
+      "oldTree": null,
+      "newTree": "3f2bfa81744d4e6f6452270bd02b0003fd3f8d92",
+      "oldEntryCount": 0,
+      "newEntryCount": 11
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/",
+      "oldTree": null,
+      "newTree": "7b21178d6b15b5658b177daaf2b5d60634b4e2e6",
+      "oldEntryCount": 0,
+      "newEntryCount": 5
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/",
+      "oldTree": null,
+      "newTree": "c3416d4e1085e8d1c9fceba9e5311dbe41aa99c9",
+      "oldEntryCount": 0,
+      "newEntryCount": 5
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/",
+      "oldTree": null,
+      "newTree": "83a7a78f56333c44fac066af101eb6c9b51e2a64",
+      "oldEntryCount": 0,
+      "newEntryCount": 5
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/",
+      "oldTree": null,
+      "newTree": "1023cd2333fb3ff79d1479ce55bb66c5849c6608",
+      "oldEntryCount": 0,
+      "newEntryCount": 4
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/",
+      "oldTree": null,
+      "newTree": "149f98cde89e072007a8b5df7d650b139e0b8982",
+      "oldEntryCount": 0,
+      "newEntryCount": 8
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/",
+      "oldTree": null,
+      "newTree": "f7ed1dde7f02686be228adff43d3e43ddfc31f68",
+      "oldEntryCount": 0,
+      "newEntryCount": 3
+    },
+    {
+      "path": "modules/backend-toolkit/src/compatibility/",
+      "oldTree": null,
+      "newTree": "989c2183c4b3ddaf5e3e9deb810ae2750cde2a84",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/",
+      "oldTree": null,
+      "newTree": "47a4fc39f5f207cbe49fe031745c4d180941dd31",
+      "oldEntryCount": 0,
+      "newEntryCount": 22
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/",
+      "oldTree": null,
+      "newTree": "efe5d9e6357c3739db40a36dc87c4627f1512025",
+      "oldEntryCount": 0,
+      "newEntryCount": 4
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/",
+      "oldTree": "3977599ce55f1678b7ff66317a6c5c42b75a9389",
+      "newTree": "3aa2b0505489790818e76107a7e849957afb0cb7",
+      "oldEntryCount": 7,
+      "newEntryCount": 7
+    },
+    {
+      "path": "modules/maestro/coordination/src/",
+      "oldTree": "5af4e08f8f0c9ff1ebd016d335480046b7d3e56a",
+      "newTree": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+      "oldEntryCount": 22,
+      "newEntryCount": 22
+    },
+    {
+      "path": "modules/maestro/coordination/test/",
+      "oldTree": "6f08dc71e26229e366f11c35f89bbbb49b15013b",
+      "newTree": "3bfac9b4f825cb4b71379d287de3d31c9b895071",
+      "oldEntryCount": 144,
+      "newEntryCount": 144
+    },
+    {
+      "path": "modules/specialists/backend/skills/",
+      "oldTree": "c6392b7fb232f256c89edab50e39f8521cfa01f4",
+      "newTree": null,
+      "oldEntryCount": 7,
+      "newEntryCount": 0
+    },
+    {
+      "path": "native/omni/skills/omni-core-change/",
+      "oldTree": "2e6c8de819869a3b9500883980c4906e6341854c",
+      "newTree": "2b756e13e17c7cf918bd833edab5e9f6713c7565",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": "native/omni/skills/omni-gates/",
+      "oldTree": "ee2a90548c0f4f451510e0e557d0a4563f6d4383",
+      "newTree": "5b32b31e2f2d7654d919f901e1d054e92595edb9",
+      "oldEntryCount": 2,
+      "newEntryCount": 2
+    },
+    {
+      "path": "native/omni/skills/omni-migrate/",
+      "oldTree": "d4b3ee4e1fafbb03f060bc4a01f264361655c928",
+      "newTree": "1ecd01533c4e230588ec68a656c697f93b37dedf",
+      "oldEntryCount": 2,
+      "newEntryCount": 2
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/",
+      "oldTree": "323845140a1a1dbd189c99e9f69d8b1d5b002768",
+      "newTree": "01efc41d0593739f272e34651d7ea446f9289a2e",
+      "oldEntryCount": 158,
+      "newEntryCount": 160
+    },
+    {
+      "path": "packages/app-shell/src/i18n/",
+      "oldTree": "503c3c4914b6a7606073907b5882da822b763b2c",
+      "newTree": "c89c0210365db638263ab4932ce06dac4a5bb856",
+      "oldEntryCount": 85,
+      "newEntryCount": 85
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/",
+      "oldTree": "9479b1696ea26d7fb3abf1caaf790930adc7e475",
+      "newTree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+      "oldEntryCount": 41,
+      "newEntryCount": 41
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/",
+      "oldTree": null,
+      "newTree": "96ac78532ba342f8575548d1e3e61b8966f00cdb",
+      "oldEntryCount": 0,
+      "newEntryCount": 3
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/",
+      "oldTree": "4f25ac3f51c9b7357fd01f3d744e8abf54da0c34",
+      "newTree": "89a7e8a3f67bf44459bc833e85f87b997f977652",
+      "oldEntryCount": 17,
+      "newEntryCount": 16
+    },
+    {
+      "path": "packages/core/src/toolkit/",
+      "oldTree": "6622f16030f572ce585191c05ef75f52a0bb0037",
+      "newTree": "9d5c0e639b7fa162fb03361215ded14917e9ca9d",
+      "oldEntryCount": 4,
+      "newEntryCount": 5
+    },
+    {
+      "path": "packages/core/test/skill/",
+      "oldTree": "493c4ac210e5824490197bd7faf8386f4dd1086b",
+      "newTree": "a1602bd30d1891307f4522ff93cda8fe07d30af7",
+      "oldEntryCount": 3,
+      "newEntryCount": 3
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/",
+      "oldTree": null,
+      "newTree": "a59c66e3ce13ae63bd06263e2a6824772e210a48",
+      "oldEntryCount": 0,
+      "newEntryCount": 9
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/",
+      "oldTree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+      "newTree": "22a3c7406414c1e5bb68092f815a93124d7d5a46",
+      "oldEntryCount": 114,
+      "newEntryCount": 114
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/",
+      "oldTree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+      "newTree": "b004af8c404b13f1fb8558e026fd7b9cffb5a213",
+      "oldEntryCount": 190,
+      "newEntryCount": 191
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/app-auth/",
+      "oldTree": null,
+      "newTree": "8ffa0760a69adb2c613998c3fa8fce3ff4fcedea",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/codec/",
+      "oldTree": null,
+      "newTree": "d28fb263519ffcb853668666c3c20d67f81c7f03",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/graphql/",
+      "oldTree": null,
+      "newTree": "384afe4407513382c06b3e763b60eebe2b46f52b",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/grpc/",
+      "oldTree": null,
+      "newTree": "abe854660a753a600202fb56635dabf250138562",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/observability/",
+      "oldTree": null,
+      "newTree": "fc4dc1583a879d96a4028f4ed4663d642c8cd18c",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/rest/",
+      "oldTree": null,
+      "newTree": "03f4c2c7fa8f7e476d6596c70994e1b2d149886b",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/sse/",
+      "oldTree": null,
+      "newTree": "e6a35bb34134a0903bef705bb224254a2c71fa14",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/upload/",
+      "oldTree": null,
+      "newTree": "d8e2ef6c2ed8fb940cea74b98fee6d5e561ff1e5",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/webhook/",
+      "oldTree": null,
+      "newTree": "1a88e8379019578a996f89e4f41334178d053f88",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/websocket/",
+      "oldTree": null,
+      "newTree": "f427ba9c01a9b91df00041c07e5bf2ee31b6a29b",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/faults/",
+      "oldTree": null,
+      "newTree": "379886dc82b4c488ecb42aeb2e81fdac439438db",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/generated-inputs/",
+      "oldTree": null,
+      "newTree": "90d937a967776f5a156d80da6b2182240360e916",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/http-fixtures/",
+      "oldTree": null,
+      "newTree": "e57a5a439f0d529e067f44c87569d9715a6407e0",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/real-services/",
+      "oldTree": null,
+      "newTree": "c4cc5ad0b3e2158fed0d980798195d6c1a31c074",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/",
+      "oldTree": null,
+      "newTree": "9a12d23f2f0b8d343b2a9521a6aa434d54d2ac92",
+      "oldEntryCount": 0,
+      "newEntryCount": 2
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/",
+      "oldTree": null,
+      "newTree": "8878776695e03e924fb14a64d4cf8f57bfcae3ed",
+      "oldEntryCount": 0,
+      "newEntryCount": 4
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/",
+      "oldTree": null,
+      "newTree": "aead1bf27e83dd06976c52426ad395c0ffaee957",
+      "oldEntryCount": 0,
+      "newEntryCount": 9
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/",
+      "oldTree": null,
+      "newTree": "b89c2a59cbc2f2550665b4e2f8fb26eb00b8339f",
+      "oldEntryCount": 0,
+      "newEntryCount": 9
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/cancellation/",
+      "oldTree": null,
+      "newTree": "7dc4107994e479f108f3bb678839ee3539372eda",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/jobs/",
+      "oldTree": null,
+      "newTree": "cc6cfa9fe785edbd90936fa56ad9e8b5f75984c7",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/retries/",
+      "oldTree": null,
+      "newTree": "a2d9d76bb4f181413e404826fbf81fe0e3a26d65",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/streams/",
+      "oldTree": null,
+      "newTree": "d5cd1a24a6373082d9e2196911051d70b890e967",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/migration-phase/",
+      "oldTree": null,
+      "newTree": "2b9bfbf3213571e0f393c0335573234c8954a815",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/query/",
+      "oldTree": null,
+      "newTree": "6ce3f80dda5b6313d7f61cfcc0b9bad94f465b45",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/transaction/",
+      "oldTree": null,
+      "newTree": "446a0a7b333cc26d11e4fc9ec3f89fcc6d417089",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/feature/",
+      "oldTree": null,
+      "newTree": "7f379ec1ab0525fbbf218d9e04c259fbac3f58d3",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/migration/",
+      "oldTree": null,
+      "newTree": "17d43e67989d78403adbe6d2451533e184c8a89a",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/optimization/",
+      "oldTree": null,
+      "newTree": "361c9ddb42e15e84da370f0595e714e80924bda5",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/refactor/",
+      "oldTree": null,
+      "newTree": "a9439568e8a1b9e29c7b13b341e8882aba0e673d",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/references/",
+      "oldTree": null,
+      "newTree": "2fe3b4581fb169f4693289c69ebce25c19291486",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/repair/",
+      "oldTree": null,
+      "newTree": "fcd68fb8300a1548c7900104335b688734ccf4f3",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/tests/",
+      "oldTree": null,
+      "newTree": "16ba72b641018f01ee7465ab31bcdb1c834ecb3b",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/",
+      "oldTree": null,
+      "newTree": "149bbedef04f6972c3cf79a230b1e6add9c7a080",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/",
+      "oldTree": null,
+      "newTree": "f2775637fb5f2f03d6b1a619128365d76e4e659b",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/",
+      "oldTree": "fb5a7e504594ed4060532b587c1b799a29b0a9d7",
+      "newTree": "3993a5b674266923161d23129e93361bee08209b",
+      "oldEntryCount": 8,
+      "newEntryCount": 8
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/",
+      "oldTree": "fdc442f653591a359c1f076bc377429546a92a32",
+      "newTree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+      "oldEntryCount": 12,
+      "newEntryCount": 12
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/",
+      "oldTree": "3f2bfa81744d4e6f6452270bd02b0003fd3f8d92",
+      "newTree": null,
+      "oldEntryCount": 11,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/",
+      "oldTree": "7b21178d6b15b5658b177daaf2b5d60634b4e2e6",
+      "newTree": null,
+      "oldEntryCount": 5,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/",
+      "oldTree": "c3416d4e1085e8d1c9fceba9e5311dbe41aa99c9",
+      "newTree": null,
+      "oldEntryCount": 5,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/",
+      "oldTree": "83a7a78f56333c44fac066af101eb6c9b51e2a64",
+      "newTree": null,
+      "oldEntryCount": 5,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/",
+      "oldTree": "1023cd2333fb3ff79d1479ce55bb66c5849c6608",
+      "newTree": null,
+      "oldEntryCount": 4,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/",
+      "oldTree": "149f98cde89e072007a8b5df7d650b139e0b8982",
+      "newTree": null,
+      "oldEntryCount": 8,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/",
+      "oldTree": "f7ed1dde7f02686be228adff43d3e43ddfc31f68",
+      "newTree": null,
+      "oldEntryCount": 3,
+      "newEntryCount": 0
+    },
+    {
+      "path": "native/omni/skills/omni-migrate/references/",
+      "oldTree": "30f286d9fbee32764b93fb36ce87f314353c78a1",
+      "newTree": "a271b89b2d898f06d161942a353f7cfb5533fc4a",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/",
+      "oldTree": "eaf9ac29d3bb9803aed3961f477cb247340368ee",
+      "newTree": "c5ef15a3c6cca435329755de74b52c707bdc0c38",
+      "oldEntryCount": 61,
+      "newEntryCount": 61
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/",
+      "oldTree": "10d86668638a83ce4cf2d59540d1ca0a489c180d",
+      "newTree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+      "oldEntryCount": 132,
+      "newEntryCount": 132
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/",
+      "oldTree": "eaa24b839d59d255fb7d0b2af784268f4b9892c6",
+      "newTree": "47ea1579abc68ac67c84decbf370a7f7f77797d1",
+      "oldEntryCount": 23,
+      "newEntryCount": 1
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/",
+      "oldTree": "5bb82be57b44aeca2f8b2078891fc84d1eeb5990",
+      "newTree": null,
+      "oldEntryCount": 5,
+      "newEntryCount": 0
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/",
+      "oldTree": null,
+      "newTree": "8beedca9eb4c5a274617e86eee61165c1a96dd80",
+      "oldEntryCount": 0,
+      "newEntryCount": 2
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/",
+      "oldTree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+      "newTree": "3fb42a57077cec6cc9ca01faedfe7e92a7022886",
+      "oldEntryCount": 27,
+      "newEntryCount": 27
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/",
+      "oldTree": null,
+      "newTree": "a6801eaeb87898c1f8e614dcfdc0e8e22d8ecea0",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/",
+      "oldTree": null,
+      "newTree": "5e73b9a6d8b137e881f274fbf87e6b173882db99",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kopium/",
+      "oldTree": null,
+      "newTree": "291de4a3c66f0e8eedc45347ec937efe2e32871b",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/",
+      "oldTree": null,
+      "newTree": "a398497602efb4633a033497944d4ba1b44269d7",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/buf/",
+      "oldTree": null,
+      "newTree": "463d5df8e74a776a2900a9b43a68772c41522e26",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/",
+      "oldTree": null,
+      "newTree": "5eb871e20df2893ae9f3357690c5220eadbdd83d",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/kiota/",
+      "oldTree": null,
+      "newTree": "e38ae89cec6a410e5bc01b5f98fb06722d74dbc0",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/modelina/",
+      "oldTree": null,
+      "newTree": "116da2ead97a70dbcdf5612c5699e68ed7652a43",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/ogen/",
+      "oldTree": null,
+      "newTree": "9fca772b54c58595ead2f0a2adfcb3267e82d2ff",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/",
+      "oldTree": null,
+      "newTree": "ec173cb79849156521a297f79589249fd840cd3c",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/orval/",
+      "oldTree": null,
+      "newTree": "87eab5f8efbac3a427f7fb783f756bdf1f534133",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/",
+      "oldTree": null,
+      "newTree": "0b6c5913eeb7872be307f3859fb836b9019611db",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/",
+      "oldTree": null,
+      "newTree": "f7e59c8008e74bb210c47ffdd424f0db0e9ca5d5",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/",
+      "oldTree": null,
+      "newTree": "c4c97e4de300b2d6adda368320a00d399967910d",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/",
+      "oldTree": null,
+      "newTree": "a9c35f2b82e96c93ee237153fdedc5a5a3ba3792",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/",
+      "oldTree": null,
+      "newTree": "de739f00893f71ace01529c2f38f53a0b0ff6034",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/",
+      "oldTree": null,
+      "newTree": "438e5c18a99fa4d48a4c09236c6581b85ee1acf6",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/",
+      "oldTree": null,
+      "newTree": "5910c7eca623e045ea6237c4ac3941732309deae",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/",
+      "oldTree": null,
+      "newTree": "838c5134dbcc19975e8e02378367cfe6618c545c",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/squawk/",
+      "oldTree": null,
+      "newTree": "54798f4893de428607168a49f42544b765d180bc",
+      "oldEntryCount": 0,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/",
+      "oldTree": "f9120ef52a2fcf39067a143dad2cb9cdc4a00358",
+      "newTree": "aa7986e197f5e8c786b83e1bd620b7a9b2ee04fd",
+      "oldEntryCount": 4,
+      "newEntryCount": 4
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/app-auth/",
+      "oldTree": "8ffa0760a69adb2c613998c3fa8fce3ff4fcedea",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/codec/",
+      "oldTree": "d28fb263519ffcb853668666c3c20d67f81c7f03",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/graphql/",
+      "oldTree": "384afe4407513382c06b3e763b60eebe2b46f52b",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/grpc/",
+      "oldTree": "abe854660a753a600202fb56635dabf250138562",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/observability/",
+      "oldTree": "fc4dc1583a879d96a4028f4ed4663d642c8cd18c",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/rest/",
+      "oldTree": "03f4c2c7fa8f7e476d6596c70994e1b2d149886b",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/sse/",
+      "oldTree": "e6a35bb34134a0903bef705bb224254a2c71fa14",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/upload/",
+      "oldTree": "d8e2ef6c2ed8fb940cea74b98fee6d5e561ff1e5",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/webhook/",
+      "oldTree": "1a88e8379019578a996f89e4f41334178d053f88",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/websocket/",
+      "oldTree": "f427ba9c01a9b91df00041c07e5bf2ee31b6a29b",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/faults/",
+      "oldTree": "379886dc82b4c488ecb42aeb2e81fdac439438db",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/generated-inputs/",
+      "oldTree": "90d937a967776f5a156d80da6b2182240360e916",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/http-fixtures/",
+      "oldTree": "e57a5a439f0d529e067f44c87569d9715a6407e0",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/real-services/",
+      "oldTree": "c4cc5ad0b3e2158fed0d980798195d6c1a31c074",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/code/",
+      "oldTree": "9a12d23f2f0b8d343b2a9521a6aa434d54d2ac92",
+      "newTree": null,
+      "oldEntryCount": 2,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/",
+      "oldTree": "8878776695e03e924fb14a64d4cf8f57bfcae3ed",
+      "newTree": null,
+      "oldEntryCount": 4,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/",
+      "oldTree": "aead1bf27e83dd06976c52426ad395c0ffaee957",
+      "newTree": null,
+      "oldEntryCount": 9,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/",
+      "oldTree": "b89c2a59cbc2f2550665b4e2f8fb26eb00b8339f",
+      "newTree": null,
+      "oldEntryCount": 9,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/cancellation/",
+      "oldTree": "7dc4107994e479f108f3bb678839ee3539372eda",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/jobs/",
+      "oldTree": "cc6cfa9fe785edbd90936fa56ad9e8b5f75984c7",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/retries/",
+      "oldTree": "a2d9d76bb4f181413e404826fbf81fe0e3a26d65",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/streams/",
+      "oldTree": "d5cd1a24a6373082d9e2196911051d70b890e967",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/migration-phase/",
+      "oldTree": "2b9bfbf3213571e0f393c0335573234c8954a815",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/query/",
+      "oldTree": "6ce3f80dda5b6313d7f61cfcc0b9bad94f465b45",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/transaction/",
+      "oldTree": "446a0a7b333cc26d11e4fc9ec3f89fcc6d417089",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/feature/",
+      "oldTree": "7f379ec1ab0525fbbf218d9e04c259fbac3f58d3",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/migration/",
+      "oldTree": "17d43e67989d78403adbe6d2451533e184c8a89a",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/optimization/",
+      "oldTree": "361c9ddb42e15e84da370f0595e714e80924bda5",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/refactor/",
+      "oldTree": "a9439568e8a1b9e29c7b13b341e8882aba0e673d",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/references/",
+      "oldTree": "2fe3b4581fb169f4693289c69ebce25c19291486",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/repair/",
+      "oldTree": "fcd68fb8300a1548c7900104335b688734ccf4f3",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/tests/",
+      "oldTree": "16ba72b641018f01ee7465ab31bcdb1c834ecb3b",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/scoped-transformation/",
+      "oldTree": "149bbedef04f6972c3cf79a230b1e6add9c7a080",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/syntax-vs-symbol/",
+      "oldTree": "f2775637fb5f2f03d6b1a619128365d76e4e659b",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/",
+      "oldTree": "2f1d61f73bb83845528ae4508feca9ad8f6abd3c",
+      "newTree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+      "oldEntryCount": 20,
+      "newEntryCount": 20
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/",
+      "oldTree": "c9ed404feb5cd069fb0a442e3afff50d2bb42b16",
+      "newTree": "74d8719f5f46242ba3a9e4f3ad1d6448300bea8f",
+      "oldEntryCount": 1,
+      "newEntryCount": 1
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/code/ast-grep/",
+      "oldTree": "a6801eaeb87898c1f8e614dcfdc0e8e22d8ecea0",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/controller-gen/",
+      "oldTree": "5e73b9a6d8b137e881f274fbf87e6b173882db99",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/kopium/",
+      "oldTree": "291de4a3c66f0e8eedc45347ec937efe2e32871b",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/kubeconform/",
+      "oldTree": "a398497602efb4633a033497944d4ba1b44269d7",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/buf/",
+      "oldTree": "463d5df8e74a776a2900a9b43a68772c41522e26",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/datamodel-codegen/",
+      "oldTree": "5eb871e20df2893ae9f3357690c5220eadbdd83d",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/kiota/",
+      "oldTree": "e38ae89cec6a410e5bc01b5f98fb06722d74dbc0",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/modelina/",
+      "oldTree": "116da2ead97a70dbcdf5612c5699e68ed7652a43",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/ogen/",
+      "oldTree": "9fca772b54c58595ead2f0a2adfcb3267e82d2ff",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/openapi-generator/",
+      "oldTree": "ec173cb79849156521a297f79589249fd840cd3c",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/orval/",
+      "oldTree": "87eab5f8efbac3a427f7fb783f756bdf1f534133",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/protoc-gen-es/",
+      "oldTree": "0b6c5913eeb7872be307f3859fb836b9019611db",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/datafusion-cli/",
+      "oldTree": "f7e59c8008e74bb210c47ffdd424f0db0e9ca5d5",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/gocqlx-schemagen/",
+      "oldTree": "c4c97e4de300b2d6adda368320a00d399967910d",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/kysely-codegen/",
+      "oldTree": "a9c35f2b82e96c93ee237153fdedc5a5a3ba3792",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/postgres-language-server/",
+      "oldTree": "de739f00893f71ace01529c2f38f53a0b0ff6034",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlc/",
+      "oldTree": "438e5c18a99fa4d48a4c09236c6581b85ee1acf6",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlglot/",
+      "oldTree": "5910c7eca623e045ea6237c4ac3941732309deae",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlx/",
+      "oldTree": "838c5134dbcc19975e8e02378367cfe6618c545c",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/squawk/",
+      "oldTree": "54798f4893de428607168a49f42544b765d180bc",
+      "newTree": null,
+      "oldEntryCount": 1,
+      "newEntryCount": 0
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/",
+      "oldTree": "100ef742358813c05ecbfaee2b6e6438a40a1070",
+      "newTree": "b27f409ca9cbc6de511ec813ff3654e186a9ebb6",
+      "oldEntryCount": 4,
+      "newEntryCount": 4
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/",
+      "oldTree": "e4068afcf97db1c1b84cd4b60680da94f06994db",
+      "newTree": "9ecc93163721aa045253641c030e69e58316f1c1",
+      "oldEntryCount": 112,
+      "newEntryCount": 114
+    }
+  ],
+  "sharedSubtrees": [
+    {
+      "path": ".atlas",
+      "tree": "444b296cce40bbea83476cc24d5f8fb1c273b409"
+    },
+    {
+      "path": ".claude",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e"
+    },
+    {
+      "path": ".vscode",
+      "tree": "a23e0817e01d9c3d8f54220e41685bd81ce20367"
+    },
+    {
+      "path": ".zed",
+      "tree": "4e70a233bdfd8abac9d81d421ccdce58e409c882"
+    },
+    {
+      "path": "assets",
+      "tree": "99328c12d8f3817cd6c888e74baf9957cd50b154"
+    },
+    {
+      "path": "nix",
+      "tree": "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab"
+    },
+    {
+      "path": "patches",
+      "tree": "d0201748b09a399c116b8f3dca3e8839e9b9817f"
+    },
+    {
+      "path": "perf",
+      "tree": "86244a04c4e68aea08d6ed659df5c4890db4e6c6"
+    },
+    {
+      "path": "schema",
+      "tree": "64fe639aad2e4ff91b2edd706c98be4b0713f67f"
+    },
+    {
+      "path": "tooling",
+      "tree": "d5f45cd7f1b67c24325d22dbe3a2f3687efeb1c5"
+    },
+    {
+      "path": ".github/actions",
+      "tree": "36999d6886dc5a086a15a63230eceb1004ad5c03"
+    },
+    {
+      "path": ".github/scripts",
+      "tree": "da85c064c27779a8e3146b08078f015b4f6ed9f0"
+    },
+    {
+      "path": ".orchestra/command",
+      "tree": "a2d753fe4e1765c2d58be9b1ece90248659369a1"
+    },
+    {
+      "path": ".orchestra/glossary",
+      "tree": "8adaf79b95a6bb5551102db5eb01166368a1e8da"
+    },
+    {
+      "path": ".orchestra/plugins",
+      "tree": "ef2cfc53c5a01343f68f5a3d9d670f72e6e9b2cb"
+    },
+    {
+      "path": ".orchestra/themes",
+      "tree": "8051db543f8d37dafe073e1cd6fe4c88b3186e33"
+    },
+    {
+      "path": "apps/cli",
+      "tree": "87620108a900ea295ea1dcad0782ae7fb1fe9511"
+    },
+    {
+      "path": "apps/storybook",
+      "tree": "7a57a565291029ba0f548bd2e62ca510021c6a0d"
+    },
+    {
+      "path": "apps/web",
+      "tree": "56623717d63cc1b68452c928661262111ab2ddb5"
+    },
+    {
+      "path": "docs/archives",
+      "tree": "01052fa0ec41743c7d1b18abfc0548adffee8227"
+    },
+    {
+      "path": "docs/audits",
+      "tree": "5867c6248205c5ade8973802cd96c99b2946172b"
+    },
+    {
+      "path": "docs/guardrail",
+      "tree": "594ae097a05acb0e4cfd9529b5ed68f9ca5e8b32"
+    },
+    {
+      "path": "docs/images",
+      "tree": "cb808c7f9402dbcd14a2771822e71b51c9e4dddf"
+    },
+    {
+      "path": "docs/qa",
+      "tree": "379492f4002a3741afa3886edbc656f984e2db97"
+    },
+    {
+      "path": "docs/releases",
+      "tree": "00c9fa819c1b7a056a9d78c2c8d256fc9e4c9e6e"
+    },
+    {
+      "path": "modules/app-dock",
+      "tree": "7468eb39a104c8030aac6e7dae53743bf00cc0cf"
+    },
+    {
+      "path": "modules/capability-assets",
+      "tree": "cea7daf3eed4d0956d559ee3bf3e93122b3222b1"
+    },
+    {
+      "path": "modules/continuity",
+      "tree": "8e0b9abd313a2a03c7c38fc12dde92c955e4ca5e"
+    },
+    {
+      "path": "modules/engine-adapters",
+      "tree": "fb88421553f28045a0525810774e5be762a951ff"
+    },
+    {
+      "path": "modules/janitor",
+      "tree": "019a6cc89983e412981f5939422978037c4e7ccd"
+    },
+    {
+      "path": "modules/rag-studio",
+      "tree": "03bf6fef5357b51160a9982f0d7150b87e1401d5"
+    },
+    {
+      "path": "modules/relay",
+      "tree": "d44cad43e73b2a381f40c830f13e93c4ad02dc14"
+    },
+    {
+      "path": "packages/client",
+      "tree": "4666b5c7afe1a2480fc76e89fcca294b5106c971"
+    },
+    {
+      "path": "packages/codemode",
+      "tree": "e9feed607c5be50e5097d76f056227504f07f333"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite",
+      "tree": "b0ad486edfd85a1e2341ea5c62b60c758d2ab037"
+    },
+    {
+      "path": "packages/llm",
+      "tree": "dc6c6b68c85956f7b4fa841767fb496a7446e443"
+    },
+    {
+      "path": "packages/plugin",
+      "tree": "2bc817d573e633c53acb51b4e78f168445dd98f4"
+    },
+    {
+      "path": "packages/protocol",
+      "tree": "f36299ec7fc7da126fc1395e70e706893f661af7"
+    },
+    {
+      "path": "packages/schema",
+      "tree": "586eb9253d849db74c39e3d545adad9cdac6a6dc"
+    },
+    {
+      "path": "packages/script",
+      "tree": "79f0366392c98560f81245c4db592d7b21b65b08"
+    },
+    {
+      "path": "packages/sdk-next",
+      "tree": "1778ecb879ce0e03c9f58b53552398a038ca388b"
+    },
+    {
+      "path": "packages/server",
+      "tree": "3286fdf25c5e933e88dbbd471a8cb5277a4f1ea2"
+    },
+    {
+      "path": "packages/session-ui",
+      "tree": "5421cc33a199821acb7a58431f73b5faba174150"
+    },
+    {
+      "path": "packages/tui",
+      "tree": "d4fe506e67bea41e58b5c0f45e3313e9d50a36fd"
+    },
+    {
+      "path": "packages/ui",
+      "tree": "285c75443f21d95a7f5d68f01a8eb57837ffe954"
+    },
+    {
+      "path": "script/atlas-genesis",
+      "tree": "c8ebee541e6f47261517c3c14ca966a6cae992db"
+    },
+    {
+      "path": "script/guards",
+      "tree": "5f8a0ea959625d21d5a2c0e7c588390f89e6fe48"
+    },
+    {
+      "path": "specs/relay-langgraph",
+      "tree": "a32ab2bc745691d85f4fb3322e2f08d20c110a26"
+    },
+    {
+      "path": ".orchestra/skills/agent-avatars-maintenance",
+      "tree": "9447b4aa7acfaef137fda1632524e614f4757192"
+    },
+    {
+      "path": ".orchestra/skills/agent-screen-maintenance",
+      "tree": "c50da2dae8bcc1a09634440ce8c581ddc502b97a"
+    },
+    {
+      "path": ".orchestra/skills/app-dock-browser-maintenance",
+      "tree": "39d2b4e218d99c5e724d58d6c0d90c8c08171087"
+    },
+    {
+      "path": ".orchestra/skills/app-dock-native-maintenance",
+      "tree": "3cf46ea27266acfca034d456a219886d2022d029"
+    },
+    {
+      "path": ".orchestra/skills/app-log-hygiene",
+      "tree": "43658baac1d81fd07156e526ecd75b5667272b04"
+    },
+    {
+      "path": ".orchestra/skills/app-shell-layout-maintenance",
+      "tree": "12ff42b24d2d5a2871dd446073537171da98e1a8"
+    },
+    {
+      "path": ".orchestra/skills/app-shell-maintenance",
+      "tree": "03063c21a0532928c3f762c9cdbfd6914b97838c"
+    },
+    {
+      "path": ".orchestra/skills/atlas-maintenance",
+      "tree": "a6cfb390cb7c4ff3ae368c9461343c1521831f88"
+    },
+    {
+      "path": ".orchestra/skills/atlas-ownership",
+      "tree": "676a6e05024111e29b6a5e4c1c6e98d2e9fc0973"
+    },
+    {
+      "path": ".orchestra/skills/atlas-usage",
+      "tree": "9d334894531b8ac472963d4e048a46177069d955"
+    },
+    {
+      "path": ".orchestra/skills/capability-maintenance",
+      "tree": "38ef4ba947b2ae3837f678760e7408722964f3e8"
+    },
+    {
+      "path": ".orchestra/skills/chapter-boundary-maintenance",
+      "tree": "3ae1eeeaab8c320e8351796e4bf628830d188096"
+    },
+    {
+      "path": ".orchestra/skills/ci-lanes-maintenance",
+      "tree": "a9c7b89823603f0ed1cbd6fd7013046e6c212155"
+    },
+    {
+      "path": ".orchestra/skills/claude-code-maintenance",
+      "tree": "73be6ec87fa05a3a9cacc6d40b0a8756b5637481"
+    },
+    {
+      "path": ".orchestra/skills/claude-mode-maintenance",
+      "tree": "0a0d3db522b0bd1eccff1b27fe4e74c0ecdde3d7"
+    },
+    {
+      "path": ".orchestra/skills/cli-acp-maintenance",
+      "tree": "bf278ab58154f5bee2d1015d40efbecdc691a201"
+    },
+    {
+      "path": ".orchestra/skills/config-maintenance",
+      "tree": "2d5d5b7de9eae62e99d90830268dea54b01e1f82"
+    },
+    {
+      "path": ".orchestra/skills/continuity-maintenance",
+      "tree": "5ab6c933ac96c7729975fbe116767703db5c9c07"
+    },
+    {
+      "path": ".orchestra/skills/conveyor-maintenance",
+      "tree": "2345b6b31710332d75a290702b63d197cb8d35ab"
+    },
+    {
+      "path": ".orchestra/skills/conveyor-ownership",
+      "tree": "6d754c241afac298b3c71851afcd29ebb982018e"
+    },
+    {
+      "path": ".orchestra/skills/conveyor-usage",
+      "tree": "ed11699502fc6d529b80c5ca43c2d7dcf9032447"
+    },
+    {
+      "path": ".orchestra/skills/core-maintenance",
+      "tree": "d8cf7f374b5f23c582e3974f40153564c9728d9d"
+    },
+    {
+      "path": ".orchestra/skills/core-tools-maintenance",
+      "tree": "c459c56bd57a7b40e24b62528f442e9e11406775"
+    },
+    {
+      "path": ".orchestra/skills/credential-auth-maintenance",
+      "tree": "598b276bfcbc0dc92cb1d2aaff7c3cafd1ba1c0f"
+    },
+    {
+      "path": ".orchestra/skills/desktop-main-maintenance",
+      "tree": "ada71a5d08a17bf4292b2486c3be6d2f44c6b38a"
+    },
+    {
+      "path": ".orchestra/skills/desktop-startup-maintenance",
+      "tree": "a9042b44acfdcccb2e5f4d41fdc39b6257cbf262"
+    },
+    {
+      "path": ".orchestra/skills/effect",
+      "tree": "3dca5515a4282a9f539f92930043bbcce6650378"
+    },
+    {
+      "path": ".orchestra/skills/event-maintenance",
+      "tree": "6466fa15796a2e5c06b2a2143609aa7ffefc74de"
+    },
+    {
+      "path": ".orchestra/skills/guardrail-customization",
+      "tree": "485d0693a4568a8970be240fcba35f111007efee"
+    },
+    {
+      "path": ".orchestra/skills/guardrail-maintenance",
+      "tree": "38400d571719bad9c3878e2a476409a52ba26f01"
+    },
+    {
+      "path": ".orchestra/skills/guardrail-ownership",
+      "tree": "5f69bb9e0be5a03b35f07b7263127e83e37195e2"
+    },
+    {
+      "path": ".orchestra/skills/guardrail-usage",
+      "tree": "0e9cabe04f848096f6000a2c7f9cf59c93707c47"
+    },
+    {
+      "path": ".orchestra/skills/hugr-composer-maintenance",
+      "tree": "20f38a96f1d7edb875c30d4a39bb8f34eb91fb3a"
+    },
+    {
+      "path": ".orchestra/skills/inbox-maintenance",
+      "tree": "ba89236a224e7b138eb65cad3b0c011fa294580d"
+    },
+    {
+      "path": ".orchestra/skills/inbox-ownership",
+      "tree": "58e7921f52b5898e419064e554772185e7679d22"
+    },
+    {
+      "path": ".orchestra/skills/inbox-usage",
+      "tree": "a7f5a887a59ff5ba8aef5dee06fb3ae58b298991"
+    },
+    {
+      "path": ".orchestra/skills/janitor-maintenance",
+      "tree": "89c41caef424294a34eed0056803fa85938c397f"
+    },
+    {
+      "path": ".orchestra/skills/live-seat-maintenance",
+      "tree": "f092c7193ed94e6586a60117511248373f05bde0"
+    },
+    {
+      "path": ".orchestra/skills/live-seat-ownership",
+      "tree": "07f9985d70611220843bdfede0f32452df05ee00"
+    },
+    {
+      "path": ".orchestra/skills/live-seat-usage",
+      "tree": "35cdbb608078cdf9901565b3dcc0408b78953e57"
+    },
+    {
+      "path": ".orchestra/skills/lucy-maintenance",
+      "tree": "59ea361a280cfb7bf4dd3de312ca38816def240c"
+    },
+    {
+      "path": ".orchestra/skills/lucy-ownership",
+      "tree": "1950f30167ce330a46df32b522da7b2cdd682f8c"
+    },
+    {
+      "path": ".orchestra/skills/maestro-maintenance",
+      "tree": "1e9fe688fe0c68eaf0f52a8bc585cc19fe13bbe5"
+    },
+    {
+      "path": ".orchestra/skills/maestro-usage",
+      "tree": "e351e1bad8670f53be40ef0051a7f7d9dbf0d413"
+    },
+    {
+      "path": ".orchestra/skills/mcp-dock-servers-maintenance",
+      "tree": "6752365fa4e697e0a370209263e9d0a6fc0a1a6b"
+    },
+    {
+      "path": ".orchestra/skills/omni-adoption-maintenance",
+      "tree": "f8bf5869f6c9e621f88b855d1d2066a061afcfe3"
+    },
+    {
+      "path": ".orchestra/skills/onboarding-usage",
+      "tree": "e612d211a74e3c1dc3ecb7823d2561d4bad0d1d3"
+    },
+    {
+      "path": ".orchestra/skills/permission-maintenance",
+      "tree": "3db03ebe9db13322deda4d818a38b790ade21556"
+    },
+    {
+      "path": ".orchestra/skills/permissions-usage",
+      "tree": "3e8c6f46e5ee2a0afab20bac74f9f304eaffbe0c"
+    },
+    {
+      "path": ".orchestra/skills/plugin-host-maintenance",
+      "tree": "3a73199285a8ed597347fbb7d2c6dea701598676"
+    },
+    {
+      "path": ".orchestra/skills/rag-studio-qa",
+      "tree": "d2b359c00aa4556aa492095ab8a65ee3abfbdb69"
+    },
+    {
+      "path": ".orchestra/skills/relay-usage",
+      "tree": "f0f175481032d6ec9251d78a54e0de6e2484ccc9"
+    },
+    {
+      "path": ".orchestra/skills/rtl-aware-development",
+      "tree": "670705213d5bb5bf3e57b036e427be84306de6c7"
+    },
+    {
+      "path": ".orchestra/skills/scheduled-task-maintenance",
+      "tree": "bf5688601b1a537038929125be06792821567608"
+    },
+    {
+      "path": ".orchestra/skills/screen-loading-maintenance",
+      "tree": "9cca39a40e184708508d68174699adf29e6173cb"
+    },
+    {
+      "path": ".orchestra/skills/server-maintenance",
+      "tree": "dddfb8fb4c7dfd617c2d5a4bc85f85c06b9a2b88"
+    },
+    {
+      "path": ".orchestra/skills/session-core-maintenance",
+      "tree": "0d3005ac4051ff787b6458db0452ff217fe2d80e"
+    },
+    {
+      "path": ".orchestra/skills/session-requests-usage",
+      "tree": "d519228dba779ccb5d6cda4674acb72a861fd16b"
+    },
+    {
+      "path": ".orchestra/skills/session-store-maintenance",
+      "tree": "0d92e58ea482384e1790f3a5ede99b6da21e2d6a"
+    },
+    {
+      "path": ".orchestra/skills/session-sync-maintenance",
+      "tree": "7c81f25c1ede0212c05992a7c852d56949c97211"
+    },
+    {
+      "path": ".orchestra/skills/settings-chapters-maintenance",
+      "tree": "1a0d349115994a6147110f99cdf056254fba67ec"
+    },
+    {
+      "path": ".orchestra/skills/settings-usage",
+      "tree": "5d0d44b558fc621a08969d15d36160519fd60d6c"
+    },
+    {
+      "path": ".orchestra/skills/system-context-maintenance",
+      "tree": "4388c69704feb69e2a4fc719fb80f3d188301086"
+    },
+    {
+      "path": ".orchestra/skills/terminal-maintenance",
+      "tree": "afa95d99c8b70a616b1813a5d76797355edb534b"
+    },
+    {
+      "path": ".orchestra/skills/timeline-perf-maintenance",
+      "tree": "728d091e9077d0be038e65d7fbc6e29fc2f73c19"
+    },
+    {
+      "path": ".orchestra/skills/timeline-scroll-maintenance",
+      "tree": "bf6aa2301728925c3473a7afca32009af6309066"
+    },
+    {
+      "path": ".orchestra/skills/tool-safety-maintenance",
+      "tree": "60e6f76ecdc8b6fe692d55f1ad70749311627d89"
+    },
+    {
+      "path": ".orchestra/skills/v2-client-seam-maintenance",
+      "tree": "cc2e75333b4309d7a213e32d58894781227fd8ca"
+    },
+    {
+      "path": ".orchestra/skills/vcs-maintenance",
+      "tree": "d0c5610233b85899ddb239bba58a6a7249b27eb7"
+    },
+    {
+      "path": ".orchestra/skills/windows-test-portability",
+      "tree": "c2cc5ee3a1b1e91aeab56a078215e2026fa7e2e0"
+    },
+    {
+      "path": ".orchestra/skills/work-chapters-maintenance",
+      "tree": "c066274d845523992d6bee96bc1b15705c8ccb27"
+    },
+    {
+      "path": "apps/desktop/docs",
+      "tree": "3948bbeff158a44c0ce34d6b68152e27e894c4b2"
+    },
+    {
+      "path": "apps/desktop/icons",
+      "tree": "4e7a5e2d3e0058644b0579f55c43981386925334"
+    },
+    {
+      "path": "apps/desktop/resources",
+      "tree": "0ae3f3b36c90ef4a0f04f8acf02a8d74e0c44e28"
+    },
+    {
+      "path": "apps/desktop/scripts",
+      "tree": "ee4a359e0a75e024d15b806f50be5327b8ceb7b8"
+    },
+    {
+      "path": "apps/desktop/src",
+      "tree": "733ef9645840c3011912dd3f3de744b5936a604a"
+    },
+    {
+      "path": "apps/desktop/test-browser",
+      "tree": "af0ac3f525616975f0449b5525965dd57ef1ccae"
+    },
+    {
+      "path": "docs/architecture/phase-plans",
+      "tree": "18dcd421adf57ffb3de9767d862ad166661221fe"
+    },
+    {
+      "path": "docs/specs/actions",
+      "tree": "19f12e326358d22dc0eca413fecd2a4f414e0e03"
+    },
+    {
+      "path": "docs/specs/activity",
+      "tree": "205ce6a48721010a7e65f6346634bd0b39daf1fb"
+    },
+    {
+      "path": "docs/specs/capability-integration",
+      "tree": "c37b1953703d9098304a0a62aadba6ec1d46b707"
+    },
+    {
+      "path": "docs/specs/claude-mode",
+      "tree": "a990ebe95b7fadb14ea818e2c2b1e4591ce4ffbd"
+    },
+    {
+      "path": "docs/specs/claude-mode-onboarding",
+      "tree": "cf230dde1ee6bea0f9ed05fb7e6ed2773f49df35"
+    },
+    {
+      "path": "docs/specs/database",
+      "tree": "b61e5712a37341c644661fb845241583351f0277"
+    },
+    {
+      "path": "docs/specs/distribution",
+      "tree": "298d9e8eb7e759f54a1fee024574a1d1353c6145"
+    },
+    {
+      "path": "docs/specs/hugr-maestro",
+      "tree": "18971b414328792ea10eda2326362b334056ff4d"
+    },
+    {
+      "path": "docs/specs/live-seat",
+      "tree": "9a6dfcd94b8424e5e7b0cd07e07df9bfb1b07f4d"
+    },
+    {
+      "path": "docs/specs/lucy",
+      "tree": "541f8156b47bd845bdefb23c650cc6d59a7142a8"
+    },
+    {
+      "path": "docs/specs/maestro-lead",
+      "tree": "891f1fb70210fa571e5fb0a8046d37d5dee09be6"
+    },
+    {
+      "path": "docs/specs/maestro-live-proof",
+      "tree": "096bcb47a054c9eedf398c5c4f1f37689e8f5f42"
+    },
+    {
+      "path": "docs/specs/one-box",
+      "tree": "95aa6514b7cc82a53d41c952812e93037e4478bb"
+    },
+    {
+      "path": "docs/specs/orchestra-visual",
+      "tree": "665d9124999e5a93311b421919b074ecc06f41fc"
+    },
+    {
+      "path": "docs/specs/projects-board",
+      "tree": "64f01ca6b1616c6f043d3d834309ce24e08d558d"
+    },
+    {
+      "path": "docs/specs/rag-studio",
+      "tree": "d6fcf6160ef034f6ba081652d2bf86de40e9ad2d"
+    },
+    {
+      "path": "docs/specs/read",
+      "tree": "45507ba75bbbcfb202db7ed6e5d85de1c79feac3"
+    },
+    {
+      "path": "docs/specs/runtime-closure",
+      "tree": "614e6366fe9cda90bfd45d85f1723cd3cf2fcca5"
+    },
+    {
+      "path": "docs/specs/seat-framework",
+      "tree": "df6f5b01f9e82293915bae5574eeff0fb604a524"
+    },
+    {
+      "path": "docs/specs/standalone",
+      "tree": "4b8807e2c90f41e7c7f22fc1c8141f2b3f337051"
+    },
+    {
+      "path": "docs/specs/storage",
+      "tree": "8e5fe53169db6de54a38b98b61c3b169b2511017"
+    },
+    {
+      "path": "docs/specs/terminal",
+      "tree": "8744fcc91096066362a50bc6206c4d35949fd250"
+    },
+    {
+      "path": "docs/specs/upstream-specialist",
+      "tree": "397f6a6f37da23171f71640013aa51ad2ba72907"
+    },
+    {
+      "path": "docs/specs/v2",
+      "tree": "36f270b7fb89b0def7fee6d4bca09ee37dd6c275"
+    },
+    {
+      "path": "modules/atlas/.claude",
+      "tree": "5bcb40fcf9ea906d07296477590d9808b1a9f70d"
+    },
+    {
+      "path": "modules/atlas/.github",
+      "tree": "04d2bf9f359588b1645479e3b8a1c16da52f19eb"
+    },
+    {
+      "path": "modules/atlas/.orchestra",
+      "tree": "9aebfe988e4e977940295164655f3e212b59147f"
+    },
+    {
+      "path": "modules/atlas/boundary",
+      "tree": "409296446f83b681f9f2ee6279d130e6f3c242e6"
+    },
+    {
+      "path": "modules/atlas/docs",
+      "tree": "3bbdcb15301e49b268fd74abdea5dbb07776b6a8"
+    },
+    {
+      "path": "modules/atlas/scripts",
+      "tree": "1ae10828e1a41603de4d12e73ab941d867157508"
+    },
+    {
+      "path": "modules/maestro/arsenal",
+      "tree": "7c1d8352d970b92eff6e2bc2f0a5da52c68e4847"
+    },
+    {
+      "path": "modules/specialists/jimmy",
+      "tree": "53ee4e99d98d599280b10926960fbc6394cbe169"
+    },
+    {
+      "path": "modules/specialists/lucy",
+      "tree": "9690ccdad541f263f9c07d7342abe153fad834ed"
+    },
+    {
+      "path": "modules/specialists/team",
+      "tree": "890585c55cc145aa454fa9e49d7a063960cd6c35"
+    },
+    {
+      "path": "native/omni/.cargo",
+      "tree": "ad9c0a324dc6dca402454dd52185f0deedb4d1b7"
+    },
+    {
+      "path": "native/omni/.claude-plugin",
+      "tree": "1a1059da8eb9710543ef48d26acba874867cbac4"
+    },
+    {
+      "path": "native/omni/.github",
+      "tree": "378fd74544e618e31a7d117738c6204e4e6eca8e"
+    },
+    {
+      "path": "native/omni/bindings",
+      "tree": "37a23e6cc983d05267bb93cf214880bafc4b2ca2"
+    },
+    {
+      "path": "native/omni/campaign",
+      "tree": "fef16c2a8945eda7a5d648952156ed6bd678de16"
+    },
+    {
+      "path": "native/omni/conformance",
+      "tree": "a001fb544f9a98b4682175f6c60403e1c10acab5"
+    },
+    {
+      "path": "native/omni/crates",
+      "tree": "e9eadecd62fa1297675006abefcfe50bf02002a2"
+    },
+    {
+      "path": "native/omni/docs",
+      "tree": "f6aca3e2c99e5c12944771ad27e831f2462296bf"
+    },
+    {
+      "path": "native/omni/qa",
+      "tree": "52bb043108c800e9554123db20ec2ba9bb120406"
+    },
+    {
+      "path": "native/omni/scripts",
+      "tree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4"
+    },
+    {
+      "path": "packages/app-shell/public",
+      "tree": "49d9b2aba622b6eabc811767dadd2928fd3930d3"
+    },
+    {
+      "path": "packages/app-shell/script",
+      "tree": "e1da6dbae3db1895ccb8c50b2817e22ba0d3198c"
+    },
+    {
+      "path": "packages/app-shell/test-browser",
+      "tree": "077080ed79948d9ea40fdf76137015c5b26627c4"
+    },
+    {
+      "path": "packages/core/vendor",
+      "tree": "60f5155180e2e7d223abd70196057400c84207aa"
+    },
+    {
+      "path": "specs/atlas-ui/build",
+      "tree": "e687d5fe9cc089e0a7e5df33e11630846bbac082"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery",
+      "tree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "path": "apps/desktop/test/native",
+      "tree": "94276f0f94d44a5cb4e8ff391aaa922a9043261c"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke",
+      "tree": "7466390241fe824b947a4dd75b35b40379498617"
+    },
+    {
+      "path": "docs/specs/backend-specialist/contracts",
+      "tree": "a91c5bc077b83af22fc37594009fb330cd612a76"
+    },
+    {
+      "path": "modules/atlas/harness/lib",
+      "tree": "acaa9a075762613db373a2c8b54a521049539f4c"
+    },
+    {
+      "path": "modules/atlas/harness/probes",
+      "tree": "d54a25fd5615966703441179ca3ce068bf0faf54"
+    },
+    {
+      "path": "modules/atlas/packages/cli",
+      "tree": "6fa3afa49c02b7ddf6f6a1116014c8730539d17e"
+    },
+    {
+      "path": "modules/atlas/packages/contracts",
+      "tree": "316da8f057e0860e4f3108a7de0f763de9ed6a93"
+    },
+    {
+      "path": "modules/atlas/packages/e2e",
+      "tree": "a50fce7b96b2f2c50a2d1dd16543e6ae9dedc208"
+    },
+    {
+      "path": "modules/atlas/packages/e2e-blackbox",
+      "tree": "25a1529e74e5f6785e3e598865e35b0937ab7514"
+    },
+    {
+      "path": "modules/atlas/packages/genesis",
+      "tree": "f2ffdace7bf7c1d4f6a533afbf88acd8d27fd6cf"
+    },
+    {
+      "path": "modules/atlas/packages/grounding",
+      "tree": "c8aa3f3c41812c7ef2f0492671a2359418bc7642"
+    },
+    {
+      "path": "modules/atlas/packages/index",
+      "tree": "0c06ee24ecb2470d32d15832a4631b4c513bdf35"
+    },
+    {
+      "path": "modules/atlas/packages/kernel",
+      "tree": "957c6d1e5331f733614a975444c8d9c9ec973eaa"
+    },
+    {
+      "path": "modules/atlas/packages/knowledge",
+      "tree": "5360c6aaeb3911511e9aa2f077df904b2449719f"
+    },
+    {
+      "path": "modules/atlas/packages/mcp-server",
+      "tree": "2ed3801b28fe961bd8809ad766b59be4c4560220"
+    },
+    {
+      "path": "modules/atlas/packages/memory",
+      "tree": "9777363e205036edf89431c0b979e1ef248ff15c"
+    },
+    {
+      "path": "modules/atlas/packages/persist",
+      "tree": "0e32b90bfcc4f1ada0ace4bae9edda2d9791cec6"
+    },
+    {
+      "path": "modules/atlas/packages/retrieval",
+      "tree": "77e35acdc8cad56abdb2fb2537a4239762acf23e"
+    },
+    {
+      "path": "modules/atlas/packages/tools",
+      "tree": "b2e196ebb7296a0282d7ec767b354789296f62d3"
+    },
+    {
+      "path": "modules/maestro/coordination/script",
+      "tree": "188b7f1e9bd36b698624aad70605224d1babbed3"
+    },
+    {
+      "path": "modules/specialists/archie/skills",
+      "tree": "b36332789e109f69fa8c683e52d4e5b4fb3c9f0c"
+    },
+    {
+      "path": "native/omni/skills/omni-conformance",
+      "tree": "c63296f44defae7ea35f3614914a32814e0f563e"
+    },
+    {
+      "path": "native/omni/skills/omni-lifecycle",
+      "tree": "219ea8579051e27894e88101fb4005e084d26b7a"
+    },
+    {
+      "path": "native/omni/skills/omni-os-traps",
+      "tree": "e4f50b604f0d6cf8ceea03927008c37b7adc0c8c"
+    },
+    {
+      "path": "native/omni/skills/omni-processes",
+      "tree": "3febf8993fd6ea8b10ebe8043c4850ca7917e1c4"
+    },
+    {
+      "path": "native/omni/skills/omni-release",
+      "tree": "e69799c84560619f2d10fb827de9ff40e543a2fb"
+    },
+    {
+      "path": "native/omni/skills/omni-terminals",
+      "tree": "51e96522a5b69084f5ca81b82e96144b5e04ce08"
+    },
+    {
+      "path": "packages/app-shell/e2e/compliance",
+      "tree": "5386689e66b6f9960b67c582f0098cbe38383837"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra-screenshots",
+      "tree": "7abc17eef656bc6ddac4aa7a68ca9016ab21c669"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance",
+      "tree": "3f3521ac39ac1f23786fc4c9a80fde2c46e756ab"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression",
+      "tree": "6597b714ae37046157713b91537ea1ed7d8245ea"
+    },
+    {
+      "path": "packages/app-shell/e2e/smoke",
+      "tree": "61477a3d61dcfdfcf7d99c4f24b70458fc8000a3"
+    },
+    {
+      "path": "packages/app-shell/e2e/user-story",
+      "tree": "8f8e79fae93bacb0a76b275616b21556266d6243"
+    },
+    {
+      "path": "packages/app-shell/e2e/utils",
+      "tree": "a40a2f299d810d730850ad97128976e37008a8d2"
+    },
+    {
+      "path": "packages/app-shell/src/addons",
+      "tree": "1dc33223c934f63f37142080f5f71ac20a17a690"
+    },
+    {
+      "path": "packages/app-shell/src/assets",
+      "tree": "6344911d73ec549a160da7d4b345f8cbf3a1b265"
+    },
+    {
+      "path": "packages/app-shell/src/client-events",
+      "tree": "434e7deb82c0dabe47b117c4c1d1410984580ef2"
+    },
+    {
+      "path": "packages/app-shell/src/components",
+      "tree": "76c2bb94e5a9dc81c10a23244884fa0b71dcf8ea"
+    },
+    {
+      "path": "packages/app-shell/src/constants",
+      "tree": "4b4238e46dce451b640c328b3e5d44301bcd84dd"
+    },
+    {
+      "path": "packages/app-shell/src/context",
+      "tree": "234a38ce49cb221c63811c8b7d7bb01d596018bb"
+    },
+    {
+      "path": "packages/app-shell/src/hooks",
+      "tree": "e267b6cc8d7e8e9b305900989544006e925b8d1c"
+    },
+    {
+      "path": "packages/app-shell/src/pages",
+      "tree": "6d98c4994cad11b3632773f8235739f5acdf86c5"
+    },
+    {
+      "path": "packages/app-shell/src/testing",
+      "tree": "ba63f5db815e7c30b5d2bdc7d22f02dc490ad20d"
+    },
+    {
+      "path": "packages/app-shell/src/utils",
+      "tree": "fc946c256f46009f145842c11aa12814638b07b6"
+    },
+    {
+      "path": "packages/app-shell/src/v2-wire",
+      "tree": "c80b076274f5c8a94ddfdf957b435d0af6fc15fd"
+    },
+    {
+      "path": "packages/app-shell/src/wsl",
+      "tree": "7857673a1296e2d05fb9b964781c606ee8c533d6"
+    },
+    {
+      "path": "packages/core/src/account",
+      "tree": "6af6c563b5942a834c25ac6d37d9f00884569b73"
+    },
+    {
+      "path": "packages/core/src/actions",
+      "tree": "85a80527f567268334fb516b8f4fc44615cecec5"
+    },
+    {
+      "path": "packages/core/src/agent",
+      "tree": "3b3bff25e683b946395a1720183e669bb87d6997"
+    },
+    {
+      "path": "packages/core/src/board",
+      "tree": "5db73d6a494ccc479697d95071230cf9d48c6f81"
+    },
+    {
+      "path": "packages/core/src/capability",
+      "tree": "1fba03cd3c36443edfe2ee8f369b0f37af72065d"
+    },
+    {
+      "path": "packages/core/src/config",
+      "tree": "349f4d994a7896378e07382e7b99be526a92f40f"
+    },
+    {
+      "path": "packages/core/src/control-plane",
+      "tree": "7e9874c9d9d143b902a9709051655ad32e6daf8c"
+    },
+    {
+      "path": "packages/core/src/credential",
+      "tree": "ae9a9bda8eeb93366736fed466b860047b946af4"
+    },
+    {
+      "path": "packages/core/src/database",
+      "tree": "9448ab9c5c27f1d7f1c66fceb8c234eba9ef04b8"
+    },
+    {
+      "path": "packages/core/src/effect",
+      "tree": "f3a2899479a50f5e8ac4af5cb94b31ada604613e"
+    },
+    {
+      "path": "packages/core/src/event",
+      "tree": "5e554c86fc60377c9051ff9f0e8e43d389dad6fe"
+    },
+    {
+      "path": "packages/core/src/filesystem",
+      "tree": "7126c9397ab14f9d35a9a1bddace95463d3d5541"
+    },
+    {
+      "path": "packages/core/src/flag",
+      "tree": "79d2152f06d8b93fd5ae4c652cda8ac64e071378"
+    },
+    {
+      "path": "packages/core/src/format",
+      "tree": "d5c789f025c8416671c12fabc0a6551181d03524"
+    },
+    {
+      "path": "packages/core/src/github-copilot",
+      "tree": "c68f026e2b34500553216700301ee4a7ef68a8a7"
+    },
+    {
+      "path": "packages/core/src/host",
+      "tree": "717d7c2c07e6e49e408f2b1697e0b71a94cf6ad4"
+    },
+    {
+      "path": "packages/core/src/id",
+      "tree": "1492a2bf99782c42ef9977f2316e31ab096e9bc4"
+    },
+    {
+      "path": "packages/core/src/image",
+      "tree": "26754fd0062cff302b2de2d88d66c06669e95d53"
+    },
+    {
+      "path": "packages/core/src/inbox",
+      "tree": "a1bee4fde903e91fe56343d3fefa7962a8fa8b71"
+    },
+    {
+      "path": "packages/core/src/installation",
+      "tree": "0cbb8289101126f0da5ee85bd508d3023f9274a8"
+    },
+    {
+      "path": "packages/core/src/integration",
+      "tree": "330b0242592c01fe8b05f994b60a2aec69cd25d8"
+    },
+    {
+      "path": "packages/core/src/lsp",
+      "tree": "f4dab4b3fac6c3db9f905d4ced963de7654b7cc1"
+    },
+    {
+      "path": "packages/core/src/mcp",
+      "tree": "fd1934be0bd9dd329311badc5cad8d83953e400f"
+    },
+    {
+      "path": "packages/core/src/oauth",
+      "tree": "d32467c663f4ded7df9e21c6741ad745eee84403"
+    },
+    {
+      "path": "packages/core/src/observability",
+      "tree": "5ea7486e4263c23f99725857d2f40cfd1011b21f"
+    },
+    {
+      "path": "packages/core/src/permission",
+      "tree": "3083c995b0fa6e94c3688515b6bd2e78932fda18"
+    },
+    {
+      "path": "packages/core/src/plugin",
+      "tree": "813b01dce9bc292ae1bfb131205b3988c66240a8"
+    },
+    {
+      "path": "packages/core/src/project",
+      "tree": "f5cfa2095e1bca712f150281da0c406098788c16"
+    },
+    {
+      "path": "packages/core/src/project-copy",
+      "tree": "9552f6a055af7166dd864aaed86d3ef7a1bb6cda"
+    },
+    {
+      "path": "packages/core/src/pty",
+      "tree": "99197df60443c4823e453173a632aa93a13ec086"
+    },
+    {
+      "path": "packages/core/src/rag-studio",
+      "tree": "c07cdd1197a78f8a1b4ae52d4f7e47c768baffc2"
+    },
+    {
+      "path": "packages/core/src/reference",
+      "tree": "800c4c25e88741b0a371445c6334d23b0b7be4d4"
+    },
+    {
+      "path": "packages/core/src/research",
+      "tree": "e2792d152fdf5e240cc6982f208c952ee6821606"
+    },
+    {
+      "path": "packages/core/src/research-toolkit",
+      "tree": "710aee5c05aa9eea75f6a42e60fd312647c03bc5"
+    },
+    {
+      "path": "packages/core/src/review",
+      "tree": "1762f9cbf053819a65d642295167686552dc2f0a"
+    },
+    {
+      "path": "packages/core/src/review-toolkit",
+      "tree": "7751d1c49fcf7b942311cca18cceef1c8c6040f0"
+    },
+    {
+      "path": "packages/core/src/ripgrep",
+      "tree": "1ab763f755fb7f83493bb1fe6ec0294643a08edd"
+    },
+    {
+      "path": "packages/core/src/scheduled-task",
+      "tree": "298a312948b80b326888acb4b5aa0ed6973d4cbd"
+    },
+    {
+      "path": "packages/core/src/session",
+      "tree": "2977d5699399e8fc747e44ea893b0a035cd8dbbd"
+    },
+    {
+      "path": "packages/core/src/share",
+      "tree": "91abc72f67c87ca1b2d32f8b84b84b0b85b4a8d9"
+    },
+    {
+      "path": "packages/core/src/skill",
+      "tree": "3f6ddc3a81e35e67527e8ad1d733a791e2a672f9"
+    },
+    {
+      "path": "packages/core/src/system-context",
+      "tree": "0c8d1defd6b2e438e786d0fd7398e2705f94b59f"
+    },
+    {
+      "path": "packages/core/src/tool",
+      "tree": "64370552695d50eb389a7b207ecdef13270a93a8"
+    },
+    {
+      "path": "packages/core/src/util",
+      "tree": "28275ae7156f45d9adb79a01cc10d449ec85b9d6"
+    },
+    {
+      "path": "packages/core/test/actions",
+      "tree": "1797e408ba0fe6a7f7e610fa603eec9843c209e5"
+    },
+    {
+      "path": "packages/core/test/config",
+      "tree": "41ebbe08487d03d65cee0a412fec0d97c75d6900"
+    },
+    {
+      "path": "packages/core/test/effect",
+      "tree": "1ae5b40bb6282d60c45be99d6b940d304c8a80ef"
+    },
+    {
+      "path": "packages/core/test/filesystem",
+      "tree": "110f3fca24a26dfd78bd7ebccca50256c0d0b830"
+    },
+    {
+      "path": "packages/core/test/fixture",
+      "tree": "f082bf808bb7b01892342b1dd676ce9b2c3e5dc8"
+    },
+    {
+      "path": "packages/core/test/fixtures",
+      "tree": "87ba71adf837fd1939c87b2c068754ec8b7e6463"
+    },
+    {
+      "path": "packages/core/test/github-copilot",
+      "tree": "eab09adc2b88558c44e59f21f0ba553cc948ea93"
+    },
+    {
+      "path": "packages/core/test/inbox",
+      "tree": "adb513afd8eecc518425082dab176cabd54f13a7"
+    },
+    {
+      "path": "packages/core/test/installation",
+      "tree": "5ed544843393c1210d3fe3e2887577dfadd11d48"
+    },
+    {
+      "path": "packages/core/test/lib",
+      "tree": "265aef2082c236e5fe347558b77a3fbaafb67039"
+    },
+    {
+      "path": "packages/core/test/mcp",
+      "tree": "20dd4266db82ab2a4754e9ea8417b98ade312c18"
+    },
+    {
+      "path": "packages/core/test/plugin",
+      "tree": "f3f933105115af76941fd1d8e9832d686f6a3a32"
+    },
+    {
+      "path": "packages/core/test/process",
+      "tree": "ee32d844d06bc581fd2073e478161ecafcb3f123"
+    },
+    {
+      "path": "packages/core/test/pty",
+      "tree": "96b04b1989c74b25a8627e2df57e15e733610176"
+    },
+    {
+      "path": "packages/core/test/research-toolkit",
+      "tree": "af069b7704e279a15b47fb569d37dcf5d4fdff41"
+    },
+    {
+      "path": "packages/core/test/review",
+      "tree": "15c225a05e18daed3d129c7687984af40196d05e"
+    },
+    {
+      "path": "packages/core/test/review-toolkit",
+      "tree": "4e0644e1174650e00bb8bf6469e6f8e5fd94261f"
+    },
+    {
+      "path": "packages/core/test/session",
+      "tree": "a47a95751fef3e014aa0d1319755ddc3a1284d05"
+    },
+    {
+      "path": "packages/core/test/system-context",
+      "tree": "a77512f7c2e4dfb4af24ae6be5d90baadc07f03a"
+    },
+    {
+      "path": "packages/core/test/util",
+      "tree": "dc02a290fd70e8c394e8a55fa5183250b7aca2d1"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence",
+      "tree": "daa1a163bc79b8f0914e1849b0e9e952a40c57a8"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/work-packages",
+      "tree": "ce3806bf4ac93c7f35416b77cc482993733a1567"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/prompts",
+      "tree": "ef37a36d0026fa29c5f47cb995e0fcd3a100f0e5"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/frame-request",
+      "tree": "846968f7171c87b56ef4e17524283a44bf572c02"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-modernization",
+      "tree": "4797d66606e3760ec5ae358094e307782618b1a8"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-plan",
+      "tree": "f6fa36a35f496af74ad614f45b6165d0174f9a9a"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-repo",
+      "tree": "ea872371ba3c9f71088f5dfe9d18b20bb2ce3684"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-run",
+      "tree": "cc6f9943f472bb1a8630bb0cb30e3615f6b04559"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-skill-evaluation",
+      "tree": "305b3999a0e8bd565a97200a0735682b4887d78e"
+    },
+    {
+      "path": "modules/maestro/coordination/src/modernization",
+      "tree": "2dd79c73559d803fed28f9d4f5a917642d2f0309"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2",
+      "tree": "7b239ce3663b83885ed9f54cef5422c7cec4eb75"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture",
+      "tree": "b3fcff74a6710b989f5af0e472c67b1371543199"
+    },
+    {
+      "path": "native/omni/skills/omni-gates/references",
+      "tree": "7ae7f54708cc7a0302723d76c38fcd3b215f4407"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/fixtures",
+      "tree": "c1882a739790ea182685fe00bd90324eb7cd07da"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/frontend-recovery",
+      "tree": "b095136012d9c7358c1a0c73e77aa2350148634f"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/lean",
+      "tree": "fd649fc2cf4dca3231a4949f0203b5238c589380"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/actions",
+      "tree": "eec4091960b6e5eb6943ac293414dbb91bd6b514"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/avatars",
+      "tree": "7db0e8a978d9ae6081b36e829452320a49e67339"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/live",
+      "tree": "fdf3dc86efd8cc22fe3563b31b7f02eca64c92c8"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette",
+      "tree": "9e4e6faa14eef71ed6bec8a9bd79755d54ee5aed"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay",
+      "tree": "cca46404b610961bf9963e83abb4a7981a080ab1"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/shell",
+      "tree": "579fdaa0e4974a49c8c123a930b20d1623349343"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/wallpaper",
+      "tree": "79150f86a45f2b0cbb7b4cee9c6ed96c43c4fc43"
+    },
+    {
+      "path": "packages/core/src/toolkit/packs",
+      "tree": "efb42c4458975ebdf28cc603087c9811993eb47c"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/escape",
+      "tree": "b4a54877377dc88e6941ef06c7249c6de8ca81a4"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/fixtures",
+      "tree": "2598316387af0db1ace873b30dfaac5a141a4130"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/harness",
+      "tree": "8901528f342c5c37de01e1f77b64ea15d8aafe52"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/support",
+      "tree": "edee38ee0ceb2715f41b9ebb8975382e471150d8"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines",
+      "tree": "591278494fdf3ef7e0af6ec9f22863fb147e32d5"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/errors",
+      "tree": "a61119fc95937b0c883ce31ec92e2ab5d00c03bf"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/setup",
+      "tree": "65ab4e0c03076dc7cf7d6e0d5fd82c45c0b6e408"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/start",
+      "tree": "dc688ce1f9594773d52eab59aaa3bb9d736e1fb1"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/tools",
+      "tree": "a5dd2d68758872653e2e76fc9d15f4601beb30b9"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/work",
+      "tree": "943b604ef8e29d8622804c8060e9e988578bf1fb"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt",
+      "tree": "25dc581c47dca2b8f186f8d70dea368674adc6de"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/activity",
+      "tree": "e338fd6f35d26414464950b70a8f83ddc9345cbb"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/board",
+      "tree": "817fdc8f79bcc92ffa5ea32ec5fc7d958bbf639b"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/flight-engineer",
+      "tree": "330d2bdbe9b669e4aaf757dc5584fbf3f5de3e36"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/guardrails",
+      "tree": "4a8aec7dea555af705f89f798fabe660b14a4eed"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/inbox",
+      "tree": "8f394afe0f658946b4715a1901b53a3eb95d4730"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/rag-studio",
+      "tree": "5b92e07cd88e05ee242462b935c8226f1c901878"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/custom",
+      "tree": "1f4fc2fc8cb5262ef77283d2738522f7168c420e"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/skills",
+      "tree": "5b673381ac735341b0798b8df90fcced1510dc11"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+      "tree": "50e597ff232cdfe3bfe0f59f253b4ca42811a2e4"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/sheets",
+      "tree": "323e8febbf18ec646f297d03ec021643344e2fcf"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/views",
+      "tree": "b7dc1b44c787cd716a7e8cad19cb39db762f1727"
+    }
+  ],
+  "changedEntries": [
+    {
+      "path": ".gitattributes",
+      "status": "modified",
+      "before": {
+        "blob": "46be651e7ec3a78580b4d3538edef3cda956931a",
+        "mode": "100644",
+        "bytes": 3451
+      },
+      "after": {
+        "blob": "915ce934d259a43b145226de3d79f0b774785cff",
+        "mode": "100644",
+        "bytes": 3502
+      }
+    },
+    {
+      "path": ".github/workflows/modular-final-cold-linux.yml",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "dcc455e06dc66dc51b52532a181e54f984dba167",
+        "mode": "100644",
+        "bytes": 252317
+      }
+    },
+    {
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "28849c013f353424ec872028d3a0d700c2f8e681",
+        "mode": "100644",
+        "bytes": 123818
+      }
+    },
+    {
+      "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+      "status": "modified",
+      "before": {
+        "blob": "9315bd655b389ed506aacda26d07ba148730c417",
+        "mode": "100644",
+        "bytes": 8100
+      },
+      "after": {
+        "blob": "f46d45d97655a3f548cf66522cceb117e2acf6f7",
+        "mode": "100644",
+        "bytes": 8172
+      }
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "status": "modified",
+      "before": {
+        "blob": "2ba5702b253e2c3d33d790bfbfc43cba815ca11d",
+        "mode": "100644",
+        "bytes": 4400
+      },
+      "after": {
+        "blob": "d83140875b930d8ce24e88abcc07e6a50b75898b",
+        "mode": "100644",
+        "bytes": 4414
+      }
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "status": "modified",
+      "before": {
+        "blob": "77cef4e1f294d7297967c84cad1ecc8ce57a4c55",
+        "mode": "100644",
+        "bytes": 25378
+      },
+      "after": {
+        "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "mode": "100644",
+        "bytes": 25341
+      }
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "mode": "100644",
+        "bytes": 6516
+      }
+    },
+    {
+      "path": "bun.lock",
+      "status": "modified",
+      "before": {
+        "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+        "mode": "100644",
+        "bytes": 497726
+      },
+      "after": {
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "bytes": 498182
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "mode": "100644",
+        "bytes": 18482
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+        "mode": "100644",
+        "bytes": 38610
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+        "mode": "100644",
+        "bytes": 16665
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791",
+        "mode": "100644",
+        "bytes": 4925
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "cae37309b86ac5ae907488ee1d9c834d5e38f709",
+        "mode": "100644",
+        "bytes": 4879
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "bc0f8d91bb24441f01840256e3c0173747f0bf10",
+        "mode": "100644",
+        "bytes": 3798
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+        "mode": "100644",
+        "bytes": 13928
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+        "mode": "100644",
+        "bytes": 14261
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "05ef0d5b914582d6f1a041215e2e0156e964198e",
+        "mode": "100644",
+        "bytes": 5526
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "mode": "100644",
+        "bytes": 362235
+      }
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "status": "modified",
+      "before": {
+        "blob": "23a57290ed524804e6e3e65adc28978d734b41e9",
+        "mode": "100644",
+        "bytes": 411859
+      },
+      "after": {
+        "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+        "mode": "100644",
+        "bytes": 459324
+      }
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "status": "modified",
+      "before": {
+        "blob": "002670685723edead6a9dd6ad1f0923a085c34e2",
+        "mode": "100644",
+        "bytes": 5217
+      },
+      "after": {
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "mode": "100644",
+        "bytes": 5213
+      }
+    },
+    {
+      "path": "docs/architecture/source-paths.md",
+      "status": "modified",
+      "before": {
+        "blob": "741b975c81e27684404caca417c78862a5ea9304",
+        "mode": "100644",
+        "bytes": 6596
+      },
+      "after": {
+        "blob": "905df1a935c9f4a4743a582ce61b81d608d140b8",
+        "mode": "100644",
+        "bytes": 6702
+      }
+    },
+    {
+      "path": "docs/guides/atlas-exploration.md",
+      "status": "modified",
+      "before": {
+        "blob": "c82780afcf14c10067ca38bac6aa8e6c36018312",
+        "mode": "100644",
+        "bytes": 14736
+      },
+      "after": {
+        "blob": "4aa9cc48b92a1184bace406e9c01f0f118ed5002",
+        "mode": "100644",
+        "bytes": 15120
+      }
+    },
+    {
+      "path": "docs/guides/atlas-ownership.md",
+      "status": "modified",
+      "before": {
+        "blob": "5962eceff3d3567e611b45a4a9b56f56dbf779d8",
+        "mode": "100644",
+        "bytes": 8494
+      },
+      "after": {
+        "blob": "2713582a8562f6d41d22dee025ebb67257775688",
+        "mode": "100644",
+        "bytes": 8918
+      }
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "status": "modified",
+      "before": {
+        "blob": "aa63f8896e0da9306447fc7f90d95ac29648cd84",
+        "mode": "100644",
+        "bytes": 22898
+      },
+      "after": {
+        "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+        "mode": "100644",
+        "bytes": 23352
+      }
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md",
+      "status": "modified",
+      "before": {
+        "blob": "185412d2125c05c242540b2f7cb483296e76ec1f",
+        "mode": "100644",
+        "bytes": 32724
+      },
+      "after": {
+        "blob": "b38ba51fc1e000556a690da9096d90bffdf68254",
+        "mode": "100644",
+        "bytes": 34584
+      }
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/INTEGRATED-JOURNEYS-2026-12-07.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "aa0e5f2d66b6a5a181ca98ed8251c0d995c3b993",
+        "mode": "100644",
+        "bytes": 11242
+      }
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+      "status": "modified",
+      "before": {
+        "blob": "014f9d2bea81d6e1f475a6e2d9ff6a4088ca5e0f",
+        "mode": "100644",
+        "bytes": 16449
+      },
+      "after": {
+        "blob": "944c02a6be4fcf1a94ffe2a40dc6314269181fbc",
+        "mode": "100644",
+        "bytes": 21775
+      }
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-FINAL-QUALIFICATION.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "73713cb2bbee60fd9cdb295522e4eda510396664",
+        "mode": "100644",
+        "bytes": 10349
+      }
+    },
+    {
+      "path": "docs/specs/backend-specialist/research/README.md",
+      "status": "modified",
+      "before": {
+        "blob": "ca1917ccdcf41fcf901db9a1375d7e2c228c86d1",
+        "mode": "100644",
+        "bytes": 36047
+      },
+      "after": {
+        "blob": "8c302860c2f63e21c17a743075091d2ad7295d52",
+        "mode": "100644",
+        "bytes": 36413
+      }
+    },
+    {
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+        "mode": "100644",
+        "bytes": 3538
+      }
+    },
+    {
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "status": "modified",
+      "before": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "mode": "100644",
+        "bytes": 8045
+      },
+      "after": {
+        "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+        "mode": "100644",
+        "bytes": 8911
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "status": "modified",
+      "before": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "mode": "100644",
+        "bytes": 6450
+      },
+      "after": {
+        "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+        "mode": "100644",
+        "bytes": 8701
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "status": "modified",
+      "before": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "mode": "100644",
+        "bytes": 10123
+      },
+      "after": {
+        "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+        "mode": "100644",
+        "bytes": 12599
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+        "mode": "100644",
+        "bytes": 1687
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "mode": "100644",
+        "bytes": 5515
+      },
+      "after": {
+        "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+        "mode": "100644",
+        "bytes": 7609
+      }
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "mode": "100644",
+        "bytes": 7488
+      },
+      "after": {
+        "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+        "mode": "100644",
+        "bytes": 9898
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "mode": "100644",
+        "bytes": 106
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "mode": "100644",
+        "bytes": 630
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/README.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "52dd06e97e1aa86bae6abfa4d3a0d1f1305af92e",
+        "mode": "100644",
+        "bytes": 7588
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "mode": "100644",
+        "bytes": 22596
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "mode": "100644",
+        "bytes": 7508
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "fcc949e8d7f87fd602112085380db47aedda8d89",
+        "mode": "100644",
+        "bytes": 18086
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "787cb57db7125d22dab0297d79f479240a16fca2",
+        "mode": "100644",
+        "bytes": 16166
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+        "mode": "100644",
+        "bytes": 2039
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+        "mode": "100644",
+        "bytes": 2832
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+        "mode": "100644",
+        "bytes": 2738
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+        "mode": "100644",
+        "bytes": 2661
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+        "mode": "100644",
+        "bytes": 1900
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "810e68189f856fe30a0bd50267add540889b945e",
+        "mode": "100644",
+        "bytes": 2607
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+        "mode": "100644",
+        "bytes": 5863
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+        "mode": "100644",
+        "bytes": 2366
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+        "mode": "100644",
+        "bytes": 2061
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+        "mode": "100644",
+        "bytes": 2227
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+        "mode": "100644",
+        "bytes": 2308
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+        "mode": "100644",
+        "bytes": 2317
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+        "mode": "100644",
+        "bytes": 2644
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+        "mode": "100644",
+        "bytes": 2234
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+        "mode": "100644",
+        "bytes": 2717
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+        "mode": "100644",
+        "bytes": 5046
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+        "mode": "100644",
+        "bytes": 4288
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+        "mode": "100644",
+        "bytes": 395
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+        "mode": "100644",
+        "bytes": 4622
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+        "mode": "100644",
+        "bytes": 4754
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+        "mode": "100644",
+        "bytes": 3702
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+        "mode": "100644",
+        "bytes": 483
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+        "mode": "100644",
+        "bytes": 4475
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+        "mode": "100644",
+        "bytes": 5171
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+        "mode": "100644",
+        "bytes": 4067
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+        "mode": "100644",
+        "bytes": 4531
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+        "mode": "100644",
+        "bytes": 4503
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+        "mode": "100644",
+        "bytes": 4819
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+        "mode": "100644",
+        "bytes": 4697
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+        "mode": "100644",
+        "bytes": 5224
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+        "mode": "100644",
+        "bytes": 520
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+        "mode": "100644",
+        "bytes": 825
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+        "mode": "100644",
+        "bytes": 4123
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+        "mode": "100644",
+        "bytes": 5491
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+        "mode": "100644",
+        "bytes": 3720
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+        "mode": "100644",
+        "bytes": 3895
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+        "mode": "100644",
+        "bytes": 443
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+        "mode": "100644",
+        "bytes": 4682
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+        "mode": "100644",
+        "bytes": 3317
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+        "mode": "100644",
+        "bytes": 4614
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+        "mode": "100644",
+        "bytes": 4094
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+        "mode": "100644",
+        "bytes": 2291
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+        "mode": "100644",
+        "bytes": 2772
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+        "mode": "100644",
+        "bytes": 2748
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+        "mode": "100644",
+        "bytes": 4790
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+        "mode": "100644",
+        "bytes": 2860
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+        "mode": "100644",
+        "bytes": 2992
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+        "mode": "100644",
+        "bytes": 2368
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+        "mode": "100644",
+        "bytes": 4862
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+        "mode": "100644",
+        "bytes": 2370
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+        "mode": "100644",
+        "bytes": 2230
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+        "mode": "100644",
+        "bytes": 2634
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+        "mode": "100644",
+        "bytes": 1752
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+        "mode": "100644",
+        "bytes": 2058
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/references/continuity.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+        "mode": "100644",
+        "bytes": 4267
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+        "mode": "100644",
+        "bytes": 2328
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "bytes": 6807
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+        "mode": "100644",
+        "bytes": 1947
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+        "mode": "100644",
+        "bytes": 2624
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+        "mode": "100644",
+        "bytes": 4226
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+        "mode": "100644",
+        "bytes": 2523
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "mode": "100644",
+        "bytes": 1990
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+        "mode": "100644",
+        "bytes": 11247
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/manifest.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "b466d405904512c788f0cde9040922220718902f",
+        "mode": "100644",
+        "bytes": 355
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/buf.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "fdf201f657d35be2f298970eb19b988a5167cf86",
+        "mode": "100644",
+        "bytes": 1610
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/controller-gen.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "55bf77a6e053b7ec32e77f1c0c7ab2ecf410b150",
+        "mode": "100644",
+        "bytes": 2915
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "4843bece0d3ad44712b170c25e161763caa8172f",
+        "mode": "100644",
+        "bytes": 2044
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "feab5b5a517a598338b7cc18c863d10b841302d5",
+        "mode": "100644",
+        "bytes": 1335
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "6385060213d539fb5547b2aa3f342a721f5f2b8c",
+        "mode": "100644",
+        "bytes": 6586
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ec10ad95405ed2712bf956538ae0873484d8632c",
+        "mode": "100644",
+        "bytes": 2428
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kiota.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "685610bcd4d6ec33390d4882b85658054f2495b9",
+        "mode": "100644",
+        "bytes": 1837
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kopium.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "c5c0d2e7d05b7cb869e899d0013c02f13c7fa15b",
+        "mode": "100644",
+        "bytes": 1646
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "4c258c62096c9a119896f0826836d3653645f0f1",
+        "mode": "100644",
+        "bytes": 27939
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "08c150c9918b67928ffb4cfec41b11b24dad9bc0",
+        "mode": "100644",
+        "bytes": 1390
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "cd6e80dc1c798dbd6d39b9e883ad563235b21870",
+        "mode": "100644",
+        "bytes": 266885
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/modelina.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "edb1cd63c8cb3d378306c5146f6e08643d5a23ff",
+        "mode": "100644",
+        "bytes": 1132
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/ogen.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "302a4c0f91b4fa0aef370d8c6cb7ae48ab414482",
+        "mode": "100644",
+        "bytes": 2104
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "928930908862f17b5df6fb3d8a376d85ed7d5884",
+        "mode": "100644",
+        "bytes": 884
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/orval.package-lock.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5d4d0621e70301eccc8a5b1fdfc5b942ed62ec93",
+        "mode": "100644",
+        "bytes": 50428
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/orval.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "6b4fd7175ed5fbc2a0bceaa30849125f6a4634bf",
+        "mode": "100644",
+        "bytes": 1142
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "3af98bd5a94a817a65de62c2bf685ac117e38b87",
+        "mode": "100644",
+        "bytes": 2022
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "14948253df8c32134e869f975a8e5f634dc44ad2",
+        "mode": "100644",
+        "bytes": 3392
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "6b8dc5112e0d5c09493f2700d2a8a44a66de4ee8",
+        "mode": "100644",
+        "bytes": 824
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlc.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "0e81047fae37ba476358133540d308848f288ee1",
+        "mode": "100644",
+        "bytes": 1589
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "mode": "100644",
+        "bytes": 998
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlx.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "bdaa2f4e6147bda107c67aae416b8eb97773eaae",
+        "mode": "100644",
+        "bytes": 1729
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/index.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+        "mode": "100644",
+        "bytes": 342
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/java.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "8743a12422490a4e95bcd2580e995975af389dcc",
+        "mode": "100644",
+        "bytes": 2196
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/python.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "a3c52daff300cf8437dec89055038961b67b93cb",
+        "mode": "100644",
+        "bytes": 2673
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/rust.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "c50a4a9de00b2afa0b46c8488273fe6aaae8bad4",
+        "mode": "100644",
+        "bytes": 2461
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/test/generation.test.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+        "mode": "100644",
+        "bytes": 10883
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/test/projection.test.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "1d1239741a325b27a3666c97a33bb54ad4316ec4",
+        "mode": "100644",
+        "bytes": 4739
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/tsconfig.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "7adff76961e683a3d5ceffa12b2e04c2617c232e",
+        "mode": "100644",
+        "bytes": 420
+      }
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+      "status": "modified",
+      "before": {
+        "blob": "20566e9e841f04ea72c8eb616dd7778ba1f7b4f7",
+        "mode": "100644",
+        "bytes": 8149
+      },
+      "after": {
+        "blob": "8f319b4adf1dca173acc0edf497bdccd8bff04e0",
+        "mode": "100644",
+        "bytes": 8141
+      }
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/seat.ts",
+      "status": "modified",
+      "before": {
+        "blob": "26aa339fe2a3630e9dfbd6a8b6786e8cdedf2e18",
+        "mode": "100644",
+        "bytes": 7336
+      },
+      "after": {
+        "blob": "8cf300e7c4f8945e8fff80254eb7fe1a281a936c",
+        "mode": "100644",
+        "bytes": 7450
+      }
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "b32f1eb6a1dea69c1664a3a250c033dc843d8661",
+        "mode": "100644",
+        "bytes": 15155
+      },
+      "after": {
+        "blob": "c2ea6b752ad07e10117bb545d54c71c0b4ed5119",
+        "mode": "100644",
+        "bytes": 15151
+      }
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "b30fc5d4a0f5dae6ba3bbc46990a833297627a37",
+        "mode": "100644",
+        "bytes": 4579
+      },
+      "after": {
+        "blob": "d41839111ff4b64e6e532dd0df0acbf26c911105",
+        "mode": "100644",
+        "bytes": 4575
+      }
+    },
+    {
+      "path": "modules/specialists/archie/README.md",
+      "status": "modified",
+      "before": {
+        "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+        "mode": "100644",
+        "bytes": 1624
+      },
+      "after": {
+        "blob": "9e55b649c24af106dbc9b359ec1c4cbaeaa3ef91",
+        "mode": "100644",
+        "bytes": 1638
+      }
+    },
+    {
+      "path": "modules/specialists/backend/README.md",
+      "status": "removed",
+      "before": {
+        "blob": "dfb91ee3a2cd2b2b308a14864677d9141140919f",
+        "mode": "100644",
+        "bytes": 1958
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/app-auth/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+        "mode": "100644",
+        "bytes": 2039
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/codec/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+        "mode": "100644",
+        "bytes": 2832
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/graphql/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+        "mode": "100644",
+        "bytes": 2738
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/grpc/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+        "mode": "100644",
+        "bytes": 2661
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/observability/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+        "mode": "100644",
+        "bytes": 1900
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/rest/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "810e68189f856fe30a0bd50267add540889b945e",
+        "mode": "100644",
+        "bytes": 2607
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+        "mode": "100644",
+        "bytes": 5863
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/sse/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+        "mode": "100644",
+        "bytes": 2366
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/upload/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+        "mode": "100644",
+        "bytes": 2061
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/webhook/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+        "mode": "100644",
+        "bytes": 2227
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/websocket/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+        "mode": "100644",
+        "bytes": 2308
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/faults/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+        "mode": "100644",
+        "bytes": 2317
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/generated-inputs/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+        "mode": "100644",
+        "bytes": 2644
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/http-fixtures/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+        "mode": "100644",
+        "bytes": 2234
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/real-services/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+        "mode": "100644",
+        "bytes": 2717
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+        "mode": "100644",
+        "bytes": 5046
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+        "mode": "100644",
+        "bytes": 4288
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/code/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+        "mode": "100644",
+        "bytes": 395
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+        "mode": "100644",
+        "bytes": 4622
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/kopium/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+        "mode": "100644",
+        "bytes": 4754
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+        "mode": "100644",
+        "bytes": 3702
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+        "mode": "100644",
+        "bytes": 483
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/buf/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+        "mode": "100644",
+        "bytes": 4475
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+        "mode": "100644",
+        "bytes": 5171
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/kiota/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+        "mode": "100644",
+        "bytes": 4067
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/modelina/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+        "mode": "100644",
+        "bytes": 4531
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/ogen/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+        "mode": "100644",
+        "bytes": 4503
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+        "mode": "100644",
+        "bytes": 4819
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/orval/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+        "mode": "100644",
+        "bytes": 4697
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+        "mode": "100644",
+        "bytes": 5224
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+        "mode": "100644",
+        "bytes": 520
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+        "mode": "100644",
+        "bytes": 825
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+        "mode": "100644",
+        "bytes": 4123
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+        "mode": "100644",
+        "bytes": 5491
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+        "mode": "100644",
+        "bytes": 3720
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+        "mode": "100644",
+        "bytes": 3895
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+        "mode": "100644",
+        "bytes": 443
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+        "mode": "100644",
+        "bytes": 4682
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+        "mode": "100644",
+        "bytes": 3317
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+        "mode": "100644",
+        "bytes": 4614
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/squawk/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+        "mode": "100644",
+        "bytes": 4094
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/cancellation/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+        "mode": "100644",
+        "bytes": 2291
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/jobs/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+        "mode": "100644",
+        "bytes": 2772
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/retries/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+        "mode": "100644",
+        "bytes": 2748
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+        "mode": "100644",
+        "bytes": 4790
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/streams/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+        "mode": "100644",
+        "bytes": 2860
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/migration-phase/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+        "mode": "100644",
+        "bytes": 2992
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/query/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+        "mode": "100644",
+        "bytes": 2368
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+        "mode": "100644",
+        "bytes": 4862
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/transaction/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+        "mode": "100644",
+        "bytes": 2370
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/feature/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+        "mode": "100644",
+        "bytes": 2230
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/migration/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+        "mode": "100644",
+        "bytes": 2634
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/optimization/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+        "mode": "100644",
+        "bytes": 1752
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/refactor/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+        "mode": "100644",
+        "bytes": 2058
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/references/continuity.md",
+      "status": "removed",
+      "before": {
+        "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+        "mode": "100644",
+        "bytes": 4267
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/repair/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+        "mode": "100644",
+        "bytes": 2328
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "bytes": 6807
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/tests/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+        "mode": "100644",
+        "bytes": 1947
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+        "mode": "100644",
+        "bytes": 2624
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+        "mode": "100644",
+        "bytes": 4226
+      },
+      "after": null
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "status": "removed",
+      "before": {
+        "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+        "mode": "100644",
+        "bytes": 2523
+      },
+      "after": null
+    },
+    {
+      "path": "native/omni/skills/omni-core-change/SKILL.md",
+      "status": "modified",
+      "before": {
+        "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+        "mode": "100644",
+        "bytes": 6944
+      },
+      "after": {
+        "blob": "a54dfe6b30eaa7f493de515eb57e82a452f76caf",
+        "mode": "100644",
+        "bytes": 6942
+      }
+    },
+    {
+      "path": "native/omni/skills/omni-gates/SKILL.md",
+      "status": "modified",
+      "before": {
+        "blob": "968426a62d9183077b3f5256129139e909ffce34",
+        "mode": "100644",
+        "bytes": 6627
+      },
+      "after": {
+        "blob": "6c67bb44b2ce15cae23dce988f88d7f095fd514f",
+        "mode": "100644",
+        "bytes": 6625
+      }
+    },
+    {
+      "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+      "status": "modified",
+      "before": {
+        "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+        "mode": "100644",
+        "bytes": 3444
+      },
+      "after": {
+        "blob": "6847f91e88bd41abf2dbce39eaeffdb62286ab88",
+        "mode": "100644",
+        "bytes": 3442
+      }
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "before": {
+        "blob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+        "mode": "100644",
+        "bytes": 6475
+      },
+      "after": {
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "mode": "100644",
+        "bytes": 6508
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-admission-read.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "65a45a890f0d8065d3d664fd75f5b2b05a856728",
+        "mode": "100644",
+        "bytes": 8003
+      },
+      "after": {
+        "blob": "6b4a54dc406b2809e46eeb00e4e262cb9075ed8a",
+        "mode": "100644",
+        "bytes": 8127
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "f7aa6d204227a9eefeb598db7629c06ea0d678ee",
+        "mode": "100644",
+        "bytes": 17296
+      },
+      "after": {
+        "blob": "03a3102a28a9383f19972170bc5e4922f2a0de31",
+        "mode": "100644",
+        "bytes": 17360
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "c72b5eada33b4d0f5c7b7738337db8c9d46cdb97",
+        "mode": "100644",
+        "bytes": 12308
+      },
+      "after": {
+        "blob": "a73b926e0d149c03286b6f607343607625e38b07",
+        "mode": "100644",
+        "bytes": 12264
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-execution-race.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "dfc60c6d1b9b53e4e14a412c4f2a67b3e86664c1",
+        "mode": "100644",
+        "bytes": 9340
+      },
+      "after": {
+        "blob": "0e1bb90d8914bbdfd089b964f2a2994362b3333f",
+        "mode": "100644",
+        "bytes": 9475
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "0786a9d718cf35aba71259a3b0709bea8ea49b5f",
+        "mode": "100644",
+        "bytes": 7773
+      },
+      "after": {
+        "blob": "427e7b1bda74b3b0c3cd3bcc152aef0624bf52fb",
+        "mode": "100644",
+        "bytes": 7899
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "d9317aa9ceef628a6b097c971eaa20815babbf88",
+        "mode": "100644",
+        "bytes": 32299
+      },
+      "after": {
+        "blob": "782950de765a764775260f3264463cb50b564483",
+        "mode": "100644",
+        "bytes": 33488
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "f1c1bd6a3e1fcfb6efc7190a667768b1e69f2281",
+        "mode": "100644",
+        "bytes": 62417
+      },
+      "after": {
+        "blob": "2730b48f9c42bd86edb862f4c7cb05d0fd744efe",
+        "mode": "100644",
+        "bytes": 68069
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "408f2f2ba3bb3a4eaa40028065a72709bcf50b69",
+        "mode": "100644",
+        "bytes": 19065
+      },
+      "after": {
+        "blob": "6eba0ec4aff4c214c9f1b3d4fa784594be8ed40a",
+        "mode": "100644",
+        "bytes": 19189
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "19df579e14ead2085915775a9eb1e646cad91317",
+        "mode": "100644",
+        "bytes": 13138
+      },
+      "after": {
+        "blob": "41bda99778b0ce30d1061d5e9701da1e6b50f987",
+        "mode": "100644",
+        "bytes": 13262
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "mode": "100644",
+        "bytes": 6838
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "83c8d7a3bfadbfb54c26490430281f7d86693b0d",
+        "mode": "100644",
+        "bytes": 10498
+      },
+      "after": {
+        "blob": "9fcfe95aacdcd9f425f4432ad275ae93db7498ca",
+        "mode": "100644",
+        "bytes": 10518
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "d3d74b3120c2207b94bb4e9e6b6bc11353d629a6",
+        "mode": "100644",
+        "bytes": 32523
+      },
+      "after": {
+        "blob": "d185be421ecf09b3b8248ca8c628608c80150cda",
+        "mode": "100644",
+        "bytes": 32737
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "62fb85c2ab9a056d5b6e3f793c01fefe6bfa976a",
+        "mode": "100644",
+        "bytes": 18417
+      },
+      "after": {
+        "blob": "0471ffbbbd92e98e4a26e9075017f86b367366e0",
+        "mode": "100644",
+        "bytes": 18428
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-screen-route.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "5d45881d2c2d5f61469e299f733de99d46ca60f9",
+        "mode": "100644",
+        "bytes": 5561
+      },
+      "after": {
+        "blob": "327ba5ca9396321ad0fa8d83f9cff87711b717f5",
+        "mode": "100644",
+        "bytes": 5567
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+        "mode": "100644",
+        "bytes": 10699
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+      "status": "modified",
+      "before": {
+        "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+        "mode": "100644",
+        "bytes": 11836
+      },
+      "after": {
+        "blob": "88c3899a89eca8664b48f2dce097d8df2c317142",
+        "mode": "100644",
+        "bytes": 12252
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "status": "modified",
+      "before": {
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "mode": "100644",
+        "bytes": 24556
+      },
+      "after": {
+        "blob": "3e4d23cca01ba47d5a7036fa60b94ce37cef424d",
+        "mode": "100644",
+        "bytes": 26084
+      }
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "status": "modified",
+      "before": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "mode": "100644",
+        "bytes": 46218
+      },
+      "after": {
+        "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+        "mode": "100644",
+        "bytes": 46624
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "status": "modified",
+      "before": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "mode": "100644",
+        "bytes": 1921
+      },
+      "after": {
+        "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+        "mode": "100644",
+        "bytes": 2041
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "status": "modified",
+      "before": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "mode": "100644",
+        "bytes": 13347
+      },
+      "after": {
+        "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+        "mode": "100644",
+        "bytes": 13643
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "status": "modified",
+      "before": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "mode": "100644",
+        "bytes": 10503
+      },
+      "after": {
+        "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+        "mode": "100644",
+        "bytes": 11599
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+      "status": "modified",
+      "before": {
+        "blob": "160c6f8020d8fb2fb822ce75556f0ca20a818800",
+        "mode": "100644",
+        "bytes": 12195
+      },
+      "after": {
+        "blob": "8577a7cccddc844758dd28c70e8408699ccaae3e",
+        "mode": "100644",
+        "bytes": 12500
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "status": "modified",
+      "before": {
+        "blob": "b6faf2f0e314fd0867c05036a1dcdb23183be559",
+        "mode": "100644",
+        "bytes": 64263
+      },
+      "after": {
+        "blob": "2853a3bfe3247800cc2a00ed1e75ba96bce57d3f",
+        "mode": "100644",
+        "bytes": 64994
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+      "status": "modified",
+      "before": {
+        "blob": "ecde87fd9c24637d93098c8d5c8eba15650c7958",
+        "mode": "100644",
+        "bytes": 6388
+      },
+      "after": {
+        "blob": "b28090397ca081f1648e2a9be799384e56077260",
+        "mode": "100644",
+        "bytes": 6425
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "status": "modified",
+      "before": {
+        "blob": "22eca7b5152f838ebe8f8010b937f7eb514dfa49",
+        "mode": "100644",
+        "bytes": 38942
+      },
+      "after": {
+        "blob": "aaa5c042e3af7a6b2a28842e69b030d0e8e1bb06",
+        "mode": "100644",
+        "bytes": 40013
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-object-focus.test.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "40ef40ed9f1581171ec443736729290e6db3778f",
+        "mode": "100644",
+        "bytes": 1058
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-object-focus.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "ace4c6396cd6987d532d227ca3c186bcda368dd2",
+        "mode": "100644",
+        "bytes": 4116
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+      "status": "modified",
+      "before": {
+        "blob": "026fd55e594f8f46f5b56a2dc69f7d25eda3e179",
+        "mode": "100644",
+        "bytes": 43755
+      },
+      "after": {
+        "blob": "145906e917ffdd1dd78460b1b17ab10ecd20efa7",
+        "mode": "100644",
+        "bytes": 44024
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "status": "modified",
+      "before": {
+        "blob": "b3dbfcfd46d0fbb62e2dd63ebac1944084e168a1",
+        "mode": "100644",
+        "bytes": 15994
+      },
+      "after": {
+        "blob": "1716604c86ebe2796e55429e2513366c0b83febb",
+        "mode": "100644",
+        "bytes": 16341
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+      "status": "modified",
+      "before": {
+        "blob": "1be9afee228badb44da58af015c8314f0e02035d",
+        "mode": "100644",
+        "bytes": 11777
+      },
+      "after": {
+        "blob": "06a7fd2a9950c9444968e25acb93129cf3eff423",
+        "mode": "100644",
+        "bytes": 12128
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "status": "modified",
+      "before": {
+        "blob": "ae56ce016499cd2948c8e24423fab8ed292d22fa",
+        "mode": "100644",
+        "bytes": 17573
+      },
+      "after": {
+        "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+        "mode": "100644",
+        "bytes": 18343
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "status": "modified",
+      "before": {
+        "blob": "c354169cf5ccb3364f9c986eb6bf1e312fb29c18",
+        "mode": "100644",
+        "bytes": 11514
+      },
+      "after": {
+        "blob": "7037cd0f691d62f3b918b5fad7695e54ab8b83bf",
+        "mode": "100644",
+        "bytes": 11864
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "status": "modified",
+      "before": {
+        "blob": "53da0f0346d74bfc9b6d7b9e1bc7d01f349033e4",
+        "mode": "100644",
+        "bytes": 13783
+      },
+      "after": {
+        "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+        "mode": "100644",
+        "bytes": 14495
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+      "status": "modified",
+      "before": {
+        "blob": "13c33e3856f8ff773ce0832ef0da334d58197854",
+        "mode": "100644",
+        "bytes": 8165
+      },
+      "after": {
+        "blob": "167ae756896c35078dfa700a728d661f0b07da6b",
+        "mode": "100644",
+        "bytes": 8202
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+      "status": "modified",
+      "before": {
+        "blob": "f74a1e9ce3ac89bc879be9a79d5c66affd7ea41c",
+        "mode": "100644",
+        "bytes": 16370
+      },
+      "after": {
+        "blob": "603cfaab735509eff73d874d5997dfecb6d919a3",
+        "mode": "100644",
+        "bytes": 16716
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "status": "modified",
+      "before": {
+        "blob": "0c2bc39bbd77bc0b603fbfd3d790453d95f3ff89",
+        "mode": "100644",
+        "bytes": 8218
+      },
+      "after": {
+        "blob": "6b94cde6abde91fb9a949352a37d0747282c39cf",
+        "mode": "100644",
+        "bytes": 8695
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+      "status": "modified",
+      "before": {
+        "blob": "c4e1c1cb44533f3cd7b6777fa5b3621f19bc8ea1",
+        "mode": "100644",
+        "bytes": 6896
+      },
+      "after": {
+        "blob": "83f8b819552d84f72dd1390e4609827a93e524f8",
+        "mode": "100644",
+        "bytes": 6970
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "status": "modified",
+      "before": {
+        "blob": "7f5a6dd006663ecd6a9c5bb257fea57a4d4f25b7",
+        "mode": "100644",
+        "bytes": 12370
+      },
+      "after": {
+        "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+        "mode": "100644",
+        "bytes": 12908
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "status": "modified",
+      "before": {
+        "blob": "8f758253086ee0c61a338f5c9e11bedf8ec6f426",
+        "mode": "100644",
+        "bytes": 52953
+      },
+      "after": {
+        "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+        "mode": "100644",
+        "bytes": 54173
+      }
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "mode": "100644",
+        "bytes": 11748
+      }
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "mode": "100644",
+        "bytes": 430789
+      }
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "mode": "100644",
+        "bytes": 46924
+      }
+    },
+    {
+      "path": "packages/core/package.json",
+      "status": "modified",
+      "before": {
+        "blob": "fe476022b6a30e3177ee9a08073b087271af0e08",
+        "mode": "100644",
+        "bytes": 39288
+      },
+      "after": {
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "mode": "100644",
+        "bytes": 39810
+      }
+    },
+    {
+      "path": "packages/core/script/toolkit-floors.ts",
+      "status": "removed",
+      "before": {
+        "blob": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+        "mode": "100644",
+        "bytes": 18151
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/script/toolkit-pack.ts",
+      "status": "removed",
+      "before": {
+        "blob": "1d72dabee44a268ce73cfe1f62388ea9d1031cea",
+        "mode": "100644",
+        "bytes": 16371
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/atlas-genesis.ts",
+      "status": "modified",
+      "before": {
+        "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+        "mode": "100644",
+        "bytes": 5311
+      },
+      "after": {
+        "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "mode": "100644",
+        "bytes": 6007
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/cassandra-dialer.ts",
+      "status": "modified",
+      "before": {
+        "blob": "94282bf8f1c851b477f80a57b006df309c243c67",
+        "mode": "100644",
+        "bytes": 8978
+      },
+      "after": {
+        "blob": "ee6db9d8efaf14a26d27509a9c90c7794d85fec3",
+        "mode": "100644",
+        "bytes": 1281
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/cassandra-metadata.ts",
+      "status": "modified",
+      "before": {
+        "blob": "be309cc1fe2edeeefe82c5c042987a26622d964a",
+        "mode": "100644",
+        "bytes": 5323
+      },
+      "after": {
+        "blob": "5557e5747a18cfaa096cb5d09cd4d401ab7ec79a",
+        "mode": "100644",
+        "bytes": 3070
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "status": "modified",
+      "before": {
+        "blob": "9bc0ef240df1d2f6cd08d0480604852e550015b0",
+        "mode": "100644",
+        "bytes": 273
+      },
+      "after": {
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "mode": "100644",
+        "bytes": 145
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "status": "modified",
+      "before": {
+        "blob": "18c0a74f29751569cebfd74c1b57eaf2223646b9",
+        "mode": "100644",
+        "bytes": 1048
+      },
+      "after": {
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "mode": "100644",
+        "bytes": 733
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/buf.ts",
+      "status": "removed",
+      "before": {
+        "blob": "d8d06b5fb1f1b1df4bfbd437fbbc110e0225fc66",
+        "mode": "100644",
+        "bytes": 1675
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/controller-gen.ts",
+      "status": "removed",
+      "before": {
+        "blob": "55bf77a6e053b7ec32e77f1c0c7ab2ecf410b150",
+        "mode": "100644",
+        "bytes": 2915
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/datafusion-cli.ts",
+      "status": "removed",
+      "before": {
+        "blob": "4843bece0d3ad44712b170c25e161763caa8172f",
+        "mode": "100644",
+        "bytes": 2044
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/datamodel-codegen.ts",
+      "status": "removed",
+      "before": {
+        "blob": "feab5b5a517a598338b7cc18c863d10b841302d5",
+        "mode": "100644",
+        "bytes": 1335
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/datamodel-codegen.wheels.ts",
+      "status": "removed",
+      "before": {
+        "blob": "6385060213d539fb5547b2aa3f342a721f5f2b8c",
+        "mode": "100644",
+        "bytes": 6586
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/gocqlx-schemagen.ts",
+      "status": "removed",
+      "before": {
+        "blob": "ec10ad95405ed2712bf956538ae0873484d8632c",
+        "mode": "100644",
+        "bytes": 2428
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "status": "modified",
+      "before": {
+        "blob": "56aef2b15cc76ed931e2c3a01a3283d072d6ce84",
+        "mode": "100644",
+        "bytes": 1839
+      },
+      "after": {
+        "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+        "mode": "100644",
+        "bytes": 70
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kiota.ts",
+      "status": "removed",
+      "before": {
+        "blob": "62648da970ce5f94bf540acea7d84d3bfc2cdb2f",
+        "mode": "100644",
+        "bytes": 1902
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kopium.ts",
+      "status": "removed",
+      "before": {
+        "blob": "c5c0d2e7d05b7cb869e899d0013c02f13c7fa15b",
+        "mode": "100644",
+        "bytes": 1646
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kysely-codegen.package-lock.json",
+      "status": "removed",
+      "before": {
+        "blob": "4c258c62096c9a119896f0826836d3653645f0f1",
+        "mode": "100644",
+        "bytes": 27939
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kysely-codegen.ts",
+      "status": "removed",
+      "before": {
+        "blob": "08c150c9918b67928ffb4cfec41b11b24dad9bc0",
+        "mode": "100644",
+        "bytes": 1390
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/modelina.package-lock.json",
+      "status": "removed",
+      "before": {
+        "blob": "cd6e80dc1c798dbd6d39b9e883ad563235b21870",
+        "mode": "100644",
+        "bytes": 266885
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/modelina.ts",
+      "status": "removed",
+      "before": {
+        "blob": "edb1cd63c8cb3d378306c5146f6e08643d5a23ff",
+        "mode": "100644",
+        "bytes": 1132
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/ogen.ts",
+      "status": "removed",
+      "before": {
+        "blob": "302a4c0f91b4fa0aef370d8c6cb7ae48ab414482",
+        "mode": "100644",
+        "bytes": 2104
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/openapi-generator.ts",
+      "status": "removed",
+      "before": {
+        "blob": "928930908862f17b5df6fb3d8a376d85ed7d5884",
+        "mode": "100644",
+        "bytes": 884
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/orval.package-lock.json",
+      "status": "removed",
+      "before": {
+        "blob": "5d4d0621e70301eccc8a5b1fdfc5b942ed62ec93",
+        "mode": "100644",
+        "bytes": 50428
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/orval.ts",
+      "status": "removed",
+      "before": {
+        "blob": "6b4fd7175ed5fbc2a0bceaa30849125f6a4634bf",
+        "mode": "100644",
+        "bytes": 1142
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/postgres-language-server.ts",
+      "status": "removed",
+      "before": {
+        "blob": "0e51cf0e5c7774ab3124e8150904301cac44c57a",
+        "mode": "100644",
+        "bytes": 2087
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/protoc-gen-es.package-lock.json",
+      "status": "removed",
+      "before": {
+        "blob": "14948253df8c32134e869f975a8e5f634dc44ad2",
+        "mode": "100644",
+        "bytes": 3392
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/protoc-gen-es.ts",
+      "status": "removed",
+      "before": {
+        "blob": "6b8dc5112e0d5c09493f2700d2a8a44a66de4ee8",
+        "mode": "100644",
+        "bytes": 824
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/sqlc.ts",
+      "status": "removed",
+      "before": {
+        "blob": "821a12bf764c932b5b0140be0b4317e45a0ebc8a",
+        "mode": "100644",
+        "bytes": 1654
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/sqlglot.ts",
+      "status": "removed",
+      "before": {
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "mode": "100644",
+        "bytes": 998
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/sqlx.ts",
+      "status": "removed",
+      "before": {
+        "blob": "bdaa2f4e6147bda107c67aae416b8eb97773eaae",
+        "mode": "100644",
+        "bytes": 1729
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/project-version.ts",
+      "status": "modified",
+      "before": {
+        "blob": "00be68470409c48e585aa1ab764e6d8872ddd44e",
+        "mode": "100644",
+        "bytes": 11911
+      },
+      "after": {
+        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "mode": "100644",
+        "bytes": 11946
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/README.md",
+      "status": "modified",
+      "before": {
+        "blob": "3aebdd4ccc2406d098877db9acd78ef23f5c3f48",
+        "mode": "100644",
+        "bytes": 4322
+      },
+      "after": {
+        "blob": "e26834e710b97eae9394d0132efdea5130524692",
+        "mode": "100644",
+        "bytes": 5447
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/go.ts",
+      "status": "removed",
+      "before": {
+        "blob": "75c6d31c2ee8e54f9e3cfedf5f30d5449a63a417",
+        "mode": "100644",
+        "bytes": 2028
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/java.ts",
+      "status": "removed",
+      "before": {
+        "blob": "7e8f97536e3d79488f7bb05cce689162a2420b8a",
+        "mode": "100644",
+        "bytes": 2261
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/node.ts",
+      "status": "removed",
+      "before": {
+        "blob": "57a23645371a494e50e62f70ec6e127f102f47c8",
+        "mode": "100644",
+        "bytes": 2749
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/python.ts",
+      "status": "removed",
+      "before": {
+        "blob": "d3744fe808d49f0710756ff40d8478e1f8da8874",
+        "mode": "100644",
+        "bytes": 2738
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/rust.ts",
+      "status": "removed",
+      "before": {
+        "blob": "1e2696f2f7ed5265edb397ea8e2f7f71f9256ebd",
+        "mode": "100644",
+        "bytes": 2526
+      },
+      "after": null
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/go.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "75c6d31c2ee8e54f9e3cfedf5f30d5449a63a417",
+        "mode": "100644",
+        "bytes": 2028
+      }
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/node.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "57a23645371a494e50e62f70ec6e127f102f47c8",
+        "mode": "100644",
+        "bytes": 2749
+      }
+    },
+    {
+      "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "status": "added",
+      "before": null,
+      "after": {
+        "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "mode": "100644",
+        "bytes": 3280
+      }
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-cassandra.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "a0aa5c53d74b10062ad26fe52c712487c0b4f9b0",
+        "mode": "100644",
+        "bytes": 16059
+      },
+      "after": {
+        "blob": "3e2109586650d6a445ea7da1a0f2cefbac1e1139",
+        "mode": "100644",
+        "bytes": 16058
+      }
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-packs.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "c0fccd0667addcc1206d9171a4d8d53661f9a36e",
+        "mode": "100644",
+        "bytes": 6083
+      },
+      "after": {
+        "blob": "02691abef285f61d1c092432d13952a75e650497",
+        "mode": "100644",
+        "bytes": 6305
+      }
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-project-version.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "62779ec4422ce8532dfbeebde74e6d038f737312",
+        "mode": "100644",
+        "bytes": 14524
+      },
+      "after": {
+        "blob": "beee6545c0be8087865cfca54dc3d2e5c889f048",
+        "mode": "100644",
+        "bytes": 14596
+      }
+    },
+    {
+      "path": "packages/core/test/skill/backend-families.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "5c1e324b6df313dacabc16f83f98edf9b1507269",
+        "mode": "100644",
+        "bytes": 12873
+      },
+      "after": {
+        "blob": "5985a837d7723c6c81e70779b760b0d93e4d9e6a",
+        "mode": "100644",
+        "bytes": 12869
+      }
+    },
+    {
+      "path": "packages/core/test/tool-safety-loopback.test.ts",
+      "status": "modified",
+      "before": {
+        "blob": "c6d911b6c0bace7ba82dc8f57199315ef39d704d",
+        "mode": "100644",
+        "bytes": 14343
+      },
+      "after": {
+        "blob": "cba071298af37453179eec23830988d6861f02dc",
+        "mode": "100644",
+        "bytes": 14415
+      }
+    },
+    {
+      "path": "script/module-architecture.json",
+      "status": "modified",
+      "before": {
+        "blob": "84e3431261893c4e0e31a32d607ae2b3b71b473c",
+        "mode": "100644",
+        "bytes": 31523
+      },
+      "after": {
+        "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+        "mode": "100644",
+        "bytes": 34513
+      }
+    },
+    {
+      "path": "script/module-registry.json",
+      "status": "modified",
+      "before": {
+        "blob": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+        "mode": "100644",
+        "bytes": 3991
+      },
+      "after": {
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "mode": "100644",
+        "bytes": 4129
+      }
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "status": "modified",
+      "before": {
+        "blob": "3f43a02a6399eb711423a4a28aa8c2261d929ff8",
+        "mode": "100644",
+        "bytes": 4627
+      },
+      "after": {
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "mode": "100644",
+        "bytes": 4623
+      }
+    },
+    {
+      "path": "specs/atlas-ui/mock/README.md",
+      "status": "modified",
+      "before": {
+        "blob": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+        "mode": "100644",
+        "bytes": 4694
+      },
+      "after": {
+        "blob": "cb628786e4ed305983d5bf4d64fcccd843b3eb85",
+        "mode": "100644",
+        "bytes": 5161
+      }
+    },
+    {
+      "path": "turbo.json",
+      "status": "modified",
+      "before": {
+        "blob": "1db8163691fabbf6ebc171c0b5a154446bedb855",
+        "mode": "100644",
+        "bytes": 10115
+      },
+      "after": {
+        "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+        "mode": "100644",
+        "bytes": 10314
+      }
+    }
+  ],
+  "affectedOriginalNominalPaths": [
+    ".orchestra/skills/maestro-ownership/SKILL.md",
+    ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+    "docs/architecture/modularity-contracts.md",
+    "docs/architecture/skills.md",
+    "docs/architecture/source-paths.md",
+    "docs/guides/atlas-exploration.md",
+    "docs/guides/atlas-ownership.md",
+    "docs/guides/atlas-screen.md",
+    "docs/specs/atlas-2/execution/CURRENT.md",
+    "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+    "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+    "modules/specialists/archie/README.md",
+    "modules/specialists/backend/README.md",
+    "modules/specialists/backend/skills/backend-api/app-auth/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/codec/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/graphql/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/grpc/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/observability/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/rest/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/sse/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/upload/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/webhook/SKILL.md",
+    "modules/specialists/backend/skills/backend-api/websocket/SKILL.md",
+    "modules/specialists/backend/skills/backend-check/faults/SKILL.md",
+    "modules/specialists/backend/skills/backend-check/generated-inputs/SKILL.md",
+    "modules/specialists/backend/skills/backend-check/http-fixtures/SKILL.md",
+    "modules/specialists/backend/skills/backend-check/real-services/SKILL.md",
+    "modules/specialists/backend/skills/backend-check/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/code/ast-grep/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/code/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/kube/controller-gen/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/kube/kopium/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/kube/kubeconform/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/kube/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/buf/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/kiota/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/modelina/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/ogen/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/orval/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/schema/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/sqlc/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/sqlglot/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/sqlx/SKILL.md",
+    "modules/specialists/backend/skills/backend-codegen/sql/squawk/SKILL.md",
+    "modules/specialists/backend/skills/backend-concurrency/cancellation/SKILL.md",
+    "modules/specialists/backend/skills/backend-concurrency/jobs/SKILL.md",
+    "modules/specialists/backend/skills/backend-concurrency/retries/SKILL.md",
+    "modules/specialists/backend/skills/backend-concurrency/SKILL.md",
+    "modules/specialists/backend/skills/backend-concurrency/streams/SKILL.md",
+    "modules/specialists/backend/skills/backend-data/migration-phase/SKILL.md",
+    "modules/specialists/backend/skills/backend-data/query/SKILL.md",
+    "modules/specialists/backend/skills/backend-data/SKILL.md",
+    "modules/specialists/backend/skills/backend-data/transaction/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/feature/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/migration/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/optimization/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/refactor/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/references/continuity.md",
+    "modules/specialists/backend/skills/backend-implement/repair/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/SKILL.md",
+    "modules/specialists/backend/skills/backend-implement/tests/SKILL.md",
+    "modules/specialists/backend/skills/backend-refactor/scoped-transformation/SKILL.md",
+    "modules/specialists/backend/skills/backend-refactor/SKILL.md",
+    "modules/specialists/backend/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+    "native/omni/skills/omni-core-change/SKILL.md",
+    "native/omni/skills/omni-gates/SKILL.md",
+    "native/omni/skills/omni-migrate/references/orchestra.md",
+    "packages/app-shell/e2e/orchestra/atlas-v2-historical-resume.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+    "packages/app-shell/src/orchestra/DESIGN.md",
+    "packages/core/src/backend-toolkit/README.md",
+    "specs/atlas-ui/mock/README.md"
+  ],
+  "notEstablished": [
+    "final product composition",
+    "post-composition nominal count and semantic disposition",
+    "external archival restoration",
+    "workflow or product runtime"
+  ]
+}

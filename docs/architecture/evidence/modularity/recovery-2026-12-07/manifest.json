@@ -661,6 +661,11 @@
       "bytes": 3251
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/inventory-prepared-composition-tree-comparison.json",
+      "bytes": 184761,
+      "sha256": "c4114c42cc754131634b2f6abb2977c34dfd5be13442b442e94ac63b1e5f83c8"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-propose-b10-operand-observation-v2.json",
       "bytes": 6816,
       "sha256": "add37b712daf495ed979a819c10818c983bc35a669b3646f1d5b53213ba98ba7"
@@ -1652,8 +1657,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 118631,
-      "sha256": "52b0ca65539c58c06be6fd6fda11a983cebd9490418843a940d2232f23fe09fb"
+      "bytes": 120969,
+      "sha256": "54c87516eafaee56c18ede40194c3ca3d4231a534793da2895d8aa607aa4133d"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

@@ -328,6 +328,34 @@
       "bytes": 16601,
       "sha256": "b0497ee38047c09adb5fb8b58594ecdc861cecce5e43265c709b374edbb2e386",
       "blob": "43fb7449a0aee495036b35cb8fef5c56369c4246"
+    },
+    "preparedCompositionComparison": {
+      "file": "inventory-prepared-composition-tree-comparison.json",
+      "blob": "bb614f26d018bc19d8ab01c077e122915441446c",
+      "bytes": 184761,
+      "sha256": "c4114c42cc754131634b2f6abb2977c34dfd5be13442b442e94ac63b1e5f83c8",
+      "source": {
+        "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+        "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc"
+      },
+      "target": {
+        "commit": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+        "tree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078"
+      },
+      "sourceTrackedFiles": 22383,
+      "sourceTrackedBytes": 433017278,
+      "targetTrackedFiles": 22419,
+      "targetTrackedBytes": 434572009,
+      "counts": {
+        "added": 127,
+        "removed": 91,
+        "modified": 82
+      },
+      "byteDelta": 1554731,
+      "touchedOriginalNominalPaths": 82,
+      "originalNominalPaths": 3440,
+      "completeMetadataDelta": true,
+      "finalCurrentClassification": false
     }
   },
   "finalWorkflowFreeze": {
@@ -1111,7 +1139,7 @@
       }
     },
     "debianFormatCorrection": {
-      "status": "SOURCE_REVIEWED_NOT_RUN",
+      "status": "REVIEWED_SOURCE_PUSH_RUN_STARTED",
       "freeze": {
         "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
         "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
@@ -1157,8 +1185,8 @@
         "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994"
       },
       "sourceAuthored": true,
-      "refCreated": false,
-      "runCreated": false,
+      "refCreated": true,
+      "runCreated": true,
       "oldFailuresUnchanged": true,
       "full90BQualified": false,
       "qualification": {
@@ -1305,7 +1333,37 @@
           "parent": "35797b320201efbb64230f08e948b61a736e0a21"
         }
       },
-      "sourceReviewsClosed": true
+      "sourceReviewsClosed": true,
+      "sourceReviewRetention": "6b53c3b0c02b05eada67ba8b79d9e6b3d8999a1c",
+      "launchAdmission": {
+        "dev": "41719f974faa72531e08caffb08496f024b1f189",
+        "working": "35797b320201efbb64230f08e948b61a736e0a21",
+        "Q": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+        "F": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+        "C": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+        "branch": "modular-predecessor-format",
+        "evidence": "6b53c3b0c02b05eada67ba8b79d9e6b3d8999a1c",
+        "priorPushRuns": 0,
+        "matchingRefs": 0,
+        "workflow": {
+          "path": ".github/workflows/modular-predecessor-inspect.yml",
+          "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+          "bytes": 150883,
+          "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+        },
+        "immutableSourceReadmitted": true
+      },
+      "runAtDiscovery": {
+        "id": 48033393997,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48033393997",
+        "attempt": 1,
+        "head": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+        "branch": "modular-predecessor-format",
+        "path": ".github/workflows/modular-predecessor-inspect.yml",
+        "status": "in_progress",
+        "conclusion": null,
+        "event": "push"
+      }
     }
   },
   "finalWorkflowCurrentSources": {
