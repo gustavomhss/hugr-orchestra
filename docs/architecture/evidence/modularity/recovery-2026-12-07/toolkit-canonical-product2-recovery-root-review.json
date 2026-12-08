@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "status": "PASS_INDEPENDENT_CANONICAL_REQUEST_REVIEW_RUNTIME_NOT_RUN",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "product": {
+    "commit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209"
+  },
+  "qualification": {
+    "commit": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+    "tree": "deb41cf085c79f91c157843836c26c5879b2ce6f",
+    "branch": "ci-run-linux-mxdy4bbu-058a3c9",
+    "delta": [
+      {
+        "path": ".ci-run.json",
+        "mode": "100644",
+        "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+        "action": "add"
+      }
+    ]
+  },
+  "requestBlob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+  "requestSha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+  "requestBytes": 222,
+  "authorManifestBlob": "ea386885a72521565d36e5b5327f57e0ce30710a",
+  "checks": {
+    "requestByteIdenticalToOriginalFailedRequest": true,
+    "exactTwoSelectorsOrderAnd120000msDeadline": true,
+    "emptyEnvironmentOverrides": true,
+    "nineTreeBindingsVerified": true,
+    "twoTestBodiesAndBunfigHashVerified": true,
+    "testBlobsIdenticalBetweenP32dfAndCurrentProduct": true,
+    "canonicalWorkflowAndRequestValidatorUnchanged": true,
+    "singleParentAndOnlyRequestAddition": true,
+    "canonicalLinuxBranchProtocolPreserved": true
+  },
+  "canonicalPreloadApplicability": {
+    "sameProductBunfigBlob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+    "originalCanonicalReaderReceipt": "710a5db7e6ee1c513c511af8dad99a007663d0ea",
+    "omniControlRequired": false,
+    "genericGuardRetained": true,
+    "noFabricatedRuntimeControl": true
+  },
+  "priorFailure": {
+    "run": 47939365100,
+    "job": 147048447978,
+    "attempt": 1,
+    "head": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+    "passed": 12,
+    "failed": 1,
+    "expects": 91,
+    "diagnostic": "projection:unmatched-loader:require-call",
+    "preserved": true
+  },
+  "acceptance": "A new successful canonical run is required on this Q. Preserve original failed attempt. Require exact API/head/branch/path/attempt, Linux job, nonzero complete 13-case test report and actual unchanged preload classification. No source authoring, OS expansion or retry is performed by this object.",
+  "refsCreated": false
+}

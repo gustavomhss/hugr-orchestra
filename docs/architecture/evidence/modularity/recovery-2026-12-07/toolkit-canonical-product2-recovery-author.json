@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "status": "SOURCE_REVIEW_REQUIRED_NOT_LAUNCHED",
+  "kind": "canonical-toolkit-product2-recovery-request",
+  "repository": "gustavomhss/hugr-orchestra",
+  "product": {
+    "commit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209"
+  },
+  "qualification": {
+    "commit": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+    "tree": "deb41cf085c79f91c157843836c26c5879b2ce6f",
+    "branch": "ci-run-linux-mxdy4bbu-058a3c9",
+    "delta": [
+      {
+        "path": ".ci-run.json",
+        "mode": "100644",
+        "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+        "action": "add"
+      }
+    ]
+  },
+  "request": {
+    "package": "backend-toolkit",
+    "directory": "modules/backend-toolkit",
+    "packageSelector": "packages/backend-toolkit",
+    "runner": "bun",
+    "args": [
+      "./test/projection.test.ts",
+      "./test/generation.test.ts",
+      "--timeout",
+      "120000"
+    ],
+    "env": {},
+    "rawCompactContent": "{\"package\":\"backend-toolkit\",\"directory\":\"modules/backend-toolkit\",\"packageSelector\":\"packages/backend-toolkit\",\"runner\":\"bun\",\"args\":[\"./test/projection.test.ts\",\"./test/generation.test.ts\",\"--timeout\",\"120000\"],\"env\":{}}",
+    "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+    "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+    "bytes": 222
+  },
+  "invariants": {
+    "requestByteIdenticalToOriginal": true,
+    "selectorsOrderExact": true,
+    "timeoutMilliseconds": 120000,
+    "environmentOverrides": {},
+    "changedTestAssertions": 0,
+    "canonicalWorkflow": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+    "canonicalRequestValidator": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+    "selectionPackageAliasPreserved": "packages/backend-toolkit resolves to modules/backend-toolkit via the unchanged canonical resolver",
+    "os": "Linux only",
+    "branchProtocol": "The canonical uploader/test-ci workflow uses ci-run-linux-<timestamp-base36>-<Q7>; this existing protocol is retained despite the ordinary three-word branch guidance.",
+    "jobDeadlineMinutes": 45,
+    "expectedCases": 13
+  },
+  "sources": [
+    {
+      "path": "modules/backend-toolkit/test/projection.test.ts",
+      "blob": "1d1239741a325b27a3666c97a33bb54ad4316ec4",
+      "sha256": "c91436e157f5d07058383735bf51346da8bc0a18f8d9e354f06ba0a0bb547b1f",
+      "bytes": 4739
+    },
+    {
+      "path": "modules/backend-toolkit/test/generation.test.ts",
+      "blob": "78b16e2ae4e05944657309f0887c3b110bc53374",
+      "sha256": "0488f9d0c18cc13a464c5cebaa9ed2931f0e74541c10d4791e1ebdfd8cfcc215",
+      "bytes": 10883
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+      "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+      "bytes": 106,
+      "control": "Generic guard only; no omni preload and no fabricated control"
+    }
+  ],
+  "priorFailure": {
+    "run": 47939365100,
+    "job": 147048447978,
+    "attempt": 1,
+    "head": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+    "passed": 12,
+    "failed": 1,
+    "expects": 91,
+    "diagnostic": "projection:unmatched-loader:require-call",
+    "preserved": true
+  },
+  "actualRepairs": {
+    "scanner": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+    "tsconfig": "7adff76961e683a3d5ceffa12b2e04c2617c232e",
+    "generatedProvenance": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+    "qualifiedRender": {
+      "run": 47950692840,
+      "job": 147087683553,
+      "attempt": 1,
+      "conclusion": "success",
+      "rootReview": "10151ece45dcedd1259fb09e67e66e2ca7bb45fc"
+    }
+  },
+  "acceptance": "A new successful canonical run is required on this Q. Preserve original failed attempt. Require exact API/head/branch/path/attempt, Linux job, nonzero complete 13-case test report and actual unchanged preload classification. No source authoring, OS expansion or retry is performed by this object.",
+  "verification": {
+    "readbackExact": true,
+    "singleParent": true,
+    "singleAddition": true,
+    "refCreated": false,
+    "dispatched": false,
+    "runtime": "NOT_RUN"
+  }
+}

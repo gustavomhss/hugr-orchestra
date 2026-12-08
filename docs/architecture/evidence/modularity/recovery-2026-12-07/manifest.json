@@ -270,6 +270,16 @@
       "bytes": 7965
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-canonical-product2-recovery-author.json",
+      "sha256": "6ec49b40905b28975fcb0efe6fc9d8ea6a85da5f338b9477dd1413c9a8043e67",
+      "bytes": 4231
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-canonical-product2-recovery-root-review.json",
+      "sha256": "e51d4178904d78862e36d9c11affa92120521dbc1ac6c436a9b5a876b33fe741",
+      "bytes": 2359
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-render-linux-failure.json",
       "sha256": "d2576522ac1c034f262764a7f8e905cebfdab2dba7cec12a7bea68c1f6118ba0",
       "bytes": 9239
