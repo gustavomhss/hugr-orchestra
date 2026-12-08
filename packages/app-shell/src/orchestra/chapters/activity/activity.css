@@ -19,8 +19,9 @@
   align-items: center;
   gap: 8px 12px;
   margin-block-end: 16px;
-  padding-block: 6px;
-  border-block: 1px solid var(--mx-line);
+  padding: 6px 8px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
   background: var(--mx-modal);
 }
 
@@ -91,6 +92,7 @@
   flex: 1 1 var(--activity-inline-navigation);
   min-inline-size: 0;
   gap: 4px;
+  padding: 2px;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
@@ -182,7 +184,8 @@
   border-collapse: collapse;
   background: var(--mx-raised);
   font-size: var(--orchestra-font-size-sm);
-  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
   text-align: start;
 }
 
@@ -190,6 +193,7 @@
   padding: 12px 15px;
   white-space: nowrap;
   text-align: start;
+  vertical-align: middle;
 }
 
 [data-mx-page="activity"] .activity-tree-table th,
@@ -228,6 +232,7 @@
   color: var(--mx-dim);
   font-family: var(--mx-emphasis);
   font-weight: 600;
+  line-height: 1.4;
 }
 
 [data-mx-page="activity"] .activity-table td {
@@ -253,7 +258,7 @@
 
 [data-mx-page="activity"] .activity-table summary {
   cursor: pointer;
-  padding-block: 4px;
+  padding: 4px 6px;
   border-radius: var(--orchestra-radius-xs);
 }
 [data-mx-page="activity"] :is(.activity-table, .activity-coverage, .activity-docker-details) summary:hover {
@@ -321,6 +326,8 @@
 [data-mx-page="activity"] .activity-worktree-path,
 [data-mx-page="activity"] .activity-worktree-meta {
   display: block;
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 
 [data-mx-page="activity"] .activity-worktree-path {
@@ -374,6 +381,7 @@
 [data-mx-page="activity"] .activity-tree-overview > div {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
   flex: 1 1 14rem;
@@ -394,8 +402,9 @@
 }
 
 [data-mx-page="activity"] .activity-tree-overview strong {
-  font-size: var(--orchestra-font-size-lg);
+  font-size: var(--orchestra-font-size-xl);
   font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
 
 [data-mx-page="activity"] .activity-cpu .mx-note {
@@ -463,6 +472,8 @@
 
 [data-mx-page="activity"] .activity-docker-details summary {
   cursor: pointer;
+  padding-block: 4px;
+  border-radius: var(--orchestra-radius-xs);
 }
 
 [data-mx-page="activity"] .activity-docker-provenance {
