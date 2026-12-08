@@ -277,14 +277,30 @@
   "cacheWitness": {
     "source": "ce993ac640eb194b0b4d095fb38d6ff88ee11a7c",
     "workflowBlob": "63c64f7263ec811121b30c2636683a8141cea1f1",
-    "status": "SOURCE_MATERIALIZER_LENGTH_FIX_REQUIRED_BEFORE_FINAL_BINDING",
+    "status": "MATERIALIZATION_SPLIT_APPROVED_FINAL_SOURCE_BINDING_PENDING",
     "sourceIssue": {
       "stepRunChars": 30551,
       "platformLimit": 21000,
       "logicChangeRequired": false,
       "required": "Split literal materialization while preserving exact helper bytes, then independently review the wrapper."
     },
-    "runtime": "NOT_RUN"
+    "runtime": "NOT_RUN",
+    "splitTemplate": {
+      "commit": "e4a756cb40962ab9fe913d9793314cb7a2ef9a33",
+      "tree": "c69ac8bf34491faebcae142bf6049e0de23ffcfe",
+      "blob": "89284356be7f92a19b8143dc0b6c45e0a7e85069",
+      "sha256": "dd0a3c00b5e173c41ff55e7937370bc5cd6aaadd571a980b659b4c39009daedb",
+      "maxRunCharacters": 12429,
+      "wholeInverseToOriginalTemplate": true
+    },
+    "sourcePostimageReview": "881db3d04c69e02b8348686aa7792bce8c4d176e",
+    "sourcePinsAtPreparedComposition": {
+      "total": 24,
+      "unchanged": 18,
+      "changedActualPins": 5,
+      "lockPlaceholder": 1,
+      "allRequireFinalRevalidation": true
+    }
   },
   "finalQualificationDependencies": {
     "linuxCallerSigning": "Functional Linux target through unchanged canonical reusable workflows; original multi-platform planner unchanged",
@@ -307,7 +323,7 @@
       "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
     },
     "productionChannelIncomingCases": {
-      "status": "SOURCE_CONFIRMED_PENDING_FINAL_SOURCE_BOUND_RUNTIME",
+      "status": "EXACT_REQUEST_PREPARED_FINAL_BINDING_PENDING",
       "caseCount": 7,
       "specs": [
         "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
@@ -323,7 +339,10 @@
       "workers": 1,
       "retries": 0,
       "repeatEach": 1,
-      "priorOtherSourceGreensTransferred": false
+      "priorOtherSourceGreensTransferred": false,
+      "requestFile": "atlas-production-seven-request.json",
+      "sourceReview": "atlas-production-seven-preparation.json",
+      "requestBlob": "7c14d94feb7d2c5ae431aaa8a1a48306d0226c28"
     }
   },
   "consumerRequests": {
@@ -994,7 +1013,7 @@
       "checks": 797,
       "file": "review-final-linux-7a-rebind.json"
     },
-    "status": "REBOUND_SOURCES_APPROVED_PENDING_ROOT_COMPOSITION",
+    "status": "APPROVED_AND_COPIED_INTO_PREPARED_BARE_COMPOSITION_NOT_PUBLISHED",
     "refCreated": false,
     "finalRunsLaunched": false,
     "rootReview": "final-linux-7a-root-review.json",
@@ -1082,10 +1101,18 @@
       "expired": false,
       "contentsNotYetRead": true,
       "completeness": "PARTIAL_EXPORT_REPORTED_BY_INDEPENDENT_LOG_REVIEW_NOT_FULL_RUN_EVIDENCE"
+    },
+    "curatedRuntimeReview": "toolkit-operational-curated-runtime-review.json",
+    "publicTransport": {
+      "complete": false,
+      "framesObserved": 0,
+      "partialArtifactOnly": true,
+      "originalLimitBytes": 134217728,
+      "limitChanged": false
     }
   },
   "specialistNavigation": {
-    "status": "SOURCE_AND_POSTIMAGES_APPROVED_PENDING_INTEGRATION",
+    "status": "APPROVED_IN_PREPARED_BARE_COMPOSITION_NOT_PUBLISHED",
     "freeze": {
       "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
       "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
@@ -1127,29 +1154,76 @@
     }
   },
   "atlasPreviewNavigation": {
-    "status": "PROPOSED_NOT_FROZEN_NOT_AUTHORED",
+    "status": "SOURCE_AND_POSTIMAGE_APPROVED_IN_PREPARED_COMPOSITION_NOT_PUBLISHED",
     "proposalBlob": "817c8b898c8e52eed1b86597f59de7eb6867d39b",
     "writer": "specs/atlas-ui/mock/README.md",
-    "bytesAdded": 467
+    "bytesAdded": 467,
+    "sourceCommit": "016b40bcfe2b62821ff58d64935d2e12ea906e46",
+    "sourceBlob": "cb628786e4ed305983d5bf4d64fcccd843b3eb85",
+    "review": "881db3d04c69e02b8348686aa7792bce8c4d176e"
   },
   "existingArtifactDiagnostic": {
-    "status": "PROPOSAL_EXTENSION_PENDING_BEFORE_FREEZE_OR_AUTHORSHIP",
-    "initialProposal": {
-      "blob": "8349bebb302e9bd0d660969e52adafccd7ef2f7c",
-      "file": "existing-artifact-diagnostic-initial-proposal.json"
+    "status": "FROZEN_EXECUTABLE_AUTHORSHIP_IN_PROGRESS",
+    "freeze": {
+      "format": 1,
+      "status": "FROZEN_FOR_BOUNDED_AUTHORSHIP_PENDING_EXECUTABLE_SOURCE_REVIEW",
+      "commit": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+      "tree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "parentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "central": {
+        "path": "docs/architecture/modularity-contracts.md",
+        "bytes": 447071,
+        "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+        "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+        "previousBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "appendBytes": 3354,
+        "wholePrefixInverseExact": true
+      },
+      "companion": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+        "bytes": 111579,
+        "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+        "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543"
+      },
+      "workflowWriter": {
+        "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+        "mode": "100644",
+        "operation": "add"
+      },
+      "branch": "modular-predecessor-diagnostic",
+      "qualifiedHistoricalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+      "diagnosticQMustHaveSoleParent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+      "writerAbsentInParent": true,
+      "branchAbsentAtFreeze": true,
+      "proposalIndependentApproval": {
+        "reviewer": "/root/finish_qualification",
+        "checks": 348,
+        "findings": 0,
+        "blob": "034dca25c156c7b454a721df001ae3b078346c3b",
+        "file": "review-artifact-diagnostic-proposal-v3.json",
+        "durableReceiptPending": false
+      },
+      "productOrHelperAuthored": false,
+      "refCreated": false,
+      "runLaunched": false,
+      "documentaryFreezeReview": {
+        "blob": "ed4a3242fd9cefdd7ff9e26a7b0e1a7026a669b9",
+        "checks": 13,
+        "file": "review-artifact-diagnostic-freeze.json"
+      }
     },
-    "preflightRuntimeReview": {
-      "blob": "70e7b722da1c97b11e09b14429f3372ad533a072",
-      "file": "preflight-second-independent-runtime-review.json"
-    },
+    "proposal": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+    "proposalReview": "034dca25c156c7b454a721df001ae3b078346c3b",
+    "freezeReview": "ed4a3242fd9cefdd7ff9e26a7b0e1a7026a669b9",
     "inputs": [
       16130855422,
       16131555975
     ],
-    "sourceAuthored": false,
     "runLaunched": false,
     "originalPreflightRemainsFailed": true,
-    "originalOperationalRemainsFailed": true
+    "originalOperationalRemainsFailed": true,
+    "rawOperationalMemberHashingForbidden": true
   },
   "nixFinalPreparation": {
     "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",
@@ -1196,5 +1270,13 @@
     "sourceAuthored": false,
     "refCreated": false,
     "runtimeExecuted": false
+  },
+  "preparedComposition": {
+    "commit": "d3e187fdefdd672e3830d716161f477359ccde34",
+    "tree": "e9485d7dc2cd8f038dea8b72de15c2d60d8906ed",
+    "file": "prepared-reviewed-source-composition.json",
+    "status": "BARE_NOT_PUBLISHED_NOT_FINAL",
+    "changes": 9,
+    "finalWorkflowControlsUnchanged": 66
   }
 }

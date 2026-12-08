@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_PENDING_ROOT_FREEZE",
+  "kind": "diagnostic-proposal-privacy-correction",
+  "source": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v2.json",
+    "blob": "65d55787118b63bc29ca25e351624b68b2e57f7f",
+    "sha256": "80d41f513c5257e2300c197f1f528af422f48202119f60f2f0e4b7e0493f137c",
+    "bytes": 111007
+  },
+  "target": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+    "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+    "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+    "bytes": 111579
+  },
+  "edits": [
+    {
+      "pointer": "/targets/1/input/internalExpectedHashes",
+      "before": "Unknown before reading; none invented. The entire source artifact is authenticated by its exact API identity and ZIP SHA256; actual selected member hashes may then be measured.",
+      "after": "No new SHA256 or Git blob hash is calculated or published for any raw operational member or excluded free field. Authenticate the complete ZIP by its exact pre-existing API SHA256/byte identity; bind each selected member by its fixed path, central/local header coherence, exact observed size and CRC32 validation. Hash only the newly constructed closed public projection. The preflight receipt's already-public hashes and both existing ZIP hashes remain preserved."
+    },
+    {
+      "pointer": "/targets/1/projections/common/hashes",
+      "before": "Only hashes of complete read source members, computed after the whole ZIP binding; no digest of a free diagnostic field.",
+      "after": "Only hashes of newly constructed closed public projections are calculated and published. Do not calculate or publish new SHA256/Git blob hashes of raw operational members, message/stack/argv/environment fields, or other excluded data. The authenticated complete ZIP plus the fixed member path, coherent central/local metadata, observed size and validated CRC32 binds the source without a raw-member hash."
+    }
+  ],
+  "forwardExact": true,
+  "inverseExact": true,
+  "onlyTwoNormativeStringsChanged": true,
+  "allBudgetsSlotsAndAlgorithmsUnchanged": true,
+  "operationalRawMemberReadOrHashPerformed": false,
+  "reason": "Whole operational members can contain excluded free fields; publishing a new raw-member digest would still derive from excluded data. Whole ZIP authentication and exact ZIP member validation provide the source binding, and only public projections receive new hashes."
+}

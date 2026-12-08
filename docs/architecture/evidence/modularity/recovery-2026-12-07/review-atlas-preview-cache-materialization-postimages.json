@@ -1,0 +1,304 @@
+{
+  "format": 1,
+  "status": "BOUNDED_SOURCE_POSTIMAGES_APPROVED_CACHE_REBIND_AND_RUNTIME_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/finish_a36",
+  "author": "/root",
+  "freeze": {
+    "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+    "tree": "8605dfade9c40979e45f586bb888d78885b908d9",
+    "reviewBlob": "6fad3867d2e67cc1a7f842ce1f2694cf7d1aeb44",
+    "reviewSha256": "a74fced66730728c63967fef5874cc9eb336250b315ec2f9aef8b50bfcf2c877"
+  },
+  "atlas": {
+    "commit": "016b40bcfe2b62821ff58d64935d2e12ea906e46",
+    "tree": "ff60f8fb3c0cab3baab0efd8f9e4f089191b6fbf",
+    "parent": "727fccace5c8ff7f312421a98cfd7762fa184101",
+    "path": "specs/atlas-ui/mock/README.md",
+    "blob": "cb628786e4ed305983d5bf4d64fcccd843b3eb85",
+    "beforeBlob": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+    "before": {
+      "sha256": "0fd2333efe409ce83e4907a54257c7907ce6e7224710c2c378395e075856b29b",
+      "bytes": 4694
+    },
+    "after": {
+      "sha256": "5db06eed60f5d9c70aeb48c943812fbb77aa865fa149052832ba8863e75cf429",
+      "bytes": 5161
+    },
+    "inserted": {
+      "sha256": "058105cb942f0a582c745fe989e12a7e220f103e47bb2b0170df21a64d90ea86",
+      "bytes": 467
+    },
+    "uniqueAnchor": true,
+    "uniqueInsertion": true,
+    "wholeInverseExact": true,
+    "decision": "Approved exact frozen navigation insertion. The original 4,694-byte README is reconstructed by removing the sole frozen 467-byte insertion. No other path, dataset, producer or recovery claim changed."
+  },
+  "cache": {
+    "commit": "e4a756cb40962ab9fe913d9793314cb7a2ef9a33",
+    "tree": "c69ac8bf34491faebcae142bf6049e0de23ffcfe",
+    "parent": "727fccace5c8ff7f312421a98cfd7762fa184101",
+    "path": ".github/workflows/modular-preload-cache-proof.yml",
+    "blob": "89284356be7f92a19b8143dc0b6c45e0a7e85069",
+    "originalTemplateBlob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+    "original": {
+      "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+      "bytes": 47041
+    },
+    "postimage": {
+      "sha256": "dd0a3c00b5e173c41ff55e7937370bc5cd6aaadd571a980b659b4c39009daedb",
+      "bytes": 47505
+    },
+    "reconstructedWhole": {
+      "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+      "bytes": 47041
+    },
+    "wholeInverseExact": true,
+    "materializerInverseExact": true,
+    "driver": {
+      "sha256": "118d92f98630bd08eac6d7d33b7f891af867ba9530611610b3b1cd56fa8eb3c3",
+      "bytes": 24370
+    },
+    "driverParts": [
+      {
+        "sha256": "2a8a1b2487fec941a8f3e417334e000549ddce500b794dfd6cecb5e4d1a213b0",
+        "bytes": 12204
+      },
+      {
+        "sha256": "d0ab6b29903d8bf5ad34549b440b2afb86faf7111d3ba5a0ffea80668476a943",
+        "bytes": 12166
+      }
+    ],
+    "config": {
+      "sha256": "7d55b40398c14637860ac7689aba7a40cace39493747fabaf15910ffa4155afb",
+      "bytes": 5091
+    },
+    "validatorByteExact": true,
+    "otherWorkflowValuesAndStepsExact": true,
+    "originalSteps": 7,
+    "newSteps": 9,
+    "runs": [
+      {
+        "id": "materialize_driver_first",
+        "characters": 12429,
+        "sha256": "9cc1579bb1c37b046dc9b648a41f843220b5d7d5fe111e170f228b685883fbf9",
+        "bytes": 12429
+      },
+      {
+        "id": "materialize_driver_second",
+        "characters": 12309,
+        "sha256": "7cc7d136488855a6b70b84e31ecb6fe8cb6663441368796d18546f9cb83777bd",
+        "bytes": 12309
+      },
+      {
+        "id": "materialize",
+        "characters": 5988,
+        "sha256": "477eac33a0924e091e0c11e8503b74027cdaf4cef769be40e0a8a836832afead",
+        "bytes": 5988
+      },
+      {
+        "id": "admission",
+        "characters": 4447,
+        "sha256": "9176834994b976b9557d908986cd79b87efa1dae2baebcbccc98ce6026dd28ad",
+        "bytes": 4447
+      },
+      {
+        "id": "witness",
+        "characters": 116,
+        "sha256": "c40e3274bbc18c1765db596a9c560aaedf97ef0bf80eece14a06ee1342511fb6",
+        "bytes": 116
+      },
+      {
+        "id": "final",
+        "characters": 7140,
+        "sha256": "41db80cc89ba8bc729a0e8f783128150c4dddcb3fc7808351dac60253b8447b7",
+        "bytes": 7140
+      }
+    ],
+    "newStepsDefaultSuccessGating": true,
+    "existingWitnessContinueOnErrorUnchanged": true,
+    "configClosingAndValidatorSuffix": {
+      "sha256": "74c7eaafd2810f70e57443497470b45da2977a59688e91a98cdb74f7f63b2017",
+      "bytes": 796
+    },
+    "driverCalculatedGitBlob": "b3f28b98a35e79b2ea7876bfceb65763802fc92f",
+    "configCalculatedGitBlob": "6dad07fee5ceeeaf221ec3b5f994b9cc58df4e1b",
+    "identityBoundary": "Driver and config identities refer to payload bytes reconstructed from the complete authoritative workflow template; standalone Git objects are not presumed.",
+    "decision": "Approved exact materialization-only split. The first single-quoted heredoc overwrites the driver, the adjacent second appends at a newline, and the third writes the unchanged config and executes the unchanged byte/hash validator. Exact inverse reconstruction recovers the entire 47,041-byte original workflow.",
+    "failurePropagation": "The three materialization steps have default success gating, no continue-on-error and set -euo pipefail. Failure in either new prefix step skips the final materialize step; the unchanged always-final gate requires its success. The pre-existing witness continue-on-error=true remains byte-exact so final restoration can run; it is not a newly introduced relaxation.",
+    "maximumRunCharacters": 12429,
+    "runtime": "NOT_RUN"
+  },
+  "treeBindings": [
+    {
+      "path": "specs/atlas-ui/mock/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb628786e4ed305983d5bf4d64fcccd843b3eb85",
+      "size": 5161,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cb628786e4ed305983d5bf4d64fcccd843b3eb85"
+    },
+    {
+      "path": ".github/workflows/modular-preload-cache-proof.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89284356be7f92a19b8143dc0b6c45e0a7e85069",
+      "size": 47505,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/89284356be7f92a19b8143dc0b6c45e0a7e85069"
+    }
+  ],
+  "verification": {
+    "checks": [
+      {
+        "id": "atlas-single-freeze-parent",
+        "pass": true
+      },
+      {
+        "id": "cache-single-freeze-parent",
+        "pass": true
+      },
+      {
+        "id": "independent-sibling-commits",
+        "pass": true
+      },
+      {
+        "id": "atlas-exact-single-path",
+        "pass": true
+      },
+      {
+        "id": "cache-exact-single-add",
+        "pass": true
+      },
+      {
+        "id": "atlas-postimage-tree-and-mode",
+        "pass": true
+      },
+      {
+        "id": "cache-postimage-tree-and-mode",
+        "pass": true
+      },
+      {
+        "id": "atlas-size-and-sha",
+        "pass": true
+      },
+      {
+        "id": "atlas-467-byte-insertion",
+        "pass": true
+      },
+      {
+        "id": "atlas-anchor-and-insertion-unique",
+        "pass": true
+      },
+      {
+        "id": "atlas-whole-inverse",
+        "pass": true
+      },
+      {
+        "id": "atlas-no-deletion",
+        "pass": true
+      },
+      {
+        "id": "cache-size-and-sha",
+        "pass": true
+      },
+      {
+        "id": "cache-one-step-becomes-three",
+        "pass": true
+      },
+      {
+        "id": "driver-part-lengths-exact",
+        "pass": true
+      },
+      {
+        "id": "driver-concatenation-exact",
+        "pass": true
+      },
+      {
+        "id": "config-byte-exact",
+        "pass": true
+      },
+      {
+        "id": "validator-byte-exact",
+        "pass": true
+      },
+      {
+        "id": "materializer-whole-inverse",
+        "pass": true
+      },
+      {
+        "id": "workflow-whole-inverse",
+        "pass": true
+      },
+      {
+        "id": "other-steps-and-workflow-values-exact",
+        "pass": true
+      },
+      {
+        "id": "three-new-run-lengths",
+        "pass": true
+      },
+      {
+        "id": "all-runs-below-17000",
+        "pass": true
+      },
+      {
+        "id": "new-step-default-success-gating",
+        "pass": true
+      },
+      {
+        "id": "all-new-step-shell-failure-propagation",
+        "pass": true
+      },
+      {
+        "id": "no-other-properties-added-to-three-steps",
+        "pass": true
+      },
+      {
+        "id": "original-final-materialize-id",
+        "pass": true
+      },
+      {
+        "id": "always-final-requires-materialize-success",
+        "pass": true
+      },
+      {
+        "id": "existing-witness-continue-on-error-preserved",
+        "pass": true
+      },
+      {
+        "id": "canonical-node-unchanged",
+        "pass": true
+      },
+      {
+        "id": "job-deadline-unchanged",
+        "pass": true
+      },
+      {
+        "id": "witness-deadline-unchanged",
+        "pass": true
+      },
+      {
+        "id": "source-binding-placeholder-still-fails-closed",
+        "pass": true
+      },
+      {
+        "id": "three-word-branch-preserved",
+        "pass": true
+      }
+    ],
+    "passed": 34,
+    "failed": 0,
+    "openFindings": [],
+    "independentReadback": "Both complete postimages and actual commit/compare/tree metadata read through GitHub MCP.",
+    "sourceOrHelpersExecuted": false,
+    "productTestsExecuted": false,
+    "refsCreatedOrMoved": false,
+    "productAuthorshipByReviewer": false
+  },
+  "conditions": [
+    "Root owns integration of the independently parented postimages; neither was integrated or published by this reviewer.",
+    "Cache remains an unbound review template. Replace product/tree/base/lock placeholders, revalidate every source pin and independently admit the concrete final Q before runtime.",
+    "Recheck the 17,000-character budget after final binding; present-template maximum is 12,429.",
+    "Preserve existing full cold/fresh installed and protected-path gates; this source review supplies no guard approval, external recovery or real user exercise."
+  ]
+}

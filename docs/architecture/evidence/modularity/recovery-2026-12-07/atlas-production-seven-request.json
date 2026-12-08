@@ -1,0 +1,13 @@
+{
+  "package": "app",
+  "directory": "packages/app-shell",
+  "runner": "playwright",
+  "config": "e2e/playwright.production.config.ts",
+  "env": {
+    "ORCHESTRA_CHANNEL": "prod"
+  },
+  "args": [
+    "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+    "e2e/orchestra/atlas-v2-native-map-entry.spec.ts"
+  ]
+}

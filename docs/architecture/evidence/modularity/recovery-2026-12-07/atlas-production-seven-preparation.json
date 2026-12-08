@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "status": "SOURCE_PREPARED_PENDING_FINAL_SOURCE_BINDING_AND_INDEPENDENT_REQUEST_ADMISSION",
+  "kind": "incoming-atlas-production-seven-case-request",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewedPreparedComposition": {
+    "commit": "d3e187fdefdd672e3830d716161f477359ccde34",
+    "tree": "e9485d7dc2cd8f038dea8b72de15c2d60d8906ed",
+    "finalCandidateDeclared": false
+  },
+  "request": {
+    "path": ".ci-run.json",
+    "mode": "100644",
+    "bytes": 307,
+    "sha256": "01f3aea065237a62ac5ef120ca44b5783451457f982d94aa4cc39c51fe64d03b",
+    "blob": "7c14d94feb7d2c5ae431aaa8a1a48306d0226c28",
+    "value": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "config": "e2e/playwright.production.config.ts",
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "args": [
+        "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "e2e/orchestra/atlas-v2-native-map-entry.spec.ts"
+      ]
+    }
+  },
+  "canonical": {
+    "workflow": ".github/workflows/test-ci.yml",
+    "workflowBlob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+    "validator": "packages/script/src/test-ci-request.ts",
+    "validatorBlob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+    "facade": "script/test-ci-request.ts",
+    "facadeBlob": "c15b923caee7d8d58c5550a95339d6c6cdbebb35",
+    "branchPattern": "ci-run-linux-<unique canonical request token>-<qualification SHA prefix>",
+    "runner": "ubuntu-24.04",
+    "jobMinutes": 45,
+    "workers": 1,
+    "retries": 0,
+    "repeatEach": 1
+  },
+  "cases": [
+    {
+      "spec": "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "title": "Atlas fact attention and keyboard search affordances at 1440 light @production-channel"
+    },
+    {
+      "spec": "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "title": "Atlas fact attention and keyboard search affordances at 390 dark @production-channel"
+    },
+    {
+      "spec": "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "title": "Atlas scope evidence has an unclipped keyboard disclosure in the real map header @production-channel"
+    },
+    {
+      "spec": "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "title": "Atlas keeps selection depth attached to memory and screen identities @production-channel"
+    },
+    {
+      "spec": "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "title": "Atlas query and revision comparison retain primary reading surfaces and selection identity @production-channel"
+    },
+    {
+      "spec": "e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "title": "Atlas first reading starts on a real card in the retained native topology at 1024x684 @production-channel"
+    },
+    {
+      "spec": "e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "title": "Atlas first reading starts on a real card in the retained native topology at 1024x720 @production-channel"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "script/test-ci-request.ts",
+      "blob": "c15b923caee7d8d58c5550a95339d6c6cdbebb35",
+      "mode": "100644",
+      "bytes": 58
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "mode": "100644",
+      "bytes": 4129
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "mode": "100644",
+      "bytes": 4720
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "mode": "100644",
+      "bytes": 22356
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "blob": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "mode": "100644",
+      "bytes": 1166
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "mode": "100644",
+      "bytes": 17084
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+      "mode": "100644",
+      "bytes": 9709
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+      "mode": "100644",
+      "bytes": 6838
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+      "mode": "100644",
+      "bytes": 1911
+    }
+  ],
+  "staticReview": {
+    "bothCompleteSpecBodiesRead": true,
+    "productionAndDefaultConfigBodiesRead": true,
+    "canonicalValidatorBodyRead": true,
+    "workflowRequestAndPlaywrightSectionsRead": true,
+    "facadeExportChecked": true,
+    "packageName": "@orchestra/app",
+    "packageScript": "playwright test",
+    "semanticCoverage": "Production bundle browser affordances on synthetic Atlas fixtures; native topology is retained geometric input, not a new native index or installed-artifact qualification.",
+    "defaultColdExcludesProductionChannel": true,
+    "productionConfigMetadataBundle": "production",
+    "productionCommand": "bun run build && bun run serve",
+    "configDefaultRetriesOverriddenByCanonicalArgs": true,
+    "caseExpansion": "Two explicit visual variants plus three literal cases; two explicit retained-topology heights."
+  },
+  "requiredBeforeLaunch": [
+    "Set one final admitted product SHA/tree after all source corrections are composed.",
+    "Revalidate every request/spec/config/canonical binding at that exact product, and check .ci-run.json preimage.",
+    "Create one direct request-only child changing exactly .ci-run.json; no other product delta.",
+    "Independently review the actual Q parent/tree/request and canonical Linux branch mapping before branch creation."
+  ],
+  "requiredRuntimeEvidence": [
+    "Actual run/attempt/job/head/event/branch and exact canonical workflow identity.",
+    "Normalized request and source/runner context from test-ci-evidence/request.json.",
+    "playwright-selection.json and playwright-runtime.json show exactly the seven named cases in Chromium, no unexpected cases, no skips, no retries and one repetition.",
+    "Actual job/test outcomes plus original report, retained failure traces/screenshots and available fixture capture records; failures remain failures."
+  ],
+  "limits": {
+    "testsExecuted": false,
+    "productBuilt": false,
+    "refCreated": false,
+    "requestQualificationCommitCreated": false,
+    "priorOtherSourceGreensTransferred": false,
+    "fullColdCoverageClaim": false,
+    "freshInstalledCoverageClaim": false
+  }
+}

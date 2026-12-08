@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_CHAIN_CONFIRMED",
+  "reviewer": "finish_qualification",
+  "repository": "gustavomhss/hugr-orchestra",
+  "freeze": {
+    "commit": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "tree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+      "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+      "bytes": 447071
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+      "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+      "bytes": 111579
+    }
+  },
+  "priorProposalReview": {
+    "commit": "769ec616fa72760c055ea0c94464fd284a15cb4f",
+    "blob": "034dca25c156c7b454a721df001ae3b078346c3b",
+    "sha256": "c0db340f5ae5a64f8441f013f42cc2ff3f865ca8aed6a80ba35afd7ee1d9ab51",
+    "checks": 348
+  },
+  "append": {
+    "bytes": 3354,
+    "sha256": "148058c2980105252cdd2a185f44d8a69c9bea0bb5fd252a2d69292f96144c0c",
+    "text": "\n## Bounded original-artifact diagnostic freeze — 7 December 2026\n\nBefore executable authorship, freeze the single writer\n`.github/workflows/modular-predecessor-diagnostic.yml` and exact branch\n`modular-predecessor-diagnostic`. This documentation-only freeze is a child of\n`35797b320201efbb64230f08e948b61a736e0a21`, tree\n`1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3`. The diagnostic Q must have this freeze\nas its sole parent and add only that workflow in mode `100644`. Historical product\n357 remains separate from diagnostic authority. The complete contract is\n[the exact diagnostic v3 companion](evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json),\nblob `86b33aab24b9bbc04b7d8537ff828f18871db543`, SHA-256\n`fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8`.\n\nRead exactly the existing preflight artifact `16130855422` from run\n`47975204553`, attempt 1, and partial operational artifact `16131555975` from run\n`47976737119`, attempt 1. Bind actual API repository/run/job/head/attempt/artifact\nidentities, exact ZIP bytes and the already-public ZIP hashes. Do not reacquire\nthe twelve predecessor assets or execute product, package, helper, test or\ncanonical control-verdict code as part of this diagnostic. The new diagnostic's\nown reviewed standard-library controller may run only in Linux GitHub Actions.\nNo installation, ref mutation, retry or fabricated event is permitted.\n\nUse the frozen central/local ZIP validation and fixed member slots, without\nextraction. Parse the exact original preflight receipt only after its existing\npublic hashes match; disclose only its allowed Python error and cleanup codes.\nFor the operational ZIP, validate every central entry within the frozen limits\nand read only the 21 bounded diagnostic slots. Export only the closed field and\nsource-literal projections; distinguish missing, oversized and rejected slots.\nAbsence from this partial artifact cannot prove that a stage did not run.\nDo not calculate or publish new hashes of raw operational members or excluded\nfree fields. Keep signed URLs, credentials, raw logs/messages/stacks/argv and\nprivate values or digests transient. Hash only the new closed public projections.\n\nThe job limit is seven minutes; the controller limit is 300 seconds including\ncleanup and final projection. Each artifact has a 180-second phase limit;\nmetadata is limited to 45 seconds each and 60 seconds combined. Download limits\nare 60/90 seconds and ZIP/JSON limits 15/30 seconds for preflight/operational.\nThe original operational 128 MiB publication bound remains unchanged. Preserve\nall frozen byte/member/read/output caps, use absolute monotonic deadlines and\nzero retries, and retain first failure through mandatory cleanup. A separate\nfinalizer may remove only verified owned temporary files; confirm tracked bytes\nand HEAD are unchanged. Authorization stays only at fixed GitHub API endpoints\nand is never forwarded to the temporary HTTPS download host.\n\nThe original preflight and operational failures remain failures; B11 was skipped.\nThis diagnostic supplies neither integral qualification, 90-B ratification,\nprotected-path approval nor the real 90-E exercise. Source/helper/wrapper review\nand exact actual-Q admission must precede branch creation. Keep full cold and\nfresh installed runs behind their existing final-source gates.\n",
+    "exactPrefixBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "inverse": "Remove the exact appended 3354 UTF-8 bytes to recover the complete prior central contract."
+  },
+  "checks": [
+    {
+      "id": "single-parent",
+      "status": "PASS",
+      "detail": [
+        "35797b320201efbb64230f08e948b61a736e0a21"
+      ]
+    },
+    {
+      "id": "tree",
+      "status": "PASS",
+      "detail": "cf64146f06cfdf4ef500dbbe4e9f308f439034df"
+    },
+    {
+      "id": "allowed-commit-type",
+      "status": "PASS",
+      "detail": "docs(modularity): freeze bounded existing artifact diagnostics"
+    },
+    {
+      "id": "exact-two-document-paths",
+      "status": "PASS",
+      "detail": [
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+          "status": "added",
+          "additions": 3261,
+          "deletions": 0,
+          "changes": 3261,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/modularity-contracts.md",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 0,
+          "changes": 50,
+          "previous_filename": null
+        }
+      ]
+    },
+    {
+      "id": "no-prior-central-edit",
+      "status": "PASS",
+      "detail": {
+        "beforeBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "beforeBytes": 443717,
+        "appendBytes": 3354
+      }
+    },
+    {
+      "id": "central-identity",
+      "status": "PASS",
+      "detail": {
+        "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+        "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+        "bytes": 447071
+      }
+    },
+    {
+      "id": "companion-exact",
+      "status": "PASS",
+      "detail": {
+        "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+        "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+        "bytes": 111579
+      }
+    },
+    {
+      "id": "frozen-path-resolves-exact-central",
+      "status": "PASS",
+      "detail": {
+        "path": "docs/architecture/modularity-contracts.md"
+      }
+    },
+    {
+      "id": "explicit-authority-chain",
+      "status": "PASS",
+      "detail": "Diagnostic Q must be sole child of this freeze; historical product remains separately bound."
+    },
+    {
+      "id": "reviewed-companion-ratified",
+      "status": "PASS",
+      "detail": "Exact reviewed v3 companion identified."
+    },
+    {
+      "id": "privacy-bound-preserved",
+      "status": "PASS",
+      "detail": "No new raw private/member hashes; existing ZIP and preflight receipt hashes retained."
+    },
+    {
+      "id": "cleanup-budgets-preserved",
+      "status": "PASS",
+      "detail": "Cleanup/final projection remain inside controller deadline, first failure retained."
+    },
+    {
+      "id": "no-runtime-promotion",
+      "status": "PASS",
+      "detail": "Original failures and outstanding qualification are explicit."
+    }
+  ],
+  "scope": "Static documentary-chain review only. The append ratifies the exact approved proposal without changing its budgets, privacy bounds, historical identities, single-writer scope or required independent executable review. No diagnostic source was executed or published by this reviewer.",
+  "runtime": "NOT_RUN",
+  "refsCreated": false
+}

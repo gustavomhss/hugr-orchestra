@@ -1,0 +1,3261 @@
+{
+  "schemaVersion": 2,
+  "status": "PROPOSED_PENDING_ROOT_FREEZE",
+  "kind": "two-existing-artifact-diagnostic-proposal",
+  "repository": "gustavomhss/hugr-orchestra",
+  "replaces": {
+    "blob": "8349bebb302e9bd0d660969e52adafccd7ef2f7c",
+    "scope": "Extends the unratified proposal to one fixed operational partial ZIP. Earlier proposal remains historical; no code was authored from it."
+  },
+  "authority": {
+    "historicalProduct": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "finalParentAuthority": "Root freezes the single workflow writer and supplies the immutable Q parent before authorship."
+    },
+    "freezePlan": "Root creates one documentation-only freeze child of P357 (central + exact companion); this author writes only the approved diagnostic workflow after receiving the freeze. The diagnostic Q is the sole child of that freeze. Historical product357 remains separate from diagnostic authority.",
+    "diagnosticFreeze": "PENDING_ROOT_FREEZE",
+    "workflowAuthored": false,
+    "refCreated": false,
+    "dispatched": false
+  },
+  "writers": [
+    {
+      "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+      "mode": "100644",
+      "operation": "add"
+    }
+  ],
+  "branch": "modular-predecessor-diagnostic",
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "pythonMajorMinor": [
+      3,
+      12
+    ],
+    "dependencies": "Python standard library only; actual interpreter version recorded; no pip, Bun install, product import or asset execution.",
+    "helperLocation": "Fresh owned RUNNER_TEMP directory; no helper is added as a product source."
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read",
+    "credential": "Only the metadata/download step receives the standard Actions token. No product test scope or private control value is created or injected."
+  },
+  "admission": [
+    "Actual repository/name/id, push event, exact literal ref, deleted=false, event.after=GITHUB_SHA=actual checked-out Q.",
+    "Actual Q has one expected immutable parent P, P tree matches, and Q-P adds exactly the frozen workflow path with mode100644.",
+    "Source helper bytes are reconstructed from the actual Q workflow; all payload lengths, SHA256 and Git blob identities match before execution.",
+    "Read-only APIs confirm the original run/attempt/job/head/branch/workflow and failure conclusion; artifact metadata binds exact ID/name/run/head/byte size/digest and is not expired.",
+    "This historical diagnostic does not claim freshness of the original assets or any final qualification.",
+    "Each source run is read at its exact original attempt; separate outcomes are retained. The currently running diagnostic has its own API-confirmed Q/run/job identity.",
+    "The diagnosis does not require historical product357 to be the latest dev; it proves the frozen historical identities and documentation-only authority chain instead.",
+    "There is no workflow_dispatch bootstrap, retry, ref mutation, installation, asset execution or product test."
+  ],
+  "targets": [
+    {
+      "id": "preflight",
+      "input": {
+        "run": 47975204553,
+        "attempt": 1,
+        "job": 147170804787,
+        "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+        "branch": "modular-predecessor-recheck",
+        "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+        "artifact": {
+          "id": 16130855422,
+          "name": "predecessor-inspection-47975204553-1",
+          "size": 102619,
+          "digest": "sha256:197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553/artifacts/16130855422"
+        },
+        "receipt": {
+          "path": "inspection-receipt.json",
+          "bytes": 49167,
+          "sha256": "f650d14d1a0d6a3eb5dde0b00367984ee52129265ca69a782ab390e3916c460e",
+          "blob": "989d6cb715039aadc917ac9ca8df7ee7f8e47264"
+        },
+        "publicEnvelope": {
+          "blob": "6801d0d8b3f6dd35a6419465905cefe08e918788",
+          "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747"
+        },
+        "existingProjection": {
+          "blob": "0464fc5013902e3a09cde97ce3a222a6b65edf8c",
+          "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343"
+        }
+      },
+      "download": {
+        "apiOrigin": "https://api.github.com",
+        "authenticatedRequests": "Only fixed repository API paths.",
+        "redirect": "One authenticated artifact API request may return a temporary HTTPS redirect; Authorization is never forwarded to the redirected download request. Redirect URL remains transient and is never printed or persisted.",
+        "retries": 0,
+        "expectedBytes": 102619,
+        "expectedSha256": "197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+        "maximumBytes": 262144
+      },
+      "archive": {
+        "readMode": "BytesIO, no extraction; fixed member only.",
+        "maxMembers": 128,
+        "maxExpandedBytes": 8388608,
+        "allowedMethods": [
+          0,
+          8
+        ],
+        "deny": [
+          "encrypted members",
+          "duplicate normalized names",
+          "absolute paths",
+          "backslashes",
+          "NUL/control characters",
+          "dot or parent traversal segments",
+          "symlinks or special files"
+        ],
+        "readOnlyMember": "inspection-receipt.json",
+        "checks": [
+          "ZIP central/local records and fixed member are coherent.",
+          "Member declared size, actual decompressed size and CRC32 agree.",
+          "Member exact SHA256/Git blob/byte length match the existing public envelope.",
+          "Strict UTF-8 JSON rejects duplicate keys and nonfinite values."
+        ]
+      },
+      "receiptValidation": {
+        "identity": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "repositoryId": 1405035578,
+          "q": "734891a9722d05bc49fd72183342f2cca6695f5e",
+          "qTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+          "p": "35797b320201efbb64230f08e948b61a736e0a21",
+          "pTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+          "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "ref": "refs/heads/modular-predecessor-recheck",
+          "event": "push",
+          "eventAfter": "734891a9722d05bc49fd72183342f2cca6695f5e",
+          "run": 47975204553,
+          "attempt": 1,
+          "job": "inspect",
+          "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+          "workflowSha": "734891a9722d05bc49fd72183342f2cca6695f5e",
+          "qParents": [
+            "35797b320201efbb64230f08e948b61a736e0a21"
+          ]
+        },
+        "configSha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+        "helperBinding": {
+          "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+          "workflowBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+          "workflowSha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+          "files": [
+            {
+              "name": "inspect.mjs",
+              "bytes": 90610,
+              "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+              "gitBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+              "chunks": 8,
+              "copiedFromActualWorkflow": true
+            },
+            {
+              "name": "archive-data.py",
+              "bytes": 28565,
+              "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+              "gitBlob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+              "chunks": 3,
+              "copiedFromActualWorkflow": true
+            },
+            {
+              "name": "config.json",
+              "bytes": 10848,
+              "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+              "gitBlob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+              "chunks": 1,
+              "copiedFromActualWorkflow": true
+            }
+          ]
+        },
+        "expectedFailure": {
+          "code": "READER_COMMAND_FAILED",
+          "phase": "independent-data-readers",
+          "time": "2026-12-08T03:02:43.832Z"
+        },
+        "command": 32,
+        "expectedExitCode": 0,
+        "observedExitCode": 1,
+        "stdoutBytes": 0,
+        "stderrBytes": 98,
+        "stderrDiagnosticTruncated": false,
+        "expectedSpec": "reader-4.json",
+        "roleFromPinnedSourceOrder": "debian-outer",
+        "cleanupComplete": true,
+        "trackedEntries": 22408,
+        "trackedTreeListingSha256": "7eb314ec6fc441ff23a8b0118cdaeb53bf3a5adbf5e9177e44403668c3ed061a"
+      },
+      "publicProjection": {
+        "source": "Only commands[number=32].stderrData is parsed in memory, after the complete original receipt identity is proven.",
+        "stderrSchema": {
+          "exactKeys": [
+            "schemaVersion",
+            "status",
+            "error",
+            "cleanupFailures"
+          ],
+          "schemaVersion": 1,
+          "status": "FAILED",
+          "error": "One fixed allowed code.",
+          "cleanupFailures": "An array containing only ARCHIVE_CLOSE or ARCHIVE_OUTPUT_CLOSE."
+        },
+        "literalInspectionErrorCodes": [
+          "ABSOLUTE_INPUT_REQUIRED",
+          "APPIMAGE_ELF",
+          "APPIMAGE_FILESYSTEM_OFFSET",
+          "APPIMAGE_TYPE2",
+          "ARCHIVE_ALLOCATION",
+          "ARCHIVE_CHANGED_BETWEEN_PASSES",
+          "ARCHIVE_CLOSE",
+          "ARCHIVE_DATA",
+          "ARCHIVE_HEADER",
+          "ARCHIVE_MEMBERS_CHANGED",
+          "ARCHIVE_NATIVE_SUPPORT",
+          "ARCHIVE_OPEN",
+          "ARCHIVE_PATH_ENCODING",
+          "ARCHIVE_ROLE",
+          "ARCHIVE_SKIP",
+          "ASAR_COMPONENT",
+          "ASAR_DEPTH",
+          "ASAR_DIRECTORY",
+          "ASAR_FILE_BOUND",
+          "ASAR_FILE_COUNT",
+          "ASAR_FILE_SIZE",
+          "ASAR_HEADER_BOUND",
+          "ASAR_HEADER_DECLARED_SIZE",
+          "ASAR_HEADER_INCOMPLETE",
+          "ASAR_HEADER_LIMIT",
+          "ASAR_HEADER_SHORT",
+          "ASAR_ITEM",
+          "ASAR_LINK_SHAPE",
+          "ASAR_MAIN",
+          "ASAR_MAIN_ENTRY",
+          "ASAR_OFFSET",
+          "ASAR_OVERLAP",
+          "ASAR_PACKAGE",
+          "ASAR_PACKAGE_READ",
+          "ASAR_PACKAGE_SHAPE",
+          "ASAR_PACKAGE_SIZE",
+          "ASAR_PICKLE_SIZE",
+          "ASAR_TREE",
+          "ASAR_UNPACKED",
+          "CYCLE_NEGATIVE_ACCEPTED",
+          "CYCLE_NEGATIVE_REASON",
+          "DEBIAN_AR_MEMBERS",
+          "DEBIAN_BINARY_MEMBER",
+          "DEBIAN_EXTRACTION_ROOT",
+          "DEBIAN_TAR_MEMBER",
+          "DUPLICATE_JSON_KEY",
+          "DUPLICATE_JSON_NEGATIVE_ACCEPTED",
+          "DUPLICATE_MEMBER",
+          "ELF_ENCODING",
+          "ELF_FINAL_NOBITS",
+          "ELF_SECTION_PAST_FILESYSTEM",
+          "ELF_SECTION_TABLE",
+          "ELF_SECTION_TABLE_READ",
+          "EMPTY_MEMBER",
+          "EXPANSION_LIMIT",
+          "EXTRACTED_FILE_IDENTITY",
+          "EXTRACTED_FILE_MODE",
+          "HARDLINK_DATA",
+          "HARDLINK_TARGET_TYPE",
+          "INPUT_OUTSIDE_PRIVATE_ROOT",
+          "INPUT_SYMLINK",
+          "INPUT_TYPE_OR_SIZE",
+          "JSON_SIZE",
+          "LAUNCHER_RETENTION_LIMIT",
+          "LIBARCHIVE_LOCATION",
+          "LIBARCHIVE_REVIEWED_VERSION",
+          "LINK_CONTROL",
+          "LINK_CYCLE",
+          "LINK_DEPTH",
+          "LINK_ESCAPE",
+          "LINK_NAME",
+          "LINK_TARGET_NOT_IN_PACKAGE",
+          "LINK_TARGET_TYPE",
+          "MEMBER_ABSOLUTE_OR_AMBIGUOUS",
+          "MEMBER_CONTROL_CHARACTER",
+          "MEMBER_COUNT",
+          "MEMBER_EXCESS_DATA",
+          "MEMBER_MODE",
+          "MEMBER_NAME_SIZE",
+          "MEMBER_SHORT_DATA",
+          "MEMBER_SIZE",
+          "MEMBER_TRAVERSAL",
+          "MISSING_LINK_TARGET",
+          "NONFINITE_JSON",
+          "NON_DIRECTORY_ANCESTOR",
+          "PATH_NEGATIVE_ACCEPTED",
+          "PYTHON_REVIEWED_VERSION",
+          "READER_ARGUMENTS",
+          "READER_OPERATION",
+          "READER_SPEC",
+          "SELECTED_TEXT_SIZE",
+          "SHORT_ELF",
+          "SPECIAL_ARCHIVE_ENTRY",
+          "SPECIAL_MEMBER",
+          "SQUASHFS_BYTES",
+          "SQUASHFS_HEADER",
+          "SQUASHFS_MAGIC",
+          "SQUASHFS_TABLE_BOUND",
+          "SQUASH_LINK_FORMAT",
+          "SQUASH_LISTING_GRAMMAR",
+          "SQUASH_MODE"
+        ],
+        "standardExceptionCodes": [
+          "READER_ARGUMENTERROR",
+          "READER_ATTRIBUTEERROR",
+          "READER_BROKENPIPEERROR",
+          "READER_EOFERROR",
+          "READER_FILEEXISTSERROR",
+          "READER_FILENOTFOUNDERROR",
+          "READER_INDEXERROR",
+          "READER_INTERRUPTEDERROR",
+          "READER_ISADIRECTORYERROR",
+          "READER_JSONDECODEERROR",
+          "READER_KEYERROR",
+          "READER_KEYBOARDINTERRUPT",
+          "READER_MEMORYERROR",
+          "READER_NAMEERROR",
+          "READER_NOTADIRECTORYERROR",
+          "READER_NOTIMPLEMENTEDERROR",
+          "READER_OSERROR",
+          "READER_OVERFLOWERROR",
+          "READER_PERMISSIONERROR",
+          "READER_RECURSIONERROR",
+          "READER_RUNTIMEERROR",
+          "READER_STOPITERATION",
+          "READER_SYSTEMERROR",
+          "READER_SYSTEMEXIT",
+          "READER_TIMEOUTERROR",
+          "READER_TYPEERROR",
+          "READER_UNICODEDECODEERROR",
+          "READER_UNICODEENCODEERROR",
+          "READER_VALUEERROR",
+          "READER_ZERODIVISIONERROR"
+        ],
+        "fallback": "Any unlisted or malformed code fails the diagnostic without exporting the original string.",
+        "exportFields": [
+          "Fixed run/job/attempt/head/artifact/member identities",
+          "First-failure phase and fixed command number/expected and actual exit",
+          "Validated Python error code and allowed cleanup codes",
+          "Admission/hash/cleanup concordance booleans",
+          "Explicit diagnostic-only status"
+        ],
+        "neverExport": [
+          "argv",
+          "raw stdout",
+          "raw stderr",
+          "environment",
+          "signed download URL",
+          "archive contents other than the selected fixed code projection",
+          "private control values or their digests"
+        ],
+        "maximumPublicReceiptBytes": 16384,
+        "transport": "Delimited Base64 frames of the public receipt only, at most6144 bytes per payload frame, with length/SHA256/Git blob checks and a completion frame; also upload the same public receipt artifact."
+      },
+      "phaseBudgetMs": 180000,
+      "metadataBudgetMs": 45000,
+      "downloadBudgetMs": 60000,
+      "zipAndJsonBudgetMs": 15000,
+      "outcome": "A validated Python error code may be recovered; the original inspection remains FAILED."
+    },
+    {
+      "id": "operational",
+      "input": {
+        "run": 47976737119,
+        "attempt": 1,
+        "job": 147175840812,
+        "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+        "branch": "modular-toolkit-controls",
+        "workflowPath": ".github/workflows/modular-toolkit-controls.yml",
+        "product": "35797b320201efbb64230f08e948b61a736e0a21",
+        "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "workflowBlob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+        "artifact": {
+          "id": 16131555975,
+          "name": "toolkit-product-controls-47976737119-1",
+          "bytes": 14346918,
+          "sha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765"
+        },
+        "internalExpectedHashes": "Unknown before reading; none invented. The entire source artifact is authenticated by its exact API identity and ZIP SHA256; actual selected member hashes may then be measured."
+      },
+      "partialArtifact": {
+        "status": "KNOWN_PARTIAL_COPY_WITH_NO_PUBLIC_TRANSPORT_FRAMES",
+        "causeObserved": "The source transport adds each selected size to its running total and asserts total<=134217728 before copying that file. It emits no manifest or frames until every selected file was copied. That assert failed in the actual run.",
+        "sourceBlob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+        "sourceLines": "511-561",
+        "originalBoundBytes": 134217728,
+        "boundChanged": false,
+        "allMembersGuaranteed": false,
+        "absenceIsNotEvidenceOf": "NOT_RUN, cleanup success, cleanup failure, or original evidence absence."
+      },
+      "download": {
+        "apiOrigin": "https://api.github.com",
+        "authenticatedRequests": "Only fixed repository API paths.",
+        "redirect": "One authenticated artifact API request may return a temporary HTTPS redirect; Authorization is never forwarded to the redirected download request. Redirect URL remains transient and is never printed or persisted.",
+        "retries": 0,
+        "expectedBytes": 14346918,
+        "expectedSha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765",
+        "maximumBytes": 16777216
+      },
+      "archive": {
+        "readMode": "BytesIO, never extract or execute any member.",
+        "maximumMembers": 2048,
+        "maximumNameUtf8Bytes": 1024,
+        "maximumTotalDeclaredExpandedBytes": 134217728,
+        "maximumCompressedBytes": 16777216,
+        "allowedMethods": [
+          0,
+          8
+        ],
+        "deny": [
+          "encrypted members",
+          "duplicate normalized names",
+          "absolute paths",
+          "backslashes",
+          "NUL/control characters",
+          "dot or parent traversal segments",
+          "symlinks or special files"
+        ],
+        "allCentralEntriesValidated": true,
+        "fixedMemberSlots": [
+          {
+            "slot": 0,
+            "path": "operational-summary.json",
+            "projection": "caller-summary",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 1,
+            "path": "first-failure.json",
+            "projection": "caller-failure",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 2,
+            "path": "reader.json",
+            "projection": "caller-stage",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 3,
+            "path": "reader/toolkit-canonical-run-controls.json",
+            "projection": "canonical-reader",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 4,
+            "path": "b9.json",
+            "projection": "caller-stage",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 5,
+            "path": "b9/first-failure.json",
+            "projection": "b9-failure",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 6,
+            "path": "b9/summary.json",
+            "projection": "b9-summary",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 7,
+            "path": "b9/cases.ndjson",
+            "projection": "b9-cases",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 8,
+            "path": "b9/commands.ndjson",
+            "projection": "b9-commands",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 9,
+            "path": "b9/candidate-canonical-gates.json",
+            "projection": "b9-gates",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 10,
+            "path": "b9/restoration.json",
+            "projection": "b9-restoration",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 11,
+            "path": "restore-b9.json",
+            "projection": "caller-restoration",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 12,
+            "path": "b10.json",
+            "projection": "caller-stage",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 13,
+            "path": "b10/first-failure.json",
+            "projection": "b10-failure",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 14,
+            "path": "b10/summary.json",
+            "projection": "b10-summary",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 15,
+            "path": "b10/cases.json",
+            "projection": "b10-cases",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 16,
+            "path": "b10/commands.json",
+            "projection": "b10-commands",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 17,
+            "path": "b10/physical-phases.json",
+            "projection": "b10-physical-phases",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 18,
+            "path": "b10/restoration.json",
+            "projection": "b10-restoration",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 19,
+            "path": "b10/restoration-failure.json",
+            "projection": "b10-failure",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          },
+          {
+            "slot": 20,
+            "path": "restore-b10.json",
+            "projection": "caller-restoration",
+            "maximumExpandedBytes": 2097152,
+            "absenceStatus": "MISSING_FROM_PARTIAL_ARTIFACT",
+            "sizeStatus": "TOO_LARGE_FOR_DIAGNOSTIC",
+            "schemaFailureStatus": "SCHEMA_REJECTED"
+          }
+        ],
+        "maximumMaterializedSelectedBytes": 16777216,
+        "maximumSelectedMemberBytes": 2097152,
+        "crcAndHeaderValidation": "Only selected members are decompressed. Validate exact actual count/CRC/local name/central coherence and overlap, plus strict UTF-8 and strict JSON or line-delimited JSON. No attempt to decompress graph inventories, journals, original indexes, backups or unlisted members.",
+        "oversizeBehavior": "Record TOO_LARGE_FOR_DIAGNOSTIC with central size only; do not partially parse or export content. Total materialization cap likewise records a bounded unresolved slot. This does not qualify the slot or the original run."
+      },
+      "inventory": {
+        "publicPaths": [
+          "b10.json",
+          "b10/admission.json",
+          "b10/baseline-dependency-fingerprint.stdout.json",
+          "b10/baseline-generation-check.stdout.json",
+          "b10/baseline-source-metadata.stdout.json",
+          "b10/baseline-tree.stdout.json",
+          "b10/baseline-turbo.stdout.json",
+          "b10/baseline.json",
+          "b10/cases.json",
+          "b10/catalog-source-comment-input-blob-0.stdout.json",
+          "b10/catalog-source-comment-input-blob-1.stdout.json",
+          "b10/catalog-source-comment-input-blob-2.stdout.json",
+          "b10/catalog-source-comment-input-blob-3.stdout.json",
+          "b10/catalog-source-comment-input-blob-4.stdout.json",
+          "b10/catalog-source-comment-input-dependencies.stdout.json",
+          "b10/catalog-source-comment-input-index-0.stdout.json",
+          "b10/catalog-source-comment-input-index-1.stdout.json",
+          "b10/catalog-source-comment-input-index-2.stdout.json",
+          "b10/catalog-source-comment-input-index-3.stdout.json",
+          "b10/catalog-source-comment-input-index-4.stdout.json",
+          "b10/catalog-source-comment-input-metadata.stdout.json",
+          "b10/catalog-source-comment-input-tree.stdout.json",
+          "b10/catalog-source-comment-input-turbo.stdout.json",
+          "b10/catalog-source-comment-render.stdout.json",
+          "b10/catalog-source-comment-rendered-blob-0.stdout.json",
+          "b10/catalog-source-comment-rendered-blob-1.stdout.json",
+          "b10/catalog-source-comment-rendered-blob-2.stdout.json",
+          "b10/catalog-source-comment-rendered-blob-3.stdout.json",
+          "b10/catalog-source-comment-rendered-blob-4.stdout.json",
+          "b10/catalog-source-comment-rendered-check.stdout.json",
+          "b10/catalog-source-comment-rendered-dependencies.stdout.json",
+          "b10/catalog-source-comment-rendered-index-0.stdout.json",
+          "b10/catalog-source-comment-rendered-index-1.stdout.json",
+          "b10/catalog-source-comment-rendered-index-2.stdout.json",
+          "b10/catalog-source-comment-rendered-index-3.stdout.json",
+          "b10/catalog-source-comment-rendered-index-4.stdout.json",
+          "b10/catalog-source-comment-rendered-metadata.stdout.json",
+          "b10/catalog-source-comment-rendered-tree.stdout.json",
+          "b10/catalog-source-comment-rendered-turbo.stdout.json",
+          "b10/catalog-source-comment-restored-blob-0.stdout.json",
+          "b10/catalog-source-comment-restored-blob-1.stdout.json",
+          "b10/catalog-source-comment-restored-blob-2.stdout.json",
+          "b10/catalog-source-comment-restored-blob-3.stdout.json",
+          "b10/catalog-source-comment-restored-blob-4.stdout.json",
+          "b10/catalog-source-comment-restored-check.stdout.json",
+          "b10/catalog-source-comment-restored-dependencies.stdout.json",
+          "b10/catalog-source-comment-restored-index-0.stdout.json",
+          "b10/catalog-source-comment-restored-index-1.stdout.json",
+          "b10/catalog-source-comment-restored-index-2.stdout.json",
+          "b10/catalog-source-comment-restored-index-3.stdout.json",
+          "b10/catalog-source-comment-restored-index-4.stdout.json",
+          "b10/catalog-source-comment-restored-metadata.stdout.json",
+          "b10/catalog-source-comment-restored-tree.stdout.json",
+          "b10/catalog-source-comment-restored-turbo.stdout.json",
+          "b10/catalog-source-comment-stale-check.stdout.json",
+          "b10/commands.json",
+          "b10/existing-skill-comment-input-blob-0.stdout.json",
+          "b10/existing-skill-comment-input-blob-1.stdout.json",
+          "b10/existing-skill-comment-input-blob-2.stdout.json",
+          "b10/existing-skill-comment-input-blob-3.stdout.json",
+          "b10/existing-skill-comment-input-blob-4.stdout.json",
+          "b10/existing-skill-comment-input-dependencies.stdout.json",
+          "b10/existing-skill-comment-input-index-0.stdout.json",
+          "b10/existing-skill-comment-input-index-1.stdout.json",
+          "b10/existing-skill-comment-input-index-2.stdout.json",
+          "b10/existing-skill-comment-input-index-3.stdout.json",
+          "b10/existing-skill-comment-input-index-4.stdout.json",
+          "b10/existing-skill-comment-input-metadata.stdout.json",
+          "b10/existing-skill-comment-input-tree.stdout.json",
+          "b10/existing-skill-comment-input-turbo.stdout.json",
+          "b10/existing-skill-comment-render.stdout.json",
+          "b10/existing-skill-comment-rendered-blob-0.stdout.json",
+          "b10/existing-skill-comment-rendered-blob-1.stdout.json",
+          "b10/existing-skill-comment-rendered-blob-2.stdout.json",
+          "b10/existing-skill-comment-rendered-blob-3.stdout.json",
+          "b10/existing-skill-comment-rendered-blob-4.stdout.json",
+          "b10/existing-skill-comment-rendered-check.stdout.json",
+          "b10/existing-skill-comment-rendered-dependencies.stdout.json",
+          "b10/existing-skill-comment-rendered-index-0.stdout.json",
+          "b10/existing-skill-comment-rendered-index-1.stdout.json",
+          "b10/existing-skill-comment-rendered-index-2.stdout.json",
+          "b10/existing-skill-comment-rendered-index-3.stdout.json",
+          "b10/existing-skill-comment-rendered-index-4.stdout.json",
+          "b10/existing-skill-comment-rendered-metadata.stdout.json",
+          "b10/existing-skill-comment-rendered-tree.stdout.json",
+          "b10/existing-skill-comment-rendered-turbo.stdout.json",
+          "b10/existing-skill-comment-restored-blob-0.stdout.json",
+          "b10/existing-skill-comment-restored-blob-1.stdout.json",
+          "b10/existing-skill-comment-restored-blob-2.stdout.json",
+          "b10/existing-skill-comment-restored-blob-3.stdout.json",
+          "b10/existing-skill-comment-restored-blob-4.stdout.json",
+          "b10/existing-skill-comment-restored-check.stdout.json",
+          "b10/existing-skill-comment-restored-dependencies.stdout.json",
+          "b10/existing-skill-comment-restored-index-0.stdout.json",
+          "b10/existing-skill-comment-restored-index-1.stdout.json",
+          "b10/existing-skill-comment-restored-index-2.stdout.json",
+          "b10/existing-skill-comment-restored-index-3.stdout.json",
+          "b10/existing-skill-comment-restored-index-4.stdout.json",
+          "b10/existing-skill-comment-restored-metadata.stdout.json",
+          "b10/existing-skill-comment-restored-tree.stdout.json",
+          "b10/existing-skill-comment-restored-turbo.stdout.json",
+          "b10/existing-skill-comment-stale-check.stdout.json",
+          "b10/first-failure.json",
+          "b10/new-valid-skill-input-blob-0.stdout.json",
+          "b10/new-valid-skill-input-blob-1.stdout.json",
+          "b10/new-valid-skill-input-blob-2.stdout.json",
+          "b10/new-valid-skill-input-blob-3.stdout.json",
+          "b10/new-valid-skill-input-blob-4.stdout.json",
+          "b10/new-valid-skill-input-dependencies.stdout.json",
+          "b10/new-valid-skill-input-index-0.stdout.json",
+          "b10/new-valid-skill-input-index-1.stdout.json",
+          "b10/new-valid-skill-input-index-2.stdout.json",
+          "b10/new-valid-skill-input-index-3.stdout.json",
+          "b10/new-valid-skill-input-index-4.stdout.json",
+          "b10/new-valid-skill-input-metadata.stdout.json",
+          "b10/new-valid-skill-input-tree.stdout.json",
+          "b10/new-valid-skill-input-turbo.stdout.json",
+          "b10/new-valid-skill-render.stdout.json",
+          "b10/new-valid-skill-rendered-blob-0.stdout.json",
+          "b10/new-valid-skill-rendered-blob-1.stdout.json",
+          "b10/new-valid-skill-rendered-blob-2.stdout.json",
+          "b10/new-valid-skill-rendered-blob-3.stdout.json",
+          "b10/new-valid-skill-rendered-blob-4.stdout.json",
+          "b10/new-valid-skill-rendered-check.stdout.json",
+          "b10/new-valid-skill-rendered-dependencies.stdout.json",
+          "b10/new-valid-skill-rendered-index-0.stdout.json",
+          "b10/new-valid-skill-rendered-index-1.stdout.json",
+          "b10/new-valid-skill-rendered-index-2.stdout.json",
+          "b10/new-valid-skill-rendered-index-3.stdout.json",
+          "b10/new-valid-skill-rendered-index-4.stdout.json",
+          "b10/new-valid-skill-rendered-metadata.stdout.json",
+          "b10/new-valid-skill-rendered-tree.stdout.json",
+          "b10/new-valid-skill-rendered-turbo.stdout.json",
+          "b10/new-valid-skill-restored-blob-0.stdout.json",
+          "b10/new-valid-skill-restored-blob-1.stdout.json",
+          "b10/new-valid-skill-restored-blob-2.stdout.json",
+          "b10/new-valid-skill-restored-blob-3.stdout.json",
+          "b10/new-valid-skill-restored-blob-4.stdout.json",
+          "b10/new-valid-skill-restored-check.stdout.json",
+          "b10/new-valid-skill-restored-dependencies.stdout.json",
+          "b10/new-valid-skill-restored-index-0.stdout.json",
+          "b10/new-valid-skill-restored-index-1.stdout.json",
+          "b10/new-valid-skill-restored-index-2.stdout.json",
+          "b10/new-valid-skill-restored-index-3.stdout.json",
+          "b10/new-valid-skill-restored-index-4.stdout.json",
+          "b10/new-valid-skill-restored-metadata.stdout.json",
+          "b10/new-valid-skill-restored-tree.stdout.json",
+          "b10/new-valid-skill-restored-turbo.stdout.json",
+          "b10/new-valid-skill-stale-check.stdout.json",
+          "b10/node-version.stdout.json",
+          "b10/physical-phases.json",
+          "b10/probe-config.json",
+          "b10/python-version.stdout.json",
+          "b10/restoration-failure.json",
+          "b10/restoration.json",
+          "b10/restore-journal.json",
+          "b10/semantic-pin-input-blob-0.stdout.json",
+          "b10/semantic-pin-input-blob-1.stdout.json",
+          "b10/semantic-pin-input-blob-2.stdout.json",
+          "b10/semantic-pin-input-blob-3.stdout.json",
+          "b10/semantic-pin-input-blob-4.stdout.json",
+          "b10/semantic-pin-input-dependencies.stdout.json",
+          "b10/semantic-pin-input-index-0.stdout.json",
+          "b10/semantic-pin-input-index-1.stdout.json",
+          "b10/semantic-pin-input-index-2.stdout.json",
+          "b10/semantic-pin-input-index-3.stdout.json",
+          "b10/semantic-pin-input-index-4.stdout.json",
+          "b10/semantic-pin-input-metadata.stdout.json",
+          "b10/semantic-pin-input-tree.stdout.json",
+          "b10/semantic-pin-input-turbo.stdout.json",
+          "b10/semantic-pin-render.stdout.json",
+          "b10/semantic-pin-rendered-blob-0.stdout.json",
+          "b10/semantic-pin-rendered-blob-1.stdout.json",
+          "b10/semantic-pin-rendered-blob-2.stdout.json",
+          "b10/semantic-pin-rendered-blob-3.stdout.json",
+          "b10/semantic-pin-rendered-blob-4.stdout.json",
+          "b10/semantic-pin-rendered-check.stdout.json",
+          "b10/semantic-pin-rendered-dependencies.stdout.json",
+          "b10/semantic-pin-rendered-index-0.stdout.json",
+          "b10/semantic-pin-rendered-index-1.stdout.json",
+          "b10/semantic-pin-rendered-index-2.stdout.json",
+          "b10/semantic-pin-rendered-index-3.stdout.json",
+          "b10/semantic-pin-rendered-index-4.stdout.json",
+          "b10/semantic-pin-rendered-metadata.stdout.json",
+          "b10/semantic-pin-rendered-tree.stdout.json",
+          "b10/semantic-pin-rendered-turbo.stdout.json",
+          "b10/semantic-pin-restored-blob-0.stdout.json",
+          "b10/semantic-pin-restored-blob-1.stdout.json",
+          "b10/semantic-pin-restored-blob-2.stdout.json",
+          "b10/semantic-pin-restored-blob-3.stdout.json",
+          "b10/semantic-pin-restored-blob-4.stdout.json",
+          "b10/semantic-pin-restored-check.stdout.json",
+          "b10/semantic-pin-restored-dependencies.stdout.json",
+          "b10/semantic-pin-restored-index-0.stdout.json",
+          "b10/semantic-pin-restored-index-1.stdout.json",
+          "b10/semantic-pin-restored-index-2.stdout.json",
+          "b10/semantic-pin-restored-index-3.stdout.json",
+          "b10/semantic-pin-restored-index-4.stdout.json",
+          "b10/semantic-pin-restored-metadata.stdout.json",
+          "b10/semantic-pin-restored-tree.stdout.json",
+          "b10/semantic-pin-restored-turbo.stdout.json",
+          "b10/semantic-pin-stale-check.stdout.json",
+          "b10/summary.json",
+          "b10/turbo-version.stdout.json",
+          "b9.json",
+          "b9/accept-public-core-1-check.json",
+          "b9/accept-public-core-1-check.request.json",
+          "b9/accept-public-core-2-check.json",
+          "b9/accept-public-core-2-check.request.json",
+          "b9/accept-public-core-3-check.json",
+          "b9/accept-public-core-3-check.request.json",
+          "b9/accept-public-core-4-check.json",
+          "b9/accept-public-core-4-check.request.json",
+          "b9/accept-public-core-5-check.json",
+          "b9/accept-public-core-5-check.request.json",
+          "b9/accept-public-core-6-check.json",
+          "b9/accept-public-core-6-check.request.json",
+          "b9/accept-public-core-7-check.json",
+          "b9/accept-public-core-7-check.request.json",
+          "b9/accept-public-core-8-check.json",
+          "b9/accept-public-core-8-check.request.json",
+          "b9/admission.json",
+          "b9/candidate-canonical-gates.json",
+          "b9/candidate-canonical-gates.request.json",
+          "b9/candidate-graph.json",
+          "b9/candidate-graph.request.json",
+          "b9/candidate-inventory.ndjson",
+          "b9/cases.ndjson",
+          "b9/commands.ndjson",
+          "b9/composed-baseline-gate.json",
+          "b9/composed-baseline-gate.request.json",
+          "b9/composed-baseline-graph.json",
+          "b9/composed-baseline-graph.request.json",
+          "b9/composed-baseline-inventory.ndjson",
+          "b9/controls-baseline-check.json",
+          "b9/controls-baseline-check.request.json",
+          "b9/first-failure.json",
+          "b9/freeze-context-delta.json",
+          "b9/generated-provenance-map.json",
+          "b9/graph-comparison.json",
+          "b9/guard-base-inputs.json",
+          "b9/inverse-overlay.json",
+          "b9/original-inventory.ndjson",
+          "b9/reader-matches.ndjson",
+          "b9/real-freeze-graph.json",
+          "b9/real-freeze-graph.request.json",
+          "b9/reject-core-dev-product-check.json",
+          "b9/reject-core-dev-product-check.request.json",
+          "b9/reject-core-type-product-check.json",
+          "b9/reject-core-type-product-check.request.json",
+          "b9/reject-core-value-product-check.json",
+          "b9/reject-core-value-product-check.request.json",
+          "b9/reject-product-private-core-check.json",
+          "b9/reject-product-private-core-check.request.json",
+          "b9/restoration.json",
+          "b9/restore-journal.json",
+          "b9/summary.json",
+          "first-failure.json",
+          "operational-summary.json",
+          "original-source-state.json",
+          "prepare.json",
+          "publication-after.json",
+          "publication-before.json",
+          "published.json",
+          "published/summary.json",
+          "reader.json",
+          "reader/toolkit-canonical-run-controls.json",
+          "restore-b10.json",
+          "restore-b9.json"
+        ],
+        "publicFields": [
+          "known public path",
+          "declared expanded bytes",
+          "compressed bytes",
+          "compression method",
+          "selected diagnostic slot/status"
+        ],
+        "unlistedNames": "Count only; no names, hashes or contents exported.",
+        "completeCentralDirectoryAccountedBy": "knownPublicEntryCount + unlistedEntryCount = totalEntryCount; duplicate/unsafe names reject the archive.",
+        "unreadMemberHashClaim": false
+      },
+      "projections": {
+        "common": {
+          "strictValidation": "No recursive copying. Project only enumerated fields with bounded primitives/arrays, exact source identities and listed enums. Free message, stack, error, args, command, cwd, environment, stdout/stderr and their digests are never copied.",
+          "slotStatuses": [
+            "PRESENT_PROJECTED",
+            "MISSING_FROM_PARTIAL_ARTIFACT",
+            "TOO_LARGE_FOR_DIAGNOSTIC",
+            "SCHEMA_REJECTED"
+          ],
+          "unknownStatus": "SCHEMA_REJECTED without original value.",
+          "hashes": "Only hashes of complete read source members, computed after the whole ZIP binding; no digest of a free diagnostic field."
+        },
+        "caller-stage": {
+          "fields": [
+            "status",
+            "stage",
+            "durationMs",
+            "source",
+            "qualification"
+          ],
+          "statuses": [
+            "RUNNING",
+            "FAIL",
+            "ADMITTED",
+            "PASS",
+            "READ_ONLY_CANONICAL_CONTROLS_PASS",
+            "RESTORED_AND_VERIFIED",
+            "RESTORED",
+            "PUBLICATION_MATCHES",
+            "PUBLISHED_CHECKS_PASS"
+          ],
+          "stages": [
+            "prepare",
+            "reader",
+            "b9",
+            "restore-b9",
+            "b10",
+            "restore-b10",
+            "publication-before",
+            "published",
+            "publication-after"
+          ],
+          "message": "Omitted; optional closed source-message classification only."
+        },
+        "caller-failure": {
+          "fields": [
+            "status",
+            "stage",
+            "durationMs",
+            "source",
+            "qualification"
+          ],
+          "statuses": [
+            "FAIL"
+          ],
+          "stages": [
+            "prepare",
+            "reader",
+            "b9",
+            "restore-b9",
+            "b10",
+            "restore-b10",
+            "publication-before",
+            "published",
+            "publication-after"
+          ]
+        },
+        "caller-restoration": {
+          "fields": [
+            "status",
+            "stage",
+            "durationMs",
+            "independentNodeProcess",
+            "ownedWorkRemoved",
+            "removedOnlyJournalOwnedDirectory",
+            "mayProceedToB10",
+            "b9IntegralVerdictUnchanged",
+            "noJournalIsNotAccepted"
+          ],
+          "nested": "At most restoration.status and originalCheckout.status; no recursive state or message."
+        },
+        "caller-summary": {
+          "fields": [
+            "status",
+            "source",
+            "tree",
+            "base",
+            "qualification",
+            "run",
+            "attempt",
+            "requirements",
+            "publishedCheckStatus",
+            "canonicalReaderStatus",
+            "integralB11",
+            "globalQualificationDeclared",
+            "fullColdGateRun",
+            "installedFormatsGateRun",
+            "failedFullGuardCannotBeConvertedByScopedEvidenceOrRestoration",
+            "privateLogsValuesOrDigestsReemitted"
+          ],
+          "requirements": [
+            "admission",
+            "integralB9",
+            "independentB9Restoration",
+            "B10",
+            "independentB10Restoration",
+            "existingRunCanonicalControls",
+            "publishedChecks",
+            "publicationBeforeAndAfter",
+            "finalSourceUnchanged"
+          ],
+          "requirementsType": "Booleans only.",
+          "statuses": [
+            "FAIL_OR_INCOMPLETE",
+            "OPERATIONAL_CHECKS_PASS_PENDING_ROOT_REVIEW"
+          ],
+          "nestedOmitted": [
+            "stages",
+            "sourceFailure",
+            "fullGuard",
+            "scopedB9Evidence"
+          ]
+        },
+        "canonical-reader": {
+          "format": 1,
+          "statuses": [
+            "RUNNING",
+            "FAIL",
+            "READ_ONLY_CANONICAL_CONTROLS_PASS",
+            "READ_COMPLETE_WITH_TEST_FAILURE_PRESERVED"
+          ],
+          "flagsFalse": [
+            "testsRerun",
+            "rawLogsRetained",
+            "privateValuesAndDigestsRetained",
+            "publicQualificationReceiptsAdmittedByThisReader",
+            "productQualificationDeclared"
+          ],
+          "failureFields": [
+            "request",
+            "stage",
+            "kind",
+            "privateValuesAndDigestsRetained",
+            "privateCache.created",
+            "privateCache.removed"
+          ],
+          "requests": [
+            "B5-B7",
+            "B8"
+          ],
+          "stages": [
+            "run metadata",
+            "source identity",
+            "canonical job selection",
+            "canonical log evidence",
+            "canonical control acceptance"
+          ],
+          "kinds": [
+            "NONCE_CARDINALITY",
+            "VERDICT_CARDINALITY",
+            "NONPASS_VERDICT",
+            "ADMISSION_REJECTED"
+          ],
+          "observationFields": [
+            "request",
+            "status",
+            "successfulTests",
+            "testConclusion",
+            "declaredCaseCount",
+            "controls.required",
+            "controls.verdict",
+            "logs.privateCache.created",
+            "logs.privateCache.removed"
+          ],
+          "verdicts": [
+            "pass",
+            "not applicable"
+          ],
+          "limit": 2,
+          "interpretation": "canonical log evidence/ADMISSION_REJECTED is before controlVerdict. Do not classify it as a negative canonical verdict."
+        },
+        "b9-failure": {
+          "fields": [
+            "phase",
+            "time"
+          ],
+          "phases": [
+            "source-admission",
+            "frozen-preimage-and-composed-baseline",
+            "generated-source-provenance",
+            "composed-baseline-boundary",
+            "composed-baseline-graph",
+            "real-freeze-graph",
+            "candidate-physical-and-projected-graph",
+            "self-edge-comparator-controls",
+            "reject-core-value-product",
+            "reject-core-type-product",
+            "reject-core-dev-product",
+            "reject-product-private-core",
+            "accept-public-core-1",
+            "accept-public-core-2",
+            "accept-public-core-3",
+            "accept-public-core-4",
+            "accept-public-core-5",
+            "accept-public-core-6",
+            "accept-public-core-7",
+            "accept-public-core-8",
+            "generic-guard-real-admission",
+            "whole-tracked-reader-inventory",
+            "canonical-boundaries-and-guards",
+            "final-clean-candidate-verification",
+            "qualification",
+            "final-restoration",
+            "final-deadline",
+            "final-completeness",
+            "final-environment",
+            "full-gate-receipt",
+            "restore:candidate",
+            "restore:composed-baseline",
+            "restore:real-freeze",
+            "restore:controls",
+            "restore:original"
+          ],
+          "message": "Closed source-message classification only."
+        },
+        "b9-summary": {
+          "fields": [
+            "format",
+            "status",
+            "source",
+            "tree",
+            "freeze",
+            "base",
+            "durationMs",
+            "originalCheckoutWritten",
+            "referenceOrOriginalIndexMutation",
+            "readersRequireSemanticClassification"
+          ],
+          "caseProjection": [
+            "name",
+            "status",
+            "durationMs"
+          ],
+          "caseNames": [
+            "source-admission",
+            "frozen-preimage-and-composed-baseline",
+            "generated-source-provenance",
+            "composed-baseline-boundary",
+            "composed-baseline-graph",
+            "real-freeze-graph",
+            "candidate-physical-and-projected-graph",
+            "self-edge-comparator-controls",
+            "reject-core-value-product",
+            "reject-core-type-product",
+            "reject-core-dev-product",
+            "reject-product-private-core",
+            "accept-public-core-1",
+            "accept-public-core-2",
+            "accept-public-core-3",
+            "accept-public-core-4",
+            "accept-public-core-5",
+            "accept-public-core-6",
+            "accept-public-core-7",
+            "accept-public-core-8",
+            "generic-guard-real-admission",
+            "whole-tracked-reader-inventory",
+            "canonical-boundaries-and-guards",
+            "final-clean-candidate-verification"
+          ],
+          "caseLimit": 24,
+          "scopedProjection": [
+            "status",
+            "requiredCount",
+            "observedCount",
+            "restorationStatus"
+          ],
+          "fullGateProjection": [
+            "status",
+            "requiredForIntegralB9",
+            "approvalsInjectedByHelper"
+          ],
+          "restorationProjection": [
+            "status"
+          ],
+          "error": "Closed source-message classification only; omit all graph results, raw reports and free errors."
+        },
+        "b9-cases": {
+          "format": "NDJSON",
+          "fields": [
+            "name",
+            "status",
+            "durationMs"
+          ],
+          "caseNames": [
+            "source-admission",
+            "frozen-preimage-and-composed-baseline",
+            "generated-source-provenance",
+            "composed-baseline-boundary",
+            "composed-baseline-graph",
+            "real-freeze-graph",
+            "candidate-physical-and-projected-graph",
+            "self-edge-comparator-controls",
+            "reject-core-value-product",
+            "reject-core-type-product",
+            "reject-core-dev-product",
+            "reject-product-private-core",
+            "accept-public-core-1",
+            "accept-public-core-2",
+            "accept-public-core-3",
+            "accept-public-core-4",
+            "accept-public-core-5",
+            "accept-public-core-6",
+            "accept-public-core-7",
+            "accept-public-core-8",
+            "generic-guard-real-admission",
+            "whole-tracked-reader-inventory",
+            "canonical-boundaries-and-guards",
+            "final-clean-candidate-verification"
+          ],
+          "limit": 24,
+          "error": "Closed source-message classification only.",
+          "result": "Entirely omitted."
+        },
+        "b9-commands": {
+          "format": "NDJSON",
+          "fields": [
+            "sequence",
+            "durationMs",
+            "exitCode",
+            "signal",
+            "stdoutBytes",
+            "stderrBytes"
+          ],
+          "executableClass": [
+            "git",
+            "bun",
+            "node",
+            "timeout",
+            "other"
+          ],
+          "executableValue": "Do not export the original path.",
+          "maxRecords": 2048,
+          "argsAndErrors": "Omitted."
+        },
+        "b9-gates": {
+          "fields": [
+            "boundary present boolean",
+            "boundary.code if integer",
+            "guard.code if integer"
+          ],
+          "report": "Omitted entirely; no approval inferred."
+        },
+        "b9-restoration": {
+          "fields": [
+            "status",
+            "originalCheckoutWritten"
+          ],
+          "statuses": [
+            "RESTORED_AND_VERIFIED",
+            "RESTORATION_FAILED"
+          ],
+          "resultFields": [
+            "label",
+            "restored",
+            "filesVerified",
+            "originalCheckout",
+            "written"
+          ],
+          "labels": [
+            "candidate",
+            "composed-baseline",
+            "real-freeze",
+            "controls",
+            "original checkout"
+          ],
+          "failureFields": [
+            "label"
+          ],
+          "failureError": "Closed source-message classification only."
+        },
+        "b10-failure": {
+          "fields": [
+            "stage",
+            "at"
+          ],
+          "stages": [
+            "admission",
+            "baseline",
+            "existing-skill-comment",
+            "semantic-pin",
+            "catalog-source-comment",
+            "new-valid-skill",
+            "existing-skill-comment-restore",
+            "semantic-pin-restore",
+            "catalog-source-comment-restore",
+            "new-valid-skill-restore",
+            "final-restoration",
+            "independent-restore"
+          ],
+          "message": "Closed source-message classification and bounded public helper source frames only."
+        },
+        "b10-summary": {
+          "fields": [
+            "format",
+            "status",
+            "sourceCommit",
+            "sourceTree",
+            "freeze",
+            "actualHead",
+            "commandCount",
+            "seconds",
+            "inheritedEnvironmentUnchanged",
+            "noTestsExecutedUnderMutation",
+            "sourceRestorationVerified",
+            "referencesAndOriginalIndexVerified"
+          ],
+          "cases": [
+            "id",
+            "status"
+          ],
+          "caseNames": [
+            "existing-skill-comment",
+            "semantic-pin",
+            "catalog-source-comment",
+            "new-valid-skill"
+          ],
+          "firstFailure": "Use the b10-failure projector.",
+          "finalRestoration": "Use the b10-restoration projector; no recursive raw state."
+        },
+        "b10-cases": {
+          "fields": [
+            "id",
+            "status"
+          ],
+          "caseNames": [
+            "existing-skill-comment",
+            "semantic-pin",
+            "catalog-source-comment",
+            "new-valid-skill"
+          ],
+          "maxRecords": 4,
+          "optionalStale": [
+            "status",
+            "rejectedAsStale"
+          ],
+          "otherFields": "Omitted."
+        },
+        "b10-commands": {
+          "fields": [
+            "name",
+            "deadlineSeconds",
+            "exitCode",
+            "signal",
+            "stdoutBytes",
+            "stderrBytes",
+            "inheritedEnvironmentUnchanged"
+          ],
+          "names": [
+            "baseline-dependency-fingerprint",
+            "baseline-generation-check",
+            "baseline-source-metadata",
+            "baseline-tree",
+            "baseline-turbo",
+            "catalog-source-comment-input-blob-0",
+            "catalog-source-comment-input-blob-1",
+            "catalog-source-comment-input-blob-2",
+            "catalog-source-comment-input-blob-3",
+            "catalog-source-comment-input-blob-4",
+            "catalog-source-comment-input-dependencies",
+            "catalog-source-comment-input-index-0",
+            "catalog-source-comment-input-index-1",
+            "catalog-source-comment-input-index-2",
+            "catalog-source-comment-input-index-3",
+            "catalog-source-comment-input-index-4",
+            "catalog-source-comment-input-metadata",
+            "catalog-source-comment-input-tree",
+            "catalog-source-comment-input-turbo",
+            "catalog-source-comment-render",
+            "catalog-source-comment-rendered-blob-0",
+            "catalog-source-comment-rendered-blob-1",
+            "catalog-source-comment-rendered-blob-2",
+            "catalog-source-comment-rendered-blob-3",
+            "catalog-source-comment-rendered-blob-4",
+            "catalog-source-comment-rendered-check",
+            "catalog-source-comment-rendered-dependencies",
+            "catalog-source-comment-rendered-index-0",
+            "catalog-source-comment-rendered-index-1",
+            "catalog-source-comment-rendered-index-2",
+            "catalog-source-comment-rendered-index-3",
+            "catalog-source-comment-rendered-index-4",
+            "catalog-source-comment-rendered-metadata",
+            "catalog-source-comment-rendered-tree",
+            "catalog-source-comment-rendered-turbo",
+            "catalog-source-comment-restored-blob-0",
+            "catalog-source-comment-restored-blob-1",
+            "catalog-source-comment-restored-blob-2",
+            "catalog-source-comment-restored-blob-3",
+            "catalog-source-comment-restored-blob-4",
+            "catalog-source-comment-restored-check",
+            "catalog-source-comment-restored-dependencies",
+            "catalog-source-comment-restored-index-0",
+            "catalog-source-comment-restored-index-1",
+            "catalog-source-comment-restored-index-2",
+            "catalog-source-comment-restored-index-3",
+            "catalog-source-comment-restored-index-4",
+            "catalog-source-comment-restored-metadata",
+            "catalog-source-comment-restored-tree",
+            "catalog-source-comment-restored-turbo",
+            "catalog-source-comment-stale-check",
+            "existing-skill-comment-input-blob-0",
+            "existing-skill-comment-input-blob-1",
+            "existing-skill-comment-input-blob-2",
+            "existing-skill-comment-input-blob-3",
+            "existing-skill-comment-input-blob-4",
+            "existing-skill-comment-input-dependencies",
+            "existing-skill-comment-input-index-0",
+            "existing-skill-comment-input-index-1",
+            "existing-skill-comment-input-index-2",
+            "existing-skill-comment-input-index-3",
+            "existing-skill-comment-input-index-4",
+            "existing-skill-comment-input-metadata",
+            "existing-skill-comment-input-tree",
+            "existing-skill-comment-input-turbo",
+            "existing-skill-comment-render",
+            "existing-skill-comment-rendered-blob-0",
+            "existing-skill-comment-rendered-blob-1",
+            "existing-skill-comment-rendered-blob-2",
+            "existing-skill-comment-rendered-blob-3",
+            "existing-skill-comment-rendered-blob-4",
+            "existing-skill-comment-rendered-check",
+            "existing-skill-comment-rendered-dependencies",
+            "existing-skill-comment-rendered-index-0",
+            "existing-skill-comment-rendered-index-1",
+            "existing-skill-comment-rendered-index-2",
+            "existing-skill-comment-rendered-index-3",
+            "existing-skill-comment-rendered-index-4",
+            "existing-skill-comment-rendered-metadata",
+            "existing-skill-comment-rendered-tree",
+            "existing-skill-comment-rendered-turbo",
+            "existing-skill-comment-restored-blob-0",
+            "existing-skill-comment-restored-blob-1",
+            "existing-skill-comment-restored-blob-2",
+            "existing-skill-comment-restored-blob-3",
+            "existing-skill-comment-restored-blob-4",
+            "existing-skill-comment-restored-check",
+            "existing-skill-comment-restored-dependencies",
+            "existing-skill-comment-restored-index-0",
+            "existing-skill-comment-restored-index-1",
+            "existing-skill-comment-restored-index-2",
+            "existing-skill-comment-restored-index-3",
+            "existing-skill-comment-restored-index-4",
+            "existing-skill-comment-restored-metadata",
+            "existing-skill-comment-restored-tree",
+            "existing-skill-comment-restored-turbo",
+            "existing-skill-comment-stale-check",
+            "new-valid-skill-input-blob-0",
+            "new-valid-skill-input-blob-1",
+            "new-valid-skill-input-blob-2",
+            "new-valid-skill-input-blob-3",
+            "new-valid-skill-input-blob-4",
+            "new-valid-skill-input-dependencies",
+            "new-valid-skill-input-index-0",
+            "new-valid-skill-input-index-1",
+            "new-valid-skill-input-index-2",
+            "new-valid-skill-input-index-3",
+            "new-valid-skill-input-index-4",
+            "new-valid-skill-input-metadata",
+            "new-valid-skill-input-tree",
+            "new-valid-skill-input-turbo",
+            "new-valid-skill-render",
+            "new-valid-skill-rendered-blob-0",
+            "new-valid-skill-rendered-blob-1",
+            "new-valid-skill-rendered-blob-2",
+            "new-valid-skill-rendered-blob-3",
+            "new-valid-skill-rendered-blob-4",
+            "new-valid-skill-rendered-check",
+            "new-valid-skill-rendered-dependencies",
+            "new-valid-skill-rendered-index-0",
+            "new-valid-skill-rendered-index-1",
+            "new-valid-skill-rendered-index-2",
+            "new-valid-skill-rendered-index-3",
+            "new-valid-skill-rendered-index-4",
+            "new-valid-skill-rendered-metadata",
+            "new-valid-skill-rendered-tree",
+            "new-valid-skill-rendered-turbo",
+            "new-valid-skill-restored-blob-0",
+            "new-valid-skill-restored-blob-1",
+            "new-valid-skill-restored-blob-2",
+            "new-valid-skill-restored-blob-3",
+            "new-valid-skill-restored-blob-4",
+            "new-valid-skill-restored-check",
+            "new-valid-skill-restored-dependencies",
+            "new-valid-skill-restored-index-0",
+            "new-valid-skill-restored-index-1",
+            "new-valid-skill-restored-index-2",
+            "new-valid-skill-restored-index-3",
+            "new-valid-skill-restored-index-4",
+            "new-valid-skill-restored-metadata",
+            "new-valid-skill-restored-tree",
+            "new-valid-skill-restored-turbo",
+            "new-valid-skill-stale-check",
+            "node-version",
+            "python-version",
+            "semantic-pin-input-blob-0",
+            "semantic-pin-input-blob-1",
+            "semantic-pin-input-blob-2",
+            "semantic-pin-input-blob-3",
+            "semantic-pin-input-blob-4",
+            "semantic-pin-input-dependencies",
+            "semantic-pin-input-index-0",
+            "semantic-pin-input-index-1",
+            "semantic-pin-input-index-2",
+            "semantic-pin-input-index-3",
+            "semantic-pin-input-index-4",
+            "semantic-pin-input-metadata",
+            "semantic-pin-input-tree",
+            "semantic-pin-input-turbo",
+            "semantic-pin-render",
+            "semantic-pin-rendered-blob-0",
+            "semantic-pin-rendered-blob-1",
+            "semantic-pin-rendered-blob-2",
+            "semantic-pin-rendered-blob-3",
+            "semantic-pin-rendered-blob-4",
+            "semantic-pin-rendered-check",
+            "semantic-pin-rendered-dependencies",
+            "semantic-pin-rendered-index-0",
+            "semantic-pin-rendered-index-1",
+            "semantic-pin-rendered-index-2",
+            "semantic-pin-rendered-index-3",
+            "semantic-pin-rendered-index-4",
+            "semantic-pin-rendered-metadata",
+            "semantic-pin-rendered-tree",
+            "semantic-pin-rendered-turbo",
+            "semantic-pin-restored-blob-0",
+            "semantic-pin-restored-blob-1",
+            "semantic-pin-restored-blob-2",
+            "semantic-pin-restored-blob-3",
+            "semantic-pin-restored-blob-4",
+            "semantic-pin-restored-check",
+            "semantic-pin-restored-dependencies",
+            "semantic-pin-restored-index-0",
+            "semantic-pin-restored-index-1",
+            "semantic-pin-restored-index-2",
+            "semantic-pin-restored-index-3",
+            "semantic-pin-restored-index-4",
+            "semantic-pin-restored-metadata",
+            "semantic-pin-restored-tree",
+            "semantic-pin-restored-turbo",
+            "semantic-pin-stale-check",
+            "turbo-version"
+          ],
+          "maxRecords": 512,
+          "omit": [
+            "command",
+            "cwd",
+            "environmentOverrides",
+            "error",
+            "sanitisedStdoutSha256",
+            "sanitisedStderrSha256",
+            "all raw streams"
+          ]
+        },
+        "b10-physical-phases": {
+          "fields": [
+            "name",
+            "trackedFiles",
+            "preservedGitMetadataAndIndex"
+          ],
+          "names": [
+            "baseline",
+            "existing-skill-comment-before-render",
+            "existing-skill-comment-rendered",
+            "existing-skill-comment-restored",
+            "semantic-pin-before-render",
+            "semantic-pin-rendered",
+            "semantic-pin-restored",
+            "catalog-source-comment-before-render",
+            "catalog-source-comment-rendered",
+            "catalog-source-comment-restored",
+            "new-valid-skill-before-render",
+            "new-valid-skill-rendered",
+            "new-valid-skill-restored"
+          ],
+          "changedTracked": "Count and paths only if inside the exact existingInputs/outputs/newSkill path allowlist already frozen in helper CONFIG; otherwise omit unknown values and reject that projection.",
+          "status": "Raw Git status omitted."
+        },
+        "b10-restoration": {
+          "fields": [
+            "status",
+            "binding",
+            "trackedFiles",
+            "head",
+            "tree",
+            "originalIndexBytesAndMode",
+            "referencesUnchanged",
+            "statusRestored",
+            "newSkillAbsent"
+          ],
+          "statuses": [
+            "RESTORED"
+          ],
+          "failureDoesNotBecomePass": true
+        }
+      },
+      "phaseBudgetMs": 180000,
+      "metadataBudgetMs": 45000,
+      "downloadBudgetMs": 90000,
+      "zipAndJsonBudgetMs": 30000,
+      "outcomes": "Recover only available bounded diagnostic fields. The operational run remains FAILURE; B11/publication steps were API-observed skipped. Missing artifacts cannot be used to decide cleanup or any stage result."
+    }
+  ],
+  "messageClassification": {
+    "sourceMessageCatalog": [
+      {
+        "sourceFile": "toolkit-product-controls.mjs",
+        "sourceBlob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+        "columns": [
+          "code",
+          "sourceLine",
+          "literal"
+        ],
+        "rows": [
+          [
+            "CALLER_LITERAL_001",
+            287,
+            "Source pin mismatch: "
+          ],
+          [
+            "CALLER_LITERAL_002",
+            293,
+            "Qualification payload mismatch: "
+          ],
+          [
+            "CALLER_LITERAL_003",
+            297,
+            "Caller identity is absent from bundle"
+          ],
+          [
+            "CALLER_LITERAL_004",
+            299,
+            "Caller payload changed"
+          ],
+          [
+            "CALLER_LITERAL_005",
+            308,
+            "Inherited Git override"
+          ],
+          [
+            "CALLER_LITERAL_006",
+            310,
+            "Invalid qualification commit"
+          ],
+          [
+            "CALLER_LITERAL_007",
+            314,
+            "Q must be the single child of P"
+          ],
+          [
+            "CALLER_LITERAL_008",
+            317,
+            "Checkout observed a different live base"
+          ],
+          [
+            "CALLER_LITERAL_009",
+            321,
+            "Only the reviewed operational workflow may differ"
+          ],
+          [
+            "CALLER_LITERAL_010",
+            322,
+            "Workflow must be absent in P"
+          ],
+          [
+            "CALLER_LITERAL_011",
+            326,
+            "Qualification checkout must be clean"
+          ],
+          [
+            "CALLER_LITERAL_012",
+            345,
+            "Caller source baseline was not recorded"
+          ],
+          [
+            "CALLER_LITERAL_013",
+            346,
+            "Checkout metadata or original index changed"
+          ],
+          [
+            "CALLER_LITERAL_014",
+            349,
+            "Complete physical tracked source changed"
+          ],
+          [
+            "CALLER_LITERAL_015",
+            356,
+            "Required completed stage is absent: "
+          ],
+          [
+            "CALLER_LITERAL_016",
+            360,
+            "Evidence stage directory already exists"
+          ],
+          [
+            "CALLER_LITERAL_017",
+            364,
+            "Actual Bun version differs"
+          ],
+          [
+            "CALLER_LITERAL_018",
+            366,
+            "Actual installed Node major differs"
+          ],
+          [
+            "CALLER_LITERAL_019",
+            379,
+            "Missing B9 restore journal; B10 is prohibited"
+          ],
+          [
+            "CALLER_LITERAL_020",
+            382,
+            "B9 independent restore is not a complete proof"
+          ],
+          [
+            "CALLER_LITERAL_021",
+            392,
+            "Only the verified helper-owned work must be removed"
+          ],
+          [
+            "CALLER_LITERAL_022",
+            410,
+            "Missing B10 restore journal is not a restoration proof"
+          ],
+          [
+            "CALLER_LITERAL_023",
+            413,
+            "B10 independent restore did not verify the exact source"
+          ],
+          [
+            "CALLER_LITERAL_024",
+            431,
+            "Published candidate advanced or differs"
+          ],
+          [
+            "CALLER_LITERAL_025",
+            440,
+            "Published-check total deadline"
+          ],
+          [
+            "CALLER_LITERAL_026",
+            447,
+            "Published check failed: "
+          ],
+          [
+            "CALLER_LITERAL_027",
+            448,
+            "Published-check total deadline after command"
+          ],
+          [
+            "CALLER_LITERAL_028",
+            461,
+            "Published input population differs"
+          ],
+          [
+            "CALLER_LITERAL_029",
+            467,
+            "Published-check total deadline after source restoration and provenance validation"
+          ],
+          [
+            "CALLER_LITERAL_030",
+            469,
+            "Only the admitted operational workflow"
+          ],
+          [
+            "CALLER_LITERAL_031",
+            493,
+            "Unknown operational stage"
+          ],
+          [
+            "CALLER_LITERAL_032",
+            494,
+            "A stage must not overwrite an earlier attempt"
+          ],
+          [
+            "CALLER_LITERAL_033",
+            500,
+            "TOOLKIT_CONTROLS_STAGE "
+          ],
+          [
+            "CALLER_LITERAL_034",
+            516,
+            "Evidence symlinks are forbidden"
+          ],
+          [
+            "CALLER_LITERAL_035",
+            530,
+            "Public evidence is not canonical UTF-8"
+          ],
+          [
+            "CALLER_LITERAL_036",
+            534,
+            "Evidence still contains a private environment field"
+          ],
+          [
+            "CALLER_LITERAL_037",
+            535,
+            "Evidence still contains a private value"
+          ],
+          [
+            "CALLER_LITERAL_038",
+            536,
+            "Public transport population exceeds the reviewed bound; no truncation is allowed"
+          ],
+          [
+            "CALLER_LITERAL_039",
+            550,
+            "FRANGONILDO_TOOLKIT_CONTROLS "
+          ],
+          [
+            "CALLER_LITERAL_040",
+            596,
+            "Operational qualification remains failed or incomplete; independent scoped results are preserved"
+          ],
+          [
+            "CALLER_LITERAL_041",
+            599,
+            "One fixed operational stage argument is required"
+          ]
+        ]
+      },
+      {
+        "sourceFile": "toolkit-product-b9.mjs",
+        "sourceBlob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+        "columns": [
+          "code",
+          "sourceLine",
+          "literal"
+        ],
+        "rows": [
+          [
+            "B9_LITERAL_001",
+            66,
+            "B9 overall deadline before command"
+          ],
+          [
+            "B9_LITERAL_002",
+            67,
+            "Inherited environment changed"
+          ],
+          [
+            "B9_LITERAL_003",
+            81,
+            "Command failed: "
+          ],
+          [
+            "B9_LITERAL_004",
+            82,
+            "Command changed inherited environment"
+          ],
+          [
+            "B9_LITERAL_005",
+            83,
+            "B9 overall deadline after command"
+          ],
+          [
+            "B9_LITERAL_006",
+            92,
+            "Malformed or unsafe Git tree row"
+          ],
+          [
+            "B9_LITERAL_007",
+            94,
+            "Unsupported Git tree entry: "
+          ],
+          [
+            "B9_LITERAL_008",
+            97,
+            "Duplicate Git tree paths"
+          ],
+          [
+            "B9_LITERAL_009",
+            103,
+            "Invalid object request"
+          ],
+          [
+            "B9_LITERAL_010",
+            108,
+            "Missing cat-file header"
+          ],
+          [
+            "B9_LITERAL_011",
+            110,
+            "Unexpected cat-file object"
+          ],
+          [
+            "B9_LITERAL_012",
+            112,
+            "Truncated Git blob"
+          ],
+          [
+            "B9_LITERAL_013",
+            114,
+            "Git object content hash mismatch"
+          ],
+          [
+            "B9_LITERAL_014",
+            117,
+            "Unexpected trailing Git batch output"
+          ],
+          [
+            "B9_LITERAL_015",
+            121,
+            "Unsafe repository path"
+          ],
+          [
+            "B9_LITERAL_016",
+            124,
+            "Repository path escaped root"
+          ],
+          [
+            "B9_LITERAL_017",
+            125,
+            "Symlinked ancestor: "
+          ],
+          [
+            "B9_LITERAL_018",
+            133,
+            "Physical kind differs: "
+          ],
+          [
+            "B9_LITERAL_019",
+            134,
+            "Physical executable bit differs: "
+          ],
+          [
+            "B9_LITERAL_020",
+            137,
+            "Physical length differs: "
+          ],
+          [
+            "B9_LITERAL_021",
+            167,
+            "Physical Git blob differs: "
+          ],
+          [
+            "B9_LITERAL_022",
+            198,
+            "Refusing to replace a non-file: "
+          ],
+          [
+            "B9_LITERAL_023",
+            201,
+            "Only blob entries can be overlaid"
+          ],
+          [
+            "B9_LITERAL_024",
+            202,
+            "Restoration blob mismatch: "
+          ],
+          [
+            "B9_LITERAL_025",
+            205,
+            "Unsupported restored mode"
+          ],
+          [
+            "B9_LITERAL_026",
+            231,
+            "Restore journal belongs to another checkout"
+          ],
+          [
+            "B9_LITERAL_027",
+            233,
+            "Restore paths escaped runner temporary storage"
+          ],
+          [
+            "B9_LITERAL_028",
+            237,
+            "Clone path changed"
+          ],
+          [
+            "B9_LITERAL_029",
+            251,
+            "B9 restoration or immutable-source verification failed; see first-failure.json"
+          ],
+          [
+            "B9_LITERAL_030",
+            308,
+            "Rename normalization is not bijective"
+          ],
+          [
+            "B9_LITERAL_031",
+            318,
+            "New or enlarged SCC in "
+          ],
+          [
+            "B9_LITERAL_032",
+            322,
+            "Generated source entered a physical cycle in "
+          ],
+          [
+            "B9_LITERAL_033",
+            323,
+            "Physical cycle collapsed under source projection in "
+          ],
+          [
+            "B9_LITERAL_034",
+            328,
+            "New self-edge in "
+          ],
+          [
+            "B9_LITERAL_035",
+            335,
+            "Candidate Core reaches Toolkit in "
+          ],
+          [
+            "B9_LITERAL_036",
+            342,
+            "Physical generated-source self-edge: "
+          ],
+          [
+            "B9_LITERAL_037",
+            344,
+            "Physical generated-source cycle: "
+          ],
+          [
+            "B9_LITERAL_038",
+            345,
+            "Non-bijective physical SCC projection"
+          ],
+          [
+            "B9_LITERAL_039",
+            366,
+            "Generated source has an indeterminate loader"
+          ],
+          [
+            "B9_LITERAL_040",
+            367,
+            "New Core indeterminate loader: "
+          ],
+          [
+            "B9_LITERAL_041",
+            368,
+            "Changed Core source retains an unproved computed loader: "
+          ],
+          [
+            "B9_LITERAL_042",
+            371,
+            "P with the explicit B overlay inverted; not a published commit"
+          ],
+          [
+            "B9_LITERAL_043",
+            392,
+            "Comparator positive was incomplete"
+          ],
+          [
+            "B9_LITERAL_044",
+            398,
+            "Comparator negative did not reject for the expected reason: "
+          ],
+          [
+            "B9_LITERAL_045",
+            405,
+            "New self-edge in primary.file.value:"
+          ],
+          [
+            "B9_LITERAL_046",
+            408,
+            "Physical generated-source self-edge: primary.value:"
+          ],
+          [
+            "B9_LITERAL_047",
+            411,
+            "New self-edge in primary.package.value:"
+          ],
+          [
+            "B9_LITERAL_048",
+            412,
+            "Pure comparator controls only; these are not product measurements."
+          ],
+          [
+            "B9_LITERAL_049",
+            418,
+            "Wrong generated provenance producer"
+          ],
+          [
+            "B9_LITERAL_050",
+            419,
+            "Generated provenance Bun differs"
+          ],
+          [
+            "B9_LITERAL_051",
+            420,
+            "Missing generated provenance lists"
+          ],
+          [
+            "B9_LITERAL_052",
+            424,
+            "Duplicate provenance input"
+          ],
+          [
+            "B9_LITERAL_053",
+            425,
+            "Provenance input is not tracked: "
+          ],
+          [
+            "B9_LITERAL_054",
+            427,
+            "Stale provenance input "
+          ],
+          [
+            "B9_LITERAL_055",
+            432,
+            "Provenance output is not tracked"
+          ],
+          [
+            "B9_LITERAL_056",
+            434,
+            "Stale provenance output "
+          ],
+          [
+            "B9_LITERAL_057",
+            441,
+            "Unexpected provenance output population"
+          ],
+          [
+            "B9_LITERAL_058",
+            443,
+            "Declared source origin absent from generated provenance: "
+          ],
+          [
+            "B9_LITERAL_059",
+            444,
+            "Missing generated value closure"
+          ],
+          [
+            "B9_LITERAL_060",
+            445,
+            "Provenance value-closure file absent from input hashes"
+          ],
+          [
+            "B9_LITERAL_061",
+            447,
+            "Provenance edge source absent"
+          ],
+          [
+            "B9_LITERAL_062",
+            449,
+            "Provenance edge target absent"
+          ],
+          [
+            "B9_LITERAL_063",
+            454,
+            "All producer metadata binds current tracked bytes; source origins are not executable import edges."
+          ],
+          [
+            "B9_LITERAL_064",
+            457,
+            "Unsafe worker evidence label"
+          ],
+          [
+            "B9_LITERAL_065",
+            463,
+            "B9 worker failed: "
+          ],
+          [
+            "B9_LITERAL_066",
+            464,
+            "Unexpected worker result size"
+          ],
+          [
+            "B9_LITERAL_067",
+            468,
+            "Control introduced a parser failure"
+          ],
+          [
+            "B9_LITERAL_068",
+            470,
+            "Expected canonical "
+          ],
+          [
+            "B9_LITERAL_069",
+            474,
+            "Approved public dependency introduced a canonical violation"
+          ],
+          [
+            "B9_LITERAL_070",
+            475,
+            "Positive control scan was incomplete"
+          ],
+          [
+            "B9_LITERAL_071",
+            483,
+            "B9 requires real Bun on Linux"
+          ],
+          [
+            "B9_LITERAL_072",
+            484,
+            "B9 final source bindings are pending independent review"
+          ],
+          [
+            "B9_LITERAL_073",
+            485,
+            "B9 contains unbound source placeholders"
+          ],
+          [
+            "B9_LITERAL_074",
+            486,
+            "Caller source identity differs from reviewed config"
+          ],
+          [
+            "B9_LITERAL_075",
+            487,
+            "B9 requires the real repository CI run"
+          ],
+          [
+            "B9_LITERAL_076",
+            488,
+            "B9 workflow event/ref mismatch"
+          ],
+          [
+            "B9_LITERAL_077",
+            489,
+            "Inherited Git override is unsupported"
+          ],
+          [
+            "B9_LITERAL_078",
+            493,
+            "Evidence must be outside the checkout in RUNNER_TEMP"
+          ],
+          [
+            "B9_LITERAL_079",
+            494,
+            "Evidence directory must be fresh and empty"
+          ],
+          [
+            "B9_LITERAL_080",
+            496,
+            "Evidence path is not canonical"
+          ],
+          [
+            "B9_LITERAL_081",
+            497,
+            "B9 case allowlist differs"
+          ],
+          [
+            "B9_LITERAL_082",
+            500,
+            "B9 case is duplicated, omitted or outside the exact allowlist: "
+          ],
+          [
+            "B9_LITERAL_083",
+            501,
+            "B9 overall deadline exceeded"
+          ],
+          [
+            "B9_LITERAL_084",
+            505,
+            "B9 overall deadline after case"
+          ],
+          [
+            "B9_LITERAL_085",
+            523,
+            "Missing event commit"
+          ],
+          [
+            "B9_LITERAL_086",
+            525,
+            "Push payload differs from runtime identity"
+          ],
+          [
+            "B9_LITERAL_087",
+            527,
+            "Q is not a single child of P"
+          ],
+          [
+            "B9_LITERAL_088",
+            528,
+            "Unexpected qualification footprint"
+          ],
+          [
+            "B9_LITERAL_089",
+            530,
+            "Q has unexpected changes"
+          ],
+          [
+            "B9_LITERAL_090",
+            532,
+            "Checkout is neither exact P nor admitted Q"
+          ],
+          [
+            "B9_LITERAL_091",
+            533,
+            "Candidate tree mismatch"
+          ],
+          [
+            "B9_LITERAL_092",
+            534,
+            "Frozen preimage tree mismatch"
+          ],
+          [
+            "B9_LITERAL_093",
+            539,
+            "Original checkout must be clean"
+          ],
+          [
+            "B9_LITERAL_094",
+            540,
+            "Replacement refs are not admissible"
+          ],
+          [
+            "B9_LITERAL_095",
+            543,
+            "Duplicate source pin"
+          ],
+          [
+            "B9_LITERAL_096",
+            545,
+            "Missing pinned source"
+          ],
+          [
+            "B9_LITERAL_097",
+            547,
+            "Source pin drift: "
+          ],
+          [
+            "B9_LITERAL_098",
+            550,
+            "Worker source differs from reviewed config"
+          ],
+          [
+            "B9_LITERAL_099",
+            552,
+            "Resolver source differs"
+          ],
+          [
+            "B9_LITERAL_100",
+            555,
+            "Resolver is not byte-equivalent to canonical private function"
+          ],
+          [
+            "B9_LITERAL_101",
+            557,
+            "Frozen canonical checker missing"
+          ],
+          [
+            "B9_LITERAL_102",
+            560,
+            "Canonical resolver changed between freeze and P"
+          ],
+          [
+            "B9_LITERAL_103",
+            562,
+            "Unexpected Bun version"
+          ],
+          [
+            "B9_LITERAL_104",
+            565,
+            "Unexpected canonical TypeScript parser"
+          ],
+          [
+            "B9_LITERAL_105",
+            567,
+            "Expected installed Node 24.x"
+          ],
+          [
+            "B9_LITERAL_106",
+            589,
+            "Temporary clone identity mismatch"
+          ],
+          [
+            "B9_LITERAL_107",
+            590,
+            "Fresh clone is not clean"
+          ],
+          [
+            "B9_LITERAL_108",
+            609,
+            "Wrong inverse population"
+          ],
+          [
+            "B9_LITERAL_109",
+            610,
+            "Contract text is not product overlay"
+          ],
+          [
+            "B9_LITERAL_110",
+            611,
+            "Duplicate inverse paths"
+          ],
+          [
+            "B9_LITERAL_111",
+            612,
+            "Wrong existing-preimage population"
+          ],
+          [
+            "B9_LITERAL_112",
+            613,
+            "Wrong explicit rename population"
+          ],
+          [
+            "B9_LITERAL_113",
+            615,
+            "Rename is not bound to a frozen source/absence"
+          ],
+          [
+            "B9_LITERAL_114",
+            616,
+            "Rename did not remove its old physical source"
+          ],
+          [
+            "B9_LITERAL_115",
+            619,
+            "Skill rename changed bytes or mode"
+          ],
+          [
+            "B9_LITERAL_116",
+            626,
+            "Claimed frozen absence is false: "
+          ],
+          [
+            "B9_LITERAL_117",
+            628,
+            "Frozen preimage missing"
+          ],
+          [
+            "B9_LITERAL_118",
+            629,
+            "Frozen tree preimage drift: "
+          ],
+          [
+            "B9_LITERAL_119",
+            631,
+            "Frozen preimage content drift"
+          ],
+          [
+            "B9_LITERAL_120",
+            633,
+            "Real freeze clone differs from declared preimage"
+          ],
+          [
+            "B9_LITERAL_121",
+            646,
+            "Inverse overlay changed Git identity/index"
+          ],
+          [
+            "B9_LITERAL_122",
+            656,
+            "Canonical boundary gate rejected the explicit composed baseline"
+          ],
+          [
+            "B9_LITERAL_123",
+            661,
+            "P with B inverse overlay"
+          ],
+          [
+            "B9_LITERAL_124",
+            662,
+            "Baseline graph scan incomplete"
+          ],
+          [
+            "B9_LITERAL_125",
+            668,
+            "Frozen graph scan incomplete"
+          ],
+          [
+            "B9_LITERAL_126",
+            674,
+            "Candidate graph scan incomplete"
+          ],
+          [
+            "B9_LITERAL_127",
+            681,
+            "Differences between the real freeze and composed baseline include separately authorized intervening work; they are not attributed to the B cut."
+          ],
+          [
+            "B9_LITERAL_128",
+            700,
+            "Negative-control baseline has existing violations"
+          ],
+          [
+            "B9_LITERAL_129",
+            704,
+            "Control input mode differs"
+          ],
+          [
+            "B9_LITERAL_130",
+            707,
+            "Control did not change its one input"
+          ],
+          [
+            "B9_LITERAL_131",
+            713,
+            "Control altered Git identity/index"
+          ],
+          [
+            "B9_LITERAL_132",
+            715,
+            "Control changed more than its selected file"
+          ],
+          [
+            "B9_LITERAL_133",
+            748,
+            "Graph did not detect the injected Core edge"
+          ],
+          [
+            "B9_LITERAL_134",
+            749,
+            "Wrong negative edge was observed"
+          ],
+          [
+            "B9_LITERAL_135",
+            756,
+            "Dev-dependency negative already present"
+          ],
+          [
+            "B9_LITERAL_136",
+            761,
+            "Core development dependency negative"
+          ],
+          [
+            "B9_LITERAL_137",
+            762,
+            "Manifest graph did not reject exact Core dev edge"
+          ],
+          [
+            "B9_LITERAL_138",
+            763,
+            "Wrong manifest edge"
+          ],
+          [
+            "B9_LITERAL_139",
+            765,
+            "The manifest graph rejects this development dependency. The canonical import checker is recorded without attributing this rejection to it."
+          ],
+          [
+            "B9_LITERAL_140",
+            792,
+            "Owner's real preload configuration changed"
+          ],
+          [
+            "B9_LITERAL_141",
+            795,
+            "Real owner resolves a different generic guard"
+          ],
+          [
+            "B9_LITERAL_142",
+            801,
+            "Generic guard rejected real normal CI"
+          ],
+          [
+            "B9_LITERAL_143",
+            802,
+            "Normal CI did not execute exactly one marker body"
+          ],
+          [
+            "B9_LITERAL_144",
+            806,
+            "Generic guard did not reject missing CI"
+          ],
+          [
+            "B9_LITERAL_145",
+            807,
+            "Local test runs are disabled"
+          ],
+          [
+            "B9_LITERAL_146",
+            807,
+            "Negative guard failed for an unrelated reason or reached the body"
+          ],
+          [
+            "B9_LITERAL_147",
+            810,
+            "Only CI and owner-local override were removed in the fresh child."
+          ],
+          [
+            "B9_LITERAL_148",
+            811,
+            "Actual configured preload implementation and package resolution; explicit preload argument binds this isolated fixture."
+          ],
+          [
+            "B9_LITERAL_149",
+            827,
+            "Submodule contents are outside this repository tree."
+          ],
+          [
+            "B9_LITERAL_150",
+            832,
+            "Canonical boundary gate rejected clean P"
+          ],
+          [
+            "B9_LITERAL_151",
+            833,
+            "Canonical guard gate rejected clean P"
+          ],
+          [
+            "B9_LITERAL_152",
+            834,
+            "Canonical guards did not read the bound base"
+          ],
+          [
+            "B9_LITERAL_153",
+            842,
+            "Clean candidate has no passing canonical gate receipt"
+          ],
+          [
+            "B9_LITERAL_154",
+            855,
+            "B9 overall deadline exceeded including mandatory restoration"
+          ],
+          [
+            "B9_LITERAL_155",
+            860,
+            "B9 case population or mandatory restoration is incomplete"
+          ],
+          [
+            "B9_LITERAL_156",
+            880,
+            "Only this exact graph, control and reader evidence population was collected; this is not integral B9 approval."
+          ],
+          [
+            "B9_LITERAL_157",
+            895,
+            "Only canonical source readers/checkers and the isolated generic-guard fixture ran; no product test or build ran under a mutation."
+          ],
+          [
+            "B9_LITERAL_158",
+            899,
+            "B9 failed; first-failure.json and restoration receipts are preserved"
+          ],
+          [
+            "B9_LITERAL_159",
+            900,
+            "B9 cannot pass without complete restoration"
+          ]
+        ]
+      },
+      {
+        "sourceFile": "toolkit-product-b10.mjs",
+        "sourceBlob": "24160551834151616c6079c337218c0da67e0009",
+        "columns": [
+          "code",
+          "sourceLine",
+          "literal"
+        ],
+        "rows": [
+          [
+            "B10_LITERAL_001",
+            43,
+            "Path must be strictly inside its declared directory"
+          ],
+          [
+            "B10_LITERAL_002",
+            51,
+            "Evidence must be outside the checkout"
+          ],
+          [
+            "B10_LITERAL_003",
+            63,
+            "Git metadata command failed: "
+          ],
+          [
+            "B10_LITERAL_004",
+            73,
+            "Unmerged entry: "
+          ],
+          [
+            "B10_LITERAL_005",
+            74,
+            "Unsupported index mode: "
+          ],
+          [
+            "B10_LITERAL_006",
+            104,
+            "Expected symlink: "
+          ],
+          [
+            "B10_LITERAL_007",
+            110,
+            "Expected regular file: "
+          ],
+          [
+            "B10_LITERAL_008",
+            111,
+            "Symlink ancestor: "
+          ],
+          [
+            "B10_LITERAL_009",
+            118,
+            "File changed during snapshot: "
+          ],
+          [
+            "B10_LITERAL_010",
+            138,
+            "Pinned source changed: "
+          ],
+          [
+            "B10_LITERAL_011",
+            164,
+            "Product task dependencies"
+          ],
+          [
+            "B10_LITERAL_012",
+            165,
+            "Core task dependencies"
+          ],
+          [
+            "B10_LITERAL_013",
+            166,
+            "CLI task dependencies"
+          ],
+          [
+            "B10_LITERAL_014",
+            180,
+            "Actual task execution is forbidden"
+          ],
+          [
+            "B10_LITERAL_015",
+            182,
+            "Exact three test tasks"
+          ],
+          [
+            "B10_LITERAL_016",
+            195,
+            "Task arguments"
+          ],
+          [
+            "B10_LITERAL_017",
+            199,
+            "Run selection or environment mode changed"
+          ],
+          [
+            "B10_LITERAL_018",
+            200,
+            "Exogenous global inputs changed"
+          ],
+          [
+            "B10_LITERAL_019",
+            201,
+            "Task graph changed"
+          ],
+          [
+            "B10_LITERAL_020",
+            204,
+            "Unexpected global file input changed"
+          ],
+          [
+            "B10_LITERAL_021",
+            208,
+            "Task command, dependencies, definition or environment changed: "
+          ],
+          [
+            "B10_LITERAL_022",
+            210,
+            "Unexpected task input changed: "
+          ],
+          [
+            "B10_LITERAL_023",
+            212,
+            "Task hash was not restored: "
+          ],
+          [
+            "B10_LITERAL_024",
+            212,
+            "Task input map was not restored"
+          ],
+          [
+            "B10_LITERAL_025",
+            214,
+            "Global file map or derived dependency hash was not restored"
+          ],
+          [
+            "B10_LITERAL_026",
+            216,
+            "Existing skill must change its global input"
+          ],
+          [
+            "B10_LITERAL_027",
+            217,
+            "CLI explicit skill input did not change"
+          ],
+          [
+            "B10_LITERAL_028",
+            222,
+            "Required task did not invalidate: "
+          ],
+          [
+            "B10_LITERAL_029",
+            237,
+            "Restoration journal integrity"
+          ],
+          [
+            "B10_LITERAL_030",
+            241,
+            "Exact restore allowlist"
+          ],
+          [
+            "B10_LITERAL_031",
+            252,
+            "Refuse to restore through a replaced path"
+          ],
+          [
+            "B10_LITERAL_032",
+            256,
+            "Restored file identity"
+          ],
+          [
+            "B10_LITERAL_033",
+            273,
+            "All tracked bytes and modes must be restored"
+          ],
+          [
+            "B10_LITERAL_034",
+            274,
+            "HEAD, refs, index, status or untracked paths changed"
+          ],
+          [
+            "B10_LITERAL_035",
+            313,
+            "B10 overall deadline"
+          ],
+          [
+            "B10_LITERAL_036",
+            314,
+            "Inherited environment changed"
+          ],
+          [
+            "B10_LITERAL_037",
+            320,
+            "Command changed inherited environment"
+          ],
+          [
+            "B10_LITERAL_038",
+            338,
+            "Subprocess failed or exceeded deadline: "
+          ],
+          [
+            "B10_LITERAL_039",
+            339,
+            "Command failed: "
+          ],
+          [
+            "B10_LITERAL_040",
+            340,
+            "Invalid JSON response: "
+          ],
+          [
+            "B10_LITERAL_041",
+            341,
+            "B10 overall deadline after command: "
+          ],
+          [
+            "B10_LITERAL_042",
+            348,
+            "Exact tracked mutation footprint: "
+          ],
+          [
+            "B10_LITERAL_043",
+            352,
+            "Git metadata/index changed: "
+          ],
+          [
+            "B10_LITERAL_044",
+            353,
+            "Untracked path footprint: "
+          ],
+          [
+            "B10_LITERAL_045",
+            385,
+            "Stale generation check unexpectedly succeeded"
+          ],
+          [
+            "B10_LITERAL_046",
+            386,
+            "Stale check failed for another reason"
+          ],
+          [
+            "B10_LITERAL_047",
+            390,
+            "Check must not repair output"
+          ],
+          [
+            "B10_LITERAL_048",
+            401,
+            "Generator toolchain"
+          ],
+          [
+            "B10_LITERAL_049",
+            402,
+            "Actual provenance input digest"
+          ],
+          [
+            "B10_LITERAL_050",
+            403,
+            "Sorted provenance inputs"
+          ],
+          [
+            "B10_LITERAL_051",
+            405,
+            "Actual provenance record: "
+          ],
+          [
+            "B10_LITERAL_052",
+            406,
+            "Exact provenance code outputs"
+          ],
+          [
+            "B10_LITERAL_053",
+            411,
+            "Public Core resolver changed"
+          ],
+          [
+            "B10_LITERAL_054",
+            412,
+            "Entry skill values/order changed"
+          ],
+          [
+            "B10_LITERAL_055",
+            413,
+            "Runtime values changed"
+          ],
+          [
+            "B10_LITERAL_056",
+            415,
+            "Catalog key order"
+          ],
+          [
+            "B10_LITERAL_057",
+            422,
+            "Unrelated engine changed: "
+          ],
+          [
+            "B10_LITERAL_058",
+            423,
+            "Actual generated Core catalog values"
+          ],
+          [
+            "B10_LITERAL_059",
+            424,
+            "Comment/skill control changed engine values"
+          ],
+          [
+            "B10_LITERAL_060",
+            437,
+            "Actual navigation renderer did not react"
+          ],
+          [
+            "B10_LITERAL_061",
+            438,
+            "Temporary navigation addition must not silently repair the committed catalog"
+          ],
+          [
+            "B10_LITERAL_062",
+            440,
+            "Navigation should be unchanged for comments/pin data"
+          ],
+          [
+            "B10_LITERAL_063",
+            448,
+            "Exact navigation inventory reaction"
+          ],
+          [
+            "B10_LITERAL_064",
+            449,
+            "Committed navigation file changed"
+          ],
+          [
+            "B10_LITERAL_065",
+            450,
+            "Actual skill source bytes"
+          ],
+          [
+            "B10_LITERAL_066",
+            451,
+            "Actual valid skill nodes"
+          ],
+          [
+            "B10_LITERAL_067",
+            455,
+            "Canonical dependency fingerprint reaction"
+          ],
+          [
+            "B10_LITERAL_068",
+            456,
+            "Fingerprint must describe the same physical bytes"
+          ],
+          [
+            "B10_LITERAL_069",
+            461,
+            "Final source bindings require independent review before execution"
+          ],
+          [
+            "B10_LITERAL_070",
+            471,
+            "Caller must not override the real repository index"
+          ],
+          [
+            "B10_LITERAL_071",
+            476,
+            "Split indexes are outside this bounded witness"
+          ],
+          [
+            "B10_LITERAL_072",
+            479,
+            "Candidate must be clean"
+          ],
+          [
+            "B10_LITERAL_073",
+            480,
+            "Unexpected untracked candidate files"
+          ],
+          [
+            "B10_LITERAL_074",
+            481,
+            "Temporary skill directory must be absent"
+          ],
+          [
+            "B10_LITERAL_075",
+            482,
+            "Reuse of an earlier evidence directory is forbidden"
+          ],
+          [
+            "B10_LITERAL_076",
+            489,
+            "Canonical Node major version"
+          ],
+          [
+            "B10_LITERAL_077",
+            497,
+            "Physical source differs from index: "
+          ],
+          [
+            "B10_LITERAL_078",
+            498,
+            "Git executable mode: "
+          ],
+          [
+            "B10_LITERAL_079",
+            501,
+            "Admission changed repository state"
+          ],
+          [
+            "B10_LITERAL_080",
+            522,
+            "Only Git metadata and actual source/navigation probe subprocesses"
+          ],
+          [
+            "B10_LITERAL_081",
+            527,
+            "Baseline metadata tree must be the actual checked-out Q tree"
+          ],
+          [
+            "B10_LITERAL_082",
+            530,
+            "Initial source/generated catalog equality"
+          ],
+          [
+            "B10_LITERAL_083",
+            531,
+            "Initial entry roots"
+          ],
+          [
+            "B10_LITERAL_084",
+            571,
+            "Lossless text mutation"
+          ],
+          [
+            "B10_LITERAL_085",
+            591,
+            "Exact actual generated output changes"
+          ],
+          [
+            "B10_LITERAL_086",
+            596,
+            "Exactly the mutated authorial input in provenance"
+          ],
+          [
+            "B10_LITERAL_087",
+            598,
+            "Provenance digest did not react"
+          ],
+          [
+            "B10_LITERAL_088",
+            599,
+            "Value import closure changed unexpectedly"
+          ],
+          [
+            "B10_LITERAL_089",
+            620,
+            "The existing tracked skill proves both Turbo globs; the new path is staged only in the metadata index."
+          ],
+          [
+            "B10_LITERAL_090",
+            627,
+            "Restored dependency map"
+          ],
+          [
+            "B10_LITERAL_091",
+            628,
+            "Restored semantic/navigation/skill metadata"
+          ],
+          [
+            "B10_LITERAL_092",
+            629,
+            "Restored provenance"
+          ],
+          [
+            "B10_LITERAL_093",
+            645,
+            "B10 overall deadline after mandatory restoration"
+          ],
+          [
+            "B10_LITERAL_094",
+            654,
+            "Private index only for metadata/inventory; original index compared byte-for-byte"
+          ],
+          [
+            "B10_LITERAL_095",
+            658,
+            "B10 failed at "
+          ]
+        ]
+      }
+    ],
+    "exceptionClasses": [
+      "Error",
+      "AssertionError",
+      "TypeError",
+      "RangeError",
+      "SyntaxError"
+    ],
+    "publicSourceFrames": [
+      {
+        "file": "toolkit-product-controls.mjs",
+        "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+        "lineCount": 606
+      },
+      {
+        "file": "toolkit-product-b9.mjs",
+        "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+        "lineCount": 903
+      },
+      {
+        "file": "toolkit-product-b10.mjs",
+        "blob": "24160551834151616c6079c337218c0da67e0009",
+        "lineCount": 662
+      }
+    ],
+    "maxFrames": 8,
+    "maximumColumn": 2048,
+    "noRawStackOrMessage": true,
+    "noMessageDigest": true,
+    "unknown": "UNCLASSIFIED_MESSAGE_OMITTED",
+    "multiple": "MULTIPLE_SOURCE_LITERAL_MATCHES; no causal choice is made.",
+    "sourceOrderInference": "The B10 restore Git-state assertion follows the complete tracked-byte/mode comparison. A matching source assertion proves which guard failed; it does not by itself identify which Git-state field differs.",
+    "literalMatchRule": "Exact first-line message, or the literal prefix only if the source concatenates a separately allowlisted case/command identifier; no free suffix is exported. Matching happens only on the first message line after removal of an allowed exception class prefix."
+  },
+  "sharedDownloadSecurity": "One authenticated artifact API request may return a temporary HTTPS redirect; Authorization is never forwarded to the redirected download request. Redirect URL remains transient and is never printed or persisted.",
+  "combinedBudgets": {
+    "jobMinutes": 7,
+    "controllerTotalMs": 300000,
+    "perArtifactPhaseMs": 180000,
+    "perArtifactMetadataMs": 45000,
+    "metadataCombinedMs": 60000,
+    "preflightDownloadMs": 60000,
+    "operationalDownloadMs": 90000,
+    "preflightZipAndJsonMs": 15000,
+    "operationalZipAndJsonMs": 30000,
+    "maximumTotalSelectedMaterializedBytes": 17825792,
+    "maximumPublicOutputBytes": 262144,
+    "framePayloadBytes": 6144,
+    "maximumWireBytes": 524288,
+    "retries": 0,
+    "deadlineSemantics": "All phase and controller budgets use monotonic absolute deadlines. No success verdict after final cleanup/projection exceeds a deadline. Cleanup remains mandatory on all failures; an independent finalizer verifies/removes only owned temporary data, and cleanup failure retains the original failure."
+  },
+  "cleanup": {
+    "zipAndReceipt": "Held only in memory; source ZIP/receipt/argv/stderr are not copied into evidence.",
+    "temporaryFiles": "Only the exact fresh owned helper namespace may be removed; unknown paths/identity mismatches refuse deletion.",
+    "checkout": "Snapshot tracked bytes/HEAD and verify unchanged.",
+    "mandatory": "Cleanup runs on all paths; a separate workflow cleanup step checks ownership if the controller is interrupted.",
+    "sourceArchives": "Both complete ZIPs and all free diagnostic strings remain transient, memory only; no raw source receipts/logs/caches are uploaded.",
+    "publicEvidence": "Only the closed projections, bounded public inventory and actual source identities are written/uploaded. The artifact contains exactly the completed public frames."
+  },
+  "outputs": {
+    "declaredSubsetOnly": true,
+    "preflightStatus": "FAILED",
+    "operationalStatus": "FAILURE",
+    "integralB11": "NOT_QUALIFIED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "supportsLifecyclePair": "UNRATIFIED",
+    "publicationBoundChanged": false,
+    "productAssertionsChanged": false,
+    "sourceAuthorship": false,
+    "testsRerun": false,
+    "assetsDownloadedAgain": false,
+    "assetsExecuted": false,
+    "canonicalControlVerdictExecuted": false
+  },
+  "sourcePins": [
+    {
+      "role": "caller",
+      "file": "toolkit-product-controls.mjs",
+      "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+      "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+      "bytes": 34430
+    },
+    {
+      "role": "b9",
+      "file": "toolkit-product-b9.mjs",
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596
+    },
+    {
+      "role": "b10",
+      "file": "toolkit-product-b10.mjs",
+      "blob": "24160551834151616c6079c337218c0da67e0009",
+      "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+      "bytes": 57566
+    },
+    {
+      "role": "canonical-reader",
+      "file": "toolkit-canonical-run-controls.mjs",
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+      "bytes": 14327
+    },
+    {
+      "role": "python-error-producer",
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+      "bytes": 28565
+    }
+  ],
+  "primaries": [
+    {
+      "repository": "python/cpython",
+      "ref": "v3.12.3",
+      "path": "Lib/zipfile/__init__.py",
+      "blob": "91358156bc1e49524e99a9081ac8ca6612748aca",
+      "sha256": "eb37f9fb0bb23795bbb6a310530a99e5a99dff5acc78e6f2cc17fbefc8d7a311",
+      "bytes": 87706
+    },
+    {
+      "repository": "python/cpython",
+      "ref": "v3.12.3",
+      "path": "Lib/urllib/request.py",
+      "blob": "7228a35534b6381e0f77f46e4e917f0b3adc090c",
+      "sha256": "94897f6f53f96839637ec3637318a51176b0076907099de0ade84f9338514318",
+      "bytes": 102804
+    }
+  ],
+  "priorPublicEvidence": {
+    "carrier": "0183285741585127c570bdf56b2dbc2a6d64edd5",
+    "receipt": "70e7b722da1c97b11e09b14429f3372ad533a072",
+    "transportVerifiedChecks": 101,
+    "fullArtifactClaim": false
+  }
+}

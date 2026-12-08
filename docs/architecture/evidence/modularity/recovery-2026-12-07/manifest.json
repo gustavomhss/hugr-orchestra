@@ -66,9 +66,44 @@
       "bytes": 2115
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-freeze.json",
+      "bytes": 1898,
+      "sha256": "ff2288aedaa2fa69448727e07dc569aee4b89aca0d8d65e24c649ffe61cf33f7"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v2.json",
+      "bytes": 111007,
+      "sha256": "80d41f513c5257e2300c197f1f528af422f48202119f60f2f0e4b7e0493f137c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "bytes": 111579,
+      "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-v3-inverses.json",
+      "bytes": 2568,
+      "sha256": "68acc94bd1b7e3eb502ceaee1377293e363382c8298e93e822cc093d93baaf71"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-recovery.json",
       "sha256": "b7b1acbfdb8eb7ddf06a0cd0f8352571b6bee068c5de239cb312ac5687d2e936",
       "bytes": 7505
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/atlas-preview-navigation-authorship.json",
+      "bytes": 744,
+      "sha256": "45580af5b8e99d914f933c40c8af7b6fff335bc263d3f788a3702dd21d082dfa"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/atlas-production-seven-preparation.json",
+      "bytes": 6633,
+      "sha256": "7158cdc3b187895c14e23269a0b4040fded0adf6ae115a65520e7df6c253fa72"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/atlas-production-seven-request.json",
+      "bytes": 307,
+      "sha256": "01f3aea065237a62ac5ef120ca44b5783451457f982d94aa4cc39c51fe64d03b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/atlas-ui-recovery-navigation-proposal.json",
@@ -89,6 +124,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/bounded-navigation-cache-freeze.json",
       "bytes": 1275,
       "sha256": "1d08b26d8d00efa9ce5b56f5ae4f1a4ed8036e5d893f65f867010e899c7c3cb1"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/cache-materialization-split-authorship.json",
+      "bytes": 2661,
+      "sha256": "33cbf9f764c8e0cb2704105be61e560effd65f1476739ec95959d754664b1230"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/canonical-nix-final-batch-preparation.json",
@@ -471,6 +511,11 @@
       "bytes": 47041
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/prepared-reviewed-source-composition.json",
+      "bytes": 14972,
+      "sha256": "ff7a645699371305644fa5d66cf418850bd0d5fa5e0300bd867989bea434a6ee"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
       "bytes": 4879,
       "sha256": "63fb642e7f9fa1539703b03b1ffd23bfdbebae3355e230e01678c0afe0c3c3a4"
@@ -511,9 +556,29 @@
       "bytes": 9505
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-freeze.json",
+      "bytes": 8012,
+      "sha256": "4a6dfde2290c64c555969ec4c02b02fac5aa1b3c6e9f8efd9d4edf7ddbc6989b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-proposal-v3.json",
+      "bytes": 121916,
+      "sha256": "c0db340f5ae5a64f8441f013f42cc2ff3f865ca8aed6a80ba35afd7ee1d9ab51"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-reader-corrected.json",
       "bytes": 10042,
       "sha256": "1d2dba58d2c127b02dbe09a4145edf78d1a3d6281504a283cd327405c11e8d30"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-preview-cache-materialization-freeze.json",
+      "bytes": 14475,
+      "sha256": "a74fced66730728c63967fef5874cc9eb336250b315ec2f9aef8b50bfcf2c877"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-preview-cache-materialization-postimages.json",
+      "bytes": 9970,
+      "sha256": "103187298d5c413f5f6bc496ba87c30af6f9b14a2d652f5238e7ecbcdbda7e1d"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
@@ -782,8 +847,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 49865,
-      "sha256": "8d66270226baed29642b8fb95740060f1d72450d3bfacf103dd28d4a373bbb0d"
+      "bytes": 53469,
+      "sha256": "16efc2b745d924672f7e54ccb303623d87a4f55a51283b1f7b9f2cfd13022312"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
@@ -914,6 +979,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-root-review.json",
       "sha256": "f8eaa1e6b965323f2d28183329d7719e25759befe4aabde610d34ba7c94001d5",
       "bytes": 3292
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-curated-runtime-review.json",
+      "bytes": 13757,
+      "sha256": "6695b136ede013657c591d6b3faabd779d97ced0777993fb3419d0a8654380fb"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-launch.json",

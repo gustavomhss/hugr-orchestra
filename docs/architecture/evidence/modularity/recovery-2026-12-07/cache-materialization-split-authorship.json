@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "status": "SOURCE_AUTHORED_PENDING_INDEPENDENT_POSTIMAGE_REVIEW",
+  "kind": "cache",
+  "commit": "e4a756cb40962ab9fe913d9793314cb7a2ef9a33",
+  "tree": "c69ac8bf34491faebcae142bf6049e0de23ffcfe",
+  "parent": "727fccace5c8ff7f312421a98cfd7762fa184101",
+  "freezeReview": "6fad3867d2e67cc1a7f842ce1f2694cf7d1aeb44",
+  "path": ".github/workflows/modular-preload-cache-proof.yml",
+  "bytes": 47505,
+  "sha256": "dd0a3c00b5e173c41ff55e7937370bc5cd6aaadd571a980b659b4c39009daedb",
+  "blob": "89284356be7f92a19b8143dc0b6c45e0a7e85069",
+  "mode": "100644",
+  "refCreated": false,
+  "runtimeExecuted": false,
+  "productSourceIntegrated": false,
+  "template": true,
+  "finalBindingsPending": true,
+  "originalTemplateBlob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+  "cut": 12204,
+  "driverChunks": [
+    {
+      "bytes": 12204,
+      "sha256": "2a8a1b2487fec941a8f3e417334e000549ddce500b794dfd6cecb5e4d1a213b0",
+      "blob": "03702a552e0f1efc899ea101b6b4e476edd2afce"
+    },
+    {
+      "bytes": 12166,
+      "sha256": "d0ab6b29903d8bf5ad34549b440b2afb86faf7111d3ba5a0ffea80668476a943",
+      "blob": "afde6d6530e4ae247f4a964d7b107031d5dd6c8e"
+    }
+  ],
+  "runBodies": [
+    {
+      "id": "materialize_driver_first",
+      "chars": 12429,
+      "bytes": 12429,
+      "sha256": "9cc1579bb1c37b046dc9b648a41f843220b5d7d5fe111e170f228b685883fbf9",
+      "blob": "98bc4e70cd5d4c5a240c3851262dcccee4395139"
+    },
+    {
+      "id": "materialize_driver_second",
+      "chars": 12309,
+      "bytes": 12309,
+      "sha256": "7cc7d136488855a6b70b84e31ecb6fe8cb6663441368796d18546f9cb83777bd",
+      "blob": "bd358a4e9071997dd661e59b564c874b19573c0b"
+    },
+    {
+      "id": "materialize",
+      "chars": 5988,
+      "bytes": 5988,
+      "sha256": "477eac33a0924e091e0c11e8503b74027cdaf4cef769be40e0a8a836832afead",
+      "blob": "1697667ada6f13843d9ac6fbfb7de74f1dbd20bf"
+    },
+    {
+      "id": "admission",
+      "chars": 4447,
+      "bytes": 4447,
+      "sha256": "9176834994b976b9557d908986cd79b87efa1dae2baebcbccc98ce6026dd28ad",
+      "blob": "aacd9549167dc993242de920e504a9885fc9ae58"
+    },
+    {
+      "id": "witness",
+      "chars": 116,
+      "bytes": 116,
+      "sha256": "c40e3274bbc18c1765db596a9c560aaedf97ef0bf80eece14a06ee1342511fb6",
+      "blob": "f36e946be15984be0fc250e6c1895b9ba830da92"
+    },
+    {
+      "id": "final",
+      "chars": 7140,
+      "bytes": 7140,
+      "sha256": "41db80cc89ba8bc729a0e8f783128150c4dddcb3fc7808351dac60253b8447b7",
+      "blob": "ebdf371e3e20d52458236346931c588ead19b215"
+    }
+  ],
+  "maxAfterPlaceholderSizing": 12429,
+  "wholeMaterializerInverseExact": true,
+  "wholeWorkflowInverseExact": true
+}

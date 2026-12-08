@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "status": "FROZEN_FOR_BOUNDED_AUTHORSHIP_PENDING_EXECUTABLE_SOURCE_REVIEW",
+  "commit": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+  "tree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+  "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+  "parentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+  "central": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "bytes": 447071,
+    "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+    "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+    "previousBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "appendBytes": 3354,
+    "wholePrefixInverseExact": true
+  },
+  "companion": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+    "bytes": 111579,
+    "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+    "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543"
+  },
+  "workflowWriter": {
+    "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "mode": "100644",
+    "operation": "add"
+  },
+  "branch": "modular-predecessor-diagnostic",
+  "qualifiedHistoricalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+  "diagnosticQMustHaveSoleParent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+  "writerAbsentInParent": true,
+  "branchAbsentAtFreeze": true,
+  "proposalIndependentApproval": {
+    "reviewer": "/root/finish_qualification",
+    "checks": 348,
+    "findings": 0,
+    "blob": "034dca25c156c7b454a721df001ae3b078346c3b",
+    "file": "review-artifact-diagnostic-proposal-v3.json",
+    "durableReceiptPending": false
+  },
+  "productOrHelperAuthored": false,
+  "refCreated": false,
+  "runLaunched": false,
+  "documentaryFreezeReview": {
+    "blob": "ed4a3242fd9cefdd7ff9e26a7b0e1a7026a669b9",
+    "checks": 13,
+    "file": "review-artifact-diagnostic-freeze.json"
+  }
+}

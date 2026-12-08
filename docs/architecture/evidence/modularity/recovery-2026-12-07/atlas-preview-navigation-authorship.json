@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "status": "SOURCE_AUTHORED_PENDING_INDEPENDENT_POSTIMAGE_REVIEW",
+  "kind": "atlas",
+  "commit": "016b40bcfe2b62821ff58d64935d2e12ea906e46",
+  "tree": "ff60f8fb3c0cab3baab0efd8f9e4f089191b6fbf",
+  "parent": "727fccace5c8ff7f312421a98cfd7762fa184101",
+  "freezeReview": "6fad3867d2e67cc1a7f842ce1f2694cf7d1aeb44",
+  "path": "specs/atlas-ui/mock/README.md",
+  "bytes": 5161,
+  "sha256": "5db06eed60f5d9c70aeb48c943812fbb77aa865fa149052832ba8863e75cf429",
+  "blob": "cb628786e4ed305983d5bf4d64fcccd843b3eb85",
+  "mode": "100644",
+  "refCreated": false,
+  "runtimeExecuted": false,
+  "productSourceIntegrated": false,
+  "beforeBlob": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+  "bytesAdded": 467,
+  "wholeInverseExact": true
+}

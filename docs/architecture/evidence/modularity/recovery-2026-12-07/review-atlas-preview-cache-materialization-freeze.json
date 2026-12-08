@@ -1,0 +1,427 @@
+{
+  "format": 1,
+  "status": "FREEZE_APPROVED_FOR_BOUNDED_AUTHORSHIP_NOT_POSTIMAGE_OR_RUNTIME_APPROVAL",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/finish_a36",
+  "author": "/root",
+  "freeze": {
+    "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+    "tree": "8605dfade9c40979e45f586bb888d78885b908d9",
+    "parent": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "parentTree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde"
+  },
+  "reviewedBodies": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+      "sha256": "f0a4c7173b8df556a5081974e74e2a921ddbd7f97ca3fd56ef7decc486831ada",
+      "bytes": 448275,
+      "review": "Full immutable preimage compared; complete 39-line appended scope read. Earlier central sections are byte-exact."
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
+      "blob": "cae37309b86ac5ae907488ee1d9c834d5e38f709",
+      "sha256": "63fb642e7f9fa1539703b03b1ffd23bfdbebae3355e230e01678c0afe0c3c3a4",
+      "bytes": 4879,
+      "review": "Complete companion read."
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json",
+      "blob": "bc0f8d91bb24441f01840256e3c0173747f0bf10",
+      "sha256": "1bcfc99ac02b1d99070aa140ff7c97ea4ee3b3f9ff5495d20e90e78728c8b3c0",
+      "bytes": 3798,
+      "review": "Complete companion read."
+    },
+    {
+      "path": ".github/workflows/modular-preload-cache-proof.yml (reviewed historical template, not an existing writer)",
+      "blob": "63c64f7263ec811121b30c2636683a8141cea1f1",
+      "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
+      "bytes": 47041,
+      "review": "Parsed complete workflow data; reviewed materializer, setup, budgets and failure propagation. This is not a new full semantic review of the previously approved driver."
+    }
+  ],
+  "central": {
+    "beforeBlob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+    "before": {
+      "sha256": "f95d3c861d035823246f99eecf985c71a3b01bd8aac8ab2f91ba93f2810b2477",
+      "bytes": 445558
+    },
+    "afterBlob": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+    "append": {
+      "sha256": "f0e790434d9c3d2632d916e15e85b4bcf95b1d30e0c10ea0b935335481470e1c",
+      "bytes": 2717
+    },
+    "prefixExact": true,
+    "wholeInverseExact": true,
+    "apiDelta": {
+      "additions": 39,
+      "deletions": 0
+    }
+  },
+  "atlas": {
+    "originalProposalBlob": "817c8b898c8e52eed1b86597f59de7eb6867d39b",
+    "onlyWriter": {
+      "path": "specs/atlas-ui/mock/README.md",
+      "blob": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+      "sha256": "0fd2333efe409ce83e4907a54257c7907ce6e7224710c2c378395e075856b29b",
+      "bytes": 4694,
+      "mode": "100644"
+    },
+    "operationMatchesOriginal": true,
+    "proofsMatchOriginal": true,
+    "operationProof": {
+      "uniqueAnchor": true,
+      "preimage": {
+        "sha256": "0fd2333efe409ce83e4907a54257c7907ce6e7224710c2c378395e075856b29b",
+        "bytes": 4694
+      },
+      "insertion": {
+        "sha256": "058105cb942f0a582c745fe989e12a7e220f103e47bb2b0170df21a64d90ea86",
+        "bytes": 467
+      },
+      "expectedResult": {
+        "sha256": "5db06eed60f5d9c70aeb48c943812fbb77aa865fa149052832ba8863e75cf429",
+        "bytes": 5161
+      },
+      "inverseExact": true,
+      "authoredProduct": false
+    },
+    "links": [
+      "docs/archives/backend-evidence.json",
+      "docs/archives/README.md#backend-specialist-evidence"
+    ],
+    "decision": "The frozen operation adds recovery navigation only, preserves all prior bytes and source data, and states no new external availability or restore."
+  },
+  "cache": {
+    "onlyWriter": {
+      "path": ".github/workflows/modular-preload-cache-proof.yml",
+      "mode": "100644",
+      "currentPreimage": "ABSENT",
+      "scope": "An unbound prepared template only; final Q requires exact final product bindings and independent admission before its ref."
+    },
+    "originalRunCharacters": 30551,
+    "officialRunLimit": {
+      "characters": 21000,
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun",
+      "observation": "The official workflow-syntax reference limits run commands to 21,000 characters."
+    },
+    "frozenReplacementSteps": 3,
+    "driverChunks": 2,
+    "perRunLimitRequired": 17000,
+    "originalDriver": {
+      "sha256": "118d92f98630bd08eac6d7d33b7f891af867ba9530611610b3b1cd56fa8eb3c3",
+      "bytes": 24370,
+      "calculatedGitBlob": "b3f28b98a35e79b2ea7876bfceb65763802fc92f"
+    },
+    "originalConfig": {
+      "sha256": "7d55b40398c14637860ac7689aba7a40cace39493747fabaf15910ffa4155afb",
+      "bytes": 5091,
+      "calculatedGitBlob": "6dad07fee5ceeeaf221ec3b5f994b9cc58df4e1b"
+    },
+    "computedIdentityBoundary": "The two payload blob IDs are calculated identities of literals embedded in the authoritative template. Separate fetch_blob requests returned 404; the author confirmed standalone Git objects had not been created. Both payloads were reconstructed from unique heredoc delimiters, and their UTF-8 sizes, SHA256 and computed Git blob identities were independently verified. No missing standalone source is assumed.",
+    "splitFeasibility": {
+      "characters": [
+        12204,
+        12166
+      ],
+      "bytes": [
+        12204,
+        12166
+      ],
+      "newlineBoundary": true,
+      "concatExact": true,
+      "configCharacters": 5091,
+      "onlySizeFeasibilityNotAuthoredMaterialization": true
+    },
+    "existingNodeVersion": "24.15.0",
+    "unchangedOriginalOtherRuns": [
+      {
+        "id": "admission",
+        "characters": 4447,
+        "sha256": "9176834994b976b9557d908986cd79b87efa1dae2baebcbccc98ce6026dd28ad",
+        "bytes": 4447
+      },
+      {
+        "id": "witness",
+        "characters": 116,
+        "sha256": "c40e3274bbc18c1765db596a9c560aaedf97ef0bf80eece14a06ee1342511fb6",
+        "bytes": 116
+      },
+      {
+        "id": "final",
+        "characters": 7140,
+        "sha256": "41db80cc89ba8bc729a0e8f783128150c4dddcb3fc7808351dac60253b8447b7",
+        "bytes": 7140
+      }
+    ],
+    "failurePropagation": "The three parts must retain default success gating and shell failure propagation. The final materialization part retains id=materialize, which the unchanged always-final receipt requires to have succeeded. No continue-on-error, override or new retry is authorized.",
+    "decision": "The correction is materialization only. It preserves driver/config/validator bytes and every other workflow value; final source bindings, postimage reconstruction and admission remain mandatory."
+  },
+  "currentTreeBindings": [
+    {
+      "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+      "path": "specs/atlas-ui/mock/README.md",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9e1c78058494d400302e472cc6b79caa2f68a55",
+      "size": 4694,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d9e1c78058494d400302e472cc6b79caa2f68a55"
+    },
+    {
+      "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+      "path": "specs/atlas-ui/mock/extract-spawns.py",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5202064cd60c7323665515707a581c553114b897",
+      "size": 4760,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5202064cd60c7323665515707a581c553114b897"
+    },
+    {
+      "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+      "path": "docs/archives/backend-evidence.json",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83621ff3da2133986203e24053ad02ab8b549621",
+      "size": 1004,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/83621ff3da2133986203e24053ad02ab8b549621"
+    },
+    {
+      "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+      "path": "docs/archives/README.md",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0a4e15ca4b8a8889f7c855089a44c45c2553b32",
+      "size": 5535,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d0a4e15ca4b8a8889f7c855089a44c45c2553b32"
+    },
+    {
+      "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+      "path": ".github/actions/setup-bun/action.yml",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "size": 8850,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/d836dfa353bd1155667d18a4cf7fe60b2f19e675"
+    },
+    {
+      "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+      "path": "docs/architecture/modularity-contracts.md",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+      "size": 445558,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b5a1f61a153fe142aed2af8a5b26831e931f94a6"
+    },
+    {
+      "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+      "path": "docs/architecture/modularity-contracts.md",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+      "size": 448275,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4a63ebe5af982eda27e76bff24c9ea63d1ab26f9"
+    },
+    {
+      "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-atlas-preview-navigation.json",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cae37309b86ac5ae907488ee1d9c834d5e38f709",
+      "size": 4879,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cae37309b86ac5ae907488ee1d9c834d5e38f709"
+    },
+    {
+      "commit": "727fccace5c8ff7f312421a98cfd7762fa184101",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-cache-materialization.json",
+      "exists": true,
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc0f8d91bb24441f01840256e3c0173747f0bf10",
+      "size": 3798,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/bc0f8d91bb24441f01840256e3c0173747f0bf10"
+    }
+  ],
+  "writerAbsence": {
+    "path": ".github/workflows/modular-preload-cache-proof.yml",
+    "exists": false,
+    "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07"
+  },
+  "verification": {
+    "checks": [
+      {
+        "id": "freeze-commit-identity",
+        "pass": true
+      },
+      {
+        "id": "single-parent-and-tree",
+        "pass": true
+      },
+      {
+        "id": "actual-parent-tree",
+        "pass": true
+      },
+      {
+        "id": "exact-three-freeze-paths",
+        "pass": true
+      },
+      {
+        "id": "nine-file-tree-bindings",
+        "pass": true
+      },
+      {
+        "id": "central-append-only",
+        "pass": true
+      },
+      {
+        "id": "central-append-2717-bytes",
+        "pass": true
+      },
+      {
+        "id": "central-prefix-whole-inverse",
+        "pass": true
+      },
+      {
+        "id": "central-no-deletions",
+        "pass": true
+      },
+      {
+        "id": "atlas-companion-4879-bytes",
+        "pass": true
+      },
+      {
+        "id": "cache-companion-3798-bytes",
+        "pass": true
+      },
+      {
+        "id": "atlas-original-writer-exact",
+        "pass": true
+      },
+      {
+        "id": "atlas-original-operation-exact",
+        "pass": true
+      },
+      {
+        "id": "atlas-original-proof-set-exact",
+        "pass": true
+      },
+      {
+        "id": "atlas-anchor-unique",
+        "pass": true
+      },
+      {
+        "id": "atlas-467-bytes",
+        "pass": true
+      },
+      {
+        "id": "atlas-inverse-exact",
+        "pass": true
+      },
+      {
+        "id": "atlas-product-and-restore-not-authorized",
+        "pass": true
+      },
+      {
+        "id": "template-body-size-and-sha",
+        "pass": true
+      },
+      {
+        "id": "only-one-overlimit-run",
+        "pass": true
+      },
+      {
+        "id": "materializer-30551-characters",
+        "pass": true
+      },
+      {
+        "id": "driver-literal-size-and-sha",
+        "pass": true
+      },
+      {
+        "id": "config-literal-size-and-sha",
+        "pass": true
+      },
+      {
+        "id": "computed-driver-git-identity",
+        "pass": true
+      },
+      {
+        "id": "computed-config-git-identity",
+        "pass": true
+      },
+      {
+        "id": "writer-absent-in-parent",
+        "pass": true
+      },
+      {
+        "id": "three-step-two-driver-scope",
+        "pass": true
+      },
+      {
+        "id": "below-17000-required",
+        "pass": true
+      },
+      {
+        "id": "helper-config-preservation-required",
+        "pass": true
+      },
+      {
+        "id": "driver-newline-cut-feasible",
+        "pass": true
+      },
+      {
+        "id": "node-version-already-explicit",
+        "pass": true
+      },
+      {
+        "id": "canonical-setup-tree-pin",
+        "pass": true
+      },
+      {
+        "id": "45-minute-job-preserved",
+        "pass": true
+      },
+      {
+        "id": "1800-second-witness-preserved",
+        "pass": true
+      },
+      {
+        "id": "materialize-outcome-remains-required",
+        "pass": true
+      },
+      {
+        "id": "canonical-three-word-branch-preserved",
+        "pass": true
+      },
+      {
+        "id": "final-bindings-still-placeholders",
+        "pass": true
+      },
+      {
+        "id": "no-runtime-ref-authorized",
+        "pass": true
+      }
+    ],
+    "passed": 38,
+    "failed": 0,
+    "openFindings": [],
+    "productAuthored": false,
+    "helpersExecuted": false,
+    "testsExecuted": false,
+    "refMutation": false
+  },
+  "remainingGates": [
+    "Author only the two bounded frozen changes after root accepts this freeze review.",
+    "Independently inspect the postimages and whole inverses, payload reconstruction and exact per-run sizes.",
+    "Rebind the prepared workflow to the final admitted product/tree/base/lock and all current source pins.",
+    "Create no runtime ref or heavy run under this freeze approval alone.",
+    "Do not convert this navigation/source review into full 90-C, 90-B, 90-E or runtime approval."
+  ]
+}
