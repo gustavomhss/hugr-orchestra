@@ -13,6 +13,7 @@ import { Unavailable } from "./atlas"
 import { Flag } from "./flag/flag"
 import type { AppProcess } from "./process"
 import { installGenesisBundle, type GenesisBundleInstall } from "./atlas-genesis-bundle"
+import { verifyGenesisReaderDigest } from "./atlas-genesis-reader"
 
 const AbsolutePath = Schema.String.check(Schema.makeFilter(isAbsolute))
 const Configuration = Schema.Struct({
@@ -20,6 +21,7 @@ const Configuration = Schema.Struct({
   generation: AtlasGenesisDigest,
   carrier: AbsolutePath,
   executable: AbsolutePath,
+  executableSha256: Schema.optional(AtlasGenesisDigest),
   request: AbsolutePath,
 })
 export type GenesisConfiguration = typeof Configuration.Type
@@ -87,6 +89,12 @@ const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
     return yield* new Unavailable({ message: "Invalid Genesis reader executable" })
   }
 
+  if (configuration.executableSha256 !== undefined) {
+    const digest = configuration.executableSha256
+    yield* Effect.tryPromise(() => verifyGenesisReaderDigest(configuration.executable, digest)).pipe(
+      Effect.mapError(() => new Unavailable({ message: "Genesis reader failed integrity verification" })),
+    )
+  }
   // Only the operator's configuration supplies paths. This route can execute only the governed read operation.
   const result = yield* processes.run(
     ChildProcess.make(configuration.executable, ["generation-read", configuration.carrier, configuration.request], {

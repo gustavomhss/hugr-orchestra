@@ -1,11 +1,12 @@
 import { constants } from "node:fs"
 import { randomUUID } from "node:crypto"
-import { chmod, lstat, mkdir, mkdtemp, open, readdir, realpath, rename, rm, writeFile } from "node:fs/promises"
+import { chmod, copyFile, lstat, mkdir, mkdtemp, open, readdir, realpath, rename, rm, writeFile } from "node:fs/promises"
 import { basename, isAbsolute, join, relative, sep } from "node:path"
 import { readGenesisJSON } from "@orchestra/atlas-boundary/genesis-knowledge"
 import { AtlasGenesisDigest, AtlasGenesisScope } from "@orchestra/schema/atlas-screen"
 import { Effect, Schema } from "effect"
 import type { GenesisConfiguration } from "./atlas-genesis"
+import { verifyGenesisReaderDigest } from "./atlas-genesis-reader"
 
 const scopes = ["orchestra.s1", "orchestra.interfaces", "orchestra.s3.agents", "atlas-continuity-rag-genesis", "s5-isolated-20261129"] as const
 const Manifest = Schema.Struct({
@@ -27,6 +28,7 @@ export type GenesisBundleInstall = {
   bundle: string
   userData: string
   executable: string
+  executableSha256?: string
 }
 type Registry = { readonly schema: typeof registrySchema; readonly projects: ReadonlyArray<GenesisConfiguration> }
 
@@ -158,7 +160,20 @@ export async function installGenesisBundle(
     await writeFile(request, JSON.stringify({ mounts: copied.mounts.map((mount) => ({
       ...mount, root: join(candidate!, "stores", mount.scope),
     })) }), { flag: "wx", mode: 0o600 })
-    const configuration = { project, generation: copied.generation, carrier: join(candidate, "carrier"), executable, request }
+    // A Desktop-origin reader belongs to this private generation, not a prunable CLI cache
+    // or a relocatable AppImage mount. Copy only the manifest-pinned installed reader, never bundle bytes.
+    let reader = executable
+    if (input.executableSha256 !== undefined) {
+      await mkdir(join(candidate, "reader"), { mode: 0o700 })
+      reader = join(candidate, "reader", basename(executable))
+      await copyFile(executable, reader, constants.COPYFILE_EXCL)
+      if (process.platform !== "win32") await chmod(reader, 0o700)
+      await verifyGenesisReaderDigest(reader, input.executableSha256)
+    }
+    const configuration: GenesisConfiguration = {
+      project, generation: copied.generation, carrier: join(candidate, "carrier"), executable: reader, request,
+      ...(input.executableSha256 === undefined ? {} : { executableSha256: input.executableSha256 }),
+    }
     await verify(configuration)
     const encoded = JSON.stringify({ schema: registrySchema, projects: [...retained, configuration] }) + "\n"
     if (Buffer.byteLength(encoded) > 64 * 1024) throw new Error("Genesis registry byte limit")

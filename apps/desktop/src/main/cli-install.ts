@@ -1,6 +1,7 @@
 import { constants, type Stats } from "node:fs"
 import { chmod, copyFile, lstat, mkdir, mkdtemp, readdir, rename, rm, writeFile } from "node:fs/promises"
 import { basename, join, resolve } from "node:path"
+import { genesisExecutableName, verifyGenesisArtifact } from "./genesis-artifact"
 import { RipgrepBundle } from "@orchestra/core/installation/ripgrep"
 import { requireTreeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
 import {
@@ -32,6 +33,7 @@ export async function installCliArtifact(
   const manifest = await readCliManifest(source)
   const artifact = manifest.artifacts.find((entry) => entry.target === target)
   if (!artifact) throw new Error(`CLI artifact missing for target: ${target}`)
+  const genesisSha256 = artifact.genesisSha256
   const pin = { file: artifact.file, sha256: artifact.sha256, version: manifest.version }
   const directory = join(cache, `${manifest.version.replace(/[^a-zA-Z0-9._-]/g, "-")}-${target}-${artifact.sha256}`)
   const atomic = process.platform === "darwin" && target.startsWith("darwin-") && options.deferPrune
@@ -45,6 +47,7 @@ export async function installCliArtifact(
         installed.version !== manifest.version ||
         installed.artifacts.length !== 1 ||
         installed.artifacts[0]?.sha256 !== artifact.sha256 ||
+        installed.artifacts[0]?.genesisSha256 !== artifact.genesisSha256 ||
         installed.artifacts[0]?.file !== artifact.file
       )
         return
@@ -53,6 +56,7 @@ export async function installCliArtifact(
         await RipgrepBundle.verify(join(directory, "ripgrep"), cliRipgrepKey(target)!, { signature: options.signature })
       // A cache without the pair (an install from before the pair shipped) is rebuilt, not returned.
       await requireOmniPair(directory, target)
+      if (artifact.genesisSha256) await verifyGenesisArtifact(directory, target, manifest.version)
       return verifyCliArtifact(directory, target, pin)
     })
     .catch(() => undefined)
@@ -82,6 +86,20 @@ export async function installCliArtifact(
       if (!target.startsWith("windows-")) await chmod(stagedPath, 0o755)
     }
     async function copyCompanions() {
+      // A legacy cache without a companion is still valid for a legacy source.
+      // Current Desktop distributions pin it in the source manifest.
+      if (genesisSha256) {
+        const companion = await verifyGenesisArtifact(source, target, manifest.version)
+        const readerDirectory = join(staging, `genesis-${target}`)
+        const readerName = genesisExecutableName(target)
+        await mkdir(readerDirectory)
+        await copyFile(companion.path, join(readerDirectory, readerName))
+        if (!target.startsWith("windows-")) await chmod(join(readerDirectory, readerName), 0o755)
+        await writeFile(join(readerDirectory, "manifest.json"), JSON.stringify({
+          schema: 1, version: manifest.version,
+          artifacts: [{ target, file: readerName, sha256: genesisSha256 }],
+        }))
+      }
       const copies = await Promise.allSettled(companions.map((file) => copyFile(file, join(staging, basename(file)))))
       const failed = copies.find((copy) => copy.status === "rejected")
       if (failed) throw failed.reason
@@ -106,6 +124,7 @@ export async function installCliArtifact(
       if (executable.status === "rejected") throw executable.reason
       if (assets.status === "rejected") throw assets.reason
       await requireOmniPair(staging, target)
+      if (artifact.genesisSha256) await verifyGenesisArtifact(staging, target, manifest.version)
       if (!sameInode(parent, await lstat(cache)) || !sameInode(stagedDirectory, await lstat(staging)))
         throw new Error("CLI cache directory changed before publication")
       const published = await rename(staging, directory).then(() => true, (error: NodeJS.ErrnoException) => {
@@ -134,6 +153,7 @@ export async function installCliArtifact(
     await copyCompanions()
     await verifyStagedExecutable()
     await requireOmniPair(staging, target)
+    if (artifact.genesisSha256) await verifyGenesisArtifact(staging, target, manifest.version)
     for (const name of omniCompanions(target)) {
       await rm(join(directory, name), { recursive: true, force: true })
       await rename(join(staging, name), join(directory, name))
@@ -142,9 +162,15 @@ export async function installCliArtifact(
     await rename(join(staging, "tree-sitter"), join(directory, "tree-sitter"))
     await rm(join(directory, "ripgrep"), { recursive: true, force: true })
     if (ripgrep !== undefined) await rename(join(staging, "ripgrep"), join(directory, "ripgrep"))
+    if (artifact.genesisSha256) {
+      const reader = `genesis-${target}`
+      await rm(join(directory, reader), { recursive: true, force: true })
+      await rename(join(staging, reader), join(directory, reader))
+    }
     await rename(join(staging, artifact.file), join(directory, artifact.file))
     await rename(join(staging, "manifest.json"), join(directory, "manifest.json"))
     await requireOmniPair(directory, target)
+    if (artifact.genesisSha256) await verifyGenesisArtifact(directory, target, manifest.version)
     const verified = await verifyCliArtifact(directory, target, pin)
     if (!options.deferPrune) await pruneStaleCliInstalls(cache, directory)
     return verified

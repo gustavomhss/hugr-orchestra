@@ -117,6 +117,7 @@ jobs:
           done
           bun apps/cli/script/export-artifacts.ts --dist apps/cli/dist --out windows-cli --version "$ORCHESTRA_VERSION" \
             --target windows-x64-baseline --target linux-arm64 --target linux-x64-baseline
+          bun apps/cli/script/attach-genesis-artifacts.ts --dist apps/cli/dist --out windows-cli --version "$ORCHESTRA_VERSION"
           # A producer directory holds each target's tree-sitter-<target>/ and ripgrep-<target>/, and each CLI's
           # omni pair in omni-<target>/ (scripts/cli-staging.ts reads them there).
           for target in $targets; do
