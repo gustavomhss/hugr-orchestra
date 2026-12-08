@@ -162,10 +162,10 @@ export function SegmentedControlItemV2(props: SegmentedControlItemV2Props) {
 
     if (e.key === "ArrowRight") {
       e.preventDefault()
-      ctx.focusNext(t, 1)
+      ctx.focusNext(t, t.matches(":dir(rtl)") ? -1 : 1)
     } else if (e.key === "ArrowLeft") {
       e.preventDefault()
-      ctx.focusNext(t, -1)
+      ctx.focusNext(t, t.matches(":dir(rtl)") ? 1 : -1)
     }
 
     // accessibility stuff
