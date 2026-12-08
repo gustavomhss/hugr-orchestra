@@ -66,9 +66,39 @@
       "bytes": 2115
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring-manifest.json",
+      "bytes": 27935,
+      "sha256": "f00df2df679137a7883f2389af85210f989d385bef7c6e932535b9e654ac33fb"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring-review.md",
+      "bytes": 3976,
+      "sha256": "8a72cd653f3dbe38c9ce774fc7f0061d9b82129da675b0defd24222531c0dc1d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-controller-v1.py",
+      "bytes": 65536,
+      "sha256": "ea24b132a8c52a44e18bddf8981dc38979010ad55ddea4f306fe09e7124ddf6b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-controller-v2-inverse.json",
+      "bytes": 41853,
+      "sha256": "13efe30c4d12114615ab772324e8909392c082fa175a0f783ec98bbfe3a9ae82"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-controller-v2.py",
+      "bytes": 70769,
+      "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-freeze.json",
       "bytes": 1898,
       "sha256": "ff2288aedaa2fa69448727e07dc569aee4b89aca0d8d65e24c649ffe61cf33f7"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-materialization-plan.json",
+      "bytes": 3159,
+      "sha256": "51ef569aa8c4606efd000ad698c9b8574f82ed879ed9c5a264b97fef11bcd88e"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v2.json",
@@ -79,6 +109,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
       "bytes": 111579,
       "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-runtime.json",
+      "bytes": 1872,
+      "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-v3-inverses.json",
@@ -646,6 +681,11 @@
       "sha256": "e6c5ec5e22239536dda397409cadf4d1aed89cbace1a95625e697caf62eef033"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-executable-root.json",
+      "bytes": 13872,
+      "sha256": "de9f9a15e5facda84b221f2c1ea2bd31c335eff7f8ae7be7ec42ea8e92a40ac6"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-freeze.json",
       "bytes": 8012,
       "sha256": "4a6dfde2290c64c555969ec4c02b02fac5aa1b3c6e9f8efd9d4edf7ddbc6989b"
@@ -654,6 +694,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-proposal-v3.json",
       "bytes": 121916,
       "sha256": "c0db340f5ae5a64f8441f013f42cc2ff3f865ca8aed6a80ba35afd7ee1d9ab51"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-v2-source-wrapper-independent.json",
+      "bytes": 88048,
+      "sha256": "a7064454b3d7652cd25d3597155d5ac68cdeac484ec192741c376a412851b565"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-reader-corrected.json",
@@ -947,8 +992,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 58525,
-      "sha256": "1b666acb1261c3aa931ac501b6c7680d6cebe781f718faa1939272e4b29c8733"
+      "bytes": 60529,
+      "sha256": "6c43e5e9aa62b85617cbe4b429d19ba6b79f5679461f4d6954bea5e6a23e1876"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

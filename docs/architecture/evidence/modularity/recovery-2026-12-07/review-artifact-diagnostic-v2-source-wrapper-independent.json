@@ -1,0 +1,2948 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-existing-artifact-diagnostic-source-and-wrapper-review",
+  "status": "APPROVED_FOR_ROOT_ACTUAL_Q_ADMISSION_NOT_EXECUTED",
+  "reviewer": "/root/review_diagnostic",
+  "repository": "gustavomhss/hugr-orchestra",
+  "subject": {
+    "commit": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+    "parent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "workflow": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "mode": "100644",
+    "bytes": 184980,
+    "sha256": "e37c1515a4a5a9597a7994393208acbc9b85365675b91929148b8f02851f3add",
+    "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267"
+  },
+  "authority": {
+    "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "tree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+      "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+      "bytes": 111579
+    },
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+      "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+      "bytes": 447071
+    },
+    "agents": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    }
+  },
+  "completeSourceRead": {
+    "controller": {
+      "bytes": 70769,
+      "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+      "blob": "3961d010df211aac7ac9839111cba77c646c9433"
+    },
+    "runtime": {
+      "bytes": 1872,
+      "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753",
+      "blob": "96520796e2c3b2dcefd29fb0da775690897af712"
+    },
+    "controllerLinesIncludingTrailingBlank": 1285,
+    "workflow": {
+      "bytes": 184980,
+      "sha256": "e37c1515a4a5a9597a7994393208acbc9b85365675b91929148b8f02851f3add",
+      "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267"
+    },
+    "wrapperComponents": {
+      "common": {
+        "bytes": 3585,
+        "sha256": "25153b5967df31c77f5aaf2d147b3377a4bd0ea63c2fbe1d21546ec950b40bdb",
+        "blob": "6dfbb5fd39c307fe007c1c8fc295a28b49df5daa"
+      },
+      "initialize": {
+        "bytes": 8985,
+        "sha256": "c19266b4788d4cbc2810ca5d3a0ba899362ce818b7aa36eb86dded5e78308fe8",
+        "blob": "584fb0e610d40ad35913238025e9c9db23f8a819"
+      },
+      "complete": {
+        "bytes": 10013,
+        "sha256": "f682e7dd52714a7ca438d4c88e367415f40162976bc0c5a759a29340f9ece6ff",
+        "blob": "84335024b29605a0a99aeaaf0f4ec684575fb14c"
+      },
+      "partial": {
+        "bytes": 12319,
+        "sha256": "9bef79f4ef1a2e2256f50f3502203839dd0516f779f6cd90c6f1bc5a7e7bf97c",
+        "blob": "addcbca1a62a16c87aadf0d19069453c742c479c"
+      },
+      "transferTail": {
+        "bytes": 486,
+        "sha256": "4c975fd57c061a76fdb9418085e5027b0630f009e3db51aabc298ba84000ea54",
+        "blob": "3e1ca4dc10e0a0841d6b67b41f08349c05e29944"
+      }
+    },
+    "execution": "Source was read as text only. Own JS hashing, literal decoding and exact text/Git-metadata checks did not execute any product, diagnostic, wrapper or helper source."
+  },
+  "priorReview": {
+    "controller": {
+      "bytes": 65536,
+      "sha256": "ea24b132a8c52a44e18bddf8981dc38979010ad55ddea4f306fe09e7124ddf6b",
+      "blob": "e6a2c470944bed2faf3dc35d171bd18879fc825c"
+    },
+    "root": {
+      "bytes": 2795,
+      "sha256": "e6c5ec5e22239536dda397409cadf4d1aed89cbace1a95625e697caf62eef033",
+      "blob": "7e826ae5fdae1ea69b135b858c14fa2e902c237f"
+    },
+    "historicalBlockersPreserved": true
+  },
+  "resolvedFindings": [
+    {
+      "id": "ABSOLUTE_PHASE_INTERRUPT",
+      "state": "RESOLVED",
+      "resolution": "Effective SIGALRM contexts bound HTTP, metadata, download and complete ZIP/JSON phases by absolute remaining time without increasing any frozen budget."
+    },
+    {
+      "id": "TOTAL_FINALIZATION_DEADLINE",
+      "state": "RESOLVED",
+      "resolution": "Ownership clock starts before materialization; main reserves 30 seconds; tracked verification, independent cleanup and final public transport have explicit remaining-time interrupts and API-qualified completion."
+    },
+    {
+      "id": "ABSENT_OR_PARTIAL_CONTROLLER_STATE",
+      "state": "RESOLVED",
+      "resolution": "Fresh finalizer uses durable ownership independently of state; missing/partial state is a retained failure, and known owned cleanup is attempted conservatively."
+    },
+    {
+      "id": "RAW_MEMBER_CRC_PUBLICATION",
+      "state": "RESOLVED",
+      "resolution": "Raw CRC values are no longer exported. Internal CRC consistency/EOF checks remain; only their verification boolean is public."
+    }
+  ],
+  "openFindings": [],
+  "interpretationLimits": [
+    "Successful static source review is not a runtime result, artifact-content diagnosis, final product qualification or approval of a protected path.",
+    "An absent or partially written owner marker cannot authenticate deletion. Partial cleanup reports failure and leaves unauthenticated paths intact; no universal positive cleanup claim is made.",
+    "Unknown paths, wrong modes or changed helper identities refuse deletion. Failure is preserved instead of allowing recursive cleanup or a reset.",
+    "Main post-alarm bookkeeping is bounded closed state/marker output and cannot complete the diagnostic. The independent finalizer and actual API conclusion are required for acceptance.",
+    "A public completion footer alone is insufficient: actual run/job/attempt/source identities and the API conclusion must still be admitted.",
+    "Source-literal matches locate an assertion but do not independently prove the underlying operational cause.",
+    "Missing entries in the existing partial operational ZIP do not establish NOT_RUN or successful restoration.",
+    "If the original control state is unavailable, its original first failure cannot be reconstructed or claimed preserved verbatim; the new state-unavailability failure is explicit."
+  ],
+  "authorPacket": {
+    "carrier": {
+      "sha": "7cc44cf7b682c15d34fca7a9713a9d0998d01f2c",
+      "tree": "10805c732f7f35bf3d28ad0a4523e000a1e8461c",
+      "parents": [
+        "b2745326292d45cf580437a5ea0cbd964cc7d7d7"
+      ]
+    },
+    "manifest": {
+      "bytes": 27935,
+      "sha256": "f00df2df679137a7883f2389af85210f989d385bef7c6e932535b9e654ac33fb",
+      "blob": "174522cdf6596db2c028a99907fcdcd304734878"
+    },
+    "inverse": {
+      "bytes": 41853,
+      "sha256": "13efe30c4d12114615ab772324e8909392c082fa175a0f783ec98bbfe3a9ae82",
+      "blob": "8ae4df572d234c3e42039d301a43d01a490e0817"
+    },
+    "readme": {
+      "bytes": 3976,
+      "sha256": "8a72cd653f3dbe38c9ce774fc7f0061d9b82129da675b0defd24222531c0dc1d",
+      "blob": "4ccf8609b2d481881f54ce6b177e3572d358af68"
+    },
+    "paths": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/REVIEW.md",
+        "blob": "4ccf8609b2d481881f54ce6b177e3572d358af68",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/controller-v1-v2-inverses.json",
+        "blob": "8ae4df572d234c3e42039d301a43d01a490e0817",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/diagnose.py",
+        "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/initialize.py",
+        "blob": "584fb0e610d40ad35913238025e9c9db23f8a819",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/materialization-common.py",
+        "blob": "6dfbb5fd39c307fe007c1c8fc295a28b49df5daa",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/materialization-plan.json",
+        "blob": "44750a9e75e44a9b8e85e9d259ce906ae71ea3ff",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/materialize.py",
+        "blob": "84335024b29605a0a99aeaaf0f4ec684575fb14c",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/partial-cleanup.py",
+        "blob": "addcbca1a62a16c87aadf0d19069453c742c479c",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/runtime.json",
+        "blob": "96520796e2c3b2dcefd29fb0da775690897af712",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/source-manifest.json",
+        "blob": "174522cdf6596db2c028a99907fcdcd304734878",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/transfer-tail.py",
+        "blob": "3e1ca4dc10e0a0841d6b67b41f08349c05e29944",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-authoring/workflow.yml",
+        "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+        "status": "added"
+      }
+    ]
+  },
+  "completeInverse": {
+    "hunks": 35,
+    "forwardExact": true,
+    "reverseExact": true,
+    "before": {
+      "bytes": 65536,
+      "sha256": "ea24b132a8c52a44e18bddf8981dc38979010ad55ddea4f306fe09e7124ddf6b",
+      "blob": "e6a2c470944bed2faf3dc35d171bd18879fc825c"
+    },
+    "after": {
+      "bytes": 70769,
+      "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+      "blob": "3961d010df211aac7ac9839111cba77c646c9433"
+    }
+  },
+  "sourceDelta": {
+    "parser": "Top-level def/class and prefix sections; text only",
+    "changed": [
+      {
+        "name": "__prefix",
+        "line": 1,
+        "oldLine": 1
+      },
+      {
+        "name": "bounded",
+        "line": 48,
+        "oldLine": 46
+      },
+      {
+        "name": "absolute_phase",
+        "line": 55,
+        "oldLine": null
+      },
+      {
+        "name": "own",
+        "line": 158,
+        "oldLine": 129
+      },
+      {
+        "name": "request",
+        "line": 299,
+        "oldLine": 266
+      },
+      {
+        "name": "artifact_metadata",
+        "line": 359,
+        "oldLine": 325
+      },
+      {
+        "name": "download",
+        "line": 391,
+        "oldLine": 356
+      },
+      {
+        "name": "read_preflight",
+        "line": 886,
+        "oldLine": 850
+      },
+      {
+        "name": "read_operational",
+        "line": 920,
+        "oldLine": 883
+      },
+      {
+        "name": "run",
+        "line": 1013,
+        "oldLine": 975
+      },
+      {
+        "name": "validate_population",
+        "line": 1085,
+        "oldLine": 1044
+      },
+      {
+        "name": "remove_owned",
+        "line": 1111,
+        "oldLine": 1065
+      },
+      {
+        "name": "finalize",
+        "line": 1171,
+        "oldLine": 1119
+      }
+    ],
+    "unchangedSectionCount": 62,
+    "removedSections": []
+  },
+  "payloadAdmission": {
+    "plan": {
+      "bytes": 3159,
+      "sha256": "51ef569aa8c4606efd000ad698c9b8574f82ed879ed9c5a264b97fef11bcd88e",
+      "blob": "44750a9e75e44a9b8e85e9d259ce906ae71ea3ff"
+    },
+    "parts": [
+      {
+        "name": "0000.b64",
+        "bytes": 12000,
+        "sha256": "9670d2eaf8c7d60ac3171140201d1db0c39a10a1bf6713ee6d86844963625528",
+        "verified": true
+      },
+      {
+        "name": "0001.b64",
+        "bytes": 12000,
+        "sha256": "6deffcb742f89197fb54b19a40aa4bf241cda60c770def9ded5c4d7f9d2d7420",
+        "verified": true
+      },
+      {
+        "name": "0002.b64",
+        "bytes": 12000,
+        "sha256": "230918c13ef794657220332983da7a079da657fd2ac07fb1d1a3638d2ed1bf25",
+        "verified": true
+      },
+      {
+        "name": "0003.b64",
+        "bytes": 12000,
+        "sha256": "bb48edaab172aae27d1d85ed7827574aad5278c5d45445bbd33edcd200b4d9cd",
+        "verified": true
+      },
+      {
+        "name": "0004.b64",
+        "bytes": 12000,
+        "sha256": "05a51300f8f03e01921f947eca382fc8260835b9fbe814f409ef321dcf373000",
+        "verified": true
+      },
+      {
+        "name": "0005.b64",
+        "bytes": 12000,
+        "sha256": "fb75e3ea2fc6e17fa47c9184b8a73c9db41fe2a4e04238ee453b35a812476824",
+        "verified": true
+      },
+      {
+        "name": "0006.b64",
+        "bytes": 12000,
+        "sha256": "c0f0b904e12b5471b93cc5280a62dd80052eef5b96344e16430fc8be5a076f3b",
+        "verified": true
+      },
+      {
+        "name": "0007.b64",
+        "bytes": 10360,
+        "sha256": "c12a28bfb4d9d10e23591de4e72244ea03701fd8f330d692c1d7092c1a9457f4",
+        "verified": true
+      },
+      {
+        "name": "0008.b64",
+        "bytes": 2496,
+        "sha256": "c35cf0bfb87dce58ef47485060f0b2b9d1a7aa2f95dadf3aa3e5e5ec55a4c0fb",
+        "verified": true
+      }
+    ],
+    "files": [
+      {
+        "bytes": 70769,
+        "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+        "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+        "name": "diagnose.py",
+        "exactFetchedBody": true
+      },
+      {
+        "bytes": 1872,
+        "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753",
+        "blob": "96520796e2c3b2dcefd29fb0da775690897af712",
+        "name": "runtime.json",
+        "exactFetchedBody": true
+      }
+    ],
+    "componentBodies": [
+      {
+        "run": 0,
+        "key": "initialize",
+        "completeBodyEqualsFetchedComponent": true
+      },
+      {
+        "run": 10,
+        "key": "complete",
+        "completeBodyEqualsFetchedComponent": true
+      },
+      {
+        "run": 13,
+        "key": "partial",
+        "completeBodyEqualsFetchedComponent": true
+      }
+    ],
+    "commonExactCopies": 12,
+    "transferTemplateCopies": 9,
+    "transferDeltaOnly": "PART_NAME and PART_DATA literal values",
+    "runCount": 14,
+    "maximumRunBytes": 16235,
+    "runBudgetStrictlyBelow": 17000,
+    "runs": [
+      {
+        "name": "Initialize owned materialization and shared absolute clock",
+        "line": 30,
+        "bytes": 9029
+      },
+      {
+        "name": "Transfer reviewed literal payload part 01",
+        "line": 152,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 02",
+        "line": 263,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 03",
+        "line": 374,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 04",
+        "line": 485,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 05",
+        "line": 596,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 06",
+        "line": 707,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 07",
+        "line": 818,
+        "bytes": 16235
+      },
+      {
+        "name": "Transfer reviewed literal payload part 08",
+        "line": 929,
+        "bytes": 14595
+      },
+      {
+        "name": "Transfer reviewed literal payload part 09",
+        "line": 1040,
+        "bytes": 6731
+      },
+      {
+        "name": "Verify complete source identity and materialize both reviewed files",
+        "line": 1151,
+        "bytes": 10057
+      },
+      {
+        "name": "Read only the two exact existing artifact ZIPs",
+        "line": 1340,
+        "bytes": 126
+      },
+      {
+        "name": "Finalize independently within the shared absolute clock",
+        "line": 1349,
+        "bytes": 131
+      },
+      {
+        "name": "Remove only verified partially materialized owned files",
+        "line": 1358,
+        "bytes": 12363
+      }
+    ]
+  },
+  "literalCatalogVerification": {
+    "sourcePins": [
+      {
+        "role": "caller",
+        "file": "toolkit-product-controls.mjs",
+        "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+        "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+        "bytes": 34430,
+        "recomputed": {
+          "bytes": 34430,
+          "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+          "blob": "24132550a8f87e306d139bd1c86f45e364eea1be"
+        }
+      },
+      {
+        "role": "b9",
+        "file": "toolkit-product-b9.mjs",
+        "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+        "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+        "bytes": 67596,
+        "recomputed": {
+          "bytes": 67596,
+          "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+          "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b"
+        }
+      },
+      {
+        "role": "b10",
+        "file": "toolkit-product-b10.mjs",
+        "blob": "24160551834151616c6079c337218c0da67e0009",
+        "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+        "bytes": 57566,
+        "recomputed": {
+          "bytes": 57566,
+          "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+          "blob": "24160551834151616c6079c337218c0da67e0009"
+        }
+      },
+      {
+        "role": "canonical-reader",
+        "file": "toolkit-canonical-run-controls.mjs",
+        "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+        "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+        "bytes": 14327,
+        "recomputed": {
+          "bytes": 14327,
+          "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+          "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0"
+        }
+      },
+      {
+        "role": "python-error-producer",
+        "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+        "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+        "bytes": 28565,
+        "recomputed": {
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+          "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990"
+        }
+      }
+    ],
+    "associations": [
+      {
+        "code": "CALLER_LITERAL_001",
+        "file": "toolkit-product-controls.mjs",
+        "line": 287,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_002",
+        "file": "toolkit-product-controls.mjs",
+        "line": 293,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_003",
+        "file": "toolkit-product-controls.mjs",
+        "line": 297,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_004",
+        "file": "toolkit-product-controls.mjs",
+        "line": 299,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_005",
+        "file": "toolkit-product-controls.mjs",
+        "line": 308,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_006",
+        "file": "toolkit-product-controls.mjs",
+        "line": 310,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_007",
+        "file": "toolkit-product-controls.mjs",
+        "line": 314,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_008",
+        "file": "toolkit-product-controls.mjs",
+        "line": 317,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_009",
+        "file": "toolkit-product-controls.mjs",
+        "line": 321,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_010",
+        "file": "toolkit-product-controls.mjs",
+        "line": 322,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_011",
+        "file": "toolkit-product-controls.mjs",
+        "line": 326,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_012",
+        "file": "toolkit-product-controls.mjs",
+        "line": 345,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_013",
+        "file": "toolkit-product-controls.mjs",
+        "line": 346,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_014",
+        "file": "toolkit-product-controls.mjs",
+        "line": 349,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_015",
+        "file": "toolkit-product-controls.mjs",
+        "line": 356,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_016",
+        "file": "toolkit-product-controls.mjs",
+        "line": 360,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_017",
+        "file": "toolkit-product-controls.mjs",
+        "line": 364,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_018",
+        "file": "toolkit-product-controls.mjs",
+        "line": 366,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_019",
+        "file": "toolkit-product-controls.mjs",
+        "line": 379,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_020",
+        "file": "toolkit-product-controls.mjs",
+        "line": 382,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_021",
+        "file": "toolkit-product-controls.mjs",
+        "line": 392,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_022",
+        "file": "toolkit-product-controls.mjs",
+        "line": 410,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_023",
+        "file": "toolkit-product-controls.mjs",
+        "line": 413,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_024",
+        "file": "toolkit-product-controls.mjs",
+        "line": 431,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_025",
+        "file": "toolkit-product-controls.mjs",
+        "line": 440,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_026",
+        "file": "toolkit-product-controls.mjs",
+        "line": 447,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_027",
+        "file": "toolkit-product-controls.mjs",
+        "line": 448,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_028",
+        "file": "toolkit-product-controls.mjs",
+        "line": 461,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_029",
+        "file": "toolkit-product-controls.mjs",
+        "line": 467,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_030",
+        "file": "toolkit-product-controls.mjs",
+        "line": 469,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_031",
+        "file": "toolkit-product-controls.mjs",
+        "line": 493,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_032",
+        "file": "toolkit-product-controls.mjs",
+        "line": 494,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_033",
+        "file": "toolkit-product-controls.mjs",
+        "line": 500,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_034",
+        "file": "toolkit-product-controls.mjs",
+        "line": 516,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_035",
+        "file": "toolkit-product-controls.mjs",
+        "line": 530,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_036",
+        "file": "toolkit-product-controls.mjs",
+        "line": 534,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_037",
+        "file": "toolkit-product-controls.mjs",
+        "line": 535,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_038",
+        "file": "toolkit-product-controls.mjs",
+        "line": 536,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_039",
+        "file": "toolkit-product-controls.mjs",
+        "line": 550,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_040",
+        "file": "toolkit-product-controls.mjs",
+        "line": 596,
+        "matched": true
+      },
+      {
+        "code": "CALLER_LITERAL_041",
+        "file": "toolkit-product-controls.mjs",
+        "line": 599,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_001",
+        "file": "toolkit-product-b9.mjs",
+        "line": 66,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_002",
+        "file": "toolkit-product-b9.mjs",
+        "line": 67,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_003",
+        "file": "toolkit-product-b9.mjs",
+        "line": 81,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_004",
+        "file": "toolkit-product-b9.mjs",
+        "line": 82,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_005",
+        "file": "toolkit-product-b9.mjs",
+        "line": 83,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_006",
+        "file": "toolkit-product-b9.mjs",
+        "line": 92,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_007",
+        "file": "toolkit-product-b9.mjs",
+        "line": 94,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_008",
+        "file": "toolkit-product-b9.mjs",
+        "line": 97,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_009",
+        "file": "toolkit-product-b9.mjs",
+        "line": 103,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_010",
+        "file": "toolkit-product-b9.mjs",
+        "line": 108,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_011",
+        "file": "toolkit-product-b9.mjs",
+        "line": 110,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_012",
+        "file": "toolkit-product-b9.mjs",
+        "line": 112,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_013",
+        "file": "toolkit-product-b9.mjs",
+        "line": 114,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_014",
+        "file": "toolkit-product-b9.mjs",
+        "line": 117,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_015",
+        "file": "toolkit-product-b9.mjs",
+        "line": 121,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_016",
+        "file": "toolkit-product-b9.mjs",
+        "line": 124,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_017",
+        "file": "toolkit-product-b9.mjs",
+        "line": 125,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_018",
+        "file": "toolkit-product-b9.mjs",
+        "line": 133,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_019",
+        "file": "toolkit-product-b9.mjs",
+        "line": 134,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_020",
+        "file": "toolkit-product-b9.mjs",
+        "line": 137,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_021",
+        "file": "toolkit-product-b9.mjs",
+        "line": 167,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_022",
+        "file": "toolkit-product-b9.mjs",
+        "line": 198,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_023",
+        "file": "toolkit-product-b9.mjs",
+        "line": 201,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_024",
+        "file": "toolkit-product-b9.mjs",
+        "line": 202,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_025",
+        "file": "toolkit-product-b9.mjs",
+        "line": 205,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_026",
+        "file": "toolkit-product-b9.mjs",
+        "line": 231,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_027",
+        "file": "toolkit-product-b9.mjs",
+        "line": 233,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_028",
+        "file": "toolkit-product-b9.mjs",
+        "line": 237,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_029",
+        "file": "toolkit-product-b9.mjs",
+        "line": 251,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_030",
+        "file": "toolkit-product-b9.mjs",
+        "line": 308,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_031",
+        "file": "toolkit-product-b9.mjs",
+        "line": 318,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_032",
+        "file": "toolkit-product-b9.mjs",
+        "line": 322,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_033",
+        "file": "toolkit-product-b9.mjs",
+        "line": 323,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_034",
+        "file": "toolkit-product-b9.mjs",
+        "line": 328,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_035",
+        "file": "toolkit-product-b9.mjs",
+        "line": 335,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_036",
+        "file": "toolkit-product-b9.mjs",
+        "line": 342,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_037",
+        "file": "toolkit-product-b9.mjs",
+        "line": 344,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_038",
+        "file": "toolkit-product-b9.mjs",
+        "line": 345,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_039",
+        "file": "toolkit-product-b9.mjs",
+        "line": 366,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_040",
+        "file": "toolkit-product-b9.mjs",
+        "line": 367,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_041",
+        "file": "toolkit-product-b9.mjs",
+        "line": 368,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_042",
+        "file": "toolkit-product-b9.mjs",
+        "line": 371,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_043",
+        "file": "toolkit-product-b9.mjs",
+        "line": 392,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_044",
+        "file": "toolkit-product-b9.mjs",
+        "line": 398,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_045",
+        "file": "toolkit-product-b9.mjs",
+        "line": 405,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_046",
+        "file": "toolkit-product-b9.mjs",
+        "line": 408,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_047",
+        "file": "toolkit-product-b9.mjs",
+        "line": 411,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_048",
+        "file": "toolkit-product-b9.mjs",
+        "line": 412,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_049",
+        "file": "toolkit-product-b9.mjs",
+        "line": 418,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_050",
+        "file": "toolkit-product-b9.mjs",
+        "line": 419,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_051",
+        "file": "toolkit-product-b9.mjs",
+        "line": 420,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_052",
+        "file": "toolkit-product-b9.mjs",
+        "line": 424,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_053",
+        "file": "toolkit-product-b9.mjs",
+        "line": 425,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_054",
+        "file": "toolkit-product-b9.mjs",
+        "line": 427,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_055",
+        "file": "toolkit-product-b9.mjs",
+        "line": 432,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_056",
+        "file": "toolkit-product-b9.mjs",
+        "line": 434,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_057",
+        "file": "toolkit-product-b9.mjs",
+        "line": 441,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_058",
+        "file": "toolkit-product-b9.mjs",
+        "line": 443,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_059",
+        "file": "toolkit-product-b9.mjs",
+        "line": 444,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_060",
+        "file": "toolkit-product-b9.mjs",
+        "line": 445,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_061",
+        "file": "toolkit-product-b9.mjs",
+        "line": 447,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_062",
+        "file": "toolkit-product-b9.mjs",
+        "line": 449,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_063",
+        "file": "toolkit-product-b9.mjs",
+        "line": 454,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_064",
+        "file": "toolkit-product-b9.mjs",
+        "line": 457,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_065",
+        "file": "toolkit-product-b9.mjs",
+        "line": 463,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_066",
+        "file": "toolkit-product-b9.mjs",
+        "line": 464,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_067",
+        "file": "toolkit-product-b9.mjs",
+        "line": 468,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_068",
+        "file": "toolkit-product-b9.mjs",
+        "line": 470,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_069",
+        "file": "toolkit-product-b9.mjs",
+        "line": 474,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_070",
+        "file": "toolkit-product-b9.mjs",
+        "line": 475,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_071",
+        "file": "toolkit-product-b9.mjs",
+        "line": 483,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_072",
+        "file": "toolkit-product-b9.mjs",
+        "line": 484,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_073",
+        "file": "toolkit-product-b9.mjs",
+        "line": 485,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_074",
+        "file": "toolkit-product-b9.mjs",
+        "line": 486,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_075",
+        "file": "toolkit-product-b9.mjs",
+        "line": 487,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_076",
+        "file": "toolkit-product-b9.mjs",
+        "line": 488,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_077",
+        "file": "toolkit-product-b9.mjs",
+        "line": 489,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_078",
+        "file": "toolkit-product-b9.mjs",
+        "line": 493,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_079",
+        "file": "toolkit-product-b9.mjs",
+        "line": 494,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_080",
+        "file": "toolkit-product-b9.mjs",
+        "line": 496,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_081",
+        "file": "toolkit-product-b9.mjs",
+        "line": 497,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_082",
+        "file": "toolkit-product-b9.mjs",
+        "line": 500,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_083",
+        "file": "toolkit-product-b9.mjs",
+        "line": 501,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_084",
+        "file": "toolkit-product-b9.mjs",
+        "line": 505,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_085",
+        "file": "toolkit-product-b9.mjs",
+        "line": 523,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_086",
+        "file": "toolkit-product-b9.mjs",
+        "line": 525,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_087",
+        "file": "toolkit-product-b9.mjs",
+        "line": 527,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_088",
+        "file": "toolkit-product-b9.mjs",
+        "line": 528,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_089",
+        "file": "toolkit-product-b9.mjs",
+        "line": 530,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_090",
+        "file": "toolkit-product-b9.mjs",
+        "line": 532,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_091",
+        "file": "toolkit-product-b9.mjs",
+        "line": 533,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_092",
+        "file": "toolkit-product-b9.mjs",
+        "line": 534,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_093",
+        "file": "toolkit-product-b9.mjs",
+        "line": 539,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_094",
+        "file": "toolkit-product-b9.mjs",
+        "line": 540,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_095",
+        "file": "toolkit-product-b9.mjs",
+        "line": 543,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_096",
+        "file": "toolkit-product-b9.mjs",
+        "line": 545,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_097",
+        "file": "toolkit-product-b9.mjs",
+        "line": 547,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_098",
+        "file": "toolkit-product-b9.mjs",
+        "line": 550,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_099",
+        "file": "toolkit-product-b9.mjs",
+        "line": 552,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_100",
+        "file": "toolkit-product-b9.mjs",
+        "line": 555,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_101",
+        "file": "toolkit-product-b9.mjs",
+        "line": 557,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_102",
+        "file": "toolkit-product-b9.mjs",
+        "line": 560,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_103",
+        "file": "toolkit-product-b9.mjs",
+        "line": 562,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_104",
+        "file": "toolkit-product-b9.mjs",
+        "line": 565,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_105",
+        "file": "toolkit-product-b9.mjs",
+        "line": 567,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_106",
+        "file": "toolkit-product-b9.mjs",
+        "line": 589,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_107",
+        "file": "toolkit-product-b9.mjs",
+        "line": 590,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_108",
+        "file": "toolkit-product-b9.mjs",
+        "line": 609,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_109",
+        "file": "toolkit-product-b9.mjs",
+        "line": 610,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_110",
+        "file": "toolkit-product-b9.mjs",
+        "line": 611,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_111",
+        "file": "toolkit-product-b9.mjs",
+        "line": 612,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_112",
+        "file": "toolkit-product-b9.mjs",
+        "line": 613,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_113",
+        "file": "toolkit-product-b9.mjs",
+        "line": 615,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_114",
+        "file": "toolkit-product-b9.mjs",
+        "line": 616,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_115",
+        "file": "toolkit-product-b9.mjs",
+        "line": 619,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_116",
+        "file": "toolkit-product-b9.mjs",
+        "line": 626,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_117",
+        "file": "toolkit-product-b9.mjs",
+        "line": 628,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_118",
+        "file": "toolkit-product-b9.mjs",
+        "line": 629,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_119",
+        "file": "toolkit-product-b9.mjs",
+        "line": 631,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_120",
+        "file": "toolkit-product-b9.mjs",
+        "line": 633,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_121",
+        "file": "toolkit-product-b9.mjs",
+        "line": 646,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_122",
+        "file": "toolkit-product-b9.mjs",
+        "line": 656,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_123",
+        "file": "toolkit-product-b9.mjs",
+        "line": 661,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_124",
+        "file": "toolkit-product-b9.mjs",
+        "line": 662,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_125",
+        "file": "toolkit-product-b9.mjs",
+        "line": 668,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_126",
+        "file": "toolkit-product-b9.mjs",
+        "line": 674,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_127",
+        "file": "toolkit-product-b9.mjs",
+        "line": 681,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_128",
+        "file": "toolkit-product-b9.mjs",
+        "line": 700,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_129",
+        "file": "toolkit-product-b9.mjs",
+        "line": 704,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_130",
+        "file": "toolkit-product-b9.mjs",
+        "line": 707,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_131",
+        "file": "toolkit-product-b9.mjs",
+        "line": 713,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_132",
+        "file": "toolkit-product-b9.mjs",
+        "line": 715,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_133",
+        "file": "toolkit-product-b9.mjs",
+        "line": 748,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_134",
+        "file": "toolkit-product-b9.mjs",
+        "line": 749,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_135",
+        "file": "toolkit-product-b9.mjs",
+        "line": 756,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_136",
+        "file": "toolkit-product-b9.mjs",
+        "line": 761,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_137",
+        "file": "toolkit-product-b9.mjs",
+        "line": 762,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_138",
+        "file": "toolkit-product-b9.mjs",
+        "line": 763,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_139",
+        "file": "toolkit-product-b9.mjs",
+        "line": 765,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_140",
+        "file": "toolkit-product-b9.mjs",
+        "line": 792,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_141",
+        "file": "toolkit-product-b9.mjs",
+        "line": 795,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_142",
+        "file": "toolkit-product-b9.mjs",
+        "line": 801,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_143",
+        "file": "toolkit-product-b9.mjs",
+        "line": 802,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_144",
+        "file": "toolkit-product-b9.mjs",
+        "line": 806,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_145",
+        "file": "toolkit-product-b9.mjs",
+        "line": 807,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_146",
+        "file": "toolkit-product-b9.mjs",
+        "line": 807,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_147",
+        "file": "toolkit-product-b9.mjs",
+        "line": 810,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_148",
+        "file": "toolkit-product-b9.mjs",
+        "line": 811,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_149",
+        "file": "toolkit-product-b9.mjs",
+        "line": 827,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_150",
+        "file": "toolkit-product-b9.mjs",
+        "line": 832,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_151",
+        "file": "toolkit-product-b9.mjs",
+        "line": 833,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_152",
+        "file": "toolkit-product-b9.mjs",
+        "line": 834,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_153",
+        "file": "toolkit-product-b9.mjs",
+        "line": 842,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_154",
+        "file": "toolkit-product-b9.mjs",
+        "line": 855,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_155",
+        "file": "toolkit-product-b9.mjs",
+        "line": 860,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_156",
+        "file": "toolkit-product-b9.mjs",
+        "line": 880,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_157",
+        "file": "toolkit-product-b9.mjs",
+        "line": 895,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_158",
+        "file": "toolkit-product-b9.mjs",
+        "line": 899,
+        "matched": true
+      },
+      {
+        "code": "B9_LITERAL_159",
+        "file": "toolkit-product-b9.mjs",
+        "line": 900,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_001",
+        "file": "toolkit-product-b10.mjs",
+        "line": 43,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_002",
+        "file": "toolkit-product-b10.mjs",
+        "line": 51,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_003",
+        "file": "toolkit-product-b10.mjs",
+        "line": 63,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_004",
+        "file": "toolkit-product-b10.mjs",
+        "line": 73,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_005",
+        "file": "toolkit-product-b10.mjs",
+        "line": 74,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_006",
+        "file": "toolkit-product-b10.mjs",
+        "line": 104,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_007",
+        "file": "toolkit-product-b10.mjs",
+        "line": 110,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_008",
+        "file": "toolkit-product-b10.mjs",
+        "line": 111,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_009",
+        "file": "toolkit-product-b10.mjs",
+        "line": 118,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_010",
+        "file": "toolkit-product-b10.mjs",
+        "line": 138,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_011",
+        "file": "toolkit-product-b10.mjs",
+        "line": 164,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_012",
+        "file": "toolkit-product-b10.mjs",
+        "line": 165,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_013",
+        "file": "toolkit-product-b10.mjs",
+        "line": 166,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_014",
+        "file": "toolkit-product-b10.mjs",
+        "line": 180,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_015",
+        "file": "toolkit-product-b10.mjs",
+        "line": 182,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_016",
+        "file": "toolkit-product-b10.mjs",
+        "line": 195,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_017",
+        "file": "toolkit-product-b10.mjs",
+        "line": 199,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_018",
+        "file": "toolkit-product-b10.mjs",
+        "line": 200,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_019",
+        "file": "toolkit-product-b10.mjs",
+        "line": 201,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_020",
+        "file": "toolkit-product-b10.mjs",
+        "line": 204,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_021",
+        "file": "toolkit-product-b10.mjs",
+        "line": 208,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_022",
+        "file": "toolkit-product-b10.mjs",
+        "line": 210,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_023",
+        "file": "toolkit-product-b10.mjs",
+        "line": 212,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_024",
+        "file": "toolkit-product-b10.mjs",
+        "line": 212,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_025",
+        "file": "toolkit-product-b10.mjs",
+        "line": 214,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_026",
+        "file": "toolkit-product-b10.mjs",
+        "line": 216,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_027",
+        "file": "toolkit-product-b10.mjs",
+        "line": 217,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_028",
+        "file": "toolkit-product-b10.mjs",
+        "line": 222,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_029",
+        "file": "toolkit-product-b10.mjs",
+        "line": 237,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_030",
+        "file": "toolkit-product-b10.mjs",
+        "line": 241,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_031",
+        "file": "toolkit-product-b10.mjs",
+        "line": 252,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_032",
+        "file": "toolkit-product-b10.mjs",
+        "line": 256,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_033",
+        "file": "toolkit-product-b10.mjs",
+        "line": 273,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_034",
+        "file": "toolkit-product-b10.mjs",
+        "line": 274,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_035",
+        "file": "toolkit-product-b10.mjs",
+        "line": 313,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_036",
+        "file": "toolkit-product-b10.mjs",
+        "line": 314,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_037",
+        "file": "toolkit-product-b10.mjs",
+        "line": 320,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_038",
+        "file": "toolkit-product-b10.mjs",
+        "line": 338,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_039",
+        "file": "toolkit-product-b10.mjs",
+        "line": 339,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_040",
+        "file": "toolkit-product-b10.mjs",
+        "line": 340,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_041",
+        "file": "toolkit-product-b10.mjs",
+        "line": 341,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_042",
+        "file": "toolkit-product-b10.mjs",
+        "line": 348,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_043",
+        "file": "toolkit-product-b10.mjs",
+        "line": 352,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_044",
+        "file": "toolkit-product-b10.mjs",
+        "line": 353,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_045",
+        "file": "toolkit-product-b10.mjs",
+        "line": 385,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_046",
+        "file": "toolkit-product-b10.mjs",
+        "line": 386,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_047",
+        "file": "toolkit-product-b10.mjs",
+        "line": 390,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_048",
+        "file": "toolkit-product-b10.mjs",
+        "line": 401,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_049",
+        "file": "toolkit-product-b10.mjs",
+        "line": 402,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_050",
+        "file": "toolkit-product-b10.mjs",
+        "line": 403,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_051",
+        "file": "toolkit-product-b10.mjs",
+        "line": 405,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_052",
+        "file": "toolkit-product-b10.mjs",
+        "line": 406,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_053",
+        "file": "toolkit-product-b10.mjs",
+        "line": 411,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_054",
+        "file": "toolkit-product-b10.mjs",
+        "line": 412,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_055",
+        "file": "toolkit-product-b10.mjs",
+        "line": 413,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_056",
+        "file": "toolkit-product-b10.mjs",
+        "line": 415,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_057",
+        "file": "toolkit-product-b10.mjs",
+        "line": 422,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_058",
+        "file": "toolkit-product-b10.mjs",
+        "line": 423,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_059",
+        "file": "toolkit-product-b10.mjs",
+        "line": 424,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_060",
+        "file": "toolkit-product-b10.mjs",
+        "line": 437,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_061",
+        "file": "toolkit-product-b10.mjs",
+        "line": 438,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_062",
+        "file": "toolkit-product-b10.mjs",
+        "line": 440,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_063",
+        "file": "toolkit-product-b10.mjs",
+        "line": 448,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_064",
+        "file": "toolkit-product-b10.mjs",
+        "line": 449,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_065",
+        "file": "toolkit-product-b10.mjs",
+        "line": 450,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_066",
+        "file": "toolkit-product-b10.mjs",
+        "line": 451,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_067",
+        "file": "toolkit-product-b10.mjs",
+        "line": 455,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_068",
+        "file": "toolkit-product-b10.mjs",
+        "line": 456,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_069",
+        "file": "toolkit-product-b10.mjs",
+        "line": 461,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_070",
+        "file": "toolkit-product-b10.mjs",
+        "line": 471,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_071",
+        "file": "toolkit-product-b10.mjs",
+        "line": 476,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_072",
+        "file": "toolkit-product-b10.mjs",
+        "line": 479,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_073",
+        "file": "toolkit-product-b10.mjs",
+        "line": 480,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_074",
+        "file": "toolkit-product-b10.mjs",
+        "line": 481,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_075",
+        "file": "toolkit-product-b10.mjs",
+        "line": 482,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_076",
+        "file": "toolkit-product-b10.mjs",
+        "line": 489,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_077",
+        "file": "toolkit-product-b10.mjs",
+        "line": 497,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_078",
+        "file": "toolkit-product-b10.mjs",
+        "line": 498,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_079",
+        "file": "toolkit-product-b10.mjs",
+        "line": 501,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_080",
+        "file": "toolkit-product-b10.mjs",
+        "line": 522,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_081",
+        "file": "toolkit-product-b10.mjs",
+        "line": 527,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_082",
+        "file": "toolkit-product-b10.mjs",
+        "line": 530,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_083",
+        "file": "toolkit-product-b10.mjs",
+        "line": 531,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_084",
+        "file": "toolkit-product-b10.mjs",
+        "line": 571,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_085",
+        "file": "toolkit-product-b10.mjs",
+        "line": 591,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_086",
+        "file": "toolkit-product-b10.mjs",
+        "line": 596,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_087",
+        "file": "toolkit-product-b10.mjs",
+        "line": 598,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_088",
+        "file": "toolkit-product-b10.mjs",
+        "line": 599,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_089",
+        "file": "toolkit-product-b10.mjs",
+        "line": 620,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_090",
+        "file": "toolkit-product-b10.mjs",
+        "line": 627,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_091",
+        "file": "toolkit-product-b10.mjs",
+        "line": 628,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_092",
+        "file": "toolkit-product-b10.mjs",
+        "line": 629,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_093",
+        "file": "toolkit-product-b10.mjs",
+        "line": 645,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_094",
+        "file": "toolkit-product-b10.mjs",
+        "line": 654,
+        "matched": true
+      },
+      {
+        "code": "B10_LITERAL_095",
+        "file": "toolkit-product-b10.mjs",
+        "line": 658,
+        "matched": true
+      }
+    ],
+    "all295Matched": true,
+    "rawSourceMessagesNotCopiedIntoReview": true
+  },
+  "verification": {
+    "kind": "Independent static source/text/hash/Git API review",
+    "checks": [
+      {
+        "id": "V2_COMPLETE_BLOB_HASH",
+        "result": "PASS",
+        "assessment": "Fetched all controller bytes; independently recomputed byte count, SHA-256 and Git blob identity.",
+        "source": "controller all 1285 lines"
+      },
+      {
+        "id": "PROPOSAL_V3_COMPLETE_BLOB",
+        "result": "PASS",
+        "assessment": "Complete proposal is the exact frozen companion.",
+        "source": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json"
+      },
+      {
+        "id": "RUNTIME_COMPLETE_BLOB",
+        "result": "PASS",
+        "assessment": "Runtime bytes and plan source metadata are identical.",
+        "source": "runtime.json"
+      },
+      {
+        "id": "FREEZE_PARENT_TREE",
+        "result": "PASS",
+        "assessment": "Freeze is a sole documentation child of the historical product.",
+        "source": "Git commit API"
+      },
+      {
+        "id": "FREEZE_TWO_DOCUMENTS",
+        "result": "PASS",
+        "assessment": "API comparison contains only central amendment and exact proposal companion.",
+        "source": "Git compare API"
+      },
+      {
+        "id": "AUTHORITY_REHASH",
+        "result": "PASS",
+        "assessment": "Central authority and repository instructions were read and independently rehashed.",
+        "source": "central amendment and AGENTS.md"
+      },
+      {
+        "id": "Q_SOLE_CHILD",
+        "result": "PASS",
+        "assessment": "Actual immutable Q is a sole child of the frozen authority.",
+        "source": "Git commit API"
+      },
+      {
+        "id": "Q_SINGLE_WORKFLOW",
+        "result": "PASS",
+        "assessment": "Actual Q adds only the frozen workflow.",
+        "source": "Git compare API"
+      },
+      {
+        "id": "Q_WRITER_MODE",
+        "result": "PASS",
+        "assessment": "Actual nonrecursive Git-tree traversal verifies writer mode, blob and size.",
+        "source": "Git trees API"
+      },
+      {
+        "id": "WORKFLOW_HASH",
+        "result": "PASS",
+        "assessment": "Complete workflow was independently rehashed.",
+        "source": "workflow complete body"
+      },
+      {
+        "id": "CONTROLLER_DELTA_SCOPE",
+        "result": "PASS",
+        "assessment": "Thirteen top-level sections changed; all other parsed sections are byte-identical to the reviewed first controller.",
+        "source": "mechanical text-only section comparison"
+      },
+      {
+        "id": "ABSOLUTE_PHASE_INTERRUPT",
+        "result": "PASS",
+        "assessment": "Nested SIGALRM contexts interrupt blocking HTTP reads and ZIP/JSON work at the minimum of local, active and total absolute deadlines.",
+        "source": "controller absolute_phase/request/artifact_metadata/download/read_preflight/read_operational"
+      },
+      {
+        "id": "PRIOR_ALARM_RESTORATION",
+        "result": "PASS",
+        "assessment": "The context restores the prior handler and its remaining absolute deadline; a deadline passed without a propagating failure becomes rejection.",
+        "source": "controller absolute_phase"
+      },
+      {
+        "id": "SHARED_MONOTONIC_OWNER",
+        "result": "PASS",
+        "assessment": "The persisted monotonic start is created before the owned directory and all literal payload materialization; deadline is exactly start plus 300 seconds.",
+        "source": "controller own/run; wrapper initialize"
+      },
+      {
+        "id": "THIRTY_SECOND_RESERVE",
+        "result": "PASS",
+        "assessment": "The main active deadline is total deadline minus 30 seconds, reserving time for the independent finalizer.",
+        "source": "controller run"
+      },
+      {
+        "id": "MAIN_TRACKED_INTERRUPT",
+        "result": "PASS",
+        "assessment": "Full tracked-byte verification remains inside the main absolute deadline; failures are retained.",
+        "source": "controller run finally"
+      },
+      {
+        "id": "FINALIZER_BOOTSTRAP_BOUND",
+        "result": "PASS",
+        "assessment": "A five-second bootstrap alarm bounds ownership loading before the durable shared clock is available.",
+        "source": "controller finalize/own"
+      },
+      {
+        "id": "FINALIZER_STATE_FALLBACK",
+        "result": "PASS",
+        "assessment": "Absent, malformed or incomplete control state is handled inside a guarded read, preserves a closed failure and does not recover an unavailable original first failure.",
+        "source": "controller finalize"
+      },
+      {
+        "id": "FINALIZER_SOURCE_RESERVE",
+        "result": "PASS",
+        "assessment": "Source and payload verification is interrupted by the total deadline minus 10 seconds.",
+        "source": "controller finalize"
+      },
+      {
+        "id": "FINALIZER_CLEANUP_RESERVE",
+        "result": "PASS",
+        "assessment": "Owned population validation and removal is interrupted by the total deadline minus three seconds.",
+        "source": "controller finalize"
+      },
+      {
+        "id": "FINAL_PROJECTION_DEADLINE",
+        "result": "PASS",
+        "assessment": "Closed finalization, transport construction, output and post-output checks run under the total absolute deadline.",
+        "source": "controller finalize/transport"
+      },
+      {
+        "id": "NO_LATE_ACCEPTANCE",
+        "result": "PASS",
+        "assessment": "Expired clocks cannot produce an accepted completed diagnostic; completion footer also requires the actual Actions conclusion.",
+        "source": "controller finalize/transport"
+      },
+      {
+        "id": "MAIN_BOOKKEEPING_LIMIT",
+        "result": "PASS",
+        "assessment": "After main timer disarm, only bounded closed state bookkeeping and a FINALIZER_REQUIRED marker remain; this marker cannot qualify the diagnostic.",
+        "source": "controller run 1072-1083"
+      },
+      {
+        "id": "OWNER_UNAVAILABLE_LIMIT",
+        "result": "PASS",
+        "assessment": "An unavailable or invalid owner cannot authorize deletion. The wrapper attempts partial cleanup and explicitly fails without claiming removal when ownership cannot be authenticated.",
+        "source": "controller finalize; wrapper partial cleanup"
+      },
+      {
+        "id": "RAW_CRC_PUBLICATION_REMOVED",
+        "result": "PASS",
+        "assessment": "Raw CRC values remain internal ZIP integrity checks; selected members expose only selectedMemberCrcValidated.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "RAW_OPERATIONAL_HASH_EXCLUSION",
+        "result": "PASS",
+        "assessment": "No new SHA-256 or Git blob is computed for raw operational members or excluded free fields.",
+        "source": "controller read_member/read_operational"
+      },
+      {
+        "id": "PUBLIC_PROJECTION_HASH_ONLY",
+        "result": "PASS",
+        "assessment": "New per-member hashes cover only newly constructed closed public projections.",
+        "source": "controller read_operational/public_file/transport"
+      },
+      {
+        "id": "EXISTING_PUBLIC_INPUT_HASHES",
+        "result": "PASS",
+        "assessment": "Both existing ZIP digests and the pre-existing public preflight receipt identity are preserved and checked.",
+        "source": "controller download/read_preflight"
+      },
+      {
+        "id": "STANDARD_LIBRARY_LINUX",
+        "result": "PASS",
+        "assessment": "Only Python 3.12 standard-library source and Git metadata commands run on Ubuntu 24.04; no package installation or product import.",
+        "source": "controller imports/bind; workflow"
+      },
+      {
+        "id": "READ_ONLY_PERMISSIONS",
+        "result": "PASS",
+        "assessment": "Actions and contents permissions are read-only. Only the input metadata/download step receives the token.",
+        "source": "workflow permissions/read step"
+      },
+      {
+        "id": "NO_CREDENTIAL_FORWARD",
+        "result": "PASS",
+        "assessment": "Exactly one fixed GitHub artifact API redirect is handled manually; the subsequent HTTPS request carries no Authorization header.",
+        "source": "controller download/request"
+      },
+      {
+        "id": "NO_RETRIES",
+        "result": "PASS",
+        "assessment": "No request retry, workflow retry, fabricated event or ref mutation is implemented.",
+        "source": "controller request/download; workflow"
+      },
+      {
+        "id": "CURRENT_API_IDENTITY",
+        "result": "PASS",
+        "assessment": "Actual current repository, Q, tree, workflow, run, attempt and job identities are checked.",
+        "source": "controller current_api/bind"
+      },
+      {
+        "id": "HISTORICAL_API_IDENTITY",
+        "result": "PASS",
+        "assessment": "Original run, attempt, failed job, head, branch, workflow and artifact identities are all checked at fixed routes.",
+        "source": "controller artifact_metadata"
+      },
+      {
+        "id": "ARTIFACT_EXPIRY_DIGEST",
+        "result": "PASS",
+        "assessment": "Artifact expiry, exact byte size and pre-existing digest are required before diagnostic reading.",
+        "source": "controller artifact_metadata/download"
+      },
+      {
+        "id": "METADATA_PRECEDES_DOWNLOAD",
+        "result": "PASS",
+        "assessment": "Both historical metadata admissions occur before either download, under one combined 60-second window.",
+        "source": "controller run"
+      },
+      {
+        "id": "PER_ARTIFACT_BUDGET",
+        "result": "PASS",
+        "assessment": "Every artifact preserves its 180-second phase limit; metadata 45 seconds, downloads 60/90 seconds and ZIP/JSON 15/30 seconds are separately bounded.",
+        "source": "controller artifact_metadata/download/read functions"
+      },
+      {
+        "id": "ZIP_MEMORY_ONLY",
+        "result": "PASS",
+        "assessment": "ZIPs remain in BytesIO; no member extraction or source artifact execution occurs.",
+        "source": "controller zip_index/read functions"
+      },
+      {
+        "id": "ZIP_MEMBER_COUNT_SIZE",
+        "result": "PASS",
+        "assessment": "Every central entry is admitted under the frozen member counts, name bound, compression methods and aggregate expanded-size cap.",
+        "source": "controller zip_index"
+      },
+      {
+        "id": "ZIP_PATH_DENIAL",
+        "result": "PASS",
+        "assessment": "Absolute, traversing, backslash, control-character, normalized duplicate and invalid filename entries are rejected.",
+        "source": "controller zip_index"
+      },
+      {
+        "id": "ZIP_TYPES_ENCRYPTION",
+        "result": "PASS",
+        "assessment": "Symlinks, special types, encryption and inconsistent directory/file suffixes are rejected.",
+        "source": "controller zip_index"
+      },
+      {
+        "id": "ZIP_LOCAL_CENTRAL",
+        "result": "PASS",
+        "assessment": "Local names, flags, method, version, sizes, CRC and optional descriptors/ZIP64 size fields are checked against central entries.",
+        "source": "controller local_record"
+      },
+      {
+        "id": "ZIP_OVERLAP",
+        "result": "PASS",
+        "assessment": "Local headers, variable fields, compressed bodies and descriptors must fit before the next entry or central directory.",
+        "source": "controller local_record/zip_index"
+      },
+      {
+        "id": "SELECTED_CRC_EOF",
+        "result": "PASS",
+        "assessment": "Selected members are read through EOF under exact declared/observed byte bounds; stdlib CRC validation must complete.",
+        "source": "controller read_member"
+      },
+      {
+        "id": "UNREAD_CRC_NO_CLAIM",
+        "result": "PASS",
+        "assessment": "Unselected members get no CRC or content-hash claim.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "FIXED_21_SLOTS",
+        "result": "PASS",
+        "assessment": "Only the 21 frozen operational member paths are read for projections.",
+        "source": "controller read_operational; proposal fixedMemberSlots"
+      },
+      {
+        "id": "BOUNDED_SELECTED_MATERIALIZATION",
+        "result": "PASS",
+        "assessment": "Per-member two MiB, total operational 16 MiB and combined selected 17 MiB limits are checked before publication.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "MISSING_DISTINCT_FROM_NOT_RUN",
+        "result": "PASS",
+        "assessment": "Missing members explicitly remain MISSING_FROM_PARTIAL_ARTIFACT and cannot establish a stage did not run.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "OVERSIZED_DISTINCT",
+        "result": "PASS",
+        "assessment": "Oversized members are explicitly not read and remain TOO_LARGE_FOR_DIAGNOSTIC.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "SCHEMA_REJECTION_DISTINCT",
+        "result": "PASS",
+        "assessment": "Malformed or unallowlisted projection shapes remain SCHEMA_REJECTED and cause a failed diagnostic conclusion.",
+        "source": "controller read_operational/run"
+      },
+      {
+        "id": "FIXED_PUBLIC_INVENTORY",
+        "result": "PASS",
+        "assessment": "Only the 269 frozen public inventory paths are named; unknown names are represented only by a count.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "STRICT_JSON",
+        "result": "PASS",
+        "assessment": "UTF-8 decoding is strict; duplicate object keys and nonfinite numbers, including overflowing exponent notation, are rejected.",
+        "source": "controller strict/pairs/finite_float"
+      },
+      {
+        "id": "STRICT_NDJSON",
+        "result": "PASS",
+        "assessment": "NDJSON records are individually parsed by the same strict parser; empty records are rejected.",
+        "source": "controller read_operational"
+      },
+      {
+        "id": "CLOSED_PRIMITIVE_PROJECTORS",
+        "result": "PASS",
+        "assessment": "Projectors construct new allowlisted objects with finite bounded primitives and bounded arrays; unknown free values are not recursively copied.",
+        "source": "controller fields/integer/number/choice/exact/sequence"
+      },
+      {
+        "id": "MESSAGE_CLOSED_CATALOG",
+        "result": "PASS",
+        "assessment": "Only frozen literal IDs and bounded public source frames are published, never the original message, suffix, stack or digest.",
+        "source": "controller public_message"
+      },
+      {
+        "id": "MESSAGE_NO_CAUSE_OVERCLAIM",
+        "result": "PASS",
+        "assessment": "Multiple and unknown matches remain explicit. A matched source assertion identifies a guard rather than proving its underlying cause.",
+        "source": "controller public_message; proposal messageClassification"
+      },
+      {
+        "id": "SOURCE_FRAME_BOUNDS",
+        "result": "PASS",
+        "assessment": "At most eight source frames are exported with pinned filenames, valid source line bounds and columns at most 2048.",
+        "source": "controller public_message"
+      },
+      {
+        "id": "CANONICAL_READER_STAGE",
+        "result": "PASS",
+        "assessment": "Canonical-log admission failure stays distinct from control-verdict rejection; source failures are not reinterpreted as successful controls.",
+        "source": "controller canonical_reader/canonical_failure"
+      },
+      {
+        "id": "B10_NULL_FALSE_ABSENT",
+        "result": "PASS",
+        "assessment": "Absent, null and false restoration fields remain distinct; neither absence nor null becomes verified restoration.",
+        "source": "controller b10_summary"
+      },
+      {
+        "id": "NO_JOURNAL_PASS",
+        "result": "PASS",
+        "assessment": "No-mutation-journal semantics are not converted into a positive restore record.",
+        "source": "controller caller_stage"
+      },
+      {
+        "id": "PREFLIGHT_RECEIPT_IDENTITY",
+        "result": "PASS",
+        "assessment": "Original receipt repository/source/authority/config/helper/failure/tracked/cleanup identities are checked before reading the selected stderr field.",
+        "source": "controller preflight_projection"
+      },
+      {
+        "id": "PREFLIGHT_COMMAND_BINDING",
+        "result": "PASS",
+        "assessment": "Only command 32 with its exact Python invocation shape, exit codes, 98-byte stderr and fixed debian-outer source role is projected.",
+        "source": "controller preflight_projection"
+      },
+      {
+        "id": "PREFLIGHT_ERROR_ALLOWLIST",
+        "result": "PASS",
+        "assessment": "Only the frozen Python error code and two allowed cleanup-code values may be exported; unknown strings reject.",
+        "source": "controller preflight_projection"
+      },
+      {
+        "id": "ORIGINAL_FAILURES_PRESERVED",
+        "result": "PASS",
+        "assessment": "The original preflight and operational failures, unqualified B11 and unratified/unrun 90-B status remain explicit.",
+        "source": "controller projections/transport/finalize"
+      },
+      {
+        "id": "TRACKED_BYTES_BEFORE_AFTER",
+        "result": "PASS",
+        "assessment": "Tracked blob bytes, modes, HEAD, tree, index entries and absence of untracked checkout files are verified; source is never reset.",
+        "source": "controller tracked/bind/run/finalize"
+      },
+      {
+        "id": "OWNED_FILE_MODES",
+        "result": "PASS",
+        "assessment": "Temporary directories are exactly 0700, files exactly 0600, and symlinks are rejected.",
+        "source": "controller own/regular; wrapper common"
+      },
+      {
+        "id": "CLOSED_POPULATION_CLEANUP",
+        "result": "PASS",
+        "assessment": "Independent finalizer verifies the exact bounded owned population before deleting only named helper/part files; no recursive deletion.",
+        "source": "controller validate_population/remove_owned"
+      },
+      {
+        "id": "PUBLIC_LOST_STATE_DISCARD",
+        "result": "PASS",
+        "assessment": "When state is unavailable or public-state validation fails, only known owned output files may be discarded; their unadmitted contents are not newly hashed.",
+        "source": "controller validate_population/remove_owned/finalize"
+      },
+      {
+        "id": "INITIAL_FIRST_FAILURE",
+        "result": "PASS",
+        "assessment": "First failure remains unchanged when later source, cleanup or deadline failures are appended.",
+        "source": "controller remember/finalize"
+      },
+      {
+        "id": "PUBLIC_BUDGETS",
+        "result": "PASS",
+        "assessment": "Closed output stays within 256 KiB including manifest; wire stays within 512 KiB; payload chunks are 6144 bytes.",
+        "source": "controller public_file/transport"
+      },
+      {
+        "id": "PUBLIC_COMPLETION_PROTOCOL",
+        "result": "PASS",
+        "assessment": "Manifest, chunk, file-complete and complete frames carry identities only for public output; API conclusion remains required.",
+        "source": "controller transport"
+      },
+      {
+        "id": "OWNED_CLOCK_BEFORE_CHUNKS",
+        "result": "PASS",
+        "assessment": "Initialization starts the durable shared clock before namespace creation, plan writing and any part transfer.",
+        "source": "wrapper initialize/common"
+      },
+      {
+        "id": "WRAPPER_EVENT_BINDING",
+        "result": "PASS",
+        "assessment": "The actual repository push, branch, after/head, workflow identity and job are checked before materializing an executable payload.",
+        "source": "workflow job if; wrapper complete"
+      },
+      {
+        "id": "WRAPPER_EXACT_Q_AUTHORITY",
+        "result": "PASS",
+        "assessment": "Q parent, freeze parent/tree, product tree, sole workflow writer, writer bytes/mode and the two authority documents are verified.",
+        "source": "wrapper complete"
+      },
+      {
+        "id": "WRAPPER_PLAN_ACTUAL_Q",
+        "result": "PASS",
+        "assessment": "The actual checked-out workflow must contain the same single plan literal and ordered part population.",
+        "source": "wrapper complete"
+      },
+      {
+        "id": "WRAPPER_EXCLUSIVE_WRITES",
+        "result": "PASS",
+        "assessment": "All payload and part files use exclusive creation after mode and namespace checks.",
+        "source": "wrapper common/create; complete"
+      },
+      {
+        "id": "WRAPPER_READY_LAST",
+        "result": "PASS",
+        "assessment": "The ready output is written only after all payload hashes, actual-Q authority and materialized readback checks.",
+        "source": "wrapper complete and workflow conditions"
+      },
+      {
+        "id": "RUNNER_READ_GATE",
+        "result": "PASS",
+        "assessment": "Input diagnostic execution requires successful materialization and ready=true.",
+        "source": "workflow read step"
+      },
+      {
+        "id": "FRESH_FINALIZER_NO_TOKEN",
+        "result": "PASS",
+        "assessment": "A fresh Python process always attempts finalization after ready=true and receives no token.",
+        "source": "workflow finalize step"
+      },
+      {
+        "id": "PARTIAL_ALWAYS_GATE",
+        "result": "PASS",
+        "assessment": "Incomplete materialization triggers a separate cleanup attempt even if initialization or a part step failed.",
+        "source": "workflow partial_cleanup"
+      },
+      {
+        "id": "PARTIAL_AUTHENTICATED_PREFIX",
+        "result": "PASS",
+        "assessment": "Partial deletion requires the exact owner, plan copy, actual workflow literals and an allowlisted byte prefix of expected materialized files/parts.",
+        "source": "wrapper partial cleanup"
+      },
+      {
+        "id": "PARTIAL_UNKNOWN_REFUSAL",
+        "result": "PASS",
+        "assessment": "Unknown files, nonempty public directories, altered identities or unauthenticated ownership block deletion and yield failure.",
+        "source": "wrapper partial cleanup"
+      },
+      {
+        "id": "PARTIAL_CLOSED_RECEIPT",
+        "result": "PASS",
+        "assessment": "Only a bounded closed cleanup outcome is retained; it does not qualify source or artifact execution.",
+        "source": "wrapper partial cleanup/upload"
+      },
+      {
+        "id": "UPLOAD_CLOSED_SCOPE",
+        "result": "PASS",
+        "assessment": "Ready materialization uploads only the public subdirectory; incomplete materialization uploads only its fixed closed cleanup receipt.",
+        "source": "workflow upload steps"
+      },
+      {
+        "id": "NO_HEAVY_FINAL_GATES",
+        "result": "PASS",
+        "assessment": "No product tests, builds, final cold/installed runs, lifecycle assets, canonical verdict execution or protected approval are included.",
+        "source": "complete source scope"
+      },
+      {
+        "id": "PART_HASHES",
+        "result": "PASS",
+        "assessment": "All nine literal part byte counts and SHA-256 identities were independently recalculated.",
+        "source": "actual workflow part literals"
+      },
+      {
+        "id": "PAYLOAD_FULL_INVERSE",
+        "result": "PASS",
+        "assessment": "Reconstructed payload files are byte-for-byte identical to the independently fetched source blobs.",
+        "source": "literal reconstruction performed as inert data"
+      },
+      {
+        "id": "WRAPPER_COMPONENT_INVERSE",
+        "result": "PASS",
+        "assessment": "Initialize, complete-materializer and partial-cleanup run bodies exactly contain the independently fetched component bodies.",
+        "source": "workflow run body comparison"
+      },
+      {
+        "id": "RUN_LENGTH_LIMIT",
+        "result": "PASS",
+        "assessment": "Fourteen run blocks, maximum 16,235 bytes, all below the frozen literal length limit.",
+        "source": "text-only run extraction"
+      },
+      {
+        "id": "PUBLIC_CRC_FIELD_ABSENT",
+        "result": "PASS",
+        "assessment": "The former raw CRC publication field is absent from the complete v2 source.",
+        "source": "complete controller text"
+      },
+      {
+        "id": "295_LITERAL_SOURCE_BINDINGS",
+        "result": "PASS",
+        "assessment": "All 295 closed source literals match their exact pinned original source lines; all five source blobs were independently rehashed.",
+        "source": "original helper source and proposal catalog"
+      },
+      {
+        "id": "AUTHOR_MANIFEST_IDENTITY",
+        "result": "PASS",
+        "assessment": "Complete author manifest independently rehashed.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "AUTHOR_Q_BINDING",
+        "result": "PASS",
+        "assessment": "Author qualification metadata matches the actual Git APIs and source body.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "AUTHOR_BUDGETS_UNCHANGED",
+        "result": "PASS",
+        "assessment": "All manifest budget values exactly match the frozen v3 proposal.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "AUTHOR_PLAN_BINDING",
+        "result": "PASS",
+        "assessment": "Author parts, file mappings and plan match independent actual-workflow reconstruction.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "COMPLETE_V1_V2_INVERSE",
+        "result": "PASS",
+        "assessment": "Applied all 35 exact text edits forward and backward with all offsets/preimages checked; complete source equality holds in both directions.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "AUTHOR_RUNTIME_BINDING",
+        "result": "PASS",
+        "assessment": "Manifest runtime metadata is byte-derived from the exact reviewed runtime JSON.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "AUTHOR_VALIDATION_NO_FAILURES",
+        "result": "PASS",
+        "assessment": "All 58 author checks are positive; this independent review separately established executable acceptance.",
+        "source": "independent metadata/inverse verification"
+      },
+      {
+        "id": "ALL_AUTHOR_ARTIFACTS_BOUND",
+        "result": "PASS",
+        "assessment": "All nine manifest source/inverse artifact identities match independently read/reconstructed bytes; the transfer tail is exact in all nine parts.",
+        "source": "author manifest and actual wrapper"
+      },
+      {
+        "id": "AUTHOR_CARRIER_EXACT",
+        "result": "PASS",
+        "assessment": "Author carrier is a sole child of the authority freeze and adds exactly the twelve admitted packet paths/blobs.",
+        "source": "Git commit and compare APIs"
+      }
+    ],
+    "count": 100,
+    "allPassed": true
+  },
+  "preservedOutcomes": {
+    "originalPreflight": "FAILED",
+    "originalOperational": "FAILURE",
+    "integralB11": "NOT_QUALIFIED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "originalPublicationBoundUnchanged": true,
+    "newRawOperationalMemberHashes": false,
+    "canonicalControlVerdictExecuted": false,
+    "productOrAssetExecution": false,
+    "fullColdRun": false,
+    "freshInstalledRun": false
+  },
+  "remainingBeforeRuntimeAcceptance": [
+    "Root final source/ref/API admission and retention of independent review",
+    "Single authorized Linux Actions diagnostic run",
+    "Strict completed public protocol, hashes and actual terminal run/job/attempt/API conclusion review"
+  ],
+  "mutations": {
+    "productEdited": false,
+    "refsCreatedOrMoved": false,
+    "workflowLaunched": false,
+    "onlyThisReviewWritten": true
+  }
+}

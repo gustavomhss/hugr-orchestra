@@ -1,0 +1,900 @@
+{
+  "format": 1,
+  "kind": "existing-artifact-diagnostic-source-packet",
+  "status": "STATIC_SOURCE_READY_FOR_INDEPENDENT_AND_ROOT_REVIEW_NOT_EXECUTED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "authorization": {
+    "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "tree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+      "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+      "bytes": 447071
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+      "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+      "bytes": 111579
+    },
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+  },
+  "qualification": {
+    "commit": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+    "parent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+    "sha256": "e37c1515a4a5a9597a7994393208acbc9b85365675b91929148b8f02851f3add",
+    "bytes": 184980,
+    "mode": "100644"
+  },
+  "commitMessage": "test(modularity): inspect existing diagnostic artifacts",
+  "sourceArtifacts": {
+    "controller": {
+      "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+      "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+      "bytes": 70769,
+      "mode": "100644"
+    },
+    "runtime": {
+      "blob": "96520796e2c3b2dcefd29fb0da775690897af712",
+      "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753",
+      "bytes": 1872,
+      "mode": "100644"
+    },
+    "workflow": {
+      "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+      "sha256": "e37c1515a4a5a9597a7994393208acbc9b85365675b91929148b8f02851f3add",
+      "bytes": 184980,
+      "mode": "100644"
+    },
+    "initialize": {
+      "blob": "584fb0e610d40ad35913238025e9c9db23f8a819",
+      "sha256": "c19266b4788d4cbc2810ca5d3a0ba899362ce818b7aa36eb86dded5e78308fe8",
+      "bytes": 8985,
+      "mode": "100644"
+    },
+    "common": {
+      "blob": "6dfbb5fd39c307fe007c1c8fc295a28b49df5daa",
+      "sha256": "25153b5967df31c77f5aaf2d147b3377a4bd0ea63c2fbe1d21546ec950b40bdb",
+      "bytes": 3585,
+      "mode": "100644"
+    },
+    "complete": {
+      "blob": "84335024b29605a0a99aeaaf0f4ec684575fb14c",
+      "sha256": "f682e7dd52714a7ca438d4c88e367415f40162976bc0c5a759a29340f9ece6ff",
+      "bytes": 10013,
+      "mode": "100644"
+    },
+    "partialCleanup": {
+      "blob": "addcbca1a62a16c87aadf0d19069453c742c479c",
+      "sha256": "9bef79f4ef1a2e2256f50f3502203839dd0516f779f6cd90c6f1bc5a7e7bf97c",
+      "bytes": 12319,
+      "mode": "100644"
+    },
+    "transferTail": {
+      "blob": "3e1ca4dc10e0a0841d6b67b41f08349c05e29944",
+      "sha256": "4c975fd57c061a76fdb9418085e5027b0630f009e3db51aabc298ba84000ea54",
+      "bytes": 486,
+      "mode": "100644"
+    },
+    "inverses": {
+      "blob": "8ae4df572d234c3e42039d301a43d01a490e0817",
+      "sha256": "13efe30c4d12114615ab772324e8909392c082fa175a0f783ec98bbfe3a9ae82",
+      "bytes": 41853,
+      "mode": "100644"
+    }
+  },
+  "runtimeConfig": {
+    "format": 1,
+    "repository": "gustavomhss/hugr-orchestra",
+    "repositoryId": 1405035578,
+    "branch": "modular-predecessor-diagnostic",
+    "workflow": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "freezeTree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "operationalTree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+      "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+      "bytes": 447071
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+      "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+      "bytes": 111579
+    },
+    "agents": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    },
+    "toolkitFreeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "allowedMutationPaths": [
+      "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "modules/backend-toolkit/src/catalog.ts",
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "modules/backend-toolkit/skills/backend-codegen/code/b10-proof/SKILL.md"
+    ]
+  },
+  "modePolicy": {
+    "gitSources": "100644",
+    "materializedRegularFiles": "0600",
+    "ownedDirectories": "0700",
+    "workflow": "100644"
+  },
+  "sourceMap": [
+    {
+      "path": "diagnose.py",
+      "role": "New standard-library diagnostic only",
+      "blob": "3961d010df211aac7ac9839111cba77c646c9433"
+    },
+    {
+      "path": "runtime.json",
+      "role": "Exact historical product/authority/API identities and already frozen mutation paths",
+      "blob": "96520796e2c3b2dcefd29fb0da775690897af712"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "role": "Normative 21 slot/projector policy and finite source literal catalogue",
+      "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543"
+    }
+  ],
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "pythonMajorMinor": [
+      3,
+      12
+    ],
+    "noInstall": true,
+    "noProductOrAssetsExecuted": true,
+    "noCanonicalCheckerOrControlVerdictExecuted": true,
+    "rootDispatchRequired": true
+  },
+  "materialization": {
+    "parts": [
+      {
+        "name": "0000.b64",
+        "bytes": 12000,
+        "sha256": "9670d2eaf8c7d60ac3171140201d1db0c39a10a1bf6713ee6d86844963625528"
+      },
+      {
+        "name": "0001.b64",
+        "bytes": 12000,
+        "sha256": "6deffcb742f89197fb54b19a40aa4bf241cda60c770def9ded5c4d7f9d2d7420"
+      },
+      {
+        "name": "0002.b64",
+        "bytes": 12000,
+        "sha256": "230918c13ef794657220332983da7a079da657fd2ac07fb1d1a3638d2ed1bf25"
+      },
+      {
+        "name": "0003.b64",
+        "bytes": 12000,
+        "sha256": "bb48edaab172aae27d1d85ed7827574aad5278c5d45445bbd33edcd200b4d9cd"
+      },
+      {
+        "name": "0004.b64",
+        "bytes": 12000,
+        "sha256": "05a51300f8f03e01921f947eca382fc8260835b9fbe814f409ef321dcf373000"
+      },
+      {
+        "name": "0005.b64",
+        "bytes": 12000,
+        "sha256": "fb75e3ea2fc6e17fa47c9184b8a73c9db41fe2a4e04238ee453b35a812476824"
+      },
+      {
+        "name": "0006.b64",
+        "bytes": 12000,
+        "sha256": "c0f0b904e12b5471b93cc5280a62dd80052eef5b96344e16430fc8be5a076f3b"
+      },
+      {
+        "name": "0007.b64",
+        "bytes": 10360,
+        "sha256": "c12a28bfb4d9d10e23591de4e72244ea03701fd8f330d692c1d7092c1a9457f4"
+      },
+      {
+        "name": "0008.b64",
+        "bytes": 2496,
+        "sha256": "c35cf0bfb87dce58ef47485060f0b2b9d1a7aa2f95dadf3aa3e5e5ec55a4c0fb"
+      }
+    ],
+    "files": [
+      {
+        "name": "diagnose.py",
+        "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+        "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+        "bytes": 70769,
+        "parts": [
+          "0000.b64",
+          "0001.b64",
+          "0002.b64",
+          "0003.b64",
+          "0004.b64",
+          "0005.b64",
+          "0006.b64",
+          "0007.b64"
+        ]
+      },
+      {
+        "name": "runtime.json",
+        "blob": "96520796e2c3b2dcefd29fb0da775690897af712",
+        "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753",
+        "bytes": 1872,
+        "parts": [
+          "0008.b64"
+        ]
+      }
+    ],
+    "plan": {
+      "blob": "44750a9e75e44a9b8e85e9d259ce906ae71ea3ff",
+      "sha256": "51ef569aa8c4606efd000ad698c9b8574f82ed879ed9c5a264b97fef11bcd88e",
+      "bytes": 3159,
+      "mode": "100644"
+    },
+    "runCount": 14,
+    "maximumRunCharacters": 16235,
+    "maximumRunStrictlyBelow": 17000,
+    "partLiteralMaximumCharacters": 12000,
+    "clock": "owner.started is captured before payload plan decoding/directory creation; owner.deadline = started +300. The same absolute clock survives every step and process.",
+    "beforeReadyChecks": [
+      "Actual repository/ref/push payload after/deleted and Q",
+      "Single parent exact freeze and exact historical product parent/tree",
+      "Q adds only the frozen workflow100644, with actual bytes equal Git object",
+      "Central/companion/AGENTS exact bytes/SHA256/Git IDs/modes",
+      "Actual workflow PLAN_B64 equals complete plan",
+      "Nine actual literal parts, order/hash/canonical Base64 and exact two file reconstruction",
+      "UTF-8 roundtrips, byte counts, SHA256/Git IDs, modes600 and complete owned population",
+      "Actual installed Linux/Python3.12; no Git override; ready only after all prior validations"
+    ],
+    "partialCleanup": {
+      "condition": "always and initialize not skipped and ready !=true",
+      "proof": "Exact owned path, owner identity/plan hash/shared clock; expected plan/parts reconstructed from actual workflow; each present file must be a prefix of its exact source, regular600; no unknown paths or nonempty public directory.",
+      "action": "Remove only verified enumerated files and empty owned directories. No recursive deletion.",
+      "markerMissingOrIncomplete": "FAIL without unauthenticated deletion. This is an explicit limitation, not positive coverage of every initialization error.",
+      "runtimeStateLost": "The ready controller finalizer separately handles missing/invalid control-state. It records unavailable state, discards unadmitted known public outputs without reading/hashing their contents, and attempts the closed owned cleanup under the shared deadline.",
+      "noReruns": true
+    }
+  },
+  "correctedV1Findings": [
+    {
+      "id": "PHASE_ABSOLUTE_INTERRUPTION",
+      "before": "e6a2c470944bed2faf3dc35d171bd18879fc825c",
+      "after": "3961d010df211aac7ac9839111cba77c646c9433",
+      "change": "SIGALRM wraps each request/metadata/download and the whole ZIP/JSON/projector block. Restoration uses the prior absolute deadline remaining; it does not restart the budget.",
+      "lines": [
+        {
+          "name": "absolute_phase",
+          "line": 55
+        },
+        {
+          "name": "request",
+          "line": 299
+        },
+        {
+          "name": "artifact_metadata",
+          "line": 359
+        },
+        {
+          "name": "download",
+          "line": 391
+        },
+        {
+          "name": "read_preflight",
+          "line": 886
+        },
+        {
+          "name": "read_operational",
+          "line": 920
+        }
+      ]
+    },
+    {
+      "id": "SHARED_TOTAL_AND_FINALIZER_RESERVE",
+      "change": "The300s clock starts in ownership before materialization. Work reserves30s for a fresh finalizer. Finalizer source verification stops at deadline−10, owned validation/removal at deadline−3, final public projection/transport at deadline. No post-deadline success is accepted.",
+      "lines": [
+        {
+          "name": "run",
+          "line": 1013
+        },
+        {
+          "name": "finalize",
+          "line": 1171
+        }
+      ]
+    },
+    {
+      "id": "ABSENT_OR_PARTIAL_STATE",
+      "change": "Ownership clock is independent of control-state. The finalizer catches state read/JSON/identity failure and proceeds conservatively without claiming recovery of an unavailable first failure. Unknown paths or payload/ownership mismatches refuse deletion.",
+      "lines": [
+        {
+          "name": "validate_population",
+          "line": 1085
+        },
+        {
+          "name": "remove_owned",
+          "line": 1111
+        },
+        {
+          "name": "finalize",
+          "line": 1171
+        }
+      ]
+    },
+    {
+      "id": "NO_NEW_RAW_OPERATIONAL_DIGEST",
+      "change": "Removed public centralCrc32. CRC remains internal consistency validation and a boolean. No SHA256/Git blob is computed or emitted for raw operational members or excluded fields; only authenticated original ZIPs, the previously public preflight receipt, source code and new closed projections are hashed."
+    }
+  ],
+  "completeForwardAndReverseInversion": {
+    "artifact": {
+      "blob": "8ae4df572d234c3e42039d301a43d01a490e0817",
+      "sha256": "13efe30c4d12114615ab772324e8909392c082fa175a0f783ec98bbfe3a9ae82",
+      "bytes": 41853,
+      "mode": "100644"
+    },
+    "hunks": 35,
+    "forwardExact": true,
+    "reverseExact": true
+  },
+  "preserved": {
+    "publicProjectorsByteExactFromV1": true,
+    "zipCoherenceByteExactFromV1": true,
+    "runtimeConfigUnchanged": true,
+    "originalFailedRunsUnchanged": true,
+    "originalPublicationBoundUnchanged": true,
+    "sourceTestsAndAssertionsUnchanged": true
+  },
+  "budgets": {
+    "jobMinutes": 7,
+    "controllerTotalMs": 300000,
+    "perArtifactPhaseMs": 180000,
+    "perArtifactMetadataMs": 45000,
+    "metadataCombinedMs": 60000,
+    "preflightDownloadMs": 60000,
+    "operationalDownloadMs": 90000,
+    "preflightZipAndJsonMs": 15000,
+    "operationalZipAndJsonMs": 30000,
+    "maximumTotalSelectedMaterializedBytes": 17825792,
+    "maximumPublicOutputBytes": 262144,
+    "framePayloadBytes": 6144,
+    "maximumWireBytes": 524288,
+    "retries": 0,
+    "deadlineSemantics": "All phase and controller budgets use monotonic absolute deadlines. No success verdict after final cleanup/projection exceeds a deadline. Cleanup remains mandatory on all failures; an independent finalizer verifies/removes only owned temporary data, and cleanup failure retains the original failure."
+  },
+  "inputArtifacts": [
+    {
+      "target": "preflight",
+      "input": {
+        "run": 47975204553,
+        "attempt": 1,
+        "job": 147170804787,
+        "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+        "branch": "modular-predecessor-recheck",
+        "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+        "artifact": {
+          "id": 16130855422,
+          "name": "predecessor-inspection-47975204553-1",
+          "size": 102619,
+          "digest": "sha256:197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553/artifacts/16130855422"
+        },
+        "receipt": {
+          "path": "inspection-receipt.json",
+          "bytes": 49167,
+          "sha256": "f650d14d1a0d6a3eb5dde0b00367984ee52129265ca69a782ab390e3916c460e",
+          "blob": "989d6cb715039aadc917ac9ca8df7ee7f8e47264"
+        },
+        "publicEnvelope": {
+          "blob": "6801d0d8b3f6dd35a6419465905cefe08e918788",
+          "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747"
+        },
+        "existingProjection": {
+          "blob": "0464fc5013902e3a09cde97ce3a222a6b65edf8c",
+          "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343"
+        }
+      },
+      "phaseBudgetMs": 180000,
+      "metadataBudgetMs": 45000,
+      "downloadBudgetMs": 60000,
+      "zipAndJsonBudgetMs": 15000
+    },
+    {
+      "target": "operational",
+      "input": {
+        "run": 47976737119,
+        "attempt": 1,
+        "job": 147175840812,
+        "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+        "branch": "modular-toolkit-controls",
+        "workflowPath": ".github/workflows/modular-toolkit-controls.yml",
+        "product": "35797b320201efbb64230f08e948b61a736e0a21",
+        "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "workflowBlob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+        "artifact": {
+          "id": 16131555975,
+          "name": "toolkit-product-controls-47976737119-1",
+          "bytes": 14346918,
+          "sha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765"
+        },
+        "internalExpectedHashes": "No new SHA256 or Git blob hash is calculated or published for any raw operational member or excluded free field. Authenticate the complete ZIP by its exact pre-existing API SHA256/byte identity; bind each selected member by its fixed path, central/local header coherence, exact observed size and CRC32 validation. Hash only the newly constructed closed public projection. The preflight receipt's already-public hashes and both existing ZIP hashes remain preserved."
+      },
+      "phaseBudgetMs": 180000,
+      "metadataBudgetMs": 45000,
+      "downloadBudgetMs": 90000,
+      "zipAndJsonBudgetMs": 30000
+    }
+  ],
+  "projections": {
+    "slotCount": 21,
+    "paths": [
+      {
+        "slot": 0,
+        "path": "operational-summary.json",
+        "projection": "caller-summary"
+      },
+      {
+        "slot": 1,
+        "path": "first-failure.json",
+        "projection": "caller-failure"
+      },
+      {
+        "slot": 2,
+        "path": "reader.json",
+        "projection": "caller-stage"
+      },
+      {
+        "slot": 3,
+        "path": "reader/toolkit-canonical-run-controls.json",
+        "projection": "canonical-reader"
+      },
+      {
+        "slot": 4,
+        "path": "b9.json",
+        "projection": "caller-stage"
+      },
+      {
+        "slot": 5,
+        "path": "b9/first-failure.json",
+        "projection": "b9-failure"
+      },
+      {
+        "slot": 6,
+        "path": "b9/summary.json",
+        "projection": "b9-summary"
+      },
+      {
+        "slot": 7,
+        "path": "b9/cases.ndjson",
+        "projection": "b9-cases"
+      },
+      {
+        "slot": 8,
+        "path": "b9/commands.ndjson",
+        "projection": "b9-commands"
+      },
+      {
+        "slot": 9,
+        "path": "b9/candidate-canonical-gates.json",
+        "projection": "b9-gates"
+      },
+      {
+        "slot": 10,
+        "path": "b9/restoration.json",
+        "projection": "b9-restoration"
+      },
+      {
+        "slot": 11,
+        "path": "restore-b9.json",
+        "projection": "caller-restoration"
+      },
+      {
+        "slot": 12,
+        "path": "b10.json",
+        "projection": "caller-stage"
+      },
+      {
+        "slot": 13,
+        "path": "b10/first-failure.json",
+        "projection": "b10-failure"
+      },
+      {
+        "slot": 14,
+        "path": "b10/summary.json",
+        "projection": "b10-summary"
+      },
+      {
+        "slot": 15,
+        "path": "b10/cases.json",
+        "projection": "b10-cases"
+      },
+      {
+        "slot": 16,
+        "path": "b10/commands.json",
+        "projection": "b10-commands"
+      },
+      {
+        "slot": 17,
+        "path": "b10/physical-phases.json",
+        "projection": "b10-physical-phases"
+      },
+      {
+        "slot": 18,
+        "path": "b10/restoration.json",
+        "projection": "b10-restoration"
+      },
+      {
+        "slot": 19,
+        "path": "b10/restoration-failure.json",
+        "projection": "b10-failure"
+      },
+      {
+        "slot": 20,
+        "path": "restore-b10.json",
+        "projection": "caller-restoration"
+      }
+    ],
+    "statuses": [
+      "PRESENT_PROJECTED",
+      "MISSING_FROM_PARTIAL_ARTIFACT",
+      "TOO_LARGE_FOR_DIAGNOSTIC",
+      "SCHEMA_REJECTED"
+    ],
+    "noRawOperationalMemberHashes": true,
+    "noRawLogsOrArgumentsOrEnvironmentOrExcludedFieldDigests": true,
+    "unknownNamesCountOnly": true,
+    "missingSlotDoesNotMeanNotRun": true,
+    "unknownOrMalformedCodesFailClosed": true
+  },
+  "publicEvidence": {
+    "protocol": "MODULAR_ARTIFACT_DIAGNOSTIC_V1",
+    "names": [
+      "preflight.json",
+      "operational.json",
+      "finalization.json",
+      "transport-manifest.json"
+    ],
+    "maximumBytes": 262144,
+    "maximumWireBytes": 524288,
+    "framePayloadBytes": 6144,
+    "apiConclusionAndCompleteFooterRequired": true,
+    "artifactPath": "The exact materialize output points to the closed public subdirectory only.",
+    "sourceZipAndRawMembersMemoryOnly": true
+  },
+  "nonClaims": {
+    "declaredSubsetOnly": true,
+    "preflightStatus": "FAILED",
+    "operationalStatus": "FAILURE",
+    "integralB11": "NOT_QUALIFIED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "supportsLifecyclePair": "UNRATIFIED",
+    "publicationBoundChanged": false,
+    "productAssertionsChanged": false,
+    "sourceAuthorship": false,
+    "testsRerun": false,
+    "assetsDownloadedAgain": false,
+    "assetsExecuted": false,
+    "canonicalControlVerdictExecuted": false
+  },
+  "primaries": [
+    {
+      "repository": "python/cpython",
+      "ref": "v3.12.3",
+      "path": "Lib/subprocess.py",
+      "blob": "1d17ae3608a51aaf7de5629f69d1f7ee42cdd3d1",
+      "sha256": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9",
+      "bytes": 88725
+    },
+    {
+      "repository": "python/cpython",
+      "ref": "v3.12.3",
+      "path": "Doc/library/signal.rst",
+      "blob": "85a073aad233ace7321d26c753b781429fa234d4",
+      "sha256": "7577b6e8abad2f54fe147a6d654a050f54757b5d433311eec9d477f76319362f",
+      "bytes": 27142
+    }
+  ],
+  "validation": {
+    "kind": "Pure text/hash/Git-metadata verification only",
+    "checks": [
+      {
+        "name": "Q parent",
+        "pass": true
+      },
+      {
+        "name": "Q tree",
+        "pass": true
+      },
+      {
+        "name": "Q message",
+        "pass": true
+      },
+      {
+        "name": "Q workflow readback",
+        "pass": true
+      },
+      {
+        "name": "Q single add",
+        "pass": true
+      },
+      {
+        "name": "B10 allowed mutation paths exact",
+        "pass": true
+      },
+      {
+        "name": "one actual workflow plan",
+        "pass": true
+      },
+      {
+        "name": "actual plan byte exact",
+        "pass": true
+      },
+      {
+        "name": "nine exact ordered parts",
+        "pass": true
+      },
+      {
+        "name": "part 0000.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0000.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0001.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0001.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0002.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0002.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0003.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0003.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0004.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0004.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0005.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0005.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0006.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0006.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0007.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0007.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "part 0008.b64 hash",
+        "pass": true
+      },
+      {
+        "name": "part 0008.b64 canonical base64",
+        "pass": true
+      },
+      {
+        "name": "payload diagnose.py exact",
+        "pass": true
+      },
+      {
+        "name": "payload runtime.json exact",
+        "pass": true
+      },
+      {
+        "name": "run initialize below17000",
+        "pass": true,
+        "details": {
+          "characters": 9029
+        }
+      },
+      {
+        "name": "run part_0000 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0001 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0002 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0003 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0004 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0005 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0006 below17000",
+        "pass": true,
+        "details": {
+          "characters": 16235
+        }
+      },
+      {
+        "name": "run part_0007 below17000",
+        "pass": true,
+        "details": {
+          "characters": 14595
+        }
+      },
+      {
+        "name": "run part_0008 below17000",
+        "pass": true,
+        "details": {
+          "characters": 6731
+        }
+      },
+      {
+        "name": "run materialize below17000",
+        "pass": true,
+        "details": {
+          "characters": 10057
+        }
+      },
+      {
+        "name": "run read below17000",
+        "pass": true,
+        "details": {
+          "characters": 126
+        }
+      },
+      {
+        "name": "run finalize below17000",
+        "pass": true,
+        "details": {
+          "characters": 131
+        }
+      },
+      {
+        "name": "run partial_cleanup below17000",
+        "pass": true,
+        "details": {
+          "characters": 12363
+        }
+      },
+      {
+        "name": "controller delta schemaProjectors",
+        "pass": true
+      },
+      {
+        "name": "controller delta zipCoherence",
+        "pass": true
+      },
+      {
+        "name": "controller delta operationalRawHashesAbsent",
+        "pass": true
+      },
+      {
+        "name": "controller delta fixedRuntime",
+        "pass": true
+      },
+      {
+        "name": "controller delta forward",
+        "pass": true
+      },
+      {
+        "name": "controller delta inverse",
+        "pass": true
+      },
+      {
+        "name": "controller delta ascii",
+        "pass": true
+      },
+      {
+        "name": "only main token scope",
+        "pass": true
+      },
+      {
+        "name": "no workflow dispatch",
+        "pass": true
+      },
+      {
+        "name": "literal push branch",
+        "pass": true
+      },
+      {
+        "name": "job seven minutes",
+        "pass": true
+      },
+      {
+        "name": "fresh finalizer no helper import",
+        "pass": true
+      },
+      {
+        "name": "partial fallback condition",
+        "pass": true
+      },
+      {
+        "name": "owner starts before materialization",
+        "pass": true
+      },
+      {
+        "name": "freeze independent from historical product",
+        "pass": true
+      }
+    ],
+    "count": 58,
+    "allPassed": true,
+    "pythonOrProductExecution": false,
+    "refCreated": false,
+    "workflowDispatched": false
+  },
+  "pending": [
+    "Independent final review of this manifest/inverse packet",
+    "Root final API/ref/source admission",
+    "Linux Actions execution and public evidence validation"
+  ]
+}

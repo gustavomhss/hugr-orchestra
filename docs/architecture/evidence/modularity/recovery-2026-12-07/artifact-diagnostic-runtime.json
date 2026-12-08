@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "branch": "modular-predecessor-diagnostic",
+  "workflow": ".github/workflows/modular-predecessor-diagnostic.yml",
+  "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+  "freezeTree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+  "product": "35797b320201efbb64230f08e948b61a736e0a21",
+  "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+  "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+  "operationalTree": "71ecd523f013d9457642f9c70d5de6d895142077",
+  "central": {
+    "path": "docs/architecture/modularity-contracts.md",
+    "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+    "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+    "bytes": 447071
+  },
+  "companion": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+    "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+    "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+    "bytes": 111579
+  },
+  "agents": {
+    "path": "AGENTS.md",
+    "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+    "bytes": 16583
+  },
+  "toolkitFreeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+  "allowedMutationPaths": [
+    "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+    "modules/backend-toolkit/src/packs/sqlglot.ts",
+    "modules/backend-toolkit/src/catalog.ts",
+    "packages/core/generated/backend-toolkit/defaults.ts",
+    "packages/core/generated/backend-toolkit/compatibility.ts",
+    "packages/core/generated/backend-toolkit/provenance.json",
+    "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+    "modules/backend-toolkit/skills/backend-codegen/code/b10-proof/SKILL.md"
+  ]
+}

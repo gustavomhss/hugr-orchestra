@@ -1,0 +1,332 @@
+{
+  "format": 1,
+  "kind": "ROOT_EXISTING_ARTIFACT_DIAGNOSTIC_SOURCE_ADMISSION",
+  "status": "SOURCE_AND_WRAPPER_APPROVED_PENDING_LIVE_REF_ADMISSION_AND_EXECUTION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "qualification": {
+    "commit": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+    "parent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+    "sha256": "e37c1515a4a5a9597a7994393208acbc9b85365675b91929148b8f02851f3add",
+    "bytes": 184980,
+    "mode": "100644"
+  },
+  "authority": {
+    "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "tree": "cf64146f06cfdf4ef500dbbe4e9f308f439034df",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+      "sha256": "dd844152eebd2271d05d04ec11feeb31afbb3be113108114c3a097a0171eaba3",
+      "bytes": 447071
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+      "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+      "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8",
+      "bytes": 111579
+    },
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+  },
+  "controller": {
+    "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+    "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+    "bytes": 70769,
+    "mode": "100644"
+  },
+  "runtime": {
+    "blob": "96520796e2c3b2dcefd29fb0da775690897af712",
+    "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753",
+    "bytes": 1872,
+    "mode": "100644"
+  },
+  "priorBlockedController": {
+    "blob": "e6a2c470944bed2faf3dc35d171bd18879fc825c",
+    "rootReceipt": "review-artifact-diagnostic-controller-first-root.json",
+    "status": "PRESERVED_BLOCKED_FIRST_REVIEW"
+  },
+  "sourceDelta": {
+    "method": "Text-only top-level def/class sections and prefix; terminal entrypoint belongs to final function section",
+    "beforeSections": 74,
+    "afterSections": 75,
+    "changed": [
+      "__prefix",
+      "bounded",
+      "absolute_phase",
+      "own",
+      "request",
+      "artifact_metadata",
+      "download",
+      "read_preflight",
+      "read_operational",
+      "run",
+      "validate_population",
+      "remove_owned",
+      "finalize"
+    ],
+    "unchangedCount": 62,
+    "removed": []
+  },
+  "payloadProof": {
+    "qualification": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+    "plan": {
+      "bytes": 3159,
+      "sha256": "51ef569aa8c4606efd000ad698c9b8574f82ed879ed9c5a264b97fef11bcd88e",
+      "blob": "44750a9e75e44a9b8e85e9d259ce906ae71ea3ff"
+    },
+    "files": [
+      {
+        "name": "diagnose.py",
+        "bytes": 70769,
+        "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+        "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+        "parts": 8
+      },
+      {
+        "name": "runtime.json",
+        "bytes": 1872,
+        "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753",
+        "blob": "96520796e2c3b2dcefd29fb0da775690897af712",
+        "parts": 1
+      }
+    ],
+    "parts": 9,
+    "runs": 14,
+    "maxRunChars": 16235,
+    "allPartTemplatesEqual": true,
+    "allLiteralPlanPinsEqual": true,
+    "partialCleanupPlanEqual": true,
+    "authorityPins": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "mode": "100644",
+        "bytes": 16583
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "f7ce08a495dd7a100532951bec6bc64334a42351",
+        "mode": "100644",
+        "bytes": 447071
+      },
+      {
+        "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+        "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+        "mode": "100644",
+        "bytes": 184980
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json",
+        "blob": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+        "mode": "100644",
+        "bytes": 111579
+      }
+    ],
+    "authorityBodyDigestsVerified": true,
+    "controllerInverseVerified": true
+  },
+  "packetProof": {
+    "inverseHunks": 35,
+    "forwardComplete": true,
+    "reverseComplete": true,
+    "common": {
+      "bytes": 3585,
+      "sha256": "25153b5967df31c77f5aaf2d147b3377a4bd0ea63c2fbe1d21546ec950b40bdb",
+      "blob": "6dfbb5fd39c307fe007c1c8fc295a28b49df5daa",
+      "copies": 12,
+      "separatorNewlineExplicit": true
+    },
+    "wrappers": [
+      {
+        "name": "initialize",
+        "identity": {
+          "bytes": 8985,
+          "sha256": "c19266b4788d4cbc2810ca5d3a0ba899362ce818b7aa36eb86dded5e78308fe8",
+          "blob": "584fb0e610d40ad35913238025e9c9db23f8a819"
+        }
+      },
+      {
+        "name": "complete",
+        "identity": {
+          "bytes": 10013,
+          "sha256": "f682e7dd52714a7ca438d4c88e367415f40162976bc0c5a759a29340f9ece6ff",
+          "blob": "84335024b29605a0a99aeaaf0f4ec684575fb14c"
+        }
+      },
+      {
+        "name": "partialCleanup",
+        "identity": {
+          "bytes": 12319,
+          "sha256": "9bef79f4ef1a2e2256f50f3502203839dd0516f779f6cd90c6f1bc5a7e7bf97c",
+          "blob": "addcbca1a62a16c87aadf0d19069453c742c479c"
+        }
+      }
+    ],
+    "manifestBudgetExact": true,
+    "authorChecks": 58,
+    "carrier": {
+      "commit": "7cc44cf7b682c15d34fca7a9713a9d0998d01f2c",
+      "tree": "10805c732f7f35bf3d28ad0a4523e000a1e8461c",
+      "files": 12
+    }
+  },
+  "independentReview": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-v2-source-wrapper-independent.json",
+    "bytes": 88048,
+    "sha256": "a7064454b3d7652cd25d3597155d5ac68cdeac484ec192741c376a412851b565",
+    "blob": "8e021c75f47cbee6a44d87058f15d299352e6255",
+    "carrier": {
+      "sha": "c833e2489e402390cf6aeb73b2ce409b2256e3c1",
+      "tree": "d82968a5710e661c14008841d8ad6a3f5e03199a",
+      "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-v2-source-wrapper-independent.json"
+    },
+    "checks": 100,
+    "literalSourceAssociations": 295,
+    "status": "APPROVED_FOR_ROOT_ACTUAL_Q_ADMISSION_NOT_EXECUTED"
+  },
+  "checks": [
+    {
+      "id": "ACTUAL_Q_PARENT_AND_SINGLE_WRITER",
+      "result": "PASS",
+      "assessment": "API readback confirms the exact Q/tree, sole documentation-freeze parent, and one added workflow; no product writer."
+    },
+    {
+      "id": "ACTUAL_WORKFLOW_BYTES_AND_MODE",
+      "result": "PASS",
+      "assessment": "Root independently rehashed all 184980 UTF-8 bytes and bound the 100644 writer to the actual Q tree."
+    },
+    {
+      "id": "V2_COMPLETE_SOURCE_COVERAGE",
+      "result": "PASS",
+      "assessment": "Prior complete v1 review plus all 13 changed text sections read; 62 other def/class/prefix sections remain byte exact. Complete 35-hunk inverse verified in both directions."
+    },
+    {
+      "id": "PHASE_ABSOLUTE_TIMERS",
+      "result": "PASS",
+      "assessment": "Metadata, request, download and full ZIP/JSON projection phases use effective absolute SIGALRM deadlines, preserving prior remaining time."
+    },
+    {
+      "id": "SHARED_OWNERSHIP_CLOCK",
+      "result": "PASS",
+      "assessment": "Clock starts before namespace creation/materialization; all processes share started+300 seconds, with work ending 30 seconds before final deadline."
+    },
+    {
+      "id": "FINALIZATION_DEADLINES",
+      "result": "PASS",
+      "assessment": "Final source verification ends by deadline minus 10 seconds, owned cleanup by minus 3, and closed projection/transport before the deadline."
+    },
+    {
+      "id": "STATE_LOSS_CLEANUP",
+      "result": "PASS",
+      "assessment": "Ready finalizer catches missing/partial state, preserves failure, discards unadmitted public outputs and attempts cleanup after independent ownership/payload validation."
+    },
+    {
+      "id": "CRC_PUBLIC_BOUNDARY",
+      "result": "PASS",
+      "assessment": "Selected operational CRC is validated internally and represented only by a boolean. Raw operational members or excluded fields receive no new SHA256/Git hashes."
+    },
+    {
+      "id": "EXACT_LITERAL_PAYLOADS",
+      "result": "PASS",
+      "assessment": "All nine literal parts rehashed; exact order and consumption reconstruct both complete independently rehashed controller/runtime sources."
+    },
+    {
+      "id": "WORKFLOW_PLAN_AND_TEMPLATES",
+      "result": "PASS",
+      "assessment": "The actual plan, all ten plan-hash literals, partial cleanup plan, nine transfer templates and twelve common bodies match their complete expected sources."
+    },
+    {
+      "id": "WRAPPER_PAYLOAD_INVERSES",
+      "result": "PASS",
+      "assessment": "Complete initialize/materialize/partial cleanup Python source bodies match the manifest hashes, including explicit wrapper separators."
+    },
+    {
+      "id": "FROZEN_AUTHORITY",
+      "result": "PASS",
+      "assessment": "Root fetched and rehashed central contract, proposal v3 and AGENTS; actual Q entries bind exact bytes, Git IDs and mode."
+    },
+    {
+      "id": "RUNTIME_AND_EXECUTION_BOUNDARY",
+      "result": "PASS",
+      "assessment": "Linux Ubuntu24.04/Python3.12 stdlib only, no dependency install, product imports, canonical controls, original asset execution or product tests."
+    },
+    {
+      "id": "ACTUAL_IDENTITY_BEFORE_READ",
+      "result": "PASS",
+      "assessment": "Materializer and controller admit actual event/repository/Q/parents/trees/workflow/payloads; current API run/job/attempt and both original artifact identities are checked before content use."
+    },
+    {
+      "id": "TOKEN_SCOPE",
+      "result": "PASS",
+      "assessment": "Only the artifact-reading step receives the Actions token. Temporary HTTPS artifact redirection is manually followed without Authorization; finalizer receives no step token."
+    },
+    {
+      "id": "PARTIAL_MATERIALIZATION",
+      "result": "PASS",
+      "assessment": "Closed ownership, expected source prefixes and allowed paths are checked before enumerated deletion. Unknown or unauthenticated paths are refused."
+    },
+    {
+      "id": "READY_AND_FAILURE_ORDER",
+      "result": "PASS",
+      "assessment": "Read requires materialize readiness; fresh finalizer runs with always after readiness; separate partial cleanup handles nonready materialization."
+    },
+    {
+      "id": "PUBLIC_OUTPUTS_ONLY",
+      "result": "PASS",
+      "assessment": "Only the closed public directory or bounded partial-cleanup outcome is uploaded. ZIPs and selected raw members remain memory only."
+    },
+    {
+      "id": "FIXED_BUDGETS",
+      "result": "PASS",
+      "assessment": "Manifest budgets exactly equal proposal v3; seven-minute job, 300-second controller, existing phase/output limits, zero retries."
+    },
+    {
+      "id": "RUN_LITERAL_LIMITS",
+      "result": "PASS",
+      "assessment": "All fourteen run blocks are below17000 characters, with observed maximum16235."
+    },
+    {
+      "id": "AUTHORED_PACKET_BINDING",
+      "result": "PASS",
+      "assessment": "Author carrier has sole frozen parent and exactly12 added review files. Manifest/review/inverse hashes independently recomputed;58 author checks remain source only."
+    },
+    {
+      "id": "INDEPENDENT_PEER_BINDING",
+      "result": "PASS",
+      "assessment": "Root fetched and rehashed the complete independent88048-byte receipt; actual carrier parent/tree/single addition verified;100 checks PASS and no open findings."
+    },
+    {
+      "id": "ORIGINAL_FAILURES_PRESERVED",
+      "result": "PASS",
+      "assessment": "Both historical runs remain failed; partial artifact absence does not establish NOT_RUN; B11 and90B remain unqualified."
+    },
+    {
+      "id": "NO_SOURCE_REF_OR_EXECUTION_YET",
+      "result": "PASS",
+      "assessment": "This admission records source review only. Ref creation and runtime acceptance require subsequent exact API/protocol evidence."
+    }
+  ],
+  "openFindings": [],
+  "limits": [
+    "Owner marker absent, incomplete, changed, or unauthenticated prevents deletion and records failure; this is not a guarantee of successful cleanup in every initialization failure.",
+    "The main process has bounded closed state bookkeeping after its work alarm ends. It cannot issue a completed diagnostic. Runtime acceptance requires the fresh finalizer to complete all final projection and transport within the shared300-second clock and an actual successful terminal API result.",
+    "Static source reading, text/hash reconstruction and Git API metadata are not Python/controller/product execution.",
+    "The diagnostic reads a fixed subset of preserved artifacts. It does not prove a cause from a generic source frame, recover missing records, rerun tests, ratify the lifecycle pair, or complete global qualification."
+  ],
+  "beforeLaunch": [
+    "Retain root and independent source reviews",
+    "Recheck branch absence and actual immutable Q/freeze/tree plus live source refs",
+    "Create the exact diagnostic branch only after those admissions"
+  ],
+  "runtimeAcceptance": [
+    "Actual run/job/attempt/head/workflow/event identities",
+    "Complete closed transport manifest, per-file identities and terminal/footer records",
+    "Actual cleanup/source verification and API conclusion; preserve failure if any required evidence is missing"
+  ]
+}

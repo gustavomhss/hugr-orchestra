@@ -1193,7 +1193,7 @@
     "review": "881db3d04c69e02b8348686aa7792bce8c4d176e"
   },
   "existingArtifactDiagnostic": {
-    "status": "FIRST_EXECUTABLE_REVIEW_BLOCKED_BOUNDED_CORRECTIONS_IN_PROGRESS",
+    "status": "SOURCE_AND_WRAPPER_APPROVED_PENDING_LIVE_REF_ADMISSION_AND_EXECUTION",
     "freeze": {
       "format": 1,
       "status": "FROZEN_FOR_BOUNDED_AUTHORSHIP_PENDING_EXECUTABLE_SOURCE_REVIEW",
@@ -1269,6 +1269,51 @@
         "TOTAL_FINALIZATION_DEADLINE",
         "RAW_MEMBER_CRC_PUBLICATION"
       ]
+    },
+    "secondController": {
+      "blob": "3961d010df211aac7ac9839111cba77c646c9433",
+      "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a",
+      "bytes": 70769,
+      "mode": "100644"
+    },
+    "qualification": {
+      "commit": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+      "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+      "parent": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+      "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+      "blob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+      "sha256": "e37c1515a4a5a9597a7994393208acbc9b85365675b91929148b8f02851f3add",
+      "bytes": 184980,
+      "mode": "100644"
+    },
+    "sourcePacket": {
+      "carrier": "7cc44cf7b682c15d34fca7a9713a9d0998d01f2c",
+      "manifest": {
+        "path": "artifact-diagnostic-authoring-manifest.json",
+        "bytes": 27935,
+        "sha256": "f00df2df679137a7883f2389af85210f989d385bef7c6e932535b9e654ac33fb",
+        "blob": "174522cdf6596db2c028a99907fcdcd304734878"
+      },
+      "inverse": {
+        "path": "artifact-diagnostic-controller-v2-inverse.json",
+        "bytes": 41853,
+        "sha256": "13efe30c4d12114615ab772324e8909392c082fa175a0f783ec98bbfe3a9ae82",
+        "blob": "8ae4df572d234c3e42039d301a43d01a490e0817"
+      }
+    },
+    "secondRootReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-executable-root.json",
+      "bytes": 13872,
+      "sha256": "de9f9a15e5facda84b221f2c1ea2bd31c335eff7f8ae7be7ec42ea8e92a40ac6",
+      "blob": "f9d9cc2031ad34df0a0bea3645a4549d7aa63ba8",
+      "checks": 24
+    },
+    "secondIndependentReview": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-v2-source-wrapper-independent.json",
+      "bytes": 88048,
+      "sha256": "a7064454b3d7652cd25d3597155d5ac68cdeac484ec192741c376a412851b565",
+      "blob": "8e021c75f47cbee6a44d87058f15d299352e6255",
+      "checks": 100
     }
   },
   "nixFinalPreparation": {
