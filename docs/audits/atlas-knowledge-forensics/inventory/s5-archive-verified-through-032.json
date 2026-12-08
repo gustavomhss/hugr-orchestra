@@ -1,0 +1,167 @@
+{
+  "method": "Pinned Git blobs, exact UTF-8 wrapper SHA-256, strict canonical base64, decoded length/digest and metadata. Streaming SHA-256 compression state over aligned ordered archive parts; three standard vectors, split-stream and base64 self-tests passed. Not ZIP member extraction.",
+  "sourceInventoryBlob": "5ec32446fb6012ee11ef568fb8d5e3bc86ffc56d",
+  "previousReceiptBlob": "f9be9fddc3a9a4ce600136838485cdf5ca1ee0a0",
+  "start": 16,
+  "end": 32,
+  "totalBytes": 768000,
+  "state": [
+    -1116184384,
+    -1269136060,
+    -1836409720,
+    743754900,
+    -1048427019,
+    1032379880,
+    1543304072,
+    -819496661
+  ],
+  "archiveDigest": null,
+  "expectedArchiveDigest": "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b",
+  "status": "EXACT_PREFIX",
+  "rows": [
+    {
+      "file": "bundle-017.json",
+      "ordinal": 17,
+      "gitBlob": "d1dfa9efd008c09228f4650919d3d77d2957aea3",
+      "encodedSha256": "07cc6f260b800a9704f7f7678df489520eac4225948f7ad784443dcd61dfc640",
+      "decodedSha256": "be52ddaafae6c151b6b2d758b1e6e92900d8ba09d1833e2edfadeb97040706b7",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-018.json",
+      "ordinal": 18,
+      "gitBlob": "7d2f9249cdc3c552a4993308ed772fcecf3915c2",
+      "encodedSha256": "7332464dcfb80ae0221c0e00758cdd598d996d786f639f3256041e6a21a7eb90",
+      "decodedSha256": "b100c45b49fd61498d8a18e5722083e4ee0869f11152548e3112b31d367ec53e",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-019.json",
+      "ordinal": 19,
+      "gitBlob": "e01faf605046f046f1b31d24e24073d114ff5c89",
+      "encodedSha256": "b3768569efeca021a9f5743e9f849b755c6bca49680df8cefa87a6d70dc6abc4",
+      "decodedSha256": "fa20cf6a1bcefd292699b5cf9a6c84963c7069d5a7a24d6e27c47fb4e98e2990",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-020.json",
+      "ordinal": 20,
+      "gitBlob": "847bba0d076471cf234183039a59b7cd1be675a2",
+      "encodedSha256": "91045c80c14c0665d1219bf58199114a1fee83431ad8b531e6fbfc599ab39166",
+      "decodedSha256": "36f134de83eeaee8bfa9c831c46b557756c579928a17f508c41042af204d600a",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-021.json",
+      "ordinal": 21,
+      "gitBlob": "8fb2927844f10a20c985c2a2a1f9c192937ed94c",
+      "encodedSha256": "05bcaf4facba03f86438ad8baa8561f90d8dd76b8b127d99f7d6f7f1318c0515",
+      "decodedSha256": "5814aaf020188ac7c29e3a8c919944eb1cfebb7b22be081bf46bf344582584db",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-022.json",
+      "ordinal": 22,
+      "gitBlob": "2c9e42723f820a60c00a063331d933d0cc65a452",
+      "encodedSha256": "905227b78c20ea6806d60aafb8999aaa00f82404ab76e088eb60dbbc11a9112c",
+      "decodedSha256": "2b839c0d29b50fd6c1cdb9ce40ac0efbca4a7abacd6933ff83a27cb46261ca94",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-023.json",
+      "ordinal": 23,
+      "gitBlob": "d67ee9f0f0286f9043b5609e9b873ef4596461b1",
+      "encodedSha256": "93928dbe157e7b3ebd911e13aee2252f2b3df85ed90c83fa7a84d6b41fd64522",
+      "decodedSha256": "f5d76de9f7d9e49263755a0727e99cf188f7b34db9903b3e73e90914f87d191a",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-024.json",
+      "ordinal": 24,
+      "gitBlob": "c183aea722464efe00fe2b30bc4b445d7b38d0c6",
+      "encodedSha256": "f7b84ebf19373964014e37bfd21165092cb1708a8144f2d3a9d722d530302f7a",
+      "decodedSha256": "3cb1bdac7b09a2b52713d733a1929b87473598b80e97d3e4eea3c4a1c17b60e0",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-025.json",
+      "ordinal": 25,
+      "gitBlob": "ed6553fbe167ab72fda04f93dec0c3ee8e762f70",
+      "encodedSha256": "06dca61332c4135485436fdf56069f86379e8feccb78c96e73b7856781ee94a6",
+      "decodedSha256": "84c30d0b5a7193834f21c9b110bba09c1fe99e60f6a91cf5d1d20c8726c7c022",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-026.json",
+      "ordinal": 26,
+      "gitBlob": "efb79fe190321f5a6d31f5bab93a157931783d69",
+      "encodedSha256": "9bcf0f18a7f54aa0efd888b30ad4759fd5a92bad0453756d4e31148b13485f1b",
+      "decodedSha256": "60d71423c0661a619d726743bb6176f3b0454312b51b8e0ecf7396e10988d441",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-027.json",
+      "ordinal": 27,
+      "gitBlob": "dae1aea095d416c1839be5ecb09e3ac6e868db26",
+      "encodedSha256": "6720ca622574f9f14d39b8c2b115a4ca83c4e4174d25d0f6f8beafd11fa0dffb",
+      "decodedSha256": "9c7309580684b51b39bde7f0d40fa7ba53f73b34ccf8cb998d7c1e2c000b0353",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-028.json",
+      "ordinal": 28,
+      "gitBlob": "e5cd5db7c12fee367774bb5bfe2419d8df23e430",
+      "encodedSha256": "c3e19a075c7c9f8ed072589bb83b4e57090ef266088386d6923a3cbe48e87b7c",
+      "decodedSha256": "a53bfbdc3e11de8f096f5c493c8cfee887745a26c1d9afe4db3d679eb8cd81ad",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-029.json",
+      "ordinal": 29,
+      "gitBlob": "d85e6928e9dcdfe6a561e0f513b49be112e24949",
+      "encodedSha256": "92b9fae9ba98035822f0642d4571cf3ef32bc91013155d939ac7968a1837f77e",
+      "decodedSha256": "33caf3d34709f58fb453a38f2502923c8dac85d02efecf7394e8db99eda102ed",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-030.json",
+      "ordinal": 30,
+      "gitBlob": "9e8d69a371d1eed7b77491edfd4fc2221c273ee4",
+      "encodedSha256": "d3d6d7c7b06eaa2e0c6dc04069dfc348b519792e3a58ed38d60db18696218f84",
+      "decodedSha256": "582455f1b3e793db65971c4ad4be1729e1c3af52f3f78984441609056e7041e4",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-031.json",
+      "ordinal": 31,
+      "gitBlob": "054fa1f53907bde19437a1b21f3dccd272b99d9a",
+      "encodedSha256": "565f935f04086653b59cdc9ff8a633a94852b0c19cdf60791dc48a5dc3419531",
+      "decodedSha256": "47bd2cf1350d4d55686398f02a735bb22a1acae228894268e141bd0ab5e11765",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    },
+    {
+      "file": "bundle-032.json",
+      "ordinal": 32,
+      "gitBlob": "9aa9992cf19b266c3ad21444186913e0b4b005ae",
+      "encodedSha256": "5aaa1d278f9396f5423ce5b694ccfa92e56ef1fd6ab5175c5c273eb1ac8fe9fc",
+      "decodedSha256": "d089ced4219c529c11cfc572cfdde45e4395b63fc09cb364e19926f37d946741",
+      "decodedBytes": 24000,
+      "status": "EXACT"
+    }
+  ]
+}
