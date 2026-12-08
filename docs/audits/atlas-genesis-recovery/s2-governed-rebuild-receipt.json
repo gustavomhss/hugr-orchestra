@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-genesis-s2-governed-rebuild-closeout/v1",
+  "recorded_at": "2026-12-08T19:50:00Z",
+  "branch": "recovery/atlas-genesis-stores-r1",
+  "runtime_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "historical": {
+    "candidate_id": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+    "prepared_sha256": "4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3",
+    "prepared_bytes": 348951,
+    "replay_verdict": "HOLD_NON_PORTABLE",
+    "search_closed": true
+  },
+  "governed_candidate": {
+    "candidate_id": "a1f16226037ad4446b6f960fb022deb8113ce2a76f203396d7d443e58b95d3e5",
+    "prepared_sha256": "aadf898549a4153eeb55417b11ceb31e236f3d67a2998cf8c0ed9280fa072435",
+    "prepared_bytes": 344726,
+    "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+    "mechanical_status": "PASS_MECHANICALLY_BOUND_PENDING_INDEPENDENT_REVIEW"
+  },
+  "classification_counts": {
+    "CARRY_FORWARD_EXACT_VECTOR": 5,
+    "CARRY_FORWARD_SEMANTIC_ONLY": 5,
+    "FRESH_SEMANTIC_AND_BINDING_REVIEW": 3
+  },
+  "mechanical_counts": {
+    "packet_declared_files": 134,
+    "packet_actual_files": 135,
+    "cas_objects": 69,
+    "entries": 13,
+    "input_references": 818,
+    "unique_input_files": 626,
+    "package_payload_references": 65,
+    "package_source_references": 756,
+    "bodies_verified": 13,
+    "results_verified": 13,
+    "failures": 0
+  },
+  "ci": {
+    "run_id": 48146089676,
+    "job_id": 147760337242,
+    "commit": "596838954ba55fc9d19b7f9892c48913b54a4207",
+    "conclusion": "success",
+    "artifact_id": 16206069481,
+    "artifact_name": "atlas-genesis-s2-governed-rebuild",
+    "artifact_bytes": 1812808,
+    "artifact_digest": "sha256:08854c015e387b1ac8e2774e4eec9502983329a047edad4fc76e91d221deb448",
+    "artifact_expires_at": "2027-01-07T19:47:27Z"
+  },
+  "local_readback": {
+    "artifact_digest_verified": true,
+    "declared_files_verified": 134,
+    "missing_files": 0,
+    "digest_mismatches": 0,
+    "j1_response_present": false,
+    "j2_response_present": false
+  },
+  "remaining_gate": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "new_candidate_binding_reviews": 13,
+    "changed_input_binding_reviews": 8,
+    "fresh_semantic_reviews": 3,
+    "fresh_semantic_scope": "the three L2 results",
+    "required_roles": [
+      "J1",
+      "J2"
+    ]
+  },
+  "safety": {
+    "historical_approval_reused_as_current_approval": false,
+    "model_calls": 0,
+    "published": false,
+    "activated": false,
+    "promoted": false,
+    "released": false,
+    "dev_changed": false
+  },
+  "next": "INDEPENDENT_REVIEW_OR_CONTINUE_FAIL_CLOSED_BUNDLE_IMPLEMENTATION"
+}
