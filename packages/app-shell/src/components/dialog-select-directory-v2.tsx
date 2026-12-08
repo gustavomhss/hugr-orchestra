@@ -245,6 +245,18 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
   function moveSuggestion(delta: -1 | 1) {
     setSuggestionsOpen(true)
     setActiveSuggestion((current) => nextSuggestionIndex(current, delta, currentSuggestions().length))
+    // The input keeps focus; scroll only the suggestions list to reveal the active option.
+    queueMicrotask(() => {
+      const list = pathArea?.querySelector<HTMLElement>(".directory-picker-v2-suggestions")
+      const option = list?.querySelector<HTMLElement>("[data-active]")
+      if (!list || !option) return
+      const bounds = list.getBoundingClientRect()
+      const row = option.getBoundingClientRect()
+      const top = bounds.top + list.clientTop
+      const bottom = top + list.clientHeight
+      if (row.top < top) list.scrollTop += row.top - top
+      else if (row.bottom > bottom) list.scrollTop += row.bottom - bottom
+    })
   }
 
   function activeSuggestionValue() {
@@ -354,7 +366,9 @@ export function DialogSelectDirectoryV2(props: DialogSelectDirectoryV2Props) {
             aria-expanded={suggestionsOpen()}
             aria-controls="directory-picker-v2-suggestions"
             aria-activedescendant={
-              activeSuggestion() >= 0 ? `directory-picker-v2-suggestion-${activeSuggestion()}` : undefined
+              suggestionsOpen() && activeSuggestion() >= 0 && activeSuggestion() < currentSuggestions().length
+                ? `directory-picker-v2-suggestion-${activeSuggestion()}`
+                : undefined
             }
             onKeyDown={handleInputKey}
           />

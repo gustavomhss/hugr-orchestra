@@ -42,6 +42,11 @@
   inset-inline: 0;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  max-block-size: min(240px, 35dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding: 4px;
   border: 1px solid var(--v2-border-border-base);
   border-radius: var(--orchestra-radius-sm);
@@ -50,6 +55,8 @@
 }
 
 .directory-picker-v2-suggestions button {
+  flex: none;
+  min-inline-size: 0;
   overflow: hidden;
   padding: 6px 8px;
   border-radius: var(--orchestra-radius-xs);
@@ -124,11 +131,25 @@
 }
 
 .directory-picker-v2-selection {
-  overflow: hidden;
+  min-inline-size: 0;
+  max-block-size: 48px;
+  overflow-y: auto;
+  scrollbar-width: thin;
   flex-shrink: 0;
   color: var(--v2-text-text-muted);
   font-size: 12px;
   line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
+
+/* Keep the options in the available body on short displays instead of clipping the floating list. */
+@media (max-height: 480px) {
+  .directory-picker-v2-suggestions {
+    position: relative;
+    inset: auto;
+    flex-basis: 100%;
+    min-inline-size: 0;
+    max-block-size: min(180px, 28dvh);
+  }
+}
+

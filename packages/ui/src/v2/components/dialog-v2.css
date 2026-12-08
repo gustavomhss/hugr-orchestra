@@ -177,6 +177,15 @@
           overflow-wrap: anywhere;
           min-block-size: 28px;
           block-size: auto;
+          padding-block: 2px;
+
+          &[data-size="small"] {
+            min-block-size: 24px;
+          }
+
+          &[data-size="large"] {
+            min-block-size: 32px;
+          }
         }
       }
 
