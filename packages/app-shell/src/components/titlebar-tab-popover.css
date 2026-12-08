@@ -8,6 +8,7 @@
   z-index: 50;
   box-sizing: border-box;
   width: 256px;
+  max-inline-size: calc(100vw - 24px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -51,6 +52,7 @@
   }
 
   [data-slot="project"] {
+    overflow-wrap: anywhere;
     font-weight: 440;
     font-size: 13px;
     line-height: 1.5;
@@ -88,12 +90,10 @@
   [data-slot="server"] {
     font-weight: 440;
     font-size: 13px;
-    line-height: 1;
+    line-height: 1.4;
     letter-spacing: -0.04px;
     color: var(--v2-text-text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 }
 
