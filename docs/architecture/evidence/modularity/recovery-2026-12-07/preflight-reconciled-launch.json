@@ -1,0 +1,31 @@
+{
+  "branch": "modular-predecessor-recheck",
+  "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+  "product": "35797b320201efbb64230f08e948b61a736e0a21",
+  "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+  "actualRef": "refs/heads/modular-predecessor-recheck",
+  "rootAdmission": "1dfa7b605e2bba7bb32c27dadea210a26945cb38",
+  "sourceAdmissionEvidence": "a711693d9c23d653c45eee9160cde77248e388a9",
+  "reconciliationEvidence": "9d56b4a3d60c8711a91b3efdf8e25cfc5a826a20",
+  "priorFailedBranchPreserved": true,
+  "forceUsed": false,
+  "launched": true,
+  "actualRun": {
+    "id": 47975204553,
+    "attempt": 1,
+    "event": "push",
+    "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "branch": "modular-predecessor-recheck",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "status": "queued",
+    "conclusion": null,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553"
+  },
+  "workingPublication": {
+    "before": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "after": "35797b320201efbb64230f08e948b61a736e0a21",
+    "ref": "refs/heads/modular-toolkit-shared",
+    "force": false,
+    "evidenceBeforeMove": "9d56b4a3d60c8711a91b3efdf8e25cfc5a826a20"
+  }
+}

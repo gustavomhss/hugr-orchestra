@@ -5,17 +5,17 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
-    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
     "parents": [
-      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-      "df35be4d8466db9eca2dec566b91456891145d2f"
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "SCOPED_QUALIFICATION_PREPARED_WORKING_PRODUCT_HELD_FOR_PUBLICATION_CHECKS"
+    "status": "RECONCILED_SOURCE_HELD_FOR_OPERATIONAL_PUBLICATION_CHECKS"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -226,18 +226,20 @@
     "finalRunsLaunched": false
   },
   "devReconciliation": {
-    "status": "EXACT_TWO_DOCUMENT_MERGE_PUBLISHED_WITH_BOTH_PARENTS",
-    "previousProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-    "incoming": "df35be4d8466db9eca2dec566b91456891145d2f",
-    "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
-    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "status": "EXACT_SIXTEEN_PATH_MERGE_PUBLISHED_WITH_BOTH_PARENTS",
+    "previousProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "incoming": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
     "parents": [
-      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-      "df35be4d8466db9eca2dec566b91456891145d2f"
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
     ],
-    "paths": 2,
-    "codeSourceChanged": false,
-    "receipt": "dev-reconciliation-native-documentation.json"
+    "paths": 16,
+    "productionSourceChanged": true,
+    "receipt": "dev-reconciliation-atlas-visual-craft.json",
+    "independentReview": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+    "force": false
   },
   "navigationCorrection": {
     "freeze": "06b91c1fbefb8ab34ff6868296903e3734040e13",
@@ -665,6 +667,20 @@
       "overlaps": 0,
       "receipt": "dev-reconciliation-native-map.json",
       "receiptBlob": "11ee37f4ab9d96bf39a4337a41f567c07ae684b9"
+    },
+    {
+      "status": "EXACT_TWO_DOCUMENT_MERGE_PUBLISHED_WITH_BOTH_PARENTS",
+      "previousProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "incoming": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+      "parents": [
+        "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "df35be4d8466db9eca2dec566b91456891145d2f"
+      ],
+      "paths": 2,
+      "codeSourceChanged": false,
+      "receipt": "dev-reconciliation-native-documentation.json"
     }
   ],
   "finalWorkflowSourceReviews": {
@@ -842,7 +858,7 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "SOURCE_APPROVED_RECONCILED_LINUX_INSPECTION_READY",
+    "status": "CORRECTED_INSPECTION_LAUNCHED",
     "candidate": "734891a9722d05bc49fd72183342f2cca6695f5e",
     "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
     "parent": "35797b320201efbb64230f08e948b61a736e0a21",
@@ -853,10 +869,10 @@
     "authorManifest": "d8e669b5158b19c6e7a11a9e2246504a7534c149",
     "rootAdmissionFile": "preflight-reconciled-root-admission.json",
     "publicTransportSchema": "cf521c16b00d413252434d1a9d88cd450231975c",
-    "run": null,
+    "run": 47975204553,
     "job": null,
-    "attempt": null,
-    "runtime": "NOT_RUN",
+    "attempt": 1,
+    "runtime": "queued",
     "assetsRead": false,
     "assetsExecuted": false,
     "fullDataLifecycleRatified": false,
@@ -890,7 +906,11 @@
       "historicalQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
       "rootReview": "f6e38b4cf00575db8e03467c90b59f7ce670e4e7",
       "independentReview": "56c76f3316b41d91cc0f661ac224a831deae587b"
-    }
+    },
+    "conclusion": null,
+    "actualHead": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "actionsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553",
+    "referenceCreated": true
   },
   "finalWorkflowCurrentSources": {
     "fresh": {
@@ -930,9 +950,10 @@
     "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "REVIEWED_APPROVED_WAITING_NONFORCE_PUBLICATION",
+    "status": "PUBLISHED_AND_READ_BACK",
     "receipt": "dev-reconciliation-atlas-visual-craft.json",
-    "independentReview": "09c0970efa99b791ea1009b5ed2adfb6066d94d1"
+    "independentReview": "09c0970efa99b791ea1009b5ed2adfb6066d94d1",
+    "actualRef": "refs/heads/modular-toolkit-shared"
   },
   "operationalControls": {
     "status": "SOURCE_APPROVED_HISTORICAL_P933_CURRENT_REBIND_PENDING",

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
-    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
     "parents": [
-      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-      "df35be4d8466db9eca2dec566b91456891145d2f"
+      "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "SCOPED_QUALIFICATION_PREPARED_WORKING_PRODUCT_HELD_FOR_PUBLICATION_CHECKS"
+    "status": "RECONCILED_SOURCE_HELD_FOR_OPERATIONAL_PUBLICATION_CHECKS"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -129,6 +129,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-native-map.json",
       "sha256": "8e6eac4a3650c8ad183b4169ebcabf10fd2c1a33723317aeea15aab1e08d194a",
       "bytes": 5329
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-publication.json",
+      "bytes": 246,
+      "sha256": "41823a2b2e2a633d2d0dcc4564f77eb8274ea46d3a0d2945104426c11134bfcf"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
@@ -299,6 +304,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-config.json",
       "bytes": 10848,
       "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-launch.json",
+      "bytes": 1234,
+      "sha256": "d8294351e6b2ee5f70771fc61b3cdf08c64e7f02e1f3d99ac4616e9d44dba3e3"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-public-schema.json",
@@ -597,8 +607,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 41166,
-      "sha256": "9597c504dccda7a4d31a661eb0d5a4421302bf9a3d5994bdd17b6bf57ea4603a"
+      "bytes": 42047,
+      "sha256": "1fcd1a58bad115121425718ae6e475cef5708c040c06a482397b98b0751df27f"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
