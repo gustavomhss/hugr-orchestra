@@ -17,6 +17,7 @@ const keys = new Set([
   "reference",
   "snapshot",
   "plugin",
+  "autoshare",
   "disabled_providers",
   "enabled_providers",
   "small_model",
