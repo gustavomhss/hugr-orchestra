@@ -207,7 +207,7 @@ describe("WebSearchTool registration", () => {
     }),
   )
 
-  it.effect("calls Parallel with session ID and keeps bearer credentials out of output", () =>
+  it.effect("calls Parallel with a provider-local session ID and keeps bearer credentials out of output", () =>
     Effect.gen(function* () {
       requests.length = 0
       assertions.length = 0
@@ -230,11 +230,12 @@ describe("WebSearchTool registration", () => {
           method: "tools/call",
           params: {
             name: "web_search",
-            arguments: { objective: "effect layers", search_queries: ["effect layers"], session_id: sessionID },
+            arguments: { objective: "effect layers", search_queries: ["effect layers"], session_id: expect.stringMatching(/^[a-f0-9]{64}$/) },
           },
         },
       })
       expect(requests[0]?.body).not.toHaveProperty("params.arguments.model_name")
+      expect(JSON.stringify(requests[0]?.body)).not.toContain(sessionID)
       expect(settled).toEqual({
         result: { type: "text", value: "parallel results" },
         output: {
@@ -246,12 +247,12 @@ describe("WebSearchTool registration", () => {
     }),
   )
 
-  it.effect("keeps an Exa credential in the transport URL and out of model output", () =>
+  it.effect("sends an Exa credential in the authorization header and not in model output", () =>
     Effect.gen(function* () {
       requests.length = 0
       assertions.length = 0
       responseBody = payload("credentialed exa results")
-      config = { provider: "exa", enableExa: false, enableParallel: false, exaApiKey: "exa secret" }
+      config = { provider: "exa", enableExa: false, enableParallel: false, exaApiKey: "exa-secret" }
       const registry = yield* ToolRegistry.Service
 
       const settled = yield* settleTool(registry, {
@@ -260,8 +261,50 @@ describe("WebSearchTool registration", () => {
         call: { type: "tool-call", id: "call-exa-key", name: "websearch", input: { query: "effect schema" } },
       })
 
-      expect(requests[0]?.url).toBe(`${WebSearchTool.EXA_URL}?exaApiKey=exa+secret`)
-      expect(JSON.stringify(settled)).not.toContain("exa secret")
+      expect(requests[0]?.url).toBe(WebSearchTool.EXA_URL)
+      expect(requests[0]?.headers.authorization).toBe("Bearer exa-secret")
+      expect(JSON.stringify(requests[0]?.body)).not.toContain("exa-secret")
+      expect(JSON.stringify(settled)).not.toContain("exa-secret")
+    }),
+  )
+
+  it.effect("preserves Parallel grouping within a session without sharing identifiers across sessions", () =>
+    Effect.gen(function* () {
+      requests.length = 0
+      assertions.length = 0
+      config = { provider: "parallel", enableExa: false, enableParallel: false }
+      const registry = yield* ToolRegistry.Service
+      const query = { query: "same query" }
+      for (const [index, id] of [sessionID, sessionID, SessionV2.ID.make("ses_other_websearch_test")].entries()) {
+        yield* executeTool(registry, {
+          sessionID: id,
+          ...toolIdentity,
+          call: { type: "tool-call", id: `call-group-${index}`, name: "websearch", input: query },
+        })
+      }
+      expect(requests).toHaveLength(3)
+      expect(requests[0]?.body).toEqual(requests[1]?.body)
+      expect(requests[0]?.body).not.toEqual(requests[2]?.body)
+      expect(JSON.stringify(requests.map((request) => request.body))).not.toContain(sessionID)
+      expect(JSON.stringify(requests[2]?.body)).not.toContain("ses_other_websearch_test")
+    }),
+  )
+
+  it.effect("does not repeat private queries or credentials in provider failure output", () =>
+    Effect.gen(function* () {
+      requests.length = 0
+      assertions.length = 0
+      config = { provider: "exa", enableExa: false, enableParallel: false, exaApiKey: "synthetic-private-key" }
+      makeResponse = () => new Response("synthetic-private-key synthetic-private-query", { status: 503 })
+      const registry = yield* ToolRegistry.Service
+      const settled = yield* settleTool(registry, {
+        sessionID,
+        ...toolIdentity,
+        call: { type: "tool-call", id: "call-private-error", name: "websearch", input: { query: "synthetic-private-query" } },
+      })
+      expect(settled.result).toEqual({ type: "error", value: "Unable to search the web" })
+      expect(JSON.stringify(settled)).not.toContain("synthetic-private-key")
+      expect(JSON.stringify(settled)).not.toContain("synthetic-private-query")
     }),
   )
 
@@ -312,7 +355,7 @@ describe("WebSearchTool registration", () => {
           ...toolIdentity,
           call: { type: "tool-call", id: "call-large-response", name: "websearch", input: { query: "too much" } },
         }),
-      ).toEqual({ type: "error", value: "Unable to search the web for too much" })
+      ).toEqual({ type: "error", value: "Unable to search the web" })
       expect(chunksRead).toBeLessThan(10)
       expect(cancelled).toBe(true)
     }),

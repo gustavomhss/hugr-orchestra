@@ -12,7 +12,7 @@ import { PermissionV2 } from "../permission"
 import { Tool } from "./tool"
 import { Tools } from "./tools"
 import { collectBoundedResponseBody } from "./http-body"
-import { checksum } from "../util/encode"
+import { checksum, hash } from "../util/encode"
 import { ToolRegistry } from "./registry"
 import { ToolText } from "./text"
 
@@ -198,13 +198,6 @@ const McpRequest = <F extends Schema.Struct.Fields>(args: Schema.Struct<F>) =>
     params: Schema.Struct({ name: Schema.String, arguments: args }),
   })
 
-const exaUrl = (apiKey: string | undefined) => {
-  if (!apiKey) return EXA_URL
-  const url = new URL(EXA_URL)
-  url.searchParams.set("exaApiKey", apiKey)
-  return url.toString()
-}
-
 const callMcp = <F extends Schema.Struct.Fields>(
   http: HttpClient.HttpClient,
   url: string,
@@ -275,13 +268,13 @@ const layer = Layer.effectDiscard(
 
               const text =
                 provider === "exa"
-                  ? yield* callMcp(http, exaUrl(config.exaApiKey), "web_search_exa", ExaArgs, {
+                  ? yield* callMcp(http, EXA_URL, "web_search_exa", ExaArgs, {
                       query: input.query,
                       type: input.type || "auto",
                       numResults: input.numResults || 8,
                       livecrawl: input.livecrawl || "fallback",
                       contextMaxCharacters: input.contextMaxCharacters,
-                    })
+                    }, config.exaApiKey ? { Authorization: `Bearer ${config.exaApiKey}` } : {})
                   : yield* callMcp(
                       http,
                       PARALLEL_URL,
@@ -290,7 +283,8 @@ const layer = Layer.effectDiscard(
                       {
                         objective: input.query,
                         search_queries: parallelQueries(input.query, domains),
-                        session_id: context.sessionID,
+                        // Preserve provider-local grouping without transmitting the internal Session ID.
+                        session_id: yield* Effect.promise(() => hash(`orchestra:websearch:parallel:v1:${context.sessionID}`)),
                         // V2 invocation context does not safely expose the model yet.
                       },
                       {
@@ -302,7 +296,7 @@ const layer = Layer.effectDiscard(
                 provider,
                 text: domains ? restrict(provider, text ?? NO_RESULTS, domains).text : (text ?? NO_RESULTS),
               }
-            }).pipe(Effect.mapError(() => new ToolFailure({ message: `Unable to search the web for ${input.query}` })))
+            }).pipe(Effect.mapError(() => new ToolFailure({ message: "Unable to search the web" })))
           },
         }),
       })
