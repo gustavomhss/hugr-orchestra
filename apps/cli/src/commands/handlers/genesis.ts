@@ -3,6 +3,9 @@ import path from "node:path"
 import { Effect, Option } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner"
+import { installAtlasGenesisBundle } from "@orchestra/core/atlas-genesis"
+import { AppProcess } from "@orchestra/core/process"
+import { Flag } from "@orchestra/core/flag/flag"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 
@@ -15,6 +18,30 @@ export default Runtime.handler(
     if (!regular) {
       console.error(JSON.stringify({ kind: "error", error: "Genesis companion missing from this Orchestra installation" }))
       process.exitCode = 1
+      return
+    }
+
+    if (input.operation === "install-bundle") {
+      const destination = Option.getOrUndefined(input.outputOrApproval)
+      if (!destination) {
+        console.error(JSON.stringify({ kind: "error", error: "install-bundle requires the Desktop userData directory" }))
+        process.exitCode = 1
+        return
+      }
+      const install = Effect.gen(function* () {
+        const processes = yield* AppProcess.Service
+        const installed = yield* Effect.tryPromise(() => installAtlasGenesisBundle({
+          project: path.resolve(input.repo), bundle: path.resolve(input.input), userData: path.resolve(destination), executable,
+        }, processes))
+        console.log(JSON.stringify({ kind: "installed", ...installed }))
+      }).pipe(
+        Effect.provide(AppProcess.layerWith(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER)),
+        Effect.catch((error) => Effect.sync(() => {
+          console.error(JSON.stringify({ kind: "error", error: "Genesis bundle installation refused", detail: error.message }))
+          process.exitCode = 1
+        })),
+      )
+      yield* install
       return
     }
 

@@ -91,8 +91,12 @@ export async function sidecarLaunchEnv(userDataPath: string) {
     getLogger().warn("running from a build output that the next build deletes; install the app elsewhere", {
       resources: process.resourcesPath,
     })
+  const env = createSidecarEnv()
   return {
-    ...createSidecarEnv(),
+    ...env,
+    // Explicit operator configuration wins. The managed registry is discovered without shell setup;
+    // missing registry means no configured corpus, never implicit activation.
+    ORCHESTRA_ATLAS_GENESIS_CONFIG: env.ORCHESTRA_ATLAS_GENESIS_CONFIG ?? join(userDataPath, "atlas-genesis", "registry.json"),
     // The SDK gets an explicit real-file path; its bundled module cannot resolve optional native packages.
     ORCHESTRA_CLAUDE_CODE_EXECUTABLE: claudeExecutable,
     ...ripgrepEnv(app.isPackaged, process.resourcesPath),
