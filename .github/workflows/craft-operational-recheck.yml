@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@34e114876b0b11c890a56381ad16ebd13914f8d5
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/orchestra-craft-pass
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = 3da51662372667a2204491e97638936e3cf7dd12
+          git diff --exit-code 3da51662372667a2204491e97638936e3cf7dd12 HEAD -- . ':!.github/workflows/craft-operational-recheck.yml'
       - uses: ./.github/actions/setup-bun
       - name: Generate and verify canonical palette output
         working-directory: packages/app-shell
@@ -62,7 +62,7 @@ jobs:
       PLAYWRIGHT_NO_VIDEO: '1'
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
     steps:
-      - uses: actions/checkout@34e114876b0b11c890a56381ad16ebd13914f8d5
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: 3da51662372667a2204491e97638936e3cf7dd12
           persist-credentials: false
