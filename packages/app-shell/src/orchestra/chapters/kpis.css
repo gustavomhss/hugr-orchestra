@@ -6,6 +6,8 @@
   min-block-size: 0;
   block-size: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px 24px;
   /* The first fold ends in a fade, never a hard cut. */
   mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
   color: var(--orchestra-text);
@@ -19,6 +21,9 @@
   line-height: normal;
   -webkit-font-smoothing: antialiased;
   color-scheme: dark;
+}
+.orchestra-home-dashboard:has(:focus-visible) {
+  mask-image: none;
 }
 .orchestra-home-dashboard button {
   font: inherit;
