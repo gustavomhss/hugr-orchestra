@@ -74,8 +74,7 @@ $acl = if ($kind -eq 'directory') {
   [System.IO.File]::GetAccessControl($target, $sections)
 }
 $owner = $acl.GetOwner([System.Security.Principal.SecurityIdentifier])
-$bytes = [byte[]]::new($acl.BinaryLength)
-$acl.GetSecurityDescriptorBinaryForm($bytes, 0)
+$bytes = $acl.GetSecurityDescriptorBinaryForm()
 $raw = [System.Security.AccessControl.RawSecurityDescriptor]::new($bytes, 0)
 $rules = @()
 foreach ($rule in $acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])) {
