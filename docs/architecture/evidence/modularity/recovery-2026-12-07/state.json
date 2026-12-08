@@ -629,7 +629,7 @@
       "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
       "incomingPaths": 4,
       "overlaps": 0,
-      "receipt": "incoming-native-map-dev-reconciliation.json",
+      "receipt": "dev-reconciliation-native-map.json",
       "receiptBlob": "11ee37f4ab9d96bf39a4337a41f567c07ae684b9"
     }
   ],

@@ -215,6 +215,11 @@
       "bytes": 39963
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b5-b7-source.json",
+      "sha256": "67b42b25a4e5b8acece459ad2fba1b5fbad1894836e4fcb36473aead1281258d",
+      "bytes": 33474
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b8-root.json",
       "sha256": "5a7f5331a2c0092641d276d2ef75f549093b1e1e2a19561a89dda8fc2c2960ea",
       "bytes": 51737
@@ -321,8 +326,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "sha256": "0102cddf4beb14a8b66ed348501137b2a2a1ef319a80fc7c567b0e0e8cf6c66c",
-      "bytes": 30171
+      "sha256": "4c9a0a7697c99615da1da0d8744fbb8357ec7d18f3e510f7c6e343ce26890a3e",
+      "bytes": 30162
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b6-original-reader-linux.json",
@@ -408,6 +413,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10.mjs",
       "sha256": "a65ddfd7b0ff63134587d66f007a183df1e7d9b325e397c2f8d3269bab361ebc",
       "bytes": 57566
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b5-b7-manifest.json",
+      "sha256": "5d0552559db59a6a0f079b17d56bcf6308e4b0d5b5974eabf21854ffd60a8b0e",
+      "bytes": 47960
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b5-b7-root-admission.json",
+      "sha256": "1f577bf8c34537cc8359dc30f478551402197aaf6de73f33ed1923cf7d239450",
+      "bytes": 8280
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8-manifest.json",

@@ -1,0 +1,955 @@
+{
+  "format": 1,
+  "kind": "independent-toolkit-product-b5-b7-source-review",
+  "reviewer": "finish_a36",
+  "author": "finish_a45_a46",
+  "status": "SOURCE_APPROVED_FOR_CANONICAL_CI_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+      "bytes": 362235
+    },
+    "productLock": {
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182
+    },
+    "baselineLock": {
+      "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+      "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147",
+      "bytes": 497726
+    }
+  },
+  "qualification": {
+    "commit": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "tree": "f63051b9f485cea5176724b6911142c3c0515118",
+    "parents": [
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    ],
+    "proposedBranch": "ci-run-linux-mxdyxa7b-50fe143",
+    "refCreated": false,
+    "dispatched": false,
+    "canonicalBranchProtocol": "ci-run-linux-<base36-time>-<Q7>, required by the unchanged canonical test-ci runner. This existing protocol explains the multi-part branch name.",
+    "workflow": {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "changed": false
+    },
+    "requestValidator": {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "changed": false
+    },
+    "exactDelta": [
+      {
+        "path": ".ci-run.json",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+          "mode": "100644"
+        }
+      }
+    ],
+    "inverse": "Removing the two exact qualification additions restores the complete product tree; no product or workflow path is edited.",
+    "request": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/toolkit-product-b5-b7-qualification.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "requestArtifact": {
+      "path": ".ci-run.json",
+      "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+      "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+      "bytes": 187,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+      "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+      "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+      "bytes": 86482,
+      "mode": "100644"
+    },
+    "helper": {
+      "path": "toolkit-product-b5-b7.mjs",
+      "blob": "1a0e3d08f064218cff6bae60ab31825c39927ab9",
+      "sha256": "6e9935756f17e055df7b4d568b5d33ed7c1973b16be765e4c1f320571e01fc8c",
+      "bytes": 63840,
+      "mode": "100644",
+      "repositoryPath": null,
+      "materializedUnder": "RUNNER_TEMP",
+      "creationMode": "0600",
+      "immutablePayloadInWrapper": true
+    },
+    "probe": {
+      "path": "toolkit-product-b5-probe.mjs",
+      "blob": "e9739c66def37b2fb4070ec4ed1fb124fbccac68",
+      "sha256": "1c9808ebc87b76a9b6e2e3bcc50b619cebafdc9c8291bd6a7886efe6c774b52d",
+      "bytes": 3730,
+      "mode": "100644",
+      "repositoryPath": null,
+      "materializedUnder": "RUNNER_TEMP",
+      "creationMode": "0600",
+      "embeddedInHelper": true
+    },
+    "typeFixture": {
+      "path": "toolkit-product-b5-type-proof.ts",
+      "blob": "12dad96dc334ddca6c03a2fb3522a7bc824b7af5",
+      "sha256": "cb259d8cc9e7d7f12e335f9ff11d4d4d8de845d2183dcb94e21839c86cb6ed3e",
+      "bytes": 1834,
+      "mode": "100644",
+      "templateOnly": true,
+      "repositoryPath": null,
+      "temporaryPath": "packages/core/test/toolkit-product-b5-type-proof.ts",
+      "owner": "independently installed candidate clone"
+    }
+  },
+  "authorManifest": {
+    "blob": "5cda57ff5f187d1a2f2e18b19ee6b6a1bc99a8fd",
+    "sha256": "5d0552559db59a6a0f079b17d56bcf6308e4b0d5b5974eabf21854ffd60a8b0e",
+    "bytes": 47960
+  },
+  "reviewScope": {
+    "helperLines": 1039,
+    "helperReadInFull": true,
+    "wrapperReadInFull": true,
+    "wrapperPayloadDecodedAndByteCompared": true,
+    "probeReadInFull": true,
+    "typeTemplateReadInFull": true,
+    "currentProductBodies": 42,
+    "currentProductBodyBytes": 364836,
+    "preimageAndControlBodies": 5,
+    "preimageAndControlBodyBytes": 76218,
+    "sourcePinBindings": {
+      "paths": 32,
+      "trees": 24,
+      "newReads": 10
+    },
+    "publicModuleOccurrences": 19,
+    "distinctPublicModules": 17,
+    "allLiteralPublicModuleTargetsExact": true
+  },
+  "currentPins": [
+    {
+      "path": "packages/core/src/host.ts",
+      "blob": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+      "mode": "100644",
+      "bytes": 3802,
+      "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f"
+    },
+    {
+      "path": "packages/core/src/effect/app-node-builder.ts",
+      "blob": "f81f07cd9f4876742c1e8039f4453bf31fd55f58",
+      "mode": "100644",
+      "bytes": 2044,
+      "sha256": "753fe1a4b14d038ad93836eb92a9a9e28458c9fdf73e61a56804bf5477dc2c0e"
+    },
+    {
+      "path": "packages/core/src/effect/app-node.ts",
+      "blob": "e8112f921ad7a7dcefbf6985c24995df1855c96b",
+      "mode": "100644",
+      "bytes": 450,
+      "sha256": "84d50e650e7354f3fcbcdc39a005cce87d35aae6519cbf4995f1252062f5b2d2"
+    },
+    {
+      "path": "packages/core/src/effect/layer-node.ts",
+      "blob": "a61e5a75d80911111c24a1204e10e03edbf64bca",
+      "mode": "100644",
+      "bytes": 13688,
+      "sha256": "b219a99c6d87ea53354939e973b97ee2096c0b0905ed62f9b09d6d87300cd4a8"
+    },
+    {
+      "path": "packages/core/src/location-service-map.ts",
+      "blob": "2f9f70c7edf21ab9e8d57eb6966aacab13c47c33",
+      "mode": "100644",
+      "bytes": 1696,
+      "sha256": "eab185ee9a1ec6ec1c16bb686b5cd57caf9b6ef21100393277c902e7f4b8977f"
+    },
+    {
+      "path": "packages/core/src/location-services.ts",
+      "blob": "9afd78a62598b3ae38b557fbcc0e023b54f01e82",
+      "mode": "100644",
+      "bytes": 6744,
+      "sha256": "ee8688c611c295f8e06e2cc9955974c3699c5cb089f2384d18f7289c074119fb"
+    },
+    {
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "blob": "3cfc203b1aec833c94d115482aef48269da0782a",
+      "mode": "100644",
+      "bytes": 7056,
+      "sha256": "6b5bd85d12adf910d84df0fea9acd13ff2e513199c78bc47735d6dbbace633f1"
+    },
+    {
+      "path": "packages/core/src/host/session-execution.ts",
+      "blob": "968240f2f934c15699f612730beb578a1ec340ae",
+      "mode": "100644",
+      "bytes": 3610,
+      "sha256": "271d1613562d526bd2c88d8657aebd4cc6b0a1815a9cda2b415fd0a76892d338"
+    },
+    {
+      "path": "packages/core/src/scheduled-task.ts",
+      "blob": "99a755e92fdbbb565ae82e560adb449d803c5972",
+      "mode": "100644",
+      "bytes": 26695,
+      "sha256": "ca797714f566b32e9cd27d20826430848368de2d8706c8fe85d6313027760c22"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "mode": "100644",
+      "bytes": 17225,
+      "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/acquisition.ts",
+      "blob": "9d55862001f9a206018a288d9847ca7d1811b2c9",
+      "mode": "100644",
+      "bytes": 1870,
+      "sha256": "11b7834f6537e1d2556136dc50306dc3bda0a3381cca07f640b5c93e2f8c54d8"
+    },
+    {
+      "path": "packages/core/src/toolkit/install.ts",
+      "blob": "5dae92b2c98118812fbda0179260649b1f52352e",
+      "mode": "100644",
+      "bytes": 2457,
+      "sha256": "2f8c74d3581ccfee72f052a07a159adb4c11be145286fc69de8272d3a201d7d3"
+    },
+    {
+      "path": "packages/core/src/toolkit/runtime.ts",
+      "blob": "bd1593cef75350de022b3f6c0d45686d5804f60e",
+      "mode": "100644",
+      "bytes": 6607,
+      "sha256": "11ca6b96c945a7085bff4c307b9b415d009dbaff488507769bc61db7596f2ffb"
+    },
+    {
+      "path": "packages/server/src/routes.ts",
+      "blob": "70ad073d310d48ddf01435807714645bf1650cf5",
+      "mode": "100644",
+      "bytes": 8332,
+      "sha256": "55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3"
+    },
+    {
+      "path": "packages/sdk-next/src/orchestra.ts",
+      "blob": "f8fa48388bd094b8e139e27b0bf19bdbfde57d3f",
+      "mode": "100644",
+      "bytes": 6018,
+      "sha256": "90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "mode": "100644",
+      "bytes": 733,
+      "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/attempts.ts",
+      "blob": "320456d5837420999da0034870cedf86b5b8dc05",
+      "mode": "100644",
+      "bytes": 1652,
+      "sha256": "75382ae48fcc113ed71ea4a61d4122dc24b5ad5c6e4f3d5af52d3938688290eb"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/project-version.ts",
+      "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+      "mode": "100644",
+      "bytes": 11946,
+      "sha256": "2d7dcd920cb3733c0bcff72c2cf30c710fe7c49306349c8cf148b58e2cb306a6"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+      "mode": "100644",
+      "bytes": 70,
+      "sha256": "3c8635476fbf5968eda66ecb91ad1e14a3efd09a9029baa619f06c31c71cef8f"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "mode": "100644",
+      "bytes": 145,
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/target.ts",
+      "blob": "53156eea160d269cda6cb8506058c509a3e9984b",
+      "mode": "100644",
+      "bytes": 7730,
+      "sha256": "e7f1454a5c6ade227ae38a947f786457f80c8834e5316ddecb56291af3b2b8db"
+    },
+    {
+      "path": "packages/core/src/review/catalog/index.ts",
+      "blob": "b378189f6ef0833e3a62107d2ec54d4e0e8f73e2",
+      "mode": "100644",
+      "bytes": 16655,
+      "sha256": "141de08e68e21784c61503ff9fa697ba5cdb1b6530ec2590eae0e1c5b987769f"
+    },
+    {
+      "path": "packages/core/src/review/ledger.ts",
+      "blob": "396c1194b1e72e109d3572c143f8bf5ccbebc896",
+      "mode": "100644",
+      "bytes": 11439,
+      "sha256": "a9a8815d189a04228bbe58c9f28a698fcb74247c15e0ba06e97490c60e4f62f7"
+    },
+    {
+      "path": "packages/core/bunfig.toml",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "mode": "100644",
+      "bytes": 106,
+      "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2"
+    },
+    {
+      "path": "packages/core/test/preload.ts",
+      "blob": "d23f2798fbbcf7fec5d91544e99907907f91f566",
+      "mode": "100644",
+      "bytes": 660,
+      "sha256": "8ee7e50f9fb549aa4d76a9adbff3064be26e18fc3c5dec196d058908bf7166f3"
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "blob": "787cb57db7125d22dab0297d79f479240a16fca2",
+      "mode": "100644",
+      "bytes": 16166,
+      "sha256": "e5eeaca399dcde60bcd57e61fd605c664b9929061372df9590464dd16f1497e6"
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "blob": "fcc949e8d7f87fd602112085380db47aedda8d89",
+      "mode": "100644",
+      "bytes": 18086,
+      "sha256": "9d8904bacc306133e643e237c99d3de6d9de0356b27334945bc79395796a5f69"
+    },
+    {
+      "path": "packages/core/test/location-hoisted-map.test.ts",
+      "blob": "174bd6fb36fef3bf7a91521357c1c0f35f892a4f",
+      "mode": "100644",
+      "bytes": 3225,
+      "sha256": "4aa6683b6e86b28a4e85304061d35dd7a1c1429b652cd152434ac4cacae8e7ab"
+    },
+    {
+      "path": "packages/core/test/location-startup-globals.test.ts",
+      "blob": "ad6b6e70d7e32270c01fa0a0444131e36e29bf82",
+      "mode": "100644",
+      "bytes": 4656,
+      "sha256": "4d606d57db1febcf8b6b12965d2291d9d5c7f41552a50e53bc88faec23c4ec2e"
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "mode": "100644",
+      "bytes": 39810,
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "mode": "100644",
+      "bytes": 22356,
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa"
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "mode": "100644",
+      "bytes": 17084,
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+    }
+  ],
+  "additionalCurrentSources": [
+    {
+      "path": "packages/core/src/global.ts",
+      "blob": "ba7790536b60c6075ff37854c4db14909b779183",
+      "sha256": "385f04e29c01cfa0bb6c98ba483e22b271066b263d6fac74a88a86cf078ac790",
+      "bytes": 2166,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/src/database/database.ts",
+      "blob": "8206433cc2402add027407ebaaf3995e181948cd",
+      "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1",
+      "bytes": 3070,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/src/location.ts",
+      "blob": "af889448fe9340187266ab622cb7249751e52328",
+      "sha256": "69c9d5e02ae2b0526e2662457c38ac408cab0bc931eee6b9e470d6cac558b0fa",
+      "bytes": 1112,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/src/schema.ts",
+      "blob": "c2dbf663b11e95b54e2ea5fd61c580d7b273bd91",
+      "sha256": "74f31098364ce12732cdd9ce552cb87d0c636645271d619917473b837768ecfe",
+      "bytes": 2914,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/src/session.ts",
+      "blob": "db49906e278d66d48c4384994898f8bb36b1769f",
+      "sha256": "70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3",
+      "bytes": 39866,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/src/session/execution/local.ts",
+      "blob": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+      "sha256": "941fc48c29d0934c4f4350d45fe5e7c3657603bff559c3d61a8010b3747dd659",
+      "bytes": 75,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/src/snapshot.ts",
+      "blob": "c7e9926fb6d27804df408f628f387de890dbbd90",
+      "sha256": "08ac00a57d9d9bbc066e853e73a8bbb6838d2086edcabff333fe9a750ed1c7c1",
+      "bytes": 10000,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+      "bytes": 22596,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+      "bytes": 1990,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "path": "packages/core/tsconfig.json",
+      "blob": "636b03034ffbcd5ea02d8f1f7d450a7bb359a236",
+      "sha256": "dd131865c7f2df85b08afdbcf4b8bef3695febe658d56ee4c156e83b95cabc6a",
+      "bytes": 234,
+      "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    }
+  ],
+  "preimageAndControlSources": [
+    {
+      "path": "packages/core/package.json",
+      "ref": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "blob": "fe476022b6a30e3177ee9a08073b087271af0e08",
+      "sha256": "978794b5ee606cbf7d9fdbe3414208db35101b50902a516669d4d7c54a35a361",
+      "bytes": 39288
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "ref": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+      "bytes": 17225
+    },
+    {
+      "path": "packages/core/src/review/catalog/index.ts",
+      "ref": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "blob": "b378189f6ef0833e3a62107d2ec54d4e0e8f73e2",
+      "sha256": "141de08e68e21784c61503ff9fa697ba5cdb1b6530ec2590eae0e1c5b987769f",
+      "bytes": 16655
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "blob": "928930908862f17b5df6fb3d8a376d85ed7d5884",
+      "sha256": "173c8f226dd169b990ca9ce52053a2b05cb62658df84ff994a611d4b3b7bf248",
+      "bytes": 884
+    },
+    {
+      "path": "packages/core/src/toolkit/packs/ast-grep.ts",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "blob": "c59c577e3ac8b36c8cd70f3af5c62145fa72f559",
+      "sha256": "4c38bf4a298cdc6d68db78893a13cdf8279a768487de6e0e44af29e7e0b08846",
+      "bytes": 2166
+    }
+  ],
+  "upstreamApiBindings": [
+    {
+      "repository": "Effect-TS/effect-smol",
+      "ref": "effect@4.0.0-beta.83",
+      "path": "packages/effect/src/Context.ts",
+      "blob": "5548894c2152eccc268cd6b799821d4c42f14b08",
+      "sha256": "d615878b658141ea6800ce5e29f6b97d24575ab747a447f25922b4708e61d7e8",
+      "bytes": 38456
+    },
+    {
+      "repository": "Effect-TS/effect-smol",
+      "ref": "effect@4.0.0-beta.83",
+      "path": "packages/effect/src/Schema.ts",
+      "blob": "74f338311ccd446ee12bb73941d35c04476547e7",
+      "sha256": "c530f6f43abdb4cfd3e307b9ccfb8b908052c6a64683532e189ae308104f8729",
+      "bytes": 428607
+    },
+    {
+      "repository": "Effect-TS/effect-smol",
+      "ref": "effect@4.0.0-beta.83",
+      "path": "packages/effect/src/Deferred.ts",
+      "blob": "a2f62607825c116c943252e422577cfa26c02025",
+      "sha256": "edac67da77a1214cf35fbfcdd79e90959d38e42fdaee9626b811e6bdc4e31597",
+      "bytes": 26872
+    }
+  ],
+  "findings": [],
+  "resolvedDocumentationNote": {
+    "issue": "The optional standalone type-template blob initially had only a calculated identity while the exact bytes were already embedded in the helper.",
+    "resolution": "The author persisted that exact blob; the reviewer read it and verified full byte equality. Helper, wrapper, request, manifest and Q stayed unchanged.",
+    "changesToReviewedQualification": 0
+  },
+  "conclusions": [
+    {
+      "topic": "Admission",
+      "result": "Actual canonical Core request env is empty. The helper checks Linux x64, inherited CI and canonical Bun actions flag, push/repository/ref/after/deleted/Q, one-parent P/tree, freeze/base ancestry, exactly two added paths, public request evidence and all32 source pins."
+    },
+    {
+      "topic": "Materialization",
+      "result": "The independently decoded wrapper payload equals helper1a0e byte-for-byte. Size/SHA checks and exclusive fresh TEMP creation precede import. MCP confirms exact Q tree and two additions."
+    },
+    {
+      "topic": "Scheduling",
+      "result": "Only three independent clones and frozen installations occur in the bounded20-minute setup before test registration. Ten actual serial bun:test cases retain120000ms timeouts and110000ms internal budgets. The unchanged canonical job retains45minutes."
+    },
+    {
+      "topic": "Independent baseline",
+      "result": "The real bee0 baseline and both P0bf candidate/producer clones each receive their own frozen install. Realpath/resolver/inode checks reject borrowed Core or Effect sources and dependencies."
+    },
+    {
+      "topic": "Public data",
+      "result": "Fresh processes compare complete declarative engine/runtime/Review data, nested own-key order/enumerability and undefined/negative-zero shape, exact ordered sets, catalogDigest and all probation generations. Real manifests verify545 old exports,553 current exports and the exact eight additions."
+    },
+    {
+      "topic": "Identity",
+      "result": "Public and exact file-URL namespaces, generated facade objects, five shared packs, Node/Go runtimes, five References, error constructors and actual Schema decode identities are asserted. Private leaves remain private and use exact file URLs."
+    },
+    {
+      "topic": "Reference semantics",
+      "result": "The lifecycle source is byte-identical to the real freeze. Actual defaults and caller overrides are observed through standalone Effects, Host.merge/Layer.provide, a child fiber and actual AppNodeBuilder/LocationServiceMap. Effect beta83 source confirms Reference caching and override precedence."
+    },
+    {
+      "topic": "Delayed Location acquisition",
+      "result": "The probe follows the pinned canonical startup/hoisted-map seams with SessionExecutionLocal/Global/Snapshot replacements. It requires acquisition to wait for delayed root exports, observes actual Location constructor references and compares repeated service identity."
+    },
+    {
+      "topic": "Closed types",
+      "result": "Actual Core compilation must reject exactly two deliberate assignments with TS2322 and then pass with the two expectation directives. Exact EngineId/EntrySkill/readonly-tuple/runtime-annotation checks remain; tsconfig is unchanged."
+    },
+    {
+      "topic": "Real producers",
+      "result": "Actual skills/add/exclusive-bump/shared-bump commands run in the own producer clone. Fresh subprocess snapshots observe catalog/projection updates, exact writer sets and every unrelated value. Producer input/output provenance is compared with actual bytes."
+    },
+    {
+      "topic": "Native floor measurement",
+      "result": "The real floor CLI verifies source-declared artifact integrity and nonempty Linux ELF findings against recorded floors. Downloaded binaries are inspected without execution; no other target or complete install is claimed."
+    },
+    {
+      "topic": "Restoration",
+      "result": "The first failure is recorded before mutation cleanup. Type and producer writers restore original Git bytes/modes and lock/source cleanliness. The finalizer checks original HEAD/refs/tracked/index state, then removes only owned temporary fixtures; cleanup failure remains a failure."
+    },
+    {
+      "topic": "Transport",
+      "result": "Checksummed frames retain compact public receipts, command identities/statuses, cases and cleanup. Raw command logs and complete data snapshots remain temporary only, as explicitly disclosed. Frames require actual canonical job/control admission."
+    },
+    {
+      "topic": "Rebind",
+      "result": "Only the three P/tree/base CONFIG fields changed from the initial helper. The complete inverse recovers its prior body; all32 current source pins/modes were independently verified in P0bf."
+    },
+    {
+      "topic": "Limits",
+      "result": "The API case proves the Host layer seam and does not claim HTTP. This source review does not prove B8/B9/B10/B11, cold/installed gates, other operating systems or any runtime result."
+    }
+  ],
+  "checks": [
+    {
+      "id": "helper_javascript_static_parse_only",
+      "status": "PASS"
+    },
+    {
+      "id": "snapshot_probe_static_parse_only",
+      "status": "PASS"
+    },
+    {
+      "id": "helper_bytes_sha256",
+      "status": "PASS"
+    },
+    {
+      "id": "wrapper_bytes_sha256",
+      "status": "PASS"
+    },
+    {
+      "id": "probe_bytes_sha256",
+      "status": "PASS"
+    },
+    {
+      "id": "types_bytes_sha256",
+      "status": "PASS"
+    },
+    {
+      "id": "request_bytes_sha256",
+      "status": "PASS"
+    },
+    {
+      "id": "helper_wrapper_payload_byte_exact",
+      "status": "PASS"
+    },
+    {
+      "id": "request_exact_canonical_compact_json",
+      "status": "PASS"
+    },
+    {
+      "id": "request_has_no_environment_override",
+      "status": "PASS"
+    },
+    {
+      "id": "only_two_qualification_additions",
+      "status": "PASS"
+    },
+    {
+      "id": "qualification_single_parent",
+      "status": "PASS"
+    },
+    {
+      "id": "qualification_tree_exact",
+      "status": "PASS"
+    },
+    {
+      "id": "qualification_branch_matches_existing_canonical_protocol",
+      "status": "PASS"
+    },
+    {
+      "id": "source_rebind_only_three_config_values",
+      "status": "PASS"
+    },
+    {
+      "id": "source_rebind_inverse_full_body",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/host.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/effect/app-node-builder.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/effect/app-node.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/effect/layer-node.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/location-service-map.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/location-services.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/session/run-coordinator.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/host/session-execution.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/scheduled-task.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/index.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/acquisition.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/toolkit/install.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/toolkit/runtime.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/server/src/routes.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/sdk-next/src/orchestra.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/manifest.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/attempts.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/project-version.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/packs/index.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/backend-toolkit/target.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/review/catalog/index.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/src/review/ledger.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/bunfig.toml",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/test/preload.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:modules/backend-toolkit/script/toolkit-pack.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:modules/backend-toolkit/script/toolkit-floors.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/test/location-hoisted-map.test.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/test/location-startup-globals.test.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/core/package.json",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:.github/workflows/test-ci.yml",
+      "status": "PASS"
+    },
+    {
+      "id": "current_source_binding:packages/script/src/test-ci-request.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "32_current_source_bindings",
+      "status": "PASS"
+    },
+    {
+      "id": "every_literal_public_module_resolves_in_manifest",
+      "status": "PASS"
+    },
+    {
+      "id": "current_core_exports_553",
+      "status": "PASS"
+    },
+    {
+      "id": "baseline_core_exports_545",
+      "status": "PASS"
+    },
+    {
+      "id": "baseline_lifecycle_source_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "canonical_45_minute_job_unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "canonical_bun_actions_false_preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "canonical_preloads_not_edited",
+      "status": "PASS"
+    },
+    {
+      "id": "test_cases_are_real_bun_tests",
+      "status": "PASS"
+    },
+    {
+      "id": "no_behavior_probes_before_registration",
+      "status": "PASS"
+    },
+    {
+      "id": "setup_total_twenty_minutes",
+      "status": "PASS"
+    },
+    {
+      "id": "case_110_second_budget_under_120_second_test",
+      "status": "PASS"
+    },
+    {
+      "id": "independent_baseline_candidate_producer_installs",
+      "status": "PASS"
+    },
+    {
+      "id": "bounded_fetch_actual_q_and_refs_preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "source_resolver_independent_not_borrowed",
+      "status": "PASS"
+    },
+    {
+      "id": "data_own_shapes_and_digest_generation_actual",
+      "status": "PASS"
+    },
+    {
+      "id": "runtime_shared_reference_and_schema_identity",
+      "status": "PASS"
+    },
+    {
+      "id": "private_leaves_use_file_urls",
+      "status": "PASS"
+    },
+    {
+      "id": "caller_layers_do_not_mutate_default_references",
+      "status": "PASS"
+    },
+    {
+      "id": "api_claim_is_layer_seam_not_http",
+      "status": "PASS"
+    },
+    {
+      "id": "location_uses_actual_builder_and_delayed_root",
+      "status": "PASS"
+    },
+    {
+      "id": "location_cache_reuse_is_identity_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "types_negative_exact_two_ts2322_positive_real_compile",
+      "status": "PASS"
+    },
+    {
+      "id": "type_fixture_does_not_relax_tsconfig",
+      "status": "PASS"
+    },
+    {
+      "id": "producer_cli_actual_skills_add_bump_floors",
+      "status": "PASS"
+    },
+    {
+      "id": "fresh_process_producer_snapshots",
+      "status": "PASS"
+    },
+    {
+      "id": "add_bump_bounded_source_writers",
+      "status": "PASS"
+    },
+    {
+      "id": "new_add_does_not_claim_release_artifact",
+      "status": "PASS"
+    },
+    {
+      "id": "actual_generator_provenance_verified",
+      "status": "PASS"
+    },
+    {
+      "id": "floors_actual_nonempty_linux_elf_findings",
+      "status": "PASS"
+    },
+    {
+      "id": "floor_source_verifies_original_integrity",
+      "status": "PASS"
+    },
+    {
+      "id": "first_failure_before_mutation_cleanup",
+      "status": "PASS"
+    },
+    {
+      "id": "finally_restores_source_bytes_modes",
+      "status": "PASS"
+    },
+    {
+      "id": "finalizer_checks_original_head_refs_index_status",
+      "status": "PASS"
+    },
+    {
+      "id": "finalizer_requires_all_ten_cases",
+      "status": "PASS"
+    },
+    {
+      "id": "durable_transport_public_metadata_only_explicit_limits",
+      "status": "PASS"
+    },
+    {
+      "id": "frames_are_not_runtime_admission",
+      "status": "PASS"
+    },
+    {
+      "id": "private_scope_names_absent_from_new_helper_and_wrapper",
+      "status": "PASS"
+    },
+    {
+      "id": "upstream_context_reference_default_caching_read",
+      "status": "PASS"
+    },
+    {
+      "id": "upstream_schema_decode_tagged_error_read",
+      "status": "PASS"
+    },
+    {
+      "id": "standalone_type_fixture_blob_matches_embedded_source",
+      "status": "PASS"
+    }
+  ],
+  "approvalConditions": [
+    "Retain the exact Q/helper/wrapper/request identities and verify the generated canonical branch before publication.",
+    "Execute only through the unchanged canonical Linux Core test-ci workflow, with its inherited control and original preloads/deadlines.",
+    "Runtime admission still requires the actual canonical job, all ten cases, complete checksummed frames, cleanup PASS and the real canonical control verdict.",
+    "Revalidate any subsequent source/config/helper/wrapper change independently."
+  ],
+  "runtime": "NOT_RUN",
+  "productExecutedByReviewer": false,
+  "localExecution": false,
+  "referenceMutation": false,
+  "dispatch": false
+}

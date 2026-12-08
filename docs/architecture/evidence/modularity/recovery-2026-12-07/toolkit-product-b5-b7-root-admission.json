@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "status": "APPROVED_FOR_CANONICAL_CORE_QUALIFICATION_REFERENCE",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+      "bytes": 362235
+    },
+    "productLock": {
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182
+    },
+    "baselineLock": {
+      "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+      "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147",
+      "bytes": 497726
+    },
+    "currentGeneratedProvenance": {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "inputCount": 117
+    },
+    "publishedRecovery": {
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "run": 47950692840,
+      "job": 147087683553,
+      "attempt": 1,
+      "outcome": "PASS",
+      "rootReviewBlob": "10151ece45dcedd1259fb09e67e66e2ca7bb45fc"
+    },
+    "incomingContinuity": {
+      "from": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "to": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+      "changedPaths": [
+        "apps/desktop/test/atlas-delivery/journey.ts",
+        "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+      ],
+      "all32SourcePinsDisjoint": true,
+      "allSourceBindingsPreserved": true
+    }
+  },
+  "qualification": {
+    "commit": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "tree": "f63051b9f485cea5176724b6911142c3c0515118",
+    "parents": [
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    ],
+    "proposedBranch": "ci-run-linux-mxdyxa7b-50fe143",
+    "refCreated": false,
+    "dispatched": false,
+    "canonicalBranchProtocol": "ci-run-linux-<base36-time>-<Q7>, required by the unchanged canonical test-ci runner. This existing protocol explains the multi-part branch name.",
+    "workflow": {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "changed": false
+    },
+    "requestValidator": {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "changed": false
+    },
+    "exactDelta": [
+      {
+        "path": ".ci-run.json",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+          "mode": "100644"
+        }
+      }
+    ],
+    "inverse": "Removing the two exact qualification additions restores the complete product tree; no product or workflow path is edited.",
+    "request": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/toolkit-product-b5-b7-qualification.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "requestArtifact": {
+      "path": ".ci-run.json",
+      "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+      "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+      "bytes": 187,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+      "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+      "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+      "bytes": 86482,
+      "mode": "100644"
+    },
+    "helper": {
+      "path": "toolkit-product-b5-b7.mjs",
+      "blob": "1a0e3d08f064218cff6bae60ab31825c39927ab9",
+      "sha256": "6e9935756f17e055df7b4d568b5d33ed7c1973b16be765e4c1f320571e01fc8c",
+      "bytes": 63840,
+      "mode": "100644",
+      "repositoryPath": null,
+      "materializedUnder": "RUNNER_TEMP",
+      "creationMode": "0600",
+      "immutablePayloadInWrapper": true
+    },
+    "probe": {
+      "path": "toolkit-product-b5-probe.mjs",
+      "blob": "e9739c66def37b2fb4070ec4ed1fb124fbccac68",
+      "sha256": "1c9808ebc87b76a9b6e2e3bcc50b619cebafdc9c8291bd6a7886efe6c774b52d",
+      "bytes": 3730,
+      "mode": "100644",
+      "repositoryPath": null,
+      "materializedUnder": "RUNNER_TEMP",
+      "creationMode": "0600",
+      "embeddedInHelper": true
+    },
+    "typeFixture": {
+      "path": "toolkit-product-b5-type-proof.ts",
+      "blob": "12dad96dc334ddca6c03a2fb3522a7bc824b7af5",
+      "sha256": "cb259d8cc9e7d7f12e335f9ff11d4d4d8de845d2183dcb94e21839c86cb6ed3e",
+      "bytes": 1834,
+      "mode": "100644",
+      "templateOnly": true,
+      "repositoryPath": null,
+      "temporaryPath": "packages/core/test/toolkit-product-b5-type-proof.ts",
+      "owner": "independently installed candidate clone"
+    }
+  },
+  "rootVerification": {
+    "bodyHashes": 4,
+    "helperPayloadExact": true,
+    "actualSingleParentAndTree": true,
+    "exactTwoAddedPaths": true,
+    "requestEnvironmentEmpty": true,
+    "canonicalWorkflowAndValidatorUnchanged": true,
+    "treePins": [
+      {
+        "label": ".ci-run.json",
+        "path": ".ci-run.json",
+        "entry": {
+          "path": ".ci-run.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dfb5796703839ff1209e8cd526baa633c86936d5",
+          "size": 187,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/dfb5796703839ff1209e8cd526baa633c86936d5"
+        }
+      },
+      {
+        "label": "workflow",
+        "path": ".github/workflows/test-ci.yml",
+        "entry": {
+          "path": "test-ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+          "size": 22356,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a245135c6e892559c17ab3dd0b01c6445b9eb558"
+        }
+      },
+      {
+        "label": "validator",
+        "path": "packages/script/src/test-ci-request.ts",
+        "entry": {
+          "path": "test-ci-request.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+          "size": 17084,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a963eb8de2b4dd70f4b18e77147ab337040b7227"
+        }
+      },
+      {
+        "label": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+        "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+        "entry": {
+          "path": "toolkit-product-b5-b7-qualification.test.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+          "size": 86482,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a"
+        }
+      }
+    ]
+  },
+  "independentReview": {
+    "blob": "e2c2a694a95e29cebb392cc2596af8d6d387500a",
+    "sha256": "67b42b25a4e5b8acece459ad2fba1b5fbad1894836e4fcb36473aead1281258d",
+    "bytes": 33474,
+    "checks": 89
+  },
+  "limits": {
+    "currentWorkingProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "qualificationMeasuresActualProduct": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "documentationFreezeIsNotRuntimeClaim": true,
+    "runtime": "NOT_RUN",
+    "fullColdOrFreshRun": false,
+    "requiresActualCanonicalControlVerdict": true
+  }
+}

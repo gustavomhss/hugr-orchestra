@@ -1,0 +1,881 @@
+{
+  "schemaVersion": 1,
+  "kind": "toolkit-product-b5-b7-qualification-author-manifest",
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+      "bytes": 362235
+    },
+    "productLock": {
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182
+    },
+    "baselineLock": {
+      "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+      "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147",
+      "bytes": 497726
+    },
+    "currentGeneratedProvenance": {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "inputCount": 117
+    },
+    "publishedRecovery": {
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "run": 47950692840,
+      "job": 147087683553,
+      "attempt": 1,
+      "outcome": "PASS",
+      "rootReviewBlob": "10151ece45dcedd1259fb09e67e66e2ca7bb45fc"
+    },
+    "incomingContinuity": {
+      "from": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "to": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+      "changedPaths": [
+        "apps/desktop/test/atlas-delivery/journey.ts",
+        "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+      ],
+      "all32SourcePinsDisjoint": true,
+      "allSourceBindingsPreserved": true
+    }
+  },
+  "qualification": {
+    "commit": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "tree": "f63051b9f485cea5176724b6911142c3c0515118",
+    "parents": [
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    ],
+    "proposedBranch": "ci-run-linux-mxdyxa7b-50fe143",
+    "refCreated": false,
+    "dispatched": false,
+    "canonicalBranchProtocol": "ci-run-linux-<base36-time>-<Q7>, required by the unchanged canonical test-ci runner. This existing protocol explains the multi-part branch name.",
+    "workflow": {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "changed": false
+    },
+    "requestValidator": {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "changed": false
+    },
+    "exactDelta": [
+      {
+        "path": ".ci-run.json",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+        "action": "add",
+        "before": null,
+        "after": {
+          "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+          "mode": "100644"
+        }
+      }
+    ],
+    "inverse": "Removing the two exact qualification additions restores the complete product tree; no product or workflow path is edited.",
+    "request": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "args": [
+        "./test/toolkit-product-b5-b7-qualification.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "requestArtifact": {
+      "path": ".ci-run.json",
+      "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+      "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+      "bytes": 187,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+      "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+      "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+      "bytes": 86482,
+      "mode": "100644"
+    },
+    "helper": {
+      "path": "toolkit-product-b5-b7.mjs",
+      "blob": "1a0e3d08f064218cff6bae60ab31825c39927ab9",
+      "sha256": "6e9935756f17e055df7b4d568b5d33ed7c1973b16be765e4c1f320571e01fc8c",
+      "bytes": 63840,
+      "mode": "100644",
+      "repositoryPath": null,
+      "materializedUnder": "RUNNER_TEMP",
+      "creationMode": "0600",
+      "immutablePayloadInWrapper": true
+    },
+    "probe": {
+      "path": "toolkit-product-b5-probe.mjs",
+      "blob": "e9739c66def37b2fb4070ec4ed1fb124fbccac68",
+      "sha256": "1c9808ebc87b76a9b6e2e3bcc50b619cebafdc9c8291bd6a7886efe6c774b52d",
+      "bytes": 3730,
+      "mode": "100644",
+      "repositoryPath": null,
+      "materializedUnder": "RUNNER_TEMP",
+      "creationMode": "0600",
+      "embeddedInHelper": true
+    },
+    "typeFixture": {
+      "path": "toolkit-product-b5-type-proof.ts",
+      "blob": "12dad96dc334ddca6c03a2fb3522a7bc824b7af5",
+      "sha256": "cb259d8cc9e7d7f12e335f9ff11d4d4d8de845d2183dcb94e21839c86cb6ed3e",
+      "bytes": 1834,
+      "mode": "100644",
+      "templateOnly": true,
+      "repositoryPath": null,
+      "temporaryPath": "packages/core/test/toolkit-product-b5-type-proof.ts",
+      "owner": "independently installed candidate clone"
+    }
+  },
+  "execution": {
+    "environment": "Linux x64 GitHub Actions only; not executed by this author",
+    "bun": "1.3.14",
+    "node": "Actual installed node --version must be major24; recorded separately from Bun process.version.",
+    "canonicalPreloadsUnchanged": true,
+    "scopeSource": "Inherited canonical Core test-ci control only; no new scope, token or control override.",
+    "requestEnvironmentEmpty": true,
+    "canonicalJobMinutes": 45,
+    "canonicalCaseTimeoutMilliseconds": 120000,
+    "internalCaseBudgetMilliseconds": 110000,
+    "setup": {
+      "placement": "Explicit top-level await before registering ten bun:test cases",
+      "totalDeadlineMilliseconds": 1200000,
+      "actions": [
+        "Verify actual repository/push/ref/event.after/deleted/Q identity, P/tree/base/freeze ancestry and exactly two qualification additions",
+        "If checkout is shallow, fetch only the actual Q SHA with --no-tags --depth=128; compare all refs before/after",
+        "Validate the canonical public request-evidence record and allow only that preexisting untracked canonical writer",
+        "Pin32 current source inputs and exact wrapper/helper payload bytes",
+        "Create three --no-hardlinks --no-checkout clones: immutable freeze baseline, immutable candidate and isolated mutable producer",
+        "Perform independent real bun install --frozen-lockfile in each clone; compare each exact lock and clean source",
+        "Prove workspace Core and Effect resolve inside each clone; prove baseline/candidate source files have different inodes"
+      ],
+      "behaviorProbesExecuted": 0,
+      "probesBeforeRegistration": false,
+      "baselineInstallIndependent": true,
+      "candidateInstallIndependent": true,
+      "producerInstallIndependent": true
+    },
+    "scheduling": "Ten actual serial bun:test cases; no product behavior is moved to setup to evade the case deadline.",
+    "canonicalActionsFlag": "The unchanged workflow deliberately supplies GITHUB_ACTIONS=false to Bun test; setup checks that exact value plus CI=true.",
+    "network": "B7 native shared bump metadata and floor downloads are real, unmocked requests. Downloaded floor binaries are inspected and never executed.",
+    "typecheck": "Actual bun typecheck from the independent candidate packages/core directory, using the unchanged tsgo --noEmit script.",
+    "noLocalProductExecution": true,
+    "noDeadlinesExtended": true,
+    "noWorkflowCopy": true,
+    "noOtherOperatingSystemQualification": true
+  },
+  "cases": [
+    {
+      "id": "data",
+      "stage": "B5",
+      "observes": [
+        "Baseline/candidate complete engine, runtime and Review data including nested own-key order, enumerable descriptor shape, undefined and negative-zero distinctions",
+        "Exact22 engine,5 runtime and7 entry-skill order",
+        "Catalog digest and every rule/pack probation generation",
+        "Every545 old public export key/value pair and exactly8 approved additions;553 total; no wildcard or accidental private pinned-artifact export"
+      ],
+      "evidence": "data-and-public-api.json",
+      "snapshots": "Compared in real fresh child processes using each clone's own resolver. Compact public hashes and equality results are transported."
+    },
+    {
+      "id": "identity",
+      "stage": "B5",
+      "observes": [
+        "Public/direct canonical namespaces for BackendToolkit, BackendToolkitManifest and BackendToolkitProject",
+        "Generated ENGINES/RUNTIMES/ENTRY_SKILLS and retained private facade identity",
+        "The5 shared pack objects and Node/Go runtime objects are strict-equal to their public neutral owners",
+        "Root/Manifest/Runtimes/Target/Machine Reference identities and actual NotReady/Blocked classes",
+        "Actual TaggedError construction and Schema decode preserve class/tag/reason/message",
+        "Removed private runtime leaves stay absent; private facade/generated leaf keys remain unexported"
+      ],
+      "evidence": "runtime-identities.json"
+    },
+    {
+      "id": "caller",
+      "stage": "B5",
+      "observes": [
+        "Default and caller-supplied Manifest/Runtimes/Root/Target/Machine through standalone Effect",
+        "Actual Host.merge reference composition passed through Layer.provide to an API service layer",
+        "Child background fiber inherits the same references",
+        "status, named and unnamed prepare, and ensure with an explicitly unsupported caller target"
+      ],
+      "limit": "Uses the actual Host.merge and the same Layer.provide seam as Server.routes; does not perform an HTTP request.",
+      "evidence": "caller-contexts.json"
+    },
+    {
+      "id": "location",
+      "stage": "B5",
+      "observes": [
+        "Real AppNodeBuilder root, LocationServiceMap and extra Location node",
+        "Global startup fork attempts location acquisition before a delayed reference layer completes and must wait",
+        "Completed global exports and acquired/reused Location retain defaults and caller references"
+      ],
+      "fixtures": "Same SessionExecutionLocal, Global fixture paths and Snapshot.noopLayer replacements as canonical Location tests.",
+      "evidence": "root-location-background.json"
+    },
+    {
+      "id": "types",
+      "stage": "B5",
+      "observes": [
+        "Exact EngineId22-key union",
+        "Exact EntrySkill7-key union and readonly7-literal tuple",
+        "Existing RUNTIMES public annotation and valid Engine/Pack/Runtime assignments",
+        "Two unmarked invalid values produce exactly2TS2322 diagnostics in the temporary fixture",
+        "The same fixture compiles with only the two intentional @ts-expect-error directives"
+      ],
+      "command": [
+        "bun",
+        "typecheck"
+      ],
+      "directory": "packages/core",
+      "changes": "Only one untracked temporary fixture in the candidate clone; no tsconfig or product assertion change.",
+      "evidence": "union-types.json"
+    },
+    {
+      "id": "skills",
+      "stage": "B7",
+      "command": [
+        "bun",
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "skills"
+      ],
+      "directory": "modules/backend-toolkit",
+      "observes": [
+        "Actual skills CLI invokes the single real generator in a fresh process",
+        "Complete published projection remains byte-clean",
+        "Every actual provenance input/output binding matches its bytes"
+      ],
+      "evidence": "producer-skills.json"
+    },
+    {
+      "id": "add",
+      "stage": "B7",
+      "command": [
+        "bun",
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "add",
+        "qualification-probe",
+        "--kind",
+        "jar",
+        "--upstream",
+        "qualification/probe",
+        "--version",
+        "1.0.0-b7",
+        "--group",
+        "schema",
+        "--role",
+        "generator",
+        "--input",
+        "qualification schema",
+        "--skill",
+        "backend-api"
+      ],
+      "directory": "modules/backend-toolkit",
+      "observes": [
+        "Actual product pack and recipe creation plus23rd source/projected catalog entry",
+        "Original22-key prefix, unrelated data/IDs and runtime/skill data preserved",
+        "Only3 expected source paths and4 possible projection writers change",
+        "Actual generate.ts --check;119 exact input-byte provenance bindings"
+      ],
+      "intentionalIncompleteScaffold": true,
+      "releaseClaim": false,
+      "evidence": "producer-add.json"
+    },
+    {
+      "id": "exclusive",
+      "stage": "B7",
+      "command": [
+        "bun",
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "bump",
+        "openapi-generator",
+        "999999.0.0-b7-exclusive"
+      ],
+      "directory": "modules/backend-toolkit",
+      "observes": [
+        "Actual exclusive product owner and existing schema recipe update",
+        "Fresh authorial/projected catalog observes the new version",
+        "Other21 engines preserved, no duplicate neutral owner",
+        "Bounded writers and actual generate.ts --check with117 input bindings"
+      ],
+      "intentionalUnreleasedTodoPins": true,
+      "releaseClaim": false,
+      "evidence": "producer-bump-openapi-generator.json"
+    },
+    {
+      "id": "shared",
+      "stage": "B7",
+      "command": [
+        "bun",
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "bump",
+        "ast-grep",
+        "999999.0.0-b7-proof"
+      ],
+      "directory": "modules/backend-toolkit",
+      "observes": [
+        "Actual neutral Core shared owner and existing product code recipe update",
+        "Fresh authorial/projected catalog observes the new version",
+        "Other21 engines preserved, no duplicate product owner",
+        "Real metadata fetch, bounded writers and actual generate.ts --check with117 input bindings"
+      ],
+      "intentionalUnreleasedTodoPins": true,
+      "releaseClaim": false,
+      "evidence": "producer-bump-ast-grep.json"
+    },
+    {
+      "id": "floors",
+      "stage": "B7",
+      "command": [
+        "bun",
+        "--no-install",
+        "./script/toolkit-floors.ts",
+        "--engine",
+        "actionlint",
+        "--engine",
+        "buf",
+        "--target",
+        "linux-x64",
+        "--json",
+        "--files",
+        "--check",
+        "--cache",
+        "<owned-fresh-TEMP>"
+      ],
+      "directory": "modules/backend-toolkit",
+      "observes": [
+        "Real downloaded and hash-verified Linux artifacts",
+        "Two expected rows with nonempty ELF file findings",
+        "Actual --check succeeds and source stays unchanged"
+      ],
+      "downloadedBinaryExecution": false,
+      "otherPlatformsQualified": false,
+      "evidence": "producer-floors.json"
+    }
+  ],
+  "dataContract": {
+    "engineOrder": [
+      "actionlint",
+      "ast-grep",
+      "sqlc",
+      "buf",
+      "gitleaks",
+      "kiota",
+      "orval",
+      "protoc-gen-es",
+      "openapi-generator",
+      "datamodel-codegen",
+      "ogen",
+      "sqlx",
+      "controller-gen",
+      "kubeconform",
+      "kopium",
+      "squawk",
+      "postgres-language-server",
+      "sqlglot",
+      "kysely-codegen",
+      "datafusion-cli",
+      "gocqlx-schemagen",
+      "modelina"
+    ],
+    "runtimeOrder": [
+      "node",
+      "java",
+      "python",
+      "go",
+      "rust"
+    ],
+    "entrySkills": [
+      "backend-api",
+      "backend-check",
+      "backend-codegen",
+      "backend-concurrency",
+      "backend-data",
+      "backend-implement",
+      "backend-refactor"
+    ],
+    "sharedPackObjects": [
+      "actionlint",
+      "ast-grep",
+      "gitleaks",
+      "kubeconform",
+      "squawk"
+    ],
+    "sharedRuntimeObjects": [
+      "node",
+      "go"
+    ],
+    "publicAdditions": {
+      "./toolkit/manifest": "./src/toolkit/manifest.ts",
+      "./toolkit/packs/actionlint": "./src/toolkit/packs/actionlint.ts",
+      "./toolkit/packs/ast-grep": "./src/toolkit/packs/ast-grep.ts",
+      "./toolkit/packs/gitleaks": "./src/toolkit/packs/gitleaks.ts",
+      "./toolkit/packs/kubeconform": "./src/toolkit/packs/kubeconform.ts",
+      "./toolkit/packs/squawk": "./src/toolkit/packs/squawk.ts",
+      "./toolkit/runtimes/node": "./src/toolkit/runtimes/node.ts",
+      "./toolkit/runtimes/go": "./src/toolkit/runtimes/go.ts"
+    }
+  },
+  "cleanup": {
+    "mainCheckout": "Never mutated by B5/B7; final HEAD, refs, tracked/index state and allowed canonical request record are compared.",
+    "independentFixtures": "Type fixture and all producer source mutations restore original Git bytes/modes in finally. Only new files in the owned clone are removed. The producer lock and source cleanliness are checked.",
+    "ownedTemporaryDirectories": "The finalizer removes all owned clone/cache/probe directories even if source verification fails; only its evidence directory is retained.",
+    "firstFailure": "Recorded before each potentially failing cleanup and preserved if a later cleanup also fails.",
+    "failureSemantics": "Source/cleanup/incomplete-case failures remain FAIL and the canonical test must fail; no rerun/skip/retry is hidden.",
+    "finalizer": "afterAll has the same120000ms canonical timeout; internal110000ms leaves a cleanup margin."
+  },
+  "transport": {
+    "format": "FRANGONILDO_B5_B7_BEGIN / CHUNK / FILE_END / END",
+    "encoding": "UTF-8 JSON -> base64,4096-character chunks",
+    "validation": "Per-file bytes/SHA256/Git blob and ordered file/chunk metadata; terminal manifest SHA256.",
+    "includes": "Compact structured public receipts and summary, including commands, actual source identities, case outcomes and cleanup.",
+    "excludes": "Raw command logs and full .data.json snapshots; these remain in runner temporary evidence and are not claimed as durable.",
+    "privateControlHandling": "No private nonce, private fixture identity, raw private control log, or digest of private control data is emitted.",
+    "admission": "Frames alone do not qualify the run. Require the actual canonical job and all ten cases, complete manifest/checksums, cleanup PASS, and canonical controlVerdict evaluated from the real run."
+  },
+  "sourcePins": [
+    {
+      "path": "packages/core/src/host.ts",
+      "blob": "a0fc5bc9a36e50315b0ddddf4de3566555711250",
+      "sha256": "9c20433f123ac8ea41773434faaceaecfe87787143689f6862ef28e05a87cb0f",
+      "bytes": 3802,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/effect/app-node-builder.ts",
+      "blob": "f81f07cd9f4876742c1e8039f4453bf31fd55f58",
+      "sha256": "753fe1a4b14d038ad93836eb92a9a9e28458c9fdf73e61a56804bf5477dc2c0e",
+      "bytes": 2044,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/effect/app-node.ts",
+      "blob": "e8112f921ad7a7dcefbf6985c24995df1855c96b",
+      "sha256": "84d50e650e7354f3fcbcdc39a005cce87d35aae6519cbf4995f1252062f5b2d2",
+      "bytes": 450,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/effect/layer-node.ts",
+      "blob": "a61e5a75d80911111c24a1204e10e03edbf64bca",
+      "sha256": "b219a99c6d87ea53354939e973b97ee2096c0b0905ed62f9b09d6d87300cd4a8",
+      "bytes": 13688,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/location-service-map.ts",
+      "blob": "2f9f70c7edf21ab9e8d57eb6966aacab13c47c33",
+      "sha256": "eab185ee9a1ec6ec1c16bb686b5cd57caf9b6ef21100393277c902e7f4b8977f",
+      "bytes": 1696,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/location-services.ts",
+      "blob": "9afd78a62598b3ae38b557fbcc0e023b54f01e82",
+      "sha256": "ee8688c611c295f8e06e2cc9955974c3699c5cb089f2384d18f7289c074119fb",
+      "bytes": 6744,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "blob": "3cfc203b1aec833c94d115482aef48269da0782a",
+      "sha256": "6b5bd85d12adf910d84df0fea9acd13ff2e513199c78bc47735d6dbbace633f1",
+      "bytes": 7056,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/host/session-execution.ts",
+      "blob": "968240f2f934c15699f612730beb578a1ec340ae",
+      "sha256": "271d1613562d526bd2c88d8657aebd4cc6b0a1815a9cda2b415fd0a76892d338",
+      "bytes": 3610,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/scheduled-task.ts",
+      "blob": "99a755e92fdbbb565ae82e560adb449d803c5972",
+      "sha256": "ca797714f566b32e9cd27d20826430848368de2d8706c8fe85d6313027760c22",
+      "bytes": 26695,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+      "bytes": 17225,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/acquisition.ts",
+      "blob": "9d55862001f9a206018a288d9847ca7d1811b2c9",
+      "sha256": "11b7834f6537e1d2556136dc50306dc3bda0a3381cca07f640b5c93e2f8c54d8",
+      "bytes": 1870,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/toolkit/install.ts",
+      "blob": "5dae92b2c98118812fbda0179260649b1f52352e",
+      "sha256": "2f8c74d3581ccfee72f052a07a159adb4c11be145286fc69de8272d3a201d7d3",
+      "bytes": 2457,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/toolkit/runtime.ts",
+      "blob": "bd1593cef75350de022b3f6c0d45686d5804f60e",
+      "sha256": "11ca6b96c945a7085bff4c307b9b415d009dbaff488507769bc61db7596f2ffb",
+      "bytes": 6607,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/server/src/routes.ts",
+      "blob": "70ad073d310d48ddf01435807714645bf1650cf5",
+      "sha256": "55a27e6fa89fa6972d9aac5d2b0eb9861c657968f53720e4499d8f3173a33ee3",
+      "bytes": 8332,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/sdk-next/src/orchestra.ts",
+      "blob": "f8fa48388bd094b8e139e27b0bf19bdbfde57d3f",
+      "sha256": "90df48fce5236899aff1a53fc541e58735024e4a1113d5823764dcd75956a278",
+      "bytes": 6018,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+      "bytes": 733,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/attempts.ts",
+      "blob": "320456d5837420999da0034870cedf86b5b8dc05",
+      "sha256": "75382ae48fcc113ed71ea4a61d4122dc24b5ad5c6e4f3d5af52d3938688290eb",
+      "bytes": 1652,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/project-version.ts",
+      "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+      "sha256": "2d7dcd920cb3733c0bcff72c2cf30c710fe7c49306349c8cf148b58e2cb306a6",
+      "bytes": 11946,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+      "sha256": "3c8635476fbf5968eda66ecb91ad1e14a3efd09a9029baa619f06c31c71cef8f",
+      "bytes": 70,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+      "bytes": 145,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/target.ts",
+      "blob": "53156eea160d269cda6cb8506058c509a3e9984b",
+      "sha256": "e7f1454a5c6ade227ae38a947f786457f80c8834e5316ddecb56291af3b2b8db",
+      "bytes": 7730,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/review/catalog/index.ts",
+      "blob": "b378189f6ef0833e3a62107d2ec54d4e0e8f73e2",
+      "sha256": "141de08e68e21784c61503ff9fa697ba5cdb1b6530ec2590eae0e1c5b987769f",
+      "bytes": 16655,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/src/review/ledger.ts",
+      "blob": "396c1194b1e72e109d3572c143f8bf5ccbebc896",
+      "sha256": "a9a8815d189a04228bbe58c9f28a698fcb74247c15e0ba06e97490c60e4f62f7",
+      "bytes": 11439,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/bunfig.toml",
+      "blob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+      "sha256": "bc68812446e4beefbffc44973ea98521f9d95ea9096849ff2d2ac30fa1ad4ca2",
+      "bytes": 106,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/test/preload.ts",
+      "blob": "d23f2798fbbcf7fec5d91544e99907907f91f566",
+      "sha256": "8ee7e50f9fb549aa4d76a9adbff3064be26e18fc3c5dec196d058908bf7166f3",
+      "bytes": 660,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "blob": "787cb57db7125d22dab0297d79f479240a16fca2",
+      "sha256": "e5eeaca399dcde60bcd57e61fd605c664b9929061372df9590464dd16f1497e6",
+      "bytes": 16166,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "blob": "fcc949e8d7f87fd602112085380db47aedda8d89",
+      "sha256": "9d8904bacc306133e643e237c99d3de6d9de0356b27334945bc79395796a5f69",
+      "bytes": 18086,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/test/location-hoisted-map.test.ts",
+      "blob": "174bd6fb36fef3bf7a91521357c1c0f35f892a4f",
+      "sha256": "4aa6683b6e86b28a4e85304061d35dd7a1c1429b652cd152434ac4cacae8e7ab",
+      "bytes": 3225,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/test/location-startup-globals.test.ts",
+      "blob": "ad6b6e70d7e32270c01fa0a0444131e36e29bf82",
+      "sha256": "4d606d57db1febcf8b6b12965d2291d9d5c7f41552a50e53bc88faec23c4ec2e",
+      "bytes": 4656,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+      "bytes": 39810,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+      "sha256": "ea29a16dfc10f8a9d23b78422447bf3ae94805a11851b3e32b683e058da6e5fa",
+      "bytes": 22356,
+      "mode": "100644",
+      "pass": true
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084,
+      "mode": "100644",
+      "pass": true
+    }
+  ],
+  "rebind": {
+    "beforeHelper": {
+      "path": "toolkit-product-b5-b7.mjs",
+      "blob": "12acec70f0052e8bc1e34ccd9429bf59e43b5de3",
+      "sha256": "70311bf0a0bf831ad73881e654f5fb91141eeec2c41845260a65ef9c01a3951f",
+      "bytes": 63840,
+      "mode": "100644"
+    },
+    "afterHelper": {
+      "path": "toolkit-product-b5-b7.mjs",
+      "blob": "1a0e3d08f064218cff6bae60ab31825c39927ab9",
+      "sha256": "6e9935756f17e055df7b4d568b5d33ed7c1973b16be765e4c1f320571e01fc8c",
+      "bytes": 63840,
+      "mode": "100644"
+    },
+    "changedFields": [
+      "product",
+      "productTree",
+      "base"
+    ],
+    "sourcePinsPreserved": 32,
+    "exactLiteralBefore": "const CONFIG = {\n  \"product\": \"525cedb80826767d6c2b0740dfb6a806df4b5e38\",\n  \"productTree\": \"5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31\",\n  \"base\": \"84c4482e42757b04b9def1f91a82df098ced8209\",\n  \"freeze\": \"bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07\",\n  \"freezeTree\": \"400afd228bda3015fe8f54a603682d0ac2f8b3f9\",\n  \"repository\": \"gustavomhss/hugr-orchestra\",\n  \"wrapper\": \"packages/core/test/toolkit-product-b5-b7-qualification.test.ts\",\n  \"qualificationPaths\": [\n    \".ci-run.json\",\n    \"packages/core/test/toolkit-product-b5-b7-qualification.test.ts\"\n  ],\n  \"request\": {\n    \"package\": \"core\",\n    \"directory\": \"packages/core\",\n    \"packageSelector\": \"packages/core\",\n    \"runner\": \"bun\",\n    \"args\": [\n      \"./test/toolkit-product-b5-b7-qualification.test.ts\",\n      \"--timeout\",\n      \"120000\"\n    ],\n    \"env\": {}\n  },\n  \"helper\": \"toolkit-product-b5-b7.mjs\",\n  \"probe\": \"toolkit-product-b5-probe.mjs\",\n  \"lock\": {\n    \"blob\": \"b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9\",\n    \"sha256\": \"8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d\",\n    \"bytes\": 498182\n  },\n  \"baselineLock\": {\n    \"blob\": \"df8a233cfdd73e4b74291462b9d331d443415ec8\",\n    \"sha256\": \"f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147\",\n    \"bytes\": 497726\n  },\n  \"pins\": {\n    \"packages/core/src/host.ts\": {\n      \"blob\": \"a0fc5bc9a36e50315b0ddddf4de3566555711250\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/effect/app-node-builder.ts\": {\n      \"blob\": \"f81f07cd9f4876742c1e8039f4453bf31fd55f58\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/effect/app-node.ts\": {\n      \"blob\": \"e8112f921ad7a7dcefbf6985c24995df1855c96b\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/effect/layer-node.ts\": {\n      \"blob\": \"a61e5a75d80911111c24a1204e10e03edbf64bca\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/location-service-map.ts\": {\n      \"blob\": \"2f9f70c7edf21ab9e8d57eb6966aacab13c47c33\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/location-services.ts\": {\n      \"blob\": \"9afd78a62598b3ae38b557fbcc0e023b54f01e82\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/session/run-coordinator.ts\": {\n      \"blob\": \"3cfc203b1aec833c94d115482aef48269da0782a\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/host/session-execution.ts\": {\n      \"blob\": \"968240f2f934c15699f612730beb578a1ec340ae\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/scheduled-task.ts\": {\n      \"blob\": \"99a755e92fdbbb565ae82e560adb449d803c5972\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/index.ts\": {\n      \"blob\": \"d306e93b5cce001f3cb0b81aedf101bb2c07f2bd\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/acquisition.ts\": {\n      \"blob\": \"9d55862001f9a206018a288d9847ca7d1811b2c9\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/toolkit/install.ts\": {\n      \"blob\": \"5dae92b2c98118812fbda0179260649b1f52352e\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/toolkit/runtime.ts\": {\n      \"blob\": \"bd1593cef75350de022b3f6c0d45686d5804f60e\",\n      \"mode\": \"100644\"\n    },\n    \"packages/server/src/routes.ts\": {\n      \"blob\": \"70ad073d310d48ddf01435807714645bf1650cf5\",\n      \"mode\": \"100644\"\n    },\n    \"packages/sdk-next/src/orchestra.ts\": {\n      \"blob\": \"f8fa48388bd094b8e139e27b0bf19bdbfde57d3f\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/manifest.ts\": {\n      \"blob\": \"e81e7c14d415ad5efad1c6f5428c04cde57c8ebd\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/attempts.ts\": {\n      \"blob\": \"320456d5837420999da0034870cedf86b5b8dc05\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/project-version.ts\": {\n      \"blob\": \"cebe155ccf9a9567192bcfaa194ecc1e9bf410ee\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/packs/index.ts\": {\n      \"blob\": \"12690c5890a850e349cf8e26fae1729f77407d5d\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/entry-skills.gen.ts\": {\n      \"blob\": \"da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/target.ts\": {\n      \"blob\": \"53156eea160d269cda6cb8506058c509a3e9984b\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/review/catalog/index.ts\": {\n      \"blob\": \"b378189f6ef0833e3a62107d2ec54d4e0e8f73e2\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/review/ledger.ts\": {\n      \"blob\": \"396c1194b1e72e109d3572c143f8bf5ccbebc896\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/bunfig.toml\": {\n      \"blob\": \"73901b177ab7f2ddb0ed6ab75802cf6904698649\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/test/preload.ts\": {\n      \"blob\": \"d23f2798fbbcf7fec5d91544e99907907f91f566\",\n      \"mode\": \"100644\"\n    },\n    \"modules/backend-toolkit/script/toolkit-pack.ts\": {\n      \"blob\": \"787cb57db7125d22dab0297d79f479240a16fca2\",\n      \"mode\": \"100644\"\n    },\n    \"modules/backend-toolkit/script/toolkit-floors.ts\": {\n      \"blob\": \"fcc949e8d7f87fd602112085380db47aedda8d89\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/test/location-hoisted-map.test.ts\": {\n      \"blob\": \"174bd6fb36fef3bf7a91521357c1c0f35f892a4f\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/test/location-startup-globals.test.ts\": {\n      \"blob\": \"ad6b6e70d7e32270c01fa0a0444131e36e29bf82\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/package.json\": {\n      \"blob\": \"e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5\",\n      \"mode\": \"100644\"\n    },\n    \".github/workflows/test-ci.yml\": {\n      \"blob\": \"a245135c6e892559c17ab3dd0b01c6445b9eb558\",\n      \"mode\": \"100644\"\n    },\n    \"packages/script/src/test-ci-request.ts\": {\n      \"blob\": \"a963eb8de2b4dd70f4b18e77147ab337040b7227\",\n      \"mode\": \"100644\"\n    }\n  },\n  \"engineOrder\": [\n    \"actionlint\",\n    \"ast-grep\",\n    \"sqlc\",\n    \"buf\",\n    \"gitleaks\",\n    \"kiota\",\n    \"orval\",\n    \"protoc-gen-es\",\n    \"openapi-generator\",\n    \"datamodel-codegen\",\n    \"ogen\",\n    \"sqlx\",\n    \"controller-gen\",\n    \"kubeconform\",\n    \"kopium\",\n    \"squawk\",\n    \"postgres-language-server\",\n    \"sqlglot\",\n    \"kysely-codegen\",\n    \"datafusion-cli\",\n    \"gocqlx-schemagen\",\n    \"modelina\"\n  ],\n  \"runtimeOrder\": [\n    \"node\",\n    \"java\",\n    \"python\",\n    \"go\",\n    \"rust\"\n  ],\n  \"entrySkills\": [\n    \"backend-api\",\n    \"backend-check\",\n    \"backend-codegen\",\n    \"backend-concurrency\",\n    \"backend-data\",\n    \"backend-implement\",\n    \"backend-refactor\"\n  ],\n  \"shared\": [\n    \"actionlint\",\n    \"ast-grep\",\n    \"gitleaks\",\n    \"kubeconform\",\n    \"squawk\"\n  ],\n  \"publicAdditions\": {\n    \"./toolkit/manifest\": \"./src/toolkit/manifest.ts\",\n    \"./toolkit/packs/actionlint\": \"./src/toolkit/packs/actionlint.ts\",\n    \"./toolkit/packs/ast-grep\": \"./src/toolkit/packs/ast-grep.ts\",\n    \"./toolkit/packs/gitleaks\": \"./src/toolkit/packs/gitleaks.ts\",\n    \"./toolkit/packs/kubeconform\": \"./src/toolkit/packs/kubeconform.ts\",\n    \"./toolkit/packs/squawk\": \"./src/toolkit/packs/squawk.ts\",\n    \"./toolkit/runtimes/node\": \"./src/toolkit/runtimes/node.ts\",\n    \"./toolkit/runtimes/go\": \"./src/toolkit/runtimes/go.ts\"\n  },\n  \"oldExports\": 545,\n  \"newExports\": 553,\n  \"baselineManifest\": \"fe476022b6a30e3177ee9a08073b087271af0e08\",\n  \"originalFailures\": [\n    {\n      \"run\": 47939365100,\n      \"job\": 147048447978,\n      \"attempt\": 1,\n      \"status\": \"PRESERVED\"\n    },\n    {\n      \"run\": 47948027536,\n      \"job\": 147078504954,\n      \"attempt\": 1,\n      \"status\": \"PRESERVED\"\n    }\n  ]\n}",
+    "exactLiteralAfter": "const CONFIG = {\n  \"product\": \"0bf8900e2026612cf42c2427d9c3b7b6c0af74a9\",\n  \"productTree\": \"bcfd22e50597f5a45b85e79867c0a4812cfa08c1\",\n  \"base\": \"6fd538bb559c0bbb832065f6e5af94dd8026b09c\",\n  \"freeze\": \"bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07\",\n  \"freezeTree\": \"400afd228bda3015fe8f54a603682d0ac2f8b3f9\",\n  \"repository\": \"gustavomhss/hugr-orchestra\",\n  \"wrapper\": \"packages/core/test/toolkit-product-b5-b7-qualification.test.ts\",\n  \"qualificationPaths\": [\n    \".ci-run.json\",\n    \"packages/core/test/toolkit-product-b5-b7-qualification.test.ts\"\n  ],\n  \"request\": {\n    \"package\": \"core\",\n    \"directory\": \"packages/core\",\n    \"packageSelector\": \"packages/core\",\n    \"runner\": \"bun\",\n    \"args\": [\n      \"./test/toolkit-product-b5-b7-qualification.test.ts\",\n      \"--timeout\",\n      \"120000\"\n    ],\n    \"env\": {}\n  },\n  \"helper\": \"toolkit-product-b5-b7.mjs\",\n  \"probe\": \"toolkit-product-b5-probe.mjs\",\n  \"lock\": {\n    \"blob\": \"b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9\",\n    \"sha256\": \"8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d\",\n    \"bytes\": 498182\n  },\n  \"baselineLock\": {\n    \"blob\": \"df8a233cfdd73e4b74291462b9d331d443415ec8\",\n    \"sha256\": \"f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147\",\n    \"bytes\": 497726\n  },\n  \"pins\": {\n    \"packages/core/src/host.ts\": {\n      \"blob\": \"a0fc5bc9a36e50315b0ddddf4de3566555711250\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/effect/app-node-builder.ts\": {\n      \"blob\": \"f81f07cd9f4876742c1e8039f4453bf31fd55f58\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/effect/app-node.ts\": {\n      \"blob\": \"e8112f921ad7a7dcefbf6985c24995df1855c96b\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/effect/layer-node.ts\": {\n      \"blob\": \"a61e5a75d80911111c24a1204e10e03edbf64bca\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/location-service-map.ts\": {\n      \"blob\": \"2f9f70c7edf21ab9e8d57eb6966aacab13c47c33\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/location-services.ts\": {\n      \"blob\": \"9afd78a62598b3ae38b557fbcc0e023b54f01e82\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/session/run-coordinator.ts\": {\n      \"blob\": \"3cfc203b1aec833c94d115482aef48269da0782a\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/host/session-execution.ts\": {\n      \"blob\": \"968240f2f934c15699f612730beb578a1ec340ae\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/scheduled-task.ts\": {\n      \"blob\": \"99a755e92fdbbb565ae82e560adb449d803c5972\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/index.ts\": {\n      \"blob\": \"d306e93b5cce001f3cb0b81aedf101bb2c07f2bd\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/acquisition.ts\": {\n      \"blob\": \"9d55862001f9a206018a288d9847ca7d1811b2c9\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/toolkit/install.ts\": {\n      \"blob\": \"5dae92b2c98118812fbda0179260649b1f52352e\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/toolkit/runtime.ts\": {\n      \"blob\": \"bd1593cef75350de022b3f6c0d45686d5804f60e\",\n      \"mode\": \"100644\"\n    },\n    \"packages/server/src/routes.ts\": {\n      \"blob\": \"70ad073d310d48ddf01435807714645bf1650cf5\",\n      \"mode\": \"100644\"\n    },\n    \"packages/sdk-next/src/orchestra.ts\": {\n      \"blob\": \"f8fa48388bd094b8e139e27b0bf19bdbfde57d3f\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/manifest.ts\": {\n      \"blob\": \"e81e7c14d415ad5efad1c6f5428c04cde57c8ebd\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/attempts.ts\": {\n      \"blob\": \"320456d5837420999da0034870cedf86b5b8dc05\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/project-version.ts\": {\n      \"blob\": \"cebe155ccf9a9567192bcfaa194ecc1e9bf410ee\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/packs/index.ts\": {\n      \"blob\": \"12690c5890a850e349cf8e26fae1729f77407d5d\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/entry-skills.gen.ts\": {\n      \"blob\": \"da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/backend-toolkit/target.ts\": {\n      \"blob\": \"53156eea160d269cda6cb8506058c509a3e9984b\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/review/catalog/index.ts\": {\n      \"blob\": \"b378189f6ef0833e3a62107d2ec54d4e0e8f73e2\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/src/review/ledger.ts\": {\n      \"blob\": \"396c1194b1e72e109d3572c143f8bf5ccbebc896\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/bunfig.toml\": {\n      \"blob\": \"73901b177ab7f2ddb0ed6ab75802cf6904698649\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/test/preload.ts\": {\n      \"blob\": \"d23f2798fbbcf7fec5d91544e99907907f91f566\",\n      \"mode\": \"100644\"\n    },\n    \"modules/backend-toolkit/script/toolkit-pack.ts\": {\n      \"blob\": \"787cb57db7125d22dab0297d79f479240a16fca2\",\n      \"mode\": \"100644\"\n    },\n    \"modules/backend-toolkit/script/toolkit-floors.ts\": {\n      \"blob\": \"fcc949e8d7f87fd602112085380db47aedda8d89\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/test/location-hoisted-map.test.ts\": {\n      \"blob\": \"174bd6fb36fef3bf7a91521357c1c0f35f892a4f\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/test/location-startup-globals.test.ts\": {\n      \"blob\": \"ad6b6e70d7e32270c01fa0a0444131e36e29bf82\",\n      \"mode\": \"100644\"\n    },\n    \"packages/core/package.json\": {\n      \"blob\": \"e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5\",\n      \"mode\": \"100644\"\n    },\n    \".github/workflows/test-ci.yml\": {\n      \"blob\": \"a245135c6e892559c17ab3dd0b01c6445b9eb558\",\n      \"mode\": \"100644\"\n    },\n    \"packages/script/src/test-ci-request.ts\": {\n      \"blob\": \"a963eb8de2b4dd70f4b18e77147ab337040b7227\",\n      \"mode\": \"100644\"\n    }\n  },\n  \"engineOrder\": [\n    \"actionlint\",\n    \"ast-grep\",\n    \"sqlc\",\n    \"buf\",\n    \"gitleaks\",\n    \"kiota\",\n    \"orval\",\n    \"protoc-gen-es\",\n    \"openapi-generator\",\n    \"datamodel-codegen\",\n    \"ogen\",\n    \"sqlx\",\n    \"controller-gen\",\n    \"kubeconform\",\n    \"kopium\",\n    \"squawk\",\n    \"postgres-language-server\",\n    \"sqlglot\",\n    \"kysely-codegen\",\n    \"datafusion-cli\",\n    \"gocqlx-schemagen\",\n    \"modelina\"\n  ],\n  \"runtimeOrder\": [\n    \"node\",\n    \"java\",\n    \"python\",\n    \"go\",\n    \"rust\"\n  ],\n  \"entrySkills\": [\n    \"backend-api\",\n    \"backend-check\",\n    \"backend-codegen\",\n    \"backend-concurrency\",\n    \"backend-data\",\n    \"backend-implement\",\n    \"backend-refactor\"\n  ],\n  \"shared\": [\n    \"actionlint\",\n    \"ast-grep\",\n    \"gitleaks\",\n    \"kubeconform\",\n    \"squawk\"\n  ],\n  \"publicAdditions\": {\n    \"./toolkit/manifest\": \"./src/toolkit/manifest.ts\",\n    \"./toolkit/packs/actionlint\": \"./src/toolkit/packs/actionlint.ts\",\n    \"./toolkit/packs/ast-grep\": \"./src/toolkit/packs/ast-grep.ts\",\n    \"./toolkit/packs/gitleaks\": \"./src/toolkit/packs/gitleaks.ts\",\n    \"./toolkit/packs/kubeconform\": \"./src/toolkit/packs/kubeconform.ts\",\n    \"./toolkit/packs/squawk\": \"./src/toolkit/packs/squawk.ts\",\n    \"./toolkit/runtimes/node\": \"./src/toolkit/runtimes/node.ts\",\n    \"./toolkit/runtimes/go\": \"./src/toolkit/runtimes/go.ts\"\n  },\n  \"oldExports\": 545,\n  \"newExports\": 553,\n  \"baselineManifest\": \"fe476022b6a30e3177ee9a08073b087271af0e08\",\n  \"originalFailures\": [\n    {\n      \"run\": 47939365100,\n      \"job\": 147048447978,\n      \"attempt\": 1,\n      \"status\": \"PRESERVED\"\n    },\n    {\n      \"run\": 47948027536,\n      \"job\": 147078504954,\n      \"attempt\": 1,\n      \"status\": \"PRESERVED\"\n    }\n  ]\n}",
+    "forwardAndInverseExact": true
+  },
+  "retainedFailures": [
+    {
+      "run": 47939365100,
+      "job": 147048447978,
+      "attempt": 1,
+      "status": "PRESERVED"
+    },
+    {
+      "run": 47948027536,
+      "job": 147078504954,
+      "attempt": 1,
+      "status": "PRESERVED"
+    }
+  ],
+  "distinctPriorEvidence": {
+    "b6HistoricalReader": {
+      "run": 47948027536,
+      "job": 147078504954,
+      "attempt": 1,
+      "rootReceiptBlob": "710a5db7e6ee1c513c511af8dad99a007663d0ea",
+      "outcome": "PASS as historical reader; containing narrow job failed at product typecheck"
+    },
+    "product2Recovery": {
+      "run": 47952068347,
+      "job": 147092446663,
+      "attempt": 1,
+      "passes": 13,
+      "failures": 0,
+      "expects": 95,
+      "rootReceiptBlob": "79dce6e0188e24bb394e360af668d667e3eaf2ca"
+    },
+    "crossCommitLimit": "Prior observations retain their original P/Q identities and do not turn B5/B7 into an executed stage."
+  },
+  "authorVerification": {
+    "checks": [
+      {
+        "id": "helper-hashes",
+        "pass": true
+      },
+      {
+        "id": "wrapper-hashes",
+        "pass": true
+      },
+      {
+        "id": "request-hashes",
+        "pass": true
+      },
+      {
+        "id": "probe-hashes",
+        "pass": true
+      },
+      {
+        "id": "types-hashes",
+        "pass": true
+      },
+      {
+        "id": "wrapper-helper-payload",
+        "pass": true
+      },
+      {
+        "id": "wrapper-helper-sha",
+        "pass": true
+      },
+      {
+        "id": "wrapper-helper-bytes",
+        "pass": true
+      },
+      {
+        "id": "request-compact-canonical",
+        "pass": true
+      },
+      {
+        "id": "config-in-helper",
+        "pass": true
+      },
+      {
+        "id": "probe-embedded-exact",
+        "pass": true
+      },
+      {
+        "id": "type-source-embedded-exact",
+        "pass": true
+      },
+      {
+        "id": "rebind-only-config",
+        "pass": true
+      },
+      {
+        "id": "helper-js-syntax-only",
+        "pass": true
+      },
+      {
+        "id": "wrapper-js-subset-syntax-only",
+        "pass": true
+      },
+      {
+        "id": "q-single-parent",
+        "pass": true
+      },
+      {
+        "id": "q-two-additions",
+        "pass": true
+      },
+      {
+        "id": "q-exact-blobs",
+        "pass": true
+      },
+      {
+        "id": "all32-readback-pins",
+        "pass": true
+      },
+      {
+        "id": "incoming-disjoint-pins",
+        "pass": true
+      },
+      {
+        "id": "no-refs-created-by-author",
+        "pass": true
+      }
+    ],
+    "performed": "Pure JS hashing, payload equality, source inspection, syntax compilation without invocation, and GitHub MCP object/compare readback only.",
+    "productExecuted": false,
+    "independentReview": "Pending finish_a36 review; not claimed here."
+  },
+  "remaining": [
+    "Independent review of this concrete helper/wrapper/Q",
+    "Root-controlled canonical Linux execution and controlVerdict admission",
+    "B8 actual skills behavior",
+    "B9 operational graphs/boundaries/inventory",
+    "B10 operational input footprints",
+    "B11 exact published check",
+    "Separately reserved final full cold and fresh installed Linux gates"
+  ]
+}
