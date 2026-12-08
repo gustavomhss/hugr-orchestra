@@ -15,6 +15,36 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+[data-mx-page="orchestra-schedule"] .schedule-next {
+  margin-block: 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+[data-mx-page="orchestra-schedule"] .schedule-next strong {
+  font-family: var(--mx-emphasis);
+  font-weight: 600;
+  color: var(--mx-strong);
+}
+[data-mx-page="orchestra-schedule"] .schedule-next small {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .mx-card .mx-error summary {
+  min-block-size: 28px;
+  padding-block: 4px;
+  border-radius: var(--orchestra-radius-sm);
+  cursor: pointer;
+}
 .schedule-ic {
   inline-size: 16px;
   block-size: 16px;
