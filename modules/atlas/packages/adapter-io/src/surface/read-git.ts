@@ -6,8 +6,8 @@
 //
 // TOTAL: a source is current only when its recorded commit and file resolve, the HEAD file resolves to the same blob,
 // and the working tree has no change for that path. Missing/deleted/renamed/dirty/unknown sources — including a missing
-// repository HEAD — receive an explicit `drift` result rather than inheriting a stored FRESH label. Revisions reach git
-// only after lowercase-hex validation.
+// repository HEAD — override a stored FRESH label with explicit drift. Rows already unknown remain unknown rather than
+// inventing a repository observation. Revisions reach git only after lowercase-hex validation.
 
 import { extname, posix } from "node:path"
 import { runGit } from "../run-git.js"
@@ -68,10 +68,14 @@ export function childrenOf(tracked: readonly string[]): Readonly<Record<string, 
   return Object.fromEntries([...kids].map(([dir, names]) => [dir, [...names].sort()]))
 }
 
-/** Each pending fact as served by the snapshot, with explicit drift whenever current source proof is unavailable. */
+/** Each pending fact as served by the snapshot, with explicit drift whenever a stored currentness claim is disproven. */
 export function withDrift(repoPath: string, pending: readonly PendingFact[]): readonly AtlasFact[] {
   if (objectId(gitOut(repoPath, ["rev-parse", "HEAD"])) === "") {
-    return pending.map((row) => ({ ...row.fact, drift: unavailableDrift("repository HEAD unavailable") }))
+    return pending.map((row) =>
+      row.fact.storedFreshness === "FRESH"
+        ? { ...row.fact, drift: unavailableDrift("repository HEAD unavailable") }
+        : row.fact,
+    )
   }
 
   const dirty = new Set(nulSplit(gitOut(repoPath, ["diff", "--name-only", "-z", "--no-renames", "HEAD", "--"])))
