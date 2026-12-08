@@ -3219,3 +3219,181 @@ evidence and does not complete the other 90-C history, external recovery,
 protected-path review or real unfamiliar-human 90-E requirements. Integrate the
 reviewed correction before fixing the candidate for subsequent Linux generation
 and qualification.
+
+
+## Bounded final approval consumption and predecessor data inspection freeze — 7 December 2026
+
+This amendment is frozen before authoring either bounded implementation below.
+Its observed product is `0bf8900e2026612cf42c2427d9c3b7b6c0af74a9`, tree
+`bcfd22e50597f5a45b85e79867c0a4812cfa08c1`, with the incoming `dev@6fd538bb559c0bbb832065f6e5af94dd8026b09c`
+preserved as the second parent. The central preimage is Git blob
+`d7ca74ded5bdce7e0ddf738151e13bdea8cc3556`, SHA-256
+`5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459`,
+432250 UTF-8 bytes. Preserve every preimage byte and append this section only.
+
+### Exact normative companions and independent review
+
+Retain these two historical proposal bodies byte-for-byte in this freeze. Their
+observed P/tree/base and draft status describe when they were written. This
+amendment ratifies their bounded normative requirements against the refreshed
+P/tree/base above; it does not rewrite the historical observations or manufacture
+execution evidence.
+
+| Companion under `docs/architecture/evidence/modularity/recovery-2026-12-07/` | Git blob | SHA-256 | UTF-8 bytes |
+| --- | --- | --- | ---: |
+| `proposal-final-guard-approvals.json` | `fe79605837a1f8f085c605aeff6ec30c969b8644` | `87d337734c01bf3a9522570891693b0320538ceb08562243bdd4f15ed632dd62` | 13928 |
+| `proposal-predecessor-artifact-inspection.json` | `15301f5fa54eb30cd6eed6bd9cbcabead4412e7f` | `9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878` | 14261 |
+
+Independent normative reviews are the two documents in commit
+`95f3754fb78f36916f9e4a74e62b856d6c6594ca`, tree
+`7e5504cf9da8384f9e42e6e872be73f668bdffb0`:
+guard review blob `a0449f8fb86f58bfdbb7df8e496d178492f7f74b`,
+SHA-256 `7e27195ef731047a6dc9ea7443aff733153f8d70a06b97c547f6243bb19d68b5`;
+inspection review blob `b75c3b828842d32748ff5d049eb8c1fef7b8496f`,
+SHA-256 `8731e61e8c1640f5ceacc150ee86d7898386e64f4ec402e1dda0a4539eb961f2`.
+They approve the bounded proposals with explicit refresh and exact-source-review
+conditions. Neither is a protected-path approval, an implementation approval or
+a runtime pass. Root independently revalidated the eight authority pins, all seven
+protected before/after entries, central and AGENTS entries, and live product/base
+refs against the refreshed source.
+
+This freeze writes exactly the central append and those two exact companions,
+all mode `100644`. It adds no Backend source writer, generated output, API,
+public export, dependency, user-data operation or lifecycle qualification.
+
+### Existing approval authority in the final installed instrument
+
+The complete specification in the guard companion is normative. The sole product
+writer remains `.github/workflows/modular-final-installed-linux.yml`, whose
+already-reviewed preimage is blob `72c198caa0598f485523e48550eb4154242d35e6`,
+SHA-256 `f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a`,
+60354 bytes. Permit only its instrument-job read permissions, a temporary reviewed
+resolver, complete guard invocation, and strict admission of the guard receipt in
+the existing aggregate, plus the incoming-source refresh explicitly bounded below.
+
+Resolve existing approval authority for the actual plan/event/checkout-admitted
+P/tree and fixed live dev base. The unique eligible open PR must have that exact
+head SHA, that exact dev base SHA, and the actual repository identity on both
+sides. Complete bounded associated-PR pagination and an individual PR reread are
+mandatory. Current labels, their latest application events, real actor identity
+and current write/maintain/admin permission establish grants. Recheck the PR,
+labels and application events before return. Missing approval yields no grants.
+Malformed, inconsistent, ambiguous, incomplete, redirected or timed-out responses
+must never grant authority. Preserve the whole 30-second resolver deadline and
+fixed API-origin/repository GET-only transport; never retain credentials or
+arbitrary response bodies.
+
+Archive the complete immutable base `script/guards` directory and require its
+`--cwd` support. Run that original engine on the real full candidate diff even
+when the resolver fails, using an empty grant set on resolution failure. Preserve
+separate resolver and engine exits; either failure fails the instrument.
+Credentials belong only to the resolver invocation. Grants belong only to the
+single engine invocation. No candidate-engine fallback, narrowed rule set,
+warning-only mode, arbitrary supplied approvals, approval-environment persistence,
+label mutation or automatic approval is permitted. The existing dev-merge approval
+helper and official PR guard source/rules remain unchanged.
+
+Use only GitHub-supported job permission keys. Preserve existing contents/actions
+reads when adding the required pull-request/issue reads; do not invent a YAML
+metadata permission. Retain exact source/tree/base/ref/run/attempt and normalized
+PR/label/event/actor/permission observations in the receipt. The strict aggregate
+must reject missing, foreign, inconsistent or failed approval/engine evidence.
+
+The scoped Q adds only `.github/workflows/modular-final-approval-check.yml` on
+`modular-approval-check`, directly over an admitted P containing the final
+resolver. Helpers remain in runner temporary directories. Positive injected
+transports exercise only the resolver. They never clear the actual product gate.
+The real complete base-engine negative control must retain the actual protected
+findings and its failure with no fabricated approvals. Exact helper and wrapper
+review must precede the Q ref. The temporary control workflow is not integrated
+into product and does not consume a reserved final run.
+
+This is a bounded exception to the earlier final-workflow freeze's prohibition
+on changing approval consumption: it consumes the existing reviewer authority
+without changing that authority. The concrete final PR still requires an actual
+authorized reviewer action. Neither this contract nor an agent review supplies it.
+
+### Incoming canonical-source continuity in both final workflows
+
+Preserve all four incoming dev paths unchanged. Rebind both final workflows to
+`6fd538bb559c0bbb832065f6e5af94dd8026b09c` with exact forward/inverse review of
+their identity literals and derived helper checksums. In the installed workflow,
+update the original journey control pin from
+`77cef4e1f294d7297967c84cad1ecc8ce57a4c55` to
+`ae3889858f5e8e89e4dd3193415890f956a0e72a` for
+`apps/desktop/test/atlas-delivery/journey.ts`, and add its actual imported
+`apps/desktop/test/atlas-delivery/map-reading.ts`, blob
+`162ea20dc17bf70fb0f3dce1a7b76acc35083e3e`, to the exact read pins.
+The original 21 controls therefore become 22; all other control pins remain
+unchanged unless a separately reviewed legitimate source change requires rebinding.
+Retain the new public Fit/pointer interactions, initial-map observations, original
+assertions and original output artifacts. No force-click, camera injection,
+journey retry, deadline relaxation or changed installed consumer is authorized.
+
+None of the four incoming paths intersects the cold workflow's 46 direct control
+pins. Its unchanged canonical scanner discovers the two new
+`@production-channel` cases, while its unchanged default non-production
+Playwright selection excludes them. The full cold qualification must preserve
+that canonical selection and must not claim those two cases as executed.
+Exact refresh review is required; these source-continuity findings are not new
+runtime evidence. A later dev change again requires preservation and review.
+
+### Read-only admission of original predecessor artifacts
+
+The inspection companion is normative for exactly one temporary qualification
+writer: `.github/workflows/modular-predecessor-inspect.yml`, mode `100644`,
+on `modular-predecessor-inspect`, with a single parent P and exactly that
+one-file Q delta. Bind real event/ref/HEAD, P/tree/base and this freeze ancestry.
+This workflow is not a product integration and may run before final P is fixed.
+
+Use Ubuntu Linux Actions, Node 24.15.0 and independently reviewed system readers
+to acquire and inspect the twelve exact public assets in the companion. Require
+original annotated tags, source, release IDs, asset IDs, names, byte lengths and
+SHA-256 digests, then validate the actual checksum, VALIDATION and model bodies
+against the predecessor schemas. The original schema sources are
+`release-artifact-identity.ts@3131f5cb0534bf807a3c6f39729c1a2d93408a85`
+and `models-snapshot.ts@b5dfa6f5320c1db24d07b21273fcb33c677bae3a`.
+The original promotion workflow is blob
+`e43994ff61b174edf217b531ac3fd5eb22e22679`. Desktop's published
+SHA256SUMS corresponds to `feed/SHA256SUMS` in VALIDATION. The original
+source package version is 1.18.27, while the actual release input is 0.3.9;
+verify the actual receipt/selected delivered identities rather than guessing
+from the source package. Schema inspection does not authorize calling product
+verification functions or claiming all-platform release requalification.
+
+Treat every asset as data. Validate bounded, contained archive membership before
+extraction, preserving modes, bytes and original evidence. Do not execute the
+CLI, AppImage, package scripts, installer, shared library or extracted app.
+Do not ask the AppImage itself to extract or report an offset, mount it, install
+a package, build product, run dependency scripts, access user data or change
+sandbox policy. Use an independent image/filesystem reader for the original
+AppImage launcher and retain only the public bytes/hash and relevant static
+argument construction required to assess it. A conclusively sandbox-disabling
+launcher is a compatibility blocker. Undecidable static behavior is UNRESOLVED.
+Neither can be called safe or used to assume that all four future cells work.
+
+Preserve the 20-minute job, 30-second metadata, 12-minute whole acquisition,
+5-minute whole reader, 60-second individual reader budgets and zero retries.
+Check whole deadlines before and after commands and verdict. Bound member count,
+expanded bytes, output and decoded manifests. Keep first failure authoritative
+through mandatory cleanup. Strip authorization before public storage redirects.
+Retain actual public identities/measurements and small review evidence; remove
+owned temporary gigabyte payloads and reader processes. Preserve the tracked
+checkout. No tokens, environment dumps or signed storage URLs are retained.
+
+Transport/data-validation success is separate from compatibility supportability.
+The full 90-B proposal at blob `88907ab6fff2981145e833e052be2fa238fe3055`
+remains unratified; no old/new pair, lifecycle journey, production build or
+four-cell pass is authorized by this inspection. Any different predecessor,
+packaging correction or eventual pair ratification requires its own concrete
+review and freeze. Exact reader/helper/wrapper review precedes the Q ref.
+
+### Remaining gates
+
+Source implementation and its independent review follow this freeze. Scoped
+execution retains its own source/run identity and original failures. All product
+source, generated outputs, scoped qualification, cache/Nix checks, history and
+recovery work, protected-path review and the actual unfamiliar-human 90-E exercise
+remain subject to their existing requirements. Integrate reviewed final workflow
+sources before fixing final P/tree. Neither this amendment nor the inspection
+authorizes launching the reserved full cold and fresh installed runs early.
