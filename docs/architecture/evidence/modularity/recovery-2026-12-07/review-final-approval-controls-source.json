@@ -1,0 +1,913 @@
+{
+  "format": 1,
+  "kind": "independent-final-approval-controls-and-source-rebind-review",
+  "status": "APPROVED_SOURCE_AND_SCOPED_Q_FOR_ROOT_INTEGRATION_AND_LINUX_EXECUTION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_a36",
+  "author": "root",
+  "method": "Read-only GitHub MCP source, Git-tree and actual API inspection plus V8 text/hash/JSON comparison. Full reading and approval completed before an interruption; immutable bodies, exact deltas and 45 tree bindings were recovered and rechecked before this durable receipt. No helper or product execution.",
+  "product": {
+    "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "tree": "78ac52b6ce7326ade92927db33764a428bcde938",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "workflowBlob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "refCreated": false,
+    "review": "PENDING_EXPLICIT_INCOMING_REBIND_REVIEW"
+  },
+  "q": {
+    "sha": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "tree": "06f3777ec18cdbbb1d886dac5618378977bb035b",
+    "parent": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "workflow": ".github/workflows/modular-final-approval-check.yml",
+    "workflowBlob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+    "branch": "modular-approval-check",
+    "referenceCreated": false
+  },
+  "guardSourcePacket": {
+    "sha": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+    "tree": "70040967ec79b23c236f1df51cfc2270f8b862e9",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "manifestBlob": "a04b2d706d118925ba3b31f9b07f976fc7e322e5"
+  },
+  "qReviewPacket": {
+    "commit": "fcc8b329d13a5cb4042faad9c63ecc472b6e2ebe",
+    "tree": "acb41623ec0dc7c2e09e68af6b7f3f8a6fb98369",
+    "parent": "4b0a40c7e749ab70630d68990f94123ca9880813"
+  },
+  "freeze": {
+    "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "central": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "companion": "fe79605837a1f8f085c605aeff6ec30c969b8644"
+  },
+  "priorSourceReview": {
+    "commit": "4ac5c89ce7982bb153fb95586c147f83932b97dd",
+    "blob": "77ae975979c045bb70795662a5ce37c18d430e22",
+    "sha256": "a5548562340dd4809aff9404e266698c53349b550556db668ff3eab4cc581bf9"
+  },
+  "incoming": {
+    "fromBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "toBase": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "incomingTree": "e415f2ff3eff8ba195f151e5a5a36414c6117004",
+    "mergedProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "mergedTree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "parents": [
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
+    ],
+    "exactChangedPaths": [
+      {
+        "path": "docs/specs/atlas-2/execution/CURRENT.md",
+        "blob": "b38ba51fc1e000556a690da9096d90bffdf68254",
+        "status": "modified"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/NATIVE-FINAL-QUALIFICATION.md",
+        "blob": "73713cb2bbee60fd9cdb295522e4eda510396664",
+        "status": "added"
+      }
+    ],
+    "onlyRootSubtreeChanged": "docs",
+    "authorityOrControlDrift": false
+  },
+  "exactRebind": {
+    "resolverBaseCount": 1,
+    "workflowBaseCount": 4,
+    "workflowDigestCount": 3,
+    "forwardExact": true,
+    "inverseExact": true
+  },
+  "resolvedFindings": [
+    {
+      "id": "OWNED_WORK_MARKER_REMOVED_BEFORE_FALLBACK",
+      "status": "RESOLVED_BEFORE_RUNTIME",
+      "before": {
+        "controller": "24b76e236ed4045e7cda6d324e838bca5be8f71e",
+        "q": "ec01357fd3e8c340bf24431875dc532802ed49ae",
+        "workflow": "42ff93fdf17215a26fc7dde7d1e666c22c4be141"
+      },
+      "finding": "If work cleanup failed, the original unconditional source-directory removal also deleted its ownership marker, preventing the always-step from locating and safely removing the surviving owned work. The existing first failure prevented false success, but the cleanup fallback was incomplete.",
+      "correction": "Remove the source directory only when no work was created or work removal was confirmed. Preserve the ownership marker otherwise, retain the first failure and keep the controller verdict failed.",
+      "after": {
+        "controller": "9a51d0bddb4b3f26081b305f5425f6cefd2ca9af",
+        "q": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+        "workflow": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009"
+      },
+      "exactPatch": {
+        "before": "  if (sourceDirectory) {",
+        "after": "  if (sourceDirectory && (!work || receipt.cleanup.temporaryWorkRemoved)) {",
+        "controllerInverseExact": true,
+        "workflowInverseExact": true
+      },
+      "runtimeClaim": "NONE"
+    }
+  ],
+  "blockers": [],
+  "staticReview": {
+    "count": 44,
+    "checks": [
+      {
+        "id": "incoming-documents",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The exact incoming merge contains only the two Atlas execution documents; repository-root comparison changes only docs. Guard authorities, protected sources and canonical controls retain their prior identities."
+      },
+      {
+        "id": "source-rebind",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The resolver changes one fixed-base literal. The complete installed workflow changes four physical base literals and three resolver digest references, with exact forward and whole inverse."
+      },
+      {
+        "id": "prior-review",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The prior independent source approval and resolved request-start counter finding remain applicable to all unchanged source logic; the new approval is explicitly bound to the refreshed base and product."
+      },
+      {
+        "id": "source-lineage",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The guard product is a direct child of the documented incoming merge; it adds exactly the allowed installed workflow."
+      },
+      {
+        "id": "q-lineage",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The Q is a direct child of the guard product and adds exactly one regular qualification workflow; it preserves the installed workflow."
+      },
+      {
+        "id": "tree-bindings",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Forty-five complete source/artifact/tree bindings were verified, including 22 canonical controls, seven base authorities, current authorities, frozen source and toolchain."
+      },
+      {
+        "id": "source-mode",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Every bound review and workflow path has the expected regular 100644 mode and exact Git blob/byte identity."
+      },
+      {
+        "id": "whole-controller-read",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The complete 317-line controller and all nine workflow steps were read, including metadata, helper extraction, both test phases, transport and mandatory cleanup."
+      },
+      {
+        "id": "config",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The separate config is byte-exact in the controller prefix and binds the actual product/tree/base/freeze, source helper identities and the seven protected paths."
+      },
+      {
+        "id": "chunk-materialization",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Two ordered heredoc chunks recreate the exact controller, with an explicit final SHA256 check; the isolated controls body and checksum are unchanged."
+      },
+      {
+        "id": "product-helper-extraction",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The controls extract the resolver and runner from the exact committed product workflow, requiring unique delimiters and byte count/SHA256/Git blob agreement before writing owned temporary copies."
+      },
+      {
+        "id": "branch-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Only push to the exact three-word modular-approval-check branch can trigger Q; no dispatch or broader branch pattern is added."
+      },
+      {
+        "id": "workflow-permissions",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The scoped workflow has only contents/actions reads, preserves canonical checkout and setup actions, and exposes the token only to the controller step."
+      },
+      {
+        "id": "checkout",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Checkout uses actual event SHA, full history and no persisted Git credential. Controller requires clean actual HEAD/tree, the single expected parent, the exact one-file delta and no replacement refs."
+      },
+      {
+        "id": "toolchain",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The canonical setup action uses explicit Node24.15.0 and packageManager Bun1.3.14 with the frozen lock policy; the controller checks the real Node/Linux/x64 runtime."
+      },
+      {
+        "id": "real-context",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Actual repository/id, event type, run/attempt, job, server/API origin, workflow SHA/ref and branch are validated. The event after/ref/deleted/repository fields must agree."
+      },
+      {
+        "id": "real-api",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Bounded GETs verify actual qualification ref, live dev, source run/tree/attempt and the unique named in-progress job; complete jobs cardinality is required."
+      },
+      {
+        "id": "api-field-evidence",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "A real GitHub run/attempt and jobs response was read to verify the tree_id, run_attempt, run_id, head and repository fields used in admission."
+      },
+      {
+        "id": "metadata-limits",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Metadata calls use the fixed GitHub API, rejected redirects, strict JSON, a four-MiB decoded-body ceiling and one thirty-second operation deadline."
+      },
+      {
+        "id": "no-q-p-relabel",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The receipt preserves actual Q as the Actions source and identifies the separate private clone of exact parent P as the product being measured. No event or identity is rewritten to pretend the run is P."
+      },
+      {
+        "id": "frozen-inputs",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Source tree, freeze ancestry, current base ancestry, central contract, companion, lock and product workflow blob/hash are checked before either proof phase."
+      },
+      {
+        "id": "isolated-controls",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Node runs the exact isolated control file with TAP, one test worker and a ninety-second process cap; the actual fixed thirty-second resolver timeout remains unchanged."
+      },
+      {
+        "id": "case-population",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The source declares exactly 44 isolated cases. The controller requires successful process exit and exactly 44 distinct successful records with the isolated fixture kind."
+      },
+      {
+        "id": "fixture-authority",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Positive injected transports are confined to the resolver controls and cannot supply any grant to the real base engine."
+      },
+      {
+        "id": "child-environment",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Credential-bearing and inherited approval entries are removed from every command child. No private scope, token, nonce or live approval is fabricated."
+      },
+      {
+        "id": "independent-real-gate",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The entire base engine is attempted independently even if isolated controls fail. The first isolated failure remains preserved."
+      },
+      {
+        "id": "base-directory",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "All immutable base guard entries are enumerated, extracted, and verified by file kind, executable mode and Git blob; candidate rules are not used as a fallback."
+      },
+      {
+        "id": "full-command",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The actual Bun invocation uses the complete immutable run.ts, real product clone, fixed base and JSON output only, without rule/path narrowing or warning mode."
+      },
+      {
+        "id": "negative-verdict",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The real result must contain no approvals, no engine errors, exactly the seven expected protected gate paths and exit1. Other original findings remain in the projected report."
+      },
+      {
+        "id": "no-green-promotion",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "A passing scoped negative control explicitly leaves actualProductGuardPassed/fullGuardPass/realGateApproved false; it never converts the product guard failure into a full gate pass."
+      },
+      {
+        "id": "original-logs",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Original isolated controls stdout/stderr and original full-guard stdout/stderr are retained in separate log files for audit."
+      },
+      {
+        "id": "public-projection",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Only three explicitly named public JSONs are framed with ordered chunks and byte/hash/blob identities; raw control logs and their digests are not emitted in public frames."
+      },
+      {
+        "id": "budgets",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The controller retains 600-second whole, 30-second ordinary commands, 60-second clone, 90-second controls, 300-second engine and 10-second cleanup-command limits; GitHub command/job limits remain11/20minutes."
+      },
+      {
+        "id": "post-command-and-cleanup",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Commands and both actual proof results check the whole budget, mandatory cleanup is outside test interruption, and the final post-cleanup deadline check prevents a successful over-budget verdict."
+      },
+      {
+        "id": "first-failure",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The first normalized failure is retained through later proof and cleanup failures; a later success cannot replace it."
+      },
+      {
+        "id": "product-preservation",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Before deleting the private product clone, HEAD/tree/refs/index entries/all status are compared to its initial snapshot."
+      },
+      {
+        "id": "qualification-preservation",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The actual Q checkout's HEAD/tree/refs/index entries/all status must remain identical after all proof and cleanup work."
+      },
+      {
+        "id": "owned-work",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Temporary paths are generated under runner temp, checked for ownership/realpath, and removed only within that owned scope."
+      },
+      {
+        "id": "marker-fix",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The source directory and its owner marker are retained if work removal is unconfirmed; the one-condition patch and whole workflow inverse are exact."
+      },
+      {
+        "id": "independent-cleanup",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The always-step validates the marker against actual run/attempt/Q and a strict temporary path before removing matching leftovers; it does not touch product source or an unrelated path."
+      },
+      {
+        "id": "cleanup-failure-status",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "Retaining the marker for fallback does not erase the controller's first failure or upgrade its failed verdict."
+      },
+      {
+        "id": "workflow-finality",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "There is no continue-on-error masking of the controller or cleanup. Original evidence upload remains always-on; a failed cleanup keeps the Actions job failed."
+      },
+      {
+        "id": "source-only-review",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "No product, helper, test, build, generator or qualification was executed by the reviewer. This is source/Q approval before Linux execution, not a runtime result."
+      },
+      {
+        "id": "human-approval-separate",
+        "status": "PASS_STATIC_REVIEW",
+        "conclusion": "The review supplies no real protected-path label or reviewer approval. A full final installed gate still needs actual qualifying authority and the real complete guard outcome."
+      }
+    ]
+  },
+  "treeBindings": [
+    {
+      "group": "frozen-product",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "bytes": 498182,
+      "mode": "100644",
+      "parentTree": "78ac52b6ce7326ade92927db33764a428bcde938"
+    },
+    {
+      "group": "current-authority",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583,
+      "mode": "100644",
+      "parentTree": "78ac52b6ce7326ade92927db33764a428bcde938"
+    },
+    {
+      "group": "canonical-toolchain",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "package.json",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "bytes": 6508,
+      "mode": "100644",
+      "parentTree": "78ac52b6ce7326ade92927db33764a428bcde938"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/workflows/atlas-platform-consumer.yml",
+      "blob": "10c81c0b8440b19921afca20e2bfc13e59a03dca",
+      "bytes": 7619,
+      "mode": "100644",
+      "parentTree": "29662ece3081236bf0463d5ad5c4348c292224e2"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/workflows/atlas-platform-delivery.yml",
+      "blob": "744c56bf4bdc1c53ed6c38efa4873c5fa40b747b",
+      "bytes": 17769,
+      "mode": "100644",
+      "parentTree": "29662ece3081236bf0463d5ad5c4348c292224e2"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/workflows/atlas-platform-producer.yml",
+      "blob": "ac30232a2bcd158a7bca6e5bdbc26600519d3150",
+      "bytes": 18613,
+      "mode": "100644",
+      "parentTree": "29662ece3081236bf0463d5ad5c4348c292224e2"
+    },
+    {
+      "group": "frozen-product",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "bytes": 443717,
+      "mode": "100644",
+      "parentTree": "5caa6869dfba5c958ca10f2a254cd1275f966dc0"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": "script/guards/config.toml",
+      "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "bytes": 884,
+      "mode": "100644",
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": "script/guards/diff.ts",
+      "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "bytes": 7910,
+      "mode": "100644",
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": "script/guards/rule.ts",
+      "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "bytes": 10290,
+      "mode": "100644",
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": "script/guards/engine.ts",
+      "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "bytes": 5573,
+      "mode": "100644",
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": "script/guards/run.ts",
+      "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "bytes": 11882,
+      "mode": "100644",
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": ".github/workflows/guards.yml",
+      "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+      "bytes": 2743,
+      "mode": "100644",
+      "parentTree": "cbc6332da063ee543b73b6f3f1dbcfaabd1ac3d5"
+    },
+    {
+      "group": "guard-product",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+      "bytes": 121803,
+      "mode": "100644",
+      "parentTree": "29662ece3081236bf0463d5ad5c4348c292224e2"
+    },
+    {
+      "group": "q-workflow",
+      "ref": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+      "path": ".github/workflows/modular-final-approval-check.yml",
+      "blob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+      "bytes": 49417,
+      "mode": "100644",
+      "parentTree": "6294af6ab9fab69a76ad19e84dd9747e23b16901"
+    },
+    {
+      "group": "product-preserved-in-q",
+      "ref": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+      "bytes": 121803,
+      "mode": "100644",
+      "parentTree": "6294af6ab9fab69a76ad19e84dd9747e23b16901"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/actions/models-snapshot/action.yml",
+      "blob": "3a725b81819f15c6d5638337fbfd13397af9a6a6",
+      "bytes": 3277,
+      "mode": "100644",
+      "parentTree": "606eaf2a2701910b0df941f457333857fc8eda42"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/actions/omni-binaries/action.yml",
+      "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+      "bytes": 4849,
+      "mode": "100644",
+      "parentTree": "4006726a50d47a2154c858ac14c2d4ac76b9421a"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "bytes": 8850,
+      "mode": "100644",
+      "parentTree": "4e77e270bdf841c1ec1edf8fade22c3bb50f4652"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "packages/script/src/models-snapshot.ts",
+      "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "bytes": 2844,
+      "mode": "100644",
+      "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31"
+    },
+    {
+      "group": "new-base-authority",
+      "ref": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "path": "script/guards/rules/protected-paths.toml",
+      "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "bytes": 1169,
+      "mode": "100644",
+      "parentTree": "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56"
+    },
+    {
+      "group": "current-authority",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "packages/script/src/guard-merge-approvals.ts",
+      "blob": "72754f320d74ba2c7a8a206210077100e9aaf613",
+      "bytes": 15314,
+      "mode": "100644",
+      "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-delivery/build-driver.ts",
+      "blob": "929212e30e1e4a04b49c354e389211968ab34509",
+      "bytes": 1862,
+      "mode": "100644",
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+      "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+      "bytes": 2944,
+      "mode": "100644",
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "blob": "d07f591506708036ac795f29c646854b29448d3d",
+      "bytes": 14791,
+      "mode": "100644",
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/build.ts",
+      "blob": "e135c6ae7132ec2710294a54efc32bfb8c56c938",
+      "bytes": 6911,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+      "bytes": 4797,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.rpm.sh",
+      "blob": "99acdccfb5e147752bd1c593ce3861348241c017",
+      "bytes": 2606,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.trust.ts",
+      "blob": "5cf7a3eda82cd39ef0bfea2aeb2297e04b3e98eb",
+      "bytes": 17052,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.ts",
+      "blob": "4424943aa278e05be4a886552c1eb5f653b9ff62",
+      "bytes": 5097,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+      "blob": "df1e7cfcce374848fe656ab953291140bf7876c8",
+      "bytes": 3336,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/package.manifest.ts",
+      "blob": "dddb47a040502cd231dd4d68221005955ec2ccbb",
+      "bytes": 7176,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/package.ts",
+      "blob": "044badd9b29db27bc476e1b989502eb2d6dcb3ad",
+      "bytes": 10963,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/platforms.ts",
+      "blob": "b7d35c45a566d3fc6ffe5c61489b040b9aafd2ad",
+      "bytes": 2136,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-platform-delivery/signing.ts",
+      "blob": "aaeb308502cb31557caf902e082a778067b5958c",
+      "bytes": 4418,
+      "mode": "100644",
+      "parentTree": "84770711283889145fd3d046feaa871780badb14"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "bytes": 25341,
+      "mode": "100644",
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6"
+    },
+    {
+      "group": "canonical-controls",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+      "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+      "bytes": 6516,
+      "mode": "100644",
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6"
+    },
+    {
+      "group": "frozen-product",
+      "ref": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+      "blob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+      "bytes": 13928,
+      "mode": "100644",
+      "parentTree": "b1a0e70c0e16a71dcb0e7b65c905c8ddf17a8dea"
+    },
+    {
+      "group": "guard-review-artifact",
+      "ref": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-approvals.mjs",
+      "blob": "cd527a9381420ac0361db6b5bc3b55788565aa9a",
+      "bytes": 22318,
+      "mode": "100644",
+      "parentTree": "bec9e5ed2b2f34a57064b66f6ac74cae989c06ff"
+    },
+    {
+      "group": "guard-review-artifact",
+      "ref": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
+      "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+      "bytes": 12124,
+      "mode": "100644",
+      "parentTree": "bec9e5ed2b2f34a57064b66f6ac74cae989c06ff"
+    },
+    {
+      "group": "guard-review-artifact",
+      "ref": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-resolver-controls.mjs",
+      "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+      "bytes": 16993,
+      "mode": "100644",
+      "parentTree": "bec9e5ed2b2f34a57064b66f6ac74cae989c06ff"
+    },
+    {
+      "group": "guard-review-artifact",
+      "ref": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-guard-approval-source-manifest.json",
+      "blob": "a04b2d706d118925ba3b31f9b07f976fc7e322e5",
+      "bytes": 9575,
+      "mode": "100644",
+      "parentTree": "bec9e5ed2b2f34a57064b66f6ac74cae989c06ff"
+    },
+    {
+      "group": "q-review-artifact",
+      "ref": "fcc8b329d13a5cb4042faad9c63ecc472b6e2ebe",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-controller.mjs",
+      "blob": "9a51d0bddb4b3f26081b305f5425f6cefd2ca9af",
+      "bytes": 25507,
+      "mode": "100644",
+      "parentTree": "5eeb7a533189bfe55b8272866a04833714c3e444"
+    },
+    {
+      "group": "q-review-artifact",
+      "ref": "fcc8b329d13a5cb4042faad9c63ecc472b6e2ebe",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-config.json",
+      "blob": "d381b3264f2b657724cb5b9c3293e33c24ab7aaf",
+      "bytes": 2078,
+      "mode": "100644",
+      "parentTree": "5eeb7a533189bfe55b8272866a04833714c3e444"
+    },
+    {
+      "group": "q-review-artifact",
+      "ref": "fcc8b329d13a5cb4042faad9c63ecc472b6e2ebe",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-source-manifest.json",
+      "blob": "fd5cf496f4adcd675bc819d1ce2b01ddd68c9301",
+      "bytes": 8450,
+      "mode": "100644",
+      "parentTree": "5eeb7a533189bfe55b8272866a04833714c3e444"
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "guard-rebind-manifest",
+      "blob": "a04b2d706d118925ba3b31f9b07f976fc7e322e5",
+      "sha256": "686294490f564c8ca4c574e6a0fbac387a3dd84eb5b24ebae353e06d4f943812",
+      "bytes": 9575
+    },
+    {
+      "role": "guard-rebind-workflow",
+      "blob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+      "sha256": "12a25d5bc40ee081e9af7d99a7e8d050035e18f787cb5fe276e1f5130bab355c",
+      "bytes": 121803
+    },
+    {
+      "role": "guard-rebind-resolver",
+      "blob": "cd527a9381420ac0361db6b5bc3b55788565aa9a",
+      "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+      "bytes": 22318
+    },
+    {
+      "role": "guard-q-manifest-v2",
+      "blob": "fd5cf496f4adcd675bc819d1ce2b01ddd68c9301",
+      "sha256": "288b01040c82c053006db8b9aaebc0eba39d3b4104891452c39b08ae0a8a6372",
+      "bytes": 8450
+    },
+    {
+      "role": "guard-q-workflow-v2",
+      "blob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+      "sha256": "f1264be0dd0f19658ae93eeacc36b7cbb251635cd231ef0d04658ff66e924082",
+      "bytes": 49417
+    },
+    {
+      "role": "guard-q-controller-v2",
+      "blob": "9a51d0bddb4b3f26081b305f5425f6cefd2ca9af",
+      "sha256": "d9e33e12a4107d189944f41e931b89e3e34e4d441eb54555edbae76e388d8524",
+      "bytes": 25507
+    },
+    {
+      "role": "guard-q-config",
+      "blob": "d381b3264f2b657724cb5b9c3293e33c24ab7aaf",
+      "sha256": "3623493d2e0bade9c400b6bb7d3159ba24fd096c79d4f62396b7e1abf9114781",
+      "bytes": 2078
+    }
+  ],
+  "unchangedHelpers": {
+    "resolver": {
+      "bytes": 22318,
+      "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+      "blob": "cd527a9381420ac0361db6b5bc3b55788565aa9a"
+    },
+    "runner": {
+      "bytes": 12124,
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+      "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381"
+    },
+    "controls": {
+      "bytes": 16993,
+      "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+      "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e"
+    }
+  },
+  "declaredIsolatedControls": {
+    "explicit": [
+      "qualified rule and plain alias deduplicate by rule",
+      "later associated-PR page is fully consumed",
+      "later event page supplies the actual latest application",
+      "no matching PR grants nothing",
+      "no current approval label grants nothing",
+      "ambiguous matching PRs fail resolution",
+      "contradictory initial individual PR fails",
+      "changed final PR identity fails",
+      "latest unauthorized reapplication defeats older authorization",
+      "removed label revokes a tentative grant",
+      "new application during the recheck revokes a tentative grant",
+      "missing application actor grants nothing",
+      "permission actor ID mismatch grants nothing",
+      "permission actor login mismatch grants nothing",
+      "read permission grants nothing",
+      "malformed lookalike and comma labels cannot inject rules",
+      "duplicate event IDs fail instead of selecting an authority",
+      "invalid source context is rejected before GET",
+      "the fixed whole-operation deadline aborts a stalled transport",
+      "receipt admission rejects copied fixture inconsistencies"
+    ],
+    "loops": {
+      "permission": [
+        "write",
+        "maintain",
+        "admin"
+      ],
+      "prIneligible": [
+        "closed PR",
+        "merged PR",
+        "fork head",
+        "foreign base",
+        "wrong head",
+        "wrong base",
+        "wrong base branch",
+        "removed head repository"
+      ],
+      "transportErrors": [
+        "permission HTTP failure",
+        "redirect",
+        "foreign response origin",
+        "invalid JSON",
+        "body length mismatch",
+        "oversized declared body",
+        "source tree drift",
+        "run source drift",
+        "live base drift",
+        "final source ref drift",
+        "incomplete jobs collection",
+        "foreign pagination origin",
+        "duplicate pagination relation"
+      ]
+    },
+    "total": 44
+  },
+  "protectedPopulation": {
+    "referenceReview": "77ae975979c045bb70795662a5ce37c18d430e22",
+    "baseFiles": 98,
+    "productFiles": 98,
+    "currentProtectedDelta": [
+      "script/check-module-admission.ts",
+      "script/check-module-boundaries.ts",
+      "script/check-module-dependencies.ts",
+      "script/godfile.ts",
+      "script/guards/rules/local-tests-escape.toml",
+      "script/guards/rules/protected-paths.toml",
+      "script/spawn-allowlist.json"
+    ],
+    "preservedBy": "Exact documentation-only incoming and exact workflow-only product/Q additions, outside every protected path. Current authority/tree bindings are included.",
+    "runtimeEngineObservation": "PENDING_REAL_ACTIONS"
+  },
+  "workflowShape": {
+    "branch": "modular-approval-check",
+    "path": ".github/workflows/modular-final-approval-check.yml",
+    "jobs": 1,
+    "steps": 9,
+    "runner": "ubuntu-24.04",
+    "jobMinutes": 20,
+    "commandStepMinutes": 11,
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "canonicalNode": "24.15.0",
+    "canonicalBun": "1.3.14",
+    "qualifiedGitCommit": "e142faeef9a15e7ba1d970fb455df90449bb789c"
+  },
+  "budgets": {
+    "wholeMilliseconds": 600000,
+    "metadataMilliseconds": 30000,
+    "commandMilliseconds": 30000,
+    "cloneMilliseconds": 60000,
+    "controlsMilliseconds": 90000,
+    "engineMilliseconds": 300000,
+    "cleanupCommandMilliseconds": 10000
+  },
+  "scope": {
+    "sourceApproved": true,
+    "scopedWrapperApproved": true,
+    "runtime": "NOT_RUN_BY_REVIEWER",
+    "actualFullGuardPassed": false,
+    "protectedApprovalGranted": false,
+    "finalInstalledQualified": false,
+    "referenceCreatedByReviewer": false,
+    "workflowDispatchedByReviewer": false
+  },
+  "followThrough": [
+    "Root retains responsibility for the exact reviewed Q reference, integration sequencing and Linux execution.",
+    "The 44 isolated controls and the complete actual unapproved base engine must both produce their original source-bound evidence; scoped success must retain the real failed guard outcome.",
+    "Actual authorized protected approval and final full cold/fresh execution remain separate prerequisites, not supplied by this receipt."
+  ]
+}

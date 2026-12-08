@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "kind": "final-approval-scoped-root-admission",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_PENDING_SEQUENCED_EXECUTION",
+  "author": "root",
+  "independentReview": {
+    "reviewer": "finish_a36",
+    "blob": "2f32f78dc842429ad284dad537fb98926115fd57",
+    "bytes": 38461,
+    "sha256": "cb2af8546b573c6d2a52456391fdcf9240a0022a1c15e8cdbc7f82fa631f7621",
+    "staticChecks": 44,
+    "treeBindings": 45,
+    "openFindings": 0,
+    "bodyReadAndRehashedByRoot": true,
+    "conclusionsReadByRoot": true
+  },
+  "product": {
+    "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "tree": "78ac52b6ce7326ade92927db33764a428bcde938",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "onlyAddition": ".github/workflows/modular-final-installed-linux.yml",
+    "blob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+    "sha256": "12a25d5bc40ee081e9af7d99a7e8d050035e18f787cb5fe276e1f5130bab355c"
+  },
+  "qualification": {
+    "sha": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "tree": "06f3777ec18cdbbb1d886dac5618378977bb035b",
+    "singleParent": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "onlyAddition": ".github/workflows/modular-final-approval-check.yml",
+    "blob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+    "sha256": "f1264be0dd0f19658ae93eeacc36b7cbb251635cd231ef0d04658ff66e924082",
+    "branch": "modular-approval-check"
+  },
+  "authorBodiesAlreadyRetained": {
+    "evidence": "9721179c06b9a81031a5b1fe7aaa6d8021a05066",
+    "controller": "9a51d0bddb4b3f26081b305f5425f6cefd2ca9af",
+    "config": "d381b3264f2b657724cb5b9c3293e33c24ab7aaf",
+    "resolver": "cd527a9381420ac0361db6b5bc3b55788565aa9a",
+    "runner": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+    "controls": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e"
+  },
+  "sourceConclusions": {
+    "documentationRebindOnly": true,
+    "wholeWorkflowAndControllerInversesExact": true,
+    "markerCleanupFindingResolved": true,
+    "completeBaseEngineRetained": true,
+    "actualProtectedGateMustRemainFailedWithoutRealApproval": true,
+    "isolatedControlCases": 44,
+    "firstFailurePreserved": true,
+    "wholeDeadlineIncludesCleanup": true,
+    "rawPrivateControlDataExcluded": true
+  },
+  "sequence": [
+    "Complete the operational workflow publication-before and publication-after checks while modular-toolkit-shared remains933",
+    "Recheck actual working branch and dev; preserve any incoming changes before moving product",
+    "Publish exactly reviewed guard product with expected-head nonforce update",
+    "Create only the reviewed scoped qualification branch at exactQ",
+    "Read actual Linux run/attempt/job and original public evidence; preserve failure and cleanup results"
+  ],
+  "interpretation": {
+    "sourceApproved": true,
+    "scopedWrapperApproved": true,
+    "runtime": "NOT_RUN",
+    "actualFullGuardPassed": false,
+    "humanProtectedApprovalGranted": false,
+    "finalColdQualified": false,
+    "finalInstalledQualified": false,
+    "independentReceiptNestedProductReviewField": "Copied pre-review manifest metadata; the independent receipt top-level approval and all44 conclusions explicitly resolve that pending review."
+  },
+  "actions": {
+    "productRefMoved": false,
+    "qualificationRefCreated": false,
+    "heavyFinalRefsCreated": false
+  }
+}

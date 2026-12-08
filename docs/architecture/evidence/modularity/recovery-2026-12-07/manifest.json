@@ -26,6 +26,11 @@
       "bytes": 25507
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-root-admission.json",
+      "bytes": 3389,
+      "sha256": "cf5619ee25401445f0d08ee263249162dd0bd0d9fe379fb314781a110ba94c9d"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-source-manifest.json",
       "sha256": "288b01040c82c053006db8b9aaebc0eba39d3b4104891452c39b08ae0a8a6372",
       "bytes": 8450
@@ -204,6 +209,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation.json",
       "sha256": "9abfb7f74399a20b3a4d23700ea943dcf34ee4d842372a351886af62e89b4d12",
       "bytes": 1434
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-approval-controls-source.json",
+      "bytes": 38461,
+      "sha256": "cb2af8546b573c6d2a52456391fdcf9240a0022a1c15e8cdbc7f82fa631f7621"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-cold-workflow-root.json",
@@ -402,8 +412,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 34629,
-      "sha256": "57ae85c5dadfc269e45f4fc17a258bae122cd72242f5b03ca4dfdf855e650c54"
+      "bytes": 34938,
+      "sha256": "256cae13de96039065d15d0905975886e9b50ce9fd89b6cac012d64d7d2becf0"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

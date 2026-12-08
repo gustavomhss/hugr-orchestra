@@ -267,7 +267,7 @@
         "script/guards/rules/protected-paths.toml"
       ],
       "freshStandaloneGuardDoesNotReadPrApproval": true,
-      "status": "BOUNDED_REAL_PR_APPROVAL_CONSUMPTION_FROZEN_SOURCE_AUTHORSHIP_PENDING",
+      "status": "BOUNDED_REAL_PR_APPROVAL_CONSUMPTION_SOURCE_APPROVED_SCOPED_RUNTIME_PENDING",
       "realHumanApprovalStillRequired": true,
       "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
     }
@@ -775,7 +775,7 @@
     "controlReader": "PENDING_IN_ACTUAL_LINUX_WORKFLOW"
   },
   "finalGuardApprovalSource": {
-    "status": "HISTORICAL_SOURCE_APPROVED_EXPLICIT_INCOMING_REBIND_AND_SCOPED_WRAPPER_UNDER_INDEPENDENT_REVIEW",
+    "status": "SOURCE_AND_SCOPED_WRAPPER_APPROVED_WAITING_OPERATIONAL_PUBLICATION_CHECK",
     "historicalReview": "77ae975979c045bb70795662a5ce37c18d430e22",
     "bareProduct": {
       "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
@@ -808,7 +808,13 @@
       "manifestBlob": "fd5cf496f4adcd675bc819d1ce2b01ddd68c9301"
     },
     "realProtectedApproval": false,
-    "controlsExecuted": false
+    "controlsExecuted": false,
+    "independentReview": "2f32f78dc842429ad284dad537fb98926115fd57",
+    "rootAdmissionFile": "approval-check-root-admission.json",
+    "sourceProduct": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "qualification": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "runtime": "NOT_RUN",
+    "actualProtectedApproval": false
   },
   "predecessorInspection": {
     "status": "SOURCE_UNDER_ROOT_REVIEW_TWO_SMALL_FINDINGS_PENDING_CORRECTION",
