@@ -74,6 +74,20 @@
   }
 }
 
+[data-component="progress"][data-indeterminate]:where(:dir(rtl)) [data-slot="progress-fill"] {
+  animation-name: progress-indeterminate-rtl;
+}
+
+@keyframes progress-indeterminate-rtl {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-300%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-component="progress"] [data-slot="progress-fill"] {
     transition: none;
