@@ -518,6 +518,14 @@ for (const scheme of ["dark", "light"] as const) {
     const notice = page.getByRole("button", { name: "Dismiss Tabs information", exact: true })
     if (await notice.count()) await notice.click()
     await createPipeline(page)
+    const layout = await page.locator('[data-mx-page="cicd"]').evaluate((element) => {
+      const cards = element.querySelector(".mx-grid")!.getBoundingClientRect()
+      const heading = element.querySelector(".mx-section")!.getBoundingClientRect()
+      const workflows = element.querySelector('[data-slot="cicd-workflows"]')!.getBoundingClientRect()
+      return { precedingGap: heading.top - cards.bottom, followingGap: workflows.top - heading.bottom }
+    })
+    expect(layout.precedingGap).toBeGreaterThanOrEqual(20)
+    expect(layout.followingGap).toBeGreaterThanOrEqual(8)
     await page.screenshot({ path: test.info().outputPath(`${scheme}.png`) })
     const view = page.getByRole("button", { name: "View .github/workflows/release.yaml", exact: true })
     await view.focus()
