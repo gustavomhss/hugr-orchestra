@@ -12,6 +12,7 @@
   flex-direction: row;
   align-items: center;
   align-self: stretch;
+  flex-wrap: wrap;
   gap: 4px;
   min-height: 16px;
   margin: 0;
@@ -20,7 +21,7 @@
   font-style: normal;
   font-weight: 530;
   font-size: 13px;
-  line-height: 1;
+  line-height: 1.35;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-base);
   font-variation-settings: "slnt" 0;
@@ -29,8 +30,9 @@
 }
 
 [data-component="field-v2"] [data-slot="field-v2-label-text"] {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 [data-component="field-v2"] [data-slot="field-v2-label"] [data-component="tooltip-v2-trigger"] {
@@ -78,7 +80,8 @@
   font-style: normal;
   font-weight: 440;
   font-size: 11px;
-  line-height: 1;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
   letter-spacing: 0.05px;
   color: var(--v2-text-text-muted);
   font-variation-settings: "slnt" 0;

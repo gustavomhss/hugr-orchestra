@@ -5,6 +5,8 @@
   align-items: stretch;
   padding: 0;
   width: 280px;
+  max-width: 100%;
+  min-width: 0;
   height: 28px;
   border: 0;
   border-radius: 6px;
@@ -38,7 +40,8 @@
 }
 
 [data-component="inline-input-v2"]:where(:focus-within):not([data-disabled], [data-invalid]) {
-  outline-color: var(--v2-border-border-focus);
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: 0;
   box-shadow: none;
 }
 
@@ -62,11 +65,12 @@
   align-self: stretch;
   width: fit-content;
   min-width: 0;
-  max-width: 100%;
+  max-width: 65%;
   padding: 4px 8px;
   gap: 4px;
   background: var(--v2-background-bg-layer-01);
-  border-radius: 4px 0 0 4px;
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
   cursor: default;
   transition: background 85ms ease-out;
 }
@@ -76,9 +80,9 @@
 }
 
 [data-component="inline-input-v2"][data-label-width] [data-slot="inline-input-v2-prefix"] {
-  width: var(--inline-input-v2-label-width);
-  min-width: var(--inline-input-v2-label-width);
-  max-width: var(--inline-input-v2-label-width);
+  width: min(var(--inline-input-v2-label-width), 65%);
+  min-width: 0;
+  max-width: 65%;
 }
 
 [data-component="inline-input-v2"] [data-slot="inline-input-v2-prefix-text"] {
