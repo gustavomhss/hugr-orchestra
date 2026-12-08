@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "status": "APPROVED_BINDING_ONLY_RUNTIME_PENDING",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "parents": [
+      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "INCOMING_NATIVE_MAP_FIXES_PRESERVED_TOOLKIT_SCOPED_EVIDENCE_RETAINS_ORIGINAL_SOURCE"
+  },
+  "subject": {
+    "commit": "bcd455ccef122c9f9bb68a1849d8c5eedd7aac9a",
+    "tree": "baba364b1681edafeb5edc100b0153515279b375",
+    "helper": {
+      "blob": "93604aa1b2a42bca856902bbb7659fa775b61f54",
+      "bytes": 57566,
+      "sha256": "f28bda4f7287079060301dda0a9a804eebe7210ef546bd6cd96ff1390a5d61f7"
+    }
+  },
+  "priorReview": {
+    "root": "92f2666e067840d949477bd43637e7b795da30aa",
+    "independentLogic": "166ffdd8596e66f72448111eee35a04fe3905957"
+  },
+  "checks": {
+    "onlyTwoConfigFields": true,
+    "fields": [
+      "expectedCommit",
+      "expectedTree"
+    ],
+    "wholeHelperForwardAndInverseExact": true,
+    "priorHelperRecovered": "ce7534f124bed8830b64e430ec754d5aad0e370c",
+    "separateConfigMatchesEmbedded": true,
+    "unchangedPins": 31,
+    "actualCandidateTreeModeBlobByteBindings": 31,
+    "unchangedBehaviorAndProbe": true,
+    "deadlineAndMandatoryRestorationFixPreserved": true,
+    "actualParent": "dc8cf70a7674ea7e83200e5a1cfc7f0884d0de9b",
+    "actualDeltaPaths": [
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-rebind.json",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-manifest.json",
+      "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10.mjs"
+    ]
+  },
+  "runtime": "NOT_RUN",
+  "wrapper": "PENDING_SEPARATE_REVIEW",
+  "limits": [
+    "Binding review does not qualify cache or Nix runtime.",
+    "Operational Q must preserve serial mutations, full restoration and unchanged deadlines."
+  ]
+}

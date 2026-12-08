@@ -1,0 +1,610 @@
+{
+  "format": 1,
+  "kind": "independent-proposal-review",
+  "status": "NORMATIVE_PROPOSAL_APPROVED_REQUIRES_REFRESH_FREEZE_AND_EXACT_SOURCE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_qualification",
+  "method": "Independent static review of the exact proposal JSON and primary repository sources; GitHub MCP reads and pure data/hash checks only.",
+  "product": {
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "integrationBase": "84c4482e42757b04b9def1f91a82df098ced8209"
+  },
+  "sourceImplementationAuthored": false,
+  "productExecuted": false,
+  "runtimeQualification": "NOT_RUN",
+  "liveBaseObservation": {
+    "sha": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "status": "ADVANCED_DURING_REVIEW"
+  },
+  "reconciledProduct": {
+    "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "integrationBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "parents": [
+      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+    ],
+    "commitIdentityReRead": true,
+    "changeSet": [
+      {
+        "path": "apps/desktop/test/atlas-delivery/journey.ts",
+        "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "status": "modified"
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "status": "added"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "status": "added"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "blob": "aaa5c042e3af7a6b2a28842e69b030d0e8e1bb06",
+        "status": "modified"
+      }
+    ],
+    "rootContinuityReceipt": "11ee37f4ab9d96bf39a4337a41f567c07ae684b9"
+  },
+  "qualificationReferencesCreated": false,
+  "workflowDispatched": false,
+  "subject": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+    "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+    "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
+    "bytes": 14261,
+    "carrierCommit": "8902bdfc8173acc7741284fe9afdce7386774ccb"
+  },
+  "conclusion": "The read-only preflight proposal is semantically approved for central ratification after source/base refresh. Approval permits later exact source authoring/review only. It does not ratify the90-B pair, launch any old asset, approve sandbox behavior or close a lifecycle case.",
+  "blockers": [],
+  "requiredBeforeAuthorshipAndExecution": [
+    "Retain the exact reviewed proposal as a historical observed-source companion, and explicitly ratify the refreshed P/tree/base after preserving incoming dev. A stale base must never pass admission.",
+    "Before implementation is admitted, revalidate source pins and current protected-path inventory against the refreshed exact base and product. If an authority source or semantics changes, obtain a new review."
+  ],
+  "sourcePins": [
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": ".github/workflows/release-promote.yml",
+      "blob": "e43994ff61b174edf217b531ac3fd5eb22e22679",
+      "sha256": "6f50e60a1ef0dfdbfb0d97720caf0c35b63e965067ba646c41168cda4ebb7333",
+      "bytes": 20910
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "apps/desktop/electron-builder.config.ts",
+      "blob": "8e6139ac74c05d0e15c215fe883dd341797cb568",
+      "sha256": "fa5c668808f1d178a76da2aeb6c02cd7c3737f2e69a3d9228801730c8ecb5e3d",
+      "bytes": 12903
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "apps/desktop/package.json",
+      "blob": "8ec01261f00a6a0057eae02d8e2a11dd9ec0f368",
+      "sha256": "ace7657d443a77c27ddf9da4efe5d72224f9439fbe6252e5ba13a6304654c9c3",
+      "bytes": 3546
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "packages/script/src/release-artifact-identity.ts",
+      "blob": "3131f5cb0534bf807a3c6f39729c1a2d93408a85",
+      "sha256": "30ee5ce542c18fc9cc01330abfe0ba02bd1266f89807cf66263b4530da4e9eb5",
+      "bytes": 6076
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "packages/script/src/models-snapshot.ts",
+      "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "sha256": "1ab4e4a2b7e3a40aa18f9e3d358c77d589a1ac55139ffa6daf73bcf97dcbf299",
+      "bytes": 2844
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": ".github/workflows/distribution-bundle.yml",
+      "blob": "36ef61283126b3365122466b16f3e53be634cfa5",
+      "sha256": "2cb26dafff2a5c47554dc3d8146cafe328184223e16eb7cec63b8d7d356020dd",
+      "bytes": 15540
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+      "path": "apps/desktop/electron-builder.config.ts",
+      "blob": "e53047fd25f6bd515d6a75daa0f29e30352848a2",
+      "sha256": "ddcd9ad81ebe672d0518484e202a38aabf9257cb8d25167d27997cfec393cd7f",
+      "bytes": 13713
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+      "path": "apps/desktop/test/atlas-platform-delivery/build.config.ts",
+      "blob": "ab29bd1488e00dcfe4e00077fdc2f935902463fa",
+      "sha256": "33b0934855a77a0bb52afd5812312e1395fc4c520718dd6da764cf1f51c5b3ad",
+      "bytes": 512
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "path": "apps/cli/script/release.ts",
+      "ref": "798e6d5d7431b019504424d93a5a2b839907e90d",
+      "blob": "e65b9456828c49add5c23f365554867564686853",
+      "sha256": "d38fbbf3de3f0b752ea342795979f9045b537eb12ed7c2892c798cdb44a74fa4",
+      "bytes": 4276
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71",
+      "path": ".github/workflows/release-cli.yml",
+      "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+      "sha256": "739cec4e17ad1f7345d2895d436ca065d5eebced3c27e9d293114b9d95e0fff2",
+      "bytes": 16396
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+      "bytes": 432250
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    }
+  ],
+  "sourceTreeBindings": [
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "mode": "100644",
+      "bytes": 432250,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "mode": "100644",
+      "bytes": 16583,
+      "match": true
+    },
+    {
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": ".github/workflows/release-promote.yml",
+      "blob": "e43994ff61b174edf217b531ac3fd5eb22e22679",
+      "mode": "100644",
+      "bytes": 20910,
+      "match": true
+    },
+    {
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "apps/desktop/electron-builder.config.ts",
+      "blob": "8e6139ac74c05d0e15c215fe883dd341797cb568",
+      "mode": "100644",
+      "bytes": 12903,
+      "match": true
+    },
+    {
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "apps/desktop/package.json",
+      "blob": "8ec01261f00a6a0057eae02d8e2a11dd9ec0f368",
+      "mode": "100644",
+      "bytes": 3546,
+      "match": true
+    },
+    {
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "packages/script/src/release-artifact-identity.ts",
+      "blob": "3131f5cb0534bf807a3c6f39729c1a2d93408a85",
+      "mode": "100644",
+      "bytes": 6076,
+      "match": true
+    },
+    {
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": "packages/script/src/models-snapshot.ts",
+      "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "mode": "100644",
+      "bytes": 2844,
+      "match": true
+    },
+    {
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "path": ".github/workflows/distribution-bundle.yml",
+      "blob": "36ef61283126b3365122466b16f3e53be634cfa5",
+      "mode": "100644",
+      "bytes": 15540,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "apps/desktop/electron-builder.config.ts",
+      "blob": "e53047fd25f6bd515d6a75daa0f29e30352848a2",
+      "mode": "100644",
+      "bytes": 13713,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "apps/desktop/test/atlas-platform-delivery/build.config.ts",
+      "blob": "ab29bd1488e00dcfe4e00077fdc2f935902463fa",
+      "mode": "100644",
+      "bytes": 512,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "apps/cli/script/release.ts",
+      "blob": "e65b9456828c49add5c23f365554867564686853",
+      "mode": "100644",
+      "bytes": 4276,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": ".github/workflows/release-cli.yml",
+      "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+      "mode": "100644",
+      "bytes": 16396,
+      "match": true
+    }
+  ],
+  "publicMetadataChecks": [
+    {
+      "id": 814150447,
+      "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+      "release": 463852311,
+      "tag": "v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814150827,
+      "name": "SHA256SUMS",
+      "release": 463852311,
+      "tag": "v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814150913,
+      "name": "VALIDATION.json",
+      "release": 463852311,
+      "tag": "v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814150928,
+      "name": "models-api.json",
+      "release": 463852311,
+      "tag": "v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814150946,
+      "name": "models-inputs.json",
+      "release": 463852311,
+      "tag": "v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814151442,
+      "name": "orchestra-desktop-linux-amd64.deb",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814151450,
+      "name": "orchestra-desktop-linux-x86_64.AppImage",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814151446,
+      "name": "orchestra-desktop-linux-x86_64.rpm",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814153736,
+      "name": "SHA256SUMS",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814153772,
+      "name": "VALIDATION.json",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814153824,
+      "name": "models-api.json",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    },
+    {
+      "id": 814153935,
+      "name": "models-inputs.json",
+      "release": 463852711,
+      "tag": "desktop-v0.3.9",
+      "unique": true,
+      "match": true
+    }
+  ],
+  "tagChecks": [
+    {
+      "tag": "v0.3.9",
+      "annotatedTag": "25eb67ac6ee07779fcc3aaa31c114717ce151894",
+      "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "receiptSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "signatureStatus": "unsigned",
+      "match": true
+    },
+    {
+      "tag": "desktop-v0.3.9",
+      "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+      "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "receiptSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "signatureStatus": "unsigned",
+      "match": true
+    }
+  ],
+  "declaredAssetBytes": 1076682462,
+  "checks": [
+    {
+      "id": "P01",
+      "result": "PASS",
+      "detail": "Exact JSON byte length, Git blob and SHA256 independently match the requested subject."
+    },
+    {
+      "id": "P02",
+      "result": "PASS",
+      "detail": "The proposal retains the original90-B draft as unratified; it does not authorize a lifecycle journey or production build."
+    },
+    {
+      "id": "P03",
+      "result": "PASS",
+      "detail": "Both annotated tags still resolve to the pinned tag objects and common predecessor commit; tag receipt digests match the proposed public VALIDATION digest."
+    },
+    {
+      "id": "P04",
+      "result": "PASS",
+      "detail": "All12 selected asset IDs/names/sizes/digests/URLs match fresh release metadata reads, without claiming the actual payload bytes were downloaded."
+    },
+    {
+      "id": "P05",
+      "result": "PASS",
+      "detail": "CLI and Desktop release IDs/tags are distinct and published/non-prerelease; mutable target_commitish is not predecessor identity."
+    },
+    {
+      "id": "P06",
+      "result": "PASS",
+      "detail": "The selected asset metadata totals1076682462 bytes. The two VALIDATION/model copies remain separately identified assets."
+    },
+    {
+      "id": "P07",
+      "result": "PASS",
+      "detail": "The original promotion workflow explains the published asset-to-receipt mapping, including Desktop SHA256SUMS from feed/SHA256SUMS."
+    },
+    {
+      "id": "P08",
+      "result": "PASS",
+      "detail": "Original release-artifact identity schemaVersion1, source/version/run IDs, validation result/versions, allowed files/size/digest records and required target paths were read as primary source."
+    },
+    {
+      "id": "P09",
+      "result": "PASS",
+      "detail": "Original models manifest/snapshot validation fields and matching CLI/Desktop source/version/digests were read as primary source."
+    },
+    {
+      "id": "P10",
+      "result": "PASS",
+      "detail": "The source package's old version field is1.18.27, while the released artifact identity is0.3.9 through canonical explicit version input; the preflight requires actual receipt/payload version rather than guessing from package source."
+    },
+    {
+      "id": "P11",
+      "result": "PASS",
+      "detail": "The fresh packaging config explicitly sets an empty AppImage executableArgs override; production configs at old/current sources lack that override. This motivates inspection but is not an observed binary failure."
+    },
+    {
+      "id": "P12",
+      "result": "PASS",
+      "detail": "All asset bytes must be fully acquired and independently counted/hashed before metadata is called verified."
+    },
+    {
+      "id": "P13",
+      "result": "PASS",
+      "detail": "API authorization is confined to the GitHub API origin and must not follow redirects to public object storage."
+    },
+    {
+      "id": "P14",
+      "result": "PASS",
+      "detail": "Actual SHA256SUMS and VALIDATION bodies are parsed as data against original schema and tag digest, with no guessed receipt or metadata-only pass."
+    },
+    {
+      "id": "P15",
+      "result": "PASS",
+      "detail": "Archive membership must be listed and validated before extraction, with bounded expansion, duplicate/traversal/path/link/device checks and private contained destinations."
+    },
+    {
+      "id": "P16",
+      "result": "PASS",
+      "detail": "CLI inspection permits data readers for ELF and manifests, and explicitly forbids executing the CLI/installer/scripts/shared libraries or --version."
+    },
+    {
+      "id": "P17",
+      "result": "PASS",
+      "detail": "Desktop inspection permits package metadata/scripts-as-text/resources and an independent AppImage filesystem reader, not package installation or script execution."
+    },
+    {
+      "id": "P18",
+      "result": "PASS",
+      "detail": "No AppImage execution, self-extraction/offset command, mount or extracted application launch is authorized."
+    },
+    {
+      "id": "P19",
+      "result": "PASS",
+      "detail": "Original binaries remain byte exact; exact launcher bytes/hash and relevant static argument construction become retained public evidence."
+    },
+    {
+      "id": "P20",
+      "result": "PASS",
+      "detail": "Conclusive sandbox-disabling behavior must be a compatibility blocker; undecidable static behavior is UNRESOLVED, never declared safe."
+    },
+    {
+      "id": "P21",
+      "result": "PASS",
+      "detail": "Transport/data inspection success is separate from supportsProposedLifecyclePair; no four-cell supportability claim follows merely from a green inspection job."
+    },
+    {
+      "id": "P22",
+      "result": "PASS",
+      "detail": "Execution is limited to Linux Actions/Node24.15 and explicitly reviewed system readers, without Bun install/build/model calls/product imports or user application/data changes."
+    },
+    {
+      "id": "P23",
+      "result": "PASS",
+      "detail": "Q admission requires actual event/ref/HEAD, one parent=P, product/tree/base/freeze ancestry and exactly one workflow-file delta."
+    },
+    {
+      "id": "P24",
+      "result": "PASS",
+      "detail": "The temporary preflight workflow is not a product writer and does not consume reserved final cold/fresh attempts."
+    },
+    {
+      "id": "P25",
+      "result": "PASS",
+      "detail": "The job, metadata, acquisition and reader deadlines are whole-operation bounds with checks before and after commands; no per-asset deadline reset or journey retry is allowed."
+    },
+    {
+      "id": "P26",
+      "result": "PASS",
+      "detail": "Private temporary payloads and readers must be cleaned even on failure; original failure remains authoritative and cleanup failures are separately recorded."
+    },
+    {
+      "id": "P27",
+      "result": "PASS",
+      "detail": "Retention excludes duplicate gigabyte downloads, credentials, environment dumps and signed storage URLs; it retains only needed public identity/member/launcher evidence."
+    },
+    {
+      "id": "P28",
+      "result": "PASS",
+      "detail": "The branch has three words, the new workflow path is absent, and source/helper/readers/download commands require independent review before Q creation."
+    },
+    {
+      "id": "P29",
+      "result": "PASS",
+      "detail": "A different predecessor, packaging fix or supported pair requires a separate concrete review/freeze; no relaxation is authorized by inspection."
+    },
+    {
+      "id": "P30",
+      "result": "PASS",
+      "detail": "No artifact acquisition, extraction, binary execution or lifecycle qualification was performed in this static review."
+    }
+  ],
+  "implementationNotes": [
+    "Do not invoke the original verifyReleaseArtifacts product function in this preflight. Read its source as the schema authority; validate the selected data associations without claiming all-platform release requalification.",
+    "The original schema's required full-release entries may be validated as receipt structure, but bytes of assets outside the selected12 are not independently verified by this inspection.",
+    "Desktop's published checksum file maps to feed/SHA256SUMS; selected installers map to desktop/orchestra-desktop-<suffix>. CLI archive maps to cli/orchestra-0.3.9-linux-x64-baseline.tar.gz.",
+    "Review exact independent image-reader commands and versions before execution. No conclusion that the original AppImage is sandbox compatible can come from repository config comments or a current upstream branch.",
+    "Set explicit member/count/output/expansion/decoded-manifest bounds in the concrete helper, preserve original modes and contained paths, and retain first failure through cleanup."
+  ],
+  "nonClaims": {
+    "downloadedAssetPayloads": false,
+    "verifiedPayloadByteDigests": false,
+    "inspectedActualAppImageLauncher": false,
+    "executedApplication": false,
+    "qualifiedUpgradeDowngradeRestore": false,
+    "supportedFourCellPair": false
+  },
+  "incomingFinalWorkflowImpact": {
+    "oldBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "fresh": {
+      "directPinChanges": [
+        {
+          "path": "apps/desktop/test/atlas-delivery/journey.ts",
+          "before": "77cef4e1f294d7297967c84cad1ecc8ce57a4c55",
+          "after": "ae3889858f5e8e89e4dd3193415890f956a0e72a"
+        }
+      ],
+      "newRequiredReadPin": {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e"
+      },
+      "requiredSourcePinCount": 22,
+      "sourceInspection": "The canonical journey imports readInitialMap/activateMapObject. It requires an initial authored-size visible real card, uses the public Fit action for a distant target, obtains an exposed pointer center, performs page.mouse.click and retains event/geometry evidence. Observer cleanup occurs in finally. No force-click, alternate keyboard activation, camera injection, journey retry or deadline change appears in this delta.",
+      "receiptCompatibility": "The journey.json schema and completion/persistence/retry identities used by the strict fresh aggregate are unchanged. The aggregate already verifies every listed original journey artifact by bytes/hash. New map artifacts must remain original retained evidence; no new runtime success is inferred."
+    },
+    "cold": {
+      "directControlIntersections": [],
+      "controls": 46,
+      "selection": "The unchanged canonical shard scanner sees new spec files dynamically, but default playwright.config.ts excludes @production-channel when the channel is not prod. The cold workflow invokes the unchanged canonical e2e:local path with CI=true and does not select a production channel. Therefore the two new production-channel cases in atlas-v2-native-map-entry.spec.ts are not claimed executed by that full-cold path.",
+      "newCaseCount": 2,
+      "runtimeCoverageClaim": "NONE. Preserve canonical selection and explicitly retain this scope distinction. No grep, assertion, retry, timeout or required-lane relaxation is authorized."
+    },
+    "primaryBodies": [
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "computedBlob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "bytes": 1911
+      },
+      {
+        "path": "packages/app-shell/script/e2e-shard.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "computedBlob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "sha256": "d0a64a758f15743525c31a44dcd868114b6dab9bc1611b8cf52b06a4c117b026",
+        "bytes": 2254
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/journey.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "computedBlob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "sha256": "1b74c00b83682470bcaaa9e984f44361291ec8b46addaf4782116054408084f7",
+        "bytes": 25341
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "computedBlob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "sha256": "41644b2b615dc47eaacba543b2106134b25ecc873986af5afab667371b14302e",
+        "bytes": 6516
+      }
+    ]
+  }
+}

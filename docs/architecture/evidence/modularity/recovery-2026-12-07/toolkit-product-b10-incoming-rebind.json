@@ -1,0 +1,307 @@
+{
+  "format": 1,
+  "status": "BINDING_READY_FOR_INDEPENDENT_REVIEW_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "parents": [
+      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+    ],
+    "liveBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+  },
+  "prior": {
+    "commit": "dc8cf70a7674ea7e83200e5a1cfc7f0884d0de9b",
+    "helperBlob": "ce7534f124bed8830b64e430ec754d5aad0e370c",
+    "helperSha256": "a65ddfd7b0ff63134587d66f007a183df1e7d9b325e397c2f8d3269bab361ebc",
+    "sourceCommit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "sourceTree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "approvedRootReview": "92f2666e067840d949477bd43637e7b795da30aa"
+  },
+  "exactChanges": [
+    {
+      "field": "CONFIG.expectedCommit",
+      "before": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "after": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    },
+    {
+      "field": "CONFIG.expectedTree",
+      "before": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+      "after": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1"
+    }
+  ],
+  "pinChanges": 0,
+  "all31Pins": [
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "mode": "100644",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850
+    },
+    {
+      "path": "nix/node_modules.nix",
+      "mode": "100644",
+      "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+      "sha256": "052fab1d1f33331638ee3fc71cdf29a4b208733ea26700ffa379cb84a624fe03",
+      "bytes": 5179
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "mode": "100644",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+      "bytes": 630
+    },
+    {
+      "path": "nix/scripts/dependency_measurement.py",
+      "mode": "100644",
+      "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+      "sha256": "aac251592301758dc7ac3770f5e78df30866ae65f31663a14358eb004ee4b02a",
+      "bytes": 16826
+    },
+    {
+      "path": "script/toolchain-registry.json",
+      "mode": "100644",
+      "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+      "sha256": "24501d39b902f99ed1b4be678686808ebacb74418c4af070da5752df0aaec1ee",
+      "bytes": 170
+    },
+    {
+      "path": "turbo.json",
+      "mode": "100644",
+      "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+      "sha256": "c27782ad9965596e8990cc62996ab91b0d067c18f97cd51d8748e93d315da8df",
+      "bytes": 10314
+    },
+    {
+      "path": "packages/script/test/dependency-inputs.test.ts",
+      "mode": "100644",
+      "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+      "sha256": "85c415377b6c1c254725a0362328657c56a5fc9b2cc2875393b86052988498cc",
+      "bytes": 6628
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "mode": "100644",
+      "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+      "sha256": "3c8635476fbf5968eda66ecb91ad1e14a3efd09a9029baa619f06c31c71cef8f",
+      "bytes": 70
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "mode": "100644",
+      "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+      "bytes": 733
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "mode": "100644",
+      "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+      "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+      "bytes": 6807
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "mode": "100644",
+      "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+      "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+      "bytes": 7508
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "mode": "100644",
+      "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+      "sha256": "0a6db1cf8a8689413e40b7edc2cb7a46ac55454d6872ce9a5fc2da99147b20db",
+      "bytes": 998
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+      "bytes": 6508
+    },
+    {
+      "path": "script/module-registry.json",
+      "mode": "100644",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+      "bytes": 4129
+    },
+    {
+      "path": "flake.nix",
+      "mode": "100644",
+      "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "sha256": "8555f64b47efacd8f95e039ac9f221b4f97731d55c8c0f51235dd53a852d8f57",
+      "bytes": 2363
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "mode": "100644",
+      "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+      "bytes": 22596
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "mode": "100644",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+      "bytes": 145
+    },
+    {
+      "path": "nix/orchestra.nix",
+      "mode": "100644",
+      "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+      "sha256": "74425e8025ecaade3038f4974d98e003cbb7a16fc24b370c4036d252b1a58e86",
+      "bytes": 10663
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "mode": "100644",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+      "bytes": 1990
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "mode": "100644",
+      "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+      "bytes": 46924
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "mode": "100644",
+      "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+      "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+      "bytes": 11748
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+      "bytes": 39810,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/package.json",
+      "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+      "bytes": 2010,
+      "mode": "100644"
+    },
+    {
+      "path": "apps/cli/package.json",
+      "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+      "bytes": 1322,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/src/skill-inventory.ts",
+      "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+      "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+      "bytes": 8836,
+      "mode": "100644"
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+      "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+      "bytes": 4623,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+      "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+      "bytes": 5213,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+      "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+      "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f",
+      "bytes": 8797,
+      "mode": "100644"
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "mode": "100644",
+      "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+      "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+      "bytes": 430789
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "mode": "100644",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+      "bytes": 362235
+    }
+  ],
+  "pinProof": {
+    "newTreeReads": 3,
+    "usedTreeBindings": 33,
+    "pins": 31,
+    "allExact": true,
+    "bodyRehashReuse": "All 31 current blobs/modes/lengths equal the already rehashed final-source bodies. Three new tree reads connect them to the incoming merged root; 30 identical subtree bodies were reused by Git tree SHA."
+  },
+  "incomingPaths": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "status": "modified"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+      "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+      "status": "added"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+      "status": "added"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "blob": "aaa5c042e3af7a6b2a28842e69b030d0e8e1bb06",
+      "status": "modified"
+    }
+  ],
+  "inverse": {
+    "method": "Replace the two 40-byte CONFIG source bindings with their prior values; no other helper byte changes.",
+    "recoveredHelperSha256": "a65ddfd7b0ff63134587d66f007a183df1e7d9b325e397c2f8d3269bab361ebc",
+    "recoveredBytes": 57566,
+    "byteExact": true
+  },
+  "bound": {
+    "helper": {
+      "sha256": "f28bda4f7287079060301dda0a9a804eebe7210ef546bd6cd96ff1390a5d61f7",
+      "bytes": 57566
+    },
+    "config": {
+      "sha256": "0709e721703fda0d9744c3b0e9c9c39237e5d1ed870a8333a24bfee11c149db0",
+      "bytes": 10035
+    }
+  },
+  "sourceLogicApproval": {
+    "commit": "ac395799d710de3aa29fad02505f4fdf1ab3a443",
+    "blob": "166ffdd8596e66f72448111eee35a04fe3905957"
+  },
+  "runtime": "NOT_RUN",
+  "referenceMutation": false,
+  "dispatch": false,
+  "wrapperReview": "PENDING"
+}

@@ -1,0 +1,577 @@
+{
+  "format": 1,
+  "kind": "independent-proposal-review",
+  "status": "NORMATIVE_PROPOSAL_APPROVED_REQUIRES_REFRESH_FREEZE_AND_EXACT_SOURCE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_qualification",
+  "method": "Independent static review of the exact proposal JSON and primary repository sources; GitHub MCP reads and pure data/hash checks only.",
+  "product": {
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "integrationBase": "84c4482e42757b04b9def1f91a82df098ced8209"
+  },
+  "sourceImplementationAuthored": false,
+  "productExecuted": false,
+  "runtimeQualification": "NOT_RUN",
+  "liveBaseObservation": {
+    "sha": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "status": "ADVANCED_DURING_REVIEW"
+  },
+  "reconciledProduct": {
+    "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "integrationBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "parents": [
+      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+    ],
+    "commitIdentityReRead": true,
+    "changeSet": [
+      {
+        "path": "apps/desktop/test/atlas-delivery/journey.ts",
+        "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "status": "modified"
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "status": "added"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+        "blob": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+        "status": "added"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "blob": "aaa5c042e3af7a6b2a28842e69b030d0e8e1bb06",
+        "status": "modified"
+      }
+    ],
+    "rootContinuityReceipt": "11ee37f4ab9d96bf39a4337a41f567c07ae684b9"
+  },
+  "qualificationReferencesCreated": false,
+  "workflowDispatched": false,
+  "subject": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
+    "blob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+    "sha256": "87d337734c01bf3a9522570891693b0320538ceb08562243bdd4f15ed632dd62",
+    "bytes": 13928,
+    "carrierCommit": "8902bdfc8173acc7741284fe9afdce7386774ccb"
+  },
+  "conclusion": "The bounded proposal is semantically approved for central ratification, subject to explicit source/base refresh and later exact implementation review. This is not protected-path approval, implementation approval or runtime qualification.",
+  "blockers": [],
+  "requiredBeforeAuthorshipAndExecution": [
+    "Retain the exact reviewed proposal as a historical observed-source companion, and explicitly ratify the refreshed P/tree/base after preserving incoming dev. A stale base must never pass admission.",
+    "Before implementation is admitted, revalidate source pins and current protected-path inventory against the refreshed exact base and product. If an authority source or semantics changes, obtain a new review.",
+    "The current incoming change directly changes one of the fresh workflow's 21 source pins: apps/desktop/test/atlas-delivery/journey.ts now has blob ae3889858f5e8e89e4dd3193415890f956a0e72a and imports new map-reading.ts blob 162ea20dc17bf70fb0f3dce1a7b76acc35083e3e. Require independently reviewed source-pin/read-set refresh; do not retain the old journey pin or suppress its new assertions.",
+    "The cold workflow has no direct intersection with the four incoming paths among its 46 pinned controls. This is source continuity, not new runtime or production-channel E2E coverage."
+  ],
+  "sourcePins": [
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/config.toml",
+      "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "sha256": "25d8c63c635ac2233746523ba8e7a05dc3ba2e2f7ac43907cbc6cbb4028ca5ef",
+      "bytes": 884
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/diff.ts",
+      "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "sha256": "a783cf3a5dbf7527bd240b4cc147dd7e2fe9acae73428a1e70d6493dde8c419e",
+      "bytes": 7910
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/rule.ts",
+      "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "sha256": "707473799508f7f8959ac6c0b8804e49ccdc2f1b64b11d8354beb4d62c343949",
+      "bytes": 10290
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/engine.ts",
+      "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "sha256": "6f16d7b83c63f590569815e5bbb26488be3dd31063788af4488e0680fb720fe1",
+      "bytes": 5573
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/run.ts",
+      "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "sha256": "2dfe91f11b237588f8f07e6119ab7ed28d3b6f524060519734517ce5d2bf83c7",
+      "bytes": 11882
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": ".github/workflows/guards.yml",
+      "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+      "sha256": "7b24ac8a20405031afd6939a496ae0a3cf186eefd355f5db76a94596478dc7a5",
+      "bytes": 2743
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "packages/script/src/guard-merge-approvals.ts",
+      "blob": "72754f320d74ba2c7a8a206210077100e9aaf613",
+      "sha256": "f9703ba6398fec6bf4909dbb8d4c93cbc12154f1cb5c327670ecfeb707ac8163",
+      "bytes": 15314
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/rules/protected-paths.toml",
+      "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "sha256": "bcbcfc0e480f91a55bca51ca13c69816b35c105227f253a3a5375d44977817d1",
+      "bytes": 1169
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "sha256": "5802237cae23904f872bc958027f49b0783d2f3a784469eb939b9a84abb58459",
+      "bytes": 432250
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "ref": "83c70b0cd5bbb140cf5739916555d4966c55d091",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+      "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+      "bytes": 60354
+    }
+  ],
+  "sourceTreeBindings": [
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/config.toml",
+      "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "mode": "100644",
+      "bytes": 884,
+      "match": true
+    },
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/diff.ts",
+      "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "mode": "100644",
+      "bytes": 7910,
+      "match": true
+    },
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/rule.ts",
+      "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "mode": "100644",
+      "bytes": 10290,
+      "match": true
+    },
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/engine.ts",
+      "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "mode": "100644",
+      "bytes": 5573,
+      "match": true
+    },
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/run.ts",
+      "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "mode": "100644",
+      "bytes": 11882,
+      "match": true
+    },
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": ".github/workflows/guards.yml",
+      "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+      "mode": "100644",
+      "bytes": 2743,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "packages/script/src/guard-merge-approvals.ts",
+      "blob": "72754f320d74ba2c7a8a206210077100e9aaf613",
+      "mode": "100644",
+      "bytes": 15314,
+      "match": true
+    },
+    {
+      "ref": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "path": "script/guards/rules/protected-paths.toml",
+      "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "mode": "100644",
+      "bytes": 1169,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+      "mode": "100644",
+      "bytes": 432250,
+      "match": true
+    },
+    {
+      "ref": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "mode": "100644",
+      "bytes": 16583,
+      "match": true
+    },
+    {
+      "ref": "83c70b0cd5bbb140cf5739916555d4966c55d091",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+      "mode": "100644",
+      "bytes": 60354,
+      "match": true
+    }
+  ],
+  "completeProtectedInventory": {
+    "exact": [
+      {
+        "path": "script/check-module-admission.ts",
+        "before": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "after": "f006475c215e91bd3638b63f144108f7cc722c0e"
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "before": "27b1bcc6ac49ca77ad445da0e973463025c78539",
+        "after": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1"
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "before": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "after": "acfff55b4d86408e98cf6ecee147a66a1b43cb18"
+      },
+      {
+        "path": "script/godfile.ts",
+        "before": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+        "after": "2118b1a67fc7f60aae41cefbaf28e6218a61375d"
+      },
+      {
+        "path": "script/guards/rules/local-tests-escape.toml",
+        "before": "99c1befc806dfdd571c197c3851520feb2374978",
+        "after": "d743ed63a7453c002fd06ab0c5524fc50fd33685"
+      },
+      {
+        "path": "script/guards/rules/protected-paths.toml",
+        "before": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+        "after": "1e6340143a7f4f72882663049c4046048d3b3327"
+      },
+      {
+        "path": "script/spawn-allowlist.json",
+        "before": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+        "after": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4"
+      }
+    ],
+    "expected": [
+      {
+        "path": "script/check-module-admission.ts",
+        "before": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "after": "f006475c215e91bd3638b63f144108f7cc722c0e"
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "before": "27b1bcc6ac49ca77ad445da0e973463025c78539",
+        "after": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1"
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "before": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "after": "acfff55b4d86408e98cf6ecee147a66a1b43cb18"
+      },
+      {
+        "path": "script/godfile.ts",
+        "before": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+        "after": "2118b1a67fc7f60aae41cefbaf28e6218a61375d"
+      },
+      {
+        "path": "script/guards/rules/local-tests-escape.toml",
+        "before": "99c1befc806dfdd571c197c3851520feb2374978",
+        "after": "d743ed63a7453c002fd06ab0c5524fc50fd33685"
+      },
+      {
+        "path": "script/guards/rules/protected-paths.toml",
+        "before": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+        "after": "1e6340143a7f4f72882663049c4046048d3b3327"
+      },
+      {
+        "path": "script/spawn-allowlist.json",
+        "before": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+        "after": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4"
+      }
+    ],
+    "same": true
+  },
+  "checks": [
+    {
+      "id": "G01",
+      "result": "PASS",
+      "detail": "Exact JSON is well formed; byte length, Git blob and SHA256 independently match the requested subject."
+    },
+    {
+      "id": "G02",
+      "result": "PASS",
+      "detail": "Central preimage body and current product tree identity match the frozen draft observation."
+    },
+    {
+      "id": "G03",
+      "result": "PASS",
+      "detail": "All eight declared authority source bodies match their blobs/bytes; eleven total review bodies have independently calculated Git blob and SHA256."
+    },
+    {
+      "id": "G04",
+      "result": "PASS",
+      "detail": "Tree entries confirm the source pins and fresh preimage are regular mode100644 blobs at the indicated refs."
+    },
+    {
+      "id": "G05",
+      "result": "PASS",
+      "detail": "Complete relevant directory inventories independently reproduce exactly seven protected changed paths; no extra AGENTS/CODEOWNERS/waiver/root-check or nested guard path is omitted at the observed pair."
+    },
+    {
+      "id": "G06",
+      "result": "PASS",
+      "detail": "The official PR workflow derives rule IDs from actual current labels, application events and current write/maintain/admin actor permission."
+    },
+    {
+      "id": "G07",
+      "result": "PASS",
+      "detail": "The plain approval label maps to protected-paths; exact qualified IDs preserve the existing rule-grant semantics, with malformed/comma-injecting labels excluded."
+    },
+    {
+      "id": "G08",
+      "result": "PASS",
+      "detail": "The unchanged merge helper is restricted to conventional reviewed dev merges. The proposed resolver neither changes its predicate nor impersonates a permitted merge origin."
+    },
+    {
+      "id": "G09",
+      "result": "PASS",
+      "detail": "The proposal requires actual event/checkout/plan-admitted source identity; it never claims a parent as the final run's source."
+    },
+    {
+      "id": "G10",
+      "result": "PASS",
+      "detail": "Associated PR enumeration is followed by individual-record verification. Exactly one current open same-repository head=P/base=actual fixed dev PR is required for grants."
+    },
+    {
+      "id": "G11",
+      "result": "PASS",
+      "detail": "Repository numeric ID, head/base repo identity, head SHA, base branch and base SHA are explicit eligibility requirements; branch-name guessing grants no authority."
+    },
+    {
+      "id": "G12",
+      "result": "PASS",
+      "detail": "Absent matching PR or approval returns an empty grant set and still runs the full guard; ambiguity or malformed API data is an error."
+    },
+    {
+      "id": "G13",
+      "result": "PASS",
+      "detail": "Latest label application controls actor authorization, including later unauthorized reapplication."
+    },
+    {
+      "id": "G14",
+      "result": "PASS",
+      "detail": "Current permission response actor ID/login must match the label actor; a readable permission response alone is not authorization."
+    },
+    {
+      "id": "G15",
+      "result": "PASS",
+      "detail": "Pre-return PR/labels/events recheck rejects identity changes and revokes disappeared/reapplied grants."
+    },
+    {
+      "id": "G16",
+      "result": "PASS",
+      "detail": "Only bounded GET requests to the fixed API origin/repository are allowed; redirects, malformed data, incomplete pagination and timeouts fail."
+    },
+    {
+      "id": "G17",
+      "result": "PASS",
+      "detail": "The production resolver has one30-second whole-operation bound; no permission failure may yield a grant."
+    },
+    {
+      "id": "G18",
+      "result": "PASS",
+      "detail": "Injected GET transport is a pure test function parameter, with no production fixture flag or environment override."
+    },
+    {
+      "id": "G19",
+      "result": "PASS",
+      "detail": "The complete base script/guards directory is archived and its --cwd support is mandatory; candidate-engine fallback is excluded."
+    },
+    {
+      "id": "G20",
+      "result": "PASS",
+      "detail": "The original runner loads the base rules/config and evaluates the complete real checkout diff. Original gate exits remain authoritative."
+    },
+    {
+      "id": "G21",
+      "result": "PASS",
+      "detail": "The base engine must execute even after resolver failure, with empty grants; resolver and engine exits are retained separately and either error fails the instrument."
+    },
+    {
+      "id": "G22",
+      "result": "PASS",
+      "detail": "Token access is limited to the resolver invocation and removed from the engine; approval state is scoped to one invocation."
+    },
+    {
+      "id": "G23",
+      "result": "PASS",
+      "detail": "No warning-only switch, rule subset, path exclusion, supplied arbitrary grant list or source identity override is authorized."
+    },
+    {
+      "id": "G24",
+      "result": "PASS",
+      "detail": "The real candidate control is intentionally a no-approval protected-path failure. Fixture positives exercise only the resolver and cannot clear the actual gate."
+    },
+    {
+      "id": "G25",
+      "result": "PASS",
+      "detail": "Exact positive/negative control families cover permissions, source identity, pagination, races, malformed labels, redirects and deadlines."
+    },
+    {
+      "id": "G26",
+      "result": "PASS",
+      "detail": "Receipt fields bind actual source/tree/base/ref/run/attempt/job and public approval observations; the aggregate rejects absent, foreign or inconsistent receipts."
+    },
+    {
+      "id": "G27",
+      "result": "PASS",
+      "detail": "Writer scope is limited to one already-reviewed fresh workflow, its guard receipt admission, and one temporary separate one-workflow Q."
+    },
+    {
+      "id": "G28",
+      "result": "PASS",
+      "detail": "Official guard rules, guard code, merge helper, canonical installed producer/consumer, sandbox/trust policies and retry/time limits are outside the writer set."
+    },
+    {
+      "id": "G29",
+      "result": "PASS",
+      "detail": "The proposed qualification branch has exactly three words and does not integrate its temporary workflow into product."
+    },
+    {
+      "id": "G30",
+      "result": "PASS",
+      "detail": "The current central freeze forbids an approval mechanism change; the draft explicitly requires a bounded amendment before implementation."
+    },
+    {
+      "id": "G31",
+      "result": "PASS",
+      "detail": "Real approval on the concrete final PR remains a distinct reviewer action after the source/scoped packet is ready; this review supplies no such approval."
+    },
+    {
+      "id": "G32",
+      "result": "PASS",
+      "detail": "Source review, implementation review, scoped controls and heavy final qualification remain distinct states."
+    },
+    {
+      "id": "G33",
+      "result": "PASS",
+      "detail": "Fresh's new canonical journey/read helper require21→22 control pins. Default full-cold E2E excludes the two incoming production-channel cases; exact configs and new bodies were read and rehashed, and no coverage or gate relaxation is authorized."
+    }
+  ],
+  "implementationNotes": [
+    "GitHub's permission endpoint reports maintain through the legacy write permission field; preserve the official workflow's accepted permissions and actor identity checks.",
+    "Workflow YAML has no separate metadata permission key. Use the supported scoped read permissions and preserve existing actions/contents reads when defining job-level permissions; metadata access belongs to the token's repository metadata capability.",
+    "Pagination must be bounded and complete at every relevant endpoint. Reuse the existing strict semantics as design evidence without invoking the dev-merge helper under a fabricated context.",
+    "The actual full base engine result and the resolver test suite result must remain separate in the scoped Q and final aggregate."
+  ],
+  "primaryDocumentation": [
+    {
+      "url": "https://docs.github.com/en/rest/commits/commits#list-pull-requests-associated-with-a-commit",
+      "purpose": "Associated nondefault commits may return open and merged PRs; individual exact-head/base filtering is required."
+    },
+    {
+      "url": "https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user",
+      "purpose": "Permission endpoint identity/base-role semantics and repository metadata read capability."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions",
+      "purpose": "Supported read permission keys and the effect of specifying job permissions."
+    }
+  ],
+  "executionEvidence": "NONE: no current PR approval was resolved or consumed, no labels or permissions were changed, no fixture or guard engine ran.",
+  "incomingFinalWorkflowImpact": {
+    "oldBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "fresh": {
+      "directPinChanges": [
+        {
+          "path": "apps/desktop/test/atlas-delivery/journey.ts",
+          "before": "77cef4e1f294d7297967c84cad1ecc8ce57a4c55",
+          "after": "ae3889858f5e8e89e4dd3193415890f956a0e72a"
+        }
+      ],
+      "newRequiredReadPin": {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e"
+      },
+      "requiredSourcePinCount": 22,
+      "sourceInspection": "The canonical journey imports readInitialMap/activateMapObject. It requires an initial authored-size visible real card, uses the public Fit action for a distant target, obtains an exposed pointer center, performs page.mouse.click and retains event/geometry evidence. Observer cleanup occurs in finally. No force-click, alternate keyboard activation, camera injection, journey retry or deadline change appears in this delta.",
+      "receiptCompatibility": "The journey.json schema and completion/persistence/retry identities used by the strict fresh aggregate are unchanged. The aggregate already verifies every listed original journey artifact by bytes/hash. New map artifacts must remain original retained evidence; no new runtime success is inferred."
+    },
+    "cold": {
+      "directControlIntersections": [],
+      "controls": 46,
+      "selection": "The unchanged canonical shard scanner sees new spec files dynamically, but default playwright.config.ts excludes @production-channel when the channel is not prod. The cold workflow invokes the unchanged canonical e2e:local path with CI=true and does not select a production channel. Therefore the two new production-channel cases in atlas-v2-native-map-entry.spec.ts are not claimed executed by that full-cold path.",
+      "newCaseCount": 2,
+      "runtimeCoverageClaim": "NONE. Preserve canonical selection and explicitly retain this scope distinction. No grep, assertion, retry, timeout or required-lane relaxation is authorized."
+    },
+    "primaryBodies": [
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "computedBlob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+        "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "bytes": 1911
+      },
+      {
+        "path": "packages/app-shell/script/e2e-shard.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "computedBlob": "5beb976f15b0ae60ac1b2dfbec4a9f950e61a1c2",
+        "sha256": "d0a64a758f15743525c31a44dcd868114b6dab9bc1611b8cf52b06a4c117b026",
+        "bytes": 2254
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/journey.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "computedBlob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+        "sha256": "1b74c00b83682470bcaaa9e984f44361291ec8b46addaf4782116054408084f7",
+        "bytes": 25341
+      },
+      {
+        "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+        "ref": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+        "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "computedBlob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+        "sha256": "41644b2b615dc47eaacba543b2106134b25ecc873986af5afab667371b14302e",
+        "bytes": 6516
+      }
+    ]
+  }
+}

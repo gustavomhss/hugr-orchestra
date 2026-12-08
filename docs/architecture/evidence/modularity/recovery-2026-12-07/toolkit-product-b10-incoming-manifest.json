@@ -1,0 +1,465 @@
+{
+  "format": 1,
+  "status": "SOURCE_APPROVED_FINAL_BINDING_REVIEW_PENDING",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": "32df0b78768028b36204048ed806046f14362851",
+  "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+  "helper": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10.mjs",
+    "sha256": "f28bda4f7287079060301dda0a9a804eebe7210ef546bd6cd96ff1390a5d61f7",
+    "bytes": 57566,
+    "lines": 662
+  },
+  "probe": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-probe.mjs",
+    "sha256": "87081c45a041ed262768e5a52428bc45df166bad3edb4a5e022adae1aa465e65",
+    "bytes": 3074,
+    "embeddedByteExact": true
+  },
+  "config": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",
+    "sha256": "0709e721703fda0d9744c3b0e9c9c39237e5d1ed870a8333a24bfee11c149db0",
+    "bytes": 10035,
+    "pins": 31,
+    "binding": "BOUND",
+    "sourceCommit": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "sourceTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1"
+  },
+  "interface": {
+    "qualify": "await qualify({ root, evidence, expectedCommit, expectedTree, freeze })",
+    "restore": "await restore({ root, evidence })",
+    "freezeArgument": "Commit string",
+    "restoreRunsWithoutProductImports": true
+  },
+  "caller": {
+    "owner": "finish_a45_a46",
+    "materialization": "RUNNER_TEMP/toolkit-product-b10/toolkit-product-b10.mjs",
+    "helperIsSelfContained": true,
+    "serialCheckoutRequired": true,
+    "history": "Caller supplies ancestry from freeze through final P to actual Q before invocation.",
+    "prerequisite": "Source review is approved. This final P/tree binding and the operational wrapper, including independent always restoration, require review before dispatch.",
+    "independentFinally": "Always invoke exported restore from a separate finalizer if the primary process fails or is killed; Node can import this .mjs and call restore without Bun or product imports.",
+    "expectedCheckout": "The real Q may add only .github/workflows/modular-toolkit-controls.yml; expectedCommit/tree bind P separately. Wrapper admission owns this one-file delta.",
+    "sourceMode": "Actual Linux CI and inherited environment; no new scope or nonce."
+  },
+  "cases": [
+    {
+      "id": "existing-skill-comment",
+      "input": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "semantic": false,
+      "required": "Global and CLI explicit file inputs and all three test hashes change. Canonical fingerprint and generated provenance change; catalog values and navigation remain unchanged."
+    },
+    {
+      "id": "semantic-pin",
+      "input": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "change": "const VERSION = \"30.21.0\" -> \"30.21.0-b10-proof\"",
+      "required": "Actual sqlglot version and requirements change, other 21 engines and remaining fields stay exact. Stale projection rejects, defaults and provenance update, fresh source/Core catalog values match. Product hash reacts before rendering and all three after."
+    },
+    {
+      "id": "catalog-source-comment",
+      "input": "modules/backend-toolkit/src/catalog.ts",
+      "change": "Harmless line inserted before export ENGINES; the producer's EOF anchor remains intact.",
+      "required": "Source footprint and provenance react while all semantic catalog/navigation values remain exact."
+    },
+    {
+      "id": "new-valid-skill",
+      "input": "modules/backend-toolkit/skills/backend-codegen/code/b10-proof/SKILL.md",
+      "required": "Actual SeatSkillContent read/describe accepts the nested node. Private Git index plus actual skillInventory/renderSkillCatalog yields Backend 60->61 and whole count +1. Canonical fingerprint and generator provenance include the same new blob.",
+      "boundary": "The committed navigation page is not overwritten. No new-file Turbo assertion is made: the existing tracked skill control proves both globs; the alternate index is restricted to metadata/inventory."
+    }
+  ],
+  "measurement": {
+    "canonicalFunction": "nix/scripts/dependency_measurement.py::fingerprint(tree)",
+    "tree": "git write-tree using an alternate index copied from the actual baseline Q index; exact observed physical blobs added only to that private index.",
+    "metadataOnly": true,
+    "nixEvaluation": false,
+    "nixBuild": false,
+    "noFakeRevisionClaim": true
+  },
+  "writeSet": {
+    "existing": [
+      "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "modules/backend-toolkit/src/catalog.ts"
+    ],
+    "generated": [
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts"
+    ],
+    "new": [
+      "modules/backend-toolkit/skills/backend-codegen/code/b10-proof/SKILL.md"
+    ],
+    "private": "Evidence, backups, helper/probe materialization and private index under RUNNER_TEMP only; unreferenced Git blobs/trees are metadata objects, no commit/ref creation at runtime."
+  },
+  "restoration": {
+    "fullTrackedSnapshot": true,
+    "preserve": [
+      "tracked bytes and permissions",
+      "symlink identity",
+      "HEAD and symbolic state",
+      "refs",
+      "real index bytes/mode/entries",
+      "bun.lock",
+      "untracked set",
+      "status",
+      "inherited environment"
+    ],
+    "backupFiles": 7,
+    "generatedOutputAllowlist": 4,
+    "newLeafDirectoryOnly": true,
+    "independentExport": true,
+    "firstFailurePreserved": true,
+    "noResetOrCheckoutOfRepository": true
+  },
+  "turbo": {
+    "version": "2.10.2",
+    "bun": "1.3.14",
+    "node": "Actual node --version is recorded separately from Bun; canonical major 24.",
+    "selected": [
+      {
+        "id": "@orchestra/core#test",
+        "package": "@orchestra/core",
+        "manifest": "packages/core/package.json"
+      },
+      {
+        "id": "@orchestra/cli#test",
+        "package": "@orchestra/cli",
+        "manifest": "apps/cli/package.json"
+      },
+      {
+        "id": "@orchestra/backend-toolkit#test",
+        "package": "@orchestra/backend-toolkit",
+        "manifest": "modules/backend-toolkit/package.json"
+      }
+    ],
+    "onlyDryRun": true,
+    "internalDependencyHash": "Derived and allowed to react, with exact baseline restoration required.",
+    "exogenous": "Commands, task definitions, graph, environment inputs and unrelated file hashes compared unchanged in memory; private environment data is omitted from evidence."
+  },
+  "deadlines": {
+    "commandSeconds": 90,
+    "totalSeconds": 900,
+    "callerSuggestedSeconds": 1200
+  },
+  "preservedFixtures": [
+    "packages/script/test/dependency-inputs.test.ts",
+    "modules/specialists/*/skills/**"
+  ],
+  "coverageBoundary": [
+    "No Nix evaluation or build",
+    "No acquisition or installation of the mutated pin",
+    "No test execution while source is mutated",
+    "No full installed-product gate",
+    "No publication or reference mutation"
+  ],
+  "staticChecks": [
+    {
+      "name": "fail_closed_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "source_ref_not_rebound",
+      "status": "PASS"
+    },
+    {
+      "name": "freeze_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "pins_unique",
+      "status": "PASS"
+    },
+    {
+      "name": "31_complete_pins",
+      "status": "PASS"
+    },
+    {
+      "name": "body:.github/actions/setup-bun/action.yml",
+      "status": "PASS"
+    },
+    {
+      "name": "body:nix/node_modules.nix",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/backend-toolkit/package.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:nix/scripts/dependency_measurement.py",
+      "status": "PASS"
+    },
+    {
+      "name": "body:script/toolchain-registry.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:turbo.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/script/test/dependency-inputs.test.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/src/backend-toolkit/packs/index.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/src/backend-toolkit/manifest.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/backend-toolkit/script/projection.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/backend-toolkit/src/packs/sqlglot.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:package.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:script/module-registry.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:flake.nix",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/backend-toolkit/script/generate.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:nix/orchestra.nix",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/backend-toolkit/src/catalog.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/generated/backend-toolkit/provenance.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/generated/backend-toolkit/compatibility.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:modules/maestro/coordination/src/seat-skill-content.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/package.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/script/src/skill-inventory.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:apps/cli/package.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/script/package.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:script/skill-source-registry.json",
+      "status": "PASS"
+    },
+    {
+      "name": "body:docs/architecture/skills.md",
+      "status": "PASS"
+    },
+    {
+      "name": "body:packages/core/generated/backend-toolkit/defaults.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "body:docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "status": "PASS"
+    },
+    {
+      "name": "sqlglot_anchor_unique",
+      "status": "PASS"
+    },
+    {
+      "name": "catalog_anchor_unique_before_export",
+      "status": "PASS"
+    },
+    {
+      "name": "catalog_satisfies_tail_intact",
+      "status": "PASS"
+    },
+    {
+      "name": "new_skill_depth_bounded",
+      "status": "PASS"
+    },
+    {
+      "name": "only_outputs_four",
+      "status": "PASS"
+    },
+    {
+      "name": "seven_backup_sources",
+      "status": "PASS"
+    },
+    {
+      "name": "three_turbo_test_tasks",
+      "status": "PASS"
+    },
+    {
+      "name": "only_private_index_env_override",
+      "status": "PASS"
+    },
+    {
+      "name": "generator_fresh_process",
+      "status": "PASS"
+    },
+    {
+      "name": "no_execution_local",
+      "status": "PASS",
+      "details": "Only text, hashing, source retrieval and ECMAScript parsing were performed."
+    },
+    {
+      "name": "no_private_scope_literals",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_restore_export",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata_probe_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline_input_digest",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline_three_code_outputs",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_public_manifest_export",
+      "status": "PASS"
+    },
+    {
+      "name": "static_ecmascript_parse_only",
+      "status": "PASS",
+      "details": "Import declarations and import.meta were adapted solely for V8 parsing. No authored function or product was executed."
+    },
+    {
+      "name": "overall_deadline_after_each_completed_command",
+      "status": "PASS"
+    },
+    {
+      "name": "overall_deadline_after_mandatory_restoration_before_final_verdict",
+      "status": "PASS"
+    },
+    {
+      "name": "deadline_correction_two_line_inverse_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "all_31_final_source_bodies_rehashed",
+      "status": "PASS"
+    },
+    {
+      "name": "all_31_final_tree_modes_and_blobs_bound",
+      "status": "PASS"
+    },
+    {
+      "name": "only_two_source_pins_changed",
+      "status": "PASS"
+    },
+    {
+      "name": "helper_inverse_single_config_declaration_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "deadline_fix_and_probe_byte_identical_after_rebind",
+      "status": "PASS"
+    },
+    {
+      "name": "final_source_tree_525ced_verified",
+      "status": "PASS"
+    },
+    {
+      "name": "incoming_merge_four_paths_zero_pin_overlap",
+      "status": "PASS"
+    },
+    {
+      "name": "incoming_all_31_blob_mode_length_bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "incoming_only_two_config_bindings_change",
+      "status": "PASS"
+    },
+    {
+      "name": "incoming_rebind_inverse_exact",
+      "status": "PASS"
+    }
+  ],
+  "independentReview": {
+    "source": {
+      "commit": "ac395799d710de3aa29fad02505f4fdf1ab3a443",
+      "blob": "166ffdd8596e66f72448111eee35a04fe3905957",
+      "sha256": "0a73a56c340d5233e0615e6daaa1000fd227a4df157075f24cf7c610e51acc38",
+      "covers": "Full source and two deadline checks; approval did not itself cover this subsequent source binding."
+    },
+    "binding": "PENDING",
+    "wrapper": "PENDING",
+    "previousBinding": "92f2666e067840d949477bd43637e7b795da30aa"
+  },
+  "runtime": "NOT_RUN",
+  "referenceMutation": false,
+  "dispatch": false,
+  "currentPinProvenance": {
+    "bodyRehashCount": 31,
+    "bodyBytes": 1533596,
+    "gitTrees": 33,
+    "blobModeLengthAndSha256Bindings": 31,
+    "lock": "Full bun.lock body re-read and SHA256 verified through MCP at the final source commit.",
+    "sourceCommit": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "sourceTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "sourceBodyReference": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "incomingTreeProof": {
+      "newTreeReads": 3,
+      "usedTreeBindings": 33,
+      "pins": 31,
+      "allExact": true
+    }
+  },
+  "sourceReviewCorrection": {
+    "reviewer": "finish_qualification",
+    "previousCommit": "297b3ce5935edf40e8f3bceba421ed323e648d2d",
+    "previousHelperBlob": "f5f5b6a1522688fc352a22799489777797d99b0c",
+    "previousHelperSha256": "63020b4b8e906266e9d2f38d3020ce02b8cc2c42e96ec671a76309dce5de20ba",
+    "finding": "A command started before the overall deadline could finish later; the old final verdict did not reject that elapsed duration.",
+    "change": "Two added checks: after command result validation and after mandatory final restoration, before the final verdict. First failure remains authoritative; restoration always runs. Existing 90/900 second limits, inputs and all measurement logic are unchanged.",
+    "inverseExact": true
+  },
+  "finalBindingReceipt": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-rebind.json",
+  "bindingHistory": [
+    "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-rebind.json",
+    "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-rebind.json"
+  ]
+}

@@ -1,16 +1,17 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
-    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
     "parents": [
-      "798e6d5d7431b019504424d93a5a2b839907e90d"
+      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_TS_CONFIG_PROVENANCE_AND_CANONICAL_PRODUCER_TESTS_QUALIFIED"
+    "status": "INCOMING_NATIVE_MAP_FIXES_PRESERVED_TOOLKIT_SCOPED_EVIDENCE_RETAINS_ORIGINAL_SOURCE"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -150,6 +151,11 @@
       "bytes": 15029
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-guard-approvals-proposal.json",
+      "sha256": "7e27195ef731047a6dc9ea7443aff733153f8d70a06b97c547f6243bb19d68b5",
+      "bytes": 25360
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-installed-base-rebind-root.json",
       "sha256": "166166ed22d8927c1280caa9846805009b1374756237801c7b1925efdd7eb4ab",
       "bytes": 1187
@@ -165,6 +171,11 @@
       "bytes": 1033
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-predecessor-artifact-inspection-proposal.json",
+      "sha256": "8731e61e8c1640f5ceacc150ee86d7898386e64f4ec402e1dda0a4539eb961f2",
+      "bytes": 24739
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-preload-cache-template.json",
       "sha256": "9c725015d92d75195c66f40761a98050671edda4a9c152a453543cae4e0b4939",
       "bytes": 13815
@@ -178,6 +189,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b6-reader-cd8bac62.json",
       "sha256": "a3609547ab6deadff6e36b951fef4ccf1d536742568c157fb3a9f69ba7bd6d8a",
       "bytes": 16388
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-incoming-binding.json",
+      "sha256": "6045e01f5f4c1fd93e378f0d31ed69951e462e15a649bf684a49e04b6ea92378",
+      "bytes": 2364
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-rebind-root.json",
@@ -343,6 +359,26 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",
       "sha256": "a331291d820c2b0fc45cb19934dacca0b452cd2b8513123f5405593cd157fab0",
       "bytes": 10035
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-config.json",
+      "sha256": "0709e721703fda0d9744c3b0e9c9c39237e5d1ed870a8333a24bfee11c149db0",
+      "bytes": 10035
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-manifest.json",
+      "sha256": "71f2b3b462b3cd91e9d732c7801fd51acd5bbbe9776bdf153d6a93f6abe86e76",
+      "bytes": 15480
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming-rebind.json",
+      "sha256": "bfc39c0f85cae24a3169b66c13d7c0917d272a6048d8e6ff8635d927b115d732",
+      "bytes": 10968
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-incoming.mjs",
+      "sha256": "f28bda4f7287079060301dda0a9a804eebe7210ef546bd6cd96ff1390a5d61f7",
+      "bytes": 57566
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-manifest.json",
