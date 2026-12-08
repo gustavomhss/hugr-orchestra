@@ -109,7 +109,8 @@ function useSystemCertificates() {
 function emitDeepLinks(urls: string[]) {
   if (urls.length === 0) return
   const win = startup.windows?.getLastFocusedWindow()
-  deepLinks.enqueue(urls, win?.webContents.id)
+  const rejected = deepLinks.enqueue(urls, win?.webContents.id)
+  if (rejected) logger.warn("Deep links rejected by admission limits", { count: rejected })
 }
 
 async function killSidecar() {
@@ -180,6 +181,7 @@ const main = Effect.gen(function* () {
   }
   initializeOldLayoutEligibility(app.getPath("userData"))
   logger = initLogging()
+  if (deepLinks.initialRejected) logger.warn("Initial deep links rejected by admission limits", { count: deepLinks.initialRejected })
   logger.log("app starting", {
     version: app.getVersion(),
     packaged: app.isPackaged,
@@ -267,7 +269,7 @@ const main = Effect.gen(function* () {
   app.on("second-instance", (_event: Event, argv: string[]) => {
     const urls = argv.filter((arg: string) => arg.startsWith("orchestra://"))
     if (urls.length) {
-      logger.log("deep link received via second-instance", { urls })
+      logger.log("deep link received via second-instance", { count: urls.length })
       emitDeepLinks(urls)
     }
     const windows = startup.windows
@@ -282,7 +284,7 @@ const main = Effect.gen(function* () {
 
   app.on("open-url", (event: Event, url: string) => {
     event.preventDefault()
-    logger.log("deep link received via open-url", { url })
+    logger.log("deep link received via open-url")
     emitDeepLinks([url])
   })
   app.on("browser-window-created", (_event, win) => {
