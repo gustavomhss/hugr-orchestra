@@ -6,6 +6,7 @@ import { AtlasDraftResult, AtlasEmitResult, AtlasIndexResult, AtlasInstall, Atla
 import { actor, anchor, claim, commitDeclaration, consumer, digest, fingerprints, scope, type Corpus } from "./corpus"
 import { expect, type Page, type Response } from "./playwright"
 import type { Evidence } from "./evidence"
+import { activateMapObject, readInitialMap } from "./map-reading"
 
 export type Connection = { url: string; username: string | null; password: string | null; healthChecked: boolean }
 const acknowledgement = "atlas-delivery-controlled-import-acknowledgement"
@@ -183,16 +184,15 @@ export async function explore(page: Page, corpus: Corpus, evidence: Evidence, bi
   const parts = scope.split("/")
   for (let depth = 1; depth <= parts.length; depth++) {
     const id = parts.slice(0, depth).join("/")
-    await expect(explorer.locator('.atv-canvas-scroll')).toHaveAttribute("data-ready", "true")
-    await explorer.locator(`.atv-map-positioned-node article[data-node-id="${id}"] button.atv-node-select`).click()
-    await expect(inspector).toHaveAttribute("data-selected-id", id)
+    await readInitialMap(page, explorer, evidence, `scope-${depth}`)
+    await activateMapObject(page, explorer, id, evidence, `scope-${depth}`)
     await inspector.getByRole("button", { name: "Enter scope", exact: true }).click()
     await expect(explorer.getByRole("searchbox")).toHaveAttribute("aria-label", `Search in ${parts[depth - 1]}`)
   }
   const mapNode = explorer.locator(`.atv-map-positioned-node article[data-node-id="${anchor}"] button.atv-node-select`)
+  await readInitialMap(page, explorer, evidence, "file")
   await expect(mapNode).toBeVisible()
-  await mapNode.click()
-  await expect(inspector).toHaveAttribute("data-selected-id", anchor)
+  await activateMapObject(page, explorer, anchor, evidence, "file")
   await expect(inspector.getByRole("heading", { level: 2, name: basename(anchor), exact: true })).toBeVisible()
   await evidence.capture(page, "map-exact-object", 1)
   await inspector.getByRole("button", { name: "Close object details", exact: true }).click()
