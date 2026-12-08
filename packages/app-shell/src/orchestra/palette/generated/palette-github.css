@@ -1430,6 +1430,30 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-mx-ki
   background: var(--mx-raised);
   box-shadow: var(--mx-highlight), var(--mx-card-shadow);
 }
+[data-orchestra-palette="github"] .mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-mcp"],
+  [data-mx-page="orchestra-schedule"],
+  [data-mx-page="workspaces"],
+  [data-mx-page="orchestra-skills"],
+  [data-mx-page="orchestra-providers"]
+) .mx-grid > .mx-card,
+[data-orchestra-palette="github"] .mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-env"],
+  [data-mx-page="orchestra-shortcuts"],
+  [data-mx-page="orchestra-providers"]
+) .mx-table {
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+}
+[data-orchestra-palette="github"] :where(.mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-env"],
+  [data-mx-page="orchestra-shortcuts"],
+  [data-mx-page="orchestra-providers"]
+)) .mx-table {
+  box-shadow: var(--mx-card-shadow);
+}
 [data-orchestra-palette="github"] .mx-card:hover,
 [data-orchestra-palette="github"] .mx-card:focus-within {
   border-color: var(--mx-rim);
@@ -2829,6 +2853,9 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
   fill: none;
   stroke: currentColor;
 }
+[data-orchestra-palette="github"] .orchestra-mcp-card .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
 [data-orchestra-palette="github"] .orchestra-mcp-card > p.orchestra-mcp-detail {
   color: var(--mx-bad);
 }
@@ -2882,6 +2909,15 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
   background: var(--mx-backdrop);
 }
 /* orchestra/chapters/schedule.css */
+[data-orchestra-palette="github"] [data-mx-page="orchestra-schedule"] .schedule-next {
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="github"] [data-mx-page="orchestra-schedule"] .schedule-next strong {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] [data-mx-page="orchestra-schedule"] .schedule-next small {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="github"] .schedule-ic {
   fill: none;
   stroke: currentColor;
@@ -2896,6 +2932,9 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
   outline: 2px solid var(--mx-blue);
 }
 /* orchestra/chapters/shortcuts.css */
+[data-orchestra-palette="github"] .shortcuts-keys > kbd {
+  box-shadow: inset 0 -1px 0 var(--mx-line);
+}
 [data-orchestra-palette="github"] .shortcuts-ic {
   fill: none;
   stroke: currentColor;
@@ -2909,6 +2948,10 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
   background: var(--mx-backdrop);
 }
 /* orchestra/chapters/skills.css */
+[data-orchestra-palette="github"] .skills-source-filters {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
 [data-orchestra-palette="github"] .skills-source-filter {
   border: 1px solid transparent;
   background: transparent;
@@ -2920,7 +2963,8 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
 }
 [data-orchestra-palette="github"] .skills-source-filter[aria-pressed="true"] {
   border-color: var(--mx-line);
-  background: var(--mx-soft);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
   color: var(--mx-strong);
 }
 [data-orchestra-palette="github"] .skills-source-filter:active:where(:not(:disabled, [aria-disabled="true"])) {
@@ -2978,6 +3022,14 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agen
   outline: 2px solid var(--orchestra-accent);
 }
 /* orchestra/chapters/workspaces.css */
+[data-orchestra-palette="github"] .orchestra-workspaces .mx-grid > .mx-card[data-active="true"] {
+  border-color: color-mix(in srgb, var(--mx-blue) 42%, var(--mx-line));
+}
+[data-orchestra-palette="github"] .orchestra-workspaces .mx-card[data-active="true"] .mx-mark {
+  color: var(--mx-blue);
+  background: var(--mx-enabled);
+  border-color: color-mix(in srgb, var(--mx-blue) 34%, var(--mx-line));
+}
 [data-orchestra-palette="github"] .ws-icon {
   fill: none;
   stroke: currentColor;

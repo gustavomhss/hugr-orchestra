@@ -1422,6 +1422,30 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-mx-kit] {
   background: var(--mx-raised);
   box-shadow: var(--mx-highlight), var(--mx-card-shadow);
 }
+[data-orchestra-palette="nord"] .mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-mcp"],
+  [data-mx-page="orchestra-schedule"],
+  [data-mx-page="workspaces"],
+  [data-mx-page="orchestra-skills"],
+  [data-mx-page="orchestra-providers"]
+) .mx-grid > .mx-card,
+[data-orchestra-palette="nord"] .mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-env"],
+  [data-mx-page="orchestra-shortcuts"],
+  [data-mx-page="orchestra-providers"]
+) .mx-table {
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+}
+[data-orchestra-palette="nord"] :where(.mx-page:is(
+  [data-mx-page="cicd"],
+  [data-mx-page="orchestra-env"],
+  [data-mx-page="orchestra-shortcuts"],
+  [data-mx-page="orchestra-providers"]
+)) .mx-table {
+  box-shadow: var(--mx-card-shadow);
+}
 [data-orchestra-palette="nord"] .mx-card:hover,
 [data-orchestra-palette="nord"] .mx-card:focus-within {
   border-color: var(--mx-rim);
@@ -2804,6 +2828,9 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   fill: none;
   stroke: currentColor;
 }
+[data-orchestra-palette="nord"] .orchestra-mcp-card .mx-card-foot {
+  border-block-start: 1px solid var(--mx-line);
+}
 [data-orchestra-palette="nord"] .orchestra-mcp-card > p.orchestra-mcp-detail {
   color: var(--mx-bad);
 }
@@ -2857,6 +2884,15 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   background: var(--mx-backdrop);
 }
 /* orchestra/chapters/schedule.css */
+[data-orchestra-palette="nord"] [data-mx-page="orchestra-schedule"] .schedule-next {
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="nord"] [data-mx-page="orchestra-schedule"] .schedule-next strong {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] [data-mx-page="orchestra-schedule"] .schedule-next small {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="nord"] .schedule-ic {
   fill: none;
   stroke: currentColor;
@@ -2871,6 +2907,9 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   outline: 2px solid var(--mx-blue);
 }
 /* orchestra/chapters/shortcuts.css */
+[data-orchestra-palette="nord"] .shortcuts-keys > kbd {
+  box-shadow: inset 0 -1px 0 var(--mx-line);
+}
 [data-orchestra-palette="nord"] .shortcuts-ic {
   fill: none;
   stroke: currentColor;
@@ -2884,6 +2923,10 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   background: var(--mx-backdrop);
 }
 /* orchestra/chapters/skills.css */
+[data-orchestra-palette="nord"] .skills-source-filters {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
 [data-orchestra-palette="nord"] .skills-source-filter {
   border: 1px solid transparent;
   background: transparent;
@@ -2895,7 +2938,8 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
 }
 [data-orchestra-palette="nord"] .skills-source-filter[aria-pressed="true"] {
   border-color: var(--mx-line);
-  background: var(--mx-soft);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
   color: var(--mx-strong);
 }
 [data-orchestra-palette="nord"] .skills-source-filter:active:where(:not(:disabled, [aria-disabled="true"])) {
@@ -2953,6 +2997,14 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   outline: 2px solid var(--orchestra-accent);
 }
 /* orchestra/chapters/workspaces.css */
+[data-orchestra-palette="nord"] .orchestra-workspaces .mx-grid > .mx-card[data-active="true"] {
+  border-color: color-mix(in srgb, var(--mx-blue) 42%, var(--mx-line));
+}
+[data-orchestra-palette="nord"] .orchestra-workspaces .mx-card[data-active="true"] .mx-mark {
+  color: var(--mx-blue);
+  background: var(--mx-enabled);
+  border-color: color-mix(in srgb, var(--mx-blue) 34%, var(--mx-line));
+}
 [data-orchestra-palette="nord"] .ws-icon {
   fill: none;
   stroke: currentColor;
