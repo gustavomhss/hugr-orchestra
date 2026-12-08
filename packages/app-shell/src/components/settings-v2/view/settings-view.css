@@ -10,6 +10,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   --settings-hairline: rgba(70, 84, 98, 0.1);
 }
 .orchestra-settings .inner {
+  container: orchestra-settings-inner / inline-size;
   inline-size: min(1020px, calc(100% - 72px));
   margin: 0 auto;
   padding: 52px 0 72px;
@@ -39,7 +40,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   text-align: start;
   cursor: pointer;
 }
-.orchestra-settings .settings-nav button:hover {
+.orchestra-settings .settings-nav button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
   color: var(--orchestra-body);
 }
@@ -49,10 +50,13 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   font-family: var(--mx-emphasis);
   font-weight: 600;
 }
+.orchestra-settings .settings-nav button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
 .orchestra-settings .settings-nav button:focus-visible,
 .orchestra-settings .seg button:focus-visible {
-  outline: 1px solid var(--mx-blue);
-  outline-offset: 1px;
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 
 /* Direct children only: card titles and copy keep the kit's `.mx-card` styles, as in the mock. */
@@ -80,6 +84,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
 }
 .orchestra-settings .perm-tool {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 9px 12px;
@@ -87,6 +92,17 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
 }
 .orchestra-settings .perm-tool:first-child {
   border-block-start: 0;
+}
+.orchestra-settings .perm-tool > div:first-child:not(.seg) {
+  flex: 1 1 160px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.orchestra-settings .perm-tool > .mx-btn {
+  margin-inline-start: auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .orchestra-settings .perm-tool .tname {
   color: var(--orchestra-body);
@@ -99,20 +115,32 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
 .orchestra-settings .perm-tool .seg {
   margin-inline-start: auto;
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow: hidden;
   border: 1px solid var(--orchestra-border);
   border-radius: var(--orchestra-radius-sm);
 }
 .orchestra-settings .perm-tool .seg button {
   inline-size: 56px;
-  block-size: 24px;
+  min-inline-size: 0;
+  min-block-size: 24px;
+  padding: 4px;
+  overflow-wrap: anywhere;
   border: 0;
   background: transparent;
   color: var(--orchestra-muted);
   font: inherit;
   font-size: var(--orchestra-font-size-xs);
   cursor: pointer;
+}
+.orchestra-settings .perm-tool .seg button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--mx-strong);
+  background: var(--orchestra-overlay-hover);
+}
+.orchestra-settings .perm-tool .seg button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .orchestra-settings .perm-tool .seg button:disabled {
   cursor: default;
@@ -286,7 +314,7 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   line-height: normal;
 }
 
-@media (max-width: 760px) {
+@container orchestra-settings-inner (max-width: 688px) {
   .orchestra-settings .settings {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -294,5 +322,11 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
     position: static;
     flex-direction: row;
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .orchestra-settings .inner {
+    inline-size: calc(100% - 40px);
+    padding-block: 28px 40px;
   }
 }
