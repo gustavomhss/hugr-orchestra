@@ -2,8 +2,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   flex-shrink: 0;
-  height: 20px;
+  min-block-size: 20px;
+  max-inline-size: 100%;
   padding: 0 8px;
   border-radius: 2px;
   background: var(--surface-base);
@@ -13,6 +15,7 @@
   font-family: var(--font-family-sans);
   font-size: 12px;
   font-weight: var(--font-weight-regular);
-  line-height: 1;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
   color: var(--text-weak);
 }

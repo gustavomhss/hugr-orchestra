@@ -99,15 +99,19 @@
       /*   color: var(--icon-active); */
       /* } */
     }
-    &:selected:not(:disabled) {
+    &:is([data-selected="true"], [aria-pressed="true"]):where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
       background-color: var(--surface-base-active);
       /* [data-slot="icon-svg"] { */
       /*   color: var(--icon-selected); */
       /* } */
     }
     &:disabled {
-      color: var(--icon-invert-base);
+      color: var(--icon-disabled);
       cursor: not-allowed;
+
+      [data-slot="icon-svg"] {
+        color: var(--icon-disabled);
+      }
     }
   }
 
@@ -141,6 +145,11 @@
 
   &:focus {
     outline: none;
+  }
+
+  &:focus-visible:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+    outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+    outline-offset: -2px;
   }
 }
 

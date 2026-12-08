@@ -206,6 +206,11 @@
 .atw-nav-help > summary:active { background: var(--mx-enabled); }
 .atw-nav-help-content {
   position: absolute;
+  max-inline-size: calc(100vw - 32px);
+  max-block-size: min(var(--atw-nav-menu-limit), 360px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   z-index: 30;
   inset-block-start: calc(100% + 8px);
   inset-inline-end: 0;
@@ -219,12 +224,17 @@
   box-shadow: var(--mx-pop-shadow);
 }
 .atw-nav-help-content > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 6px 10px 9px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
 }
 .atw-nav-help-content .atw-nav-link {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   justify-content: flex-start;
 }
 
@@ -258,6 +268,7 @@
   color: var(--mx-dim);
 }
 .atw-project strong {
+  min-inline-size: 0;
   max-inline-size: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -294,6 +305,7 @@
 }
 .atw-target > summary:hover,
 .atw-target[open] > summary { background: var(--mx-soft); }
+.atw-target > summary:active { background: var(--orchestra-overlay-pressed); }
 .atw-target > summary::-webkit-details-marker { display: none; }
 .atw-target > summary > span,
 .atw-revision > span {
@@ -314,6 +326,7 @@
 }
 .atw-revision {
   display: flex;
+  min-inline-size: 0;
   align-items: baseline;
   gap: var(--atw-context-padding);
 }
@@ -323,6 +336,7 @@
   inline-size: min(var(--atw-target-popup), calc(100% - 2 * var(--atw-gutter)));
 }
 .atw-context-details .atw-context-explanation {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   font-weight: 400;
@@ -350,6 +364,8 @@
   overflow-wrap: anywhere;
 }
 .atw-prepare-copy > small {
+  overflow-wrap: anywhere;
+  white-space: normal;
   color: inherit;
   font-size: var(--orchestra-font-size-sm);
   font-weight: 400;
@@ -398,6 +414,7 @@
 }
 .atw-context-details {
   position: absolute;
+  grid-template-columns: minmax(0, 1fr);
   z-index: 15;
   inset-block-start: calc(100% - 1px);
   inset-inline: 12px;
@@ -405,6 +422,8 @@
   gap: 16px;
   max-block-size: clamp(120px, calc(100dvh - 240px), 420px);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   margin: 0;
   padding: 20px;
   border: 1px solid var(--atw-line-strong);
@@ -422,6 +441,8 @@
   outline-offset: -3px;
 }
 .atw-context-details dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
 }
@@ -486,6 +507,7 @@
 }
 .atw-page-heading p {
   max-inline-size: 70ch;
+  overflow-wrap: anywhere;
   margin-block: 12px 0;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-lg);
@@ -545,7 +567,8 @@
   text-align: start;
   overflow-wrap: anywhere;
 }
-.atw-panel-head > .mx-btn:not(.icon):hover { color: var(--mx-blue); }
+.atw-panel-head > .mx-btn:not(.icon):hover:where(:not(:disabled, [aria-disabled="true"])) { color: var(--mx-blue); }
+.atw-panel-head > .mx-btn:not(.icon):active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
 .atw-panel-head > strong {
   grid-column: 1;
   min-inline-size: 0;
@@ -585,6 +608,7 @@
   overflow-wrap: anywhere;
 }
 .atw-panel-body > h3 {
+  overflow-wrap: anywhere;
   margin-block: 24px 10px;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
@@ -592,6 +616,7 @@
   font-weight: 600;
 }
 .atw-panel-body > p {
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.75;
 }
@@ -604,6 +629,10 @@
   margin-block-start: 16px;
 }
 .atw-panel-body .mx-btn {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-block-size: 36px;
   padding: 8px 11px;
   gap: 8px;
@@ -635,6 +664,7 @@
   border-block: 1px solid var(--mx-line);
 }
 .atw-source-data dt {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
@@ -644,6 +674,7 @@
 }
 .atw-source-data dd {
   min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--mx-strong);
 }
@@ -705,8 +736,9 @@
   margin-block-start: 0;
 }
 .atw-code {
+  min-inline-size: 0;
   max-inline-size: 100%;
-  max-block-size: 520px;
+  max-block-size: min(520px, 60dvh);
   margin-block: 18px;
   padding: 16px;
   border: 1px solid var(--mx-line);
@@ -716,6 +748,7 @@
   font: var(--orchestra-font-size-sm) / 1.8 var(--mx-mono);
   white-space: pre;
   overflow: auto;
+  overscroll-behavior: contain;
   tab-size: 2;
   scrollbar-width: thin;
 }
@@ -725,7 +758,9 @@
 }
 .atw-raw > summary {
   position: relative;
-  padding: 15px 24px 15px 0;
+  padding-block: 15px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   cursor: pointer;
   font-size: var(--orchestra-font-size-lg);
@@ -737,6 +772,8 @@
 }
 .atw-limit {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   gap: 10px;
   margin-block: 24px 0;
@@ -787,6 +824,7 @@
   border-block-start: 1px solid var(--mx-line);
 }
 .atw-fact-detail > section > h3 {
+  overflow-wrap: anywhere;
   margin-block: 0 12px;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
@@ -1045,11 +1083,13 @@
 }
 .atw-unavailable h1 {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-3xl) / 1.4 var(--mx-emphasis);
   letter-spacing: -0.025em;
 }
 .atw-unavailable p {
+  overflow-wrap: anywhere;
   max-inline-size: 58ch;
   margin: 0;
   font-size: var(--orchestra-font-size-xl);
@@ -1296,7 +1336,8 @@
   text-align: start;
   overflow-wrap: anywhere;
 }
-.atw-origin-return .mx-btn:hover { color: var(--mx-blue); }
+.atw-origin-return .mx-btn:hover:where(:not(:disabled, [aria-disabled="true"])) { color: var(--mx-blue); }
+.atw-origin-return .mx-btn:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
 .atw-panel-head > strong:focus:not(:focus-visible) { outline: none; }
 .atw-panel-head > strong:focus-visible {
   outline: var(--atw-focus-width, 2px) solid var(--mx-blue);

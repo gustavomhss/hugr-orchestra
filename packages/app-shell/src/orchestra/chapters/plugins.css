@@ -14,7 +14,7 @@
 [data-component="dialog-v2"] [data-slot="dialog-container"].plugins-dialog {
   align-items: stretch;
   inline-size: min(680px, calc(100vw - 48px));
-  max-block-size: calc(100vh - 64px);
+  max-block-size: var(--mx-dialog-height, calc(100dvh - 64px));
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xl);
   background: var(--mx-modal);
@@ -30,7 +30,7 @@
   flex-direction: column;
   inline-size: 100%;
   min-block-size: 0;
-  max-block-size: calc(100vh - 66px);
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   margin: 0;
 }
 
@@ -46,14 +46,19 @@
 }
 
 .plugins-dialog [data-slot="dialog-header"] h2 {
+  min-inline-size: 0;
   margin: 0;
   font-size: var(--orchestra-font-size-2xl);
-  font-weight: 570;
+  font-family: var(--mx-emphasis);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
   letter-spacing: -0.025em;
 }
 
 .plugins-dialog [data-slot="dialog-header"] p {
   margin: 7px 0 0;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-dim);
   line-height: 1.6;
@@ -65,7 +70,7 @@
   [data-slot="dialog-content"]
   [data-slot="dialog-header"]
   [data-slot="dialog-close-button"] {
-  color: var(--mx-blue);
+  color: var(--mx-dim);
 }
 
 .plugins-dialog [data-slot="dialog-close-button"] path {

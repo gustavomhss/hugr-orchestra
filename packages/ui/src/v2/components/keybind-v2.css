@@ -9,10 +9,13 @@
   font-variant-numeric: tabular-nums;
   display: inline-flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   padding: 0;
   gap: 2px;
-  flex-shrink: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-shrink: 1;
 }
 
 [data-component="keybind-v2"] *,
@@ -26,13 +29,13 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  padding: 0;
+  padding-inline: 1px;
   gap: 4px;
-  min-width: 14px;
-  height: 14px;
+  min-inline-size: 14px;
+  max-inline-size: 100%;
+  min-block-size: 14px;
   border-radius: 2px;
-  flex: none;
-  flex-grow: 0;
+  flex: 0 1 auto;
 }
 
 [data-component="keybind-v2"][data-variant="neutral"] [data-slot="keybind-v2-key"] {
@@ -44,18 +47,18 @@
 }
 
 [data-component="keybind-v2"] [data-slot="keybind-v2-label"] {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  min-width: 14px;
-  height: 11px;
+  display: block;
+  min-inline-size: 12px;
+  max-inline-size: 100%;
+  min-block-size: 11px;
   padding: 0;
-  flex: none;
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
   font-style: normal;
   font-weight: 530;
   font-size: 11px;
-  line-height: 1;
+  line-height: 1.25;
+  white-space: normal;
   text-align: center;
   letter-spacing: 0.05px;
   text-transform: uppercase;

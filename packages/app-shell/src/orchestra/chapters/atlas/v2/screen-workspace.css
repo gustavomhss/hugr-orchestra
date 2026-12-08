@@ -19,11 +19,15 @@
   font-weight: 500;
 }
 .ats-source-strip > span {
+  min-inline-size: 0;
   margin-inline-start: auto;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .ats-saved-notice > span {
   flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .ats-source-strip code {
   overflow-wrap: anywhere;
@@ -43,8 +47,9 @@
 .ats-browser nav {
   display: grid;
   gap: 4px;
-  max-block-size: 740px;
+  max-block-size: min(740px, 72dvh);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 4px;
   margin: -4px;
   scrollbar-width: thin;
@@ -88,6 +93,7 @@
   overflow-wrap: anywhere;
 }
 .ats-browser nav code {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
@@ -124,9 +130,11 @@
   overflow-wrap: anywhere;
 }
 .ats-detail-head > code {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atlas-v2 .ats-detail-head p {
+  overflow-wrap: anywhere;
   margin-block-start: 16px;
   color: var(--mx-dim);
   font-size: var(--atv-control);
@@ -173,6 +181,7 @@
 }
 .ats-component > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   min-inline-size: 0;
 }
@@ -250,6 +259,8 @@
 }
 .ats-evidence dt,
 .ats-coverage dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .ats-evidence dd,
@@ -269,9 +280,11 @@
   cursor: pointer;
 }
 .ats-evidence pre {
-  max-block-size: 360px;
+  max-block-size: min(360px, 55dvh);
   max-inline-size: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   margin-block-start: 14px;
   padding: 16px;
   border: 1px solid var(--mx-line);
@@ -376,8 +389,10 @@
   font-size: var(--atv-meta);
 }
 .ats-gap small {
+  min-inline-size: 0;
   margin-inline-start: auto;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .ats-saved {
   padding: 24px;
@@ -402,6 +417,7 @@
   min-inline-size: 0;
 }
 .ats-saved strong {
+  overflow-wrap: anywhere;
   font-weight: 500;
   font-size: var(--atv-control);
 }
@@ -498,6 +514,7 @@
 }
 .atlas-v2 .ats-section-code p {
   max-inline-size: 85ch;
+  overflow-wrap: anywhere;
   margin-block: 10px;
   font-size: var(--atv-control);
   line-height: 1.7;
@@ -563,13 +580,16 @@
 }
 .ats-section-capture pre {
   max-inline-size: 100%;
-  max-block-size: 360px;
+  max-block-size: min(360px, 55dvh);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding: 16px;
   background: var(--mx-soft);
   font: var(--atv-meta) / 1.7 var(--mx-mono);
 }
 .ats-section-gaps {
   margin-block-start: 18px;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }

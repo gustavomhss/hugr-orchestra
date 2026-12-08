@@ -71,6 +71,7 @@
   [data-slot="list-search"] {
     display: flex;
     flex: 1;
+    min-inline-size: 0;
     padding: 8px;
     align-items: center;
     gap: 12px;
@@ -78,11 +79,17 @@
     border-radius: var(--radius-md);
     background: var(--surface-base);
 
+    &:has([data-slot="input-input"]:focus-visible) {
+      outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+      outline-offset: -2px;
+    }
+
     [data-slot="list-search-container"] {
       display: flex;
       align-items: center;
       gap: 8px;
       flex: 1 0 0;
+      min-inline-size: 0;
       max-height: 20px;
 
       [data-slot="list-search-input"] {
@@ -149,13 +156,18 @@
     scroll-timeline: --scroll y;
     scrollbar-width: none;
     -ms-overflow-style: none;
+
+    /* Never fade a keyboard-focused control. */
+    &:has(:focus-visible) {
+      mask: none;
+    }
     &::-webkit-scrollbar {
       display: none;
     }
 
     [data-slot="list-empty-state"] {
       display: flex;
-      padding: 32px 48px;
+      padding: 32px clamp(12px, 8%, 48px);
       flex-direction: column;
       justify-content: center;
       align-items: center;
@@ -168,8 +180,10 @@
         align-items: center;
         gap: 2px;
         max-width: 100%;
+        min-inline-size: 0;
+        flex-wrap: wrap;
+        text-align: center;
         color: var(--text-weak);
-        white-space: nowrap;
 
         /* text-14-regular */
         font-family: var(--font-family-sans);
@@ -182,8 +196,8 @@
 
       [data-slot="list-filter"] {
         color: var(--text-strong);
-        overflow: hidden;
-        text-overflow: ellipsis;
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
       }
     }
 
@@ -313,7 +327,9 @@
             background: var(--surface-raised-base-active);
           }
           &:focus-visible {
-            outline: none;
+            outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+            outline-offset: -2px;
+            border-radius: var(--radius-md);
           }
         }
 
@@ -340,4 +356,9 @@
       }
     }
   }
+}
+
+/* Search moves focus logically through aria-activedescendant; keep that row visible too. */
+[data-component="list"]:has([data-slot="list-search"] :focus-visible) [data-slot="list-scroll"] {
+  mask: none;
 }

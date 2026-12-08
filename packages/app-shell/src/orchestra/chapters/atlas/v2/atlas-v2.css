@@ -184,6 +184,7 @@
   overflow-wrap: anywhere;
 }
 .atlas-v2 .atv-page-description {
+  overflow-wrap: anywhere;
   max-inline-size: 70ch;
   margin-block-start: 14px;
   color: var(--mx-dim);
@@ -192,6 +193,8 @@
 }
 .atv-breadcrumb {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
@@ -220,6 +223,8 @@
   opacity: 0.65;
 }
 .atv-breadcrumb [aria-current] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-weight: 500;
 }
@@ -239,6 +244,8 @@
 }
 .atv-preparation > span {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
@@ -318,6 +325,7 @@
 }
 .atv-read-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 20px;
   border-block-start: 1px solid var(--atv-line);
@@ -331,12 +339,15 @@
 }
 .atv-coverage-grid dt,
 .atv-read-identities dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-block-end: 5px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
 .atv-coverage-grid dt {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
@@ -345,17 +356,21 @@
   color: var(--mx-warm);
 }
 .atv-coverage-grid dd {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--atv-control);
   line-height: 1.6;
 }
 .atv-read-identities {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding-block-start: 16px;
   border-block-start: 1px solid var(--atv-line);
 }
 .atv-read-identities dd {
   min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atv-impact-origin {
   display: flex;
@@ -822,6 +837,8 @@
 .atv-inspector-return:hover { color: var(--mx-blue); }
 .atv-inspector-heading {
   display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--atv-small);
   padding: var(--atv-gutter);
 }
@@ -991,6 +1008,10 @@
 }
 .atv-inspector-actions > div { display: grid; gap: var(--atv-small); min-inline-size: 0; }
 .atv-inspector-actions .mx-btn {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   justify-content: center;
   inline-size: 100%;
   min-block-size: var(--atv-control-height);
@@ -1006,6 +1027,8 @@
   margin-block-end: var(--atv-gap);
 }
 .atv-section-title > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: var(--atv-meta) / 1.5 var(--mx-mono);
 }
@@ -1044,6 +1067,8 @@
 }
 .atv-relation-coverage-label > .wf-ic { flex: none; }
 .atv-relation-coverage-label > strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-weight: 500;
 }
@@ -1064,14 +1089,18 @@
 /* Facts and sources keep their native identities, with readable statements first. */
 .atv-owner-read > dl {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 17px;
 }
 .atv-owner-read dt {
+  overflow-wrap: anywhere;
   margin-block-end: 5px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
 .atv-owner-read dd {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--atv-control);
   line-height: 1.65;
 }
@@ -1080,6 +1109,8 @@
 }
 .atv-owner-name {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 7px;
   color: var(--mx-strong);
@@ -1090,6 +1121,7 @@
 }
 .atv-source-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
 .atv-source {
@@ -1117,6 +1149,7 @@
 }
 .atv-source > span {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   flex: 1;
   gap: 3px;
@@ -1132,6 +1165,7 @@
   color: inherit;
 }
 .atv-source code {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atv-source-context {
@@ -1168,6 +1202,7 @@
 .atv-source[data-source-kind="code"] > .wf-ic:first-child { color: var(--mx-blue); }
 .atv-fact-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .atv-fact-list > .atv-muted {
@@ -1175,6 +1210,8 @@
 }
 .atv-fact {
   display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   inline-size: 100%;
   padding: 17px 18px;
@@ -1200,6 +1237,9 @@
 }
 .atv-fact-authority {
   display: inline-flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 9px;
   font: 500 var(--atv-meta) / 1.5 var(--mx-mono);
@@ -1215,6 +1255,8 @@
 }
 .atv-fact-source {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   gap: 7px;
   color: var(--mx-dim);
@@ -1226,6 +1268,9 @@
 }
 .atv-fact-status {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 6px;
   color: var(--mx-dim);
@@ -1262,6 +1307,7 @@
 }
 .atv-document-masthead {
   display: flex;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -1272,6 +1318,7 @@
   font-size: var(--atv-meta);
 }
 .atv-document-body {
+  min-inline-size: 0;
   padding: 36px 40px 44px;
 }
 .atv-document-title {
@@ -1285,9 +1332,11 @@
   overflow-wrap: anywhere;
 }
 .atv-document-title > code {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atlas-v2 .atv-document-lead {
+  overflow-wrap: anywhere;
   margin-block: 26px 18px;
   font-size: var(--atv-body);
   line-height: 1.85;
@@ -1301,6 +1350,7 @@
   margin-block-start: 34px;
 }
 .atlas-v2 .atv-document-section h3 {
+  overflow-wrap: anywhere;
   font: 600 var(--atv-body) / 1.5 var(--mx-emphasis);
   letter-spacing: -0.01em;
 }
@@ -1339,6 +1389,8 @@
 }
 .atv-rule-link {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   justify-content: space-between;
   inline-size: 100%;
@@ -1359,11 +1411,14 @@
   color: var(--mx-dim);
 }
 .atv-document-rules p {
+  overflow-wrap: anywhere;
   font-size: var(--atv-body);
   line-height: 1.8;
 }
 .atv-document-unavailable {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 18px;
   padding-block: 38px;
   color: var(--mx-dim);
@@ -1389,15 +1444,19 @@
 }
 .atv-evidence-status {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 .atv-evidence-row dt {
+  overflow-wrap: anywhere;
   margin-block-end: 5px;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
 }
 .atv-evidence-row dd > span {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   gap: 7px;
   font-size: var(--atv-control);
@@ -1418,6 +1477,8 @@
 }
 .atlas-v2 .atv-related-section h3 {
   display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   justify-content: space-between;
   gap: 10px;
   margin-block-end: 10px;
@@ -1452,6 +1513,7 @@
   overflow-wrap: anywhere;
 }
 .atv-related-object code {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 .atv-related-object:hover {
@@ -1524,7 +1586,10 @@
   white-space: pre-wrap;
 }
 .atv-query-recap > .mx-btn {
-  flex: none;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .atv-query-page.has-result .atv-answer {
   margin-block-start: 18px;
@@ -1561,6 +1626,7 @@
   font-size: var(--atv-meta);
 }
 .atv-field > label {
+  overflow-wrap: anywhere;
   font-weight: 500;
 }
 .atv-field select,
@@ -1587,7 +1653,7 @@
   opacity: 0.8;
 }
 .atv-query-fields > .atv-field:first-child {
-  inline-size: 230px;
+  inline-size: min(230px, 100%);
   flex: none;
 }
 .atv-query-scope {
@@ -1637,6 +1703,8 @@
 }
 .atv-query-loading {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 9px;
   padding: 20px 2px;
@@ -1662,6 +1730,7 @@
   font-weight: 500;
 }
 .atv-query-error p {
+  overflow-wrap: anywhere;
   margin-block-start: 8px;
   color: var(--mx-dim);
   font-size: var(--atv-control);
@@ -1676,6 +1745,8 @@
 }
 .atv-answer-head {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -1694,9 +1765,13 @@
   color: var(--mx-dim);
 }
 .atv-answer-head > .mx-btn {
-  flex: none;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .atlas-v2 .atv-answer-question {
+  overflow-wrap: anywhere;
   margin-block-start: 22px;
   padding-inline-start: 14px;
   border-inline-start: 2px solid var(--atv-line-strong);
@@ -1704,6 +1779,7 @@
   line-height: 1.75;
 }
 .atlas-v2 .atv-answer-summary {
+  overflow-wrap: anywhere;
   max-inline-size: 75ch;
   margin-block-start: 20px;
   color: var(--mx-dim);
@@ -1715,6 +1791,7 @@
 }
 .atv-answer-board {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 .atv-answer-board.has-objects {
@@ -1736,6 +1813,8 @@
 }
 .atv-answer-footer {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   gap: 9px;
   margin-block-start: 28px;
@@ -1771,12 +1850,15 @@
   font-weight: 500;
 }
 .atv-answer-verdict p {
+  overflow-wrap: anywhere;
   margin-block-start: 7px;
   color: var(--mx-dim);
   font-size: var(--atv-control);
 }
 .atv-read-state {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   justify-items: start;
   gap: 18px;
   min-block-size: 360px;

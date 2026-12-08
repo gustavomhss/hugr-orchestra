@@ -1,8 +1,9 @@
 .atq-lineage {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   gap: 12px;
-  margin: 0 30px 18px;
+  margin: 0 var(--atw-gutter) 18px;
   padding: 14px 16px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
@@ -11,6 +12,7 @@
 }
 .atq-lineage > span {
   flex: 1;
+  overflow-wrap: anywhere;
   display: grid;
   gap: 4px;
   min-inline-size: 0;
@@ -23,6 +25,8 @@
 }
 .atq-flow-preview {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 8px;
   padding: 16px;
   background: var(--mx-soft);
@@ -41,6 +45,7 @@
 }
 .atq-saved-row {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   gap: 12px;
   margin-block-end: 10px;
@@ -49,12 +54,17 @@
   flex: 1;
   min-inline-size: 0;
 }
+.atq-lineage > .mx-btn,
+.atq-saved-row > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .atq-artifact-controls > .atw-error {
-  margin: 0 30px 18px;
+  margin: 0 var(--atw-gutter) 18px;
 }
 @container atlas-frame (max-width: 700px) {
   .atq-lineage {
-    margin-inline: 18px;
     flex-wrap: wrap;
   }
   .atq-saved-row {
@@ -62,5 +72,15 @@
   }
   .atq-saved-row .atq-saved-entry {
     padding: 14px;
+  }
+}
+@container atlas-frame (max-width: 440px) {
+  .atq-saved-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .atq-saved-row > .mx-btn {
+    align-self: flex-end;
+    max-inline-size: 100%;
   }
 }

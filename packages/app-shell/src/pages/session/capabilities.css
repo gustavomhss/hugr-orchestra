@@ -32,18 +32,17 @@
   cursor: pointer;
   transition:
     background var(--capability-fast) var(--capability-ease),
-    border-color var(--capability-fast) var(--capability-ease),
-    transform var(--capability-fast) var(--capability-ease);
+    border-color var(--capability-fast) var(--capability-ease);
 }
 
-[data-slot="artifact-chip"]:hover {
+[data-slot="artifact-chip"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover, rgba(170, 196, 220, 0.09));
   border-color: var(--orchestra-border, rgba(166, 189, 211, 0.22));
 }
 
-[data-slot="artifact-chip"]:active {
-  transform: scale(0.98);
+[data-slot="artifact-chip"]:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-active, rgba(170, 196, 220, 0.12));
+  box-shadow: inset 0 1px 2px var(--orchestra-border-muted);
 }
 
 [data-slot="artifact-chip"] [data-component="icon"] {
@@ -116,10 +115,17 @@
     border-color var(--capability-fast) var(--capability-ease);
 }
 
-[data-slot="artifacts-row"]:hover {
+[data-slot="artifacts-row"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover, rgba(170, 196, 220, 0.06));
 }
 
+[data-slot="artifacts-row"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
+[data-slot="artifacts-row"]:focus-visible,
+[data-slot="capability-process"]:focus-visible {
+  outline-offset: -2px;
+}
 [data-slot="artifacts-row"][aria-pressed="true"] {
   background: color-mix(in srgb, var(--orchestra-accent, #9abfe5) 12%, transparent);
   border-color: color-mix(in srgb, var(--orchestra-accent, #9abfe5) 26%, transparent);
@@ -570,7 +576,7 @@
     border-color var(--capability-fast) var(--capability-ease);
 }
 
-.capability-processes-trigger:hover,
+.capability-processes-trigger:hover:where(:not(:disabled, [aria-disabled="true"])),
 .capability-processes-trigger[data-expanded] {
   background: color-mix(in srgb, var(--orchestra-success, #92bea7) 16%, transparent);
   border-color: color-mix(in srgb, var(--orchestra-success, #92bea7) 40%, transparent);
@@ -624,11 +630,11 @@
   transition: background var(--capability-fast) var(--capability-ease);
 }
 
-[data-slot="capability-process"]:hover {
+[data-slot="capability-process"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover, rgba(170, 196, 220, 0.06));
 }
 
-[data-slot="capability-process"]:active {
+[data-slot="capability-process"]:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed, rgba(170, 196, 220, 0.1));
 }
 

@@ -108,9 +108,12 @@
   background: transparent;
   color: var(--orchestra-body);
 }
-.wf-plan .wf-plan-gap.last .wf-plan-plus:hover {
+.wf-plan .wf-plan-gap.last .wf-plan-plus:hover:where(:not(:disabled, [aria-disabled="true"])) {
   border-color: var(--mx-line);
   background: var(--mx-soft);
+}
+.wf-plan .wf-plan-gap.last .wf-plan-plus:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 
 /* Workflows preserve the Studio outline and inspector; the editor gets every remaining pixel. */
@@ -142,6 +145,8 @@
 }
 .wf-plan .wf-step-meta {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 8px;
@@ -150,6 +155,8 @@
 }
 .wf-step-checks {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   gap: 4px;
   padding: 1px 5px;
@@ -159,6 +166,7 @@
   color: var(--mx-dim);
 }
 .wf-step-checks .wf-ic {
+  flex: none;
   inline-size: 12px;
   block-size: 12px;
 }
@@ -255,7 +263,8 @@
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 58px;
-  padding: 10px 16px 10px 46px;
+  padding-block: 10px;
+  padding-inline: 46px 16px;
   border: 0;
   background: transparent;
   color: var(--orchestra-body);
@@ -265,8 +274,11 @@
 .wf-plan-context + .wf-plan-context {
   border-block-start: 1px solid var(--mx-line);
 }
-.wf-plan-context:hover {
+.wf-plan-context:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
+}
+.wf-plan-context:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .wf-plan-context:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -405,6 +417,7 @@
 }
 .wf-rule-hint {
   margin: 0 0 16px;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
@@ -470,6 +483,8 @@
 }
 .wf-rule-word,
 .wf-rule-and {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.5;
@@ -485,6 +500,8 @@
 }
 .wf-rule-issue {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   gap: 7px;
   color: var(--mx-warm);
@@ -525,9 +542,12 @@
   font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
   cursor: pointer;
 }
-.wf-rule-more:hover {
+.wf-rule-more:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
+}
+.wf-rule-more:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .wf-rule-more:focus-visible {
   outline: 2px solid var(--mx-blue);
@@ -628,6 +648,9 @@
   .wf-plan-budget {
     flex-basis: calc(100% - 58px);
     flex-direction: row;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     align-items: baseline;
     gap: 6px;
     margin-inline-start: 48px;
@@ -662,7 +685,7 @@
     gap: 10px;
   }
   .wf-rule-cond {
-    grid-template-columns: minmax(104px, 1fr) auto 28px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) 28px;
     gap: 8px;
   }
   .wf-rule-cond input {

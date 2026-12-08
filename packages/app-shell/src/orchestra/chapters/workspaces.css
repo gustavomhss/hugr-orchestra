@@ -1,8 +1,26 @@
 /* Workspaces keeps the mock's `.inner` wrapper (app.html #viewWorkspaces); heading and body use the kit. */
 .orchestra-workspaces .ws-inner {
-  inline-size: min(1020px, calc(100% - 72px));
+  inline-size: min(1020px, calc(100% - clamp(32px, 8%, 72px)));
   margin: 0 auto;
-  padding: 52px 0 72px;
+  padding: clamp(24px, 4vw, 52px) 0 clamp(36px, 5vw, 72px);
+}
+.orchestra-workspaces .mx-heading {
+  flex-wrap: wrap;
+}
+.orchestra-workspaces .mx-heading > div {
+  min-inline-size: 0;
+}
+.orchestra-workspaces .mx-card-top h3 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.orchestra-workspaces .mx-card-foot {
+  flex-wrap: wrap;
+}
+.orchestra-workspaces :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge, .mx-heading .mx-btn) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* The mock renders the path in the browser's default monospace at the paragraph size. */
 .orchestra-workspaces .mx-card code {
@@ -38,7 +56,8 @@
 }
 .ws-dialog form {
   display: flex;
-  max-block-size: calc(100vh - 66px);
+  min-block-size: 0;
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
   margin: 0;
 }
@@ -50,4 +69,5 @@
 }
 .ws-dialog .ws-note {
   margin: 0;
+  overflow-wrap: anywhere;
 }

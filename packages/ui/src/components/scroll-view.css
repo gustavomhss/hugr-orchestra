@@ -15,6 +15,11 @@
   outline: none;
 }
 
+.scroll-view__viewport:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+  outline-offset: -2px;
+}
+
 .scroll-view__viewport::-webkit-scrollbar {
   display: none;
 }

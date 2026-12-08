@@ -1,4 +1,20 @@
 /* Schedule screen additions to the shared kit (mock `.ic`, native <dialog> rules). */
+[data-mx-page="orchestra-schedule"] .mx-card h3,
+[data-mx-page="orchestra-schedule"] .mx-card > p {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-schedule"] .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  gap: 6px;
+}
+[data-mx-page="orchestra-schedule"] :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .schedule-ic {
   inline-size: 16px;
   block-size: 16px;
@@ -19,15 +35,17 @@
 }
 .schedule-dialog form {
   display: flex;
-  max-block-size: calc(100vh - 66px);
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
   margin: 0;
 }
 .mx-card p.schedule-missed {
   color: var(--mx-bad);
 }
-/* The mock leaves the dialog close button on the UA focus ring. */
+/* Match the focus ring used by the other native editors. */
 .schedule-dialog .mx-dialog-head .mx-link:focus-visible {
-  outline: auto;
+  outline: 2px solid var(--mx-blue);
   outline-offset: 0;
 }
