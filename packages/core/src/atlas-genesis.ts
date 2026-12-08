@@ -21,11 +21,13 @@ const Configuration = Schema.Struct({
   executable: AbsolutePath,
   request: AbsolutePath,
 })
+type GenesisConfiguration = typeof Configuration.Type
+
 const ConfigurationRegistry = Schema.Struct({
   schema: Schema.Literal("orchestra-atlas-genesis-registry/v1"),
   projects: Schema.Array(Configuration).check(Schema.isMaxLength(64)),
 })
-const ConfigurationFile = Schema.Union(Configuration, ConfigurationRegistry)
+const ConfigurationFile = Schema.Union([Configuration, ConfigurationRegistry])
 
 const Generation = Schema.Struct({
   kind: Schema.Literal("generation"),
@@ -54,8 +56,8 @@ export const resolveAtlasGenesisConfiguration = Effect.fn("Atlas.genesisConfigur
   )
   const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))
   if (!requestedProject) return undefined
-  const configurations = "projects" in decoded ? decoded.projects : [decoded]
-  const resolved = yield* Effect.forEach(configurations, (configuration) =>
+  const configurations: ReadonlyArray<GenesisConfiguration> = "projects" in decoded ? decoded.projects : [decoded]
+  const resolved = yield* Effect.forEach(configurations, (configuration: GenesisConfiguration) =>
     Effect.promise(() => realpath(configuration.project)
       .then((configuredProject) => ({ configuredProject, configuration }))
       .catch(() => undefined)),
@@ -68,7 +70,7 @@ export const resolveAtlasGenesisConfiguration = Effect.fn("Atlas.genesisConfigur
 })
 
 const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
-  configuration: typeof Configuration.Type,
+  configuration: GenesisConfiguration,
   processes: AppProcess.Interface,
 ) {
   const executable = basename(configuration.executable)
