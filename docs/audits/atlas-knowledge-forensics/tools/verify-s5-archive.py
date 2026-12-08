@@ -14,6 +14,8 @@ from pathlib import Path
 
 PIN = "b9a94e462fe89d312be6c0a60cb444e922ae9745"
 BASELINE = "1cde2ff7a71bcf7aecb5d030917b577165135d38"
+PLATFORM = "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3"
+OMNI = "4dfbd1f9226effb0f95f4252135d6836a644ad61"
 ARCHIVE_HASH = "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b"
 stage = "arguments"
 
@@ -46,12 +48,14 @@ def safe(name):
 
 def main():
     global stage
-    need(len(sys.argv) == 5, "argument-count")
-    audit, source, baseline, receipt = map(lambda s: Path(s).resolve(), sys.argv[1:])
+    need(len(sys.argv) == 7, "argument-count")
+    audit, source, baseline, platform, omni, receipt = map(lambda s: Path(s).resolve(), sys.argv[1:])
     stage = "pin-check"
     need(not receipt.exists(), "receipt-exists")
     need(subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip() == PIN, "source-pin")
     need(subprocess.check_output(["git", "-C", str(baseline), "rev-parse", "HEAD"], text=True).strip() == BASELINE, "baseline-pin")
+    for root, expected in [(platform, PLATFORM), (omni, OMNI)]:
+        need(subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip() == expected, "donor-pin")
     inv = json.loads(read(audit / "inventory/s5-archive.json"))
     directory = json.loads(read(audit / "inventory/s5-archive-verified-through-112.json"))["centralDirectory"]
     need(inv["ref"] == PIN and inv["summary"]["archiveSha256"] == ARCHIVE_HASH, "inventory-pin")
@@ -158,8 +162,117 @@ def main():
                 result[name] = digest
         return result
 
-    tracked = [(baseline, BASELINE, tracked_blobs(baseline)), (source, PIN, tracked_blobs(source))]
+    tracked = [(baseline, BASELINE, tracked_blobs(baseline)), (source, PIN, tracked_blobs(source)), (platform, PLATFORM, tracked_blobs(platform)), (omni, OMNI, tracked_blobs(omni))]
+    tracked_by_revision = {revision: (root, blobs) for root, revision, blobs in tracked}
+    alternative = {}
+    old_archives = {}
+    predecessor_receipts = []
+    base_dir = posixpath.dirname(inv["archivePath"])
+
+    def tracked_read(revision, path):
+        need(safe(path), "historical-tracked-path")
+        root, blobs = tracked_by_revision[revision]
+        need(path in blobs, "historical-path-untracked")
+        raw = read(root / path)
+        need(blob(raw) == blobs[path], "historical-git-blob")
+        return raw
+
+    def add_material(label, raw):
+        need(label not in alternative, "duplicate-alternative-label")
+        alternative[label] = raw
+        archive_by_sha.setdefault(sha(raw), []).append(label)
+
+    stage = "predecessor-archives"
+    for folder, archive_hash, expected_count, expected_parts, expected_bytes in [
+        ("requalification-20261128", "ebcfcd6da825e42da21e87c54ff030f7e2c246bec3bbf85a0b45c262556db98a", 291, 52, 1235299),
+        ("requalification-delta-20261128", "7dd21c49e1e95bc9a8a96294dd9b3f00b2afc3fcb2a82b76de7db5c83066c3cf", 127, 45, 1066176)
+    ]:
+        raw_status = tracked_read(PIN, base_dir + "/" + folder + "/status.json")
+        old_status = json.loads(raw_status)
+        ar = old_status["archive"]
+        need(ar["sha256"] == archive_hash and ar["files"] == expected_count and len(ar["parts"]) == expected_parts and ar["bytes"] == expected_bytes, "predecessor-status")
+        old_parts = []
+        for i, part in enumerate(ar["parts"], 1):
+            need(part["file"] == f"bundle-{i:03d}.json", "predecessor-order")
+            raw = tracked_read(PIN, base_dir + "/" + folder + "/" + part["file"])
+            need(sha(raw) == part["encoded_sha256"], "predecessor-wrapper")
+            data = json.loads(raw)
+            decoded = base64.b64decode(data["data"], validate=True)
+            need(base64.b64encode(decoded).decode() == data["data"] and data["encoding"] == "base64", "predecessor-base64")
+            need(len(decoded) == data["bytes"] == part["decoded_bytes"] and sha(decoded) == data["sha256"] == part["decoded_sha256"], "predecessor-part-digest")
+            old_parts.append(decoded)
+        packed = b"".join(old_parts)
+        need(len(packed) == expected_bytes and sha(packed) == archive_hash, "predecessor-archive-digest")
+        old = {}
+        folded = set()
+        with zipfile.ZipFile(io.BytesIO(packed)) as z:
+            infos = z.infolist()
+            need(len(infos) == expected_count and sum(i.file_size for i in infos) <= 16 * 1024 * 1024, "predecessor-member-count-or-bound")
+            for info in infos:
+                name = info.filename
+                need(safe(name) and name not in old and name.casefold() not in folded and not info.is_dir(), "predecessor-member-name")
+                need(not (info.flag_bits & 1) and not stat.S_ISLNK(info.external_attr >> 16) and info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), "predecessor-member-type")
+                need(info.file_size <= 8 * 1024 * 1024, "predecessor-member-size")
+                h = struct.unpack_from("<I5H3I2H", packed, info.header_offset)
+                signature, version, flags, method, tm, dt, crc32, compressed, uncompressed, name_len, extra_len = h
+                start = info.header_offset + 30
+                need(signature == 0x04034b50 and flags == info.flag_bits and method == info.compress_type and packed[start:start+name_len].decode("utf-8" if flags & 0x800 else "cp437") == name, "predecessor-local-header")
+                need(start + name_len + extra_len + info.compress_size <= len(packed), "predecessor-local-range")
+                if not flags & 8:
+                    need(crc32 == info.CRC and compressed == info.compress_size and uncompressed == info.file_size, "predecessor-local-size")
+                raw = z.read(info)
+                need(len(raw) == info.file_size, "predecessor-inflated-size")
+                folded.add(name.casefold())
+                old[name] = raw
+                add_material(folder + ":" + name, raw)
+            need(z.testzip() is None, "predecessor-crc")
+        old_archives[folder] = old
+        predecessor_receipts.append({"folder": folder, "archiveSha256": archive_hash, "parts": expected_parts, "members": len(old), "bytes": len(packed), "memberReceipts": [{"name": n, "bytes": len(v), "sha256": sha(v)} for n, v in old.items()]})
+
+    stage = "partial-preparation-custody"
+    pm = json.loads(tracked_read(PIN, base_dir + "/partial-native-prepare-bundle.json"))
+    partial_rows = []
+    for index, part in enumerate(pm["parts"], 1):
+        need(part["path"] == f"partial-prepare-part-{index:02d}.json", "partial-part-order")
+        raw = tracked_read(PIN, base_dir + "/" + part["path"])
+        need(len(raw) == part["byte_length"] and sha(raw) == part["sha256"], "partial-part-digest")
+        obj = json.loads(raw)
+        need(obj["schema"] == "s5-partial-prepare-files/v1" and len(obj["files"]) == part["file_count"], "partial-part-count")
+        for name, file in obj["files"].items():
+            need(safe(name), "partial-member-path")
+            data = file["utf8"].encode("utf-8")
+            need(len(data) == file["bytes"] and sha(data) == file["sha256"], "partial-member-digest")
+            label = "partial:" + part["path"] + ":" + name
+            add_material(label, data)
+            partial_rows.append({"location": label, "bytes": len(data), "sha256": sha(data)})
+
+    stage = "catalog-donor-custody"
+    catalog = json.loads(tracked_read(PIN, base_dir + "/transport-reuse-catalog.json"))
+    donor_refs = [catalog["platform"]["manifest"], catalog["platform"]["public_review_summary"], catalog["omni"]["manifest"], catalog["omni"]["review_matrix"]]
+    donor_refs += [u["body"] for u in catalog["platform"]["verified_documentary_units"]]
+    donor_refs += [u["body"] for u in catalog["omni"]["paired_batches"]]
+    donor_rows = []
+    seen_donor = set()
+    for ref in donor_refs:
+        k = (ref["commit"], ref["path"])
+        if k in seen_donor:
+            continue
+        seen_donor.add(k)
+        raw = tracked_read(*k)
+        need(sha(raw) == ref["sha256"], "catalog-donor-digest")
+        label = "git:" + ref["commit"] + ":" + ref["path"]
+        add_material(label, raw)
+        donor_rows.append({"location": label, "sha256": sha(raw), "bytes": len(raw), "gitBlob": blob(raw)})
+    # CLI body is copied from the earlier pinned exact producer. The final branch
+    # contains the same tracked file, and the catalog pins the expected bytes.
+    cli = catalog["cli"]["body"]
+    cli_raw = tracked_read(PIN, cli["path"])
+    need(sha(cli_raw) == cli["sha256"], "catalog-cli-digest")
+    label = "git:" + PIN + ":" + cli["path"]
+    add_material(label, cli_raw)
+    donor_rows.append({"location": label, "sha256": sha(cli_raw), "bytes": len(cli_raw), "gitBlob": blob(cli_raw), "catalogOriginalRevision": cli["commit"]})
     cache = {}
+    stage = "selected-body-and-reference-census"
 
     def candidate_bytes(path):
         if path in cache:
@@ -168,6 +281,10 @@ def main():
         for name in ("corpus/" + path, path):
             if name in members:
                 found.append(("ARCHIVE_PATH", name, None, members[name]))
+        for folder, old in old_archives.items():
+            for name in ("corpus/" + path, path):
+                if name in old:
+                    found.append(("PREDECESSOR_ARCHIVE_PATH", folder + ":" + name, None, old[name]))
         for root, revision, blobs in tracked:
             wanted = blobs.get(path)
             f = root / path
@@ -186,9 +303,11 @@ def main():
         if exact:
             selected = exact[0]
             return selected[3], {"state": "EXACT_PATH", "location": selected[1], "kind": selected[0], "revision": selected[2], "otherPathCandidates": mismatch}
-        duplicates = [n for n in archive_by_sha.get(expected, []) if expected_bytes is None or len(members[n]) == expected_bytes]
+        def material(name):
+            return members[name] if name in members else alternative[name]
+        duplicates = [n for n in archive_by_sha.get(expected, []) if expected_bytes is None or len(material(n)) == expected_bytes]
         if duplicates:
-            return members[duplicates[0]], {"state": "EXACT_BYTES_OTHER_ARCHIVE_PATH", "locations": duplicates, "otherPathCandidates": mismatch}
+            return material(duplicates[0]), {"state": "EXACT_BYTES_OTHER_VERIFIED_PATH", "locations": duplicates, "otherPathCandidates": mismatch}
         return None, {"state": "MISSING_OR_DIVERGENT", "otherPathCandidates": mismatch}
 
     for art in artifacts:
@@ -217,7 +336,7 @@ def main():
         raw, disposition = resolve_exact(path, f["sha256"], f["bytes"])
         lock_receipts.append({"path": path, "sha256": f["sha256"], "bytes": f["bytes"], **disposition})
     def counts(rows):
-        return {key: sum(r["state"] == key for r in rows) for key in ("EXACT_PATH", "EXACT_BYTES_OTHER_ARCHIVE_PATH", "MISSING_OR_DIVERGENT")}
+        return {key: sum(r["state"] == key for r in rows) for key in ("EXACT_PATH", "EXACT_BYTES_OTHER_VERIFIED_PATH", "MISSING_OR_DIVERGENT")}
     body_counts = counts(bodies)
     reference_counts = counts(references)
     lock_counts = counts(lock_receipts)
@@ -233,16 +352,16 @@ def main():
         "candidateId": prepared["candidate_id"], "transportSha256": sha(transport_raw),
         "preparedSha256": sha(prepared_raw), "observations": len(candidate["observations"]),
         "restorationLockEntries": len(lock_files), "restorationLockCustody": lock_counts,
-        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references),
+        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references), "predecessorArchives": [{"folder": x["folder"], "members": x["members"], "parts": x["parts"], "archiveSha256": x["archiveSha256"]} for x in predecessor_receipts], "partialPreparationMembers": len(partial_rows), "catalogDonorFiles": len(donor_rows),
         "sourceCoverageCounts": coverage_counts, "sourceReferenceOccurrences": len(source_refs),
         "uniqueSourcePaths": len({x["path"] for x in source_refs}), "modelCalls": 0, "activated": False,
         "memberReceipts": metadata, "bodyReceipts": bodies, "referenceReceipts": references,
-        "sourceReferences": source_refs, "sourceCoverage": coverage, "restorationLockReceipts": lock_receipts
+        "sourceReferences": source_refs, "sourceCoverage": coverage, "restorationLockReceipts": lock_receipts, "predecessorArchiveReceipts": predecessor_receipts, "partialPreparationReceipts": partial_rows, "catalogDonorReceipts": donor_rows
     }
     with receipt.open("x", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    summary = {k: v for k, v in result.items() if k not in ("memberReceipts", "bodyReceipts", "referenceReceipts", "sourceReferences", "sourceCoverage", "restorationLockReceipts")}
+    summary = {k: v for k, v in result.items() if k not in ("memberReceipts", "bodyReceipts", "referenceReceipts", "sourceReferences", "sourceCoverage", "restorationLockReceipts", "predecessorArchiveReceipts", "partialPreparationReceipts", "catalogDonorReceipts")}
     print("ATLAS_FORENSICS_S5=" + json.dumps(summary, separators=(",", ":")))
     if not body_complete or lock_matched != 82:
         print("ATLAS_FORENSICS_S5_GAPS=" + json.dumps([b for b in bodies if b["state"] == "MISSING_OR_DIVERGENT" or not b["restorationLockMatch"]], separators=(",", ":")))
