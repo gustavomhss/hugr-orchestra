@@ -1,0 +1,92 @@
+{
+  "run_id": 47962118992,
+  "job_id": 147126868818,
+  "commit": "bc805fa35e32931b7f72b17b4864c864bf81fc70",
+  "artifact_id": 16122663761,
+  "summary": {
+    "status": "PARTIAL_HISTORICAL_ARCHIVE_CUSTODY",
+    "sourceRef": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+    "baselineRef": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "archiveBytes": 2679664,
+    "archiveSha256": "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b",
+    "parts": 112,
+    "members": 300,
+    "uncompressedBytes": 9517376,
+    "selectedBodies": 82,
+    "selectedBodyBytes": 2492024,
+    "selectedBodyCustody": {
+      "EXACT_PATH": 70,
+      "EXACT_BYTES_OTHER_VERIFIED_PATH": 10,
+      "MISSING_OR_DIVERGENT": 2
+    },
+    "selectedBodyRestorationLockMatches": 82,
+    "candidateId": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+    "transportSha256": "e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c",
+    "preparedSha256": "e2075a6af05e687f9a48f1567cb107ed938d52f34038ebae96c763be391824ca",
+    "observations": 983,
+    "restorationLockEntries": 1279,
+    "restorationLockCustody": {
+      "EXACT_PATH": 1258,
+      "EXACT_BYTES_OTHER_VERIFIED_PATH": 10,
+      "MISSING_OR_DIVERGENT": 11
+    },
+    "referenceOccurrences": 608,
+    "referenceCustody": {
+      "EXACT_PATH": 598,
+      "EXACT_BYTES_OTHER_VERIFIED_PATH": 0,
+      "MISSING_OR_DIVERGENT": 10
+    },
+    "referenceCommitProvenanceVerified": 0,
+    "predecessorArchives": [
+      {
+        "folder": "requalification-20261128",
+        "members": 291,
+        "parts": 52,
+        "archiveSha256": "ebcfcd6da825e42da21e87c54ff030f7e2c246bec3bbf85a0b45c262556db98a"
+      },
+      {
+        "folder": "requalification-delta-20261128",
+        "members": 127,
+        "parts": 45,
+        "archiveSha256": "7dd21c49e1e95bc9a8a96294dd9b3f00b2afc3fcb2a82b76de7db5c83066c3cf"
+      }
+    ],
+    "partialPreparationMembers": 42,
+    "catalogDonorFiles": 39,
+    "sourceCoverageCounts": {
+      "CLI": 162,
+      "OMNI": 393,
+      "PLATFORM": 339
+    },
+    "sourceReferenceOccurrences": 1362,
+    "uniqueSourcePaths": 903,
+    "modelCalls": 0,
+    "activated": false
+  },
+  "gaps": [
+    {
+      "key": "s5.platform.hosted-ci.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-platform-hosted-ci.body",
+      "layer": 1,
+      "bytes": 8906,
+      "sha256": "da627ec51b6c561bafe7b570557cb2b8eef67d47dab0576766ecfbb90f01543b",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform.rules-deps-safety.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-platform-rules-deps-safety.body",
+      "layer": 1,
+      "bytes": 11264,
+      "sha256": "3992fc1fe31b490469a21c450e1a0a17416fdec3f7272afee1afd3363b714d86",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    }
+  ]
+}
