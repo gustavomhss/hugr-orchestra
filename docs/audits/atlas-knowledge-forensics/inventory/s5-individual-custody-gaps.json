@@ -1,0 +1,953 @@
+{
+  "workflowRun": 47961473992,
+  "jobId": 147124675175,
+  "workflowHead": "339db042e8d09218000ce6cdb4b0c56cde4cc452",
+  "runConclusion": "failure",
+  "nativeMiningStep": "success",
+  "s5Step": "failure",
+  "sanitizedArtifactId": 16123589069,
+  "source": "Exact CI summary and full gap line, no model content",
+  "proof": {
+    "status": "PARTIAL_HISTORICAL_ARCHIVE_CUSTODY",
+    "sourceRef": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+    "baselineRef": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "archiveBytes": 2679664,
+    "archiveSha256": "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b",
+    "parts": 112,
+    "members": 300,
+    "uncompressedBytes": 9517376,
+    "selectedBodies": 82,
+    "selectedBodyBytes": 2492024,
+    "selectedBodyCustody": {
+      "EXACT_PATH": 26,
+      "EXACT_BYTES_OTHER_ARCHIVE_PATH": 0,
+      "MISSING_OR_DIVERGENT": 56
+    },
+    "selectedBodyRestorationLockMatches": 82,
+    "candidateId": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+    "transportSha256": "e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c",
+    "preparedSha256": "e2075a6af05e687f9a48f1567cb107ed938d52f34038ebae96c763be391824ca",
+    "observations": 983,
+    "restorationLockEntries": 1279,
+    "restorationLockCustody": {
+      "EXACT_PATH": 1052,
+      "EXACT_BYTES_OTHER_ARCHIVE_PATH": 1,
+      "MISSING_OR_DIVERGENT": 226
+    },
+    "referenceOccurrences": 608,
+    "referenceCustody": {
+      "EXACT_PATH": 87,
+      "EXACT_BYTES_OTHER_ARCHIVE_PATH": 1,
+      "MISSING_OR_DIVERGENT": 520
+    },
+    "referenceCommitProvenanceVerified": 0,
+    "sourceCoverageCounts": {
+      "CLI": 162,
+      "OMNI": 393,
+      "PLATFORM": 339
+    },
+    "sourceReferenceOccurrences": 1362,
+    "uniqueSourcePaths": 903,
+    "modelCalls": 0,
+    "activated": false
+  },
+  "missingBodyBytes": 1388411,
+  "gaps": [
+    {
+      "key": "omni393.core.records-01",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-01.body",
+      "layer": 1,
+      "bytes": 21914,
+      "sha256": "88d3b68a0f9744b2351d7930c5e4cdfe0b7db86d6c8a2d7a2597a0f8c18aac34",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-02",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-02.body",
+      "layer": 1,
+      "bytes": 26792,
+      "sha256": "8c6515b455eba0637b66a6999c83c7c80b2a0624720680034e62d5b450c2f913",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-03",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-03.body",
+      "layer": 1,
+      "bytes": 26992,
+      "sha256": "8ab72d5a47eeac42eaca7bfc0b2a43af3d4a466c07f90fd35c71048f299f6b4e",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-04",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-04.body",
+      "layer": 1,
+      "bytes": 44635,
+      "sha256": "755803f84794922bcbeab91ab1fc9535b78eac04c4b0ab86bcf277b96114e819",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-05",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-05.body",
+      "layer": 1,
+      "bytes": 24363,
+      "sha256": "2e1caa9eab8be2675a8090c14bf4ebf37443d63bdb957c56ece2ffacdcd2a0d4",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-06",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-06.body",
+      "layer": 1,
+      "bytes": 43456,
+      "sha256": "875f5ca4644377acdfa957bd48562d58fbdcd1020b73966f423fb4fc67204752",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-07",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-07.body",
+      "layer": 1,
+      "bytes": 44585,
+      "sha256": "1ea62bd5a74a8e5230ac3c1d0ac7478c03f8bb22bdf0d7f11dbc5e3be2e94c25",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-08",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-08.body",
+      "layer": 1,
+      "bytes": 44509,
+      "sha256": "71a5233928ea5aa4eadd749a55b40510e83c881629eb004edcee24034b0b940c",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-09",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni393-core-records-09.body",
+      "layer": 1,
+      "bytes": 42813,
+      "sha256": "53e546b5c1a628577bbaa136a4c2349f084668afd371318138cc4f0f0bd7fdc6",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.nix.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-nix-source-l1.body",
+      "layer": 1,
+      "bytes": 6806,
+      "sha256": "5f279fae491ba63e353d1aed1fa6a5c78937984afccbde3ee0c3fc74f54efbf6",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform.hosted-ci.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-platform-hosted-ci.body",
+      "layer": 1,
+      "bytes": 8906,
+      "sha256": "da627ec51b6c561bafe7b570557cb2b8eef67d47dab0576766ecfbb90f01543b",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform.rules-deps-safety.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-platform-rules-deps-safety.body",
+      "layer": 1,
+      "bytes": 11264,
+      "sha256": "3992fc1fe31b490469a21c450e1a0a17416fdec3f7272afee1afd3363b714d86",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.cli.source-l1.adopted",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/s5-cli-wave03.body",
+      "layer": 1,
+      "bytes": 14317,
+      "sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform-workspace.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/platform-workspace-paired.body",
+      "layer": 1,
+      "bytes": 8304,
+      "sha256": "77a1a3ade9810fe029ce02e48162c1aaa0349a9ccba2c9f8447c186ac8a82b03",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform-rules-ci-tests.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/platform-rules-ci-tests-paired.body",
+      "layer": 1,
+      "bytes": 11053,
+      "sha256": "1fa6e1bba3bf08a59deead667191db8930fc3803849df6236f32bbdceb576ae0",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform-guard-policy.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/platform-guard-policy-paired.body",
+      "layer": 1,
+      "bytes": 7412,
+      "sha256": "9d55d27e9fd217ca17cb04ad297fed8badd51e4d6b56c9f0ef48b357e92c0efb",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "s5.platform-guard-engine.source-l1",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/platform-guard-engine-v3.body",
+      "layer": 1,
+      "bytes": 6522,
+      "sha256": "9fbb5c1847d04eb844734aee2d832923e1b0848373722da1d0fe9f34169df4c4",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:manifest",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-manifest.body",
+      "layer": 1,
+      "bytes": 72487,
+      "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:a-01",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-a-01.body",
+      "layer": 2,
+      "bytes": 11752,
+      "sha256": "9ba73c99cdc6c0c05e5cac895320a463d9468b7e4d778ef81486dfd8b83f656e",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:a-02",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-a-02.body",
+      "layer": 2,
+      "bytes": 15164,
+      "sha256": "49417c5c197630418170ec3bf46d3e39aac2d6104ba1b9f5a756c7038cab179b",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:a-03",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-a-03.body",
+      "layer": 2,
+      "bytes": 11786,
+      "sha256": "690a9b65eae04a4cba640384e5c699c0654472c057f854622feb7148168d42aa",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:a-04",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-a-04.body",
+      "layer": 2,
+      "bytes": 13244,
+      "sha256": "ce0b80571ed5985df188996f604dfb5fe8cea91e128fe1c6fa9257fc0f8c271d",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:a-05",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-a-05.body",
+      "layer": 2,
+      "bytes": 14098,
+      "sha256": "09a1ad18a45f4c4d23f7c03d05839cd48860f98370af6e6624fd2ec0df771993",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:a-06",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-a-06.body",
+      "layer": 2,
+      "bytes": 11721,
+      "sha256": "da137d618577bc50764ce6a168bf9c05ae03f5bfbcd3836b90acaa3d3db1f079",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-01",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-01.body",
+      "layer": 2,
+      "bytes": 16465,
+      "sha256": "5764f08a06d60c22db605de956a09afab1786af86e126d81be4fc81496d7f1a5",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-02",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-02.body",
+      "layer": 2,
+      "bytes": 19564,
+      "sha256": "f37a19f2ad44d31ac325a9d61cb0b383564bf743f3d530b5b30661dc5d2f076f",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-03",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-03.body",
+      "layer": 2,
+      "bytes": 22051,
+      "sha256": "da129131222a1f111877c1c9eedc8ce130c9373d4f5251b4075f8d35281005d4",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-04",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-04.body",
+      "layer": 2,
+      "bytes": 20052,
+      "sha256": "3ff6b3065e3e73a7500ecd60781ac8bee401dcd898c106183d7a596f6faf1429",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-05",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-05.body",
+      "layer": 2,
+      "bytes": 14622,
+      "sha256": "b64091ecd3f1a90507a46ebb3d6597d6a7f88695ca42ea8b69b3f171cc9b1246",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-06",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-06.body",
+      "layer": 2,
+      "bytes": 14318,
+      "sha256": "08b1000e5f8222e36200858ebc42d7217c07f0e0c38423af4ff4c96ede0a2311",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:b-07",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-b-07.body",
+      "layer": 2,
+      "bytes": 17165,
+      "sha256": "5737f501719e35a5cf4149c5fbdd41cd9e547fd3c7a6feaaedb678960d0392da",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-01",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-01.body",
+      "layer": 2,
+      "bytes": 16779,
+      "sha256": "41b285b84fbbf72693cbeb0784f70352636ec6f55bf952be4d5693edae9f3048",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-02",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-02.body",
+      "layer": 2,
+      "bytes": 21932,
+      "sha256": "655e1baa50f43e5ede9a134f4107f39eab8e72fadacee30e2aa3ad1037513bc7",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-03",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-03.body",
+      "layer": 2,
+      "bytes": 21393,
+      "sha256": "ba2d13b34111d4b32922c3177e80032c9d39e274d19634015a7e4455b1cfdd30",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-04",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-04.body",
+      "layer": 2,
+      "bytes": 16921,
+      "sha256": "87458bdd131efcec6e3f0fdc2d7bc7fdeafb00aa9222abd305f5f5049efbebc8",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-05",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-05.body",
+      "layer": 2,
+      "bytes": 19835,
+      "sha256": "3595ff75ad69dc68897e40852d68b7eee70422f847818f32235a1042bbe2ecf2",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-06",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-06.body",
+      "layer": 2,
+      "bytes": 20149,
+      "sha256": "aab4cb35b78d3c48673aed5ccfb7a0f55df8cc6512ecf2762efb53463f96e88a",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-07",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-07.body",
+      "layer": 2,
+      "bytes": 28454,
+      "sha256": "35ccb181c5167dd2d093f43ed7a5cdeee221a17981d24e88ad59cb980cd50bf4",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:c-08",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-c-08.body",
+      "layer": 2,
+      "bytes": 29025,
+      "sha256": "32bfe540290c320d5761b1535c5cb8f02adcdce57467f7bdff64f26d4e96747c",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:relations",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-relations.body",
+      "layer": 3,
+      "bytes": 16935,
+      "sha256": "61901fbd8504aa98215999cd35dbfde64f31c68e950db894c23e05fd48a343e4",
+      "validity": "supported",
+      "buildDependencies": [
+        {
+          "key": "platform200:manifest",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-04",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-05",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-06",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-04",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-05",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-06",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-07",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-04",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-05",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-06",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-07",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-08",
+          "same_package": true
+        }
+      ],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:ownership",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-ownership.body",
+      "layer": 4,
+      "bytes": 9280,
+      "sha256": "b89ea2748dfe188f2fc8e81ae065ac9104c15853c1ca6cd01c68687c8a8f26e9",
+      "validity": "supported",
+      "buildDependencies": [
+        {
+          "key": "platform200:manifest",
+          "same_package": true
+        },
+        {
+          "key": "platform200:relations",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-01",
+          "same_package": true
+        }
+      ],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:maintenance",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-maintenance.body",
+      "layer": 4,
+      "bytes": 9810,
+      "sha256": "c622e3fb0406c66e8ce57ed33f9cd683acd501f2044ca6683388759860365c91",
+      "validity": "supported",
+      "buildDependencies": [
+        {
+          "key": "platform200:manifest",
+          "same_package": true
+        },
+        {
+          "key": "platform200:relations",
+          "same_package": true
+        }
+      ],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "platform200:entry",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/p200-preview-platform200-entry.body",
+      "layer": 4,
+      "bytes": 7441,
+      "sha256": "9d4f47bf4e55ed09cd4669a93fcff794f0c75430017ff12e3a22409da70375b0",
+      "validity": "supported",
+      "buildDependencies": [
+        {
+          "key": "platform200:manifest",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-04",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-05",
+          "same_package": true
+        },
+        {
+          "key": "platform200:a-06",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-04",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-05",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-06",
+          "same_package": true
+        },
+        {
+          "key": "platform200:b-07",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-01",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-02",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-03",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-04",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-05",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-06",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-07",
+          "same_package": true
+        },
+        {
+          "key": "platform200:c-08",
+          "same_package": true
+        },
+        {
+          "key": "platform200:relations",
+          "same_package": true
+        },
+        {
+          "key": "platform200:ownership",
+          "same_package": true
+        },
+        {
+          "key": "platform200:maintenance",
+          "same_package": true
+        }
+      ],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-10",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c10-requalified.body",
+      "layer": 1,
+      "bytes": 15108,
+      "sha256": "816ac497d4b973b82464f729a269f07c467e68bc868a8e018025852ecf340e6e",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-11",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c11-requalified.body",
+      "layer": 1,
+      "bytes": 43659,
+      "sha256": "ce1d0e756f05e8b577685d87921b77cd438d2ab80a051a033940c6e4dc6316d7",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-12",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c12-requalified.body",
+      "layer": 1,
+      "bytes": 35904,
+      "sha256": "6ce653a309863061e02c5e237cea912f9691a70ac9246386a91c3b2c2fe6f295",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.surface.records-04",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c22-requalified.body",
+      "layer": 1,
+      "bytes": 87816,
+      "sha256": "7fc0069c42671bd8c3d6f09fdd587970aaac9b294be9acac19ff30989f0f0a7e",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.validation.records-04",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c32-requalified.body",
+      "layer": 1,
+      "bytes": 21911,
+      "sha256": "ad3cbc5367ee02d294df6fdc7bbc563b980935ae7052dcab5d13aaf7b3255ea6",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-14",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c14-requalified.body",
+      "layer": 1,
+      "bytes": 24759,
+      "sha256": "49a1af8e737ce66f7f37490a03998f48a0110c582d02a78bcba51f59387818a9",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-15",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c15-requalified.body",
+      "layer": 1,
+      "bytes": 51618,
+      "sha256": "f5d7e37cc57affd635ca40d6233ae81b7c5aa9feeca23534f5ecae993d048e45",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-16",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c16-requalified.body",
+      "layer": 1,
+      "bytes": 26108,
+      "sha256": "a74a6da56ebd74bfa859653bc0b5755cdf7fd3513054faf99ffe1a05d25ad0a1",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.surface.records-08",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c26-delta.body",
+      "layer": 1,
+      "bytes": 64388,
+      "sha256": "f78048540eb87979cdbb2308e8f0aacd35a041bd70091864ad88ff72d1925459",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.surface.records-10",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c28-delta.body",
+      "layer": 1,
+      "bytes": 16866,
+      "sha256": "0fcff69df37e6e4e88212cfb2a7aa5dde663731341bfb724ef833a43b327ff55",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.core.records-13",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c13-requalified.body",
+      "layer": 1,
+      "bytes": 45204,
+      "sha256": "733d9a8b7b097715214b70d4e38a9e96f6ff160cf56d79ea0eb9a9347c6005ee",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.validation.records-08",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c36-requalified.body",
+      "layer": 1,
+      "bytes": 36928,
+      "sha256": "f61814e58448e18a355ddb2e503edcb53e82aaaff538feaafc9e97daabccbea3",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    },
+    {
+      "key": "omni393.surface.records-01",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/combined-partial/bodies/omni-c19-requalified.body",
+      "layer": 1,
+      "bytes": 31056,
+      "sha256": "7df63f9701cdd24020420b85ff0a5b60e757bb719dfb2e08b0548d6ea9fa8842",
+      "validity": "supported",
+      "buildDependencies": [],
+      "restorationLockMatch": true,
+      "state": "MISSING_OR_DIVERGENT",
+      "otherPathCandidates": []
+    }
+  ]
+}
