@@ -11,6 +11,7 @@ import { SkillV2 } from "@orchestra/core/skill"
 import { SkillDiscovery } from "@orchestra/core/skill/discovery"
 import { PlaybookContent } from "../src/playbook-content"
 import { SeatSkillRoot } from "../src/seat-skill-root"
+import { SeatSkillContent } from "../src/seat-skill-content"
 import { Seats } from "../src/seats"
 import { MaestroSeatsV2 } from "../src/v2/seats"
 import { MaestroSkillSourcesV2 } from "../src/v2/skill-sources"
@@ -93,20 +94,41 @@ test("every seat lists and loads its own skill tree, and no other agent sees it"
     ),
   )
   const byName = new Map(list.map((skill) => [skill.name, skill]))
-  const owned = Object.values(Seats.all).filter((seat) => seat.skills.length > 0)
-  expect(owned.map((seat) => seat.id)).toEqual(expect.arrayContaining(["backend", "archie", "jimmy"]))
-  for (const seat of owned) {
-    for (const name of seat.skills)
-      expect(byName.get(name)?.location).toBe(
-        AbsolutePath.make(
-          path.join(name.startsWith("team-") ? SeatSkillRoot.shared! : SeatSkillRoot.roots[seat.id], name, "SKILL.md"),
-        ),
-      )
-    const names = SkillV2.available(list, agent(seat.id)).map((skill) => skill.name)
-    expect(names).toEqual(expect.arrayContaining([...seat.skills]))
-    for (const other of owned.filter((item) => item.id !== seat.id))
-      for (const name of other.skills.filter((skill) => !seat.skills.includes(skill))) expect(names).not.toContain(name)
+  const inventories = await Promise.all([
+    ...Object.values(Seats.all).filter((seat) => seat.skills.length > 0).map(async (seat) => ({
+      root: SeatSkillRoot.roots[seat.id],
+      files: await SeatSkillContent.read(seat.id, SeatSkillRoot.roots[seat.id], seat.skills),
+    })),
+    ...(SeatSkillRoot.shared ? [{
+      root: SeatSkillRoot.shared,
+      files: await SeatSkillContent.read("team", SeatSkillRoot.shared, Seats.shared()),
+    }] : []),
+  ])
+  const nodes = inventories.flatMap(({ root, files }) => Object.keys(files)
+    .filter((file) => file.endsWith("/SKILL.md"))
+    .map((file) => ({
+      name: file.slice(0, -"/SKILL.md".length).replaceAll("/", "-"),
+      location: path.join(root, file),
+    })))
+  expect(new Set(nodes.map((node) => node.name)).size).toBe(nodes.length)
+  expect(Object.values(Seats.all).filter((seat) => seat.skills.length > 0).map((seat) => seat.id))
+    .toEqual(expect.arrayContaining(["backend", "archie", "jimmy", "lucy"]))
+  for (const node of nodes) {
+    const actual = byName.get(node.name)
+    expect(actual?.location).toBe(AbsolutePath.make(node.location))
+    if (!actual) throw new Error(`Missing packaged skill: ${node.name}`)
+    expect(actual.content.trim()).not.toBe("")
+    expect(SkillV2.children(list, actual).map((child) => child.name).sort()).toEqual(nodes
+      .filter((candidate) => path.dirname(path.dirname(candidate.location)) === path.dirname(node.location))
+      .map((candidate) => candidate.name).sort())
   }
-  const maestro = SkillV2.available(list, agent("maestro")).map((skill) => skill.name)
-  for (const seat of owned) for (const name of seat.skills) expect(maestro).not.toContain(name)
+  const packagedNames = new Set(nodes.map((node) => node.name))
+  for (const id of [...Object.keys(Seats.all), "maestro", "general"]) {
+    const roots = Seats.find(id)?.skills ?? []
+    const expected = nodes.filter((node) => roots.some((root) => node.name === root || node.name.startsWith(root + "-")))
+    const available = SkillV2.available(list, agent(id)).filter((skill) => packagedNames.has(skill.name))
+    expect(available.map((skill) => skill.name).sort()).toEqual(expected.map((node) => node.name).sort())
+    expect(available.filter((skill) => !SkillV2.nested(list, skill)).map((skill) => skill.name).sort())
+      .toEqual([...roots].sort())
+  }
 })
