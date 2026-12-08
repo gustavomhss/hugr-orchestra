@@ -1,12 +1,13 @@
 export * as CredentialCipher from "./cipher"
 
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto"
-import { closeSync, constants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs"
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto"
+import { closeSync, constants, existsSync, fstatSync, fsyncSync, linkSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, realpathSync, unlinkSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Context, Effect, Layer, Option } from "effect"
 import { makeGlobalNode } from "../effect/app-node"
 import { Flag } from "../flag/flag"
 import { CredentialKeychain } from "./keychain"
+import { Flock } from "../util/flock"
 
 /**
  * Secrets at rest (stored credentials, MCP OAuth tokens) are sealed with AES-256-GCM under one 32-byte data key.
@@ -14,7 +15,7 @@ import { CredentialKeychain } from "./keychain"
  * `enc:v1:` plus base64 of iv, auth tag and ciphertext, so plaintext written before encryption stays readable.
  *
  * The key is process-wide state because the credential column seals and opens synchronously inside drizzle's row
- * mapping. The layer loads it; without the layer only ORCHESTRA_CREDENTIAL_KEY_FILE can supply it.
+ * mapping. The layer initializes it; the synchronous override only opens an already provisioned file.
  */
 export const PREFIX = "enc:v1:"
 const KEYCHAIN = { service: "ai.hugr.orchestra", name: "credential-key" }
@@ -59,8 +60,7 @@ function load() {
   return Effect.gen(function* () {
     const file = Flag.ORCHESTRA_CREDENTIAL_KEY_FILE
     if (file) {
-      yield* Effect.promise(() => refuseNewKey(file))
-      return [loadFileKey(file)]
+      return [yield* initializeFileKey(file).pipe(Effect.orDie)]
     }
     const { Global } = yield* Effect.promise(() => import("../global"))
     const fallback = path.join(Global.Path.data, "credential.key")
@@ -68,13 +68,15 @@ function load() {
       Effect.timeout("10 seconds"),
       Effect.option,
     )
-    if (Option.isSome(keychain)) return [keychain.value, ...(existsSync(fallback) ? [loadFileKey(fallback)] : [])]
+    if (Option.isSome(keychain)) {
+      const existing = existsSync(fallback) ? [yield* initializeFileKey(fallback, false).pipe(Effect.orDie)] : []
+      return [keychain.value, ...existing]
+    }
     yield* Effect.logWarning(
       "OS keychain unavailable: stored credentials are encrypted with a key file in the data directory, which is weaker",
       { path: fallback },
     )
-    yield* Effect.promise(() => refuseNewKey(fallback))
-    return [loadFileKey(fallback)]
+    return [yield* initializeFileKey(fallback).pipe(Effect.orDie)]
   })
 }
 
@@ -134,16 +136,69 @@ async function keychainKey(fallback: string, signal: AbortSignal) {
   })
 }
 
-export function loadFileKey(file: string) {
-  if (!existsSync(file)) {
-    mkdirSync(path.dirname(file), { recursive: true })
-    // "wx" never replaces a key another process created first.
-    try {
-      writeFileSync(file, randomBytes(32).toString("base64"), { mode: 0o600, flag: "wx" })
-    } catch (error) {
-      if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error
+/** Serialize initializers with the existing crash-released OS lease; publish complete bytes without overwriting a winner. */
+export const initializeFileKey = (requested: string, create = true) => Effect.scoped(Effect.gen(function* () {
+  const directory = yield* Effect.try(() => {
+    const parent = path.dirname(path.resolve(requested))
+    if (create) mkdirSync(parent, { recursive: true, mode: 0o700 })
+    const canonical = realpathSync(parent)
+    const info = lstatSync(canonical)
+    if (!info.isDirectory() || (process.platform !== "win32" && (info.uid !== process.getuid?.() || (info.mode & 0o022) !== 0)))
+      throw new Error("Credential key directory must be owned by your user and not writable by group or others")
+    return canonical
+  })
+  const file = path.join(directory, path.basename(requested))
+  const locks = path.join(directory, ".credential-key-locks")
+  yield* Effect.try(() => {
+    mkdirSync(locks, { recursive: true, mode: 0o700 })
+    const info = lstatSync(locks)
+    if (!info.isDirectory() || (process.platform !== "win32" && (info.uid !== process.getuid?.() || (info.mode & 0o077) !== 0)))
+      throw new Error("Credential key lock directory must be private")
+  })
+  const identity = createHash("sha256").update(path.basename(file)).digest("hex")
+  yield* Flock.exclusive(`credential-file:${identity}`, { dir: locks, timeoutMs: 10_000 })
+  const staged = path.join(locks, `${identity}.pending`)
+  // Refuse to mint or discard an unpublished recovery candidate when sealed data has lost its key.
+  if (create) yield* Effect.tryPromise(() => refuseNewKey(file))
+  return yield* Effect.try(() => {
+    const previous = present(staged)
+    if (previous) {
+      const destination = present(file)
+      const own = previous.isFile() && (process.platform === "win32" ||
+        (previous.uid === process.getuid?.() && (previous.mode & 0o077) === 0))
+      const published = destination?.isFile() && destination.dev === previous.dev && destination.ino === previous.ino
+      if (!own || (previous.nlink !== 1 && !(published && previous.nlink === 2)))
+        throw new Error("Credential key staging file is not private or has unexpected links")
+      // A crash after link but before unlink leaves this exact alias; remove only the private staging name.
+      unlinkSync(staged)
     }
+    if (!present(file) && create) {
+      const descriptor = openSync(staged, "wx", 0o600)
+      try {
+        writeFileSync(descriptor, randomBytes(32).toString("base64"))
+        fsyncSync(descriptor)
+      } finally { closeSync(descriptor) }
+      try {
+        // Hard-link publication is atomic and cannot replace an existing file, even from an older initializer.
+        linkSync(staged, file)
+      } catch (error) {
+        if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error
+      } finally { unlinkSync(staged) }
+    }
+    return loadFileKey(file)
+  })
+}))
+
+function present(file: string) {
+  try { return lstatSync(file) }
+  catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+    throw error
   }
+}
+
+/** Synchronous consumers never initialize a missing key. */
+export function loadFileKey(file: string) {
   const before = lstatSync(file)
   if (!before.isFile()) throw new Error("Credential key must be a regular file, not a link or special file")
   // Validate the opened descriptor, not just the path. Nonblocking open also prevents a raced FIFO from hanging startup.
@@ -170,8 +225,11 @@ export function loadFileKey(file: string) {
 }
 
 function decodeKey(text: string) {
-  const key = Buffer.from(text.trim(), "base64")
+  const encoded = text.trim()
+  const key = Buffer.from(encoded, "base64")
   if (key.length !== 32) throw new Error("The credential key is not 32 bytes")
+  if (encoded !== key.toString("base64") && encoded !== key.toString("base64").replace(/=+$/, ""))
+    throw new Error("The credential key has invalid base64 encoding")
   return key
 }
 
