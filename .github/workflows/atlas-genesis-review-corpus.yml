@@ -26,6 +26,7 @@ jobs:
             1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db \
             b9a94e462fe89d312be6c0a60cb444e922ae9745 \
             e672b857497582b1317efa6ee92141144b886ee1 \
+            072c86ba0f265729d7b17acd430872b40b25c8e7 \
             0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3 \
             8fecb6f8c7b55bf2da3a85c4c10f8a8de77d9534
       - name: Collect review material only

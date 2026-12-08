@@ -32,6 +32,9 @@ vectors=load(DEV,ROOT+"/integration/delta-20261129/native-binding-vectors.json")
 expected={lane:{e["key"]:e["result"] for e in next(r for r in vectors["candidates"] if r["id"]==lane+"-base")["entries"]} for lane in ("S2","S4","S5")}
 records={lane:{} for lane in COUNTS}
 problems=[]
+s5_archives=[]
+archive_bodies={}
+archive_inventory=[]
 def current_refs(refs):
     result=[]
     for r in refs:
@@ -64,7 +67,7 @@ def add(lane, spec, raw, provenance, kind="PACKAGE_BODY"):
 def package(lane,path,raw,reader,provenance):
     try: p=json.loads(raw)
     except (ValueError,TypeError): return
-    if p.get("schema")!="genesis-native-package/v1" or not isinstance(p.get("artifacts"),list): return
+    if not isinstance(p,dict) or p.get("schema")!="genesis-native-package/v1" or not isinstance(p.get("artifacts"),list): return
     if lane not in expected and len(p["artifacts"])!=COUNTS[lane]: return
     parent=str(pathlib.PurePosixPath(path).parent)
     for spec in p["artifacts"]:
@@ -72,7 +75,11 @@ def package(lane,path,raw,reader,provenance):
         rel=body.get("path")
         if not isinstance(rel,str) or not valid_path(rel): continue
         rawbody=reader(str(pathlib.PurePosixPath(parent,rel)))
-        if rawbody is not None: add(lane,spec,rawbody,provenance+"#"+rel)
+        if rawbody is not None and sha(rawbody)==body.get("sha256"):
+            add(lane,spec,rawbody,provenance+"#"+rel)
+        elif lane=="S5" and body.get("sha256") in archive_bodies:
+            rawbody, origin=archive_bodies[body["sha256"]]
+            add(lane,spec,rawbody,provenance+"#"+rel+"; body="+origin)
 def archive(lane, raw, provenance):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         names={x.filename for x in z.infolist() if not x.is_dir() and valid_path(x.filename) and x.file_size<=8*1024*1024}
@@ -101,7 +108,10 @@ def parts_archive(lane,ref,folder,status):
         chunks.append(raw)
     raw=b"".join(chunks)
     if sha(raw)!=meta["sha256"] or len(raw)!=meta["bytes"]: raise RuntimeError("archive mismatch "+folder)
-    archive(lane,raw,ref+":"+folder)
+    if lane=="S5":
+        s5_archives.append((raw,ref+":"+folder))
+    else:
+        archive(lane,raw,ref+":"+folder)
 # Finite known source set, no Git history search.
 sources={
     "S1":ROOT+"/s1/native-package-final-o7.json",
@@ -117,10 +127,33 @@ except Exception as e: problems.append({"lane":"S2","error":str(e)})
 for folder, status, ref in [
     ("s5-atlas-validation-20261129","status.json",PINS["S5"]),
     ("requalification-delta-20261128","status.json","e672b857497582b1317efa6ee92141144b886ee1"),
+    ("requalification-20261128","status.json","072c86ba0f265729d7b17acd430872b40b25c8e7"),
     ("closure-20261128","closure.json",PINS["S5"]),
 ]:
     try: parts_archive("S5",ref,ROOT+"/s5/resume-20261128/"+folder,status)
     except Exception as e: problems.append({"lane":"S5","source":folder,"error":str(e)})
+# Resolve document bodies across the four named, verified ZIPs. No CAS reconstruction:
+# the native package's declared body digest and byte count bind the recovered bytes.
+for raw, origin in s5_archives:
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        for item in z.infolist():
+            if item.is_dir() or not valid_path(item.filename) or item.file_size>8*1024*1024: continue
+            content=z.read(item)
+            archive_bodies.setdefault(sha(content),(content,origin+"!"+item.filename))
+        archive_inventory.append({"archive":origin,"files":len(z.infolist())})
+for raw, origin in s5_archives:
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        names={item.filename for item in z.infolist() if not item.is_dir() and valid_path(item.filename) and item.file_size<=8*1024*1024}
+        for name in sorted(names):
+            if not name.endswith(".json"): continue
+            content=z.read(name)
+            # Read only explicitly supplied package documents; names can be native-final-*.
+            try: value=json.loads(content)
+            except (ValueError,TypeError): continue
+            if not isinstance(value,dict) or value.get("schema")!="genesis-native-package/v1": continue
+            archive_inventory.append({"archive":origin,"package":name,"artifacts":len(value.get("artifacts",[]))})
+            package("S5",name,content,lambda path:z.read(path) if path in names else read(PINS["S5"],path.removeprefix("corpus/")),origin+"!"+name)
+    archive("S5",raw,origin)
 # Known source-tier catalog supplies individually SHA-bound body files, not inherited runtime approvals.
 catalog=load(PINS["S5"],ROOT+"/s5/resume-20261128/transport-reuse-catalog.json")
 platform=catalog.get("platform",{}).get("verified_documentary_units",[])
@@ -134,8 +167,8 @@ cli=catalog["cli"]["body"]
 raw=read(cli["commit"],cli["path"])
 if raw and sha(raw)==cli["sha256"]:
     add("S5",{"key":"s5.cli.source-l1.adopted","layer":1,"body":{"sha256":sha(raw),"byte_length":len(raw)}},raw,cli["commit"]+":"+cli["path"])
-report={"schema":"genesis-requalification-material/v1","status":"PENDING_FRESH_REVIEW","source_revision":DEV,"pins":PINS,"expected_total":190,"available_total":sum(len(v) for v in records.values()),"lanes":{},"problems":problems,"published":False,"activated":False}
+report={"schema":"genesis-requalification-material/v1","status":"PENDING_FRESH_REVIEW","source_revision":DEV,"pins":PINS,"expected_total":190,"available_total":sum(len(v) for v in records.values()),"lanes":{},"problems":problems,"archive_inventory":archive_inventory,"published":False,"activated":False}
 for lane,rows in records.items():
     report["lanes"][lane]={"expected":COUNTS[lane],"available":len(rows),"missing_keys":sorted(set(expected.get(lane,{}))-set(rows)) if lane in expected else None,"documents":list(rows.values())}
 save(OUT/"review-inventory.json",report)
-print(json.dumps({"expected":190,"available":report["available_total"],"lanes":{k:{x:v[x] for x in ("expected","available")} for k,v in report["lanes"].items()},"errors":problems[:20]},ensure_ascii=False))
+print(json.dumps({"expected":190,"available":report["available_total"],"lanes":{k:{x:v[x] for x in ("expected","available")} for k,v in report["lanes"].items()},"errors":problems[:20],"archive_inventory":archive_inventory},ensure_ascii=False))
