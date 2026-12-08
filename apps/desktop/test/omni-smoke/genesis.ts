@@ -7,6 +7,7 @@ import { nativeCliTarget, readCliManifest } from "../../src/main/cli-artifacts"
 import { verifyGenesisArtifact } from "../../src/main/genesis-artifact"
 import { verifyPackagedCli } from "../../scripts/cli-packaging"
 import { logs, provenance } from "./build"
+import { proveGovernedFixture } from "./genesis-fixture"
 
 if (!process.env.CI || process.platform !== "linux") throw new Error("Genesis package smoke requires Linux CI")
 const built = provenance()
@@ -37,9 +38,9 @@ try {
     XDG_CACHE_HOME: path.join(home, "xdg-cache"),
     ORCHESTRA_DISABLE_MODELS_FETCH: "1",
   }
-  async function run(args: string[]) {
+  async function run(args: string[], extraEnv: Record<string, string> = {}) {
     const child = Bun.spawn([installed.path, "genesis", ...args], {
-      cwd: home, env, stdout: "pipe", stderr: "pipe", timeout: 60_000,
+      cwd: home, env: { ...env, ...extraEnv }, stdout: "pipe", stderr: "pipe", timeout: 60_000,
     })
     const [stdout, stderr, exit] = await Promise.all([
       new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited,
@@ -66,9 +67,10 @@ try {
   const after = await healthy()
   if (repaired.sha256 !== packaged.sha256 || reader.sha256 !== packaged.sha256)
     throw new Error("Repaired reader differs from packaged reader")
-  const receipt = { sourceSHA: built.sourceSHA, target, version, packagedSha256: packaged.sha256,
+  const governed = await proveGovernedFixture({ home, userData, project, binary: installed.path, cacheReader: repaired.path, packagedDigest: packaged.sha256, env, run })
+  const receipt = { sourceSHA: built.sourceSHA, target, version, packagedSha256: packaged.sha256, governed,
     statusBefore: before, statusAfterRepair: after, invalidBundleExit: refusal.exit, tamperedReaderExit: tampered.exit,
-    scope: "actual unsigned packaged Desktop CLI; empty opted-in carrier; no production documents activated" }
+    scope: "actual unsigned packaged Desktop CLI; empty carrier controls and synthetic five-scope fixture; no production documents activated" }
   await writeFile(path.join(logs, "genesis-companion.json"), JSON.stringify(receipt, null, 2) + "\n")
   console.log("GENESIS_PACKAGED_SMOKE " + JSON.stringify(receipt))
 } finally {

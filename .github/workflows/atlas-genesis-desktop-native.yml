@@ -2,7 +2,7 @@ name: Atlas Genesis Desktop native
 on:
   pull_request:
     paths:
-      - 'apps/desktop/test/omni-smoke/genesis.ts'
+      - 'apps/desktop/test/omni-smoke/genesis*.ts'
       - 'apps/desktop/scripts/cli-staging.ts'
       - 'apps/desktop/src/main/cli-install.ts'
       - 'apps/desktop/src/main/genesis-artifact.ts'
