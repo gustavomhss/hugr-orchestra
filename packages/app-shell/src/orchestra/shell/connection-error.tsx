@@ -31,14 +31,14 @@ export function ConnectionError(props: {
 
   return (
     <div
-      class="h-dvh w-screen overflow-y-auto flex flex-col items-center justify-center-safe bg-background-base gap-6 p-6"
+      class="connection-error h-dvh w-full overflow-y-auto flex flex-col items-center justify-center-safe bg-background-base gap-6 p-6"
       data-tauri-drag-region
     >
-      <div class="shrink-0 flex flex-col items-center max-w-md text-center">
+      <div class="shrink-0 flex flex-col items-center w-full max-w-md min-w-0 text-center">
         <HugrSplash class="mb-4" />
         <p class="text-14-regular text-text-base">
           {unreachable()[0]}
-          <span class="text-text-strong font-medium">{name()}</span>
+          <bdi class="text-text-strong font-medium">{name()}</bdi>
           {unreachable()[1]}
         </p>
         <p class="mt-1 text-12-regular text-text-weak">{language.t("app.server.retrying")}</p>
@@ -53,10 +53,10 @@ export function ConnectionError(props: {
                 return (
                   <button
                     type="button"
-                    class="flex items-center gap-3 w-full px-3 py-2 rounded-md hover:bg-surface-raised-base-hover transition-colors text-left"
+                    class="connection-server flex items-center gap-3 w-full px-3 py-2 rounded-md hover:bg-surface-raised-base-hover transition-colors"
                     onClick={() => props.onServerSelected?.(key)}
                   >
-                    <span class="text-14-regular text-text-strong truncate">{serverName(conn)}</span>
+                    <bdi class="text-14-regular text-text-strong min-w-0">{serverName(conn)}</bdi>
                   </button>
                 )
               }}

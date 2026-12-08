@@ -7,6 +7,7 @@ import { normalizeServerUrl, ServerConnection, useServer } from "@/context/serve
 import { useCheckServerHealth } from "@/utils/server-health"
 import { showToast } from "@/utils/toast"
 import { moveDefaultWithReplacedEntry } from "./default-server"
+import "./connection-recovery.css"
 
 // Startup recovery has no router, Tabs, Command or server-scoped provider dependencies.
 export function ConnectionRecovery(props: {
@@ -92,7 +93,7 @@ export function ConnectionRecovery(props: {
     })
   }
   return (
-    <section class="w-full max-w-sm shrink-0 flex flex-col gap-3" aria-label={language.t("status.popover.tab.servers")}>
+    <section class="connection-recovery w-full max-w-sm shrink-0 flex flex-col gap-3" aria-label={language.t("status.popover.tab.servers")}>
       <div class="flex flex-col gap-2 items-center">
         <Button size="large" variant="primary" onClick={() => props.onRetry?.()}>
           {language.t("orchestra.shell.error.retry")}
@@ -113,28 +114,28 @@ export function ConnectionRecovery(props: {
           <p role="alert">{state.logsError}</p>
         </Show>
       </div>
-      <div class="flex gap-3 justify-center">
-        <button
+      <div class="flex flex-wrap gap-2 justify-center">
+        <Button
           type="button"
-          class="rounded-md px-3 py-2 bg-surface-base text-text-strong"
+          size="large"
           disabled={state.busy}
           onClick={edit}
         >
           {language.t("dialog.server.edit.title")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          class="rounded-md px-3 py-2 bg-surface-base text-text-strong"
+          size="large"
           disabled={state.busy}
           onClick={() =>
             setState({ open: true, replace: undefined, url: "", name: "", username: "", password: "", error: "" })
           }
         >
           {language.t("dialog.server.add.title")}
-        </button>
+        </Button>
       </div>
       <Show when={state.open}>
-        <form class="flex flex-col gap-3" onSubmit={submit}>
+        <form class="recovery-form flex flex-col gap-3" onSubmit={submit}>
           <For each={fields}>
             {(field) => (
               <label class="flex flex-col gap-1 text-text-base">
@@ -153,18 +154,18 @@ export function ConnectionRecovery(props: {
           <Show when={state.error}>
             <p role="alert">{state.error}</p>
           </Show>
-          <div class="flex gap-3 justify-end">
-            <button
+          <div class="flex flex-wrap gap-2 justify-end">
+            <Button
               type="button"
-              class="rounded-md px-3 py-2 bg-surface-base text-text-strong"
+              size="large"
               disabled={state.busy}
               onClick={() => setState({ open: false, error: "" })}
             >
               {language.t("common.cancel")}
-            </button>
-            <button type="submit" class="rounded-md px-3 py-2 bg-surface-base text-text-strong" disabled={state.busy}>
+            </Button>
+            <Button type="submit" variant="primary" size="large" disabled={state.busy}>
               {language.t(state.busy ? "dialog.server.add.checking" : "common.save")}
-            </button>
+            </Button>
           </div>
         </form>
       </Show>
