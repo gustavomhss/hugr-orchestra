@@ -52,7 +52,7 @@ Selection, scope, impact origin and context target have separate roles. Inspecti
 
 Select an object and choose **Impact**. The impact view follows known consumers and explains why each object is included. Open an inclusion to inspect its witness path and source reading.
 
-Read coverage alongside the result. A completed traversal means that Atlas followed the known relationships; missing extraction or unresolved references can still leave the result partial. Hiding an intermediate node in the view does not remove it from a witness path.
+Read coverage alongside the result. The map scope's coverage disclosure shows its keyboard focus inside the rounded surface; expand it with Enter or Space. A completed traversal means that Atlas followed the known relationships; missing extraction or unresolved references can still leave the result partial. Hiding an intermediate node in the view does not remove it from a witness path.
 
 Use **Tools → Changes** to compare a base and destination revision. Inspect changed and removed objects, relation changes, affected knowledge and the code diff. Each explanation belongs to one side of the comparison. A path assembled from an edge in the base and a different edge in the destination is not an observed dependency path.
 
@@ -92,7 +92,7 @@ Changing its title changes the collection label, not the recorded result. If ano
 
 **Facts** lists recorded statements anchored to code. The object inspector and query results provide contextual entries into the same recorded knowledge; **Library** presents the approved Genesis documents and their observations.
 
-A scope with no returned facts is shown as an empty collection. A search or filter with no matches offers **Clear filter**, which restores the available facts and returns focus to search. Clearing filters keeps the investigation's scope and context target.
+Candidate, held, drifted and retired records use compact status badges; ordinary authority labels remain quiet. The status text, not the color, identifies the recorded state. A scope with no returned facts is shown as an empty collection. A search or filter with no matches offers **Clear filter**, which restores the available facts and returns focus to search. Clearing filters keeps the investigation's scope and context target.
 
 A fact has its own identity and statement. Its confidence summary labels **Authority**, **Authoring state**, **Source freshness** and **Proof** separately. Known authoring codes have descriptive labels, such as **Descriptive statement** for `ADVISORY`; the original code remains visible. Unknown codes remain explicitly unrecognized. A fact can have up-to-date sources and no recorded proof. Read the labels together; a tier, a candidate state or a fresh source alone does not establish a proven claim. The detail view keeps sources, supporting evidence, history and related facts available below the statement.
 

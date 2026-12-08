@@ -202,6 +202,13 @@ html[data-color-scheme="dark"] .atv-explorer {
   font-size: var(--orchestra-font-size-md);
   line-height: 1.6;
 }
+.atw-map-scope-popover > .atv-read-context {
+  /* This disclosure lives in the workspace header, outside the atlas-v2 content root. */
+  --atv-line: var(--atw-line);
+  --atv-paper: var(--atw-paper);
+  --atv-meta: var(--atw-meta);
+  --atv-control: var(--atw-control);
+}
 .atw-map-scope-popover > code {
   display: block;
   min-inline-size: 0;

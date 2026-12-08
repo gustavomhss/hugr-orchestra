@@ -142,6 +142,10 @@
 .atr-library .atr-collection .atr-row:hover,
 .atr-library .atr-collection .atr-row:focus-visible {
   background: var(--atr-hover); border-color: var(--mx-rim);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atr-library .atr-collection .atr-row:active {
+  background: var(--mx-enabled); box-shadow: var(--mx-card-shadow);
 }
 .atr-reader { max-inline-size: 750px; }
 .atr-back, .atr-doc-link { display: inline-flex; align-items: center; gap: 8px; min-block-size: var(--atr-control-height); max-inline-size: 100%; overflow-wrap: anywhere; }
@@ -163,6 +167,10 @@
 .atr-library .atr-reader .atr-source:hover,
 .atr-library .atr-reader .atr-source:focus-visible {
   background: var(--atr-hover); border-color: var(--mx-rim);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atr-library .atr-reader .atr-source:active {
+  background: var(--mx-enabled); box-shadow: var(--mx-card-shadow);
 }
 .atr-library .atr-code {
   min-inline-size: 0; margin-block: 24px 16px; overflow: hidden; border: 1px solid var(--mx-line);
