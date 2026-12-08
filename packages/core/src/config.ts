@@ -171,8 +171,10 @@ export const readDocument = Effect.fn("Config.readDocument")(function* (filepath
 const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: string | undefined) {
   if (!text) return
   const decodeOptions = { errors: "all", onExcessProperty: "ignore", propertyOrder: "original" } as const
+  const strictOptions = { ...decodeOptions, onExcessProperty: "error" } as const
   const decodeInfo = Schema.decodeUnknownEffect(Info, decodeOptions)
   const decodeOldInfo = Schema.decodeUnknownEffect(ConfigUpgradeSource.Info, decodeOptions)
+  const decodeOldInfoStrict = Schema.decodeUnknownEffect(ConfigUpgradeSource.Info, strictOptions)
 
   const errors: ParseError[] = []
   const input: unknown = parse(text, errors, { allowTrailingComma: true })
@@ -205,11 +207,21 @@ const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: stri
     ? Object.fromEntries(Object.entries(input).filter(([key]) => !retired.includes(key)))
     : input
   const legacy = ConfigUpgrade.needsUpgrade(input)
-  const strictOptions = { ...decodeOptions, onExcessProperty: "error" } as const
+  const legacyInput = legacy && typeof currentInput === "object" && currentInput !== null && "permissions" in currentInput
+    ? Object.fromEntries(Object.entries(currentInput).filter(([key]) => key !== "permissions"))
+    : currentInput
   const info = yield* (
     legacy
-      ? decodeOldInfo(input).pipe(
-          Effect.map(ConfigUpgrade.migrate),
+      ? decodeOldInfo(legacyInput).pipe(
+          Effect.flatMap((oldInfo) =>
+            decodeOldInfoStrict(legacyInput).pipe(
+              Effect.map(() => ConfigUpgrade.migrate(oldInfo)),
+              Effect.mapError(() => new InvalidError({
+                path: filepath,
+                message: `${filepath}: unrecognized legacy configuration property; validate against the legacy configuration schema`,
+              })),
+            ),
+          ),
           // Settings write current `permissions` into a file that may still hold old keys; the old-format decode drops them.
           Effect.flatMap((info) => Effect.gen(function* () {
             const current = typeof input === "object" && input !== null && "permissions" in input
@@ -219,7 +231,9 @@ const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: stri
           })),
         )
       : decodeInfo(currentInput)
-  ).pipe(Effect.mapError((error) => new InvalidError({ path: filepath, message: `${filepath}: ${error.message}` })))
+  ).pipe(Effect.mapError((error) => error instanceof InvalidError
+    ? error
+    : new InvalidError({ path: filepath, message: `${filepath}: ${error.message}` })))
   if (!legacy && Option.isNone(yield* Schema.decodeUnknownEffect(Info, strictOptions)(currentInput).pipe(Effect.option)))
     return yield* new InvalidError({
       path: filepath, message: `${filepath}: unrecognized configuration property; validate against the current configuration schema`,
