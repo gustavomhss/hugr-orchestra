@@ -1,0 +1,1513 @@
+{
+  "format": 1,
+  "status": "APPROVED_DOCUMENTARY_FREEZE_SOURCE_AND_HARNESS_AUTHORSHIP_ONLY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "independent agent finish_a36",
+  "method": "GitHub MCP reads plus V8 metadata, textual inversion and hash calculations only. No repository checkout, product execution, producer execution, local test or runtime was performed.",
+  "freeze": {
+    "commit": "2b1da80085f251ba16620dede884cd039426b825",
+    "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+    "parent": {
+      "commit": "d3e187fdefdd672e3830d716161f477359ccde34",
+      "tree": "e9485d7dc2cd8f038dea8b72de15c2d60d8906ed"
+    },
+    "documents": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+        "bytes": 450640,
+        "mode": "100644",
+        "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "bytes": 18482,
+        "mode": "100644",
+        "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+      }
+    ]
+  },
+  "centralPreservation": {
+    "originalBlob": "4a63ebe5af982eda27e76bff24c9ea63d1ab26f9",
+    "originalBytes": 448275,
+    "originalSha256": "f0a4c7173b8df556a5081974e74e2a921ddbd7f97ca3fd56ef7decc486831ada",
+    "appendBytes": 2365,
+    "wholePrefixExact": true,
+    "compare": {
+      "paths": 2,
+      "centralAdditions": 11,
+      "centralDeletions": 0,
+      "companionAdded": true
+    }
+  },
+  "proposal": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-backend-current-ownership-navigation.json",
+    "bytes": 6890,
+    "sha256": "00bdcb908c6d663a19a113097387232c2eee8dd031d6a56ce6e364e807691026",
+    "blob": "a41a3334da6c240a98bf5ec0c9483a5b86ff7850"
+  },
+  "sourceWriter": {
+    "path": "script/module-architecture.json",
+    "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+    "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+    "bytes": 34483,
+    "mode": "100644",
+    "jsonPointer": "/packages/core/domains/backend-toolkit/target",
+    "before": "packs move to modules/backend-toolkit after the 70-C' cut",
+    "after": "Core engine and compatibility facade; Backend product source at modules/backend-toolkit",
+    "operation": "Replace this single string value without reformatting or changing any other byte.",
+    "occurrences": 1
+  },
+  "generatedWriter": {
+    "path": "packages/core/README.md",
+    "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+    "sha256": "68716f15d26594e88bd31b8d92c8ea0b21fb6e4835a3d027475e85b772cc8bc0",
+    "bytes": 8602,
+    "mode": "100644",
+    "currentGeneratedLine": "- `backend-toolkit` — platform — `src/backend-toolkit/`, `src/pinned-artifact.ts` — packs move to modules/backend-toolkit after the 70-C' cut",
+    "authorship": "Generate only through the existing canonical producer on Linux GitHub Actions after source freeze and independent review. Do not hand-author the README, run or reimplement the producer in V8, or add a test merely to generate it.",
+    "expectedDelta": "Only the generated backend-toolkit domain row should reflect the single changed target value. Preserve prose outside the generated block and every other row; fail closed and report any wider change.",
+    "generationStatus": "NOT_RUN"
+  },
+  "readSet": {
+    "inputCount": 45,
+    "bytes": 714676,
+    "treeCount": 52,
+    "tree": "e9485d7dc2cd8f038dea8b72de15c2d60d8906ed",
+    "entries": [
+      {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "mode": "100644",
+        "bytes": 6508,
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "bytes": 498182,
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "mode": "100644",
+        "bytes": 16583,
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "script/module-readme.ts",
+        "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+        "mode": "100644",
+        "bytes": 2182,
+        "sha256": "551489255af2ddc1d46399802426d6d97a3d1c0f14ed37b8262e256d7e3ee0a5",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "script/module-architecture.ts",
+        "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+        "mode": "100644",
+        "bytes": 62,
+        "sha256": "2c69982e64e7fade39e172799319e4cd9751e1b7a274b3d87dee57b8d66e9880",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "script/module-architecture.json",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "mode": "100644",
+        "bytes": 34483,
+        "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "script/module-registry.json",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "mode": "100644",
+        "bytes": 4129,
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/core/README.md",
+        "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+        "mode": "100644",
+        "bytes": 8602,
+        "sha256": "68716f15d26594e88bd31b8d92c8ea0b21fb6e4835a3d027475e85b772cc8bc0",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/app-dock/package.json",
+        "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+        "mode": "100644",
+        "bytes": 928,
+        "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/app-shell/package.json",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "mode": "100644",
+        "bytes": 4720,
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "mode": "100644",
+        "bytes": 630,
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/capability-assets/package.json",
+        "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+        "mode": "100644",
+        "bytes": 467,
+        "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "mode": "100644",
+        "bytes": 1322,
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/client/package.json",
+        "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+        "mode": "100644",
+        "bytes": 1006,
+        "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/codemode/package.json",
+        "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+        "mode": "100644",
+        "bytes": 686,
+        "sha256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/continuity/package.json",
+        "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+        "mode": "100644",
+        "bytes": 800,
+        "sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "mode": "100644",
+        "bytes": 39810,
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "mode": "100644",
+        "bytes": 3724,
+        "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/effect-drizzle-sqlite/package.json",
+        "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+        "mode": "100644",
+        "bytes": 791,
+        "sha256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "tooling/http-recorder/package.json",
+        "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+        "mode": "100644",
+        "bytes": 1536,
+        "sha256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "tooling/httpapi-codegen/package.json",
+        "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+        "mode": "100644",
+        "bytes": 545,
+        "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/janitor/package.json",
+        "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+        "mode": "100644",
+        "bytes": 598,
+        "sha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/llm/package.json",
+        "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "mode": "100644",
+        "bytes": 2171,
+        "sha256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/plugin/package.json",
+        "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+        "mode": "100644",
+        "bytes": 1521,
+        "sha256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/protocol/package.json",
+        "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+        "mode": "100644",
+        "bytes": 3951,
+        "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/rag-studio/package.json",
+        "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+        "mode": "100644",
+        "bytes": 565,
+        "sha256": "448e0e4c64e11ecfa4c62b01424f787ce26d5db4e6ed7b1b05f1337bd48e291d",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/relay/package.json",
+        "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+        "mode": "100644",
+        "bytes": 1586,
+        "sha256": "2c170cfeb7ffe71122cbbfda05cee86f96fab903c5c00b7479e4cd9adbf7a6c8",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/schema/package.json",
+        "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+        "mode": "100644",
+        "bytes": 6860,
+        "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/sdk-next/package.json",
+        "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "mode": "100644",
+        "bytes": 677,
+        "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "mode": "100644",
+        "bytes": 2010,
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/server/package.json",
+        "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+        "mode": "100644",
+        "bytes": 2550,
+        "sha256": "db55eb2162ae0eaf332617f8b94a940f4bd4be39fb0e377cf52b634b9aa5ddbb",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/session-ui/package.json",
+        "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+        "mode": "100644",
+        "bytes": 3867,
+        "sha256": "355f9d9ffb4c6cc9fd3fa3e6bda98051c7dd47c5064e9125d1846979ca45cdbf",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "apps/storybook/package.json",
+        "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+        "mode": "100644",
+        "bytes": 955,
+        "sha256": "21416fd86cda9dd11c4f8e96ce9484d254b9add394b99730f9be1dad8325f537",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/tui/package.json",
+        "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+        "mode": "100644",
+        "bytes": 2766,
+        "sha256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/ui/package.json",
+        "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+        "mode": "100644",
+        "bytes": 10370,
+        "sha256": "109d0dedace83e627bd09c1d21b158fa035f635084d007eaae21f7abe68c6fed",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "apps/web/package.json",
+        "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+        "mode": "100644",
+        "bytes": 575,
+        "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/script/src/module-architecture.ts",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "mode": "100644",
+        "bytes": 24696,
+        "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "mode": "100644",
+        "bytes": 8850,
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/atlas/boundary/package.json",
+        "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "mode": "100644",
+        "bytes": 1952,
+        "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/engine-adapters/claude-code/package.json",
+        "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+        "mode": "100644",
+        "bytes": 1032,
+        "sha256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "mode": "100644",
+        "bytes": 1965,
+        "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "modules/maestro/arsenal/package.json",
+        "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+        "mode": "100644",
+        "bytes": 681,
+        "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "native/omni/campaign/package.json",
+        "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+        "mode": "100644",
+        "bytes": 358,
+        "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/README.md",
+        "blob": "e26834e710b97eae9394d0132efdea5130524692",
+        "mode": "100644",
+        "bytes": 5447,
+        "sha256": "13037fb17ebdfa5482076deb1240fa59a7f1aa93a041f73a55e97166502cb78a",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      },
+      {
+        "path": "native/omni/bindings/node/package.json",
+        "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+        "mode": "100644",
+        "bytes": 977,
+        "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59",
+        "treeBinding": "PASS",
+        "bodyGitAndSha256Rehash": "PASS"
+      }
+    ],
+    "documentTreeBindings": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+        "bytes": 450640,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+        "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+        "bytes": 18482,
+        "mode": "100644"
+      }
+    ]
+  },
+  "readerClosure": {
+    "workspaceAliases": [
+      {
+        "alias": "app-dock",
+        "path": "modules/app-dock"
+      },
+      {
+        "alias": "atlas-boundary",
+        "path": "modules/atlas/boundary"
+      },
+      {
+        "alias": "app",
+        "path": "packages/app-shell"
+      },
+      {
+        "alias": "backend-toolkit",
+        "path": "modules/backend-toolkit"
+      },
+      {
+        "alias": "capability-assets",
+        "path": "modules/capability-assets"
+      },
+      {
+        "alias": "cli",
+        "path": "apps/cli"
+      },
+      {
+        "alias": "client",
+        "path": "packages/client"
+      },
+      {
+        "alias": "codemode",
+        "path": "packages/codemode"
+      },
+      {
+        "alias": "continuity",
+        "path": "modules/continuity"
+      },
+      {
+        "alias": "core",
+        "path": "packages/core"
+      },
+      {
+        "alias": "desktop",
+        "path": "apps/desktop"
+      },
+      {
+        "alias": "effect-drizzle-sqlite",
+        "path": "packages/effect-drizzle-sqlite"
+      },
+      {
+        "alias": "engine-claude-code",
+        "path": "modules/engine-adapters/claude-code"
+      },
+      {
+        "alias": "http-recorder",
+        "path": "tooling/http-recorder"
+      },
+      {
+        "alias": "httpapi-codegen",
+        "path": "tooling/httpapi-codegen"
+      },
+      {
+        "alias": "janitor",
+        "path": "modules/janitor"
+      },
+      {
+        "alias": "llm",
+        "path": "packages/llm"
+      },
+      {
+        "alias": "maestro",
+        "path": "modules/maestro/coordination"
+      },
+      {
+        "alias": "maestro-arsenal",
+        "path": "modules/maestro/arsenal"
+      },
+      {
+        "alias": "omni/bindings/node",
+        "path": "native/omni/bindings/node"
+      },
+      {
+        "alias": "omni/campaign",
+        "path": "native/omni/campaign"
+      },
+      {
+        "alias": "plugin",
+        "path": "packages/plugin"
+      },
+      {
+        "alias": "protocol",
+        "path": "packages/protocol"
+      },
+      {
+        "alias": "rag-studio",
+        "path": "modules/rag-studio"
+      },
+      {
+        "alias": "relay",
+        "path": "modules/relay"
+      },
+      {
+        "alias": "schema",
+        "path": "packages/schema"
+      },
+      {
+        "alias": "sdk-next",
+        "path": "packages/sdk-next"
+      },
+      {
+        "alias": "script",
+        "path": "packages/script"
+      },
+      {
+        "alias": "server",
+        "path": "packages/server"
+      },
+      {
+        "alias": "session-ui",
+        "path": "packages/session-ui"
+      },
+      {
+        "alias": "storybook",
+        "path": "apps/storybook"
+      },
+      {
+        "alias": "tui",
+        "path": "packages/tui"
+      },
+      {
+        "alias": "ui",
+        "path": "packages/ui"
+      },
+      {
+        "alias": "web",
+        "path": "apps/web"
+      }
+    ],
+    "registryCount": 34,
+    "architecturePackageCount": 34,
+    "manifestNamesMatchRegistry": true,
+    "actualProducer": "script/module-readme.ts",
+    "shim": "script/module-architecture.ts",
+    "implementation": "packages/script/src/module-architecture.ts",
+    "implementationLines": {
+      "readRegistryAndAllMatchingManifests": [
+        55,
+        77
+      ],
+      "trackedAndUntrackedList": [
+        79,
+        87
+      ],
+      "renderedTarget": [
+        282,
+        313
+      ]
+    },
+    "eagerTypeScriptImport": true,
+    "canonicalFrozenSetupRequired": true
+  },
+  "conclusions": [
+    "The freeze changes only the central append and its normative companion; the original central bytes are preserved.",
+    "The descriptive target has one source occurrence and one generated README row. Actual ownership is already a canonical product at modules/backend-toolkit; Core owns the engine and compatibility facade.",
+    "All 45 frozen entries match the parent tree in path, Git blob, mode and size; all 45 UTF-8 bodies were independently rehashed.",
+    "The 34 aliases and matching package manifests exactly follow the real reader. Setup may install the frozen dependencies because the implementation eagerly imports TypeScript.",
+    "The producer must run only on Linux Actions. The review does not produce the generated README or substitute a local renderer.",
+    "The existing writer is bounded to alias core. The actual generated output must have one changed row, and its complete inverse must recover the admitted README preimage.",
+    "The source child and transport child are separate. Every real runtime identity and the source input closure must be admitted before the producer runs.",
+    "Both commands retain 90-second bounds, zero retries, a 360-second absolute controller budget including restoration/evidence, a 7-minute setup ceiling and a 15-minute job ceiling.",
+    "Restoration covers complete tracked identities/modes, original README bytes, HEAD, refs, real index, status and untracked population. An independent finalizer without credentials remains mandatory.",
+    "No generated README bytes may enter product until independent runtime, byte and restoration review. The temporary workflow is excluded from source composition."
+  ],
+  "executionContract": {
+    "commands": [
+      [
+        "bun",
+        "run",
+        "script/module-readme.ts",
+        "core",
+        "--write"
+      ],
+      [
+        "bun",
+        "run",
+        "script/module-readme.ts",
+        "core",
+        "--check"
+      ]
+    ],
+    "perCommandSeconds": 90,
+    "wholeControllerSeconds": 360,
+    "setupMaximumMinutes": 7,
+    "jobMaximumMinutes": 15,
+    "perRunLiteralMaximumCharacters": 17000,
+    "noRetries": true,
+    "outputCaps": {
+      "perCommandCombinedBytes": 1048576,
+      "trackedReadmeBytes": 65536,
+      "publicEvidenceBytes": 131072,
+      "publicWireBytes": 262144,
+      "publicFrameBytes": 6144
+    },
+    "requiredToolchain": {
+      "Bun": "1.3.14",
+      "Node": "24.15.0",
+      "Python": "3.12"
+    },
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    }
+  },
+  "openFindings": [],
+  "conditions": [
+    "Review exact single-field source postimage before runtime.",
+    "Independently review complete controller, workflow, admission, deadlines and finalizer before root creates a ref.",
+    "Retain original command failures; cleanup cannot turn a failed run into success.",
+    "Admit only exact generated bytes after actual producer and independent restoration evidence."
+  ],
+  "checks": {
+    "count": 160,
+    "records": [
+      {
+        "id": "companion-identity",
+        "result": "PASS"
+      },
+      {
+        "id": "central-identity",
+        "result": "PASS"
+      },
+      {
+        "id": "whole-central-prefix-preserved",
+        "result": "PASS"
+      },
+      {
+        "id": "append-only-2365-bytes",
+        "result": "PASS"
+      },
+      {
+        "id": "sole-exact-parent",
+        "result": "PASS"
+      },
+      {
+        "id": "exact-freeze-tree",
+        "result": "PASS"
+      },
+      {
+        "id": "exactly-two-documentary-writers",
+        "result": "PASS"
+      },
+      {
+        "id": "no-central-deletion",
+        "result": "PASS"
+      },
+      {
+        "id": "commit-message-authority",
+        "result": "PASS"
+      },
+      {
+        "id": "branch-three-words",
+        "result": "PASS"
+      },
+      {
+        "id": "exact-proposal-body",
+        "result": "PASS"
+      },
+      {
+        "id": "exactly-45-distinct-inputs",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:bun.lock",
+        "result": "PASS"
+      },
+      {
+        "id": "body:bun.lock",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:AGENTS.md",
+        "result": "PASS"
+      },
+      {
+        "id": "body:AGENTS.md",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:script/module-readme.ts",
+        "result": "PASS"
+      },
+      {
+        "id": "body:script/module-readme.ts",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:script/module-architecture.ts",
+        "result": "PASS"
+      },
+      {
+        "id": "body:script/module-architecture.ts",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:script/module-architecture.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:script/module-architecture.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:script/module-registry.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:script/module-registry.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/core/README.md",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/core/README.md",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/app-dock/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/app-dock/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/app-shell/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/app-shell/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/backend-toolkit/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/backend-toolkit/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/capability-assets/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/capability-assets/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:apps/cli/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:apps/cli/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/client/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/client/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/codemode/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/codemode/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/continuity/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/continuity/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/core/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/core/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:apps/desktop/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:apps/desktop/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/effect-drizzle-sqlite/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/effect-drizzle-sqlite/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:tooling/http-recorder/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:tooling/http-recorder/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:tooling/httpapi-codegen/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:tooling/httpapi-codegen/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/janitor/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/janitor/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/llm/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/llm/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/plugin/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/plugin/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/protocol/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/protocol/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/rag-studio/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/rag-studio/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/relay/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/relay/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/schema/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/schema/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/sdk-next/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/sdk-next/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/script/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/script/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/server/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/server/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/session-ui/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/session-ui/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:apps/storybook/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:apps/storybook/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/tui/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/tui/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/ui/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/ui/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:apps/web/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:apps/web/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/script/src/module-architecture.ts",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/script/src/module-architecture.ts",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:.github/actions/setup-bun/action.yml",
+        "result": "PASS"
+      },
+      {
+        "id": "body:.github/actions/setup-bun/action.yml",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/atlas/boundary/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/atlas/boundary/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/engine-adapters/claude-code/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/engine-adapters/claude-code/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/maestro/coordination/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/maestro/coordination/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:modules/maestro/arsenal/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:modules/maestro/arsenal/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:native/omni/campaign/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:native/omni/campaign/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:packages/core/src/backend-toolkit/README.md",
+        "result": "PASS"
+      },
+      {
+        "id": "body:packages/core/src/backend-toolkit/README.md",
+        "result": "PASS"
+      },
+      {
+        "id": "tree:native/omni/bindings/node/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "body:native/omni/bindings/node/package.json",
+        "result": "PASS"
+      },
+      {
+        "id": "registry-alias-population",
+        "result": "PASS"
+      },
+      {
+        "id": "architecture-alias-population",
+        "result": "PASS"
+      },
+      {
+        "id": "workspace-manifest:app-dock",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/app-dock/package.json",
+          "name": "@orchestra/app-dock"
+        }
+      },
+      {
+        "id": "workspace-manifest:atlas-boundary",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/atlas/boundary/package.json",
+          "name": "@orchestra/atlas-boundary"
+        }
+      },
+      {
+        "id": "workspace-manifest:app",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/app-shell/package.json",
+          "name": "@orchestra/app"
+        }
+      },
+      {
+        "id": "workspace-manifest:backend-toolkit",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/backend-toolkit/package.json",
+          "name": "@orchestra/backend-toolkit"
+        }
+      },
+      {
+        "id": "workspace-manifest:capability-assets",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/capability-assets/package.json",
+          "name": "@orchestra/capability-assets"
+        }
+      },
+      {
+        "id": "workspace-manifest:cli",
+        "result": "PASS",
+        "detail": {
+          "path": "apps/cli/package.json",
+          "name": "@orchestra/cli"
+        }
+      },
+      {
+        "id": "workspace-manifest:client",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/client/package.json",
+          "name": "@orchestra/client"
+        }
+      },
+      {
+        "id": "workspace-manifest:codemode",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/codemode/package.json",
+          "name": "@orchestra/codemode"
+        }
+      },
+      {
+        "id": "workspace-manifest:continuity",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/continuity/package.json",
+          "name": "@orchestra/continuity"
+        }
+      },
+      {
+        "id": "workspace-manifest:core",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/core/package.json",
+          "name": "@orchestra/core"
+        }
+      },
+      {
+        "id": "workspace-manifest:desktop",
+        "result": "PASS",
+        "detail": {
+          "path": "apps/desktop/package.json",
+          "name": "@orchestra/desktop"
+        }
+      },
+      {
+        "id": "workspace-manifest:effect-drizzle-sqlite",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/effect-drizzle-sqlite/package.json",
+          "name": "@orchestra/effect-drizzle-sqlite"
+        }
+      },
+      {
+        "id": "workspace-manifest:engine-claude-code",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/engine-adapters/claude-code/package.json",
+          "name": "@orchestra/engine-claude-code"
+        }
+      },
+      {
+        "id": "workspace-manifest:http-recorder",
+        "result": "PASS",
+        "detail": {
+          "path": "tooling/http-recorder/package.json",
+          "name": "@orchestra/http-recorder"
+        }
+      },
+      {
+        "id": "workspace-manifest:httpapi-codegen",
+        "result": "PASS",
+        "detail": {
+          "path": "tooling/httpapi-codegen/package.json",
+          "name": "@orchestra/httpapi-codegen"
+        }
+      },
+      {
+        "id": "workspace-manifest:janitor",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/janitor/package.json",
+          "name": "@orchestra/janitor"
+        }
+      },
+      {
+        "id": "workspace-manifest:llm",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/llm/package.json",
+          "name": "@orchestra/llm"
+        }
+      },
+      {
+        "id": "workspace-manifest:maestro",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/maestro/coordination/package.json",
+          "name": "@orchestra/maestro"
+        }
+      },
+      {
+        "id": "workspace-manifest:maestro-arsenal",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/maestro/arsenal/package.json",
+          "name": "@orchestra/maestro-arsenal"
+        }
+      },
+      {
+        "id": "workspace-manifest:omni/bindings/node",
+        "result": "PASS",
+        "detail": {
+          "path": "native/omni/bindings/node/package.json",
+          "name": "hugr-omni"
+        }
+      },
+      {
+        "id": "workspace-manifest:omni/campaign",
+        "result": "PASS",
+        "detail": {
+          "path": "native/omni/campaign/package.json",
+          "name": "@orchestra/omni-campaign"
+        }
+      },
+      {
+        "id": "workspace-manifest:plugin",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/plugin/package.json",
+          "name": "@orchestra/plugin"
+        }
+      },
+      {
+        "id": "workspace-manifest:protocol",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/protocol/package.json",
+          "name": "@orchestra/protocol"
+        }
+      },
+      {
+        "id": "workspace-manifest:rag-studio",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/rag-studio/package.json",
+          "name": "@orchestra/rag-studio"
+        }
+      },
+      {
+        "id": "workspace-manifest:relay",
+        "result": "PASS",
+        "detail": {
+          "path": "modules/relay/package.json",
+          "name": "@orchestra/relay"
+        }
+      },
+      {
+        "id": "workspace-manifest:schema",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/schema/package.json",
+          "name": "@orchestra/schema"
+        }
+      },
+      {
+        "id": "workspace-manifest:sdk-next",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/sdk-next/package.json",
+          "name": "@orchestra/sdk-next"
+        }
+      },
+      {
+        "id": "workspace-manifest:script",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/script/package.json",
+          "name": "@orchestra/script"
+        }
+      },
+      {
+        "id": "workspace-manifest:server",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/server/package.json",
+          "name": "@orchestra/server"
+        }
+      },
+      {
+        "id": "workspace-manifest:session-ui",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/session-ui/package.json",
+          "name": "@orchestra/session-ui"
+        }
+      },
+      {
+        "id": "workspace-manifest:storybook",
+        "result": "PASS",
+        "detail": {
+          "path": "apps/storybook/package.json",
+          "name": "@orchestra/storybook"
+        }
+      },
+      {
+        "id": "workspace-manifest:tui",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/tui/package.json",
+          "name": "@orchestra/tui"
+        }
+      },
+      {
+        "id": "workspace-manifest:ui",
+        "result": "PASS",
+        "detail": {
+          "path": "packages/ui/package.json",
+          "name": "@orchestra/ui"
+        }
+      },
+      {
+        "id": "workspace-manifest:web",
+        "result": "PASS",
+        "detail": {
+          "path": "apps/web/package.json",
+          "name": "@orchestra/web"
+        }
+      },
+      {
+        "id": "one-target-source-literal",
+        "result": "PASS"
+      },
+      {
+        "id": "new-target-absent-in-preimage",
+        "result": "PASS"
+      },
+      {
+        "id": "JSON-pointer-selects-old-value",
+        "result": "PASS"
+      },
+      {
+        "id": "exact-README-row-preimage",
+        "result": "PASS"
+      },
+      {
+        "id": "existing-product-owner",
+        "result": "PASS"
+      },
+      {
+        "id": "canonical-shim",
+        "result": "PASS"
+      },
+      {
+        "id": "producer-commands-exact",
+        "result": "PASS"
+      },
+      {
+        "id": "existing-producer-write-and-check",
+        "result": "PASS"
+      },
+      {
+        "id": "actual-reader-manifest-closure",
+        "result": "PASS"
+      },
+      {
+        "id": "renderer-target-descriptive-row",
+        "result": "PASS"
+      },
+      {
+        "id": "root-Bun-toolchain",
+        "result": "PASS"
+      },
+      {
+        "id": "eager-TypeScript-install-required",
+        "result": "PASS"
+      },
+      {
+        "id": "setup-frozen-inputs-and-Node",
+        "result": "PASS"
+      },
+      {
+        "id": "bounded-timing-and-zero-retries",
+        "result": "PASS"
+      },
+      {
+        "id": "per-run-literal-ceiling",
+        "result": "PASS"
+      },
+      {
+        "id": "permissions-only-read",
+        "result": "PASS"
+      },
+      {
+        "id": "source-runtime-commit-separation",
+        "result": "PASS"
+      },
+      {
+        "id": "independent-restoration-and-no-broad-reset",
+        "result": "PASS"
+      },
+      {
+        "id": "generated-output-fail-closed-inverse",
+        "result": "PASS"
+      },
+      {
+        "id": "public-output-caps",
+        "result": "PASS"
+      },
+      {
+        "id": "three-review-gates",
+        "result": "PASS"
+      },
+      {
+        "id": "no-source-runtime-reference-claims",
+        "result": "PASS"
+      }
+    ]
+  },
+  "limits": {
+    "sourceOrGeneratedREADMEAuthoredByReviewer": false,
+    "productExecuted": false,
+    "producerExecuted": false,
+    "sourceRefsChanged": false,
+    "workflowDispatched": false,
+    "runtimeQualified": false,
+    "protectedApprovalGranted": false,
+    "externalRecoveryVerified": false,
+    "overall90CClosed": false
+  }
+}

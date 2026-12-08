@@ -201,8 +201,8 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 2391,
-      "remaining": 1049,
+      "classified": 2614,
+      "remaining": 826,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
@@ -210,13 +210,15 @@
       "nixRecoveryTooling": 10,
       "maestro": 118,
       "core": 138,
-      "repositoryInstructions": 97
+      "repositoryInstructions": 97,
+      "auditDocumentation": 116,
+      "guidesAndPublicationMedia": 107
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-core-instructions.json",
+    "originalRemainderReceipt": "remaining-nominal-after-audits-guides.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -248,6 +250,16 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-repository-instructions-classification.json",
         "blob": "e4165a51b70b6d2c01a71a26dfc87b026aca0807",
         "paths": 97
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-audit-documentation-classification.json",
+        "blob": "f147b246fe039d8a43f3f76a557cf2e508a7a65a",
+        "paths": 116
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-guides-publication-media-classification.json",
+        "blob": "bc55ee441f1598e0e4addd8bfefee2dc53325dc1",
+        "paths": 107
       }
     ]
   },
@@ -1181,7 +1193,7 @@
     "review": "881db3d04c69e02b8348686aa7792bce8c4d176e"
   },
   "existingArtifactDiagnostic": {
-    "status": "FROZEN_EXECUTABLE_AUTHORSHIP_IN_PROGRESS",
+    "status": "FIRST_EXECUTABLE_REVIEW_BLOCKED_BOUNDED_CORRECTIONS_IN_PROGRESS",
     "freeze": {
       "format": 1,
       "status": "FROZEN_FOR_BOUNDED_AUTHORSHIP_PENDING_EXECUTABLE_SOURCE_REVIEW",
@@ -1241,7 +1253,23 @@
     "runLaunched": false,
     "originalPreflightRemainsFailed": true,
     "originalOperationalRemainsFailed": true,
-    "rawOperationalMemberHashingForbidden": true
+    "rawOperationalMemberHashingForbidden": true,
+    "firstController": {
+      "bytes": 65536,
+      "sha256": "ea24b132a8c52a44e18bddf8981dc38979010ad55ddea4f306fe09e7124ddf6b",
+      "blob": "e6a2c470944bed2faf3dc35d171bd18879fc825c"
+    },
+    "firstRootControllerReview": {
+      "bytes": 2795,
+      "sha256": "e6c5ec5e22239536dda397409cadf4d1aed89cbace1a95625e697caf62eef033",
+      "blob": "7e826ae5fdae1ea69b135b858c14fa2e902c237f",
+      "approval": false,
+      "blockers": [
+        "ABSOLUTE_PHASE_INTERRUPT",
+        "TOTAL_FINALIZATION_DEADLINE",
+        "RAW_MEMBER_CRC_PUBLICATION"
+      ]
+    }
   },
   "nixFinalPreparation": {
     "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",
@@ -1298,7 +1326,7 @@
     "finalWorkflowControlsUnchanged": 66
   },
   "backendNavigation": {
-    "status": "DOCUMENTARY_FREEZE_AWAITING_INDEPENDENT_REVIEW",
+    "status": "SOURCE_CORRECTION_APPROVED_LINUX_PRODUCER_AUTHORSHIP_IN_PROGRESS",
     "proposal": {
       "bytes": 6890,
       "sha256": "00bdcb908c6d663a19a113097387232c2eee8dd031d6a56ce6e364e807691026",
@@ -1333,9 +1361,45 @@
       "refMoved": false,
       "runtimeExecuted": false
     },
-    "sourceAuthored": false,
+    "sourceAuthored": true,
     "readmeGenerated": false,
     "refCreated": false,
-    "producerRun": false
+    "producerRun": false,
+    "freezeReview": {
+      "bytes": 44858,
+      "sha256": "c51733dbbd78d4b255b572b2182719894cbf58dbec9e2e96d5e228f1f0589ea6",
+      "blob": "4d1c26c3e1da92040d96459c8c49c4c527a4158b"
+    },
+    "source": {
+      "format": 1,
+      "status": "BOUNDED_SOURCE_AUTHORED_PENDING_INDEPENDENT_POSTIMAGE_REVIEW",
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "parent": "2b1da80085f251ba16620dede884cd039426b825",
+      "path": "script/module-architecture.json",
+      "bytes": 34513,
+      "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294",
+      "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+      "preimage": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+      "jsonPointer": "/packages/core/domains/backend-toolkit/target",
+      "before": "packs move to modules/backend-toolkit after the 70-C' cut",
+      "after": "Core engine and compatibility facade; Backend product source at modules/backend-toolkit",
+      "occurrences": 1,
+      "wholeSourceInverse": {
+        "bytes": 34483,
+        "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a"
+      },
+      "allOtherJsonValuesUnchanged": true,
+      "generatedReadmeEdited": false,
+      "producerExecuted": false,
+      "refMoved": false,
+      "workingSourceStill": "35797b320201efbb64230f08e948b61a736e0a21"
+    },
+    "sourceReview": {
+      "bytes": 20012,
+      "sha256": "1c501632a0b1a7363db5f0d9a5a7691484f48faf895718b6e217f8ab0df0de4d",
+      "blob": "ff5ae695f07056b8266550cc396016005c9fcfbe"
+    }
   }
 }

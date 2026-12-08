@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "status": "EXECUTABLE_REVIEW_BLOCKED_PENDING_BOUNDED_CORRECTIONS",
+  "reviewer": "root",
+  "scope": "Complete 1201-line diagnostic controller read as text; no source execution.",
+  "source": {
+    "bytes": 65536,
+    "sha256": "ea24b132a8c52a44e18bddf8981dc38979010ad55ddea4f306fe09e7124ddf6b",
+    "blob": "e6a2c470944bed2faf3dc35d171bd18879fc825c"
+  },
+  "authority": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+  "normativeCompanion": "86b33aab24b9bbc04b7d8537ff828f18871db543",
+  "admittedProperties": [
+    "Exact historical source/run/artifact and two-ZIP admission is explicit.",
+    "Redirect Authorization is limited to the fixed GitHub API request and not forwarded.",
+    "Raw operational members remain in memory and are never SHA256/Git hashed.",
+    "Closed projectors construct enumerated primitives; free text, argv and environment are omitted.",
+    "Message classification emits only the pinned source-literal identifiers and bounded source-frame positions; these locate a guard, not necessarily the cause.",
+    "Missing/oversize/schema-rejected slots remain distinct; original failures and B11/90B nonqualification are preserved."
+  ],
+  "blockers": [
+    {
+      "id": "ABSOLUTE_PHASE_INTERRUPT",
+      "location": "request/read_preflight/read_operational",
+      "finding": "Network read and ZIP/JSON work are only cooperatively checked against phase deadlines; the one global alarm does not interrupt every frozen per-phase limit.",
+      "required": "Use effective monotonic absolute phase deadlines limited by the controller deadline; do not raise any frozen limit."
+    },
+    {
+      "id": "TOTAL_FINALIZATION_DEADLINE",
+      "location": "run finally and finalize",
+      "finding": "The main alarm is disabled before tracked-file revalidation, and the independent finalizer checks the shared deadline after work without an effective remaining-time interruption.",
+      "required": "Reserve and enforce the shared 300-second total across main verification, independent cleanup and public serialization; preserve first failure and mandatory bounded cleanup."
+    },
+    {
+      "id": "RAW_MEMBER_CRC_PUBLICATION",
+      "location": "read_operational slot member metadata",
+      "finding": "The raw central CRC value is exported even though the bounded public inventory only permits path, sizes, method and slot/status.",
+      "required": "Keep CRC coherence and validation internal; export the validation result without the raw CRC fingerprint."
+    }
+  ],
+  "peerReportedAdditionalBoundary": "The independent reviewer also identified cleanup for missing/partial control-state before the finalizer try block; the complete revised body and wrapper require another review.",
+  "approval": false,
+  "refCreated": false,
+  "runtimeExecuted": false
+}

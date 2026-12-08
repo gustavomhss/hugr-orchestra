@@ -121,6 +121,11 @@
       "sha256": "b6bad91f3403406c18ad91030593781300434c425e16e682d486cfce1a27e352"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-root-source.json",
+      "bytes": 1155,
+      "sha256": "b06f7d1d6144a6635d7df301558759ed9819ac283d54075fb64d9325eb17413a"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-research-navigation-source.json",
       "sha256": "a4d2c399ff356e10f05eb35614f123cb68acc2ea3b5a0c25dbe27d02799a297b",
       "bytes": 3555
@@ -296,6 +301,21 @@
       "sha256": "1620fff7637f8acba3374d7eed924f843e06e4abe0c966d8aef0ae22f7364dc1"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-audit-documentation-classification-summary.json",
+      "bytes": 12028,
+      "sha256": "8613543f71ffabd16be91e1badeb67c7ea23d9eaf31556152d903c8f3a071b0d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-audit-documentation-classification.json",
+      "bytes": 575074,
+      "sha256": "7de88cfc662de769d4911bac73bfd18118db8033ab9c87a36b4dc06e2a83aa1b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-audit-documentation-root-admission.json",
+      "bytes": 658,
+      "sha256": "365890548c3a3fb2648ac9cedd912ebef40b0690d7f0377f5bf3a0188d55c6f8"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-core-root-admission.json",
       "bytes": 668,
       "sha256": "0bab6dc82c251ac82e841a0e3467306502ec479798c496680c1f9ea5d39aaf9b"
@@ -304,6 +324,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-core-source-classification.json",
       "bytes": 285883,
       "sha256": "9976dfa701e0523c802c4a974552f06af9cb33f4503a76505346490f0df4bcfa"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-guides-publication-media-classification.json",
+      "bytes": 287619,
+      "sha256": "710e2bd023147eac6afe3cc23a7f69a45b42eb0a2a6d8740ffda5bcdb82e6926"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-lucy-documentation-source-classification.json",
@@ -591,6 +616,11 @@
       "sha256": "ec04e1aa53c9ed1406fdf43a71fae4a1c608a8108e7a0fd0908c638a03858b2b"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-audits-guides.json",
+      "bytes": 285015,
+      "sha256": "6b4df38eaf82b6e13dcc13fbdd61e42506f05dce58c43eae8fbbecdfd222a948"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-core-instructions.json",
       "bytes": 354417,
       "sha256": "cb8d2015f74ce05e26d8bec0124b5374f790f46b87b6a3c4161a8b3de6a0649c"
@@ -609,6 +639,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-approval-inspection-freeze.json",
       "sha256": "e3360495ab219045c2563f95babe54867c95020955a2acbe1497855f0f6a4632",
       "bytes": 9505
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-controller-first-root.json",
+      "bytes": 2795,
+      "sha256": "e6c5ec5e22239536dda397409cadf4d1aed89cbace1a95625e697caf62eef033"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-freeze.json",
@@ -634,6 +669,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-preview-cache-materialization-postimages.json",
       "bytes": 9970,
       "sha256": "103187298d5c413f5f6bc496ba87c30af6f9b14a2d652f5238e7ecbcdbda7e1d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-current-ownership-navigation-freeze.json",
+      "bytes": 44858,
+      "sha256": "c51733dbbd78d4b255b572b2182719894cbf58dbec9e2e96d5e228f1f0589ea6"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-current-ownership-navigation-source.json",
+      "bytes": 20012,
+      "sha256": "1c501632a0b1a7363db5f0d9a5a7691484f48faf895718b6e217f8ab0df0de4d"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
@@ -902,8 +947,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 55747,
-      "sha256": "7da6552dde83c2a92deddc5c1a2b88008e2c567bb01acfb0378f3688dcb657ba"
+      "bytes": 58525,
+      "sha256": "1b666acb1261c3aa931ac501b6c7680d6cebe781f718faa1939272e4b29c8733"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

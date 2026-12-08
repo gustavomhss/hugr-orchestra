@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "status": "ADMITTED_DOCUMENTARY_CLASSIFICATION_ONLY",
+  "source": "35797b320201efbb64230f08e948b61a736e0a21",
+  "receipt": {
+    "bytes": 575074,
+    "sha256": "7de88cfc662de769d4911bac73bfd18118db8033ab9c87a36b4dc06e2a83aa1b",
+    "blob": "f147b246fe039d8a43f3f76a557cf2e508a7a65a"
+  },
+  "summary": {
+    "bytes": 12028,
+    "sha256": "8613543f71ffabd16be91e1badeb67c7ea23d9eaf31556152d903c8f3a071b0d",
+    "blob": "fa48a4ffb36585646e8918576d101153f2c892a8"
+  },
+  "paths": 116,
+  "allOriginalAndCurrentBindingsExact": true,
+  "staticChecks": 534,
+  "originalRuntimeFindingsNotRequalified": true,
+  "wholeCurrentInventoryClaim": false
+}

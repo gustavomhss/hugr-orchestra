@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "status": "BOUNDED_SOURCE_AUTHORED_PENDING_INDEPENDENT_POSTIMAGE_REVIEW",
+  "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+  "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+  "parent": "2b1da80085f251ba16620dede884cd039426b825",
+  "path": "script/module-architecture.json",
+  "bytes": 34513,
+  "sha256": "6a86313726fdb19c0b222e99f430d11fbc1eb305befcb4590c68f66c5e0e4294",
+  "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+  "preimage": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+  "jsonPointer": "/packages/core/domains/backend-toolkit/target",
+  "before": "packs move to modules/backend-toolkit after the 70-C' cut",
+  "after": "Core engine and compatibility facade; Backend product source at modules/backend-toolkit",
+  "occurrences": 1,
+  "wholeSourceInverse": {
+    "bytes": 34483,
+    "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+    "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a"
+  },
+  "allOtherJsonValuesUnchanged": true,
+  "generatedReadmeEdited": false,
+  "producerExecuted": false,
+  "refMoved": false,
+  "workingSourceStill": "35797b320201efbb64230f08e948b61a736e0a21"
+}
