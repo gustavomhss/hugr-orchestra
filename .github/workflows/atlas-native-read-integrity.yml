@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ca501903f286987d4d5a7ae71c8bade06bed3a8c
+          ref: cb3a2399b04254f04c032ddb9b29a8055a2aef70
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -42,5 +42,5 @@ jobs:
             packages/adapter-io/test/surface-index.test.ts
       - name: Record exact candidate
         run: |
-          test "$(git rev-parse HEAD)" = ca501903f286987d4d5a7ae71c8bade06bed3a8c
+          test "$(git rev-parse HEAD)" = cb3a2399b04254f04c032ddb9b29a8055a2aef70
           git diff --exit-code
