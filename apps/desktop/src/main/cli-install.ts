@@ -1,7 +1,7 @@
 import { constants, type Stats } from "node:fs"
 import { chmod, copyFile, lstat, mkdir, mkdtemp, readdir, rename, rm, writeFile } from "node:fs/promises"
 import { basename, join, resolve } from "node:path"
-import { RipgrepBundle } from "@orchestra/core/ripgrep/bundle"
+import { RipgrepBundle } from "@orchestra/core/installation/ripgrep"
 import { requireTreeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
 import {
   cliRipgrepKey,

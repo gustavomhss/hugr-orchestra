@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import path from "node:path"
 import { chmod, mkdir, mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
-import { archiveInventory } from "../../../script/archive-inventory"
+import { archiveInventory } from "../src/archive-inventory"
 
 test("captures immutable tracked blobs, modes and byte lengths at a pinned commit", async () => {
   const directory = await mkdtemp(path.join(tmpdir(), "archive-inventory-"))

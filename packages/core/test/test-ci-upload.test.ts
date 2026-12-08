@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, test } from "bun:test"
-import { closestBase, parseResponse, rateLimitDelay, testPaths, workflowRun } from "../../../script/test-ci-upload"
+import { closestBase, parseResponse, rateLimitDelay, testPaths, workflowRun } from "@orchestra/script/test-ci-upload"
 
 const repos: string[] = []
 

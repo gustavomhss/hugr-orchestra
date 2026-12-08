@@ -13,6 +13,7 @@
     "typecheck": "tsgo --noEmit"
   },
   "exports": {
+    "./test/omni-control": "./test/omni-control.ts",
     "./activity-worktree": "./src/activity-worktree.ts",
     "./activity-arm": "./src/activity-arm.ts",
     "./activity-artifact-move-linux": "./src/activity-artifact-move-linux.ts",
@@ -229,6 +230,7 @@
     "./host/agent-execution": "./src/host/agent-execution.ts",
     "./host/catalog-availability": "./src/host/catalog-availability.ts",
     "./host/pty-environment": "./src/host/pty-environment.ts",
+    "./host/session-execution": "./src/host/session-execution.ts",
     "./id/id": "./src/id/id.ts",
     "./image": "./src/image.ts",
     "./installation/headers": "./src/installation/headers.ts",
@@ -335,6 +337,7 @@
     "./project": "./src/project.ts",
     "./project/checkpoint": "./src/project/checkpoint.ts",
     "./project/checkpoint.sql": "./src/project/checkpoint.sql.ts",
+    "./project-copy": "./src/project-copy.ts",
     "./project/copy": "./src/project/copy.ts",
     "./project/directories": "./src/project/directories.ts",
     "./project/schema": "./src/project/schema.ts",
@@ -550,9 +553,11 @@
     "./workspace": "./src/workspace.ts",
     "./test/artifact-sheet-installed": "./test/artifact-sheet-installed.ts",
     "./test/artifact-xlsx-fixture": "./test/artifact-xlsx-fixture.ts",
+    "./test/actions/assembly-fixture": "./test/actions/assembly-fixture.ts",
     "./test/actions/gitlab-command-fixture": "./test/actions/gitlab-command-fixture.ts",
     "./test/fixture/location": "./test/fixture/location.ts",
-    "./atlas-query": "./src/atlas-query.ts"
+    "./atlas-query": "./src/atlas-query.ts",
+    "./installation/ripgrep": "./src/installation/ripgrep.ts"
   },
   "imports": {
     "#sqlite": {
@@ -591,6 +596,7 @@
     "@parcel/watcher-win32-arm64": "2.5.1",
     "@parcel/watcher-win32-x64": "2.5.1",
     "@orchestra/http-recorder": "workspace:*",
+    "@orchestra/script": "workspace:*",
     "drizzle-kit": "catalog:"
   },
   "dependencies": {

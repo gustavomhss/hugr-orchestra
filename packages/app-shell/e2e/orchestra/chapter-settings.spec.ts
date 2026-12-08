@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
+import { createHash } from "node:crypto"
 import { mockOrchestraServer } from "../utils/mock-server"
 import type { ModelsExecutionOutput } from "@orchestra/client"
 import { Location } from "@orchestra/schema/location"
@@ -648,3 +649,39 @@ function json(route: Route, body: unknown, status = 200) {
     body: JSON.stringify(body),
   })
 }
+
+test("General previews the selected sound from the real audio asset and saves its identity", async ({ page }, testInfo) => {
+  await setup(page, fixture())
+  await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
+  const sound = page.locator('[data-mx-page="settings"] [data-action="settings-sounds-agent"] [data-component="select-v2"]')
+  await expect(sound).toHaveText("Staplebops 01")
+  await expect(sound).toBeEnabled()
+
+  const response = page.waitForResponse((response) =>
+    response.request().resourceType() === "media" &&
+    new URL(response.url()).origin === new URL(page.url()).origin &&
+    (/\/assets\/alert-01-[^/]+\.aac$/.test(new URL(response.url()).pathname) ||
+      (testInfo.config.metadata.bundle !== "production" &&
+        /\/assets\/audio\/alert-01\.aac$/.test(new URL(response.url()).pathname))),
+  )
+  await sound.click()
+  const option = page.getByRole("option", { name: "Alert 01", exact: true })
+  await expect(option).toBeVisible()
+  await option.click()
+  await expect(sound).toHaveText("Alert 01")
+  await expect.poll(() => page.evaluate(() => {
+    const settings = JSON.parse(localStorage.getItem("settings.v3") ?? "{}")
+    return { enabled: settings.sounds?.agentEnabled, sound: settings.sounds?.agent }
+  })).toEqual({ enabled: true, sound: "alert-01" })
+
+  const media = await response
+  expect(media.ok()).toBe(true)
+  expect(media.headers()["content-type"]).toMatch(/^audio\//)
+  // Chromium can request a range for playback; fetch the exact observed URL for the complete artifact identity.
+  const resource = await page.request.get(media.url())
+  expect(resource.status()).toBe(200)
+  const bytes = await resource.body()
+  expect(bytes).toHaveLength(6304)
+  expect(createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex"))
+    .toBe("dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e")
+})

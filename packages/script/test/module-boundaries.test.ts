@@ -4,8 +4,8 @@ import { afterAll, describe, expect, test } from "bun:test"
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { check, run } from "../../../script/check-module-boundaries"
-import { fullSourceExports, isTestFile, loadWorkspace, renderReadmeBlock, resolveExport, type Architecture, type DependencyRule } from "../../../script/module-architecture"
+import { check, run } from "../src/check-module-boundaries"
+import { fullSourceExports, isTestFile, loadWorkspace, renderReadmeBlock, resolveExport, type Architecture, type DependencyRule } from "../src/module-architecture"
 
 type Tree = { files: Record<string, string>; architecture: Architecture; ledger: Record<string, string>[] }
 
@@ -572,11 +572,15 @@ describe("module-boundary gate", () => {
     const root = fixture((tree) => { tree.files["packages/schema/src/future.ts"] = "export const future = 1\n" })
     expect(found(root).map((item) => `${item.rule} ${item.specifier}`)).toEqual(["R17 ./future"])
     const original = JSON.parse(readFileSync(path.join(root, "packages/schema/package.json"), "utf8"))
-    for (const file of ["script/explicit-exports.ts", "script/module-architecture.ts"])
+    for (const file of ["script/explicit-exports.ts", "script/module-architecture.ts", "packages/script/src/module-architecture.ts"])
       put(root, file, readFileSync(path.resolve(import.meta.dir, "../../..", file), "utf8"))
     mkdirSync(path.join(root, "node_modules"))
     symlinkSync(path.dirname(Bun.resolveSync("typescript/package.json", import.meta.dir)), path.join(root, "node_modules/typescript"), "junction")
-    const cli = (flag: string) => Bun.spawnSync([process.execPath, "--no-install", "script/explicit-exports.ts", "schema", flag], { cwd: root, stdout: "pipe", stderr: "pipe" })
+    const cli = (flag: string) => {
+      const result = Bun.spawnSync([process.execPath, "--no-install", "script/explicit-exports.ts", "schema", flag], { cwd: root, stdout: "pipe", stderr: "pipe" })
+      if (result.stderr.length > 0) console.error(`explicit-exports ${flag} stderr:\n${result.stderr.toString()}`)
+      return result
+    }
     expect(cli("--check").exitCode).toBe(1)
     expect(cli("--write").exitCode).toBe(0)
     expect(cli("--check").exitCode).toBe(0)
@@ -660,8 +664,7 @@ describe("module-boundary gate", () => {
     expect(gate(root).code).toBe(1)
   })
 
-  test("R18 refuses indeterminate loads in a closed leaf and diagnoses them honestly in a consumer", () => {
-    const sources = [
+  for (const [index, source] of [
       'const entry = "../session"; export const load = () => import(entry)',
       'export const load = () => require("../" + process.env.MODULE)',
       'const load = require; export const value = load("../session")',
@@ -671,8 +674,8 @@ describe("module-boundary gate", () => {
       'export const value = globalThis["require"]("../session")',
       'import { createRequire as make } from "node:module"; export const value = make(import.meta.url)("../session")',
       'import { createRequire } from "node:module"; const load = createRequire(import.meta.url); export const value = load("../session")',
-    ]
-    for (const source of sources) {
+  ].entries()) {
+    test(`R18 refuses indeterminate loads in a closed leaf and diagnoses them honestly in a consumer (${index + 1})`, () => {
       const closed = directed(source, "all", true)
       const failures = found(closed)
       expect(failures.length, source).toBeGreaterThan(0)
@@ -682,8 +685,8 @@ describe("module-boundary gate", () => {
       expect(found(consumer), source).toEqual([])
       expect(gate(consumer).code).toBe(0)
       expect(check(loadWorkspace(consumer), () => true).analysisLimits.length, source).toBeGreaterThan(0)
-    }
-  })
+    })
+  }
 
   test("R18 validates source/target identities, supports canonical public targets and never accepts a ledger waiver", () => {
     const root = directed('import { session } from "../session.js"')

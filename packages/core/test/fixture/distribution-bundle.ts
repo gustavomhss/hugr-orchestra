@@ -66,7 +66,9 @@ export const fixture = (pkg: "core" | "cli", files?: string[], lane: "regression
     await mkdir(path.join(dir, "fake-bin"))
     await mkdir(path.join(dir, "distribution-logs"))
     await mkdir(path.join(dir, packageDir), { recursive: true })
+    await mkdir(path.join(dir, "packages/script/src"), { recursive: true })
     await copyFile(path.join(root, "script/test-ci-request.ts"), path.join(dir, "script/test-ci-request.ts"))
+    await copyFile(path.join(root, "packages/script/src/test-ci-request.ts"), path.join(dir, "packages/script/src/test-ci-request.ts"))
     await copyFile(path.join(root, packageDir, "package.json"), path.join(dir, packageDir, "package.json"))
     await Promise.all(row.files.map(async (file) => {
       await mkdir(path.dirname(path.join(dir, packageDir, file)), { recursive: true })
@@ -122,6 +124,7 @@ export const boundaryFixture = () => Effect.gen(function* () {
     await Promise.all(["apps/cli", "packages/script", "apps/desktop", "native/omni", "packages/schema", "modules/maestro/arsenal"].map((dir) => mkdir(path.join(box.dir, dir), { recursive: true })))
     await mkdir(path.dirname(deno))
     await copyFile(path.join(root, "script/distribution-deno.ts"), path.join(box.dir, "script/distribution-deno.ts"))
+    await copyFile(path.join(root, "packages/script/src/distribution-deno.ts"), path.join(box.dir, "packages/script/src/distribution-deno.ts"))
     await mkdir(path.join(box.dir, "packages/core/test"), { recursive: true })
     await copyFile(path.join(root, "packages/core/test/distribution-bundle-gates.ts"), path.join(box.dir, "packages/core/test/distribution-bundle-gates.ts"))
     await Bun.write(trace, "")

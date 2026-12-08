@@ -73,9 +73,11 @@ describe("test shard planner", () => {
     expect(files.excluded).toEqual([
       "src/main/app-dock-live.test.ts", "src/main/app-dock-rpc.test.ts", "src/main/app-dock-security.test.ts",
       "src/main/app-dock-tools.test.ts", "src/main/app-dock-youtube.test.ts",
+      "test-browser/desktop-zoom.test.ts",
     ])
     expect(files.bun).toContain("electron-builder.config.test.ts")
     expect(files.bun).toContain("scripts/finalize-latest-yml.test.ts")
+    expect(files.bun).toContain("scripts/resource-paths.test.ts")
     expect(files.bun).toContain("test/live-plist.test.ts")
     expect(files.bun).toContain("src/renderer/html.test.ts")
     const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
@@ -106,7 +108,8 @@ describe("test shard planner", () => {
 
   test("Desktop tasks preserve complete Node execution, package filtering and bounded scheduling", () => {
     const pkg = JSON.parse(readFileSync(new URL("../../../apps/desktop/package.json", import.meta.url), "utf8"))
-    expect(pkg.scripts.test).toBe("bun run test:bun && bun run test:node")
+    expect(pkg.scripts.test).toBe("bun run test:bun && bun run test:node && bun run test:browser")
+    expect(pkg.scripts["test:browser"]).toBe("ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser --path-ignore-patterns 'src/**/*.node.test.ts'")
     expect(pkg.scripts["test:bun"]).toBe("bun test")
     expect(pkg.scripts["test:node"]).toBe('node --experimental-strip-types --test "src/**/*.node.test.ts"')
     for (const platform of ["linux", "windows"] as const) {
@@ -123,11 +126,24 @@ describe("test shard planner", () => {
     expect(workflow).toContain('"${files[@]/#/./}" "${report[@]}"')
     const desktop = workflow.split('if [ -n "$DESKTOP" ]; then')[1]?.split("# Core is sharded")[0] ?? ""
     expect(desktop).not.toContain("ORCHESTRA_OMNI_CONTROL=declared")
+    expect(desktop).toContain('(cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)')
     expect(desktop).not.toContain("--timeout")
     const turbo = JSON.parse(readFileSync(new URL("../../../turbo.json", import.meta.url), "utf8").replace(/^\s*\/\/[^\n]*/gm, ""))
     expect(turbo.$schema).toBe("https://v2-8-13.turborepo.dev/schema.json")
     expect(turbo.tasks["@orchestra/desktop#test:bun"]).toEqual(turbo.tasks["@orchestra/desktop#test"])
     expect(turbo.tasks["@orchestra/desktop#test:node"]).toEqual(turbo.tasks["@orchestra/desktop#test"])
+  })
+
+  test("Session UI keeps its src unit default and routes owned browser selectors through the shared DOM", () => {
+    const pkg = JSON.parse(readFileSync(new URL("../../../packages/session-ui/package.json", import.meta.url), "utf8"))
+    expect(pkg.scripts.test).toBe("bun test src --only-failures && bun run test:browser")
+    expect(pkg.scripts["test:browser"]).toBe("ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser")
+    const workflow = readFileSync(new URL("../../../.github/workflows/test-ci.yml", import.meta.url), "utf8")
+    expect(workflow).toContain('if [ "$DIRECTORY" = "packages/app-shell" ] || [ "$DIRECTORY" = "apps/desktop" ] || [ "$DIRECTORY" = "packages/session-ui" ]; then')
+    expect(workflow).toContain('if [ "$DIRECTORY" = "packages/session-ui" ] && [ ${#unit[@]} -eq 0 ]; then unit=(./src); fi')
+    expect(workflow).toContain('if [ "$DIRECTORY" = "packages/app-shell" ]; then conditions=(--conditions=solid); fi')
+    expect(workflow).toContain('if [ "$DIRECTORY" != "packages/app-shell" ]; then dom=../../packages/app-shell/happydom.ts; fi')
+    expect(workflow).toContain('if [ "$DIRECTORY" = "apps/desktop" ]; then discovery=(--path-ignore-patterns \'src/**/*.node.test.ts\'); fi')
   })
 
   test("Windows App browser bins retain every discovered file and distinct real process controls", () => {
@@ -136,6 +152,8 @@ describe("test shard planner", () => {
     const files = [...new Bun.Glob("**/*").scanSync({ cwd: directory, onlyFiles: true, followSymlinks: false })]
       .map((file) => `test-browser/${file.replaceAll("\\", "/")}`)
       .filter((file) => /(?:\.test|_test|\.spec|_spec)\.[jt]sx?$/.test(file)).toSorted()
+    expect(files).not.toContain("test-browser/desktop-zoom.test.ts")
+    expect(files).not.toContain("test-browser/prompt-attachments.test.ts")
     const bins = plannedBins(timings, "packages/app-shell", "windows")
     expect(packageShards(timings, "packages/app-shell", "windows")).toBe(3)
     expect(packageShards(timings, "packages/app-shell", "linux")).toBe(3)

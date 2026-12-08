@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createStore } from "solid-js/store"
-import { createPromptInputV2Attachments } from "../../session-ui/src/v2/components/prompt-input/attachments"
+import { createPromptInputV2Attachments } from "../src/v2/components/prompt-input/attachments"
 import type { PromptInputV2Prompt } from "@orchestra/session-ui/v2/prompt-input/types"
 
 test("rejects a duplicate native clipboard attachment in the V2 prompt store", async () => {

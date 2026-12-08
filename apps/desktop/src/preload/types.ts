@@ -10,6 +10,7 @@ import type {
   LiveSource,
 } from "@orchestra/app/live"
 import type { DesktopMenuAction } from "@orchestra/app/desktop-menu"
+import type { JanitorAPI } from "@orchestra/app/janitor"
 import type { WslServersPlatform } from "@orchestra/app/wsl/types"
 import type { UpdaterState } from "@orchestra/app/updater"
 import type { DesktopNativeBundle } from "@orchestra/app/i18n/desktop-native"
@@ -66,13 +67,7 @@ export type FatalRendererError = {
   os?: string
 }
 
-export type JanitorAPI = {
-  getReport: () => Promise<{ report: string; source: string | null } | null>
-  publish: (report: string, notify?: boolean, source?: string | null) => Promise<boolean>
-  snooze: (minutes: number, source?: string | null) => Promise<boolean>
-  dismiss: (source?: string | null) => Promise<boolean>
-  onReport: (cb: (event: { report: string; notify: boolean; source: string | null }) => void) => () => void
-}
+export type { JanitorAPI } from "@orchestra/app/janitor"
 
 export type AppDockEvent =
   | { type: "shortcut"; payload: { identity: { tabID: string; generation: number }; command: "address" | "new-tab" | "close-tab" } }

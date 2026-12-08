@@ -2,8 +2,8 @@ import { expect, test } from "bun:test"
 import path from "node:path"
 import { mkdir, rename } from "node:fs/promises"
 import { ModuleResolver } from "../src/module-resolver"
-import { monolithInventory } from "../../../script/monolith-inventory"
-import { inventoryFixture } from "../../core/test/fixture/monolith-inventory"
+import { monolithInventory } from "../src/monolith-inventory"
+import { inventoryFixture } from "../src/test/monolith-inventory"
 
 test("resolves captured Bun, npm and Cargo declarations by name and identity", () => {
   const modules = [

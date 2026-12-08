@@ -1,4 +1,5 @@
 export * as Config from "./config"
+export { ConfigAgentFile } from "./config/agent-file"
 
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"

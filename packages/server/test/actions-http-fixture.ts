@@ -29,7 +29,7 @@ import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { HttpApi, HttpApiBuilder } from "effect/unstable/httpapi"
 import path from "node:path"
 import { Orchestra } from "@orchestra/client"
-import { fixture } from "../../core/test/actions/assembly-fixture"
+import { fixture } from "@orchestra/core/test/actions/assembly-fixture"
 import { ServerAuth } from "../src/auth"
 import { ActionsBindingHandler } from "../src/handlers/actions-binding"
 import { ActionsOperationHandler } from "../src/handlers/actions-operation"
@@ -40,7 +40,7 @@ import { layer, LocationMiddleware } from "../src/location"
 import { authorizationLayer } from "../src/middleware/authorization"
 import { schemaErrorLayer } from "../src/middleware/schema-error"
 
-export { it, github, gitlab, githubPath, runID, jobID } from "../../core/test/actions/assembly-fixture"
+export { it, github, gitlab, githubPath, runID, jobID } from "@orchestra/core/test/actions/assembly-fixture"
 export const workspaceID = "wrk_http_fixture"
 
 const focusedApi = HttpApi.make("server")

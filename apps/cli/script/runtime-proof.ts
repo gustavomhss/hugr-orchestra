@@ -6,7 +6,7 @@ import { lstat, mkdir, mkdtemp, open, readFile, realpath, rm, writeFile } from "
 import { machine, tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { parseArgs } from "node:util"
-import { nativeCliTarget, readCliManifest, verifyCliArtifact } from "../../desktop/src/main/cli-artifacts"
+import { nativeCliTarget, readCliManifest, verifyCliArtifact } from "@orchestra/script/cli-artifact-integrity"
 import { namedTargets } from "./targets"
 import { linuxRuntimeLibc } from "@orchestra/script/tree-sitter-prebuilds"
 

@@ -19,6 +19,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: omni-service-${{ github.event.pull_request.number || github.ref }}
@@ -45,7 +47,34 @@ jobs:
         working-directory: .
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha || 'origin/dev' }}
-        run: bun run script/guards/run.ts --base "$BASE_REF"
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # Match guards.yml: only active, write-authorized approval labels clear their named rule.
+          # A manual dispatch has no PR approval context. After an approval changes, re-run this job.
+          set -euo pipefail
+          approved=""
+          if [ -n "$PR_NUMBER" ]; then
+            events=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/events" --paginate \
+              --jq '[.[] | select(.event=="labeled" and (.label.name | startswith("guardrail-approved")))] | group_by(.label.name) | map(last) | .[] | "\(.label.name)|\(.actor.login)"')
+            labels=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '.labels[].name')
+            for label in $events; do
+              name="${label%%|*}"; actor="${label##*|}"
+              level=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$actor/permission" --jq .permission)
+              case "$level" in admin|write|maintain) ;; *) echo "ignoring $name: $actor has $level access"; continue ;; esac
+              grep -qxF -- "$name" <<< "$labels" || continue
+              id="${name#guardrail-approved}"; id="${id#:}"
+              approved="$approved,${id:-protected-paths}"
+            done
+          fi
+          # Judge the candidate with the base branch's guard engine, as in guards.yml.
+          runner=script/guards/run.ts
+          if git show "$BASE_REF:script/guards/run.ts" 2>/dev/null | grep -q -- '--cwd'; then
+            mkdir -p "$RUNNER_TEMP/guards-base"
+            git archive "$BASE_REF" script/guards | tar -x -C "$RUNNER_TEMP/guards-base"
+            runner="$RUNNER_TEMP/guards-base/script/guards/run.ts"
+          fi
+          GUARDRAIL_APPROVED="${approved#,}" bun run "$runner" --cwd "$PWD" --base "$BASE_REF"
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:

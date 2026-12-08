@@ -697,3 +697,1922 @@ After composition, run the unchanged full boundary, Godfile, spawn-import, skill
 Use one existing qualification packet for the outcome: append `docs/architecture/evidence/modularity/qualification.md`, and add the source-bound `a18-a19-receipt.json` plus the two independent `source-review-a18.json`/`source-review-a19.json` receipts in that directory. Freeze the tested source and distinguish any final documentation-only delta. PR descriptions record final checks and actual integration readbacks, avoiding self-referential evidence commits. Failures remain recorded with their correction; a whole-suite, installer or cross-platform pass is not inferred from this change-scoped qualification.
 
 Each implementation remains independently reversible by a normal revert; preserve the public facade and historical evidence. Expected line/debt reductions are reported as observed metrics only after the actual source and gates confirm them.
+
+## A20–A22 frozen amendment — remaining internal boundaries and current navigation
+
+Frozen on 7 December 2026 before implementation. The lead reviewed the exact source slices, caller closure, transaction policy and preservation requirements against the baseline below. A20, A21 and A22 are released only after this amendment is committed. Independent source review and Linux qualification remain required before integration.
+
+### Source baseline and closed scope
+
+Repository: `gustavomhss/hugr-orchestra`.
+
+Baseline: `dev@e269fcfce8e58a49b215470b30b8a56d2817d79a`, tree `6a80d44dffd27ec90890c75172b406b42e9d04f0`.
+
+| Original path | Git blob |
+| --- | --- |
+| `packages/core/src/review-toolkit/analyze.ts` | `5e0e2b086f9172ee3af1338f309d113862e7188e` |
+| `packages/core/src/board/board.ts` | `8a9e42b74c418e14d4cf9188fc992ffd621c11ee` |
+| `packages/core/src/board/service-contract.ts` (read-only) | `063c0b5fa1f8545984f1b08e5646e96dc60a265c` |
+| `docs/architecture/restructure-plan.md` | `6e5620781eef67a3cc68480b75cda178fb17d32e` |
+| `docs/architecture/module-scaffold-exit.md` | `a7cd9f546cc796f3180b79a7820c0cfae8971447` |
+| `docs/architecture/monolith-map.md` | `d06cafc23fac3c113661e8cc80b1d9fead7c01aa` |
+| `docs/architecture/phase-plans/70-90.md` | `f340d61b1edf002cb49d9123ee0421252267b4aa` |
+
+The Board source is `packages/core/src/board/board.ts`; neither `packages/core/src/board.ts` nor `packages/core/src/orchestra/board.ts` is its source path.
+
+The three write sets are disjoint. A20 and A21 each contain exactly two production files; A22 contains exactly four documentation files. The lead owns the canonical contract append and subsequent qualification packet. No author changes those integration files without a separate assignment.
+
+Preserve all other source, tests, public exports, package manifests, lockfiles, generated code, Schema/Protocol/Client files, database schemas/migrations, policies, References, service tags, native files, skill payloads, paths used by installed runtimes, guard rules, protected scripts, spawn allowlist and Godfile waivers/500–750 limits. No new package, dependency, registry, public package entry, service, cache, test skip, mock, suppression or approval environment.
+
+Root `AGENTS.md` applies. Direct reads found no additional `packages/AGENTS.md`, `packages/core/AGENTS.md`, `packages/core/src/AGENTS.md` or `packages/core/src/review-toolkit/AGENTS.md`; the current `packages/core/src/board` directory has no `AGENTS.md`. This finding is pinned to the baseline and must be rechecked if an intervening commit adds applicable instructions.
+
+All tests, builds, installs, typechecks and repository gates execute only in Linux Actions. Local work is limited to fetched source, static transformations, source mapping and hashes. Session/timeline and installed applications are outside this wave.
+
+### A20 — Give confined analysis inputs one private owner
+
+**FR / DP.** Review analysis orchestration currently also selects and stages copied workflow, JavaScript/TypeScript, Python and SQL inputs. Move that cohesive input boundary into a private `analyze-input.ts`, retaining the existing orchestration, public facade and all policy differences.
+
+**Closed write set:**
+
+1. `packages/core/src/review-toolkit/analyze.ts`
+2. New `packages/core/src/review-toolkit/analyze-input.ts`
+
+**Literal source slice.** Move original physical lines 525–719 inclusive: 195 physical lines, 180 nonblank lines. This includes `workflowStaging`, `workflowUnavailable`, `sourceStaging`, `sourceUnavailable`, `sourceSelection`, `sourceName`, `regularSource`, `workflowSelection`, `pythonUnavailable`, `pythonSelection`, `copiedFile`, `pythonName`, `regularPython`, `sqlUnavailable`, `sqlSelection` and `regularSql`, with their comments. Preserve each function signature and body byte-for-byte, except adding the necessary `export` modifiers to functions consumed by the facade. Keep the private traversal/name helpers private to the new file.
+
+The new file imports the existing canonical `FSUtil`, `ReviewNativeFiles` and Effect definitions plus the same filesystem/path APIs. An explicitly type-only `RunInput` import from `./analyze` is allowed; it must not become a runtime import or cause another value back-edge. No runtime import of the orchestration facade, analyzer adapters or result composition is allowed. Do not move `RunInput`, `Failed`, `Lane`, `Status`, `Check`, Context References or the existing `analyze-contract.ts` leaf.
+
+The facade imports the ten moved functions it already uses: both staging functions, all four selection functions and all four unavailable classifiers. Reexport `workflowStaging` and `sourceStaging` from their original public facade as the same bindings, without wrappers. Existing readers keep their current import paths. Remove only imports made unused by the literal move; retain `mkdir`, `writeFile`, path and the orchestration's other dependencies. Hook type aliases and call sites may continue to refer to the imported unaliased names, keeping their bodies intact.
+
+**Preservation boundaries.**
+
+- Keep `Effect.acquireRelease` creation, scope, release operation, cleanup ordering, prefixes and error strings exact. No staging work moves to module initialization.
+- Preserve the workflow `.github/workflows` restriction, YAML matching, 10,000-input bound, candidate sorting, parent `lstat` order, symlink refusals and head/base absence distinctions.
+- Preserve source and Python extension sets, lexical containment, physical copied-tree traversal, sorting, absolute/relative handling and exact refusal classifications.
+- Preserve SQL's current `FSUtil`/`realpath` algorithm as written. Do not unify it with `copiedFile`, change containment policy, normalize errors or repair unrelated behavior in this extraction.
+- Preserve `RunInput` semantics, native qualification, raw reports/path maps/stderr, `workspaceExecuted`, head/base interpretation, no-input behavior, rule selection, cache keys, pipeline, retained artifacts and pagination.
+- `BeforeSqlSelection`, `ObserveCatalog`, `ReadDiagnostics`, `ReadImpact`, `baseCache`, the scratch-copy owner and all process/confinement calls stay in `analyze.ts`.
+- `ReviewAnalyze.workflowStaging` and `ReviewAnalyze.sourceStaging` retain callable identity through direct reexports. The public package export manifest stays unchanged.
+
+**Exact existing correctness selection, in this order:**
+
+```text
+test/review-toolkit/analyze.test.ts
+test/review-toolkit/actionlint-analyze.test.ts
+test/review-toolkit/actionlint-conformance.test.ts
+test/review-toolkit/oxlint-analyze.test.ts
+test/review-toolkit/ruff-analyze.test.ts
+test/review-toolkit/squawk-analyze.test.ts
+test/review-toolkit/zizmor-analyze.test.ts
+```
+
+Run via the existing Core `test:ci` path in Linux Actions with its existing preloads and sandbox/native preparation. Do not claim the native branch from an unqualified-host refusal. The logs must identify the effective native qualification/jail and Omni verdicts; an existing conditionally registered Windows case is not a Linux execution. If a required Linux native branch does not execute, record that coverage as open rather than widening a skip or counting a refusal as native conformance.
+
+The witnesses exercise the real `ReviewAnalyze` entry, copied Git trees and current pinned scanners. In particular, `actionlint-conformance.test.ts` directly verifies failed staging acquisition and successful cleanup; Oxlint/Ruff/Zizmor cases exercise selected paths and symlink/escape refusal; Squawk covers unreadable SQL input and first/selected inputs. The general analyzer file preserves orchestration/retained-output checks. Test source remains unchanged.
+
+**Acceptance.** Independent function-by-function source mapping; original blobs verified; exact public reexport/import closure and absence of a new runtime SCC; the seven-file selection above; Core package `bun typecheck` through Actions; existing boundary/Godfile/guards checks. The original 803 nonblank-line facade should lose the 180-line body slice plus its unused import(s), offset only by necessary imports/reexports. Report measured final counts; do not compress code or claim a total-source reduction.
+
+**Rollback.** Revert only the A20 source delta to the pinned original and remove the private leaf; no data, API or manifest rollback is involved.
+
+### A21 — Give Board issue content one private owner
+
+**FR / DP.** Owner-authored notes and issue attachments have one cohesive write responsibility distinct from project/issue planning and queue orchestration. Move those existing methods into `board/issue-content.ts`, while the Board layer remains the sole owner of transaction policy, service acquisition and event publication.
+
+**Closed write set:**
+
+1. `packages/core/src/board/board.ts`
+2. New `packages/core/src/board/issue-content.ts`
+
+**Literal source slices.** Move the five property implementations `note`, `attach`, `editNote`, `deleteNote`, `removeAttachment` from original physical lines 1244–1385 inclusive, including both secret-handling comments. Move `ownerNote` from original lines 1582–1596 inclusive. Combined: 157 physical lines, 153 nonblank lines. Method signatures, `Effect.fn` names, generator bodies, helper body, comments and relative ordering remain literal, apart from uniform indentation needed for the private factory.
+
+Use one synchronous private factory named `make`, exposed through the new file's `BoardIssueContent` self-export namespace. It receives the existing captured `write`, `credentials` and `global` values as parameters with those same names. It creates no service, Effect scope, state, cache or task. Its returned shape is checked against `Pick<Interface, "note" | "attach" | "editNote" | "deleteNote" | "removeAttachment">` from the existing type-only `service-contract.ts`.
+
+The generic type for the passed `write` must preserve the existing storage-defect exclusion (`SqlError` and `EffectDrizzleQueryError`) rather than widening, swallowing or recategorizing errors. Type-only annotations required to represent the existing closure are permitted; changes to its implementation are not. `Credential.Interface` and `Global.Interface` are existing canonical type contracts, not new service definitions. No import, including type-only, may return from the new leaf to `board.ts`.
+
+Keep all `yield* Database.Service`, `EventV2.Service`, `Credential.Service`, `AppProcess.Service` and `Global.Service` acquisitions at their original locations. Keep `quiet`, `write`, `reading`, all other helpers, poll setup, service tag, `layerWith`, default `layer` and `node` in `board.ts`. Immediately before the existing `Service.of` construction, after the original poll setup, construct the one `BoardIssueContent.make(write, credentials, global)` object. Replace the five methods at their original property positions with direct references to that object's same five functions. No forwarding wrappers, object spread or reordered public properties.
+
+Move `fs`, `Integration` and `CredentialTable` imports with their sole moved uses; retain the canonical `Credential` and `Global` value imports in the Board layer for its unchanged service acquisition. Retain `path`, `BoardNoteTable`, `BoardAttachmentTable`, row projectors and any other imports that still have original readers. The leaf imports the existing Schema Board/Integration values, canonical SQL tables, shared error classes and helpers directly. Do not redefine IDs, error constructors or table objects.
+
+**Preservation boundaries.**
+
+- Preserve the one immediate transaction per write, the same transaction-scoped `BoardMoney.evaluate`, and the existing `board.changed` publication only after commit. Pass the original `write` closure; never copy its implementation into the leaf.
+- Preserve note ownership/no-op/not-found refusals, exact error messages, activity actor/actions, before/after values and response shapes.
+- Preserve attachment ID generation and content validation order; secret values reach only the credential store, while Board rows and events retain only the label.
+- Preserve file base64 decoding, `global.data/board/<id>/<basename>` path construction, file write order relative to transaction operations, credential creation/deletion and the existing failure behavior.
+- File removal remains after the committed removal result, with the same `fs.rm(path.dirname(file), { recursive: true, force: true })`; do not introduce cleanup/failure-policy changes.
+- Keep the existing public `Board` namespace, `Service`, `Interface`, errors, layers, node and all reader paths. No new public package export.
+
+**Exact existing correctness selection, in this order:**
+
+```text
+test/board.test.ts
+test/board-budget.test.ts
+```
+
+Run via Core `test:ci` in Linux Actions with the current fixture/SQLite/Effect layers and Omni control. The first file calls the public Board service and verifies append/refusal behavior, note author restrictions, no-op/missing-note errors, secret exclusion from reads/rows/events, credential deletion and forecast effects; the second guards the unchanged shared budget/forecast behavior. No replacement mocks, copied algorithms, assertion edits or test-name filters.
+
+**Acceptance.** Independent literal-method/helper mapping; same original closure and captured services; stable public function/type/error/table identity; the two-file selection above; Core package `bun typecheck` through Actions; existing boundary/Godfile/guards checks. Record actual source counts. This bounded ownership extraction need not drive the remaining Board facade below 750 lines, and does not authorize other Board refactors.
+
+**Rollback.** Revert only A21 to the original Board blob and remove the private leaf. Existing persisted notes, attachments, credentials and paths require no migration or data rollback.
+
+### A22 — Distinguish historical scaffolding baselines from current obligations
+
+This new amendment narrowly supersedes S5's earlier instruction not to edit `module-scaffold-exit.md` or phase plans, solely for the notices/checkpoint below. Historical measurements, receipts, plans and qualification verdicts remain intact. No archive deletion or retrospective relabeling of a run is authorized.
+
+**Closed write set:**
+
+1. `docs/architecture/module-scaffold-exit.md`
+2. `docs/architecture/monolith-map.md`
+3. `docs/architecture/phase-plans/70-90.md`
+4. `docs/architecture/restructure-plan.md`
+
+Insert the following notice directly after each existing document title, preserving the old body and its historical numbers verbatim.
+
+#### Notice for module-scaffold-exit.md
+
+> Historical scaffold checkpoint. The counts and exit conditions below describe the original P5 rehearsal and are retained as its evidence; they are not the current repository inventory. The phase plan is now tracked at [phase-plans/70-90.md](phase-plans/70-90.md). For the current ownership and exports, use [the registry](../../script/module-architecture.json); for subsequent changes and actual execution limits, use the [modularity contracts](modularity-contracts.md), [qualification packet](evidence/modularity/qualification.md) and [current scope checkpoint](restructure-plan.md#current-scope-checkpoint--7-december-2026).
+
+#### Notice for monolith-map.md
+
+> Historical source map. The measurements and implementation-status statements below retain their original baseline identities. Current paths and ownership are recorded in [the registry](../../script/module-architecture.json), while the [modularity contracts](modularity-contracts.md) and [qualification packet](evidence/modularity/qualification.md) record later changes and their limits. Use the [current scope checkpoint](restructure-plan.md#current-scope-checkpoint--7-december-2026) to distinguish remaining obligations from completed migrations; do not restart an old migration from this map alone.
+
+#### Notice for phase-plans/70-90.md
+
+> Baseline-scoped plan. The measurements, cards and rehearsal exit conditions below describe the cited 70–90 scaffolding baseline. Later product migrations and internal cuts are tracked in the [modularity contracts](../modularity-contracts.md), [qualification packet](../evidence/modularity/qualification.md) and [current scope checkpoint](../restructure-plan.md#current-scope-checkpoint--7-december-2026). Preserve the historical decisions and receipts when reconciling current work. This plan does not by itself establish completion of the 0–100 acceptance matrix.
+
+Append this checkpoint to restructure-plan.md without modifying earlier chronological receipts:
+
+#### Current scope checkpoint — 7 December 2026
+
+This checkpoint is pinned to `dev@e269fcfce8e58a49b215470b30b8a56d2817d79a`, tree `6a80d44dffd27ec90890c75172b406b42e9d04f0`. The [registry](../../script/module-architecture.json) contains 34 packages and 31 Core domains. The [A18–A19 qualification](evidence/modularity/qualification.md) records 61 boundary debts and 380 legacy Godfile warnings at its actual tested source; these measurements are evidence for that qualification, not new executions at this checkpoint. A large-file warning is not an instruction to split a file without an independent responsibility.
+
+The runtime/declaration package graph and the completed contract, Maestro/Continuity/engine, legacy V1 and SDK work must not be reconstructed from historical plan names. The [frozen contracts](modularity-contracts.md) preserve those boundaries. The Core file-level static value graph, domain aggregation graph and dynamic execution graph have different scopes; the qualification packet does not claim that every one is acyclic.
+
+Remaining work is tracked by evidence and ownership: retire the explicitly inventoried boundary debts through real consumer changes; isolate the confined Review input boundary and Board issue-content writes under A20/A21; reconcile the outstanding toolkit recipe/asset ownership target before any movement; and close the functional qualification, recoverability, archive-disposition and onboarding obligations in sections 8–9 with their own source-bound receipts. An obligation absent from the current packet is not automatically a demonstrated product failure. Old Atlas UI coverage requires its separate functional mapping, and installed/cross-version/platform scenarios require their declared environments. Session/timeline changes are outside A20–A22 and retain their production-baseline prerequisite.
+
+The notices in [module-scaffold-exit.md](module-scaffold-exit.md), [monolith-map.md](monolith-map.md) and [the 70–90 plan](phase-plans/70-90.md) distinguish their historical baselines from this checkpoint. They do not replace the original evidence or declare the entire 0–100 plan complete. Optional campaigns listed in section 10 remain separate.
+
+**Acceptance.** Static review verifies the four exact documentation paths, all relative links/anchor destinations and preservation of every old body byte outside the title-adjacent insertion and final append. Do not update historic counts, job colors or claims to match current numbers. A22 does not require product-suite reruns; run only the existing final composed documentation/architecture gates the lead selects under the campaign cadence.
+
+**Rollback.** Remove the four added notices/checkpoint blocks, restoring the exact pinned documentation blobs. No runtime rollback.
+
+### Composition and evidence
+
+Author A20 and A21 separately from the same frozen source or an independently proved source-identical descendant. Each artifact records original Git blobs, source ranges, exact mapping, final newlines and resulting Git/SHA-256 hashes. Verify both sets independently before composing. A22 is disjoint and follows the approved literal notices above.
+
+Run each focused product selection once on the qualified composed source after source review; do not duplicate nested child counts or relabel earlier successes as new execution. A shared Core typecheck and repository gates may qualify both source cuts when their exact common source is recorded. No full suite is triggered solely by a docs append. The final merge must preserve incoming source changes, have the reviewed head/base ancestry and reproduce the qualified tree.
+
+### Remaining commitments outside the 61-entry ledger
+
+| Commitment | Current observed evidence | Concrete disposition |
+| --- | --- | --- |
+| Current navigation and scaffold status | Exit file still carries 29-package/735→487 baseline and says the plan is outside the branch; current registry has 34 packages and the plan is tracked. | A22 notices and one current checkpoint; preserve all old receipts. |
+| Cohesive private implementation owners | ReviewAnalyze mixes confined input acquisition with orchestration; Board mixes issue-content writes with planning/queue service composition. | A20/A21 closed two-file cuts and existing real witnesses above. |
+| Toolkit recipe/asset owner, 70-D | Registry still targets `modules/backend-toolkit`; that module is absent, while packs and generated entry skills remain under Core. `OutputInspector` already has its canonical Core owner. | Separate reader/generator/default/provenance inventory and owner decision before any pack movement; keep acquisition/host/process engine in Core. |
+| Retired/unused disposition, 80-D | Registry explicitly marks `packages/effect-sqlite-node` unused and says removal needs a lockfile change. Vendored github-copilot is separately intentional. | Confirm current consumer/build/lock closure before a separately scoped removal or documented retention. No blind deletion or provider changes. |
+| Functional qualification, 80-C / 90-A | The packet retains the old nine-case Atlas UI gap, a failed historical full run and bounded later receipts. | Independent Atlas functional mapping and exact execution contract; then the required final matrix. Existing V2 tests do not prove all legacy cases equivalent. |
+| Recovery/distribution, 90-B and section 8 | The plan and packet distinguish current-source/Linux witnesses from installed, cross-version, other-platform and full data scenarios. | Reconcile durable receipts by source/artifact/OS/CPU/ABI; leave required unexecuted scenarios open. No installed app actions in this wave. |
+| Complete archive/ownership/onboarding closure, 90-C/E | The plan requires all campaign/spec/research/history items classified, durable restore before removal, and a cold onboarding exercise. The current modularity packet is not that exhaustive closure. | Inventory and receipt reconciliation; do not erase old corpora, claim absent evidence is a failure, or claim 100 from the local cuts. |
+| Godfile backlog | Existing final gate reports 380 warnings, including tests, locales and generated files; limits and waivers are unchanged. | Prioritize only proven responsibility boundaries. A20/A21 are two such cuts; no 380-file extraction program. |
+
+The audit has not executed a new check, mutated a repository ref, edited product source, operated an installed app or claimed that every remaining obligation is a currently failing feature.
+
+## A23–A25 — Public test imports and ownership of Node-compatible CI bootstrap
+
+**Frozen source baseline:** `e269fcfce8e58a49b215470b30b8a56d2817d79a` on dev. These three cohorts are independent of A20–A22 and of open startup, runtime and Atlas work. The lead composes the shared ledger/manifests/lock delta. This amendment authorizes only the write-sets below after its contract commit; qualification remains exclusively GitHub Actions Linux. Preserve installed instances and do not execute project tests, typechecks or builds locally.
+
+**Shared ledger baseline:** `script/boundary-ledger.json`, blob `016021dd2ff10a2dd2cb90c47aa8df6f7d8210df`, has 61 entries (53 R5, 8 R7). Remove only the ten listed R5 keys after their source changes; retain every other ledger byte/entry, rule and rationale. Expected composed result is 51 entries (43 R5, 8 R7). A23 removes three; A24 five; A25 two. The lead owns the shared ledger edit. No R7 entry is reclassified, no exception is added and no checker/architecture policy is weakened.
+
+### A23 — CLI distribution proof uses the existing Schema contract
+
+**FR / DP.** The installed-distribution proof consumes the same exported Schema values through their existing public package entries. Preserve the fixture, installed runtime checks, failures and build/cleanup behavior.
+
+**Write-set:** only `apps/cli/test/fixture/distribution-native-proof.ts` (blob `e4dc82a2234840d2c64e123e86d00397da84a485`) plus the lead's three matching R5 ledger removals. Replace exactly these three import specifier strings once each; preserve all other bytes, including EOF.
+
+| Existing specifier | Replacement |
+| --- | --- |
+| `../../../../packages/schema/src/skill` | `@orchestra/schema/skill` |
+| `../../../../packages/schema/src/location` | `@orchestra/schema/location` |
+| `../../../../packages/schema/src/schema` | `@orchestra/schema/schema` |
+
+The CLI already declares `@orchestra/schema: workspace:*` in `apps/cli/package.json` (blob `2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd`). Schema's existing explicit exports (manifest blob `d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d`) resolve to the identical source files: Skill `32b8818b030402c63b9e5f49c11a92eff4aeebca`, Location `c01ce36372a698a289b1591466d4b01b323543d9`, and Schema `d19a39b9708cfcaeedc1d7c62503afbadfee5dd7`. No manifest, lock, export, Schema source or production CLI byte changes belong to A23.
+
+**Reader and discovery closure.** All 65 TS/JS source files in the pinned CLI test subtree (tree `d2a8063ea59649b094a2656489e252985ef90584`) were read. Direct proof-fixture readers are `test/distribution-native.test.ts`, `test/distribution-windows.test.ts`, `test/fixture/distribution-musl-guest.test.ts`, `test/fixture/distribution-native-curl.ts` and `test/fixture/distribution-native-npm.ts`. All remain byte-identical. A Linux qualification inventory checks any other operational reference before claiming repository-wide closure; an incomplete GitHub search is not evidence of absence.
+
+**Acceptance.** Independent exact reversal and resolution to the three same source blobs; canonical CLI typecheck; selected Linux CLI `./test/distribution-native.test.ts` under the real hosted test-ci/native-artifact setup. Preserve `apps/cli/bunfig.toml` (blob `b63db7a054a18092d613327093aaec2acba606b2`): normal test-guard and Omni-control preloads, plus the existing top-level OpenTUI preload. Keep the fixture's Bun 1.3.14, RUNNER_OS/host/architecture checks, its 1,800,000 ms build setup, 600,000/900,000 ms curl/npm tests, cleanup and nonce-bound Omni proof intact. Record actual build/installer/public-launcher/rollback results and source/tree identities. Do not replace this with a mocked fixture run. Linux proves the selected Linux host; this amendment does not claim fresh Darwin, Windows or musl qualification. Existing shared-platform source equivalence is recorded separately.
+
+### A24 — Give the CI bootstrap implementation to the Script library
+
+**FR / DP.** CI package selection, request validation and argument normalization have one canonical tooling owner. Keep the existing root entry paths because hosted workflows load them through Node before Bun installation. This is an implementation move with compatibility shims, not a dependency change or test relocation.
+
+**Existing write-set and source pins:**
+
+| Path | Frozen Git blob |
+| --- | --- |
+| `script/test-ci-request.ts` | `a963eb8de2b4dd70f4b18e77147ab337040b7227` |
+| `script/test-ci-package.ts` | `a10c7b04ca6633f688b62069a9a9832aaa4543dd` |
+| `script/test-ci-location.ts` | `ee07aaf93c54fa935e6c4e9d845aa73af3b464ee` |
+| `script/test-ci-paths.ts` | `b6977405d4dd8b2db95f3926f2a0322fd511357e` |
+| `packages/script/test/test-ci-bootstrap.test.ts` | `c446c736a98254fff930f1e0292ca4f984a42cec` |
+| `packages/script/test/test-ci-location.test.ts` | `eaeb2220bdbfccc98bfe391ebb161bf14aab971b` |
+| `packages/script/test/test-ci-package.test.ts` | `67f66bb1929c2eefa23ce89484784130944e585e` |
+| `packages/script/test/test-ci-paths.test.ts` | `971b8fdb7efd0cdb538f25f887d25ef50fb5952b` |
+
+**Create exactly four absent canonical files:**
+`packages/script/src/test-ci-request.ts`,
+`packages/script/src/test-ci-package.ts`,
+`packages/script/src/test-ci-location.ts`,
+`packages/script/src/test-ci-paths.ts`.
+Their absence was checked in the pinned `packages/script/src` directory.
+
+Copy each original root implementation literally to the corresponding canonical file. In the new `test-ci-package.ts` only, replace the single `../packages/script/src/module-catalog.ts` import with `./module-catalog.ts`. The new location file's existing `./test-ci-package.ts` import is already correct and remains literal. Request and paths implementations remain exact copies. Preserve all signatures, exported names/types, errors, ordering, return values, parsing/normalization and containment checks.
+
+Replace each original root file with exactly its relative ESM compatibility reexport, with one trailing LF:
+`export * from "../packages/script/src/test-ci-request.ts"`,
+and equivalently package/location/paths. These root shims import no package alias, Bun module, external dependency, environment mutation or eager effect. Keep the `.ts` extensions needed by Node type stripping. Do not add exports or dependencies to Script's manifest.
+
+In the four Script tests, change only these five static import specifiers:
+
+| Test | Existing import | Replacement |
+| --- | --- | --- |
+| `test/test-ci-bootstrap.test.ts` | `../../../script/test-ci-location.ts` | `../src/test-ci-location.ts` |
+| `test/test-ci-location.test.ts` | `../../../script/test-ci-request.ts` | `../src/test-ci-request.ts` |
+| `test/test-ci-package.test.ts` | `../../../script/test-ci-package.ts` | `../src/test-ci-package.ts` |
+| `test/test-ci-package.test.ts` | `../../../script/test-ci-request.ts` | `../src/test-ci-request.ts` |
+| `test/test-ci-paths.test.ts` | `../../../script/test-ci-paths.ts` | `../src/test-ci-paths.ts` |
+
+The bootstrap test contains a second textual occurrence of the location path in `new URL(..., import.meta.url)` inside its Node child setup. **Do not replace that occurrence.** Keep both Node child URLs pointing at the original root location/request shims so the existing test continues to exercise pre-install compatibility. Its existing Core tmpdir fixture edge remains untouched and ledgered. All other test bytes and all test names/locations remain exact.
+
+**Closed dependent import graph.** Canonical request/paths contain no imports or global runtime operations. Canonical location depends only on Node fs/path and canonical package; package depends on existing Script ModuleCatalog `c0439d3e356a42db80a2f1397837c33b1514a170`; ModuleCatalog depends on Node path and existing ModuleResolver `7c6b5a4a2d998ebb411f2e57dcda254e7bb71293`, which has no external import. Preserve both existing modules exactly.
+
+A pinned read of all 108 TS/JS/YAML files under root `script/` and `.github/` found operational readers in `script/test-ci.ts`, `script/test-ci-upload.ts`, `.github/workflows/test-ci.yml` and `.github/workflows/distribution-bundle.yml`, plus the old location→package edge. Preserve those four operational readers exactly. In particular, preserve the actual plain `node --input-type=module` loads before setup-bun and the after-setup loads. Keep root upload unchanged, including its import of the paths shim. The three existing Core request consumers (`distribution-bundle-workflow.test.ts`, `omni-expect-guard.test.ts`, `test-ci-request.test.ts`) and Core's `test-ci-upload.test.ts` keep their imports, files, preloads and four R5 debts unchanged. A qualification inventory reviews any additional operational readers; historical docs/ledger receipts are not automatically active selectors, and zero-reader claims require complete inventory.
+
+**Acceptance.** Independent byte mapping/reversal: request, paths and location canonical bodies equal their original blobs; package differs only by the one authorized ModuleCatalog literal. Verify each shim and canonical export resolves to the same implementation value, without duplicating a module, wrapper function, cache or service. Verify actual Node bootstrap through the unchanged workflow before Bun/install, and the existing child invocation with `node --experimental-strip-types --input-type=module`. Preserve failure cases for bad selectors, ambiguous/legacy selectors, registry/manifest mismatch, traversal, symlinks, unowned/out-of-root manifests and ordered file/filter arguments.
+
+Run canonical Script typecheck and these exact Script tests under unchanged `packages/script/bunfig.toml` (blob `6a7a84a36a8a7ca8625c92217cf090743d8a42d2`, only test-guard):
+`./test/test-ci-bootstrap.test.ts`,
+`./test/test-ci-location.test.ts`,
+`./test/test-ci-package.test.ts`,
+`./test/test-ci-paths.test.ts`.
+Run the existing Core consumers `./test/test-ci-request.test.ts`, `./test/distribution-bundle-workflow.test.ts`, `./test/omni-expect-guard.test.ts` and `./test/test-ci-upload.test.ts` under unchanged Core's three preloads (test-guard, Omni control, Core preload). These validate the preserved root API and policy readers. Do not move those tests to Script or replace their preload contract in this cohort. Separate process counters and actual verdicts; a Script run without Omni control does not imply an Omni-control pass.
+
+### A25 — Declare the real development contracts of Codegen and Storybook
+
+**FR / DP.** Two existing test/mock type consumers use already published workspace contracts and declare their actual development dependencies. No new export is invented.
+
+**Write-set:**
+| Path | Frozen Git blob |
+| --- | --- |
+| `tooling/httpapi-codegen/test/capability-contract.test.ts` | `54f6d08992584b7e2b6b4805e1159980afd6cc85` |
+| `tooling/httpapi-codegen/package.json` | `72c383d240c98fbc21e463cb60b3b3533fbd7553` |
+| `apps/storybook/.storybook/mocks/app/context/platform.ts` | `6cd85705ba1041d610bee9842caa3fbd6458b20e` |
+| `apps/storybook/package.json` | `61a8b2cfa27ff15cc6a5bf113273fa6cb67ae98c` |
+
+The shared root `bun.lock` starts at Git blob `0553dfc82177a3eabc0f9ebd56186a8f69454c26`; the lead owns its two corresponding workspace-development dependency additions and the two ledger-key removals. No other package manifest, lock, generator output or dependency version is in scope.
+
+In Codegen's capability test replace exactly once `../../../packages/schema/src/capability` with `@orchestra/schema/capability`. Add `"@orchestra/schema": "workspace:*"` only to Codegen's devDependencies. Schema's existing `./capability` export resolves to the same source blob `f2d1bf5a52f9995257c296edd4f606e935cac90e`.
+
+In Storybook's Platform mock replace exactly once `../../../../../../packages/app-shell/src/context/platform` with `@orchestra/app`, preserving the `import type` and every mock implementation byte. Add `"@orchestra/app": "workspace:*"` only to Storybook's devDependencies. App manifest `5da1c15d60f305e0257c228cf360737a458a5531` exports root `src/index.ts` (blob `8ac7cb1c427cee96c3b3a6c7654ef162d3db492f`), whose existing type reexport identifies the same Platform declaration in `src/context/platform.tsx` (blob `17ad066cc0a0f87827b4e9e024489727b81fbfee`). Type erasure must preserve the mock's runtime module graph; do not turn this into a value import.
+
+**Lock acceptance.** Lock changes may be prepared as only the corresponding two literal workspace devDependency additions, but canonical generation/validation happens in Linux Actions using the repository-pinned Bun and the existing setup-bun lock-update mode where needed. Read back the generated lock and require it to match the proposed final lock; unexplained transitive/version/manifest churn is outside this contract and blocks that delta. Then require a normal frozen-lock installation, the existing ci-install-lock validator, and a regeneration/readback with no tracked manifest/lock difference on the final candidate. Do not merely hand-edit the lock and infer consistency. Do not modify setup-bun/workflows to relax frozen-lock checks; the existing `allow-lockfile-update` interface is the canonical controlled generation path.
+
+**Acceptance.** Independent resolution/source identity and exact reversal of both import changes; no Schema/Protocol definitions or generated Client source change. Run Codegen `./test/capability-contract.test.ts` with its existing test-guard preload and canonical Codegen typecheck. The existing test exercises actual generated/imported Effect clients, authoritative imports, detail decoding and negative barrel-collision handling; record those actual cases. Run Storybook's existing `bun run build` and App's canonical `bun typecheck` from its package directory through Linux Actions. Storybook has no canonical package typecheck script; do not invoke a direct compiler, add a script/compiler dependency, or claim that the erased mock type import was typechecked by the build or App's command. Its preserved type-only binding to the exact same Platform declaration is established by independent source/export-resolution review. Record this coverage limit and any baseline failures instead of altering unrelated code/config or claiming they passed. No browser interaction, installed-Desktop or runtime Platform coverage is inferred from the type-only mock change.
+
+### Qualification, ownership and evidence
+
+Every cohort remains independently reversible. Independent review compares exact files and source identities against the frozen baseline before publication. The lead alone composes ledger/manifest/lock files; the tooling author writes only A24's twelve files. Do not edit the same paths from multiple agents.
+
+After composition, run the unchanged full boundary and dependency checks, Godfile, spawn-import and required repository guards on the exact candidate. Expected ledger reductions are acceptance checks, not a substitute for preserved runtime behavior. Qualify actual commands, selected files, preloads, exported source identity, lock consistency, tree/SHA and unchanged tracked generated/policy artifacts. Keep any first failed run and its specific correction in the qualification record; do not rename failures as passes.
+
+Temporary CI wrappers/request files have a single identified product parent and stay outside product commits. A qualification-only source inventory may record active imports/selectors, test helper consumers, validators and historical receipts separately using exact paths and source pins. It must not broadly exempt docs or suppress unclassified readers. Evidence/docs receipts are coordinated by the lead in the existing qualification packet; any final documentary-only delta is stated explicitly.
+
+
+## A26 — restore the nine recurring Atlas browser behaviors on the current V2 interface
+
+Frozen on 7 December 2026 before implementation. The lead accepts the explicit current-UX mappings and coverage limits below. The two test-owned paths are released only after this amendment is committed; independent source review and actual Linux qualification remain required.
+
+### Source and baseline
+
+The inspected product is `e269fcfce8e58a49b215470b30b8a56d2817d79a`, tree `6a80d44dffd27ec90890c75172b406b42e9d04f0`. The current source of `packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts` is Git blob `822182e1eed3640bc0e6b906b6a1cd20196adc02`.
+
+The fresh baseline is [run 47857112519 / job 146760945093](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47857112519/job/146760945093): **1 pass, 8 failures, nine unique cases, zero retries, 4.8 minutes**. Its snapshot is `24bcaf63f90694fd5778c1b4799dc68883b22326`, tree `589bb34df3a55a6f3d6639c4d9b240e9a24d26a5`, sole parent the product above. The sole added path is `.ci-run.json`. Artifact `16077575619` has ZIP SHA-256 `bd8a85d1490bfad1cbb0586c7e813fd9f238343d2445e9b79b2d74e6ae452365`. Preserve that failure and the original log; do not replace it with a later result.
+
+This is a **production bundle** baseline admitted by `test-ci`; it is not a reproduction of the canonical default/dev-server configuration. The earlier full Linux failure remains separately source-bound.
+
+### Why the old renderer is not a recovery route
+
+[Atlas MIGRATION.md](https://github.com/gustavomhss/hugr-orchestra/blob/e269fcfce8e58a49b215470b30b8a56d2817d79a/docs/specs/atlas-2/execution/MIGRATION.md), blob `04bc697f019a86798d666c382916a73aec7701fe`, explicitly records R2 removal of the duplicate renderer and old-URL compatibility. R1 remains historical old-interface evidence. R2 source `4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9` is recorded there; the integrated campaign is [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836).
+
+The current `v2/navigation-transition.ts` blob `b49f2b702d4871a0a37149d8c72dd62123d34086` normalizes `experience=1` to 2. Root entry now resolves to `/orchestra/atlas/explore?experience=2&surface=knowledge&corpus=genesis`. `atlas.tsx` blob `20711e4e9f36fea599cd251b4e382cae13dc0584` renders one V2 frame. An `experience=1` test would exercise URL compatibility, not the removed renderer.
+
+Migration explicitly maps History/Genesis to Operations/discovery, Architecture to source-backed explanatory flows, How to the fact-to-context explanatory flow, review to current governance tabs, territory declaration to Ownership, and reconcile to Operations/maintenance. Changes below are declared UI migrations, not claims that obsolete labels still exist.
+
+### Authorized write set
+
+Exactly two test-owned paths:
+
+1. Modify `packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts`.
+2. Add private helper `packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts`.
+
+The private helper may reuse `atlas-v2-synthetic.fixture.ts` and `atlas-v2-synthetic.data.ts` read-only, and add scenario-specific typed data and HTTP overrides. It must remain private to this spec. No production source, shared fixture, route, locale, generated file, schema, export, dependency, ledger, workflow, CI validator, timeout, retry setting or quarantine list is in the implementation write set. Keep both authored files under the existing 500-line threshold without compressed statements or a waiver. Contract/evidence additions are separately owned by the lead.
+
+The nine existing titles remain the stable behavior IDs below. No `skip`, `fixme`, `only`, blanket exception handling, production-channel tag, or exclusion may make them disappear from canonical default discovery. The shared synthetic fixture is admitted as synthetic UI data, never as a real native catalog/index verification receipt.
+
+### Required behavior matrix
+
+| ID and existing title | Required current-UX assertions | Disposition |
+| --- | --- | --- |
+| A26.1 — every Atlas view renders the store | Current V2 navigation, directory-bound snapshot/review, review cohorts and exact fact identity, blocking merge check, activity, discovery selection and unavailable-model behavior, explanatory source/step, Ownership, memory proposal/unbound state, keyboard shortcut, encoded unit and fact entry. Detailed submatrix follows. | Migrate each subscenario through the documented destination. Do not reduce this to nonempty-route checks. |
+| A26.2 — Atlas looping animations and smooth scrolling stop under reduced motion | Preserve all three injected CSS probes: skeleton, building spinner, travel arrow; reduced-motion animation-name none and scrolling auto; positive no-preference control restores exact animation names and smooth scrolling. Wait for the current rendered store rather than the deleted context rail. | Same CSS invariant, new readiness witness only. |
+| A26.3 — the Atlas review tabs move with the arrow keys | Four actual tabs Changed/Mined/Ratify/Held; one tab stop; ArrowRight/Left update focus, selection and URL; End selects Held, wrap reaches first/last, Home returns first. | Held is now the real last tab. Preserve automatic activation and roving tabindex; do not retain the obsolete three-tab assumption. |
+| A26.4 — the command palette input is a combobox and announces its empty state | Focused combobox; expanded=true and matching aria-controls while listbox exists; impossible query produces the exact live status, removes listbox and sets expanded=false. | Preserve original assertions; fixture/startup changes only. |
+| A26.5 — Enter in an Atlas sheet field confirms the sheet | Ownership opens the existing TerritorySheet. Enter while the primary action is disabled leaves the dialog open and performs zero Atlas POSTs. Supplying the required owner enables Enter and emits exactly one territory POST with the selected scope/globs. | Preserve browser form submission. No forced click or direct handler invocation. |
+| A26.6 — a server without the atlas routes says so | An explicitly unsupported project Atlas API yields the current unavailable state on Map/project surface. Snapshot and review each read once; revisiting/refreshing the project surface does not retry these unsupported routes. Record Genesis requests separately. | Default entry is the independent Genesis library; lack of project Atlas must not be misrepresented as lack of Genesis. Assert each channel honestly. |
+| A26.7 — Genesis Home preserves facts and Explore reads the approved body and review | Current Home/current-reading displays the fixture's known fact count; facts remain reachable under their exact key/content. Navigate the knowledge library, search a phrase present in the approved body, open the matching document and read the original reviewer provenance. | Replace obsolete “Atlas knows” and aggregate link with current Home/library UI. Do not claim native Genesis verification from the mocked payload. |
+| A26.8 — Genesis refresh supersedes an in-flight generation and shows verification failure | Hold first request A; issue B through the real current Refresh control while A is still pending; accept/render B; release A after B and prove A never replaces it; fail a subsequent read and verify the error replaces B rather than leaving old content. Retain ordered request evidence. | This must remain an actual in-flight supersession race. A sequential refresh test is not equivalent. |
+| A26.9 — a failed reasoning read says so and offers a retry | Open the actual fact with its reasoning ID. A failed read shows the error state and Retry, distinct from “no stored reasoning”; record exact requested ID. Retry can be exercised with a controlled successful response if it fits this same behavior. | Current fact-detail/reasoning component; never replace failure with missing data or swallow the request failure. |
+
+#### A26.1 subscenario preservation
+
+| Old subscenario | Current path and assertion | Authority and explicit limit |
+| --- | --- | --- |
+| Project rail and read identity | Current V2 frame/manifest/project witness; first project snapshot uses the exact selected directory, and review is read. Assert parsed request URLs, not just visible text. | Root entry is now Genesis library. Snapshot/review remains the project projection contract. |
+| Explore store | Current exploration surface renders the declared native-shaped fixture with known scope/object identity and no unbuilt placeholder. | Synthetic UI witness only. |
+| Changed/mined/ratify | Show the fixture's drifted fact and commit, candidate and proposal/empty state appropriate to the exact private fixture. Bind displayed item keys to fixture identities. Include Held in the independent keyboard case. | `v2/review-workspace.tsx` blob `9b6921344e57438e0e96374c6bd17ba5aa906`. |
+| Merge check and Escape | Navigate Operations → maintenance; open `reconcile`; assert one drifted fact blocks the merge; Escape closes the dialog. Use a fixture with exactly one state=drifted fact; do not count a merely stale/no-diff fact as drift. | `operations-workspace.tsx` `3755aa93e0a6fbe78579bfa14c0603ed233879a5`; `sheets/host.tsx` `8c1cc4fa95e933a100f373ba8375f4e6e998d636`; `sheets/review-sheets.tsx` `2f247014e604843f828d8825703b43eb6a57a960`; model `0355ec7d67b7afb6c590d8380634fd5b19af8439`. The dialog computes `model().reconcile()` from the supplied projection. This does **not** execute native backend reconcile; the original test did not establish that either. |
+| Activity empty/read and changed code | Current Activity renders the declared empty recorded-actions state; select the actual Code filter and assert the fixture commit SHA, subject and one affected fact. The code row navigates to review with that commit retained. | `v2/activity-workspace.tsx` blob `0bf62f4dbcb6b4f675bc81bea4c9d344bd244454` still has the Code filter and `model.codeChanges()` rendering. No replacement with the unrelated impact/Changes workspace is needed. |
+| Interview/delegation | Operations discovery renders the exact question. Delegate is disabled without selection; selecting it enables a one-question dialog; question text persists, no connected model is explicit and Draft remains disabled; Escape closes it. | `discovery-workspace.tsx` `a67b67c75937457b625560e18fdd007a3fd37425`; `sheets/delegate-sheet.tsx` `daa208775d347e61dfad406b4650adea0f103c63`. Disabled-before-selection replaces the obsolete toast but preserves the prerequisite. |
+| Architecture/Store explanation | Open the current explanatory flows and preserve source path, manifest identity and step navigation. Check actual CAS/reference health counts in Operations when asserting store quantities. | MIGRATION expressly moves Architecture to explanatory implementation paths. Old chapter=store/“5 objects” presentation was removed; explanatory text is not native execution. Do not assert the old label or fabricate a second renderer. |
+| Ownership and declaration | Current Ownership displays the exact scope, owner/skill content and declaration action; dialog is initially disabled without owner. | `ownership-document.tsx` `f74a1e9ce3ac89bc879be9a79d5c66affd7ea41c`; `more-sheets.tsx` `ff390929b0f73d6ffac3cb974e223cf9bdee3ff7`. |
+| Follow one fact/checked step | Current `flow=fact-to-context` advances from the first governed-emission source step to the next governed-promotion source step, retaining manifest and step in URL; the fixture's actual fact remains reachable by its full key. | `flow-data.ts` `fd08e6670e631f2423a5eb0012ebdce7670b172a`; `flow-workspace.tsx` `6e2a9c4daa6a57b98c9efc332c1cc2ca3d5464b9`. This is explanatory progression, not a claim that the removed “Well-formed” animation performed validation. |
+| Backend proposed rule and unbound member | Backend project memory shows the exact pending rule and proposer; a deliberately unbound known member reports unbound, with complete read-manifest availability so it cannot accidentally test unknown/unreadable instead. | `memory-workspace.tsx` `d3cdf1e3c7d3799e65c786c7909b3c8698655e7e`. Private review fixture supplies the proposal. |
+| g,r shortcut | Focus a noneditable Atlas region and press g then r; current review route selected, query-aware URL assertion. | Existing `atlas-palette.tsx` handler; no synthetic click substitution. |
+| Encoded unit and fact routes | Direct encoded unit entry preserves scope in normalized V2 route and exposes its exact known fact; current Ownership gives the territory action. Direct fact entry preserves key, content and fact-detail view. | R2 route compatibility; no legacy-renderer claim. |
+
+#### Lifetime, fixtures, and assertions
+
+- Use the current synthetic fixture with English locale explicitly selected; avoid relying on stale language-storage keys.
+- Add only local controlled responses for interview/proposal, territory POST, unsupported project reads, reasoning failure, and the Genesis race. Validate payload shapes with existing public types; no type disguise or new export.
+- The base synthetic fixture's unknown endpoint remains a failure. Every locally overridden request has its own exact path/method/request ledger. Do not silently turn unknown API calls into success.
+- The shared synthetic fixture's hold helper does not absorb an aborted route fulfilment. The race helper may handle **only the expected abort of the superseded request**, retain that disposition, and rethrow other errors.
+- Release every held response in finally; close the page before disposing the fixture's SSE server; await disposal. No fixed sleeps to manufacture request ordering.
+- For A26.8, Operations Refresh is the current real control: it is disabled for project loading/health loading, not for Genesis-only pending. Wait for the independent project/health readiness, then prove A is still held before issuing B. Do not remount Atlas to manufacture the supersession, because that would test cleanup rather than same-owner refresh.
+- If a declared equivalent cannot be implemented using this source's real interface, report that specific remaining behavior before source approval. Do not remove it, replace it with an unrelated assertion, or repair product code under this test-only contract.
+
+### Qualification and acceptance
+
+1. Independent source review before publication: exactly two authorized paths; nine stable tests discovered; complete submatrix; no product/config/timeout changes; both files under policy; typed fixture contracts; real same-owner in-flight ordering and cleanup.
+2. Focused Actions request, same bundle/channel scope as the new baseline:
+
+```json
+{
+  "package": "app",
+  "directory": "packages/app-shell",
+  "runner": "playwright",
+  "args": ["e2e/orchestra/chapter-atlas.spec.ts"],
+  "env": {},
+  "config": "e2e/playwright.production.config.ts"
+}
+```
+
+The existing validator forces one worker, zero retries and one repeat for this request. Accept only nine actual unique passed cases, zero failures/skips/retries/flakes, original job log and retained Playwright report. Any failed trial remains in the receipt.
+
+3. Canonical App package typecheck, including `packages/app-shell/e2e/tsconfig.json` blob `8a79accf370a0ffd3531e16575ebefee0af53511`, whose `./orchestra/**/*.ts` include covers this spec and private fixture. Do not reuse A18's excluded test-browser coverage claim.
+4. After all cohorts compose, run the full cold Linux driver on exact final product P. All nine must occur in the canonical default/dev-server discovery and execute there. No config substitution, exclusion, arbitrary shard-number pin or timeout increase. Record actual dynamic shard count and every selected unique case.
+5. Full gates, artifact identity and installed Linux receipts remain separate deliverables with their own source pins. A synthetic Atlas browser PASS does not qualify native indexing, real store writes, installed desktop or platform trust.
+
+### Parallel Atlas work
+
+Open #1769 and #1779 also contain the legacy spec; their branch contents are not inputs. #1784 and current Atlas map/modal experiments are separate sources. This change uses only the inspected dev source and a private helper. Do not edit shared synthetic data, V2 navigation/layout, modal behavior or other session files. Before publication/landing, recheck the target/base and the exact two paths for concurrent updates and reconcile explicitly if they changed.
+
+### Source disposition
+
+The merge-check gap is **resolved at source level**: the feature is still present at its documented current destination. The old renderer is intentionally removed; using `experience=1` cannot recover it. The remaining work is authoring and real Actions qualification of the matrix above. This document does not claim those runtime assertions have passed.
+
+
+## A29–A30 — Shared test support and public CI tooling contracts
+
+**Frozen on 7 December 2026 before authorship.** The lead reviewed the literal fixture/helper bodies, dependency direction and compatibility shims. A29 and A30 are released after this amendment is committed. Source inspection is pinned to `bfdd991bbe358812b36725d21f1dad40349772a4` (the branch included A20–A25 product changes and the A26 contract). The lead must commit this amendment before releasing authorship and compose shared manifest/lock/ledger files with any intervening approved cohort. The source files below are closed and individually pinned; a changed source pin requires a readback before implementation.
+
+The inspected ledger is `script/boundary-ledger.json`, blob `61092d36f18d02f8c104c7864a95d793b96d8c12`: 51 entries, 43 R5 + 8 R7. A29 removes two exact R5 keys; A30 removes four. Their isolated composed result is 45 entries (37 R5 + 8 R7). Other separately frozen cuts retain their own ledger deltas. Do not change checker classifications, add a waiver, move a test file, or replace any test/preload to make these keys disappear.
+
+All project tests, types, builds and lock generation run only in Linux Actions. Preserve the user's installed instance. No local runtime/project execution is part of authorship or source review.
+
+### A29 — Shared filesystem fixtures belong to Script test support
+
+**FR / DP.** Generic disposable directories and a synthetic monorepo fixture have no Core domain dependency. Give their existing implementations one canonical Script owner while preserving the established Core test entry paths. Core remains a consumer of a deliberately declared development contract; Script does not acquire a Core dependency.
+
+**Source files and existing write-set:**
+
+| Path | Source Git blob |
+| --- | --- |
+| `packages/core/test/fixture/tmpdir.ts` | `f15d9766a2cd72f9bd0164308c3fe25c0900b289` |
+| `packages/core/test/fixture/monolith-inventory.ts` | `7039bca4a9619c2abeac9ba3ed0d0323ec2a0242` |
+| `packages/script/test/test-ci-bootstrap.test.ts` | `2ba6f0ff129aee2c5900b1695c199330c0580714` |
+| `packages/script/test/module-resolver.test.ts` | `66add638b89b74b890895ae1e1b2abc0104bffa6` |
+
+Create exactly:
+- `packages/script/src/test/tmpdir.ts`
+- `packages/script/src/test/monolith-inventory.ts`
+
+Copy the corresponding Core fixture bodies literally, including imports, comments, all whitespace and EOF. Inventory's existing `./tmpdir` import remains correct because both new files are siblings; do not rewrite it. The canonical new files must retain the exact original Git blobs `f15d9766a2cd72f9bd0164308c3fe25c0900b289` and `7039bca4a9619c2abeac9ba3ed0d0323ec2a0242`.
+
+Replace the old Core tmpdir file by this one-line direct reexport with one trailing LF:
+`export { tmpdir, removeExecuted } from "@orchestra/script/test/tmpdir"`
+
+Replace the old Core inventory fixture file equivalently:
+`export { inventoryFixture } from "@orchestra/script/test/monolith-inventory"`
+
+These files preserve the old Core paths and exact callable bindings. Core's existing public `./test/fixture/tmpdir` manifest export remains unchanged. **Do not add a new Core public export for its inventory fixture**; that old path is a private compatibility shim for existing Core tests.
+
+In `packages/script/test/test-ci-bootstrap.test.ts`, replace only the static import specifier `../../core/test/fixture/tmpdir` with `../src/test/tmpdir`. Preserve A24's canonical location import and both Node child URLs through the root request/location shims.
+
+In `packages/script/test/module-resolver.test.ts`, replace only `../../core/test/fixture/monolith-inventory` with `../src/test/monolith-inventory`. Its existing root monolith producer import is a separate debt and remains until the provenance cohort. Preserve every other test byte.
+
+**Shared manifest/lock write-set, lead owned:**
+
+| Path | Source Git blob |
+| --- | --- |
+| `packages/script/package.json` | `20bc02ec6e9dbdbae241dbd4b044b0209395dcac` |
+| `packages/core/package.json` | `c54948851f2d2faa9637252a90dac376d42b10d3` |
+
+Add only these demanded explicit Script exports:
+`"./test/tmpdir": "./src/test/tmpdir.ts"` and
+`"./test/monolith-inventory": "./src/test/monolith-inventory.ts"`.
+
+Add `"@orchestra/script": "workspace:*"` only to Core devDependencies. Preserve Core runtime dependencies and exports. Script's runtime dependencies remain unchanged and Script gains no Core dependency. The baseline root lock is `bun.lock` blob `2b07f18b8265692cc464f13bb97f213e3cccc8ad`; its allowed dependency delta is the corresponding Core workspace development dependency. The lead composes this with any separately frozen manifest change and validates/regenerates the lock canonically in Linux Actions; unexplained package/version churn requires review before inclusion.
+
+Remove only the two ledger keys whose files are the two changed Script tests and whose specifiers are their old Core fixture imports.
+
+**Lifetime and error contract.** Retain `orchestra-core-test-` exactly as the temporary-directory prefix. Preserve physical realpath, mkdtemp ordering, returned shape, async-disposal method, recursive/force removal and retries. Preserve all EBUSY-only predicates, retry count, delays, Bun.gc call and the 5,000 ms removeExecuted deadline; every non-EBUSY and exhausted-bound error retains its behavior. Do not simplify the fixture or create a second implementation. Preserve all synthetic manifest/assets/registry data emitted by inventoryFixture. No new provider, Core service, database, process wrapper or eager work is introduced.
+
+**Acceptance.** Independent byte-copy and direct-binding review, source/export resolution and exact two-import reversal. Confirm only the explicit new Script leaf entries resolve, without loading Script's root index. Preserve all remaining Core/CLI/Server fixture reader paths; their target Core shims continue to expose the same functions. A source inventory records the existing public/relative helper readers; discovery paths and selectors do not move.
+
+Run canonical `bun typecheck` in Script and Core through Actions. Core's pinned tsconfig `636b03034ffbcd5ea02d8f1f7d450a7bb359a236` has no include/exclude narrowing; Script's pinned tsconfig `6aca2bc06666998ebbc6102fe9ba755948f2195a` includes both src and test. Execute these existing selections without name filters:
+- Script: `./test/test-ci-bootstrap.test.ts`, `./test/module-resolver.test.ts`.
+- Core: `./test/monolith-inventory-source.test.ts`, `./test/monolith-inventory.test.ts`.
+
+Keep Script's current test-guard-only preload (`6a7a84a36a8a7ca8625c92217cf090743d8a42d2`) and Core's current ordered three preloads (`73901b177ab7f2ddb0ed6ab75802cf6904698649`: test-guard, Omni control, Core preload). Existing tests exercise real temporary directories, disposal, synthetic workspaces, Git snapshots, symlink/ownership refusals and the Node bootstrap child. Exact source preservation supports the unchanged Windows EBUSY branch; a Linux run does not newly qualify Windows behavior. Record real counts/verdicts; do not infer an Omni pass from a Script run without that control.
+
+### A30 — Core CI guards consume the Script CI contract
+
+**FR / DP.** Core's existing guards consume the canonical tooling contract without changing their test ownership, process guards or setup. The upload-decision helper joins the request/path implementations already moved by A24, while the root uploader entry keeps its historical API.
+
+**Existing source/write-set:**
+
+| Path | Source Git blob |
+| --- | --- |
+| `script/test-ci-upload.ts` | `4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37` |
+| `packages/core/test/distribution-bundle-workflow.test.ts` | `1b9ae51ef38f09881e1c5e1137e8240ca1465a27` |
+| `packages/core/test/omni-expect-guard.test.ts` | `30f737b7942c1ff65ec3d1e0acae2bdf9a65d179` |
+| `packages/core/test/test-ci-request.test.ts` | `44fd81ce023a44acbda597cf207352a1ea8650fe` |
+| `packages/core/test/test-ci-upload.test.ts` | `b6b678f6d3281ac88d5a58f644d2535c07b4a031` |
+
+Create `packages/script/src/test-ci-upload.ts` as an exact byte copy of `script/test-ci-upload.ts`. Its existing `./test-ci-paths.ts` import already targets A24's canonical sibling; do not change it. The new canonical file's expected Git blob is `4c9281e63e5ad1bdabce5ed8f00a6cbe4fb24d37`.
+
+Replace the root file with exactly `export * from "../packages/script/src/test-ci-upload.ts"` and one trailing LF. Keep `script/test-ci.ts`, all workflows and all other root request/package/location/paths shims unchanged. Root upload/importers must resolve the same exported function values.
+
+Retarget exactly these four existing static import specifiers once each:
+
+| Core test | Old specifier | Public Script specifier |
+| --- | --- | --- |
+| `test/distribution-bundle-workflow.test.ts` | `../../../script/test-ci-request` | `@orchestra/script/test-ci-request` |
+| `test/omni-expect-guard.test.ts` | `../../../script/test-ci-request` | `@orchestra/script/test-ci-request` |
+| `test/test-ci-request.test.ts` | `../../../script/test-ci-request` | `@orchestra/script/test-ci-request` |
+| `test/test-ci-upload.test.ts` | `../../../script/test-ci-upload` | `@orchestra/script/test-ci-upload` |
+
+No assertion, child command, test declaration, timeout, fixture, guard policy, operational-reader map or file path changes. Both guard tests stay in Core with Core's native/Omni preload contract.
+
+**Manifest/ledger composition.** In the lead-owned Script manifest, add only:
+`"./test-ci-request": "./src/test-ci-request.ts"` and
+`"./test-ci-upload": "./src/test-ci-upload.ts"`.
+
+Core consumes these only as development/test support using the devDependency introduced by A29; if A30 is delivered independently, the lead includes that same development dependency and lock entry explicitly once. A30 needs no new runtime dependency and no source change to A24 request/paths files, pinned respectively at `a963eb8de2b4dd70f4b18e77147ab337040b7227` and `b6977405d4dd8b2db95f3926f2a0322fd511357e`. Remove only the four exact R5 ledger keys matching the four old imports above.
+
+**Behavior.** Preserve upload workflow/run binding, first-match behavior, ordered argument normalization, legacy selectors, tie ordering of merge-base candidates, real Git subprocess parameters/cwd/error propagation, HTTP header/body parsing, status/secondary-limit detection, retry-after/reset precedence, clock argument and exponential delay calculation. The canonical upload helper imports Bun's shell API exactly as before; it is a Bun helper and is not newly claimed Node-compatible. A24's pure request/location/package path remains available to plain Node before Bun through the unchanged root shims.
+
+**Acceptance.** Independent exact copy, shim and four-import reversal; import and callable identity through root and package entrypoints; Core/Script canonical typechecks and canonical frozen-lock/regeneration evidence. Existing Core selection, in this order:
+`./test/test-ci-request.test.ts`,
+`./test/distribution-bundle-workflow.test.ts`,
+`./test/omni-expect-guard.test.ts`,
+`./test/test-ci-upload.test.ts`.
+
+Use the unchanged Core three preloads and actual native preparation/Omni verdict. Retain the existing real Git selection tests and all malformed request/path/preload/control and HTTP/rate-limit cases. Also run the four A24 Script tests under their existing guard-only preload to validate the shared request/path/Node-bootstrap interface, without moving them or changing their content. A normal qualification run exercises the actual pre-Bun workflow bootstrap on the composed candidate; do not count a Bun-only import check as that proof.
+
+### Qualification and boundaries shared by A29–A30
+
+Independent review precedes publication. The author writes only the closed source/test files; the lead alone owns Script/Core manifests, root lock and ledger composition. Verify every source pin against the actual freeze commit. Preserve all work outside those lists, especially the native runtime, Desktop startup and Atlas branches.
+
+Run the unchanged full boundary/dependency, Godfile, spawn-import and required repository guard commands on the exact source candidate. Lock generation uses the repository's existing controlled setup-bun update path or the already established lock-only generation followed by a normal frozen-lock installation and ci-install-lock verification; require a no-diff generated lock on the final candidate. Do not alter validators to admit a mismatch.
+
+Keep expected reductions tied to exact removed keys. Preserve the first failing run and source/tree pins for any correction. Source review does not assert completed runtime or cross-platform qualification. Both cohorts are independently reversible: restore original Core/root implementations/imports, remove new Script leaves/exports and revert only their own development-dependency/lock/ledger delta when no other approved consumer still needs it.
+
+## A27 — Explicit shared integration fixtures
+
+Frozen before implementation on 7 December 2026 against product `6df9d392a89b890a314244dc0209244ea48c81ea`, tree `31b9c074aaa2f95ec9b8f52e156c2d90cea0cf6a`. This continues the existing boundary closure. Root owns manifest and ledger composition; independent review and Linux Actions qualification precede integration.
+
+### Responsibility and public contract
+
+Core adapter tests and Server transport tests intentionally exercise the same canonical fixtures as their lower-layer owners. Publish two explicitly test-scoped entries so those integrations share one fixture implementation, environment, database identity and cleanup owner. This does not relocate tests, create replacement fixtures, change production entries or introduce a dependency. Core already depends on Relay; Server already depends on Core. Both packages already use explicit entry contracts, and Core already publishes test fixtures.
+
+Add exactly `"./test/arm-harness": "./test/arm-harness.ts"` to `modules/relay/package.json` (baseline blob `c7145670d8f79d2db91eb8545af5361bc04549f1`) and `"./test/actions/assembly-fixture": "./test/actions/assembly-fixture.ts"` to `packages/core/package.json` (baseline blob `c54948851f2d2faa9637252a90dac376d42b10d3`). Keep all existing exports/dependencies/scripts and their values. No root barrel reexport, fixture wrapper, new runtime import or lock change.
+
+The fixture implementations remain byte-identical: Relay arm harness `6c7a1bfb911d65cba328d6c4bcc0ebf7d7d5ea05`; Core Actions assembly `d5ca5e9ef3876d8eadb49c82c13945be801d23b9`. Preserve Relay's single cleanup list, pinned Git identity, TestClock, port construction, scrubbing and pre-existing spawn surface. Preserve Actions' existing testEffect registration, scoped filesystem/database, canonical directories, transport bodies, IDs, LayerNodes and process calls. The same resolved physical fixture must retain one module identity regardless of relative or package entry consumption.
+
+### Closed write set and literal consumer changes
+
+| Consumer | Original blob | Exact specifier replacement |
+| --- | --- | --- |
+| `packages/core/test/relay-workflow-binding.test.ts` | `6205649eb98d965768999475a475a4578b15f0e9` | `../../../modules/relay/test/arm-harness` → `@orchestra/relay/test/arm-harness`, once |
+| `packages/core/test/relay-workflow-evaluator.test.ts` | `1bb5b9805043d297395a551d6e10a679cfb1c94e` | Same Relay replacement, once |
+| `packages/server/test/actions-http-fixture.ts` | `73546cc757591279f9d573cee6d11eaa93235a6d` | `../../core/test/actions/assembly-fixture` → `@orchestra/core/test/actions/assembly-fixture`, twice: existing import and reexport |
+| `packages/server/test/actions-http.test.ts` | `5c0c9e06a246a55f8ded387c03c910f057a6940c` | Same Actions replacement, once |
+
+These four consumers, the two manifests and `script/boundary-ledger.json` are the entire implementation write set. Reversing five literal replacements must reproduce all four original consumer blobs. Remove only the four corresponding R5 identities, preserving all other rows/order. Starting from the composed 51-entry ledger, the expected result is 47 entries: 39 R5 and eight R7. This is an expectation until the unchanged checker executes.
+
+Do not change fixture bodies, test cases/assertions/names/locations, child invocation order, preloads, test discovery, timeout/retry settings, Core/Server runtime, Schema/Protocol/Client outputs, native binaries, policies, allowlists, guard approvals or dependency versions. No new waiver or suppression. Other cohorts may append disjoint reviewed manifest entries; the lead must preserve those additions during composition.
+
+### Acceptance and rollback
+
+Independently verify exact source reversal, the two export resolutions, declared dependency direction, same fixture value/module identity and all unchanged test/preload bodies. Exercise the two Core Relay files through canonical Core test-ci in Linux Actions. Exercise the five direct Server fixture consumers in their existing order: `test/actions-gitlab-dispatch-http.test.ts`, `test/actions-http.test.ts`, `test/actions-resource-query.test.ts`, `test/actions-run-rename-http.test.ts`, `test/actions-workflow-dispatch-http.test.ts`. Confirm the reader inventory before dispatch and retain real Git/socket/raw-byte/negative cases and nonce-bound process proof; never sum nested child counts twice.
+
+Run canonical Core, Relay and Server package `bun typecheck`; normal frozen-lock setup and lock/manifest validation must remain clean despite the export-only manifest delta. Run unchanged full boundary/architecture, spawn, Godfile and guards checks on the composed candidate. Retain first failures and corrections. A test fixture export does not establish installed SDK/distribution behavior; those require their own evidence.
+
+Each pair of manifest/consumer changes is independently reversible; no persistent data or migration is involved. Record source pins, actual request/command/results and the final qualified tree in the existing modularity evidence packet.
+
+## A28 — Config file and PTY ticket contracts through their existing domain entries
+
+Frozen before authorship against the inspected Core/Server source retained in product `c4f45a82a95de06a1b8b93896a80ef520e9a3734`, tree `8c98ac9cb055f5aeae5989b6674d8977512fdf1e`. Root owns composition; independent review and Linux Actions qualification precede integration.
+
+### Responsibility, source identity, and closed changes
+
+Publish the existing Config agent-file operations and process-global PTY ticket service through the already public Config and PTY domain entries. This is a binding-preserving facade addition, not a new service implementation or a service acquisition. Keep every existing package exports key, including compatibility leaf entries, unchanged.
+
+| Path | Original Git blob | Only permitted source change |
+| --- | --- | --- |
+| `packages/core/src/config.ts` | `0a81d660f69dc5c4c8dadc547c1f20f247a2f6cc` | Add `export { ConfigAgentFile } from "./config/agent-file"` after the existing self export |
+| `packages/core/src/pty.ts` | `9fe455611e736ba3961b254f0269b042a243dcf6` | Add `export { PtyTicket } from "./pty/ticket"` after the existing self export |
+| `packages/server/src/handlers/agent.ts` | `672d2fd280c0c86ea8fb7bbe8e2976b7b2952cf1` | One specifier `@orchestra/core/config/agent-file` to `@orchestra/core/config` |
+| `packages/server/src/handlers/pty.ts` | `645a7974a2526ef26b870a7e71b3333e9970510f` | One specifier `@orchestra/core/pty/ticket` to `@orchestra/core/pty` |
+| `packages/server/src/routes.ts` | `969e0dbf69071d0ad90d4e9259e2d2413409fd4f` | The same single PTY specifier substitution |
+
+The sixth product path is `script/boundary-ledger.json`: remove only the three corresponding R7 tuples, preserving every other row and its order. Other amendments may have independently changed that ledger; report actual composed counts. No manifest, dependency, lock, schema, Protocol, Client, generated file, route body, service node, test, workflow, policy or timeout change belongs to this cut.
+
+The original leaf implementations remain byte-identical: Config agent-file `8a17f3a90007eafad4adaecb43cf72a1c050e9cc`, PTY ticket `aaa22ac97bb5577b4379127dabe39c8fff747ee8`. Reversing the two added export declarations and three literals must reproduce the original five blobs, or a specifically reviewed later composition.
+
+### Lifetime and graph constraints
+
+ConfigAgentFile keeps its actual revision/conflict/protected-path checks, FSUtil service, flock lifetime, Markdown serialization, filesystem confinement and error constructors. Its Agent dependency is the existing lightweight Agent service declaration, not a new import from the Config facade. The Config facade already closes over FSUtil, Location and global configuration; no claim of a smaller startup graph or performance improvement is made.
+
+PtyTicket retains its single Service tag, process-global LayerNode, deferred Cache.make, 60-second TTL, capacity 10,000, random token generation, scoped matching and atomic consume. Exporting a namespace may not call make(), acquire a layer, create a second cache, change ticket invalidation or move the service to Location lifetime. The Server composition keeps the same node object and service requirements.
+
+Inspect the actual value-import closure of each leaf before publication, including Agent/State/Flock/Markdown and Workspace/schema/app-node. Reject any new return path through the public facade. The existing ProjectCopy and SessionExecutionLocal composition problems are outside this closed cut and require their own contracts; do not hide those debts in A28.
+
+### Acceptance
+
+Independently verify the exact source reversals, leaf blobs, three ledger identities and existing public export resolution. A disposable Linux qualification witness compares public and existing leaf namespace/functions, Service and node bindings by strict identity; it must also inspect the Core/Server module graph without substituting a test implementation.
+
+Use the unchanged canonical Core selections `./test/config/agent-file.test.ts`, `./test/config/config.test.ts`, `./test/pty/ticket.test.ts`, `./test/pty/protocol.test.ts`; and Server `./test/agent-file-http.test.ts`, `./test/pty-origin-http.test.ts`, `./test/pty-outbox.test.ts`. These paths were verified in GitHub's directory listing at the inspected product, rather than inferred from an empty code-search result. Preserve all cases, assertions, preloads, nonce requirements and native/process reach. Record any expected negative child separately from the parent result.
+
+Run canonical Core and Server `bun typecheck`, full unchanged boundary/spawn/Godfile/guard gates, and the final cold Linux suite on the composed source. Keep first failures and correct actual causes. Focused tests and namespace identity do not prove every platform's installed PTY behavior; final installed Linux evidence remains separately source-bound. No waiver, extra exception or policy relaxation is authorized.
+
+Rollback removes only the two exports, reverses three consumer literals and restores the three exact ledger rows; it requires no data migration.
+
+## A31–A35: Script ownership, producer identity, and native artifact tooling
+
+Status: **frozen before authorship** on 7 December 2026, parent `a4523ac476840a78ab433ea71fb4e5fe8c9e308e`, tree `941237144cfde375ae48abb00275b95ded4ea30c`. A36 remains a separate uncommitted proposal pending A33 policy composition.
+
+Inspection began at `2151f24d88cf43109a96412b7d57f72526062aa0`, tree `a65de47213b7db7b1695c99eb060bc6545b56459`. All original source pins below were independently fetched at that reference. The freeze parent now includes A27 `c4f45a82a95de06a1b8b93896a80ef520e9a3734`, A29 `d81eb6c2d0cbe77674843b4c04225c953bc498eb`, A30 `a4523ac476840a78ab433ea71fb4e5fe8c9e308e`, A26 and the exact concurrent dev `22bdf847e9552c8fcfd722fcc22716de0f396882` changes. Original pins are inspection identities; explicitly named composed pins below govern changed consumers.
+
+These five bounded cohorts retire exactly 13 existing R5 tuples: A31=1, A32=2, A33=4, A34=3, A35=3. No R7 is retired here. Root owns all shared manifests, lock and ledger edits. The published ledger starts this group at 41 entries (33 R5 and eight R7); 28 is the expected result after these five transformations only, subject to actual checker execution and separately reviewed disjoint cohorts. Authors write only the declared source/test/shim/policy mirrors after this committed freeze.
+
+### Common invariants and qualification
+
+- Root entrypoints remain at their current paths. Their invocation grammar, output, exit behavior and repository-root calculations remain exact unless an explicit adjustment is named below. Package ownership moves the implementation, rather than adding a forwarding export around a foreign implementation.
+- Source files preserve every function body, comment, constant, error message and newline except the named import/root-location/policy substitutions and exact CLI extraction. Produce a reversible source map and byte/hash receipt. Existing file modes stay `100644`; new TypeScript files use `100644`.
+- Keep all workflows, bunfig files, package scripts, discovery roots, selected test names, fixtures and test bodies unchanged except the explicitly named A36 reader ownership migration. No focused selector may silently become a broader package run or skip a file.
+- A29's legitimate Core dev dependency on Script precedes A31/A33/A34. A29/A30's exports and A27's shared fixture exports survive every later manifest composition. Public exports are literal subpaths to the real owner, never wildcards added for this work.
+- Run tests, package `bun typecheck`, builds and dependency regeneration only in Linux Actions. No local product executions. Run the actual selected tests through the existing test-ci machinery; preserve its admission, preloads, nonce handling and Omni verdict requirements.
+- Every product snapshot pins source commit/tree separately from any disposable qualification overlay. Receipt fields distinguish selection, discovery, execution, positive/negative results, failures and coverage limits. Preserve a first failed attempt even after recovery.
+- Independent source review precedes the final gate. Every cohort requires the real boundary, spawn-import and guard gates; no new debt, stale ledger record, weaker rule, generic path exclusion or raised size waiver is authorized.
+- CI reader inventory must cover the whole tracked tree for each moved implementation's old path, new path, exported symbol, and any protected metadata key it owns. Categorize executable imports, source-reading validators, selectors/configuration, and frozen historical evidence separately. Do not call a validator historical just because its input is a receipt. Unexpected operational readers or byte-pinned source validators require a specific committed amendment before modifying them.
+- These source reads establish the readers named below. GitHub's search index returned empty results and the full repository recursive-tree request failed, so neither proves global absence. The complete tracked-tree inventory in Actions is a merge gate, not a fabricated claim of already complete scanning.
+- Root reread all four manifests, spawn allowlist and protected-path policy at the actual freeze parent above. The composed manifest blobs are Script `72ee9d95cd1f1277a63b568427c63963b7f10530`, Core `a53e7ac554bf48336a75248c19c72f10be3f84f7`, Server `65c7f94052dd7c94d6f6724a6c4e2d7575ec64d0`, CLI `2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd`. They are composition inputs, not stale replacements for later manifests. Root regenerates a changed dependency lock canonically in Linux, requires frozen installation and then a no-diff regeneration; exports-only changes do not invent lock metadata.
+
+### A31 — Deno hosted setup implementation in Script (1 R5)
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `script/distribution-deno.ts` | `4a9825e3be27a0967c4ffc55f3fab9728754cd0c` |
+| `packages/core/test/distribution-bundle-deno.test.ts` | `6ce00d3283fd0da58c3dcfb455655e33536eeea4` |
+
+#### Exact product write set
+
+1. Add `packages/script/src/distribution-deno.ts`: preserve the root file's library body through the end of `installDistributionDeno`; exclude only the final `import.meta.main` dispatch. Change exactly the checkout ancestor in `admitDistributionDeno` from `path.resolve(import.meta.dirname, "..")` to `path.resolve(import.meta.dirname, "../../..")`, so it still admits the producer checkout, not the caller's cwd.
+2. Replace `script/distribution-deno.ts` with a relative import of the three CLI-used functions from the canonical `.ts` file, an export-all compatibility facade, and the original final three-line dispatch. Do not alter `--admit`, `--verify-version`, default installation or how argv is interpreted.
+3. In `packages/core/test/distribution-bundle-deno.test.ts`, change only the one source literal to `@orchestra/script/distribution-deno`.
+4. Root adds Script export `"./distribution-deno": "./src/distribution-deno.ts"` and removes the exact ledger tuple below. No new dependency or lock delta beyond the existing A29 composition.
+
+The six native asset pins, version, size/stream limits, abort-before-reader-cancel order, path/owner/link checks, host matrix, download receipt and environment publication remain byte-equivalent. This is a Bun library/CLI; no plain-Node execution claim is added.
+
+#### Readers and acceptance
+
+The existing Core Deno suite directly exercises setup admission, HTTP streaming limits/digest failures, cancellation and version validation. Preserve `packages/core/test/distribution-bundle-workflow.test.ts` (after A30) and `.github/workflows/distribution-bundle.yml` as active root-CLI consumers.
+
+Linux Actions selectors: Core `./test/distribution-bundle-deno.test.ts` and `./test/distribution-bundle-workflow.test.ts`; canonical `bun typecheck` from Script and Core. Add a qualification witness invoking the unchanged root CLI for admitted hosted Linux paths and positive/negative version files, so the root wrapper and revised producer checkout calculation execute. Existing network controls remain the Deno test's loopback controls; no new upstream download requirement is invented merely to test import ownership. A full native distribution run, if used by the parent qualification, is recorded independently.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/core/test/distribution-bundle-deno.test.ts` | `../../../script/distribution-deno` |
+
+### A32 — Nix bootstrap libraries in Script (2 R5)
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `nix/scripts/control-ledger.ts` | `57270aa933470c3fd7786cce40af1cd8b1e41e69` |
+| `nix/scripts/workspace-config.ts` | `e6f3f3755d8a0b475706b3821eee4344d5f67c2e` |
+| `packages/script/test/control-ledger.test.ts` | `7991831063b132e6cc1b33f05d4eaa571ae8ca0c` |
+| `packages/script/test/workspace-config.test.ts` | `2e0fae78e3404aba59fce93d6f6f2597713fd767` |
+
+#### Exact product write set
+
+- Add `packages/script/src/control-ledger.ts` as an exact copy of the Nix control-ledger implementation.
+- Add `packages/script/src/workspace-config.ts` with every library function unchanged. Exclude the final CLI block and its now-unused `node:util` parseArgs import only.
+- Replace `nix/scripts/control-ledger.ts` with a relative export-all facade to the canonical `.ts` file. The preinstall facade must not require a workspace alias.
+- Keep `nix/scripts/workspace-config.ts` as the CLI adapter: relative canonical imports/reexports, the original CLI-only Node imports, and its original `import.meta.main` block. Preserve its argv restrictions, source realpath, registry/manifest ownership checks, newline and output.
+- Change one import literal in each named Script test to the corresponding `../src/*.ts` canonical file.
+- Root removes the two exact ledger tuples. No new package export, dependency, lock, Nix manifest or Nix workflow is required.
+
+`workspaceConfig` is pure; `sourceModule` uses Bun.file and is a Bun bootstrap API. Do not claim the entire helper runs under plain Node.
+
+#### Active readers and bootstrap closure
+
+`nix/check-distribution.sh` blob `6256c3936ff1fe82957148185fa7fc3126b7b18c` runs the root Nix CLI before its downstream checks. `nix/scripts/probe-distribution.ts` blob `5c55ab30734758b9d6b789fcf6a61d35688ca31a` imports both original helper paths and parses its own control ledger. `nix/scripts/verify-distribution.ts` blob `dea1c13145a27881c776bc4723668d3e57733723` imports sourceModule. Keep all three untouched.
+
+`nix/node_modules.nix` blob `8e8d8020881ccfa918663c48fca4d2a0b5d1e888` includes the packages source tree and workspace dev dependencies; the new Script files are inside that existing source closure. The real orchestration file is `.github/workflows/nix-distribution.yml` blob `f46f9c6db20067a495eff609e2c544ceb5efe401`. Its owner-held final-batch measure/verify admission is preserved; this amendment does not authorize inventing a measurement identity or broadening that workflow.
+
+Linux Actions selectors: Script `./test/control-ledger.test.ts ./test/workspace-config.test.ts`; Script `bun typecheck` (its existing tsconfig includes the active Nix readers). Execute the existing `bun --bun --no-install nix/scripts/workspace-config.ts --source <actual-checkout> --out <runner-temp-file>` command with no added package installation and inspect the generated source/path identities. Verify the original shims and canonical functions are the same binding, and leave the tests' raw reads of `nix/scripts/probe-distribution.ts` at that path. This proves the helper/bootstrap path; it does not claim a full Nix consumer build.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/script/test/control-ledger.test.ts` | `../../../nix/scripts/control-ledger.ts` |
+| `packages/script/test/workspace-config.test.ts` | `../../../nix/scripts/workspace-config.ts` |
+
+### A33 — Repository policy implementations in Script (4 R5)
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `script/godfile.ts` | `5867f2f37c511155ceeee66a2fa9508d9b132677` |
+| `script/rename-ledger.ts` | `fed1e9bf4afb96b1fd4e28d3f3055d0902a761dc` |
+| `script/module-architecture.ts` | `72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0` |
+| `script/check-module-boundaries.ts` | `27b1bcc6ac49ca77ad445da0e973463025c78539` |
+| `script/check-module-admission.ts` | `35e95143ade227643cb4eaed1ba3b29e7ac953e3` |
+| `script/check-module-dependencies.ts` | `02fb1af6ca0ef46e25fda00dfe001d295ffe73b0` |
+| `packages/core/test/godfile.test.ts` | `babbbf78dd43dac327be39e98a690823efe9954a` |
+| `packages/core/test/rename-guard.test.ts` | `b9bd528cae51beabd5d913ce57dba030ae357f70` |
+| `packages/script/test/module-boundaries.test.ts` | `91adb78f1514a3ab63b9f20687dbd68cb8c8c111` |
+| `script/spawn-allowlist.json` | `532e0a09e7ca43777ec6f9792f9429bb73148348` |
+| `script/guards/rules/protected-paths.toml` | `c8f48c58c20bd1840950df459fd1b131e55597b8` |
+
+#### Exact product write set and closure
+
+Add the following six files under `packages/script/src/`, preserving their basenames:
+
+`godfile.ts`, `rename-ledger.ts`, `module-architecture.ts`, `check-module-boundaries.ts`, `check-module-admission.ts`, `check-module-dependencies.ts`.
+
+Their six original `script/` paths remain compatibility adapters. The four non-CLI libraries use relative export-all facades. Godfile keeps its private parseArgs function and final CLI block at the root, imports the two used canonical functions, and reexports the library; the canonical file contains the original implementation preceding parseArgs. The boundary checker keeps its original CLI block at the root with a canonical run import, a path import and export-all facade; remove that block only from the canonical library. Both root adapters continue to calculate the repository using their existing root-script location. Internal policy-reader imports remain sibling imports in the new common owner.
+
+Only four consumer literals change: Core godfile and rename-guard use `@orchestra/script/godfile` and `@orchestra/script/rename-ledger`; the two imports in Script module-boundaries use `../src/check-module-boundaries` and `../src/module-architecture`. Root adds only those two required public Script exports. Script already declares TypeScript; no dependency or lock change is needed.
+
+Policy metadata has an exact, reviewed ownership migration:
+
+1. In `script/spawn-allowlist.json`, replace the single `script/godfile.ts` key with `packages/script/src/godfile.ts`, preserving its one `child_process` allowance. The old shim no longer imports child_process. All other entries remain exact; no additional capability is granted.
+2. In the canonical rename-ledger's first kept-path expression, retain the original root rename-codemod and Core guard/codemod test cases; replace only the root rename-ledger case with exact `packages/script/src/rename-ledger.ts`. Preserve every protected string, reason, required-path rule and non-owning exemption. The old shim contains no protected old-product payload and receives no new exemption.
+3. In `script/guards/rules/protected-paths.toml`, retain every existing protected path and add the six exact new canonical paths. Do not add a package-wide wildcard, change severity, bypass approval or alter exclusions. Existing guardrail review/approval semantics remain effective for the move.
+
+No edits to `script/module-architecture.json`, registries, Godfile thresholds, waivers, rule algorithms, ledger-growth checks or historical evidence are authorized. Root owns shared ledger and manifest composition.
+
+#### Readers and acceptance
+
+Active root module-architecture callers remain `script/compat-facade.ts` (`823040195602f31aa68ae2622abec30cad4a4cac`), `script/explicit-exports.ts` (`2150cc8ef4f561a153abfc0f3e438fc941d1a59c`), `script/module-readme.ts` (`3751e06303e8044ae6bdaa35005173f00d135857`) and `script/move-relink.ts` (`776013fe1ed193c6a03f495be63ed280769d23fe`); their imports continue through the root facade. Preserve these identities in the qualification reader inventory. No assertion of Node bootstrap compatibility is made: the admission dependency intentionally imports Bun YAML.
+
+Linux Actions selectors: Core `./test/godfile.test.ts ./test/rename-guard.test.ts`; Script `./test/module-boundaries.test.ts`; Script and Core `bun typecheck`. Run the actual root boundary gate with the real merge base, actual root Godfile gate, spawn-import checker and guard self-checks. Capture non-vacuous discovery and the unchanged failure behavior of existing planted defects. Verify the moved capability is admitted exactly once and fails if the exact allowlist key is omitted. Protected destination paths must be positively matched by the same guard rule and cleared through its ordinary approval route.
+
+The moved checker remains above the 500-line target but below the unchanged 750-line hard threshold. This ownership cut is not reported as elimination of every large tooling file.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/core/test/godfile.test.ts` | `../../../script/godfile` |
+| `packages/core/test/rename-guard.test.ts` | `../../../script/rename-ledger` |
+| `packages/script/test/module-boundaries.test.ts` | `../../../script/check-module-boundaries` |
+| `packages/script/test/module-boundaries.test.ts` | `../../../script/module-architecture` |
+
+### A34 — Monolith inventory producer in Script (3 R5)
+
+#### Source pins and A29 composition
+
+| Existing path at inspection reference | Git blob |
+| --- | --- |
+| `script/monolith-inventory.ts` | `1a508ed56a1a9c1a038a815efd3f168a51a641b8` |
+| `packages/core/test/monolith-inventory.test.ts` | `d5b4e844b8f54c22ef7c6bfe267d86f5a5118b1e` |
+| `packages/core/test/monolith-inventory-source.test.ts` | `004f0e1916c52a847d7310f1104a79e1996021d0` |
+| `packages/script/test/module-resolver.test.ts` | `66add638b89b74b890895ae1e1b2abc0104bffa6` |
+
+A29 changes only the fixture import of Script module-resolver first, producing blob `a4195d4abafac6b3e064e15d34ce94a1e3d4a6bf`. A34 must use that composed blob, preserve its A29 change, and then change only the producer import. The earlier `66add638...` blob is historical input, not permission to revert A29.
+
+#### Exact product write set
+
+- Add `packages/script/src/monolith-inventory.ts` with the complete original library body, excluding the final CLI block only. Preserve the producer self-hash expression exactly: it must now hash the actual canonical producer file.
+- Keep `script/monolith-inventory.ts` as a root CLI adapter with the original final block, Node path import, canonical function import and export-all facade. The root CLI's default directory and revision remain exact.
+- Change the two Core test imports to `@orchestra/script/monolith-inventory`, and the Script module-resolver producer import to `../src/monolith-inventory`. Fixtures, test bodies, declaration fingerprints and source-capture modes remain unchanged.
+- Root adds Script export `"./monolith-inventory": "./src/monolith-inventory.ts"` and removes the three exact ledger tuples. No additional dependency or lock delta is required.
+
+#### Provenance acceptance
+
+Linux Actions selectors: Core `./test/monolith-inventory.test.ts ./test/monolith-inventory-source.test.ts`; Script `./test/module-resolver.test.ts`; Script and Core `bun typecheck`.
+
+Execute the root CLI against the actual candidate with an explicitly pinned Git revision and independently compute the SHA-256 of the canonical source bytes. Require the emitted producerHash to equal that digest and not a shim-only digest. Record canonical producer path/blob/hash and root adapter path/blob/hash separately. The existing tests check the producer field's shape, so they alone are insufficient for this provenance acceptance.
+
+Preserve all previously captured producer/source hashes and historical receipts. Audit executable readers for producerHash/path validation before changing or classifying any such reader; no generic docs exemption is authorized. This proposal's root-script/Nix read set found no additional operational producer import, but the whole tracked-tree inventory remains required. The fingerprint, committed-source rejection rules, Git replace suppression and source-drift controls remain byte-equivalent.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/core/test/monolith-inventory-source.test.ts` | `../../../script/monolith-inventory` |
+| `packages/core/test/monolith-inventory.test.ts` | `../../../script/monolith-inventory` |
+| `packages/script/test/module-resolver.test.ts` | `../../../script/monolith-inventory` |
+
+### A35 — Archive/recovery and actual-process ELF tooling in Script (3 R5)
+
+The lead explicitly reserved the ELF helper for this cohort, avoiding overlap with the separate artifact-contract work.
+
+#### Source pins
+
+| Existing path | Git blob |
+| --- | --- |
+| `script/archive-inventory.ts` | `fbebe3ab34381245627a0889f49db7ebffc3c285` |
+| `script/recovery-bundle.ts` | `62be21abf9f2742f00eec7851e516a7afae1bd37` |
+| `script/recovery-publication.ts` | `39db6701b8cb134fa13e6995c9581e5c03f18a5a` |
+| `apps/cli/script/artifact-elf.ts` | `9e43743d4b70b7854898153740dcc931d13a9b51` |
+| `packages/script/test/archive-inventory.test.ts` | `e6ddba89bc298813229fb470eba9e268746f2cd9` |
+| `packages/script/test/recovery-bundle.test.ts` | `a59b80d77bec7aa5a69846ebbd24d4ede69e761d` |
+
+#### Exact product write set
+
+1. Add `packages/script/src/archive-inventory.ts`: preserve the entire library except the final CLI block; change only the default policy URL from the root sibling to `new URL("../../../script/archive-scopes.json", import.meta.url)`. The policy remains the producer repository's original file, never an untrusted target repository's file.
+2. Add `packages/script/src/recovery-bundle.ts` as an exact copy. Its sibling archive/publication imports already target the two canonical siblings and remain exact.
+3. Add `packages/script/src/recovery-publication.ts`. Preserve all OS-specific no-replace algorithms, fd lifetimes, namespaced Windows strings, Darwin flag, Linux syscall numbers, FFI signatures and error behavior. Replace only the Linux branch's WorkspacePaths-plus-file-URL lookup of the CLI helper with a lazy `await import("./artifact-elf")`; remove the unused Node pathToFileURL import. Do not make this import eager or load Bun FFI in another branch.
+4. Add `packages/script/src/artifact-elf.ts` as an exact byte copy of the 2719-byte CLI helper. It owns one observed-process ELF inspection function, depends only on Node fs/promises and path, and does not import CLI/Core/Schema.
+5. The three original root archive/recovery paths become relative canonical export-all adapters; archive-inventory additionally retains its original CLI argv/output block and canonical function import.
+6. `apps/cli/script/artifact-elf.ts` becomes the compatibility reexport of `artifactLinuxRuntime` from `@orchestra/script/artifact-elf`. Its function identity and error strings remain those of the canonical implementation.
+7. Change only the three Script test import literals: archive test's value import, recovery test's value import, and recovery test's Scope type import, all to `../src/` owners preserving their current extension style.
+8. Root adds Script export `"./artifact-elf": "./src/artifact-elf.ts"` and removes the three exact ledger tuples. CLI already declares Script in devDependencies. No other dependency or lock delta is authorized for this cohort.
+
+The policy `script/archive-scopes.json` blob `a4af0a2664f5c0b90d52cdc4be4d24ab1af388c6` remains byte-for-byte unchanged. No recovered archive content is deleted, rewritten, regenerated, or reported newly qualified. No installed application is exercised or changed by this source migration.
+
+#### Known readers and native bootstrap closure
+
+- `apps/cli/script/artifact-linux.ts` blob `a6e47795ff3dd766d61839d554e0900849e21fe0` statically imports the old CLI helper and feeds its observed library into the real POSIX ABI adapter.
+- `apps/cli/test/artifact-native-lane.test.ts` blob `c604239a166c49b03f11f41d83dc0716dc6c5c3d` lazily imports that same CLI helper on admitted Linux native lanes. It tests running glibc with a foreign musl loader installed and actual musl syscall availability.
+- `script/artifact-native-workspace.mjs` blob `94b2bffe7960109a99c6dc9a17bf60c892c6ec23` already links Script and Core from registry-owned paths before installing external dependencies. The new helper needs only Node builtins, so the existing closure is sufficient.
+- `.github/workflows/artifact-native.yml` blob `d18645ea4a9888998d188ea7012542b1bd310818` uses that bootstrap, an empty Bun config and the guarded native entrypoint. The musl container binds the complete source checkout read-only. Keep this special harness intact.
+- Root recovery consumers continue through their old facades. CI must fail for any remaining canonical Script import or computed-file lookup into CLI.
+
+#### Linux acceptance and limits
+
+Run Script `./test/archive-inventory.test.ts ./test/recovery-bundle.test.ts`, including malformed bundles/manifests, path aliases, output collisions, concurrency and exclusive directory publication. Run Script and CLI `bun typecheck`.
+
+Because these tests supply explicit scopes, add a qualification witness using omitted scopes against the real candidate commit and prove exact identity with the unchanged producer policy. Execute the root archive CLI and root recovery exports against controlled temporary repositories. No operation targets the user's installed workspace.
+
+Run existing native artifact qualification on Linux glibc-with-musl and actual musl, using `./test/artifact-native-lane.test.ts` under its real host/Bun/empty-config admission. Preserve the source-link bootstrap and actual foreign-loader checks; do not run that special file as an ordinary CLI package selector or simulate libc through an environment override. A Linux-only qualification records its actual architecture and does not claim Darwin, Windows or unrun ARM64 coverage. The lead may compose these Linux witnesses with its existing artifact qualification; a generic Script test pass does not replace native resolution evidence.
+
+| Retired R5 file | Old specifier |
+| --- | --- |
+| `packages/script/test/archive-inventory.test.ts` | `../../../script/archive-inventory` |
+| `packages/script/test/recovery-bundle.test.ts` | `../../../script/archive-inventory.ts` |
+| `packages/script/test/recovery-bundle.test.ts` | `../../../script/recovery-bundle.ts` |
+
+### Release order
+
+A31 and A32 may be authored immediately; A33 follows the exact protected-policy migration. A34 preserves the already published A29 fixture import. A35 owns the pure ELF helper and must retain the real glibc/musl qualification. A36 will receive a later freeze that records A33's actual composed policy blob and A27/A30's retained test imports. No A36 implementation is released by this freeze.
+
+## A26 recovery amendment — frozen current V2 and shared CSS expectations
+
+Frozen before the scroll change at parent `c6f85fa3686dab654ac17b90ccfb52fcf342c0cc`, tree `d1c9d16b91ecc45dff164db6d5f08f37a5282a46`, on 7 December 2026.
+
+### Preserved first result
+
+Focused production run 47870744248, job 146809197438, snapshot be0c8fe06c2368bf997a210979ca4dd00392b59b/tree a1133040e19fb6e83354b798492f042272981789 completed with 7 passes and 2 failures across the same nine cases, with no retry reported by the lead. The complete log remains in baselines/atlas-v2-first.log. Original authored bytes and metadata are preserved in a26/first-qualification/.
+
+The two failures are A26.1 selecting the absent optional recorded-actions section, and A26.2 expecting smooth scrolling from the V2 main container under no-preference. App canonical types separately failed at the optional memory access (TS18048); Core, Relay and Server results are reported by the lead as passing. None of these results is converted to a pass by this proposal.
+
+### Two already authorized source corrections
+
+1. A26.1 selects .atk-operation-receipts for the exact existing “Nothing recorded yet.” expectation. The workspace-content caller passes host receipts but no events prop, so .atk-recorded-actions is not mounted. The code-change filter, exact commit identity and review navigation are unchanged.
+2. A26.1 uses readManifest?.memory?.unreadable and still requires false. An absent memory field yields undefined and fails the assertion; no type cast or weakened expectation is introduced.
+
+### Scroll diagnosis and bounded amendment
+
+The production rule in packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css, blob 1fbcb262ecf48fc79c9ba419f923e641fb6d0894, explicitly sets .atlas-scope.atw-frame .atlas-main.atw-main to scroll-behavior:auto in all media modes. This exact blob is present both at frozen bfdd991bbe358812b36725d21f1dad40349772a4 and concurrent dev 22bdf847e9552c8fcfd722fcc22716de0f396882. It overrides the less-specific smooth base in atlas.css, blob bb6cafbb6869450884e83f06f69026dbfa5948d1; that base also has an explicit reduced-motion auto rule.
+
+This establishes an existing V2 source policy, not a new concurrent regression. It does not establish a broader design rationale. The first authored port incorrectly assumed that the legacy smooth baseline still applied to the V2 container.
+
+Frozen scope, preserving the A26.2 title and all nine test IDs:
+
+- Bind the actual mounted container using .atlas-main.atw-main; require auto under reduce and under no-preference, matching the existing V2 rule.
+- Preserve all three current looping-animation probes, their reduce:none assertions and all three positive no-preference animation-name assertions.
+- Add one explicitly test-owned CSS scroll probe with class atlas-main and a unique ID, nested inside the real Atlas scope, without atw-main, next to the existing three animation probes. Keep that same DOM node across the media change.
+- Apply no inline style, no test stylesheet and no product/class mutation. The probe receives the shipped atlas.css rule and shipped reduced-motion override. Require auto under reduce and smooth under no-preference on this separate probe. This is a computed-CSS media-rule proof, not a physical scrolling or animation-timing measurement.
+- Scope the evidence honestly: actual V2 scrolling remains auto in both modes; the separate probe proves the retained Atlas CSS smooth-to-auto media override. Do not claim the probe is an end-user V2 smooth-scrolling surface.
+- Preserve the same production request/config, nine complete cases, zero skips/only/fixme, no retry/deadline increase, unchanged private fixture and a subsequent full canonical Linux run obligation.
+
+Only the existing A26 spec may change for the two named corrections and this CSS probe. The private fixture remains byte-identical to e379d200899e998582fd81f2937216dcae492e7d. No production or configuration source is authorized.
+
+### Source pins
+
+- activity-workspace.tsx: 0bf62f4dbcb6b4f675bc81bea4c9d344bd244454
+- workspace-content.tsx: e628a5433bb2b703d84535d2532b7eb1cb9cbb14
+- activity-receipts.tsx: 9d10f33af5f49b11afee25473ae13364e14f1d00
+- v2/workspace.css: 1fbcb262ecf48fc79c9ba419f923e641fb6d0894
+- atlas.css: bb6cafbb6869450884e83f06f69026dbfa5948d1
+
+All read through GitHub MCP at exact refs. Local work is static text/hash only.
+
+# A37–A42 — Desktop/App/UI ownership and public Node bootstrap
+
+**Status: frozen for source authorship by this commit.** Independent source review and scoped Linux Actions qualification remain required before integration. The proposal audit ran no project code; all project execution for these amendments is Linux GitHub Actions only.
+
+## Baseline, ownership and source evidence
+
+Repository: gustavomhss/hugr-orchestra. Product baseline: e269fcfce8e58a49b215470b30b8a56d2817d79a, tree 6a80d44dffd27ec90890c75172b406b42e9d04f0. Effective freeze parent: 9121d8ac1abdf451b67a394b5d0da0be481ea56f, tree e319cc15debf8ecf9507d30686c187c6829c1957. The readback preserves the approved A29/A30 Script exports and incoming dev Atlas changes. The Script manifest pin below is the composed current source; other pinned originals remain unchanged. Later approved cohorts may compose; verify pertinent blobs and preserve their deltas.
+
+This slice has **10 R5 entries**. Storybook Platform is already A25 and is excluded. The parent owns ledger, registry, final documentation, publication and qualification. No new exception, historical receipt rewrite, unrelated Atlas/startup change or Session/timeline production change is authorized.
+
+| Amendment | Responsibility | R5 |
+| --- | --- | ---: |
+| A37 | Existing theme, synchronous English dictionary and lazy health leaves | 3 |
+| A38 | App-owned Janitor host type | 1 |
+| A39 | App-owned browser deep-link ingress | 1 |
+| A40 | UI-owned lazy AAC registry | 1 |
+| A41 | Desktop/Session UI/packaging test ownership with complete CI discovery | 3 |
+| A42 | Generated public Node bootstrap preserving the canonical validators | 1 |
+
+Author separately. App/UI/Script manifests, test.yml and A36's Core scope-reader guard are deliberate composition points; the parent applies the union of approved additions without replacing another cohort. These amendments add no dependencies and authorize no bun.lock edit.
+
+Applicable AGENTS: root 643ec9f8f960895b2e3294f7f2cc25db6f8488e4; Desktop 5040a3d090c75ff05ab0aab956b7efbbe0c1f6df; App a9ed3dc797d2756089a032e75bc0ab77256b3a03; UI 73b12de4d7cea0029707d89edff72c14575498cc; Session UI 678ae1bf90d8466fc47859eb01678d9e31586133; App E2E 2e24eecc8ccea104922263bf6c7ccc8e93da24ec. Relevant ancestor/subdirectory checks found no further instructions. Preserve copy, reactive lifetime, lazy loading, cleanup and type identity. No import aliases, star imports, any or casts hiding incompatibility. E2E uses the existing setup and observable user actions, with no fixed waits or action retries. Official Playwright best-practice/actionability/assertion guidance was read.
+
+### Immutable source pins
+
+The static audit artifact desktop-app-ui/source-pins.json retains 48 MCP-fetched originals; all 48 local copies match their Git blobs. desktop-app-ui/new-paths.json confirms every proposed new file absent at baseline. These are source receipts, not execution results. The added Core scope-reader guard was read in full; packages/core/AGENTS.md and packages/core/test/AGENTS.md are absent at this baseline, so the root instructions govern that added path.
+
+| Original path | Git blob |
+| --- | --- |
+| apps/desktop/src/main/windows.ts | e7f2cd787ea82e5303330e51aa2547e3295a12d8 |
+| apps/desktop/src/renderer/index.tsx | 8c3259428de41e052754e51072814f3ca0565288 |
+| apps/desktop/src/preload/types.ts | 15ce5afaab8c7a1b9f4b601696626561d3126c92 |
+| apps/desktop/src/renderer/deep-links.ts | 60d1808cb2d05ab91cecae617fcf60187881a0f2 |
+| apps/desktop/src/renderer/webview-zoom.ts | 2104b8a7a5491c2f55d147f65fd2bdf5d8516770 |
+| apps/desktop/electron.vite.config.ts | 5c61f4ea3d203e0e289118d2b792137de9bfa584 |
+| apps/desktop/package.json | cc33508d17701e3c5d68589c5cb6f976bde4329e |
+| apps/desktop/bunfig.toml | 9db8dab519e74879c062095c86128dbcd9b27aea |
+| apps/desktop/scripts/resource-paths.ts | 0f7fdda3d1000df99a651c0c54fcecdab36ceb64 |
+| packages/app-shell/package.json | 5da1c15d60f305e0257c228cf360737a458a5531 |
+| packages/app-shell/src/i18n/en.ts | 18014a2186274a4f3b70321f2a0e9fc30d19f6a2 |
+| packages/app-shell/src/utils/server-health.ts | 60674c1e23e0515529194921520e9882cb2f5c61 |
+| packages/app-shell/src/utils/sound.ts | 78e5a0c565e0ad96540e8d37328a4cffdcedc693 |
+| packages/app-shell/test-browser/deep-link-ingress.test.ts | 33059698ea626e52c44e3ddc11e389c9c662e281 |
+| packages/app-shell/test-browser/desktop-zoom.test.ts | b8ad5fe78871744ecdaa3df73f3abca33940a8f6 |
+| packages/app-shell/test-browser/prompt-attachments.test.ts | 303763d62d031c1a8681fb05dc7842236f97bf15 |
+| packages/app-shell/e2e/regression/janitor-pocket.spec.ts | 73ff5a719225c00b2214b523d28f46eb6e50c433 |
+| packages/app-shell/e2e/orchestra/chapter-settings.spec.ts | e9579fa97203adaa3343e6c210de63ddf9dcf440 |
+| packages/session-ui/package.json | 09d7903f387d6f1e01b8136d4daaf1b7b5ddaa69 |
+| packages/session-ui/src/v2/components/prompt-input/attachments.ts | 89f38ec4a3279b7d22bde2eab65c2094b434a746 |
+| packages/ui/package.json | 8efb6ce8daec1e860b57588a0642a95b696068a1 |
+| packages/ui/src/theme/themes/oc-2.json | ce5826083a2a921493956d03332e13f6df990186 |
+| packages/script/package.json | 72ee9d95cd1f1277a63b568427c63963b7f10530 |
+| packages/script/src/workspace-paths.ts | 7e84903752776142e1ac43c0a5dd1f304de2cf9f |
+| packages/script/src/module-catalog.ts | c0439d3e356a42db80a2f1397837c33b1514a170 |
+| packages/script/src/module-resolver.ts | 7c6b5a4a2d998ebb411f2e57dcda254e7bb71293 |
+| packages/script/test/workspace-paths.test.ts | e13b6d73a36a3658503575f0886917f05dce119c |
+| packages/script/test/resource-paths.test.ts | 414e49fddad99a401f4d703957dfb364b780368f |
+| packages/script/src/test-plan.ts | 794265730c6fd1dd9512d974bc17a37b6cac9f19 |
+| packages/script/test/test-plan.test.ts | e511912d7095d4ab0730f4a09e506ceb22c95db5 |
+| packages/core/test/test-omni-control.test.ts | 8751b0fb2be81df8b6b0c8dbe7a2946bad93bb9f |
+| .github/workflows/test.yml | 36fa86c450ebaf42a5cf615be2a8c22f704f01e8 |
+| .github/workflows/test-ci.yml | 40f4c467cdb84713b855f4241200bb250f7578ea |
+
+## A37 — existing public leaves
+
+### Closed write set: four paths
+
+1. apps/desktop/src/main/windows.ts
+2. apps/desktop/src/renderer/index.tsx
+3. packages/app-shell/package.json
+4. packages/ui/package.json
+
+Add only these exports:
+
+~~~json
+// App exports
+"./i18n/en": "./src/i18n/en.ts",
+"./server-health": "./src/utils/server-health.ts"
+// UI exports
+"./theme/oc-2": "./src/theme/themes/oc-2.json"
+~~~
+
+Retarget the Desktop theme default import to @orchestra/ui/theme/oc-2, the renderer English import to @orchestra/app/i18n/en, and the existing dynamic health import to @orchestra/app/server-health. No body, binding, cast, other import or execution-order change.
+
+The theme leaf resolves to the same JSON; do not load the default-themes barrel. Preserve both background computations and the JSON/resolver bytes. The dictionary stays synchronous when requestFailed is initialized; do not substitute async loadLocaleDict. The health import stays at its current narrow dynamic scope, using the same physical module/cache/fetch identities and behavior.
+
+**Qualification:** canonical App/Desktop typechecks; App src/utils/server-health.test.ts (6fd3012c34fc2878aa9e30d38dfba511ebe3f888); actual Linux Electron-Vite build and final installed startup. The health test covers response, timeout/abort/retries, client identity and polling, using injected fetch; do not call it live-server proof. Inspect emitted closure for narrow JSON inclusion and lazy health. A source-fixture theme test is not native first-paint evidence.
+
+**Rollback:** restore the three imports and remove the three export entries atomically.
+
+## A38 — App-owned Janitor host contract
+
+### Closed write set: four paths
+
+1. packages/app-shell/src/janitor.ts — new
+2. packages/app-shell/package.json
+3. apps/desktop/src/preload/types.ts
+4. packages/app-shell/e2e/regression/janitor-pocket.spec.ts
+
+Move the existing JanitorAPI type block literally to the new App leaf; add "./janitor": "./src/janitor.ts". Preserve every parameter, optional argument, Promise union, event field and unsubscribe signature. Desktop imports this type from @orchestra/app/janitor and directly re-exports it for existing readers; ElectronAPI's janitor property and every runtime preload/IPC byte remain unchanged.
+
+The App spec replaces its empty Desktop renderer/env type import with the same-owner ../../src/janitor type import, and changes only its assertion from:
+
+~~~ts
+satisfies Pick<Window["api"], "janitor">
+~~~
+
+to:
+
+~~~ts
+satisfies { janitor: JanitorAPI }
+~~~
+
+The five-method shape is the actual ElectronAPI contract, not a weaker fixture-only copy. App context/janitor.tsx is a real consumer, while Desktop implements the privileged port; this follows the existing App-owned updater/live/native-titlebar boundaries.
+
+Do not remove the assertion or alter the E2E tsconfig's Desktop ambient includes needed by other cases. Closing this import does not establish that all App ambient coupling is gone.
+
+**Qualification:** canonical App typecheck including the spec, and Desktop typecheck covering actual preload consumers. Existing Janitor E2E bodies/registrations remain byte-identical apart from the authorized import/assertion. Desktop janitor-ipc.test.ts remains an unchanged implementation witness for sender validation, source persistence and dismissed replay. No new runtime suite is needed solely for the erased type move; full Linux retains existing cases.
+
+**Rollback:** restore the old type/import assertion and remove the new leaf/export together.
+
+## A39 — App-owned browser ingress
+
+### Closed write set: four paths
+
+1. packages/app-shell/src/utils/deep-link-ingress.ts — new
+2. packages/app-shell/package.json
+3. apps/desktop/src/renderer/deep-links.ts
+4. packages/app-shell/test-browser/deep-link-ingress.test.ts
+
+Move the entire existing Desktop helper literally to the App leaf; add "./deep-link-ingress": "./src/utils/deep-link-ingress.ts". The old Desktop file becomes exactly:
+
+~~~ts
+export { listenForDeepLinks } from "@orchestra/app/deep-link-ingress"
+~~~
+
+Retarget only the App test import to ../src/utils/deep-link-ingress. Desktop index.tsx keeps its local facade caller; A37 must not modify it.
+
+The helper is browser-neutral, with injected Window/bridge and no Electron dependency or module singleton. Preserve readiness, initial-before-pending order, live queueing, cancellable event/acknowledgement, fallback buffer, rejection handling, disposed guard and exact cleanup. The App layout receiver stays literal. No event, URL grammar, listener timing or state container changes.
+
+**Qualification:** existing one-case App deep-link-ingress browser test with its real producer/receiver and unchanged body; App/Desktop typechecks and composed Desktop build. It witnesses initial/live/late delivery, between-mount buffering and no remount replay, not OS protocol registration.
+
+**Rollback:** move the sole implementation back and restore both import/export changes.
+
+## A40 — UI-owned lazy AAC registry
+
+### Closed write set: four paths
+
+1. packages/ui/src/audio.ts — new
+2. packages/ui/package.json
+3. packages/app-shell/src/utils/sound.ts
+4. packages/app-shell/e2e/orchestra/chapter-settings.spec.ts
+
+Move only the files cache and getFiles implementation into UI, exported as getAudioFiles. The moved body's sole change is the glob literal from ../../../ui/src/assets/audio/*.aac to ./assets/audio/*.aac. Add "./audio": "./src/audio.ts".
+
+App adds the unaliased getAudioFiles import, removes that cache/function and changes the sole call. Keep loads, all 45 SOUND_OPTIONS, types, basename mapping, promise cache, catches, Audio construction/play/pause/reset and playSoundById literal.
+
+Importing the new module must not eagerly fetch audio or construct Audio. The first call lazily initializes the same registry. Prefix changes are permitted only because the retained reader uses the final basename. No asset or handwritten catalogue changes. desktop-app-ui/audio-source-pins.json records all **45 AAC blobs and byte sizes**; output/data-URL bodies must match them. The existing public audio wildcard is not assumed to be a Vite alias.
+
+The existing general-controllers.test.ts (95d25d3b06c336bcfff9f4b657e0a6997a1c407f) tests debounce and stopping owned previews through an injected playback function; it does not test Vite resolution. Append exactly one case to chapter-settings.spec.ts, reusing existing setup/fixtures and preserving all prior bodies/helpers. Drive the real Settings General sound selector on a production build; select alert-01 (6304 source bytes, beyond Vite's default inline threshold), observe the actual successful media response and verify the selected setting. Do not replace Audio/play, import a page source fixture, synthesize a registry or add a product hook. Capture response body identity in the qualification evidence. Request counts do not prove the App promise cache.
+
+**Qualification:** canonical UI/App/Desktop typechecks; existing controller test; complete chapter-settings.spec.ts on e2e/playwright.production.config.ts, with listed cases and original timeout/retry policy. Record any retry. Require actual Web and Desktop renderer builds and a source-to-output inventory of all 45 bodies, including inlined data URLs. Real browser fetching is not audible-speaker proof. Installed Linux is separately qualified on the composed product.
+
+**Rollback:** registry/cache/call/export/added regression case revert atomically.
+
+## A41 — tests stay with their actual owners
+
+### Closed write set: thirteen paths
+
+1. packages/app-shell/test-browser/desktop-zoom.test.ts — delete
+2. apps/desktop/test-browser/desktop-zoom.test.ts — new
+3. packages/app-shell/test-browser/prompt-attachments.test.ts — delete
+4. packages/session-ui/test-browser/prompt-attachments.test.ts — new
+5. packages/script/test/resource-paths.test.ts — delete
+6. apps/desktop/scripts/resource-paths.test.ts — new
+7. apps/desktop/package.json
+8. apps/desktop/bunfig.toml
+9. packages/session-ui/package.json
+10. packages/script/test/test-plan.test.ts
+11. .github/workflows/test.yml
+12. .github/workflows/test-ci.yml
+13. packages/core/test/test-omni-control.test.ts
+
+No production implementation or test-only public API.
+
+| Moved test | Only test-source edit | Cases |
+| --- | --- | ---: |
+| Desktop zoom | typeof import and dynamic prefix become ../src/renderer/webview-zoom; keep .ts?zoom-${earlyEvent} | 2 |
+| Prompt attachments | Factory import becomes ../src/v2/components/prompt-input/attachments; public type import stays | 2 |
+| ResourcePaths | Import becomes ./resource-paths.ts | 1 |
+
+Keep every other byte. Zoom must retain fresh per-case modules, descriptors, promise ordering, newer native-event precedence and finally restoration. Attachments retain real factory/Solid store/native File behavior, duplicate clipboard/Desktop paths, changed files and disposal. ResourcePaths retains real temporary relocated workspace/toolchain fixtures and cleanup. Its new path enters Desktop's existing recursive planner; the old Script case disappears.
+
+### One existing browser harness
+
+Do not alter script/test-browser.ts (83425b4897d4668630938269a146fa89d9958cb8), packages/core/script/test-browser.ts (d0d1211dbd1c653b484432f9e5efbf065ea58ee8) or App happydom.ts (eb766a70655e1ea04e38d01ec84c38c92a486024). Approved A36 facades may replace control/guard ownership at the same paths.
+
+The wrapper preserves cwd and supplies --isolate, --conditions=browser, root Omni preload and the same App HappyDOM preload, including preservation of Bun's native fetch/Request/Response/Headers/FormData/Blob/File/Abort/DOMException. No new DOM implementation/dependency.
+
+### Package scripts and discovery
+
+Desktop preserves test:bun="bun test" and its complete test:node command. Append "&& bun run test:browser" to test. Add test:browser with the already defined Omni scope-control environment key set to declared immediately before the following command; the prefix is deliberately not reproduced in this contract:
+
+~~~text
+bun run ../../script/test-browser.ts ./test-browser --path-ignore-patterns 'src/**/*.node.test.ts'
+~~~
+
+Add only the literal test-browser/desktop-zoom.test.ts to bunfig exclusions, with the browser-runner comment. Keep existing exclusions/preloads. The explicit browser command overrides discovery exclusions for its selected directory and keeps Node-only tests excluded. Bun 1.3.14 docs/test/configuration.mdx, blob 8cc1b8948ee7b5ff552811fd5a8b0abcbef78916, confirms CLI override semantics; actual execution must still prove nonzero selection.
+
+Session UI preserves its current "bun test src --only-failures" as the first test command and appends "&& bun run test:browser". Its new test:browser sets the same existing scope-control key to declared immediately before this command:
+
+~~~text
+bun run ../../script/test-browser.ts ./test-browser
+~~~
+
+Its bunfig/dependencies remain unchanged. The new tests are outside src, so each case runs once. Of the scripts changed here, only the two test:browser values receive the declared prefix. Neither package's test command nor Desktop test:bun/test:node receives a scope assignment; the additional browser subprocess does not change the preceding unit/Node environment. These browser cases declare no subprocess; full Desktop Bun shard controls retain their inherited suite scope. N/A is not an Omni-spawn claim.
+
+### Exact operational reader guard and A36 composition
+
+The Core guard's baseline is 8751b0fb2be81df8b6b0c8dbe7a2946bad93bb9f. Its whole tracked-tree scan examines raw bytes, including comments and documents. Keep its exact-token scanner, stale/unledgered reader rejection, request-derived test-ci scope assertion, native assignment checks and all existing positive/negative controls. New contracts and receipts must not reproduce the raw scope key, encode it in pieces to evade detection, or acquire a generic document exemption. This prose names the existing key by role; the two package scripts remain literal operational assignments.
+
+Add exactly these two entries to the existing mentions map, with these roles:
+
+| New operational reader | Role |
+| --- | --- |
+| apps/desktop/package.json | Its dedicated test:browser script sets declared scope only for the selected Desktop browser directory; unit, Node and default commands inherit their prior scope. |
+| packages/session-ui/package.json | Its dedicated test:browser script sets declared scope only for the selected Session UI browser directory; the preceding src unit command and default command inherit their prior scope. |
+
+Change the existing exact operational-reader count assertion from 18 to **20**. Both new manifests must contain exactly one raw occurrence, in the literal test:browser command, and extraction must positively identify each path with count one. Do not manufacture a dummy occurrence, classify a real script as historical, relax list equality, or add a wildcard/path family.
+
+Add one narrow browser-script assignment inspector in this same Core test file and call it from the real-source scan. It parses exactly the two package manifests and pins their complete test:browser values to the existing scope key, declared value and the two commands specified above. It also pins Desktop test to "bun run test:bun && bun run test:node && bun run test:browser", test:bun to "bun test", test:node to the complete existing Node command, and Session UI test to "bun test src --only-failures && bun run test:browser". Assert no other script receives the scope assignment and neither new manifest overrides the spawner mode. Inspect the already ledgered test.yml Desktop branch to retain zero inline scope assignments and exactly one added browser call inside the Node branch, after its successful Node task. The existing request-derived test-ci assertion remains unchanged.
+
+Give this inspector real-source positive controls and exact-path negative mutations for each of these changes: missing or duplicate browser assignment; declared changed to suite/off; assignment moved or copied into test, test:bun or test:node (where that script exists); an added unit/default script assignment; changed browser selector or wrapper; missing/duplicated/reordered canonical browser invocation; and an inline declared assignment injected into a Desktop Bun shard. Require every mutation target to exist uniquely and every mutation to fail with its concrete path. These are strict checks of the two real readers and unchanged scope boundaries, not authorization for additional assignments. Preserve the existing Script planner's negative assertion against a declared prefix in the Desktop workflow branch.
+
+The sole historical receipt remains docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json with exactly 19,995 bytes and SHA-256 3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da. Preserve its exact classification and all changed/copy/missing receipt rejection controls; this contract adds no second historical exception.
+
+A36's ownership change replaces script/test-omni-control.ts with packages/core/test/omni-control.ts in the same exact reader map and corresponding extraction assertion. It does not add another reader. Whether A36 lands before or after A41, preserve its renamed owner and A41's two manifest entries, inspector and mutations: the final inventory is **20**, not 18 or 21. The root shim contains no dummy scope-key occurrence. The original child preload URL, runtime control implementation, nonce handling, native controls and browser wrapper remain unchanged by A41. The parent composes this shared file and repins its source before publication.
+
+### Explicit workflow changes
+
+test.yml:
+- Keep all three Desktop Bun bins/anchors, original limits/flags and full Node command.
+- In Desktop=="node", after successful test:node and before exit, add "(cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)".
+- Keep the generic Session UI Turbo lane; its complete test script now includes the browser directory.
+- Update the branch comment. No other selector, cache, timeout, retry or OS change here.
+
+test-plan.test.ts:
+- Add the literal zoom file to the excluded partition expectation; retain full Bun+Node+excluded equality, unique bin membership and all anchors.
+- Update exact package-script expectations and assert the browser invocation/default inclusion.
+- Assert new ResourcePaths membership and old App zoom/attachment absence from dynamic discovery.
+- Preserve timings/history; do not modify test-plan.ts or hardcode new shard IDs.
+
+test-ci.yml:
+- Extend the existing App unit/browser partition to exactly App, Desktop and Session UI.
+- Keep argument order/parsing, name-pattern/timeout handling, child statuses, explicit selectors and request validation.
+- --conditions=solid remains App-unit-only; Desktop/Session non-browser partitions keep plain Bun.
+- When a Session UI test-ci request supplies no file/directory selector, explicitly select ./src for its unit partition; its bunfig has no root, so bare discovery would otherwise run the moved browser test under Node conditions. A no-selector test-ci request keeps the previous unit-only selection and does not claim browser coverage. The complete canonical package test/full workflow executes unit plus browser, and an explicit browser selector executes the browser partition. Retain the same distinction between unit defaults and explicit browser selection for App and Desktop.
+- Browser partitions keep --isolate/--conditions=browser/root Omni/App HappyDOM. Desktop/Session use ../../packages/app-shell/happydom.ts, resolving the same physical preload.
+- Inject the literal discovery override only into Desktop's browser partition.
+- Preserve request-derived Omni scope and all node/pytest/Playwright/schema/env/aggregation behavior.
+
+### Qualification and counting
+
+If exact-source baselines are absent, run old App zoom/attachments once before moving. Afterward, ordinary focused desktop/session-ui requests for the new browser paths must observe **2 and 2 cases**; Desktop ResourcePaths must observe **1**. Run Script test/test-plan.test.ts and a focused App deep-link/browser witness after generalizing routing. Core must run ./test/test-omni-control.test.ts over the composed tracked tree, including all unchanged native/nonce/receipt controls and the new browser-script positive/negative cases; its actual operational inventory must equal 20. Reuse A36's exact-source qualification for unchanged isolate/runtime controls when applicable, without claiming it ran on another source tree.
+
+Execute both new package test:browser commands through the real wrapper on Linux; raw Bun alone is insufficient. Read child/footer/wrapper/preload identities, actual selected files and Omni scope. Do not count the wrapper's spawn as another product test or as a child's Omni proof.
+
+Run canonical Desktop/Session UI/Script/App/Core typechecks. Desktop excludes .test.ts and App's old browser directory lacked canonical compiler coverage; Session UI's new test is included. Runtime evidence remains necessary.
+
+Final cold Linux must use the updated workflow and discover each moved case exactly once. Rebuild/review the full driver from that final workflow; the previous 36fa86c pin/template is obsolete for final qualification.
+
+**Rollback:** restore all three test locations and every corresponding discovery/command change together. Remove the two manifest reader entries and their new inspector only when removing both operational assignments, restoring the exact count to 18 while preserving A36's current owner key and every pre-existing guard/receipt control.
+
+## A42 — generated public Node bootstrap with unchanged validators
+
+### Concrete loader constraint
+
+The lock pins Electron-Vite 5.0.0. Its upstream v5.0.0 src/config.ts blob 87994bc65630b55d1211329e2cc8482dabdb8d51 externalizes every non-relative/non-absolute import, including "#" aliases, while bundling configuration for Node20. A bare public TS retarget would introduce a type-stripping requirement absent from the original bundled path.
+
+Preserve WorkspacePaths.make(import.meta.dirname), full registry validation and the publicDir computation. Do not replace them with an App path constant, runtime TS compiler/loader, copied resolver or weaker validation.
+
+### Closed write set: twelve paths
+
+1. apps/desktop/electron.vite.config.ts
+2. packages/script/package.json
+3. packages/script/src/workspace-bootstrap.ts — new generator/check
+4. packages/script/generated/workspace-paths/workspace-paths.js — generated
+5. packages/script/generated/workspace-paths/module-catalog.js — generated
+6. packages/script/generated/workspace-paths/module-resolver.js — generated
+7. packages/script/test/workspace-paths.test.ts
+8. packages/script/test/fixture/workspace-paths-contract.mjs — shared test contracts
+9. packages/script/test/fixture/workspace-paths-contract.d.mts — narrow declaration
+10. packages/script/test/workspace-paths-bootstrap.node-smoke.mjs — native Node registration
+11. .github/workflows/test.yml
+12. packages/script/.gitattributes — new, scoped LF byte contract
+
+The three TS runtime files in the pin table are read-only and must retain their exact hashes. Existing public entries/callers remain unchanged. No registry/schema/dependency change.
+
+Add exactly:
+
+~~~json
+"./workspace-paths/bootstrap": {
+  "types": "./src/workspace-paths.ts",
+  "default": "./generated/workspace-paths/workspace-paths.js"
+}
+~~~
+
+Config retargets only the WorkspacePaths import to @orchestra/script/workspace-paths/bootstrap and updates its adjacent obsolete comment. Preserve every other byte: make/import.meta.dirname, channel, publicDir, plugin order and all build options.
+
+### Single maintained implementation
+
+Use the already declared TypeScript **5.8.2**, with exactly the three canonical TS input files. Emit exactly the three listed JS outputs through transpileModule, ES2022 target, ESNext modules, rewriteRelativeImportExtensions and explicit LF newlines. The compiler removes type syntax and rewrites .ts references to .js. No bundling, minification, name mangling, algorithm change or runtime evaluation.
+
+The new package-scoped .gitattributes fixes only src/workspace-paths.ts, src/module-catalog.ts, src/module-resolver.ts and generated/workspace-paths/*.js to text eol=lf. Preserve the canonical Git blobs and compare exact bytes on every OS; do not normalize a stale artifact into a pass. Root .gitattributes (46be651e7ec3a78580b4d3538edef3cda956931a) has no matching rule and documents the same need for other generated contracts. No other attribute is changed.
+
+Headers identify canonical source path, compiler version and source digest, with no machine path or time. Fail on compiler errors, outputs outside the fixed directory, or runtime imports beyond the three-file closure and existing node: builtins.
+
+Expose an internal callable check and explicit --check/--write modes; reject other arguments. --check regenerates in memory, compares exact committed bytes and rejects missing, extra owned or stale outputs without writing. --write is the sole authoring mode. Add only generate:workspace-bootstrap and check:workspace-bootstrap scripts invoking these modes.
+
+TS is the only maintained algorithm; JS is generated delivery, never hand-edited. A source/compiler change requires regeneration, clean check and all contracts/Node jobs. Public typing resolves directly to canonical TS, with no duplicated hand-maintained public interface.
+
+Initial generation runs **only on Linux Actions**, pinning frozen generator, compiler and source inputs. Retain output bytes/hashes, then publish exactly those outputs. That generation run does not qualify the subsequently committed candidate: final-head check and runtime gates remain required. Local copies/hashes are allowed; no local generator/compiler run.
+
+### Six shared real filesystem contracts
+
+Extract the existing six registrations and fixture setup into workspace-paths-contract.mjs, injecting the registration function and WorkspacePaths API. Preserve inputs, filesystem mutation order, symlinks, exact error fragments and cleanup. Remove only TS parameter annotations and translate the **31 expectations** to equivalent node:assert/strict operations: 11 strict equalities, 1 deep equality, 19 message-substring failures. A small reused error-substring assertion is allowed; no validator logic is reproduced.
+
+The companion declaration types only the registration callback and typeof canonical WorkspacePaths, with no any/cast. The Bun wrapper registers the same six contracts against source TS and the public generated JS namespace, without import aliases, then adds one actual generation-freshness case: **6 + 6 + 1**. Maintain the assertion mapping; Node assertions still execute even though Bun's expect-call counter differs.
+
+The .node-smoke.mjs imports the public self-reference and shared fixture, registering the same six with node:test. Runtime closure: generated JS, the shared test fixture and node: builtins only. It must run before node_modules exists, with no Bun/TypeScript/.ts runtime import.
+
+Preserved cases:
+1. Physical root discovery, file starts and symlinked source ancestors.
+2. Relocated module identities, domain/binding distinction, snapshot semantics and replacement-registry refusal.
+3. Stale identities and missing module/domain manifests.
+4. Invalid paths/aliases/selectors and escaped module symlinks.
+5. Incomplete toolchain registries, symlinked manifests and symlinked source markers.
+6. Lexical/physical domain escapes and non-regular manifests.
+
+### CI discovery, loader and native proof
+
+The existing Script default command discovers workspace-paths.test.ts and its actual freshness gate. Keep that command unchanged.
+
+Add one explicit Linux job to test.yml: Node **20.19.0 and 24.15.0**, ubuntu-24.04, five-minute deadline, existing pinned checkout/setup-node actions. It runs for full epic and relevant Script/Desktop selections, installs nothing, and runs:
+
+~~~bash
+node --test packages/script/test/workspace-paths-bootstrap.node-smoke.mjs
+~~~
+
+Retain exact Node version, source SHA and generated entry identity. Each cell must discover/pass six cases; no zero-case/skipped acceptance. Preserve all existing job budgets/concurrency. These Linux cells do not establish Windows/macOS equivalence.
+
+Focused qualification additionally loads the actual Desktop configuration through Electron-Vite 5.0.0's public loadConfigFromFile under Node20 and Node24 in a real frozen workspace, command=build/mode=production. Verify returned config path and renderer publicDir against the registered App root. Use the actual vendor loader, not a substitute parser/source assertion. Preserve output/errors/runtime pins.
+
+Run canonical Script/Desktop typechecks and then the actual Linux Desktop build/installed qualification of the composed product. A successful config load is not a built or installed app.
+
+**Rollback:** restore old test/config and remove generated entry/generator/outputs/shared registrations/workflow job atomically. Never leave a stale entry or weaker validators.
+
+## Final composed acceptance and limits
+
+- Independent source review confirms exact write sets, source mappings, type/module identity and final newlines. Shared file composition preserves every other frozen cohort.
+- Final repository guards pass with only the approved ledger removals, without new exceptions. Parent separately owns registry/readme/evidence reconciliation.
+- Focused receipts bind product SHA/tree, snapshot, source, tools and original logs. Preserve failed runs and recovery; do not anticipate success.
+- Regenerate/review the full cold Linux driver from final test.yml, including A41 routing and A42 job. Do not reuse the older 36fa86c template/pin.
+- Installed Linux uses the separate reviewed qualification-drivers/installed-linux.template.yml, unchanged atlas-platform-producer.yml/atlas-platform-consumer.yml, factory under apps/desktop/test/atlas-platform-delivery and journey under apps/desktop/test/atlas-delivery. AppImage/deb/rpm identities, isolated profiles, lifecycle, zero retries and artifact digests remain separately reported. No user-installed application is operated.
+- Count unique cases, repeated runtime qualifications and wrapper/child footers separately. Source, compiler, DOM fixture, config loader, build and installed UI each support their own claim.
+
+At proposal publication every new implementation, generated output, CI route, runtime/compiler/build/installed result, debt removal and merge remains pending.
+
+## A43 — CLI artifact integrity and signing owned by Script
+
+Status: frozen for A43/A44 source authorship by this commit. Independent source review and scoped Linux Actions qualification remain required. Effective source parent e8c532af07b9be7ee9a5e515660fc9bdaae12157, tree 4c118511dd6f817967c0bfa87c88176613b82086. The twelve write-input readbacks match the originals below; the composed Script manifest is 1a110f8c84f21225714d660a94b96088c402f8b4 and boundary ledger a7809f749fb61091eaa27f8574c81c06ac85bf08 contains 28 entries (20 R5 + 8 R7). Preserve all A31–A35 exports and A33 policy changes. Historical illustrative counts below are not the composed result. Inspection baseline: `0d7e64817015117ffb8f717bdea6ebbae435151e`, tree `7c638d73ca312c7d70311d5e463939794e5ba949`. Concurrent A31–A42 changes must be retained. Shared manifests, lock and ledger remain lead-owned.
+
+### Purpose and boundary
+
+The CLI's two production proof scripts and two filesystem tests currently load Desktop implementation paths for platform-neutral artifact verification or signature command construction. Script already owns shared artifact/build helpers and is declared in both CLI and Desktop devDependencies. Move the actual reusable implementation there, preserving Desktop compatibility and every artifact format, digest, descriptor, path validation, signature policy and error string.
+
+The integrity implementation uses Node builtins only. Signature helpers construct commands/policy but do not spawn. No Script import may reach Core or Desktop. Desktop's copiers, tree-sitter handling, atomic installer, WSL transfer and macOS layout checks stay with Desktop. This is shared implementation ownership, not a package export over the old Desktop implementation.
+
+### Exact product write set — 10 paths
+
+| Path | Input Git blob | Authorized delta |
+| --- | --- | --- |
+| `packages/script/src/cli-artifact-integrity.ts` | absent | Exact 4,811-byte copy of Desktop integrity input; resulting blob must be `e8f3084e0623926aa23ccffa5a8cc6f63c562d9d`. |
+| `apps/desktop/src/main/cli-artifact-integrity.ts` | `e8f3084e0623926aa23ccffa5a8cc6f63c562d9d` | One direct named reexport of nativeCliTarget, readCliManifest, verifyCliArtifact and type CliArtifactManifest from `@orchestra/script/cli-artifact-integrity`; no wrapper or duplicate implementation. |
+| `packages/script/src/cli-artifact-signature.ts` | absent | Extract the contiguous comments and complete signatureCheck/ripgrepSigning declarations from cli-artifacts input, preserving their bodies byte for byte. The extracted file ends after the second closing brace with one LF; no imports are needed. |
+| `apps/desktop/src/main/cli-artifacts.ts` | `b438d612e366d80c862b979f3fa6d40c535cb376` | Remove only that extraction block; import ripgrepSigning from the new Script entry for verifyMacOwnedCli's existing call; reexport signatureCheck and ripgrepSigning from that entry. All other bytes are retained, including the existing local integrity import/reexport and Core Bundle import until A44. |
+| `apps/cli/script/ripgrep-proof.ts` | `b325faec6e9a37a438f2ebc7e3e519e161087be2` | One literal: Desktop cli-artifacts specifier → `@orchestra/script/cli-artifact-signature`. |
+| `apps/cli/script/runtime-proof.ts` | `a883bc92cd4a4851d93f03c87bb33c6c7a8d8991` | One literal: Desktop cli-artifacts specifier → `@orchestra/script/cli-artifact-integrity`. |
+| `apps/cli/test/artifact-fs.test.ts` | `0d7ce659483132f05a682c156b6818928a460f97` | Same one literal to integrity entry. |
+| `apps/cli/test/export-artifacts.test.ts` | `56a056b72ec33f3987c4f9d5a3ecebe047e88891` | Same one literal to integrity entry. |
+| `packages/script/package.json` | `72ee9d95cd1f1277a63b568427c63963b7f10530` at inspection | Add exactly `./cli-artifact-integrity` → `./src/cli-artifact-integrity.ts` and `./cli-artifact-signature` → `./src/cli-artifact-signature.ts`, preserving all composed exports, scripts and dependencies. |
+| `script/boundary-ledger.json` | `8da79280aa4c75c32bcd2b78906c8c6bfa8e3cf6` at inspection | Remove exactly the four R5 tuples whose files are the four CLI consumers above and whose specifier is `../../desktop/src/main/cli-artifacts`; retained entries preserve bytes/order/reasons. |
+
+The extraction starts at the comment beginning “How to check a CLI target's code signature” and ends immediately before the comment beginning “Copies a ripgrep directory staged by RipgrepBundle”. A source map must record exact offsets, extracted bytes, final-LF handling and inverse reconstruction. No cleanup of surrounding functions, imports or styles is included.
+
+CLI package `2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd` and Desktop package `cc33508d17701e3c5d68589c5cb6f976bde4329e` already declare Script. No dependency, lockfile, exports wildcard, new process-spawn allowance or guard exception is needed. Root's concurrent manifest additions are composed, not overwritten. A43 removes four R5 entries; an isolated application to the inspected ledger would be 41→37 (29 R5 + 8 R7), not a claim about the later composed total.
+
+### Operational readers and packaging contract
+
+Direct old-integrity readers are Desktop cli-artifacts, cli-digest-worker and background-cli. The old Desktop facade is retained specifically for them. Known cli-artifacts readers include CLI's four changed consumers; Desktop cli-install, cli-cache, cli-version, background-cli (dynamic imports), wsl/artifact, scripts/cli-staging, scripts/cli-packaging, scripts/utils and electron-builder.config; tests cli-artifacts, cli-staging and cli-native.integration. Those unchanged readers must bind to the same function objects through the facade.
+
+The packaging metadata is operational:
+- `apps/desktop/electron.vite.config.ts` input `5c61f4ea3d203e0e289118d2b792137de9bfa584` names the old integrity facade in manualChunks and emits `out/main/chunks/cli-artifact-integrity.mjs`; it separately emits `out/main/cli-digest-worker.mjs`.
+- `apps/desktop/electron-builder.config.ts` input `e53047fd25f6bd515d6a75daa0f29e30352848a2` lists those exact two files in asarUnpack.
+- `apps/desktop/src/main/background-cli.ts` input `a5ada87af5f54e330d9b810aab1b47e327a394a8` starts the built worker from app.asar.unpacked with an empty environment and execArgv. Its packaged worker branch is macOS-specific.
+- `apps/desktop/src/main/cli-digest-worker.ts` input `bdc9fa0d6dae55a6b4cf34d5399a7a43a8007b94` uses the verifier with an 8 MiB buffer and posts artifact plus verifiedAt.
+
+A42 owns only the config's WorkspacePaths import/comment. A43 changes none of these metadata/readers. The build and worker must still prove that this is valid. Electron-Vite 5.0.0 is the inspected lock pin. Its config `87994bc65630b55d1211329e2cc8482dabdb8d51` passes build.externalizeDeps to plugin `076f244796d9ecdce60a15ee774d37127cb84e95`; that plugin selects package.dependencies plus explicit include, and utils `a87a0c67a326fb1004dc6dce6d5757b508465c8d` reads only dependencies. Script is a Desktop devDependency and absent from include. This is static evidence that the new helper is not externalized by that mechanism; it is not a substitute for the emitted-artifact witness.
+
+### Independent acceptance, Actions Linux only
+
+1. Recompute Git blobs and source SHA256; verify the exact integrity copy, exact two function bodies and full inverse reconstruction of every changed existing source. Assert the four literal replacement counts, two exports, four ledger removals and unchanged remaining functions. Verify direct Script imports do not load Desktop or Core.
+2. Run canonical `bun typecheck` in packages/script, apps/cli and apps/desktop. Preserve the respective package configurations; no direct compiler invocation.
+3. Select CLI `test/artifact-fs.test.ts` and `test/export-artifacts.test.ts`; preserve the real native filesystem setup and negative cases. If reusing the existing artifact-native lane, keep its actual host/libc and selector `test/artifact-native-lane.test.ts`: it imports these two bodies and must not be replaced by fabricated host metadata.
+4. Select Desktop `src/main/cli-artifacts.test.ts`, `src/main/cli-cache.test.ts`, `scripts/cli-staging.test.ts` and `src/main/wsl/artifact.test.ts`. Keep exact discovery and per-file results. These cover real filesystem bytes, symlink/refusal cases, copy/install/cache, staged ripgrep and guest shell validation.
+5. A qualification-only binding witness must compare old facade bindings with both new Script entries, exercise real valid/invalid artifact data and the deterministic signature command/policy cases. Linux can verify the returned Darwin/Windows command data and quoting; this does not attest native codesign or Authenticode.
+6. Run the canonical Desktop build with its real prerequisites. Assert the emitted worker and fixed integrity chunk exist. Copy only the worker plus its declared chunk closure to an isolated directory outside the checkout; run a real Node worker with empty env and execArgv, without TS loaders or workspace resolution. Positive fixture must report the exact descriptor/version/digest and finite verifiedAt; tampered digest and symlink fixtures must fail. Ensure no missing extra chunk, bare Script/TS import or Core runtime import is hidden by checkout node_modules. Record actual Node version(s), paths, hashes and result. The Node 20/24 runtime matrix may be shared with A42's existing Linux qualification.
+7. On the same compiled Linux CLI artifact, retain actual runtime-proof and ripgrep-proof execution, including wrong credential where the existing proof checks it, proxy positive control, missing-rg fail-closed mutation and restoration. Use the scripts' real named options and canonical native build/caller. The source-pin change alone is not proof that these scripts executed.
+8. Run the standard boundaries, guard, spawn-import, godfile and installed-lock gates on the composed product. No production source is changed solely to make qualification pass.
+
+Limits: Linux Node execution does not attest packaged macOS signing/asar behavior, Windows native signature checking or a real WSL host. The existing cli-native.integration test builds background-cli with Bun and uses the non-packaged Linux branch; it cannot replace the fixed-worker witness. Any build/chunk failure is blocking and requires a scoped amendment before config or packaging changes.
+
+## A44 — Core installation ownership for Ripgrep bundles and release pins
+
+### Purpose and dependency shape
+
+Ripgrep Bundle and Release are shared installation libraries already used by packaging and Desktop. Their implementations import only Node builtins and each other; they do not load Effect, the runtime Ripgrep service, process spawners or path-relative assets. Bundle performs real filesystem/network work when called, so “pure” here means independent of Core runtime services, not effect-free.
+
+Move the implementation, preserve the existing process-owned binary/search consumers through compatibility facades, and expose a cohesive installation module. Do not add exceptions to the old Ripgrep module, reexport the runtime service into the new module, export each internal leaf, introduce dependencies, change pinned versions/digests or change musl detection.
+
+### Exact product write set — 11 paths
+
+| Path | Input Git blob | Authorized delta |
+| --- | --- | --- |
+| `packages/core/src/installation/ripgrep/bundle.ts` | absent | Exact 13,752-byte copy; blob must remain `72d1b057fbdc9e8ba38fa5ffb00687a91c592762`, including sibling `./release`. |
+| `packages/core/src/installation/ripgrep/release.ts` | absent | Exact 4,798-byte copy; blob must remain `6956695a0f2d2fb23cce945b7b75a9af1ed3f5e2`. |
+| `packages/core/src/installation/ripgrep.ts` | absent | Only named reexports RipgrepBundle from `./ripgrep/bundle` and RipgrepRelease from `./ripgrep/release`, with LF termination. |
+| `packages/core/src/ripgrep/bundle.ts` | `72d1b057fbdc9e8ba38fa5ffb00687a91c592762` | Only named RipgrepBundle reexport from `../installation/ripgrep`. |
+| `packages/core/src/ripgrep/release.ts` | `6956695a0f2d2fb23cce945b7b75a9af1ed3f5e2` | Only named RipgrepRelease reexport from `../installation/ripgrep`. |
+| `apps/desktop/src/main/cli-artifacts.ts` | A43 output, derived from `b438d612e366d80c862b979f3fa6d40c535cb376` | One literal `@orchestra/core/ripgrep/bundle` → `@orchestra/core/installation/ripgrep`; retain all A43 changes. |
+| `apps/desktop/src/main/cli-install.ts` | `4ebda8da8228885deee3b6f4281501641e17647f` | Same single literal to the installation entry. |
+| `apps/desktop/src/main/wsl/artifact.ts` | `e1460bab237adbf8fd82f5c47870a1915dbe9f46` | One literal `@orchestra/core/ripgrep/release` → the installation entry; no guest script or transfer-body change. |
+| `packages/core/package.json` | `a53e7ac554bf48336a75248c19c72f10be3f84f7` at inspection | Add exactly `./installation/ripgrep` → `./src/installation/ripgrep.ts`; retain both old public keys, all composed exports and dependencies. |
+| `script/module-architecture.json` | `25ee6fc9a990b3ca079c1359a444b881fbf201ce` | Add exactly one Core modules record: path `src/installation/ripgrep`, kind `cohesive`, entries [`src/installation/ripgrep.ts`]. Preserve installation collection, old Ripgrep module/entries, domain patterns, layers and every exception. |
+| `script/boundary-ledger.json` | actual composed input, originally `8da79280aa4c75c32bcd2b78906c8c6bfa8e3cf6` | Remove exactly the three R7 tuples above: cli-artifacts/cli-install + old Bundle specifier, wsl/artifact + old Release specifier. |
+
+Both old facades route through the new entry so callers retain the same namespace objects. The new entry loads both installation leaves, which allocate constants/functions and Node module bindings; neither imports the runtime service. The source map and independent review must make that extra static closure explicit rather than claim an unchanged module graph.
+
+The architecture checker applies R7 only across packages and tests cohesive prefixes directly; installation's collection does not exempt its new cohesive child. No checker change is needed. Existing runtime domain pattern `src/installation/` owns the new files; existing process patterns own the old facades and binary/search service. No domain-pattern or generated README block change is needed. The amendment documents the new owner; no generic README exception is introduced.
+
+A44 removes three R7 entries. Applied after A43 alone to the inspected ledger, the result would be 34 (29 R5 + 5 R7). For the real composed wave, assert the exact three tuple deletions from its frozen ledger instead of copying this illustrative total.
+
+### Known consumers, source readers and policy
+
+- Core `src/ripgrep/binary.ts` blob `cd98a7b533a35192829df8c73c31316aea227831` imports its sibling old Release facade and continues to own runtime acquisition/process behavior. Its VERSION/key/keys/release exports must retain identity/data.
+- Core `src/tool-safety-sandbox-runtime.ts` blob `84db2d51b78585128555f9b862ef3c371adf6842` consumes RipgrepBinary, preserving the process-owned path.
+- Unchanged build readers include CLI script/build (dynamic old Bundle import), CLI script/ripgrep-proof, Desktop scripts/cli-staging and cli-packaging. Desktop cli-ripgrep.fixture and cli-staging tests retain their old facade imports.
+- `script/check-ripgrep-pins.ts` blob `2e0fbb6cb5b455b5f813007bb96bb49808916670` executes a module import of the old Release, enumerates all seven keys and compares published checksums/latest release. It does not parse the old source file. Keeping the facade preserves this operational validator; it is not a historical reference.
+- `packages/core/test/ripgrep-binary.test.ts` blob `6a6d7ca31cb9aa485c30f78893edfd953cbf65ff` reads `.github/actions/ripgrep/action.yml` bytes (blob `4f175d6f305a699fe3ad43382e31f88f328d1643`) to verify action pins against the namespace. Neither file changes.
+- `packages/core/test/ripgrep-bundle.test.ts` blob `e66ea9a6e484de5539bd8394187482732fe09dc2` exercises real archive formats, staging, verification, signed callbacks, wrong archive/digest and fail-closed behavior through old public paths.
+- No new child_process, omni or other spawn surface is introduced. The inspected spawn policy `532e0a09e7ca43777ec6f9792f9429bb73148348` and protected-path policy `c8f48c58c20bd1840950df459fd1b131e55597b8` are unchanged by A43/A44; preserve A33's later authorized policy composition.
+- Root pin validator/action comments that still name the old Release path refer to a live compatibility module, not a second pin table. They are not reclassified as inactive and are not silently edited.
+
+### Independent acceptance, Actions Linux only
+
+1. Verify both canonical bodies against the original blob and byte count, the two one-export facades and two-export public entry, three one-occurrence import substitutions, one explicit package export and one cohesive record. Prove that each new/old namespace binding is the same object and all seven archive descriptors, executable digests, key mapping, version/license/repository values are unchanged.
+2. Inspect the transitive static closure of the new entry: only its two leaves and Node builtins. Reject any dependency on runtime Ripgrep, Binary, Process, Effect, Desktop or Script. No package dependency or lockfile change is permitted.
+3. Run canonical Core and Desktop `bun typecheck` on the composed product. Run Core exact selectors `test/ripgrep-bundle.test.ts` and `test/ripgrep-binary.test.ts`. The existing runtime consumers are additionally surveyed by `test/filesystem/search-ripgrep.test.ts`, `test/ripgrep.test.ts` and `test/tool-search-ripgrep.test.ts`; these remain admitted to the epic's full suite, not represented as executed by a narrower selector.
+4. Reuse A43's exact Desktop tests and emitted-artifact qualification on the same composed tree. CLI build must still stage pinned rg through its old Bundle facade; real Linux ripgrep-proof must exercise the shipped executable, deny download, mutate the bundle away and restore it.
+5. Execute `bun run check:ripgrep-pins` through the unchanged root command in Actions. Record all seven keys and its real result. Network/latest-version failure is retained as a failure; this ownership change must not alter pins or suppress the gate to make it green. This gate checks published archive checksums, not extracted executable bytes; the bundle tests and real shipped artifact provide those different witnesses.
+6. Run the standard composed boundary/guard/spawn/godfile gates with zero new/stale entries. The architecture change must have a negative control that a cross-package production import into either new internal leaf is still rejected as R7 if made resolvable in the controlled witness; the public entry is admitted. This qualification must not add leaf exports or exceptions to product manifests.
+
+### Shared closure, receipts and sequencing
+
+The MCP survey contains 54 repository files plus four exact Electron-Vite source files, with all 58 Git blobs independently recomputed from retrieved bytes. Five proposed new destinations returned 404 at the inspection ref. This is a source review, not a completed repository-wide reader inventory. GitHub code search returned incomplete_results=true and zero matches; no absence conclusion is drawn from it.
+
+On the actual frozen parent and candidate, qualification must inventory tracked text references to the old/new artifact paths, the two signature bindings, the old/new Ripgrep paths and the two namespaces across source, tests, scripts, manifests, workflows and docs. Resolve imports/exports, URL/file reads, generated-source metadata and selectors separately. Record exact path/blob/line/reference role. Ledger entries are debt metadata, not runtime readers. Preserve historical records without treating all docs as exempt. Any previously unseen operational source reader or file-content validator must be reviewed explicitly; a required edit outside these write sets needs an amendment before authorship.
+
+A43 precedes A44 for the shared cli-artifacts file. Its A43 output blob is part of the A44 source map and readback; A44 must never restore the A43 input version. The lead composes shared manifests/ledger with other authorized cohorts. A42's config import change and A35's ELF helper are outside these write sets.
+
+Per-cohort author/source receipts must include frozen commit/tree, exact path set, original/new blobs, byte-copy/extraction/inverse proofs, occurrence counts, manifest semantic delta, ledger tuple delta, unchanged policy and lock pins, reader classifications, and explicit non-execution limits. Qualification receipts record product tree plus wrapper/request delta, Actions run/job IDs, actual selected files/test counts, preloads, Omni control verdict, command exits, emitted artifact hashes and negative controls. No unrun platform, native signature, WSL or packaged macOS behavior may be reported as qualified.
+
+Inspected preloads remain: Core root test guard + Omni control + Core test/preload; Desktop root guard + Omni control; CLI root guard + Omni control plus its existing top-level OpenTUI preload. The canonical runner derives its narrow/full control mode from the real request. Do not bypass preloads, alter scope declarations, forge host metadata or infer coverage from a successful empty discovery.
+
+## A47 — Plugin-owned package metadata through the existing public tool surface
+
+Frozen for source authorship by this commit, against product ffd28b6c31da5e4eed3eb1dffe12086f6a98e56d, tree a8919c7d3d329dcd3d8032268dfdb16613ec7a49. Independent source review and actual Linux Actions qualification remain required. Root AGENTS 643ec9f8f960895b2e3294f7f2cc25db6f8488e4 applies; packages/Plugin ancestor instructions and Plugin test directory were absent at this source.
+
+### Responsibility and closed write set
+
+Plugin owns its package metadata. Core's SDK package builder and real registry fixture consume an existing public Plugin surface instead of reaching into Plugin's private package file. Keep the seven package export keys and every generated SDK bridge byte unchanged.
+
+| Path | Input blob | Authorized delta |
+| --- | --- | --- |
+| packages/plugin/src/package-metadata.ts | absent | Import the owning package's ../package.json with a JSON import attribute and export sdkPackageMetadata(), returning a fresh structuredClone of the imported manifest on each call. |
+| packages/plugin/src/tool.ts | cdf9a933f496db2a00907a4f388220715aec0097 | One named reexport of sdkPackageMetadata from ./package-metadata.js, preserving all existing declarations and runtime behavior. |
+| packages/plugin/tsconfig.json | 553713f7d4a0282a527c91819be964fbfb722ebe | Add resolveJsonModule: true only; retain rootDir, outDir, module, moduleResolution, declaration and include. |
+| packages/core/src/plugin/sdk-package.ts | a969919940aa47410f14386b43dbe9fc52101f83 | Replace private JSON import with named sdkPackageMetadata import from @orchestra/plugin/tool and private const sdk = sdkPackageMetadata(); retain every subsequent byte. |
+| packages/core/test/fixture/sdk-registry.ts | da67e07241321d2eed35dfd3786b17939cf21802 | Same import and private local initialization; retain exported sdk object, all HTTP/tar/registry behavior and cleanup. |
+| packages/plugin/test/package-metadata.test.ts | absent | Three focused cases: metadata equals the real owning manifest including all seven exports; nested mutations of one returned copy cannot affect other calls or the original; existing root and tool exports expose the same function binding. No mocks, global mutation, retries or timeouts. |
+| script/boundary-ledger.json | actual composed parent | Remove only the two R5 tuples for these Core consumers and ../../../plugin/package.json. Preserve all other rows and order. |
+
+No package export, package version, dependency, lockfile, PluginSdkRuntime registration key, authority policy, public Protocol/HttpApi, generated Client file or install layout changes belong to this cut. The Plugin package manifest remains 3f696f1b3b6543ba659ca95b6c4880eccf04a3dc.
+
+### Runtime and authority constraints
+
+The existing root index 539ebc5a3859fca106d9fb44f5805fa5bbffa6a0 reexports tool.js. SDK runtime 5f7483c7ae4731f3b00d9b6de2e4e872f77c80b4 maps both root and tool to the same bundled tool surface; putting this function there therefore preserves all seven closed registration keys without an eighth JSON export. Adding ./package.json to exports would collide with the SDK builder's package.json output and is forbidden.
+
+Never expose the imported mutable manifest object. The two Core consumers receive independent private deep copies, so a plugin cannot alter version/scope admission by mutating a public return value. Preserve all fields and key order, rather than introducing a second metadata table. The new module reads no runtime filesystem and uses no createRequire or module-relative asset lookup; direct JSON import remains available to Bun's compiled embedding.
+
+The current compiler is TypeScript 5.8.2. Source inspection indicates its JSON source emission and rootDir check can support this existing layout, but that is not a qualification result. The actual canonical Plugin build is mandatory. Emitted dist/package-metadata.js must resolve the existing package root JSON under normal Node ESM, and native compiled execution must preserve embedded metadata when run outside the checkout. A compiler or embedding failure is blocking and requires a concrete scoped amendment, never a cast or skipped check.
+
+### Acceptance
+
+Independently verify exact inverse reconstruction of tool.ts and both Core consumers, the single compiler option, unchanged manifest and runtime mapper, and only the two ledger removals. The public and old consumer objects must retain actual manifest field values and order; SDK generated manifest plus every sources entry must equal pre-change bytes derived from the immutable original package manifest.
+
+Run the three new Plugin cases through the ordinary Linux request. Run unchanged Core test/npm-sdk.test.ts (251aa64a711afbe702fcb764a0e7a5b41bb5203a), test/plugin/sdk-runtime.test.ts (3c2dd5208de038a0b49b8e8c540979274034d431), and test/plugin/sdk-authority.test.ts (7eb2aa6e7f35992682f7babab93aa8db5d7a0b23), preserving their real filesystem, HTTP registry, planted-package and Bun/Node/compiled authority controls.
+
+Run canonical bun typecheck in Plugin and Core, then Plugin's existing bun run build script. A source-bound Linux witness loads the actual emitted dist module with Node 24.15.0, verifies the same metadata and independent copies, and records output hashes. Also build fresh Node and native Bun executables from the existing public tool entry, execute them from an isolated directory outside the checkout with no loader or workspace resolution, and verify name/version/seven exports plus copy isolation. Use the canonical pinned Bun, no mock package or runtime metadata table. Record actual commands, statuses, hashes and source trees.
+
+Final discovery must include the new real Plugin test file. Run unchanged composed boundary, spawn, guard and Godfile gates; no new exception or source-policy exemption. These metadata operations do not claim macOS/Windows runtime or signing qualification.
+
+Rollback restores the two private imports, removes the one reexport/module and new tests, reverses the compiler option and restores precisely the two ledger rows. It changes no user data.
+
+## A26 — segundo recovery: proveniência da Activity (congelado)
+
+**Estado:** congelado por este commit antes de autoria. Produto inspecionado ac282cc6d316ce1eaf5df15b90e21f6af1448380, árvore 2e679b62f6e94b801cce1e3c975b68e30d001aaa. O spec continua no blob 0d79f436048f1b0decd72f1821726439a7c2a779. Nenhuma fonte de produto, fixture ou configuração foi alterada nesta investigação.
+
+## Evidência que exige a correção
+
+O run [47875481635](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47875481635), job 146825878990, terminou com **9 casos, 8 pass e 1 fail**, um worker, zero retries e repeat-each 1. O request selecionou o spec completo com e2e/playwright.production.config.ts; trata-se da qualificação focada do bundle de produção.
+
+O snapshot Q é cf4cb28fa539d9efad9d582e7cb7ebe72e286e70, árvore 9ff50dc9b47a5d9df5f3700b996249450d5cf059, filho único do produto P 6cb1324b9c80020eb53e1cbc2f963694a0603a12, árvore 7ea88bd8aa7ed307caee12a60ada7825de41114f. O request .ci-run.json é o blob 753caf20de105573bfd2c9f196a9204051ce86da.
+
+A falha está exclusivamente no quinto passo do primeiro caso, antes do filtro Code: o teste pede “Nothing recorded yet.” na seção de recibos, mas a fixture compartilhada retorna dois recibos sintéticos e a UI exibe ambos como “Outcome not confirmed”. O primeiro recovery trocou o seletor sem conferir essa população. Foi um erro de expectativa do teste, não uma observação de perda de dados do produto.
+
+O job foi relido via GitHub MCP; seu log é byte-idêntico ao arquivo de baseline do lead. O artefato 16085356725, playwright-ubuntu-24.04-1, tem SHA256 07eb2eeede1f70efe4d6743bd0892a9407a0dbfbe3de6a53952a9d4e42d79f51. O ZIP não foi descompactado nesta revisão; o diagnóstico usa o log integral e fontes pinadas. O log preservado tem SHA256 d79055286dc7ee5cdb61619ef6691bcb03d5838dab969e6b6a9ae5d5c7db9de3.
+
+A versão 7 pass/2 fail anterior e a versão 8 pass/1 fail atual permanecem arquivadas separadamente. A chegada ao passo 5 comprova que os passos 1–4 terminaram naquela execução, mas eles não são contados como casos adicionais. O restante do passo 5 e os passos 6–8 ainda não chegaram a executar.
+
+## Fonte e distinções preservadas
+
+Todas as fontes abaixo foram lidas no SHA Q do run:
+
+| Fonte | Blob | Fato observado |
+| --- | --- | --- |
+| e2e/orchestra/atlas-v2-synthetic.fixture.ts | ee00bed5c68b1dd87f0c9f134de7fa728ade87ab | GET /api/atlas/workspace/activity responde state ok com dois receipts; o segundo deriva do primeiro mudando somente operationId e preparedDigest. |
+| e2e/orchestra/atlas-v2-synthetic.workspace.ts | 1a9693934ff2b59662eb44574282cc64d2736f3d | O receipt original tem kind context, state unknown, sessionId/messageId null, started false, paths vazios e razão explícita de ausência de prova de entrega. |
+| e2e/orchestra/atlas-v2-synthetic.data.ts | fdfaf97da7e7fc6276dff8679885cc7f770f9956 | Existe um commit conhecido com um fato alterado. A memória também contém cinco registros e uma orientação; a Activity inteira nunca foi vazia. |
+| src/orchestra/chapters/atlas/v2/workspace-content.tsx | e628a5433bb2b703d84535d2532b7eb1cb9cbb14 | Passa hostActivity.receipts e sua disponibilidade ao componente; não passa events. |
+| src/orchestra/chapters/atlas/v2/activity-workspace.tsx | 0bf62f4dbcb6b4f675bc81bea4c9d344bd244454 | A seção de agent-events só existe quando events foi fornecido. Recibos e histórico de código são coleções distintas; Code remove a seção de recibos e navega ao Review com commit completo. |
+| src/orchestra/chapters/atlas/v2/activity-receipts.tsx | 9d10f33af5f49b11afee25473ae13364e14f1d00 | Cada artigo expõe data-operation-id e data-outcome; unknown usa o rótulo não confirmado, preserva a razão original e não oferece Open session. Identidades completas ficam nos detalhes do receipt. |
+| src/orchestra/chapters/atlas/atlas-model.ts | 0355ec7d67b7afb6c590d8380634fd5b19af8439 | codeChanges agrupa os commits do drift. A fixture fornece exatamente um commit com um fato, sem atribuir esse commit a uma entrega do host. |
+
+Os caminhos da tabela são relativos a packages/app-shell. As 33 fontes completas lidas, com URLs, blobs e conteúdo, estão em activity-recovery-sources.json (SHA256 79955aa9272e1282c3ee606a032b0009078efcedff9706192d4067d720a507c0).
+
+A ausência da seção de agent-events representa uma fonte não fornecida por esse caller. Não demonstra que uma fonte disponível foi consultada e estava vazia. Os dois recibos são respostas sintéticas de UI, não prova de execução, entrega, persistência nativa, criação de sessão ou inferência.
+
+## Write set e delta proposto
+
+Somente packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts pode mudar, dentro do quinto passo de “every Atlas view renders the store”. A linha de expectativa vazia será substituída pelo bloco abaixo e o título desse passo passará a nomear os três estados. O restante do passo Code e dos oito passos do caso será preservado byte a byte.
+
+~~~typescript
+  await test.step("Activity distinguishes absent agent events, unconfirmed host receipts and a known code change", async () => {
+    await navigate(page, "activity")
+    const activity = main.locator('[data-atlas-v2="activity-workspace"]')
+    const receipts = activity.locator(".atk-operation-receipts")
+    await expect(receipts.locator("article[data-operation-id]")).toHaveCount(2)
+    await expect(activity.locator(".atk-recorded-actions")).toHaveCount(0)
+    expect(atlas.requests.some((request) => request.method === "GET"
+      && request.path === "/api/atlas/workspace/activity")).toBe(true)
+    for (const { operationId, preparedDigest } of [
+      { operationId: "synthetic-recorded-operation", preparedDigest: "synthetic-recorded-preview" },
+      { operationId: "synthetic-recorded-operation-b", preparedDigest: "synthetic-recorded-preview-b" },
+    ]) {
+      const receipt = receipts.locator('[data-operation-id="' + operationId + '"]')
+      await expect(receipt).toHaveAttribute("data-outcome", "unknown")
+      await expect(receipt.locator(".atk-receipt-state")).toHaveText("Outcome not confirmed")
+      await expect(receipt.locator(".atk-event-reason")).toHaveText(
+        "Cenário sintético: resultado ainda não confirmado; sem prova de entrega.",
+      )
+      await expect(receipt.getByRole("button", { name: "Open session", exact: true })).toHaveCount(0)
+      await receipt.locator(".atk-event-evidence > summary").click()
+      await expect(receipt.locator(".atk-event-evidence .atv-identity-code")).toHaveText([operationId, preparedDigest])
+    }
+    expect(atlas.requests.filter((request) => request.method === "POST"
+      && request.path === "/api/atlas/workspace/execute")).toEqual([])
+    // O bloco Code já existente continua aqui, sem alteração.
+~~~
+
+A espera pelos dois artigos antecede a asserção de ausência de agent-events, evitando que um estado de carregamento satisfaça sozinho a prova negativa. Os dois pares de identidades são explícitos; B não pode ser substituído por A. Abrir detalhes somente lê identidades e a coleção de requests atesta ausência de POST execute. A checagem do commit, seu assunto, um fato alterado, a navegação para Review e o fato correspondente continuam intactos.
+
+A fixture privada e379d200899e998582fd81f2937216dcae492e7d e as três fontes compartilhadas da tabela permanecem idênticas. Preservam-se os nove IDs/títulos completos de test, oito passos do primeiro caso, ambos os arquivos abaixo de 500 linhas, fixtures de corrida e unsupported, seletores dos outros oito casos, defaults, limites, retries, configs, produto e CSS. Não se importa trabalho das PRs 1769/1779.
+
+## Auditoria de todos os oito passos do caso 1
+
+| Passo | Prerrequisitos e afirmações preservadas | Evidência e disposição |
+| --- | --- | --- |
+| 1 — Map/diretório | O scope inicial é o diretório Atlas codificado. O catálogo contém o anchor; o botão do nó é habilitado; não há tela “not built”. A requisição snapshot leva location[directory] exatamente SYNTHETIC.directory e review também foi pedido. | Snapshot, nós e catálogo da fixture conferidos. Este passo terminou antes da falha de Activity no run atual. Nenhum delta. |
+| 2 — Review | Changed mostra a claim de drift, referências com SHA completo e assunto. Mined mostra a candidate e To ratify mostra a claim original e synthetic-reviewer. | A fixture possui um drift real declarado, duas candidates e ratificação daquele nodeKey. Este passo terminou no run atual. Nenhum delta. |
+| 3 — Operations/merge check | Projeto correto; Stored objects mostra 5 referências usadas e 0 faltantes; Merge check declara um fato que perdeu código; Escape remove o diálogo. | health e snapshot mantêm os valores declarados. Este passo terminou no run atual. Não se converte essa UI sintética em auditoria CAS ou merge nativo. Nenhum delta. |
+| 4 — Discovery | QUESTION presente; rótulo antigo ausente; Delegate inicialmente desabilitado; selecionar a questão habilita; diálogo mostra uma questão e “No connected model.”; Draft answers desabilitado; Escape fecha; nenhum request delegate. | A fixture privada mantém a pergunta e intercepta o catálogo para nenhum modelo conectado. Este passo terminou no run atual. Nenhum delta. |
+| 5 — Activity/Code | events não fornecido → seção agent-events ausente; dois host receipts distintos, ambos unknown e sem entrega; Code mantém SHA/assunto/um fato e abre Review filtrado pelo commit completo. | Diagnóstico confirmado no log e nas fontes. Apenas a expectativa vazia e o nome desse passo mudam conforme o bloco congelável. O trecho Code ainda requer execução real. |
+| 6 — Architecture/Ownership/How | Architecture oferece “One clear path at a time.” e guia fact-to-context. Passo 1 declara governed-emit.ts, manifesto completo e classificação Explanatory path. Ownership mantém scope, atlas-ui-reviewer e a regra original. How retoma passo 1; Next step produz flow=fact-to-context e step=fact-to-context:2, título Review its eligibility, governed-promote.ts e o mesmo manifesto. | flow-data exige chapter-route.tsx, presente no catálogo; flow-workspace deriva os objetos e manifesto do guia e mantém o leitor entre essas rotas. state.ts preserva flow/step e o passo ainda não foi avançado antes de How. own responde com a invariant ligada à claim. Textos/seletores conferidos em fontes e catálogo en. Os paths de implementação são declarações do guia, não arquivos nativos lidos ou execução. Nenhuma contradição estática; runtime pendente porque este passo não foi alcançado. |
+| 7 — Memory/atalho | Backend mostra a proposta privada, “proposed by backend” e a regra do projeto. Maestro é opção conhecida; selecioná-lo marca aria-pressed e mostra No bound memory. readManifest.memory.unreadable é false. Clique fora de campos editáveis seguido de g,r navega a Review. | O modelo inclui Maestro com bound false e nenhum project-rule dele; a leitura de memória está disponível e não corrompida. Backend tem a regra seq3, mantida pelo header, e proposta para o mesmo membro. AtlasKeys arma g e usa CHORDS.r; só campos input/textarea/select e diálogos/paleta bloqueiam. Nenhuma contradição estática; runtime pendente. |
+| 8 — Entrada unit/fact | URL de unit decodifica scope e entra em experience 2. Facts mostra a claim original, Ownership conserva scope. Declare territory tem owner vazio e fica desabilitado; Escape fecha. Entrada fact preserva claim, hash completo e manifesto no painel de identidade; nenhuma tela “not built”. | parseAtlasRoute decodifica o segmento; migrateAtlasHref materializa o scope da unit. TerritorySheet preenche name/globs, mas owner continua vazio e ready exige os três. FactDetail renderiza identidade/manifesto completos por AtlasIdentityValue. O helper usa o diálogo atual c38fdffb. Nenhuma contradição estática; runtime pendente. |
+
+A auditoria dos três passos ainda não executados não constitui PASS. Não há motivo de fonte identificado para modificá-los preventivamente. Se CI revelar outra falha, ela será mantida e diagnosticada em vez de enfraquecer assertions ou mudar produto implicitamente.
+
+## Aceite e evidência
+
+Antes de autoria, o lead congela este delta e confirma no candidato corrente os blobs do spec e das fixtures acima. Depois, a revisão deve provar que reverter somente este quinto passo restaura o spec 0d79f436 e que a fixture privada permanece e379d200.
+
+A primeira execução após autoria deve continuar sendo o spec completo — nove casos, nenhum filtro por caso, nenhum retry adicional — pela seleção já admitida do bundle de produção. A nova evidência deve registrar os oito passos completos do caso 1, os nove resultados e a ausência de endpoints inesperados/page errors. O typecheck canônico App e o bundle Linux frio final continuam na qualificação global coordenada pelo lead; um resultado deste config de produção não será descrito como execução do config default.
+
+A fonte e os metadados do run 8/1 foram copiados byte a byte para second-qualification/. O recibo second-qualification-receipt.json retém source pins, request, resultado, limite dos passos não alcançados e o artefato original. O recibo anterior de 7/2 não é alterado.
+
+
+## A33-R17 — Restore the real exports CLI fixture closure
+
+Status: proposal only, before freeze and before authorship. The inspected product is `478a42e46884df619db9098cc6ed42521112b36b`. Root must record the exact composed parent/tree and preserve any later disjoint edits before committing this amendment.
+
+### Observed failure and limits
+
+Linux Actions run `47879275049`, job `146839296863`, executed the six selected Script files and reported **86 pass, 1 fail**. The failed case was `R17 catches an unconsumed source and the real exports CLI repairs it without changing prior mappings`; at source line 581, `cli("--write").exitCode` was 1 where the existing assertion requires 0. The initial `--check` assertion accepted exit 1. The later `--check` and mapping assertions were not reached. Preserve this run and its failure in the evidence packet.
+
+The captured job log does not print the child's stderr. It does not prove a particular runtime error string. The source review establishes a concrete incomplete copy closure: the fixture copies only `script/explicit-exports.ts` and `script/module-architecture.ts`; after A33 the latter is a 62-byte relative facade to `../packages/script/src/module-architecture.ts`, and the fixture does not create that target. This is the direct static diagnosis to qualify, not a claim that an unobserved error message was already read.
+
+### Source pins and reader chain
+
+| Path at the inspected product | Git blob | Role |
+| --- | --- | --- |
+| `packages/script/test/module-boundaries.test.ts` | `e98628f38d0ffb1b4af362d2f168d16e6c77397a` | Sole product write target; test and bounded copier |
+| `script/explicit-exports.ts` | `2150cc8ef4f561a153abfc0f3e438fc941d1a59c` | Unchanged real CLI; imports its sibling module-architecture facade |
+| `script/module-architecture.ts` | `8ad70802416801325677f9d1e9d8a2ba28651a6a` | Unchanged facade to the canonical Script implementation |
+| `packages/script/src/module-architecture.ts` | `72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0` | Canonical implementation to be copied byte-for-byte into the temporary fixture |
+
+The canonical implementation has only three runtime imports: `node:fs`, `node:path`, and `typescript`. There are no runtime sibling imports. The existing fixture already links its `node_modules/typescript` to the installed TypeScript directory. Resolution from the copied `packages/script/src` file ascends to that same fixture root; no new dependency, manifest, package alias, install or loader setting is needed. The CLI continues to derive its root from the fixture's original `script/` location and passes that root explicitly into the canonical library.
+
+### Exact bounded write set
+
+Modify only `packages/script/test/module-boundaries.test.ts`, and only inside the existing R17 case:
+
+1. Add the exact third copier element `packages/script/src/module-architecture.ts` after the two existing root paths. Use the existing `put` plus `readFileSync(path.resolve(import.meta.dir, "../../..", file), "utf8")` mechanism. The fixture receives the real canonical bytes; neither facade nor implementation is synthesized or mocked.
+2. Expand the local `cli` arrow into a block returning the same `Bun.spawnSync` result. Keep argv, cwd, stdout/stderr pipes and synchronous execution unchanged. When stderr is nonempty, print it with the flag identifying that invocation, so a later unexpected loader/CLI failure is visible in the Actions log. Do not throw or reinterpret exit codes in this diagnostic helper.
+
+Preserve the test name, its body order, initial R17 planted source and violation assertion, all three existing exit-code expectations (1, 0, 0), prior mapping equality, exact `./future` target assertion, and final zero-findings assertion. Do not skip the case, catch away failure, mark it expected-failing, replace the real CLI with a stub, or weaken discovery/minimums. No implementation, policy, ledger, registry, manifest, lock, test-selection, preload or workflow change is authorized by this recovery.
+
+### Qualification and evidence
+
+Before publication, independently reverse the third copier element and diagnostic helper back to the pinned input and require exact original bytes, including EOF. Pin the new test blob and retain the four reader-chain blobs above in the author/source review receipts.
+
+In Linux Actions, rerun the same six Script selectors used by the failing run: `./test/control-ledger.test.ts ./test/workspace-config.test.ts ./test/module-boundaries.test.ts ./test/module-resolver.test.ts ./test/archive-inventory.test.ts ./test/recovery-bundle.test.ts`. Preserve the package's existing preload and request admission. Record actual counts, stdout/stderr and every exit code; no pass is claimed before that run finishes. If the CLI still fails, the added stderr is evidence for a further bounded diagnosis, not permission to broaden the change silently.
+
+The standalone A32–A35 witness remains separate: product gates, actual Nix preinstall CLI, capability/protected-path controls, canonical producerHash and default archive policy still require their real receipts. A successful recovery of this test does not clear protected-path approval or replace those witnesses.
+
+
+Frozen composed parent: `b1e64c82e8d663dcfebf2dbc9986fcd1ad78db30`, tree `77e370a4545ed38dade51d746991daa4ed96638c`. All four reader-chain source blobs above were re-read via GitHub MCP at this parent and remain identical. This amendment authorizes only the one test file delta described above.
+
+
+# A36 — Generic guard em Script; preload Omni em Core
+
+**Contrato aprovado para autoria após o commit de freeze.** Substitui somente a seção A36 do draft a31-a36-contract-draft.md. Inspeção atual: 1eaf0b1b5b0f32c53242ff6512b4a34e2b3bcd3e, árvore 629c7462b3c6af9be57ad9f3fc9bf52eca5e7e21. Esse produto já inclui A27, A30, A33 e as composições A41, A42, A43, A44 e A47.
+
+O guard Core é 3b37a08b9e10c6d3d7815aca77c7f43e47f527ec e exige **20 leitores**, incluindo os manifests Desktop e SessionUI adicionados por A41. A36 troca um dono dessa lista, preservando seu tamanho e todas as provas nativas/browser. O draft histórico que diz 18 não rege esta composição.
+
+A regra AGENTS aplicável é 643ec9f8f960895b2e3294f7f2cc25db6f8488e4. As buscas exatas nos dez caminhos AGENTS intermediários de Script/Core/Server e guards retornaram 404; nenhuma instrução adicional foi encontrada nesses caminhos. Somente inspeção de texto/bytes foi feita; execução de produto fica em Actions Linux.
+
+## Pins da composição
+
+| Fonte | Git blob |
+| --- | --- |
+| script/test-guard.ts | f2f55d97fd05a5136e17eac7043bbf315de88bb6 |
+| script/test-omni-control.ts | 643ad90a4606c2afd6c6c9aee389ca6389ab54e9 |
+| packages/core/test/test-omni-control.test.ts | 3b37a08b9e10c6d3d7815aca77c7f43e47f527ec |
+| packages/server/test/actions-http.test.ts | 4196d51ea3bd66aa755f9d9afd7ee133e86c5963 |
+| packages/server/test/actions-resource-query.test.ts | 459d0a993524f08fffc7ce1ac786d4d4507fd06e |
+| script/guards/rules/local-tests-escape.toml | 99c1befc806dfdd571c197c3851520feb2374978 |
+| script/guards/rules/protected-paths.toml | 336723f5bcc10308e088b20957db4200a9d25e17 |
+| script/spawn-allowlist.json — somente leitura | 1425bc822c0a8094f659c933a68a7ed8fb55d7b4 |
+| packages/script/package.json | ea17da682819b3921cf5d30cb82f9aba5427ab8b |
+| packages/core/package.json | 4c0bd4a55e0f1834ae19fcdf5be40866d84fbbc0 |
+| packages/server/package.json | 65c7f94052dd7c94d6f6724a6c4e2d7575ec64d0 |
+| bun.lock | 17c33fcea52107a90ef4fa55414f3f00adb83aad |
+| script/boundary-ledger.json | 7cacf55ac93eddfe187d335b8d3c7d0d1b689917 |
+
+O lead relê os arquivos compartilhados no pai exato do freeze. Se outra coorte compuser manifests/lock/ledger antes dele, preserva todos esses bytes e atualiza os pins e contagens deste adendo; os pins acima nunca autorizam sobrescrever a composição posterior.
+
+## Write set fechado: 14 paths de produto
+
+1. Adicionar packages/script/src/test-guard.ts como cópia **byte-idêntica** do guard raiz de 22 linhas, incluindo comentários, mensagens, negação padrão, exceção que só o dono controla e timer Windows. Nenhum comportamento novo.
+2. Substituir script/test-guard.ts exatamente por uma linha LF: import "../packages/script/src/test-guard.ts". Sem reexport ou código adicional.
+3. Adicionar packages/core/test/omni-control.ts com os 81 lines do controle original, alterando somente os três literais de caminho: expectations passa a "./fixture/omni-expect"; import lazy do flag passa a "../src/flag/flag"; import lazy de Omni passa a "../src/omni". Nenhuma importação Core será adiantada para o preload.
+4. Substituir script/test-omni-control.ts exatamente por uma linha LF: import "../packages/core/test/omni-control.ts". Sem comentário contendo o token de scope e sem ocorrência fictícia para satisfazer a enumeração.
+5. Em packages/server/test/actions-http.test.ts, retargetar só os dois imports side effect iniciais para @orchestra/script/test-guard e @orchestra/core/test/omni-control, na mesma ordem. Preservar especialmente o import A27 de @orchestra/core/test/actions/assembly-fixture e todos os corpos.
+6. Fazer os mesmos dois retargets iniciais em packages/server/test/actions-resource-query.test.ts, sem outra edição.
+7. Em packages/core/test/test-omni-control.test.ts, fazer **duas substituições exatas** do dono: a chave da tabela mentions e a chave da asserção positiva de inspectScopeSources passam de script/test-omni-control.ts a packages/core/test/omni-control.ts. As outras quatro menções do caminho raiz permanecem: comentário de entrada, preload do child e os dois comandos/controles do musl. Preservar a asserção literal de 20, todos os testes, parsers, contagens, normas de browser e mutações negativas.
+8. Em script/guards/rules/local-tests-escape.toml, substituir apenas a exclusão exata script/test-guard.ts por packages/script/src/test-guard.ts. Os outros excludes, severidade, padrão, exemplos, skip_comments e mensagem ficam idênticos.
+9. Em script/guards/rules/protected-paths.toml, conservar as 14 entradas atuais, incluindo as seis entradas canônicas de A33, e acrescentar exatamente quatro paths: script/test-guard.ts, script/test-omni-control.ts, packages/script/src/test-guard.ts e packages/core/test/omni-control.ts. Resultado: 18 padrões protegidos, sem mudar severity gate, aprovação, excludes, exemplos ou demais regras.
+10. Root compõe packages/script/package.json com apenas o novo export literal "./test-guard": "./src/test-guard.ts". Os 23 exports atuais permanecem e passam a 24; nenhuma dependência nova em Script.
+11. Root compõe packages/core/package.json com apenas "./test/omni-control": "./test/omni-control.ts". Os 542 exports atuais e a devDependency Script já existente permanecem; passam a 543 exports.
+12. Root compõe packages/server/package.json com a devDependency "@orchestra/script": "workspace:*". Core já é dependência do Server e não recebe adição duplicada. Scripts, exports, runtime deps e demais dev deps permanecem.
+13. Root compõe bun.lock para essa única nova dependência de workspace do Server. A diferença deve ser validada pelo Bun pinado em Linux, com instalação frozen e regeneração canônica subsequente sem diff. Não há bump, pacote externo novo ou edição incidental autorizada.
+14. Root remove exatamente as quatro tuplas R5 listadas abaixo de script/boundary-ledger.json. Nenhuma R7 e nenhuma outra linha é retirada; conservar ordem e bytes das demais entradas.
+
+| R5 a retirar | Specifier antigo |
+| --- | --- |
+| packages/server/test/actions-http.test.ts | ../../../script/test-guard |
+| packages/server/test/actions-http.test.ts | ../../../script/test-omni-control |
+| packages/server/test/actions-resource-query.test.ts | ../../../script/test-guard |
+| packages/server/test/actions-resource-query.test.ts | ../../../script/test-omni-control |
+
+No produto inspecionado, o ledger tem 6 entradas = 4 R5 + 2 R7; A36 isoladamente produz 2 = 0 R5 + 2 R7. Se uma coorte anterior retirar outras entradas antes do freeze, o lead fixa a contagem composta real mantendo a retirada de A36 em exatamente essas quatro tuplas.
+
+Nenhuma outra edição de produto é autorizada. Todos os arquivos novos usam modo 100644. As duas implementações curtas ficam abaixo de 500 linhas; o teste guard já existente mantém suas 606 linhas, sem crescer e sem mudar waiver.
+
+## Invariantes de capacidade, hooks e resolução
+
+- O spawn allowlist atual tem 66 sites e é byte-idêntico em A36. Nem a cópia do guard, nem os adapters ganham capability. O allowance Godfile já movido por A33 e o allowance tree-sitter já composto permanecem.
+- A raiz mantém dois adapters físicos com imports relativos .ts para permitir os preloads existentes antes da resolução pública. A implementação pertence efetivamente ao package; o export público não aponta de volta para uma implementação raiz.
+- Root e público devem carregar o mesmo módulo canônico físico. O controle mantém um único afterEach e um único afterAll no mesmo momento de avaliação; o guard genérico mantém o afterAll do timer somente em Windows. Nenhum cache, registro, snapshot de ambiente ou hook novo.
+- As três imports Core continuam dentro dos hooks. Guard genérico, controle e Core/test/preload mantêm sua ordem. Não capturar prematuramente flag/env de Core antes do preload do pacote.
+- Bunfigs atuais ficam byte-idênticos: Core 73901b177ab7f2ddb0ed6ab75802cf6904698649, Script 6a7a84a36a8a7ca8625c92217cf090743d8a42d2, Server 5cd70b389549c550201d0c869babbe6a2d53fb1e.
+- Nenhum workflow, package script, nonce, scope value, deadline, opção isolate, filtro, browser routing ou comando de guest muda. Nenhum novo wildcard, local bypass, dummy scope token ou exclusão genérica.
+- As novas fontes de preload não usam sufixo .test.ts e não acrescentam casos por descoberta. O controle de três arquivos Core e os cinco consumers Server conservam seus seletores e corpos.
+- Esta mudança não toca Protocol/HttpApi/schema/generated e não exige geração Client.
+
+## Os 20 leitores do guard composto
+
+A36 move somente a primeira linha para packages/core/test/omni-control.ts. Todos os demais 19 paths e seus papéis permanecem. As fontes abaixo foram lidas individualmente no SHA inspecionado; isso não substitui a enumeração do tracked tree por CI.
+
+| Path atualmente reconhecido | Blob lido |
+| --- | --- |
+| script/test-omni-control.ts | 643ad90a4606c2afd6c6c9aee389ca6389ab54e9 |
+| packages/core/script/test-browser.ts | d0d1211dbd1c653b484432f9e5efbf065ea58ee8 |
+| packages/core/test/browser-suite-control.test.ts | d10334207228531abd027a58cc252d318778237a |
+| .github/workflows/test-ci.yml | a245135c6e892559c17ab3dd0b01c6445b9eb558 |
+| .github/workflows/test.yml | d5c95a6fa43a86f5eb45b1d6b67afaaefb0b15f2 |
+| .github/workflows/omni.yml | ff7eff3b088b8f3b2f962ad312744484e6600fba |
+| .github/workflows/omni-desktop-smoke.yml | 6ebbbd851e911bbb52755ff0a12cb7b149258386 |
+| .github/workflows/atlas-runtime-checks.yml | db07ce5de17d9b1309bce8b09534c60dfdb9b977 |
+| turbo.json | a8ac01d33c5ae040505d544bc93309985518b44a |
+| .github/workflows/distribution-bundle.yml | 36ef61283126b3365122466b16f3e53be634cfa5 |
+| apps/cli/test/fixture/distribution-musl/bootstrap.sh | 214646cf25fa6a01cf2769aa2d321bdb5e1d3c5a |
+| packages/core/test/distribution-bundle-workflow.test.ts | f5e978b336fa056299280c2d9e6540b594c2cfa9 |
+| packages/core/test/fixture/distribution-bundle.ts | a319bf88a51a602836373919d0ed8324263138d7 |
+| packages/core/test/test-omni-control.test.ts | 3b37a08b9e10c6d3d7815aca77c7f43e47f527ec |
+| packages/core/test/fixture/omni-control-isolate.ts | 7e94b0d5ffc2702c8433831d841d92cfd6340ea0 |
+| packages/script/test/test-plan.test.ts | 3a02e3696fbdb3b0a43ed1260b3d765f43e20126 |
+| native/omni/campaign/package.json | b3da731a621865b196d854a42eaf8c4cce37b45d |
+| apps/desktop/package.json | 54ab5af31203ac5fbed3ab9adc031f8d79cabd20 |
+| packages/session-ui/package.json | 98202e33cd32e7468b1da60dfb7085c696f49cb3 |
+| AGENTS.md | 643ec9f8f960895b2e3294f7f2cc25db6f8488e4 |
+
+O recibo histórico docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json permanece exatamente no mesmo path: blob e875faa7076982acfd3e50168d81df6a94c2961b, 19.995 bytes, SHA256 3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da. Seus bytes e hash foram conferidos nesta inspeção. Ele continua uma exceção de **dado histórico integralmente pinado**, não um 21º leitor operacional. Preservar controles de recibo ausente, alterado, duplicado em outro path e os dois campos exatos do recibo.
+
+O guard deve continuar falhando em fonte vazia, leitor inesperado, leitor conhecido ausente, scope inválido, nonce inválido, alteração native/browser, supressão de comandos, if/continue-on-error e adulteração de receipt. O teste não remove o root preload do child ou de comandos guest; a ausência do token na root shim é consequência real da nova propriedade.
+
+Não escrever o token bruto de scope neste contrato, em novos recibos de evidência ou em um wrapper tracked. Não construí-lo em pedaços para esconder um novo leitor. O witness não precisa lê-lo nem alterá-lo: usa o scope admitido pelo request canônico, e o controle continua sendo seu dono.
+
+## Aceite Linux, sem execução local
+
+### Suites canônicas
+
+Core, seleção exata e ordem preservada:
+
+~~~text
+./test/test-omni-control.test.ts
+./test/omni-control-isolate.test.ts
+./test/omni-expect-guard.test.ts
+~~~
+
+O último arquivo mantém o import A30 de @orchestra/script/test-ci-request, blob atual c7eb93acaa8721e25de38d2985a868dcd3a5c6c7. O primeiro usa filhos Bun reais e estímulos explícitos do contador Omni para qualificar a lógica do controle; isso não será descrito como prova de addon. A suite isolate usa o helper real 7e94b0d5ffc2702c8433831d841d92cfd6340ea0, AppProcess e strict: seu segundo arquivo faz um spawn real no positivo, falha quando não faz no negativo, preservando nonce, limite, root URL, ambiente fechado e cleanup.
+
+Server, todos os cinco consumers existentes:
+
+~~~text
+./test/actions-http.test.ts
+./test/actions-resource-query.test.ts
+./test/actions-gitlab-dispatch-http.test.ts
+./test/actions-run-rename-http.test.ts
+./test/actions-workflow-dispatch-http.test.ts
+~~~
+
+Os verdicts declarados das suites devem ser reais e nonce-bound conforme o workflow. Execuções de child esperadamente vermelhas são controles internos; o pai precisa terminar verde.
+
+Rodar bun typecheck canônico nos diretórios Script, Core e Server. Script inclui explicitamente src/test e leitores tooling; Core e Server não estreitam include/exclude em seus configs locais. Registrar o alcance efetivo dos comandos, sem inventar nova cobertura de Node/Windows/browser.
+
+### Witness de preload e negação padrão
+
+O lead prepara um wrapper **somente do snapshot de qualificação**, sobre o produto pinado, sem editar os 14 paths além do contrato e sem acrescentar um leitor bruto de scope:
+
+1. Num processo Bun de teste real e isolado, carregar as root shims na ordem de produção, depois importar os respectivos specifiers públicos. Conferir os destinos por resolução real e realpath: os exports públicos apontam exatamente aos dois canônicos. Conferir a igualdade estrita do namespace do specifier público e do caminho canônico referenciado pela root shim; conferir ainda a shim de uma linha byte a byte. Não comparar o namespace vazio da própria shim com o namespace do canônico, pois são módulos distintos.
+2. Capturar exatamente um verdict externo nonce-bound e executar os controles de isolamento acima. Um único verdict **isolado** não prova que não houve hooks duplicados: nested pode esconder um afterAll duplicado e settle repetido pode ser no-op. A conclusão de registro único exige a identidade de módulo observada, a root shim exata e o corpo canônico com uma chamada de registro por hook; deve ser relatada como a combinação dessas provas, não como uma contagem interna de hooks medida diretamente.
+3. Em children descartáveis da máquina Linux do Actions, executar o guard genérico pelos dois caminhos (root adapter e público) com CI e a opção local ausentes: ambos devem sair 1 antes do marcador do corpo do teste e mostrar a mensagem padrão. O controle positivo conserva o CI=true real do runner e chega ao marcador. Não habilitar a exceção local, não mudar a máquina do usuário e não alterar proveniência do produto.
+4. Conservar a preparação Core posterior aos preloads e verificar que os aliases físicos e as expectativas continuam únicos. Não instalar mocks de bun:test, não substituir hooks, não usar um contador global artificial e não duplicar a implementação de negação no witness.
+
+Registrar a árvore produto P e o snapshot Q separadamente, o delta estrito do wrapper/request e a origem real dos comandos. Se a capacidade do runner não fornecer a identidade observável ou qualquer parte do witness falhar, registrar bloqueio; não substituir a prova por um verdict isolado.
+
+### Gates de merge
+
+Executar o guard original modificado contra todo o tracked tree real; exigir exatamente 20 leitores operacionais e o receipt histórico obrigatório. Fazer inventário amplo dos dois caminhos antigos/novos e símbolos, classificando imports executáveis, source readers, bunfig/workflow e histórico. As tabelas acima são fontes conhecidas, não alegação de busca global já executada.
+
+Exigir os gates reais de spawn-imports, fronteiras (zero nova dívida/zero stale), policy e protected-paths com aprovação ordinária do lead. O teste de exclusão do guard genérico deve mostrar que só o novo caminho é excluído e que a root shim não precisa de escape. Exigir reversão byte a byte dos dois corpos, das duas chaves do guard de 20 leitores e dos quatro imports Server; ledger e manifests devem preservar toda a composição anterior.
+
+O bundle Linux frio final e a qualificação instalada do epic continuam separados destes seletores. As falhas históricas e novos resultados continuam source-bound. Nenhum sucesso focado autoriza chamar o aggregate completo verde.
+
+
+## A45 — ProjectCopy as a cohesive Location-owned workflow
+
+Status: proposal only. No A45/A46 source authorship, CI dispatch, commit or reference mutation is authorized by this document. The lead must commit the exact amendment against the composed parent before releasing work. Inspected source ref: `6cb1324b9c80020eb53e1cbc2f963694a0603a12`. The source inputs below are stable across the inspected earlier A31–A35/A43–A44 ownership work, but shared manifests, architecture, README and ledger must be read back at the actual freeze. Preserve every concurrent authorized delta.
+
+### Decision and architectural basis
+
+ProjectCopy already owns a distinct service tag, per-Location strategy registry, create/remove/refresh workflow, Location node and scoped boot refresh node. Its public schemas originate in the dedicated Schema ProjectCopy contract; the Project service owns project identity/catalogue and ProjectDirectories owns persisted directory registration. Moving this complete workflow into a cohesive `project-copy` module gives those responsibilities a real implementation owner.
+
+Do not reexport ProjectCopy from Project. Copy currently imports Project and Location; Location imports Project and uses Project.Service and Project.node. Changing only the three Project.ID references would leave the Copy → Location → Project return path. A Project → Copy export would create a static cycle. This proposal keeps Project and Location byte-identical and preserves Copy's existing dependencies.
+
+The desired graph is: Server handler → ProjectCopy public entry → canonical service → canonical error/strategies, Project, ProjectDirectories, Location and existing infrastructure. Location-services composes the same ProjectCopy.node and refreshNode through the new public entry. Old project/copy paths forward to the new owner; no canonical file imports those compatibility paths. The enclosing architectural domain remains `project`; no new package or blanket domain reclassification is proposed.
+
+### Exact product write set — 14 paths
+
+| Path | Inspected Git blob | Authorized delta |
+| --- | --- | --- |
+| `packages/core/src/project-copy/service.ts` | absent | Move complete `src/project/copy.ts` body from `9cfd7e0e0cac1fbc7ab10a976bbea71959dbd948`, changing only the six import/reexport literals listed below. |
+| `packages/core/src/project-copy/error.ts` | absent | Exact 254-byte copy of `src/project/copy-error.ts`; resulting blob `308d1bdfb2bc1c48add78b0fc2128aa0db56802f`. |
+| `packages/core/src/project-copy/strategies.ts` | absent | Move complete `src/project/copy-strategies.ts` from `fa94021cc1ea49fa62a3f4c1b04a6dfe4d026518`, changing exactly two literals below. |
+| `packages/core/src/project-copy.ts` | absent | One public reexport of the canonical service's existing exports, preserving the ProjectCopy namespace and its self-reference. No new wrapper, schema, Service or node. |
+| `packages/core/src/project-copy/README.md` | absent | Seven-section ownership contract: public entry, actual consumers/dependencies, Location lifetime, global storage dependencies, compatibility, commands and limits. No executable examples that alter state on import. |
+| `packages/core/src/project/copy.ts` | `9cfd7e0e0cac1fbc7ab10a976bbea71959dbd948` | Direct `export * from "../project-copy"` compatibility facade only. |
+| `packages/core/src/project/copy-error.ts` | `308d1bdfb2bc1c48add78b0fc2128aa0db56802f` | Direct named DirectoryUnavailableError reexport from `../project-copy/error` only. |
+| `packages/core/src/project/copy-strategies.ts` | `fa94021cc1ea49fa62a3f4c1b04a6dfe4d026518` | Direct named makeGitWorktreeStrategy reexport from `../project-copy/strategies` only. |
+| `packages/core/src/location-services.ts` | `4a0c8077c32cfd237dc8b78a3419cef43d3f1146` | One import literal `./project/copy` → `./project-copy`; list/order and all layer construction remain exact. |
+| `packages/server/src/handlers/project-copy.ts` | `fa6258457253f29e7edb555079aac1565c2a9409` | One import literal `@orchestra/core/project/copy` → `@orchestra/core/project-copy`; every handler, error mapping and model naming path remains exact. |
+| `packages/core/package.json` | `a53e7ac554bf48336a75248c19c72f10be3f84f7` at inspection | Add only `./project-copy` → `./src/project-copy.ts`; preserve old `./project/copy`, all concurrent exports and dependencies. No public keys for the three internal leaves. |
+| `script/module-architecture.json` | `25ee6fc9a990b3ca079c1359a444b881fbf201ce` before A44 | Exact cohesive/ownership/scaffold and R18 deltas below; preserve A44's installation module and every unrelated rule. |
+| `packages/core/README.md` | `048563cd27dd4581888c30afc6aad40ee0ce1e1d` | Add one file-map link to the new owner README and refresh only the generated project-domain line required by the two new patterns. The canonical module-readme check must agree. |
+| `script/boundary-ledger.json` | actual frozen composed input | Remove only R7 tuple file `packages/server/src/handlers/project-copy.ts`, specifier `@orchestra/core/project/copy`. Preserve all other entries, order and reasons. |
+
+The service mapping contains six literal occurrences:
+- Self namespace source `./copy` → `./service`, once.
+- `./copy-error` → `./error`, twice (import and reexport).
+- `./directories` → `../project/directories`, once.
+- `./sql` → `../project/sql`, once.
+- `./copy-strategies` → `./strategies`, once.
+
+The strategies mapping contains `./copy-error` → `./error`, once, and type-only `./copy` → `./service`, once. All other relative paths preserve their resolved files because the new directory is at the same depth. There are no import.meta, dirname or filename references in the three original files. Project.ID continues to come from the existing Project facade; the attempted ID retarget is unnecessary in this topology.
+
+The service's self namespace, exported class/function/schema bindings and named exports must preserve their shape and single ownership. Existing old/new ProjectCopy imports must expose the same canonical namespace, Service, error constructors, node, refreshNode and locationLayer. Do not duplicate the module body to preserve a filename.
+
+### Lifecycle and behavior invariants
+
+Keep the same Context.Service tag, Schema identifiers, StrategyID and all canonical Schema bindings. The Map of strategies is still allocated inside the Location service layer, never at module scope or global root; default registration still occurs at the same layer-acquisition point. No second registry, service acquisition or boot refresh is introduced.
+
+Preserve exact bodies/order for canonicalization, source registration, real Git worktree strategy, destination suffix admission, forced dirty removal, directory transaction, event publication and refresh discovery/pruning. Preserve all DB tables and transactions; no data migration, new schema, path change, cache or persistence change.
+
+ProjectDirectories remains a global node. ProjectCopy.node remains a Location node with exactly [FSUtil.node, Git.node, ProjectDirectories.node, EventV2.node, Database.node]. refreshNode remains a Location node named project-copy-refresh with exactly [node, Location.node], the same effect/forkScoped/catchCause lifetime and startup behavior. Location-services retains both node objects in the same positions.
+
+### Architecture and guard delta, without an exception
+
+1. Add Core cohesive module `{path:"src/project-copy", kind:"cohesive", entries:["src/project-copy.ts"]}`. Do not add an entry/exception to the old `src/project` cohesive module.
+2. Add exactly `src/project-copy.ts` and `src/project-copy/` to the existing project domain patterns, keeping every old pattern. Update the corresponding generated Core README line using the existing renderer contract.
+3. Add exactly `packages/core/src/project-copy/README.md` to scaffoldReadmes. Its seven standard headings must be present and referenced paths must exist.
+4. Preserve K2/R18 protection when ownership moves. The canonical error's closed allowlist stays exactly Effect (all) + existing `src/schema.ts` (all). It may not import/reexport the new public entry, canonical service/strategies, or any of the three old compatibility files, in type or value position.
+5. The old error file becomes a closed compatibility forwarder: allow only `src/project-copy/error.ts` (all), with no allowance to a service/facade/strategy. This replaces the old leaf's allowance because its implementation has actually moved; it does not exempt that implementation.
+6. Apply the former strategy prohibition to both old strategies facade and new canonical strategies. Neither may value-load old `src/project/copy.ts`, new `src/project-copy.ts` or canonical `src/project-copy/service.ts`. The canonical strategies' explicit type-only service import remains valid.
+7. The new service/public entry must not return to any old copy compatibility file. This can be checked in the qualification graph/source map and with exact R18 forbidden-path rules; no graph-analysis scope may be reduced.
+
+Every changed guard path has an existing preserved or new canonical target. The lead may encode the listed direct closed-allowlist/forbidden sets in the existing dependencyRules structure; the checker implementation and original unrelated rules remain unchanged. Keep aliases, package self-reference, reexports and type/value handling under the existing resolver.
+
+### Existing evidence and acceptance
+
+The existing Core selector `test/project-copy.test.ts` (blob `c210e18e67b015d3bbea252a9f382e97b767da0f`) uses the real ProjectCopy service and real Git worktrees. It checks strategy admission/duplicates/unavailability, create/remove, dirty-force refusal, first-use source registration, wrong source, destination suffixes, discovery/pruning/stale worktrees and names. Keep its old public import as a compatibility witness; do not duplicate or rewrite its bodies.
+
+Use exact Core selections `test/project-copy.test.ts`, `test/location-layer.test.ts` and `test/location-startup-globals.test.ts`. The Location suites build the real application map and preserve isolation/late-root semantics. Use Server `test/http-extensions.test.ts`, whose production cases invoke createRoutes and instantiate the actual handler aggregate; this witnesses module/layer composition, not every ProjectCopy HTTP operation. No dedicated ProjectCopy HTTP test was found in the inspected Server test directory, so do not claim one ran. Source reversal proves unchanged handler bodies; Core's worktree suite proves the implementation.
+
+Run canonical `bun typecheck` in Core and Server. Run the existing Script boundary suite after its A33 relocation, plus the composed repository gates. A qualification-only identity witness imports old and new entries and compares all exported keys and schema/error/Service/node identities; it must not create a replacement service implementation.
+
+R18 negative controls must fail when the canonical error imports the new entry or the old error facade; when the canonical strategy value-imports old/new service facade; when a compatibility error forwards to the service; and when a canonical file returns to compatibility. The allowed canonical/type-only counterparts must pass. A controlled resolvable cross-package deep import into new service/strategies must still fail R7, while the new public entry passes. Product manifests do not gain leaf exports for that control.
+
+Record pre/post static value graphs with moved-node correspondence. No new SCC may appear; retain the earlier distinction between static value closure and known dynamic loaders. An unreviewed reader or required change outside these 14 paths blocks publication pending amendment. No tests/types/builds execute locally.
+
+## A46 — Host-owned local Session execution provider
+
+### Decision and boundary
+
+The concrete provider is a composition choice of the application host. The current Host contract already reserves SessionExecution.node, SessionV2.node and LocationServiceMap.node to the root and forbids product contributions from owning them. Server routes selects SessionExecutionLocal.node as the replacement for the unbound port. The concrete implementation owns the process-global coordinator and resolves each Session's recorded Location at drain time; it is not a Location service.
+
+Move that complete concrete implementation into `src/host/session-execution.ts`, an actual implementation entry under the existing Host collection and runtime domain. Leave its Session port, coordinator algorithm, store, recovery, ownership fence and Location runners with Session. The new file is not a barrel back to the old implementation. Its old path becomes a forwarder to the new owner.
+
+Do not reexport Local from SessionExecution or from Session's facade. Do not import Host's public merger into the provider, create a second coordinator, insert a Session ID into node construction, or move provider/tool/model/filesystem services out of Location. The Host directory is already a collection of public composition contracts; adding one real provider entry requires no new exception to the Session cohesive module or artificial empty cohesive record.
+
+### Exact product write set — 9 paths
+
+| Path | Inspected Git blob | Authorized delta |
+| --- | --- | --- |
+| `packages/core/src/host/session-execution.ts` | absent | Entire concrete Local implementation from `82570dac923da9734aba868d279631ba6384b064`, with exactly eleven source-location literal substitutions below. |
+| `packages/core/src/session/execution/local.ts` | `82570dac923da9734aba868d279631ba6384b064` | Only named reexports node and SessionExecutionLocal from `../../host/session-execution`. |
+| `packages/server/src/routes.ts` | `969e0dbf69071d0ad90d4e9259e2d2413409fd4f` before A28 | One literal `@orchestra/core/session/execution/local` → `@orchestra/core/host/session-execution`. Preserve A28's unrelated Pty import delta and every layer, replacement, option and array order. |
+| `packages/core/package.json` | actual composed input | Add only `./host/session-execution` → `./src/host/session-execution.ts`; preserve old `./session/execution/local` and all other entries. No dependency/lock change. |
+| `script/module-architecture.json` | actual composed input | Add exact R18 provider/port direction rules below and Host README scaffold path; retain Host collection, runtime ownership and all A44/A45 records. No Session entry exception. |
+| `packages/core/src/host/README.md` | absent | Seven-section Host composition contract covering the existing contribution/reference entries and the concrete local provider, global/Location split, ownership fence, compatibility, commands and limitations. |
+| `packages/core/src/session/README.md` | `0ea2325d76c3b05fce325dca474bb53e578dd074` | Locator/ownership descriptions only: execution.ts remains the port; host/session-execution is canonical provider; old execution/local is compatibility. Preserve other Session rules, lists and commands. |
+| `.orchestra/skills/session-core-maintenance/SKILL.md` | `1a21a52b410d9b1feb407bc86bf2637dd3a555f0` | Update only the description's trigger locator, Code locator and the local.ts filename mention to include/name the canonical Host provider and old compatibility entry. Preserve every operational instruction and test command. |
+| `script/boundary-ledger.json` | actual frozen composed input | Remove exactly R7 tuple file `packages/server/src/routes.ts`, specifier `@orchestra/core/session/execution/local`; preserve remaining tuples and reasons. |
+
+Canonical Local source literal map, one occurrence each:
+- `../../location-service-map` → `../location-service-map`.
+- `../../effect/app-node` → `../effect/app-node`.
+- `../run-coordinator` → `../session/run-coordinator`.
+- `../runner` → `../session/runner`.
+- `../schema` → `../session/schema`.
+- `../store` → `../session/store`.
+- `../execution` → `../session/execution`.
+- `../../database/database` → `../database/database`.
+- `./fence` → `../session/execution/fence`.
+- `../recovery` → `../session/recovery`.
+- The self namespace's `./local` → `./session-execution`.
+
+Perform replacements at exact import/reexport tokens, not ambiguous substring replacements. Reversal must reproduce the entire 3,540-byte original. The file contains no import.meta or path-derived runtime assets. The new public namespace and old compatibility namespace expose exactly the same canonical node and namespace bindings.
+
+### Global/Location lifetime invariant
+
+Preserve, byte for byte apart from source literals:
+- Fence acquisition precedes Database/Store/Location map acquisition, recovery and any wake.
+- Exactly one SessionRunCoordinator.make invocation remains inside the global layer's acquisition. Session IDs are keys of run/wake/interrupt/exclusive/withRunner; nodes are not parameterized by a Session ID.
+- drain reads store.get(sessionID) at execution time, treats a disappeared non-forced wake as a no-op, returns the existing typed MissingSessionError for forced disappearance, and preserves staged-revert Busy/no-op behavior.
+- Each drain obtains SessionRunner.Service from locations.get(session.location); runner instances, provider/model/tool/permission/filesystem services remain Location-scoped. No cached Location is attached to a Session across placement changes.
+- Existing failure logging, interruption handling, active/interrupt/run/wake/exclusive delegation and withRunner behavior remain exact.
+- SessionRecovery.recover runs only after the lifetime ownership fence and schedules only the same returned Session IDs.
+- makeGlobalNode retains SessionExecution.Service and exact dependencies [SessionStore.node, LocationServiceMap.node, Database.node, SessionExecutionFence.node]. It remains the single concrete replacement selected before contributed replacements in Server routes.
+- Host.merge's reserved-node list, AppNodeBuilder's MemoMap/global-context handoff, and LocationServiceMap's deferred acquisition/finalizers remain unchanged.
+
+Unchanged pins include: port `3ed950f9413ae75e7d4cacb0323a983097d37575`; coordinator `3cfc203b1aec833c94d115482aef48269da0782a`; fence `d015eb408fcab75ed66f3b0f7103b7c6b7fb5e70`; recovery `98023045b5a642e0017fbe5e9a7d336e7097efd8`; Host merger `a0fc5bc9a36e50315b0ddddf4de3566555711250`; Location map `2f9f70c7edf21ab9e8d57eb6966aacab13c47c33`; AppNodeBuilder `f81f07cd9f4876742c1e8039f4453bf31fd55f58`; scope tags `e8112f921ad7a7dcefbf6985c24995df1855c96b`.
+
+This move makes the dependency direction explicit; it does not implement remote placement or clustering. The local provider comment about future placement stays unchanged. Do not change user data, database location, lock inode or recovery policy.
+
+### Guard and documentation requirements
+
+- Port `src/session/execution.ts` must forbid both canonical `src/host/session-execution.ts` and old `src/session/execution/local.ts` in all direct type/value import/reexport positions. Static value transitive return paths remain checked by R18; literal loader handling and indeterminate-load diagnostics are not weakened.
+- Canonical Host provider must forbid return to old local compatibility path in all positions. Its allowed direct dependencies can be closed to exactly Effect plus the ten canonical internal imports listed in the map; they remain at the same resolved targets.
+- Old local compatibility file has an exact closed allowlist containing only `src/host/session-execution.ts`. No second implementation or import of a different provider.
+- Add only `packages/core/src/host/README.md` to scaffoldReadmes. Existing `src/host/` runtime-domain ownership already covers the canonical provider and README, so the generated Core module-contract block does not change for A46.
+- The maintenance skill remains repository-only. No installed skill, runtime seat registration, source registry, permissions or instruction policy change is included. The skill inventory implementation `09d787c21c7821e73236e8d4989bc351042c8f71` derives the catalogue from registry metadata and tracked SKILL paths, not their content/description; this locator-only edit does not require catalogue regeneration. Run its unchanged check in qualification.
+- Session's README is already an R8 scaffold and explicitly describes the old path as canonical; updating that live locator is required. Keep historical contracts/receipts intact and classify their old paths correctly.
+
+### Existing suites and limits
+
+Mandatory focused Core selections for this adapter/ownership cut:
+- `test/host.test.ts` checks the real Host merger's reserved coordinator/Location ownership constraints.
+- `test/location-startup-globals.test.ts`, `test/location-hoisted-map.test.ts`, `test/location-layer.test.ts` use the real Local node and verify late global context, hoisting, Location construction and cache/isolation.
+- `test/session-stop-runs.test.ts` includes a real Local-node case where post-Deleted callbacks wake parent/child without acquiring a runner; its positive control proves an existing Session reaches the acquisition boundary. Other cases use controlled execution layers; distinguish those scopes.
+- `test/session-removal-admission.test.ts` includes a real Local-node forced-disappearance case, preserving typed failure before placement lookup; do not claim every case uses Local.
+- `test/session-run-coordinator.test.ts` and `test/session-run-coordinator-exclusive.test.ts` retain the maintenance skill's wake/interrupt/failure/concurrency controls. They test the real generic coordinator algorithm, not by themselves the production Local adapter.
+- `test/session-recovery-crash.test.ts` executes real Linux process ownership/death and shared-memory refusal controls. Preserve its actual Omni spawn declarations and zero required Linux skips.
+
+Mandatory Server selections: `test/http-extensions.test.ts` (real createRoutes aggregate) and `test/tool-task-http.test.ts` (real Local node, live HTTP Location and native Task). The latter keeps the old public import as a compatibility consumer. Record actual test counts rather than estimating from declarations.
+
+Do not substitute `session-archive-http`, `session-background-http`, `session-parent-placement` or generic Session prompt/runner fixtures for the Local proof: inspected versions use noop or controlled replacement layers in those cases. Their existing coverage remains useful for their own contracts but does not establish Local routing.
+
+Run canonical Core/Server `bun typecheck`, the current Script boundary test suite, the skill-catalog/module-readme checks and existing repository gates on the composed candidate. A disposable qualification witness must compare the old/new Local namespace/node identity and the provider's unchanged Service/tag/dependencies; evaluate actual Host/Server composition, not a copied stand-in.
+
+Negative R18 controls: the port directly or through a static intermediary value-reexports the canonical provider; the port directly imports old Local; the canonical provider returns to old compatibility; and old compatibility forwards anywhere except its canonical provider. All fail. Normal port imports and the actual host replacement pass. Preserve the generic checker's type/value and dynamic-analysis limits.
+
+### Shared receipt requirements and remaining blockers
+
+The current source survey includes 66 repository files; their Git blobs were independently recomputed from fetched content. It is not a whole-repository absence proof. Before publication, the frozen/candidate tracked-file inventory must identify imports, type imports, reexports, dynamic literals, disk/source readers, generated data, operational skills, selectors and documentation for old/new ProjectCopy and Local paths. Do not rely on the incomplete GitHub code search or broadly exempt docs. Any extra operational reader needing a change requires a bounded amendment before authorship.
+
+Record the exact source mapping, complete export-key and identity checks, graph/SCC correspondence, rule mutation controls, package export and ledger deltas, current combined policy/lock pins, actual preloads and Omni verdict, Actions run/job/tree identities and every real exit. A45 removes one R7 and A46 removes one R7; final ledger totals depend on the lead's composed parent. No new ledger row, waiver, package dependency, generated client edit, schema migration or controller lifecycle is authorized.
+
+The two cuts are independent in implementation but share Core manifest/architecture/ledger and may share focused suite evidence on one product tree. The lead composes those shared files and freezes exact blobs; authors must not overwrite A44's module, A28's routes change, A31–A42 work or concurrent product changes. Both preserve old callable entry paths for rollback, and normal per-cohort reverts remain possible without data rollback.
+
+Conclusion of this review: both ownership changes are architecturally defensible with the described implementation moves and guards. Neither is ready to be called qualified before the source readback, graph closure and required Actions evidence. No fallback that merely adds a reexport to Project/SessionExecution or waives the old R7 is acceptable.
+
+
+## Composed freeze inputs for A36, A45 and A46
+
+These three bounded contracts are frozen on parent `1eaf0b1b5b0f32c53242ff6512b4a34e2b3bcd3e`, tree `629c7462b3c6af9be57ad9f3fc9bf52eca5e7e21`. Product authorship is authorized only after the freeze commit. The shared files must be composed additively in publication order. A44's installation/ripgrep registry record and A28's PTY routes change are mandatory retained input. A47 has already removed the two SDK rows. Current ledger is six entries (four R5, two R7); A36 removes exactly four R5, A45 one R7 and A46 one R7. Combined result is zero; none may delete another cut's row prematurely. Script currently has 23 exports and Core 542. A36 adds one to each, A45 and A46 each add one Core export; combined Core count becomes 545 and Script 24. Counts are provenance checks, not replacements for exact mapping preservation.
+
+- `script/test-guard.ts`: `f2f55d97fd05a5136e17eac7043bbf315de88bb6`
+- `script/test-omni-control.ts`: `643ad90a4606c2afd6c6c9aee389ca6389ab54e9`
+- `packages/core/test/test-omni-control.test.ts`: `3b37a08b9e10c6d3d7815aca77c7f43e47f527ec`
+- `packages/server/test/actions-http.test.ts`: `4196d51ea3bd66aa755f9d9afd7ee133e86c5963`
+- `packages/server/test/actions-resource-query.test.ts`: `459d0a993524f08fffc7ce1ac786d4d4507fd06e`
+- `script/guards/rules/local-tests-escape.toml`: `99c1befc806dfdd571c197c3851520feb2374978`
+- `script/guards/rules/protected-paths.toml`: `336723f5bcc10308e088b20957db4200a9d25e17`
+- `packages/script/package.json`: `ea17da682819b3921cf5d30cb82f9aba5427ab8b`
+- `packages/core/package.json`: `4c0bd4a55e0f1834ae19fcdf5be40866d84fbbc0`
+- `packages/server/package.json`: `65c7f94052dd7c94d6f6724a6c4e2d7575ec64d0`
+- `bun.lock`: `17c33fcea52107a90ef4fa55414f3f00adb83aad`
+- `script/boundary-ledger.json`: `7cacf55ac93eddfe187d335b8d3c7d0d1b689917`
+- `.github/workflows/test.yml`: `d5c95a6fa43a86f5eb45b1d6b67afaaefb0b15f2`
+- `script/module-architecture.json`: `3d4538bc1e78a5e4fb71356c42b53b0faf640539`
+- `packages/server/src/routes.ts`: `04b07e538329fad906e1f9d0afe7db0f8c5d74d8`
+- `packages/core/src/project/copy.ts`: `9cfd7e0e0cac1fbc7ab10a976bbea71959dbd948`
+- `packages/core/src/project/copy-error.ts`: `308d1bdfb2bc1c48add78b0fc2128aa0db56802f`
+- `packages/core/src/project/copy-strategies.ts`: `fa94021cc1ea49fa62a3f4c1b04a6dfe4d026518`
+- `packages/core/src/session/execution/local.ts`: `82570dac923da9734aba868d279631ba6384b064`
+- `packages/core/src/session/README.md`: `0ea2325d76c3b05fce325dca474bb53e578dd074`
+- `.orchestra/skills/session-core-maintenance/SKILL.md`: `1a21a52b410d9b1feb407bc86bf2637dd3a555f0`
+
+The repository-owned Session maintenance skill update is limited to the three live code locators in A46 and is saved through this Git repository. No personal skill installation or plugin update is requested. Existing frontmatter, operational instructions and commands remain unchanged except those specified locators. Validate the existing repository skill catalogue in Linux Actions.
+
+
+# Deno instalado — segundo recovery: closure CommonJS do adaptador
+
+**Proposta para congelamento. Nenhuma autoria de produto ou nova execução feita nesta revisão.**
+
+## Falha observada e causa
+
+O run [47877425641](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47877425641), job [146832779247](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47877425641/job/146832779247), terminou em failure: 0 pass, 2 fail e 3841 expect calls. O snapshot é 4e25c218bac524862f02d16095403461561058af, árvore 5c8e01f75b45b20ab35852af48738c089eeb60b2, com único pai produto ffd28b6c31da5e4eed3eb1dffe12086f6a98e56d. O workflow confirma sucesso de admissão da fonte, CPU nativa, instalação e extração do Deno, rejeição CLI da versão errada e controle positivo nonce-bound. O passo Run tests falhou. O log integral anterior permanece em baselines/cli-deno-recovery.log.
+
+Ambos os casos chegaram ao Deno nativo 2.9.7, Linux x64, target x86_64-unknown-linux-gnu, com identidade validada. O probe observou fisicamente os dois companions instalados e seus hashes. Falhou na etapa adapter-import com MODULE_NOT_FOUND de ./npm-names.cjs; configured ainda era false. Isso não demonstra sucesso de configure, spawn ou dos controles instalados que vêm depois.
+
+A fonte da fixture lê native/omni/bindings/node/index.js e grava esses bytes como adapter.cjs no diretório temporário próprio. O index.js exige ./npm-names.cjs no topo do módulo. Esse arquivo adjacente não é copiado. A dependência tem 376 bytes, exporta apenas nativePackageName e npmTarballName e não faz import, require, I/O ou spawn. O manifesto do pacote declara index.js e npm-names.cjs no mesmo conjunto de arquivos distribuídos. A closure local CommonJS observada é exatamente esses dois arquivos. Os requires node:fs, node:path e node:crypto são builtins.
+
+O require.resolve de pacote por plataforma só pertence à descoberta automática. configure(paths) continua recebendo addon e supervisor absolutos da instalação real; addonLocation retorna o addon explícito antes da descoberta por pacote ou checkout. Este recovery não muda esse caminho.
+
+## Pins da fonte
+
+Os quatro blobs abaixo foram relidos tanto no snapshot falho quanto no freeze atual 614081bb674a7316b71aafcbde0697fcbde1d7ad e permanecem idênticos.
+
+| Path | Git blob |
+| --- | --- |
+| apps/cli/test/fixture/distribution-native-deno.ts | 060d86d42feb16edbea67b340066928acd6accfc |
+| native/omni/bindings/node/index.js | 78ff156198e7c411b72cb60980def804a538378f |
+| native/omni/bindings/node/npm-names.cjs | 373f3383c583aa9a57076048e5f40187803a59aa |
+| native/omni/bindings/node/package.json | 2846b6b42ef9fe14c5f0218d479c86f5f057c7cc |
+
+Leitores: distribution-native-proof.ts b17f112230b764dd8a5c7ad6dcdc7acf22e44a57 exige exit 0, stderr vazio, oracle instalado e exatamente quatro controles; distribution-native.test.ts 89ba87d6b7ad59ffeb6ca92a2541dfdb1843432e conserva exatamente os dois casos reais curl e npm. Nenhum desses leitores precisa mudar.
+
+## Write set e delta proposto
+
+Único path de produto: apps/cli/test/fixture/distribution-native-deno.ts.
+
+Inserir somente a instrução abaixo imediatamente depois da gravação atual de adapter.cjs, dentro do mesmo bloco protegido pelo cleanup:
+
+~~~ts
+    await writeFile(join(directory, "npm-names.cjs"),
+      await readFile(resolve(import.meta.dirname, "../../../../native/omni/bindings/node/npm-names.cjs")),
+      { flag: "wx" })
+~~~
+
+A fixture passa de 299 para 302 linhas físicas. Nenhum import novo, dependência, reexport, package manifest, ledger, arquivo runtime ou workflow de produto muda. Os bytes dos dois arquivos CommonJS originais não são editados. O nome relativo real continua intacto; não há bundling, transformação do código ou desvio de resolução. A gravação usa wx e o mesmo diretório temporário exclusivo, removido pelo finally existente.
+
+Preservar integralmente adapterSha256 e seu significado atual: hash do index.js canônico. Não apresentá-lo como hash da closure inteira. O recibo de qualificação registra os dois blobs separadamente. O adaptador é uma cópia da fonte canônica do checkout, enquanto addon e supervisor vêm das instalações reais. Não afirmar que o adaptador foi obtido do pacote instalado.
+
+## Invariantes
+
+- Deno executável absoluto e versão 2.9.7, pin de download, identidade Linux x64 nativa e header ELF permanecem obrigatórios.
+- Os dois companions continuam sendo os arquivos reais da instalação curl ou npm, com regular-file, sem symlink, nlink e SHA256 observados.
+- configure recebe somente os caminhos explícitos instalados; nenhuma variável de override, fallback de addon do checkout ou package global.
+- Cada admissão usa processo Deno e cache próprios; flags, timeout, limites de saída, encerramento, PID separado e vazio da árvore de processos permanecem.
+- A rejeição interna de versão errada, as quatro mutações missing/corrupt de addon/supervisor, as admissões positivas antes e depois e a restauração de bytes/modo permanecem byte-idênticas.
+- Sem skip, retry, troca de host, emulação, redução de assertions, mudança de seletor, deadline ou alegação de sucesso retroativo.
+
+## Aceite Actions Linux
+
+Reutilizar o caller Linux x64 já admitido, com snapshot novo filho do produto corrigido e equivalência explícita dos blobs de produto. Separar P e Q, conservar GITHUB_SHA real e verificar o delta permitido do caller. Repinar apenas os identificadores de produto e fontes que o contrato do caller exige; o setup canônico A31 e os controles de versão permanecem.
+
+O seletor continua exatamente ./test/distribution-native.test.ts em apps/cli. Exigir os dois casos completos e os limites existentes:
+
+1. native curl HTTPS/sh install, update and rollback retain complete closures and qualify public launcher — 600000 ms.
+2. native npm pack/registry install, update and downgrade qualify public launcher and retained extracted roots — 900000 ms.
+
+O resultado só fecha a recuperação se os dois casos terminarem pass, sem stderr inesperado, com todos os recibos NATIVE_DENO_COMPANION reais. Cada probe concluído deve incluir o controle de versão e os quatro controles de companions previstos, além das restaurações e o spawn do filho real. Ler todos os recibos efetivamente emitidos: não inferir a quantidade de probes internos a partir de dois títulos de teste.
+
+A falha de provisionamento anterior run 47865467727/job 146790491613 e esta falha de closure continuam registradas. O primeiro admission deste último run retornou antes da rejeição interna de versão, das quatro mutações e das restaurações; esses resultados seguem pendentes. O controle CLI de versão do workflow é uma prova distinta, que já passou.
+
+Conservar o controle Omni nonce-bound e os artifacts reais. Qualificação focada verde não é o aggregate completo nem validação de Mac/Windows. Não executar nada na máquina do usuário.
+
+
+
+Frozen composed parent `340f6f47ecee68ee4b874fabef9aaf5414d703e6`, tree `1f2316d4df785c2c8fe5d4b5ce3b764c1f6dad43`. The four source blobs above were re-read via GitHub MCP at this parent and are identical. Only the three-line copy addition is authorized after this freeze.

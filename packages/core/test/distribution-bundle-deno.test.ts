@@ -7,7 +7,7 @@ import path from "node:path"
 import { Cause, Effect } from "effect"
 import { it } from "./lib/effect"
 import { admitDistributionDeno, distributionDenoMaxBytes, distributionDenoVersion, downloadDistributionDeno,
-  installDistributionDeno, requireDistributionDenoVersion } from "../../../script/distribution-deno"
+  installDistributionDeno, requireDistributionDenoVersion } from "@orchestra/script/distribution-deno"
 
 const box = () => Effect.gen(function* () {
   if (process.env.RUNNER_ENVIRONMENT !== "github-hosted" || !process.env.RUNNER_TEMP) throw new Error("DENO_CONTROLS_HOSTED_ONLY")

@@ -3,7 +3,7 @@ import { resolve } from "node:path"
 import { mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { sourceModule, workspaceConfig } from "../../../nix/scripts/workspace-config.ts"
+import { sourceModule, workspaceConfig } from "../src/workspace-config.ts"
 
 const modules = [
   { alias: "script", kind: "bun", scope: ".", name: "@orchestra/script", path: "tools/source-script" },

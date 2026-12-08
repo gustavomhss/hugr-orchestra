@@ -1,4 +1,4 @@
-import type { Platform } from "../../../../../../packages/app-shell/src/context/platform"
+import type { Platform } from "@orchestra/app"
 
 const value: Platform = {
   platform: "web",

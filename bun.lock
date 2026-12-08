@@ -124,6 +124,7 @@
     "apps/storybook": {
       "name": "@orchestra/storybook",
       "devDependencies": {
+        "@orchestra/app": "workspace:*",
         "@orchestra/session-ui": "workspace:*",
         "@orchestra/ui": "workspace:*",
         "@solidjs/meta": "catalog:",
@@ -549,6 +550,7 @@
       },
       "devDependencies": {
         "@orchestra/http-recorder": "workspace:*",
+        "@orchestra/script": "workspace:*",
         "@parcel/watcher-darwin-arm64": "2.5.1",
         "@parcel/watcher-darwin-x64": "2.5.1",
         "@parcel/watcher-linux-arm64-glibc": "2.5.1",
@@ -717,6 +719,7 @@
         "@orchestra/client": "workspace:*",
         "@orchestra/httpapi-codegen": "workspace:*",
         "@orchestra/plugin": "workspace:*",
+        "@orchestra/script": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@typescript/native-preview": "catalog:",
@@ -868,6 +871,7 @@
         "prettier": "3.6.2",
       },
       "devDependencies": {
+        "@orchestra/schema": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@typescript/native-preview": "catalog:",

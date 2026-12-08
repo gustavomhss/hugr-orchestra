@@ -244,7 +244,7 @@ test("a native changed-fact refusal preserves the inspected decision and require
   expect(view.decisions).toHaveLength(1)
   expect(view.decisions[0]?.expectedHash).toBe(view.source.snapshot.facts.find((fact) => fact.key === "k1")!.hash)
   expect(view.source.closed).toBe(0)
-  expect(view.host.querySelector(".mx-dialog-head p")?.textContent).toBe("Writes are atomic.")
+  expect(view.host.querySelector("#atlas-dialog-description")?.textContent).toBe("Writes are atomic.")
   expect(view.reason.value).toBe("Reviewed the original statement and its evidence.")
   expect(view.confirm.disabled).toBe(true)
   view.confirm.click()
@@ -264,7 +264,7 @@ test("same nodeKey with a new fact hash freezes the old claim and blocks confirm
     ),
   }
   await view.controller.refresh()
-  expect(view.host.querySelector(".mx-dialog-head p")?.textContent).toBe("Writes are atomic.")
+  expect(view.host.querySelector("#atlas-dialog-description")?.textContent).toBe("Writes are atomic.")
   expect(view.host.textContent).not.toContain("Replacement statement that has not been reviewed.")
   expect(view.reason.value).toBe("Reviewed the original statement and its evidence.")
   expect(view.host.querySelector('[role="alert"]')?.textContent).toContain("Close and reopen the proposal")
@@ -309,7 +309,7 @@ test("a new reading with the same proposal and fact still requires reopening the
     },
   }
   await view.controller.refresh()
-  expect(view.host.querySelector(".mx-dialog-head p")?.textContent).toBe("Writes are atomic.")
+  expect(view.host.querySelector("#atlas-dialog-description")?.textContent).toBe("Writes are atomic.")
   expect(view.confirm.disabled).toBe(true)
   view.confirm.click()
   expect(view.decisions).toEqual([])

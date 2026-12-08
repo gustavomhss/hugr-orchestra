@@ -45,7 +45,9 @@ function fixture(native = false) {
     put(root, `${member.path}/package.json`, json({ name: member.name, ...(member.alias === "native" ? {} : { scripts: { test: "bun test --timeout 5000" } }) }))
     put(root, `${member.path}/test/admitted.test.ts`, 'import { expect, test } from "bun:test"\ntest("admitted neighbor executes", () => expect(1).toBe(1))\n')
   }
-  for (const file of ["script/check-module-boundaries.ts", "script/check-module-admission.ts", "script/check-module-dependencies.ts", "script/module-architecture.ts"]) put(root, file, read(file))
+  for (const name of ["check-module-boundaries.ts", "check-module-admission.ts", "check-module-dependencies.ts", "module-architecture.ts"]) {
+    for (const file of [`script/${name}`, `packages/script/src/${name}`]) put(root, file, read(file))
+  }
   if (native) for (const file of [".github/workflows/omni.yml", "native/omni/scripts/ci.mjs"]) put(root, file, read(file))
   mkdirSync(path.join(root, "node_modules"))
   symlinkSync(path.dirname(Bun.resolveSync("typescript/package.json", repo)), path.join(root, "node_modules/typescript"), "junction")
@@ -143,7 +145,7 @@ test("Omni admission follows the real workflow command and rejects broken connec
     original.replace("run: node scripts/ci.mjs", "run: node scripts/missing.mjs"),
     original.replace("working-directory: native/omni", "working-directory: native"),
     original.replace(/(  gate:\r?\n    if:) [^\r\n]+/, "$1 ${{ false }}"),
-    original.replace("      - name: Gate\n        run:", "      - name: Gate\n        if: ${{ false }}\n        run:"),
+    original.replace(/(      - name: Gate)(\r?\n)(        run:)/, "$1$2        if: ${{ false }}$2$3"),
   ]) {
     expect(workflow).not.toBe(original)
     put(root, ".github/workflows/omni.yml", workflow)

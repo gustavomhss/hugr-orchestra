@@ -21,7 +21,7 @@ test("a producer-only move-relink change misses Turbo's warm cache and executes 
     expect(config.error).toBeUndefined()
     const tasks = config.config.tasks
     const manifest = JSON.parse(read(repo, "packages/script/package.json"))
-    const files = ["script/move-relink.ts", "script/module-architecture.ts", "packages/script/test/move-relink.test.ts"]
+    const files = ["script/move-relink.ts", "script/module-architecture.ts", "packages/script/src/module-architecture.ts", "packages/script/test/move-relink.test.ts"]
     for (const file of files) put(root, file, read(repo, file))
     put(root, "package.json", json({ name: "cache-proof", private: true, packageManager: JSON.parse(read(repo, "package.json")).packageManager, workspaces: ["packages/script"] }))
     put(root, "packages/script/package.json", json({ name: manifest.name, scripts: { test: manifest.scripts.test } }))
@@ -40,13 +40,13 @@ test("a producer-only move-relink change misses Turbo's warm cache and executes 
       expect(result.exitCode).toBe(0)
       return (JSON.parse(result.stdout.toString()).tasks as { taskId: string; hash: string; command: string }[]).find((entry) => entry.taskId === "@orchestra/script#test")!
     }
-    const pinned = ["script/module-architecture.ts", "packages/script/test/move-relink.test.ts", "turbo.json", "package.json", "packages/script/package.json", "bun.lock"]
+    const pinned = ["script/module-architecture.ts", "packages/script/src/module-architecture.ts", "packages/script/test/move-relink.test.ts", "turbo.json", "package.json", "packages/script/package.json", "bun.lock"]
     const before = Object.fromEntries(pinned.map((file) => [file, hash(read(root, file))]))
     const firstTask = task()
     expect(firstTask.command).toBe(manifest.scripts.test)
     const first = execute(command)
     const firstLog = first.stdout.toString() + first.stderr.toString()
-    expect(first.exitCode).toBe(0)
+    expect(first.exitCode, firstLog).toBe(0)
     expect(firstLog).toContain("cache miss, executing")
     expect(firstLog).toContain("5 pass")
     const secondTask = task()

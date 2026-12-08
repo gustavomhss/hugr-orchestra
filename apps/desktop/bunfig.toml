@@ -11,6 +11,8 @@ pathIgnorePatterns = [
   "src/main/app-dock-security.test.ts",
   "src/main/app-dock-tools.test.ts",
   "src/main/app-dock-youtube.test.ts",
+  # Browser tests use the shared DOM harness through package.json test:browser.
+  "test-browser/desktop-zoom.test.ts",
   # node:sqlite exists in Node and Electron, not in Bun; package.json test runs these with node --test.
   "src/**/*.node.test.ts",
 ]
