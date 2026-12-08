@@ -222,6 +222,11 @@
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
 }
+.lean-item > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 .lean-item .mx-mark {
   flex: none;
   inline-size: 28px;
@@ -250,7 +255,7 @@
   white-space: normal;
 }
 .lean-item .mx-badge {
-  flex: none;
+  flex: 0 1 auto;
   font-family: var(--mx-sans);
 }
 .lean-table-wrap:focus-visible,
