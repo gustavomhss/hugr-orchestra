@@ -42,8 +42,16 @@ describe("SessionProcess", () => {
         synthetic: (input: { text: string }) => Effect.sync(() => delivered.push(input.text)),
         wait: () => Effect.void,
       } as unknown as SessionV2.Interface
+      // SessionProcess uses the native platform shell by default. Keep the marker and long-running child native to
+      // that shell so this proof exercises the deadline rather than cmd.exe treating POSIX `;` as a printf argument.
+      const command = process.platform === "win32"
+        ? "echo deadline-marker & ping -n 31 127.0.0.1 >nul"
+        : "printf 'deadline-marker\\n'; sleep 30"
       const launched = yield* processes.launch({
-        sessionID, command: "printf 'deadline-marker\\n'; sleep 30", title: "deadline", timeoutMs: 1000,
+        sessionID,
+        command,
+        title: "deadline",
+        timeoutMs: 1000,
       }).pipe(Effect.provideService(SessionV2.Service, sessions))
       const early = yield* processes.wait(sessionID, launched.id, 0)
       expect(early.timedOut).toBe(true)

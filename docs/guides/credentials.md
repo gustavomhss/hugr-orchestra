@@ -62,9 +62,25 @@ login.
 
 Some systems have no usable credential store, for example a Linux server or container without a Secret Service, or a
 session where the store is locked and does not answer. In that case Orchestra keeps the key in `credential.key` in the
-data directory and logs a warning once. New files use mode 0600; on POSIX, an existing key must be owned by your user and have no group or other permissions. The key must be a regular file, not a symlink, hardlink, or special file. Initializers use a crash-released OS lock and publish a complete key without replacing an existing file. On POSIX, the key's directory must also be owned by your user and not writable by other users or groups. If validation fails, Orchestra refuses to load the key instead of replacing it; restore a private copy of the original key and correct its permissions. Synchronous consumers using the explicit key-file override require an already provisioned key. Windows relies on the OS credential store and the data directory's ACL for fallback file confidentiality; POSIX mode checks do not establish Windows ACL protection. On Linux without a D-Bus session bus (headless servers, CI, bare WSL) Orchestra does not try the store at all. This is weaker: anyone who can read
-your data directory can read both the key and the secrets. Protect that directory, or run Orchestra where a credential
-store is available. If the credential store becomes available later, secrets encrypted with the key file stay readable.
+data directory and logs a warning once.
+
+On POSIX, new files use mode 0600; an existing key must be owned by your user and have no group or other permissions.
+The key's directory must also be owned by your user and not writable by other users or groups. On Windows, Orchestra
+reads the file and directory security descriptors directly. The key file receives a protected DACL, with inherited
+rules removed, and applicable Allow rules are accepted only for your account, LocalSystem and local Administrators.
+The staging and lock paths use the same boundary before secret bytes are written. An existing key is validated before
+its DACL is upgraded, and its bytes are not replaced or re-encrypted during that upgrade.
+
+On every platform, the key must be a regular file, not a symlink, hardlink, or special file. Initializers use a
+crash-released OS lock and publish a complete key without replacing an existing file. If ownership, permissions, ACL,
+identity, link count or encoding validation fails, Orchestra refuses to load the key instead of replacing it; restore a
+private copy of the original key and repair the path's protection. Synchronous consumers using the explicit key-file
+override require an already provisioned key.
+
+On Linux without a D-Bus session bus (headless servers, CI, bare WSL) Orchestra does not try the store at all. A key
+file is weaker than an operating-system credential store: anyone who can read both the file and the encrypted data can
+read the secrets. Protect the data directory, or run Orchestra where a credential store is available. If the credential
+store becomes available later, secrets encrypted with the key file stay readable.
 
 ## Removing stored credentials
 

@@ -45,14 +45,14 @@ const describe = Effect.fn(function* (input: {
 })
 const draft = (agentID = "maestro") => ({ type: "draft" as const, agentID })
 
-it.effect("API E6: native inventory keeps globally available unsupported models and exact invalid selections", () => Effect.gen(function* () {
+it.effect("API E6: native inventory keeps globally available Orchestra models ready and exact invalid selections", () => Effect.gen(function* () {
   yield* setup
   const catalog = yield* Catalog.Service
   expect((yield* catalog.model.available()).map((model) => model.providerID)).toContain(ProviderV2.ID.make("google"))
   const result = yield* describe({ context: draft(), model: EligibilityFixture.ref("google") })
-  expect(result.selection).toMatchObject({ ref: EligibilityFixture.ref("google"), engine: "orchestra", status: "unsupported", reason: "unsupported-api" })
+  expect(result.selection).toMatchObject({ ref: EligibilityFixture.ref("google"), engine: "orchestra", status: "ready" })
   expect(result.models.find((row) => row.model.providerID === "openai")).toMatchObject({ engine: "orchestra", status: "ready" })
-  expect(result.models.find((row) => row.model.providerID === "google")).toMatchObject({ status: "unsupported" })
+  expect(result.models.find((row) => row.model.providerID === "google")).toMatchObject({ engine: "orchestra", status: "ready" })
   expect((yield* catalog.model.available()).map((model) => model.providerID)).toContain(ProviderV2.ID.make("google"))
   expect((yield* describe({ context: draft() })).selection).toBeUndefined()
 }))
@@ -82,7 +82,7 @@ it.effect("API E6: prospective agent/model inheritance uses stored parent and ne
   expect((yield* describe({ context, model: EligibilityFixture.ref("anthropic") })).selection)
     .toMatchObject({ engine: "claude-code", status: "ready" })
   expect((yield* describe({ context, model: EligibilityFixture.ref("google") })).selection)
-    .toMatchObject({ engine: "orchestra", reason: "unsupported-api" })
+    .toMatchObject({ engine: "orchestra", status: "ready" })
   expect((yield* describe({ context: { ...context, agentID: "maestro" }, model: EligibilityFixture.ref("anthropic") })).selection)
     .toMatchObject({ engine: "orchestra", reason: "connection-unavailable" })
   expect(yield* store.get(Harness.sessionID)).toEqual(before)
@@ -205,7 +205,7 @@ it.effect("API E6: command preflight applies the actual target without rendering
   expect((yield* assess("exact-model")).selection).toMatchObject({
     ref: EligibilityFixture.ref("google"),
     engine: "orchestra",
-    status: "unsupported",
+    status: "ready",
   })
   expect((yield* assess("delegated")).selection).toMatchObject({ ref: caller, engine: "orchestra", status: "ready" })
   expect(yield* assess("removed-command").pipe(Effect.flip)).toMatchObject({ reason: "command-missing" })

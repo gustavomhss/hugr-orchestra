@@ -37,6 +37,14 @@ describe("strict legacy config admission", () => {
     }),
   )
 
+  it.live("accepts and drops standalone retired autoshare", () =>
+    Effect.gen(function* () {
+      const result = yield* read(JSON.stringify({ autoshare: true }))
+      expect(Exit.isSuccess(result)).toBe(true)
+      if (Exit.isSuccess(result)) expect(Object.keys(result.value?.info ?? {})).not.toContain("autoshare")
+    }),
+  )
+
   it.live("keeps supported current permissions and retired sharing keys during legacy migration", () =>
     Effect.gen(function* () {
       const result = yield* read(JSON.stringify({
@@ -53,6 +61,20 @@ describe("strict legacy config admission", () => {
         ])
         expect(Object.keys(result.value?.info ?? {})).not.toContain("share")
         expect(Object.keys(result.value?.info ?? {})).not.toContain("enterprise")
+      }
+    }),
+  )
+
+  it.live("preserves current trusted_projects beside an old-format MCP map", () =>
+    Effect.gen(function* () {
+      const result = yield* read(JSON.stringify({
+        trusted_projects: ["/approved/project"],
+        mcp: { repo: { type: "local", command: ["bun", "--version"] } },
+      }))
+      expect(Exit.isSuccess(result)).toBe(true)
+      if (Exit.isSuccess(result)) {
+        expect(result.value?.info.trusted_projects).toEqual(["/approved/project"])
+        expect(result.value?.info.mcp?.servers?.repo?.type).toBe("local")
       }
     }),
   )
