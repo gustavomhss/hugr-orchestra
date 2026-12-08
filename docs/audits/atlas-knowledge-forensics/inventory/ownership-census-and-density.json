@@ -1,0 +1,309 @@
+{
+  "run_id": 47968321475,
+  "commit": "c98b611fd219908a209c65001c0150e333b30033",
+  "conclusion": "success",
+  "production_changed": false,
+  "census": {
+    "job_id": 147147656809,
+    "artifact_id": 16127220729,
+    "artifact_digest": "sha256:4dfd2cf19b8783fd94d5261455a751aa0afc1364af9738043ca9afb0085e6b0a",
+    "summary": {
+      "status": "PASS_TRACKED_TOPOLOGY_NOT_INSTALLED_COVERAGE",
+      "pin": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "tree": "e415f2ff3eff8ba195f151e5a5a36414c6117004",
+      "tracked_entries": 22339,
+      "root_assets": {
+        "snapshot": false,
+        "catalog": false,
+        "skills": [],
+        "native_store_files": 3
+      },
+      "seats": [
+        {
+          "id": "backend",
+          "atlasMemory": true,
+          "review": false,
+          "blob": "57b6c41492d6baec1704fb2bdc109bb4d656a457"
+        },
+        {
+          "id": "archie",
+          "atlasMemory": true,
+          "review": false,
+          "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d"
+        },
+        {
+          "id": "patty",
+          "atlasMemory": false,
+          "review": false,
+          "blob": "a1b226b095aa99f8254e6151fb05975079cebfd8"
+        },
+        {
+          "id": "lucy",
+          "atlasMemory": false,
+          "review": true,
+          "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492"
+        },
+        {
+          "id": "billy",
+          "atlasMemory": false,
+          "review": false,
+          "blob": "56d675389853833cd1a699442d4c736a89f9d5b7"
+        },
+        {
+          "id": "jimmy",
+          "atlasMemory": true,
+          "review": false,
+          "blob": "c4c2cc732cead0ff3e0d19e5edcc5a2c76beefeb"
+        },
+        {
+          "id": "rosie",
+          "atlasMemory": false,
+          "review": false,
+          "blob": "aa03c53d091469775465bdd13e1b384e8bc4a8dc"
+        },
+        {
+          "id": "frankie",
+          "atlasMemory": false,
+          "review": false,
+          "blob": "04ea6769609b80ce8c3c3a8ea4ed332214fdcb1e"
+        },
+        {
+          "id": "live",
+          "atlasMemory": true,
+          "review": false,
+          "blob": "91cc7fb0aedab0a206dd3d61ef4633cd95dde518"
+        }
+      ],
+      "reference_files": {
+        "source": 104,
+        "test": 64
+      },
+      "main_workspace_packages": 34,
+      "atlas_workspace_packages": 15,
+      "snapshot_count": 1,
+      "snapshots": [
+        {
+          "path": "modules/atlas/OWN-SNAPSHOT.json",
+          "scope": "atlas-module",
+          "catalog": false,
+          "skill_count": 1,
+          "units": [
+            {
+              "id": "packages/genesis",
+              "declared": 3,
+              "matching": 3,
+              "regular_under_unit": 62,
+              "not_declared": 59
+            }
+          ]
+        }
+      ],
+      "source_term_counts": {
+        "atlas_context": 6,
+        "atlas_memory_recall": 4,
+        "atlas_memory_emit": 5,
+        "MaestroAtlasSourceV2": 12,
+        "MaestroAtlasToolV2": 3,
+        "MaestroAtlasHeaderV2": 2,
+        "MaestroAtlasRestoreV2": 2,
+        "AtlasKnowledge": 16,
+        "prepareWorkspaceOwn": 7,
+        "verifyHostContext": 8,
+        "readBoundHeader": 6,
+        "availableOwnUnits": 2,
+        "buildOwnExport": 6,
+        "atlasResume": 5,
+        "atlasContext": 3,
+        "atlasMemory": 18,
+        "atlasKnowledge": 0,
+        "OWN-SNAPSHOT.json": 23,
+        "TERRITORY-CATALOG.json": 17,
+        "atlas-genesis": 18
+      }
+    },
+    "callPaths": [
+      {
+        "term": "AtlasKnowledge",
+        "paths": [
+          "modules/maestro/coordination/src/v2/tools/atlas.ts",
+          "modules/maestro/coordination/src/v2/workflow/knowledge.ts",
+          "modules/relay/src/authoring/graph.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-workspace.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-library.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-primitives.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/review-workspace.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+          "packages/app-shell/src/v2-wire.ts",
+          "packages/app-shell/src/v2-wire/config.ts",
+          "packages/app-shell/src/v2-wire/relay.ts",
+          "packages/core/src/relay-workflow-binding.ts",
+          "packages/schema/src/atlas-knowledge.ts",
+          "packages/schema/src/relay-arm.ts",
+          "packages/schema/src/relay-sprint.ts"
+        ]
+      },
+      {
+        "term": "atlasContext",
+        "paths": [
+          "modules/maestro/coordination/src/v2/tools/atlas.ts",
+          "modules/maestro/coordination/src/v2/workflow/knowledge.ts",
+          "packages/app-shell/src/i18n/orchestra-chapters/atlas-activity.ts"
+        ]
+      },
+      {
+        "term": "atlasKnowledge",
+        "paths": []
+      },
+      {
+        "term": "atlas_context",
+        "paths": [
+          "modules/maestro/coordination/src/roster.ts",
+          "modules/maestro/coordination/src/v2/tools/atlas.ts",
+          "modules/maestro/coordination/src/v2/workflow/knowledge.ts",
+          "packages/app-shell/src/i18n/orchestra-chapters/atlas-ownership.ts",
+          "packages/core/src/research/seat-tools.ts",
+          "packages/core/src/review/seat-tools.ts"
+        ]
+      },
+      {
+        "term": "MaestroAtlasToolV2",
+        "paths": [
+          "modules/maestro/coordination/src/v2/seats.ts",
+          "modules/maestro/coordination/src/v2/tools/atlas.ts",
+          "modules/maestro/coordination/src/v2/workflow/knowledge.ts"
+        ]
+      },
+      {
+        "term": "atlasResume",
+        "paths": [
+          "modules/maestro/coordination/src/v2/atlas-restore.ts",
+          "modules/maestro/coordination/src/v2/governance.ts",
+          "modules/maestro/coordination/src/v2/governance/resume-admission.ts",
+          "packages/app-shell/src/i18n/orchestra-chapters/atlas-activity.ts",
+          "packages/schema/src/maestro-event.ts"
+        ]
+      },
+      {
+        "term": "prepareWorkspaceOwn",
+        "paths": [
+          "modules/atlas/boundary/script/split-surface-declarations.ts",
+          "modules/atlas/boundary/src/generated/surface-host.d.ts",
+          "modules/atlas/boundary/src/generated/surface.d.ts",
+          "modules/atlas/boundary/src/generated/surface.js",
+          "modules/atlas/packages/adapter-io/src/surface/index.ts",
+          "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts",
+          "packages/core/src/atlas-host.ts"
+        ]
+      }
+    ]
+  },
+  "density": {
+    "job_id": 147147656312,
+    "artifact_id": 16125694021,
+    "artifact_digest": "sha256:98c350ce07dca50ee15a34402f7d397faf7ec6d5ae5954e05b7145b003861979",
+    "summary": {
+      "status": "PASS_SYNTHETIC_NATIVE_OWN_DENSITY_NOT_AGENT_QUALIFICATION",
+      "pin": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "caps": {
+        "OWN_CAP": 1500,
+        "MANIFEST_CAP": 12,
+        "FINER_CAP": 16
+      },
+      "cases": [
+        {
+          "children": 0,
+          "shapeContents": 0,
+          "manifestPointers": 0,
+          "drillPointers": 0,
+          "omittedDrill": 0,
+          "manifestTruncated": false,
+          "hostBoundary": "READY",
+          "graphCoverage": "COMPLETE",
+          "maestroCompletePredicate": true,
+          "tokenEstimate": 23,
+          "renderedSkillBytes": 998
+        },
+        {
+          "children": 12,
+          "shapeContents": 12,
+          "manifestPointers": 12,
+          "drillPointers": 12,
+          "omittedDrill": 0,
+          "manifestTruncated": false,
+          "hostBoundary": "READY",
+          "graphCoverage": "COMPLETE",
+          "maestroCompletePredicate": true,
+          "tokenEstimate": 215,
+          "renderedSkillBytes": 4599
+        },
+        {
+          "children": 13,
+          "shapeContents": 13,
+          "manifestPointers": 12,
+          "drillPointers": 13,
+          "omittedDrill": 0,
+          "manifestTruncated": true,
+          "hostBoundary": "READY",
+          "graphCoverage": "COMPLETE",
+          "maestroCompletePredicate": false,
+          "tokenEstimate": 215,
+          "renderedSkillBytes": 4899
+        },
+        {
+          "children": 16,
+          "shapeContents": 16,
+          "manifestPointers": 12,
+          "drillPointers": 16,
+          "omittedDrill": 0,
+          "manifestTruncated": true,
+          "hostBoundary": "READY",
+          "graphCoverage": "COMPLETE",
+          "maestroCompletePredicate": false,
+          "tokenEstimate": 215,
+          "renderedSkillBytes": 5799
+        },
+        {
+          "children": 17,
+          "shapeContents": 17,
+          "manifestPointers": 12,
+          "drillPointers": 16,
+          "omittedDrill": 1,
+          "manifestTruncated": true,
+          "hostBoundary": "READY",
+          "graphCoverage": "COMPLETE",
+          "maestroCompletePredicate": false,
+          "tokenEstimate": 215,
+          "renderedSkillBytes": 5874
+        },
+        {
+          "children": 64,
+          "shapeContents": 64,
+          "manifestPointers": 12,
+          "drillPointers": 16,
+          "omittedDrill": 48,
+          "manifestTruncated": true,
+          "hostBoundary": "READY",
+          "graphCoverage": "COMPLETE",
+          "maestroCompletePredicate": false,
+          "tokenEstimate": 215,
+          "renderedSkillBytes": 9399
+        }
+      ],
+      "dense": {
+        "inputInvariants": 31,
+        "returned": 15,
+        "pullReachable": 16,
+        "estimated": 1423
+      },
+      "gotchaControl": {
+        "storedFreshness": "FRESH",
+        "invariantWithInjectedDriftOracle": "DRIFTED",
+        "liveGotchaOracleInvoked": false
+      },
+      "modelCalls": 0,
+      "productionChanged": false,
+      "synthetic": true
+    }
+  }
+}
