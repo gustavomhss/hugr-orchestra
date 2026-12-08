@@ -1,0 +1,46 @@
+name: Atlas native authoritative read repair (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-native-read-integrity.yml
+permissions:
+  contents: read
+concurrency:
+  group: atlas-native-read-integrity-isolated
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ca501903f286987d4d5a7ae71c8bade06bed3a8c
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+      - name: Install pinned Atlas dependencies
+        working-directory: modules/atlas
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare generated SCIP declarations
+        working-directory: modules/atlas
+        run: node scripts/fix-scip-types.mjs
+      - name: Typecheck adapter and dependencies
+        working-directory: modules/atlas
+        run: ./node_modules/.bin/tsc -b packages/adapter-io
+      - name: Run authoritative read regressions
+        working-directory: modules/atlas
+        run: |
+          ./node_modules/.bin/vitest run \
+            packages/adapter-io/test/surface-read-store.test.ts \
+            packages/adapter-io/test/surface-read-git.test.ts \
+            packages/adapter-io/test/surface-read-manifest.test.ts \
+            packages/adapter-io/test/surface-index.test.ts
+      - name: Record exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = ca501903f286987d4d5a7ae71c8bade06bed3a8c
+          git diff --exit-code
