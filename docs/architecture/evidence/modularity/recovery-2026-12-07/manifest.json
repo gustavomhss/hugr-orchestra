@@ -70,6 +70,16 @@
       "bytes": 1989
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-cold-workflow-rebind-root-review.json",
+      "sha256": "5da95764f5142d307781c81dda85be95b4f8b70bc3a7e7b4e7b2c6f04a4ea193",
+      "bytes": 1611
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-cold-workflow-rebind.json",
+      "sha256": "daafef8f0cbec5df621d62ee5bb7092ebd8facb4fd72a3f764dafda2aa0ac591",
+      "bytes": 3840
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-installed-base-rebind-source.json",
       "sha256": "f4e03f33e4d3d41e14a8170717e5bf7999c78f89e625cac1b4081530e7644099",
       "bytes": 2567
@@ -368,6 +378,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-shared-linux.json",
       "sha256": "afbaad500f8d52ca0ba69b91c93972d6292b502c5e8d3a7f2c1674798b16fa95",
       "bytes": 15529
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-ts5097-source-author-review.json",
+      "sha256": "9f2209db63013bda5e64e179cd5b98ca1834589da01b68e440c5cefe2abfdc5d",
+      "bytes": 11490
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-ts5097-source-root-review.json",
+      "sha256": "da6fb72693459ad881dcac3bccc4881a608a1df0c7cdcd5024892bbfb47d7ec3",
+      "bytes": 2432
     }
   ]
 }

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "kind": "toolkit-product-ts5097-recovery-source-review",
+  "status": "SOURCE_AUTHORED_STATICALLY_NOT_RUNTIME_QUALIFIED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": {
+    "commit": "6abfe2213ec734f860174075da3e924512a34cce",
+    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03"
+  },
+  "source": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "path": "modules/backend-toolkit/tsconfig.json",
+    "mode": "100644"
+  },
+  "authorization": {
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "companion": "f78d6e3ce656789357088a890fba7de1264db660",
+    "existingWriteSetEntry": "scope.writeSet[105]",
+    "frozenScope": "Minimal existing Bun workspace typecheck conventions; no private export/path alias bypass.",
+    "rootInstruction": "Fix the observed TS5097 using the minimal appropriate allowImportingTsExtensions option; preserve checks, selectors and deadlines.",
+    "newFreezeRequired": false,
+    "reason": "The tsconfig path and existing Bun typecheck conventions were already frozen; this adds one supported compiler option with existing noEmit=true and does not widen the include list or product surface."
+  },
+  "preservedFailure": {
+    "run": 47948027536,
+    "attempt": 1,
+    "job": 147078504954,
+    "head": "f864d3d7847092720d6ac207bc371917057e3a46",
+    "workflow": ".github/workflows/modular-toolkit-product-render.yml",
+    "conclusion": "failure",
+    "apiVerified": true,
+    "rootObservedDiagnostic": "packages/core/src/omni.ts(1,23): TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+    "rootObservedPassedStages": [
+      "frozen install",
+      "render fresh process 1",
+      "render fresh process 2",
+      "generator --check",
+      "skill-inventory --check",
+      "Core bun typecheck"
+    ],
+    "rootObservedFailedStage": "Backend Toolkit bun typecheck",
+    "diagnosticStreamsAdopted": false,
+    "b6Reader": {
+      "rootObserved": "PASS; four successful runs admitted, one original product test failure preserved; all five private caches removed",
+      "repeatRequired": false
+    },
+    "artifact": {
+      "id": 16117127217,
+      "zipSha256": "39250fbe0f4a1a26cee966a9b258e77c5382caa7ed428691c0c7e3a5f0f7e41d"
+    }
+  },
+  "change": {
+    "before": {
+      "blob": "b7f9c4742462262ff314dd5d4adb449e6a82871d",
+      "sha256": "5c6853cd7c114611797f48c296fbdef436254eff93c44b9f0472223eb61298cc",
+      "bytes": 380,
+      "mode": "100644",
+      "content": "{\n  \"$schema\": \"https://json.schemastore.org/tsconfig\",\n  \"compilerOptions\": {\n    \"target\": \"ESNext\",\n    \"module\": \"Preserve\",\n    \"moduleResolution\": \"Bundler\",\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"noEmit\": true,\n    \"resolveJsonModule\": true,\n    \"types\": [\n      \"bun\"\n    ]\n  },\n  \"include\": [\n    \"src/**/*.ts\",\n    \"script/**/*.ts\",\n    \"test/**/*.ts\"\n  ]\n}\n"
+    },
+    "after": {
+      "blob": "7adff76961e683a3d5ceffa12b2e04c2617c232e",
+      "sha256": "7e72da2ddfafd9ed4843871b5ba9448db19f1da0d8462bcaa5b078ea2f5d0d33",
+      "bytes": 420,
+      "mode": "100644",
+      "content": "{\n  \"$schema\": \"https://json.schemastore.org/tsconfig\",\n  \"compilerOptions\": {\n    \"target\": \"ESNext\",\n    \"module\": \"Preserve\",\n    \"moduleResolution\": \"Bundler\",\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"noEmit\": true,\n    \"allowImportingTsExtensions\": true,\n    \"resolveJsonModule\": true,\n    \"types\": [\n      \"bun\"\n    ]\n  },\n  \"include\": [\n    \"src/**/*.ts\",\n    \"script/**/*.ts\",\n    \"test/**/*.ts\"\n  ]\n}\n"
+    },
+    "substitution": {
+      "before": "    \"noEmit\": true,\n",
+      "after": "    \"noEmit\": true,\n    \"allowImportingTsExtensions\": true,\n"
+    },
+    "inverseExact": true,
+    "parsedJsonDeltaOnly": "compilerOptions.allowImportingTsExtensions = true",
+    "preservedOptions": [
+      "strict",
+      "skipLibCheck",
+      "noEmit",
+      "module",
+      "moduleResolution",
+      "resolveJsonModule",
+      "target",
+      "types"
+    ],
+    "preservedIncludeList": true,
+    "productTestsAndAssertionsUntouched": true
+  },
+  "cause": {
+    "package": "@orchestra/backend-toolkit",
+    "command": "bun typecheck",
+    "actualScript": "tsgo --noEmit",
+    "consumer": "packages/core/src/omni.ts:1",
+    "sourceStatement": "export * as Omni from \"./omni.ts\"",
+    "reason": "The new workspace uses explicit compilerOptions instead of extending the Bun preset. Bundler resolution and noEmit were present, but the supported TypeScript source-extension option was absent. This prevented typechecking an existing Core source import.",
+    "presetEvidenceLimit": "The primary preset body is pinned at the fetched Git blob; no claim is made that this main-branch body was read from the installed @tsconfig/bun 1.0.9 package."
+  },
+  "provenance": {
+    "inputCount": 117,
+    "inputPath": "modules/backend-toolkit/tsconfig.json",
+    "beforeInput": {
+      "path": "modules/backend-toolkit/tsconfig.json",
+      "mode": "100644",
+      "bytes": 380,
+      "sha256": "5c6853cd7c114611797f48c296fbdef436254eff93c44b9f0472223eb61298cc",
+      "blob": "b7f9c4742462262ff314dd5d4adb449e6a82871d"
+    },
+    "expectedCurrentSource": {
+      "blob": "7adff76961e683a3d5ceffa12b2e04c2617c232e",
+      "sha256": "7e72da2ddfafd9ed4843871b5ba9448db19f1da0d8462bcaa5b078ea2f5d0d33",
+      "bytes": 420,
+      "mode": "100644",
+      "content": "{\n  \"$schema\": \"https://json.schemastore.org/tsconfig\",\n  \"compilerOptions\": {\n    \"target\": \"ESNext\",\n    \"module\": \"Preserve\",\n    \"moduleResolution\": \"Bundler\",\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"noEmit\": true,\n    \"allowImportingTsExtensions\": true,\n    \"resolveJsonModule\": true,\n    \"types\": [\n      \"bun\"\n    ]\n  },\n  \"include\": [\n    \"src/**/*.ts\",\n    \"script/**/*.ts\",\n    \"test/**/*.ts\"\n  ]\n}\n"
+    },
+    "originalPublishedInputDigest": "24b27c964bfec6de25e69ba9522bfa4fc5c254cc489b8ecb8b8fd94b7c1b55d2",
+    "expectedDifferencesFromPublishedP32": [
+      "modules/backend-toolkit/script/generate.ts",
+      "modules/backend-toolkit/tsconfig.json"
+    ],
+    "generatedFilesAuthored": false,
+    "lockChanged": false,
+    "nextRun": "Fresh frozen install, two fresh real producer processes, generator and skill inventory --check, Core and Backend Toolkit bun typecheck; six-stream transport admitted only if the complete run passes. No B2 lock mutation or historical B6 reread."
+  },
+  "sourcePins": [
+    {
+      "path": "modules/backend-toolkit/tsconfig.json",
+      "blob": "b7f9c4742462262ff314dd5d4adb449e6a82871d",
+      "sha256": "5c6853cd7c114611797f48c296fbdef436254eff93c44b9f0472223eb61298cc",
+      "bytes": 380,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/tsconfig.json",
+      "blob": "636b03034ffbcd5ea02d8f1f7d450a7bb359a236",
+      "sha256": "dd131865c7f2df85b08afdbcf4b8bef3695febe658d56ee4c156e83b95cabc6a",
+      "bytes": 234,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/server/tsconfig.json",
+      "blob": "00ef12546856d35ca4772544f667a67dc0c53671",
+      "sha256": "8f18af40d4bf7be291dbc80b7156dac8d0567ac78fddb45284f5485780b84b20",
+      "bytes": 213,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/tsconfig.json",
+      "blob": "6aca2bc06666998ebbc6102fe9ba755948f2195a",
+      "sha256": "bf4c5e1ed3dcad8e2df8fdba6935239e69b309620ee7b3d3b8f204f9620a9586",
+      "bytes": 626,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/coordination/tsconfig.json",
+      "blob": "ebf498e9a70943d703288d28a71e1a4e59643498",
+      "sha256": "3df4325e492f669f48b2329b1f4a4d508afcde9db17807217bc4ac35b99524cf",
+      "bytes": 280,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+      "bytes": 630,
+      "mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+      "bytes": 6508,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/src/omni.ts",
+      "blob": "afbaf3773db113d294957e46b4aec298509dc6e7",
+      "sha256": "bee71ff96517f65192c5bc7b8cf5f295c797394328f8398ec7c7f5a998460dd9",
+      "bytes": 16209,
+      "mode": "100644"
+    }
+  ],
+  "primaryEvidence": [
+    {
+      "repository": "tsconfig/bases",
+      "ref": "main",
+      "path": "bases/bun.json",
+      "blob": "3ad54dc4fbb347a14bac51266c599d86a2defb74",
+      "sha256": "4a044c97ffc402e2261ff4ac58bbc3df263896ffd2b7e10a67e34d497d24a06f",
+      "bytes": 934,
+      "mode": "100644",
+      "url": "https://github.com/tsconfig/bases/blob/main/bases/bun.json",
+      "content": "{\n  // This is based on https://bun.com/docs/typescript#suggested-compileroptions\n  \"$schema\": \"https://www.schemastore.org/tsconfig\",\n  \"display\": \"Bun\",\n  \"docs\": \"https://bun.com/docs/typescript\",\n\n  \"compilerOptions\": {\n    // Environment setup & latest features\n    \"lib\": [\"ESNext\"],\n    \"target\": \"ESNext\",\n    \"types\": [\"bun\"],\n    \"module\": \"Preserve\",\n    \"moduleDetection\": \"force\",\n    \"jsx\": \"react-jsx\",\n    \"allowJs\": true,\n\n    // Bundler mode\n    \"moduleResolution\": \"bundler\",\n    \"allowImportingTsExtensions\": true,\n    \"verbatimModuleSyntax\": true,\n    \"noEmit\": true,\n\n    // Best practices\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"noFallthroughCasesInSwitch\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"noImplicitOverride\": true,\n\n    // Some stricter flags (disabled by default)\n    \"noUnusedLocals\": false,\n    \"noUnusedParameters\": false,\n    \"noPropertyAccessFromIndexSignature\": false\n  }\n}\n"
+    },
+    {
+      "repository": "microsoft/TypeScript-Website",
+      "ref": "v2",
+      "path": "packages/tsconfig-reference/copy/en/options/allowImportingTsExtensions.md",
+      "blob": "21bf900c7776651eaf38bd678fcc9ff052883a23",
+      "sha256": "37f02e1adf4b29385d6598a2b5693da3f00f516f246dbbbf458ce2cc13df0aa9",
+      "bytes": 579,
+      "mode": "100644",
+      "url": "https://github.com/microsoft/TypeScript-Website/blob/v2/packages/tsconfig-reference/copy/en/options/allowImportingTsExtensions.md",
+      "content": "---\ndisplay: \"Allow Importing TS Extensions\"\noneline: \"Allow imports to include TypeScript file extensions.\"\n---\n\n`--allowImportingTsExtensions` allows TypeScript files to import each other with a TypeScript-specific extension like `.ts`, `.mts`, or `.tsx`.\n\nThis flag is only allowed when `--noEmit` or `--emitDeclarationOnly` is enabled, since these import paths would not be resolvable at runtime in JavaScript output files.\nThe expectation here is that your resolver (e.g. your bundler, a runtime, or some other tool) is going to make these imports between `.ts` files work.\n"
+    }
+  ],
+  "verification": {
+    "sourceReadbackExact": true,
+    "sourceSinglePath": true,
+    "singleParent": true,
+    "singleOption": true,
+    "exactInverse": true,
+    "checksUnweakened": true,
+    "runtime": "NOT_RUN_AFTER_THIS_FIX",
+    "refsMoved": false,
+    "dispatchesMade": false
+  }
+}

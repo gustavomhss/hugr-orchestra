@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "status": "PASS_EXACT_SOURCE_REBIND_RUNTIME_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "date": "2026-12-07",
+  "reviewedCommit": "83b776f1112c51f6ba85cc668bfd9b843b20f2d6",
+  "tree": "fab4a3bcb62f3928918c0ccc33fc9b7159514066",
+  "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+  "path": ".github/workflows/modular-final-cold-linux.yml",
+  "source": {
+    "blob": "695cfb383d630c29e4ed961785800a4fcd786689",
+    "sha256": "88c81067987023217e5641785af77cf45057848946126fb2258e08b43c9db18e",
+    "bytes": 252151
+  },
+  "authorManifestBlob": "9da7c8e513c9c79f01390ce3d0ca3ac86806f0e0",
+  "priorIndependentReviewBlob": "b8a901f87eeebc728eac1da7b6033e5ca70ac161",
+  "checks": {
+    "wholeForwardAndInverseByteExact": true,
+    "literalSubstitutions": 8,
+    "fixedBaseSubstitutions": 4,
+    "correspondingMaterializedHelperDigestSubstitutions": 4,
+    "allFourIdentityBodiesReadAndHashVerified": true,
+    "helperBytes": 8768,
+    "helperSha256": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945",
+    "exactlySameHelperAsBothApprovedFreshCopies": true,
+    "singleParentSingleAddedWorkflow": true,
+    "everyOtherBytePreserved": true
+  },
+  "remaining": [
+    "Integrate both final workflow files only after current scoped source is stabilized.",
+    "Resolve legitimate protected-path approval consumption without weakening the complete guard.",
+    "Complete all scoped qualification and original canonical Nix evidence.",
+    "Fix exact final P/tree/base before the two reserved full Linux runs."
+  ],
+  "refsMoved": false,
+  "executionsLaunched": false
+}

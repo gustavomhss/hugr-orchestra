@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "kind": "exact final cold workflow base and derived helper digest rebind",
+  "date": "2026-12-07",
+  "status": "SOURCE_REVIEW_PENDING_RUNTIME_NOT_RUN",
+  "reviewCommit": "83b776f1112c51f6ba85cc668bfd9b843b20f2d6",
+  "tree": "fab4a3bcb62f3928918c0ccc33fc9b7159514066",
+  "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+  "path": ".github/workflows/modular-final-cold-linux.yml",
+  "mode": "100644",
+  "before": {
+    "blob": "0af73557b4db76ca514245dae892cb80768a569e",
+    "sha256": "9d2a0e3439a44bce002b9a239d26a9ddeda8a2b201a956ba78c64f49e4d72930",
+    "bytes": 252151,
+    "authorManifest": "2e04b57be44a3b6009a338683534c77bb434b569",
+    "independentRootReview": "b8a901f87eeebc728eac1da7b6033e5ca70ac161"
+  },
+  "after": {
+    "blob": "695cfb383d630c29e4ed961785800a4fcd786689",
+    "sha256": "88c81067987023217e5641785af77cf45057848946126fb2258e08b43c9db18e",
+    "bytes": 252151
+  },
+  "replacements": [
+    {
+      "from": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
+      "to": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "occurrences": 4,
+      "kind": "fixed base"
+    },
+    {
+      "from": "4bd219b98aefdc9c4746d147329b632e8c68464452c69d206adde6cc97c6cf44",
+      "to": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945",
+      "occurrences": 4,
+      "kind": "derived materialized identity checksum"
+    }
+  ],
+  "jsonLeafPaths": [
+    "jobs.admit.steps.2.run",
+    "jobs.nix.steps.2.run",
+    "jobs.plan.steps.5.run",
+    "jobs.aggregate.steps.2.run"
+  ],
+  "literalSubstitutions": 8,
+  "fullInverseByteExact": true,
+  "otherBytesChanged": false,
+  "reason": "The base change alters the identity helper bytes. Each original sha256sum -c gate must bind the changed helper; retaining the old checksum would reject all four materializations.",
+  "authorization": "Root authorized precisely the four base replacements plus their four derived checksum replacements after the checksum dependency was identified.",
+  "identityHelperCopies": [
+    {
+      "job": "admit",
+      "bytes": 8768,
+      "blob": "35a21c1cff8873801af29df16b88e03a01bb93df",
+      "sha256": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945"
+    },
+    {
+      "job": "nix",
+      "bytes": 8768,
+      "blob": "35a21c1cff8873801af29df16b88e03a01bb93df",
+      "sha256": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945"
+    },
+    {
+      "job": "plan",
+      "bytes": 8768,
+      "blob": "35a21c1cff8873801af29df16b88e03a01bb93df",
+      "sha256": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945"
+    },
+    {
+      "job": "aggregate",
+      "bytes": 8768,
+      "blob": "35a21c1cff8873801af29df16b88e03a01bb93df",
+      "sha256": "52450cf09d468ab0b1a9e3a329678d7918b1eab79f0b60fd3440026ce8529945"
+    }
+  ],
+  "sameIdentityBodyAsApprovedFreshRebind": true,
+  "unchanged": {
+    "canonicalCommands": true,
+    "canonicalPolicies": true,
+    "controlPins": true,
+    "allDeadlines": true,
+    "allTriggers": true,
+    "materializedChecksumGates": true,
+    "remainingHelperBodies": true,
+    "requiredLinuxLanes": true,
+    "originalNixEvidenceRequirement": true
+  },
+  "canonicalReview": {
+    "rootReview": "b8a901f87eeebc728eac1da7b6033e5ca70ac161",
+    "sourcePins": 46,
+    "helperBodies": 7,
+    "embeddedCopies": 22,
+    "canonicalRunBodies": 67
+  },
+  "readback": {
+    "bodyExact": true,
+    "singleParent": true,
+    "singleAddedWorkflow": true
+  },
+  "restrictions": [
+    "No refs or runs were created.",
+    "Subject to exact root rebind and integration review.",
+    "Protected-path guard approval must use a legitimate source-bound path; no policy, approval environment or simulated identity was changed by this rebind.",
+    "Final P/tree and required canonical Nix evidence remain to be fixed after all product/scoped work is complete."
+  ]
+}
