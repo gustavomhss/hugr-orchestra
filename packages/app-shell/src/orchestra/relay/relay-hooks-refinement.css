@@ -48,11 +48,14 @@
 .wf-lrow.hk .mx-grow > strong {
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.4;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-lrow.hk .mx-grow > small {
   max-inline-size: 66ch;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .wf-lrow.hk .wf-badges {
   align-self: start;
@@ -82,6 +85,7 @@
   margin: 0;
   line-height: 1.55;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .hk-state small.hk-stale {
   display: flex;
@@ -99,6 +103,7 @@
 }
 .hk-template-heading {
   margin-block-start: 36px;
+  min-inline-size: 0;
 }
 .wf-tpl-grid.hk-templates {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,6 +123,7 @@
   margin-block-start: 4px;
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.45;
+  font-family: var(--mx-emphasis);
 }
 .hk-templates .mx-mark {
   flex: none;
@@ -139,6 +145,8 @@
 .hk-empty > p {
   max-inline-size: 58ch;
   margin-inline: auto;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .hk-query-status {
@@ -153,6 +161,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
+  flex-wrap: wrap;
+  min-inline-size: 0;
 }
 .hk-query-status > .wf-ic {
   flex: none;
@@ -164,10 +174,11 @@
   overflow-wrap: anywhere;
 }
 .hk-query-status > .mx-btn {
-  flex: none;
+  flex: 0 1 auto;
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 .hk-query-status.mx-error {
   border-color: color-mix(in srgb, var(--mx-bad) 26%, transparent);
