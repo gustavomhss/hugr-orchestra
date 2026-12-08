@@ -1,0 +1,53 @@
+{
+  "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+  "version": "0.3.9",
+  "validationSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+  "declaredProducerRuns": {
+    "cli": 46485766942,
+    "desktop": 46486365294,
+    "qualification": 46486030106
+  },
+  "fullReceiptStructureValidated": true,
+  "selectedPayloadAssociations": [
+    {
+      "role": "cli-archive",
+      "receiptPath": "cli/orchestra-0.3.9-linux-x64-baseline.tar.gz"
+    },
+    {
+      "role": "cli-checksums",
+      "receiptPath": "cli/SHA256SUMS"
+    },
+    {
+      "role": "desktop-deb",
+      "receiptPath": "desktop/orchestra-desktop-linux-amd64.deb"
+    },
+    {
+      "role": "desktop-appimage",
+      "receiptPath": "desktop/orchestra-desktop-linux-x86_64.AppImage"
+    },
+    {
+      "role": "desktop-rpm",
+      "receiptPath": "desktop/orchestra-desktop-linux-x86_64.rpm"
+    },
+    {
+      "role": "desktop-checksums",
+      "receiptPath": "feed/SHA256SUMS"
+    }
+  ],
+  "cliChecksumRows": 8,
+  "desktopChecksumRows": 9,
+  "desktopChecksumNamespace": "feed/SHA256SUMS",
+  "modelsManifest": {
+    "schemaVersion": 1,
+    "sourceSha": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+    "version": "0.3.9",
+    "lockfileSha256": "4522ec2d7dd1927a3e81eaf2e9141469aa120a832563f65b855df4bf0211d5fc",
+    "bunVersion": "1.3.14",
+    "modelsSnapshotSha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766"
+  },
+  "modelsBytes": 6898484,
+  "modelProviders": 327,
+  "schemaSourcesReadAsData": true,
+  "productVerificationFunctionCalled": false,
+  "allPlatformPayloadsRequalified": false
+}

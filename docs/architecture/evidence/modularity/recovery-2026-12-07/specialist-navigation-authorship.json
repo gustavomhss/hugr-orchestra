@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "kind": "specialist-navigation-authorship",
+  "status": "SOURCE_AUTHORED_PENDING_POSTIMAGE_REVIEW_NOT_PUBLISHED",
+  "commit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+  "tree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+  "parent": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+  "freeze": {
+    "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+    "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "bytes": 445558,
+      "sha256": "f95d3c861d035823246f99eecf985c71a3b01bd8aac8ab2f91ba93f2810b2477",
+      "blob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+      "previousBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "onlyAppendBytes": 1841
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json",
+      "bytes": 5526,
+      "sha256": "78822142383cf5dd0d079dab107f2e927434cdb9030598e6999ebe61b9e28757",
+      "blob": "05ef0d5b914582d6f1a041215e2e0156e964198e"
+    },
+    "sourceWriters": 2,
+    "literalReplacements": 3,
+    "refCreated": false,
+    "productSourceAuthored": false,
+    "independentFreezeReview": "PENDING_FINAL_COMMIT_ID_BINDING",
+    "previousBareCommit": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+    "message": "docs(modularity): freeze specialist navigation corrections",
+    "correction": "Commit message only; exact tree and parent preserved. No existing ref was moved."
+  },
+  "independentFreezeReview": "13a0118db9985a624dffd9407faac411b97cbab5",
+  "changes": [
+    {
+      "path": "modules/specialists/archie/README.md",
+      "before": {
+        "path": "modules/specialists/archie/README.md",
+        "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+        "sha256": "5c6e97374ae4151f55a111792389d89edc99e32ccd9859351d4247fbaa6f8392",
+        "bytes": 1624,
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 1638,
+        "sha256": "29da165591d4a74cd212c374650981af20a0a34044dbe15537e2890835975fa2",
+        "blob": "9e55b649c24af106dbc9b359ec1c4cbaeaa3ef91",
+        "mode": "100644"
+      },
+      "literalChanges": [
+        {
+          "before": "`archie-work-package` and `archie-workflow`, each a tree of `SKILL.md` nodes. This is an asset module, not a published",
+          "after": "`archie-work-package`, `archie-workflow` and `archie-hook`, each a tree of `SKILL.md` nodes. This is an asset module, not a published",
+          "reason": "Name the fourth root already declared by the native seat.",
+          "beforeLine": 4,
+          "afterLineCount": 1,
+          "beforeLineCount": 1,
+          "byteDelta": 15
+        },
+        {
+          "before": "lists the three roots in `seat.skills`.",
+          "after": "lists the four roots in `seat.skills`.",
+          "reason": "Match the four existing seat entry roots.",
+          "beforeLine": 10,
+          "afterLineCount": 1,
+          "beforeLineCount": 1,
+          "byteDelta": -1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "before": {
+        "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+        "blob": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+        "sha256": "6065998706aa20e06a6ceb35bffe280cba2cc94e3547ece3f25913836bcaa481",
+        "bytes": 4449,
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 4414,
+        "sha256": "974069d625642becfbaace81a507e660ca1a320c7bb9373590ec8f3212372909",
+        "blob": "d83140875b930d8ce24e88abcc07e6a50b75898b",
+        "mode": "100644"
+      },
+      "literalChanges": [
+        {
+          "before": "- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the\n  shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its",
+          "after": "- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`), `lucy-lens` and\n  `lucy-audit`, plus the shared `team-stack`. The host scopes each review Session to its",
+          "reason": "Describe the shipped audit root as current while preserving the following scope and prompt guidance.",
+          "beforeLine": 49,
+          "afterLineCount": 2,
+          "beforeLineCount": 2,
+          "byteDelta": -35
+        }
+      ],
+      "wholeInverseExact": true
+    }
+  ],
+  "sourceWriters": 2,
+  "literalChanges": 3,
+  "allOtherProductFilesUnchanged": true,
+  "productExecution": false,
+  "testsRequiredForThisDocumentationCorrection": false,
+  "workingRefStillHeldAt": "35797b320201efbb64230f08e948b61a736e0a21"
+}

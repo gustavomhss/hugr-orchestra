@@ -1,5 +1,5 @@
 {
-  "sha": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+  "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
   "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
   "parent": "35797b320201efbb64230f08e948b61a736e0a21",
   "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
@@ -21,5 +21,8 @@
   "literalReplacements": 3,
   "refCreated": false,
   "productSourceAuthored": false,
-  "independentFreezeReview": "PENDING"
+  "independentFreezeReview": "PENDING_FINAL_COMMIT_ID_BINDING",
+  "previousBareCommit": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+  "message": "docs(modularity): freeze specialist navigation corrections",
+  "correction": "Commit message only; exact tree and parent preserved. No existing ref was moved."
 }

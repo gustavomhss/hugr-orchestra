@@ -336,6 +336,71 @@
       "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-cli-checksums.original",
+      "bytes": 852,
+      "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-cli-delivered-identity.json",
+      "bytes": 511,
+      "sha256": "62834706e9fe4cbd39d5edc6a54ac808516943666e09d5ebd66ee702a498500d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-cli-models-manifest.public.json",
+      "bytes": 709,
+      "sha256": "547e1f534fc63c31645cd8bffa5c4752e3efb6f65d51541f431d7d4bd872694a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-cli-validation.public.json",
+      "bytes": 7633,
+      "sha256": "1772bf5262fc2a0406423e99ae025b4858d6f4818ed8f8bcdaaf4ff84cd41833"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-desktop-checksums.original",
+      "bytes": 889,
+      "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-desktop-models-manifest.public.json",
+      "bytes": 713,
+      "sha256": "fc055d28eb339a134ad54e69b449395763f4687ea5077d9deab62252a4fc2a16"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-desktop-validation.public.json",
+      "bytes": 7637,
+      "sha256": "554e5ecdb33054fd6313c64733e8aada0de0777cd1b63b9bf3f881649a5866c0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-envelope.json",
+      "bytes": 13059,
+      "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-inspection-receipt.public.json",
+      "bytes": 24875,
+      "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-original-public-metadata.json",
+      "bytes": 6015,
+      "sha256": "a6ffbca0c24e570227b63346917c066cbea84767e55aa6c36e735c23a6f0d88a"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-original-schema-associations.json",
+      "bytes": 1607,
+      "sha256": "7749e639b56ab321e8002c8fb9f6f820c04e8589c37efa6d3d579ce83cafa4c0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-runtime-root-review.json",
+      "bytes": 9450,
+      "sha256": "d074905457aa54140044eb8e2bf8713e1799d09ff3a13b33834a142afdca69ea"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-second-twelve-asset-measurements.json",
+      "bytes": 4725,
+      "sha256": "66eccc67bc194405dfa15d00f2a31a09907a0cc07f02c97853fdc17d8c6c0b66"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preload-cache-template.workflow.json",
       "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
       "bytes": 47041
@@ -439,6 +504,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
       "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
       "bytes": 2795
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-specialist-navigation-freeze.json",
+      "bytes": 47347,
+      "sha256": "77e078e03c4b1f6e490807fd1432d3d9f7181b06f476ee9dae78275e648eed9f"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b6-reader-cd8bac62.json",
@@ -586,9 +656,14 @@
       "bytes": 13182
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/specialist-navigation-authorship.json",
+      "bytes": 4828,
+      "sha256": "f539c614103d7b3cc6f8cc86ac55a81487098b37b7543d3ce6e84ebfdb0adea4"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/specialist-navigation-freeze.json",
-      "bytes": 982,
-      "sha256": "acca5ea0153423209554c0ec75097671bcb786eae5328b326cd6bd8868dba9c7"
+      "bytes": 1249,
+      "sha256": "198d978bef2cd3383f5f6536e08986cbe2157a40fce29216cff1892d2bf65a7a"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/specialist-navigation-proposal.json",
@@ -612,8 +687,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 42547,
-      "sha256": "73733813eb69adbd183e6445dc71d68ac239586d66df9bd6c4bf8c1c9976b6d8"
+      "bytes": 44488,
+      "sha256": "63fd41cdcca610a95d24615c618ea161cc5d34d3de354c000accd6e714621f39"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
@@ -744,6 +819,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-root-review.json",
       "sha256": "f8eaa1e6b965323f2d28183329d7719e25759befe4aabde610d34ba7c94001d5",
       "bytes": 3292
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-launch.json",
+      "bytes": 699,
+      "sha256": "0e3909d1cce8accdb3b72a38db2017970154e910dc0a9105c9ba826cbb6eef8b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-reconciled-root-admission.json",

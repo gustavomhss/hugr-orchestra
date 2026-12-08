@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "kind": "predecessor-second-runtime-root-review",
+  "status": "FAILED_INDEPENDENT_DATA_READER",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "repositoryId": 1405035578,
+    "q": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "qTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+    "p": "35797b320201efbb64230f08e948b61a736e0a21",
+    "pTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "ref": "refs/heads/modular-predecessor-recheck",
+    "event": "push",
+    "eventAfter": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "run": 47975204553,
+    "attempt": 1,
+    "job": "inspect",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "workflowSha": "734891a9722d05bc49fd72183342f2cca6695f5e"
+  },
+  "run": 47975204553,
+  "job": 147170804787,
+  "attempt": 1,
+  "conclusion": "failure",
+  "artifact": {
+    "available": true,
+    "name": "predecessor-inspection-47975204553-1",
+    "id": 16130855422,
+    "sha256": "197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553/artifacts/16130855422",
+    "authority": "Actual actions/upload-artifact step outputs",
+    "primary": true,
+    "entireArtifactExportedInLog": false
+  },
+  "sourceAdmissionComplete": true,
+  "collectorCorrectionObserved": {
+    "gitHeadOutputCaptured": true,
+    "sourceIdentityValidated": true,
+    "trackedCheckoutComparedTwice": true
+  },
+  "publicTransport": {
+    "frames": 20,
+    "wireBytes": 99198,
+    "streams": 12,
+    "includedMembers": 11,
+    "payloadBytes": 56166,
+    "allChunkAndWholeBodyHashesVerified": true,
+    "strictBase64AndUtf8": true,
+    "orderedSlotsAndSchemaPoliciesVerified": true,
+    "projectionsBoundToOriginalDescriptors": true,
+    "completeDeclaredSubsetVerified": true,
+    "completeOriginalArtifactRead": false,
+    "files": [
+      {
+        "slot": "envelope",
+        "sourcePath": null,
+        "transportName": "envelope.json",
+        "evidenceName": "preflight-second-envelope.json",
+        "bytes": 13059,
+        "sha256": "a9d789b821d46af04c8bff73fec43fa0fa37fe310de4eacdae95d9c9dd1f5747",
+        "gitBlob": "6801d0d8b3f6dd35a6419465905cefe08e918788",
+        "completeOriginal": false
+      },
+      {
+        "slot": 0,
+        "sourcePath": "inspection-receipt.json",
+        "transportName": "inspection-receipt.public.json",
+        "evidenceName": "preflight-second-inspection-receipt.public.json",
+        "bytes": 24875,
+        "sha256": "a0fdb2fddc9bcddb76fdc97af1d33a833c0a579cfa4ab3abd26a64ab7248f343",
+        "gitBlob": "0464fc5013902e3a09cde97ce3a222a6b65edf8c",
+        "completeOriginal": false
+      },
+      {
+        "slot": 1,
+        "sourcePath": "original-schema-associations.json",
+        "transportName": "original-schema-associations.json",
+        "evidenceName": "preflight-second-original-schema-associations.json",
+        "bytes": 1607,
+        "sha256": "7749e639b56ab321e8002c8fb9f6f820c04e8589c37efa6d3d579ce83cafa4c0",
+        "gitBlob": "a3a2f665bd31755aebd163a22f250994b1df42d7",
+        "completeOriginal": true
+      },
+      {
+        "slot": 2,
+        "sourcePath": "cli-delivered-identity.json",
+        "transportName": "cli-delivered-identity.json",
+        "evidenceName": "preflight-second-cli-delivered-identity.json",
+        "bytes": 511,
+        "sha256": "62834706e9fe4cbd39d5edc6a54ac808516943666e09d5ebd66ee702a498500d",
+        "gitBlob": "3711e285c6318392e8baece146c65cadd0e86b53",
+        "completeOriginal": true
+      },
+      {
+        "slot": 7,
+        "sourcePath": "twelve-asset-measurements.json",
+        "transportName": "twelve-asset-measurements.json",
+        "evidenceName": "preflight-second-twelve-asset-measurements.json",
+        "bytes": 4725,
+        "sha256": "66eccc67bc194405dfa15d00f2a31a09907a0cc07f02c97853fdc17d8c6c0b66",
+        "gitBlob": "24394b9bd9c1dd56caf4676c800574d434ae07aa",
+        "completeOriginal": true
+      },
+      {
+        "slot": 8,
+        "sourcePath": "original-public-metadata.json",
+        "transportName": "original-public-metadata.json",
+        "evidenceName": "preflight-second-original-public-metadata.json",
+        "bytes": 6015,
+        "sha256": "a6ffbca0c24e570227b63346917c066cbea84767e55aa6c36e735c23a6f0d88a",
+        "gitBlob": "bf5af9f4603efeee8fafefac14716417de4f093b",
+        "completeOriginal": true
+      },
+      {
+        "slot": 9,
+        "sourcePath": "original-public/cli-validation.original",
+        "transportName": "cli-validation.public.json",
+        "evidenceName": "preflight-second-cli-validation.public.json",
+        "bytes": 7633,
+        "sha256": "1772bf5262fc2a0406423e99ae025b4858d6f4818ed8f8bcdaaf4ff84cd41833",
+        "gitBlob": "965946b842afd0977908ac69922471c65ca04070",
+        "completeOriginal": false
+      },
+      {
+        "slot": 10,
+        "sourcePath": "original-public/desktop-validation.original",
+        "transportName": "desktop-validation.public.json",
+        "evidenceName": "preflight-second-desktop-validation.public.json",
+        "bytes": 7637,
+        "sha256": "554e5ecdb33054fd6313c64733e8aada0de0777cd1b63b9bf3f881649a5866c0",
+        "gitBlob": "b44d697ba4723bdcebb49787fcc7bcf0beda06d0",
+        "completeOriginal": false
+      },
+      {
+        "slot": 11,
+        "sourcePath": "original-public/cli-models-manifest.original",
+        "transportName": "cli-models-manifest.public.json",
+        "evidenceName": "preflight-second-cli-models-manifest.public.json",
+        "bytes": 709,
+        "sha256": "547e1f534fc63c31645cd8bffa5c4752e3efb6f65d51541f431d7d4bd872694a",
+        "gitBlob": "4526e3e453c767af27ea9aba28769bb397862dd3",
+        "completeOriginal": false
+      },
+      {
+        "slot": 12,
+        "sourcePath": "original-public/desktop-models-manifest.original",
+        "transportName": "desktop-models-manifest.public.json",
+        "evidenceName": "preflight-second-desktop-models-manifest.public.json",
+        "bytes": 713,
+        "sha256": "fc055d28eb339a134ad54e69b449395763f4687ea5077d9deab62252a4fc2a16",
+        "gitBlob": "cdabd87d5c0f892184cccc2adbf13d3852e50d99",
+        "completeOriginal": false
+      },
+      {
+        "slot": 13,
+        "sourcePath": "original-public/cli-checksums.original",
+        "transportName": "cli-checksums.original",
+        "evidenceName": "preflight-second-cli-checksums.original",
+        "bytes": 852,
+        "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+        "gitBlob": "53aa2fa4b4ca23e1373677f0ec79738bd4202963",
+        "completeOriginal": true
+      },
+      {
+        "slot": 14,
+        "sourcePath": "original-public/desktop-checksums.original",
+        "transportName": "desktop-checksums.original",
+        "evidenceName": "preflight-second-desktop-checksums.original",
+        "bytes": 889,
+        "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+        "gitBlob": "36183ce6fd87109c93845fb3de8550d6d6a0d6af",
+        "completeOriginal": true
+      }
+    ]
+  },
+  "acquisition": {
+    "assets": 12,
+    "bytes": 1076682462,
+    "elapsedMs": 47564,
+    "limitMs": 720000,
+    "everyOriginalFrozenAssetIdentityMatched": true
+  },
+  "firstFailure": {
+    "code": "READER_COMMAND_FAILED",
+    "phase": "independent-data-readers",
+    "time": "2026-12-08T03:02:43.832Z"
+  },
+  "failedCommands": [
+    {
+      "number": 32,
+      "executable": "/usr/bin/python3",
+      "phase": "independent-data-readers",
+      "started": 1796698963796,
+      "individualLimitMs": 60000,
+      "exited": true,
+      "exitCode": 1,
+      "expectedExitCode": 0,
+      "signal": null,
+      "elapsedMs": 36,
+      "stdoutBytes": 0,
+      "stderrBytes": 98,
+      "gone": true,
+      "stderrDiagnosticTruncated": false
+    }
+  ],
+  "failureCallSite": "Python archive reader for role debian-outer, before inner control/data archives.",
+  "stderrContentRead": false,
+  "formatSections": {
+    "schemas": true,
+    "cli": true,
+    "debian": false,
+    "rpm": false,
+    "appimage": false
+  },
+  "cleanup": {
+    "complete": true,
+    "attempts": [
+      {
+        "started": "2026-12-08T03:02:43.834Z",
+        "finished": "2026-12-08T03:02:47.351Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 6757,
+        "readerDeadlineExceeded": false
+      },
+      {
+        "started": "2026-12-08T03:02:47.410Z",
+        "finished": "2026-12-08T03:02:50.624Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 10030,
+        "readerDeadlineExceeded": false
+      }
+    ],
+    "readersIncludingCleanupMs": 10030,
+    "jobCleanupStepFailurePreservesOriginalFailure": true
+  },
+  "sourceProductExecuted": false,
+  "assetsExecuted": false,
+  "launcher": "UNRESOLVED_ORIGINAL_NOT_TRANSPORTED",
+  "supportsLifecyclePair": "UNRATIFIED",
+  "rawJobLogPublished": false,
+  "rawJobLogHashed": false,
+  "diagnosticNext": "Read the already uploaded exact small original receipt in a separately reviewed Linux Actions evidence-only task; do not infer stderr content or repeat original asset acquisition."
+}

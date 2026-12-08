@@ -858,7 +858,7 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "CORRECTED_INSPECTION_LAUNCHED",
+    "status": "SECOND_RUNTIME_FAILED_READER_DIAGNOSTIC_PENDING",
     "candidate": "734891a9722d05bc49fd72183342f2cca6695f5e",
     "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
     "parent": "35797b320201efbb64230f08e948b61a736e0a21",
@@ -870,10 +870,10 @@
     "rootAdmissionFile": "preflight-reconciled-root-admission.json",
     "publicTransportSchema": "cf521c16b00d413252434d1a9d88cd450231975c",
     "run": 47975204553,
-    "job": null,
+    "job": 147170804787,
     "attempt": 1,
-    "runtime": "queued",
-    "assetsRead": false,
+    "runtime": "completed",
+    "assetsRead": true,
     "assetsExecuted": false,
     "fullDataLifecycleRatified": false,
     "previousFailure": {
@@ -907,10 +907,37 @@
       "rootReview": "f6e38b4cf00575db8e03467c90b59f7ce670e4e7",
       "independentReview": "56c76f3316b41d91cc0f661ac224a831deae587b"
     },
-    "conclusion": null,
+    "conclusion": "failure",
     "actualHead": "734891a9722d05bc49fd72183342f2cca6695f5e",
     "actionsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553",
-    "referenceCreated": true
+    "referenceCreated": true,
+    "firstFailure": {
+      "code": "READER_COMMAND_FAILED",
+      "phase": "independent-data-readers",
+      "time": "2026-12-08T03:02:43.832Z"
+    },
+    "sourceAdmissionComplete": true,
+    "verifiedAssetCount": 12,
+    "acquiredBytes": 1076682462,
+    "formatSections": {
+      "schemas": true,
+      "cli": true,
+      "debian": false,
+      "rpm": false,
+      "appimage": false
+    },
+    "cleanupComplete": true,
+    "rootRuntimeFile": "preflight-second-runtime-root-review.json",
+    "artifact": {
+      "available": true,
+      "name": "predecessor-inspection-47975204553-1",
+      "id": 16130855422,
+      "sha256": "197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47975204553/artifacts/16130855422",
+      "authority": "Actual actions/upload-artifact step outputs",
+      "primary": true,
+      "entireArtifactExportedInLog": false
+    }
   },
   "finalWorkflowCurrentSources": {
     "fresh": {
@@ -956,7 +983,7 @@
     "actualRef": "refs/heads/modular-toolkit-shared"
   },
   "operationalControls": {
-    "status": "SOURCE_APPROVED_RECONCILED_LINUX_OPERATIONAL_READY",
+    "status": "OPERATIONAL_QUALIFICATION_RUNNING",
     "product": "35797b320201efbb64230f08e948b61a736e0a21",
     "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
     "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
@@ -967,14 +994,29 @@
     "independentReview": "aff53f5307c1942beb1e22e89cde7b9ae35465f8",
     "sourceChecks": 303,
     "rootAdmissionFile": "toolkit-operational-reconciled-root-admission.json",
-    "refCreated": false,
-    "runtime": "NOT_RUN",
-    "workingRefMustRemain": "35797b320201efbb64230f08e948b61a736e0a21"
+    "refCreated": true,
+    "runtime": "in_progress",
+    "workingRefMustRemain": "35797b320201efbb64230f08e948b61a736e0a21",
+    "run": 47976737119,
+    "attempt": 1,
+    "job": 147175840812,
+    "actionsUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47976737119",
+    "observedFailedSteps": [
+      {
+        "number": 36,
+        "name": "Read actual B5-B7 and B8 canonical controls"
+      },
+      {
+        "number": 37,
+        "name": "B9 scoped graphs and readers plus complete canonical guard"
+      }
+    ],
+    "noIntegralResultYet": true
   },
   "specialistNavigation": {
-    "status": "FROZEN_SOURCE_REVIEW_PENDING_AUTHORED_CORRECTION_NOT_STARTED",
+    "status": "SOURCE_CORRECTIONS_AUTHORED_PENDING_POSTIMAGE_REVIEW_NOT_PUBLISHED",
     "freeze": {
-      "sha": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+      "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
       "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
       "parent": "35797b320201efbb64230f08e948b61a736e0a21",
       "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
@@ -996,8 +1038,16 @@
       "literalReplacements": 3,
       "refCreated": false,
       "productSourceAuthored": false,
-      "independentFreezeReview": "PENDING"
+      "independentFreezeReview": "PENDING_FINAL_COMMIT_ID_BINDING",
+      "previousBareCommit": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+      "message": "docs(modularity): freeze specialist navigation corrections",
+      "correction": "Commit message only; exact tree and parent preserved. No existing ref was moved."
     },
+    "independentFreezeReview": "13a0118db9985a624dffd9407faac411b97cbab5",
+    "sourceCommit": "ef2470a347dea207ef2ce44b966573d8595435c1",
+    "sourceTree": "dbced0850ca83f045d3c46da737afb8fcbdc9bde",
+    "sourceWriters": 2,
+    "literalChanges": 3,
     "workingRefMoved": false
   }
 }

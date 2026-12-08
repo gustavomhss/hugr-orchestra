@@ -1,0 +1,18 @@
+{
+  "branch": "modular-toolkit-controls",
+  "qualification": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+  "product": "35797b320201efbb64230f08e948b61a736e0a21",
+  "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+  "admissionEvidence": "8efa3b53864a6dd4f1a81d7ec688e3f0768385e9",
+  "actualRef": "refs/heads/modular-toolkit-controls",
+  "workingRefHeld": true,
+  "refCreated": true,
+  "force": false,
+  "run": 47976737119,
+  "attempt": 1,
+  "job": 147175840812,
+  "status": "in_progress",
+  "actualHead": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+  "workflow": ".github/workflows/modular-toolkit-controls.yml",
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47976737119"
+}

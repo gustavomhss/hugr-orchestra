@@ -1,0 +1,152 @@
+{
+  "elapsedMs": 47564,
+  "limitMs": 720000,
+  "assets": [
+    {
+      "role": "cli-archive",
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "assetId": 814150447,
+      "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+      "bytes": 127246875,
+      "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "cli-checksums",
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "assetId": 814150827,
+      "name": "SHA256SUMS",
+      "bytes": 852,
+      "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "cli-validation",
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "assetId": 814150913,
+      "name": "VALIDATION.json",
+      "bytes": 85725,
+      "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "cli-models",
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "assetId": 814150928,
+      "name": "models-api.json",
+      "bytes": 6898484,
+      "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "cli-models-manifest",
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "assetId": 814150946,
+      "name": "models-inputs.json",
+      "bytes": 314,
+      "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-deb",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814151442,
+      "name": "orchestra-desktop-linux-amd64.deb",
+      "bytes": 294917192,
+      "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-appimage",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814151450,
+      "name": "orchestra-desktop-linux-x86_64.AppImage",
+      "bytes": 381703227,
+      "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-rpm",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814151446,
+      "name": "orchestra-desktop-linux-x86_64.rpm",
+      "bytes": 258844381,
+      "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-checksums",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814153736,
+      "name": "SHA256SUMS",
+      "bytes": 889,
+      "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-validation",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814153772,
+      "name": "VALIDATION.json",
+      "bytes": 85725,
+      "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-models",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814153824,
+      "name": "models-api.json",
+      "bytes": 6898484,
+      "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    },
+    {
+      "role": "desktop-models-manifest",
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "assetId": 814153935,
+      "name": "models-inputs.json",
+      "bytes": 314,
+      "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+      "redirects": 1,
+      "authorizationRestrictedToApi": true,
+      "originalPayloadExecuted": false
+    }
+  ],
+  "totalBytes": 1076682462,
+  "wholeDeadlineNotReset": true
+}

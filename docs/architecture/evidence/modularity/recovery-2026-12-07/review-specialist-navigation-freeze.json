@@ -1,0 +1,869 @@
+{
+  "format": 1,
+  "status": "APPROVED_EXACT_BOUNDED_FREEZE_BEFORE_SOURCE_AUTHORSHIP",
+  "kind": "independent-specialist-navigation-freeze-review",
+  "reviewer": "/root/finish_qualification",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+  },
+  "reviewedFreeze": {
+    "commit": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+    "tree": "3f7379f3684b9055012d2a5be193df6e856d408b",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "before": {
+        "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+        "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+        "bytes": 443717
+      },
+      "after": {
+        "blob": "b5a1f61a153fe142aed2af8a5b26831e931f94a6",
+        "sha256": "f95d3c861d035823246f99eecf985c71a3b01bd8aac8ab2f91ba93f2810b2477",
+        "bytes": 445558
+      },
+      "prefixExact": true,
+      "appendBytes": 1841,
+      "inverseExact": true
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json",
+      "blob": "05ef0d5b914582d6f1a041215e2e0156e964198e",
+      "sha256": "78822142383cf5dd0d079dab107f2e927434cdb9030598e6999ebe61b9e28757",
+      "bytes": 5526
+    },
+    "compare": {
+      "repository_full_name": "gustavomhss/hugr-orchestra",
+      "base": "35797b320201efbb64230f08e948b61a736e0a21",
+      "head": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "too_large": null,
+      "base_commit": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/35797b320201efbb64230f08e948b61a736e0a21",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+      },
+      "merge_base_commit": {
+        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/35797b320201efbb64230f08e948b61a736e0a21",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+      },
+      "files": [
+        {
+          "filename": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json",
+          "status": "added",
+          "additions": 129,
+          "deletions": 0,
+          "changes": 129,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/architecture/modularity-contracts.md",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "previous_filename": null
+        }
+      ]
+    },
+    "supersedesMetadataOnly": "516e837d914bd820cae8f2e4cd98999e354d6e12",
+    "message": "docs(modularity): freeze specialist navigation corrections",
+    "actualCommit": {
+      "sha": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "node_id": "C_kwDOU78kOtoAKGU5MWM0MWYxOTVlMjdmMzYzMDNlMThhNmRkMGQ4YWFjZjBmMzBiM2I",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T03:04:05Z"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com",
+        "date": "2026-12-08T03:04:05Z"
+      },
+      "tree": {
+        "sha": "3f7379f3684b9055012d2a5be193df6e856d408b",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/3f7379f3684b9055012d2a5be193df6e856d408b"
+      },
+      "message": "docs(modularity): freeze specialist navigation corrections",
+      "parents": [
+        {
+          "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/35797b320201efbb64230f08e948b61a736e0a21",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/35797b320201efbb64230f08e948b61a736e0a21"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "compareReuseBasis": "The direct parent and full tree are identical to the independently compared516e candidate. This replacement changes commit metadata only."
+  },
+  "originalProposal": {
+    "blob": "9e496018f7cbdf441f8369356416b0dfeadc3581",
+    "sha256": "69401e092796fe2106a1e87044319e10697c2d58e39b9832618c65034b79114f",
+    "bytes": 5084,
+    "unchanged": [
+      "format",
+      "scope",
+      "writers",
+      "findingBasis",
+      "requiredBeforeAuthorship",
+      "qualification",
+      "limits"
+    ],
+    "changedOnly": [
+      "status",
+      "source",
+      "freezeAuthority"
+    ]
+  },
+  "findings": [],
+  "resolvedOrPendingMetadata": [
+    {
+      "id": "CONVENTIONAL_COMMIT_MESSAGE",
+      "status": "RESOLVED_METADATA_ONLY",
+      "authority": {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+      },
+      "before": "Freeze two specialist navigation corrections before source authorship",
+      "required": "Conventional type(scope): summary; preserve the same reviewed tree and sole parent.",
+      "sourceChangeRequired": false,
+      "replacementCommit": "e91c41f195e27f36303e18a6dd0d8aacf0f30b3b",
+      "after": "docs(modularity): freeze specialist navigation corrections"
+    }
+  ],
+  "assessment": [
+    "Both complete navigation preimages and the four unchanged supporting bodies were independently read and rehashed at the exact current product commit.",
+    "The Archie seat already declares four entry roots, including archie-hook; the hook skill root exists in the same source tree. Its README still names three roots.",
+    "The Lucy seat already declares lucy-review, lucy-lens, lucy-audit and the shared team-stack; the audit root exists. The maintenance paragraph still describes audit as a future phase.",
+    "The three old literal strings occur exactly once, at the stated lines, with the stated line and byte deltas. No postimage was authored or applied by this reviewer.",
+    "The central amendment preserves all443717 original bytes and appends1841 bytes. Removing exactly that suffix reconstructs the full preimage.",
+    "The companion retains the original proposal's exact two writers, three replacement strings and normative limits. Only ratification identity/status metadata changes.",
+    "The scope and prompt guidance following Lucy's obsolete prediction are explicitly preserved. No runtime grant, seat definition, skill payload, generated output, lock or test policy is changed.",
+    "Source authorship requires publication of this bounded freeze and postimages require a separate independent review. Integration remains isolated until the current operational publication checks finish.",
+    "This navigation correction closes no history census, external recovery, protected-path review, real human exercise or final Linux gate."
+  ],
+  "authorityInterpretation": {
+    "proposalAloneAuthorizesProductWrites": false,
+    "centralFreezeIntendedToAuthorizeOnlyTwoWritersAfterPublication": true,
+    "actualSourceAuthorshipNotReviewed": true,
+    "sourceReviewStillRequired": true,
+    "testsRequiredForThisStaticNavigationCorrection": false,
+    "heavyMatrixRequired": false
+  },
+  "sources": [
+    {
+      "path": "modules/specialists/archie/README.md",
+      "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+      "sha256": "5c6e97374ae4151f55a111792389d89edc99e32ccd9859351d4247fbaa6f8392",
+      "bytes": 1624,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/archie.ts",
+      "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+      "sha256": "f97d80a5651821e8153a836984f0026fb3d6ea7b05920ac4be3fc3f2a6cf21c0",
+      "bytes": 1584,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "blob": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8",
+      "sha256": "1c596a3254f394e11a5ef78788bae856c718f7a9f9c3d17a30c28d2e71b19f91",
+      "bytes": 3710,
+      "mode": "100644"
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "blob": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+      "sha256": "6065998706aa20e06a6ceb35bffe280cba2cc94e3547ece3f25913836bcaa481",
+      "bytes": 4449,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/lucy.ts",
+      "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+      "sha256": "c158b857b46abe225495d80919b2ba93a04004099ea03c478ba225c95ede8790",
+      "bytes": 1138,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "blob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+      "sha256": "d2d42c5a1ece5c9990ac76e720aafceecfd7dae16b59acc605dab0e95ea033c7",
+      "bytes": 525,
+      "mode": "100644"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "modules/specialists/archie/README.md",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+      "mode": "100644",
+      "bytes": 1624,
+      "chain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": "modules",
+          "entry": {
+            "path": "modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "path": "modules/specialists",
+          "entry": {
+            "path": "specialists",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eb282736d76553f44adab702fa0ddd486bb478f8",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/eb282736d76553f44adab702fa0ddd486bb478f8"
+          }
+        },
+        {
+          "tree": "eb282736d76553f44adab702fa0ddd486bb478f8",
+          "path": "modules/specialists/archie",
+          "entry": {
+            "path": "archie",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ad39aaf5a0228838d2895823fd203609071ac9d0",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/ad39aaf5a0228838d2895823fd203609071ac9d0"
+          }
+        },
+        {
+          "tree": "ad39aaf5a0228838d2895823fd203609071ac9d0",
+          "path": "modules/specialists/archie/README.md",
+          "entry": {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4927238a31339a604a0f2360b5957f4f602f89ed",
+            "size": 1624,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4927238a31339a604a0f2360b5957f4f602f89ed"
+          }
+        }
+      ]
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "blob": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+      "mode": "100644",
+      "bytes": 4449,
+      "chain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": ".orchestra",
+          "entry": {
+            "path": ".orchestra",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a6af3b595ed0a5b4193b0c06c7a5d52875449888",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/a6af3b595ed0a5b4193b0c06c7a5d52875449888"
+          }
+        },
+        {
+          "tree": "a6af3b595ed0a5b4193b0c06c7a5d52875449888",
+          "path": ".orchestra/skills",
+          "entry": {
+            "path": "skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/842261dd6c8d7ff56defd5f919584f93018a3fa6"
+          }
+        },
+        {
+          "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+          "path": ".orchestra/skills/seat-skill-tree-maintenance",
+          "entry": {
+            "path": "seat-skill-tree-maintenance",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a6a85b97d9106bb2ff902964b601c3128e36d138",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/a6a85b97d9106bb2ff902964b601c3128e36d138"
+          }
+        },
+        {
+          "tree": "a6a85b97d9106bb2ff902964b601c3128e36d138",
+          "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+          "entry": {
+            "path": "SKILL.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+            "size": 4449,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/aebf6caecfdcbb09c9bc054d976468ef508c7283"
+          }
+        }
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/archie.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+      "mode": "100644",
+      "bytes": 1584,
+      "chain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": "modules",
+          "entry": {
+            "path": "modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "path": "modules/maestro",
+          "entry": {
+            "path": "maestro",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/cd17503e5f9f5742fa7b8faad636a676c99142cd"
+          }
+        },
+        {
+          "tree": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+          "path": "modules/maestro/coordination",
+          "entry": {
+            "path": "coordination",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/e75092f253562b4a8674a1062a21a18fdf6a14bd"
+          }
+        },
+        {
+          "tree": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+          "path": "modules/maestro/coordination/src",
+          "entry": {
+            "path": "src",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07"
+          }
+        },
+        {
+          "tree": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+          "path": "modules/maestro/coordination/src/seats",
+          "entry": {
+            "path": "seats",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/55af65160a15bb1e2fa005062721c22a4b52fc06"
+          }
+        },
+        {
+          "tree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+          "path": "modules/maestro/coordination/src/seats/archie.ts",
+          "entry": {
+            "path": "archie.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+            "size": 1584,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/af38c8c79a079aeaac76e3222f8447cbc222db8d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "blob": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8",
+      "mode": "100644",
+      "bytes": 3710,
+      "chain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": "modules",
+          "entry": {
+            "path": "modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "path": "modules/specialists",
+          "entry": {
+            "path": "specialists",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eb282736d76553f44adab702fa0ddd486bb478f8",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/eb282736d76553f44adab702fa0ddd486bb478f8"
+          }
+        },
+        {
+          "tree": "eb282736d76553f44adab702fa0ddd486bb478f8",
+          "path": "modules/specialists/archie",
+          "entry": {
+            "path": "archie",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ad39aaf5a0228838d2895823fd203609071ac9d0",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/ad39aaf5a0228838d2895823fd203609071ac9d0"
+          }
+        },
+        {
+          "tree": "ad39aaf5a0228838d2895823fd203609071ac9d0",
+          "path": "modules/specialists/archie/skills",
+          "entry": {
+            "path": "skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b36332789e109f69fa8c683e52d4e5b4fb3c9f0c",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/b36332789e109f69fa8c683e52d4e5b4fb3c9f0c"
+          }
+        },
+        {
+          "tree": "b36332789e109f69fa8c683e52d4e5b4fb3c9f0c",
+          "path": "modules/specialists/archie/skills/archie-hook",
+          "entry": {
+            "path": "archie-hook",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2306b39a775fccbfc7d09ce97cbe57cbb1812bcf",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/2306b39a775fccbfc7d09ce97cbe57cbb1812bcf"
+          }
+        },
+        {
+          "tree": "2306b39a775fccbfc7d09ce97cbe57cbb1812bcf",
+          "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+          "entry": {
+            "path": "SKILL.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8",
+            "size": 3710,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/6d54a1c36e75950e02f88dca4d0ad81bc79dabd8"
+          }
+        }
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/lucy.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+      "mode": "100644",
+      "bytes": 1138,
+      "chain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": "modules",
+          "entry": {
+            "path": "modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "path": "modules/maestro",
+          "entry": {
+            "path": "maestro",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/cd17503e5f9f5742fa7b8faad636a676c99142cd"
+          }
+        },
+        {
+          "tree": "cd17503e5f9f5742fa7b8faad636a676c99142cd",
+          "path": "modules/maestro/coordination",
+          "entry": {
+            "path": "coordination",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/e75092f253562b4a8674a1062a21a18fdf6a14bd"
+          }
+        },
+        {
+          "tree": "e75092f253562b4a8674a1062a21a18fdf6a14bd",
+          "path": "modules/maestro/coordination/src",
+          "entry": {
+            "path": "src",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07"
+          }
+        },
+        {
+          "tree": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07",
+          "path": "modules/maestro/coordination/src/seats",
+          "entry": {
+            "path": "seats",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/55af65160a15bb1e2fa005062721c22a4b52fc06"
+          }
+        },
+        {
+          "tree": "55af65160a15bb1e2fa005062721c22a4b52fc06",
+          "path": "modules/maestro/coordination/src/seats/lucy.ts",
+          "entry": {
+            "path": "lucy.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+            "size": 1138,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/051fec44a1e7cff98ed82b2d4a4811b440769492"
+          }
+        }
+      ]
+    },
+    {
+      "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "blob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+      "mode": "100644",
+      "bytes": 525,
+      "chain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "path": "modules",
+          "entry": {
+            "path": "modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "path": "modules/specialists",
+          "entry": {
+            "path": "specialists",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eb282736d76553f44adab702fa0ddd486bb478f8",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/eb282736d76553f44adab702fa0ddd486bb478f8"
+          }
+        },
+        {
+          "tree": "eb282736d76553f44adab702fa0ddd486bb478f8",
+          "path": "modules/specialists/lucy",
+          "entry": {
+            "path": "lucy",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9690ccdad541f263f9c07d7342abe153fad834ed",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/9690ccdad541f263f9c07d7342abe153fad834ed"
+          }
+        },
+        {
+          "tree": "9690ccdad541f263f9c07d7342abe153fad834ed",
+          "path": "modules/specialists/lucy/skills",
+          "entry": {
+            "path": "skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e8c0151582d33e66c48961455caf00e7588f98ec",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/e8c0151582d33e66c48961455caf00e7588f98ec"
+          }
+        },
+        {
+          "tree": "e8c0151582d33e66c48961455caf00e7588f98ec",
+          "path": "modules/specialists/lucy/skills/lucy-audit",
+          "entry": {
+            "path": "lucy-audit",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d394cc68b9fbb865e0a861f730a586b0ce1f9b8",
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/0d394cc68b9fbb865e0a861f730a586b0ce1f9b8"
+          }
+        },
+        {
+          "tree": "0d394cc68b9fbb865e0a861f730a586b0ce1f9b8",
+          "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+          "entry": {
+            "path": "SKILL.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+            "size": 525,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/50cb0c3c869a8285520e6918ee2e55674ae09495"
+          }
+        }
+      ]
+    }
+  ],
+  "supportSourceBodies": [
+    {
+      "path": "modules/specialists/archie/README.md",
+      "blob": "4927238a31339a604a0f2360b5957f4f602f89ed",
+      "body": "# Planning specialist assets\n\nAuthored skill trees for the native `archie` seat (product, architecture, specification and planning): `archie-plan`,\n`archie-work-package` and `archie-workflow`, each a tree of `SKILL.md` nodes. This is an asset module, not a published\npackage, and holds no code.\n\n## Who uses it\n\n- `Seats.skillSource(\"archie\")` (`modules/maestro/coordination/src/seats/seat.ts`) resolves `skills/` here. The seat\n  definition in `modules/maestro/coordination/src/seats/archie.ts` lists the three roots in `seat.skills`.\n- Source runs read the tree in place. Compiled builds embed it through `seatSkillsModule`\n  (`modules/maestro/coordination/src/seat-skills-module.ts`), and `modules/maestro/coordination/src/seat-skill-root.ts` extracts it at run time.\n  Relative file names and exact UTF-8 bytes define the payload and its cache digest, so do not normalize or trim files.\n- For what the seat does, see [the agents guide](../../../docs/guides/agents.md).\n\n## Rules\n\n- Keep documentation next to `skills/`, never inside it: every file under `skills/` ships.\n- Tree rules (node names, `when` and `not-when`, depth and fan-out) are in\n  [docs/specs/seat-framework/skill-tree.md](../../../docs/specs/seat-framework/skill-tree.md).\n- Seat configuration, dispatch authority and runtime lifetime are owned by the coordination module and Core, not by this\n  data tree. Specs and source attribution are in [docs/specs/upstream-specialist](../../../docs/specs/upstream-specialist).\n\n## Commands\n\nFrom the repository root:\n\n```sh\nbun run test:ci maestro test/seat-framework.test.ts test/seat-skills-build.test.ts\n```\n"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/archie.ts",
+      "blob": "af38c8c79a079aeaac76e3222f8447cbc222db8d",
+      "body": "import PROMPT from \"./prompt/archie.txt\"\nimport { define } from \"./seat\"\n\nexport default define({\n  id: \"archie\",\n  role: \"product, architecture, specification and planning\",\n  abilityClass: \"scoped proposal authoring\",\n  returnCard: \"upstream-result\",\n  forbiddenActions: [\n    \"inventing owner facts or approval\",\n    \"product implementation\",\n    \"dispatch or workflow execution\",\n    \"delegation\",\n    \"self-approval or acceptance claims\",\n    \"commit, push, branch, merge or pull request\",\n    \"installing tools\",\n    \"working around permission denials or safety holds\",\n    \"editing Atlas memory files\",\n  ],\n  prompt: PROMPT,\n  profile: \"execution\",\n  profileKey: \"upstream\",\n  description:\n    \"Upstream product, architecture, specification and planning specialist. Use it to author or revise requirements, technical proposals, roadmaps, decomposition, tasks, work packages and briefs, and to draft reusable Relay workflows or event hooks for owner review. Edits only dispatch writePaths; native draft tools create unpublished proposals. Returns attributed proposals, source references, blockers and next actions. Does not implement products, approve scope, dispatch work or execute workflows.\",\n  labelEnv: \"HUGR_UPSTREAM_NAME\",\n  routing: \"Plans before code: requirements, specs, decompositions, work packages and briefs for work that needs one.\",\n  planner: true,\n  skills: [\"archie-plan\", \"archie-work-package\", \"archie-workflow\", \"archie-hook\"],\n  workResult: \"upstream-work-result-v1\",\n  writeRoots: true,\n  strictResume: true,\n  atlasMemory: true,\n  toolkit: false,\n})\n"
+    },
+    {
+      "path": "modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "blob": "6d54a1c36e75950e02f88dca4d0ad81bc79dabd8",
+      "body": "---\nname: archie-hook\ndescription: Draft a project hook from a concrete unwanted event or recurring reminder using native Relay conditions and actions. Save an inactive proposal for the owner to review in Hooks.\ninternal: true\n---\n\n# Draft a Relay hook\n\nUse when the bounded assignment asks for a reusable event rule. Use `archie-workflow` for ordered work packages; a hook reacts to an event and does not dispatch work. Read only the evidence needed to name the unwanted behavior, its trigger and scope. A frustrating event alone is not authority to install a permanent rule.\n\n## Specify the rule\n\nState the intended outcome, event/timing, project-relative match, action and a meaningful non-match. Prefer the narrowest condition that covers the observed case. Explain expected reminders, blocked actions or approval interruptions. Keep unknown policy decisions visible in the proposal.\n\nChoose native operations: `read`, `edit`, `write`, `command` or `tool` accept `before`/`after`; `session-start` and `session-idle` require `after`; `prompt` requires `before`. Conditions match `path`, `tool`, `command` or `event` with the existing native pattern matcher. Use documented editor examples such as `src/generated/**`; do not invent regex syntax or treat a text match as a complete security boundary.\n\nActions are `relay.hookRemind`, `relay.hookBlock`, `relay.hookApprove`, `relay.hookVerify`, `relay.hookRepair`, `relay.hookRecord` and `relay.hookAllow`. Block and approval need a `before` event. Messages must be nonempty except Allow's optional note. Verify also needs an existing, authorized `check` command; storing that string does not run or validate it. Ask the host for missing check evidence.\n\n## Save the native graph\n\nCall `archie_draft_hook` with `document` containing a JSON string and an optional `description`. A minimal reminder graph is:\n\n```json\n{\n  \"name\": \"Review generated edits\",\n  \"nodes\": [\n    {\"id\":\"event\",\"name\":\"Before edit\",\"type\":\"relay.hookEventTrigger\",\"position\":[0,0],\"parameters\":{\"operation\":\"edit\",\"timing\":\"before\"}},\n    {\"id\":\"path\",\"name\":\"Generated path\",\"type\":\"relay.hookCondition\",\"position\":[220,0],\"parameters\":{\"field\":\"path\",\"pattern\":\"src/generated/**\"}},\n    {\"id\":\"note\",\"name\":\"Reminder\",\"type\":\"relay.hookRemind\",\"position\":[440,0],\"parameters\":{\"message\":\"Check whether the source generator should be changed instead.\"}}\n  ],\n  \"connections\": {\n    \"Before edit\":{\"main\":[[{\"node\":\"Generated path\",\"type\":\"main\",\"index\":0}]]},\n    \"Generated path\":{\"main\":[[{\"node\":\"Reminder\",\"type\":\"main\",\"index\":0}],[]]}\n  }\n}\n```\n\nConnections use node **names**. Condition outputs are Yes (0), No (1); Verify outputs are Pass (0), Fail (1). Other actions have one output except Block, which has none. Each output accepts one next node. Every node must be reachable from exactly one event; no cycles or workflow steps. Chain conditions on the Yes path for AND, or continue the No path for alternatives. Use the editor's existing rule builder for complex cases.\n\nThe tool compiles with Relay, binds the calling project, assigns a fresh ID and saves only an inactive unpublished draft. It cannot update an installed rule, publish, install or execute checks. A compiler refusal or storage HOLD is a failed draft; do not claim an artifact exists.\n\nReturn the saved ID, purpose, matching and non-matching examples, limitations and proposed review steps. The owner opens Hooks, inspects the graph/rule, uses its dry-run with representative events, then publishes and installs a pinned version through the existing flow. Compilation is structural validation; a dry-run is routing evidence. Neither is proof that a Verify command passed or permission to activate the rule.\n"
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "blob": "aebf6caecfdcbb09c9bc054d976468ef508c7283",
+      "body": "---\nname: seat-skill-tree-maintenance\ndescription: The rules a seat's skill tree must follow (node shape, names, depth, children, when/not-when routing, references, links), where trees live and how they ship, and the steps to add a node or a root. Use before adding, moving or editing anything under a seat's `skills` folder or `modules/specialists/team/skills`, changing `seat.skills`, or changing the validator in `seat-skill-content.ts` or the \"Next level\" index in the `skill` tool.\n---\n\n# Seat skill trees\n\nDesign: `docs/specs/seat-framework/skill-tree.md`. User view: `docs/guides/skills.md`, `docs/guides/agent-screen.md`.\n\nMaestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`, `maestro-usage`, `maestro-maintenance`.\n\n## Where they live\n\n- A seat's tree is the folder `Seats.skillSource(id)` returns (`modules/maestro/coordination/src/seats/seat.ts`):\n  `modules/backend-toolkit/skills` for `backend`; other seats use `modules/specialists/<id>/skills`.\n- Shared roots (`team-*`, today `team-stack`) live once in `modules/specialists/team/skills` (`Seats.sharedSource()`).\n  A seat that needs one lists it in its own `skills`.\n- Maestro's playbooks are a tree too, under `modules/maestro/coordination/playbooks`. They hold orchestration and project management only: planning content goes to archie, implementation guidance to backend.\n- A release embeds every tree through `apps/cli/script/packaged-skills.ts`; `seat-skill-root.ts` extracts it to the\n  cache at run time. Running from source reads the folders in place.\n\n## Rules (`SeatSkillContent.validate` enforces them at build and load)\n\n- A node is a directory with a `SKILL.md`. Its frontmatter `name` is its path joined with `-`, for example\n  `backend-implement-stack-python-fastapi`.\n- The roots are exactly the seat's `skills` entries, each starting with `<id>-` (or `team-` in the team tree).\n- Depth: at most four directories from the root down, the root included. At most 10 children per node.\n- Every node below a root has non-empty `when` and `not-when`. The parent's \"Next level\" index is generated from\n  them by the `skill` tool (`packages/core/src/tool/skill.ts`); never write an index by hand.\n- A node holds children or content. A leaf may keep a flat `references/` folder; no other directory may sit on a\n  path without being a node (orphan).\n- A link inside a node below a root stays inside that node's directory. Shared text moves up to the common parent.\n- Permissions: a seat may load any node under its own roots and nothing under another seat's\n  (`modules/maestro/coordination/src/v2/seats.ts`).\n\n## Add a node\n\n1. Pick the parent by axis: a domain branch for what the work is, `stack` (or `team-stack`) for the language or\n   framework. Shared stack knowledge goes in `team-stack`, never copied into one seat.\n2. Create `<parent>/<segment>/SKILL.md` with `name`, a `description` that names the trigger, `when` and `not-when`.\n   `not-when` names the sibling to open instead when the two could be confused.\n3. Start the body with a two-line summary, then the content. Long tables go in `references/` of that leaf.\n4. If the parent was a leaf, move its content down into children first: a node is either a branch or a leaf.\n5. Gate: `bun run test:ci maestro test/seat-framework.test.ts test/v2-skills.test.ts` and\n   `bun run check:guards --base origin/dev`.\n\n## Lucy's tree\n\n- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the\n  shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its\n  route and delivers its entry node, so lucy's prompt names only `lucy-review`.\n- Lucy's leaves cite review catalog ids (`class:`, `lens:`, `pack:`, `rule:`, `overlay:`, `probe:`, `tool:`), never\n  commands. `seat-skills-module.ts` runs `ReviewCatalog.check` (`packages/core/src/review/catalog`) when it embeds\n  lucy's tree: an id the catalog lacks, a profile, lens or class node missing from the tree, or a `lucy-lens` or\n  `lucy-review-prove` node no route reaches fails the build. Add a node and its catalog entry in one change, and add\n  `bun run test:ci core test/review/catalog.test.ts` to the gate. Details: `lucy-maintenance`.\n\n## Add a root\n\nAdd the directory, add its name to the seat's `skills` in `src/seats/<id>.ts`, and add one line to the seat's prompt\nsaying when to open it. Keep a seat at about eight roots.\n"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/lucy.ts",
+      "blob": "051fec44a1e7cff98ed82b2d4a4811b440769492",
+      "body": "import PROMPT from \"./prompt/lucy.txt\"\nimport { define } from \"./seat\"\n\nexport default define({\n  id: \"lucy\",\n  role: \"cold review and audit; records governed reviews\",\n  abilityClass: \"read-only review with confined verification\",\n  returnCard: \"review-result\",\n  forbiddenActions: [\n    \"editing product files\",\n    \"receiving the author transcript\",\n    \"approving or merging\",\n    \"delegation\",\n    \"self-review\",\n    \"installing tools\",\n    \"network access outside the host\",\n    \"working around permission denials or safety holds\",\n    \"editing Atlas memory files\",\n  ],\n  prompt: PROMPT,\n  profile: \"review\",\n  description: \"Cold review and audit; records governed reviews. Read-only: reads and searches files, runs allowlisted analyzers and probes in a scratch copy, never edits. Returns a cited APPROVE/FIX_FIRST/REJECT verdict.\",\n  routing: \"Cold review of finished work before it ships.\",\n  approves: true,\n  skills: [\"lucy-review\", \"lucy-lens\", \"lucy-audit\", \"team-stack\"],\n  workResult: \"review-work-result-v1\",\n  writeRoots: false,\n  strictResume: true,\n  atlasMemory: false,\n  toolkit: false,\n  review: true,\n  mcp: [],\n})\n"
+    },
+    {
+      "path": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "blob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+      "body": "---\nname: lucy-audit\ndescription: \"Audit engagement techniques and scoped compliance review; not a certification.\"\ninternal: true\n---\n\n# Audit\n\nScope an engagement to its stated subject, evidence and limits. Separate observations, supported findings, questions and not-examined areas. Do not infer an audit passed from missing evidence. Open `lucy-audit-compliance` only for a routed compliance concern; the privacy leaf also serves a scoped processing-change review. No audit technique grants additional tools or authority.\n"
+    }
+  ],
+  "reviewedAppend": "\n## 90-C bounded specialist navigation freeze — 7 December 2026\n\nThis amendment freezes exactly two navigation writers before source authorship.\nThe source parent is `35797b320201efbb64230f08e948b61a736e0a21`, tree\n`1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3`, with incoming\n`dev@7a75643cb3ff364ba846c73a0eff9ffd9237243b` preserved. The exact preimages,\nthree replacement strings and four unchanged supporting source identities are\nrecorded in [the specialist navigation companion](evidence/modularity/recovery-2026-12-07/proposal-specialist-navigation.json).\nThe lead independently read both complete navigation files, both native seat\ndefinitions and both existing skill roots, and verified all six paths at this parent.\n\n- In `modules/specialists/archie/README.md`, name the already-declared `archie-hook`\n  beside the other three roots, and change the root count from three to four.\n- In `.orchestra/skills/seat-skill-tree-maintenance/SKILL.md`, list `lucy-audit`\n  as an existing Lucy root and remove only the obsolete phase-three prediction.\n  Preserve the following session-scope and prompt guidance exactly.\n\nBoth files remain mode `100644`. Each old literal must occur once; the three\nreplacements must be the whole source delta. Require exact inverse reconstruction\nof both original byte streams and independent review of the postimages. Every\nother byte, skill payload, seat definition, runtime permission, generated output,\nlock and test policy remains unchanged. This navigation correction requires no\nnew product test or heavy matrix. It does not close the remaining history census,\nexternal recovery, protected-path review, real human exercise or final Linux gates.\nPreserve each prior runtime receipt at its actual source identity. Keep this\nsource amendment isolated until the current operational publication checks finish.\n",
+  "checks": [
+    {
+      "name": "central-preimage-hash",
+      "passed": true
+    },
+    {
+      "name": "central-postimage-hash",
+      "passed": true
+    },
+    {
+      "name": "central-prefix-byte-exact",
+      "passed": true
+    },
+    {
+      "name": "central-append-length-1841",
+      "passed": true
+    },
+    {
+      "name": "central-full-inverse",
+      "passed": true
+    },
+    {
+      "name": "companion-full-hashes",
+      "passed": true
+    },
+    {
+      "name": "companion-frozen-current-parent",
+      "passed": true
+    },
+    {
+      "name": "original-proposal-writers-exact",
+      "passed": true
+    },
+    {
+      "name": "original-proposal-normative-bounds-exact",
+      "passed": true
+    },
+    {
+      "name": "companion-only-ratification-metadata-changed",
+      "passed": true
+    },
+    {
+      "name": "scope-two-writers-three-literals",
+      "passed": true
+    },
+    {
+      "name": "scope-no-product-authorship-yet",
+      "passed": true
+    },
+    {
+      "name": "source-body-hashes:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "literal-unique:modules/specialists/archie/README.md:0",
+      "passed": true
+    },
+    {
+      "name": "literal-location:modules/specialists/archie/README.md:0",
+      "passed": true
+    },
+    {
+      "name": "literal-shape:modules/specialists/archie/README.md:0",
+      "passed": true
+    },
+    {
+      "name": "replacement-new:modules/specialists/archie/README.md:0",
+      "passed": true
+    },
+    {
+      "name": "literal-unique:modules/specialists/archie/README.md:1",
+      "passed": true
+    },
+    {
+      "name": "literal-location:modules/specialists/archie/README.md:1",
+      "passed": true
+    },
+    {
+      "name": "literal-shape:modules/specialists/archie/README.md:1",
+      "passed": true
+    },
+    {
+      "name": "replacement-new:modules/specialists/archie/README.md:1",
+      "passed": true
+    },
+    {
+      "name": "source-body-hashes:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "literal-unique:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md:0",
+      "passed": true
+    },
+    {
+      "name": "literal-location:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md:0",
+      "passed": true
+    },
+    {
+      "name": "literal-shape:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md:0",
+      "passed": true
+    },
+    {
+      "name": "replacement-new:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md:0",
+      "passed": true
+    },
+    {
+      "name": "source-current-full-hash:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "current-tree-path-mode-bytes:modules/specialists/archie/README.md",
+      "passed": true
+    },
+    {
+      "name": "source-current-full-hash:modules/maestro/coordination/src/seats/archie.ts",
+      "passed": true
+    },
+    {
+      "name": "current-tree-path-mode-bytes:modules/maestro/coordination/src/seats/archie.ts",
+      "passed": true
+    },
+    {
+      "name": "source-current-full-hash:modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "current-tree-path-mode-bytes:modules/specialists/archie/skills/archie-hook/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "source-current-full-hash:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "current-tree-path-mode-bytes:.orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "source-current-full-hash:modules/maestro/coordination/src/seats/lucy.ts",
+      "passed": true
+    },
+    {
+      "name": "current-tree-path-mode-bytes:modules/maestro/coordination/src/seats/lucy.ts",
+      "passed": true
+    },
+    {
+      "name": "source-current-full-hash:modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "current-tree-path-mode-bytes:modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "archie-current-four-roots",
+      "passed": true
+    },
+    {
+      "name": "lucy-current-three-own-and-shared-root",
+      "passed": true
+    },
+    {
+      "name": "lucy-session-prompt-guidance-preserved-contract",
+      "passed": true
+    },
+    {
+      "name": "freeze-keeps-source-isolated-through-operational-publication",
+      "passed": true
+    },
+    {
+      "name": "freeze-does-not-claim-other-closure",
+      "passed": true
+    },
+    {
+      "name": "freeze-commit-parent-and-tree",
+      "passed": true
+    },
+    {
+      "name": "freeze-only-central-and-companion",
+      "passed": true
+    },
+    {
+      "name": "freeze-file-path-full-body:central",
+      "passed": true
+    },
+    {
+      "name": "freeze-file-path-full-body:companion",
+      "passed": true
+    },
+    {
+      "name": "metadata-replacement-current-tree-and-parent-exact",
+      "passed": true
+    },
+    {
+      "name": "current-freeze-conventional-commit-message",
+      "passed": true
+    }
+  ],
+  "result": {
+    "checks": 49,
+    "allPassed": true,
+    "sourceFindings": 0,
+    "runtime": "NOT_RUN",
+    "productFilesWritten": false,
+    "productPostimagesGenerated": false,
+    "refUpdated": false,
+    "workflowDispatched": false
+  },
+  "method": "Read-only GitHub MCP exact blobs/files/commits/tree paths and pure V8 UTF8/hash/JSON/string inspection. No product/helper/generator/command execution. No branch/ref mutation."
+}
