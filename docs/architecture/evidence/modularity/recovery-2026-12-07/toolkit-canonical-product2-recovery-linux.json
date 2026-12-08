@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "status": "PASS_CANONICAL_TOOLKIT_PRODUCER_RECOVERY",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "product": {
+    "commit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209"
+  },
+  "qualification": {
+    "commit": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+    "tree": "deb41cf085c79f91c157843836c26c5879b2ce6f",
+    "branch": "ci-run-linux-mxdy4bbu-058a3c9",
+    "delta": [
+      {
+        "path": ".ci-run.json",
+        "mode": "100644",
+        "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+        "action": "add"
+      }
+    ]
+  },
+  "request": {
+    "blob": "74fcb3c0d230f1387a199836e73d5ab41cab022d",
+    "sha256": "8a0c21474e8f46d741909a2a5f7e8f09c9bd4b18f143e49fed76b439d5c8d08e",
+    "bytes": 222,
+    "selectors": [
+      "./test/projection.test.ts",
+      "./test/generation.test.ts",
+      "--timeout",
+      "120000"
+    ],
+    "environment": {}
+  },
+  "sourceReviewBlob": "d365d1523bfe770c439e9d4f7cba1839498c12a5",
+  "run": {
+    "id": 47952068347,
+    "attempt": 1,
+    "job": 147092446663,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47952068347",
+    "headSha": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+    "headBranch": "ci-run-linux-mxdy4bbu-058a3c9",
+    "path": ".github/workflows/test-ci.yml",
+    "event": "push",
+    "conclusion": "success"
+  },
+  "report": {
+    "pass": 13,
+    "fail": 0,
+    "expectCalls": 95,
+    "files": 2,
+    "milliseconds": 333,
+    "allOriginalDeclarationsObserved": true,
+    "cases": [
+      {
+        "name": "strict data projection > rejects accessors and toJSON without invoking them",
+        "milliseconds": 1.19
+      },
+      {
+        "name": "strict data projection > rejects values that would be lost or changed by JSON",
+        "milliseconds": 0.25
+      },
+      {
+        "name": "strict data projection > rejects cycles but accepts repeated noncyclic data",
+        "milliseconds": 0.16
+      },
+      {
+        "name": "strict data projection > computed keys roundtrip as own data without changing the prototype",
+        "milliseconds": 1.23
+      },
+      {
+        "name": "strict data projection > keeps shared objects by reference and accepts a future valid catalog entry",
+        "milliseconds": 41.31
+      },
+      {
+        "name": "source-bound generation > uses Bun's value scan while ignoring strings, regexes, comments and erased types",
+        "milliseconds": 1.32
+      },
+      {
+        "name": "source-bound generation > rejects every nonliteral supported loader form before any source loads",
+        "milliseconds": 1.5
+      },
+      {
+        "name": "source-bound generation > audits the real value closure without following erased Core facade types",
+        "milliseconds": 37.32
+      },
+      {
+        "name": "source-bound generation > detects duplicate and missing source catalog entries",
+        "milliseconds": 19.26
+      },
+      {
+        "name": "source-bound generation > hashes actual untracked and changed bytes, including shared notice closure and lock",
+        "milliseconds": 133.09
+      },
+      {
+        "name": "source-bound generation > rejects source symlinks and a Core resolution in another checkout",
+        "milliseconds": 33.81
+      },
+      {
+        "name": "source-bound generation > enforces the nonexecutable output mode wherever the filesystem exposes executable bits",
+        "milliseconds": 4.55
+      },
+      {
+        "name": "source-bound generation > check mode leaves stale, missing and extra outputs unchanged",
+        "milliseconds": 6.29
+      }
+    ]
+  },
+  "preloads": {
+    "bunfigBlob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+    "genericGuardRetained": true,
+    "omniControlRequired": false,
+    "classificationEvidence": "The exact bunfig and canonical preloadsControl implementation are unchanged from the original request, whose no-preload decision was executed by the Linux canonical evidence reader.",
+    "originalCanonicalReaderReceipt": "710a5db7e6ee1c513c511af8dad99a007663d0ea",
+    "newCanonicalControlReaderExecutionClaimed": false
+  },
+  "history": {
+    "originalFailure": {
+      "run": 47939365100,
+      "job": 147048447978,
+      "attempt": 1,
+      "head": "d57023925e29af077fa0cd9a29fd4a679fbcaaf5",
+      "passed": 12,
+      "failed": 1,
+      "expects": 91,
+      "diagnostic": "projection:unmatched-loader:require-call",
+      "preserved": true
+    },
+    "scannerSourceCorrection": "6abfe2213ec734f860174075da3e924512a34cce",
+    "typeConfigurationCorrection": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "realRegeneratedOutputPublication": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "narrowRuntimeReceipt": "10151ece45dcedd1259fb09e67e66e2ca7bb45fc"
+  },
+  "guards": {
+    "newTestAssertions": 0,
+    "selectorChanges": 0,
+    "deadlineChanges": 0,
+    "sourceRepairSeparateFromTests": true,
+    "retriedOldRun": false,
+    "newSourceNewRun": true,
+    "rawPrivateLogsValuesOrDigestsRetained": false
+  },
+  "scope": "This run qualifies the two unchanged producer test files on the repaired complete product. The four prior consumer request successes keep their original source/run identities and canonical control admission; this is not a claim that all 225 passing observations ran on one commit.",
+  "remaining": [
+    "B5",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "cache witness",
+    "90-C history disposition",
+    "90-B predecessor/candidate lifecycle",
+    "final same-source full cold and fresh installed Linux",
+    "real protected-path reviewer approval",
+    "real unfamiliar-human 90-E exercise"
+  ]
+}

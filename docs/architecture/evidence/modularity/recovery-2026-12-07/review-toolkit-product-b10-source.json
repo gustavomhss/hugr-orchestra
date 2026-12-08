@@ -1,0 +1,902 @@
+{
+  "format": 1,
+  "status": "SOURCE_APPROVED_REQUIRES_FINAL_REBIND_AND_WRAPPER_REVIEW",
+  "reviewer": "finish_qualification, independent of author finish_a36",
+  "repository": "gustavomhss/hugr-orchestra",
+  "subject": {
+    "commit": "866a82541e08cdf1e7b0660effa3b350dc5e2168",
+    "tree": "54b20d98547f1a6f88ee53698ff8b73f0add3bb4",
+    "parents": [
+      "297b3ce5935edf40e8f3bceba421ed323e648d2d"
+    ],
+    "lineage": [
+      {
+        "commit": "1bf3e5fcead4868b602e434db3c5260c4b09291f",
+        "parent": "32df0b78768028b36204048ed806046f14362851"
+      },
+      {
+        "commit": "297b3ce5935edf40e8f3bceba421ed323e648d2d",
+        "parent": "1bf3e5fcead4868b602e434db3c5260c4b09291f"
+      },
+      {
+        "commit": "866a82541e08cdf1e7b0660effa3b350dc5e2168",
+        "parent": "297b3ce5935edf40e8f3bceba421ed323e648d2d"
+      }
+    ],
+    "sourceReadCommit": "32df0b78768028b36204048ed806046f14362851",
+    "sourceReadTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd",
+    "files": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10.mjs",
+        "blob": "fd5f31ee9a768201e02df042a59fc1a6118b3ab0",
+        "sha256": "81817321fed89769a25eb206f4c304ee0f846a6e2feb4f954c8d37816e4cbb29",
+        "bytes": 57539
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",
+        "blob": "739cfa9861dbe1e7cde425d4ad28765556d4a3aa",
+        "sha256": "7b1ab6ac6c865ad065cceb06e6fabff46d8fc8c7d84a97bf9a6d1a092db3d957",
+        "bytes": 10008
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-probe.mjs",
+        "blob": "c8e04a45e747536d4c161190e8e90b6960f2439f",
+        "sha256": "87081c45a041ed262768e5a52428bc45df166bad3edb4a5e022adae1aa465e65",
+        "bytes": 3074
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-manifest.json",
+        "blob": "d1f5fef4e75522c29056420cc4f44d699b062f4c",
+        "sha256": "1ddbcde56051b94080c84ba6439d0a0d39e894143e1614ffb4af7050844fe2c6",
+        "bytes": 13303
+      }
+    ],
+    "onlyChangesAfterInitialReview": [
+      "helper: two deadline lines",
+      "manifest: matching hashes/size/line count and correction metadata"
+    ],
+    "finalConfigAndProbeByteUnchanged": true
+  },
+  "method": {
+    "repositoryAccess": "GitHub MCP only",
+    "localProductExecution": false,
+    "remoteProductExecution": false,
+    "referenceMutation": false,
+    "workflowDispatch": false,
+    "sourceReading": "Complete helper and probe read. Relevant canonical functions and producer contracts read; all 31 repository source bodies independently rehashed and bound to exact tree modes. Large generated data/lock bodies were identity-checked, not executed.",
+    "syntax": {
+      "helper": true,
+      "probe": true,
+      "method": "ECMAScript constructor parsing only; constructors were never invoked and no product module/function was evaluated."
+    },
+    "distinction": "Static review checks below are not runtime test cases."
+  },
+  "verified": {
+    "repositoryBodies": 31,
+    "repositoryBytes": 1533495,
+    "gitTreeBodies": 33,
+    "repositoryModeBindings": 31,
+    "upstreamBodies": 3,
+    "embeddedPayloads": 2,
+    "exactDeadlineAdditions": 2,
+    "manualSourceChecks": 32,
+    "anchorChecks": 10,
+    "originalConfigFailClosed": true,
+    "baselineProvenance": {
+      "inputs": 117,
+      "outputPaths": [
+        "packages/core/generated/backend-toolkit/defaults.ts",
+        "packages/core/generated/backend-toolkit/compatibility.ts",
+        "packages/core/src/backend-toolkit/entry-skills.gen.ts"
+      ],
+      "inputDigestMatches": true
+    },
+    "bodyHashAlgorithm": "Git blob SHA-1 (length-prefixed UTF-8 bytes) and SHA-256 independently computed from each retrieved body",
+    "payloadBinding": {
+      "sameConfig": true,
+      "sameProbe": true
+    }
+  },
+  "closedFinding": {
+    "id": "B10-TOTAL-DEADLINE",
+    "severity": "source-approval blocker, corrected",
+    "original": {
+      "blob": "f5f5b6a1522688fc352a22799489777797d99b0c",
+      "sha256": "63020b4b8e906266e9d2f38d3020ce02b8cc2c42e96ec671a76309dce5de20ba",
+      "bytes": 57299
+    },
+    "finding": "The original totalSeconds guard ran only before commands; a final command/restoration could exceed the declared 900 seconds and still produce PASS.",
+    "correction": {
+      "beforeBlob": "f5f5b6a1522688fc352a22799489777797d99b0c",
+      "afterBlob": "fd5f31ee9a768201e02df042a59fc1a6118b3ab0",
+      "added": [
+        "    assert.ok(Date.now() - began < CONFIG.totalSeconds * 1000, \"B10 overall deadline after command: \" + name)",
+        "    if (Date.now() - began >= CONFIG.totalSeconds * 1000) remember(new Error(\"B10 overall deadline after mandatory restoration\"))"
+      ],
+      "exactInverse": true
+    },
+    "originalRetained": true,
+    "timeoutsUnchanged": {
+      "commandSeconds": 90,
+      "totalSeconds": 900,
+      "callerSuggestedSeconds": 1200
+    },
+    "restorationUnconditional": true,
+    "firstFailurePreserved": true,
+    "verifiedBy": "MCP final body/hash, direct parent→child two-file delta, exact two-line inverse, complete final control-flow reading and parsing only."
+  },
+  "sourcePins": [
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "mode": "100644",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "mode": "100644",
+        "parentTree": "4e77e270bdf841c1ec1edf8fade22c3bb50f4652"
+      }
+    },
+    {
+      "path": "nix/node_modules.nix",
+      "mode": "100644",
+      "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+      "sha256": "052fab1d1f33331638ee3fc71cdf29a4b208733ea26700ffa379cb84a624fe03",
+      "bytes": 5179,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "nix/node_modules.nix",
+        "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+        "mode": "100644",
+        "parentTree": "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab"
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "mode": "100644",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+      "bytes": 630,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "mode": "100644",
+        "parentTree": "894413eca77e8725affd133cda27bf4e5ec68bb1"
+      }
+    },
+    {
+      "path": "nix/scripts/dependency_measurement.py",
+      "mode": "100644",
+      "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+      "sha256": "aac251592301758dc7ac3770f5e78df30866ae65f31663a14358eb004ee4b02a",
+      "bytes": 16826,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "nix/scripts/dependency_measurement.py",
+        "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "mode": "100644",
+        "parentTree": "a4829119932dfa039a42323206ee948965a122cf"
+      }
+    },
+    {
+      "path": "script/toolchain-registry.json",
+      "mode": "100644",
+      "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+      "sha256": "24501d39b902f99ed1b4be678686808ebacb74418c4af070da5752df0aaec1ee",
+      "bytes": 170,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "script/toolchain-registry.json",
+        "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+        "mode": "100644",
+        "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188"
+      }
+    },
+    {
+      "path": "turbo.json",
+      "mode": "100644",
+      "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+      "sha256": "c27782ad9965596e8990cc62996ab91b0d067c18f97cd51d8748e93d315da8df",
+      "bytes": 10314,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "turbo.json",
+        "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+        "mode": "100644",
+        "parentTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      }
+    },
+    {
+      "path": "packages/script/test/dependency-inputs.test.ts",
+      "mode": "100644",
+      "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+      "sha256": "85c415377b6c1c254725a0362328657c56a5fc9b2cc2875393b86052988498cc",
+      "bytes": 6628,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/script/test/dependency-inputs.test.ts",
+        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "mode": "100644",
+        "parentTree": "ceba3e8ea00650d82e9c074e33dbec24f33d1e0c"
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "mode": "100644",
+      "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+      "sha256": "3c8635476fbf5968eda66ecb91ad1e14a3efd09a9029baa619f06c31c71cef8f",
+      "bytes": 70,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/src/backend-toolkit/packs/index.ts",
+        "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+        "mode": "100644",
+        "parentTree": "47ea1579abc68ac67c84decbf370a7f7f77797d1"
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "mode": "100644",
+      "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+      "bytes": 733,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "mode": "100644",
+        "parentTree": "89a7e8a3f67bf44459bc833e85f87b997f977652"
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "mode": "100644",
+      "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+      "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+      "bytes": 6807,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "parentTree": "149f98cde89e072007a8b5df7d650b139e0b8982"
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "mode": "100644",
+      "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+      "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+      "bytes": 7508,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/backend-toolkit/script/projection.ts",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "mode": "100644",
+        "parentTree": "a14f5c4be1075925f672881d80ba0c41bc66fd7a"
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "mode": "100644",
+      "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+      "sha256": "0a6db1cf8a8689413e40b7edc2cb7a46ac55454d6872ce9a5fc2da99147b20db",
+      "bytes": 998,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "mode": "100644",
+        "parentTree": "47a4fc39f5f207cbe49fe031745c4d180941dd31"
+      }
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+      "bytes": 6508,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "mode": "100644",
+        "parentTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      }
+    },
+    {
+      "path": "script/module-registry.json",
+      "mode": "100644",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+      "bytes": 4129,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "script/module-registry.json",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "mode": "100644",
+        "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188"
+      }
+    },
+    {
+      "path": "flake.nix",
+      "mode": "100644",
+      "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "sha256": "8555f64b47efacd8f95e039ac9f221b4f97731d55c8c0f51235dd53a852d8f57",
+      "bytes": 2363,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "flake.nix",
+        "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+        "mode": "100644",
+        "parentTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "mode": "100644",
+      "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+      "sha256": "9f829350a1ea9abf9a99af3fe1a7d3196c770f901068e6fff7761bfd0e232e64",
+      "bytes": 22495,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "blob": "e252971b10e311f766d7d5a8a0081d3f57230cd9",
+        "mode": "100644",
+        "parentTree": "a14f5c4be1075925f672881d80ba0c41bc66fd7a"
+      }
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "mode": "100644",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+      "bytes": 145,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "mode": "100644",
+        "parentTree": "89a7e8a3f67bf44459bc833e85f87b997f977652"
+      }
+    },
+    {
+      "path": "nix/orchestra.nix",
+      "mode": "100644",
+      "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+      "sha256": "74425e8025ecaade3038f4974d98e003cbb7a16fc24b370c4036d252b1a58e86",
+      "bytes": 10663,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "nix/orchestra.nix",
+        "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+        "mode": "100644",
+        "parentTree": "ab72a5d22e83ec0ec9afdbb5d803f2a042e84bab"
+      }
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "mode": "100644",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+      "bytes": 1990,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/backend-toolkit/src/catalog.ts",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "mode": "100644",
+        "parentTree": "5b3109d7bfef7b8f3a0e2e1611fa2b5f280568b5"
+      }
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "mode": "100644",
+      "blob": "49807e5ea27aafeba410f3a839f8899ad7c44bd1",
+      "sha256": "5f2762e932308c74edf8b43667f947079854767670146fe9513481081c1314ac",
+      "bytes": 46924,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "blob": "49807e5ea27aafeba410f3a839f8899ad7c44bd1",
+        "mode": "100644",
+        "parentTree": "4d8085abfb3aae02e8fa2284f0ca34c584152c06"
+      }
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "mode": "100644",
+      "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+      "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+      "bytes": 11748,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "mode": "100644",
+        "parentTree": "4d8085abfb3aae02e8fa2284f0ca34c584152c06"
+      }
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+      "bytes": 39810,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "mode": "100644",
+        "parentTree": "15c1e86529a087e9a3be84531233e2c189dbdf51"
+      }
+    },
+    {
+      "path": "packages/script/package.json",
+      "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+      "bytes": 2010,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "mode": "100644",
+        "parentTree": "79f0366392c98560f81245c4db592d7b21b65b08"
+      }
+    },
+    {
+      "path": "apps/cli/package.json",
+      "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+      "bytes": 1322,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "mode": "100644",
+        "parentTree": "87620108a900ea295ea1dcad0782ae7fb1fe9511"
+      }
+    },
+    {
+      "path": "packages/script/src/skill-inventory.ts",
+      "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+      "sha256": "91ac4c4da3760306d40bee62b3a19e05dcb0f58ce11719f8ce2cb20286a26fc3",
+      "bytes": 8836,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "mode": "100644",
+        "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31"
+      }
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+      "sha256": "744b1bb051ab6cc8071e6f663540b2977083dbaeb87197db2e571ce06fc09cae",
+      "bytes": 4623,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "script/skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "mode": "100644",
+        "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188"
+      }
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+      "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+      "bytes": 5213,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "mode": "100644",
+        "parentTree": "05b62f9985e51382eaa011f6eb3a60c6b54eae1f"
+      }
+    },
+    {
+      "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+      "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+      "sha256": "7aaebead2a68c47dd89f2e86541d53114039d5a1b38cb00ec6c455827fcb087f",
+      "bytes": 8797,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "mode": "100644",
+        "parentTree": "253fb0cbebd2419ab8a7bc5c837c8d0f58de5c07"
+      }
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182,
+      "mode": "100644",
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "parentTree": "193447d51ca39b97347b1676b9c3ff6bc21cb1dd"
+      }
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "mode": "100644",
+      "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+      "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+      "bytes": 430789,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "mode": "100644",
+        "parentTree": "4d8085abfb3aae02e8fa2284f0ca34c584152c06"
+      }
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "mode": "100644",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+      "bytes": 362235,
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "bodyHashVerified": true,
+      "treeBinding": {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "mode": "100644",
+        "parentTree": "2c30fc9343b832abfc1a7f30a938a2fa45824cee"
+      }
+    }
+  ],
+  "upstreamPins": [
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/task.rs",
+      "blob": "63a762df45425537ac091f4a72913e157fcc9028",
+      "sha256": "bb6870dfd9b31e63b158d8bc8df7725bcc08b8f0f0b7bc8172a935c083b9c56f",
+      "bytes": 23381,
+      "bodyHashVerified": true
+    },
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/tracker.rs",
+      "blob": "1055cbd97278a1c57d320bda3680277157ee46d5",
+      "sha256": "58f061abc93b561dc1124729e9a1240e4b07d5813d2144927edd8723bf343059",
+      "bytes": 26921,
+      "bodyHashVerified": true
+    },
+    {
+      "repository": "vercel/turborepo",
+      "ref": "v2.10.2",
+      "path": "crates/turborepo-run-summary/src/task_factory.rs",
+      "blob": "0c179819ee17f982669ece07da939a891c3e72d9",
+      "sha256": "c1a098a53bb5b11c14b515bf6f34b50788428e9ad8a1a111969f5a3ce03ec81e",
+      "bytes": 9107,
+      "bodyHashVerified": true
+    }
+  ],
+  "extraSourceObservations": {
+    "newSkillParent": {
+      "ref": "32df0b78768028b36204048ed806046f14362851",
+      "path": "modules/backend-toolkit/skills/backend-codegen/code",
+      "entries": [
+        {
+          "name": "SKILL.md",
+          "path": "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+          "type": "file",
+          "sha": "a8cc415a0c446c866e0a134b990fd5932f4c5a83"
+        },
+        {
+          "name": "ast-grep",
+          "path": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep",
+          "type": "dir",
+          "sha": "a6801eaeb87898c1f8e614dcfdc0e8e22d8ecea0"
+        }
+      ],
+      "newLeafAbsent": true,
+      "existingChildDirectories": 1
+    },
+    "publicCoreManifestExport": "./src/backend-toolkit/manifest.ts",
+    "checks": [
+      {
+        "name": "sqlglot exact anchor unique",
+        "pass": true
+      },
+      {
+        "name": "sqlglot requirement interpolates actual VERSION",
+        "pass": true
+      },
+      {
+        "name": "catalog comment anchor unique",
+        "pass": true
+      },
+      {
+        "name": "catalog terminal satisfies remains intact",
+        "pass": true
+      },
+      {
+        "name": "new skill parent has existing node and room",
+        "pass": true
+      },
+      {
+        "name": "public Core export exact",
+        "pass": true
+      },
+      {
+        "name": "fail closed binding",
+        "pass": true
+      },
+      {
+        "name": "deadlines unchanged",
+        "pass": true
+      },
+      {
+        "name": "exact four generated outputs",
+        "pass": true
+      },
+      {
+        "name": "exact seven backups",
+        "pass": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "check": "Closed admission",
+      "verdict": "PASS_SOURCE",
+      "detail": "The helper refuses PENDING_FINAL_REBIND before product imports. BOUND must carry valid actual P/tree, known freeze/tree and ancestry; Linux/Bun/repository/run/attempt/workspace checks are mandatory.",
+      "evidence": "qualify admission; pinCheck"
+    },
+    {
+      "check": "Wrapper identity boundary",
+      "verdict": "PASS_SOURCE",
+      "detail": "The helper permits a qualification descendant of P and records actual HEAD. Exact event GITHUB_SHA, Q parent/delta, fixed base and wrapper bytes remain caller obligations, not an implicit claim by this helper.",
+      "evidence": "qualify ancestry; manifest.caller"
+    },
+    {
+      "check": "Temporary locations",
+      "verdict": "PASS_SOURCE",
+      "detail": "Evidence and helper must be physically under RUNNER_TEMP, outside checkout; regular paths and symlink ancestry are checked before use.",
+      "evidence": "locations; relative; recordFile"
+    },
+    {
+      "check": "Whole tracked baseline",
+      "verdict": "PASS_SOURCE",
+      "detail": "All tracked entries are read and hashed with Git blob/SHA256, regular/symlink type and permissions; before/after stat checks reject concurrent file changes.",
+      "evidence": "physical; indexEntries"
+    },
+    {
+      "check": "Clean Git state",
+      "verdict": "PASS_SOURCE",
+      "detail": "Admission requires clean status, no untracked files, supported index modes and no split index. HEAD, tree, symbolic state, refs, real index bytes/mode and entries are compared after controls.",
+      "evidence": "gitState; qualify"
+    },
+    {
+      "check": "Closed backup set",
+      "verdict": "PASS_SOURCE",
+      "detail": "Exactly three existing inputs plus four outputs are backed up with actual bytes/mode/record under temporary evidence; the restoration journal binds source/root/helper identity.",
+      "evidence": "journal creation; restore"
+    },
+    {
+      "check": "Independent restore",
+      "verdict": "PASS_SOURCE",
+      "detail": "restore imports only Node built-ins, does not import product modules, verifies the journal/backups and exact allowlist, restores bytes/permissions, removes only the declared new leaf and compares all tracked/Git state.",
+      "evidence": "export restore"
+    },
+    {
+      "check": "Private index boundary",
+      "verdict": "PASS_SOURCE",
+      "detail": "The alternate index is copied from the actual baseline index and is used only for Git metadata and the navigation/source probe. The generator and Turbo receive the unchanged inherited environment and real index.",
+      "evidence": "command; buildMetadataTree; metadata; generator; dry"
+    },
+    {
+      "check": "Metadata tree provenance",
+      "verdict": "PASS_SOURCE",
+      "detail": "The baseline private-index tree must equal the actual Q tree. Every added or mutated blob is computed from real physical bytes and inserted into only the private index. No commits or refs are created.",
+      "evidence": "buildMetadataTree"
+    },
+    {
+      "check": "Canonical dependency measurement",
+      "verdict": "PASS_SOURCE",
+      "detail": "The helper calls the original fingerprint(tree) function from the pinned Python source via runpy. That function reads Git blobs; its __main__ path is not invoked. No Nix evaluation/build or owner-held distribution qualification is claimed.",
+      "evidence": "fingerprint; nix/scripts/dependency_measurement.py"
+    },
+    {
+      "check": "Installed Turbo",
+      "verdict": "PASS_SOURCE",
+      "detail": "The actual installed Turbo binary and package version must equal 2.10.2. Bun is 1.3.14 and actual node --version is recorded independently. Only run test with the three exact filters and --dry=json is used.",
+      "evidence": "dry; toolchain admission"
+    },
+    {
+      "check": "No mutated test execution",
+      "verdict": "PASS_SOURCE",
+      "detail": "Run/task execution fields must be absent and every selected command must equal its manifest test script with no CLI arguments. The helper never invokes those test commands while inputs are changed.",
+      "evidence": "verifyDry"
+    },
+    {
+      "check": "Turbo upstream shape",
+      "verdict": "PASS_SOURCE",
+      "detail": "Pinned v2.10.2 primary sources confirm the camelCase fields, optional task execution and dry-run removal of the run execution summary used by the validator.",
+      "evidence": "upstream task.rs, tracker.rs, task_factory.rs"
+    },
+    {
+      "check": "Exogenous stability",
+      "verdict": "PASS_SOURCE",
+      "detail": "Task set, task definitions, command/dependencies/environment fields and unrelated input hashes are compared unchanged in memory. Only derived hash/cache fields are removed from the stability projection; complete hashes/maps must restore exactly.",
+      "evidence": "stableRun; stableGlobal; stableTask; compareDry"
+    },
+    {
+      "check": "Existing skill invalidation",
+      "verdict": "PASS_SOURCE",
+      "detail": "A harmless comment under the new Backend skill root must change its global input and the CLI explicit file input; all three selected task hashes must change. The retained specialists glob remains present.",
+      "evidence": "checkTurboDefinition; existing-skill-comment"
+    },
+    {
+      "check": "Semantic pin control",
+      "verdict": "PASS_SOURCE",
+      "detail": "Only sqlglot VERSION and its interpolated requirements are changed. The real source catalog must change that engine's values while its other fields and the other 21 engines stay exact. No mutated pin acquisition/installation is invoked.",
+      "evidence": "semantic-pin; compareMetadata"
+    },
+    {
+      "check": "Catalog source control",
+      "verdict": "PASS_SOURCE",
+      "detail": "A harmless comment is inserted at the unique pre-export anchor, retaining the generator's terminal satisfies anchor. Catalog and navigation values remain equal while footprints and provenance react.",
+      "evidence": "catalog-source-comment"
+    },
+    {
+      "check": "New valid skill control",
+      "verdict": "PASS_SOURCE",
+      "detail": "The selected physical parent exists with one child and no b10-proof leaf. The new three-level node has matching frontmatter name/routing fields. Actual SeatSkillContent.read/describe validates the filesystem while the actual private-index inventory adds exactly one record.",
+      "evidence": "new-valid-skill; probe; inspected parent"
+    },
+    {
+      "check": "New-file Turbo scope",
+      "verdict": "PASS_SOURCE",
+      "detail": "The untracked leaf is deliberately staged only in metadata/inventory. No new-file Turbo claim is made; the separate existing tracked skill mutation proves both relevant root globs. This distinction is explicit in cases and manifest.",
+      "evidence": "cases.newSkillTurboOmitted; B10 contract"
+    },
+    {
+      "check": "Navigation preservation",
+      "verdict": "PASS_SOURCE",
+      "detail": "The actual skillInventory and renderSkillCatalog functions are used. The committed navigation file is never overwritten; ordinary mutations keep it equal, and only the new leaf requires a different temporary rendered catalog.",
+      "evidence": "probe; compareMetadata"
+    },
+    {
+      "check": "Real stale refusal",
+      "verdict": "PASS_SOURCE",
+      "detail": "Every mutated input invokes the real generator --check in a fresh Bun process and requires nonzero status plus its actual stale-or-missing rejection. A different crash or successful repair does not pass.",
+      "evidence": "generator"
+    },
+    {
+      "check": "Actual rendering footprint",
+      "verdict": "PASS_SOURCE",
+      "detail": "Real --write and then --check must alter exactly provenance plus defaults only for the semantic pin; the other two code outputs remain byte-exact. The output set remains exactly four.",
+      "evidence": "generated.changed checks; physical snapshots"
+    },
+    {
+      "check": "Byte-bound provenance",
+      "verdict": "PASS_SOURCE",
+      "detail": "All actual input and output records are rehashed from physical files. Input digest, sorted unique paths, toolchain, exactly one changed input, expected count and unchanged value closure are asserted.",
+      "evidence": "provenance; afterProvenance comparisons"
+    },
+    {
+      "check": "Fresh metadata imports",
+      "verdict": "PASS_SOURCE",
+      "detail": "Each probe runs in a new process. Public Core manifest resolution is physically inside the checkout and actual authored/projected data, order, runtime values and entry skills are compared.",
+      "evidence": "PROBE; metadata"
+    },
+    {
+      "check": "Restoration between controls",
+      "verdict": "PASS_SOURCE",
+      "detail": "Each of four controls restores all seven backups and the temporary leaf, then repeats generation check, canonical fingerprint, actual metadata/provenance and Turbo dry-run equality before marking that case PASS.",
+      "evidence": "control loop restoration"
+    },
+    {
+      "check": "Mandatory final restoration",
+      "verdict": "PASS_SOURCE",
+      "detail": "The finally path attempts an independent full restoration and pin recheck even after failure. The caller must additionally invoke the same restore from a separate always step when the primary process is killed.",
+      "evidence": "qualify finally; manifest.caller"
+    },
+    {
+      "check": "First failure retained",
+      "verdict": "PASS_SOURCE",
+      "detail": "The first failure is preserved rather than overwritten by final restoration or deadline reporting; restoration errors have their own receipt. The final nonzero throw remains mandatory on failure.",
+      "evidence": "remember; restore catch; qualify final throw"
+    },
+    {
+      "check": "Total deadline correction",
+      "verdict": "PASS_SOURCE",
+      "detail": "The final helper adds only a post-command 900-second assertion and a post-restoration deadline failure before summary. These prevent late PASS without shortening mandatory restoration or increasing the 90/900 limits.",
+      "evidence": "fd5f31ee delta; exact inverse"
+    },
+    {
+      "check": "Evidence minimization",
+      "verdict": "PASS_SOURCE",
+      "detail": "Private environment maps are omitted, known private field/value material is redacted and raw environment is compared only in memory. Public file, source, dependency and task hash evidence remains. No new private scope/nonce is created.",
+      "evidence": "redact; sanitise; command; save"
+    },
+    {
+      "check": "Strict terminal verdict",
+      "verdict": "PASS_SOURCE",
+      "detail": "PASS requires exactly four restored PASS cases and no first failure. Source restoration, actual source/head, command statuses and limitations are recorded. Missing or partial wrapper artifacts cannot be accepted as runtime success.",
+      "evidence": "summary; final assertions"
+    },
+    {
+      "check": "Retained generic fixtures",
+      "verdict": "PASS_SOURCE",
+      "detail": "The generic remaining-specialists fixture and trees are untouched and covered by the whole tracked baseline/restoration checks. Their separate canonical test execution is not claimed by this dry-run helper.",
+      "evidence": "physical snapshot; CONFIG.noClaims"
+    },
+    {
+      "check": "No runtime claim",
+      "verdict": "PASS_SOURCE",
+      "detail": "All work in this review is source/API/hash/constructor parsing. It proves reviewable source behavior; no mutation control, generator, Turbo, fingerprint, installer, product function or test has run here.",
+      "evidence": "review method"
+    }
+  ],
+  "openSourceFindings": [],
+  "requiredBeforeRuntime": [
+    "Rebind CONFIG.expectedCommit/tree and bindingStatus only after the final actual P is fixed and reviewed; preserve the historical initial read source.",
+    "Refresh all 31 physical/tree pins, including the changed generate.ts and newly generated provenance.json, from that same P. Compare every delta; do not simply rename the old pin set.",
+    "Materialize exactly the reviewed final helper/probe/config under RUNNER_TEMP, checking their full bytes/digests against the actual wrapper. The embedded and standalone config/probe copies must remain equal after rebind.",
+    "Review the complete wrapper's real event/HEAD/Q parent and only-workflow delta, source/base/ancestry admission, canonical setup/preloads/inherited environment and exact result/artifact scope.",
+    "Provide an external bounded timeout and a separate always restoration step using Node to import this helper and invoke restore. The parent must retain the primary nonzero exit even if restoration succeeds.",
+    "Run the helper serially against an otherwise idle checkout. No producer or other mutation control may overlap it.",
+    "Reject any missing summary/case/command/restoration artifact, skipped operation, wrong source/attempt, deadline overrun or failed cleanup. Review the original runtime evidence independently."
+  ],
+  "limitations": [
+    "Runtime NOT_RUN. No task invalidation, generator render, negative control or restoration has been executed by this reviewer.",
+    "This is input-footprint qualification. Calling the original fingerprint(tree) is not Nix evaluation, a Nix build, distribution verification or owner-held 30-E/30-F approval.",
+    "No tests execute under mutated source. Consumer suite, full cold, installed product and architecture gates remain distinct.",
+    "The new untracked skill is measured by actual filesystem readers and a private metadata index; its Turbo coverage is not claimed separately.",
+    "No runtime acquisition/install of the deliberately mutated sqlglot pin, no commit/ref creation at runtime, and no change to the real index.",
+    "Public source/artifact hashes are included; private environment values, fixture scope/nonce material and raw private-log digests are not included."
+  ],
+  "runtime": "NOT_RUN"
+}

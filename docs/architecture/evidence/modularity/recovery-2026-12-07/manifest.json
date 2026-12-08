@@ -175,6 +175,11 @@
       "bytes": 16388
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-source.json",
+      "sha256": "0a73a56c340d5233e0615e6daaa1000fd227a4df157075f24cf7c610e51acc38",
+      "bytes": 39963
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b8-root.json",
       "sha256": "5a7f5331a2c0092641d276d2ef75f549093b1e1e2a19561a89dda8fc2c2960ea",
       "bytes": 51737
@@ -256,8 +261,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "0099bbb420aacac0c461c069d946ebb1fe44ab7954e924addb57d1ecfe2f3868",
-      "bytes": 23877
+      "sha256": "02ae85619a0ab463c38ff049c9c15123266465e3676414108f7ab46b23e95875",
+      "bytes": 27399
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -288,6 +293,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-canonical-product2-recovery-author.json",
       "sha256": "6ec49b40905b28975fcb0efe6fc9d8ea6a85da5f338b9477dd1413c9a8043e67",
       "bytes": 4231
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-canonical-product2-recovery-linux.json",
+      "sha256": "473becd77de7ab42b2d3323e89348f642dea1bba1a058d068f5f33e95e06c6ee",
+      "bytes": 5716
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-canonical-product2-recovery-root-review.json",

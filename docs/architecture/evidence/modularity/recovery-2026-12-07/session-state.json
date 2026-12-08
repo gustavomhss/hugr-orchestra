@@ -14,7 +14,7 @@
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+    "status": "SCANNER_TS_CONFIG_PROVENANCE_AND_CANONICAL_PRODUCER_TESTS_QUALIFIED"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -302,7 +302,7 @@
         "mode": "100644"
       }
     ],
-    "status": "ORIGINAL_B6_PARTIAL_WITH_FAILURE_CONTROLS_VERIFIED",
+    "status": "FOUR_ORIGINAL_CONSUMER_PASSES_ADMITTED_AND_NEW_PRODUCT_REQUEST_PASS",
     "runs": [
       {
         "key": "core18",
@@ -391,6 +391,88 @@
       "receipt": "toolkit-b6-original-reader-linux.json",
       "testsRerun": false,
       "originalProductFailurePreserved": true
+    },
+    "recovery": {
+      "id": 47952068347,
+      "attempt": 1,
+      "job": 147092446663,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47952068347",
+      "headSha": "058a3c9cf15cf92b8c67a5288e421138ddcda444",
+      "headBranch": "ci-run-linux-mxdy4bbu-058a3c9",
+      "path": ".github/workflows/test-ci.yml",
+      "event": "push",
+      "conclusion": "success",
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "report": {
+        "pass": 13,
+        "fail": 0,
+        "expectCalls": 95,
+        "files": 2,
+        "milliseconds": 333,
+        "allOriginalDeclarationsObserved": true,
+        "cases": [
+          {
+            "name": "strict data projection > rejects accessors and toJSON without invoking them",
+            "milliseconds": 1.19
+          },
+          {
+            "name": "strict data projection > rejects values that would be lost or changed by JSON",
+            "milliseconds": 0.25
+          },
+          {
+            "name": "strict data projection > rejects cycles but accepts repeated noncyclic data",
+            "milliseconds": 0.16
+          },
+          {
+            "name": "strict data projection > computed keys roundtrip as own data without changing the prototype",
+            "milliseconds": 1.23
+          },
+          {
+            "name": "strict data projection > keeps shared objects by reference and accepts a future valid catalog entry",
+            "milliseconds": 41.31
+          },
+          {
+            "name": "source-bound generation > uses Bun's value scan while ignoring strings, regexes, comments and erased types",
+            "milliseconds": 1.32
+          },
+          {
+            "name": "source-bound generation > rejects every nonliteral supported loader form before any source loads",
+            "milliseconds": 1.5
+          },
+          {
+            "name": "source-bound generation > audits the real value closure without following erased Core facade types",
+            "milliseconds": 37.32
+          },
+          {
+            "name": "source-bound generation > detects duplicate and missing source catalog entries",
+            "milliseconds": 19.26
+          },
+          {
+            "name": "source-bound generation > hashes actual untracked and changed bytes, including shared notice closure and lock",
+            "milliseconds": 133.09
+          },
+          {
+            "name": "source-bound generation > rejects source symlinks and a Core resolution in another checkout",
+            "milliseconds": 33.81
+          },
+          {
+            "name": "source-bound generation > enforces the nonexecutable output mode wherever the filesystem exposes executable bits",
+            "milliseconds": 4.55
+          },
+          {
+            "name": "source-bound generation > check mode leaves stale, missing and extra outputs unchanged",
+            "milliseconds": 6.29
+          }
+        ]
+      },
+      "receipt": "toolkit-canonical-product2-recovery-linux.json"
+    },
+    "qualifiedObservationTotals": {
+      "pass": 225,
+      "fail": 0,
+      "expectCalls": 1357,
+      "files": 25,
+      "sourceScope": "four original consumer requests plus the new repaired-source product request; historical first-attempt failure remains separately retained"
     }
   },
   "audioRecovery": {
@@ -412,13 +494,22 @@
     "test": "modules/backend-toolkit/test/generation.test.ts",
     "implementation": "modules/backend-toolkit/script/generate.ts",
     "message": "projection:unmatched-loader:require-call",
-    "status": "SOURCE_AND_GENERATED_PROVENANCE_CORRECTED_NEW_CANONICAL_TEST_PENDING",
+    "status": "CLOSED_BY_SOURCE_FIX_AND_NEW_CANONICAL_13_PASS_RUN",
     "retries": 0,
     "testAssertionsChanged": false,
     "correction": {
       "commit": "6abfe2213ec734f860174075da3e924512a34cce",
       "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
       "reviewBlob": "5d5c0c37d1ecf36b9bcd9874e2160a8eaeb0843e"
+    },
+    "resolution": {
+      "product": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "run": 47952068347,
+      "job": 147092446663,
+      "pass": 13,
+      "fail": 0,
+      "expectCalls": 95,
+      "originalFailureRetained": true
     }
   },
   "latestScannerDiagnostic": {
