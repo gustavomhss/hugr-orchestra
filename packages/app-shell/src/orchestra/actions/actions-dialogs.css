@@ -27,14 +27,14 @@
 .actions-page .actions-dialog .check-field { min-inline-size: 0; display: flex; }
 .actions-page .actions-dialog .check-field input[type="checkbox"] { flex: none; margin: 3px 0 0; }
 .actions-page .actions-dialog .check-field > span { display: flex; min-inline-size: 0; flex-direction: column; gap: 3px; }
-.actions-page .actions-dialog .check-field strong { overflow-wrap: anywhere; color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); font-weight: 400; }
+.actions-page .actions-dialog .check-field strong { overflow-wrap: anywhere; color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); font-weight: 500; }
 .actions-page .actions-dialog .check-field small { overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.6; }
 .actions-page .actions-dialog .ad-disabled strong { color: var(--actions-dim); }
 
 /* Info cards: a 16px glyph beside a title and detail. */
 .actions-page .actions-dialog .info-card { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.7; }
 .actions-page .actions-dialog .ad-note > svg { flex: none; margin-block-start: 2px; color: var(--actions-blue); }
-.actions-page .actions-dialog .ad-note strong { color: var(--actions-strong); font-size: var(--orchestra-font-size-xs); font-weight: 500; }
+.actions-page .actions-dialog .ad-note strong { color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); font-weight: 600; }
 .actions-page .actions-dialog .ad-note p { overflow-wrap: anywhere; margin: 4px 0 0; line-height: 1.65; }
 /* A plain muted line, like a field hint, for a group with nothing to fill in. */
 .actions-page .actions-dialog .ad-hint { overflow-wrap: anywhere; margin: 0; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.6; }
@@ -42,7 +42,7 @@
 /* Footer: error on the start side, actions on the end side. */
 .actions-page .actions-dialog .ad-error { min-inline-size: 0; color: var(--actions-bad); font-size: var(--orchestra-font-size-xs); line-height: 1.6; overflow-wrap: anywhere; }
 .actions-page .actions-dialog .mx-dialog-foot > .ad-footer-actions { margin-inline-start: auto; min-inline-size: 0; justify-content: flex-end; }
-.actions-page .actions-dialog .ad-footer-actions .mx-btn { max-inline-size: 100%; overflow-wrap: anywhere; min-block-size: 34px; font-size: var(--orchestra-font-size-sm); }
+.actions-page .actions-dialog .ad-footer-actions .mx-btn { max-inline-size: 100%; overflow-wrap: anywhere; min-block-size: 34px; font-size: var(--orchestra-font-size-sm); padding-block: 6px; }
 
 /* Compact heights must not squeeze the scrollable fields between long localized
    headings and wrapped actions. Keep the native form as the one scroll owner. */
@@ -56,3 +56,7 @@
   .actions-page .actions-dialog :is(.dialog-head, .dialog-body, .mx-dialog-foot) { padding-inline: 16px; }
   .actions-page .actions-dialog .mx-dialog-foot > .ad-footer-actions { flex-wrap: wrap; }
 }
+
+/* Keep modal actions and error feedback in view. */
+.actions-page .actions-dialog .mx-dialog-foot { flex: none; }
+.actions-page .actions-dialog .mx-dialog-foot > .ad-error { flex: 1 1 160px; }

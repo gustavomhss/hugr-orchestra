@@ -8,7 +8,7 @@
 .actions-page .actions-context { overflow-anchor: none; }
 .actions-page .context-label { min-inline-size: 0; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .actions-page .context-label > span:empty { display: none; }
-.actions-page .context-catalog-list { max-block-size: min(40dvh, 340px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.actions-page .context-catalog-list { max-block-size: min(40dvh, 340px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scroll-padding-block: 6px; padding-block: 3px; }
 .actions-page .context-catalog-list .context-origin { flex: none; margin-inline-start: auto; }
 .actions-page .actions-nav-item > .actions-icon { inline-size: 14px; block-size: 14px; flex: none; }
 
@@ -36,7 +36,7 @@
 }
 
 /* Run jobs in the context sidebar: one line per definition, matrix execution count as a badge (mock real-ci). */
-.actions-page .context-count { flex: none; min-inline-size: 16px; padding: 1px 5px; border-radius: var(--orchestra-radius-xs); background: var(--actions-soft); color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); text-align: center; font-variant-numeric: tabular-nums; }
+.actions-page .context-count { flex: none; min-inline-size: 16px; padding: 1px 5px; border-radius: var(--orchestra-radius-xs); background: var(--actions-soft); color: var(--actions-dim); font-size: var(--orchestra-font-size-2xs); text-align: center; font-variant-numeric: tabular-nums; line-height: 1.5; }
 .actions-page .context-jobs .actions-nav-item > span:first-of-type { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* Buttons shrink to their content by default; context items fill the rail so labels truncate only when they must. */
 .actions-page .actions-context .actions-nav-item { min-inline-size: 0; inline-size: 100%; text-align: start; }
@@ -44,16 +44,33 @@
 /* The sidebar consumes width independently of the viewport. */
 @container actions-main (max-width: 760px) {
   .actions-page :is(.workflow-grid, .settings-grid) { grid-template-columns: minmax(0, 1fr); }
+  .actions-page .collection-run-list { --actions-run-columns: minmax(0, 1fr) minmax(0, .65fr); --actions-run-gap: 8px 12px; }
   .actions-page .collection-run-list .run-head { display: none; }
-  .actions-page .actions-collection .mx-table > .run-row { grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 10px; }
   .actions-page .actions-collection .collection-toolbar { flex-wrap: wrap; }
   .actions-page .actions-collection .collection-toolbar .search-wrap { flex-basis: 100%; max-inline-size: none; }
   .actions-page .actions-collection .collection-filters { flex-wrap: wrap; }
   .actions-page .detail-logs .log-toolbar input { flex: 1 1 100%; }
 }
 @container actions-main (max-width: 440px) {
-  .actions-page .actions-collection .mx-table > .run-row { grid-template-columns: minmax(0, 1fr); }
+  .actions-page .collection-run-list { --actions-run-columns: minmax(0, 1fr); }
   .actions-page .collection-preview-jobs { grid-template-columns: minmax(0, 1fr); }
   .actions-page .actions-detail .detail-heading .heading-actions { justify-content: flex-start; }
   .actions-page .actions-resources .ar-facts { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
+/* Keep Actions filters and the breadcrumb local to their own scope. */
+.actions-page .collection-toolbar .wf-range { flex-wrap: wrap; min-inline-size: 0; max-inline-size: 100%; padding: 3px; }
+.actions-page .collection-toolbar .wf-range > button { flex: 0 1 auto; min-block-size: 28px; block-size: auto; padding-block: 4px; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.actions-page .collection-toolbar .wf-range > button:focus-visible { outline-offset: -2px; }
+.actions-page .actions-entry-header > nav.mx-eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; text-transform: none; letter-spacing: normal; }
+.actions-page .actions-entry-header > nav.mx-eyebrow .mx-link { max-inline-size: 100%; min-inline-size: 0; overflow-wrap: anywhere; text-align: start; }
+.actions-page .repo-strip .provider-label { min-inline-size: 0; max-inline-size: 100%; flex-wrap: wrap; }
+.actions-page .repo-strip .provider-label select { min-inline-size: 0; max-inline-size: 100%; min-block-size: 30px; }
+.actions-page .repo-strip .repo-connection { flex-wrap: wrap; }
+.actions-page .context-label > span { flex: none; font-variant-numeric: tabular-nums; }
+@container actions-main (max-width: 760px) {
+  .actions-page .collection-run-list .run-row > .mx-grow { grid-column: 1 / -1; }
+  .actions-page .collection-run-list .collection-run-time { grid-column: 1 / -1; text-align: start; }
+  .actions-page .actions-entry-header .repo-strip .provider-label { flex: 1 1 100%; }
+  .actions-page .actions-entry-header .repo-strip .provider-label select { flex: 1 1 160px; }
 }

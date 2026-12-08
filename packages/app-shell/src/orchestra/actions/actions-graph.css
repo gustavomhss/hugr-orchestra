@@ -2,13 +2,13 @@
 .actions-page .graph-area { position: relative; min-inline-size: 0; }
 .actions-page .actions-graph .graph-caption { gap: 12px 15px; font-size: var(--orchestra-font-size-sm); }
 .actions-page .actions-graph .graph-caption .actions-icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.actions-page .actions-graph .graph-caption strong { overflow-wrap: anywhere; font: 500 12px/1.5 var(--mx-emphasis, inherit); color: var(--actions-strong); }
+.actions-page .actions-graph .graph-caption strong { overflow-wrap: anywhere; font: 500 var(--orchestra-font-size-md)/1.5 var(--mx-emphasis, inherit); color: var(--actions-strong); }
 .actions-page .actions-graph .graph-caption small { margin-inline-start: 5px; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); }
 
 /* Source notes in user copy; job keys stay monospace. */
 .actions-page .actions-graph-notes { display: flex; flex-direction: column; gap: 4px; margin-block: 0 14px; padding: 0; list-style: none; }
 .actions-page .actions-graph-notes li { min-inline-size: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
-.actions-page .actions-graph-notes code { padding: 0 5px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-xs); color: var(--actions-strong); font: 10.5px var(--mx-mono, monospace); }
+.actions-page .actions-graph-notes code { padding: 0 5px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-xs); color: var(--actions-strong); font: var(--orchestra-font-size-xs)/1.5 var(--mx-mono, monospace); }
 
 /* Grouped matrix: a stacked tile with an execution count. */
 .actions-page .actions-matrix-node { isolation: isolate; }
@@ -38,3 +38,7 @@
   .actions-page .actions-graph .graph-caption { flex-wrap: wrap; }
   .actions-page .actions-graph .graph-caption small { display: none; }
 }
+
+/* Keep matrix controls usable without moving graph nodes. */
+.actions-page .actions-graph .graph-caption .wf-range { max-inline-size: 100%; flex-wrap: wrap; }
+.actions-page .actions-graph .graph-caption .wf-range > button { block-size: auto; min-block-size: 26px; padding-block: 4px; overflow-wrap: anywhere; white-space: normal; }

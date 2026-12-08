@@ -4,7 +4,7 @@
 .actions-page .ar-settings .ar-setting-card { min-inline-size: 0; display: flex; flex-direction: column; }
 .actions-page .ar-settings .ar-setting-card .mx-card-top { flex-wrap: wrap; gap: 10px; }
 .actions-page .ar-settings .ar-setting-card h3 { overflow-wrap: anywhere; flex: 1; min-inline-size: 0; margin: 0; font-size: var(--orchestra-font-size-lg); line-height: 1.45; }
-.actions-page .ar-settings .ar-setting-card .mx-card-top > .mx-badge { flex: none; }
+.actions-page .ar-settings .ar-setting-card .mx-card-top > .mx-badge { flex: 0 1 auto; max-inline-size: 100%; }
 .actions-page .ar-settings .ar-setting-card .mx-field { grid-template-columns: minmax(0, 1fr); display: grid; gap: 7px; margin-block: 16px 0; }
 .actions-page .ar-settings .ar-setting-card .mx-field > span { overflow-wrap: anywhere; font-size: var(--orchestra-font-size-xs); }
 .actions-page .ar-settings .ar-setting-card .mx-field select { inline-size: 100%; min-inline-size: 0; padding-inline: 10px; }
@@ -13,7 +13,7 @@
 .actions-page .ar-settings .mx-card-foot > small { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); line-height: 1.6; }
 .actions-page .ar-settings .settings-actions { min-inline-size: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
 .actions-page .ar-settings .settings-details { font-size: var(--orchestra-font-size-xs); }
-.actions-page .ar-settings .settings-details > summary { color: var(--actions-dim); cursor: pointer; padding-block: 6px; }
+.actions-page .ar-settings .settings-details > summary { color: var(--actions-dim); cursor: pointer; padding-block: 6px; min-block-size: 30px; line-height: 1.5; }
 .actions-page .ar-settings .settings-details > summary:hover { color: var(--actions-strong); }
 .actions-page .ar-settings .settings-details > summary:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: -2px; }
 .actions-page .ar-settings .settings-details .ar-facts { margin-block: 12px 0; }
@@ -23,3 +23,8 @@
   .actions-page .ar-settings .settings-actions { margin-inline-start: 0; }
   .actions-page .ar-settings .settings-actions > .mx-btn { max-inline-size: 100%; white-space: normal; }
 }
+
+/* Align connection-card footers and capability labels. */
+.actions-page .ar-settings .ar-setting-card .mx-card-foot { margin-block-start: auto; padding-block-start: 14px; }
+.actions-page .ar-settings .ar-setting-card .mx-card-foot > small { flex: 1 1 160px; }
+.actions-page .ar-settings .capability > span:first-child { flex: 1 1 120px; min-inline-size: 0; overflow-wrap: anywhere; }
