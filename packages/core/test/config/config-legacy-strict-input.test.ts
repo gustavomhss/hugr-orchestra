@@ -37,6 +37,14 @@ describe("strict legacy config admission", () => {
     }),
   )
 
+  it.live("accepts and drops standalone retired autoshare", () =>
+    Effect.gen(function* () {
+      const result = yield* read(JSON.stringify({ autoshare: true }))
+      expect(Exit.isSuccess(result)).toBe(true)
+      if (Exit.isSuccess(result)) expect(Object.keys(result.value?.info ?? {})).not.toContain("autoshare")
+    }),
+  )
+
   it.live("keeps supported current permissions and retired sharing keys during legacy migration", () =>
     Effect.gen(function* () {
       const result = yield* read(JSON.stringify({
