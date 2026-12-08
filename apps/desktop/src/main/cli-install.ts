@@ -33,6 +33,7 @@ export async function installCliArtifact(
   const manifest = await readCliManifest(source)
   const artifact = manifest.artifacts.find((entry) => entry.target === target)
   if (!artifact) throw new Error(`CLI artifact missing for target: ${target}`)
+  const genesisSha256 = artifact.genesisSha256
   const pin = { file: artifact.file, sha256: artifact.sha256, version: manifest.version }
   const directory = join(cache, `${manifest.version.replace(/[^a-zA-Z0-9._-]/g, "-")}-${target}-${artifact.sha256}`)
   const atomic = process.platform === "darwin" && target.startsWith("darwin-") && options.deferPrune
@@ -87,7 +88,7 @@ export async function installCliArtifact(
     async function copyCompanions() {
       // A legacy cache without a companion is still valid for a legacy source.
       // Current Desktop distributions pin it in the source manifest.
-      if (artifact.genesisSha256) {
+      if (genesisSha256) {
         const companion = await verifyGenesisArtifact(source, target, manifest.version)
         const readerDirectory = join(staging, `genesis-${target}`)
         const readerName = genesisExecutableName(target)
@@ -96,7 +97,7 @@ export async function installCliArtifact(
         if (!target.startsWith("windows-")) await chmod(join(readerDirectory, readerName), 0o755)
         await writeFile(join(readerDirectory, "manifest.json"), JSON.stringify({
           schema: 1, version: manifest.version,
-          artifacts: [{ target, file: readerName, sha256: artifact.genesisSha256 }],
+          artifacts: [{ target, file: readerName, sha256: genesisSha256 }],
         }))
       }
       const copies = await Promise.allSettled(companions.map((file) => copyFile(file, join(staging, basename(file)))))
