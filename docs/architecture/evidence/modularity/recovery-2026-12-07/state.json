@@ -724,7 +724,7 @@
     "review": "f277ff0f679e6641020a5790502c026790d47314",
     "findings": [],
     "runtime": "NOT_RUN",
-    "status": "SOURCE_APPROVED_DOCUMENTATION_REBIND_AND_OPERATIONAL_WRAPPER_UNDER_REVIEW",
+    "status": "SOURCE_AND_DOCUMENTATION_REBIND_APPROVED_OPERATIONAL_WRAPPER_UNDER_REVIEW",
     "fullProtectedGate": "REMAINS_GENUINELY_PENDING",
     "config": "2a6116d67e9e299b452b054d76545c43c13374de",
     "manifest": "2593f4f97b8ea9fe98a6a2dfe3fb9092ec1a6683",
@@ -732,19 +732,36 @@
     "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561",
     "nextProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
     "nextBase": "df35be4d8466db9eca2dec566b91456891145d2f",
-    "scopedRuntime": "NOT_RUN"
+    "scopedRuntime": "NOT_RUN",
+    "documentationRebind": {
+      "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "reviewFile": "review-toolkit-b9-b10-documentation-rebind-root.json",
+      "status": "EXACT_SOURCE_REBIND_APPROVED_WRAPPER_REVIEW_PENDING",
+      "config": "d91e6c8a2635cf31b8a7c182734f694a0901d65b"
+    }
   },
   "b10Witness": {
     "source": "230a724b9769478fef2a3a9abedec7f38936ec76",
     "helper": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
     "review": "69486acc24314346dc4451059b839269d6392b9e",
-    "status": "SOURCE_APPROVED_DOCUMENTATION_REBIND_AND_OPERATIONAL_WRAPPER_UNDER_REVIEW",
+    "status": "SOURCE_AND_DOCUMENTATION_REBIND_APPROVED_OPERATIONAL_WRAPPER_UNDER_REVIEW",
     "runtime": "NOT_RUN",
     "config": "60252cd7a497fee207ef01ac467dfbca977fc78a",
     "boundProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
     "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561",
     "nextProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
-    "scopedRuntime": "NOT_RUN"
+    "scopedRuntime": "NOT_RUN",
+    "documentationRebind": {
+      "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "reviewFile": "review-toolkit-b9-b10-documentation-rebind-root.json",
+      "status": "EXACT_SOURCE_REBIND_APPROVED_WRAPPER_REVIEW_PENDING",
+      "config": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+      "helper": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb"
+    }
   },
   "b57Witness": {
     "source": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",

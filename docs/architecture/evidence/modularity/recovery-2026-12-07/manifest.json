@@ -256,6 +256,11 @@
       "bytes": 16388
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b9-b10-documentation-rebind-root.json",
+      "bytes": 19863,
+      "sha256": "eec6ed258b5e8d30da55b849cd16efd36e16fe72639137a86e5521f332474733"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-incoming-binding.json",
       "sha256": "6045e01f5f4c1fd93e378f0d31ed69951e462e15a649bf684a49e04b6ea92378",
       "bytes": 2364
@@ -397,8 +402,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "sha256": "816165db5cc02c94bc5ac25680b63aa446ba2f90c7d63e1f8a2b5ae953640c85",
-      "bytes": 33731
+      "bytes": 34629,
+      "sha256": "57ae85c5dadfc269e45f4fc17a258bae122cd72242f5b03ca4dfdf855e650c54"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

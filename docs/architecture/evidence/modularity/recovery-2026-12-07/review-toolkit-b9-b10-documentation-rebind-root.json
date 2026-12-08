@@ -1,0 +1,794 @@
+{
+  "format": 1,
+  "kind": "toolkit-b9-b10-documentation-rebind-root-review",
+  "date": "2026-12-07",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_EXACT_SOURCE_REBIND_OPERATIONAL_WRAPPER_STILL_UNDER_REVIEW",
+  "product": {
+    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "parents": [
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "INCOMING_ATLAS_NATIVE_DOCUMENTATION_PRESERVED_SCOPED_WRAPPERS_AND_FINAL_BASE_BINDINGS_PENDING_REVIEW"
+  },
+  "previousProduct": {
+    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+  },
+  "authority": {
+    "incomingReceipt": "dev-reconciliation-native-documentation.json",
+    "priorBindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561",
+    "b9SourceReview": "f277ff0f679e6641020a5790502c026790d47314",
+    "b10SourceReview": "166ffdd8596e66f72448111eee35a04fe3905957"
+  },
+  "bodyReadback": [
+    {
+      "key": "b9:old-config",
+      "blob": "2a6116d67e9e299b452b054d76545c43c13374de",
+      "bytes": 100288,
+      "sha256": "469684fc54afaa3a8e6f9a637172d30d62538f0b48c7c5d81522757642eba72c",
+      "keys": [
+        "format",
+        "status",
+        "bindingStatus",
+        "repository",
+        "initialSourceReadCommit",
+        "initialSourceReadTree",
+        "expectedCommit",
+        "expectedTree",
+        "expectedBase",
+        "initialBase",
+        "freeze",
+        "freezeTree",
+        "bun",
+        "typescript",
+        "contract",
+        "authoredManifest",
+        "overlay",
+        "renames",
+        "resolver",
+        "priorWitness",
+        "graphContract",
+        "readerTerms",
+        "negativeControls",
+        "execution",
+        "referenceMutation",
+        "pins",
+        "guardScope",
+        "sourceOrigins",
+        "worker",
+        "limits",
+        "qualificationPaths",
+        "qualificationBranch",
+        "currentReadySourceReportedByRoot",
+        "sourceApproval",
+        "requiredCases"
+      ]
+    },
+    {
+      "key": "b9:doc-config",
+      "blob": "d91e6c8a2635cf31b8a7c182734f694a0901d65b",
+      "bytes": 100288,
+      "sha256": "0bbb4fcd31667b4fb2e1e8fd06a0705c4b8146bd642641601bd2df990f554140",
+      "keys": [
+        "format",
+        "status",
+        "bindingStatus",
+        "repository",
+        "initialSourceReadCommit",
+        "initialSourceReadTree",
+        "expectedCommit",
+        "expectedTree",
+        "expectedBase",
+        "initialBase",
+        "freeze",
+        "freezeTree",
+        "bun",
+        "typescript",
+        "contract",
+        "authoredManifest",
+        "overlay",
+        "renames",
+        "resolver",
+        "priorWitness",
+        "graphContract",
+        "readerTerms",
+        "negativeControls",
+        "execution",
+        "referenceMutation",
+        "pins",
+        "guardScope",
+        "sourceOrigins",
+        "worker",
+        "limits",
+        "qualificationPaths",
+        "qualificationBranch",
+        "currentReadySourceReportedByRoot",
+        "sourceApproval",
+        "requiredCases"
+      ]
+    },
+    {
+      "key": "b10:old-config",
+      "blob": "60252cd7a497fee207ef01ac467dfbca977fc78a",
+      "bytes": 10035,
+      "sha256": "36adc88ea6d051516f6fb35fa8ac01535333b8f4ed7638394ebf4807cccb3f59",
+      "keys": [
+        "format",
+        "revision",
+        "bindingStatus",
+        "repository",
+        "expectedCommit",
+        "expectedTree",
+        "initialSourceReadCommit",
+        "initialSourceReadTree",
+        "freeze",
+        "freezeTree",
+        "bun",
+        "turbo",
+        "commandSeconds",
+        "totalSeconds",
+        "owner",
+        "generator",
+        "outputs",
+        "existingInputs",
+        "newSkill",
+        "selected",
+        "backendSourceId",
+        "entrySkills",
+        "pins",
+        "noClaims",
+        "nodeMajor"
+      ]
+    },
+    {
+      "key": "b10:doc-config",
+      "blob": "2f01e53c317c9c8649acf163e8cee7b233a96d99",
+      "bytes": 10035,
+      "sha256": "64389023c95713eefbc188c4c278347e3fc7f3681ff1210eab5f425014b9e0a0",
+      "keys": [
+        "format",
+        "revision",
+        "bindingStatus",
+        "repository",
+        "expectedCommit",
+        "expectedTree",
+        "initialSourceReadCommit",
+        "initialSourceReadTree",
+        "freeze",
+        "freezeTree",
+        "bun",
+        "turbo",
+        "commandSeconds",
+        "totalSeconds",
+        "owner",
+        "generator",
+        "outputs",
+        "existingInputs",
+        "newSkill",
+        "selected",
+        "backendSourceId",
+        "entrySkills",
+        "pins",
+        "noClaims",
+        "nodeMajor"
+      ]
+    },
+    {
+      "key": "b10:old-helper",
+      "blob": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
+      "bytes": 57566,
+      "sha256": "e6fb907b0e30b739ab6b612003f6633b6cbf47024851a9c2c5acbb2e78dc3d70"
+    },
+    {
+      "key": "b10:doc-helper",
+      "blob": "90a2e75b0ff810c7faf2f4cbad55e72475028bfb",
+      "bytes": 57566,
+      "sha256": "ffa687bd7eb0e82b6d655f966dd26dffcad5fa1dd4f60bba50e795ecfd92e83f"
+    }
+  ],
+  "exactInverse": {
+    "d9": [
+      {
+        "path": "expectedCommit",
+        "before": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "after": "93367c324f62d4d503e6e50fd8301ea51db5003a"
+      },
+      {
+        "path": "expectedTree",
+        "before": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+        "after": "bddc96325e05919fdadf463518b7fb5a0ead0f6f"
+      },
+      {
+        "path": "expectedBase",
+        "before": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+        "after": "df35be4d8466db9eca2dec566b91456891145d2f"
+      }
+    ],
+    "d10": [
+      {
+        "path": "expectedCommit",
+        "before": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "after": "93367c324f62d4d503e6e50fd8301ea51db5003a"
+      },
+      {
+        "path": "expectedTree",
+        "before": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+        "after": "bddc96325e05919fdadf463518b7fb5a0ead0f6f"
+      }
+    ],
+    "occurrences": [
+      {
+        "kind": "b9",
+        "field": "expectedCommit",
+        "count": 1
+      },
+      {
+        "kind": "b9",
+        "field": "expectedTree",
+        "count": 1
+      },
+      {
+        "kind": "b9",
+        "field": "expectedBase",
+        "count": 1
+      },
+      {
+        "kind": "b10",
+        "field": "expectedCommit",
+        "configOccurrences": 1,
+        "helperOccurrences": 1
+      },
+      {
+        "kind": "b10",
+        "field": "expectedTree",
+        "configOccurrences": 1,
+        "helperOccurrences": 1
+      }
+    ],
+    "wholeByteInverse": {
+      "b9": true,
+      "b10config": true,
+      "b10helper": true
+    },
+    "b9Pins": {
+      "type": "object",
+      "isArray": true,
+      "length": 65,
+      "first": [
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+          "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+          "bytes": 6508
+        },
+        {
+          "path": "modules/app-dock/package.json",
+          "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+          "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+          "bytes": 928,
+          "mode": "100644"
+        }
+      ]
+    },
+    "b10Pins": {
+      "type": "object",
+      "isArray": true,
+      "length": 31,
+      "first": [
+        {
+          "path": ".github/actions/setup-bun/action.yml",
+          "mode": "100644",
+          "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+          "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+          "bytes": 8850
+        },
+        {
+          "path": "nix/node_modules.nix",
+          "mode": "100644",
+          "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+          "sha256": "052fab1d1f33331638ee3fc71cdf29a4b208733ea26700ffa379cb84a624fe03",
+          "bytes": 5179
+        }
+      ]
+    }
+  },
+  "actualTreeBindings": {
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "count": 110,
+    "uniquePaths": 43,
+    "allExact": true,
+    "entries": [
+      {
+        "path": "action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "mode": "100644",
+        "bytes": 8850,
+        "consumers": [
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "boundary-ledger.json",
+        "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "mode": "100644",
+        "bytes": 20,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "bytes": 498182,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "bunfig.toml",
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "mode": "100644",
+        "bytes": 106,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "cassandra.ts",
+        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+        "mode": "100644",
+        "bytes": 11247,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "catalog.ts",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "mode": "100644",
+        "bytes": 1990,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "check-module-admission.ts",
+        "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "mode": "100644",
+        "bytes": 4492,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "check-module-boundaries.ts",
+        "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "mode": "100644",
+        "bytes": 442,
+        "consumers": [
+          "b9",
+          "b9"
+        ]
+      },
+      {
+        "path": "check-module-dependencies.ts",
+        "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+        "mode": "100644",
+        "bytes": 68,
+        "consumers": [
+          "b9",
+          "b9"
+        ]
+      },
+      {
+        "path": "compatibility.ts",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "mode": "100644",
+        "bytes": 11748,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "defaults.ts",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "mode": "100644",
+        "bytes": 430789,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "dependency_measurement.py",
+        "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "mode": "100644",
+        "bytes": 16826,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "dependency-inputs.test.ts",
+        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "mode": "100644",
+        "bytes": 6628,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "diff.ts",
+        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+        "mode": "100644",
+        "bytes": 7910,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "engine.ts",
+        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+        "mode": "100644",
+        "bytes": 5573,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "entry-skills.gen.ts",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "mode": "100644",
+        "bytes": 145,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "flake.nix",
+        "blob": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+        "mode": "100644",
+        "bytes": 2363,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "generate.ts",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "mode": "100644",
+        "bytes": 22596,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "index.ts",
+        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+        "mode": "100644",
+        "bytes": 342,
+        "consumers": [
+          "b9",
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "manifest.ts",
+        "blob": "b466d405904512c788f0cde9040922220718902f",
+        "mode": "100644",
+        "bytes": 355,
+        "consumers": [
+          "b9",
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "module-architecture.json",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "mode": "100644",
+        "bytes": 34483,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "module-architecture.ts",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "mode": "100644",
+        "bytes": 24696,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "module-registry.json",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "mode": "100644",
+        "bytes": 4129,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "node_modules.nix",
+        "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
+        "mode": "100644",
+        "bytes": 5179,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "orchestra.nix",
+        "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
+        "mode": "100644",
+        "bytes": 10663,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "mode": "100644",
+        "bytes": 6508,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b10",
+          "b10",
+          "b10",
+          "b10",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9",
+          "b9"
+        ]
+      },
+      {
+        "path": "project-version.ts",
+        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "mode": "100644",
+        "bytes": 11946,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "projection.ts",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "mode": "100644",
+        "bytes": 7508,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "provenance.json",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "mode": "100644",
+        "bytes": 46924,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "rule.ts",
+        "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+        "mode": "100644",
+        "bytes": 10290,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "run.ts",
+        "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+        "mode": "100644",
+        "bytes": 11882,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "mode": "100644",
+        "bytes": 8797,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "skill-inventory.ts",
+        "blob": "5b4277945b2cad78d666b59af1bb5fb90e24696c",
+        "mode": "100644",
+        "bytes": 857,
+        "consumers": [
+          "caller",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "skill-source-registry.json",
+        "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
+        "mode": "100644",
+        "bytes": 4623,
+        "consumers": [
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "SKILL.md",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "bytes": 6807,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "mode": "100644",
+        "bytes": 5213,
+        "consumers": [
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "sqlglot.ts",
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "mode": "100644",
+        "bytes": 998,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "mode": "100644",
+        "bytes": 17084,
+        "consumers": [
+          "caller"
+        ]
+      },
+      {
+        "path": "test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
+        "mode": "100644",
+        "bytes": 22356,
+        "consumers": [
+          "caller"
+        ]
+      },
+      {
+        "path": "test-guard.ts",
+        "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+        "mode": "100644",
+        "bytes": 1018,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "toolchain-registry.json",
+        "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
+        "mode": "100644",
+        "bytes": 170,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "toolkit-product-contract.json",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "mode": "100644",
+        "bytes": 362235,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "turbo.json",
+        "blob": "14b59746bd21a8909e5e973741333385adf56ffc",
+        "mode": "100644",
+        "bytes": 10314,
+        "consumers": [
+          "b10"
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "b9MainUnchanged": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+    "b9WorkerUnchanged": "f378d31af452b96e544ddda35276c4b88d0470c8",
+    "b9ResolverUnchanged": "f2a85a5ca78bd7afb019659af82ec90e2a417def",
+    "b9ConfigEdits": [
+      "expectedCommit",
+      "expectedTree",
+      "expectedBase"
+    ],
+    "b10ConfigAndEmbeddedConfigEdits": [
+      "expectedCommit",
+      "expectedTree"
+    ],
+    "sourceCodeLogicChanged": false,
+    "deadlinesAssertionsRetriesUnchanged": true,
+    "sourcePinChecksDoNotApproveCallerLogic": true
+  },
+  "remaining": [
+    "Correct and review split operational payload materialization and cleanup ownership",
+    "Correct and review B11 total deadline after cleanup and provenance validation",
+    "Retain independent operational wrapper review and root admission before any workflow branch",
+    "Execute the exact reviewed Linux qualification; runtime remains NOT_RUN",
+    "Keep the published product at933 until publication-before and publication-after finish",
+    "The complete protected-path guard remains genuinely pending"
+  ],
+  "referenceCreated": false,
+  "runtime": "NOT_RUN"
+}
