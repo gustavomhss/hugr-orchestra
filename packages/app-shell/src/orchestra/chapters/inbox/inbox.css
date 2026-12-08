@@ -56,7 +56,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-page .mx-inner {
   inline-size: min(1240px, calc(100% - 72px));
-  padding-block: 40px 28px;
+  padding-block: 28px 24px;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -67,7 +67,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   flex-direction: column;
 }
 .inbox-page .mx-heading {
-  margin-block-end: 26px;
+  margin-block-end: 22px;
+  align-items: center;
   flex: none;
 }
 .inbox-header-actions {
@@ -76,7 +77,6 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding-block-start: 8px;
 }
 .inbox-button,
 .inbox-icon-button {
@@ -134,16 +134,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   padding: 6px;
   flex: none;
 }
-.inbox-header-actions .inbox-icon-button {
-  color: var(--mx-dim);
-}
-.inbox-header-actions .inbox-icon-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
-  border-color: var(--mx-rim);
-  background: var(--orchestra-surface-hover);
-  box-shadow: var(--mx-card-shadow);
-}
 .inbox-button:active:not(:disabled):where(:not([aria-disabled="true"])),
-.inbox-header-actions .inbox-icon-button:active:not(:disabled):where(:not([aria-disabled="true"])) {
+.inbox-header-actions .inbox-button:active:not(:disabled):where(:not([aria-disabled="true"])) {
   box-shadow: inset 0 1px 3px var(--mx-line);
 }
 .inbox-page button:focus-visible,
@@ -160,12 +152,40 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   opacity: 0.45;
   cursor: default;
 }
+.inbox-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 420px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--inbox-content-fill);
+  box-shadow: var(--inbox-frame-shadow);
+  overflow: hidden;
+}
 .inbox-toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-block-end: 18px;
+  padding: 12px 16px;
+  border-block-end: 1px solid var(--mx-line);
+  background: var(--mx-modal);
   flex: none;
+  min-inline-size: 0;
+}
+.inbox-filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 144px) minmax(0, 144px) 36px;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 480px;
+  min-inline-size: 0;
+}
+.inbox-filters > .inbox-icon-button {
+  inline-size: 36px;
+  min-block-size: 36px;
 }
 .inbox-preview-note {
   display: flex;
@@ -194,7 +214,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   scrollbar-width: thin;
   scroll-padding-inline: 4px;
   align-items: center;
-  gap: 22px;
+  gap: 4px;
+  padding: 2px;
   margin-inline-end: auto;
   align-self: stretch;
 }
@@ -205,10 +226,11 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   max-inline-size: 100%;
   align-items: center;
   gap: 8px;
-  padding: 8px 0 10px;
-  border: 0;
-  border-block-end: 2px solid transparent;
-  background: none;
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-md) / 20px var(--mx-sans);
   cursor: pointer;
@@ -220,12 +242,18 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   outline-offset: -2px;
 }
 .inbox-views button[aria-pressed="true"] {
-  border-block-end-color: var(--mx-blue);
+  border-color: var(--mx-line);
+  background: var(--mx-enabled);
+  box-shadow: var(--mx-highlight);
   color: var(--mx-strong);
   font-weight: 600;
 }
-.inbox-views button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+.inbox-views button:hover:where(:not(:disabled, [aria-disabled="true"], [aria-pressed="true"])) {
+  background: var(--mx-soft);
   color: var(--mx-strong);
+}
+.inbox-views button > [data-component="icon"] {
+  flex: none;
 }
 .inbox-views button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
@@ -247,7 +275,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   align-items: center;
   gap: 8px;
   min-inline-size: 0;
-  inline-size: 240px;
+  inline-size: 100%;
+  min-block-size: 36px;
+  box-sizing: border-box;
   color: var(--mx-dim);
   padding-inline: 10px;
   border: 1px solid var(--mx-line);
@@ -259,10 +289,20 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   border-color: var(--mx-blue);
   background: var(--mx-raised);
 }
+.inbox-search:has(input:focus-visible) {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: -1px;
+}
+.inbox-page .inbox-search input:focus-visible {
+  outline: none;
+}
+.inbox-search > [data-component="icon"] {
+  flex: none;
+}
 .inbox-search input {
   min-inline-size: 0;
   inline-size: 100%;
-  padding: 8px 0;
+  padding: 6px 0;
   border: 0;
   background: none;
   color: var(--mx-strong);
@@ -272,8 +312,11 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   color: var(--mx-dim);
 }
 .inbox-source-filter {
-  max-inline-size: 150px;
-  min-block-size: 34px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  box-sizing: border-box;
   padding: 6px 8px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
@@ -284,7 +327,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   cursor: pointer;
 }
 .inbox-feedback {
-  margin-block-end: 12px;
+  padding: 10px 16px;
+  border-block-end: 1px solid var(--mx-line);
+  overflow-wrap: anywhere;
   color: var(--mx-good);
   font-size: var(--orchestra-font-size-sm);
 }
@@ -295,12 +340,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   display: grid;
   grid-template-columns: var(--inbox-list-width) minmax(0, 1fr);
   flex: 1;
-  min-block-size: 420px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-lg);
-  background: var(--inbox-content-fill);
+  min-inline-size: 0;
+  min-block-size: 0;
   overflow: hidden;
-  box-shadow: var(--inbox-frame-shadow);
 }
 .inbox-list-pane {
   display: flex;
@@ -1093,46 +1135,54 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
 @container inbox (max-width: 1000px) {
   .inbox-page .mx-inner {
     inline-size: calc(100% - 40px);
-    padding-block-start: 28px;
+    padding-block-start: 24px;
   }
   .inbox-workspace {
     --inbox-list-width: 320px;
     --inbox-content-padding: 24px;
   }
-  .inbox-search {
-    inline-size: 180px;
-  }
-  .inbox-views {
-    gap: 14px;
-  }
   .inbox-toolbar {
-    flex-wrap: wrap;
+    gap: 8px;
   }
-  .inbox-views {
-    inline-size: 100%;
-  }
-  .inbox-search {
-    flex: 1 1 160px;
-    min-inline-size: min(100%, 160px);
+  .inbox-views,
+  .inbox-filters {
+    flex: 1 1 100%;
   }
 }
 @container inbox (max-width: 740px) {
-  .inbox-page .mx-heading {
-    flex-wrap: wrap;
-    gap: 12px;
+  .inbox-page .mx-inner {
+    inline-size: calc(100% - 24px);
+    padding-block: 18px 12px;
   }
-  .inbox-header-actions {
-    padding: 0;
+  .inbox-page .mx-heading {
+    margin-block-end: 16px;
+    gap: 10px;
+  }
+  .inbox-page .mx-eyebrow {
+    margin-block-end: 4px;
+  }
+  .inbox-page .mx-heading h1 {
+    font-size: var(--orchestra-font-size-3xl);
+  }
+  .inbox-page .mx-heading p {
+    margin-block-start: 4px;
+    font-size: var(--orchestra-font-size-sm);
+    line-height: 1.5;
+  }
+  .inbox-shell {
+    min-block-size: 360px;
   }
   .inbox-toolbar {
-    flex-wrap: wrap;
+    padding: 10px;
   }
   .inbox-views {
     inline-size: 100%;
   }
+  .inbox-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
+  }
   .inbox-search {
-    flex: 1 1 160px;
-    min-inline-size: min(100%, 160px);
+    grid-column: 1 / -1;
   }
   .inbox-workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -1142,7 +1192,9 @@ html[data-color-scheme] body[data-new-layout] [data-component="dialog-v2"] [data
   }
   .inbox-workspace:not([data-selected="true"]) .inbox-item,
   .inbox-workspace:not([data-selected="true"]) .inbox-idle,
-  .inbox-workspace[data-selected="true"] .inbox-list-pane {
+  .inbox-workspace[data-selected="true"] .inbox-list-pane,
+  .inbox-shell:has(.inbox-workspace[data-selected="true"]) .inbox-toolbar,
+  .inbox-page:has(.inbox-workspace[data-selected="true"]) :is(.mx-eyebrow, .mx-heading p, .inbox-header-actions) {
     display: none;
   }
   .inbox-back {

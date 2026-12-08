@@ -141,16 +141,17 @@ export default function Inbox(props: ChapterPageProps) {
           <div class="inbox-header-actions">
             <button
               type="button"
-              class="inbox-icon-button"
+              class="inbox-button outlined"
               aria-label={t("orchestra.inbox.customize")}
               title={t("orchestra.inbox.customize")}
               onClick={() => dialog.show(() => <InboxPreferences value={preferences} change={setPreferences} />)}
             >
               <Icon name="sliders" size="small" />
+              {t("orchestra.inbox.customize")}
             </button>
             <button
               type="button"
-              class="inbox-icon-button"
+              class="inbox-button outlined"
               aria-label={t("orchestra.inbox.sources")}
               title={t("orchestra.inbox.sources")}
               onClick={() =>
@@ -176,6 +177,7 @@ export default function Inbox(props: ChapterPageProps) {
               }
             >
               <Icon name="link" size="small" />
+              {t("orchestra.inbox.sources")}
             </button>
           </div>
         }
@@ -186,6 +188,7 @@ export default function Inbox(props: ChapterPageProps) {
               {t("orchestra.inbox.previewBody")}
             </div>
           </Show>
+          <div class="inbox-shell">
           <div class="inbox-toolbar">
             <div class="inbox-views" role="group" aria-label={t("orchestra.inbox.title")}>
               <For each={["all", "message", "notification"] as const}>
@@ -207,6 +210,17 @@ export default function Inbox(props: ChapterPageProps) {
                 )}
               </For>
             </div>
+            <div class="inbox-filters">
+            <label class="inbox-search">
+              <Icon name="magnifying-glass" size="small" />
+              <input
+                type="search"
+                placeholder={t("orchestra.inbox.search")}
+                aria-label={t("orchestra.inbox.search")}
+                value={store.query}
+                onInput={(event) => setStore({ query: event.currentTarget.value, confirmation: undefined })}
+              />
+            </label>
             <select
               class="inbox-source-filter inbox-status-filter"
               aria-label={t("orchestra.inbox.statusFilter")}
@@ -222,16 +236,6 @@ export default function Inbox(props: ChapterPageProps) {
                 {t("orchestra.inbox.all")} · {attention().all}
               </option>
             </select>
-            <label class="inbox-search">
-              <Icon name="magnifying-glass" size="small" />
-              <input
-                type="search"
-                placeholder={t("orchestra.inbox.search")}
-                aria-label={t("orchestra.inbox.search")}
-                value={store.query}
-                onInput={(event) => setStore({ query: event.currentTarget.value, confirmation: undefined })}
-              />
-            </label>
             <select
               class="inbox-source-filter"
               aria-label={t("orchestra.inbox.sourceFilter")}
@@ -255,6 +259,7 @@ export default function Inbox(props: ChapterPageProps) {
             >
               <RefreshMark />
             </button>
+            </div>
           </div>
           <Show when={store.feedback}>
             {(feedback) => (
@@ -269,7 +274,7 @@ export default function Inbox(props: ChapterPageProps) {
           </Show>
           <div
             class="inbox-workspace"
-            data-selected={Boolean(store.selected)}
+            data-selected={!!store.selected && visible().some((item) => item.id === store.selected)}
             data-compact={preferences.compact}
             aria-busy={store.loading}
           >
@@ -427,6 +432,7 @@ export default function Inbox(props: ChapterPageProps) {
                 />
               )}
             </Show>
+          </div>
           </div>
       </MxPage>
     </div>
