@@ -357,7 +357,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   itself preserves its directory/filename order and isolates each text segment. File-tree chevrons and resize
   affordances respect reduced motion. Tab close actions share hover, pressed, disabled and keyboard
   feedback; the tab strip's decorative rule never intercepts a pointer. Line-comment editors use a
-  direction-isolated path in mention suggestions, bounded scroll, and a visible input caret.
+  direction-isolated path in mention suggestions, bounded scroll, and a visible input caret. Mention rows preserve
+  filename emphasis and expose the full path on hover. Environment-key rows preserve their compact geometry and
+  expose the complete key on hover; values never appear in hover titles.
   Settings uses the same solid reading plane as operational tables: permission descriptions remain readable,
   the selected section has an inset rim, and long server descriptions and model search statuses wrap.
   Review's sidebar scroll fades yield to keyboard focus; its empty views use viewport-bounded bottom
@@ -399,7 +401,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   clear selected/disabled distinction, elapsed time and audio readings use tabular figures, and destructive
   recovery confirmation uses a quiet inset frame distinct from routine actions. Long settings and receipt values
   wrap rather than displacing controls. Permission legends and keycaps remain bounded by the available width.
-  Recording-state colors and actions remain unchanged.
+  Recording-state colors and actions remain unchanged. The desktop live overlay retains its 600px width and 52px
+  header: long meeting titles truncate before fixed controls, and long answers, errors, owners and follow-up text
+  wrap inside the reading plane. Quick actions and error controls wrap without squeezing their icons. The disconnected
+  server screen uses shared buttons, a bounded recovery form, direction-isolated server names and visible keyboard focus.
 - **Inbox.** A standalone primary destination at `/orchestra/inbox`, not a meeting tab. The chapter column is
   at most 1240px, with 40px top / 28px bottom padding. One split surface: a 380px attention list, a single hairline,
   and an item/action pane with 32px padding. At 1000px container width the list is 320px and pane padding 24px;

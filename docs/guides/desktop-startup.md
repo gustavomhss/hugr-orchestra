@@ -18,6 +18,8 @@ The app limits Chromium's disk cache to 256 MiB. After verifying its current ser
 
 If you have a healthy remote server configured, the app connects to it instead and keeps the failure in its diagnostics.
 
+If the selected server cannot be reached, the recovery screen keeps retry, server selection, and the add/edit form available. Long server names wrap without pushing the controls off screen.
+
 ## The server's own folder
 
 The local server runs in a folder of its own, `global` inside the app's data folder, which stays empty. Requests that name no project, such as the provider and model lists Home shows first, use that folder. The server used to run in your home folder, so every start booted a workspace for your whole home: it watched every file under it and took about three seconds longer. Projects and sessions are unaffected; they always name their own folder.
