@@ -54,6 +54,7 @@
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.45;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
 }
 .wf-plan .wf-step-text em {
   line-height: 1.55;
@@ -152,6 +153,7 @@
   gap: 4px 8px;
   margin-block-start: 2px;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 .wf-step-checks {
   display: inline-flex;
@@ -194,6 +196,8 @@
 .wf-plan-budget strong {
   color: var(--orchestra-body);
   font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 .wf-plan[data-component="relay-plan"] .wf-plan-phase {
   flex: none;
@@ -226,6 +230,7 @@
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
+  caret-color: currentColor;
 }
 .wf-plan-phase-head > .mx-field input:is(:hover, :focus-visible) {
   border-color: var(--mx-rim);
@@ -321,6 +326,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.4;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 .wf-plan-context-value {
   display: -webkit-box;
@@ -374,6 +381,7 @@
   color: var(--mx-dim);
   font: 600 var(--orchestra-font-size-sm) var(--mx-emphasis);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .wf-rule-content {
   min-inline-size: 0;
@@ -574,6 +582,7 @@
 .wf-rule .wf-step-text small {
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .wf-rule .wf-step-text em {
   font-size: var(--orchestra-font-size-sm);
