@@ -33,23 +33,15 @@ export function rendererDevFilter(devUrl: string | undefined) {
   return { urls: [`${url.protocol}//${url.hostname}/*`] }
 }
 
-/** The headers of a renderer HTML document, replacing any the response already set under another casing. */
-export function withRendererDocumentHeaders(headers: Record<string, string[]>) {
-  const names = Object.keys(rendererDocumentHeaders).map((name) => name.toLowerCase())
-  return {
-    ...Object.fromEntries(Object.entries(headers).filter(([name]) => !names.includes(name.toLowerCase()))),
-    ...Object.fromEntries(Object.entries(rendererDocumentHeaders).map(([name, value]) => [name, [value]])),
-  }
-}
+/** A minimum enforced policy retained in development, where HMR needs broader dynamic behavior. */
+export const rendererCspBaseline = "object-src 'none'; base-uri 'self'"
 
 /**
- * The enforced part of the policy is a subset that cannot break a page: no plugins and no <base> rewriting. The full
- * policy is report-only until it has been watched against the packaged app, because the renderer reaches remote
- * servers over http(s)/ws(s) at any host and uses blob workers, wasm and inline styles, none of which can be checked
- * without running it.
+ * The packaged renderer policy. It deliberately permits the product's actual remote API/media/frame surface and blob
+ * workers while refusing arbitrary script execution, plugins, base rewriting and form submission away from self.
+ * `wasm-unsafe-eval` permits WebAssembly compilation without enabling JavaScript `unsafe-eval`.
  */
-export const rendererCsp = "object-src 'none'; base-uri 'self'"
-export const rendererCspReportOnly = [
+export const rendererCsp = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
@@ -64,9 +56,27 @@ export const rendererCspReportOnly = [
   "form-action 'self'",
 ].join("; ")
 
-/** What every renderer HTML document carries: the oc:// handler sets it in a packaged app, a dev-only hook in dev. */
-export const rendererDocumentHeaders = {
-  "Document-Policy": "include-js-call-stacks-in-crash-reports",
-  "Content-Security-Policy": rendererCsp,
-  "Content-Security-Policy-Report-Only": rendererCspReportOnly,
+/**
+ * Renderer document headers are mode-explicit. Packaged bytes enforce the complete policy and carry no report-only
+ * duplicate. Development enforces the non-breaking baseline and reports the complete policy while Vite/HMR runs.
+ */
+export function rendererDocumentHeaders(packaged: boolean) {
+  const common = { "Document-Policy": "include-js-call-stacks-in-crash-reports" }
+  return packaged
+    ? { ...common, "Content-Security-Policy": rendererCsp }
+    : {
+        ...common,
+        "Content-Security-Policy": rendererCspBaseline,
+        "Content-Security-Policy-Report-Only": rendererCsp,
+      }
+}
+
+/** The headers of a renderer HTML document, replacing any the response already set under another casing. */
+export function withRendererDocumentHeaders(headers: Record<string, string[]>, packaged: boolean) {
+  const policy = rendererDocumentHeaders(packaged)
+  const names = Object.keys(policy).map((name) => name.toLowerCase())
+  return {
+    ...Object.fromEntries(Object.entries(headers).filter(([name]) => !names.includes(name.toLowerCase()))),
+    ...Object.fromEntries(Object.entries(policy).map(([name, value]) => [name, [value]])),
+  }
 }
