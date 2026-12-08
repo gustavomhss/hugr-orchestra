@@ -1,0 +1,421 @@
+{
+  "method": "Pinned nontruncated Git subtree and manifest path/size comparison, preferring manifest-relative path. SHA-256 fields are historical expected values, not independent content verification.",
+  "domains": [
+    {
+      "domain": "S3",
+      "ref": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "manifest": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+      "manifestGitBlob": "511d1c9bbe02556af1771a6a898ce8447b90b766",
+      "records": [
+        {
+          "key": "s3-l1-maestro",
+          "title": "Maestro — base verificável L1",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-maestro.md",
+          "expectedSha256": "75b4438d79ebd9667db94f03a6fea884329cd5c72e2c69f649eff1047e7b1918",
+          "expectedBytes": 19752,
+          "gitBlob": "2771a4efb6ef054d647ceea8a356dc1c3a8afd89",
+          "observedTreeBytes": 19752,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l1-maestro.md",
+              "blob": "2771a4efb6ef054d647ceea8a356dc1c3a8afd89",
+              "bytes": 19752
+            }
+          ]
+        },
+        {
+          "key": "s3-l1-relay",
+          "title": "Relay — L1: superfícies, contratos e limites verificáveis",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-relay.md",
+          "expectedSha256": "369d2610ba4507a0950bd16cfce045dede276b67dee05f5d0086ef9ea503ffcb",
+          "expectedBytes": 23932,
+          "gitBlob": "3b9788cb4cf709f80f663364cf4ca5874b9a8c8d",
+          "observedTreeBytes": 23932,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l1-relay.md",
+              "blob": "3b9788cb4cf709f80f663364cf4ca5874b9a8c8d",
+              "bytes": 23932
+            }
+          ]
+        },
+        {
+          "key": "s3-l1-integrations",
+          "title": "L1-C — Especialistas e integrações: base verificável",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l1-integrations.md",
+          "expectedSha256": "81685f16fb32aae6958671939413d121e4f5babaf01d3b9565b03a50f7842e8a",
+          "expectedBytes": 23985,
+          "gitBlob": "42800afbd5bdd0ca51c4e0eab136e9de31f7673f",
+          "observedTreeBytes": 23985,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l1-integrations.md",
+              "blob": "42800afbd5bdd0ca51c4e0eab136e9de31f7673f",
+              "bytes": 23985
+            }
+          ]
+        },
+        {
+          "key": "s3-l2-maestro",
+          "title": "Maestro — entendimento local L2: autoridade, aprovação e skills",
+          "layer": 2,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-maestro.md",
+          "expectedSha256": "5907c7745c2533529d3039f9d8635f76bd98aeefaa5612b8594723341d258012",
+          "expectedBytes": 6979,
+          "gitBlob": "6d027986cab10b1769415da8d70b3ec0a24dadb8",
+          "observedTreeBytes": 6979,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l2-maestro.md",
+              "blob": "6d027986cab10b1769415da8d70b3ec0a24dadb8",
+              "bytes": 6979
+            }
+          ]
+        },
+        {
+          "key": "s3-l2-relay",
+          "title": "Relay — entendimento local L2: execução, recuperação e evidência",
+          "layer": 2,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-relay.md",
+          "expectedSha256": "ebeef855436f687189c081b5a47ade29a2e716b0284613daaa0515f32d333037",
+          "expectedBytes": 7235,
+          "gitBlob": "a0ac19550eef9996ffd3d06561afda2c60272a1f",
+          "observedTreeBytes": 7235,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l2-relay.md",
+              "blob": "a0ac19550eef9996ffd3d06561afda2c60272a1f",
+              "bytes": 7235
+            }
+          ]
+        },
+        {
+          "key": "s3-l2-integrations",
+          "title": "Especialistas e integrações — entendimento local L2",
+          "layer": 2,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l2-integrations.md",
+          "expectedSha256": "90c2c94bf63580c676f88a7065fd3cadb4e6fd6332c99c9f9d9534d56086d259",
+          "expectedBytes": 6968,
+          "gitBlob": "e797b8391ef9612a7f63325cc4c8ea647d9643ea",
+          "observedTreeBytes": 6968,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l2-integrations.md",
+              "blob": "e797b8391ef9612a7f63325cc4c8ea647d9643ea",
+              "bytes": 6968
+            }
+          ]
+        },
+        {
+          "key": "s3-l3-flows",
+          "title": "S3 L3 — fluxos integrados de autoridade, execução e recuperação",
+          "layer": 3,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l3-flows.md",
+          "expectedSha256": "17c3d7fdd7f693d66eefc29df3928d5bda449387db77a016a9b7b1f3cc3f0b99",
+          "expectedBytes": 13637,
+          "gitBlob": "0e4b6dc79d81e893f26dd6c42ba49b34de1100fa",
+          "observedTreeBytes": 13637,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l3-flows.md",
+              "blob": "0e4b6dc79d81e893f26dd6c42ba49b34de1100fa",
+              "bytes": 13637
+            }
+          ]
+        },
+        {
+          "key": "s3-l4-entry",
+          "title": "S3 L4 — entrada mínima para Maestro, Relay, especialistas e integrações",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-entry.md",
+          "expectedSha256": "956c65d3b4948c12bd93ebd749efec92ef383fb5088f89cfdef4727b780fd790",
+          "expectedBytes": 8318,
+          "gitBlob": "65f2b4070c1d3c91d8f4b787b996884d2f0d67f6",
+          "observedTreeBytes": 8318,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l4-entry.md",
+              "blob": "92fedc6075648ea674155efc958532cd525b3d2c",
+              "bytes": 7764
+            }
+          ]
+        },
+        {
+          "key": "s3-l4-ownership",
+          "title": "S3 L4 — ownership e fronteiras de mudança",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-ownership.md",
+          "expectedSha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+          "expectedBytes": 6934,
+          "gitBlob": "98b635f058224fec5f616d224d2b157ada1c30e7",
+          "observedTreeBytes": 6934,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l4-ownership.md",
+              "blob": "98b635f058224fec5f616d224d2b157ada1c30e7",
+              "bytes": 6934
+            }
+          ]
+        },
+        {
+          "key": "s3-l4-maintenance",
+          "title": "S3 L4 — receitas de manutenção segura",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-maintenance.md",
+          "expectedSha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+          "expectedBytes": 9724,
+          "gitBlob": "7b63b8cda5594c77d9abc114c1d2ea6b9b3be4d5",
+          "observedTreeBytes": 9724,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l4-maintenance.md",
+              "blob": "7b63b8cda5594c77d9abc114c1d2ea6b9b3be4d5",
+              "bytes": 9724
+            }
+          ]
+        },
+        {
+          "key": "s3-l4-operational",
+          "title": "S3 L4 — diagnóstico e operação sem adivinhação destrutiva",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-operational.md",
+          "expectedSha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+          "expectedBytes": 9757,
+          "gitBlob": "5f2c2065d8cb652bef4b1e51aa9ca2b923198c47",
+          "observedTreeBytes": 9757,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": [
+            {
+              "path": "bodies/l4-operational.md",
+              "blob": "5f2c2065d8cb652bef4b1e51aa9ca2b923198c47",
+              "bytes": 9757
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "count": 11,
+        "presentSizeMatch": 11,
+        "bytes": 137221,
+        "layers": {
+          "1": 3,
+          "2": 3,
+          "3": 1,
+          "4": 4
+        }
+      }
+    },
+    {
+      "domain": "S4",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "manifest": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+      "manifestGitBlob": "2eea97b78066ff4f535e588cb9248286bb38fe38",
+      "records": [
+        {
+          "key": "S4:L1:ownership-boundaries",
+          "title": "Atlas ownership identity, input observation, and publication boundaries",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/body.md",
+          "expectedSha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c",
+          "expectedBytes": 17959,
+          "gitBlob": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+          "observedTreeBytes": 17959,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L1:atlas-engine",
+          "title": "Atlas engine: identity, grounded knowledge, retrieval and memory",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-engine.md",
+          "expectedSha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e",
+          "expectedBytes": 17987,
+          "gitBlob": "43b593c9806daead7a6ed28d6cefac56d21387b7",
+          "observedTreeBytes": 17987,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L1:atlas-host-genesis",
+          "title": "Atlas host composition, transports, publication and candidate Genesis",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+          "expectedSha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d",
+          "expectedBytes": 17595,
+          "gitBlob": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+          "observedTreeBytes": 17595,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L1:continuity-rag",
+          "title": "Continuity recovery and RAG Studio document diagnostics",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/continuity-rag.md",
+          "expectedSha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+          "expectedBytes": 17429,
+          "gitBlob": "3ad6a26291bcec638cc0ae4458ee467b889243f6",
+          "observedTreeBytes": 17429,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L1:coverage-governance",
+          "title": "S4 preserved population, automation, governance and historical evidence",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/coverage-governance.md",
+          "expectedSha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381",
+          "expectedBytes": 17988,
+          "gitBlob": "cc92e66bd9036d099e9b227496a0503674fd61d2",
+          "observedTreeBytes": 17988,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L1:host-boundaries",
+          "title": "Fronteiras do host: Session, persistência RAG e entrada Atlas",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1-boundary/body-v2.md",
+          "expectedSha256": "53a5fbc410f54421c80a73b51dd96b88f46edba9898f115083be051ee815d22a",
+          "expectedBytes": 11972,
+          "gitBlob": "b73f8975a72ccaf0955f136581fbdefc276a7640",
+          "observedTreeBytes": 11972,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L1:native-runtime-delta",
+          "title": "Runtime nativo Genesis: base verificável do delta S4",
+          "layer": 1,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/bodies/native-runtime-delta.md",
+          "expectedSha256": "398f61ce3af0a5a72871a8c3c381e542815e857dcf20bde08d34550a2650a3a8",
+          "expectedBytes": 11980,
+          "gitBlob": "22f9844d4b8ef46c338d191a6b13e68d0f59bab3",
+          "observedTreeBytes": 11980,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L2:atlas-system",
+          "title": "Atlas: da evidência ao conhecimento servido",
+          "layer": 2,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/atlas-system.md",
+          "expectedSha256": "cc061470d976df7253db34d5ffebd4310de0bb7f4d3866723ed0746a5a99bbbc",
+          "expectedBytes": 7954,
+          "gitBlob": "9e0320056c12bba1ff8b2b26a90f797c92fe5f3f",
+          "observedTreeBytes": 7954,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L2:genesis-governance",
+          "title": "Genesis: produção cumulativa, autoridade e uso",
+          "layer": 2,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2a/genesis-governance-v2.md",
+          "expectedSha256": "87bee6742868daeb15f91f46c3b330896f97ada068b7b492b6c158205a13ab01",
+          "expectedBytes": 7971,
+          "gitBlob": "dd0a52ada6bbeec778721bf948e9a613573d2f64",
+          "observedTreeBytes": 7971,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L2:continuity-rag-operations",
+          "title": "Operar e manter Continuity e RAG",
+          "layer": 2,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l2b/continuity-rag-operations-v2.md",
+          "expectedSha256": "4ed332b190be9bcbbd19a7360461b29bce836fb704015077978926376ae5bd2e",
+          "expectedBytes": 7949,
+          "gitBlob": "ced7ae43342f5461a52666f455cb74d348e3270b",
+          "observedTreeBytes": 7949,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L3:system-flows",
+          "title": "Fluxos de dados, decisões e conhecimento na S4",
+          "layer": 3,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l3/system-flows-v3.md",
+          "expectedSha256": "0648bf048642fcfb7f04df594bcd4a0877635acb2d363431e739bcd66ea973e7",
+          "expectedBytes": 8995,
+          "gitBlob": "b6201604037118ff8cc69a010db73709b284ffa0",
+          "observedTreeBytes": 8995,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L4:entry",
+          "title": "Entrada S4: consultar e parar no ponto suficiente",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l4a/entry.md",
+          "expectedSha256": "ebcb68aba0c3ae5d5f7581c6b3ad7e0c6a6769af1bee1d425cadf4ecae4969c8",
+          "expectedBytes": 4921,
+          "gitBlob": "db69d91ef02269bf23f81ab0b9003bfb43c82755",
+          "observedTreeBytes": 4921,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L4:ownership",
+          "title": "Ownership S4: manter contratos e localizar impacto",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l4a/ownership.md",
+          "expectedSha256": "fdae8ea1d976abce4681ac8587d5ca8f54ceb6b381e1078592e6c2e5b8ed5e73",
+          "expectedBytes": 9489,
+          "gitBlob": "20030c152a02fdffe188cb95d0945d29624db538",
+          "observedTreeBytes": 9489,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L4:maintenance",
+          "title": "Manutenção cumulativa de S4",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l4b/maintenance.md",
+          "expectedSha256": "5d9da13538cfc032b61947395d1aa7aa44dafed50327adaf1deafc64856505be",
+          "expectedBytes": 9478,
+          "gitBlob": "ee4335c43858909f08ca109a7f77d1a3f300c862",
+          "observedTreeBytes": 9478,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        },
+        {
+          "key": "S4:L4:operational",
+          "title": "Operação governada de S4",
+          "layer": 4,
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l4b/operational.md",
+          "expectedSha256": "d61c8697ecfe193a4caa9334dc80410952805b68140e20d734c34b7576cf6ee7",
+          "expectedBytes": 9481,
+          "gitBlob": "8fa331d005ee9593fed034b94ec1a3c698f308d5",
+          "observedTreeBytes": 9481,
+          "status": "PRESENT_SIZE_MATCH",
+          "alternateMatches": []
+        }
+      ],
+      "summary": {
+        "count": 15,
+        "presentSizeMatch": 15,
+        "bytes": 179148,
+        "layers": {
+          "1": 7,
+          "2": 3,
+          "3": 1,
+          "4": 4
+        }
+      }
+    }
+  ]
+}
