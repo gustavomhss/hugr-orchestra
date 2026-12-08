@@ -39,7 +39,7 @@ async function openInbox(page: Page, scheme: "dark" | "light") {
   return writes
 }
 
-test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" })
+test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", contextOptions: { reducedMotion: "reduce" } })
 
 for (const scheme of ["dark", "light"] as const) {
   test(`Inbox craft ${scheme}: populated reading, source notification, reply and compact journey`, async ({ page }, info) => {
