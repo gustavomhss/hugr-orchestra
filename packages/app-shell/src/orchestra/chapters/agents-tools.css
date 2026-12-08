@@ -47,6 +47,8 @@
 }
 .agent-resource-controls {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: var(--agent-resource-meta-gap);
 }
 .agent-resource-toolbar,
@@ -65,11 +67,18 @@
 }
 .agent-resource-browser .agent-resource-clear {
   min-block-size: var(--agent-resource-control-height);
-  padding-block: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
   border-radius: var(--orchestra-radius-sm);
   font-size: var(--orchestra-font-size-xs);
 }
 .agent-resource-count {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--mx-dim);
   font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
@@ -81,11 +90,13 @@
 .agent-resource-filters {
   display: flex;
   min-inline-size: 0;
+  max-inline-size: 100%;
   flex-wrap: wrap;
   gap: var(--agent-resource-small-gap);
 }
 .agent-resource-filters button {
   min-inline-size: 0;
+  box-sizing: border-box;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
   white-space: normal;
