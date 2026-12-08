@@ -56,7 +56,21 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
     await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")
     await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
     const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
+    // The map owns its camera; locator.click's implicit DOM scroll must not
+    // move the viewport away from that camera. Reveal the object via the
+    // supported focus path before delivering a real pointer activation.
+    const viewport = explorer.locator('.atv-canvas-scroll[data-presentation="map"]')
+    await expect(viewport).toHaveAttribute("data-ready", "true")
     await expect(select).toBeEnabled()
+    await select.focus()
+    await expect(select).toBeFocused()
+    await expect(select).toBeInViewport({ ratio: 1 })
+    await expect.poll(() => select.evaluate((button) => {
+      const rect = button.getBoundingClientRect()
+      const target = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+      const viewport = button.closest(".atv-canvas-scroll")!
+      return { exposed: !!target && button.contains(target), left: viewport.scrollLeft, top: viewport.scrollTop }
+    })).toEqual({ exposed: true, left: 0, top: 0 })
     await select.click()
     const inspector = explorer.locator('[data-atlas-v2="inspector"]')
     await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
