@@ -8,7 +8,7 @@ function admit(urls: readonly string[], capacity: number) {
   for (const value of urls) {
     if (!value.startsWith("orchestra://")) continue
     if (links.length >= capacity || value.length > MAX_DEEP_LINK_CHARS ||
-      /[\\u0000-\\u001f\\u007f]/.test(value) || !URL.canParse(value)) {
+      /[\u0000-\u001f\u007f]/.test(value) || !URL.canParse(value)) {
       rejected++
       continue
     }
