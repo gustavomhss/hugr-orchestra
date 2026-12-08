@@ -1,0 +1,66 @@
+name: Atlas ownership coverage and seat census (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-forensics-ownership.yml
+      - docs/audits/atlas-knowledge-forensics/tools/ownership-census.py
+      - docs/audits/atlas-knowledge-forensics/tools/verify-own-density.mjs
+permissions:
+  contents: read
+concurrency:
+  group: atlas-forensics-ownership-isolated
+  cancel-in-progress: false
+jobs:
+  tracked-census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/audits/atlas-knowledge-forensics
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: df35be4d8466db9eca2dec566b91456891145d2f
+          path: current-dev
+          persist-credentials: false
+      - name: Census immutable code and workspace topology
+        run: python3 docs/audits/atlas-knowledge-forensics/tools/ownership-census.py current-dev "$RUNNER_TEMP/atlas-own-census/census.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-own-census
+          path: ${{ runner.temp }}/atlas-own-census/*.json
+          if-no-files-found: error
+  density-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/audits/atlas-knowledge-forensics
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: df35be4d8466db9eca2dec566b91456891145d2f
+          path: current-dev
+          persist-credentials: false
+          sparse-checkout: modules/atlas
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Compile pinned native reader
+        working-directory: current-dev/modules/atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/fix-scip-types.mjs
+          ./node_modules/.bin/tsc -b packages/adapter-io
+      - name: Measure Own composer and static host boundary with synthetic controls
+        run: node docs/audits/atlas-knowledge-forensics/tools/verify-own-density.mjs current-dev "$RUNNER_TEMP/atlas-own-density/density.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-own-density
+          path: ${{ runner.temp }}/atlas-own-density/*.json
+          if-no-files-found: error
