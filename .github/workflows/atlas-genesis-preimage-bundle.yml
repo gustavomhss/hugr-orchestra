@@ -18,21 +18,42 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Collect exact historical preimage sources
+
+      - name: Recover exact S2 source-root and activation custody
         shell: bash
         run: |
           set -euo pipefail
           git fetch --prune --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
-          OUT="$RUNNER_TEMP/atlas-genesis-preimage-bundle"
-          mkdir -p "$OUT/S2" "$OUT/S4" "$OUT/proof" "$OUT/matches"
-          ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
 
-          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/native-package.json" > "$OUT/S2/native-package-donor.json"
-          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/resume-20261128/prepare-01/prepared.json" > "$OUT/S2/prepare-01.json"
-          git show f4cfb1171db8674534edf06ac89e259ac5653830:"$ROOT/s4/runtime/own-20261128/run-46157343932/prepared.json" > "$OUT/S4/original-release-prepared.json"
-          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/runtime/own-20261128/run-46164268380/prepared.json" > "$OUT/S4/current-driver-prepared.json"
-          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/runtime/own-20261128/run-46164268380/target-transport.json" > "$OUT/S4/current-driver-target-transport.json"
-          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/native-package.json" > "$OUT/S4/native-package-donor.json"
+          OUT="$RUNNER_TEMP/atlas-genesis-preimage-bundle"
+          ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          ACTIVATION="$ROOT/integration/activation-20261129"
+          mkdir -p "$OUT/S2/source-root" "$OUT/S4" "$OUT/activation/parts" "$OUT/activation/members" "$OUT/proof" "$OUT/matches"
+
+          git show origin/genesis-interfaces-resume:"$ROOT/s2/archives/native-final-preparation-and-source-root.zip" \
+            > "$OUT/S2/native-final-preparation-and-source-root.zip"
+          unzip -q "$OUT/S2/native-final-preparation-and-source-root.zip" -d "$OUT/S2/source-root"
+
+          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/native-package.json" \
+            > "$OUT/S2/native-package-donor.json"
+          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/resume-20261128/prepare-01/prepared.json" \
+            > "$OUT/S2/prepare-01.json"
+          git show f4cfb1171db8674534edf06ac89e259ac5653830:"$ROOT/s4/runtime/own-20261128/run-46157343932/prepared.json" \
+            > "$OUT/S4/original-release-prepared.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/runtime/own-20261128/run-46164268380/prepared.json" \
+            > "$OUT/S4/current-driver-prepared.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/runtime/own-20261128/run-46164268380/target-transport.json" \
+            > "$OUT/S4/current-driver-target-transport.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/native-package.json" \
+            > "$OUT/S4/native-package-donor.json"
+
+          ACTIVATION_COMMIT=71913cee9fda0f5b865fdc5a3162c5137546a003
+          git show "$ACTIVATION_COMMIT:$ACTIVATION/donor-binding-custody.json" \
+            > "$OUT/activation/donor-binding-custody.json"
+          for part in 01 02 03 04 05 06; do
+            git show "$ACTIVATION_COMMIT:$ACTIVATION/donor-binding-part-$part.json" \
+              > "$OUT/activation/parts/donor-binding-part-$part.json"
+          done
 
           PROOF=f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
           for path in \
@@ -49,40 +70,178 @@ jobs:
           export OUT
           python3 - <<'PY'
           from __future__ import annotations
-          import hashlib, json, os, pathlib, subprocess
-          out=pathlib.Path(os.environ['OUT'])
-          targets={
-            'S2-donor-prepared':'4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3',
-            'S4-donor-prepared':'bcb6da9b9690534d21c841ada9bd498854d09ed37ed084a9579cec91ec4f7839',
-            'S4-donor-transport':'ec63e7c10608a9b33ffe556176c9f1610f41311b8663c6ab8e434bd974c6ee07',
+
+          import base64
+          import gzip
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          import shutil
+          import zipfile
+
+          out = pathlib.Path(os.environ['OUT'])
+          activation = out / 'activation'
+          custody = json.loads((activation / 'donor-binding-custody.json').read_text())
+
+          chunks = []
+          part_rows = []
+          for part_path in sorted((activation / 'parts').glob('donor-binding-part-*.json')):
+              part = json.loads(part_path.read_text())
+              data = part['data']
+              raw_chunk = data.encode()
+              if len(raw_chunk) != part['bytes']:
+                  raise SystemExit(f'part byte count mismatch: {part_path.name}')
+              if hashlib.sha256(raw_chunk).hexdigest() != part['sha256']:
+                  raise SystemExit(f'part digest mismatch: {part_path.name}')
+              chunks.append(data)
+              part_rows.append({
+                  'file': part_path.name,
+                  'bytes': len(raw_chunk),
+                  'sha256': hashlib.sha256(raw_chunk).hexdigest(),
+              })
+
+          compressed = base64.b64decode(''.join(chunks), validate=True)
+          if hashlib.sha256(compressed).hexdigest() != custody['compressed_sha256']:
+              raise SystemExit('compressed custody digest mismatch')
+          decoded = gzip.decompress(compressed)
+          if hashlib.sha256(decoded).hexdigest() != custody['decoded_sha256']:
+              raise SystemExit('decoded custody digest mismatch')
+          (activation / 'donor-binding-archive.decoded.json').write_bytes(decoded)
+
+          payload = json.loads(decoded)
+          if not isinstance(payload, dict):
+              raise SystemExit('decoded custody payload is not a map')
+
+          extracted_members = []
+          for member_name, encoded in payload.items():
+              raw = base64.b64decode(encoded, validate=True)
+              destination = activation / 'members' / member_name
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes(raw)
+              expected = custody.get('members', {}).get(member_name)
+              digest = hashlib.sha256(raw).hexdigest()
+              if expected:
+                  if digest != expected['sha256'] or len(raw) != expected['bytes']:
+                      raise SystemExit(f'custody member mismatch: {member_name}')
+              extracted_members.append({'path': member_name, 'bytes': len(raw), 'sha256': digest})
+
+          target_values = {
+              'S2_candidate': 'e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10',
+              'S2_manifest': '96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2',
+              'S2_donor_prepared_sha256': '4043f34cef29c2480d6586c352470b1c8e740d0863dca035da7ef410e45373a3',
+              'S4_candidate': 'b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a',
+              'S4_manifest': '1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3',
+              'S5_candidate': '42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e',
+              'S5_manifest': '31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99',
           }
-          commits=['d8420d53b4ad568b5e129ef47915fdef433fd3c5','1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db','f4ee28a6f9dbcd7e303a02091baa19e18ff78c27']
-          matches=[]
-          for commit in commits:
-            paths=subprocess.check_output(['git','ls-tree','-r','--name-only',commit],text=True).splitlines()
-            for path in paths:
-              if not path.lower().endswith(('.json','.jsonl','.txt','.md','.ts','.js','.mjs','.py','.yaml','.yml')): continue
-              try:
-                size=int(subprocess.check_output(['git','cat-file','-s',f'{commit}:{path}'],text=True).strip())
-              except subprocess.CalledProcessError: continue
-              if size<=0 or size>2_000_000: continue
-              raw=subprocess.check_output(['git','show',f'{commit}:{path}'])
-              digest=hashlib.sha256(raw).hexdigest()
-              for label,target in targets.items():
-                if digest==target:
-                  dest=out/'matches'/f'{label}--{commit}--{pathlib.PurePosixPath(path).name}'
-                  dest.write_bytes(raw)
-                  matches.append({'label':label,'sha256':digest,'commit':commit,'path':path,'bytes':len(raw),'saved_as':dest.relative_to(out).as_posix()})
-          report={'schema':'atlas-genesis-preimage-bundle/v1','targets':targets,'matches':matches}
-          (out/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
-          print(json.dumps(report,indent=2,sort_keys=True))
+          target_bytes = {name: value.encode() for name, value in target_values.items()}
+          exact_digest_targets = {value: name for name, value in target_values.items() if name.endswith('sha256')}
+
+          file_rows = []
+          occurrences = []
+          exact_matches = []
+          cas_shaped = []
+          source_root = out / 'S2' / 'source-root'
+          for path in sorted(source_root.rglob('*')):
+              if not path.is_file():
+                  continue
+              raw = path.read_bytes()
+              rel = path.relative_to(source_root).as_posix()
+              digest = hashlib.sha256(raw).hexdigest()
+              row = {'path': rel, 'bytes': len(raw), 'sha256': digest}
+              file_rows.append(row)
+              if digest in exact_digest_targets:
+                  label = exact_digest_targets[digest]
+                  exact_matches.append({'label': label, **row})
+                  shutil.copy2(path, out / 'matches' / f'{label}--{path.name}')
+              parts = pathlib.PurePosixPath(rel).parts
+              hex_parts = [part for part in parts if re.fullmatch(r'[0-9a-f]{64}', part)]
+              if hex_parts or re.fullmatch(r'[0-9a-f]{64}(?:\.[A-Za-z0-9_-]+)?', path.name):
+                  cas_shaped.append(row)
+              for label, needle in target_bytes.items():
+                  if needle in raw:
+                      occurrences.append({'label': label, **row})
+
+          archive_path = out / 'S2' / 'native-final-preparation-and-source-root.zip'
+          archive_sha = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+          with zipfile.ZipFile(archive_path) as archive:
+              archive_members = [
+                  {'path': info.filename, 'bytes': info.file_size, 'compressed_bytes': info.compress_size}
+                  for info in archive.infolist() if not info.is_dir()
+              ]
+
+          approval_path = activation / 'members' / 's2/root-donor-binding/approval.json'
+          approval_summary = None
+          if approval_path.exists():
+              approval = json.loads(approval_path.read_text())
+              approval_summary = {
+                  'candidate_id': approval.get('candidate_id'),
+                  'manifest': approval.get('manifest'),
+                  'scope': approval.get('scope'),
+                  'keys': sorted(approval.keys()),
+                  'sha256': hashlib.sha256(approval_path.read_bytes()).hexdigest(),
+                  'bytes': approval_path.stat().st_size,
+              }
+
+          report = {
+              'schema': 'atlas-genesis-preimage-bundle/v2',
+              'source_archive': {
+                  'path': archive_path.name,
+                  'bytes': archive_path.stat().st_size,
+                  'sha256': archive_sha,
+                  'member_count': len(archive_members),
+              },
+              'archive_members': archive_members,
+              'source_root_files': file_rows,
+              'source_root_file_count': len(file_rows),
+              'cas_shaped_files': cas_shaped,
+              'cas_shaped_count': len(cas_shaped),
+              'target_occurrences': occurrences,
+              'exact_digest_matches': exact_matches,
+              'custody_parts': part_rows,
+              'custody_members': extracted_members,
+              's2_approval': approval_summary,
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+
+          lines = [
+              '# Atlas Genesis exact preimage recovery',
+              '',
+              f"- Source archive: `{archive_path.name}` ({archive_path.stat().st_size} bytes, `{archive_sha}`)",
+              f"- Archive files: {len(archive_members)}",
+              f"- Extracted source-root files: {len(file_rows)}",
+              f"- CAS-shaped files: {len(cas_shaped)}",
+              f"- Custody members reconstructed: {len(extracted_members)}",
+              f"- Target occurrences: {len(occurrences)}",
+              f"- Exact digest matches: {len(exact_matches)}",
+              '',
+              '## S2 approval',
+              '',
+              '```json',
+              json.dumps(approval_summary, indent=2, sort_keys=True),
+              '```',
+              '',
+              '## Target occurrences',
+              '',
+          ]
+          for item in occurrences:
+              lines.append(f"- `{item['label']}` in `{item['path']}` ({item['bytes']} bytes, `{item['sha256']}`)")
+          if not occurrences:
+              lines.append('- none')
+          lines += ['', '## CAS-shaped files', '']
+          for item in cas_shaped:
+              lines.append(f"- `{item['path']}` ({item['bytes']} bytes, `{item['sha256']}`)")
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print((out / 'report.md').read_text())
           PY
 
-          sha256sum "$OUT"/S2/* "$OUT"/S4/* > "$OUT/sha256sums.txt"
-          cat "$OUT/sha256sums.txt"
+          sha256sum "$OUT"/S2/* "$OUT"/S4/* > "$OUT/sha256sums.txt" || true
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: atlas-genesis-preimage-bundle
+          name: atlas-genesis-preimage-bundle-v2
           path: ${{ runner.temp }}/atlas-genesis-preimage-bundle
           if-no-files-found: error
           retention-days: 30
