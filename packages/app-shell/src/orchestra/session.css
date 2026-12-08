@@ -1197,13 +1197,18 @@
     display: -webkit-box;
     margin: 5px 0 0;
     overflow: hidden;
-    text-align: match-parent;
+    /* The brief isolates its authored direction; alignment belongs to the conversation surface. */
+    text-align: left;
     color: var(--orchestra-session-secondary);
     font-size: var(--orchestra-font-size-lg);
     line-height: 17px;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow-wrap: anywhere;
+  }
+
+  body[data-new-layout] [data-session-layout="surface"]:dir(rtl) [data-slot="session-title-brief"] {
+    text-align: right;
   }
 
   body[data-new-layout] [data-session-layout="surface"] [data-slot="session-title-actions"] {

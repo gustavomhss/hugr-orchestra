@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 import {
-  assistantMessage, partUpdated, setupTimeline, shell, textPart, toolPart, userMessage,
+  assistantMessage, partUpdated, setupTimeline, shell, textPart, toolPart, userMessage, userText,
 } from "../performance/timeline-stability/fixture"
 
 test("space activates a focused timeline button instead of scrolling", async ({ page }) => {
@@ -54,6 +54,20 @@ test("rapid live tool counts retain visible digits in reduced-motion RTL", async
   await expect(count.locator('[data-slot="animated-number-value"]')).toHaveAttribute("aria-hidden", "true")
   await expect(count.locator('[data-slot="animated-number-text"]')).toHaveText("32")
   await page.screenshot({ path: info.outputPath("rapid-rtl-tool-count.png"), animations: "disabled" })
+})
+
+test("mixed-direction session brief aligns with the LTR conversation surface", async ({ page }) => {
+  const text = "مراجعة نتائج الاختبار"
+  await setupTimeline(page, {
+    messages: [userMessage([userText(text)]), assistantMessage()],
+    locale: "en",
+    reducedMotion: true,
+  })
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr")
+  const brief = page.locator('[data-slot="session-title-brief"]')
+  await expect(brief).toHaveText(text)
+  await expect(brief).toHaveCSS("direction", "rtl")
+  await expect(brief).toHaveCSS("text-align", "left")
 })
 
 function lines(count: number) {
