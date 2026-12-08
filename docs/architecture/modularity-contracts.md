@@ -3487,3 +3487,60 @@ The twentieth writer is `.github/workflows/modular-final-cold-linux.yml`. Its ex
 After independent verification of this concrete two-document freeze, the author may create a bare source child of the actual freeze with exactly those twenty writers. Complete postimages and whole inverses of the two test sources, cold helper/workflow and source tree must be reviewed before any working-source ref moves. The lock remains exactly `b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9`. The actual incoming ancestry is retained at final composition, with fresh live-dev and dependency admission. Backend generated README and other approved source changes stay independently bound.
 
 This source freeze authorizes no host execution, heavy qualification, canonical CI request ref, diagnostic run, new native control, retry, timeout expansion, deletion or external restore. The eleven chapter scenarios require actual Linux Actions evidence on the reconciled source. The independent production selection remains exactly seven cases and must bind its changed visual source after final composition. Existing operational failures, full90-B, protected-path human approval, final-source Nix qualification and the unfamiliar-human exercise remain separate unresolved gates. No global success is inferred from this reconciliation.
+
+## Frangonildo: preserve incoming Genesis project selection
+
+The actual incoming dev commit is `41719f974faa72531e08caffb08496f024b1f189`,
+tree `877fd0340840bfa0f15a70f69613eebe0a161367`, with sole parent
+`e398019da44f20c3ddf8c52b1eed4005244013c1`. Its complete delta is two
+paths. Preserve this incoming work alongside the already reviewed Atlas
+reconciliation; do not replace its fixture, eleven-case gate or earlier
+source changes. Final composition must retain the actual incoming commit
+as an ancestor; copying its blobs alone does not establish that ancestry.
+
+The normative companion is
+`docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json`,
+mode `100644`, blob `5444b0e88af563776489b6853ec875b10a8744ec`, 16665 UTF-8 bytes,
+SHA-256 `dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2`.
+The companion binds both complete old/new source identities, the four
+focused incoming tests, actual tree associations and the whole source
+inverse. It authorizes preservation of these exact existing incoming
+bytes, with no additional source edit.
+
+Let F be the actual documentary freeze whose sole parent is prepared
+Atlas source `707e498e46fd05ee446c11a8263e795814fe73b3`, tree
+`b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18`. F changes exactly this
+central file by append and adds the exact companion above, both `100644`.
+Preserve all 454,200 bytes of central preimage blob
+`515e9d847f3f1bdb86da1d102be3dda4085aaf78`, SHA-256
+`9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff`.
+Prove companion absence and complete F-to-parent tree recovery. Review
+the actual F/tree independently before making the source carrier.
+
+The subsequent source carrier has exactly F as its sole parent and
+exactly these two changed paths, both `100644`: replace
+`packages/core/src/atlas-genesis.ts` blob
+`e24f48e0d43011b29f68bde27ed2cbad4cacbc5e` with incoming blob
+`3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29`, and add
+`packages/core/test/atlas-genesis-configuration.test.ts` as incoming blob
+`2a1f4a55d07a857119581fc277aae705903219fc`. The test is absent in F.
+Verify complete postimages, modes, actual ancestry and a full tree
+inverse back to F. Independent source review precedes final composition.
+
+The incoming resolver keeps legacy single-project configuration and
+adds the versioned registry of at most 64 entries, selects by real
+project path and rejects duplicate selection. The complete readable
+configuration is validated before selection; preserve this exact
+incoming ordering. The governed generation-read command, executable
+checks, request/knowledge validation, five-minute process limit and
+output caps stay unchanged. The four incoming test bodies are source
+evidence until their exact composed source is actually qualified.
+
+This scope adds no workflow, dependency, lock change, new control,
+runtime claim, source repair or protected-path approval. All execution
+remains on Linux GitHub Actions. Recheck dev before integration, retain
+other approved amendments/companions, and recompute the current-source
+inventory, final pins/base, cache/Nix witnesses and protected-path set.
+The reserved final cold/fresh runs and the actual unfamiliar-human 90-E
+exercise keep their existing prerequisites. Final product identity is
+not fixed by this documentary or source carrier.

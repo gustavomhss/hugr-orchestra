@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "kind": "Freeze exact incoming Genesis project selection without overwriting prepared Atlas reconciliation",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "Frangonildo",
+  "status": "DOCUMENTARY_SCOPE_PENDING_CONCRETE_FREEZE_REVIEW",
+  "existingPreparedAtlas": {
+    "commit": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+    "soleParent": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+    "sourceIndependentReview": {
+      "blob": "a5d82fd066cb0b9d392fe38cce3367673e249b36",
+      "bytes": 33350,
+      "sha256": "c767ec77f79af212f2735b0ca8d5a265e29557e8245fde09f6fe7e953a9edb7e",
+      "passedChecks": 26,
+      "findings": 0
+    },
+    "existingTwentyPathScopePreserved": true
+  },
+  "incoming": {
+    "commit": "41719f974faa72531e08caffb08496f024b1f189",
+    "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+    "parents": [
+      "e398019da44f20c3ddf8c52b1eed4005244013c1"
+    ],
+    "previousReviewedIncoming": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+    "ahead": 1,
+    "behind": 0,
+    "changedPaths": 2,
+    "actualCommitAndCompareRead": true
+  },
+  "governingInstructions": {
+    "path": "AGENTS.md",
+    "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "nestedInstructionsAbsent": [
+      "packages/AGENTS.md",
+      "packages/core/AGENTS.md",
+      "packages/core/src/AGENTS.md",
+      "packages/core/test/AGENTS.md"
+    ],
+    "sourceOnlyReview": true,
+    "executionVenue": "Linux GitHub Actions only; no host execution or probe"
+  },
+  "exactSourceWriters": [
+    {
+      "path": "packages/core/src/atlas-genesis.ts",
+      "change": "modify",
+      "mode": "100644",
+      "preimage": {
+        "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+        "bytes": 5311,
+        "sha256": "0084e46e32f0424d9753e277647947b83b107a6c89dc70dab92b12c21998c96b",
+        "mode": "100644"
+      },
+      "postimage": {
+        "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "bytes": 6007,
+        "sha256": "4891e152598a88cd6a3bb3c86dbf9a8983d6128ffceb9fab916fac88701c91ce",
+        "mode": "100644"
+      },
+      "preimageMatchesPreviousIncomingAndPreparedAtlas": true,
+      "postimageMustRemainByteExactIncoming": true
+    },
+    {
+      "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "change": "add",
+      "mode": "100644",
+      "preimage": null,
+      "postimage": {
+        "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "bytes": 3280,
+        "sha256": "f677412dc761d4c5f3cfb651d75914674c1c1de822199b5d074cd599db6374bf",
+        "mode": "100644"
+      },
+      "absentAtPreviousIncomingAndPreparedAtlas": true,
+      "postimageMustRemainByteExactIncoming": true
+    }
+  ],
+  "rootSourceReading": {
+    "completeBodiesReadAndHashed": [
+      {
+        "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+        "bytes": 5311,
+        "sha256": "0084e46e32f0424d9753e277647947b83b107a6c89dc70dab92b12c21998c96b",
+        "mode": "100644"
+      },
+      {
+        "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "bytes": 6007,
+        "sha256": "4891e152598a88cd6a3bb3c86dbf9a8983d6128ffceb9fab916fac88701c91ce",
+        "mode": "100644"
+      },
+      {
+        "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "bytes": 3280,
+        "sha256": "f677412dc761d4c5f3cfb651d75914674c1c1de822199b5d074cd599db6374bf",
+        "mode": "100644"
+      }
+    ],
+    "sourceEvaluated": false,
+    "changedBehavior": [
+      "The operator configuration accepts the legacy single configuration or a versioned registry containing at most 64 complete configurations.",
+      "A readable configuration is schema-validated before resolving the requested project. An invalid readable registry or legacy body becomes the existing Unavailable error; an unreadable file remains unconfigured.",
+      "The requested and configured project paths are resolved with realpath. Nonexistent configured projects are ignored; zero matches remain unconfigured; multiple real-path matches are rejected.",
+      "The selected configuration is passed to the unchanged governed generation-read path. No new executable, request argument, route, output body or process budget is introduced.",
+      "The resolver is exported and permits an explicit configuration-file argument for its focused tests; the production default remains the existing flag."
+    ],
+    "unchangedBehavior": [
+      "All reader executable basename checks, generation-read argv and cwd remain byte-identical.",
+      "The 5-minute process timeout, complete-output requirement and 64,000-byte stdout/stderr caps are unchanged.",
+      "Configuration-file read cap remains 64 KiB; generation/request/knowledge validation and generation/scope checks remain unchanged apart from the resolver call and equivalent type alias.",
+      "Prepared Atlas UI source, two appended E2E cases, the existing nine cases, fixture changes and reviewed cold-workflow gate are untouched."
+    ],
+    "tests": {
+      "sourceCases": 4,
+      "titles": [
+        "legacy Genesis configuration still selects its exact project",
+        "Genesis registry selects only the requested real project",
+        "Genesis registry refuses duplicate project selection",
+        "Genesis registry rejects malformed project entries"
+      ],
+      "executedInThisRecovery": false,
+      "passClaimed": false
+    },
+    "precision": "Schema validation now precedes project selection for the whole readable configuration. This order is part of the incoming source and is preserved; do not describe it as byte-identical legacy error timing.",
+    "inverse": {
+      "hunks": [
+        {
+          "oldStart": 7,
+          "oldCount": 7,
+          "newStart": 7,
+          "newCount": 7,
+          "oldLines": [
+            "  AtlasGenesisKnowledge,",
+            "  AtlasGenesisKnowledgeResult,",
+            "} from \"@orchestra/schema/atlas-screen\"",
+            "import { Effect, Option, Schema } from \"effect\"",
+            "import { ChildProcess } from \"effect/unstable/process\"",
+            "import { Unavailable } from \"./atlas\"",
+            "import { Flag } from \"./flag/flag\""
+          ],
+          "newLines": [
+            "  AtlasGenesisKnowledge,",
+            "  AtlasGenesisKnowledgeResult,",
+            "} from \"@orchestra/schema/atlas-screen\"",
+            "import { Effect, Schema } from \"effect\"",
+            "import { ChildProcess } from \"effect/unstable/process\"",
+            "import { Unavailable } from \"./atlas\"",
+            "import { Flag } from \"./flag/flag\""
+          ]
+        },
+        {
+          "oldStart": 21,
+          "oldCount": 6,
+          "newStart": 21,
+          "newCount": 13,
+          "oldLines": [
+            "  executable: AbsolutePath,",
+            "  request: AbsolutePath,",
+            "})",
+            "",
+            "const Generation = Schema.Struct({",
+            "  kind: Schema.Literal(\"generation\"),"
+          ],
+          "newLines": [
+            "  executable: AbsolutePath,",
+            "  request: AbsolutePath,",
+            "})",
+            "type GenesisConfiguration = typeof Configuration.Type",
+            "",
+            "const ConfigurationRegistry = Schema.Struct({",
+            "  schema: Schema.Literal(\"orchestra-atlas-genesis-registry/v1\"),",
+            "  projects: Schema.Array(Configuration).check(Schema.isMaxLength(64)),",
+            "})",
+            "const ConfigurationFile = Schema.Union([Configuration, ConfigurationRegistry])",
+            "",
+            "const Generation = Schema.Struct({",
+            "  kind: Schema.Literal(\"generation\"),"
+          ]
+        },
+        {
+          "oldStart": 34,
+          "oldCount": 27,
+          "newStart": 41,
+          "newCount": 36,
+          "oldLines": [
+            "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+            "})",
+            "",
+            "const decodeProject = Schema.decodeUnknownOption(Schema.Struct({ project: AbsolutePath }))",
+            "const decodeConfiguration = Schema.decodeUnknownEffect(Configuration)",
+            "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+            "",
+            "const configurationForProject = Effect.fn(\"Atlas.genesisConfiguration\")(function* (project: string) {",
+            "  const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG",
+            "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+            "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+            "  const candidate = Option.getOrUndefined(decodeProject(raw))",
+            "  if (!candidate) return undefined",
+            "  const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))",
+            "  if (!configuredProject) return undefined",
+            "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+            "  if (configuredProject !== requestedProject) return undefined",
+            "  return yield* decodeConfiguration(raw).pipe(",
+            "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+            "  )",
+            "})",
+            "",
+            "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+            "  configuration: typeof Configuration.Type,",
+            "  processes: AppProcess.Interface,",
+            ") {",
+            "  const executable = basename(configuration.executable)"
+          ],
+          "newLines": [
+            "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+            "})",
+            "",
+            "const decodeConfigurationFile = Schema.decodeUnknownEffect(ConfigurationFile)",
+            "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+            "",
+            "export const resolveAtlasGenesisConfiguration = Effect.fn(\"Atlas.genesisConfiguration\")(function* (",
+            "  project: string,",
+            "  configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG,",
+            ") {",
+            "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+            "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+            "  if (raw === undefined) return undefined",
+            "  const decoded = yield* decodeConfigurationFile(raw).pipe(",
+            "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+            "  )",
+            "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+            "  if (!requestedProject) return undefined",
+            "  const configurations: ReadonlyArray<GenesisConfiguration> = \"projects\" in decoded ? decoded.projects : [decoded]",
+            "  const resolved = yield* Effect.forEach(configurations, (configuration: GenesisConfiguration) =>",
+            "    Effect.promise(() => realpath(configuration.project)",
+            "      .then((configuredProject) => ({ configuredProject, configuration }))",
+            "      .catch(() => undefined)),",
+            "  )",
+            "  const matches = resolved.filter((candidate) => candidate?.configuredProject === requestedProject)",
+            "  if (matches.length > 1) {",
+            "    return yield* new Unavailable({ message: \"Genesis reader configuration selects the project more than once\" })",
+            "  }",
+            "  return matches[0]?.configuration",
+            "})",
+            "",
+            "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+            "  configuration: GenesisConfiguration,",
+            "  processes: AppProcess.Interface,",
+            ") {",
+            "  const executable = basename(configuration.executable)"
+          ]
+        },
+        {
+          "oldStart": 98,
+          "oldCount": 7,
+          "newStart": 114,
+          "newCount": 7,
+          "oldLines": [
+            "  project: string,",
+            "  processes: AppProcess.Interface,",
+            "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+            "  const configuration = yield* configurationForProject(project)",
+            "  if (!configuration) return { kind: \"not-configured\" }",
+            "",
+            "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+          ],
+          "newLines": [
+            "  project: string,",
+            "  processes: AppProcess.Interface,",
+            "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+            "  const configuration = yield* resolveAtlasGenesisConfiguration(project)",
+            "  if (!configuration) return { kind: \"not-configured\" }",
+            "",
+            "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "inverseExact": true,
+      "newTestExactAddition": true,
+      "testCases": 4,
+      "delta": {
+        "added": 30,
+        "removed": 14
+      }
+    }
+  },
+  "documentaryFreeze": {
+    "futureCommit": null,
+    "futureTree": null,
+    "soleParent": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "baseTree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+    "writers": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "mode": "100644",
+        "change": "modify",
+        "preimage": {
+          "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+          "bytes": 454200,
+          "sha256": "9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff",
+          "mode": "100644"
+        },
+        "allowedDelta": "Exact reviewed append, preserving the entire 454200-byte central preimage."
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+        "mode": "100644",
+        "change": "add",
+        "requiredAbsenceAt": "707e498e46fd05ee446c11a8263e795814fe73b3",
+        "allowedDelta": "This exact companion body, identified externally without a self-referential hash."
+      }
+    ],
+    "completeInverse": "Reverse only the central append and delete only this exact companion, rehash every affected Git tree, and recover prepared Atlas tree b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18.",
+    "approvalGate": "Actual F/tree, both exact document writers and the complete prefix/tree inverse require independent review before creating the two-path source carrier."
+  },
+  "futureSourceCarrier": {
+    "commit": null,
+    "tree": null,
+    "soleParent": "The actual independently approved documentary freeze F",
+    "writers": "Exactly the two source paths listed above, with incoming postimage blob/mode identities unchanged; no extra edit or test authorship.",
+    "inverse": "Restore only the exact old atlas-genesis.ts blob and remove only the new test; rehash affected trees to reconstruct the entire concrete F tree.",
+    "independentReview": "Read both complete incoming bodies, the old body, documentary freeze and actual source carrier before final integration. No ref or product qualification is implied."
+  },
+  "finalComposition": {
+    "preserveActualIncomingAncestry": "41719f974faa72531e08caffb08496f024b1f189",
+    "copiedBytesDoNotConstituteMergeAncestry": true,
+    "preservePreparedAtlasAndOmniWork": true,
+    "centralComposition": "Keep the previous complete central body and this append together with all independently approved other composition amendments and exact companions.",
+    "finalSourceNotFixed": true,
+    "laterDevChange": "Recheck dev immediately before integration; preserve and independently review any later incoming delta.",
+    "remainingGates": "Recompute current-source inventory, source-bound final workflow pins/base, cache/Nix witnesses and the final protected-path set; obtain actual authorized protected-path review and unfamiliar-human 90-E evidence. Do not launch reserved full cold/fresh runs early."
+  },
+  "exclusions": {
+    "manualRewrite": false,
+    "assertionOrBudgetWeakening": false,
+    "newWorkflow": false,
+    "dependencyOrLockChange": false,
+    "productTestExecuted": false,
+    "branchCreated": false,
+    "refMoved": false,
+    "humanApprovalSupplied": false
+  }
+}
