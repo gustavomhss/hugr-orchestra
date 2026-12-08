@@ -441,16 +441,20 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
     padding-inline: 10px;
   }
   .agents-grid {
-    margin-block-start: 8px;
-    gap: 2px;
+    margin-block-start: 10px;
+    gap: 4px;
   }
   .agent-row {
-    padding: 14px 10px;
+    padding: 10px;
+  }
+  .agent-row-body {
+    gap: 2px;
   }
   .agent-row .agent-role {
     font-size: var(--orchestra-font-size-sm);
   }
   .agent-row .agent-desc {
+    margin-block-start: 2px;
     font-size: var(--orchestra-font-size-md);
     line-height: 1.5;
   }
