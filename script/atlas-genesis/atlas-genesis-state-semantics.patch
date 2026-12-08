@@ -1,0 +1,181 @@
+diff --git a/packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts b/packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts
+--- a/packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts
++++ b/packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts
+@@ -6,12 +6,17 @@ import type { AtlasQueryPatch, AtlasRoute } from "./atlas-route"
+ import type { AtlasIconName } from "./kit/icons"
+ 
++export type AtlasGenesisKnowledgeState =
++  | AtlasOutput<"genesisKnowledge">
++  | { kind: "unsupported" }
++  | { kind: "unavailable"; message: string }
++
+ // What the chapter frame (atlas.tsx) hands every view, sheet and kit part.
+ export type AtlasContextValue = {
+   route: () => AtlasRoute
+   // Undefined until a snapshot is loaded, and while the store is empty or Atlas is unavailable.
+   model: () => AtlasModel | undefined
+   controller: AtlasController
+-  genesisKnowledge: Resource<AtlasOutput<"genesisKnowledge"> | { kind: "unavailable" }>
++  genesisKnowledge: Resource<AtlasGenesisKnowledgeState>
+   refresh: () => void
+   // Navigates to an app path (from atlasHref or withQuery).
+   go: (href: string, replace?: boolean) => void
+diff --git a/packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx b/packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx
+--- a/packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx
++++ b/packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx
+@@ -16,6 +16,10 @@ import "../../relay/relay.css"
+ import "./atlas.css"
+ import { AtlasAPIError, createAtlasAPI } from "./atlas-api"
+-import { AtlasContext, type AtlasContextValue } from "./atlas-context"
++import {
++  AtlasContext,
++  type AtlasContextValue,
++  type AtlasGenesisKnowledgeState,
++} from "./atlas-context"
+ import { createAtlasController } from "./atlas-controller"
+ import { createAtlasModel } from "./atlas-model"
+ import { AtlasKeys, AtlasPalette, AtlasShortcuts } from "./atlas-palette"
+@@ -67,7 +71,7 @@ export default function AtlasPage(props: ChapterPageProps) {
+   onCleanup(() => genesisRead.current?.abort())
+   // Genesis verifies its own corpus. A failed project projection must not prevent that independent read.
+   // ChapterRoute remounts this page when server/directory changes; cleanup aborts the preceding owner's read.
+-  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(async () => {
++  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource<AtlasGenesisKnowledgeState>(async () => {
+     genesisRead.current?.abort()
+     const request = new AbortController()
+     genesisRead.current = request
+@@ -75,10 +79,19 @@ export default function AtlasPage(props: ChapterPageProps) {
+     try {
+       return await transport.genesisKnowledge(request.signal)
+     } catch (error) {
+-      if (request.signal.aborted || (error instanceof AtlasAPIError && error.reason === "unsupported"))
+-        return { kind: "not-configured" } as const
++      if (request.signal.aborted) return { kind: "not-configured" } as const
++      if (error instanceof AtlasAPIError && error.reason === "unsupported") {
++        return { kind: "unsupported" } as const
++      }
+       console.error("Genesis knowledge could not be verified", error)
+-      return { kind: "unavailable" } as const
++      return {
++        kind: "unavailable",
++        message: formatServerError(
++          error,
++          language.t,
++          language.t("orchestra.atlas.genesis.knowledge.unavailable"),
++        ),
++      } as const
+     }
+   })
+   onCleanup(() => controller.dispose())
+diff --git a/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx b/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx
+--- a/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx
++++ b/packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx
+@@ -15,5 +15,9 @@ export function AtlasReadingLibrary() {
+   const result = () =>
+     atlas.genesisKnowledge.loading || atlas.genesisKnowledge.error ? undefined : atlas.genesisKnowledge()
++  const unavailable = () => {
++    const value = result()
++    return value?.kind === "unavailable" ? value : undefined
++  }
+   const active = () => {
+     const value = result()
+     return value?.kind === "knowledge" ? value : undefined
+@@ -45,6 +49,24 @@ export function AtlasReadingLibrary() {
+                   <Icon name="arrow" />
+                 </AtlasLink>
+               </Match>
++              <Match when={result()?.kind === "unsupported"}>
++                <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unsupported")}</p>
++                <p>{language.t("orchestra.atlas.genesis.knowledge.unsupportedHint")}</p>
++                <AtlasLink href={investigationHref(atlas.route(), "facts")}>
++                  {language.t("orchestra.atlas.v2.library.openFacts")}
++                  <Icon name="arrow" />
++                </AtlasLink>
++              </Match>
++              <Match when={unavailable()}>
++                <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
++                <p>{unavailable()?.message}</p>
++                <p>{language.t("orchestra.atlas.genesis.knowledge.verificationBlocked")}</p>
++                <Btn
++                  label={language.t("orchestra.atlas.v2.retry")}
++                  icon="refresh"
++                  onClick={atlas.refresh}
++                />
++              </Match>
+             </Switch>
+             <LibraryOrientation />
+           </div>
+diff --git a/packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts b/packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts
+--- a/packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts
++++ b/packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts
+@@ -15,6 +15,11 @@ export const ATLAS_GENESIS_COPY = {
+   "orchestra.atlas.genesis.knowledge.count": "{{count}} approved Genesis documents",
+   "orchestra.atlas.genesis.knowledge.loading": "Verifying the Genesis knowledge index…",
+   "orchestra.atlas.genesis.knowledge.unavailable": "Could not verify the Genesis knowledge index.",
++  "orchestra.atlas.genesis.knowledge.unsupported": "This server does not provide the Genesis library reader.",
++  "orchestra.atlas.genesis.knowledge.unsupportedHint":
++    "Update or restart Orchestra to use an approved Genesis corpus. Repository facts remain available.",
++  "orchestra.atlas.genesis.knowledge.verificationBlocked":
++    "No Genesis document was shown because verification did not complete.",
+   "orchestra.atlas.genesis.knowledge.origin": "Original evidence and approval",
+   "orchestra.atlas.genesis.knowledge.reviews": "Native bindings to original reviews",
+   "orchestra.atlas.genesis.knowledge.root": "Genesis ROOT",
+diff --git a/packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts b/packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts
+--- a/packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts
++++ b/packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts
+@@ -431,6 +431,40 @@ test("Genesis refresh supersedes an in-flight generation and shows verification failure", async ({ page }) => {
+   }
+ })
+ 
++test("Genesis distinguishes an unsupported reader from an unconfigured workspace", async ({ page }) => {
++  await setup(page, {
++    atlas: true,
++    requests: [],
++    genesis: async () => ({ status: 404, body: { error: "Not Found" } }),
++  })
++  await openAtlas(page)
++  await page.goto("/orchestra/atlas/explore?surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
++  const main = page.locator(".atlas-main")
++  await expect(main.getByRole("alert")).toHaveText("This server does not provide the Genesis library reader.")
++  await expect(main).toContainText("Update or restart Orchestra to use an approved Genesis corpus.")
++  await expect(main).not.toContainText("No approved Genesis corpus is configured for this workspace.")
++})
++
++test("Genesis exposes a safe verification reason without rendering documents", async ({ page }) => {
++  const reason = "Genesis carrier returned a different generation"
++  await setup(page, {
++    atlas: true,
++    requests: [],
++    genesis: async () => ({
++      status: 503,
++      body: { _tag: "ServiceUnavailableError", message: reason },
++    }),
++  })
++  await openAtlas(page)
++  await page.goto("/orchestra/atlas/explore?surface=knowledge&corpus=genesis", { waitUntil: "domcontentloaded" })
++  const main = page.locator(".atlas-main")
++  await expect(main.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
++  await expect(main).toContainText(reason)
++  await expect(main).toContainText("No Genesis document was shown because verification did not complete.")
++  await expect(main.locator("summary")).toHaveCount(0)
++  await expect(main.getByRole("button", { name: "Try again" })).toBeVisible()
++})
++
+ test("a failed reasoning read says so and offers a retry", async ({ page }) => {
+   const requests: string[] = []
+   await setup(page, { atlas: true, requests, failReasoning: true })
+@@ -456,5 +500,5 @@ async function setup(page: Page, input: {
+   requests: string[]
+   failReasoning?: boolean
+   empty?: boolean
+-  genesis?: () => Promise<{ data?: unknown; status?: number }>
++  genesis?: () => Promise<{ data?: unknown; status?: number; body?: unknown }>
+ }) {
+@@ -495,6 +539,7 @@ async function setup(page: Page, input: {
+         const result = await input.genesis?.()
+         if (!result) return json(route, { location, data: { kind: "not-configured" } })
+         // The browser may cancel a superseded route before its delayed fixture responds.
++        if (result.body !== undefined) return json(route, result.body, result.status)
+         return json(route, { location, data: result.data }, result.status).catch((error: unknown) => {
+           if (route.request().failure()?.errorText !== "net::ERR_ABORTED") throw error
+         })
