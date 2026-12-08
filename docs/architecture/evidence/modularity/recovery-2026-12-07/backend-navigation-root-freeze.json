@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "status": "DOCUMENTARY_FREEZE_CREATED_PENDING_INDEPENDENT_REVIEW",
+  "commit": "2b1da80085f251ba16620dede884cd039426b825",
+  "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+  "parent": "d3e187fdefdd672e3830d716161f477359ccde34",
+  "files": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "bytes": 450640,
+      "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+      "bytes": 18482,
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a",
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a"
+    }
+  ],
+  "sourceBindings": 45,
+  "workspaceAliases": 34,
+  "centralWholePrefixPreserved": true,
+  "centralAppendBytes": 2365,
+  "productSourceAuthored": false,
+  "readmeGenerated": false,
+  "refMoved": false,
+  "runtimeExecuted": false
+}

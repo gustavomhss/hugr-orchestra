@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "status": "ADMITTED_SOURCE_CLASSIFICATION_ONLY",
+  "source": "35797b320201efbb64230f08e948b61a736e0a21",
+  "receipt": {
+    "bytes": 285883,
+    "sha256": "9976dfa701e0523c802c4a974552f06af9cb33f4503a76505346490f0df4bcfa",
+    "blob": "c815a29d4e130aa1fb7a6837240eb57622a9cc29"
+  },
+  "carrier": "c0b87faebf13a5aa31292dd39335c89c40913a42",
+  "paths": 138,
+  "originalRowsExact": true,
+  "currentTreeBindingsExact": true,
+  "sourceBodiesIndependentlyReviewedBy": "finish_a36",
+  "staticChecks": 29,
+  "textBodies": 136,
+  "binaryMetadataOnly": 2,
+  "binaryContentsRevalidated": false,
+  "runtimeClaim": false,
+  "wholeCurrentInventoryClaim": false
+}

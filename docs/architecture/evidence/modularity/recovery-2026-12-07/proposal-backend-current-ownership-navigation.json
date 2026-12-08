@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "status": "PROPOSED_BOUNDED_SOURCE_AND_GENERATED_NAVIGATION_CORRECTION_NOT_FROZEN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "finding": "The current Backend target metadata and its generated Core README row still describe the product move as future work. Current package metadata and the domain README already identify modules/backend-toolkit as the real owner of the Backend product source. This is a navigation inconsistency, not a runtime failure.",
+  "authoredWriter": {
+    "path": "script/module-architecture.json",
+    "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+    "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+    "bytes": 34483,
+    "mode": "100644",
+    "jsonPointer": "/packages/core/domains/backend-toolkit/target",
+    "before": "packs move to modules/backend-toolkit after the 70-C' cut",
+    "after": "Core engine and compatibility facade; Backend product source at modules/backend-toolkit",
+    "operation": "Replace this single string value without reformatting or changing any other byte.",
+    "occurrences": 1
+  },
+  "generatedWriter": {
+    "path": "packages/core/README.md",
+    "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+    "sha256": "68716f15d26594e88bd31b8d92c8ea0b21fb6e4835a3d027475e85b772cc8bc0",
+    "bytes": 8602,
+    "mode": "100644",
+    "currentGeneratedLine": "- `backend-toolkit` — platform — `src/backend-toolkit/`, `src/pinned-artifact.ts` — packs move to modules/backend-toolkit after the 70-C' cut",
+    "authorship": "Generate only through the existing canonical producer on Linux GitHub Actions after source freeze and independent review. Do not hand-author the README, run or reimplement the producer in V8, or add a test merely to generate it.",
+    "expectedDelta": "Only the generated backend-toolkit domain row should reflect the single changed target value. Preserve prose outside the generated block and every other row; fail closed and report any wider change."
+  },
+  "producers": [
+    {
+      "path": "script/module-readme.ts",
+      "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+      "sha256": "551489255af2ddc1d46399802426d6d97a3d1c0f14ed37b8262e256d7e3ee0a5",
+      "bytes": 2182,
+      "role": "Existing CLI delegates to renderReadmeBlock and updates only requested package READMEs."
+    },
+    {
+      "path": "script/module-architecture.ts",
+      "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+      "sha256": "2c69982e64e7fade39e172799319e4cd9751e1b7a274b3d87dee57b8d66e9880",
+      "bytes": 62,
+      "role": "Compatibility shim to the canonical Script owner."
+    },
+    {
+      "path": "packages/script/src/module-architecture.ts",
+      "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+      "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+      "bytes": 24696,
+      "role": "Actual renderer reads domain.target for the generated domain row.",
+      "sourceLines": [
+        8,
+        282,
+        297,
+        298,
+        361,
+        362
+      ]
+    }
+  ],
+  "currentOwnerEvidence": [
+    {
+      "path": "packages/core/src/backend-toolkit/README.md",
+      "blob": "e26834e710b97eae9394d0132efdea5130524692",
+      "sha256": "13037fb17ebdfa5482076deb1240fa59a7f1aa93a041f73a55e97166502cb78a",
+      "bytes": 5447,
+      "observation": "Core owns the runtime engine and compatibility facade; modules/backend-toolkit owns the actual Backend catalog, exclusive descriptors, producers and skills. Shared descriptors remain with Core."
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+      "jsonPointer": "/packages/backend-toolkit",
+      "observation": "The new workspace is already registered as a canonical product with Backend toolkit maintainer ownership."
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+      "bytes": 39810,
+      "observation": "Public compatibility facade remains a current Core export; no manifest, dependency, layer or import rule change is proposed."
+    }
+  ],
+  "plannedLinuxProduction": {
+    "status": "NOT_AUTHORED_NOT_RUN",
+    "environment": "Reuse the canonical Linux Actions Bun environment at the exact admitted source; do not create a local generator execution.",
+    "requestedAlias": "core",
+    "writeCommand": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--write"
+    ],
+    "checkCommand": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--check"
+    ],
+    "perCommandSeconds": 90,
+    "processTermination": "Use the qualification caller's bounded process handling; preserve the first failure. No retry or higher budget is proposed.",
+    "overallJobMinutesMaximum": 15,
+    "scope": "The before/after tracked delta relative to the reviewed source candidate must contain only packages/core/README.md. The registry change belongs to the separately reviewed source candidate.",
+    "controls": [
+      "Bind the exact producer, compatibility shim, canonical renderer, metadata and source commit/tree before invocation.",
+      "Snapshot HEAD, refs, real index and the original README bytes/mode before the command.",
+      "Use the existing producer once with --write, then its existing --check mode; do not create or run a product test.",
+      "Require a single generated domain-row delta and exact inverse recovery of the complete preimage README.",
+      "Capture command, outcome, complete generated README, bytes/SHA256/Git identity, source identity and diff as an artifact for independent admission.",
+      "Require all other tracked files and original HEAD/refs/index to remain unchanged; restore temporary checkout changes after preserving evidence.",
+      "Root may compose only independently reviewed generated bytes; no source ref is created by the producer."
+    ]
+  },
+  "limits": {
+    "freezeRequiredBeforeAuthorship": true,
+    "generatedPostimageCreated": false,
+    "producerRunLocally": false,
+    "producerReimplementedInV8": false,
+    "productTestAdded": false,
+    "sourceLayersImportsDependenciesOrRuntimeChanged": false,
+    "broaderMetadataOrControlScopeAuthorized": false,
+    "sourceRefOrWorkflowCreated": false,
+    "finalQualificationClaim": false
+  },
+  "followUp": "Freeze exactly the registry field and its one generated README consumer after revalidating the current parent. Keep existing runtime receipts at their source identities; rebind any source-pinned qualification after composition. This proposal neither supplies a guard approval nor restarts the heavy qualification matrix."
+}

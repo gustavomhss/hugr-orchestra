@@ -1,0 +1,531 @@
+{
+  "format": 1,
+  "status": "ROOT_FROZEN_BOUNDED_SOURCE_CORRECTION_AND_LINUX_README_PRODUCTION_PENDING_INDEPENDENT_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": {
+    "commit": "d3e187fdefdd672e3830d716161f477359ccde34",
+    "tree": "e9485d7dc2cd8f038dea8b72de15c2d60d8906ed"
+  },
+  "historicalSource": {
+    "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "proposal": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-backend-current-ownership-navigation.json",
+    "bytes": 6890,
+    "sha256": "00bdcb908c6d663a19a113097387232c2eee8dd031d6a56ce6e364e807691026",
+    "blob": "a41a3334da6c240a98bf5ec0c9483a5b86ff7850"
+  },
+  "finding": "The current Backend target metadata and its generated Core README row still describe the product move as future work. Current package metadata and the domain README already identify modules/backend-toolkit as the real owner of the Backend product source. This is a navigation inconsistency, not a runtime failure.",
+  "authoredWriter": {
+    "path": "script/module-architecture.json",
+    "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+    "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+    "bytes": 34483,
+    "mode": "100644",
+    "jsonPointer": "/packages/core/domains/backend-toolkit/target",
+    "before": "packs move to modules/backend-toolkit after the 70-C' cut",
+    "after": "Core engine and compatibility facade; Backend product source at modules/backend-toolkit",
+    "operation": "Replace this single string value without reformatting or changing any other byte.",
+    "occurrences": 1
+  },
+  "generatedWriter": {
+    "path": "packages/core/README.md",
+    "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+    "sha256": "68716f15d26594e88bd31b8d92c8ea0b21fb6e4835a3d027475e85b772cc8bc0",
+    "bytes": 8602,
+    "mode": "100644",
+    "currentGeneratedLine": "- `backend-toolkit` — platform — `src/backend-toolkit/`, `src/pinned-artifact.ts` — packs move to modules/backend-toolkit after the 70-C' cut",
+    "authorship": "Generate only through the existing canonical producer on Linux GitHub Actions after source freeze and independent review. Do not hand-author the README, run or reimplement the producer in V8, or add a test merely to generate it.",
+    "expectedDelta": "Only the generated backend-toolkit domain row should reflect the single changed target value. Preserve prose outside the generated block and every other row; fail closed and report any wider change."
+  },
+  "sourceInputs": [
+    {
+      "path": "package.json",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "mode": "100644",
+      "bytes": 6508
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "mode": "100644",
+      "bytes": 498182
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "mode": "100644",
+      "bytes": 16583
+    },
+    {
+      "path": "script/module-readme.ts",
+      "blob": "3751e06303e8044ae6bdaa35005173f00d135857",
+      "mode": "100644",
+      "bytes": 2182
+    },
+    {
+      "path": "script/module-architecture.ts",
+      "blob": "8ad70802416801325677f9d1e9d8a2ba28651a6a",
+      "mode": "100644",
+      "bytes": 62
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+      "mode": "100644",
+      "bytes": 34483
+    },
+    {
+      "path": "script/module-registry.json",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "mode": "100644",
+      "bytes": 4129
+    },
+    {
+      "path": "packages/core/README.md",
+      "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+      "mode": "100644",
+      "bytes": 8602
+    },
+    {
+      "path": "modules/app-dock/package.json",
+      "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+      "mode": "100644",
+      "bytes": 928
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "mode": "100644",
+      "bytes": 4720
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "mode": "100644",
+      "bytes": 630
+    },
+    {
+      "path": "modules/capability-assets/package.json",
+      "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+      "mode": "100644",
+      "bytes": 467
+    },
+    {
+      "path": "apps/cli/package.json",
+      "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "mode": "100644",
+      "bytes": 1322
+    },
+    {
+      "path": "packages/client/package.json",
+      "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+      "mode": "100644",
+      "bytes": 1006
+    },
+    {
+      "path": "packages/codemode/package.json",
+      "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "mode": "100644",
+      "bytes": 686
+    },
+    {
+      "path": "modules/continuity/package.json",
+      "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+      "mode": "100644",
+      "bytes": 800
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "mode": "100644",
+      "bytes": 39810
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+      "mode": "100644",
+      "bytes": 3724
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/package.json",
+      "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "mode": "100644",
+      "bytes": 791
+    },
+    {
+      "path": "tooling/http-recorder/package.json",
+      "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "mode": "100644",
+      "bytes": 1536
+    },
+    {
+      "path": "tooling/httpapi-codegen/package.json",
+      "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+      "mode": "100644",
+      "bytes": 545
+    },
+    {
+      "path": "modules/janitor/package.json",
+      "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+      "mode": "100644",
+      "bytes": 598
+    },
+    {
+      "path": "packages/llm/package.json",
+      "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "mode": "100644",
+      "bytes": 2171
+    },
+    {
+      "path": "packages/plugin/package.json",
+      "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "mode": "100644",
+      "bytes": 1521
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+      "mode": "100644",
+      "bytes": 3951
+    },
+    {
+      "path": "modules/rag-studio/package.json",
+      "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+      "mode": "100644",
+      "bytes": 565
+    },
+    {
+      "path": "modules/relay/package.json",
+      "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+      "mode": "100644",
+      "bytes": 1586
+    },
+    {
+      "path": "packages/schema/package.json",
+      "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+      "mode": "100644",
+      "bytes": 6860
+    },
+    {
+      "path": "packages/sdk-next/package.json",
+      "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+      "mode": "100644",
+      "bytes": 677
+    },
+    {
+      "path": "packages/script/package.json",
+      "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "mode": "100644",
+      "bytes": 2010
+    },
+    {
+      "path": "packages/server/package.json",
+      "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+      "mode": "100644",
+      "bytes": 2550
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+      "mode": "100644",
+      "bytes": 3867
+    },
+    {
+      "path": "apps/storybook/package.json",
+      "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+      "mode": "100644",
+      "bytes": 955
+    },
+    {
+      "path": "packages/tui/package.json",
+      "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+      "mode": "100644",
+      "bytes": 2766
+    },
+    {
+      "path": "packages/ui/package.json",
+      "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+      "mode": "100644",
+      "bytes": 10370
+    },
+    {
+      "path": "apps/web/package.json",
+      "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+      "mode": "100644",
+      "bytes": 575
+    },
+    {
+      "path": "packages/script/src/module-architecture.ts",
+      "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+      "mode": "100644",
+      "bytes": 24696
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "bytes": 8850
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "mode": "100644",
+      "bytes": 1952
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/package.json",
+      "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+      "mode": "100644",
+      "bytes": 1032
+    },
+    {
+      "path": "modules/maestro/coordination/package.json",
+      "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "mode": "100644",
+      "bytes": 1965
+    },
+    {
+      "path": "modules/maestro/arsenal/package.json",
+      "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+      "mode": "100644",
+      "bytes": 681
+    },
+    {
+      "path": "native/omni/campaign/package.json",
+      "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "mode": "100644",
+      "bytes": 358
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/README.md",
+      "blob": "e26834e710b97eae9394d0132efdea5130524692",
+      "mode": "100644",
+      "bytes": 5447
+    },
+    {
+      "path": "native/omni/bindings/node/package.json",
+      "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+      "mode": "100644",
+      "bytes": 977
+    }
+  ],
+  "workspaceAliases": [
+    {
+      "alias": "app-dock",
+      "path": "modules/app-dock"
+    },
+    {
+      "alias": "atlas-boundary",
+      "path": "modules/atlas/boundary"
+    },
+    {
+      "alias": "app",
+      "path": "packages/app-shell"
+    },
+    {
+      "alias": "backend-toolkit",
+      "path": "modules/backend-toolkit"
+    },
+    {
+      "alias": "capability-assets",
+      "path": "modules/capability-assets"
+    },
+    {
+      "alias": "cli",
+      "path": "apps/cli"
+    },
+    {
+      "alias": "client",
+      "path": "packages/client"
+    },
+    {
+      "alias": "codemode",
+      "path": "packages/codemode"
+    },
+    {
+      "alias": "continuity",
+      "path": "modules/continuity"
+    },
+    {
+      "alias": "core",
+      "path": "packages/core"
+    },
+    {
+      "alias": "desktop",
+      "path": "apps/desktop"
+    },
+    {
+      "alias": "effect-drizzle-sqlite",
+      "path": "packages/effect-drizzle-sqlite"
+    },
+    {
+      "alias": "engine-claude-code",
+      "path": "modules/engine-adapters/claude-code"
+    },
+    {
+      "alias": "http-recorder",
+      "path": "tooling/http-recorder"
+    },
+    {
+      "alias": "httpapi-codegen",
+      "path": "tooling/httpapi-codegen"
+    },
+    {
+      "alias": "janitor",
+      "path": "modules/janitor"
+    },
+    {
+      "alias": "llm",
+      "path": "packages/llm"
+    },
+    {
+      "alias": "maestro",
+      "path": "modules/maestro/coordination"
+    },
+    {
+      "alias": "maestro-arsenal",
+      "path": "modules/maestro/arsenal"
+    },
+    {
+      "alias": "omni/bindings/node",
+      "path": "native/omni/bindings/node"
+    },
+    {
+      "alias": "omni/campaign",
+      "path": "native/omni/campaign"
+    },
+    {
+      "alias": "plugin",
+      "path": "packages/plugin"
+    },
+    {
+      "alias": "protocol",
+      "path": "packages/protocol"
+    },
+    {
+      "alias": "rag-studio",
+      "path": "modules/rag-studio"
+    },
+    {
+      "alias": "relay",
+      "path": "modules/relay"
+    },
+    {
+      "alias": "schema",
+      "path": "packages/schema"
+    },
+    {
+      "alias": "sdk-next",
+      "path": "packages/sdk-next"
+    },
+    {
+      "alias": "script",
+      "path": "packages/script"
+    },
+    {
+      "alias": "server",
+      "path": "packages/server"
+    },
+    {
+      "alias": "session-ui",
+      "path": "packages/session-ui"
+    },
+    {
+      "alias": "storybook",
+      "path": "apps/storybook"
+    },
+    {
+      "alias": "tui",
+      "path": "packages/tui"
+    },
+    {
+      "alias": "ui",
+      "path": "packages/ui"
+    },
+    {
+      "alias": "web",
+      "path": "apps/web"
+    }
+  ],
+  "commitGraph": {
+    "freeze": "Documentary child of the exact reviewed composed parent; only this companion and a central-contract append. The whole original central prefix must remain identical.",
+    "source": "After independent freeze review, R is the sole child of freeze and replaces only the one reviewed string in script/module-architecture.json. Its complete inverse must recover the original source bytes; all other JSON fields and bytes remain identical.",
+    "runtime": "Q is the sole child of R and only adds .github/workflows/modular-backend-navigation.yml mode100644. Before invocation bind actual Q/tree, exact parent R/tree and freeze ancestry, runtime run/attempt/job/head/workflow, complete workflow/control payload hashes and every source input. Do not guess a future SHA or accept another source's run.",
+    "generatedIntegration": "Only after original producer output and cleanup have independently passed review may root compose the exact generated README bytes on R or a later reviewed descendant with unchanged source inputs. Q is transport-only; do not add the temporary workflow to product composition."
+  },
+  "workflow": {
+    "path": ".github/workflows/modular-backend-navigation.yml",
+    "branch": "modular-backend-navigation",
+    "branchAbsentObserved": true,
+    "operatingSystem": "ubuntu-24.04",
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "trigger": "Exact push branch or explicitly supplied immutable workflow dispatch; root alone creates a ref after source and wrapper review.",
+    "checkout": "Exact runtime Q, persist-credentials:false. No checkout of a moving product ref; reject unexpected parents or tracked delta.",
+    "setup": {
+      "action": ".github/actions/setup-bun",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "bun": "1.3.14",
+      "node": "24.15.0",
+      "python": "3.12",
+      "frozenLock": true,
+      "allowLockfileUpdate": false,
+      "maximumSetupMinutes": 7
+    },
+    "perRunLiteralMaximumCharacters": 17000,
+    "jobMaximumMinutes": 15,
+    "noRetries": true,
+    "network": "Existing canonical dependency setup plus fixed api.github.com repository run/attempt/job/commit metadata only. Token only for fixed GitHub API requests; never export credentials, authorization headers or environment dumps.",
+    "payloads": "Reviewed controller/config literals materialized below one run-owned RUNNER_TEMP directory. No helper import from a mutable ref or remote code body."
+  },
+  "execution": {
+    "command": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--write"
+    ],
+    "checkCommand": [
+      "bun",
+      "run",
+      "script/module-readme.ts",
+      "core",
+      "--check"
+    ],
+    "perCommandSeconds": 90,
+    "wholeControllerSeconds": 360,
+    "deadline": "Absolute monotonic deadline includes source admission, both commands, evidence serialization and cleanup; cleanup receives a reserved budget. Zero retries and no budget increase.",
+    "processHandling": "Use bounded spawned child handling equivalent to the reviewed qualification caller: collect both pipes immediately, output caps, process-group termination on timeout/cancellation, and confirmed child exit. Preserve first failure and require final restoration independently.",
+    "outputCaps": {
+      "perCommandCombinedBytes": 1048576,
+      "trackedReadmeBytes": 65536,
+      "publicEvidenceBytes": 131072,
+      "publicWireBytes": 262144,
+      "publicFrameBytes": 6144
+    },
+    "before": "Snapshot original README bytes/mode, all tracked path identities and modes, HEAD, refs, real index bytes, git status and untracked paths after setup. Require a clean admitted source and all 45 frozen input entries; only the reviewed registry postimage differs from these parent pins.",
+    "write": "Invoke the unchanged producer exactly once with alias core and --write, then unchanged --check. Do not render, rewrite or hand-author the generated README outside the actual existing producer.",
+    "verify": "Tracked delta relative to Q must be exactly packages/core/README.md; its sole textual change is the backend-toolkit generated domain row. Reversing just that target string in the actual produced bytes must recover the complete original README. Every other tracked path and its mode, HEAD, refs, real index and untracked population must remain unchanged.",
+    "cleanup": "Restore only the admitted original README bytes/mode and known owned temporary population. An independent finalizer without token verifies complete checkout and Git metadata restoration and removes helper payloads/private temporary state. Never delete unexpected files or reset repository state broadly; report an unexpected mutation as failure.",
+    "evidence": "Closed public receipt with actual command outcomes/toolchain/source/run identity, exact original and generated README identities, whole original generated README body as separate public output, precise one-row diff, source/readme inverse verdict, and independent restoration verdict. Original command errors remain failure. Only bounded public evidence leaves the run.",
+    "forbidden": "No product test, build, dependency/manifest/lock update, generated output repair, source-layer/import-rule edit, new product control, guard relaxation, CI baseline change, human approval claim, external recovery or final qualification claim."
+  },
+  "reviewGates": [
+    "Independent documentary freeze review before source/controller authorship.",
+    "Independent exact source replacement and complete wrapper/controller review before any ref or dispatch.",
+    "Independent runtime/public receipt/generated README byte review before source composition."
+  ],
+  "currentStatus": {
+    "sourceAuthored": false,
+    "controllerAuthored": false,
+    "readmeGenerated": false,
+    "refCreated": false,
+    "runtimeExecuted": false,
+    "heavyFinalQualification": false
+  }
+}

@@ -201,20 +201,22 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 2156,
-      "remaining": 1284,
+      "classified": 2391,
+      "remaining": 1049,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
       "lucyDocumentation": 119,
       "nixRecoveryTooling": 10,
-      "maestro": 118
+      "maestro": 118,
+      "core": 138,
+      "repositoryInstructions": 97
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-maestro.json",
+    "originalRemainderReceipt": "remaining-nominal-after-core-instructions.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -236,6 +238,16 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-maestro-source-classification.json",
         "blob": "5adcce4dc615bc770e9f3e67a5c0ea3354b03817",
         "paths": 118
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-core-source-classification.json",
+        "blob": "c815a29d4e130aa1fb7a6837240eb57622a9cc29",
+        "paths": 138
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-repository-instructions-classification.json",
+        "blob": "e4165a51b70b6d2c01a71a26dfc87b026aca0807",
+        "paths": 97
       }
     ]
   },
@@ -1284,5 +1296,46 @@
     "status": "BARE_NOT_PUBLISHED_NOT_FINAL",
     "changes": 9,
     "finalWorkflowControlsUnchanged": 66
+  },
+  "backendNavigation": {
+    "status": "DOCUMENTARY_FREEZE_AWAITING_INDEPENDENT_REVIEW",
+    "proposal": {
+      "bytes": 6890,
+      "sha256": "00bdcb908c6d663a19a113097387232c2eee8dd031d6a56ce6e364e807691026",
+      "blob": "a41a3334da6c240a98bf5ec0c9483a5b86ff7850"
+    },
+    "freeze": {
+      "format": 1,
+      "status": "DOCUMENTARY_FREEZE_CREATED_PENDING_INDEPENDENT_REVIEW",
+      "commit": "2b1da80085f251ba16620dede884cd039426b825",
+      "tree": "f3338b21f828205ee4f8b771421745b2000d97e3",
+      "parent": "d3e187fdefdd672e3830d716161f477359ccde34",
+      "files": [
+        {
+          "path": "docs/architecture/modularity-contracts.md",
+          "bytes": 450640,
+          "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4",
+          "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c"
+        },
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+          "bytes": 18482,
+          "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a",
+          "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a"
+        }
+      ],
+      "sourceBindings": 45,
+      "workspaceAliases": 34,
+      "centralWholePrefixPreserved": true,
+      "centralAppendBytes": 2365,
+      "productSourceAuthored": false,
+      "readmeGenerated": false,
+      "refMoved": false,
+      "runtimeExecuted": false
+    },
+    "sourceAuthored": false,
+    "readmeGenerated": false,
+    "refCreated": false,
+    "producerRun": false
   }
 }
