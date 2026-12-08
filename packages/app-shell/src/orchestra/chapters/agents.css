@@ -274,6 +274,7 @@
 }
 .agent-row .agent-desc {
   display: -webkit-box;
+  text-align: match-parent;
   overflow-wrap: anywhere;
   overflow: hidden;
   margin-block-start: 3px;
@@ -363,6 +364,9 @@ html[data-color-scheme="light"] .orchestra-agents .agents-roster {
 }
 html[data-color-scheme="light"] .orchestra-agents :is(.agents-roster, .agents-detail-pane) {
   mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
+html[data-color-scheme="light"] .orchestra-agents :is(.agents-roster, .agents-detail-pane):has(:focus-visible) {
+  mask-image: none;
 }
 html[data-color-scheme="light"] .orchestra-agents .mx-btn {
   gap: 7px;
@@ -464,6 +468,9 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
   .agents-roster,
   .agents-detail-pane {
     mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+  }
+  :is(.agents-roster, .agents-detail-pane):has(:focus-visible) {
+    mask-image: none;
   }
   .agent-screen .agent-back {
     display: inline-flex;
