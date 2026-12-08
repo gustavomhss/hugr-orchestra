@@ -143,6 +143,9 @@ html[data-color-scheme="light"] .mx-dialog {
   outline: none;
   box-sizing: border-box;
 }
+.mx-search::placeholder {
+  color: var(--mx-dim);
+}
 .mx-search:focus {
   outline: 2px solid var(--mx-blue);
   outline-offset: 1px;
@@ -296,6 +299,15 @@ html[data-color-scheme="light"] .mx-dialog {
   cursor: pointer;
   white-space: nowrap;
 }
+.mx-btn > svg {
+  flex: none;
+}
+.mx-toolbar > .mx-btn,
+.mx-empty .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .mx-btn:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-raised);
   border-color: var(--mx-blue);
@@ -326,6 +338,8 @@ html[data-color-scheme="light"] .mx-dialog {
   outline-offset: 2px;
 }
 .mx-link {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 0;
   border: 0;
   background: transparent;
@@ -371,7 +385,7 @@ html[data-color-scheme="light"] .mx-dialog {
 .mx-toggle:active:where(:not(:disabled, [aria-disabled="true"])) {
   box-shadow: inset 0 0 0 1px var(--mx-rim);
 }
-.mx-toggle:disabled {
+.mx-toggle:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.4;
   cursor: default;
 }
@@ -683,6 +697,9 @@ html[data-color-scheme="light"] .mx-dialog {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
 }
+.mx-field :where(input, textarea)::placeholder {
+  color: var(--mx-dim);
+}
 .mx-field option {
   background: var(--mx-modal);
   color: var(--mx-strong);
@@ -754,6 +771,9 @@ html[data-color-scheme="light"] .mx-dialog {
   white-space: normal;
   line-height: 1.5;
 }
+.mx-menu button > svg {
+  flex: none;
+}
 .mx-menu button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
@@ -764,7 +784,7 @@ html[data-color-scheme="light"] .mx-dialog {
   outline: 2px solid var(--mx-blue);
   outline-offset: -2px;
 }
-.mx-menu button:disabled {
+.mx-menu button:is(:disabled, [aria-disabled="true"]) {
   cursor: default;
   opacity: 0.5;
 }
