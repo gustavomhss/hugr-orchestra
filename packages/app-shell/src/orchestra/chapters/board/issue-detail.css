@@ -75,7 +75,8 @@
   color: var(--orchestra-muted);
   font-size: var(--issue-code-size);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 
 .board-issue-header .board-chip {
@@ -114,12 +115,16 @@
   color: var(--orchestra-accent);
   min-block-size: 32px;
   padding-inline: var(--issue-sm);
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-size: var(--issue-label-size);
   font-weight: 500;
 }
 
 .board-issue-actions > summary {
   list-style: none;
+  cursor: pointer;
 }
 
 .board-issue-actions > summary::-webkit-details-marker {
@@ -149,11 +154,15 @@
   gap: var(--issue-sm);
   inline-size: max-content;
   max-inline-size: 100%;
+  max-block-size: min(50dvh, 320px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
   padding: var(--issue-sm);
   border: 1px solid var(--issue-rule);
   border-radius: var(--orchestra-radius-md);
   background: var(--issue-sheet);
-  box-shadow: var(--mx-shadow);
+  box-shadow: var(--mx-pop-shadow);
 }
 
 .board-issue-header .board-claim {
@@ -169,6 +178,7 @@
 
 .board-detail .board-issue-tabs button {
   min-block-size: 40px;
+  border-radius: var(--orchestra-radius-xs) var(--orchestra-radius-xs) 0 0;
   padding: var(--issue-xs);
   font-size: var(--issue-label-size);
   font-weight: 500;
@@ -214,7 +224,8 @@
   font-size: var(--issue-section-size);
   font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.25;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
   text-transform: none;
 }
 
@@ -233,7 +244,7 @@
   max-inline-size: var(--issue-reading-width);
   color: var(--orchestra-body);
   font-size: var(--issue-body-size);
-  line-height: 1.6;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
@@ -284,7 +295,9 @@
 }
 
 .board-issue-description .board-document-markdown pre {
+  max-inline-size: 100%;
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .board-detail .board-issue-questions {
@@ -304,6 +317,7 @@
 
 .board-issue-questions .board-count {
   min-inline-size: 20px;
+  flex: none;
   padding: 2px 6px;
   border-radius: var(--orchestra-radius-full);
   text-align: center;
