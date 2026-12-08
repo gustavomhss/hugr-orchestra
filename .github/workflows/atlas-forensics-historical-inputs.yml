@@ -1,0 +1,39 @@
+name: Atlas historical input reconciliation (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-forensics-historical-inputs.yml
+      - docs/audits/atlas-knowledge-forensics/tools/reconcile-historical-inputs.py
+      - docs/audits/atlas-knowledge-forensics/inventory/historical-input-reconciliation-plan.json
+      - docs/audits/atlas-knowledge-forensics/inventory/s5-complete-restoration-lock-proof.json
+permissions:
+  contents: read
+concurrency:
+  group: atlas-forensics-historical-inputs
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+    steps:
+      - name: Checkout isolated audit branch
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Reconcile pinned Git and archived source identities
+        run: |
+          set -euo pipefail
+          audit=docs/audits/atlas-knowledge-forensics
+          python3 "$audit/tools/reconcile-historical-inputs.py" "$audit" "$audit/inventory/historical-input-reconciliation-plan.json" "$RUNNER_TEMP/atlas-historical-receipts/reconciliation.json"
+      - name: Retain sanitized receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-historical-input-reconciliation
+          path: ${{ runner.temp }}/atlas-historical-receipts/*.json
+          if-no-files-found: error
+          retention-days: 30
