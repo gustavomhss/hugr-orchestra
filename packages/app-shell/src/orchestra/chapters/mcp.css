@@ -20,6 +20,20 @@
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
+.orchestra-mcp-card > .mx-card-top + p {
+  font-family: var(--mx-mono);
+  font-size: var(--orchestra-font-size-xs);
+}
+.orchestra-mcp-card > .mx-meta {
+  margin-block-end: 10px;
+}
+.orchestra-mcp-card .mx-card-foot {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.orchestra-mcp-card[aria-busy="true"] .mx-card-foot .mx-toggle {
+  cursor: progress;
+}
 .orchestra-mcp-card .mx-card-foot > div {
   display: flex;
   flex-wrap: wrap;
@@ -40,7 +54,7 @@
 }
 
 .orchestra-mcp-card > p.orchestra-mcp-detail {
-  margin: -3px 0 15px;
+  margin: 0 0 12px;
   color: var(--mx-bad);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
@@ -64,6 +78,7 @@
 
 .orchestra-mcp-dialog form {
   display: flex;
+  min-inline-size: 0;
   min-block-size: 0;
   max-block-size: calc(var(--mx-dialog-height) - 2px);
   flex-direction: column;
