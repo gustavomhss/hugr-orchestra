@@ -1,0 +1,31 @@
+name: modular Genesis integrated typecheck
+on:
+  push:
+    branches: [modular-genesis-types]
+    paths: [.github/workflows/modular-genesis-types.yml]
+permissions:
+  contents: read
+jobs:
+  typecheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: e91394822855cdf20fd87155a634ee5660b9a941
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - name: Core typecheck
+        working-directory: packages/core
+        run: bun typecheck
+      - name: App shell and E2E typecheck
+        working-directory: packages/app-shell
+        run: bun typecheck
+      - name: App shell unit tests
+        working-directory: packages/app-shell
+        run: bun run test:unit
+      - name: Verify exact product and clean tracked tree
+        run: |
+          test "$(git rev-parse HEAD)" = e91394822855cdf20fd87155a634ee5660b9a941
+          test "$(git rev-parse HEAD^{tree})" = eb7d89f52d5f3d9ff1bc97a6b664b6ff03b74d77
+          git diff --exit-code
