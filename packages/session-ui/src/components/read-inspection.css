@@ -1,5 +1,6 @@
 [data-component="read-inspection"] {
   min-inline-size: 0;
+  container: read-inspection / inline-size;
   padding: 12px;
   border: 1px solid var(--border-weak-base);
   border-radius: var(--radius-md);
@@ -9,20 +10,20 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 
-  h4 { margin: 0 0 8px; font-weight: 600; color: var(--text-strong); }
+  h4 { margin: 0 0 8px; font-weight: 600; line-height: 1.4; color: var(--text-strong); }
   p { margin-block: 6px; }
   dl { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr); gap: 8px 12px; margin: 0; }
-  dt { color: var(--text-weak); }
-  dd { min-inline-size: 0; margin: 0; }
+  dt { min-inline-size: 0; color: var(--text-weak); line-height: 1.5; }
+  dd { min-inline-size: 0; margin: 0; line-height: 1.6; }
   ul { padding-inline-start: 16px; margin: 0; }
   code { font-family: var(--font-family-mono); font-size: 11px; }
-  summary { cursor: pointer; }
+  summary { cursor: pointer; min-block-size: 24px; border-radius: var(--radius-sm); }
   summary:focus-visible { outline: 2px solid var(--border-interactive-base); outline-offset: 2px; }
-  pre { max-block-size: 320px; overflow: auto; white-space: pre-wrap; margin: 8px 0 0; }
+  pre { max-block-size: 320px; max-inline-size: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; white-space: pre-wrap; margin: 8px 0 0; line-height: 1.55; }
   [data-slot="read-navigation"] > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
-  [data-slot="read-context-note"] { color: var(--text-weak); }
+  [data-slot="read-context-note"] { color: var(--text-weak); line-height: 1.6; }
 
-  @media (max-width: 520px) {
+  @container read-inspection (max-width: 420px) {
     dl { grid-template-columns: 1fr; gap: 4px; }
     dd { margin-block-end: 8px; }
   }
@@ -39,7 +40,7 @@ body[data-new-layout] [data-component="read-inspection"] {
 [data-component="read-inspection-disclosure"] {
   min-inline-size: 0;
   margin-block-start: 4px;
-  > summary { cursor: pointer; color: var(--text-weak); font-size: 12px; }
+  > summary { cursor: pointer; min-block-size: 24px; border-radius: var(--radius-sm); color: var(--text-weak); font-size: 12px; line-height: 1.5; }
   > summary:focus-visible { outline: 2px solid var(--border-interactive-base); outline-offset: 2px; }
   &[open] > summary { margin-block-end: 8px; }
 }
