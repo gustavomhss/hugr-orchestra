@@ -105,7 +105,22 @@ test("Atlas keeps selection depth attached to memory and screen identities @prod
     await expect(backend).toHaveAttribute("aria-pressed", "true")
     await expect(backend).not.toHaveCSS("box-shadow", "none")
     await expect(other).toHaveCSS("box-shadow", "none")
-    await other.click()
+    await other.hover()
+    const otherBounds = await other.boundingBox()
+    expect(otherBounds).not.toBeNull()
+    const pressedColor = await other.evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("--orchestra-overlay-pressed").trim(),
+    )
+    expect(pressedColor).not.toBe("")
+    await page.mouse.down()
+    try {
+      await expect(other).toHaveCSS("background-color", pressedColor)
+      await expect(backend).toHaveAttribute("aria-pressed", "true")
+      await expect(backend).not.toHaveCSS("box-shadow", "none")
+      expect(await other.boundingBox()).toEqual(otherBounds)
+    } finally {
+      await page.mouse.up()
+    }
     await expect(other).toHaveAttribute("aria-pressed", "true")
     await expect(other).not.toHaveCSS("box-shadow", "none")
     await expect(backend).toHaveCSS("box-shadow", "none")
