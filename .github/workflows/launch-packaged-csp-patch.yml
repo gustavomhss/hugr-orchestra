@@ -56,9 +56,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
 
       - name: Test and typecheck CSP ownership
+        working-directory: apps/desktop
         run: |
-          bun test apps/desktop/src/main/renderer-origin.test.ts
-          bun run --cwd apps/desktop typecheck
+          bun test src/main/renderer-origin.test.ts
+          bun run typecheck
 
       - name: Build exact unsigned packaged app
         working-directory: apps/desktop
