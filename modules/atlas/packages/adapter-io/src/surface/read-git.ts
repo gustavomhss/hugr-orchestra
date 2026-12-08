@@ -4,10 +4,10 @@
 // files git tracks, the tracked files per extension, and the children of every tracked directory. Every call goes
 // through the one no-shell git seam (`../run-git.ts`).
 //
-// TOTAL: a failed git call reads as empty output, which is what extract.py read from a failed `subprocess.run`.
-// Where extract.py ran two `rev-parse` per fact, this asks for both object ids of every fact in ONE
-// `git cat-file --batch-check`; the diff, the shortstat and the log still run once per DRIFTED fact. A rev is used only
-// when it is a hex object name, so a rev read from the store can never reach git as an option.
+// TOTAL: a source is current only when its recorded commit and file resolve, the HEAD file resolves to the same blob,
+// and the working tree has no change for that path. Missing/deleted/renamed/dirty/unknown sources — including a missing
+// repository HEAD — override a stored FRESH label with explicit drift. Rows already unknown remain unknown rather than
+// inventing a repository observation. Revisions reach git only after lowercase-hex validation.
 
 import { extname, posix } from "node:path"
 import { runGit } from "../run-git.js"
@@ -68,35 +68,90 @@ export function childrenOf(tracked: readonly string[]): Readonly<Record<string, 
   return Object.fromEntries([...kids].map(([dir, names]) => [dir, [...names].sort()]))
 }
 
-/** Each pending fact as the snapshot serves it: with `drift` when its file's blob at the rev differs from HEAD's. */
+/** Each pending fact as served by the snapshot, with explicit drift whenever a stored currentness claim is disproven. */
 export function withDrift(repoPath: string, pending: readonly PendingFact[]): readonly AtlasFact[] {
-  const asked = pending.filter((p) => REV.test(p.rev) && p.fact.file.length > 0 && !p.fact.file.includes("\n"))
-  const ids =
-    asked.length === 0
-      ? []
-      : gitOut(
-          repoPath,
-          ["cat-file", "--batch-check=%(objectname)"],
-          `${asked.flatMap((p) => [`${p.rev}:${p.fact.file}`, `HEAD:${p.fact.file}`]).join("\n")}\n`,
-        ).split("\n")
-  const changed = new Set(
-    asked.filter((_, i) => {
-      const before = objectId(ids[2 * i])
-      const after = objectId(ids[2 * i + 1])
-      return before !== "" && after !== "" && before !== after
-    }),
+  if (objectId(gitOut(repoPath, ["rev-parse", "HEAD"])) === "") {
+    return pending.map((row) =>
+      row.fact.storedFreshness === "FRESH"
+        ? { ...row.fact, drift: unavailableDrift("repository HEAD unavailable") }
+        : row.fact,
+    )
+  }
+
+  const dirty = new Set(nulSplit(gitOut(repoPath, ["diff", "--name-only", "-z", "--no-renames", "HEAD", "--"])))
+  const safe = pending.filter((row) => safePath(row.fact.file) && REV.test(row.rev))
+  const revisions = [...new Set(safe.map((row) => row.rev))]
+  const revisionIds = revisions.length === 0
+    ? []
+    : gitOut(
+        repoPath,
+        ["cat-file", "--batch-check=%(objectname)"],
+        `${revisions.map((revision) => `${revision}^{commit}`).join("\n")}\n`,
+      ).split("\n")
+  const availableRevisions = new Set(
+    revisions.filter((_, index) => objectId(revisionIds[index]) !== ""),
   )
-  return pending.map((p) => (changed.has(p) ? { ...p.fact, drift: driftOf(repoPath, p.rev, p.fact.file) } : p.fact))
+  const comparable = safe.filter((row) => availableRevisions.has(row.rev))
+  const ids = comparable.length === 0
+    ? []
+    : gitOut(
+        repoPath,
+        ["cat-file", "--batch-check=%(objectname)"],
+        `${comparable.flatMap((row) => [`${row.rev}:${row.fact.file}`, `HEAD:${row.fact.file}`]).join("\n")}\n`,
+      ).split("\n")
+  const objects = new Map(
+    comparable.map((row, index) => [row, { before: objectId(ids[2 * index]), after: objectId(ids[2 * index + 1]) }]),
+  )
+
+  return pending.map((row) => {
+    const file = row.fact.file
+    if (!safePath(file)) return { ...row.fact, drift: unavailableDrift("source path unavailable") }
+    if (!REV.test(row.rev) || !availableRevisions.has(row.rev)) {
+      return { ...row.fact, drift: unavailableDrift("source revision unavailable") }
+    }
+    const pair = objects.get(row) ?? { before: "", after: "" }
+    if (dirty.has(file)) {
+      return {
+        ...row.fact,
+        drift: driftOf(repoPath, row.rev, file, { worktree: true, reason: "working tree differs from HEAD" }),
+      }
+    }
+    if (pair.before !== "" && pair.after !== "" && pair.before === pair.after) return row.fact
+    if (pair.before === "" && pair.after === "") {
+      return { ...row.fact, drift: unavailableDrift("source unavailable at recorded revision and HEAD") }
+    }
+    const reason =
+      pair.before === ""
+        ? "source absent at recorded revision"
+        : pair.after === ""
+          ? "source absent at HEAD"
+          : undefined
+    return {
+      ...row.fact,
+      drift: driftOf(repoPath, row.rev, file, reason === undefined ? {} : { reason }),
+    }
+  })
 }
 
-function driftOf(repoPath: string, rev: string, file: string): AtlasDrift {
+function driftOf(
+  repoPath: string,
+  rev: string,
+  file: string,
+  options: { readonly worktree?: boolean; readonly reason?: string } = {},
+): AtlasDrift {
+  const target = options.worktree ? [] : ["HEAD"]
+  const stat = gitOut(repoPath, ["diff", "--shortstat", rev, ...target, "--", file]).trim()
   return {
-    hunks: hunksOf(gitOut(repoPath, ["diff", "-U2", rev, "HEAD", "--", file])),
-    stat: gitOut(repoPath, ["diff", "--shortstat", rev, "HEAD", "--", file]).trim(),
+    hunks: hunksOf(gitOut(repoPath, ["diff", "-U2", rev, ...target, "--", file])),
+    stat: [stat, options.reason].filter((part): part is string => !!part).join("; "),
     commits: lines(gitOut(repoPath, ["log", "--format=%h%x09%s", `${rev}..HEAD`, "--", file]))
       .slice(0, MAX_COMMITS)
       .map(commitOf),
   }
+}
+
+function unavailableDrift(reason: string): AtlasDrift {
+  return { hunks: [], stat: reason, commits: [] }
 }
 
 /** extract.py's hunk loop: at most two hunks, header lines skipped, at most 18 lines each, each cut to 160. */
@@ -123,6 +178,10 @@ function commitOf(line: string): readonly [string, string] {
 function objectId(line: string | undefined): string {
   const id = (line ?? "").trim()
   return OBJECT_ID.test(id) ? id : ""
+}
+
+function safePath(file: string): boolean {
+  return file.length > 0 && !/[\0\r\n]/.test(file)
 }
 
 /** Python's `splitlines()` for git output: split on line ends, no trailing empty line. */
