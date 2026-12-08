@@ -1,0 +1,47 @@
+name: Atlas Genesis Desktop native
+on:
+  pull_request:
+    paths:
+      - 'apps/desktop/test/omni-smoke/genesis.ts'
+      - 'apps/desktop/scripts/cli-staging.ts'
+      - 'apps/desktop/src/main/cli-install.ts'
+      - 'apps/desktop/src/main/genesis-artifact.ts'
+      - 'apps/cli/src/commands/handlers/genesis*.ts'
+      - 'apps/cli/script/attach-genesis-artifacts.ts'
+      - '.github/workflows/atlas-genesis-desktop-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packaged-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DESKTOP_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      DESKTOP_PR_BASE: ${{ github.event.pull_request.base.sha }}
+      ORCHESTRA_OMNI_CONTROL: declared
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - name: Build actual unsigned Desktop package
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/build.ts
+      - name: Prove packaged and installed Genesis companion
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/genesis.ts
+      - name: Preserve exact-source package and smoke receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-genesis-desktop-native
+          path: |
+            apps/desktop/.omni-desktop-evidence/inputs.json
+            apps/desktop/.omni-desktop-evidence/build.json
+            apps/desktop/.omni-desktop-evidence/genesis-companion.json
+          if-no-files-found: warn
+          retention-days: 30
