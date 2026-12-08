@@ -17,6 +17,6 @@ The error names the file and what is wrong:
 2. Fix the syntax or the value it points to. Comments and trailing commas are allowed in `.jsonc` and in `.json`.
 3. Start again. If you want to run without the file for now, rename or move it.
 
-An unknown extra key is not an error; it is ignored.
+Duplicate properties in any object are errors, including nested objects. Orchestra reports their offsets rather than silently using the last value. Current-format configuration rejects unsupported properties; named provider options and other explicitly extensible records remain supported. Legacy configuration is still migrated with its historical compatibility rules, but any current `permissions` list in a legacy document must be valid.
 
 When Orchestra next reads global settings, it detects external edits even if your editor preserves the file size and modification time. If both global files exist, `orchestra.jsonc` takes precedence over `orchestra.json`.

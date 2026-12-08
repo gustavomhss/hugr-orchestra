@@ -3,7 +3,7 @@ export * as Config from "./config"
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"
 import { createHash } from "node:crypto"
-import { type ParseError, applyEdits, modify, parse, printParseErrorCode } from "jsonc-parser"
+import { type ParseError, applyEdits, modify, parse, printParseErrorCode, visit } from "jsonc-parser"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { Permission } from "@orchestra/schema/permission"
 import { FSUtil } from "./fs-util"
@@ -181,19 +181,41 @@ const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: stri
       message: `${filepath}: ${errors.map((error) => `${printParseErrorCode(error.error)} at offset ${error.offset}`).join(", ")}`,
     })
 
+  const objects: Set<string>[] = []
+  const duplicates: number[] = []
+  visit(text, {
+    onObjectBegin: () => { objects.push(new Set()) },
+    onObjectProperty: (key, offset) => {
+      const keys = objects[objects.length - 1]!
+      if (keys.has(key)) duplicates.push(offset)
+      keys.add(key)
+    },
+    onObjectEnd: () => { objects.pop() },
+  }, { allowTrailingComma: true })
+  if (duplicates.length) return yield* new InvalidError({
+    path: filepath, message: `${filepath}: duplicate configuration properties at offsets ${duplicates.join(", ")}`,
+  })
+
+  const legacy = ConfigUpgrade.needsUpgrade(input)
+  const strictOptions = { ...decodeOptions, onExcessProperty: "error" } as const
   const info = yield* (
-    ConfigUpgrade.needsUpgrade(input)
+    legacy
       ? decodeOldInfo(input).pipe(
           Effect.map(ConfigUpgrade.migrate),
           // Settings write current `permissions` into a file that may still hold old keys; the old-format decode drops them.
-          Effect.map((info) => {
-            const rules = [...(info.permissions ?? []), ...settings(text).permissions]
-            return { ...info, permissions: rules.length ? rules : undefined }
-          }),
-          Effect.flatMap(decodeInfo),
+          Effect.flatMap((info) => Effect.gen(function* () {
+            const current = typeof input === "object" && input !== null && "permissions" in input
+              ? yield* Schema.decodeUnknownEffect(Permission.Ruleset, strictOptions)(input.permissions) : []
+            const rules = [...(info.permissions ?? []), ...current]
+            return yield* decodeInfo({ ...info, permissions: rules.length ? rules : undefined })
+          })),
         )
       : decodeInfo(input)
   ).pipe(Effect.mapError((error) => new InvalidError({ path: filepath, message: `${filepath}: ${error.message}` })))
+  if (!legacy && Option.isNone(yield* Schema.decodeUnknownEffect(Info, strictOptions)(input).pipe(Effect.option)))
+    return yield* new InvalidError({
+      path: filepath, message: `${filepath}: unrecognized configuration property; validate against the current configuration schema`,
+    })
   const remote = info.instructions?.find((entry) => /^[a-z][a-z0-9+.-]*:\/\//i.test(entry))
   if (remote !== undefined)
     return yield* new InvalidError({
