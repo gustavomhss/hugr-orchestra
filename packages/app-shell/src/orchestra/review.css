@@ -96,8 +96,12 @@
   }
 
   body[data-new-layout] [data-slot="orchestra-review-views"] button {
-    flex: 1;
-    block-size: 26px;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: 26px;
+    padding: 4px 6px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
     border: 0;
     border-radius: var(--orchestra-radius-sm);
     background: transparent;
@@ -123,6 +127,7 @@
 
   body[data-new-layout] [data-slot="orchestra-review-actions"] {
     display: flex;
+    flex-wrap: wrap;
     min-inline-size: 0;
     align-items: center;
     gap: 8px;
@@ -191,7 +196,7 @@ html[data-color-scheme="light"] .orchestra-pr-dialog {
 .orchestra-pr-dialog > form {
   display: flex;
   min-block-size: 0;
-  max-block-size: calc(100vh - 66px);
+  max-block-size: calc(var(--mx-dialog-height, calc(100dvh - 64px)) - 2px);
   flex-direction: column;
   margin: 0;
 }
@@ -208,7 +213,9 @@ html[data-color-scheme="light"] .orchestra-pr-dialog {
 
 /* The mock's preview title is an unstyled h3 in its static Inter Medium. */
 .orchestra-pr-heading {
-  margin: 1em 0;
+  margin: 0 0 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-2xl);
@@ -231,6 +238,21 @@ html[data-color-scheme="light"] .orchestra-pr-dialog {
 
 .orchestra-pr-dialog [data-action="pr-open"] {
   overflow-wrap: anywhere;
+}
+
+@media (max-height: 480px) {
+  .orchestra-pr-dialog {
+    --mx-dialog-height: calc(100dvh - 24px);
+  }
+  .orchestra-pr-dialog > form {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  .orchestra-pr-dialog .mx-dialog-body {
+    flex: none;
+    overflow: visible;
+  }
 }
 
 @media (min-width: 768px) {

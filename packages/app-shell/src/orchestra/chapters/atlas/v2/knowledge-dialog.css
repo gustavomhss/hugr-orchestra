@@ -54,7 +54,8 @@
   place-items: center;
   inline-size: 36px;
   block-size: 36px;
-  margin: -4px -8px 0 0;
+  margin-block: -4px 0;
+  margin-inline: 0 -8px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--orchestra-radius-md);
@@ -62,14 +63,14 @@
   color: var(--mx-dim);
   cursor: pointer;
 }
-.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close:hover {
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
   border-color: var(--mx-line);
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
-.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close:active {
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close:active:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
   border-color: var(--mx-rim);
-  background: var(--mx-enabled);
+  background: var(--orchestra-overlay-pressed);
 }
 .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atk-dialog-close .wf-ic {
   inline-size: 16px;
@@ -369,8 +370,9 @@
 }
 
 .atk-batch-preview {
-  max-block-size: 320px;
+  max-block-size: min(320px, 45dvh);
   overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   margin-block: 20px;
@@ -386,6 +388,7 @@
 }
 .atk-batch-preview p {
   margin: 0 0 5px;
+  overflow-wrap: anywhere;
 }
 .atk-batch-preview code {
   font-size: var(--orchestra-font-size-sm);

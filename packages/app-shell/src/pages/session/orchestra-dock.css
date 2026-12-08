@@ -140,6 +140,9 @@
 
 .orchestra-dock-note {
   display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   align-items: center;
   justify-content: space-between;
@@ -156,10 +159,15 @@
 .orchestra-dock-state {
   display: flex;
   min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-content: safe center;
   gap: 8px;
   padding: 16px;
   color: var(--orchestra-task-meta, var(--text-weak));
@@ -176,6 +184,9 @@
 :is(.orchestra-dock-state, .orchestra-dock-note) button,
 .orchestra-dock-link {
   min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   flex: none;
   padding: 0 10px;
   border: 1px solid var(--orchestra-border-muted, var(--border-weak-base));
@@ -186,6 +197,18 @@
   cursor: pointer;
 }
 
+:is(.orchestra-dock-state, .orchestra-dock-note) button:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])),
+.orchestra-dock-link:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-hover, var(--surface-base-hover));
+}
+:is(.orchestra-dock-state, .orchestra-dock-note) button:active:where(:not(:disabled, [data-disabled], [aria-disabled="true"])),
+.orchestra-dock-link:active:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed, var(--surface-base-active));
+}
+:is(.orchestra-dock-state, .orchestra-dock-note) button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: default;
+}
 .orchestra-dock-local {
   position: relative;
   display: flex;

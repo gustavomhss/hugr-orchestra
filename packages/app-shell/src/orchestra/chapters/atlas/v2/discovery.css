@@ -25,7 +25,9 @@
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 .atd-genesis {
   min-inline-size: 0;
@@ -48,8 +50,9 @@
 .atd-genesis dd {
   margin: 0;
   min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
-@media (max-width: 600px) {
+@container atlas-v2 (max-width: 600px) {
   .atd-genesis dl {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -167,19 +170,21 @@
   font-size: var(--atv-control);
   text-align: start;
   min-block-size: var(--atv-touch-height);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.atd-options > button:hover:not(:disabled) {
+.atd-options > button:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
   background: var(--mx-soft);
   border-color: var(--atv-line-strong);
 }
-.atd-options > button:active:not(:disabled) {
-  background: var(--orchestra-overlay-pressed);
+.atd-options > button:active:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .atd-options > button[aria-pressed="true"] {
   border-color: var(--mx-blue);
-  background: var(--mx-enabled);
+  background-color: var(--mx-enabled);
 }
 .atd-options > button:disabled {
   opacity: 0.55;
@@ -203,6 +208,7 @@
   font-size: var(--atv-control);
   cursor: pointer;
 }
+.atd-suggestion summary:active { background: var(--orchestra-overlay-pressed); }
 .atd-suggestion p {
   margin-block: 12px !important;
   line-height: 1.65;
