@@ -87,7 +87,9 @@ const http = Layer.succeed(
   HttpClient.HttpClient,
   HttpClient.make((request) =>
     Effect.gen(function* () {
-      expect((yield* FetchHttpClient.RequestInit).redirect).toBe("manual")
+      const init = yield* Effect.serviceOption(FetchHttpClient.RequestInit)
+      expect(init._tag).toBe("Some")
+      if (init._tag === "Some") expect(init.value.redirect).toBe("manual")
       if (request.body._tag !== "Uint8Array") throw new Error(`Unexpected request body: ${request.body._tag}`)
       requests.push({
         url: request.url,
