@@ -13,7 +13,7 @@ import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js"
 import {
-  CallToolResultSchema,
+  CallToolResultSchema, ErrorCode, McpError,
   ToolListChangedNotificationSchema,
   type ListToolsResult,
   type ReadResourceResult,
@@ -311,14 +311,14 @@ const layer = Layer.effect(
               agent: context.agent,
               source: { type: "tool", messageID: context.assistantMessageID, callID: context.toolCallID },
             })
-            const result = yield* Effect.tryPromise((signal) =>
-              client.callTool(
+            const result = yield* Effect.tryPromise({
+              try: (signal) => client.callTool(
                 { name: def.name, arguments: isObject(input) ? input : {} },
                 CallToolResultSchema,
-                // Request progress without allowing server notifications to extend the configured deadline.
                 { signal, timeout, resetTimeoutOnProgress: false, onprogress: () => {} },
               ),
-            )
+              catch: (error) => new Error(error instanceof McpError && error.code === ErrorCode.RequestTimeout ? "MCP request timed out" : "MCP request failed"),
+            })
             if ("toolResult" in result) return yield* Effect.fail(new Error("MCP tool returned no content"))
             if (result.isError)
               return yield* Effect.fail(new Error(McpCatalog.resultText(result) || "MCP tool returned an error"))
