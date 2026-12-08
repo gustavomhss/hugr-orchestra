@@ -118,6 +118,9 @@ test("expands a folder whose path has a trailing Windows separator", async ({ pa
   const frontendRow = panel.locator('[data-slot="file-tree-v2-row"][data-path="frontend"]')
   await expect(frontendRow).toBeVisible()
   await expect(frontendRow).toHaveAttribute("aria-expanded", "false")
+  await expect(frontendRow).toHaveCSS("height", "28px")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(frontendRow).toHaveCSS("transition-duration", "0s")
   await frontendRow.click()
   await expect(frontendRow).toHaveAttribute("aria-expanded", "true")
 
