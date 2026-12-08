@@ -3,6 +3,7 @@
   display: grid;
   align-content: start;
   gap: 14px;
+  min-inline-size: 0;
 }
 
 .money-sheet[data-wide="true"] {
@@ -18,6 +19,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-inline-size: 0;
+  flex-wrap: wrap;
 }
 
 .money-sheet-head h2 {
@@ -25,6 +28,7 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
   font: 600 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
+  text-wrap: balance;
 }
 
 .money-body {
@@ -39,6 +43,7 @@
   overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
 }
 
 .money-chip[data-state="warn"],
@@ -67,6 +72,8 @@
   font-size: var(--orchestra-font-size-4xl);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  font-family: var(--mx-emphasis);
+  line-height: 1.25;
 }
 
 .money-percent {
@@ -98,6 +105,7 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
 }
 
 .money-hero[data-state="warn"] .money-state,
@@ -112,6 +120,8 @@
   gap: 12px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 
 .money-bands {
@@ -136,6 +146,9 @@
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
   font-variant-numeric: tabular-nums;
+  font-family: var(--mx-emphasis);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .money-unmetered {
@@ -187,6 +200,9 @@
   font-size: var(--orchestra-font-size-sm);
   text-align: start;
   cursor: pointer;
+  min-inline-size: 0;
+  border-radius: var(--orchestra-radius-sm);
+  line-height: 1.5;
 }
 
 .money-card:hover:where(:not(:disabled, [aria-disabled="true"])) .money-card-title,
@@ -221,6 +237,9 @@
 
 .money-card-note {
   grid-column: 2 / -1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .money-actions {
@@ -266,6 +285,8 @@
   gap: 10px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 
 .money-decision h3 {
@@ -273,6 +294,9 @@
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
+  font-family: var(--mx-emphasis);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .money-options {
@@ -301,6 +325,7 @@
 .money-options li[data-chosen="true"] {
   color: var(--mx-strong);
   box-shadow: inset 0 0 0 1px var(--mx-strong);
+  font-weight: 500;
 }
 
 .money-options em {
