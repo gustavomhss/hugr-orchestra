@@ -731,9 +731,24 @@
       "bytes": 13928
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+      "bytes": 64893,
+      "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic.json",
+      "bytes": 61801,
+      "sha256": "fa564f03d073deece5efcb9e5bd486a00b61737dc8ef6095ebb0cff4664a3f35"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
       "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
       "bytes": 14261
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-debian-entry-diagnostic.json",
+      "bytes": 24189,
+      "sha256": "ae38fd68d7604995ba22c7b4759b416009c611555f97b6305cfdff4e7f89617e"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-architecture.json",
@@ -1112,8 +1127,13 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 68767,
-      "sha256": "14dc9eeb1d33b65c678cf603b849b7c8b4b1c0afd5da5e174fd216ae9fbc7d07"
+      "bytes": 69712,
+      "sha256": "c65cfca5aa00933ebc0bc391a4edfdba7e8a0fe1cc09bd63718e458d172ecfeb"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",
+      "bytes": 4994,
+      "sha256": "716e9aa482dad3b326fbc7cfc0d91d43912cca1e2ea612ab82bc064ce50f0a7b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
@@ -1269,6 +1289,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-reconciled-source-manifest.json",
       "bytes": 117116,
       "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-source-triage.json",
+      "bytes": 24640,
+      "sha256": "11328160fb5c295d7dfb0da378f2c5c5dc9aff5acb44e0660cebf7e7f991d640"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-operational-terminal-api.json",

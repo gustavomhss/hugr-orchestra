@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_FOR_SEPARATE_ROOT_DECISION_NOT_AUTHORIZATION",
+  "kind": "Prospective B10 operand observation proposal",
+  "repository": "gustavomhss/hugr-orchestra",
+  "originalSource": {
+    "blob": "24160551834151616c6079c337218c0da67e0009",
+    "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+    "bytes": 57566,
+    "mode": "100644"
+  },
+  "triageEvidence": {
+    "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+    "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+    "bytes": 34674,
+    "mode": "100644"
+  },
+  "excludedFromReadonlyJointFreeze": true,
+  "whyNewObservationIsNecessary": "Neither failing comparison persisted its actual operand. Reading the old9MB restore journal cannot reconstruct the missing operand; only a fresh explicitly authorized execution can observe a new occurrence.",
+  "requestedFutureScope": {
+    "product": "Exact separately frozen complete source/lock/provenance identity; no guessed current ref.",
+    "originalControl": "existing-skill-comment only, with unchanged prerequisite admission, baseline and command order through the rendered snapshot.",
+    "otherThreeControls": "Not executed in this diagnostic; no full B10 qualification claim.",
+    "productTests": "None",
+    "productSourceEdits": "None",
+    "writer": "One new diagnostic workflow path/branch to be chosen and frozen by root, helpers under RUNNER_TEMP only."
+  },
+  "instrumentation": [
+    {
+      "point": "snapshot stable comparison at352",
+      "delta": "Observe the already-created stable and oldStable objects immediately before the unchanged equal call. No new Git invocation or reread."
+    },
+    {
+      "point": "restore comparison at274",
+      "delta": "Bind the existing single gitState result to a local variable, classify it against journal.before, then perform the unchanged equal call with those exact operands. No extra Git invocation."
+    }
+  ],
+  "permittedFields": [
+    "HEAD",
+    "TREE",
+    "HEAD_REFERENCE",
+    "REFS",
+    "INDEX_PATH",
+    "INDEX_CONTENT",
+    "INDEX_BYTES",
+    "INDEX_MODE",
+    "INDEX_ENTRIES",
+    "UNTRACKED",
+    "STATUS"
+  ],
+  "publicProjection": {
+    "recordLimit": 8,
+    "fields": [
+      "phase",
+      "comparison",
+      "allEqual",
+      "differingFields",
+      "comparisonExecuted",
+      "originalAssertionRetained",
+      "trackedBytesAndModesPreviouslyVerified",
+      "restorationStatus"
+    ],
+    "phaseEnum": [
+      "baseline",
+      "existing-skill-comment-before-render",
+      "existing-skill-comment-rendered",
+      "existing-skill-comment-restored",
+      "final-restoration",
+      "independent-restore"
+    ],
+    "comparisonEnum": [
+      "STABLE_GIT_STATE",
+      "FULL_GIT_STATE"
+    ],
+    "restorationEnum": [
+      "NOT_REACHED",
+      "RESTORED",
+      "RESTORATION_FAILED",
+      "UNKNOWN"
+    ],
+    "forbidden": [
+      "Actual HEAD/tree/ref/path/status/entry values",
+      "Raw index bytes or their new public hashes",
+      "Environment names/values/digests",
+      "Messages/stacks/argv/stdout/stderr and their hashes"
+    ],
+    "observationsAreNewNotHistorical": true
+  },
+  "behaviorPreservation": [
+    "Do not remove a field from either existing comparison.",
+    "Do not weaken an assertion or rewrite a failed result into pass.",
+    "Do not reset/refresh/write the real index or repair refs to make comparison pass.",
+    "Preserve existing private-index scope and source-byte/mode restoration.",
+    "The first failure stays first; independently invoked Node restoration remains mandatory.",
+    "If the first control passes, terminate the diagnostic after its ordinary restoration and report NO_DIFFERENCE_OBSERVED; do not start another control or retry.",
+    "If observation persistence itself fails, fail the diagnostic and preserve the original failure if already present."
+  ],
+  "isolation": "Fresh owned checkout and frozen independent dependency setup. Preserve the original operational checkout/ref shape where a bounded root-reviewed Q permits it. Any shape difference must be recorded as a diagnostic limitation, not silently normalized.",
+  "provisionalBudgets": {
+    "source": "Original helper CONFIG90seconds/command and900seconds total plus separately reviewed independent restore. This proposal does not authorize execution.",
+    "perCommandSeconds": 90,
+    "bodySeconds": 900,
+    "independentRestoreSeconds": 60,
+    "setupSeconds": 1200,
+    "jobMinutes": 40,
+    "retries": 0,
+    "finalChoice": "Root must approve a concrete source-bound controller and total inclusive cleanup before freezing; no continuation under the readonly1080-second contract."
+  },
+  "findingsThisCanResolve": "Which already-compared fields differ at a future recurrence. It does not by itself attribute the difference to a command or prove that historical runner state was identical.",
+  "sourceAuthored": false,
+  "workflowAuthored": false,
+  "refCreated": false,
+  "runCreated": false
+}

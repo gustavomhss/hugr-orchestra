@@ -1,0 +1,467 @@
+{
+  "format": 1,
+  "kind": "predecessor-debian-entry-diagnostic-proposal",
+  "status": "DOCUMENTATION_ONLY_PENDING_NEW_JOINT_FREEZE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "purpose": "Observe the exact original Debian asset's outer AR headers and installed libarchive getters to test a source-supported explanation of SPECIAL_ARCHIVE_ENTRY, without changing the archive reader or repeating qualification.",
+  "authorityBoundary": {
+    "existingFreeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "existingFreezeAuthorizesThisNewAssetDownload": false,
+    "newJointFreezeRequired": true,
+    "coordinator": "/root/finish_a45_a46",
+    "rootOwnsAdmissionAndRun": true,
+    "executableAuthored": false,
+    "refCreated": false,
+    "runCreated": false,
+    "productChanges": 0
+  },
+  "independentRuntimeReview": {
+    "commit": "01288b34c7ad725f2a1bf9f7b36b36f7d83f9b66",
+    "tree": "57d1017108541f00acfbba9a5b8b0be0180edcbe",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-runtime-independent.json",
+    "bytes": 17422,
+    "sha256": "ff39cf180a0122c13665e0bfed90ef920b134f792b507d85baff7bdbc3a9cf0d",
+    "blob": "efb5db4343b0b87902a15ee8ec30119007c6d6e7",
+    "readback": true,
+    "addedFiles": 1,
+    "productChanges": 0,
+    "refsCreated": 0
+  },
+  "observedFailure": {
+    "evidence": {
+      "bytes": 1260,
+      "sha256": "c16d727653b083bb88c6150c3c1d3a0de074475919ebf6a6105e66f0af6d2164",
+      "blob": "97371dc89b620a2d646b7bcb6b3ed637e6f673ac"
+    },
+    "original": {
+      "attempt": 1,
+      "conclusion": "failure",
+      "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "job": 147170804787,
+      "run": 47975204553
+    },
+    "artifact": {
+      "bytes": 102619,
+      "id": 16130855422,
+      "name": "predecessor-inspection-47975204553-1",
+      "sha256": "197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3"
+    },
+    "receipt": {
+      "blob": "989d6cb715039aadc917ac9ca8df7ee7f8e47264",
+      "bytes": 49167,
+      "path": "inspection-receipt.json",
+      "sha256": "f650d14d1a0d6a3eb5dde0b00367984ee52129265ca69a782ab390e3916c460e"
+    },
+    "command": 32,
+    "phase": "independent-data-readers",
+    "sourceRole": "debian-outer",
+    "pythonErrorCode": "SPECIAL_ARCHIVE_ENTRY",
+    "expectedExitCode": 0,
+    "observedExitCode": 1,
+    "originalCleanupComplete": true,
+    "originalCleanupCodes": [],
+    "helperBindingsVerified": true,
+    "trackedConcordanceVerified": true,
+    "originalStatus": "FAILED",
+    "originalFailureChanged": false,
+    "notObserved": [
+      "Actual archive member ordinal",
+      "Actual raw AR mode bits",
+      "Native filetype and mode values at the rejected header",
+      "Actual outer-header names",
+      "Installed original library binary digest in this closed projection"
+    ]
+  },
+  "originalSources": {
+    "config": {
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+    },
+    "nodeInspector": {
+      "bytes": 90610,
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+    },
+    "pythonArchiveReader": {
+      "bytes": 28565,
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990"
+    },
+    "sourceAssociations": [
+      {
+        "source": "nodeInspector",
+        "lines": [
+          709,
+          719
+        ],
+        "finding": "python() writes the operation specification and invokes the pinned archive-data.py with isolated Python flags; ordinary command validation rejects unexpected exit before successful JSON consumption."
+      },
+      {
+        "source": "nodeInspector",
+        "lines": [
+          762,
+          782
+        ],
+        "finding": "inspectDeb() first requests operation archive with role debian-outer for the desktop-deb asset and a private extraction target; inner control/data reads occur later."
+      },
+      {
+        "source": "pythonArchiveReader",
+        "lines": [
+          256,
+          280
+        ],
+        "finding": "library() resolves the system libarchive soname inside the fixed system directory, declares native signatures, and requires archive_version_number 3007002."
+      },
+      {
+        "source": "pythonArchiveReader",
+        "lines": [
+          310,
+          334
+        ],
+        "finding": "headers() reads native mode, filetype and link-presence getters. It accepts file, directory or symlink native types, with any hardlink presence overriding the kind. Line 326 is the sole SPECIAL_ARCHIVE_ENTRY guard."
+      },
+      {
+        "source": "pythonArchiveReader",
+        "lines": [
+          344,
+          371
+        ],
+        "finding": "The first inventory pass calls headers() before inventory validation and before creation of the Debian extraction directory. With unchanged input and deterministic getter behavior, an unsupported header is rejected in that first pass."
+      },
+      {
+        "source": "pythonArchiveReader",
+        "lines": [
+          372,
+          378
+        ],
+        "finding": "A later second pass also calls headers(). The closed error code alone does not encode pass or ordinal, so the source ordering is not presented as direct observation of the exact failed pass."
+      }
+    ]
+  },
+  "primarySources": [
+    {
+      "role": "nominal-libarchive-ar-reader",
+      "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.7.2/libarchive/archive_read_support_format_ar.c",
+      "bytes": 17914,
+      "sha256": "8bf43473868cf010e275620511b7c6d999fddeb8d6cdfd0022b3033504f349c4",
+      "blob": "296b7db04114fccd2bd284d27b24c35b10f059cf",
+      "identityMeaning": "Git blob computed from fetched upstream source bytes, not a claimed object in the product repository.",
+      "associations": [
+        {
+          "lines": [
+            69,
+            82
+          ],
+          "finding": "The outer header has a 16-byte name, 8-byte octal mode at offset 40, 10-byte decimal size at offset 48, and a 2-byte trailer at offset 58."
+        },
+        {
+          "lines": [
+            415,
+            416
+          ],
+          "finding": "An ordinary short-name member is passed to the common AR header parser."
+        },
+        {
+          "lines": [
+            456,
+            477
+          ],
+          "finding": "The common parser sets regular file type, then sets the entire mode from the AR mode field and records the decimal size."
+        },
+        {
+          "lines": [
+            254,
+            258
+          ],
+          "finding": "The GNU filename table has a later explicit regular-type assignment; it is a distinct path outside the proposed ordinary-header comparison."
+        },
+        {
+          "lines": [
+            392,
+            398
+          ],
+          "finding": "GNU symbol-table entries similarly force regular type after common parsing; they must not be treated as ordinary Debian members."
+        }
+      ]
+    },
+    {
+      "role": "nominal-libarchive-entry-getters",
+      "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.7.2/libarchive/archive_entry.c",
+      "bytes": 55372,
+      "sha256": "772c8702577814fb496fad34292aaeb21910bb677dada4f0688bf81861c2ccaa",
+      "blob": "ae6dc333619add944ca1c61788f57e18a53efc5b",
+      "identityMeaning": "Git blob computed from fetched upstream source bytes, not a claimed object in the product repository.",
+      "associations": [
+        {
+          "lines": [
+            370,
+            372
+          ],
+          "finding": "The filetype getter returns the type-mask bits from the stored mode."
+        },
+        {
+          "lines": [
+            542,
+            544
+          ],
+          "finding": "The mode getter returns the whole stored mode."
+        },
+        {
+          "lines": [
+            825,
+            829
+          ],
+          "finding": "The type setter updates only the type-mask bits."
+        },
+        {
+          "lines": [
+            1144,
+            1147
+          ],
+          "finding": "The mode setter replaces the whole stored mode, including previous type-mask bits."
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "status": "SOURCE_SUPPORTED_CONDITIONAL_NOT_OBSERVED_IN_ASSET",
+    "statement": "If an ordinary AR member stores permission bits without file-type bits, the nominal v3.7.2 common parser can overwrite its initial regular-file assignment with that permission-only mode. The native filetype getter then yields zero. Without a hardlink target, the original helper's kind lookup rejects that header with SPECIAL_ARCHIVE_ENTRY.",
+    "notEstablished": [
+      "That this exact asset actually contains permission-only mode values",
+      "That zero was the rejected native type",
+      "That all expected Debian outer members are ordinary short-name entries",
+      "That the installed Ubuntu library is byte-for-byte equivalent to the nominal upstream version",
+      "That a global or Debian-specific normalization is safe or authorized"
+    ],
+    "alternateObservationsRemainPossible": [
+      "Another unsupported nonzero native type",
+      "Unexpected or malformed AR structure",
+      "Unexpected member shape",
+      "Raw/native mode or size disagreement",
+      "Native library behavior differing from nominal source"
+    ],
+    "correctionStatus": "NO_CORRECTION_PROPOSED_FOR_EXECUTION"
+  },
+  "exactInput": {
+    "configIdentity": {
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+    },
+    "asset": {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814151442,
+      "name": "orchestra-desktop-linux-amd64.deb",
+      "bytes": 294917192,
+      "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+      "role": "desktop-deb"
+    },
+    "release": {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+      "publishedAt": "2026-11-30T19:41:12Z",
+      "draft": false,
+      "prerelease": false,
+      "appId": "ai.hugr.orchestra",
+      "kind": "desktop",
+      "assetCount": 17
+    },
+    "predecessor": {
+      "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+      "version": "0.3.9",
+      "appId": "ai.hugr.orchestra"
+    },
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "allowedAssetCount": 1,
+    "otherOriginalAssetsToDownload": 0
+  },
+  "proposedExecutionBoundary": {
+    "environment": "Linux GitHub Actions only, after the new joint freeze and source review",
+    "operation": "One exact released asset acquired as data, authenticated in full, then read only for outer AR header metadata and native getters.",
+    "forbidden": [
+      "Install the package",
+      "Launch the package or any member",
+      "Extract control or data archives",
+      "Decompress or enumerate nested archives",
+      "Call the original inspect_archive path that can create extraction targets",
+      "Rerun the original twelve-asset inspection",
+      "Change the original helper guard",
+      "Normalize zero or unknown native types",
+      "Invoke product, tests, canonical qualification or package scripts",
+      "Emit raw member names, paths, headers, file contents or native error text"
+    ],
+    "expectedEffect": "A new closed diagnostic observation only; original preflight remains FAILED and original operational failure remains unchanged."
+  },
+  "admissionAndAcquisition": {
+    "beforeNetwork": "Allocate and authenticate fresh owned private state before work. The combined controller's absolute ownership clock must already be active.",
+    "metadata": "Require exact repository ID/name, release ID/tag, published non-draft/non-prerelease release, annotated tag and peeled predecessor source, and exact asset ID/name/size/public digest. Bind the original immutable input pins; any mismatch fails this phase.",
+    "network": "Use only the admitted GitHub API and release-asset download flow. Freeze exact API endpoints, accepted redirect hosts and maximum redirect count in the joint executable contract. No credentials may be forwarded outside the authorized API origin. Zero retries and no adaptive alternate asset or URL.",
+    "assetBytesLimit": 294917192,
+    "streaming": "Stream into one exclusive private ordinary file with mode 0600 under owned directories with mode 0700; reject overrun immediately and require exact EOF size.",
+    "authentication": "Compute full SHA-256 and exact size before any AR/header or libarchive inspection. Verify the closed completed file from disk against the pinned full SHA-256 and size; pin file identity and refuse symlink/replacement/drift.",
+    "expectedSha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+    "partialRangeSufficient": false,
+    "partialDownloads": "Retain only private owned partial state until the independent finalizer removes it; no partial acquisition is admitted as inspected data.",
+    "mutation": "No write to the acquired file is allowed after authentication. Header reads use only ordinary read-only handles tied to the authenticated file identity."
+  },
+  "rawArObservation": {
+    "requiredGlobalMagicBytes": 8,
+    "requiredMemberHeaderBytes": 60,
+    "maximumHeaders": 16,
+    "process": "Validate global AR magic, then read only each fixed header and any required one-byte alignment padding. Skip member bodies by checked offsets without reading or extracting their contents.",
+    "numericGrammar": {
+      "mode": "Trim ASCII space padding only; require one or more octal digits within the fixed 8-byte field; publish its integer value without adding type bits.",
+      "size": "Trim ASCII space padding only; require one or more decimal digits within the fixed 10-byte field; require the size and every checked offset to fit the authenticated file."
+    },
+    "framing": "Require the exact AR header trailer, bounded advancing offsets, one-byte alignment when required, no truncated header or body, and final end offset equal to the authenticated file size. Publish padding concordance only as a boolean.",
+    "memberNames": "Classify exact short-name bytes after AR space padding and an optional single terminal slash into the closed member role/compression enums. Never publish original bytes or strings.",
+    "closedRoles": [
+      "DEBIAN_BINARY",
+      "CONTROL",
+      "DATA",
+      "OTHER"
+    ],
+    "closedCompressions": [
+      "NONE",
+      "GZ",
+      "XZ",
+      "ZST",
+      "BZ2",
+      "OTHER"
+    ],
+    "expectedNames": "DEBIAN_BINARY matches only debian-binary; CONTROL and DATA match only control.tar/data.tar with gz, xz, zst or bz2 suffix. Exact member strings remain internal.",
+    "unknownNames": "Count unknown members and publish at most role OTHER with numeric/header flags. No unknown spelling, decoded path or target is retained.",
+    "unsupportedExtensions": "GNU long-name/symbol tables, filename references, BSD extended names and other special naming syntax are counted as OTHER and produce a closed unsupported-structure outcome. Do not decode extension bodies or call native parsing on such an unbounded structure.",
+    "beforeNative": "Finish and bound the entire raw outer inventory first. Native getters run only after full-file authentication and successful fixed-header framing without extended-name structures.",
+    "allowedFieldsPerRawMember": [
+      "ordinal",
+      "role",
+      "compression",
+      "headerOffset",
+      "dataOffset",
+      "size",
+      "nextHeaderOffset",
+      "rawMode",
+      "rawTypeBits",
+      "paddingConcordant"
+    ],
+    "exactDebianPopulation": "One DEBIAN_BINARY, one CONTROL and one DATA, with zero OTHER, is required before declaring the source hypothesis matched. A different observed bounded shape remains explicit and inconclusive."
+  },
+  "nativeObservation": {
+    "libraryLocation": "Resolve only the fixed system libarchive.so.13 soname inside /usr/lib/x86_64-linux-gnu; require an ordinary bounded library file and fixed ctypes ABI signatures.",
+    "requiredVersionNumber": 3007002,
+    "libraryIdentity": "Record actual full library SHA-256, byte size, numeric version, and closed location/version-concordance flags. Do not publish free-form path, basename, dependency versions or native error text. Version equality alone is not binary equivalence to upstream or the original run.",
+    "registration": "Register only native AR format and no-compression filter, requiring success without WARN/external fallback. This is a new limited getter probe, not the original general archive reader.",
+    "enumeration": "For each of at most 16 raw headers, read one native header, classify the native name internally into the same closed roles, collect getters, and skip data without extraction. Require matching raw/native order, count and final EOF; unexpected extra entries fail closed.",
+    "ffiGetters": [
+      "archive_entry_pathname_utf8 (internal equality and enum classification only)",
+      "archive_entry_mode",
+      "archive_entry_filetype",
+      "archive_entry_size",
+      "archive_entry_hardlink_utf8 (presence only)",
+      "archive_entry_symlink_utf8 (presence only)"
+    ],
+    "closedFormatClasses": [
+      "AR",
+      "AR_GNU",
+      "AR_BSD"
+    ],
+    "allowedFieldsPerNativeMember": [
+      "ordinal",
+      "role",
+      "compression",
+      "mode",
+      "filetype",
+      "size",
+      "hardlinkPresent",
+      "symlinkPresent",
+      "nameConcordant",
+      "sizeConcordant",
+      "modeConcordant",
+      "filetypeEqualsMaskedMode",
+      "originalKindGuardResult"
+    ],
+    "originalKindGuardResult": [
+      "ACCEPTS_KIND_ONLY",
+      "REJECTS_SPECIAL_ARCHIVE_ENTRY"
+    ],
+    "guardMeaning": "This field is the pure classification implied by the pinned original guard: unsupported filetype with no hardlink presence rejects. It is not a call to the original helper and not a claim that later archive validation would pass.",
+    "errorHandling": "Map native/OS failures to a predeclared closed code and finite numeric status where needed. Never echo exception messages, argv, paths or native error strings.",
+    "cleanup": "Close native handles and file descriptors on every path; preserve a primary failure while recording any close failure in the closed cleanup result."
+  },
+  "comparisonAndInterpretation": {
+    "matchedMechanism": "Only if the full authenticated asset has the exact expected three ordinary members, raw/native ordinal/name/size/mode observations agree, at least one member has raw masked type zero and native filetype zero, and that member has no native hardlink or symlink target, may the result say the observed getter behavior matches the permission-only-mode hypothesis.",
+    "otherMechanism": "A nonzero unsupported type or disagreement is reported as its own finite numeric/boolean observation; do not coerce it into the zero-type explanation.",
+    "closedOutcomeEnums": [
+      "MATCHES_ZERO_TYPE_MECHANISM",
+      "DOES_NOT_MATCH_ZERO_TYPE_MECHANISM",
+      "INCONCLUSIVE"
+    ],
+    "completionVsQualification": "A complete bounded observation may identify the original kind rejection while the diagnostic itself completes. It never changes the original run result or asserts current product qualification.",
+    "correctionGate": "Any candidate fix is a separate reviewed change after these actual observations. It would need exact format/member/role constraints and meaningful negative controls. This proposal authorizes no type normalization."
+  },
+  "budgets": {
+    "debianPhaseSeconds": 180,
+    "metadataSeconds": 30,
+    "acquisitionAndFullFileAuthenticationSeconds": 120,
+    "rawHeaderAndNativeObservationSeconds": 30,
+    "maximumHeaders": 16,
+    "maximumPublicJsonBytes": 16384,
+    "retries": 0,
+    "assetBytes": 294917192,
+    "absoluteEnforcement": "Each subphase has one absolute deadline clipped by the shared Debian and combined controller deadlines. No timeout resets per read, header, API call or native getter. A parent process must enforce the native helper wall-clock limit as well as its own I/O deadlines; termination time must fit the phase budget.",
+    "cleanup": "The joint proposal reserves an independent finalization phase. Owned partial acquisition, helpers, parts and all handles require cleanup even after a Debian deadline or abrupt main failure. Cleanup failure prevents success; no deletion of unauthenticated or unknown paths.",
+    "combinedBudgetOwnership": "A45/root coordinate the joint budget, setup, workflow writer, source freeze, API admission, publication and finalizer. The communicated combined draft is 1080 seconds (60 admission + 600 reader + 180 B9 artifact + 180 Debian + 60 finalization), with a 30-minute job and setup at most 7 minutes. This child document does not independently authorize that combined draft."
+  },
+  "closedPublicProjection": {
+    "proposedFile": "debian-entry-observation.json",
+    "maximumBytes": 16384,
+    "allowedTopLevelCategories": [
+      "fixed schema/diagnostic identity",
+      "exact admitted public asset identity",
+      "library numeric version/hash/size and closed flags",
+      "raw/native member counts",
+      "up to 16 closed ordinal enum/numeric/boolean member observations",
+      "closed comparison outcome and reason code",
+      "deadline, source and cleanup booleans",
+      "explicit nonclaims"
+    ],
+    "noFreeText": "All nonidentity strings must be predeclared enums or fixed schema literals. No member name, filesystem path, arbitrary message, raw header, URL, credential, argv or stderr field is permitted.",
+    "partialFailure": "Only a valid fixed failure projection may be published on failure, with declared observation completeness and without unauthenticated raw bytes or claims about unobserved members.",
+    "finalPublication": "The combined controller admits the file only through its closed manifest/chunk protocol after independent source/cleanup finalization and actual run API conclusion. File/hash receipt is not a substitute for completed-footer/API admission."
+  },
+  "sourceReviewRequirements": [
+    "Freeze diagnostic scope, exact input identities, budgets and allowed schema before authoring the new executable; then record all actual source/config/runtime/plan/workflow pins and inverses for independent actual-Q review before any run.",
+    "Verify one workflow writer, exact immutable parents and actual Q footprint.",
+    "Verify literal source associations for authentication-before-inspection, max-16 framing, getter ABI, no normalization, no extraction and full guard unchanged.",
+    "Verify nested absolute deadlines include materialization and reserve independent finalization; no repeated timeout can extend the overall clock.",
+    "Verify partial-download/partial-helper cleanup is ownership-authenticated and failure remains failure.",
+    "Verify only a finite closed public schema can leave the runner; no private control names/values or raw log/operational-member digests are computed or exported."
+  ],
+  "nonClaims": {
+    "originalPreflight": "FAILED",
+    "originalOperational": "FAILURE",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "integralB11": "NOT_QUALIFIED",
+    "globalQualificationDeclared": false,
+    "archiveReaderChanged": false,
+    "zeroTypeNormalized": false,
+    "assetExecuted": false,
+    "memberExtracted": false,
+    "actualCauseConfirmed": false
+  },
+  "persistence": {
+    "purpose": "Documentation and review proposal only",
+    "parentProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productMutation": false,
+    "censusIncrement": 0
+  }
+}

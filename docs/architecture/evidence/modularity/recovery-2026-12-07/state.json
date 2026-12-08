@@ -1388,7 +1388,26 @@
         "artifactZipIndependentlyDownloaded": false
       }
     },
-    "next": "Observe the exact Debian entry metadata, classify the B9 first failure, and recover canonical-reader substep evidence under a separate documentary freeze. B10 missing comparison operands require a distinct observation proposal. Original failures remain preserved."
+    "next": "Observe the exact Debian entry metadata, classify the B9 first failure, and recover canonical-reader substep evidence under a separate documentary freeze. B10 missing comparison operands require a distinct observation proposal. Original failures remain preserved.",
+    "followupProposal": {
+      "status": "DOCUMENTATION_REVIEW_PENDING_NEW_FREEZE_NO_EXECUTABLE_AUTHORSHIP",
+      "file": "proposal-joint-operational-predecessor-diagnostic-v2.json",
+      "bytes": 64893,
+      "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33",
+      "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+      "originalProposal": "81357ca71ccbdb70a0f1df24b6bd316ca2242c91",
+      "triage": "7730a67f399887e6a690ae1281943f5147d91982",
+      "debianProposal": "aeb5ef56fbafa8ec278736531d1a62f422017fda",
+      "b10ExcludedDraft": "e051ddc68c63282357b640635bb37a6468f3c769",
+      "diagnosticAbsoluteSeconds": 1080,
+      "setupMaximumSeconds": 420,
+      "finalizerLocalMaximumSeconds": 55,
+      "workflowPath": ".github/workflows/modular-predecessor-triage.yml",
+      "branch": "modular-predecessor-triage",
+      "sourceAuthored": false,
+      "refCreated": false,
+      "runCreated": false
+    }
   },
   "nixFinalPreparation": {
     "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",

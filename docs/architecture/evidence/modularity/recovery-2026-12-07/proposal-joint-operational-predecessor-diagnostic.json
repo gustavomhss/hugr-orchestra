@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "kind": "Joint read-only failure diagnostic contract proposal",
+  "status": "DRAFT_PENDING_ROOT_FREEZE_AND_EXECUTABLE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "purpose": "Resolve three bounded questions from failed historical qualification without rerunning product tests, graph measurement, generation or B10 mutations: classify one existing B9 failure message, identify a canonical reader substep, and observe one exact Debian asset's outer-header type getters.",
+  "authority": {
+    "historicalProduct": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+    },
+    "priorDiagnosticFreeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "priorFreezeAuthorizesNewWorkflow": false,
+    "newFreeze": "PENDING_ROOT_FREEZE",
+    "newFreezePlan": "Root freezes this exact companion and central amendment on an immutable documentation-only child of the historical product. Root supplies the final freeze SHA/tree before any executable authorship.",
+    "qualificationPlan": "One Q, sole parent equal to that new freeze; Q adds only the approved workflow with mode100644. Root alone creates the new branch and launches after independent and root source review.",
+    "historicalIdentitiesRemainSeparate": true,
+    "liveDevFreshnessClaim": false,
+    "sourceAuthorsMayMoveRefs": false
+  },
+  "writer": {
+    "path": ".github/workflows/modular-predecessor-triage.yml",
+    "mode": "100644",
+    "type": "blob",
+    "operation": "add",
+    "branch": "modular-predecessor-triage",
+    "trigger": "push on this exact literal branch only",
+    "newBranchAbsenceRequired": true,
+    "workflowDispatchBootstrap": false,
+    "writerIsProposedUntilRootFreeze": true
+  },
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "architecture": "X64",
+    "pythonMajorMinor": [
+      3,
+      12
+    ],
+    "libarchiveVersionNumber": 3007002,
+    "bunVersion": "1.3.14",
+    "repositoryRuntimePins": {
+      "rootPackage": {
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508,
+        "mode": "100644"
+      },
+      "setupComposite": {
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850,
+        "mode": "100644"
+      },
+      "canonicalPureModule": {
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084,
+        "mode": "100644"
+      }
+    },
+    "setup": {
+      "maximumSeconds": 420,
+      "checkoutAction": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+      "bunInstallerAction": "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+      "bunDownloadUrl": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip",
+      "basis": "Same exact Bun installer action and baseline URL construction as pinned setup-bun source; packageManager fixes1.3.14. The composite itself always installs workspaces and is not invoked.",
+      "noWorkspaceInstall": true,
+      "noPip": true,
+      "noPackageScripts": true,
+      "noProductImports": true,
+      "canonicalRulesImport": "Import the exact tracked pure TS module with Bun --no-install only after identity checks; it has no import statements.",
+      "mustFinishBeforeDiagnosticClock": true,
+      "setupTimeoutIsFailure": true
+    },
+    "helperPlacement": "Helpers, parts, private source responses, private cache and data files reside under one authenticated fresh RUNNER_TEMP namespace. Only explicitly closed projections enter its separate public/evidence subdirectory.",
+    "artifactUploadAction": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read",
+    "tokenScope": "Only admitted metadata/download/reader subprocesses receive the standard Actions token. Finalization receives no credential. No product scope or private control value is created or overridden."
+  },
+  "admission": [
+    "Verify repository ID/name, push event, exact literal ref, deleted=false, event.after=GITHUB_SHA=checked-out Q.",
+    "Verify actual Q single parent, exact frozen parent tree and authority source identities, one added workflow path100644, no other Q delta.",
+    "Validate the actual Q workflow, plan, payload lengths/SHA256/Git blobs/UTF-8 and ordinary modes before ready or imports; no trust in an unbound local copy.",
+    "Confirm actual diagnostic run/attempt/job/head/ref/workflow through GitHub APIs. Historical failed runs and two successful test runs keep their distinct exact identities.",
+    "Confirm every historical API attempt rather than implicitly selecting latest; retain initial failures and no-retry policy.",
+    "No live-dev equality gate is invented for historical data. Any separate integration/final qualification remains outside this diagnostic.",
+    "Checkout is read-only for product/tracked state. Final tracked/source/HEAD/index/ref checks must not write the real index or change refs."
+  ],
+  "budgets": {
+    "jobMinutes": 30,
+    "setupMaximumSeconds": 420,
+    "diagnosticAbsoluteSeconds": 1080,
+    "stages": [
+      {
+        "name": "SHARED_ADMISSION_AND_MATERIALIZATION",
+        "seconds": 60,
+        "includes": [
+          "Ownership clock and plan before any payload materialization",
+          "All payload/authority hashes, modes and actual Q single-writer admission",
+          "Exact original operational and preflight run identities; historical reader sources remain separate"
+        ]
+      },
+      {
+        "name": "CANONICAL_READER_DIAGNOSTIC",
+        "seconds": 600,
+        "includes": [
+          "All exact run/source/job API admission",
+          "At most one gh log command for each reached historical request",
+          "Unchanged canonical functions and assertions",
+          "Private cache/process cleanup and closed projection"
+        ],
+        "newTotalLimit": true
+      },
+      {
+        "name": "B9_EXISTING_ARTIFACT_DIAGNOSTIC",
+        "seconds": 180,
+        "includes": [
+          "Exact artifact metadata",
+          "One authenticated14346918-byte ZIP acquisition",
+          "Central/local-header validation",
+          "One152-byte member decompression/CRC/strict JSON/classification",
+          "Owned-memory/file cleanup and closed projection"
+        ]
+      },
+      {
+        "name": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+        "seconds": 180,
+        "includes": [
+          "Exact release/tag/asset metadata",
+          "One294917192-byte asset acquisition and full authentication",
+          "At most16 raw/native outer-header observations",
+          "Native/file-handle cleanup and closed projection"
+        ]
+      },
+      {
+        "name": "INDEPENDENT_FINALIZATION",
+        "seconds": 60,
+        "includes": [
+          "Independent source/payload ownership revalidation",
+          "Authenticated private namespace/process/cache cleanup",
+          "Closed public schemas, hashes, manifest/chunks/footer",
+          "Final deadline and no-qualification assertions"
+        ]
+      }
+    ],
+    "sumSeconds": 1080,
+    "workDeadlineSecondsFromStart": 1020,
+    "independentFinalizerReserveSeconds": 60,
+    "clockStarts": "Capture a monotonic origin before allocating/materializing the first owned payload or making diagnostic network requests. Setup/checkout have their separate420-second ceiling and precede that origin.",
+    "phaseSemantics": "Every phase and blocking I/O/subprocess/native call is bounded by an effective absolute deadline clipped by the remaining phase and global work clock. No per-read, per-header or per-command timeout resets a phase. Mandatory local cleanup fits each phase; independent finalization uses the reserved final60 seconds.",
+    "childEnforcement": "A parent process enforces absolute wall time and owns a process group. Termination, escalation, wait and cleanup must fit the phase/global reserve. A command cannot outlive the phase simply by producing continuous bytes. Native calls are isolated in a bounded child.",
+    "noLateSuccess": "No success/completion acceptance after a phase/global deadline, including schema validation, hashes, cleanup and final footer. Deadline failure remains failure.",
+    "retries": 0,
+    "failureContinuation": "Phases are independent diagnostic questions. A later phase may proceed after a preceding observed phase failure only when that phase's child termination and private-state cleanup have been affirmatively verified and the global reserve remains intact. Admission/ownership/cleanup failure blocks further network work.",
+    "setupNotProductExecution": true
+  },
+  "reader": {
+    "originalHelper": {
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+      "bytes": 14327,
+      "mode": "100644"
+    },
+    "originalCaller": {
+      "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+      "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+      "bytes": 34430,
+      "mode": "100644"
+    },
+    "originalWorkflow": {
+      "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+      "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+      "bytes": 455205,
+      "mode": "100644"
+    },
+    "exactConfig": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "canonical": {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+      },
+      "workflow": {
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558"
+      },
+      "runs": [
+        {
+          "request": "B5-B7",
+          "runId": 47956746694,
+          "attempt": 1,
+          "jobId": 147108513916,
+          "conclusion": "success"
+        },
+        {
+          "request": "B8",
+          "runId": 47959171794,
+          "attempt": 1,
+          "jobId": 147116766965,
+          "conclusion": "success"
+        }
+      ],
+      "requests": [
+        {
+          "id": "B5-B7",
+          "package": "core",
+          "directory": "packages/core",
+          "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+          "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+          "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+          "tree": "f63051b9f485cea5176724b6911142c3c0515118",
+          "branch": "ci-run-linux-mxdyxa7b-50fe143",
+          "requestArtifact": {
+            "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+            "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+            "bytes": 187
+          },
+          "request": {
+            "package": "core",
+            "directory": "packages/core",
+            "packageSelector": "packages/core",
+            "runner": "bun",
+            "args": [
+              "./test/toolkit-product-b5-b7-qualification.test.ts",
+              "--timeout",
+              "120000"
+            ],
+            "env": {}
+          },
+          "wrapper": {
+            "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+            "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+            "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+            "bytes": 86482
+          },
+          "bunfigBlob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+          "expectsOmni": true,
+          "expectedCaseCount": 10
+        },
+        {
+          "id": "B8",
+          "package": "maestro",
+          "directory": "modules/maestro/coordination",
+          "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+          "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+          "tree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+          "branch": "ci-run-linux-mxdzr6lw-df77293",
+          "requestArtifact": {
+            "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+            "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+            "bytes": 205
+          },
+          "request": {
+            "package": "maestro",
+            "directory": "modules/maestro/coordination",
+            "packageSelector": "packages/maestro",
+            "runner": "bun",
+            "args": [
+              "./test/toolkit-product-b8-qualification.test.ts",
+              "--timeout",
+              "120000"
+            ],
+            "env": {}
+          },
+          "wrapper": {
+            "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+            "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+            "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+            "bytes": 89689
+          },
+          "bunfigBlob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+          "expectsOmni": true,
+          "expectedCaseCount": 8
+        }
+      ]
+    },
+    "existingTiming": {
+      "helperPerCommandMs": 90000,
+      "helperMaxBufferBytes": 67108864,
+      "originalStepMinutes": 15,
+      "helperOwnTotalDeadline": null,
+      "publishedCheck600SecondsBelongsToB11": true
+    },
+    "proposedTiming": {
+      "absoluteSeconds": 600,
+      "perCommandMaximumMs": 90000,
+      "maxBufferBytes": 67108864,
+      "cleanupIncluded": true,
+      "newNarrowerDiagnosticTotal": true
+    },
+    "immutableRules": {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084,
+      "mode": "100644",
+      "exports": [
+        "requireTestJobs",
+        "reportLines",
+        "preloadsControl",
+        "controlVerdict"
+      ],
+      "copyPrivateControlNamesIntoDiagnosticDocuments": false
+    },
+    "assertionsPreserved": "All original run/job/attempt, P/Q ancestry/tree/delta, request/wrapper/canonical source, config realpath/current/historical identity, applicability, report presence and canonical acceptance assertions remain. Do not replace them with an invented parser, fabricate controls, or normalize a rejection to pass.",
+    "commandPreservation": {
+      "cli": "gh",
+      "form": "run view --repo <fixed repository> --job <exact job> --attempt1 --log",
+      "positionalRunId": "Not added as an assumed fix; the original job-only form is valid.",
+      "exactAttempt": true,
+      "retries": 0
+    },
+    "substeps": [
+      "RUN_API",
+      "RUN_ASSERTIONS",
+      "PRODUCT_COMMIT_API",
+      "QUALIFICATION_COMMIT_API",
+      "ANCESTRY_AND_TREE_ASSERTIONS",
+      "EXACT_DELTA_API",
+      "EXACT_DELTA_ASSERTIONS",
+      "REQUEST_SOURCE_API",
+      "REQUEST_BYTES_ASSERTIONS",
+      "WRAPPER_SOURCE_API",
+      "WRAPPER_BYTES_ASSERTIONS",
+      "CANONICAL_WORKFLOW_API",
+      "CANONICAL_RULES_API",
+      "JOB_ATTEMPT_API",
+      "CANONICAL_JOB_SELECTION",
+      "EXACT_JOB_ASSERTIONS",
+      "PRIVATE_CACHE_CREATE",
+      "JOB_LOG_COMMAND",
+      "CANONICAL_REPORT_LINES",
+      "NONEMPTY_REPORT_ASSERTION",
+      "CURRENT_CONFIG_REALPATH",
+      "CURRENT_CONFIG_READ",
+      "CURRENT_CONFIG_BLOB_ASSERTION",
+      "HISTORICAL_CONFIG_API",
+      "HISTORICAL_CONFIG_ASSERTION",
+      "CONFIG_PARSE",
+      "CANONICAL_PRELOAD_APPLICABILITY",
+      "EXPECTED_APPLICABILITY_ASSERTION",
+      "CANONICAL_VERDICT",
+      "CANONICAL_ACCEPTANCE_ASSERTION",
+      "PRIVATE_CACHE_CLEANUP",
+      "REPORT_FINALIZATION"
+    ],
+    "addedObservation": "Record a closed current substep before each unchanged operation/assertion. On failure, retain the first substep and closed error/command outcome. Do not export or hash String(error), stdout/stderr, raw logs, configuration contents or private control material.",
+    "outcomeEnums": {
+      "status": [
+        "PASS",
+        "ASSERTION_REJECTED",
+        "COMMAND_FAILED",
+        "DEADLINE_EXCEEDED",
+        "CLEANUP_FAILED",
+        "NOT_REACHED"
+      ],
+      "errorKind": [
+        "ASSERTION",
+        "JSON_PARSE",
+        "TYPE_ERROR",
+        "ETIMEDOUT",
+        "ENOBUFS",
+        "ENOENT",
+        "EACCES",
+        "EPIPE",
+        "OTHER"
+      ],
+      "signal": [
+        "SIGTERM",
+        "SIGKILL",
+        "OTHER",
+        null
+      ],
+      "canonicalVerdict": [
+        "pass",
+        "not applicable",
+        "REJECTED",
+        "NOT_REACHED"
+      ]
+    },
+    "allowedPublicFields": [
+      "fixed request ID",
+      "exact public run/job/attempt/source identities",
+      "reached substep enums",
+      "first failure substep/error kind",
+      "exit code or null",
+      "signal enum",
+      "stdout/stderr byte counts only",
+      "duration within bounded numeric range",
+      "canonical applicability boolean or null",
+      "canonical verdict enum",
+      "privateCache.created/removed booleans",
+      "original conclusion unchanged",
+      "testsRerun=false",
+      "public canonical source/config concordance booleans"
+    ],
+    "excludedFromPublic": [
+      "Raw or truncated logs",
+      "Free error/message/stack/argv/environment fields",
+      "Private control names, values and their digests",
+      "Hashes of raw gh streams",
+      "Private cache or temporary path spelling",
+      "Any inferred substep for the failed historical operational reader"
+    ],
+    "privateCache": "Preserve fresh0700 cache and subprocess-only XDG_CACHE_HOME. Place it under the authenticated private namespace outside evidence; register only owned state for independent cleanup before requesting the log. The ordinary finally and independent finalizer both verify removal, including timeout/interruption. Never search/delete unknown RUNNER_TEMP paths.",
+    "stopSemantics": "The reader still stops after its first failed request; the later request is explicitly NOT_REACHED. Do not treat that as failure of the historical test run. No test is rerun.",
+    "statusSemantics": "A reader rejection remains a failed current reader stage and cannot qualify the original operational run. Closed observations may still be published after verified cleanup."
+  },
+  "b9": {
+    "question": "Which known source assertion class is represented by the already-saved first failure?",
+    "input": {
+      "run": 47976737119,
+      "attempt": 1,
+      "job": 147175840812,
+      "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+      "branch": "modular-toolkit-controls",
+      "workflowPath": ".github/workflows/modular-toolkit-controls.yml",
+      "product": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "workflowBlob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+      "artifact": {
+        "id": 16131555975,
+        "name": "toolkit-product-controls-47976737119-1",
+        "bytes": 14346918,
+        "sha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765"
+      },
+      "internalExpectedHashes": "No new SHA256 or Git blob hash is calculated or published for any raw operational member or excluded free field. Authenticate the complete ZIP by its exact pre-existing API SHA256/byte identity; bind each selected member by its fixed path, central/local header coherence, exact observed size and CRC32 validation. Hash only the newly constructed closed public projection. The preflight receipt's already-public hashes and both existing ZIP hashes remain preserved."
+    },
+    "source": {
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596,
+      "mode": "100644"
+    },
+    "worker": {
+      "blob": "f378d31af452b96e544ddda35276c4b88d0470c8",
+      "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+      "bytes": 18288,
+      "mode": "100644"
+    },
+    "config": {
+      "blob": "93fcc5f65d84caa5e277270f60218bd04c75054f",
+      "sha256": "92be68f952db732726e33cec2d98943b60acfd500ee9f1cfcbed9d22e41ecf52",
+      "bytes": 100288,
+      "mode": "100644"
+    },
+    "publicPriorProjection": {
+      "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+      "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+      "bytes": 34674,
+      "mode": "100644"
+    },
+    "exactMember": {
+      "path": "b9/first-failure.json",
+      "expectedExpandedBytes": 152,
+      "expectedCompressedBytes": 123,
+      "method": 8,
+      "expectedPhase": "candidate-physical-and-projected-graph",
+      "schemaKeys": [
+        "phase",
+        "message",
+        "time"
+      ]
+    },
+    "download": {
+      "apiOrigin": "https://api.github.com",
+      "authenticatedRequests": "Only fixed repository API paths.",
+      "redirect": "One authenticated artifact API request may return a temporary HTTPS redirect; Authorization is never forwarded to the redirected download request. Redirect URL remains transient and is never printed or persisted.",
+      "retries": 0,
+      "expectedBytes": 14346918,
+      "expectedSha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765",
+      "maximumBytes": 16777216,
+      "phaseSeconds": 180,
+      "metadataSeconds": 45,
+      "downloadSeconds": 90,
+      "zipAndProjectionSeconds": 30,
+      "localCleanupReserveSeconds": 15
+    },
+    "archive": {
+      "maximumMembers": 2048,
+      "maximumNameUtf8Bytes": 1024,
+      "maximumCompressedBytes": 16777216,
+      "maximumTotalDeclaredExpandedBytes": 134217728,
+      "methods": [
+        0,
+        8
+      ],
+      "selectedMaximumBytes": 152,
+      "allCentralAndLocalHeadersValidated": true,
+      "duplicateNormalizedNamesRejected": true,
+      "strictOrdinaryTypesAndTrailingSlashConsistency": true,
+      "unsupportedZipFormatsFailClosed": true,
+      "allSelectedCrcValidated": true,
+      "unreadMemberCrcClaimed": false,
+      "selectedMemberCrcValuePublished": false,
+      "rawMemberHashesComputedOrPublished": false,
+      "extract": false,
+      "graphBodiesRead": false,
+      "journalRead": false
+    },
+    "parser": "Strict UTF-8 and JSON: reject duplicate keys, nonfinite literals and numeric overflow, malformed/trailing content, unexpected field types/keys, and unsupported phase. Time is a bounded ISO field. Message is never copied into the public result.",
+    "messageRules": [
+      {
+        "code": "RENAME_MAP_NOT_BIJECTIVE",
+        "match": "exact",
+        "sourcePattern": "Rename normalization is not bijective",
+        "sourceLines": "308"
+      },
+      {
+        "code": "CORE_REACHES_TOOLKIT",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "Candidate Core reaches Toolkit in <primary|conservative> graph: ",
+        "sourceLines": "335"
+      },
+      {
+        "code": "GENERATED_PHYSICAL_SELF_EDGE",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "Physical generated-source self-edge: <primary|conservative>.<fileGraph>: ",
+        "sourceLines": "342"
+      },
+      {
+        "code": "GENERATED_PHYSICAL_CYCLE",
+        "match": "source-enumerated-exact",
+        "sourcePattern": "Physical generated-source cycle: <fileGraph>",
+        "sourceLines": "344"
+      },
+      {
+        "code": "NON_BIJECTIVE_PHYSICAL_SCC",
+        "match": "exact",
+        "sourcePattern": "Non-bijective physical SCC projection",
+        "sourceLines": "345"
+      },
+      {
+        "code": "NEW_OR_ENLARGED_SCC",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "New or enlarged SCC in <graphName>: ",
+        "sourceLines": "318"
+      },
+      {
+        "code": "GENERATED_ENTERED_PHYSICAL_CYCLE",
+        "match": "source-enumerated-exact",
+        "sourcePattern": "Generated source entered a physical cycle in <graphName>",
+        "sourceLines": "322"
+      },
+      {
+        "code": "PHYSICAL_CYCLE_COLLAPSED",
+        "match": "source-enumerated-exact",
+        "sourcePattern": "Physical cycle collapsed under source projection in <graphName>",
+        "sourceLines": "323"
+      },
+      {
+        "code": "NEW_SELF_EDGE",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "New self-edge in <graphName>: ",
+        "sourceLines": "328"
+      },
+      {
+        "code": "GENERATED_INDETERMINATE_LOADER",
+        "match": "exact",
+        "sourcePattern": "Generated source has an indeterminate loader",
+        "sourceLines": "366"
+      },
+      {
+        "code": "NEW_CORE_INDETERMINATE_LOADER",
+        "match": "prefix",
+        "sourcePattern": "New Core indeterminate loader: ",
+        "sourceLines": "367"
+      },
+      {
+        "code": "CHANGED_CORE_UNPROVED_LOADER",
+        "match": "prefix",
+        "sourcePattern": "Changed Core source retains an unproved computed loader: ",
+        "sourceLines": "368"
+      },
+      {
+        "code": "CANDIDATE_SCAN_INCOMPLETE",
+        "match": "exact",
+        "sourcePattern": "Candidate graph scan incomplete",
+        "sourceLines": "674"
+      },
+      {
+        "code": "WORKER_OUTPUT_SIZE_REJECTED",
+        "match": "exact",
+        "sourcePattern": "Unexpected worker result size",
+        "sourceLines": "464"
+      },
+      {
+        "code": "CANDIDATE_WORKER_REJECTED",
+        "match": "exact",
+        "sourcePattern": "B9 worker failed: candidate-graph",
+        "sourceLines": "463"
+      }
+    ],
+    "ruleGraphEnums": {
+      "scan": [
+        "primary",
+        "conservative"
+      ],
+      "file": [
+        "value",
+        "type",
+        "combined",
+        "allLiteral"
+      ],
+      "package": [
+        "valueImports",
+        "typeImports",
+        "combinedImports",
+        "allLiteralImports",
+        "dependencies",
+        "devDependencies",
+        "peerDependencies",
+        "optionalDependencies",
+        "allManifestSections",
+        "importAndManifestUnion"
+      ],
+      "graphName": "Only the finite Cartesian product scan + .file. + file, or scan + .package. + package. Do not export arbitrary matched substrings."
+    },
+    "classification": "Exactly one source-bound match emits that code plus only finite graph labels. Zero matches emits UNCLASSIFIED_MESSAGE_OMITTED; ambiguous matches fail schema classification. Neither case triggers more member reads, graph computation or retries.",
+    "output": {
+      "file": "b9-failure-classification.json",
+      "maximumBytes": 8192,
+      "fields": [
+        "fixed schema/target/source identity",
+        "exact existing artifact identity",
+        "fixed member path and admitted size/compression metadata",
+        "selectedMemberCrcValidated boolean",
+        "phase enum",
+        "classification code",
+        "finite graph kind if encoded by a known source message",
+        "rawMessageOmitted=true",
+        "originalFailureChanged=false",
+        "causeEstablished only to the named assertion class"
+      ],
+      "unknownDoesNotBecomeKnown": true
+    },
+    "proofLimit": "An assertion class identifies the failed check, not necessarily the specific source defect or safe correction. No raw graph node or message is exported."
+  },
+  "debian": {
+    "exactNormativeProposal": {
+      "blob": "aeb5ef56fbafa8ec278736531d1a62f422017fda",
+      "sha256": "ae38fd68d7604995ba22c7b4759b416009c611555f97b6305cfdff4e7f89617e",
+      "bytes": 24189,
+      "carrier": "12777829342a52fd22419f1231750be3fac8e041",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-debian-entry-diagnostic.json"
+    },
+    "incorporatedProposal": {
+      "format": 1,
+      "kind": "predecessor-debian-entry-diagnostic-proposal",
+      "status": "DOCUMENTATION_ONLY_PENDING_NEW_JOINT_FREEZE",
+      "repository": "gustavomhss/hugr-orchestra",
+      "repositoryId": 1405035578,
+      "purpose": "Observe the exact original Debian asset's outer AR headers and installed libarchive getters to test a source-supported explanation of SPECIAL_ARCHIVE_ENTRY, without changing the archive reader or repeating qualification.",
+      "authorityBoundary": {
+        "existingFreeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+        "existingFreezeAuthorizesThisNewAssetDownload": false,
+        "newJointFreezeRequired": true,
+        "coordinator": "/root/finish_a45_a46",
+        "rootOwnsAdmissionAndRun": true,
+        "executableAuthored": false,
+        "refCreated": false,
+        "runCreated": false,
+        "productChanges": 0
+      },
+      "independentRuntimeReview": {
+        "commit": "01288b34c7ad725f2a1bf9f7b36b36f7d83f9b66",
+        "tree": "57d1017108541f00acfbba9a5b8b0be0180edcbe",
+        "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-runtime-independent.json",
+        "bytes": 17422,
+        "sha256": "ff39cf180a0122c13665e0bfed90ef920b134f792b507d85baff7bdbc3a9cf0d",
+        "blob": "efb5db4343b0b87902a15ee8ec30119007c6d6e7",
+        "readback": true,
+        "addedFiles": 1,
+        "productChanges": 0,
+        "refsCreated": 0
+      },
+      "observedFailure": {
+        "evidence": {
+          "bytes": 1260,
+          "sha256": "c16d727653b083bb88c6150c3c1d3a0de074475919ebf6a6105e66f0af6d2164",
+          "blob": "97371dc89b620a2d646b7bcb6b3ed637e6f673ac"
+        },
+        "original": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+          "job": 147170804787,
+          "run": 47975204553
+        },
+        "artifact": {
+          "bytes": 102619,
+          "id": 16130855422,
+          "name": "predecessor-inspection-47975204553-1",
+          "sha256": "197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3"
+        },
+        "receipt": {
+          "blob": "989d6cb715039aadc917ac9ca8df7ee7f8e47264",
+          "bytes": 49167,
+          "path": "inspection-receipt.json",
+          "sha256": "f650d14d1a0d6a3eb5dde0b00367984ee52129265ca69a782ab390e3916c460e"
+        },
+        "command": 32,
+        "phase": "independent-data-readers",
+        "sourceRole": "debian-outer",
+        "pythonErrorCode": "SPECIAL_ARCHIVE_ENTRY",
+        "expectedExitCode": 0,
+        "observedExitCode": 1,
+        "originalCleanupComplete": true,
+        "originalCleanupCodes": [],
+        "helperBindingsVerified": true,
+        "trackedConcordanceVerified": true,
+        "originalStatus": "FAILED",
+        "originalFailureChanged": false,
+        "notObserved": [
+          "Actual archive member ordinal",
+          "Actual raw AR mode bits",
+          "Native filetype and mode values at the rejected header",
+          "Actual outer-header names",
+          "Installed original library binary digest in this closed projection"
+        ]
+      },
+      "originalSources": {
+        "config": {
+          "bytes": 10848,
+          "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+          "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+        },
+        "nodeInspector": {
+          "bytes": 90610,
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+          "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+        },
+        "pythonArchiveReader": {
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+          "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990"
+        },
+        "sourceAssociations": [
+          {
+            "source": "nodeInspector",
+            "lines": [
+              709,
+              719
+            ],
+            "finding": "python() writes the operation specification and invokes the pinned archive-data.py with isolated Python flags; ordinary command validation rejects unexpected exit before successful JSON consumption."
+          },
+          {
+            "source": "nodeInspector",
+            "lines": [
+              762,
+              782
+            ],
+            "finding": "inspectDeb() first requests operation archive with role debian-outer for the desktop-deb asset and a private extraction target; inner control/data reads occur later."
+          },
+          {
+            "source": "pythonArchiveReader",
+            "lines": [
+              256,
+              280
+            ],
+            "finding": "library() resolves the system libarchive soname inside the fixed system directory, declares native signatures, and requires archive_version_number 3007002."
+          },
+          {
+            "source": "pythonArchiveReader",
+            "lines": [
+              310,
+              334
+            ],
+            "finding": "headers() reads native mode, filetype and link-presence getters. It accepts file, directory or symlink native types, with any hardlink presence overriding the kind. Line 326 is the sole SPECIAL_ARCHIVE_ENTRY guard."
+          },
+          {
+            "source": "pythonArchiveReader",
+            "lines": [
+              344,
+              371
+            ],
+            "finding": "The first inventory pass calls headers() before inventory validation and before creation of the Debian extraction directory. With unchanged input and deterministic getter behavior, an unsupported header is rejected in that first pass."
+          },
+          {
+            "source": "pythonArchiveReader",
+            "lines": [
+              372,
+              378
+            ],
+            "finding": "A later second pass also calls headers(). The closed error code alone does not encode pass or ordinal, so the source ordering is not presented as direct observation of the exact failed pass."
+          }
+        ]
+      },
+      "primarySources": [
+        {
+          "role": "nominal-libarchive-ar-reader",
+          "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.7.2/libarchive/archive_read_support_format_ar.c",
+          "bytes": 17914,
+          "sha256": "8bf43473868cf010e275620511b7c6d999fddeb8d6cdfd0022b3033504f349c4",
+          "blob": "296b7db04114fccd2bd284d27b24c35b10f059cf",
+          "identityMeaning": "Git blob computed from fetched upstream source bytes, not a claimed object in the product repository.",
+          "associations": [
+            {
+              "lines": [
+                69,
+                82
+              ],
+              "finding": "The outer header has a 16-byte name, 8-byte octal mode at offset 40, 10-byte decimal size at offset 48, and a 2-byte trailer at offset 58."
+            },
+            {
+              "lines": [
+                415,
+                416
+              ],
+              "finding": "An ordinary short-name member is passed to the common AR header parser."
+            },
+            {
+              "lines": [
+                456,
+                477
+              ],
+              "finding": "The common parser sets regular file type, then sets the entire mode from the AR mode field and records the decimal size."
+            },
+            {
+              "lines": [
+                254,
+                258
+              ],
+              "finding": "The GNU filename table has a later explicit regular-type assignment; it is a distinct path outside the proposed ordinary-header comparison."
+            },
+            {
+              "lines": [
+                392,
+                398
+              ],
+              "finding": "GNU symbol-table entries similarly force regular type after common parsing; they must not be treated as ordinary Debian members."
+            }
+          ]
+        },
+        {
+          "role": "nominal-libarchive-entry-getters",
+          "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.7.2/libarchive/archive_entry.c",
+          "bytes": 55372,
+          "sha256": "772c8702577814fb496fad34292aaeb21910bb677dada4f0688bf81861c2ccaa",
+          "blob": "ae6dc333619add944ca1c61788f57e18a53efc5b",
+          "identityMeaning": "Git blob computed from fetched upstream source bytes, not a claimed object in the product repository.",
+          "associations": [
+            {
+              "lines": [
+                370,
+                372
+              ],
+              "finding": "The filetype getter returns the type-mask bits from the stored mode."
+            },
+            {
+              "lines": [
+                542,
+                544
+              ],
+              "finding": "The mode getter returns the whole stored mode."
+            },
+            {
+              "lines": [
+                825,
+                829
+              ],
+              "finding": "The type setter updates only the type-mask bits."
+            },
+            {
+              "lines": [
+                1144,
+                1147
+              ],
+              "finding": "The mode setter replaces the whole stored mode, including previous type-mask bits."
+            }
+          ]
+        }
+      ],
+      "hypothesis": {
+        "status": "SOURCE_SUPPORTED_CONDITIONAL_NOT_OBSERVED_IN_ASSET",
+        "statement": "If an ordinary AR member stores permission bits without file-type bits, the nominal v3.7.2 common parser can overwrite its initial regular-file assignment with that permission-only mode. The native filetype getter then yields zero. Without a hardlink target, the original helper's kind lookup rejects that header with SPECIAL_ARCHIVE_ENTRY.",
+        "notEstablished": [
+          "That this exact asset actually contains permission-only mode values",
+          "That zero was the rejected native type",
+          "That all expected Debian outer members are ordinary short-name entries",
+          "That the installed Ubuntu library is byte-for-byte equivalent to the nominal upstream version",
+          "That a global or Debian-specific normalization is safe or authorized"
+        ],
+        "alternateObservationsRemainPossible": [
+          "Another unsupported nonzero native type",
+          "Unexpected or malformed AR structure",
+          "Unexpected member shape",
+          "Raw/native mode or size disagreement",
+          "Native library behavior differing from nominal source"
+        ],
+        "correctionStatus": "NO_CORRECTION_PROPOSED_FOR_EXECUTION"
+      },
+      "exactInput": {
+        "configIdentity": {
+          "bytes": 10848,
+          "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+          "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+        },
+        "asset": {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "id": 814151442,
+          "name": "orchestra-desktop-linux-amd64.deb",
+          "bytes": 294917192,
+          "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+          "role": "desktop-deb"
+        },
+        "release": {
+          "releaseId": 463852711,
+          "tag": "desktop-v0.3.9",
+          "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+          "publishedAt": "2026-11-30T19:41:12Z",
+          "draft": false,
+          "prerelease": false,
+          "appId": "ai.hugr.orchestra",
+          "kind": "desktop",
+          "assetCount": 17
+        },
+        "predecessor": {
+          "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+          "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+          "version": "0.3.9",
+          "appId": "ai.hugr.orchestra"
+        },
+        "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+        "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "allowedAssetCount": 1,
+        "otherOriginalAssetsToDownload": 0
+      },
+      "proposedExecutionBoundary": {
+        "environment": "Linux GitHub Actions only, after the new joint freeze and source review",
+        "operation": "One exact released asset acquired as data, authenticated in full, then read only for outer AR header metadata and native getters.",
+        "forbidden": [
+          "Install the package",
+          "Launch the package or any member",
+          "Extract control or data archives",
+          "Decompress or enumerate nested archives",
+          "Call the original inspect_archive path that can create extraction targets",
+          "Rerun the original twelve-asset inspection",
+          "Change the original helper guard",
+          "Normalize zero or unknown native types",
+          "Invoke product, tests, canonical qualification or package scripts",
+          "Emit raw member names, paths, headers, file contents or native error text"
+        ],
+        "expectedEffect": "A new closed diagnostic observation only; original preflight remains FAILED and original operational failure remains unchanged."
+      },
+      "admissionAndAcquisition": {
+        "beforeNetwork": "Allocate and authenticate fresh owned private state before work. The combined controller's absolute ownership clock must already be active.",
+        "metadata": "Require exact repository ID/name, release ID/tag, published non-draft/non-prerelease release, annotated tag and peeled predecessor source, and exact asset ID/name/size/public digest. Bind the original immutable input pins; any mismatch fails this phase.",
+        "network": "Use only the admitted GitHub API and release-asset download flow. Freeze exact API endpoints, accepted redirect hosts and maximum redirect count in the joint executable contract. No credentials may be forwarded outside the authorized API origin. Zero retries and no adaptive alternate asset or URL.",
+        "assetBytesLimit": 294917192,
+        "streaming": "Stream into one exclusive private ordinary file with mode 0600 under owned directories with mode 0700; reject overrun immediately and require exact EOF size.",
+        "authentication": "Compute full SHA-256 and exact size before any AR/header or libarchive inspection. Verify the closed completed file from disk against the pinned full SHA-256 and size; pin file identity and refuse symlink/replacement/drift.",
+        "expectedSha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+        "partialRangeSufficient": false,
+        "partialDownloads": "Retain only private owned partial state until the independent finalizer removes it; no partial acquisition is admitted as inspected data.",
+        "mutation": "No write to the acquired file is allowed after authentication. Header reads use only ordinary read-only handles tied to the authenticated file identity."
+      },
+      "rawArObservation": {
+        "requiredGlobalMagicBytes": 8,
+        "requiredMemberHeaderBytes": 60,
+        "maximumHeaders": 16,
+        "process": "Validate global AR magic, then read only each fixed header and any required one-byte alignment padding. Skip member bodies by checked offsets without reading or extracting their contents.",
+        "numericGrammar": {
+          "mode": "Trim ASCII space padding only; require one or more octal digits within the fixed 8-byte field; publish its integer value without adding type bits.",
+          "size": "Trim ASCII space padding only; require one or more decimal digits within the fixed 10-byte field; require the size and every checked offset to fit the authenticated file."
+        },
+        "framing": "Require the exact AR header trailer, bounded advancing offsets, one-byte alignment when required, no truncated header or body, and final end offset equal to the authenticated file size. Publish padding concordance only as a boolean.",
+        "memberNames": "Classify exact short-name bytes after AR space padding and an optional single terminal slash into the closed member role/compression enums. Never publish original bytes or strings.",
+        "closedRoles": [
+          "DEBIAN_BINARY",
+          "CONTROL",
+          "DATA",
+          "OTHER"
+        ],
+        "closedCompressions": [
+          "NONE",
+          "GZ",
+          "XZ",
+          "ZST",
+          "BZ2",
+          "OTHER"
+        ],
+        "expectedNames": "DEBIAN_BINARY matches only debian-binary; CONTROL and DATA match only control.tar/data.tar with gz, xz, zst or bz2 suffix. Exact member strings remain internal.",
+        "unknownNames": "Count unknown members and publish at most role OTHER with numeric/header flags. No unknown spelling, decoded path or target is retained.",
+        "unsupportedExtensions": "GNU long-name/symbol tables, filename references, BSD extended names and other special naming syntax are counted as OTHER and produce a closed unsupported-structure outcome. Do not decode extension bodies or call native parsing on such an unbounded structure.",
+        "beforeNative": "Finish and bound the entire raw outer inventory first. Native getters run only after full-file authentication and successful fixed-header framing without extended-name structures.",
+        "allowedFieldsPerRawMember": [
+          "ordinal",
+          "role",
+          "compression",
+          "headerOffset",
+          "dataOffset",
+          "size",
+          "nextHeaderOffset",
+          "rawMode",
+          "rawTypeBits",
+          "paddingConcordant"
+        ],
+        "exactDebianPopulation": "One DEBIAN_BINARY, one CONTROL and one DATA, with zero OTHER, is required before declaring the source hypothesis matched. A different observed bounded shape remains explicit and inconclusive."
+      },
+      "nativeObservation": {
+        "libraryLocation": "Resolve only the fixed system libarchive.so.13 soname inside /usr/lib/x86_64-linux-gnu; require an ordinary bounded library file and fixed ctypes ABI signatures.",
+        "requiredVersionNumber": 3007002,
+        "libraryIdentity": "Record actual full library SHA-256, byte size, numeric version, and closed location/version-concordance flags. Do not publish free-form path, basename, dependency versions or native error text. Version equality alone is not binary equivalence to upstream or the original run.",
+        "registration": "Register only native AR format and no-compression filter, requiring success without WARN/external fallback. This is a new limited getter probe, not the original general archive reader.",
+        "enumeration": "For each of at most 16 raw headers, read one native header, classify the native name internally into the same closed roles, collect getters, and skip data without extraction. Require matching raw/native order, count and final EOF; unexpected extra entries fail closed.",
+        "ffiGetters": [
+          "archive_entry_pathname_utf8 (internal equality and enum classification only)",
+          "archive_entry_mode",
+          "archive_entry_filetype",
+          "archive_entry_size",
+          "archive_entry_hardlink_utf8 (presence only)",
+          "archive_entry_symlink_utf8 (presence only)"
+        ],
+        "closedFormatClasses": [
+          "AR",
+          "AR_GNU",
+          "AR_BSD"
+        ],
+        "allowedFieldsPerNativeMember": [
+          "ordinal",
+          "role",
+          "compression",
+          "mode",
+          "filetype",
+          "size",
+          "hardlinkPresent",
+          "symlinkPresent",
+          "nameConcordant",
+          "sizeConcordant",
+          "modeConcordant",
+          "filetypeEqualsMaskedMode",
+          "originalKindGuardResult"
+        ],
+        "originalKindGuardResult": [
+          "ACCEPTS_KIND_ONLY",
+          "REJECTS_SPECIAL_ARCHIVE_ENTRY"
+        ],
+        "guardMeaning": "This field is the pure classification implied by the pinned original guard: unsupported filetype with no hardlink presence rejects. It is not a call to the original helper and not a claim that later archive validation would pass.",
+        "errorHandling": "Map native/OS failures to a predeclared closed code and finite numeric status where needed. Never echo exception messages, argv, paths or native error strings.",
+        "cleanup": "Close native handles and file descriptors on every path; preserve a primary failure while recording any close failure in the closed cleanup result."
+      },
+      "comparisonAndInterpretation": {
+        "matchedMechanism": "Only if the full authenticated asset has the exact expected three ordinary members, raw/native ordinal/name/size/mode observations agree, at least one member has raw masked type zero and native filetype zero, and that member has no native hardlink or symlink target, may the result say the observed getter behavior matches the permission-only-mode hypothesis.",
+        "otherMechanism": "A nonzero unsupported type or disagreement is reported as its own finite numeric/boolean observation; do not coerce it into the zero-type explanation.",
+        "closedOutcomeEnums": [
+          "MATCHES_ZERO_TYPE_MECHANISM",
+          "DOES_NOT_MATCH_ZERO_TYPE_MECHANISM",
+          "INCONCLUSIVE"
+        ],
+        "completionVsQualification": "A complete bounded observation may identify the original kind rejection while the diagnostic itself completes. It never changes the original run result or asserts current product qualification.",
+        "correctionGate": "Any candidate fix is a separate reviewed change after these actual observations. It would need exact format/member/role constraints and meaningful negative controls. This proposal authorizes no type normalization."
+      },
+      "budgets": {
+        "debianPhaseSeconds": 180,
+        "metadataSeconds": 30,
+        "acquisitionAndFullFileAuthenticationSeconds": 120,
+        "rawHeaderAndNativeObservationSeconds": 30,
+        "maximumHeaders": 16,
+        "maximumPublicJsonBytes": 16384,
+        "retries": 0,
+        "assetBytes": 294917192,
+        "absoluteEnforcement": "Each subphase has one absolute deadline clipped by the shared Debian and combined controller deadlines. No timeout resets per read, header, API call or native getter. A parent process must enforce the native helper wall-clock limit as well as its own I/O deadlines; termination time must fit the phase budget.",
+        "cleanup": "The joint proposal reserves an independent finalization phase. Owned partial acquisition, helpers, parts and all handles require cleanup even after a Debian deadline or abrupt main failure. Cleanup failure prevents success; no deletion of unauthenticated or unknown paths.",
+        "combinedBudgetOwnership": "A45/root coordinate the joint budget, setup, workflow writer, source freeze, API admission, publication and finalizer. The communicated combined draft is 1080 seconds (60 admission + 600 reader + 180 B9 artifact + 180 Debian + 60 finalization), with a 30-minute job and setup at most 7 minutes. This child document does not independently authorize that combined draft."
+      },
+      "closedPublicProjection": {
+        "proposedFile": "debian-entry-observation.json",
+        "maximumBytes": 16384,
+        "allowedTopLevelCategories": [
+          "fixed schema/diagnostic identity",
+          "exact admitted public asset identity",
+          "library numeric version/hash/size and closed flags",
+          "raw/native member counts",
+          "up to 16 closed ordinal enum/numeric/boolean member observations",
+          "closed comparison outcome and reason code",
+          "deadline, source and cleanup booleans",
+          "explicit nonclaims"
+        ],
+        "noFreeText": "All nonidentity strings must be predeclared enums or fixed schema literals. No member name, filesystem path, arbitrary message, raw header, URL, credential, argv or stderr field is permitted.",
+        "partialFailure": "Only a valid fixed failure projection may be published on failure, with declared observation completeness and without unauthenticated raw bytes or claims about unobserved members.",
+        "finalPublication": "The combined controller admits the file only through its closed manifest/chunk protocol after independent source/cleanup finalization and actual run API conclusion. File/hash receipt is not a substitute for completed-footer/API admission."
+      },
+      "sourceReviewRequirements": [
+        "Freeze diagnostic scope, exact input identities, budgets and allowed schema before authoring the new executable; then record all actual source/config/runtime/plan/workflow pins and inverses for independent actual-Q review before any run.",
+        "Verify one workflow writer, exact immutable parents and actual Q footprint.",
+        "Verify literal source associations for authentication-before-inspection, max-16 framing, getter ABI, no normalization, no extraction and full guard unchanged.",
+        "Verify nested absolute deadlines include materialization and reserve independent finalization; no repeated timeout can extend the overall clock.",
+        "Verify partial-download/partial-helper cleanup is ownership-authenticated and failure remains failure.",
+        "Verify only a finite closed public schema can leave the runner; no private control names/values or raw log/operational-member digests are computed or exported."
+      ],
+      "nonClaims": {
+        "originalPreflight": "FAILED",
+        "originalOperational": "FAILURE",
+        "full90B": "NOT_RUN_NOT_RATIFIED",
+        "integralB11": "NOT_QUALIFIED",
+        "globalQualificationDeclared": false,
+        "archiveReaderChanged": false,
+        "zeroTypeNormalized": false,
+        "assetExecuted": false,
+        "memberExtracted": false,
+        "actualCauseConfirmed": false
+      },
+      "persistence": {
+        "purpose": "Documentation and review proposal only",
+        "parentProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+        "productMutation": false,
+        "censusIncrement": 0
+      }
+    },
+    "budgetRelation": "Its180 seconds is the distinct Debian phase of this1080-second proposal, not an extension of the old300-second diagnostic. Native handles and private file cleanup remain mandatory.",
+    "sourceReview": "Root owns the joint executable review. The upstream mechanism is conditional until actual raw/native getter observations; no normalization or archive-reader change is authorized."
+  },
+  "sharedNetwork": {
+    "allowedAuthenticatedOrigin": "https://api.github.com",
+    "apiRoutes": [
+      "repos/gustavomhss/hugr-orchestra",
+      "repos/gustavomhss/hugr-orchestra/git/commits/<exact current/frozen/historical SHAs>",
+      "repos/gustavomhss/hugr-orchestra/git/trees/<exact trees>",
+      "repos/gustavomhss/hugr-orchestra/compare/<exact historical P...Q>",
+      "repos/gustavomhss/hugr-orchestra/contents/<fixed historical source path>?ref=<exact SHA>",
+      "repos/gustavomhss/hugr-orchestra/actions/runs/<exact admitted run>/attempts/<exact attempt>",
+      "repos/gustavomhss/hugr-orchestra/actions/runs/<exact admitted run>/attempts/<exact attempt>/jobs?per_page=100",
+      "repos/gustavomhss/hugr-orchestra/actions/artifacts/16131555975",
+      "repos/gustavomhss/hugr-orchestra/actions/artifacts/16131555975/zip",
+      "repos/gustavomhss/hugr-orchestra/releases/463852711",
+      "repos/gustavomhss/hugr-orchestra/releases/assets/814151442",
+      "repos/gustavomhss/hugr-orchestra/git/tags/e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+      "repos/gustavomhss/hugr-orchestra/git/ref/tags/desktop-v0.3.9"
+    ],
+    "routePolicy": "Source/API paths are chosen from the frozen fixed identities, never from arbitrary strings in a downloaded message/member. gh's existing job-log implementation follows its canonical exact job/attempt route internally; no alternate command or extra log attempt is tried.",
+    "dataDownloadRedirect": {
+      "maximumPerInput": 1,
+      "allowedStatuses": [
+        200,
+        302
+      ],
+      "credentialForwarding": false,
+      "schemes": [
+        "https"
+      ],
+      "ports": [
+        443
+      ],
+      "userInfo": false,
+      "fragment": false,
+      "releaseHost": "release-assets.githubusercontent.com",
+      "artifactHostRule": "An API-supplied HTTPS host with the exact suffix .blob.core.windows.net; no literal IP, localhost, private address, alternate URL or further redirect.",
+      "rawRedirectUrlPublished": false,
+      "changedProvider": "Fail closed; any new provider requires review."
+    },
+    "streams": "Bound API bodies and data bytes before parse/allocation; authenticate complete artifact/asset expected byte count and pre-existing SHA before parsing. No unconstrained fetch, redirect retry or reacquisition.",
+    "githubCliLogBuffers": "Retain the existing90-second/64MiB command cap. Stdout/stderr stay transient; its authenticated owned private cache is removed on every path.",
+    "metadataLimits": {
+      "maximumBodyBytes": 4194304,
+      "maximumCombinedMetadataBytes": 16777216,
+      "maximumAdmittedCalls": 128,
+      "noUnreadPagination": true,
+      "exactDataDownloadBytes": 309264110,
+      "excludes": "Bun tool setup and the two already-capped private CLI log streams; no claim that this is the total network footprint."
+    }
+  },
+  "cleanup": {
+    "ownership": "Namespace and owner/plan state must bind actual Q/run/attempt, monotonic clock and exact payload inventory. Validate realpath/type/mode before deletion; no symlink traversal or path derived from untrusted data.",
+    "partialMaterialization": "Cleanup is available from a separately reviewed small inline finalizer even when not all payloads materialize. It removes only authenticated owned paths. Missing/partial ownership yields explicit FAILED/UNAUTHENTICATED and no unsafe removal; never claim universal successful cleanup.",
+    "firstFailure": "Retain the first failure enum/substep; append bounded cleanup/deadline errors without replacing it.",
+    "independentFinalizer": "Fresh Python process without token, with the original shared clock and remaining60-second reserve; verify child termination, close handles, remove private cache/downloads/helper parts and verify absence before success.",
+    "noStateRepair": "Do not reset product files, refs or original index to hide changes. An unexpected tracked/source/index/ref difference fails the diagnostic.",
+    "noPrivateArtifact": "Raw data, logs, CLI caches and messages are excluded from every artifact and log frame."
+  },
+  "publicTransport": {
+    "fixedFiles": [
+      "diagnostic-summary.json",
+      "canonical-reader-substeps.json",
+      "b9-failure-classification.json",
+      "debian-entry-observation.json",
+      "cleanup.json"
+    ],
+    "perFileLimits": {
+      "diagnostic-summary.json": 32768,
+      "canonical-reader-substeps.json": 65536,
+      "b9-failure-classification.json": 8192,
+      "debian-entry-observation.json": 16384,
+      "cleanup.json": 16384
+    },
+    "totalPublicBytes": 139264,
+    "maximumWireBytes": 393216,
+    "framePayloadBytes": 6144,
+    "rawFramesNotPermitted": true,
+    "hashing": "Only closed public projections, reviewed tracked source/helper/workflow, the existing authenticated ZIP/asset identities, and the explicitly authorized system library identity may be hashed publicly. No new hash of raw operational members, raw runtime log streams or excluded fields.",
+    "protocol": "One fixed manifest then ordered base64 chunks and a completed footer with exact length/SHA256/Git blob per closed projection. Root requires API identity/conclusion and independent cleanup before accepting completion. Partial/no footer is incomplete.",
+    "artifact": "Upload only the five verified closed files using the pinned action, with the real artifact ID/digest recorded outside untrusted data. No wildcard includes private state.",
+    "executionFailure": "Always preserve bounded public failure observations where ownership/schema/deadlines allow; failed phase/cleanup remains failure and no B11 closure is inferred.",
+    "statusSeparation": "The reader's existing assertion rejection remains a failed phase; no complete-observation label may turn it into PASS. Debian hypothesis match/nonmatch and B9 old-message classification are observations, not assertions of product qualification. Root reviews actual API conclusion independently of transport completeness."
+  },
+  "excludedB10": {
+    "proposalBlob": "e051ddc68c63282357b640635bb37a6468f3c769",
+    "authority": "Separate draft only; not incorporated as executable scope.",
+    "noMutations": true,
+    "noGenerator": true,
+    "noTurbo": true,
+    "noIndexOperandReplay": true
+  },
+  "finalNonClaims": {
+    "originalPreflight": "FAILED",
+    "originalOperational": "FAILURE",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "integralB11": "NOT_QUALIFIED",
+    "globalQualificationDeclared": false,
+    "productTestsRerun": false,
+    "productSourceChanged": false,
+    "originalArchiveGuardChanged": false,
+    "originalGraphGuardChanged": false
+  },
+  "implementationReviewRequirements": [
+    "Freeze actual writer/branch/parent and this complete source/input/schema/budget contract before authoring.",
+    "Read actual helpers/wrapper completely and verify all payloads/chunks/inverses before root launch.",
+    "Every run step below17000 characters; materialization identity complete before ready.",
+    "Review effective absolute interrupts and cleanup at API/download/native/CLI boundaries, including partial owner state.",
+    "Recheck every API endpoint, redirect rule, historical source, closed enum and public field against pinned producers.",
+    "No private-control names copied into newly authored receipts/docs; import the exact canonical exports."
+  ],
+  "sourceAuthored": false,
+  "workflowAuthored": false,
+  "refCreated": false,
+  "runCreated": false
+}
