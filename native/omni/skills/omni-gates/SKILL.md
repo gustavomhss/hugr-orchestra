@@ -7,7 +7,7 @@ description: "Procedure for running hugr-omni's gates and triaging red or flaky 
 
 [AGENTS.md](../../AGENTS.md#gates-run-all-before-you-push) is the rule source: which gates exist, and that all of them
 run before a push. This skill is the procedure around them. If the two disagree, AGENTS.md wins. Work from the
-package root (`packages/omni` inside Orchestra): `scripts/ci.mjs` uses paths relative to it.
+package root (`native/omni` inside Orchestra): `scripts/ci.mjs` uses paths relative to it.
 
 ## When to use
 
