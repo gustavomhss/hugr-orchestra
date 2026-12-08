@@ -224,12 +224,16 @@
     app-region: no-drag;
   }
 
-  [data-slot="orchestra-theme-toggle"]:hover,
-  [data-slot="orchestra-caffeinate-toggle"]:hover {
+  [data-slot="orchestra-theme-toggle"]:hover:where(:not(:disabled, [aria-disabled="true"])),
+  [data-slot="orchestra-caffeinate-toggle"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
     background: var(--orchestra-overlay-hover);
     color: var(--orchestra-body);
   }
 
+  [data-slot="orchestra-theme-toggle"]:active:where(:not(:disabled, [aria-disabled="true"])),
+  [data-slot="orchestra-caffeinate-toggle"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+    background: var(--orchestra-overlay-pressed);
+  }
   [data-slot="orchestra-theme-toggle"]:focus-visible,
   [data-slot="orchestra-caffeinate-toggle"]:focus-visible {
     outline: 2px solid var(--orchestra-accent);

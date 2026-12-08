@@ -107,6 +107,9 @@
 .agent-skill-summary:hover {
   background: var(--mx-soft);
 }
+.agent-skill-summary:active {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
 .agent-skill-summary:focus-visible {
   outline: var(--agent-skill-focus-width) solid var(--orchestra-accent);
   outline-offset: -3px;

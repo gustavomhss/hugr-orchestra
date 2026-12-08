@@ -84,7 +84,7 @@
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
   cursor: pointer;
 }
-.agent-resource-filters button:hover {
+.agent-resource-filters button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--agent-soft);
   color: var(--mx-strong);
 }
@@ -122,6 +122,10 @@
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     box-shadow var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
+.agent-resource-filters button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+  border-color: var(--mx-rim);
+}
 .agent-resource-card:is(:hover, :focus-within) {
   border-color: var(--mx-rim);
   box-shadow: var(--mx-highlight), var(--mx-pop-shadow);
@@ -137,6 +141,9 @@
   border-radius: inherit;
   list-style: none;
   cursor: pointer;
+}
+.agent-tool-card > summary:active {
+  background: var(--orchestra-overlay-pressed);
 }
 .agent-tool-card > summary::-webkit-details-marker {
   display: none;

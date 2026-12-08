@@ -149,11 +149,17 @@
   body[data-new-layout]
     [data-session-layout="surface"]
     [data-component="session-prompt-dock"]
-    :is([data-action="prompt-attach"], [data-slot="orchestra-compose-tools"] > button):hover {
+    :is([data-action="prompt-attach"], [data-slot="orchestra-compose-tools"] > button):hover:where(:not(:disabled, [aria-disabled="true"])) {
     border-color: var(--mx-blue);
     background: var(--mx-raised);
   }
 
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    :is([data-action="prompt-attach"], [data-slot="orchestra-compose-tools"] > button):active:where(:not(:disabled, [aria-disabled="true"])) {
+    background: var(--orchestra-overlay-pressed);
+  }
   body[data-new-layout]
     [data-session-layout="surface"]
     [data-component="session-prompt-dock"]

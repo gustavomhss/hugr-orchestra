@@ -306,11 +306,14 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   position: relative;
 }
 
-.orchestra-nav-button:hover {
+.orchestra-nav-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-sidebar-hover-background);
   color: var(--orchestra-sidebar-hover-text);
 }
 
+.orchestra-nav-button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-nav-button:disabled {
   opacity: 0.5;
   cursor: default;
@@ -488,10 +491,14 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   flex-shrink: 0;
 }
 
-.orchestra-profile:hover {
+.orchestra-profile:hover:where(:not(:disabled, [aria-disabled="true"])) {
   border-color: var(--orchestra-sidebar-profile-hover-border);
 }
 
+.orchestra-profile:active:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: var(--orchestra-sidebar-profile-hover-border);
+  box-shadow: inset 0 0 0 1px var(--orchestra-overlay-pressed), var(--orchestra-sidebar-profile-shadow);
+}
 .orchestra-profile-avatar [data-slot="project-avatar-surface"] {
   inline-size: 100%;
   block-size: 100%;
@@ -586,6 +593,9 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   background: var(--v2-overlay-simple-overlay-hover);
 }
 
+.orchestra-profile-item:active:where(:not([data-disabled], [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-profile-item[data-disabled] {
   opacity: 0.5;
   cursor: default;

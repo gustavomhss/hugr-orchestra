@@ -261,7 +261,7 @@ html[data-color-scheme="light"] .mx-dialog {
   cursor: pointer;
   white-space: nowrap;
 }
-.mx-btn:hover {
+.mx-btn:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-raised);
   border-color: var(--mx-blue);
 }
@@ -272,6 +272,10 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 .mx-btn.danger {
   color: var(--mx-bad);
+}
+.mx-btn:active:where(:not(:disabled, [aria-disabled="true"])):where(:not(.primary)) {
+  background-color: var(--orchestra-overlay-pressed);
+  border-color: var(--mx-rim);
 }
 .mx-btn:disabled {
   opacity: 0.4;
@@ -325,6 +329,9 @@ html[data-color-scheme="light"] .mx-dialog {
 }
 [dir="rtl"] .mx-toggle[aria-checked="true"]::before {
   transform: translateX(-13px);
+}
+.mx-toggle:active:where(:not(:disabled, [aria-disabled="true"])) {
+  box-shadow: inset 0 0 0 1px var(--mx-rim);
 }
 .mx-toggle:disabled {
   opacity: 0.4;
@@ -509,9 +516,12 @@ html[data-color-scheme="light"] .mx-dialog {
     background var(--orchestra-duration-fast) var(--orchestra-ease-out),
     color var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.mx-dialog-head .mx-link:has(> svg:only-child):hover {
+.mx-dialog-head .mx-link:has(> svg:only-child):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
   color: var(--mx-strong);
+}
+.mx-dialog-head .mx-link:has(> svg:only-child):active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .mx-dialog-head .mx-link:has(> svg:only-child):focus-visible {
   outline-offset: 0;
@@ -604,8 +614,19 @@ html[data-color-scheme="light"] .mx-dialog {
   text-align: start;
   cursor: pointer;
 }
-.mx-menu button:hover {
+.mx-menu button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
+}
+.mx-menu button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.mx-menu button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.mx-menu button:disabled {
+  cursor: default;
+  opacity: 0.5;
 }
 .mx-menu button.danger {
   color: var(--mx-bad);

@@ -83,14 +83,18 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.agent-tabs button:hover,
-.agent-capability-tabs button:hover {
+.agent-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])),
+.agent-capability-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
 }
 .agent-tabs button[aria-selected="true"],
 .agent-capability-tabs button[aria-selected="true"] {
   border-block-end-color: var(--mx-blue);
   color: var(--mx-strong);
+}
+.agent-tabs button:active:where(:not(:disabled, [aria-disabled="true"])),
+.agent-capability-tabs button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .agent-screen .agent-tabs button:focus-visible,
 .agent-screen .agent-capability-tabs button:focus-visible {
@@ -234,7 +238,10 @@
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.5;
 }
-.agent-capability-links button:hover strong {
+.agent-capability-links button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.agent-capability-links button:hover:where(:not(:disabled, [aria-disabled="true"])) strong {
   color: var(--mx-blue);
 }
 .agent-fields-3 {

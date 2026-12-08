@@ -164,10 +164,13 @@
   font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
   cursor: pointer;
 }
-.agents-filters button:hover,
+.agents-filters button:hover:where(:not(:disabled, [aria-disabled="true"])),
 .agents-filters button[aria-pressed="true"] {
   background: var(--agent-soft);
   color: var(--mx-strong);
+}
+.agents-filters button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .agents-filters button:disabled {
   opacity: 0.5;
@@ -195,6 +198,9 @@
 }
 .agent-row:hover {
   background: var(--agent-soft);
+}
+.agent-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .agent-row[aria-current="page"] {
   border-color: var(--mx-line);
