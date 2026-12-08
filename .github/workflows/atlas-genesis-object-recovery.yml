@@ -1,0 +1,125 @@
+name: Atlas Genesis object recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-object-recovery.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  recover-history:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Search every reachable Git object and historical path
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-object-recovery"
+          mkdir -p "$OUT"
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          targets=(
+            efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf
+            0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e
+            fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c
+            f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4
+            db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b
+            41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921
+            25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df
+            6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55
+            5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e
+            610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661
+            ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578
+          )
+          git rev-list --objects --all > "$OUT/reachable-objects.txt"
+          git for-each-ref --format='%(refname) %(objectname)' refs/remotes/origin > "$OUT/remote-refs.txt"
+          : > "$OUT/target-object-paths.txt"
+          : > "$OUT/content-history.txt"
+          for target in "${targets[@]}"; do
+            echo "## $target" >> "$OUT/target-object-paths.txt"
+            grep -F "$target" "$OUT/reachable-objects.txt" >> "$OUT/target-object-paths.txt" || true
+            echo "## $target" >> "$OUT/content-history.txt"
+            git log --all --format='%H %ad %s' --date=iso-strict -S"$target" -- . >> "$OUT/content-history.txt" || true
+          done
+          git log --all --full-history --format='COMMIT %H %ad %s' --date=iso-strict --name-status -- \
+            ':(glob)**/.atlas/cas/**' ':(glob)**/.atlas/genesis-generation' ':(glob)**/*active-selection*' \
+            > "$OUT/atlas-path-history.txt" || true
+          python3 - <<'PY'
+          from __future__ import annotations
+          import json, os, pathlib, re, subprocess
+
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'atlas-genesis-object-recovery'
+          targets = {
+            'generation': 'efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf',
+            'S1': '0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e',
+            'S2': 'fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c',
+            'S3': 'f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4',
+            'S4': 'db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b',
+            'S5': '41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921',
+          }
+          object_rows = (out / 'reachable-objects.txt').read_text(errors='replace').splitlines()
+          direct = {name: [row for row in object_rows if identity in row] for name, identity in targets.items()}
+          commits = subprocess.check_output(['git','rev-list','--all'], text=True).splitlines()
+          exact_tree_hits = []
+          cas_commits = []
+          for commit in commits:
+            names = subprocess.check_output(['git','ls-tree','-r','--name-only',commit], text=True, errors='replace').splitlines()
+            target_hits = []
+            for name, identity in targets.items():
+              hits = [path for path in names if pathlib.PurePosixPath(path).name == identity]
+              if hits:
+                target_hits.append({'target': name, 'identity': identity, 'paths': hits})
+            if target_hits:
+              exact_tree_hits.append({'commit': commit, 'hits': target_hits})
+            cas_count = sum('/.atlas/cas/' in f'/{path}' or path.startswith('.atlas/cas/') for path in names)
+            if cas_count:
+              cas_commits.append({'commit': commit, 'cas_paths': cas_count})
+          report = {
+            'schema': 'atlas-genesis-object-recovery/v1',
+            'head': subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
+            'reachable_commits': len(commits),
+            'targets': targets,
+            'direct_object_rows': direct,
+            'exact_tree_hits': exact_tree_hits,
+            'commits_with_tracked_cas': cas_commits,
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          lines = [
+            '# Atlas Genesis Git object recovery', '',
+            f"- Reachable commits inspected: {len(commits)}",
+            f"- Commits with tracked CAS paths: {len(cas_commits)}",
+            f"- Commits with exact final generation/manifest filenames: {len(exact_tree_hits)}",
+            '', '## Direct reachable-object matches',
+          ]
+          for name, rows in direct.items():
+            lines.append(f"- {name}: {len(rows)}")
+            lines.extend(f"  - `{row}`" for row in rows[:20])
+          lines += ['', '## Exact historical tree hits']
+          if not exact_tree_hits:
+            lines.append('- None')
+          for row in exact_tree_hits:
+            lines.append(f"- `{row['commit']}`")
+            for hit in row['hits']:
+              lines.append(f"  - {hit['target']}: {', '.join(hit['paths'])}")
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print(json.dumps({
+            'reachable_commits': len(commits),
+            'cas_commits': len(cas_commits),
+            'exact_tree_hits': len(exact_tree_hits),
+            'direct_matches': {key: len(value) for key, value in direct.items()},
+          }, sort_keys=True))
+          PY
+          find "$OUT" -maxdepth 1 -type f -printf '%s %f\n' | sort -n
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-object-recovery
+          path: ${{ runner.temp }}/atlas-genesis-object-recovery
+          if-no-files-found: error
+          retention-days: 30
