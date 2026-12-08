@@ -1,7 +1,8 @@
 .lean-control {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   min-block-size: 36px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
@@ -20,6 +21,7 @@
   background: linear-gradient(135deg, var(--mx-raised), var(--mx-soft));
 }
 .lean-summary dt {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
@@ -113,14 +115,21 @@
   gap: 24px;
   margin: 14px 0 0;
 }
+.lean-execution-savings > div {
+  min-inline-size: 0;
+}
 .lean-execution-savings dt {
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-2xs);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .lean-execution-savings dd {
   margin: 6px 0 0;
   color: var(--mx-blue);
+  font-family: var(--mx-emphasis);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .lean-total dd {
   color: var(--mx-good);
@@ -156,6 +165,7 @@
 .lean-table-wrap {
   min-inline-size: 0;
   overflow-x: auto;
+  scrollbar-width: thin;
   overscroll-behavior-inline: contain;
 }
 .lean-table {
@@ -176,7 +186,8 @@
   block-size: 56px;
   border-block-start: 1px solid var(--mx-line);
 }
-.lean-table tbody tr:hover {
+.lean-table tbody tr:has(.lean-item:hover),
+.lean-table tbody tr:has(.lean-item:focus-visible) {
   background: var(--mx-soft);
 }
 .lean-table td,
@@ -191,6 +202,8 @@
 .lean-item {
   display: flex;
   align-items: center;
+  line-height: 1.4;
+  border-radius: var(--orchestra-radius-sm);
   gap: 10px;
   inline-size: 100%;
   min-inline-size: 0;
@@ -206,8 +219,8 @@
   background: var(--orchestra-overlay-pressed);
 }
 .lean-item:focus-visible {
+  outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
-  border-radius: var(--orchestra-radius-sm);
 }
 .lean-item .mx-mark {
   flex: none;
