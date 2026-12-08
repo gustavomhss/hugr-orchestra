@@ -5,10 +5,16 @@
   border-radius: var(--radius-md);
   padding: 0;
   min-width: 0;
+  max-inline-size: 100%;
+  caret-color: currentColor;
   font: inherit;
   letter-spacing: inherit;
   line-height: inherit;
   box-sizing: border-box;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 
   &:focus {
     outline: none;
