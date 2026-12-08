@@ -23,6 +23,10 @@ For the other settings in General, see [General settings](settings-advanced.md).
 
 The page explains: **The photo behind the glass. Text contrast is tuned for the default photo, so darken brighter ones.** Use the **Darken** slider, which goes from 0 to 80%, to dim the photo until the text reads well. Operational cards, lists and Settings use a more solid reading surface over the photo. Keyboard focus stays visible at the ends of the navigation and file lists; decorative scroll fades give way while an item is focused.
 
+## Images and focus
+
+Profile and project images that fail to load return to the initial without changing the avatar frame. Keyboard focus stays visible inside tab strips, including those with scroll fades.
+
 ## Motion and scrolling
 
 Orchestra follows the operating system's reduced-motion preference. Tool counts remain readable during rapid updates; they show the final digit without animation when reduced motion is enabled. Keyboard scrolling also avoids smooth animation in that mode. An invisible custom scroll thumb does not intercept clicks, and on touch devices the thumb remains visible when content overflows.

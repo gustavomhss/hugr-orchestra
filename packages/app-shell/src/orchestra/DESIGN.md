@@ -351,7 +351,12 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   the selected section has an inset rim, and long server descriptions and model search statuses wrap.
   Review's sidebar scroll fades yield to keyboard focus; its empty views use viewport-bounded bottom
   spacing. V2 tool errors retain a leading rule in either reading direction, and long error details wrap.
-  Titlebar fades never obscure keyboard focus. No new global palette or shell material.
+  Titlebar fades never obscure keyboard focus. Legacy tab wrappers also keep an inward focus outline,
+  and their sticky fades yield while a tab is keyboard-focused. Project and user avatars keep the
+  original frame and return to a grapheme-aware initial if an image fails; the unread dot and its
+  knockout use the inline-end corner in either direction. Progress rings and text reveals respect
+  reduced motion, while text shimmer remains legible with system forced colors.
+  No new global palette or shell material.
 - **Operational reading planes.** CI/CD, MCP, Schedule, Workspaces, Skills and Providers cards use a local
   mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
   existing card shadow. This keeps details legible over wallpaper, without changing Atlas or Relay canvas
