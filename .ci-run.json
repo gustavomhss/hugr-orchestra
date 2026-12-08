@@ -1,0 +1,1 @@
+{"package":"core","runner":"bun","args":["./test/diagnostic-core-full.test.ts"],"timeoutMinutes":90,"omniControl":"required"}
