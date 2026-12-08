@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "status": "EXACT_INCOMING_DOCUMENTATION_MERGE_APPROVED_FOR_NONFORCE_REFERENCE_UPDATE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "previousWorking": {
+    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "parents": [
+      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "APPROVAL_AND_PREDECESSOR_INSPECTION_FREEZE_PUBLISHED_SOURCE_AUTHORSHIP_PERMITTED_SCOPED_EVIDENCE_RETAINS_ACTUAL_IDENTITIES"
+  },
+  "incoming": {
+    "sha": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "tree": "e415f2ff3eff8ba195f151e5a5a36414c6117004",
+    "parents": [
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "86d2ccfce052293c05e8ae22c8e83d3359143842"
+    ],
+    "previousBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "pullRequest": 1931,
+    "actualCompare": {
+      "files": 2,
+      "aheadBy": 2,
+      "behindBy": 0,
+      "status": "ahead"
+    }
+  },
+  "candidate": {
+    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "parents": [
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "status": "INCOMING_ATLAS_NATIVE_DOCUMENTATION_PRESERVED_SCOPED_WRAPPERS_AND_FINAL_BASE_BINDINGS_PENDING_REVIEW"
+  },
+  "changes": [
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md",
+      "operation": "modified",
+      "previous": {
+        "blob": "d7671f8a87667529a2138d1d9f698ab400ea6d21",
+        "bytes": 33659,
+        "mode": "100644"
+      },
+      "next": {
+        "blob": "b38ba51fc1e000556a690da9096d90bffdf68254",
+        "bytes": 34584,
+        "mode": "100644",
+        "sha256": "2aa4def3198461076b6d141734cb5c3c1ded62d5633bee81741613f69d75149e"
+      },
+      "currentProductPreimageEqualsPreviousBase": true,
+      "incomingBodyPreservedExact": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-FINAL-QUALIFICATION.md",
+      "operation": "added",
+      "previous": null,
+      "next": {
+        "blob": "73713cb2bbee60fd9cdb295522e4eda510396664",
+        "bytes": 10349,
+        "mode": "100644",
+        "sha256": "5ad068bbb4c7e3427ae2d1ef7d1001ce1982cf3028af33732a18a0b1ada21bfa"
+      },
+      "currentProductPreimageEqualsPreviousBase": true,
+      "incomingBodyPreservedExact": true
+    }
+  ],
+  "verification": [
+    "Read complete two-file compare and complete new native-qualification document; existing CURRENT changes are the exact12-line additive checkpoint.",
+    "Both working-product preimages equal the old dev base; no three-way conflict or synthesized incoming content.",
+    "Rehashed both incoming complete blob bodies and matched actual tree modes/sizes/blob IDs.",
+    "Read back actual merge commit with ordered parents [previous product,incoming dev] and exact two-path delta.",
+    "New dev changes only docs; canonical runtime authorities, controls, generated inputs and lock are outside this exact delta.",
+    "Independent agent finish_a36 confirmed root tree identity outside docs, unchanged protected98-file population and all22 current controls."
+  ],
+  "qualificationLimits": {
+    "historicalRunsRetainTheirOwnMeasuredSources": true,
+    "incomingNativeNineFormatClaimsArePreservedDocumentationNotTransferredIntoFrangonildoQualification": true,
+    "scope117GeneratedInputsChanged": 0,
+    "finalControlPinsChanged": 0,
+    "approvalSourceReview": "77ae975979c045bb70795662a5ce37c18d430e22 remains bound to historical P28/base6fd pending explicit rebind",
+    "scopedWrappers": "Do not launch old wrappers that require live dev6fd. Rebind actual P/base and independent reviews before refs.",
+    "noTestsOrProductExecutedByRoot": true,
+    "noFinalQualificationRef": true
+  }
+}

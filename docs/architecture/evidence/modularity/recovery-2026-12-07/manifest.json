@@ -70,6 +70,11 @@
       "bytes": 423608
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-native-documentation.json",
+      "sha256": "2693e76dba9aa96d0a3b629fc6a355f53f1ef628a9304aadc0617c2b7cfa6b7d",
+      "bytes": 4216
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-native-map.json",
       "sha256": "8e6eac4a3650c8ad183b4169ebcabf10fd2c1a33723317aeea15aab1e08d194a",
       "bytes": 5329
