@@ -442,14 +442,18 @@
 
 .gr-dir {
   flex: 0 1 auto;
-  min-width: 2ch;
+  min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--mx-dim);
 }
 
 .gr-base {
-  flex: none;
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 500;
   color: var(--mx-strong);
 }
@@ -658,6 +662,8 @@
 
 .gr-fired-row small {
   display: -webkit-box;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1124,6 +1130,11 @@
 
 .gr-paths li,
 .gr-tag {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 3px 8px;
   border-radius: var(--orchestra-radius-sm);
   background: var(--mx-soft);
@@ -1132,6 +1143,8 @@
 }
 
 .gr-rulefile {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
 }
 
