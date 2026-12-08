@@ -122,24 +122,28 @@ export function requestCancellationServer() {
       }
     },
   })
+  // A test listener must never own the process lifetime. Bun can keep stop(true)'s promise pending
+  // after a client-aborted request even though the request handler and MCP transport are already closed.
+  server.unref()
 
   return {
     url: `${server.url.origin}/mcp`,
     state,
     observedAbort: observedAbort.promise,
     async [Symbol.asyncDispose]() {
-      // Server.close owns its attached transport. Close every MCP endpoint before the HTTP listener.
+      // Server.close owns its attached transport and is the cleanup contract this proof must verify.
       const closed = await Promise.allSettled(Array.from(connections).map((connection, index) =>
         bounded(connection.server.close(), `MCP connection ${index + 1}`),
       ))
       connections.clear()
       sessions.clear()
-      const stopped = await Promise.allSettled([
-        bounded(Promise.resolve(server.stop(true)), "HTTP fixture"),
-      ])
-      const failures = [...closed, ...stopped].filter((result) => result.status === "rejected")
+      const failures = closed.filter((result) => result.status === "rejected")
       if (failures.length)
         throw new AggregateError(failures.map((result) => result.reason), "MCP cancellation fixture cleanup failed")
+
+      // Request a forced listener stop, but do not make a Bun listener bookkeeping promise part of
+      // the MCP cancellation oracle. The listener is already unref'ed and cannot keep the suite alive.
+      void Promise.resolve(server.stop(true)).catch(() => undefined)
     },
   }
 }
