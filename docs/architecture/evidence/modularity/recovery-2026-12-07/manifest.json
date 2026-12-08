@@ -225,6 +225,11 @@
       "bytes": 51737
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b9-source.json",
+      "sha256": "4c9e115bd2668a8410a4c98c985ac7df60afddd7373638924a6c14c4dcceacfd",
+      "bytes": 4313
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-consumer-requests-root.json",
       "sha256": "e64c24a51b0d547eda2a15f380616b7f13f57797e62790cb574d463bad398791",
       "bytes": 4411
@@ -433,6 +438,36 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8.mjs",
       "sha256": "afcdd3ea39d21403a429eccbc000a150d35382a013612fa3805d50526bf4ad8a",
       "bytes": 54251
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-resolver.ts.txt",
+      "sha256": "aef636b7859c88cf4dbe1fe4ae99df90c39f4cb9e757b76f15a5fe017ab01951",
+      "bytes": 2010
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-reviewed-config.json",
+      "sha256": "b1adca9296c199ef62772c4cb2321691c83790dbd926f3b8045bd5c25c34e856",
+      "bytes": 99807
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-reviewed-manifest.json",
+      "sha256": "8ad8ac4e64030960fafe3b6e3f13676e4953ab72d1de0a5275c11120ab72b67f",
+      "bytes": 39746
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-reviewed.mjs",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-source-correction.json",
+      "sha256": "3740a1183f049d58cdbd896c8434eb8aed292aae60729dfa4e8417def878878b",
+      "bytes": 20982
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-worker.mjs",
+      "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+      "bytes": 18288
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-consumer-linux-first-attempt.json",

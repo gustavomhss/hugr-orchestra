@@ -1,0 +1,1076 @@
+{
+  "format": 1,
+  "status": "SOURCE_CORRECTION_READY_FOR_INDEPENDENT_REVIEW_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceRead": {
+    "commit": "6abfe2213ec734f860174075da3e924512a34cce",
+    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "bodies": 65,
+    "bytes": 1684535,
+    "treeReads": 60,
+    "reference": "6abfe2213ec734f860174075da3e924512a34cce"
+  },
+  "freeze": {
+    "commit": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "tree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9"
+  },
+  "contract": {
+    "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+    "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+    "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+  },
+  "authoredManifest": {
+    "blob": "bc7f94193c91cacb0245af0c0a15a9ed72346e51",
+    "sha256": "fb45696a7d3f5c5ca4e64b7f5e0b112aacfa0f44104159da601cb63952cbc968",
+    "sourceCommit": "5cc5b6af79f7a515dbcaf6ef6eccc43c9d885f62",
+    "sourcePaths": 218
+  },
+  "files": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9.mjs",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596,
+      "lines": 903,
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-worker.mjs",
+      "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+      "bytes": 18288,
+      "lines": 286
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-config.json",
+      "sha256": "b1adca9296c199ef62772c4cb2321691c83790dbd926f3b8045bd5c25c34e856",
+      "bytes": 99807,
+      "blob": "18c2b0f3f2a3ce0b22d95dbc11bd105970f5f3a8"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b9-resolver.ts.txt",
+      "sha256": "aef636b7859c88cf4dbe1fe4ae99df90c39f4cb9e757b76f15a5fe017ab01951",
+      "bytes": 2010
+    }
+  ],
+  "interface": {
+    "qualify": "await qualify({root,evidence,expectedCommit,expectedTree,freeze})",
+    "restore": "await restore({root,evidence})",
+    "freezeType": "Exact commit string",
+    "runtime": "Bun 1.3.14 on Linux CI; restore can run in a separate Node process",
+    "materialization": "Four sibling files in RUNNER_TEMP/toolkit-product-b9; import the main .mjs",
+    "evidence": "Fresh empty directory outside checkout, inside RUNNER_TEMP; its parent must exist",
+    "expectedCheckout": "Exact P or the admitted Q, which is one child of P and adds only the one reviewed workflow",
+    "history": "The original checkout must contain exact P, frozen preimages and expected origin/dev; helper performs no fetch",
+    "independentRestore": "Before any B10 step, wrapper must run the exported restore in a fresh independent process and require RESTORED_AND_VERIFIED; an always condition alone is insufficient. After verified restoration the wrapper must remove only the helper-owned work directory. Integral B9 remains failed if its full gate failed."
+  },
+  "wrapper": {
+    "owner": "finish_a45_a46",
+    "branch": "modular-toolkit-controls",
+    "qualificationPaths": [
+      ".github/workflows/modular-toolkit-controls.yml"
+    ],
+    "admission": "Actual push event/repository/ref/after; Q is a single child of P; original HEAD is P or Q; only the designated workflow is new.",
+    "continuation": "B10 may collect separately only after its explicit dependency on the successful independent B9 restoration step. The workflow's integral final result must still require B9 full gate success."
+  },
+  "bindings": {
+    "status": "PENDING_FINAL_REBIND",
+    "expectedCommit": "__CANDIDATE_COMMIT__",
+    "expectedTree": "__CANDIDATE_TREE__",
+    "expectedBase": "__DEV_COMMIT__",
+    "pins": [
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508
+      },
+      {
+        "path": "modules/app-dock/package.json",
+        "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+        "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+        "bytes": 928,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/atlas/boundary/package.json",
+        "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+        "bytes": 1952,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/app-shell/package.json",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+        "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+        "bytes": 4720,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+        "bytes": 630,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/capability-assets/package.json",
+        "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+        "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+        "bytes": 467,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+        "bytes": 1322,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/client/package.json",
+        "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+        "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+        "bytes": 1006,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/codemode/package.json",
+        "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+        "sha256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+        "bytes": 686,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/continuity/package.json",
+        "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+        "sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+        "bytes": 800,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+        "bytes": 39810,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+        "bytes": 3724,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/effect-drizzle-sqlite/package.json",
+        "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+        "sha256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+        "bytes": 791,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/engine-adapters/claude-code/package.json",
+        "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+        "sha256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+        "bytes": 1032,
+        "mode": "100644"
+      },
+      {
+        "path": "tooling/http-recorder/package.json",
+        "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+        "sha256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+        "bytes": 1536,
+        "mode": "100644"
+      },
+      {
+        "path": "tooling/httpapi-codegen/package.json",
+        "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+        "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+        "bytes": 545,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/janitor/package.json",
+        "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+        "sha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+        "bytes": 598,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/llm/package.json",
+        "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "sha256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+        "bytes": 2171,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+        "bytes": 1965,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/maestro/arsenal/package.json",
+        "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+        "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+        "bytes": 681,
+        "mode": "100644"
+      },
+      {
+        "path": "native/omni/bindings/node/package.json",
+        "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+        "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59",
+        "bytes": 977,
+        "mode": "100644"
+      },
+      {
+        "path": "native/omni/campaign/package.json",
+        "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+        "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+        "bytes": 358,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/plugin/package.json",
+        "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+        "sha256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+        "bytes": 1521,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/protocol/package.json",
+        "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+        "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+        "bytes": 3951,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/rag-studio/package.json",
+        "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+        "sha256": "448e0e4c64e11ecfa4c62b01424f787ce26d5db4e6ed7b1b05f1337bd48e291d",
+        "bytes": 565,
+        "mode": "100644"
+      },
+      {
+        "path": "modules/relay/package.json",
+        "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+        "sha256": "2c170cfeb7ffe71122cbbfda05cee86f96fab903c5c00b7479e4cd9adbf7a6c8",
+        "bytes": 1586,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/schema/package.json",
+        "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+        "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+        "bytes": 6860,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/sdk-next/package.json",
+        "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+        "bytes": 677,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+        "bytes": 2010,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/server/package.json",
+        "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+        "sha256": "db55eb2162ae0eaf332617f8b94a940f4bd4be39fb0e377cf52b634b9aa5ddbb",
+        "bytes": 2550,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/session-ui/package.json",
+        "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+        "sha256": "355f9d9ffb4c6cc9fd3fa3e6bda98051c7dd47c5064e9125d1846979ca45cdbf",
+        "bytes": 3867,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/storybook/package.json",
+        "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+        "sha256": "21416fd86cda9dd11c4f8e96ce9484d254b9add394b99730f9be1dad8325f537",
+        "bytes": 955,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/tui/package.json",
+        "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+        "sha256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+        "bytes": 2766,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/ui/package.json",
+        "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+        "sha256": "109d0dedace83e627bd09c1d21b158fa035f635084d007eaae21f7abe68c6fed",
+        "bytes": 10370,
+        "mode": "100644"
+      },
+      {
+        "path": "apps/web/package.json",
+        "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+        "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+        "bytes": 575,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/module-architecture.ts",
+        "mode": "100644",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+        "bytes": 24696
+      },
+      {
+        "path": "packages/script/src/check-module-dependencies.ts",
+        "mode": "100644",
+        "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "sha256": "a6bfdeb833c7581c5688e388a16074a07f29772a01246a4afc0bd9981971af81",
+        "bytes": 6500
+      },
+      {
+        "path": "packages/script/src/check-module-boundaries.ts",
+        "mode": "100644",
+        "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+        "sha256": "495f8f02eae01b31657df40dda22b0282c596fc3a021bc821496ad64bd320e59",
+        "bytes": 37501
+      },
+      {
+        "path": "script/module-architecture.json",
+        "mode": "100644",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+        "bytes": 34483
+      },
+      {
+        "path": "script/module-registry.json",
+        "mode": "100644",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+        "bytes": 4129
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "mode": "100644",
+        "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+        "sha256": "3894d9c92b32e49b5732c6d40943a7f04f821056dc453baf8de382e943d89849",
+        "bytes": 68
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "mode": "100644",
+        "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "sha256": "9c84bd435f99fc0b3b17e0b52bf39767b53aaac15918541518d29f8bc675a23f",
+        "bytes": 442
+      },
+      {
+        "path": "script/boundary-ledger.json",
+        "mode": "100644",
+        "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "sha256": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+        "bytes": 20
+      },
+      {
+        "path": "script/guards/run.ts",
+        "mode": "100644",
+        "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+        "sha256": "2dfe91f11b237588f8f07e6119ab7ed28d3b6f524060519734517ce5d2bf83c7",
+        "bytes": 11882
+      },
+      {
+        "path": "packages/script/src/check-module-admission.ts",
+        "mode": "100644",
+        "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "sha256": "0e8ca507a5504306c13f3528181c09480058a1ca88d833421bc58f1b99a289b6",
+        "bytes": 4492
+      },
+      {
+        "path": "script/guards/engine.ts",
+        "mode": "100644",
+        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+        "sha256": "6f16d7b83c63f590569815e5bbb26488be3dd31063788af4488e0680fb720fe1",
+        "bytes": 5573
+      },
+      {
+        "path": "modules/backend-toolkit/src/runtimes/index.ts",
+        "mode": "100644",
+        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+        "sha256": "38dacd888cd4e4622e7ea958cfcdfb145e02a74e6ab01c72bb400d29bf6886aa",
+        "bytes": 342
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "mode": "100644",
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+        "bytes": 733
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "mode": "100644",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "bytes": 145
+      },
+      {
+        "path": "packages/script/src/test-guard.ts",
+        "mode": "100644",
+        "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+        "sha256": "9028f435539512533da5abaf84fc561d2699ee15602c05b81b1394d3915e5057",
+        "bytes": 1018
+      },
+      {
+        "path": "modules/backend-toolkit/bunfig.toml",
+        "mode": "100644",
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+        "bytes": 106
+      },
+      {
+        "path": "script/guards/diff.ts",
+        "mode": "100644",
+        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+        "sha256": "a783cf3a5dbf7527bd240b4cc147dd7e2fe9acae73428a1e70d6493dde8c419e",
+        "bytes": 7910
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/index.ts",
+        "mode": "100644",
+        "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+        "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+        "bytes": 17225
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "mode": "100644",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "bytes": 11748
+      },
+      {
+        "path": "modules/backend-toolkit/src/manifest.ts",
+        "mode": "100644",
+        "blob": "b466d405904512c788f0cde9040922220718902f",
+        "sha256": "7b43b261bab99913b42fa17267cbee2f1c13dbe38f63e7dacf610cbd8a748995",
+        "bytes": 355
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "mode": "100644",
+        "blob": "49807e5ea27aafeba410f3a839f8899ad7c44bd1",
+        "sha256": "5f2762e932308c74edf8b43667f947079854767670146fe9513481081c1314ac",
+        "bytes": 46924
+      },
+      {
+        "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+        "mode": "100644",
+        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+        "sha256": "9f1a33f197a60fb853704ffe82e35d925d91030d5c1ac6900155a2dbdf860463",
+        "bytes": 11247
+      },
+      {
+        "path": "script/guards/rule.ts",
+        "mode": "100644",
+        "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+        "sha256": "707473799508f7f8959ac6c0b8804e49ccdc2f1b64b11d8354beb4d62c343949",
+        "bytes": 10290
+      },
+      {
+        "path": "modules/backend-toolkit/src/catalog.ts",
+        "mode": "100644",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+        "bytes": 1990
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "mode": "100644",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "bytes": 430789
+      },
+      {
+        "path": "modules/backend-toolkit/script/projection.ts",
+        "mode": "100644",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+        "bytes": 7508
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/project-version.ts",
+        "mode": "100644",
+        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "sha256": "2d7dcd920cb3733c0bcff72c2cf30c710fe7c49306349c8cf148b58e2cb306a6",
+        "bytes": 11946
+      },
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "mode": "100644",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+        "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+        "bytes": 22596
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "bytes": 498182,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "mode": "100644",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+        "bytes": 362235
+      }
+    ],
+    "latestReportedCompleteSource": {
+      "commit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+      "sourceInputDigest": "6957c60babad8ddecf2365f301ba3fb527d26502fe64f0472e7a6f0a87f24863",
+      "note": "Not yet used as a runtime binding; re-read changed source pins after independent source review."
+    },
+    "note": "Latest reported source remains a historical candidate. Parent reports a subsequent live-base update; final runtime bindings require a new independent revalidation."
+  },
+  "baseline": {
+    "kind": "Composed source tree, never represented as a product commit",
+    "overlayPaths": 224,
+    "authoredPaths": 218,
+    "derivedPaths": 6,
+    "existingFrozenPreimages": 119,
+    "frozenAbsences": 105,
+    "renames": 90,
+    "skillRenames": 61,
+    "excluded": "Central contract text is not a product inverse",
+    "realFreezeMeasuredSeparately": true,
+    "contextDelta": "Actual source/graph differences between the real freeze and composed baseline are retained, not attributed to the B cut."
+  },
+  "canonical": {
+    "reader": "Actual loadWorkspace and specifiersOf",
+    "resolver": "Byte-exact 2010-byte canonical resolveEdge function extracted into a TEMP bridge; current and frozen function bytes verified",
+    "gates": "Unchanged checker.run with --json --base <exact SHA bound to original origin/dev>; no seed, prune, scope, no-stale, warning mode or threshold override. Unchanged runGuards/exitCode(false), reading real base rules.",
+    "scope": "The graph has the canonical registered-source scope. Unregistered sources and Atlas outside its boundary package remain explicit graph limits; the separate inventory reads all tracked files.",
+    "conditionalAliases": "Separate conservative graph expands all imports/exports conditional alternatives, including Core and Relay aliases; no claim that the primary resolver covers them."
+  },
+  "graphs": {
+    "file": [
+      "static value",
+      "type",
+      "combined",
+      "all literal loaders/resolution"
+    ],
+    "package": [
+      "value imports",
+      "type imports",
+      "combined imports",
+      "all literal imports",
+      "dependencies",
+      "devDependencies",
+      "peerDependencies",
+      "optionalDependencies",
+      "all manifest sections",
+      "imports and manifest union"
+    ],
+    "cycles": "Physical SCCs and generated self-edges are checked before rename projection. Reject every new self-edge after the bijective rename mapping, every new/enlarged multi-node SCC, every physical generated-node cycle, and any collapsed physical cycle. File and package graphs both compare self-edge populations; historical self-edges require an actual baseline counterpart.",
+    "generatedOrigin": "Explicit data/shared-identity/skill/facade map plus verified current producer provenance. Generated files remain separate nodes; provenance does not create runtime imports.",
+    "direction": "Core cannot reach the Toolkit product by direct, file, package-import, manifest, or mixed import/manifest edges. Unknown computed loaders remain explicitly bounded, not declared proved."
+  },
+  "cases": [
+    {
+      "id": "source-admission",
+      "expectation": "Real CI/P/Q/freeze/base plus 65 source pins and toolchain"
+    },
+    {
+      "id": "frozen-preimage-and-composed-baseline",
+      "expectation": "224 literal inversions; real freeze preimages; unchanged clone HEAD/refs/index"
+    },
+    {
+      "id": "generated-source-provenance",
+      "expectation": "All current producer input/output hashes and explicit origins"
+    },
+    {
+      "id": "composed-baseline-boundary",
+      "expectation": "Default boundary gate passes on the explicit inverse baseline"
+    },
+    {
+      "id": "composed-baseline-graph",
+      "expectation": "Actual complete canonical-scope before graph"
+    },
+    {
+      "id": "real-freeze-graph",
+      "expectation": "Actual real-frozen graph and context delta"
+    },
+    {
+      "id": "candidate-physical-and-projected-graph",
+      "expectation": "Physical and conservative SCC/direction checks, then bijective rename projection"
+    },
+    {
+      "id": "self-edge-comparator-controls",
+      "expectation": "Pure controls invoke the real comparator: unchanged and renamed self-edges accepted; new file/package and generated physical self-edges rejected. No product fixture."
+    },
+    {
+      "id": "reject-core-value-product",
+      "expectation": "Canonical R1 plus graph detect actual injected value edge"
+    },
+    {
+      "id": "reject-core-type-product",
+      "expectation": "Canonical R1 plus graph detect actual injected type edge"
+    },
+    {
+      "id": "reject-core-dev-product",
+      "expectation": "Manifest graph rejects exact development edge; canonical checker result is recorded without claiming it enforces this case"
+    },
+    {
+      "id": "reject-product-private-core",
+      "expectation": "Canonical R7 detects actual private Core leaf"
+    },
+    {
+      "id": "accept-public-core-1",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-2",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-3",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-4",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-5",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-6",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-7",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "accept-public-core-8",
+      "expectation": "One approved public dependency remains accepted; manifest is type-only, five packs and two runtimes are value imports"
+    },
+    {
+      "id": "generic-guard-real-admission",
+      "expectation": "Real configured guard/resolver accepts inherited CI and rejects fresh child with only CI and owner-local override removed"
+    },
+    {
+      "id": "whole-tracked-reader-inventory",
+      "expectation": "Every tracked file/blob/mode/size/SHA, binaries and docs included, source-bound matches without body dumps"
+    },
+    {
+      "id": "canonical-boundaries-and-guards",
+      "expectation": "Actual unchanged default gates pass on immutable candidate"
+    },
+    {
+      "id": "final-clean-candidate-verification",
+      "expectation": "Candidate bytes/HEAD/refs/index remain exact; earlier canonical gate receipt applies without repeating an unchanged gate"
+    }
+  ],
+  "deadlines": {
+    "commandMs": 180000,
+    "measurementMs": 240000,
+    "totalMs": 1800000,
+    "restoration": "Mandatory restoration runs even after the experiment deadline. Deadline overrun also fails the final verdict.",
+    "caseCount": 23
+  },
+  "restoration": {
+    "originalCheckout": "Never written; whole tracked bytes/modes, actual HEAD/tree/refs/index bytes/index entries/status verified",
+    "clones": "Only own TEMP clones. Baseline inverse and negative-control files restored to candidate Git blobs and their original permissions; original clone indexes/refs/HEAD/status verified",
+    "firstFailure": "Durable first-failure.json is written once and never replaced by cleanup failures",
+    "independentFinalizer": "Exported restore supports a fresh process and does not import product modules",
+    "privateEnvironment": "Inherited values are never injected or assigned. The generic negative removes only its two admission variables in a child; logs omit private keys/values."
+  },
+  "inventory": {
+    "population": "Whole P git tree",
+    "excludedDocs": false,
+    "excludedBinaries": false,
+    "gitlinks": "Explicit commit references; contents are outside this repository tree",
+    "matches": "Path, term, byte offset, line, Git blob/SHA256/mode/size; no source excerpts",
+    "semanticClassification": "PENDING after runtime; no automatic archive/removal approval"
+  },
+  "productWrites": false,
+  "localExecution": false,
+  "runtime": "NOT_RUN",
+  "independentReview": "PENDING_ROOT_SOURCE_CORRECTION_REVIEW",
+  "referenceMutation": false,
+  "dispatch": false,
+  "staticChecks": {
+    "priorSourceChecks": [
+      {
+        "name": "main_javascript_syntax_parse_only",
+        "status": "PASS"
+      },
+      {
+        "name": "worker_javascript_syntax_parse_only",
+        "status": "PASS"
+      },
+      {
+        "name": "runtime_binding_fails_closed",
+        "status": "PASS"
+      },
+      {
+        "name": "unique_pins",
+        "status": "PASS"
+      },
+      {
+        "name": "overlay_218_authored_plus_6_derived",
+        "status": "PASS"
+      },
+      {
+        "name": "inverse_existing_119_absent_105",
+        "status": "PASS"
+      },
+      {
+        "name": "central_not_product_overlay",
+        "status": "PASS"
+      },
+      {
+        "name": "maestro_ownership_addendum_in_overlay",
+        "status": "PASS"
+      },
+      {
+        "name": "rename_bijection",
+        "status": "PASS"
+      },
+      {
+        "name": "skill_rename_population",
+        "status": "PASS"
+      },
+      {
+        "name": "contract_blob_sha_bound",
+        "status": "PASS"
+      },
+      {
+        "name": "worker_digest_matches_config",
+        "status": "PASS"
+      },
+      {
+        "name": "resolver_digest_exact",
+        "status": "PASS"
+      },
+      {
+        "name": "only_qualification_workflow_allowed",
+        "status": "PASS"
+      },
+      {
+        "name": "branch_three_words",
+        "status": "PASS"
+      },
+      {
+        "name": "no_implementation_eval",
+        "status": "PASS"
+      },
+      {
+        "name": "no_generator_execution",
+        "status": "PASS"
+      },
+      {
+        "name": "no_build_execution",
+        "status": "PASS"
+      },
+      {
+        "name": "no_checker_seed_or_prune",
+        "status": "PASS"
+      },
+      {
+        "name": "no_scope_or_no_stale_flags",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical_full_scope_without_custom_thresholds",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical_guard_false_warn",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical_parser_and_source_filter",
+        "status": "PASS"
+      },
+      {
+        "name": "all_conditional_imports_and_exports_union",
+        "status": "PASS"
+      },
+      {
+        "name": "physical_scc_before_projection",
+        "status": "PASS"
+      },
+      {
+        "name": "generated_nodes_never_contracted",
+        "status": "PASS"
+      },
+      {
+        "name": "value_type_combined_all_literal_separate",
+        "status": "PASS"
+      },
+      {
+        "name": "all_four_manifest_sections",
+        "status": "PASS"
+      },
+      {
+        "name": "manifest_import_union_direction",
+        "status": "PASS"
+      },
+      {
+        "name": "existing_computed_loader_limits_source_bound",
+        "status": "PASS"
+      },
+      {
+        "name": "no_original_source_writes",
+        "status": "PASS"
+      },
+      {
+        "name": "git_optional_locks_and_replace_objects_disabled",
+        "status": "PASS"
+      },
+      {
+        "name": "real_index_bytes_mode_and_entries",
+        "status": "PASS"
+      },
+      {
+        "name": "restore_export_without_product_imports",
+        "status": "PASS"
+      },
+      {
+        "name": "mandatory_restore_outside_experiment_deadline",
+        "status": "PASS"
+      },
+      {
+        "name": "first_failure_preserved",
+        "status": "PASS"
+      },
+      {
+        "name": "complete_23_cases_required",
+        "status": "PASS"
+      },
+      {
+        "name": "deadline_before_after_commands_and_final",
+        "status": "PASS"
+      },
+      {
+        "name": "worker_command_sigkill_bound",
+        "status": "PASS"
+      },
+      {
+        "name": "whole_tracked_binary_and_symlink_streaming",
+        "status": "PASS"
+      },
+      {
+        "name": "reader_no_source_body_dump",
+        "status": "PASS"
+      },
+      {
+        "name": "generic_guard_real_config_resolution",
+        "status": "PASS"
+      },
+      {
+        "name": "generic_guard_negative_removes_only_two",
+        "status": "PASS"
+      },
+      {
+        "name": "no_private_scope_literal",
+        "status": "PASS"
+      },
+      {
+        "name": "negative_r1_value_type_r7_and_manifest",
+        "status": "PASS"
+      },
+      {
+        "name": "eight_positive_public_imports",
+        "status": "PASS"
+      },
+      {
+        "name": "source_provenance_outputs_all_bound",
+        "status": "PASS"
+      },
+      {
+        "name": "source_relocation_runtime_bindings",
+        "status": "PASS"
+      },
+      {
+        "name": "all_65_source_bodies_rehashed",
+        "status": "PASS"
+      },
+      {
+        "name": "all_65_tree_mode_blob_length_bindings",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical_candidate_gate_not_repeated_without_changes",
+        "status": "PASS"
+      }
+    ],
+    "correction": [
+      {
+        "name": "main and worker SCC engine body byte-identical",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "same unchanged full gate body appears exactly once",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "full gate after full tracked inventory",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "full gate before final clean candidate case",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "immutable final clean verification block unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "mandatory independent restore export body unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "first failure recorder unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "worker remains unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "resolver remains unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "config inverse is only 23 to 24 count",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "all source pins unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "all rebind placeholders retained",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "deadlines unchanged",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "exact distinct scoped allowlist has 22 cases",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "complete case population has 24 exact names",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "record enforces exact ordered case names",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "scoped status requires ordered population and all PASS",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "scoped status requires restoration, unchanged env and deadline",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "scoped receipt explicitly excludes integral closure",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "summary and exit remain failed with any first failure",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "full gate retains actual boundary and guard report",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "generated self-edge checked before physical projection",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "self-edge comparator applies every file and package graph",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "pure comparator control added once",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "pure comparator assertions not executed locally",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "no raw private control identifier added",
+        "status": "PASS_STATIC"
+      },
+      {
+        "name": "full main inverse restores reviewed prior source",
+        "status": "PASS_STATIC"
+      }
+    ]
+  },
+  "sourceReviewLimits": [
+    "Static source checks and hash bindings only; no product, parser/checker, fixture, clone, or helper has been executed locally.",
+    "Baseline equivalence and all graph/control outcomes remain runtime obligations on Actions.",
+    "Pins were read at P6ab. The placeholders must not be replaced or dispatched until the final candidate/base is reviewed."
+  ],
+  "sourceCorrection": {
+    "priorCommit": "b667af8ab03ae4bd2762f420897be79afd06dc13",
+    "priorMainBlob": "48ddc0c367ec737c29a8b4ce6a8627fda13d020a",
+    "priorMainSha256": "9b4a893b720eec17e6933cedcfaa2a67ac453d0af134418fbcf837d3db839617",
+    "approval": "Parent authorized only gate ordering/scoped evidence, self-edge comparison, and one pure comparator-control case before a separate final rebind.",
+    "sourceBindingsChanged": false,
+    "workerChanged": false,
+    "resolverChanged": false,
+    "caseCountBefore": 23,
+    "caseCountAfter": 24,
+    "scopedAllowlist": [
+      "source-admission",
+      "frozen-preimage-and-composed-baseline",
+      "generated-source-provenance",
+      "composed-baseline-boundary",
+      "composed-baseline-graph",
+      "real-freeze-graph",
+      "candidate-physical-and-projected-graph",
+      "self-edge-comparator-controls",
+      "reject-core-value-product",
+      "reject-core-type-product",
+      "reject-core-dev-product",
+      "reject-product-private-core",
+      "accept-public-core-1",
+      "accept-public-core-2",
+      "accept-public-core-3",
+      "accept-public-core-4",
+      "accept-public-core-5",
+      "accept-public-core-6",
+      "accept-public-core-7",
+      "accept-public-core-8",
+      "generic-guard-real-admission",
+      "whole-tracked-reader-inventory"
+    ],
+    "scopedRequiredCount": 22,
+    "fullGateRemainsRequired": true,
+    "oldReviewNotReusedAsApproval": true,
+    "controlsExecutedLocally": false
+  }
+}

@@ -1,0 +1,2791 @@
+{
+  "format": 1,
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW_NOT_RUN",
+  "bindingStatus": "PENDING_FINAL_REBIND",
+  "repository": "gustavomhss/hugr-orchestra",
+  "initialSourceReadCommit": "6abfe2213ec734f860174075da3e924512a34cce",
+  "initialSourceReadTree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
+  "expectedCommit": "__CANDIDATE_COMMIT__",
+  "expectedTree": "__CANDIDATE_TREE__",
+  "expectedBase": "__DEV_COMMIT__",
+  "initialBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+  "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+  "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+  "bun": "1.3.14",
+  "typescript": "5.8.2",
+  "contract": {
+    "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+    "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+    "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a"
+  },
+  "authoredManifest": {
+    "blob": "bc7f94193c91cacb0245af0c0a15a9ed72346e51",
+    "sha256": "fb45696a7d3f5c5ca4e64b7f5e0b112aacfa0f44104159da601cb63952cbc968",
+    "sourceCommit": "5cc5b6af79f7a515dbcaf6ef6eccc43c9d885f62",
+    "sourcePaths": 218
+  },
+  "overlay": [
+    {
+      "path": ".gitattributes",
+      "before": {
+        "blob": "46be651e7ec3a78580b4d3538edef3cda956931a",
+        "sha256": "4cf1b8b9c89c0e374119a1729d71792d73c5a40432f020f1ed1ba6061c1b1518",
+        "bytes": 3451,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+      "before": {
+        "blob": "9315bd655b389ed506aacda26d07ba148730c417",
+        "sha256": "5830f53083b26ff6200467bde32ffb8b41c4531f37d2a42e95c4852e6ee2c3a8",
+        "bytes": 8100,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "before": {
+        "blob": "2ba5702b253e2c3d33d790bfbfc43cba815ca11d",
+        "sha256": "5f02e576444e7ff9943a48c99bee88d0f665b791cd317a063304cb9153e7815f",
+        "bytes": 4400,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "bun.lock",
+      "before": {
+        "blob": "df8a233cfdd73e4b74291462b9d331d443415ec8",
+        "mode": "100644",
+        "bytes": 497726,
+        "sha256": "f22d4586e3bd6ac3016b9c4245ccd10753d037ab25536020ce54d92a86cf6147"
+      },
+      "origin": "separately-generated-output"
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "before": {
+        "blob": "002670685723edead6a9dd6ad1f0923a085c34e2",
+        "mode": "100644",
+        "bytes": 5217,
+        "sha256": "3c8b32ff43658b43af58c117bd1e650f4f253a217c1f3d0dab53ed424b82c9b2"
+      },
+      "origin": "separately-generated-output"
+    },
+    {
+      "path": "docs/architecture/source-paths.md",
+      "before": {
+        "blob": "741b975c81e27684404caca417c78862a5ea9304",
+        "sha256": "58a82f2950e774cb601e44cced45e64ce8913069a698552e973d70ad0c693c98",
+        "bytes": 6596,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/README.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-check/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/references/continuity.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/manifest.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/buf.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/controller-gen.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kiota.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kopium.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/modelina.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/ogen.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/orval.package-lock.json",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/orval.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlc.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/packs/sqlx.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/index.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/java.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/python.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/rust.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/test/generation.test.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/test/projection.test.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/backend-toolkit/tsconfig.json",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+      "before": {
+        "blob": "20566e9e841f04ea72c8eb616dd7778ba1f7b4f7",
+        "sha256": "2f40cce892d7d2cb9fabb9f169b32181cb0dae158792242bf98dd0d52e555f31",
+        "bytes": 8149,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/seat.ts",
+      "before": {
+        "blob": "26aa339fe2a3630e9dfbd6a8b6786e8cdedf2e18",
+        "sha256": "094e72b898710c87aa8fc87f51d6f5aed9062d7ba0a948eb187c6cccfe097986",
+        "bytes": 7336,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-skill-root.test.ts",
+      "before": {
+        "blob": "b32f1eb6a1dea69c1664a3a250c033dc843d8661",
+        "sha256": "492a570a54fe5878e096bc3ced9de81983380581b9317707637e811a0757160a",
+        "bytes": 15155,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-guide.test.ts",
+      "before": {
+        "blob": "b30fc5d4a0f5dae6ba3bbc46990a833297627a37",
+        "sha256": "5b04e67e88d92fef27250e3dc8ae5a20ab1f21f8fac6529fbcc464fa19409cd2",
+        "bytes": 4579,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/README.md",
+      "before": {
+        "blob": "dfb91ee3a2cd2b2b308a14864677d9141140919f",
+        "mode": "100644",
+        "bytes": 1958,
+        "sha256": "8e85cfd6115b7b38c6169f7ad40f25615281e49fd330b5b0f8ea5c468cbdf21c"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/app-auth/SKILL.md",
+      "before": {
+        "blob": "5c4aec27b827f325d7753fa1138b3054f5d69e47",
+        "sha256": "4c24e89328f0839f0c5c47e2a35bac7566872f98d2de0cc873ff2f3aee23f8b6",
+        "bytes": 2039,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/codec/SKILL.md",
+      "before": {
+        "blob": "75937ee0aa35f2feaddb73c22a06037706626d3e",
+        "sha256": "157c7b754a4e85800d149590ac872a7c95c2a4c4a106e3686db1046c420f8d7f",
+        "bytes": 2832,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/graphql/SKILL.md",
+      "before": {
+        "blob": "2f062de9b17bfc29d82885711cbdf7c8e4623456",
+        "sha256": "bf652281c5b3e3292d21901d0dc939e601fe0a3a569ebdd57c65f0c58550e393",
+        "bytes": 2738,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/grpc/SKILL.md",
+      "before": {
+        "blob": "640ad745e754d963eeca8cb01a397525e75cea6f",
+        "sha256": "b62e60afc77ee49ad42f8da26fce5f38682bf3b70972a396a5bfece6b11ddc54",
+        "bytes": 2661,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/observability/SKILL.md",
+      "before": {
+        "blob": "3250154c6d90ceb5aae49b60887bf11040f0b9d2",
+        "sha256": "00fc76f9f0b937a0e0f65214349e1a303e60e0187dbca3be58e95a703dc1e176",
+        "bytes": 1900,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/rest/SKILL.md",
+      "before": {
+        "blob": "810e68189f856fe30a0bd50267add540889b945e",
+        "sha256": "0f6c044d7a326629b265e91e055991fa5a0751140dcc42f6aa306458bba993fc",
+        "bytes": 2607,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/SKILL.md",
+      "before": {
+        "blob": "7cc973debeb9b3ed2ed97397b71bd150644340cc",
+        "sha256": "ac673b995f0304c2a5c9078a42311b548c5224bf0dab22d17fcb916bf7787128",
+        "bytes": 5863,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/sse/SKILL.md",
+      "before": {
+        "blob": "0525983ede8f2e7f269d75be6f195934a6300458",
+        "sha256": "fefeb05ed31d93fcf0241d39fb4ad43a4c32830b0b1f9231c423e03b269d42ce",
+        "bytes": 2366,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/upload/SKILL.md",
+      "before": {
+        "blob": "f32d34d0c4ac92c014b2b41015fe52f548495e85",
+        "sha256": "4ad829dbbfaf393574dfd6724e46238106cb2f9bff328ac0f395a3c10d940bcd",
+        "bytes": 2061,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/webhook/SKILL.md",
+      "before": {
+        "blob": "5676adbc76cacefc4f15d90ba44c7ffd7aa02cc4",
+        "sha256": "c902262892ade7944fd10a32e7ebdd5bd36feda412fbf95553736eede180bdba",
+        "bytes": 2227,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-api/websocket/SKILL.md",
+      "before": {
+        "blob": "913e8e7e7f5ba4d3444b1c918c7a4fa601905b08",
+        "sha256": "d8dc7b5b91371f6f2cb6b4a6ed693c4e2430275cd19b406ab958d12160073e37",
+        "bytes": 2308,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/faults/SKILL.md",
+      "before": {
+        "blob": "79005ea2419ec6ec21f9392c87874af4add98166",
+        "sha256": "547621ea2a238c1871a944f3ae944712351c7a13430772c32e6183b49d91e171",
+        "bytes": 2317,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/generated-inputs/SKILL.md",
+      "before": {
+        "blob": "2fbc6589ace95b4bcb6b8d24b0b1e200a6293961",
+        "sha256": "640279a894fe6b0ab17d33d2ef760862afef972d77d6454fdefe287cbdfe7c10",
+        "bytes": 2644,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/http-fixtures/SKILL.md",
+      "before": {
+        "blob": "7330895069fcf3e10c6de5cf59ed954c50c7c0df",
+        "sha256": "6c635055f54d42937c6c00adb42eb2f6770d43a9be94a2a2847d03638622ff3d",
+        "bytes": 2234,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/real-services/SKILL.md",
+      "before": {
+        "blob": "ce33c1d59cdf4fe783af5cd32805e0d367157dad",
+        "sha256": "540711b5d2d32d910f09a804a0813ef54ad894423b93e5ef784827fd167afacb",
+        "bytes": 2717,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-check/SKILL.md",
+      "before": {
+        "blob": "b0fa89cb8ddd253878c4647df83101b9811855a6",
+        "sha256": "57f86421f8f0ae4664ae0f9793be6ff0ef27850e0b1902775c93b8bb4f68f784",
+        "bytes": 5046,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "before": {
+        "blob": "31a05b0e5da5946507cbaeb6c845ede87dfe8698",
+        "sha256": "df73309438a2fa30a394709c033ed1de9871866872472f7dd780f3f5b104a1b4",
+        "bytes": 4288,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/code/SKILL.md",
+      "before": {
+        "blob": "a8cc415a0c446c866e0a134b990fd5932f4c5a83",
+        "sha256": "fdf88fa1ba90ebad3b187af9df1fd3fac109fed53435082f7b14d337941f41e5",
+        "bytes": 395,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "before": {
+        "blob": "b706f765ca07ff2701e6224075b51d9ac841fb65",
+        "sha256": "04853703c75efc8bec49f089af8c081d0ae8b714de43e1e31b3e4c09d8b3ae8c",
+        "bytes": 4622,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/kopium/SKILL.md",
+      "before": {
+        "blob": "ca4bef4f65a110e31e8b70cd3d833e22b7e80740",
+        "sha256": "6fe49b3cdb27b8397012dc568abfee2e04db8f3d0b386e1428377462cefe153d",
+        "bytes": 4754,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "before": {
+        "blob": "827fc011f91982d14b2b225ffbaf001af99bbd31",
+        "sha256": "e1bd64dd35e6f4a65e10ee2249c5e0b1b4fe7e6f806de5b1ebc67adcc2a22712",
+        "bytes": 3702,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/kube/SKILL.md",
+      "before": {
+        "blob": "7f195250086f7f1f440b76a5802185c0755ae8ed",
+        "sha256": "60d09439524811c8ea4227cfe1f473a0f6b661ecb10c0a0fbe526c15dd7c44a9",
+        "bytes": 483,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/buf/SKILL.md",
+      "before": {
+        "blob": "2acc80c7bed26804d56453eef67895602bccdac6",
+        "sha256": "731d0f52da7da1a3aebdf4d25a6605761fb0c55d950b01323fb187b841f7fd5d",
+        "bytes": 4475,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "before": {
+        "blob": "77ce5fdfc82c671a04b0c9843ec25c5a8a40688a",
+        "sha256": "67c5e7d0dd2fea262af609d764e23b0c7d51da58e203e8c9d3857b45085ed85e",
+        "bytes": 5171,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/kiota/SKILL.md",
+      "before": {
+        "blob": "195fc7519f2e290e2083b88054da03df12cec91e",
+        "sha256": "25ee0c58cc6de96ca583a6b863e052f5b53518f1a37cbd73c317427ddc4e6897",
+        "bytes": 4067,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/modelina/SKILL.md",
+      "before": {
+        "blob": "ca8bc9941f9a2d218bdfd82aeffb3eaa9dac6340",
+        "sha256": "8c5f3ce746b6a8c4d6bed1e73d4b5e6dca052db419cf98bdd7f7953cd2cba9ee",
+        "bytes": 4531,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/ogen/SKILL.md",
+      "before": {
+        "blob": "320c007206d1c23ea166a929f767573bde3d602d",
+        "sha256": "2c046a33365dede72aa26bdabdcb70a97c208512edd88c43fd22ef435f25c0ae",
+        "bytes": 4503,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "before": {
+        "blob": "32b1c177c7be83963c0b3ae35bb45dac533af554",
+        "sha256": "20a84e38f2c0eb86e00f78c52e33cd270089a3daa6014f98bcfd5e93fb16cabe",
+        "bytes": 4819,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/orval/SKILL.md",
+      "before": {
+        "blob": "5a40cd33905135150a45658d31a345ce986d32e3",
+        "sha256": "1c7fe351bde3a35b67c4606d816f2622214e698763bfdc0ce1182004c03a8e86",
+        "bytes": 4697,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "before": {
+        "blob": "a11ee56597e38858e0a93ea7bfa3dd4e52cfce1c",
+        "sha256": "4dbaa8e4b1e4976d3322fa07a2778f0d68affe62abd4055f9ea7e12ac904cd26",
+        "bytes": 5224,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/schema/SKILL.md",
+      "before": {
+        "blob": "5b2768fc3d82fdcd9262b2863655a01dc0eb1087",
+        "sha256": "314931ea6b174f5a4f29c77418c9482f39e9beed8655b018e42eb2586de22164",
+        "bytes": 520,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/SKILL.md",
+      "before": {
+        "blob": "e389cdd7dd650079d2191f21e4f1f6e65cef8c83",
+        "sha256": "ef8755479beefc3be7a36c5ff3abca74a42a5f7e91d0ca37281424227f17a318",
+        "bytes": 825,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "before": {
+        "blob": "dffbcebd0055eaf322d801b782fc0fd4acc6d17a",
+        "sha256": "59d67238979204c2125365a170fd33b95a28b560d1ceab3df8d752e8a2a958b9",
+        "bytes": 4123,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "before": {
+        "blob": "bc7bf8794b5c14d201a14f85b9d8801b0c33c447",
+        "sha256": "63aa7ce365d8335f5221d1b84819651288df5ed644e28ad65094713f0a87f555",
+        "bytes": 5491,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "before": {
+        "blob": "ba1f002ebc0bedd39e23288ce1c089d1b833423e",
+        "sha256": "03599c0974816190b5f6e3ad0ff0ff9c12dab23c1836f2225c3fdf80567e51c7",
+        "bytes": 3720,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "before": {
+        "blob": "81a2fafb0836362ab48c34d67a92214020ae2add",
+        "sha256": "7929e108ce39160807b824e4a0973007ce0f3fa0a18db3a55f692db45c9bc32e",
+        "bytes": 3895,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/SKILL.md",
+      "before": {
+        "blob": "3b50aa14c7acfc81ab946381dadc75c98f36a45a",
+        "sha256": "1e1b043a1fea9d9175d1ae9ea64c61b1f2b2978669d9a9d5f8847ae66c2ad352",
+        "bytes": 443,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "before": {
+        "blob": "b7526d657cac5170bc3736f28b6b48ded39b44cf",
+        "sha256": "8839e7430b4fa9b658cda989daf18a9ce4bae03e84d65d42892424729baba229",
+        "bytes": 4682,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "before": {
+        "blob": "f39c7b3fb60c2da4037ef8bba78aafdb6470c1e1",
+        "sha256": "329a83986d2a965b7473a1c0fcccfd80ef380866e1f3905b07c58ac46cfa7805",
+        "bytes": 3317,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "before": {
+        "blob": "d0d4297a4ec9afe6082ba1e89a13d28239422c3d",
+        "sha256": "b269dc3ee13328eddfb06eb6a841ea058cac88d275ced908b894e58c38137d50",
+        "bytes": 4614,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-codegen/sql/squawk/SKILL.md",
+      "before": {
+        "blob": "0e3904d9333ec46c463d5f6398031424cf73a8d8",
+        "sha256": "adbc20e2df97877bde97223fe7e0fa89061458d94a3e827f4beec83fb180201a",
+        "bytes": 4094,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/cancellation/SKILL.md",
+      "before": {
+        "blob": "79af5d85812f8b8b47db78b8e4c3672485937ce7",
+        "sha256": "1abaa9e6febf6516dda2fa55dc3ea1b499c03c809508569efddbb2946c557cac",
+        "bytes": 2291,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/jobs/SKILL.md",
+      "before": {
+        "blob": "bd572ee53089a3d1be219ae850e3e7470bc0da81",
+        "sha256": "74f9a038550b39f180db475454a54d692585cc931850e9dd37ad9d2b9e345fe7",
+        "bytes": 2772,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/retries/SKILL.md",
+      "before": {
+        "blob": "4aa0b58b560d8d2dc129c463fe8855f4f012cb68",
+        "sha256": "2a2ef50e1765b584ba0e099bb8643b6e7bed009818c1d5991b4f91b8b2221049",
+        "bytes": 2748,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/SKILL.md",
+      "before": {
+        "blob": "3c2c3d72d63abb43300774dbed73b45c97bec6d5",
+        "sha256": "a5a52a86d6d0c2424cbcdf448c170017d850db0650de36f8160fb94051ce7c06",
+        "bytes": 4790,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-concurrency/streams/SKILL.md",
+      "before": {
+        "blob": "6235dc8c40cb6200dcd0673bac786ce10edc42f3",
+        "sha256": "38fbab03ded4bf200f0d8f4eb48005b57f9f489e4699bcbf104b079aa9bd0b70",
+        "bytes": 2860,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/migration-phase/SKILL.md",
+      "before": {
+        "blob": "685858d1b4af43536dc343452a6ecde32f8244c1",
+        "sha256": "f597f1a7c8fe1ad309ecd65c68efc3c4bb06170322b51aec315696234243fac1",
+        "bytes": 2992,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/query/SKILL.md",
+      "before": {
+        "blob": "64cf7f280af690ec7f812da563032140a0c3d447",
+        "sha256": "32aec642d0e8be971549797ebd9e79158fc6564d3baa40efcc1e88dcb680942b",
+        "bytes": 2368,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/SKILL.md",
+      "before": {
+        "blob": "dde1f1b4906a5ca3e311ff51eaa3b857d97a84cf",
+        "sha256": "180bbac2c1b49c8cae3af9a74a5d03d2b00309d104f97132e2cadf3e69d5af8d",
+        "bytes": 4862,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-data/transaction/SKILL.md",
+      "before": {
+        "blob": "eb8ca9c3f446c08ca6dfd051bfcee1cd98cebb15",
+        "sha256": "ec2a4d82e43beefd58104e02c8c2d1d44cc5f522683f99bf336cef291e869700",
+        "bytes": 2370,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/feature/SKILL.md",
+      "before": {
+        "blob": "1f8b94579b3ed08844e91860ccf9ffd827097f7d",
+        "sha256": "ffa8d0c00ffc79b95b72668bd71d90d9390c0d98e903059f89cd6910a5e968b9",
+        "bytes": 2230,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/migration/SKILL.md",
+      "before": {
+        "blob": "e73f349a389db55411b7a0d3d27f5d877fe853ff",
+        "sha256": "5b6d109c6c60e2e27d54df7e90c7bdadae14d56b89c0d7ef958da078067d34d8",
+        "bytes": 2634,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/optimization/SKILL.md",
+      "before": {
+        "blob": "c0ae375c700ed4fd1345cb938565235aa1c77a09",
+        "sha256": "050cbbdcfa870bebf2dd40c19b6286631c450a93b1b8615f1d006843df67e9ee",
+        "bytes": 1752,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/refactor/SKILL.md",
+      "before": {
+        "blob": "5b42077245ccfc19b2c048a6da7f37228787fdd1",
+        "sha256": "c755b985438d657ac9cf2d278e6c51b7d45d1b949bfa7aa11dd6d679cc5064de",
+        "bytes": 2058,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/references/continuity.md",
+      "before": {
+        "blob": "ce6cbf72114b03cf6fff2068eb68accd169453ee",
+        "sha256": "e8636d7a51b19016301ce4f7d8ea8b5e5e545cf611db73491ab64f40d3d034f9",
+        "bytes": 4267,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/repair/SKILL.md",
+      "before": {
+        "blob": "0ad627797fe977a32d1e6f4c51d816c49121dd00",
+        "sha256": "04986327aa395de1f0ecc29bc748c8fd5c6eb5aa72beee8c3400fc9e394842cd",
+        "bytes": 2328,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/SKILL.md",
+      "before": {
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "sha256": "fb90ed6da0cb64c74ee241af48d6ba39016bdc0ee77ef35e371c440ec32dd3ee",
+        "bytes": 6807,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-implement/tests/SKILL.md",
+      "before": {
+        "blob": "494d85764933cb54940b806312f8ff36dd2b8f5a",
+        "sha256": "c20d6f157e9c6cc30fbb5c8cc6c08d6bc86ebbcc8a7fd1e73bbf9706bc180e7e",
+        "bytes": 1947,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "before": {
+        "blob": "9f7e44b28d2c24adf218875e68d044033ee195cf",
+        "sha256": "e28ee1727f04b6e9958295444e4c15b495861e73b5f16ee4340d25fa51e779c9",
+        "bytes": 2624,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/SKILL.md",
+      "before": {
+        "blob": "7ff9fef7be649b6b2892cb662de41c6cb90b0725",
+        "sha256": "6b94488e3e5c640ed270bbed5741de69565df0bea4b83f8a9a2744a2e89f88ea",
+        "bytes": 4226,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "modules/specialists/backend/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "before": {
+        "blob": "435c0e0fc2e1340de39ccdd6fa1adfd77eeb4cd7",
+        "sha256": "21497842905d9068a1b26c41f27c54eaf66247b50c32fb4ac25a324749b9f340",
+        "bytes": 2523,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "package.json",
+      "before": {
+        "blob": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0",
+        "mode": "100644",
+        "bytes": 6475,
+        "sha256": "43ceaa0d0832f3a6f39f1ec92f7dd921456e965d7d8fb06b0385d28418a67b36"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "before": null,
+      "origin": "separately-generated-output"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "before": null,
+      "origin": "separately-generated-output"
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "before": null,
+      "origin": "separately-generated-output"
+    },
+    {
+      "path": "packages/core/package.json",
+      "before": {
+        "blob": "fe476022b6a30e3177ee9a08073b087271af0e08",
+        "mode": "100644",
+        "bytes": 39288,
+        "sha256": "978794b5ee606cbf7d9fdbe3414208db35101b50902a516669d4d7c54a35a361"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/script/toolkit-floors.ts",
+      "before": {
+        "blob": "bcb3e1f747870448172525b1b402ca3310ecf2f0",
+        "mode": "100644",
+        "bytes": 18151,
+        "sha256": "fe962720c76ab7cc5a84c98cd373f73ec5baaf6f951b111df87d7883e2b8b424"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/script/toolkit-pack.ts",
+      "before": {
+        "blob": "1d72dabee44a268ce73cfe1f62388ea9d1031cea",
+        "mode": "100644",
+        "bytes": 16371,
+        "sha256": "ea4f7ca41a36f0096ed9251d7adef09cf5361b107d559534a3051a49721f81aa"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/cassandra-dialer.ts",
+      "before": {
+        "blob": "94282bf8f1c851b477f80a57b006df309c243c67",
+        "mode": "100644",
+        "bytes": 8978,
+        "sha256": "3943c718ce59b671dcbd21085bd1907ad5d91de0f0e2fc34e5b2d7f85dc1e2da"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/cassandra-metadata.ts",
+      "before": {
+        "blob": "be309cc1fe2edeeefe82c5c042987a26622d964a",
+        "mode": "100644",
+        "bytes": 5323,
+        "sha256": "adffa5bbb4e9ab695e7879cf4db83d4982562e69aa74b60b7a016072079428cb"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "before": {
+        "blob": "9bc0ef240df1d2f6cd08d0480604852e550015b0",
+        "mode": "100644",
+        "bytes": 273,
+        "sha256": "5b46f884721943ba81cdaffebbb81ad5c031392bc812209794eaec01e1ef568b"
+      },
+      "origin": "separately-generated-output"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "before": {
+        "blob": "18c0a74f29751569cebfd74c1b57eaf2223646b9",
+        "mode": "100644",
+        "bytes": 1048,
+        "sha256": "5bafa0f39f77af8d10543f823aa9b5e22b8595277537542c99267f754da11bd4"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/buf.ts",
+      "before": {
+        "blob": "d8d06b5fb1f1b1df4bfbd437fbbc110e0225fc66",
+        "mode": "100644",
+        "bytes": 1675,
+        "sha256": "23eff54fd15efc953e1d9a779b64b058c54e67fdf30216bf0552a08cd5f2eedb"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/controller-gen.ts",
+      "before": {
+        "blob": "55bf77a6e053b7ec32e77f1c0c7ab2ecf410b150",
+        "mode": "100644",
+        "bytes": 2915,
+        "sha256": "6182cca9af788189579ba431f639e386b45791fda6d9835e1cb4879c071b0aad"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/datafusion-cli.ts",
+      "before": {
+        "blob": "4843bece0d3ad44712b170c25e161763caa8172f",
+        "mode": "100644",
+        "bytes": 2044,
+        "sha256": "7597abd91ed4574bf68cbf7303825f294146dc078f14a6371df0bf81230c4efd"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/datamodel-codegen.ts",
+      "before": {
+        "blob": "feab5b5a517a598338b7cc18c863d10b841302d5",
+        "mode": "100644",
+        "bytes": 1335,
+        "sha256": "52c7ee7257e696d7728cd12b6c59d9d7e52afb512b8b84320e62feced373d124"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/datamodel-codegen.wheels.ts",
+      "before": {
+        "blob": "6385060213d539fb5547b2aa3f342a721f5f2b8c",
+        "mode": "100644",
+        "bytes": 6586,
+        "sha256": "e1882f2135d3980986ac47eb35f30b3df45bfe63a3de1489bc4e04572e3ad02b"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/gocqlx-schemagen.ts",
+      "before": {
+        "blob": "ec10ad95405ed2712bf956538ae0873484d8632c",
+        "mode": "100644",
+        "bytes": 2428,
+        "sha256": "85794568238124594e4bb9fa1ee663c88c3d606d3221079795b4a72705e7db47"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/index.ts",
+      "before": {
+        "blob": "56aef2b15cc76ed931e2c3a01a3283d072d6ce84",
+        "mode": "100644",
+        "bytes": 1839,
+        "sha256": "ba45ff755c813cc9bfcffe4eb11c72cff66fc634c59aab0e4547b44b9ef36807"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kiota.ts",
+      "before": {
+        "blob": "62648da970ce5f94bf540acea7d84d3bfc2cdb2f",
+        "mode": "100644",
+        "bytes": 1902,
+        "sha256": "2409e1b56b8b552c34066942aca1dab95afedac59c0a09d4278bd54f12a3b91f"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kopium.ts",
+      "before": {
+        "blob": "c5c0d2e7d05b7cb869e899d0013c02f13c7fa15b",
+        "mode": "100644",
+        "bytes": 1646,
+        "sha256": "eb7187300e2b0966e2faad3c9048ffda2da09910ddf9dc506d3c7669ee262a9d"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kysely-codegen.package-lock.json",
+      "before": {
+        "blob": "4c258c62096c9a119896f0826836d3653645f0f1",
+        "mode": "100644",
+        "bytes": 27939,
+        "sha256": "9de6d58c097012a2022acbedbe1a1d7ff7b25d08bc23c65ca912f6a851401641"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/kysely-codegen.ts",
+      "before": {
+        "blob": "08c150c9918b67928ffb4cfec41b11b24dad9bc0",
+        "mode": "100644",
+        "bytes": 1390,
+        "sha256": "ef5ae2d54be68713f9a133650800f493828dfd10059b71ceccda717a6bb1b831"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/modelina.package-lock.json",
+      "before": {
+        "blob": "cd6e80dc1c798dbd6d39b9e883ad563235b21870",
+        "mode": "100644",
+        "bytes": 266885,
+        "sha256": "78997c5aa48965aa7b926c0574a7285ae6155c0c9bd194cb82f0c905cf75d0d6"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/modelina.ts",
+      "before": {
+        "blob": "edb1cd63c8cb3d378306c5146f6e08643d5a23ff",
+        "mode": "100644",
+        "bytes": 1132,
+        "sha256": "221c5b3ae5e656460cf3be020e3bc43cc59c61a2d0e8a3ef612d13ddbd815a63"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/ogen.ts",
+      "before": {
+        "blob": "302a4c0f91b4fa0aef370d8c6cb7ae48ab414482",
+        "mode": "100644",
+        "bytes": 2104,
+        "sha256": "c1df3ae0c7b885ad04631d083c76d34802c836a6df049589900e2969c05daabc"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/openapi-generator.ts",
+      "before": {
+        "blob": "928930908862f17b5df6fb3d8a376d85ed7d5884",
+        "mode": "100644",
+        "bytes": 884,
+        "sha256": "173c8f226dd169b990ca9ce52053a2b05cb62658df84ff994a611d4b3b7bf248"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/orval.package-lock.json",
+      "before": {
+        "blob": "5d4d0621e70301eccc8a5b1fdfc5b942ed62ec93",
+        "mode": "100644",
+        "bytes": 50428,
+        "sha256": "aa0bf29f1663caeed40186e95ecd8480d1cff72bb4d9a6783d0cb4d4ccc835d1"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/orval.ts",
+      "before": {
+        "blob": "6b4fd7175ed5fbc2a0bceaa30849125f6a4634bf",
+        "mode": "100644",
+        "bytes": 1142,
+        "sha256": "d94e9479e58eb284459b662ca23c828cce6254c12f34a996ab11399a0898e161"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/postgres-language-server.ts",
+      "before": {
+        "blob": "0e51cf0e5c7774ab3124e8150904301cac44c57a",
+        "mode": "100644",
+        "bytes": 2087,
+        "sha256": "f1c76d324ebb548e7ca2850bcace878da77626e4dcc716cd9f2c4974383ce951"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/protoc-gen-es.package-lock.json",
+      "before": {
+        "blob": "14948253df8c32134e869f975a8e5f634dc44ad2",
+        "mode": "100644",
+        "bytes": 3392,
+        "sha256": "7bb67cf09c2d6fb3314b69705375ffda7bf68b2dda8f7917941e97da41aa03bd"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/protoc-gen-es.ts",
+      "before": {
+        "blob": "6b8dc5112e0d5c09493f2700d2a8a44a66de4ee8",
+        "mode": "100644",
+        "bytes": 824,
+        "sha256": "36c5526a297dba47104e6e772f4dd3c6f8a1a02b3b0d57a0b94f72f23cfb6035"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/sqlc.ts",
+      "before": {
+        "blob": "821a12bf764c932b5b0140be0b4317e45a0ebc8a",
+        "mode": "100644",
+        "bytes": 1654,
+        "sha256": "642f56d93028b821f8c2d39bb1da0d15e4bf93a669721364914a489cf9359084"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/sqlglot.ts",
+      "before": {
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "mode": "100644",
+        "bytes": 998,
+        "sha256": "0a6db1cf8a8689413e40b7edc2cb7a46ac55454d6872ce9a5fc2da99147b20db"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/sqlx.ts",
+      "before": {
+        "blob": "bdaa2f4e6147bda107c67aae416b8eb97773eaae",
+        "mode": "100644",
+        "bytes": 1729,
+        "sha256": "869d64285186d2f8bc2dcdbc5dabffc5488257a903e7662d0c99b63c79dce96e"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/project-version.ts",
+      "before": {
+        "blob": "00be68470409c48e585aa1ab764e6d8872ddd44e",
+        "mode": "100644",
+        "bytes": 11911,
+        "sha256": "c82bf83182a6d03b13755e5c97eed67bf4dd8298226bd9f79277c94bff94e263"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/README.md",
+      "before": {
+        "blob": "3aebdd4ccc2406d098877db9acd78ef23f5c3f48",
+        "mode": "100644",
+        "bytes": 4322,
+        "sha256": "1e2a5a52851eb4c0ea233a6796af511d4898b5508d9750d7c73d9e95f82e09c4"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/go.ts",
+      "before": {
+        "blob": "75c6d31c2ee8e54f9e3cfedf5f30d5449a63a417",
+        "mode": "100644",
+        "bytes": 2028,
+        "sha256": "607c8ef56bc75a8134be5535aba9ccce72efbcc44e01d2110c7577c73cc9ed4c"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/java.ts",
+      "before": {
+        "blob": "7e8f97536e3d79488f7bb05cce689162a2420b8a",
+        "mode": "100644",
+        "bytes": 2261,
+        "sha256": "02a8a16f2d274950dbde60c64750296f69488bedde47612645de894eeb34d438"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/node.ts",
+      "before": {
+        "blob": "57a23645371a494e50e62f70ec6e127f102f47c8",
+        "mode": "100644",
+        "bytes": 2749,
+        "sha256": "5d4828b6bd64ba1f7b00a6ecb4b3b20995c6a543cdf066d8790a1db5a035d38c"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/python.ts",
+      "before": {
+        "blob": "d3744fe808d49f0710756ff40d8478e1f8da8874",
+        "mode": "100644",
+        "bytes": 2738,
+        "sha256": "d4b61a00828e88ee1cfaece927eff526458c350740c07736c6c9a16495343e4a"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/rust.ts",
+      "before": {
+        "blob": "1e2696f2f7ed5265edb397ea8e2f7f71f9256ebd",
+        "mode": "100644",
+        "bytes": 2526,
+        "sha256": "d27529a3cf34ab368d03f04ff78ed8494e013c6ab0443f88fb1448e8d1e18770"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/go.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/src/toolkit/runtimes/node.ts",
+      "before": null,
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-cassandra.test.ts",
+      "before": {
+        "blob": "a0aa5c53d74b10062ad26fe52c712487c0b4f9b0",
+        "mode": "100644",
+        "bytes": 16059,
+        "sha256": "3e94bc8dbc81aab1dc9ba1946a4a890dbeee7ed24f8b68b7c86985bede387e4e"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-packs.test.ts",
+      "before": {
+        "blob": "c0fccd0667addcc1206d9171a4d8d53661f9a36e",
+        "mode": "100644",
+        "bytes": 6083,
+        "sha256": "41cd0ac9f423b84f7e133f3b6330f43ab32e4f9b37f17a95db6670f3c559ef6a"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/test/backend-toolkit-project-version.test.ts",
+      "before": {
+        "blob": "62779ec4422ce8532dfbeebde74e6d038f737312",
+        "mode": "100644",
+        "bytes": 14524,
+        "sha256": "e9d2a53a6526adf8b7fb92082961237557ced844c212a67b1eb269f0f33c91ee"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/test/skill/backend-families.test.ts",
+      "before": {
+        "blob": "5c1e324b6df313dacabc16f83f98edf9b1507269",
+        "sha256": "dce8c943ad0e54f489083e0c1b42fb0e1b0441a95a18493a505d00981525054a",
+        "bytes": 12873,
+        "mode": "100644"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "packages/core/test/tool-safety-loopback.test.ts",
+      "before": {
+        "blob": "c6d911b6c0bace7ba82dc8f57199315ef39d704d",
+        "mode": "100644",
+        "bytes": 14343,
+        "sha256": "8afaf190be87bd0809fc76252f314bfb6084785db8588c235b8344a5087bcddc"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "script/module-architecture.json",
+      "before": {
+        "blob": "84e3431261893c4e0e31a32d607ae2b3b71b473c",
+        "mode": "100644",
+        "bytes": 31523,
+        "sha256": "7ae62917c79a63f241013351a04fbf19cc70abb93fc15c6b706ad8918b42f11d"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "script/module-registry.json",
+      "before": {
+        "blob": "dc115206e728c4f0e929cdf5f4913b56bcdb0615",
+        "mode": "100644",
+        "bytes": 3991,
+        "sha256": "28d8d032e091ccf348336c89fe8280f5e4cccd1c1ddaee54fbb785e8a828c9f4"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "before": {
+        "blob": "3f43a02a6399eb711423a4a28aa8c2261d929ff8",
+        "mode": "100644",
+        "bytes": 4627,
+        "sha256": "f143ca54ce810820db3599ee429fadf4cb3894d60a5910e0a885bffd5465d1c3"
+      },
+      "origin": "B218-authored-source"
+    },
+    {
+      "path": "turbo.json",
+      "before": {
+        "blob": "1db8163691fabbf6ebc171c0b5a154446bedb855",
+        "mode": "100644",
+        "bytes": 10115,
+        "sha256": "9cc9ffda3e9eb6f7ed6bb29bd2217831fc60ea616d78db8b2b2407d28bb36199"
+      },
+      "origin": "B218-authored-source"
+    }
+  ],
+  "renames": [
+    {
+      "from": "modules/specialists/backend/skills/backend-api/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/app-auth/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/app-auth/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/codec/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/codec/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/graphql/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/graphql/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/grpc/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/grpc/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/observability/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/observability/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/rest/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/rest/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/sse/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/sse/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/upload/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/upload/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/webhook/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/webhook/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-api/websocket/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-api/websocket/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-check/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-check/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-check/faults/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-check/faults/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-check/generated-inputs/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-check/generated-inputs/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-check/http-fixtures/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-check/http-fixtures/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-check/real-services/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-check/real-services/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/code/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/code/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/kube/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/kube/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/kube/controller-gen/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/kube/kopium/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/kube/kopium/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/kube/kubeconform/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/buf/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/buf/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/datamodel-codegen/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/kiota/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/kiota/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/modelina/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/modelina/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/ogen/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/ogen/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/orval/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/orval/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/schema/protoc-gen-es/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/datafusion-cli/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/gocqlx-schemagen/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/kysely-codegen/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/postgres-language-server/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/sqlc/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/sqlglot/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/sqlx/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-codegen/sql/squawk/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-codegen/sql/squawk/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-concurrency/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-concurrency/cancellation/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-concurrency/cancellation/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-concurrency/jobs/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-concurrency/jobs/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-concurrency/retries/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-concurrency/retries/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-concurrency/streams/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-concurrency/streams/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-data/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-data/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-data/migration-phase/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-data/migration-phase/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-data/query/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-data/query/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-data/transaction/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-data/transaction/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/feature/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/feature/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/migration/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/migration/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/optimization/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/optimization/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/refactor/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/refactor/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/references/continuity.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/references/continuity.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/repair/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/repair/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-implement/tests/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-implement/tests/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-refactor/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-refactor/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-refactor/scoped-transformation/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "modules/specialists/backend/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "to": "modules/backend-toolkit/skills/backend-refactor/syntax-vs-symbol/SKILL.md",
+      "class": "skill"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/buf.ts",
+      "to": "modules/backend-toolkit/src/packs/buf.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/controller-gen.ts",
+      "to": "modules/backend-toolkit/src/packs/controller-gen.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/datafusion-cli.ts",
+      "to": "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/datamodel-codegen.ts",
+      "to": "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/gocqlx-schemagen.ts",
+      "to": "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/kiota.ts",
+      "to": "modules/backend-toolkit/src/packs/kiota.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/kopium.ts",
+      "to": "modules/backend-toolkit/src/packs/kopium.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/kysely-codegen.ts",
+      "to": "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/modelina.ts",
+      "to": "modules/backend-toolkit/src/packs/modelina.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/ogen.ts",
+      "to": "modules/backend-toolkit/src/packs/ogen.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/openapi-generator.ts",
+      "to": "modules/backend-toolkit/src/packs/openapi-generator.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/orval.ts",
+      "to": "modules/backend-toolkit/src/packs/orval.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/postgres-language-server.ts",
+      "to": "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/protoc-gen-es.ts",
+      "to": "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/sqlc.ts",
+      "to": "modules/backend-toolkit/src/packs/sqlc.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/sqlglot.ts",
+      "to": "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/sqlx.ts",
+      "to": "modules/backend-toolkit/src/packs/sqlx.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/datamodel-codegen.wheels.ts",
+      "to": "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/kysely-codegen.package-lock.json",
+      "to": "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/modelina.package-lock.json",
+      "to": "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/orval.package-lock.json",
+      "to": "modules/backend-toolkit/src/packs/orval.package-lock.json",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/packs/protoc-gen-es.package-lock.json",
+      "to": "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json",
+      "class": "exclusive_pack"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/runtimes/java.ts",
+      "to": "modules/backend-toolkit/src/runtimes/java.ts",
+      "class": "exclusive_runtime"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/runtimes/python.ts",
+      "to": "modules/backend-toolkit/src/runtimes/python.ts",
+      "class": "exclusive_runtime"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/runtimes/rust.ts",
+      "to": "modules/backend-toolkit/src/runtimes/rust.ts",
+      "class": "exclusive_runtime"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/runtimes/node.ts",
+      "to": "packages/core/src/toolkit/runtimes/node.ts",
+      "class": "shared_runtime"
+    },
+    {
+      "from": "packages/core/src/backend-toolkit/runtimes/go.ts",
+      "to": "packages/core/src/toolkit/runtimes/go.ts",
+      "class": "shared_runtime"
+    },
+    {
+      "from": "packages/core/script/toolkit-pack.ts",
+      "to": "modules/backend-toolkit/script/toolkit-pack.ts",
+      "class": "producer"
+    },
+    {
+      "from": "packages/core/script/toolkit-floors.ts",
+      "to": "modules/backend-toolkit/script/toolkit-floors.ts",
+      "class": "producer"
+    }
+  ],
+  "resolver": {
+    "source": "packages/script/src/check-module-boundaries.ts",
+    "sha256": "aef636b7859c88cf4dbe1fe4ae99df90c39f4cb9e757b76f15a5fe017ab01951",
+    "bytes": 2010
+  },
+  "priorWitness": {
+    "commit": "689285c1ce96e341c78c38e933ef5dd05b83a924",
+    "path": ".github/workflows/modular-owner-structure.yml",
+    "workflowBlob": "7071c9aab61b1e01caba1932ece741e668c2bb9d",
+    "helperSha256": "a658a35d24e4aeee6dbd67173b25ef6836a949b992cdaff698fd4a650dbbdf9a"
+  },
+  "graphContract": {
+    "baseline": "Separate TEMP clone of P with precisely the 218 authored paths and six derived paths inverted to their real freeze preimages. It is a composed source inventory, not a product commit.",
+    "realFreeze": "Also bind and measure the real bee0 clone. All 119 inverse preimages must match its Git blobs/modes and physical hashes.",
+    "candidate": "Separate immutable clone of exact P; no mutation or index/ref change.",
+    "canonical": "Actual specifiersOf, loadWorkspace, resolveExport and byte-exact extracted resolveEdge; actual unchanged checker run/check.",
+    "expanded": "Separate conservative graph adds all conditional package imports/exports alternatives. It does not claim the canonical checker resolves those aliases.",
+    "projected": "Only declared rename correspondence normalizes node locations. Generated files remain distinct nodes and have an explicit source/provenance origin map; provenance is not treated as a runtime import.",
+    "cycles": "Compute physical SCCs before projection. Reject new or enlarged components after declared rename normalization, cycles involving new generated nodes, or any hidden physical cycle. Report value, type, combined and manifest graphs separately.",
+    "coreDirection": "No direct or transitive Core-to-product literal import or manifest dependency (including dev/test/type). Nonliteral existing limits are explicit and unchanged Core files are byte-bound."
+  },
+  "readerTerms": [
+    "backend-toolkit",
+    "BackendToolkit",
+    "specialists/backend",
+    "toolkit-pack",
+    "toolkit-floors",
+    "toolkit/packs/",
+    "toolkit/runtimes/",
+    "toolkit/manifest",
+    "ENTRY_SKILLS",
+    "skillSource",
+    "sharedSource",
+    "seat-skills",
+    "packagedSkills",
+    "toolkit-product"
+  ],
+  "negativeControls": [
+    "Core production value import of product file rejects canonical R1",
+    "Core production type import of product file rejects canonical R1",
+    "Core devDependency rejects manifest graph direction; do not claim canonical checker alone catches it",
+    "Product private Core backend-toolkit leaf rejects canonical R7",
+    "Each of eight approved public Core imports remains accepted",
+    "Generic test guard rejects CI absent and owner override absent; unchanged normal CI accepts"
+  ],
+  "execution": "NOT_RUN",
+  "referenceMutation": false,
+  "pins": [
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+      "bytes": 6508
+    },
+    {
+      "path": "modules/app-dock/package.json",
+      "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+      "sha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+      "bytes": 928,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+      "bytes": 1952,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "sha256": "ff6c1009f6d67d4b105c7b6ae98e370ba85d584fd368fbee5db4024d760e813a",
+      "bytes": 4720,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/backend-toolkit/package.json",
+      "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+      "sha256": "2e58fce331629d6ca34a59cccb38dd43c6d65f63bcc26e59628fc52b54796bb9",
+      "bytes": 630,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/capability-assets/package.json",
+      "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+      "sha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+      "bytes": 467,
+      "mode": "100644"
+    },
+    {
+      "path": "apps/cli/package.json",
+      "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "sha256": "76d52c9aa51bd0fc44ab27c49ea9561dfcab9147207155a3c0a72c8314008534",
+      "bytes": 1322,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/client/package.json",
+      "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+      "sha256": "ef573a29ebca082018b27e72dcaf96771daa9286d5ce8537b56d4f12126ab881",
+      "bytes": 1006,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/codemode/package.json",
+      "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "sha256": "7d1b00d175303fad8ce43c2b04fd5f85c98c54c3ac38c8c2a9de387db0250796",
+      "bytes": 686,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/continuity/package.json",
+      "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+      "sha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+      "bytes": 800,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/core/package.json",
+      "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+      "sha256": "0e0c50da63e16453a805943815bc80c7db6ba303b4b02ceb004b6ad77918195d",
+      "bytes": 39810,
+      "mode": "100644"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+      "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+      "bytes": 3724,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/package.json",
+      "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "sha256": "1777b6c8010392f7e964422a5bbbc1b1f86f59dfadfb9fd04f2a45d85ab36ea4",
+      "bytes": 791,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/package.json",
+      "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+      "sha256": "fa2b40749b2ade09c45ab27e426ea3cec6bbb9a38725b879ab7647f3ee5cc1eb",
+      "bytes": 1032,
+      "mode": "100644"
+    },
+    {
+      "path": "tooling/http-recorder/package.json",
+      "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "sha256": "913278b6857c59b808ccedae530e0179cbf9869f008abd6ef8272965da4bb7dc",
+      "bytes": 1536,
+      "mode": "100644"
+    },
+    {
+      "path": "tooling/httpapi-codegen/package.json",
+      "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+      "sha256": "10393b16720f339f8cebd5fc3667945605563dd9614cb892b587c1cfdb5fe199",
+      "bytes": 545,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/janitor/package.json",
+      "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+      "sha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+      "bytes": 598,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/llm/package.json",
+      "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "sha256": "364c1e8f8e65c8efe8cd858b20c8af3b5f2f5125c12840b0417fc47f3603a254",
+      "bytes": 2171,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/coordination/package.json",
+      "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "sha256": "f923fdd0660bfd3b4107c56dc1f3d3bc81398ffb2f352fb2306f3c4694604e42",
+      "bytes": 1965,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/maestro/arsenal/package.json",
+      "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+      "sha256": "e6bc13db55708f9fb306765490ece8bc35d5a212432eeeb3a57e927824998f1d",
+      "bytes": 681,
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/bindings/node/package.json",
+      "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+      "sha256": "d4843ccfff6a417c226b6c6a56da783c96be0efdc4846b953bdccb1094eefd59",
+      "bytes": 977,
+      "mode": "100644"
+    },
+    {
+      "path": "native/omni/campaign/package.json",
+      "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+      "sha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+      "bytes": 358,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/plugin/package.json",
+      "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "sha256": "d92a83145f3b57a3cf101267d6e45a96793c4cc0ab0d61552c2a9882d6b5c502",
+      "bytes": 1521,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+      "sha256": "d90987e0a8bb7c3c4f25edbaf9aee05f1d115cd2bdb0d70851d4432095886d81",
+      "bytes": 3951,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/rag-studio/package.json",
+      "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+      "sha256": "448e0e4c64e11ecfa4c62b01424f787ce26d5db4e6ed7b1b05f1337bd48e291d",
+      "bytes": 565,
+      "mode": "100644"
+    },
+    {
+      "path": "modules/relay/package.json",
+      "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+      "sha256": "2c170cfeb7ffe71122cbbfda05cee86f96fab903c5c00b7479e4cd9adbf7a6c8",
+      "bytes": 1586,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/schema/package.json",
+      "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+      "sha256": "08ec98cc44da4c884d4a20a806dcc4b396fec6e97f1fd28c37557fc4b2af8c80",
+      "bytes": 6860,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/sdk-next/package.json",
+      "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+      "sha256": "abcd041f5e0e271cde8f11debbd7bbe214a627474423e0c65fe2d3bce5196931",
+      "bytes": 677,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/package.json",
+      "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+      "sha256": "9cab09f81cd018f20753a4383ea591c7f22ce1171a66c43c8a0a99661b062faf",
+      "bytes": 2010,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/server/package.json",
+      "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+      "sha256": "db55eb2162ae0eaf332617f8b94a940f4bd4be39fb0e377cf52b634b9aa5ddbb",
+      "bytes": 2550,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+      "sha256": "355f9d9ffb4c6cc9fd3fa3e6bda98051c7dd47c5064e9125d1846979ca45cdbf",
+      "bytes": 3867,
+      "mode": "100644"
+    },
+    {
+      "path": "apps/storybook/package.json",
+      "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+      "sha256": "21416fd86cda9dd11c4f8e96ce9484d254b9add394b99730f9be1dad8325f537",
+      "bytes": 955,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/tui/package.json",
+      "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+      "sha256": "d48cb7e9b8b40f7910e4abb62175ac425767b76f891fbd44b067fee0b0594f74",
+      "bytes": 2766,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/ui/package.json",
+      "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+      "sha256": "109d0dedace83e627bd09c1d21b158fa035f635084d007eaae21f7abe68c6fed",
+      "bytes": 10370,
+      "mode": "100644"
+    },
+    {
+      "path": "apps/web/package.json",
+      "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+      "sha256": "9600ebcb94c013599fd8264e213dc53c05bb08bdef1c0d1dee275abcefdfcc38",
+      "bytes": 575,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/src/module-architecture.ts",
+      "mode": "100644",
+      "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+      "sha256": "d27fd6543210db96a098e932fa3875242745ec6508160886b7b04d42550e683c",
+      "bytes": 24696
+    },
+    {
+      "path": "packages/script/src/check-module-dependencies.ts",
+      "mode": "100644",
+      "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+      "sha256": "a6bfdeb833c7581c5688e388a16074a07f29772a01246a4afc0bd9981971af81",
+      "bytes": 6500
+    },
+    {
+      "path": "packages/script/src/check-module-boundaries.ts",
+      "mode": "100644",
+      "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+      "sha256": "495f8f02eae01b31657df40dda22b0282c596fc3a021bc821496ad64bd320e59",
+      "bytes": 37501
+    },
+    {
+      "path": "script/module-architecture.json",
+      "mode": "100644",
+      "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+      "sha256": "21ab9b3394e1f447fe502f0b44df662f74064a65655c599199303ffb4006b10d",
+      "bytes": 34483
+    },
+    {
+      "path": "script/module-registry.json",
+      "mode": "100644",
+      "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+      "sha256": "06a9657308f14ae2cca4bd7a07aeefacbfb54ede4dcf62d4a3220fafe83d8634",
+      "bytes": 4129
+    },
+    {
+      "path": "script/check-module-dependencies.ts",
+      "mode": "100644",
+      "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+      "sha256": "3894d9c92b32e49b5732c6d40943a7f04f821056dc453baf8de382e943d89849",
+      "bytes": 68
+    },
+    {
+      "path": "script/check-module-boundaries.ts",
+      "mode": "100644",
+      "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+      "sha256": "9c84bd435f99fc0b3b17e0b52bf39767b53aaac15918541518d29f8bc675a23f",
+      "bytes": 442
+    },
+    {
+      "path": "script/boundary-ledger.json",
+      "mode": "100644",
+      "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+      "sha256": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+      "bytes": 20
+    },
+    {
+      "path": "script/guards/run.ts",
+      "mode": "100644",
+      "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "sha256": "2dfe91f11b237588f8f07e6119ab7ed28d3b6f524060519734517ce5d2bf83c7",
+      "bytes": 11882
+    },
+    {
+      "path": "packages/script/src/check-module-admission.ts",
+      "mode": "100644",
+      "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+      "sha256": "0e8ca507a5504306c13f3528181c09480058a1ca88d833421bc58f1b99a289b6",
+      "bytes": 4492
+    },
+    {
+      "path": "script/guards/engine.ts",
+      "mode": "100644",
+      "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "sha256": "6f16d7b83c63f590569815e5bbb26488be3dd31063788af4488e0680fb720fe1",
+      "bytes": 5573
+    },
+    {
+      "path": "modules/backend-toolkit/src/runtimes/index.ts",
+      "mode": "100644",
+      "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+      "sha256": "38dacd888cd4e4622e7ea958cfcdfb145e02a74e6ab01c72bb400d29bf6886aa",
+      "bytes": 342
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/manifest.ts",
+      "mode": "100644",
+      "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+      "sha256": "cf0aaa909bbcdee98b4c622adb6c5dded83d1ca93087df3c3e46f2a4dc7d3c39",
+      "bytes": 733
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "mode": "100644",
+      "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+      "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+      "bytes": 145
+    },
+    {
+      "path": "packages/script/src/test-guard.ts",
+      "mode": "100644",
+      "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+      "sha256": "9028f435539512533da5abaf84fc561d2699ee15602c05b81b1394d3915e5057",
+      "bytes": 1018
+    },
+    {
+      "path": "modules/backend-toolkit/bunfig.toml",
+      "mode": "100644",
+      "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+      "sha256": "cfbb14aa43fa408db05e4bda613da36ef12936a0a31ad128cb37a00591630fcc",
+      "bytes": 106
+    },
+    {
+      "path": "script/guards/diff.ts",
+      "mode": "100644",
+      "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "sha256": "a783cf3a5dbf7527bd240b4cc147dd7e2fe9acae73428a1e70d6493dde8c419e",
+      "bytes": 7910
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "mode": "100644",
+      "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "sha256": "c6ba73a0b756703abc6bf54dd2736e74e0cc0b9778d928552d0e4ee4a1545f6b",
+      "bytes": 17225
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+      "mode": "100644",
+      "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+      "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+      "bytes": 11748
+    },
+    {
+      "path": "modules/backend-toolkit/src/manifest.ts",
+      "mode": "100644",
+      "blob": "b466d405904512c788f0cde9040922220718902f",
+      "sha256": "7b43b261bab99913b42fa17267cbee2f1c13dbe38f63e7dacf610cbd8a748995",
+      "bytes": 355
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "mode": "100644",
+      "blob": "49807e5ea27aafeba410f3a839f8899ad7c44bd1",
+      "sha256": "5f2762e932308c74edf8b43667f947079854767670146fe9513481081c1314ac",
+      "bytes": 46924
+    },
+    {
+      "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+      "mode": "100644",
+      "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+      "sha256": "9f1a33f197a60fb853704ffe82e35d925d91030d5c1ac6900155a2dbdf860463",
+      "bytes": 11247
+    },
+    {
+      "path": "script/guards/rule.ts",
+      "mode": "100644",
+      "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "sha256": "707473799508f7f8959ac6c0b8804e49ccdc2f1b64b11d8354beb4d62c343949",
+      "bytes": 10290
+    },
+    {
+      "path": "modules/backend-toolkit/src/catalog.ts",
+      "mode": "100644",
+      "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+      "sha256": "9e23428e1b37dc0b5507b20bd29054596cf257876b7468c40f107c16357244d6",
+      "bytes": 1990
+    },
+    {
+      "path": "packages/core/generated/backend-toolkit/defaults.ts",
+      "mode": "100644",
+      "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+      "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+      "bytes": 430789
+    },
+    {
+      "path": "modules/backend-toolkit/script/projection.ts",
+      "mode": "100644",
+      "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+      "sha256": "5a9d4b2c20b907c55c9701bd1b443ec0302daad45531fcf1c70d4d06e606aa0d",
+      "bytes": 7508
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/project-version.ts",
+      "mode": "100644",
+      "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+      "sha256": "2d7dcd920cb3733c0bcff72c2cf30c710fe7c49306349c8cf148b58e2cb306a6",
+      "bytes": 11946
+    },
+    {
+      "path": "modules/backend-toolkit/script/generate.ts",
+      "mode": "100644",
+      "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+      "bytes": 22596
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+      "bytes": 498182,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+      "mode": "100644",
+      "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+      "sha256": "ae33ff456d00610709dc86aec5e044523fe53f4eefed1c94b58982d0513f7e7a",
+      "bytes": 362235
+    }
+  ],
+  "guardScope": {
+    "execution": "actual generic preload selected by real owner bunfig/resolver",
+    "normal": "inherited CI environment",
+    "negative": "Remove only CI and the owner-local override in the fresh child; never inject a scope or token."
+  },
+  "sourceOrigins": {
+    "packages/core/generated/backend-toolkit/defaults.ts": {
+      "data": [
+        "modules/backend-toolkit/src/catalog.ts",
+        "modules/backend-toolkit/src/runtimes/index.ts",
+        "modules/backend-toolkit/src/packs/buf.ts",
+        "modules/backend-toolkit/src/packs/controller-gen.ts",
+        "modules/backend-toolkit/src/packs/datafusion-cli.ts",
+        "modules/backend-toolkit/src/packs/datamodel-codegen.ts",
+        "modules/backend-toolkit/src/packs/gocqlx-schemagen.ts",
+        "modules/backend-toolkit/src/packs/kiota.ts",
+        "modules/backend-toolkit/src/packs/kopium.ts",
+        "modules/backend-toolkit/src/packs/kysely-codegen.ts",
+        "modules/backend-toolkit/src/packs/modelina.ts",
+        "modules/backend-toolkit/src/packs/ogen.ts",
+        "modules/backend-toolkit/src/packs/openapi-generator.ts",
+        "modules/backend-toolkit/src/packs/orval.ts",
+        "modules/backend-toolkit/src/packs/postgres-language-server.ts",
+        "modules/backend-toolkit/src/packs/protoc-gen-es.ts",
+        "modules/backend-toolkit/src/packs/sqlc.ts",
+        "modules/backend-toolkit/src/packs/sqlglot.ts",
+        "modules/backend-toolkit/src/packs/sqlx.ts",
+        "modules/backend-toolkit/src/runtimes/java.ts",
+        "modules/backend-toolkit/src/runtimes/python.ts",
+        "modules/backend-toolkit/src/runtimes/rust.ts",
+        "modules/backend-toolkit/src/packs/datamodel-codegen.wheels.ts",
+        "modules/backend-toolkit/src/packs/kysely-codegen.package-lock.json",
+        "modules/backend-toolkit/src/packs/modelina.package-lock.json",
+        "modules/backend-toolkit/src/packs/orval.package-lock.json",
+        "modules/backend-toolkit/src/packs/protoc-gen-es.package-lock.json"
+      ],
+      "sharedIdentity": [
+        "packages/core/src/toolkit/packs/actionlint.ts",
+        "packages/core/src/toolkit/packs/ast-grep.ts",
+        "packages/core/src/toolkit/packs/gitleaks.ts",
+        "packages/core/src/toolkit/packs/kubeconform.ts",
+        "packages/core/src/toolkit/packs/squawk.ts",
+        "packages/core/src/toolkit/runtimes/node.ts",
+        "packages/core/src/toolkit/runtimes/go.ts"
+      ],
+      "skillEntries": [
+        "modules/backend-toolkit/skills/backend-api/SKILL.md",
+        "modules/backend-toolkit/skills/backend-check/SKILL.md",
+        "modules/backend-toolkit/skills/backend-codegen/SKILL.md",
+        "modules/backend-toolkit/skills/backend-concurrency/SKILL.md",
+        "modules/backend-toolkit/skills/backend-data/SKILL.md",
+        "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+        "modules/backend-toolkit/skills/backend-refactor/SKILL.md"
+      ]
+    },
+    "packages/core/generated/backend-toolkit/compatibility.ts": {
+      "data": [
+        "modules/backend-toolkit/src/compatibility/cassandra.ts"
+      ]
+    },
+    "packages/core/src/backend-toolkit/entry-skills.gen.ts": {
+      "facadeOf": "packages/core/generated/backend-toolkit/defaults.ts"
+    },
+    "packages/core/generated/backend-toolkit/provenance.json": {
+      "metadataOnly": true,
+      "producer": "modules/backend-toolkit/script/generate.ts"
+    }
+  },
+  "worker": {
+    "file": "toolkit-product-b9-worker.mjs",
+    "sha256": "ffe57868a7b3505e1e4f52e6bbdb709d85a2936664928684ce10580c8f63ddce",
+    "bytes": 18288
+  },
+  "limits": {
+    "commandMs": 180000,
+    "measurementMs": 240000,
+    "totalMs": 1800000,
+    "workerResultBytes": 134217728
+  },
+  "qualificationPaths": [
+    ".github/workflows/modular-toolkit-controls.yml"
+  ],
+  "qualificationBranch": "modular-toolkit-controls",
+  "currentReadySourceReportedByRoot": {
+    "commit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "sourceInputDigest": "6957c60babad8ddecf2365f301ba3fb527d26502fe64f0472e7a6f0a87f24863",
+    "note": "Not yet used as a runtime binding; re-read changed source pins after independent source review."
+  },
+  "sourceApproval": "PENDING_INDEPENDENT_REVIEW",
+  "requiredCases": 24
+}

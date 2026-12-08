@@ -1,0 +1,243 @@
+{
+  "format": 1,
+  "kind": "B9 bounded source correction before final binding",
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "prior": {
+    "commit": "b667af8ab03ae4bd2762f420897be79afd06dc13",
+    "mainBlob": "48ddc0c367ec737c29a8b4ce6a8627fda13d020a",
+    "sha256": "9b4a893b720eec17e6933cedcfaa2a67ac453d0af134418fbcf837d3db839617",
+    "bytes": 61326,
+    "configBlob": "7ec39fc9cef109c505e2e076fcd98db3357655fb"
+  },
+  "after": {
+    "mainBlob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+    "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+    "bytes": 67596,
+    "configBlob": "18c2b0f3f2a3ce0b22d95dbc11bd105970f5f3a8",
+    "configSha256": "b1adca9296c199ef62772c4cb2321691c83790dbd926f3b8045bd5c25c34e856"
+  },
+  "edits": [
+    {
+      "id": "exact-scoped-allowlist-and-components-alias",
+      "before": "const sorted = (values) => [...new Set(values)].sort()\n",
+      "after": "const sorted = (values) => [...new Set(values)].sort()\nconst ordered = sorted\nconst SCOPED_CASES = Object.freeze([\n  \"source-admission\",\n  \"frozen-preimage-and-composed-baseline\",\n  \"generated-source-provenance\",\n  \"composed-baseline-boundary\",\n  \"composed-baseline-graph\",\n  \"real-freeze-graph\",\n  \"candidate-physical-and-projected-graph\",\n  \"self-edge-comparator-controls\",\n  \"reject-core-value-product\",\n  \"reject-core-type-product\",\n  \"reject-core-dev-product\",\n  \"reject-product-private-core\",\n  \"accept-public-core-1\",\n  \"accept-public-core-2\",\n  \"accept-public-core-3\",\n  \"accept-public-core-4\",\n  \"accept-public-core-5\",\n  \"accept-public-core-6\",\n  \"accept-public-core-7\",\n  \"accept-public-core-8\",\n  \"generic-guard-real-admission\",\n  \"whole-tracked-reader-inventory\"\n])\nconst REQUIRED_CASES = Object.freeze([...SCOPED_CASES, \"canonical-boundaries-and-guards\", \"final-clean-candidate-verification\"])\n"
+    },
+    {
+      "id": "byte-identical-scc-engine",
+      "before": "function components(nodes, edges) {\n  const all = new Set(nodes)\n  const next = new Map()\n  const back = new Map()\n  for (const [from, to] of edges) {\n    all.add(from); all.add(to)\n    if (!next.has(from)) next.set(from, new Set())\n    if (!back.has(to)) back.set(to, new Set())\n    next.get(from).add(to); back.get(to).add(from)\n  }\n  // Iterative Kosaraju avoids call-stack limits on the actual whole-source graph.\n  const seen = new Set(), finish = []\n  for (const start of [...all].sort()) {\n    if (seen.has(start)) continue\n    seen.add(start)\n    const stack = [{ node: start, children: [...(next.get(start) ?? [])].sort(), at: 0 }]\n    while (stack.length) {\n      const frame = stack[stack.length - 1]\n      if (frame.at === frame.children.length) { finish.push(frame.node); stack.pop(); continue }\n      const target = frame.children[frame.at++]\n      if (!seen.has(target)) {\n        seen.add(target)\n        stack.push({ node: target, children: [...(next.get(target) ?? [])].sort(), at: 0 })\n      }\n    }\n  }\n  const assigned = new Set(), groups = []\n  for (const start of finish.reverse()) {\n    if (assigned.has(start)) continue\n    const group = [], stack = [start]\n    assigned.add(start)\n    while (stack.length) {\n      const node = stack.pop(); group.push(node)\n      for (const target of back.get(node) ?? []) if (!assigned.has(target)) { assigned.add(target); stack.push(target) }\n    }\n    groups.push(group.sort())\n  }\n  const cycles = groups.filter((group) => group.length > 1).sort((a, b) => a.join(\"\\0\").localeCompare(b.join(\"\\0\")))\n  return { nodes: all.size, edges: sorted(edges.map(([a, b]) => JSON.stringify([a, b]))).length,\n    cycles, selfEdges: sorted(edges.filter(([a, b]) => a === b).map(([a]) => a)) }\n}\n",
+      "after": "function components(nodes, edges) {\n  const all = new Set(nodes)\n  const next = new Map()\n  const back = new Map()\n  for (const [from, to] of edges) {\n    all.add(from); all.add(to)\n    if (!next.has(from)) next.set(from, new Set())\n    if (!back.has(to)) back.set(to, new Set())\n    next.get(from).add(to); back.get(to).add(from)\n  }\n  // Iterative Kosaraju avoids call-stack limits on the actual whole-source graph.\n  const seen = new Set(), finish = []\n  for (const start of [...all].sort()) {\n    if (seen.has(start)) continue\n    seen.add(start)\n    const stack = [{ node: start, children: [...(next.get(start) ?? [])].sort(), at: 0 }]\n    while (stack.length) {\n      const frame = stack[stack.length - 1]\n      if (frame.at === frame.children.length) { finish.push(frame.node); stack.pop(); continue }\n      const target = frame.children[frame.at++]\n      if (!seen.has(target)) {\n        seen.add(target)\n        stack.push({ node: target, children: [...(next.get(target) ?? [])].sort(), at: 0 })\n      }\n    }\n  }\n  const assigned = new Set(), groups = []\n  for (const start of finish.reverse()) {\n    if (assigned.has(start)) continue\n    const group = [], stack = [start]\n    assigned.add(start)\n    while (stack.length) {\n      const node = stack.pop(); group.push(node)\n      for (const target of back.get(node) ?? []) if (!assigned.has(target)) { assigned.add(target); stack.push(target) }\n    }\n    groups.push(group.sort())\n  }\n  const cycles = groups.filter((group) => group.length > 1).sort((a, b) => a.join(\"\\0\").localeCompare(b.join(\"\\0\")))\n  return { nodes: all.size, edges: ordered(edges.map(([a, b]) => JSON.stringify([a, b]))).length,\n    cycles, selfEdges: ordered(edges.filter(([a, b]) => a === b).map(([a]) => a)) }\n}\n"
+    },
+    {
+      "id": "self-edge-comparison-and-counts",
+      "before": "    checks.push({ graph: name, beforeCycles: prior.cycles.length, afterCycles: current.cycles.length, noNewOrEnlargedScc: true })",
+      "after": "    const priorSelfEdges = new Set(prior.selfEdges)\n    for (const node of current.selfEdges)\n      assert(priorSelfEdges.has(normalize(node)), \"New self-edge in \" + name + \": \" + normalize(node))\n    checks.push({ graph: name, beforeCycles: prior.cycles.length, afterCycles: current.cycles.length,\n      beforeSelfEdges: prior.selfEdges.length, afterSelfEdges: current.selfEdges.length,\n      noNewOrEnlargedScc: true, noNewSelfEdge: true })"
+    },
+    {
+      "id": "generated-self-edge-before-projection",
+      "before": "      // Preserve and check physical SCC membership before constructing any projected graph.\n      for (const cycle of rawAfter.cycles) {",
+      "after": "      // Preserve and check physical SCC membership before constructing any projected graph.\n      for (const file of rawAfter.selfEdges)\n        assert(!generated.has(file), \"Physical generated-source self-edge: \" + kind + \".\" + graph + \": \" + file)\n      for (const cycle of rawAfter.cycles) {"
+    },
+    {
+      "id": "pure-comparator-control-body",
+      "before": "\nfunction provenanceCheck(root, candidateRows, config) {",
+      "after": "\nfunction selfEdgeComparatorControls() {\n  // These are isolated comparator inputs, not product graphs or product mutation fixtures.\n  const measurement = (files, pairs, packagePairs = []) => {\n    const edges = pairs.map(([file, target]) => ({ file, target, syntax: \"import\", typeOnly: false }))\n    const file = {\n      value: components(files, pairs), type: components(files, []),\n      combined: components(files, pairs), allLiteral: components(files, pairs)\n    }\n    const packages = components([\"owner\"], packagePairs)\n    const graphs = { file, package: { value: packages, dependencies: packages }, direction: { rejected: false } }\n    return { sources: files.map((path) => ({ path, sha256: \"isolated-comparator-input\" })), edges,\n      expandedEdges: edges, primary: graphs, conservative: graphs, indeterminate: [] }\n  }\n  const config = { renames: [], sourceOrigins: {} }, results = []\n  const accepted = (name, before, after, rules = config) => {\n    const result = compareGraphs(before, after, rules)\n    assert(result.status === \"PASS\" && result.checks.every((item) => item.noNewSelfEdge === true), \"Comparator positive was incomplete\")\n    results.push({ name, expected: \"ACCEPT\", observed: \"ACCEPT\", checks: result.checks.length })\n  }\n  const rejected = (name, before, after, message, rules = config) => {\n    let observed = null\n    try { compareGraphs(before, after, rules) } catch (error) { observed = String(error?.message ?? error) }\n    assert(observed !== null && observed.startsWith(message), \"Comparator negative did not reject for the expected reason: \" + name)\n    results.push({ name, expected: \"REJECT\", observed: \"REJECT\", message: observed })\n  }\n  const prior = measurement([\"prior.ts\"], [[\"prior.ts\", \"prior.ts\"]])\n  accepted(\"unchanged-file-self-edge\", prior, prior)\n  accepted(\"bijective-rename-self-edge\", prior, measurement([\"renamed.ts\"], [[\"renamed.ts\", \"renamed.ts\"]]),\n    { renames: [{ from: \"prior.ts\", to: \"renamed.ts\" }], sourceOrigins: {} })\n  rejected(\"new-file-self-edge\", measurement([\"prior.ts\"], []), prior, \"New self-edge in primary.file.value:\")\n  const generated = measurement([\"generated.ts\"], [[\"generated.ts\", \"generated.ts\"]])\n  rejected(\"generated-physical-self-edge-even-if-baseline-contained-it\", generated, generated,\n    \"Physical generated-source self-edge: primary.value:\", { renames: [], sourceOrigins: { \"generated.ts\": {} } })\n  const packageBefore = measurement([\"prior.ts\"], [], [[\"owner\", \"owner\"]])\n  accepted(\"unchanged-package-self-edge\", packageBefore, packageBefore)\n  rejected(\"new-package-self-edge\", measurement([\"prior.ts\"], []), packageBefore, \"New self-edge in primary.package.value:\")\n  return { scope: \"Pure comparator controls only; these are not product measurements.\", controls: results,\n    productFilesReadOrWritten: false, actualComparatorInvoked: \"compareGraphs\", generatedRejectedBeforeProjection: true }\n}\nfunction provenanceCheck(root, candidateRows, config) {"
+    },
+    {
+      "id": "closed-case-population-admission",
+      "before": "  const cases = [], summary = { format: 1, status: \"RUNNING\", source: expectedCommit, tree: expectedTree, freeze, base: CONFIG.expectedBase, cases }\n",
+      "after": "  assert(CONFIG.requiredCases === 24 && REQUIRED_CASES.length === 24 && SCOPED_CASES.length === 22, \"B9 case allowlist differs\")\n  const cases = [], summary = { format: 1, status: \"RUNNING\", source: expectedCommit, tree: expectedTree, freeze, base: CONFIG.expectedBase, cases }\n"
+    },
+    {
+      "id": "closed-case-order",
+      "before": "  const record = async (name, run) => {\n    assert(Date.now() - begun < CONFIG.limits.totalMs, \"B9 overall deadline exceeded\")",
+      "after": "  const record = async (name, run) => {\n    assert(REQUIRED_CASES[cases.length] === name, \"B9 case is duplicated, omitted or outside the exact allowlist: \" + name)\n    assert(Date.now() - begun < CONFIG.limits.totalMs, \"B9 overall deadline exceeded\")"
+    },
+    {
+      "id": "remove-early-full-gate",
+      "before": "    await record(\"canonical-boundaries-and-guards\", async () => {\n      const result = await worker(root, evidence, candidate.path, resolver, { mode: \"gate\", base: CONFIG.expectedBase, guard: true }, \"candidate-canonical-gates\")\n      assert(result.boundary.code === 0, \"Canonical boundary gate rejected clean P\")\n      assert(result.guard.code === 0 && result.guard.report.bootstrap === false && result.guard.report.rules > 0, \"Canonical guard gate rejected clean P\")\n      assert(result.guard.report.base === CONFIG.expectedBase, \"Canonical guards did not read the bound base\")\n      const rules = tree(root, CONFIG.expectedBase, evidence).filter((item) => item.path.startsWith(\"script/guards/\") && (item.path.endsWith(\".toml\") || item.path.endsWith(\".ts\")))\n      writeJson(path.join(evidence, \"guard-base-inputs.json\"), { base: CONFIG.expectedBase, inputs: rules }, true)\n      return { boundary: result.boundary, guard: result.guard, baseRuleFiles: rules.length, noRelaxingFlags: true }\n    })\n",
+      "after": "",
+      "inverseInsertionBefore": "    await record(\"composed-baseline-boundary\""
+    },
+    {
+      "id": "pure-control-case",
+      "before": "    const checkBaseline = await worker(root, evidence, controls.path, resolver, { mode: \"check\" }, \"controls-baseline-check\")",
+      "after": "    await record(\"self-edge-comparator-controls\", async () => selfEdgeComparatorControls())\n\n    const checkBaseline = await worker(root, evidence, controls.path, resolver, { mode: \"check\" }, \"controls-baseline-check\")"
+    },
+    {
+      "id": "move-unchanged-full-gate-after-inventory",
+      "before": "    await record(\"final-clean-candidate-verification\", async () => {",
+      "after": "    await record(\"canonical-boundaries-and-guards\", async () => {\n      const result = await worker(root, evidence, candidate.path, resolver, { mode: \"gate\", base: CONFIG.expectedBase, guard: true }, \"candidate-canonical-gates\")\n      assert(result.boundary.code === 0, \"Canonical boundary gate rejected clean P\")\n      assert(result.guard.code === 0 && result.guard.report.bootstrap === false && result.guard.report.rules > 0, \"Canonical guard gate rejected clean P\")\n      assert(result.guard.report.base === CONFIG.expectedBase, \"Canonical guards did not read the bound base\")\n      const rules = tree(root, CONFIG.expectedBase, evidence).filter((item) => item.path.startsWith(\"script/guards/\") && (item.path.endsWith(\".toml\") || item.path.endsWith(\".ts\")))\n      writeJson(path.join(evidence, \"guard-base-inputs.json\"), { base: CONFIG.expectedBase, inputs: rules }, true)\n      return { boundary: result.boundary, guard: result.guard, baseRuleFiles: rules.length, noRelaxingFlags: true }\n    })\n    await record(\"final-clean-candidate-verification\", async () => {"
+    },
+    {
+      "id": "full-case-completeness-24",
+      "before": "    if (!failure && (cases.length !== 23 || cases.some((item) => item.status !== \"PASS\") || restoration?.status !== \"RESTORED_AND_VERIFIED\")) {",
+      "after": "    if (!failure && (!equal(cases.map((item) => item.name), REQUIRED_CASES) || cases.some((item) => item.status !== \"PASS\") || restoration?.status !== \"RESTORED_AND_VERIFIED\")) {"
+    },
+    {
+      "id": "separate-scoped-evidence-from-full-gate",
+      "before": "    const first = fs.existsSync(path.join(evidence, \"first-failure.json\")) ? JSON.parse(fs.readFileSync(path.join(evidence, \"first-failure.json\"), \"utf8\")) : null\n    summary.status = failure || first ? \"FAIL\" : \"PASS\"",
+      "after": "    const gateCase = cases.find((item) => item.name === \"canonical-boundaries-and-guards\")\n    let gateResult = null\n    const gateReceipt = path.join(evidence, \"candidate-canonical-gates.json\")\n    try { if (fs.existsSync(gateReceipt)) gateResult = JSON.parse(fs.readFileSync(gateReceipt, \"utf8\")) }\n    catch (error) { failure ??= error; remember(evidence, error, \"full-gate-receipt\") }\n    const scopedCases = cases.filter((item) => SCOPED_CASES.includes(item.name))\n    const scopedComplete = equal(scopedCases.map((item) => item.name), SCOPED_CASES) &&\n      equal(cases.map((item) => item.name), REQUIRED_CASES.slice(0, cases.length)) &&\n      scopedCases.every((item) => item.status === \"PASS\") &&\n      restoration?.status === \"RESTORED_AND_VERIFIED\" &&\n      json(process.env) === inheritedEnvironment && Date.now() - begun < CONFIG.limits.totalMs\n    summary.scopedEvidence = {\n      status: scopedComplete ? \"COLLECTED_AND_RESTORED\" : \"INCOMPLETE_OR_FAILED\",\n      allowlist: SCOPED_CASES, requiredCount: 22, observedCount: scopedCases.length,\n      cases: scopedCases.map(({ name, status }) => ({ name, status })),\n      completeRestorationRequired: true, restorationStatus: restoration?.status ?? \"NOT_RESTORED\",\n      meaning: \"Only this exact graph, control and reader evidence population was collected; this is not integral B9 approval.\"\n    }\n    summary.fullGate = {\n      status: gateCase?.status ?? \"NOT_RUN\", receipt: \"candidate-canonical-gates.json\",\n      boundary: gateResult?.boundary ?? null, guard: gateResult?.guard ?? null,\n      requiredForIntegralB9: true, approvalsInjectedByHelper: false,\n      error: gateCase?.error ?? null\n    }\n    const first = fs.existsSync(path.join(evidence, \"first-failure.json\")) ? JSON.parse(fs.readFileSync(path.join(evidence, \"first-failure.json\"), \"utf8\")) : null\n    summary.status = failure || first ? \"FAIL\" : \"PASS\""
+    }
+  ],
+  "configDelta": {
+    "key": "requiredCases",
+    "before": 23,
+    "after": 24
+  },
+  "completeInverseExact": true,
+  "gateByteExactAfterMove": true,
+  "workerByteExact": true,
+  "resolverByteExact": true,
+  "scopedEvidence": {
+    "allowlist": [
+      "source-admission",
+      "frozen-preimage-and-composed-baseline",
+      "generated-source-provenance",
+      "composed-baseline-boundary",
+      "composed-baseline-graph",
+      "real-freeze-graph",
+      "candidate-physical-and-projected-graph",
+      "self-edge-comparator-controls",
+      "reject-core-value-product",
+      "reject-core-type-product",
+      "reject-core-dev-product",
+      "reject-product-private-core",
+      "accept-public-core-1",
+      "accept-public-core-2",
+      "accept-public-core-3",
+      "accept-public-core-4",
+      "accept-public-core-5",
+      "accept-public-core-6",
+      "accept-public-core-7",
+      "accept-public-core-8",
+      "generic-guard-real-admission",
+      "whole-tracked-reader-inventory"
+    ],
+    "count": 22,
+    "requiresAllCasesPass": true,
+    "requiresCompleteRestoration": true,
+    "integralB9Approval": false
+  },
+  "fullGate": {
+    "required": true,
+    "unapprovedFindingsRemainFailures": true,
+    "approvalValuesNotInjected": true,
+    "summaryAndExitRemainFailed": true
+  },
+  "staticChecks": [
+    {
+      "name": "main and worker SCC engine body byte-identical",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "same unchanged full gate body appears exactly once",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "full gate after full tracked inventory",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "full gate before final clean candidate case",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "immutable final clean verification block unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "mandatory independent restore export body unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "first failure recorder unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "worker remains unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "resolver remains unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "config inverse is only 23 to 24 count",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "all source pins unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "all rebind placeholders retained",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "deadlines unchanged",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "exact distinct scoped allowlist has 22 cases",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "complete case population has 24 exact names",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "record enforces exact ordered case names",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "scoped status requires ordered population and all PASS",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "scoped status requires restoration, unchanged env and deadline",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "scoped receipt explicitly excludes integral closure",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "summary and exit remain failed with any first failure",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "full gate retains actual boundary and guard report",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "generated self-edge checked before physical projection",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "self-edge comparator applies every file and package graph",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "pure comparator control added once",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "pure comparator assertions not executed locally",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "no raw private control identifier added",
+      "status": "PASS_STATIC"
+    },
+    {
+      "name": "full main inverse restores reviewed prior source",
+      "status": "PASS_STATIC"
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "sourceBinding": "PENDING_FINAL_REBIND",
+  "localProductExecution": false,
+  "referenceMutation": false,
+  "dispatch": false
+}

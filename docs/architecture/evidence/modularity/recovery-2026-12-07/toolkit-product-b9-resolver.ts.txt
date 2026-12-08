@@ -1,0 +1,23 @@
+function resolveEdge(workspace: Workspace, files: Set<string>, from: Member, file: string, item: { specifier: string; kind: string; typeOnly: boolean }): Edge {
+  const edge = { file, specifier: item.specifier, kind: item.kind, syntax: item.kind, typeOnly: item.typeOnly, from }
+  const stem = (target: string) => {
+    // A `.js` written for an ESM build names its `.ts` source.
+    const source = target.replace(/\.([cm]?)js(x?)$/, ".$1ts$2")
+    const resolved = [target, `${target}.ts`, `${target}.tsx`, `${target}/index.ts`, `${target}/index.tsx`, source, source.replace(/\.ts$/, ".tsx")].find((candidate) => files.has(candidate)) ?? target
+    return { ...edge, to: workspace.memberOf(resolved), target: resolved }
+  }
+  if (item.specifier.startsWith(".") || item.specifier.startsWith("/"))
+    return stem(path.posix.normalize(path.posix.join(path.posix.dirname(file), item.specifier)))
+  const alias = Object.entries(from.spec.aliases ?? {}).find(([prefix]) => item.specifier.startsWith(prefix))
+  if (alias) return stem(`${from.path}/${alias[1]}${item.specifier.slice(alias[0].length)}`)
+  const name = item.specifier.startsWith("@") ? item.specifier.split("/").slice(0, 2).join("/") : (item.specifier.split("/")[0] ?? item.specifier)
+  const to = workspace.members.find((member) => member.name === name)
+  if (!to) {
+    const vendored = workspace.architecture.legacy.find((entry) => entry.specifier === name && !workspace.members.some((member) => member.name === name))
+    return { ...edge, kind: vendored ? "vendored" : "npm", vendored: vendored?.specifier }
+  }
+  const subpath = item.specifier === name ? "." : `./${item.specifier.slice(name.length + 1)}`
+  if (to.manifest.exports === undefined) return { ...stem(path.posix.join(to.path, subpath === "." ? (to.manifest.main ?? "index.js") : subpath)), to, kind: "workspace" }
+  const hit = resolveExport(to.manifest.exports, subpath)
+  return { ...edge, kind: "workspace", to, target: hit ? path.posix.join(to.path, hit.target) : undefined }
+}

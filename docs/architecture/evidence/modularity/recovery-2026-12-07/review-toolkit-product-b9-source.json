@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "status": "SOURCE_APPROVED_BINDING_AND_WRAPPER_PENDING_RUNTIME_NOT_RUN",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "subject": {
+    "commit": "7086dfb8061a19888843e23bc43978221eb587b1",
+    "tree": "538b412b88fa31f97b6159d1cd7c920f50725e05",
+    "parent": "b667af8ab03ae4bd2762f420897be79afd06dc13",
+    "helper": {
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+      "bytes": 67596,
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f"
+    },
+    "config": "18c2b0f3f2a3ce0b22d95dbc11bd105970f5f3a8",
+    "worker": "f378d31af452b96e544ddda35276c4b88d0470c8",
+    "resolver": "f2a85a5ca78bd7afb019659af82ec90e2a417def"
+  },
+  "readScope": {
+    "originalMainLines": 803,
+    "workerLines": 286,
+    "resolverBytes": 2010,
+    "fullMainWorkerResolverRead": true,
+    "fullCorrectionPatchRead": true,
+    "sourceBodiesRehashed": 65,
+    "sourceBodyBytes": 1684535,
+    "initialSourceTreePinsVerified": 65,
+    "frozenPreimageEntriesVerified": 119,
+    "frozenAbsencesVerified": 105,
+    "renameExistenceBindings": 90,
+    "skillRenameByteModeBindings": 61,
+    "currentBindingCheckProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "sourceManifestAuthoredPreimages": 218,
+    "contractDerivedPreimages": 6,
+    "canonicalResolverExtractionByteExact": true,
+    "canonicalReaderIncludesUntrackedAndExcludesDeleted": true
+  },
+  "correction": {
+    "receipt": "c00a4b8b5de01d47a7bc06fa2360371daa0af5c6",
+    "edits": [
+      "exact-scoped-allowlist-and-components-alias",
+      "byte-identical-scc-engine",
+      "self-edge-comparison-and-counts",
+      "generated-self-edge-before-projection",
+      "pure-comparator-control-body",
+      "closed-case-population-admission",
+      "closed-case-order",
+      "remove-early-full-gate",
+      "pure-control-case",
+      "move-unchanged-full-gate-after-inventory",
+      "full-case-completeness-24",
+      "separate-scoped-evidence-from-full-gate"
+    ],
+    "exactWholeForwardAndInverse": true,
+    "fullGuardBodyMovedByteExact": true,
+    "workerAndResolverUnchanged": true,
+    "componentsBodiesByteIdentical": true,
+    "onlyConfigChange": "requiredCases:23→24"
+  },
+  "semanticChecks": [
+    "Real freeze and explicit P-with-B-inverse baseline remain separate physical clones with unchanged Git identities/index; generated provenance is not an executable edge.",
+    "Value/type/combined/all-literal file graphs, manifest section/union package graphs and conditional conservative expansion remain distinct and reject Core-to-new-product reachability.",
+    "New or enlarged multi-node SCCs and new self-cycles are rejected; generated physical cycles are checked before bijective rename projection.",
+    "Six isolated comparator controls use the real comparator in Actions; they are not product measurements.",
+    "Full canonical boundary/guard block and final verification are unchanged, now after independent graph/control/inventory collection.",
+    "All24 names are ordered and closed. Only22 explicit scoped names may be COLLECTED_AND_RESTORED; full original failure, gate code and overall nonzero exit remain authoritative.",
+    "Generic guard normal/negative real environment checks preserve configured preload resolution; no scope or approval is fabricated.",
+    "All tracked files, including documentation/binary bodies, are hashed/inventoried without re-emitting content. Reader semantic classification remains pending.",
+    "Mandatory clone/original snapshot restoration preserves source/modes/index/refs and first failure, with unchanged total deadline including cleanup."
+  ],
+  "requiredBeforeRuntime": [
+    "Bind exact reviewed P/tree/base and the real current provenance pin; verify all unchanged65 source pins plus fresh changed body.",
+    "Review exact single-workflow Q wrapper, temporary helper bytes, external restoration and owned-directory teardown.",
+    "B10 may continue after a B9 failure only if a separate fresh-process restoration step proves complete restoration.",
+    "The unresolved real protected-path gate remains a blocker to integral B9/closure; collected scoped evidence does not waive it."
+  ],
+  "runtime": "NOT_RUN",
+  "localProductExecution": false,
+  "protectedApprovalProvided": false,
+  "finalRunsLaunched": false
+}
