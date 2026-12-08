@@ -234,14 +234,13 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
                       <bdi>{task.name}</bdi>
                     </h3>
                   </div>
-                  <p>{task.prompt}</p>
+                  <p dir="auto">{task.prompt}</p>
                   <div class="mx-meta">
                     <MxBadge>{cadence(task)}</MxBadge>
                     <MxBadge tone={task.enabled ? "good" : undefined}>{status(task)}</MxBadge>
                   </div>
-                  <p>
-                    {language.t("orchestra.schedule.next", { date: formats()(task.next, task.timezone) })}
-                    <br />
+                  <p class="schedule-next">
+                    <strong>{language.t("orchestra.schedule.next", { date: formats()(task.next, task.timezone) })}</strong>
                     <small>
                       {task.timezone} · {runs(task.runs)}
                     </small>
