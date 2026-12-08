@@ -1,0 +1,99 @@
+name: launch-legacy-trusted-projects-r1
+
+on:
+  push:
+    branches: [launch-legacy-trusted-projects-r1]
+
+permissions:
+  contents: write
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: launch-legacy-trusted-projects-r1
+          fetch-depth: 2
+
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+
+      - name: Preserve trusted projects through legacy migration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          source = Path('packages/core/src/config/upgrade/source.ts')
+          text = source.read_text()
+          marker = '''  ).annotate({ description: "MCP (Model Context Protocol) server configurations" }),
+            formatter: Schema.optional(ConfigUpgradeFormatter.Info).annotate({'''
+          replacement = '''  ).annotate({ description: "MCP (Model Context Protocol) server configurations" }),
+            trusted_projects: Schema.optional(Schema.mutable(Schema.Array(Schema.String))).annotate({
+              description:
+                "Absolute project paths whose own configuration may start local MCP servers; effective only in the global document.",
+            }),
+            formatter: Schema.optional(ConfigUpgradeFormatter.Info).annotate({'''
+          if text.count(marker) != 1:
+            raise SystemExit(f'legacy source insertion point changed: {text.count(marker)}')
+          source.write_text(text.replace(marker, replacement))
+
+          upgrade = Path('packages/core/src/config/upgrade/upgrade.ts')
+          text = upgrade.read_text()
+          marker = '''    mcp: mcp(info),
+            compaction: info.compaction && {'''
+          replacement = '''    mcp: mcp(info),
+            trusted_projects: info.trusted_projects,
+            compaction: info.compaction && {'''
+          if text.count(marker) != 1:
+            raise SystemExit(f'legacy migration insertion point changed: {text.count(marker)}')
+          upgrade.write_text(text.replace(marker, replacement))
+
+          test = Path('packages/core/test/config/config-legacy-strict-input.test.ts')
+          text = test.read_text()
+          marker = '''  it.live("preserves the known-field type diagnostic instead of relabeling it as an unknown property", () =>'''
+          block = '''  it.live("preserves current trusted_projects beside an old-format MCP map", () =>
+              Effect.gen(function* () {
+                const result = yield* read(JSON.stringify({
+                  trusted_projects: ["/approved/project"],
+                  mcp: { repo: { type: "local", command: ["bun", "--version"] } },
+                }))
+                expect(Exit.isSuccess(result)).toBe(true)
+                if (Exit.isSuccess(result)) {
+                  expect(result.value?.info.trusted_projects).toEqual(["/approved/project"])
+                  expect(result.value?.info.mcp?.servers?.repo?.type).toBe("local")
+                }
+              }),
+            )
+
+            ''' + marker
+          if text.count(marker) != 1:
+            raise SystemExit(f'legacy strict test insertion point changed: {text.count(marker)}')
+          test.write_text(text.replace(marker, block))
+          PY
+          git diff --check
+
+      - name: Focused trust and migration tests
+        working-directory: packages/core
+        run: |
+          GITHUB_ACTIONS=false bun test --timeout 30000 \
+            ./test/config/config-legacy-strict-input.test.ts \
+            ./test/mcp-trust.test.ts
+
+      - name: Core typecheck
+        run: bun run --cwd packages/core typecheck
+
+      - name: Publish clean product commit
+        run: |
+          base=$(git rev-parse HEAD^)
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add packages/core/src/config/upgrade/source.ts \
+            packages/core/src/config/upgrade/upgrade.ts \
+            packages/core/test/config/config-legacy-strict-input.test.ts
+          git rm .github/workflows/launch-legacy-trusted-projects-r1.yml
+          git reset --soft "$base"
+          git commit -m "fix(config): preserve trusted projects in legacy MCP documents"
+          git push --force-with-lease origin HEAD:launch-legacy-trusted-projects-r1
