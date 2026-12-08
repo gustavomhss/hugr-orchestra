@@ -22,6 +22,7 @@
   justify-content: space-between;
   gap: var(--atv-section-gap);
   margin-block-end: var(--atv-section-gap);
+  min-inline-size: 0;
 }
 .atn-header > div,
 .atn-flow-header > div:first-child {
@@ -32,9 +33,10 @@
 .atn-flow-header h1 {
   margin-block: 9px 12px;
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-4xl) / 1.25 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-4xl) / 1.25 var(--mx-emphasis);
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .atn-header p,
 .atn-flow-header p {
@@ -42,6 +44,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xl);
   line-height: 1.65;
+  max-inline-size: 68ch;
+  text-wrap: pretty;
 }
 .atn-header-mark {
   display: grid;
@@ -53,6 +57,7 @@
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-soft);
   color: var(--mx-blue);
+  box-shadow: inset 0 0 0 1px var(--mx-soft);
 }
 .atn-header-mark .wf-ic {
   inline-size: 28px;
@@ -70,11 +75,14 @@
 .atn-section-heading h2 {
   overflow-wrap: anywhere;
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
 }
 .atn-section-heading > span {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .atn-guide-list {
   border-block-start: 1px solid var(--mx-line);
@@ -91,6 +99,9 @@
   text-align: start;
   cursor: pointer;
   color: var(--mx-strong);
+  min-inline-size: 0;
+  box-sizing: border-box;
+  border-radius: var(--orchestra-radius-xs);
 }
 .atn-guide:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
@@ -114,12 +125,13 @@
 .atn-guide strong {
   overflow-wrap: anywhere;
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
 }
 .atn-guide small {
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 400 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+  text-wrap: pretty;
 }
 .atn-guide code {
   overflow-wrap: anywhere;
@@ -136,6 +148,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .atn-empty {
   overflow-wrap: anywhere;
@@ -143,6 +157,7 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 .atn-muted {
   color: var(--mx-dim);
@@ -154,6 +169,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  min-inline-size: 0;
 }
 .atn-flow-header {
   margin-block-start: 24px;
@@ -209,7 +225,7 @@
 .atn-step-nav strong {
   min-inline-size: 0;
   overflow-wrap: anywhere;
-  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
 }
 .atn-step-content {
   min-inline-size: 0;
