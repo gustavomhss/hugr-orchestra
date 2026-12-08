@@ -1,0 +1,81 @@
+name: craft Inbox focused final qualification (temporary)
+on:
+  push:
+    branches: [orchestra-craft-pass]
+    paths: ['.github/workflows/craft-inbox-final-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 7057fd682a26ca1871f852430a9ca61688c7cb37
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 7057fd682a26ca1871f852430a9ca61688c7cb37
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+      - run: bun run check:guards --base origin/dev
+      - name: UI unit tests and typecheck
+        working-directory: packages/ui
+        run: |
+          bun test src/components/avatar-source.test.ts src/components/animated-number.test.ts src/components/scroll-view.test.ts
+          bun run typecheck
+      - name: E2E and app typecheck
+        working-directory: packages/app-shell
+        run: bun run typecheck
+      - name: Canonical palettes
+        working-directory: packages/app-shell
+        run: |
+          bun run script/orchestra-palettes.ts
+          git diff --exit-code -- src/orchestra/palette/generated
+          bun test src/orchestra/palette/palette.test.ts
+  browser:
+    name: craft inbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      PLAYWRIGHT_NO_VIDEO: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 7057fd682a26ca1871f852430a9ca61688c7cb37
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 7057fd682a26ca1871f852430a9ca61688c7cb37
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+      - uses: ./.github/actions/ripgrep
+      - name: Read browser version
+        id: version
+        run: echo "version=$(node -p 'require("./package.json").workspaces.catalog["@playwright/test"]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: browser
+        with:
+          path: ${{ github.workspace }}/.playwright-browsers
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
+      - name: Install browser dependencies
+        working-directory: packages/app-shell
+        run: bunx playwright install-deps chromium
+      - name: Install Chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        working-directory: packages/app-shell
+        run: bunx playwright install chromium
+      - name: Inbox direction and populated visual journeys
+        working-directory: packages/app-shell
+        run: bun run test:e2e:local e2e/orchestra/chapter-inbox.spec.ts e2e/orchestra/inbox-craft.spec.ts --retries 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: craft-inbox-7057fd68
+          path: |
+            packages/app-shell/e2e/test-results
+            packages/app-shell/e2e/playwright-report
+          if-no-files-found: warn
+          retention-days: 7
