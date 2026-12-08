@@ -49,6 +49,8 @@
 }
 .agent-skill-group-head {
   display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -62,6 +64,7 @@
 .agent-skill-count {
   display: inline-flex;
   flex: none;
+  max-inline-size: 100%;
   align-items: center;
   justify-content: center;
   min-inline-size: 22px;
@@ -248,6 +251,12 @@
   }
   .agent-skill-browser {
     --agent-skill-indent: 10px;
+  }
+  .agent-skill-children .agent-skill-children {
+    padding-inline-start: 4px;
+  }
+  .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-content {
+    padding-inline: 4px;
   }
   .agent-skill-summary {
     align-items: flex-start;
