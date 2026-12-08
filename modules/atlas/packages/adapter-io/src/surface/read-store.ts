@@ -5,12 +5,14 @@
 // `readSidecarSet`, because the snapshot reports what is ON DISK, including a store `store-provenance.ts` would refuse
 // to serve; the snapshot's `tracked` field tells the screen which case it is looking at.
 //
-// TOTAL, like extract.py is not: a missing, unreadable or malformed file reads as empty, and a row whose CAS bytes are
-// absent keeps its row fields and reports its CAS fields as null. A CAS name is read only when it is lowercase hex,
-// so a hash taken from the store can never name a path outside `.atlas/cas/`.
+// TOTAL, like extract.py is not: a missing, unreadable, malformed or content-address-mismatched file reads as empty,
+// and a row whose CAS bytes are absent keeps its row fields and reports its CAS fields as null. A CAS name is read only
+// when it is one exact native lowercase-hex address, so a hash taken from the store can never name a path outside
+// `.atlas/cas/`.
 
 import { readdirSync, readFileSync } from "node:fs"
 import { join, relative, sep } from "node:path"
+import { id } from "@atlas/kernel"
 import type { CurrentNode } from "@atlas/knowledge"
 import { loadPolicy } from "../policy.js"
 import { mirrorPath } from "../sidecar.js"
@@ -64,7 +66,7 @@ interface CasFact {
 
 const EMPTY_WIRE: WireProjection = { current: [], cas: [] }
 const GENERATION = /^(projection|staging)(\.\d+)?\.json$/
-const CAS_NAME = /^[0-9a-f]{3,}$/
+const CAS_NAME = /^[0-9a-f]{64}$/
 
 /** Read the projection and staging mirrors of the store at `<repoPath>/.atlas`. */
 export function readStoreFiles(repoPath: string, sources?: AtlasReadSources): StoreFiles {
@@ -77,17 +79,35 @@ export function readStoreFiles(repoPath: string, sources?: AtlasReadSources): St
   }
 }
 
-/** extract.py `entry()` for every projection row (promoted) and every staging row not in the projection. */
+/**
+ * extract.py `entry()` for every projection row and every staging key not in the projection.
+ *
+ * A promoted row may inherit an answer reference from staging only when staging carries the exact same fact revision.
+ * A node key is mutable lifecycle identity, not immutable fact identity: binding an answer by key alone could show the
+ * explanation for staged revision B beside promoted revision A.
+ */
 export function pendingFacts(files: StoreFiles): {
   readonly facts: readonly PendingFact[]
   readonly candidates: readonly PendingFact[]
 } {
-  const answers = new Map(files.staging.current.map(([key, row]) => [key, row.answerRef]))
   const promoted = new Set(files.projection.current.map(([key]) => key))
+  const answerFor = (key: string, row: CurrentNode): string | undefined => {
+    if (typeof row.answerRef === "string" && row.answerRef.length > 0) return row.answerRef
+    const refs = new Set(
+      files.staging.current.flatMap(([candidateKey, candidate]) =>
+        candidateKey === key && sameFactRevision(row, candidate) && typeof candidate.answerRef === "string" && candidate.answerRef.length > 0
+          ? [candidate.answerRef]
+          : [],
+      ),
+    )
+    return refs.size === 1 ? [...refs][0] : undefined
+  }
   const entry = (key: string, row: CurrentNode, isPromoted: boolean, builtAt: string | undefined) =>
-    factRow(files, key, row, answers.get(key), isPromoted, row.derivedAt ?? builtAt ?? "")
+    factRow(files, key, row, answerFor(key, row), isPromoted, row.derivedAt ?? builtAt ?? "")
   return {
     facts: files.projection.current.map(([key, row]) => entry(key, row, true, files.projection.builtAt)),
+    // Staging still has one current row per node key. A conflicting same-key successor remains a lifecycle concern
+    // outside this inspection shape; critically, it can no longer lend its evidence to the promoted predecessor.
     candidates: files.staging.current
       .filter(([key]) => !promoted.has(key))
       .map(([key, row]) => entry(key, row, false, files.staging.builtAt)),
@@ -116,14 +136,20 @@ export function storeSummary(repoPath: string, files: StoreFiles): StoreSummary 
   }
 }
 
-/** The CAS value a staging row's `answerRef` names, found by the 12-character prefix `AtlasFact.why` carries. */
-export function readReasoning(files: StoreFiles, id: string): AtlasReasoningResult {
-  const ref = files.staging.current
-    .map(([, row]) => row.answerRef)
-    .find((answer): answer is string => typeof answer === "string" && answer.length > 0 && answer.slice(0, 12) === id)
-  const value = ref === undefined ? undefined : readCas(files, ref)
-  if (value === undefined) return { state: "missing", id }
-  return { state: "ok", id, text: typeof value === "string" ? value : JSON.stringify(value) }
+/** The CAS value an exact projection or staging answerRef names, found by the 12-character display prefix. */
+export function readReasoning(files: StoreFiles, idPrefix: string): AtlasReasoningResult {
+  const refs = new Set(
+    [...files.projection.current, ...files.staging.current].flatMap(([, row]) =>
+      typeof row.answerRef === "string" && row.answerRef.length > 0 && row.answerRef.slice(0, 12) === idPrefix
+        ? [row.answerRef]
+        : [],
+    ),
+  )
+  // Prefix collisions are ambiguous evidence, never an arbitrary first answer.
+  if (refs.size !== 1) return { state: "missing", id: idPrefix }
+  const value = readCas(files, [...refs][0]!)
+  if (value === undefined) return { state: "missing", id: idPrefix }
+  return { state: "ok", id: idPrefix, text: typeof value === "string" ? value : JSON.stringify(value) }
 }
 
 function factRow(
@@ -165,6 +191,23 @@ function factRow(
   }
 }
 
+function sameFactRevision(left: CurrentNode, right: CurrentNode): boolean {
+  return (
+    left.contentHash === right.contentHash &&
+    sameStrings(left.claims, right.claims) &&
+    left.primaryAnchor === right.primaryAnchor &&
+    left.family === right.family &&
+    left.tier === right.tier &&
+    left.scope === right.scope &&
+    left.derivedAt === right.derivedAt &&
+    left.slot === right.slot
+  )
+}
+
+function sameStrings(left: readonly string[], right: readonly string[]): boolean {
+  return left.length === right.length && left.every((value, index) => value === right[index])
+}
+
 function casAudit(present: readonly string[], referenced: ReadonlySet<string>): AtlasCasAudit {
   const names = new Set(present)
   return {
@@ -183,9 +226,22 @@ function casNames(atlasDir: string): readonly string[] {
     .flatMap((dir) => listNames(join(root, dir)).filter((name) => !name.startsWith(".")))
 }
 
+/**
+ * Inspection keeps the carrier row when CAS is bad, but never derives kind, freshness or grounding from bytes that the
+ * native content-address primitive rejects. With captured read sources, the exact artifact is also marked invalid.
+ */
 function readCas(files: StoreFiles, hash: string): unknown {
   if (!CAS_NAME.test(hash)) return undefined
-  return readJson(join(files.atlasDir, "cas", hash.slice(0, 2), hash), files.repoPath, files.sources)
+  const path = join(files.atlasDir, "cas", hash.slice(0, 2), hash)
+  const value = readJson(path, files.repoPath, files.sources)
+  if (value === undefined) return undefined
+  try {
+    if (String(id(value)) === hash) return value
+  } catch {
+    // Canonicalization refusal is the same inspection outcome as an address mismatch.
+  }
+  if (files.repoPath !== undefined) files.sources?.invalid(relative(files.repoPath, path).split(sep).join("/"))
+  return undefined
 }
 
 function casFact(value: unknown): CasFact | undefined {
