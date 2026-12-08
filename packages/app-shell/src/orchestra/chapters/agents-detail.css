@@ -52,7 +52,8 @@
 .agent-activity {
   margin-block-start: 3px;
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-2xs);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
 }
 .agent-activity[data-active] {
   color: var(--mx-blue);
@@ -64,6 +65,8 @@
   max-inline-size: 100%;
   margin-block: 0 24px;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 4px;
   border-block-end: 1px solid var(--mx-line);
   scrollbar-width: thin;
 }
@@ -91,6 +94,7 @@
 .agent-capability-tabs button[aria-selected="true"] {
   border-block-end-color: var(--mx-blue);
   color: var(--mx-strong);
+  font-weight: 600;
 }
 .agent-tabs button:active:where(:not(:disabled, [aria-disabled="true"])),
 .agent-capability-tabs button:active:where(:not(:disabled, [aria-disabled="true"])) {
@@ -190,6 +194,7 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.45;
 }
 .agent-facts dd {
   margin: 0;
@@ -203,6 +208,7 @@
   color: var(--mx-bad);
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .agent-capability-links {
   display: grid;
@@ -217,6 +223,7 @@
   min-inline-size: 0;
   padding: 16px 0;
   border: 0;
+  border-radius: var(--orchestra-radius-xs);
   border-block-start: 1px solid var(--mx-line);
   background: transparent;
   color: var(--mx-dim);
@@ -285,6 +292,8 @@
   justify-content: space-between;
   gap: 12px;
   min-block-size: 32px;
+  border-radius: var(--orchestra-radius-xs);
+  overflow-wrap: anywhere;
   list-style: none;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
@@ -325,6 +334,7 @@ textarea.agent-prompt {
   background: var(--agent-surface);
   color: var(--mx-strong);
   font: var(--orchestra-font-size-xs) / 1.65 var(--mx-mono);
+  scrollbar-width: thin;
   resize: vertical;
 }
 textarea.agent-prompt:focus-visible {
@@ -370,6 +380,9 @@ textarea.agent-prompt:focus-visible {
 }
 .agent-list-tag {
   justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   padding: 1px 5px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
@@ -458,6 +471,7 @@ textarea.agent-prompt:focus-visible {
 .agent-stats dd {
   margin: 0;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-sm);
   font-variant-numeric: tabular-nums;
 }
