@@ -96,7 +96,19 @@ PR #1965 closes the Windows source-policy half of the fallback-key residual:
 
 Linux policy tests and typechecking do not impersonate Windows filesystem behavior.
 
-Disposition: **SOURCE POLICY FIX_COMMITTED; exact stacked qualification required; native Windows ACL execution and Windows code signing NOT_RUN**.
+Disposition: **SOURCE POLICY FIX_COMMITTED; scoped Windows ACL CI evidence recorded below; final #1959 qualification required; installed Windows journeys and Windows code signing NOT_RUN**.
+
+## Child integration qualification — #1965
+
+The residual PR merged as `36a9352652f393206471bffde259c781874948e3`. The actual merged tree and qualified virtual merge `fc2f06dc2e332ad448910322a9f43222163cd0c6` are identical: `e8a8f0c503397cd5c454c78ee1bca8066f1b8d00`.
+
+- [Full matrix, run 48158420262 attempt 2](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48158420262/attempts/2): terminal success, 103 applicable successful job names and one Atlas applicability skip. Attempt 1 had two cancellations, not assertion failures. The duplicate queued entries in the attempt-2 job listing were reconciled against the actual completed jobs and their original checkout/test logs.
+- Windows Maestro 9/14: job `147834766107`, 67 pass / 0 fail across 12 files.
+- Windows App Browser 1/3: job `147834766890`, 358 pass / 0 fail across 43 files.
+- Windows Core 3/16: job `147834753733`, 412 pass / 0 fail; the checkout and invocation logs include `credential-windows-acl.test.ts` on the qualified virtual merge. This is scoped CI evidence, not installed Windows application qualification.
+- Repository guards, Atlas guard, Native, scoped typecheck, Storybook and Nix evaluation succeeded. Omni artifact proof was skipped by applicability and is not a pass.
+
+These are historical receipts for the child tree only. The parent PR #1959 targets `dev` directly and requires fresh qualification of its actual virtual merge, including any concurrent changes to `dev` and this record.
 
 ## Evidence retained as limits
 
@@ -104,7 +116,7 @@ The following remain outside this campaign's verified launch claim and are not w
 
 - sandbox/isolation architecture and its proofs: issue #1933;
 - macOS and Windows installed journeys for the new candidate;
-- native Windows filesystem/ACL execution and Windows code-signing qualification;
+- installed Windows filesystem/ACL journeys and Windows code-signing qualification (distinct from the scoped Windows CI test evidence above);
 - live external-provider qualification with real provider credentials;
 - CSP behavior in an installed packaged application, distinct from the enforced source policy and tests;
 - live third-party remote MCP qualification, distinct from the sessionful HTTP cancellation fixture;
@@ -124,6 +136,6 @@ Before #1959 leaves draft status:
 4. Record counts, declared skips, Omni control and zero failures from the raw job logs.
 5. Confirm no unresolved review thread, requested change, stale head, merge conflict or unqualified tree change.
 6. Merge with an expected-head lease and verify the resulting candidate tree is byte-identical to the qualified virtual merge tree.
-7. Recompute and qualify the outer #1924 merge against the then-current `dev`; do not inherit #1959 receipts unless exact tree equivalence is proved.
+7. Verify that the merged `dev` commit contains the exact qualified tree. #1924 is already merged; #1959 is the outer integration directly into `dev`. Do not inherit child receipts across a different tree.
 
 The same protocol applies after any subsequent documentation, test, source or base change. No result is relabeled across a different tree.
