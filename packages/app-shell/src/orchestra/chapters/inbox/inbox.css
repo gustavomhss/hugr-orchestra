@@ -201,6 +201,8 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 .inbox-views button {
   display: flex;
   flex: none;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   gap: 8px;
   padding: 8px 0 10px;
@@ -210,7 +212,9 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-md) / 20px var(--mx-sans);
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 .inbox-page .inbox-views button:focus-visible {
   outline-offset: -2px;
@@ -231,6 +235,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   color: var(--mx-blue);
 }
 .inbox-views button span {
+  flex: none;
   padding: 0 6px;
   border-radius: var(--orchestra-radius-xs);
   background: var(--mx-soft);
@@ -374,13 +379,17 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  flex: none;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 48%;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-2xs);
   font-weight: 400;
-  white-space: nowrap;
+  white-space: normal;
 }
 .inbox-kind [data-component="icon"] {
+  flex: none;
   color: inherit;
 }
 .inbox-kind[data-kind="notification"] {
@@ -521,6 +530,7 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-source-arrow {
   position: absolute;
+  pointer-events: none;
   inset-block-start: 14px;
   inset-inline-end: 10px;
   color: var(--mx-blue);
@@ -654,8 +664,12 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-person {
   display: flex;
+  min-inline-size: 0;
   align-items: center;
   gap: 14px;
+}
+.inbox-person > div {
+  min-inline-size: 0;
 }
 .inbox-avatar {
   display: grid;
@@ -835,18 +849,25 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   padding: 18px 18px 8px;
 }
 .inbox-confirmation h3 {
+  overflow-wrap: anywhere;
   margin: 0 0 16px;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-lg);
 }
 .inbox-confirmation dl {
-  display: flex;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: fit-content(35%) minmax(0, 1fr);
+  gap: 8px 12px;
   margin: 0;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
+.inbox-confirmation dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .inbox-confirmation dd {
+  min-inline-size: 0;
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--mx-strong);
