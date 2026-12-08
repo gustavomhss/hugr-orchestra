@@ -3,6 +3,7 @@
   align-items: stretch;
   flex-shrink: 0;
   height: 28px;
+  min-inline-size: 48px;
   border-radius: 6px;
   background-color: transparent;
   box-shadow: none;
@@ -77,6 +78,7 @@
 }
 
 [data-component="split-button-v2-action"] [data-component="app-icon"] {
+  flex: none;
   width: 16px;
   height: 16px;
 }

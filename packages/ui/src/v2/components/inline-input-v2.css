@@ -88,13 +88,14 @@
 [data-component="inline-input-v2"] [data-slot="inline-input-v2-prefix-text"] {
   display: block;
   width: 100%;
+  min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-style: normal;
   font-weight: 440;
   font-size: 13px;
-  line-height: 1;
+  line-height: 1.25;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-muted);
   font-variation-settings: "slnt" 0;
@@ -125,8 +126,7 @@
 }
 
 [data-component="inline-input-v2"][data-appearance="large"] [data-slot="inline-input-v2-field"] {
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-block: 6px;
 }
 
 [data-component="inline-input-v2"] [data-slot="inline-input-v2-value"] {
@@ -151,7 +151,7 @@
   font-style: normal;
   font-weight: 440;
   font-size: 13px;
-  line-height: 1;
+  line-height: 1.25;
   letter-spacing: -0.04px;
   color: var(--v2-text-text-base);
   font-variation-settings: "slnt" 0;
@@ -200,7 +200,7 @@
 
 [data-component="inline-input-v2"] [data-slot="inline-input-v2-icon-button"]:focus-visible {
   outline: 2px solid var(--v2-border-border-focus);
-  outline-offset: 1px;
+  outline-offset: -1px;
 }
 
 [data-component="inline-input-v2"]:where([data-disabled]) [data-slot="inline-input-v2-icon-button"] {
@@ -212,6 +212,11 @@
   display: block;
   flex: none;
   color: currentColor;
+}
+
+[data-component="inline-input-v2"][data-invalid]:focus-within:not([data-disabled]) {
+  outline: 2px solid var(--v2-state-fg-danger);
+  outline-offset: 0;
 }
 
 [data-component="inline-input-v2"][data-invalid]:not([data-disabled]) [data-slot="inline-input-v2-prefix-text"] {
@@ -226,4 +231,11 @@
 [data-component="inline-input-v2"][data-invalid]:not([data-disabled]) [data-slot="inline-input-v2-input"]::placeholder {
   color: var(--v2-state-fg-danger);
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="inline-input-v2"],
+  [data-component="inline-input-v2"] [data-slot="inline-input-v2-prefix"] {
+    transition: none;
+  }
 }
