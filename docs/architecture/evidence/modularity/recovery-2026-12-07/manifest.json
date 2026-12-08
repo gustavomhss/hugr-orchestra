@@ -1,19 +1,40 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
     "parents": [
-      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "APPROVAL_AND_PREDECESSOR_INSPECTION_FREEZE_PUBLISHED_SOURCE_AUTHORSHIP_PERMITTED_SCOPED_EVIDENCE_RETAINS_ACTUAL_IDENTITIES"
+    "status": "INCOMING_ATLAS_NATIVE_DOCUMENTATION_PRESERVED_SCOPED_WRAPPERS_AND_FINAL_BASE_BINDINGS_PENDING_REVIEW"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-config.json",
+      "sha256": "3623493d2e0bade9c400b6bb7d3159ba24fd096c79d4f62396b7e1abf9114781",
+      "bytes": 2078
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-controller.mjs",
+      "sha256": "d9e33e12a4107d189944f41e931b89e3e34e4d441eb54555edbae76e388d8524",
+      "bytes": 25507
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-source-manifest.json",
+      "sha256": "288b01040c82c053006db8b9aaebc0eba39d3b4104891452c39b08ae0a8a6372",
+      "bytes": 8450
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-source.workflow.json",
+      "sha256": "f1264be0dd0f19658ae93eeacc36b7cbb251635cd231ef0d04658ff66e924082",
+      "bytes": 49417
+    },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-inspection-freeze-admission.json",
       "sha256": "40a9fb470ff0870e701a6a78ef26ec8c36c312f30f5b2c67f34b407f993ecf6f",
@@ -95,14 +116,39 @@
       "bytes": 3840
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-guard-approval-source-manifest.json",
+      "sha256": "686294490f564c8ca4c574e6a0fbac387a3dd84eb5b24ebae353e06d4f943812",
+      "bytes": 9575
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-installed-base-rebind-source.json",
       "sha256": "f4e03f33e4d3d41e14a8170717e5bf7999c78f89e625cac1b4081530e7644099",
       "bytes": 2567
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-installed-guard-source.workflow.json",
+      "sha256": "12a25d5bc40ee081e9af7d99a7e8d050035e18f787cb5fe276e1f5130bab355c",
+      "bytes": 121803
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-qualification-source-decisions.json",
       "sha256": "73c311456e15380594b42e06ee3f910259bf41d0bca3afcf5128ce06f0a0989d",
       "bytes": 5194
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-approvals.mjs",
+      "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+      "bytes": 22318
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-resolver-controls.mjs",
+      "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+      "bytes": 16993
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+      "bytes": 12124
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/hosted-source-fixtures.json",
@@ -163,6 +209,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-cold-workflow-root.json",
       "sha256": "1ecb8788a38f971a54b7fd16f6cd543bf044b350f5c7373604c5ff31fd8c5174",
       "bytes": 15029
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-guard-approval-source.json",
+      "sha256": "a5548562340dd4809aff9404e266698c53349b550556db668ff3eab4cc581bf9",
+      "bytes": 96386
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-guard-approvals-proposal.json",
@@ -346,8 +397,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "sha256": "e6f2a9d028381367474e3aabe1822bd166a660bff392026ae40f6b8b30eb3800",
-      "bytes": 31170
+      "sha256": "816165db5cc02c94bc5ac25680b63aa446ba2f90c7d63e1f8a2b5ae953640c85",
+      "bytes": 33731
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

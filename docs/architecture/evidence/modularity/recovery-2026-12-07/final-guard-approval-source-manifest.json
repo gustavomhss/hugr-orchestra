@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "kind": "final-installed-real-pr-approval-source",
+  "status": "READY_FOR_INDEPENDENT_SOURCE_REVIEW_NOT_INTEGRATED_OR_RUN",
+  "author": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "freeze": {
+    "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "central": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "companion": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+    "normativeReview": "a0449f8fb86f58bfdbb7df8e496d178492f7f74b",
+    "freezeReview": "07574c5bad67f319ec2111388b150fac06a4e423"
+  },
+  "product": {
+    "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "tree": "78ac52b6ce7326ade92927db33764a428bcde938",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "workflowBlob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "refCreated": false,
+    "review": "PENDING_EXPLICIT_INCOMING_REBIND_REVIEW"
+  },
+  "previousReviewedWorkflow": {
+    "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+    "bytes": 60354,
+    "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+    "baseReview": "0c5b65523d8315465693b46ddbc530fc1ea70d71"
+  },
+  "artifacts": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-approvals.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd527a9381420ac0361db6b5bc3b55788565aa9a",
+      "bytes": 22318,
+      "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+      "productPath": null
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+      "bytes": 12124,
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+      "productPath": null
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-resolver-controls.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+      "bytes": 16993,
+      "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+      "productPath": null
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/modular-final-installed-linux.yml",
+    "blob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+    "mode": "100644",
+    "bytes": 121803,
+    "sha256": "12a25d5bc40ee081e9af7d99a7e8d050035e18f787cb5fe276e1f5130bab355c"
+  },
+  "boundedEdits": {
+    "fullWorkflowInverseExact": true,
+    "baseLiteralRefreshes": 3,
+    "oldBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "canonicalReadPinsBefore": 21,
+    "canonicalReadPinsAfter": 22,
+    "journeyPin": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+    "newMapReadingPin": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+    "instrument": [
+      "Add supported issues/pull-requests reads and preserve contents/actions reads.",
+      "Materialize checksummed temporary resolver and runner.",
+      "Replace only Repository guards step with real-source runner; pass token only to that step and source/tree from admitted plan."
+    ],
+    "aggregate": [
+      "Materialize the identical resolver module only to import its pure receipt assertion.",
+      "Bind the real instrument job and require Repository guards step success.",
+      "Read original guard-approval.json from the unchanged original-artifact extractor, validate it, and record its digest and real approval observations."
+    ],
+    "otherStepsHelpersAndPolicies": "Recovered byte-for-byte by the explicit whole-workflow inverse after restoring only the bounded fields; no canonical producer/consumer calls, timeout, retry, platform, trust or sandbox changes."
+  },
+  "resolver": {
+    "runtime": "Node24.15.0",
+    "deadlineMs": 30000,
+    "getOnly": true,
+    "apiOrigin": "https://api.github.com",
+    "repositoryId": 1405035578,
+    "pageLimit": 20,
+    "requestLimit": 128,
+    "responseDecodedByteLimit": 4194304,
+    "transport": "Default fetch; the only fixture mechanism is an injected function argument. No production fixture flag, alternate origin or environment override exists.",
+    "identity": [
+      "Actual qualification ref, live dev, source tree, run/attempt and unique in-progress instrument job.",
+      "Unique currently open same-repository PR with exact head/source and base/dev SHA, followed by individual read and final reread.",
+      "Complete label/event pagination, latest application by timestamp/id, exact real actor identity and current write/maintain/admin permission.",
+      "Recheck labels/events and both live refs before any grant leaves the resolution."
+    ],
+    "failure": "No matching PR or eligible labels grants nothing. Malformed, ambiguous, incomplete, foreign, changed, HTTP or deadline failures grant nothing and are normalized without arbitrary response bodies."
+  },
+  "engine": {
+    "source": "Complete immutable script/guards directory from fixed base, all entries/blobs/modes verified after archive extraction.",
+    "command": [
+      "bun",
+      "run",
+      "<temporary-base>/script/guards/run.ts",
+      "--cwd",
+      "<real-checkout>",
+      "--base",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "--json"
+    ],
+    "formatting": "Original --json changes only report format; the unchanged base exitCode remains authoritative.",
+    "requiredAfterResolverError": true,
+    "resolutionErrorGrants": [],
+    "childTokenEnvironmentRemoved": true,
+    "approvalScope": "Only the exact resolver-established list for the single engine invocation. No inherited arbitrary list is consumed.",
+    "processTimeoutMs": 300000,
+    "wrapperWholeBudgetMs": 600000,
+    "existingInstrumentJobMinutes": 20,
+    "logs": "Original stdout/stderr retained in guards.log; normalized receipt omits excerpts/message payloads.",
+    "cleanup": "Owned base archive directory removed, complete HEAD/tree/refs/index entries/tracked status compared; any error keeps FAIL."
+  },
+  "controls": {
+    "file": "guard-resolver-controls.mjs",
+    "cases": 44,
+    "execution": "Node built-in test runner in separately reviewed Linux Q only; no controls have executed.",
+    "isolatedPositiveTransport": true,
+    "positiveFixtureMayClearRealGate": false,
+    "fixedDeadlineControl": "One actual30-second stalled injected transport, with45-second case ceiling; no resolver deadline override.",
+    "receiptNegatives": 10,
+    "liveNegative": "Separate Q still must run the entire real base engine without any grants and retain its genuine protected findings and failed exit.",
+    "workflow": "PENDING exact single-workflow Q on modular-approval-check, directly over the independently reviewed integrated workflow P."
+  },
+  "scopeLimits": [
+    "This source packet grants no real protected-path approval.",
+    "Neither the final installed reference nor any heavy final run has been created.",
+    "Only normative/source metadata and text transformations ran in root; no product or helper execution.",
+    "Current source candidate is bare and requires independent review before the product ref is moved; scoped control wrapper requires independent review before its ref."
+  ],
+  "sourceReviewCorrection": {
+    "finding": "Parallel GETs reserved their request count only after response completion, so two final parallel requests could exceed the128 start limit while approval still failed closed.",
+    "change": "Reserve requestsStarted synchronously before the first transport await. Keep the existing completed-response report and all128/30-second bounds.",
+    "resolverInverseExact": true,
+    "reviewer": "finish_a36",
+    "previousResolverBlob": "f2d5700c8e169a437eeb7fa78c21ddb759a630a1",
+    "previousProductCandidate": "df71f76778a83b7496a487e986fbd7bfba157a6b",
+    "previousWorkflowBlob": "02ffd8e9c751f1387e07a3d026d4d455413c01c9",
+    "controlsUnchanged": true
+  },
+  "incomingRebind": {
+    "previousSourceReview": "77ae975979c045bb70795662a5ce37c18d430e22",
+    "previousProduct": {
+      "sha": "b9ac4ad75d8f25d37b8f5f9ff3d5196c88812728",
+      "tree": "80ea324d63d8487295fdc9ab896963b83217a4ee",
+      "parent": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "workflowBlob": "adb71c2ca3e51b01a7079fbe8490949bbb999a55",
+      "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "refCreated": false,
+      "review": "PENDING"
+    },
+    "previousPacket": {
+      "sha": "81443b1125a732a2fd767fb05dda4c469353d892",
+      "tree": "127fccc81b177f64f5aa40f2f7e5dd29b0744839",
+      "parent": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "manifestBlob": "5872ce7ec68e627943165df859562c90f22bc719"
+    },
+    "fromBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "toBase": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "mergedProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "mergedTree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "incomingReceipt": "dev-reconciliation-native-documentation.json",
+    "incomingPathsChanged": 2,
+    "incomingChangesOnlyDocumentation": true,
+    "currentAuthorityOrControlPinChanges": 0,
+    "resolverLiteralSubstitutions": 1,
+    "physicalWorkflowBaseSubstitutions": 4,
+    "resolverDigestSubstitutions": 3,
+    "forwardAndInverseWholeResolverExact": true,
+    "forwardAndInverseWholeWorkflowExact": true,
+    "runnerAndControlsByteIdentical": true,
+    "finalWorkflowInverseToOriginal72cExact": true,
+    "noDeadlineOrPolicyChange": true
+  }
+}

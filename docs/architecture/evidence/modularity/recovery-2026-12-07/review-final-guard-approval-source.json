@@ -1,0 +1,2580 @@
+{
+  "format": 1,
+  "kind": "independent-final-guard-approval-source-review",
+  "status": "SOURCE_APPROVED_REQUIRES_SEPARATE_Q_REVIEW_AND_LINUX_EXECUTION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_a36",
+  "author": "root",
+  "method": "Read-only GitHub MCP source/tree/API inspection and static V8 text/hash/JSON comparison. No helper, product, build, test, generator or shell execution.",
+  "subject": {
+    "packet": {
+      "commit": "81443b1125a732a2fd767fb05dda4c469353d892",
+      "tree": "127fccc81b177f64f5aa40f2f7e5dd29b0744839"
+    },
+    "product": {
+      "sha": "b9ac4ad75d8f25d37b8f5f9ff3d5196c88812728",
+      "tree": "80ea324d63d8487295fdc9ab896963b83217a4ee",
+      "parent": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "workflowBlob": "adb71c2ca3e51b01a7079fbe8490949bbb999a55",
+      "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "refCreated": false,
+      "review": "PENDING"
+    },
+    "workflow": {
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "adb71c2ca3e51b01a7079fbe8490949bbb999a55",
+      "mode": "100644",
+      "bytes": 121803,
+      "sha256": "735813c1b217446ff669142e0bec68506aa2ed7bb22e483ac860cf0bb307f82f"
+    },
+    "freeze": {
+      "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+      "central": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "companion": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+      "normativeReview": "a0449f8fb86f58bfdbb7df8e496d178492f7f74b",
+      "freezeReview": "07574c5bad67f319ec2111388b150fac06a4e423"
+    },
+    "artifacts": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-approvals.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09bc2a1aa2a2a5ede6b32da9d0157351f41fac95",
+        "bytes": 22318,
+        "sha256": "31d4fd0e5a81a4862935d299ee9f63182d6e7819d5584cddc5a74cdd5eba4f6a",
+        "productPath": null
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+        "bytes": 12124,
+        "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+        "productPath": null
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-resolver-controls.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+        "bytes": 16993,
+        "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+        "productPath": null
+      }
+    ],
+    "authorManifest": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-guard-approval-source-manifest.json",
+      "blob": "5872ce7ec68e627943165df859562c90f22bc719",
+      "sha256": "585816af5f687c6493d95f38854928a1855bc9488a7b727382aafe6dd475a209",
+      "bytes": 7998
+    }
+  },
+  "conclusion": "The corrected bounded source is approved for root integration. The request-start cap finding is resolved by a minimal exact inverse. No source blocker remains. This review does not establish a real PR approval, authorize a protected change, execute the controls, qualify the full installed run or approve an unreviewed Q wrapper.",
+  "scope": {
+    "productExecuted": false,
+    "controlsExecuted": false,
+    "workflowDispatched": false,
+    "referenceChanged": false,
+    "protectedApprovalGranted": false,
+    "fullInstalledRuntime": "NOT_RUN_BY_REVIEWER",
+    "qWrapperReview": "PENDING",
+    "sourceBindings": "All current bindings refer to frozen P28dd or the explicit bare source/review commits; the fixed dev authority remains 6fd538bb559c0bbb832065f6e5af94dd8026b09c."
+  },
+  "resolvedFindings": [
+    {
+      "id": "REQUEST_START_CAP_PARALLEL_RESERVATION",
+      "severity": "source blocker",
+      "status": "RESOLVED_BEFORE_RUNTIME",
+      "before": {
+        "resolver": "f2d5700c8e169a437eeb7fa78c21ddb759a630a1",
+        "workflow": "02ffd8e9c751f1387e07a3d026d4d455413c01c9",
+        "product": "df71f76778a83b7496a487e986fbd7bfba157a6b"
+      },
+      "finding": "The original check counted completed responses, so two final parallel requests starting when 127 responses were complete could start a 129th request. Later receipt validation still rejected excessive completed responses; this was a bounded-transport defect, not an approval bypass.",
+      "correction": "Reserve a closure-local count synchronously before transport starts. Keep completed response records, request limit 128 and the whole-operation 30-second deadline unchanged.",
+      "after": {
+        "resolver": "09bc2a1aa2a2a5ede6b32da9d0157351f41fac95",
+        "workflow": "adb71c2ca3e51b01a7079fbe8490949bbb999a55",
+        "product": "b9ac4ad75d8f25d37b8f5f9ff3d5196c88812728"
+      },
+      "edits": [
+        {
+          "before": "  const root = ORIGIN + \"/repos/\" + REPOSITORY + \"/\";\n  const get = async (endpoint) => {",
+          "after": "  const root = ORIGIN + \"/repos/\" + REPOSITORY + \"/\";\n  let requestsStarted = 0;\n  const get = async (endpoint) => {"
+        },
+        {
+          "before": "    requireValue(!signal.aborted && requests.length < 128, \"REQUEST_LIMIT\");",
+          "after": "    requireValue(!signal.aborted && requestsStarted < 128, \"REQUEST_LIMIT\");\n    requestsStarted += 1;"
+        }
+      ],
+      "forwardExact": true,
+      "inverseExact": true,
+      "runtimeClaim": "NONE"
+    }
+  ],
+  "blockers": [],
+  "staticReviewChecks": {
+    "count": 60,
+    "checks": [
+      {
+        "id": "freeze-authority",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The current central freeze ratifies the historical proposal and the exact refreshed product/base; no implementation approval is inferred from the normative review."
+      },
+      {
+        "id": "freeze-writer-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The product commit is a direct child of P28dd and adds only the allowed installed Linux workflow."
+      },
+      {
+        "id": "packet-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The source packet is a direct child of P28dd with exactly four regular 100644 review files."
+      },
+      {
+        "id": "artifact-identities",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The corrected resolver, unchanged runner, unchanged controls, manifest and product workflow were read through MCP and hashed as UTF-8 text."
+      },
+      {
+        "id": "artifact-tree-bindings",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "All five current artifact paths, modes, sizes and blob identities were verified from their exact commit trees."
+      },
+      {
+        "id": "workflow-prior-inverse",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Undoing only the frozen fields recovers the entire 60,354-byte previously reviewed workflow exactly."
+      },
+      {
+        "id": "counter-delta",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The counter fix consists of two unique reversible text replacements; its whole-body inverse recovers the original resolver."
+      },
+      {
+        "id": "counter-start-reservation",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "A closure-local start count is checked and incremented synchronously before invoking or awaiting transport, so concurrent requests cannot exceed 128 starts."
+      },
+      {
+        "id": "counter-response-records",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The existing response-completion list, decision schema, 128-request validation and fixed 30-second limit remain unchanged."
+      },
+      {
+        "id": "counter-integration",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The workflow correction changes exactly two embedded resolver bodies and three expected resolver-hash references; its inverse exactly recovers the previous proposed workflow."
+      },
+      {
+        "id": "materialization",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Both resolver copies and the runner materialize byte-exactly with explicit content hashes and absence checks in temporary helper storage."
+      },
+      {
+        "id": "current-controls",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "All 22 canonical source controls remain present at P28dd with the exact expected blob, byte size and regular mode."
+      },
+      {
+        "id": "incoming-read-set",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The new journey pin and its actual map-reading import are current-tree bound; the map helper was read and the journey call sites inspected."
+      },
+      {
+        "id": "incoming-behavior",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The preserved incoming map assertions require a visible initial card and actual pointer activation after user-visible Fit when necessary, retaining original observations and cleanup."
+      },
+      {
+        "id": "base-authority-pins",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Seven immutable base authority sources retain their normative identities at the refreshed fixed base."
+      },
+      {
+        "id": "current-authority-pins",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The current repository instructions and existing merge-approval design reference retain their normative identities at P28dd."
+      },
+      {
+        "id": "protected-population",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The entire protected-path population was reconstructed from Git trees, including all guard descendants and the protected root/script patterns: 98 regular files on each side."
+      },
+      {
+        "id": "protected-delta",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The complete protected population has exactly the seven expected source changes, with no added, removed, hidden or unclassified protected member."
+      },
+      {
+        "id": "permission-model",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The resolver preserves the official workflow's write/maintain/admin authority model and verifies the returned actor identity; it does not create a new approval authority."
+      },
+      {
+        "id": "fixed-api",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Production transport is GET-only to fixed GitHub API origin/repository endpoints, with strict allowed paths, exact response URL/status and rejected redirects."
+      },
+      {
+        "id": "bounded-bodies",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Decoded response bodies, declared sizes, encoding and strict UTF-8 JSON are bounded and validated before interpretation."
+      },
+      {
+        "id": "pagination",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Relevant PR, label, event and jobs collections use bounded complete pagination with strict repository-scoped links, relation/page validation and duplicate/incomplete collection rejection."
+      },
+      {
+        "id": "source-ref",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The resolver verifies the actual final qualification ref, live dev, exact source tree, workflow run/attempt and the unique in-progress instrument job before approval resolution."
+      },
+      {
+        "id": "actual-job-fields",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "A real GitHub jobs API response was read to verify the run_attempt/head/run fields used by admission exist in the actual API shape."
+      },
+      {
+        "id": "pr-identity",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Only a unique currently open, unmerged, same-repository PR whose exact head and dev base match the admitted source qualifies; the individual PR is read again."
+      },
+      {
+        "id": "label-syntax",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Only correctly formed public approval label names can map to rule IDs; malformed lookalikes and comma-bearing input cannot inject rules."
+      },
+      {
+        "id": "latest-actor",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Authority comes from the current label's latest application event by timestamp/id and that exact event actor's current repository permission."
+      },
+      {
+        "id": "permission-failure",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "An absent or unauthorized actor grants nothing; malformed identity, transport or API-shape failures fail resolution rather than accepting prior authority."
+      },
+      {
+        "id": "final-reread",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "PR identity, labels, events and both live refs are rechecked before grants leave a successful resolution; changed/revoked applications cannot survive."
+      },
+      {
+        "id": "no-pr",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "No matching real PR or eligible current label yields an empty grant list."
+      },
+      {
+        "id": "deadline",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The resolver owns one fixed 30-second deadline and abort signal for the complete operation, including parallel requests and body consumption."
+      },
+      {
+        "id": "error-normalization",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Resolution failures are normalized to an allowed error vocabulary without recording arbitrary API bodies or credential values."
+      },
+      {
+        "id": "fixture-isolation",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Injected transport is a function argument used by the isolated control suite; the production workflow has no fixture flag, alternate API origin or approval override."
+      },
+      {
+        "id": "runner-source-admission",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The runner verifies real Linux x64 CI, the installed Node version, admitted source/tree, exact event/ref/workflow identities and the checkout before execution."
+      },
+      {
+        "id": "base-extraction",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The complete immutable base guard directory is extracted into owned temporary storage and every entry, Git blob and mode is verified; no candidate rules replace it."
+      },
+      {
+        "id": "full-engine",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The unchanged base run.ts executes against the real checkout with the fixed complete base and JSON reporting only; there is no rule/path filter, warning mode or fallback engine."
+      },
+      {
+        "id": "resolver-failure-engine",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "A resolver error still leads to the complete base engine with an empty resolved grant list; resolver and engine exits remain separately recorded."
+      },
+      {
+        "id": "grant-lifetime",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Only resolver-established rule IDs are supplied to that one engine child; inherited arbitrary approval and token-bearing child environment entries are removed."
+      },
+      {
+        "id": "engine-exit",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The runner retains the real engine exit and requires consistency with the actual errors/gate findings; JSON formatting cannot clear a failed gate."
+      },
+      {
+        "id": "original-logs",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Original engine stdout/stderr are retained as execution evidence while the normalized receipt projects structural fields without message/excerpt payloads."
+      },
+      {
+        "id": "runner-budget",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The engine has its fixed 300-second cap within the unchanged 600-second whole runner budget; the existing instrument job remains 20 minutes."
+      },
+      {
+        "id": "first-failure",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The first failure is recorded once, preserved across cleanup errors and final deadline checks, and prevents a PASS receipt."
+      },
+      {
+        "id": "restore",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Owned base storage is removed and HEAD/tree/refs/index entries/tracked status are compared in finally; cleanup or post-cleanup budget failures keep FAIL."
+      },
+      {
+        "id": "controls-count",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Static enumeration yields exactly 44 isolated declared controls: 20 direct cases plus permission, ineligible-PR and transport-error loops of 3, 8 and 13."
+      },
+      {
+        "id": "controls-positive-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Positive injected API fixtures are isolated proofs of resolver semantics and cannot authorize the live repository gate."
+      },
+      {
+        "id": "controls-negative-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The suite covers identity, permissions, pagination, transport, reapplication/revocation and receipt mutation rejection; the ten receipt negatives are within their declared case."
+      },
+      {
+        "id": "controls-deadline",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The stalled-transport control exercises the actual fixed 30-second resolver deadline with a 45-second case ceiling, without a production deadline override."
+      },
+      {
+        "id": "controls-not-run",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "Neither the declared controls nor any helper/product command was executed during this review."
+      },
+      {
+        "id": "permissions",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The instrument adds only supported issues/pull-requests read permissions while preserving required contents/actions reads; no invalid metadata YAML key is introduced."
+      },
+      {
+        "id": "token-step",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The repository API token is scoped to the real guard step and is not part of a persisted approval or global environment override."
+      },
+      {
+        "id": "aggregate-job-binding",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The aggregate requires the actual successful instrument job and its completed Repository guards step from the same source-bound run."
+      },
+      {
+        "id": "aggregate-original-artifact",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The aggregate reads the guard receipt from the unchanged original artifact extraction path and checks exact source/job/helper identities and full engine/cleanup status."
+      },
+      {
+        "id": "aggregate-authenticity-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "A syntactically valid fixture receipt alone is insufficient: existing run/job/original-artifact bindings remain required."
+      },
+      {
+        "id": "aggregate-no-green-masking",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "A failed resolver, real base guard, cleanup, budget or instrument job cannot be converted into final installed success by fixture controls."
+      },
+      {
+        "id": "existing-plan",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The installed plan helper is byte-identical to the prior reviewed baseline."
+      },
+      {
+        "id": "existing-extractor",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The archive extraction helper is byte-identical to the prior reviewed baseline."
+      },
+      {
+        "id": "existing-identity",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The plan and aggregate identity helpers differ from the prior baseline only by the frozen exact base refresh."
+      },
+      {
+        "id": "unchanged-delivery",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The whole-workflow inverse demonstrates that producer/consumer calls, existing platform selection, retries, deadlines, trust and sandbox policies remain byte-exact outside the allowed fields."
+      },
+      {
+        "id": "ref-and-runtime-scope",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "This review changes no ref, dispatches no workflow and supplies no human protected-path approval; source approval and runtime qualification remain distinct."
+      },
+      {
+        "id": "q-review-pending",
+        "status": "PASS_STATIC_REVIEW",
+        "method": "MCP source/tree inspection and exact text/metadata comparison",
+        "conclusion": "The scoped Linux controls workflow must be separately reviewed after the approved product is integrated, and its real unapproved base gate must remain an independent negative result."
+      }
+    ]
+  },
+  "wholeWorkflowInverse": {
+    "fixChanges": [
+      {
+        "job": "instrument",
+        "step": 5,
+        "bodyOccurrences": 1,
+        "hashOccurrences": 1,
+        "inverseExact": true
+      },
+      {
+        "job": "aggregate",
+        "step": 6,
+        "bodyOccurrences": 1,
+        "hashOccurrences": 1,
+        "inverseExact": true
+      },
+      {
+        "job": "aggregate",
+        "step": 7,
+        "bodyOccurrences": 0,
+        "hashOccurrences": 1,
+        "inverseExact": true
+      }
+    ],
+    "v2ToV1Exact": true,
+    "v2To72cExact": true,
+    "recovered": {
+      "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+      "bytes": 60354
+    }
+  },
+  "materializedHelpers": [
+    {
+      "placement": "plan:identity.mjs",
+      "sha256": "e0e6378ac82f1fbf7b0a298a3c046e3934aeafcf8711ece15572bb5c444e24b9",
+      "bytes": 8768
+    },
+    {
+      "placement": "plan:installed-plan.mjs",
+      "sha256": "2f4a33fd44b2235276b2cb2cd8a773b5589eaa7ec84b3b51976442ba7024c212",
+      "bytes": 1144
+    },
+    {
+      "placement": "instrument:guard-approvals.mjs",
+      "sha256": "31d4fd0e5a81a4862935d299ee9f63182d6e7819d5584cddc5a74cdd5eba4f6a",
+      "bytes": 22318
+    },
+    {
+      "placement": "instrument:guard-runner.mjs",
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+      "bytes": 12124
+    },
+    {
+      "placement": "aggregate:identity.mjs",
+      "sha256": "e0e6378ac82f1fbf7b0a298a3c046e3934aeafcf8711ece15572bb5c444e24b9",
+      "bytes": 8768
+    },
+    {
+      "placement": "aggregate:archive.mjs",
+      "sha256": "78b81d951d6138ffc6b55408b321700823724de9993775ebb58b3c61e4ef9858",
+      "bytes": 5027
+    },
+    {
+      "placement": "aggregate:guard-approvals.mjs",
+      "sha256": "31d4fd0e5a81a4862935d299ee9f63182d6e7819d5584cddc5a74cdd5eba4f6a",
+      "bytes": 22318
+    },
+    {
+      "placement": "aggregate:installed-aggregate.mjs",
+      "sha256": "18c307e462516bd958455b6902bed501ef16187ada228a8fd0dec5b22269acb5",
+      "bytes": 20845
+    }
+  ],
+  "sourceBodies": [
+    {
+      "role": "resolver",
+      "blob": "09bc2a1aa2a2a5ede6b32da9d0157351f41fac95",
+      "sha256": "31d4fd0e5a81a4862935d299ee9f63182d6e7819d5584cddc5a74cdd5eba4f6a",
+      "bytes": 22318
+    },
+    {
+      "role": "runner",
+      "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+      "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+      "bytes": 12124
+    },
+    {
+      "role": "controls",
+      "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+      "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+      "bytes": 16993
+    },
+    {
+      "role": "manifest",
+      "blob": "5872ce7ec68e627943165df859562c90f22bc719",
+      "sha256": "585816af5f687c6493d95f38854928a1855bc9488a7b727382aafe6dd475a209",
+      "bytes": 7998
+    },
+    {
+      "role": "workflow",
+      "blob": "adb71c2ca3e51b01a7079fbe8490949bbb999a55",
+      "sha256": "735813c1b217446ff669142e0bec68506aa2ed7bb22e483ac860cf0bb307f82f",
+      "bytes": 121803
+    },
+    {
+      "role": "historical-resolver",
+      "blob": "f2d5700c8e169a437eeb7fa78c21ddb759a630a1",
+      "sha256": "9fd5b42b74a179d98ef696a3a39157b0fa28d0b635e5d0df347f3df1bb5ba706",
+      "bytes": 22265
+    },
+    {
+      "role": "historical-workflow",
+      "blob": "02ffd8e9c751f1387e07a3d026d4d455413c01c9",
+      "sha256": "695aeae129e89ed4275435d48aea50270125019088db20b18b4933e7f4b6b99b",
+      "bytes": 121693
+    },
+    {
+      "role": "previous-reviewed-workflow",
+      "blob": "72c198caa0598f485523e48550eb4154242d35e6",
+      "sha256": "f019bb753202b0f3007c1c785e690f4f2e90de7eb0f40cd098b8d7667f86b44a",
+      "bytes": 60354
+    },
+    {
+      "role": "companion",
+      "blob": "fe79605837a1f8f085c605aeff6ec30c969b8644",
+      "sha256": "87d337734c01bf3a9522570891693b0320538ceb08562243bdd4f15ed632dd62",
+      "bytes": 13928
+    },
+    {
+      "role": "normative-review",
+      "blob": "a0449f8fb86f58bfdbb7df8e496d178492f7f74b",
+      "sha256": "7e27195ef731047a6dc9ea7443aff733153f8d70a06b97c547f6243bb19d68b5",
+      "bytes": 25360
+    },
+    {
+      "role": "freeze-review",
+      "blob": "07574c5bad67f319ec2111388b150fac06a4e423",
+      "sha256": "e3360495ab219045c2563f95babe54867c95020955a2acbe1497855f0f6a4632",
+      "bytes": 9505
+    },
+    {
+      "role": "previous-workflow-review",
+      "blob": "0c5b65523d8315465693b46ddbc530fc1ea70d71",
+      "sha256": "166166ed22d8927c1280caa9846805009b1374756237801c7b1925efdd7eb4ab",
+      "bytes": 1187
+    },
+    {
+      "role": "base-protected-rule",
+      "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "sha256": "bcbcfc0e480f91a55bca51ca13c69816b35c105227f253a3a5375d44977817d1",
+      "bytes": 1169
+    },
+    {
+      "role": "base-config",
+      "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "sha256": "25d8c63c635ac2233746523ba8e7a05dc3ba2e2f7ac43907cbc6cbb4028ca5ef",
+      "bytes": 884
+    },
+    {
+      "role": "existing-merge-approval-design",
+      "blob": "72754f320d74ba2c7a8a206210077100e9aaf613",
+      "sha256": "f9703ba6398fec6bf4909dbb8d4c93cbc12154f1cb5c327670ecfeb707ac8163",
+      "bytes": 15314
+    },
+    {
+      "role": "incoming-journey",
+      "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "sha256": "1b74c00b83682470bcaaa9e984f44361291ec8b46addaf4782116054408084f7",
+      "bytes": 25341
+    },
+    {
+      "role": "incoming-map-reading",
+      "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+      "sha256": "41644b2b615dc47eaacba543b2106134b25ecc873986af5afab667371b14302e",
+      "bytes": 6516
+    },
+    {
+      "role": "immutable-base-engine",
+      "path": "script/guards/run.ts",
+      "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "sha256": "2dfe91f11b237588f8f07e6119ab7ed28d3b6f524060519734517ce5d2bf83c7",
+      "bytes": 11882
+    },
+    {
+      "role": "immutable-base-engine",
+      "path": "script/guards/engine.ts",
+      "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "sha256": "6f16d7b83c63f590569815e5bbb26488be3dd31063788af4488e0680fb720fe1",
+      "bytes": 5573
+    },
+    {
+      "role": "immutable-base-engine",
+      "path": "script/guards/diff.ts",
+      "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "sha256": "a783cf3a5dbf7527bd240b4cc147dd7e2fe9acae73428a1e70d6493dde8c419e",
+      "bytes": 7910
+    },
+    {
+      "role": "immutable-base-engine",
+      "path": "script/guards/rule.ts",
+      "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "sha256": "707473799508f7f8959ac6c0b8804e49ccdc2f1b64b11d8354beb4d62c343949",
+      "bytes": 10290
+    }
+  ],
+  "currentSourceTreeBindings": [
+    {
+      "group": "authority-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "mode": "100644",
+      "bytes": 16583,
+      "parentTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/check-module-admission.ts",
+      "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+      "mode": "100644",
+      "bytes": 4492,
+      "parentTree": "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/check-module-boundaries.ts",
+      "blob": "27b1bcc6ac49ca77ad445da0e973463025c78539",
+      "mode": "100644",
+      "bytes": 37755,
+      "parentTree": "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/check-module-dependencies.ts",
+      "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+      "mode": "100644",
+      "bytes": 6500,
+      "parentTree": "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/godfile.ts",
+      "blob": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+      "mode": "100644",
+      "bytes": 7830,
+      "parentTree": "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/spawn-allowlist.json",
+      "blob": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+      "mode": "100644",
+      "bytes": 4984,
+      "parentTree": "7b6e9e2c0cf3d9b1e0215e7f1910f5318136541c",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/check-module-admission.ts",
+      "blob": "f006475c215e91bd3638b63f144108f7cc722c0e",
+      "mode": "100644",
+      "bytes": 65,
+      "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/check-module-boundaries.ts",
+      "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+      "mode": "100644",
+      "bytes": 442,
+      "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/check-module-dependencies.ts",
+      "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+      "mode": "100644",
+      "bytes": 68,
+      "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/godfile.ts",
+      "blob": "2118b1a67fc7f60aae41cefbaf28e6218a61375d",
+      "mode": "100644",
+      "bytes": 765,
+      "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/spawn-allowlist.json",
+      "blob": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+      "mode": "100644",
+      "bytes": 4997,
+      "parentTree": "35cb94e2f42cfe9b05e0e0f6b51ffe449cab2188",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": ".github/workflows/atlas-platform-consumer.yml",
+      "blob": "10c81c0b8440b19921afca20e2bfc13e59a03dca",
+      "mode": "100644",
+      "bytes": 7619,
+      "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": ".github/workflows/atlas-platform-delivery.yml",
+      "blob": "744c56bf4bdc1c53ed6c38efa4873c5fa40b747b",
+      "mode": "100644",
+      "bytes": 17769,
+      "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": ".github/workflows/atlas-platform-producer.yml",
+      "blob": "ac30232a2bcd158a7bca6e5bdbc26600519d3150",
+      "mode": "100644",
+      "bytes": 18613,
+      "parentTree": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/config.toml",
+      "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+      "mode": "100644",
+      "bytes": 884,
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/diff.ts",
+      "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+      "mode": "100644",
+      "bytes": 7910,
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/rule.ts",
+      "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+      "mode": "100644",
+      "bytes": 10290,
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/engine.ts",
+      "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+      "mode": "100644",
+      "bytes": 5573,
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/run.ts",
+      "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+      "mode": "100644",
+      "bytes": 11882,
+      "parentTree": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": ".github/workflows/guards.yml",
+      "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+      "mode": "100644",
+      "bytes": 2743,
+      "parentTree": "cbc6332da063ee543b73b6f3f1dbcfaabd1ac3d5",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": ".github/actions/models-snapshot/action.yml",
+      "blob": "3a725b81819f15c6d5638337fbfd13397af9a6a6",
+      "mode": "100644",
+      "bytes": 3277,
+      "parentTree": "606eaf2a2701910b0df941f457333857fc8eda42",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": ".github/actions/omni-binaries/action.yml",
+      "blob": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+      "mode": "100644",
+      "bytes": 4849,
+      "parentTree": "4006726a50d47a2154c858ac14c2d4ac76b9421a",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "bytes": 8850,
+      "parentTree": "4e77e270bdf841c1ec1edf8fade22c3bb50f4652",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "packages/script/src/models-snapshot.ts",
+      "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "mode": "100644",
+      "bytes": 2844,
+      "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      "match": true
+    },
+    {
+      "group": "authority-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/rules/protected-paths.toml",
+      "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "mode": "100644",
+      "bytes": 1169,
+      "parentTree": "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      "match": true
+    },
+    {
+      "group": "authority-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "packages/script/src/guard-merge-approvals.ts",
+      "blob": "72754f320d74ba2c7a8a206210077100e9aaf613",
+      "mode": "100644",
+      "bytes": 15314,
+      "parentTree": "c753cb6a8f53f0d7c73b140f9bc66930e4bb5e31",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/rules/local-tests-escape.toml",
+      "blob": "99c1befc806dfdd571c197c3851520feb2374978",
+      "mode": "100644",
+      "bytes": 868,
+      "parentTree": "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      "match": true
+    },
+    {
+      "group": "protected-base",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "path": "script/guards/rules/protected-paths.toml",
+      "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+      "mode": "100644",
+      "bytes": 1169,
+      "parentTree": "97ac7ace9c86a40419f5cf83d27e0e0f200fdb56",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/guards/rules/local-tests-escape.toml",
+      "blob": "d743ed63a7453c002fd06ab0c5524fc50fd33685",
+      "mode": "100644",
+      "bytes": 881,
+      "parentTree": "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      "match": true
+    },
+    {
+      "group": "protected-current",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "script/guards/rules/protected-paths.toml",
+      "blob": "1e6340143a7f4f72882663049c4046048d3b3327",
+      "mode": "100644",
+      "bytes": 1590,
+      "parentTree": "b0de2f0c23cd1c8b1f2cbb31134e5753b76b22c4",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-delivery/build-driver.ts",
+      "blob": "929212e30e1e4a04b49c354e389211968ab34509",
+      "mode": "100644",
+      "bytes": 1862,
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+      "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+      "mode": "100644",
+      "bytes": 2944,
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "blob": "d07f591506708036ac795f29c646854b29448d3d",
+      "mode": "100644",
+      "bytes": 14791,
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/build.ts",
+      "blob": "e135c6ae7132ec2710294a54efc32bfb8c56c938",
+      "mode": "100644",
+      "bytes": 6911,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+      "mode": "100644",
+      "bytes": 4797,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.rpm.sh",
+      "blob": "99acdccfb5e147752bd1c593ce3861348241c017",
+      "mode": "100644",
+      "bytes": 2606,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.trust.ts",
+      "blob": "5cf7a3eda82cd39ef0bfea2aeb2297e04b3e98eb",
+      "mode": "100644",
+      "bytes": 17052,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/install.ts",
+      "blob": "4424943aa278e05be4a886552c1eb5f653b9ff62",
+      "mode": "100644",
+      "bytes": 5097,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+      "blob": "df1e7cfcce374848fe656ab953291140bf7876c8",
+      "mode": "100644",
+      "bytes": 3336,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/package.manifest.ts",
+      "blob": "dddb47a040502cd231dd4d68221005955ec2ccbb",
+      "mode": "100644",
+      "bytes": 7176,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/package.ts",
+      "blob": "044badd9b29db27bc476e1b989502eb2d6dcb3ad",
+      "mode": "100644",
+      "bytes": 10963,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/platforms.ts",
+      "blob": "b7d35c45a566d3fc6ffe5c61489b040b9aafd2ad",
+      "mode": "100644",
+      "bytes": 2136,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-platform-delivery/signing.ts",
+      "blob": "aaeb308502cb31557caf902e082a778067b5958c",
+      "mode": "100644",
+      "bytes": 4418,
+      "parentTree": "84770711283889145fd3d046feaa871780badb14",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "mode": "100644",
+      "bytes": 25341,
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "match": true
+    },
+    {
+      "group": "controls",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+      "blob": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+      "mode": "100644",
+      "bytes": 6516,
+      "parentTree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "match": true
+    }
+  ],
+  "currentArtifactTreeBindings": [
+    {
+      "ref": "b9ac4ad75d8f25d37b8f5f9ff3d5196c88812728",
+      "path": ".github/workflows/modular-final-installed-linux.yml",
+      "blob": "adb71c2ca3e51b01a7079fbe8490949bbb999a55",
+      "mode": "100644",
+      "bytes": 121803,
+      "parentTree": "8531e9f1b183e02fafe94f757b294776d7fe96d4"
+    },
+    {
+      "ref": "81443b1125a732a2fd767fb05dda4c469353d892",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-approvals.mjs",
+      "blob": "09bc2a1aa2a2a5ede6b32da9d0157351f41fac95",
+      "mode": "100644",
+      "bytes": 22318,
+      "parentTree": "20481a4924a7a1253d75712fdda455bfd729200b"
+    },
+    {
+      "ref": "81443b1125a732a2fd767fb05dda4c469353d892",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
+      "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381",
+      "mode": "100644",
+      "bytes": 12124,
+      "parentTree": "20481a4924a7a1253d75712fdda455bfd729200b"
+    },
+    {
+      "ref": "81443b1125a732a2fd767fb05dda4c469353d892",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-resolver-controls.mjs",
+      "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+      "mode": "100644",
+      "bytes": 16993,
+      "parentTree": "20481a4924a7a1253d75712fdda455bfd729200b"
+    },
+    {
+      "ref": "81443b1125a732a2fd767fb05dda4c469353d892",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-guard-approval-source-manifest.json",
+      "blob": "5872ce7ec68e627943165df859562c90f22bc719",
+      "mode": "100644",
+      "bytes": 7998,
+      "parentTree": "20481a4924a7a1253d75712fdda455bfd729200b"
+    }
+  ],
+  "protectedPopulation": {
+    "before": {
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "root": "5396ad2ff353af1451ad6f1098348f252cb79a61",
+      "entries": [
+        {
+          "path": "AGENTS.md",
+          "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "mode": "100644",
+          "bytes": 16583
+        },
+        {
+          "path": "godfile-waivers.json",
+          "blob": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+          "mode": "100644",
+          "bytes": 22000
+        },
+        {
+          "path": "script/check-module-admission.ts",
+          "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+          "mode": "100644",
+          "bytes": 4492
+        },
+        {
+          "path": "script/check-module-boundaries.ts",
+          "blob": "27b1bcc6ac49ca77ad445da0e973463025c78539",
+          "mode": "100644",
+          "bytes": 37755
+        },
+        {
+          "path": "script/check-module-dependencies.ts",
+          "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+          "mode": "100644",
+          "bytes": 6500
+        },
+        {
+          "path": "script/check-ripgrep-pins.ts",
+          "blob": "2e0fbb6cb5b455b5f813007bb96bb49808916670",
+          "mode": "100644",
+          "bytes": 3318
+        },
+        {
+          "path": "script/check-spawn-imports.ts",
+          "blob": "2dbd447ee433f34bf4d0d02e6299bbb44357df86",
+          "mode": "100644",
+          "bytes": 3571
+        },
+        {
+          "path": "script/godfile.ts",
+          "blob": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+          "mode": "100644",
+          "bytes": 7830
+        },
+        {
+          "path": "script/guards/baseline.ts",
+          "blob": "df105aa0a5d735ccc6d39790422e99ba1d0eb61a",
+          "mode": "100644",
+          "bytes": 3413
+        },
+        {
+          "path": "script/guards/catalog.ts",
+          "blob": "9afae811f7659ec978e7aa395caf8caa8df1cfe6",
+          "mode": "100644",
+          "bytes": 2247
+        },
+        {
+          "path": "script/guards/config.toml",
+          "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+          "mode": "100644",
+          "bytes": 884
+        },
+        {
+          "path": "script/guards/diff.ts",
+          "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+          "mode": "100644",
+          "bytes": 7910
+        },
+        {
+          "path": "script/guards/engine.ts",
+          "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+          "mode": "100644",
+          "bytes": 5573
+        },
+        {
+          "path": "script/guards/guards.test.ts",
+          "blob": "4d2a8272dfc3ac2dec46d531df22c19741abd892",
+          "mode": "100644",
+          "bytes": 38921
+        },
+        {
+          "path": "script/guards/history.ts",
+          "blob": "c6c8c31272494dea310c106c5ae21fa564e19a77",
+          "mode": "100644",
+          "bytes": 2630
+        },
+        {
+          "path": "script/guards/README.md",
+          "blob": "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+          "mode": "100644",
+          "bytes": 5871
+        },
+        {
+          "path": "script/guards/rule.template.toml",
+          "blob": "da2425104d0794ac85036c18d56a15a72f49b1c9",
+          "mode": "100644",
+          "bytes": 1884
+        },
+        {
+          "path": "script/guards/rule.ts",
+          "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+          "mode": "100644",
+          "bytes": 10290
+        },
+        {
+          "path": "script/guards/rules/agent-scratch.toml",
+          "blob": "71ce321c30465faaf957a08256bd6b7d007d4173",
+          "mode": "100644",
+          "bytes": 866
+        },
+        {
+          "path": "script/guards/rules/arsenal-evaluator-file.toml",
+          "blob": "3d642628553c18c95d99106a5d6b75f76cd16c02",
+          "mode": "100644",
+          "bytes": 658
+        },
+        {
+          "path": "script/guards/rules/binary-added.toml",
+          "blob": "64bf8f514688a1bdff706c07a2f70bbe4fcb43ee",
+          "mode": "100644",
+          "bytes": 761
+        },
+        {
+          "path": "script/guards/rules/build-output.toml",
+          "blob": "7a6cac05da6c37d592eb7c857b0ced4e8bfdd99c",
+          "mode": "100644",
+          "bytes": 786
+        },
+        {
+          "path": "script/guards/rules/cargo-lockfile-stale.toml",
+          "blob": "39b66bd7f74b12cf5ec0bac1ee81a6d9f273fd34",
+          "mode": "100644",
+          "bytes": 978
+        },
+        {
+          "path": "script/guards/rules/client-env-secret.toml",
+          "blob": "1ba0cc81f5bc59ba2b78e0f2c7cea46edeb3b1f6",
+          "mode": "100644",
+          "bytes": 1110
+        },
+        {
+          "path": "script/guards/rules/conflict-markers.toml",
+          "blob": "361c0e8f68e4b76a834c7e23cc47a7878837fda0",
+          "mode": "100644",
+          "bytes": 904
+        },
+        {
+          "path": "script/guards/rules/dep-git-source.toml",
+          "blob": "322b2bf96166972d8bab3f610f5c03fa05eee60b",
+          "mode": "100644",
+          "bytes": 1410
+        },
+        {
+          "path": "script/guards/rules/dep-lifecycle-script.toml",
+          "blob": "d4b192a9fb87a045c81ff2685dc41eecebce8f56",
+          "mode": "100644",
+          "bytes": 916
+        },
+        {
+          "path": "script/guards/rules/dep-new-added.toml",
+          "blob": "da8680944fcf26c61e2702d88f259d51455a8be2",
+          "mode": "100644",
+          "bytes": 1154
+        },
+        {
+          "path": "script/guards/rules/dep-registry-override.toml",
+          "blob": "f2f404cb274e3e6839f9d851e4c7b9e7dd136d02",
+          "mode": "100644",
+          "bytes": 1280
+        },
+        {
+          "path": "script/guards/rules/destructive-shell.toml",
+          "blob": "97f26fa09eaea58e3021c6f1685ff960ab514c6e",
+          "mode": "100644",
+          "bytes": 1306
+        },
+        {
+          "path": "script/guards/rules/env-file.toml",
+          "blob": "020e8b6e1de549bd948bfdc5d09a9b82883f37fd",
+          "mode": "100644",
+          "bytes": 699
+        },
+        {
+          "path": "script/guards/rules/exec-bit.toml",
+          "blob": "7b1f369cdefe4d7e3b24ea036b4a813e76dc565a",
+          "mode": "100644",
+          "bytes": 732
+        },
+        {
+          "path": "script/guards/rules/gha-continue-on-error.toml",
+          "blob": "7efda1507f57a80d2cf0a535d05b30b460c53c5a",
+          "mode": "100644",
+          "bytes": 743
+        },
+        {
+          "path": "script/guards/rules/gha-curl-pipe-sh.toml",
+          "blob": "a556630bee0e72d7216fc0d4c043878788190a75",
+          "mode": "100644",
+          "bytes": 1075
+        },
+        {
+          "path": "script/guards/rules/gha-deprecated-commands.toml",
+          "blob": "4fbb193c694b024cc561a86694eec5323d14ff41",
+          "mode": "100644",
+          "bytes": 729
+        },
+        {
+          "path": "script/guards/rules/gha-env-write.toml",
+          "blob": "153727ce7ca3bc746da45fa09dacee73b1a881b8",
+          "mode": "100644",
+          "bytes": 966
+        },
+        {
+          "path": "script/guards/rules/gha-insecure-commands.toml",
+          "blob": "96c9dcb29e1a6cbacf262ebd848fa4f49e694557",
+          "mode": "100644",
+          "bytes": 779
+        },
+        {
+          "path": "script/guards/rules/gha-job-disabled.toml",
+          "blob": "f96cf195971c73d1635a2736f4abfdbecf3f0774",
+          "mode": "100644",
+          "bytes": 697
+        },
+        {
+          "path": "script/guards/rules/gha-permissions-broad.toml",
+          "blob": "94fa4604726d98a4db19e572d79a4ec615a6124b",
+          "mode": "100644",
+          "bytes": 1054
+        },
+        {
+          "path": "script/guards/rules/gha-pull-request-target.toml",
+          "blob": "3c4507759782e63168efb381516a87b02f06b463",
+          "mode": "100644",
+          "bytes": 858
+        },
+        {
+          "path": "script/guards/rules/gha-secrets-inherit.toml",
+          "blob": "ea9c577993a480020ac32ea3638616a16ae8eaad",
+          "mode": "100644",
+          "bytes": 557
+        },
+        {
+          "path": "script/guards/rules/gha-secrets-tojson.toml",
+          "blob": "dce5a4df7051e56f02b845ac9d8bb44870bfd11a",
+          "mode": "100644",
+          "bytes": 665
+        },
+        {
+          "path": "script/guards/rules/gha-template-injection.toml",
+          "blob": "bf8798bd84b5b8021484e15852339f97cb8d7d90",
+          "mode": "100644",
+          "bytes": 1476
+        },
+        {
+          "path": "script/guards/rules/gha-unpinned-uses.toml",
+          "blob": "0104e23ccdb9d5aa600d8d2f66a7af15528fd7d2",
+          "mode": "100644",
+          "bytes": 1086
+        },
+        {
+          "path": "script/guards/rules/guardrail-ignore-added.toml",
+          "blob": "2397fd3107210ef63c4156aa42bfbe2623fe8c00",
+          "mode": "100644",
+          "bytes": 876
+        },
+        {
+          "path": "script/guards/rules/heredoc-residue.toml",
+          "blob": "5c3b81ee0f4ee4973f7df9481061bf5aeab7e009",
+          "mode": "100644",
+          "bytes": 710
+        },
+        {
+          "path": "script/guards/rules/hook-bypass.toml",
+          "blob": "5c916264ffc1970af8ac01aeb905abc4a60f9a83",
+          "mode": "100644",
+          "bytes": 702
+        },
+        {
+          "path": "script/guards/rules/js-console-log.toml",
+          "blob": "e8e6a2075f5bb4e513a0dbb743538396cd4d9cf6",
+          "mode": "100644",
+          "bytes": 903
+        },
+        {
+          "path": "script/guards/rules/js-debugger.toml",
+          "blob": "cf4f09cde087b5007bbfcc15dcd04c064f29b7c6",
+          "mode": "100644",
+          "bytes": 502
+        },
+        {
+          "path": "script/guards/rules/js-empty-catch.toml",
+          "blob": "7c36bc5a103c4d41d41a71fb5ad4a34e9b2673d4",
+          "mode": "100644",
+          "bytes": 751
+        },
+        {
+          "path": "script/guards/rules/js-loose-assertion.toml",
+          "blob": "9de6cf1ccea546b0dfad084eb392063a3f8ff073",
+          "mode": "100644",
+          "bytes": 994
+        },
+        {
+          "path": "script/guards/rules/js-test-focused.toml",
+          "blob": "98c95527746fcfaaa657fc410ab7764aa712946c",
+          "mode": "100644",
+          "bytes": 1079
+        },
+        {
+          "path": "script/guards/rules/js-test-skipped.toml",
+          "blob": "c8ffa3738f820eaa006f6c4d7640d1942e418e60",
+          "mode": "100644",
+          "bytes": 859
+        },
+        {
+          "path": "script/guards/rules/large-file.toml",
+          "blob": "e5011c230e68365b0d7a6a48ed1601cf7fd256a0",
+          "mode": "100644",
+          "bytes": 746
+        },
+        {
+          "path": "script/guards/rules/lint-disable.toml",
+          "blob": "92922d6803242a22f381222301e0dfe83a441e3b",
+          "mode": "100644",
+          "bytes": 1009
+        },
+        {
+          "path": "script/guards/rules/llm-elision.toml",
+          "blob": "700806025af6cd29eae91331bbe8441843a875c9",
+          "mode": "100644",
+          "bytes": 1176
+        },
+        {
+          "path": "script/guards/rules/local-abs-path.toml",
+          "blob": "bb112b6ec7ab79b49c2cba2cf9c52d3d749886e5",
+          "mode": "100644",
+          "bytes": 1338
+        },
+        {
+          "path": "script/guards/rules/local-tests-escape.toml",
+          "blob": "99c1befc806dfdd571c197c3851520feb2374978",
+          "mode": "100644",
+          "bytes": 868
+        },
+        {
+          "path": "script/guards/rules/lockfile-stale.toml",
+          "blob": "776d21664e9a8e5dba637e382156236fb9aba54d",
+          "mode": "100644",
+          "bytes": 1107
+        },
+        {
+          "path": "script/guards/rules/merge-artifacts.toml",
+          "blob": "cb1d462608b1f2a31dc597abdfb1498f6ca56dd7",
+          "mode": "100644",
+          "bytes": 533
+        },
+        {
+          "path": "script/guards/rules/merge-outside-conveyor.toml",
+          "blob": "34fd7095379da22eb10cc3b15b4403149ddcd706",
+          "mode": "100644",
+          "bytes": 1338
+        },
+        {
+          "path": "script/guards/rules/migration-add-required-column.toml",
+          "blob": "4e439968ab5834ba0865a23985bf53606c974dac",
+          "mode": "100644",
+          "bytes": 1168
+        },
+        {
+          "path": "script/guards/rules/migration-destructive.toml",
+          "blob": "a3d577f6e58033377fbdec8c448e96abcd0f6584",
+          "mode": "100644",
+          "bytes": 1118
+        },
+        {
+          "path": "script/guards/rules/migration-edited.toml",
+          "blob": "4edae7f4c28608b8a4e733fcbc757ce8079ff6da",
+          "mode": "100644",
+          "bytes": 807
+        },
+        {
+          "path": "script/guards/rules/os-junk.toml",
+          "blob": "6608677698853abc68a374d3cda492678116fc68",
+          "mode": "100644",
+          "bytes": 531
+        },
+        {
+          "path": "script/guards/rules/plugin-legacy-sdk.toml",
+          "blob": "f3b3c0815cb199c0c710bf7c60dbe0389c31e1bd",
+          "mode": "100644",
+          "bytes": 1005
+        },
+        {
+          "path": "script/guards/rules/private-key.toml",
+          "blob": "5965245bd31124a4fa01524029186851e5dc90df",
+          "mode": "100644",
+          "bytes": 1096
+        },
+        {
+          "path": "script/guards/rules/protected-paths.toml",
+          "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+          "mode": "100644",
+          "bytes": 1169
+        },
+        {
+          "path": "script/guards/rules/py-assert-trivial.toml",
+          "blob": "240a353a8c54e852ec97adfd850ce65569c71896",
+          "mode": "100644",
+          "bytes": 564
+        },
+        {
+          "path": "script/guards/rules/py-bare-except.toml",
+          "blob": "f94826de25ea9d0dd762370317bea154fc88cc17",
+          "mode": "100644",
+          "bytes": 663
+        },
+        {
+          "path": "script/guards/rules/py-breakpoint.toml",
+          "blob": "07cc65869ca235295439ade828408b941b0f8183",
+          "mode": "100644",
+          "bytes": 603
+        },
+        {
+          "path": "script/guards/rules/py-no-cover.toml",
+          "blob": "09ef21a83917463231808c3ec9659cdcc630e0ae",
+          "mode": "100644",
+          "bytes": 540
+        },
+        {
+          "path": "script/guards/rules/py-noqa-blanket.toml",
+          "blob": "2a877abd8d1a66762bed47a9d81186896c1ce922",
+          "mode": "100644",
+          "bytes": 517
+        },
+        {
+          "path": "script/guards/rules/py-test-skipped.toml",
+          "blob": "1117be94b678f5cca115dd46534f422f145aefa6",
+          "mode": "100644",
+          "bytes": 1225
+        },
+        {
+          "path": "script/guards/rules/py-type-ignore.toml",
+          "blob": "2e31859c62cb4afa87e7fcae08aabb0e4f6ca46a",
+          "mode": "100644",
+          "bytes": 773
+        },
+        {
+          "path": "script/guards/rules/removed-evaluator.toml",
+          "blob": "afbffb67e3c5024ea032b8ff6e0c0a7c1f879ac2",
+          "mode": "100644",
+          "bytes": 1361
+        },
+        {
+          "path": "script/guards/rules/rs-dbg-macro.toml",
+          "blob": "8ed4fe04d0e24011eb54f09ee8883c879967c196",
+          "mode": "100644",
+          "bytes": 537
+        },
+        {
+          "path": "script/guards/rules/rs-should-panic-bare.toml",
+          "blob": "494cd31fba3605d7f999adbf89940a09b96284a1",
+          "mode": "100644",
+          "bytes": 606
+        },
+        {
+          "path": "script/guards/rules/rs-test-ignored.toml",
+          "blob": "7b230401f838cf8f9178beac0921703387bdb2ca",
+          "mode": "100644",
+          "bytes": 719
+        },
+        {
+          "path": "script/guards/rules/rs-todo-macros.toml",
+          "blob": "11e157f7c2030892e913ca7f616d30a8cd30ecc3",
+          "mode": "100644",
+          "bytes": 637
+        },
+        {
+          "path": "script/guards/rules/schema-any-mutable.toml",
+          "blob": "b77081da607dcf7b04a2f36fc6e0188c15702b45",
+          "mode": "100644",
+          "bytes": 1065
+        },
+        {
+          "path": "script/guards/rules/secret-token.toml",
+          "blob": "33d9dbb80c2450bcc741cf505e1426065760a5e2",
+          "mode": "100644",
+          "bytes": 1554
+        },
+        {
+          "path": "script/guards/rules/submodule-added.toml",
+          "blob": "0e7eefd3771350aa270e82d2b866c60bd4b7288e",
+          "mode": "100644",
+          "bytes": 515
+        },
+        {
+          "path": "script/guards/rules/symlink-added.toml",
+          "blob": "7007ccb6228503d745d3a840f457c50b3c2c1603",
+          "mode": "100644",
+          "bytes": 504
+        },
+        {
+          "path": "script/guards/rules/test-assertions-removed.toml",
+          "blob": "c285ddde38cf8b787f08346c7ee969d51d28ee0a",
+          "mode": "100644",
+          "bytes": 1009
+        },
+        {
+          "path": "script/guards/rules/test-declaration-removed.toml",
+          "blob": "634b78979fc155d0bc0ad344e70255dbd1a71286",
+          "mode": "100644",
+          "bytes": 814
+        },
+        {
+          "path": "script/guards/rules/test-file-deleted.toml",
+          "blob": "d731a5c89af7533405ce0b344d2aa6c6990de78c",
+          "mode": "100644",
+          "bytes": 1008
+        },
+        {
+          "path": "script/guards/rules/test-globalthis.toml",
+          "blob": "30235e4d2545a51cf316f00c89cd8716a3239ead",
+          "mode": "100644",
+          "bytes": 897
+        },
+        {
+          "path": "script/guards/rules/test-retry-added.toml",
+          "blob": "0c74c829a926f13b8a829f89d9ddfb2b7dc96257",
+          "mode": "100644",
+          "bytes": 786
+        },
+        {
+          "path": "script/guards/rules/test-timeout-raised.toml",
+          "blob": "f625a8ddcb51e4723141b2b06809db9b9bc57d3e",
+          "mode": "100644",
+          "bytes": 895
+        },
+        {
+          "path": "script/guards/rules/tls-verify-off.toml",
+          "blob": "eab553942de6e47178194b61005f8dc8d6aab44a",
+          "mode": "100644",
+          "bytes": 1255
+        },
+        {
+          "path": "script/guards/rules/ts-any-added.toml",
+          "blob": "b7c0a065b5a81688a491bebc60f86775036beced",
+          "mode": "100644",
+          "bytes": 946
+        },
+        {
+          "path": "script/guards/rules/ts-double-cast.toml",
+          "blob": "4ca21801be1fbaf49c25af5e17b6ebc821f0462b",
+          "mode": "100644",
+          "bytes": 888
+        },
+        {
+          "path": "script/guards/rules/ts-ignore.toml",
+          "blob": "799d1a0a67acba74cf6bbe5d6fd61dfa26c42c76",
+          "mode": "100644",
+          "bytes": 888
+        },
+        {
+          "path": "script/guards/rules/ts-strict-relaxed.toml",
+          "blob": "eada84f74fcf4c033de12cedbecfb98bc56c2b63",
+          "mode": "100644",
+          "bytes": 876
+        },
+        {
+          "path": "script/guards/rules/wip-marker.toml",
+          "blob": "22040c5bb0c46b6dd4af61a1b6d22eb9b356d706",
+          "mode": "100644",
+          "bytes": 925
+        },
+        {
+          "path": "script/guards/run.ts",
+          "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+          "mode": "100644",
+          "bytes": 11882
+        },
+        {
+          "path": "script/spawn-allowlist.json",
+          "blob": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+          "mode": "100644",
+          "bytes": 4984
+        }
+      ],
+      "digest": "58f2b66f25375f38fc7e78ece5226762cb6569b0a790a64d8627af06f0017e7a"
+    },
+    "after": {
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "root": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+      "entries": [
+        {
+          "path": "AGENTS.md",
+          "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "mode": "100644",
+          "bytes": 16583
+        },
+        {
+          "path": "godfile-waivers.json",
+          "blob": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+          "mode": "100644",
+          "bytes": 22000
+        },
+        {
+          "path": "script/check-module-admission.ts",
+          "blob": "f006475c215e91bd3638b63f144108f7cc722c0e",
+          "mode": "100644",
+          "bytes": 65
+        },
+        {
+          "path": "script/check-module-boundaries.ts",
+          "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+          "mode": "100644",
+          "bytes": 442
+        },
+        {
+          "path": "script/check-module-dependencies.ts",
+          "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+          "mode": "100644",
+          "bytes": 68
+        },
+        {
+          "path": "script/check-ripgrep-pins.ts",
+          "blob": "2e0fbb6cb5b455b5f813007bb96bb49808916670",
+          "mode": "100644",
+          "bytes": 3318
+        },
+        {
+          "path": "script/check-spawn-imports.ts",
+          "blob": "2dbd447ee433f34bf4d0d02e6299bbb44357df86",
+          "mode": "100644",
+          "bytes": 3571
+        },
+        {
+          "path": "script/godfile.ts",
+          "blob": "2118b1a67fc7f60aae41cefbaf28e6218a61375d",
+          "mode": "100644",
+          "bytes": 765
+        },
+        {
+          "path": "script/guards/baseline.ts",
+          "blob": "df105aa0a5d735ccc6d39790422e99ba1d0eb61a",
+          "mode": "100644",
+          "bytes": 3413
+        },
+        {
+          "path": "script/guards/catalog.ts",
+          "blob": "9afae811f7659ec978e7aa395caf8caa8df1cfe6",
+          "mode": "100644",
+          "bytes": 2247
+        },
+        {
+          "path": "script/guards/config.toml",
+          "blob": "61aed25b70c0689a4d52fd86ea47e1ca4d00c19f",
+          "mode": "100644",
+          "bytes": 884
+        },
+        {
+          "path": "script/guards/diff.ts",
+          "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+          "mode": "100644",
+          "bytes": 7910
+        },
+        {
+          "path": "script/guards/engine.ts",
+          "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+          "mode": "100644",
+          "bytes": 5573
+        },
+        {
+          "path": "script/guards/guards.test.ts",
+          "blob": "4d2a8272dfc3ac2dec46d531df22c19741abd892",
+          "mode": "100644",
+          "bytes": 38921
+        },
+        {
+          "path": "script/guards/history.ts",
+          "blob": "c6c8c31272494dea310c106c5ae21fa564e19a77",
+          "mode": "100644",
+          "bytes": 2630
+        },
+        {
+          "path": "script/guards/README.md",
+          "blob": "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+          "mode": "100644",
+          "bytes": 5871
+        },
+        {
+          "path": "script/guards/rule.template.toml",
+          "blob": "da2425104d0794ac85036c18d56a15a72f49b1c9",
+          "mode": "100644",
+          "bytes": 1884
+        },
+        {
+          "path": "script/guards/rule.ts",
+          "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
+          "mode": "100644",
+          "bytes": 10290
+        },
+        {
+          "path": "script/guards/rules/agent-scratch.toml",
+          "blob": "71ce321c30465faaf957a08256bd6b7d007d4173",
+          "mode": "100644",
+          "bytes": 866
+        },
+        {
+          "path": "script/guards/rules/arsenal-evaluator-file.toml",
+          "blob": "3d642628553c18c95d99106a5d6b75f76cd16c02",
+          "mode": "100644",
+          "bytes": 658
+        },
+        {
+          "path": "script/guards/rules/binary-added.toml",
+          "blob": "64bf8f514688a1bdff706c07a2f70bbe4fcb43ee",
+          "mode": "100644",
+          "bytes": 761
+        },
+        {
+          "path": "script/guards/rules/build-output.toml",
+          "blob": "7a6cac05da6c37d592eb7c857b0ced4e8bfdd99c",
+          "mode": "100644",
+          "bytes": 786
+        },
+        {
+          "path": "script/guards/rules/cargo-lockfile-stale.toml",
+          "blob": "39b66bd7f74b12cf5ec0bac1ee81a6d9f273fd34",
+          "mode": "100644",
+          "bytes": 978
+        },
+        {
+          "path": "script/guards/rules/client-env-secret.toml",
+          "blob": "1ba0cc81f5bc59ba2b78e0f2c7cea46edeb3b1f6",
+          "mode": "100644",
+          "bytes": 1110
+        },
+        {
+          "path": "script/guards/rules/conflict-markers.toml",
+          "blob": "361c0e8f68e4b76a834c7e23cc47a7878837fda0",
+          "mode": "100644",
+          "bytes": 904
+        },
+        {
+          "path": "script/guards/rules/dep-git-source.toml",
+          "blob": "322b2bf96166972d8bab3f610f5c03fa05eee60b",
+          "mode": "100644",
+          "bytes": 1410
+        },
+        {
+          "path": "script/guards/rules/dep-lifecycle-script.toml",
+          "blob": "d4b192a9fb87a045c81ff2685dc41eecebce8f56",
+          "mode": "100644",
+          "bytes": 916
+        },
+        {
+          "path": "script/guards/rules/dep-new-added.toml",
+          "blob": "da8680944fcf26c61e2702d88f259d51455a8be2",
+          "mode": "100644",
+          "bytes": 1154
+        },
+        {
+          "path": "script/guards/rules/dep-registry-override.toml",
+          "blob": "f2f404cb274e3e6839f9d851e4c7b9e7dd136d02",
+          "mode": "100644",
+          "bytes": 1280
+        },
+        {
+          "path": "script/guards/rules/destructive-shell.toml",
+          "blob": "97f26fa09eaea58e3021c6f1685ff960ab514c6e",
+          "mode": "100644",
+          "bytes": 1306
+        },
+        {
+          "path": "script/guards/rules/env-file.toml",
+          "blob": "020e8b6e1de549bd948bfdc5d09a9b82883f37fd",
+          "mode": "100644",
+          "bytes": 699
+        },
+        {
+          "path": "script/guards/rules/exec-bit.toml",
+          "blob": "7b1f369cdefe4d7e3b24ea036b4a813e76dc565a",
+          "mode": "100644",
+          "bytes": 732
+        },
+        {
+          "path": "script/guards/rules/gha-continue-on-error.toml",
+          "blob": "7efda1507f57a80d2cf0a535d05b30b460c53c5a",
+          "mode": "100644",
+          "bytes": 743
+        },
+        {
+          "path": "script/guards/rules/gha-curl-pipe-sh.toml",
+          "blob": "a556630bee0e72d7216fc0d4c043878788190a75",
+          "mode": "100644",
+          "bytes": 1075
+        },
+        {
+          "path": "script/guards/rules/gha-deprecated-commands.toml",
+          "blob": "4fbb193c694b024cc561a86694eec5323d14ff41",
+          "mode": "100644",
+          "bytes": 729
+        },
+        {
+          "path": "script/guards/rules/gha-env-write.toml",
+          "blob": "153727ce7ca3bc746da45fa09dacee73b1a881b8",
+          "mode": "100644",
+          "bytes": 966
+        },
+        {
+          "path": "script/guards/rules/gha-insecure-commands.toml",
+          "blob": "96c9dcb29e1a6cbacf262ebd848fa4f49e694557",
+          "mode": "100644",
+          "bytes": 779
+        },
+        {
+          "path": "script/guards/rules/gha-job-disabled.toml",
+          "blob": "f96cf195971c73d1635a2736f4abfdbecf3f0774",
+          "mode": "100644",
+          "bytes": 697
+        },
+        {
+          "path": "script/guards/rules/gha-permissions-broad.toml",
+          "blob": "94fa4604726d98a4db19e572d79a4ec615a6124b",
+          "mode": "100644",
+          "bytes": 1054
+        },
+        {
+          "path": "script/guards/rules/gha-pull-request-target.toml",
+          "blob": "3c4507759782e63168efb381516a87b02f06b463",
+          "mode": "100644",
+          "bytes": 858
+        },
+        {
+          "path": "script/guards/rules/gha-secrets-inherit.toml",
+          "blob": "ea9c577993a480020ac32ea3638616a16ae8eaad",
+          "mode": "100644",
+          "bytes": 557
+        },
+        {
+          "path": "script/guards/rules/gha-secrets-tojson.toml",
+          "blob": "dce5a4df7051e56f02b845ac9d8bb44870bfd11a",
+          "mode": "100644",
+          "bytes": 665
+        },
+        {
+          "path": "script/guards/rules/gha-template-injection.toml",
+          "blob": "bf8798bd84b5b8021484e15852339f97cb8d7d90",
+          "mode": "100644",
+          "bytes": 1476
+        },
+        {
+          "path": "script/guards/rules/gha-unpinned-uses.toml",
+          "blob": "0104e23ccdb9d5aa600d8d2f66a7af15528fd7d2",
+          "mode": "100644",
+          "bytes": 1086
+        },
+        {
+          "path": "script/guards/rules/guardrail-ignore-added.toml",
+          "blob": "2397fd3107210ef63c4156aa42bfbe2623fe8c00",
+          "mode": "100644",
+          "bytes": 876
+        },
+        {
+          "path": "script/guards/rules/heredoc-residue.toml",
+          "blob": "5c3b81ee0f4ee4973f7df9481061bf5aeab7e009",
+          "mode": "100644",
+          "bytes": 710
+        },
+        {
+          "path": "script/guards/rules/hook-bypass.toml",
+          "blob": "5c916264ffc1970af8ac01aeb905abc4a60f9a83",
+          "mode": "100644",
+          "bytes": 702
+        },
+        {
+          "path": "script/guards/rules/js-console-log.toml",
+          "blob": "e8e6a2075f5bb4e513a0dbb743538396cd4d9cf6",
+          "mode": "100644",
+          "bytes": 903
+        },
+        {
+          "path": "script/guards/rules/js-debugger.toml",
+          "blob": "cf4f09cde087b5007bbfcc15dcd04c064f29b7c6",
+          "mode": "100644",
+          "bytes": 502
+        },
+        {
+          "path": "script/guards/rules/js-empty-catch.toml",
+          "blob": "7c36bc5a103c4d41d41a71fb5ad4a34e9b2673d4",
+          "mode": "100644",
+          "bytes": 751
+        },
+        {
+          "path": "script/guards/rules/js-loose-assertion.toml",
+          "blob": "9de6cf1ccea546b0dfad084eb392063a3f8ff073",
+          "mode": "100644",
+          "bytes": 994
+        },
+        {
+          "path": "script/guards/rules/js-test-focused.toml",
+          "blob": "98c95527746fcfaaa657fc410ab7764aa712946c",
+          "mode": "100644",
+          "bytes": 1079
+        },
+        {
+          "path": "script/guards/rules/js-test-skipped.toml",
+          "blob": "c8ffa3738f820eaa006f6c4d7640d1942e418e60",
+          "mode": "100644",
+          "bytes": 859
+        },
+        {
+          "path": "script/guards/rules/large-file.toml",
+          "blob": "e5011c230e68365b0d7a6a48ed1601cf7fd256a0",
+          "mode": "100644",
+          "bytes": 746
+        },
+        {
+          "path": "script/guards/rules/lint-disable.toml",
+          "blob": "92922d6803242a22f381222301e0dfe83a441e3b",
+          "mode": "100644",
+          "bytes": 1009
+        },
+        {
+          "path": "script/guards/rules/llm-elision.toml",
+          "blob": "700806025af6cd29eae91331bbe8441843a875c9",
+          "mode": "100644",
+          "bytes": 1176
+        },
+        {
+          "path": "script/guards/rules/local-abs-path.toml",
+          "blob": "bb112b6ec7ab79b49c2cba2cf9c52d3d749886e5",
+          "mode": "100644",
+          "bytes": 1338
+        },
+        {
+          "path": "script/guards/rules/local-tests-escape.toml",
+          "blob": "d743ed63a7453c002fd06ab0c5524fc50fd33685",
+          "mode": "100644",
+          "bytes": 881
+        },
+        {
+          "path": "script/guards/rules/lockfile-stale.toml",
+          "blob": "776d21664e9a8e5dba637e382156236fb9aba54d",
+          "mode": "100644",
+          "bytes": 1107
+        },
+        {
+          "path": "script/guards/rules/merge-artifacts.toml",
+          "blob": "cb1d462608b1f2a31dc597abdfb1498f6ca56dd7",
+          "mode": "100644",
+          "bytes": 533
+        },
+        {
+          "path": "script/guards/rules/merge-outside-conveyor.toml",
+          "blob": "34fd7095379da22eb10cc3b15b4403149ddcd706",
+          "mode": "100644",
+          "bytes": 1338
+        },
+        {
+          "path": "script/guards/rules/migration-add-required-column.toml",
+          "blob": "4e439968ab5834ba0865a23985bf53606c974dac",
+          "mode": "100644",
+          "bytes": 1168
+        },
+        {
+          "path": "script/guards/rules/migration-destructive.toml",
+          "blob": "a3d577f6e58033377fbdec8c448e96abcd0f6584",
+          "mode": "100644",
+          "bytes": 1118
+        },
+        {
+          "path": "script/guards/rules/migration-edited.toml",
+          "blob": "4edae7f4c28608b8a4e733fcbc757ce8079ff6da",
+          "mode": "100644",
+          "bytes": 807
+        },
+        {
+          "path": "script/guards/rules/os-junk.toml",
+          "blob": "6608677698853abc68a374d3cda492678116fc68",
+          "mode": "100644",
+          "bytes": 531
+        },
+        {
+          "path": "script/guards/rules/plugin-legacy-sdk.toml",
+          "blob": "f3b3c0815cb199c0c710bf7c60dbe0389c31e1bd",
+          "mode": "100644",
+          "bytes": 1005
+        },
+        {
+          "path": "script/guards/rules/private-key.toml",
+          "blob": "5965245bd31124a4fa01524029186851e5dc90df",
+          "mode": "100644",
+          "bytes": 1096
+        },
+        {
+          "path": "script/guards/rules/protected-paths.toml",
+          "blob": "1e6340143a7f4f72882663049c4046048d3b3327",
+          "mode": "100644",
+          "bytes": 1590
+        },
+        {
+          "path": "script/guards/rules/py-assert-trivial.toml",
+          "blob": "240a353a8c54e852ec97adfd850ce65569c71896",
+          "mode": "100644",
+          "bytes": 564
+        },
+        {
+          "path": "script/guards/rules/py-bare-except.toml",
+          "blob": "f94826de25ea9d0dd762370317bea154fc88cc17",
+          "mode": "100644",
+          "bytes": 663
+        },
+        {
+          "path": "script/guards/rules/py-breakpoint.toml",
+          "blob": "07cc65869ca235295439ade828408b941b0f8183",
+          "mode": "100644",
+          "bytes": 603
+        },
+        {
+          "path": "script/guards/rules/py-no-cover.toml",
+          "blob": "09ef21a83917463231808c3ec9659cdcc630e0ae",
+          "mode": "100644",
+          "bytes": 540
+        },
+        {
+          "path": "script/guards/rules/py-noqa-blanket.toml",
+          "blob": "2a877abd8d1a66762bed47a9d81186896c1ce922",
+          "mode": "100644",
+          "bytes": 517
+        },
+        {
+          "path": "script/guards/rules/py-test-skipped.toml",
+          "blob": "1117be94b678f5cca115dd46534f422f145aefa6",
+          "mode": "100644",
+          "bytes": 1225
+        },
+        {
+          "path": "script/guards/rules/py-type-ignore.toml",
+          "blob": "2e31859c62cb4afa87e7fcae08aabb0e4f6ca46a",
+          "mode": "100644",
+          "bytes": 773
+        },
+        {
+          "path": "script/guards/rules/removed-evaluator.toml",
+          "blob": "afbffb67e3c5024ea032b8ff6e0c0a7c1f879ac2",
+          "mode": "100644",
+          "bytes": 1361
+        },
+        {
+          "path": "script/guards/rules/rs-dbg-macro.toml",
+          "blob": "8ed4fe04d0e24011eb54f09ee8883c879967c196",
+          "mode": "100644",
+          "bytes": 537
+        },
+        {
+          "path": "script/guards/rules/rs-should-panic-bare.toml",
+          "blob": "494cd31fba3605d7f999adbf89940a09b96284a1",
+          "mode": "100644",
+          "bytes": 606
+        },
+        {
+          "path": "script/guards/rules/rs-test-ignored.toml",
+          "blob": "7b230401f838cf8f9178beac0921703387bdb2ca",
+          "mode": "100644",
+          "bytes": 719
+        },
+        {
+          "path": "script/guards/rules/rs-todo-macros.toml",
+          "blob": "11e157f7c2030892e913ca7f616d30a8cd30ecc3",
+          "mode": "100644",
+          "bytes": 637
+        },
+        {
+          "path": "script/guards/rules/schema-any-mutable.toml",
+          "blob": "b77081da607dcf7b04a2f36fc6e0188c15702b45",
+          "mode": "100644",
+          "bytes": 1065
+        },
+        {
+          "path": "script/guards/rules/secret-token.toml",
+          "blob": "33d9dbb80c2450bcc741cf505e1426065760a5e2",
+          "mode": "100644",
+          "bytes": 1554
+        },
+        {
+          "path": "script/guards/rules/submodule-added.toml",
+          "blob": "0e7eefd3771350aa270e82d2b866c60bd4b7288e",
+          "mode": "100644",
+          "bytes": 515
+        },
+        {
+          "path": "script/guards/rules/symlink-added.toml",
+          "blob": "7007ccb6228503d745d3a840f457c50b3c2c1603",
+          "mode": "100644",
+          "bytes": 504
+        },
+        {
+          "path": "script/guards/rules/test-assertions-removed.toml",
+          "blob": "c285ddde38cf8b787f08346c7ee969d51d28ee0a",
+          "mode": "100644",
+          "bytes": 1009
+        },
+        {
+          "path": "script/guards/rules/test-declaration-removed.toml",
+          "blob": "634b78979fc155d0bc0ad344e70255dbd1a71286",
+          "mode": "100644",
+          "bytes": 814
+        },
+        {
+          "path": "script/guards/rules/test-file-deleted.toml",
+          "blob": "d731a5c89af7533405ce0b344d2aa6c6990de78c",
+          "mode": "100644",
+          "bytes": 1008
+        },
+        {
+          "path": "script/guards/rules/test-globalthis.toml",
+          "blob": "30235e4d2545a51cf316f00c89cd8716a3239ead",
+          "mode": "100644",
+          "bytes": 897
+        },
+        {
+          "path": "script/guards/rules/test-retry-added.toml",
+          "blob": "0c74c829a926f13b8a829f89d9ddfb2b7dc96257",
+          "mode": "100644",
+          "bytes": 786
+        },
+        {
+          "path": "script/guards/rules/test-timeout-raised.toml",
+          "blob": "f625a8ddcb51e4723141b2b06809db9b9bc57d3e",
+          "mode": "100644",
+          "bytes": 895
+        },
+        {
+          "path": "script/guards/rules/tls-verify-off.toml",
+          "blob": "eab553942de6e47178194b61005f8dc8d6aab44a",
+          "mode": "100644",
+          "bytes": 1255
+        },
+        {
+          "path": "script/guards/rules/ts-any-added.toml",
+          "blob": "b7c0a065b5a81688a491bebc60f86775036beced",
+          "mode": "100644",
+          "bytes": 946
+        },
+        {
+          "path": "script/guards/rules/ts-double-cast.toml",
+          "blob": "4ca21801be1fbaf49c25af5e17b6ebc821f0462b",
+          "mode": "100644",
+          "bytes": 888
+        },
+        {
+          "path": "script/guards/rules/ts-ignore.toml",
+          "blob": "799d1a0a67acba74cf6bbe5d6fd61dfa26c42c76",
+          "mode": "100644",
+          "bytes": 888
+        },
+        {
+          "path": "script/guards/rules/ts-strict-relaxed.toml",
+          "blob": "eada84f74fcf4c033de12cedbecfb98bc56c2b63",
+          "mode": "100644",
+          "bytes": 876
+        },
+        {
+          "path": "script/guards/rules/wip-marker.toml",
+          "blob": "22040c5bb0c46b6dd4af61a1b6d22eb9b356d706",
+          "mode": "100644",
+          "bytes": 925
+        },
+        {
+          "path": "script/guards/run.ts",
+          "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+          "mode": "100644",
+          "bytes": 11882
+        },
+        {
+          "path": "script/spawn-allowlist.json",
+          "blob": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+          "mode": "100644",
+          "bytes": 4997
+        }
+      ],
+      "digest": "eecc32a3a6741c4a29a892e2815c486cae85fcc81dac3bd1764b4c31c028ee15"
+    },
+    "changes": [
+      {
+        "path": "script/check-module-admission.ts",
+        "before": {
+          "path": "script/check-module-admission.ts",
+          "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+          "mode": "100644",
+          "bytes": 4492
+        },
+        "after": {
+          "path": "script/check-module-admission.ts",
+          "blob": "f006475c215e91bd3638b63f144108f7cc722c0e",
+          "mode": "100644",
+          "bytes": 65
+        }
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "before": {
+          "path": "script/check-module-boundaries.ts",
+          "blob": "27b1bcc6ac49ca77ad445da0e973463025c78539",
+          "mode": "100644",
+          "bytes": 37755
+        },
+        "after": {
+          "path": "script/check-module-boundaries.ts",
+          "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+          "mode": "100644",
+          "bytes": 442
+        }
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "before": {
+          "path": "script/check-module-dependencies.ts",
+          "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+          "mode": "100644",
+          "bytes": 6500
+        },
+        "after": {
+          "path": "script/check-module-dependencies.ts",
+          "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+          "mode": "100644",
+          "bytes": 68
+        }
+      },
+      {
+        "path": "script/godfile.ts",
+        "before": {
+          "path": "script/godfile.ts",
+          "blob": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+          "mode": "100644",
+          "bytes": 7830
+        },
+        "after": {
+          "path": "script/godfile.ts",
+          "blob": "2118b1a67fc7f60aae41cefbaf28e6218a61375d",
+          "mode": "100644",
+          "bytes": 765
+        }
+      },
+      {
+        "path": "script/guards/rules/local-tests-escape.toml",
+        "before": {
+          "path": "script/guards/rules/local-tests-escape.toml",
+          "blob": "99c1befc806dfdd571c197c3851520feb2374978",
+          "mode": "100644",
+          "bytes": 868
+        },
+        "after": {
+          "path": "script/guards/rules/local-tests-escape.toml",
+          "blob": "d743ed63a7453c002fd06ab0c5524fc50fd33685",
+          "mode": "100644",
+          "bytes": 881
+        }
+      },
+      {
+        "path": "script/guards/rules/protected-paths.toml",
+        "before": {
+          "path": "script/guards/rules/protected-paths.toml",
+          "blob": "c8f48c58c20bd1840950df459fd1b131e55597b8",
+          "mode": "100644",
+          "bytes": 1169
+        },
+        "after": {
+          "path": "script/guards/rules/protected-paths.toml",
+          "blob": "1e6340143a7f4f72882663049c4046048d3b3327",
+          "mode": "100644",
+          "bytes": 1590
+        }
+      },
+      {
+        "path": "script/spawn-allowlist.json",
+        "before": {
+          "path": "script/spawn-allowlist.json",
+          "blob": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+          "mode": "100644",
+          "bytes": 4984
+        },
+        "after": {
+          "path": "script/spawn-allowlist.json",
+          "blob": "1425bc822c0a8094f659c933a68a7ed8fb55d7b4",
+          "mode": "100644",
+          "bytes": 4997
+        }
+      }
+    ],
+    "completeExpectedDelta": true,
+    "measurement": "Static traversal of the exact base and candidate Git trees under every path/pattern of the immutable base protected-paths rule; no engine execution."
+  },
+  "declaredControls": {
+    "explicit": [
+      "qualified rule and plain alias deduplicate by rule",
+      "later associated-PR page is fully consumed",
+      "later event page supplies the actual latest application",
+      "no matching PR grants nothing",
+      "no current approval label grants nothing",
+      "ambiguous matching PRs fail resolution",
+      "contradictory initial individual PR fails",
+      "changed final PR identity fails",
+      "latest unauthorized reapplication defeats older authorization",
+      "removed label revokes a tentative grant",
+      "new application during the recheck revokes a tentative grant",
+      "missing application actor grants nothing",
+      "permission actor ID mismatch grants nothing",
+      "permission actor login mismatch grants nothing",
+      "read permission grants nothing",
+      "malformed lookalike and comma labels cannot inject rules",
+      "duplicate event IDs fail instead of selecting an authority",
+      "invalid source context is rejected before GET",
+      "the fixed whole-operation deadline aborts a stalled transport",
+      "receipt admission rejects copied fixture inconsistencies"
+    ],
+    "loops": {
+      "permission": [
+        "write",
+        "maintain",
+        "admin"
+      ],
+      "prIneligible": [
+        "closed PR",
+        "merged PR",
+        "fork head",
+        "foreign base",
+        "wrong head",
+        "wrong base",
+        "wrong base branch",
+        "removed head repository"
+      ],
+      "transportErrors": [
+        "permission HTTP failure",
+        "redirect",
+        "foreign response origin",
+        "invalid JSON",
+        "body length mismatch",
+        "oversized declared body",
+        "source tree drift",
+        "run source drift",
+        "live base drift",
+        "final source ref drift",
+        "incomplete jobs collection",
+        "foreign pagination origin",
+        "duplicate pagination relation"
+      ]
+    },
+    "total": 44
+  },
+  "preservedPriorApproval": {
+    "workflowBlob": "72c198caa0598f485523e48550eb4154242d35e6",
+    "reviewBlob": "0c5b65523d8315465693b46ddbc530fc1ea70d71",
+    "exactWholeInverse": true,
+    "scope": "Prior canonical installed workflow semantics are inherited through exact inverse; this review fully reads the new resolver, runner, controls, changed aggregate and identity integration, rather than claiming fresh runtime evidence."
+  },
+  "primaryAuthority": {
+    "baseWorkflow": {
+      "path": ".github/workflows/guards.yml",
+      "ref": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+      "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f"
+    },
+    "actualJobsShapeRead": {
+      "run": 47950692840,
+      "attempt": 1,
+      "job": 147087683553,
+      "claim": "Confirms actual API field shape only; not execution of this source."
+    },
+    "normativeDocumentation": [
+      {
+        "url": "https://docs.github.com/en/rest/commits/commits#list-pull-requests-associated-with-a-commit",
+        "purpose": "Associated nondefault commits may return open and merged PRs; individual exact-head/base filtering is required."
+      },
+      {
+        "url": "https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user",
+        "purpose": "Permission endpoint identity/base-role semantics and repository metadata read capability."
+      },
+      {
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions",
+        "purpose": "Supported read permission keys and the effect of specifying job permissions."
+      }
+    ]
+  },
+  "requiredFollowThrough": [
+    "Root may integrate the independently approved product source; this reviewer has created no product ref.",
+    "The new controls Q must be independently reviewed with exact source/parent/workflow/delta, helpers and restoration before dispatch.",
+    "Execute the isolated 44 resolver controls only in real Linux Actions and retain their original evidence.",
+    "Run the entire immutable base engine with no grants in the separate qualification and preserve its actual protected findings/failed exit independently of the fixture suite outcome.",
+    "Before any final installed run, actual real PR/label/reviewer authority and the complete full guard must meet the frozen contract; this review supplies no approval."
+  ]
+}

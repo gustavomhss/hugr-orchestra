@@ -5,16 +5,17 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "sha": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
     "parents": [
-      "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
     ],
     "branch": "modular-toolkit-shared",
-    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "APPROVAL_AND_PREDECESSOR_INSPECTION_FREEZE_PUBLISHED_SOURCE_AUTHORSHIP_PERMITTED_SCOPED_EVIDENCE_RETAINS_ACTUAL_IDENTITIES"
+    "status": "INCOMING_ATLAS_NATIVE_DOCUMENTATION_PRESERVED_SCOPED_WRAPPERS_AND_FINAL_BASE_BINDINGS_PENDING_REVIEW"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -223,15 +224,18 @@
     "finalRunsLaunched": false
   },
   "devReconciliation": {
-    "sha": "10c9f22a1837c43ab1d931201a3bb770454862fa",
-    "tree": "0178c13c90df7726560b0d7136c6cf5080acd7d8",
+    "status": "EXACT_TWO_DOCUMENT_MERGE_PUBLISHED_WITH_BOTH_PARENTS",
+    "previousProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "incoming": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "product": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
     "parents": [
-      "2137d652c8486396610f6a1973706d985e4f8bb8",
-      "4910c1dc029c111edc6bfd91c2c490cef9d4ed74"
+      "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "df35be4d8466db9eca2dec566b91456891145d2f"
     ],
-    "base": "4910c1dc029c111edc6bfd91c2c490cef9d4ed74",
-    "incomingPaths": 22,
-    "overlaps": 0
+    "paths": 2,
+    "codeSourceChanged": false,
+    "receipt": "dev-reconciliation-native-documentation.json"
   },
   "navigationCorrection": {
     "freeze": "06b91c1fbefb8ab34ff6868296903e3734040e13",
@@ -720,22 +724,27 @@
     "review": "f277ff0f679e6641020a5790502c026790d47314",
     "findings": [],
     "runtime": "NOT_RUN",
-    "status": "SOURCE_AND_FINAL_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
+    "status": "SOURCE_APPROVED_DOCUMENTATION_REBIND_AND_OPERATIONAL_WRAPPER_UNDER_REVIEW",
     "fullProtectedGate": "REMAINS_GENUINELY_PENDING",
     "config": "2a6116d67e9e299b452b054d76545c43c13374de",
     "manifest": "2593f4f97b8ea9fe98a6a2dfe3fb9092ec1a6683",
     "boundProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-    "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561"
+    "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561",
+    "nextProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "nextBase": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "scopedRuntime": "NOT_RUN"
   },
   "b10Witness": {
     "source": "230a724b9769478fef2a3a9abedec7f38936ec76",
     "helper": "ab3e4b6384b2d7870e97bdab37dfe46ba7cd2f20",
     "review": "69486acc24314346dc4451059b839269d6392b9e",
-    "status": "SOURCE_AND_FINAL_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
+    "status": "SOURCE_APPROVED_DOCUMENTATION_REBIND_AND_OPERATIONAL_WRAPPER_UNDER_REVIEW",
     "runtime": "NOT_RUN",
     "config": "60252cd7a497fee207ef01ac467dfbca977fc78a",
     "boundProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
-    "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561"
+    "bindingReview": "087ab2ae4bf0435930a93ac5bda7c3f4e8e6e561",
+    "nextProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "scopedRuntime": "NOT_RUN"
   },
   "b57Witness": {
     "source": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
@@ -747,5 +756,50 @@
     "fail": 0,
     "status": "EXECUTION_AND_PUBLIC_RECEIPTS_VERIFIED_CANONICAL_CONTROL_READER_PENDING",
     "controlReader": "PENDING_IN_ACTUAL_LINUX_WORKFLOW"
+  },
+  "finalGuardApprovalSource": {
+    "status": "HISTORICAL_SOURCE_APPROVED_EXPLICIT_INCOMING_REBIND_AND_SCOPED_WRAPPER_UNDER_INDEPENDENT_REVIEW",
+    "historicalReview": "77ae975979c045bb70795662a5ce37c18d430e22",
+    "bareProduct": {
+      "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "tree": "78ac52b6ce7326ade92927db33764a428bcde938",
+      "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "workflowBlob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "refCreated": false,
+      "review": "PENDING_EXPLICIT_INCOMING_REBIND_REVIEW"
+    },
+    "sourcePacket": {
+      "sha": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+      "tree": "70040967ec79b23c236f1df51cfc2270f8b862e9",
+      "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "manifestBlob": "a04b2d706d118925ba3b31f9b07f976fc7e322e5"
+    },
+    "scopedQualification": {
+      "sha": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+      "tree": "06f3777ec18cdbbb1d886dac5618378977bb035b",
+      "parent": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "workflow": ".github/workflows/modular-final-approval-check.yml",
+      "workflowBlob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+      "branch": "modular-approval-check",
+      "referenceCreated": false
+    },
+    "scopedPacket": {
+      "sha": "fcc8b329d13a5cb4042faad9c63ecc472b6e2ebe",
+      "tree": "acb41623ec0dc7c2e09e68af6b7f3f8a6fb98369",
+      "parent": "4b0a40c7e749ab70630d68990f94123ca9880813",
+      "manifestBlob": "fd5cf496f4adcd675bc819d1ce2b01ddd68c9301"
+    },
+    "realProtectedApproval": false,
+    "controlsExecuted": false
+  },
+  "predecessorInspection": {
+    "status": "SOURCE_UNDER_ROOT_REVIEW_TWO_SMALL_FINDINGS_PENDING_CORRECTION",
+    "candidate": "ed01941096e41304d6dc4a016e738e5ec23101c1",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "fullDataLifecycleRatified": false,
+    "assetsRead": false,
+    "assetsExecuted": false
   }
 }

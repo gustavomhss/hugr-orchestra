@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "kind": "scoped-approval-check-source",
+  "status": "READY_FOR_INDEPENDENT_SOURCE_AND_WRAPPER_REVIEW_NO_REFERENCE_OR_EXECUTION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "author": "root",
+  "q": {
+    "sha": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "tree": "06f3777ec18cdbbb1d886dac5618378977bb035b",
+    "parent": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "workflow": ".github/workflows/modular-final-approval-check.yml",
+    "workflowBlob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+    "branch": "modular-approval-check",
+    "referenceCreated": false
+  },
+  "product": {
+    "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "tree": "78ac52b6ce7326ade92927db33764a428bcde938",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "workflowBlob": "be7dcefe5a9d985480942f0c41a6ca070e893d68",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "refCreated": false,
+    "review": "PENDING_EXPLICIT_INCOMING_REBIND_REVIEW"
+  },
+  "freeze": {
+    "commit": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "tree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "central": "246132c7d5db8d307e54598241c50885c322a5f0",
+    "companion": "fe79605837a1f8f085c605aeff6ec30c969b8644"
+  },
+  "guardSourcePacket": {
+    "sha": "f723634d82c6c5f38f208eea4a4e53ed5f3b1e4e",
+    "tree": "70040967ec79b23c236f1df51cfc2270f8b862e9",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "manifestBlob": "a04b2d706d118925ba3b31f9b07f976fc7e322e5"
+  },
+  "historicalSourceReview": "77ae975979c045bb70795662a5ce37c18d430e22",
+  "incomingDocumentationReceipt": "dev-reconciliation-native-documentation.json",
+  "artifacts": {
+    "controller": {
+      "path": "approval-check-controller.mjs",
+      "blob": "9a51d0bddb4b3f26081b305f5425f6cefd2ca9af",
+      "bytes": 25507,
+      "sha256": "d9e33e12a4107d189944f41e931b89e3e34e4d441eb54555edbae76e388d8524"
+    },
+    "config": {
+      "path": "approval-check-config.json",
+      "blob": "d381b3264f2b657724cb5b9c3293e33c24ab7aaf",
+      "bytes": 2078,
+      "sha256": "3623493d2e0bade9c400b6bb7d3159ba24fd096c79d4f62396b7e1abf9114781"
+    },
+    "workflow": {
+      "path": ".github/workflows/modular-final-approval-check.yml",
+      "blob": "286baaf47ee1d5dbf3dab1bd8d7a8972536a4009",
+      "bytes": 49417,
+      "sha256": "f1264be0dd0f19658ae93eeacc36b7cbb251635cd231ef0d04658ff66e924082"
+    },
+    "helpers": {
+      "resolver": {
+        "bytes": 22318,
+        "sha256": "d0eefb0743a4f70a13d746222de878f2d14b04f05e6ae46f310d3850ded98212",
+        "blob": "cd527a9381420ac0361db6b5bc3b55788565aa9a"
+      },
+      "runner": {
+        "bytes": 12124,
+        "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
+        "blob": "5588f0d2b058e4af59959c370e8c0969e1bde381"
+      },
+      "controls": {
+        "bytes": 16993,
+        "sha256": "011dd14c257f951c79f9b0032614c8a62cae745811884ba0d94a884f6de991ad",
+        "blob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e"
+      }
+    }
+  },
+  "workflowShape": {
+    "singleAddedQualificationPath": true,
+    "productDoesNotContainQualificationWrapper": true,
+    "steps": 9,
+    "maximumRunStepBytes": 17400,
+    "controllerChunks": 2,
+    "runsOn": "ubuntu-24.04",
+    "jobMinutes": 20,
+    "commandStepMinutes": 11,
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "dispatch": false,
+    "refNotCreated": true
+  },
+  "admission": {
+    "actualRunIsQ": true,
+    "parentIsExplicitProductP": true,
+    "noIdentityRelabel": true,
+    "expectedQParent": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "expectedProductTree": "78ac52b6ce7326ade92927db33764a428bcde938",
+    "expectedBase": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "completeFrozenInputs": true,
+    "actualApi": [
+      "qualification ref",
+      "live dev",
+      "run and attempt",
+      "unique in-progress named job"
+    ],
+    "fullGit": [
+      "actual checkout HEAD/tree",
+      "exact single parent",
+      "one added workflow and no other delta",
+      "frozen product tree and ancestry",
+      "central/companion/lock blobs",
+      "checksummed product workflow body",
+      "complete qualification snapshot"
+    ]
+  },
+  "isolatedControls": {
+    "cases": 44,
+    "sourceBlob": "ea7ff02ec3e1bc015cd98a86be50f41c8f71022e",
+    "resolverAndRunner": "Extract exact current helper bodies from the committed product workflow and rehash length/SHA256/Git blob before writing private temporary files.",
+    "transport": "Only the controls' injected function; no production environment fixtures, global fetch/process mutation or supplied live approvals.",
+    "token": "Removed from all child command environments.",
+    "deadline": 30000,
+    "controlsProcess": 90000,
+    "gateAuthority": false
+  },
+  "actualNegative": {
+    "productCheckout": "A private independent clone at actual parent P; original Q remains the actual GitHub run source.",
+    "engine": "Complete immutable script/guards archive at fixed actual base with all entries/modes/blob IDs checked.",
+    "command": [
+      "bun",
+      "run",
+      "<temporary-base>/script/guards/run.ts",
+      "--cwd",
+      "<product-clone>",
+      "--base",
+      "df35be4d8466db9eca2dec566b91456891145d2f",
+      "--json"
+    ],
+    "realApprovals": [],
+    "fullEngineRequired": true,
+    "noCandidateEngineFallback": true,
+    "wholeDiffAndRules": true,
+    "expectedExit": 1,
+    "expectedProtectedPaths": [
+      "script/check-module-admission.ts",
+      "script/check-module-boundaries.ts",
+      "script/check-module-dependencies.ts",
+      "script/godfile.ts",
+      "script/guards/rules/local-tests-escape.toml",
+      "script/guards/rules/protected-paths.toml",
+      "script/spawn-allowlist.json"
+    ],
+    "errorsMustBeZero": true,
+    "otherFindings": "Retained in the public report, never suppressed or promoted to a full guard pass.",
+    "controlPassStatus": "PASS_SCOPED_CONTROLS_ACTUAL_GUARD_REMAINS_FAILED",
+    "realGuardPass": false
+  },
+  "budgets": {
+    "wholeMilliseconds": 600000,
+    "metadataMilliseconds": 30000,
+    "commandMilliseconds": 30000,
+    "cloneMilliseconds": 60000,
+    "controlsMilliseconds": 90000,
+    "engineMilliseconds": 300000,
+    "cleanupCommandMilliseconds": 10000
+  },
+  "restoration": {
+    "productSnapshot": "HEAD/tree/refs/index entries/all status must match before mandatory clone removal.",
+    "qualificationSnapshot": "HEAD/tree/refs/index entries/all status must remain unchanged.",
+    "source": "Owned helper source directory removed by controller; always-step validates the per-run owner marker and removes only matching leftovers.",
+    "deadline": "Whole600-second admission includes cleanup and final verdict. Mandatory cleanup command allowances never turn an over-budget result into PASS.",
+    "firstFailure": "Retained across control execution, actual guard and all cleanup."
+  },
+  "transport": {
+    "artifact": "Original isolated-control log and original full guard stdout/stderr retained with public JSON evidence.",
+    "publicFrames": "Three bounded public JSONs with ordered chunks, byte lengths, SHA256, Git blob IDs and envelope digest; raw logs excluded.",
+    "privateControlData": "No raw canonical control values or raw private log digests are authored or exported."
+  },
+  "pending": [
+    "Independent exact rebind of guard source to base df35/current parent933",
+    "Independent exact controller/helper/wrapper review",
+    "Integrate reviewed guard workflow into product before this Q reference",
+    "Finish working933 operational publication check before product advancement",
+    "Actual Linux44 isolated controls and real unapproved base-engine negative",
+    "Actual authorized human protected approval on concrete final PR",
+    "Reserved final cold/fresh qualification after all prerequisites"
+  ],
+  "resolvedSourceFinding": {
+    "reviewer": "finish_a36",
+    "finding": "The first removal failure could delete the helper source directory and its work owner marker before the always fallback could use it.",
+    "correction": "Remove helper source only when work was never created or its removal was confirmed; otherwise retain the marker for the separately bound always cleanup.",
+    "edits": 1,
+    "wholeControllerForwardAndInverseExact": true,
+    "wholeWorkflowForwardAndInverseExact": true,
+    "firstFailureAndFailureExitPreserved": true,
+    "previousQ": "ec01357fd3e8c340bf24431875dc532802ed49ae"
+  }
+}
