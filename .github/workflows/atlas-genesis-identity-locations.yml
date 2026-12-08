@@ -1,0 +1,67 @@
+name: Atlas Genesis identity locations
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-identity-locations.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  locate:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Locate exact identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-identity-locations"
+          mkdir -p "$OUT"
+          commits=(
+            f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
+            6ebae221780d84218c9c3490207b31d4d4d9c745
+            d8420d53b4ad568b5e129ef47915fdef433fd3c5
+            d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb
+            1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db
+            b9a94e462fe89d312be6c0a60cb444e922ae9745
+            34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+            9b0188b2be5ea69638dff8a44e3e931b4d6d8b10
+          )
+          pattern='efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf|0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e|25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df|fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c|6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55|f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4|5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e|db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b|610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661|41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921|ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578'
+          : > "$OUT/hits.txt"
+          for commit in "${commits[@]}"; do
+            git cat-file -e "$commit^{commit}" || git fetch --no-tags origin "$commit"
+            echo "## $commit" | tee -a "$OUT/hits.txt"
+            git grep -n -I -E "$pattern" "$commit" -- . ':!docs/archives' | tee -a "$OUT/hits.txt" || true
+          done
+          python3 - "$OUT/hits.txt" "$OUT/report.json" <<'PY'
+          import json, pathlib, re, sys
+          raw=pathlib.Path(sys.argv[1]).read_text()
+          current=None; rows=[]
+          for line in raw.splitlines():
+            if line.startswith('## '): current=line[3:]; continue
+            if not line or current is None: continue
+            prefix=current+':'
+            if not line.startswith(prefix): continue
+            m=re.match(r'(.+?):([0-9]+):(.*)', line[len(prefix):])
+            if m:
+              path,number,text=m.groups()
+              rows.append({'commit':current,'path':path,'line':int(number),'text':text})
+          report={'schema':'atlas-genesis-identity-locations/v1','hits':rows,'unique_files':sorted({f"{r['commit']}:{r['path']}" for r in rows})}
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+          print(json.dumps({'hits':len(rows),'unique_files':len(report['unique_files'])},sort_keys=True))
+          PY
+          cat "$OUT/hits.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-identity-locations
+          path: ${{ runner.temp }}/atlas-genesis-identity-locations
+          if-no-files-found: error
+          retention-days: 30
