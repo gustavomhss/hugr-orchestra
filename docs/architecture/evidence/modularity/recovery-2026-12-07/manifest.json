@@ -1121,6 +1121,11 @@
       "sha256": "1d2dba58d2c127b02dbe09a4145edf78d1a3d6281504a283cd327405c11e8d30"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-genesis-omni-composition-independent.json",
+      "bytes": 82705,
+      "sha256": "d6303b59ff04e95a043975aa62adea987f40e8eba0f9a837b2a54aebcef0a72d"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-preview-cache-materialization-freeze.json",
       "bytes": 14475,
       "sha256": "a74fced66730728c63967fef5874cc9eb336250b315ec2f9aef8b50bfcf2c877"
@@ -1391,6 +1396,11 @@
       "bytes": 13815
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-prepared-current-source-composition-root.json",
+      "bytes": 10722,
+      "sha256": "4e17d0e0a5f97d85551beafd82588a410adcee48bf74b64e5a93ca11ea170530"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-settings-r18-workflow.json",
       "sha256": "0ae0af23e7c28c3066ddc9f73a2c6ab1c84553e167f6180d01f48cab3d318a7d",
       "bytes": 2795
@@ -1582,8 +1592,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 107538,
-      "sha256": "d8b3a6323ebd1727b96ce4ad00aeb35fc6e4164c5a46968a3140311bf56d95fc"
+      "bytes": 110038,
+      "sha256": "2eba686ad3ec674d1352c2e6b1c335677a5f1f7b0728ab865d5f5db1b604b4ef"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

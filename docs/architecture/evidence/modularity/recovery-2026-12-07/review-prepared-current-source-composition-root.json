@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root review of prepared current-source composition with actual incoming dev ancestry",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_BARE_COMPOSITION_FOR_SEPARATE_FREEZE_AFTER_RETENTION",
+  "composition": {
+    "sha": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "tree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+    "parents": [
+      "b9ede585364f331a5dad160b5573205d2096d677",
+      "2b277dd6974bb320f4c26d6a34a7a35435ed8950",
+      "41719f974faa72531e08caffb08496f024b1f189"
+    ],
+    "writers": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597"
+      },
+      {
+        "path": "native/omni/skills/omni-core-change/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a54dfe6b30eaa7f493de515eb57e82a452f76caf"
+      },
+      {
+        "path": "native/omni/skills/omni-gates/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c67bb44b2ce15cae23dce988f88d7f095fd514f"
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6847f91e88bd41abf2dbce39eaeffdb62286ab88"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791"
+      }
+    ],
+    "central": {
+      "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+      "bytes": 459324,
+      "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+    },
+    "status": "BARE_PREPARED_NOT_FINAL_NOT_PUBLISHED",
+    "readmeGenerated": false,
+    "refCreated": false,
+    "runCreated": false
+  },
+  "actualCompare": {
+    "base": "b9ede585364f331a5dad160b5573205d2096d677",
+    "head": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "ahead": 7,
+    "behind": 0,
+    "files": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+        "status": "added",
+        "blob": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "status": "modified",
+        "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597"
+      },
+      {
+        "path": "native/omni/skills/omni-core-change/SKILL.md",
+        "status": "modified",
+        "blob": "a54dfe6b30eaa7f493de515eb57e82a452f76caf"
+      },
+      {
+        "path": "native/omni/skills/omni-gates/SKILL.md",
+        "status": "modified",
+        "blob": "6c67bb44b2ce15cae23dce988f88d7f095fd514f"
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+        "status": "modified",
+        "blob": "6847f91e88bd41abf2dbce39eaeffdb62286ab88"
+      }
+    ]
+  },
+  "centralComposition": {
+    "sourceR": {
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+      "bytes": 450640
+    },
+    "atlasAppendBytes": 3560,
+    "genesisAppendBytes": 3340,
+    "genesisCentral": {
+      "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+      "bytes": 457540,
+      "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412"
+    },
+    "omniAppend": {
+      "bytes": 1784,
+      "blob": "d77e86a1f70767703bdc0934b312b4063361156a",
+      "sha256": "b4d09faa6f3afb0243d29c19543471a2a8a8e99f84a5a263df23cca9d3f188c8"
+    },
+    "result": {
+      "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+      "bytes": 459324,
+      "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+    },
+    "prefixAndAppendExact": true
+  },
+  "wholeTreeInverse": {
+    "tree": "fc89851112e65d77875c4d36d25d5690e9004415",
+    "proof": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/",
+        "before": "a59c66e3ce13ae63bd06263e2a6824772e210a48",
+        "after": "d384248f0f68307a1de6abf86294237f2957c0f1",
+        "oldEntries": 9,
+        "newEntries": 8
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/",
+        "before": "150a82437a0ea7c915911ce18d3f9666160be408",
+        "after": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+        "oldEntries": 37,
+        "newEntries": 37
+      },
+      {
+        "path": "docs/architecture/evidence/",
+        "before": "0a7e0e47b9d915ac021b92308911a9bc839daf34",
+        "after": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "docs/architecture/",
+        "before": "3c694fe5120e8af4b72f7edb9a0414b308d74469",
+        "after": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+        "oldEntries": 12,
+        "newEntries": 12
+      },
+      {
+        "path": "docs/",
+        "before": "ed819d35492a27225986d5eeb01095503d29bccc",
+        "after": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+        "oldEntries": 9,
+        "newEntries": 9
+      },
+      {
+        "path": "native/omni/skills/omni-core-change/",
+        "before": "2b756e13e17c7cf918bd833edab5e9f6713c7565",
+        "after": "2e6c8de819869a3b9500883980c4906e6341854c",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "native/omni/skills/omni-gates/",
+        "before": "5b32b31e2f2d7654d919f901e1d054e92595edb9",
+        "after": "ee2a90548c0f4f451510e0e557d0a4563f6d4383",
+        "oldEntries": 2,
+        "newEntries": 2
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/references/",
+        "before": "a271b89b2d898f06d161942a353f7cfb5533fc4a",
+        "after": "30f286d9fbee32764b93fb36ce87f314353c78a1",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/",
+        "before": "1ecd01533c4e230588ec68a656c697f93b37dedf",
+        "after": "d4b3ee4e1fafbb03f060bc4a01f264361655c928",
+        "oldEntries": 2,
+        "newEntries": 2
+      },
+      {
+        "path": "native/omni/skills/",
+        "before": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+        "after": "6ce993ca6827c9fdc880952442bd53400f272130",
+        "oldEntries": 9,
+        "newEntries": 9
+      },
+      {
+        "path": "native/omni/",
+        "before": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+        "after": "b688dd34b310e22810b7e24729397f283fca7bfd",
+        "oldEntries": 27,
+        "newEntries": 27
+      },
+      {
+        "path": "native/",
+        "before": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+        "after": "9878779ca20480365d49b841fdd102ba98572f9d",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "/",
+        "before": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+        "after": "fc89851112e65d77875c4d36d25d5690e9004415",
+        "oldEntries": 45,
+        "newEntries": 45
+      }
+    ]
+  },
+  "unchangedExplicitEntries": [
+    {
+      "path": "packages/core/README.md",
+      "blob": "301d2caf3a923adab6e2e721da0fcedcfbf3e6c0",
+      "mode": "100644",
+      "bytes": 8602
+    },
+    {
+      "path": "script/module-architecture.json",
+      "blob": "37eec5a07de4acf29a8f7a59637ddfd55bbae958",
+      "mode": "100644",
+      "bytes": 34513
+    },
+    {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "mode": "100644",
+      "bytes": 498182
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "blob": "3e4d23cca01ba47d5a7036fa60b94ce37cef424d",
+      "mode": "100644",
+      "bytes": 26084
+    },
+    {
+      "path": "packages/core/src/atlas-genesis.ts",
+      "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+      "mode": "100644",
+      "bytes": 6007
+    },
+    {
+      "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+      "mode": "100644",
+      "bytes": 3280
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "mode": "100644",
+      "bytes": 16583
+    }
+  ],
+  "inheritedSourceReviews": {
+    "atlas": {
+      "file": "review-incoming-atlas-reconciliation-source-independent.json",
+      "bytes": 33350,
+      "sha256": "c767ec77f79af212f2735b0ca8d5a265e29557e8245fde09f6fe7e953a9edb7e",
+      "blob": "a5d82fd066cb0b9d392fe38cce3367673e249b36"
+    },
+    "genesis": {
+      "file": "review-incoming-genesis-source-carrier.json",
+      "blob": "a56a92c1aea78665ab7b19920c9b4cf3baa11867",
+      "bytes": 24660,
+      "sha256": "d46e594b7d0ad371723fa27db72cb03ac100041a2df70af5abaf8da3f6ad2f63"
+    },
+    "omni": {
+      "file": "review-omni-current-locators-independent.json",
+      "bytes": 61948,
+      "sha256": "2090f75acb42151296e7f4e11f1f74f65015f201c01d0932a49e7692d79f627f",
+      "blob": "8f3f7bf1fbdf12dff20e8ff550223ed91a92cf25",
+      "passedChecks": 17
+    }
+  },
+  "incoming": {
+    "actualDev": "41719f974faa72531e08caffb08496f024b1f189",
+    "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+    "actualParent": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+    "directParentOfComposition": true,
+    "genesisBodiesMatchDev": true,
+    "atlasReconciledCases": 11,
+    "allOtherBaseTreeEntriesPreservedByWholeInverse": true
+  },
+  "reason": "An unchanged predecessor-inspection Node helper enforces C.base as both product ancestor and actual live dev. This prepared composition preserves real dev417 ancestry so a later documentary child can bind that base without modifying either guard.",
+  "unfinished": {
+    "backendReadmeGenerated": false,
+    "finalCurrentInventory": false,
+    "finalSourceQualification": false,
+    "finalHeavyGatesLaunched": false,
+    "protectedHumanApproval": false,
+    "unfamiliarHuman90E": false
+  },
+  "performed": {
+    "createdBareMetadataComposition": true,
+    "newExecutableBytesAuthored": false,
+    "repositoryCodeExecuted": false,
+    "hostAccess": false,
+    "workingRefMoved": false,
+    "branchCreated": false,
+    "run": false
+  },
+  "next": "Independently review and retain this actual composition. A separate concrete Debian-format correction freeze must precede any reader source change; any later run must readmit current dev and exact Q.",
+  "independentReview": {
+    "file": "review-atlas-genesis-omni-composition-independent.json",
+    "blob": "bdb1e66eb038f522a2c6c12b20c63752bdb753ac",
+    "bytes": 82705,
+    "sha256": "d6303b59ff04e95a043975aa62adea987f40e8eba0f9a837b2a54aebcef0a72d",
+    "carrier": "a11f6d0870256dd174688984868b483b6e4bbea6",
+    "tree": "aa12a38da870ff606a36acf969247776e5a1238e",
+    "passedChecks": 28,
+    "openFindings": 0,
+    "actualCarrierVerified": true
+  }
+}
