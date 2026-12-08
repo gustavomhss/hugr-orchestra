@@ -3,6 +3,8 @@
   inline-size: min(1020px, calc(100% - clamp(32px, 8%, 72px)));
   margin: 0 auto;
   padding: clamp(24px, 4vw, 52px) 0 clamp(36px, 5vw, 72px);
+  min-inline-size: 0;
+  box-sizing: border-box;
 }
 .orchestra-workspaces .mx-heading {
   flex-wrap: wrap;
@@ -13,9 +15,11 @@
 .orchestra-workspaces .mx-card-top h3 {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.45;
 }
 .orchestra-workspaces .mx-card-foot {
   flex-wrap: wrap;
+  min-inline-size: 0;
 }
 .orchestra-workspaces :is(.mx-card-foot .mx-btn, .mx-meta .mx-badge, .mx-heading .mx-btn) {
   max-inline-size: 100%;
@@ -27,9 +31,12 @@
   font-family: var(--mx-mono);
   font-size: inherit;
   overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 .orchestra-workspaces .mx-empty .mx-link {
   font-size: inherit;
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
 }
 .ws-icon {
   inline-size: 16px;
@@ -70,4 +77,5 @@
 .ws-dialog .ws-note {
   margin: 0;
   overflow-wrap: anywhere;
+  line-height: 1.6;
 }
