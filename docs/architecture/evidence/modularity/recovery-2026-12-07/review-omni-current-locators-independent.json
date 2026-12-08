@@ -1,0 +1,1985 @@
+{
+  "format": 1,
+  "kind": "INDEPENDENT_OMNI_DOCUMENTARY_SOURCE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "verdict": "APPROVED_BOUNDED_OMNI_LOCATOR_SOURCE_FOR_LATER_COMPOSITION",
+  "freeze": {
+    "commit": "f0482e0c7793dcd687be5905068a7160081bd56e",
+    "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+    "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "central": {
+      "blob": "a24b67997220af5f73d0562f29a7af2ba3c8d128",
+      "bytes": 452424,
+      "sha256": "c84c1ed2227ed5f41c2a383e4b49ebe11bb93ccf0974e293fcc99436a8efc9a9"
+    },
+    "companion": {
+      "blob": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791",
+      "bytes": 4925,
+      "sha256": "bfdc8303132e0808e718b1589f1becca304325a567d28fa1333d8a1f04d6fda4"
+    }
+  },
+  "source": {
+    "commit": "2b277dd6974bb320f4c26d6a34a7a35435ed8950",
+    "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+    "soleParent": "f0482e0c7793dcd687be5905068a7160081bd56e",
+    "files": [
+      {
+        "path": "native/omni/skills/omni-core-change/SKILL.md",
+        "preimage": {
+          "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+          "bytes": 6944,
+          "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de"
+        },
+        "postimage": {
+          "blob": "a54dfe6b30eaa7f493de515eb57e82a452f76caf",
+          "bytes": 6942,
+          "sha256": "b1562ead1525b467ab802e7471bf963d98b84028e04e345d8e463631e17f1b4b"
+        },
+        "literalChange": {
+          "startByte": 537,
+          "before": "packages/omni",
+          "after": "native/omni",
+          "occurrences": 1,
+          "byteDelta": -2,
+          "line": 3
+        },
+        "restored": {
+          "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+          "bytes": 6944,
+          "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de"
+        },
+        "forwardExact": true,
+        "inverseExact": true,
+        "allOtherBytesPreserved": true
+      },
+      {
+        "path": "native/omni/skills/omni-gates/SKILL.md",
+        "preimage": {
+          "blob": "968426a62d9183077b3f5256129139e909ffce34",
+          "bytes": 6627,
+          "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab"
+        },
+        "postimage": {
+          "blob": "6c67bb44b2ce15cae23dce988f88d7f095fd514f",
+          "bytes": 6625,
+          "sha256": "79d6487a1164dfb0708035671b0d70fadcf60182897f2b3cbd9b336f2a1ed6b7"
+        },
+        "literalChange": {
+          "startByte": 896,
+          "before": "packages/omni",
+          "after": "native/omni",
+          "occurrences": 1,
+          "byteDelta": -2,
+          "line": 10
+        },
+        "restored": {
+          "blob": "968426a62d9183077b3f5256129139e909ffce34",
+          "bytes": 6627,
+          "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab"
+        },
+        "forwardExact": true,
+        "inverseExact": true,
+        "allOtherBytesPreserved": true
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+        "preimage": {
+          "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+          "bytes": 3444,
+          "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff"
+        },
+        "postimage": {
+          "blob": "6847f91e88bd41abf2dbce39eaeffdb62286ab88",
+          "bytes": 3442,
+          "sha256": "2c716e15addd5d5ba13fd6d692d8c36d2c4af82d31159b62dfe7df72e9c12568"
+        },
+        "literalChange": {
+          "startByte": 80,
+          "before": "packages/omni",
+          "after": "native/omni",
+          "occurrences": 1,
+          "byteDelta": -2,
+          "line": 3
+        },
+        "restored": {
+          "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+          "bytes": 3444,
+          "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff"
+        },
+        "forwardExact": true,
+        "inverseExact": true,
+        "allOtherBytesPreserved": true
+      }
+    ]
+  },
+  "rootReview": {
+    "blob": "6adee9d69c7c8a1f122c9e8468a80cb983924377",
+    "bytes": 5343,
+    "sha256": "f32fd13220b561be8bfb3448cc2079bcd7f3e5bd2d378915ba9599affe756932"
+  },
+  "checks": [
+    {
+      "id": "OL01",
+      "status": "PASS",
+      "title": "Actual freeze chain",
+      "evidence": "Git API confirms f0482e0c has the exact prepared-source parent and tree. Its actual delta is only the companion and central append."
+    },
+    {
+      "id": "OL02",
+      "status": "PASS",
+      "title": "Companion and central identities",
+      "evidence": "Both complete documentary bodies match their declared Git, byte and SHA-256 identities; the companion and appendix were read in full."
+    },
+    {
+      "id": "OL03",
+      "status": "PASS",
+      "title": "Central preservation",
+      "evidence": "All 450640 prior central bytes remain an identical prefix and the only addition is 1784 bytes. The documentary inverse restores the exact prepared-source tree."
+    },
+    {
+      "id": "OL04",
+      "status": "PASS",
+      "title": "Actual source chain",
+      "evidence": "Git API confirms 2b277dd6 has the actual freeze as sole parent and the exact declared source tree."
+    },
+    {
+      "id": "OL05",
+      "status": "PASS",
+      "title": "Exact source write set",
+      "evidence": "The actual source delta consists of the three declared ordinary 100644 Markdown paths, one changed line in each. No additional path or metadata file changes."
+    },
+    {
+      "id": "OL06",
+      "status": "PASS",
+      "title": "Complete source read",
+      "evidence": "Read all three complete postimages; fetched and rehashed their complete preimages and postimages. They equal the source identities declared in the root review."
+    },
+    {
+      "id": "OL07",
+      "status": "PASS",
+      "title": "Single literal changes",
+      "evidence": "Each preimage contains exactly one packages/omni current-root occurrence. Replacing only that occurrence with native/omni reproduces the complete actual postimage."
+    },
+    {
+      "id": "OL08",
+      "status": "PASS",
+      "title": "Whole file inverses",
+      "evidence": "Inverting exactly the eleven replacement bytes at the authenticated offset restores all bytes and both hashes of each preimage. Each file changes by minus two UTF-8 bytes."
+    },
+    {
+      "id": "OL09",
+      "status": "PASS",
+      "title": "Whole source-tree inverse",
+      "evidence": "Independently rehashed all eight affected source tree nodes. Restoring only the three original blobs reconstructs the exact freeze tree 3bad03be."
+    },
+    {
+      "id": "OL10",
+      "status": "PASS",
+      "title": "Current and old location facts",
+      "evidence": "Actual prepared/freeze/source tree walks confirm the module at native/omni and absence of packages/omni. The three changed passages describe a current source directory, not historical events."
+    },
+    {
+      "id": "OL11",
+      "status": "PASS",
+      "title": "Preserved instructions and semantics",
+      "evidence": "The whole-file single-literal proofs preserve every remaining command, code block, relative link, frontmatter field, API, assertion and word. The source skills were read as repository data, not installed or invoked."
+    },
+    {
+      "id": "OL12",
+      "status": "PASS",
+      "title": "Historical mirror references",
+      "evidence": "The mirror guide is the exact same c392d4a3 blob at both freeze and source trees. Its two packages/omni references at lines 5 and 14 describe history/replay and remain unchanged."
+    },
+    {
+      "id": "OL13",
+      "status": "PASS",
+      "title": "Validator and lock unchanged",
+      "evidence": "Actual prepared/freeze/source bindings retain the canonical skill-check blob 4102a396 and lock b334a7d9, with unchanged mode and byte size. No validator was altered or executed."
+    },
+    {
+      "id": "OL14",
+      "status": "PASS",
+      "title": "Applicable repository instructions",
+      "evidence": "Read the complete native/omni AGENTS.md and already-read root AGENTS.md. The change is limited to current directory locators; no public API, process behavior, native control or contract scenario changes."
+    },
+    {
+      "id": "OL15",
+      "status": "PASS",
+      "title": "Root receipt independently checked",
+      "evidence": "The complete 5343-byte root review was rehashed and independently checked against source bodies, actual API ancestry, path bindings and the whole inverses; no reliance on its Boolean claims alone."
+    },
+    {
+      "id": "OL16",
+      "status": "PASS",
+      "title": "No unnecessary runtime claim",
+      "evidence": "A three-locator documentary replacement does not justify new behavior tests. None ran. Existing canonical Linux qualification and unrelated unresolved gates are unchanged."
+    },
+    {
+      "id": "OL17",
+      "status": "PASS",
+      "title": "Bounded approval",
+      "evidence": "The source is approved for later composition under the existing session authority. This child created no source ref/run, performed no external restore, installed no personal skill and claims no global qualification."
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "passed": 17,
+    "blocked": 0,
+    "sourcePaths": 3,
+    "totalByteDelta": -6,
+    "testsRun": 0,
+    "refsCreated": 0
+  },
+  "inverseVerification": {
+    "fileInverses": [
+      {
+        "path": "native/omni/skills/omni-core-change/SKILL.md",
+        "preimage": {
+          "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+          "bytes": 6944,
+          "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de"
+        },
+        "postimage": {
+          "blob": "a54dfe6b30eaa7f493de515eb57e82a452f76caf",
+          "bytes": 6942,
+          "sha256": "b1562ead1525b467ab802e7471bf963d98b84028e04e345d8e463631e17f1b4b"
+        },
+        "literalChange": {
+          "startByte": 537,
+          "before": "packages/omni",
+          "after": "native/omni",
+          "occurrences": 1,
+          "byteDelta": -2,
+          "line": 3
+        },
+        "restored": {
+          "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+          "bytes": 6944,
+          "sha256": "563da8d750404860e683059adb611f91e679f460a3862c443ef72ba27c88e9de"
+        },
+        "forwardExact": true,
+        "inverseExact": true,
+        "allOtherBytesPreserved": true
+      },
+      {
+        "path": "native/omni/skills/omni-gates/SKILL.md",
+        "preimage": {
+          "blob": "968426a62d9183077b3f5256129139e909ffce34",
+          "bytes": 6627,
+          "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab"
+        },
+        "postimage": {
+          "blob": "6c67bb44b2ce15cae23dce988f88d7f095fd514f",
+          "bytes": 6625,
+          "sha256": "79d6487a1164dfb0708035671b0d70fadcf60182897f2b3cbd9b336f2a1ed6b7"
+        },
+        "literalChange": {
+          "startByte": 896,
+          "before": "packages/omni",
+          "after": "native/omni",
+          "occurrences": 1,
+          "byteDelta": -2,
+          "line": 10
+        },
+        "restored": {
+          "blob": "968426a62d9183077b3f5256129139e909ffce34",
+          "bytes": 6627,
+          "sha256": "2e62e56020d76c716fc6efbefefaef03bbb90fbf207f737ab6b86eb9df8eacab"
+        },
+        "forwardExact": true,
+        "inverseExact": true,
+        "allOtherBytesPreserved": true
+      },
+      {
+        "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+        "preimage": {
+          "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+          "bytes": 3444,
+          "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff"
+        },
+        "postimage": {
+          "blob": "6847f91e88bd41abf2dbce39eaeffdb62286ab88",
+          "bytes": 3442,
+          "sha256": "2c716e15addd5d5ba13fd6d692d8c36d2c4af82d31159b62dfe7df72e9c12568"
+        },
+        "literalChange": {
+          "startByte": 80,
+          "before": "packages/omni",
+          "after": "native/omni",
+          "occurrences": 1,
+          "byteDelta": -2,
+          "line": 3
+        },
+        "restored": {
+          "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+          "bytes": 3444,
+          "sha256": "dd2a3915c8198dc0d58d31ac87760823a7328545e2ddcf18d9432ab4048bf3ff"
+        },
+        "forwardExact": true,
+        "inverseExact": true,
+        "allOtherBytesPreserved": true
+      }
+    ],
+    "sourceInverse": {
+      "actual": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "expected": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "restored": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "steps": [
+        {
+          "actual": "2b756e13e17c7cf918bd833edab5e9f6713c7565",
+          "restored": "2e6c8de819869a3b9500883980c4906e6341854c",
+          "entries": 1
+        },
+        {
+          "actual": "5b32b31e2f2d7654d919f901e1d054e92595edb9",
+          "restored": "ee2a90548c0f4f451510e0e557d0a4563f6d4383",
+          "entries": 2
+        },
+        {
+          "actual": "a271b89b2d898f06d161942a353f7cfb5533fc4a",
+          "restored": "30f286d9fbee32764b93fb36ce87f314353c78a1",
+          "entries": 1
+        },
+        {
+          "actual": "1ecd01533c4e230588ec68a656c697f93b37dedf",
+          "restored": "d4b3ee4e1fafbb03f060bc4a01f264361655c928",
+          "entries": 2
+        },
+        {
+          "actual": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+          "restored": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "entries": 9
+        },
+        {
+          "actual": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+          "restored": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "entries": 27
+        },
+        {
+          "actual": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "restored": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "entries": 1
+        },
+        {
+          "actual": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "restored": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "entries": 45
+        }
+      ],
+      "exact": true
+    },
+    "freezeInverse": {
+      "actual": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "expected": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "restored": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "steps": [
+        {
+          "actual": "9a7e74cb37f1c6c07c0aff402dfe2c162c015e5d",
+          "restored": "409add82f67a303dbc24835ac75b35ae0f9d66b7",
+          "entries": 6
+        },
+        {
+          "actual": "e18d60aa8fb300ffc6bbda568cfba231cd5cfea0",
+          "restored": "fd25fd4ac6f24f54581819195033bea0c7b0d94f",
+          "entries": 37
+        },
+        {
+          "actual": "1853c98bd013cab832cf9e6cd6a06696dcdbc9cd",
+          "restored": "0bde45215255603ca3ca88a4f192cc1746f35086",
+          "entries": 1
+        },
+        {
+          "actual": "ecf7381bdf254568679bc43cb5a012e46b304f23",
+          "restored": "41a9eb1294461b17f4bf985874bf486b1102ded5",
+          "entries": 12
+        },
+        {
+          "actual": "fb2473bf3b96b80b194900e6146c060ce273020f",
+          "restored": "6565f433f68a99aab57becc83b204edff8378109",
+          "entries": 9
+        },
+        {
+          "actual": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "restored": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "entries": 45
+        }
+      ],
+      "exact": true
+    },
+    "centralPrefixExact": true,
+    "centralPrefixBytes": 450640,
+    "appendBytes": 1784
+  },
+  "actualPathBindings": [
+    {
+      "role": "prepared",
+      "path": "native/omni/skills/omni-core-change/SKILL.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6944
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6ce993ca6827c9fdc880952442bd53400f272130"
+          }
+        },
+        {
+          "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "component": "omni-core-change",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2e6c8de819869a3b9500883980c4906e6341854c"
+          }
+        },
+        {
+          "tree": "2e6c8de819869a3b9500883980c4906e6341854c",
+          "component": "SKILL.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+            "size": 6944
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "native/omni/skills/omni-gates/SKILL.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "968426a62d9183077b3f5256129139e909ffce34",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6627
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6ce993ca6827c9fdc880952442bd53400f272130"
+          }
+        },
+        {
+          "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "component": "omni-gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ee2a90548c0f4f451510e0e557d0a4563f6d4383"
+          }
+        },
+        {
+          "tree": "ee2a90548c0f4f451510e0e557d0a4563f6d4383",
+          "component": "SKILL.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "968426a62d9183077b3f5256129139e909ffce34",
+            "size": 6627
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3444
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6ce993ca6827c9fdc880952442bd53400f272130"
+          }
+        },
+        {
+          "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "component": "omni-migrate",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4b3ee4e1fafbb03f060bc4a01f264361655c928"
+          }
+        },
+        {
+          "tree": "d4b3ee4e1fafbb03f060bc4a01f264361655c928",
+          "component": "references",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "30f286d9fbee32764b93fb36ce87f314353c78a1"
+          }
+        },
+        {
+          "tree": "30f286d9fbee32764b93fb36ce87f314353c78a1",
+          "component": "orchestra.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+            "size": 3444
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "native/omni/AGENTS.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "8b67fc76052b5f373145916887f298d456ee06cd",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7735
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "AGENTS.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b67fc76052b5f373145916887f298d456ee06cd",
+            "size": 7735
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "native/omni/scripts/skill-check/check.mjs",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13205
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "scripts",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4"
+          }
+        },
+        {
+          "tree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+          "component": "skill-check",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2ca766338859a1ed4620361e9b04462ea243657c"
+          }
+        },
+        {
+          "tree": "2ca766338859a1ed4620361e9b04462ea243657c",
+          "component": "check.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+            "size": 13205
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "bun.lock",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 498182
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "bun.lock",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+            "size": 498182
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": null,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6565f433f68a99aab57becc83b204edff8378109"
+          }
+        },
+        {
+          "tree": "6565f433f68a99aab57becc83b204edff8378109",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41a9eb1294461b17f4bf985874bf486b1102ded5"
+          }
+        },
+        {
+          "tree": "41a9eb1294461b17f4bf985874bf486b1102ded5",
+          "component": "evidence",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0bde45215255603ca3ca88a4f192cc1746f35086"
+          }
+        },
+        {
+          "tree": "0bde45215255603ca3ca88a4f192cc1746f35086",
+          "component": "modularity",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fd25fd4ac6f24f54581819195033bea0c7b0d94f"
+          }
+        },
+        {
+          "tree": "fd25fd4ac6f24f54581819195033bea0c7b0d94f",
+          "component": "recovery-2026-12-07",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "409add82f67a303dbc24835ac75b35ae0f9d66b7"
+          }
+        },
+        {
+          "tree": "409add82f67a303dbc24835ac75b35ae0f9d66b7",
+          "component": "freeze-omni-current-locators.json",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "docs/architecture/modularity-contracts.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 450640
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6565f433f68a99aab57becc83b204edff8378109"
+          }
+        },
+        {
+          "tree": "6565f433f68a99aab57becc83b204edff8378109",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41a9eb1294461b17f4bf985874bf486b1102ded5"
+          }
+        },
+        {
+          "tree": "41a9eb1294461b17f4bf985874bf486b1102ded5",
+          "component": "modularity-contracts.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+            "size": 450640
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "native/omni",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "b688dd34b310e22810b7e24729397f283fca7bfd",
+        "mode": "040000",
+        "type": "tree"
+      },
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/omni",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": null,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "omni",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "native/omni/skills/omni-core-change/SKILL.md",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6944
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6ce993ca6827c9fdc880952442bd53400f272130"
+          }
+        },
+        {
+          "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "component": "omni-core-change",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2e6c8de819869a3b9500883980c4906e6341854c"
+          }
+        },
+        {
+          "tree": "2e6c8de819869a3b9500883980c4906e6341854c",
+          "component": "SKILL.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6192cb120753fb92aed7c74d35f054c9c68163f",
+            "size": 6944
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "native/omni/skills/omni-gates/SKILL.md",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "968426a62d9183077b3f5256129139e909ffce34",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6627
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6ce993ca6827c9fdc880952442bd53400f272130"
+          }
+        },
+        {
+          "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "component": "omni-gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ee2a90548c0f4f451510e0e557d0a4563f6d4383"
+          }
+        },
+        {
+          "tree": "ee2a90548c0f4f451510e0e557d0a4563f6d4383",
+          "component": "SKILL.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "968426a62d9183077b3f5256129139e909ffce34",
+            "size": 6627
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3444
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6ce993ca6827c9fdc880952442bd53400f272130"
+          }
+        },
+        {
+          "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+          "component": "omni-migrate",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4b3ee4e1fafbb03f060bc4a01f264361655c928"
+          }
+        },
+        {
+          "tree": "d4b3ee4e1fafbb03f060bc4a01f264361655c928",
+          "component": "references",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "30f286d9fbee32764b93fb36ce87f314353c78a1"
+          }
+        },
+        {
+          "tree": "30f286d9fbee32764b93fb36ce87f314353c78a1",
+          "component": "orchestra.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f817cbd370e9e783c4d9ab4c0ccda8d184abec26",
+            "size": 3444
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "native/omni/AGENTS.md",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "8b67fc76052b5f373145916887f298d456ee06cd",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7735
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "AGENTS.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b67fc76052b5f373145916887f298d456ee06cd",
+            "size": 7735
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "native/omni/scripts/skill-check/check.mjs",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13205
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        },
+        {
+          "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+          "component": "scripts",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4"
+          }
+        },
+        {
+          "tree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+          "component": "skill-check",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2ca766338859a1ed4620361e9b04462ea243657c"
+          }
+        },
+        {
+          "tree": "2ca766338859a1ed4620361e9b04462ea243657c",
+          "component": "check.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+            "size": 13205
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "bun.lock",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 498182
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "bun.lock",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+            "size": 498182
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4925
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb2473bf3b96b80b194900e6146c060ce273020f"
+          }
+        },
+        {
+          "tree": "fb2473bf3b96b80b194900e6146c060ce273020f",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecf7381bdf254568679bc43cb5a012e46b304f23"
+          }
+        },
+        {
+          "tree": "ecf7381bdf254568679bc43cb5a012e46b304f23",
+          "component": "evidence",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1853c98bd013cab832cf9e6cd6a06696dcdbc9cd"
+          }
+        },
+        {
+          "tree": "1853c98bd013cab832cf9e6cd6a06696dcdbc9cd",
+          "component": "modularity",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e18d60aa8fb300ffc6bbda568cfba231cd5cfea0"
+          }
+        },
+        {
+          "tree": "e18d60aa8fb300ffc6bbda568cfba231cd5cfea0",
+          "component": "recovery-2026-12-07",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9a7e74cb37f1c6c07c0aff402dfe2c162c015e5d"
+          }
+        },
+        {
+          "tree": "9a7e74cb37f1c6c07c0aff402dfe2c162c015e5d",
+          "component": "freeze-omni-current-locators.json",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791",
+            "size": 4925
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "docs/architecture/modularity-contracts.md",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "a24b67997220af5f73d0562f29a7af2ba3c8d128",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 452424
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb2473bf3b96b80b194900e6146c060ce273020f"
+          }
+        },
+        {
+          "tree": "fb2473bf3b96b80b194900e6146c060ce273020f",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecf7381bdf254568679bc43cb5a012e46b304f23"
+          }
+        },
+        {
+          "tree": "ecf7381bdf254568679bc43cb5a012e46b304f23",
+          "component": "modularity-contracts.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a24b67997220af5f73d0562f29a7af2ba3c8d128",
+            "size": 452424
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "native/omni",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": {
+        "blob": "b688dd34b310e22810b7e24729397f283fca7bfd",
+        "mode": "040000",
+        "type": "tree"
+      },
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9878779ca20480365d49b841fdd102ba98572f9d"
+          }
+        },
+        {
+          "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b688dd34b310e22810b7e24729397f283fca7bfd"
+          }
+        }
+      ]
+    },
+    {
+      "role": "freeze",
+      "path": "packages/omni",
+      "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+      "entry": null,
+      "treeChain": [
+        {
+          "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "omni",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "native/omni/skills/omni-core-change/SKILL.md",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "a54dfe6b30eaa7f493de515eb57e82a452f76caf",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6942
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885"
+          }
+        },
+        {
+          "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636"
+          }
+        },
+        {
+          "tree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "71a5c24cede4b5620156d46e4eaf282fd13ee889"
+          }
+        },
+        {
+          "tree": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+          "component": "omni-core-change",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2b756e13e17c7cf918bd833edab5e9f6713c7565"
+          }
+        },
+        {
+          "tree": "2b756e13e17c7cf918bd833edab5e9f6713c7565",
+          "component": "SKILL.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a54dfe6b30eaa7f493de515eb57e82a452f76caf",
+            "size": 6942
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "native/omni/skills/omni-gates/SKILL.md",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "6c67bb44b2ce15cae23dce988f88d7f095fd514f",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 6625
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885"
+          }
+        },
+        {
+          "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636"
+          }
+        },
+        {
+          "tree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "71a5c24cede4b5620156d46e4eaf282fd13ee889"
+          }
+        },
+        {
+          "tree": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+          "component": "omni-gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b32b31e2f2d7654d919f901e1d054e92595edb9"
+          }
+        },
+        {
+          "tree": "5b32b31e2f2d7654d919f901e1d054e92595edb9",
+          "component": "SKILL.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6c67bb44b2ce15cae23dce988f88d7f095fd514f",
+            "size": 6625
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "native/omni/skills/omni-migrate/references/orchestra.md",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "6847f91e88bd41abf2dbce39eaeffdb62286ab88",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 3442
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885"
+          }
+        },
+        {
+          "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636"
+          }
+        },
+        {
+          "tree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+          "component": "skills",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "71a5c24cede4b5620156d46e4eaf282fd13ee889"
+          }
+        },
+        {
+          "tree": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+          "component": "omni-migrate",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1ecd01533c4e230588ec68a656c697f93b37dedf"
+          }
+        },
+        {
+          "tree": "1ecd01533c4e230588ec68a656c697f93b37dedf",
+          "component": "references",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a271b89b2d898f06d161942a353f7cfb5533fc4a"
+          }
+        },
+        {
+          "tree": "a271b89b2d898f06d161942a353f7cfb5533fc4a",
+          "component": "orchestra.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6847f91e88bd41abf2dbce39eaeffdb62286ab88",
+            "size": 3442
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "native/omni/AGENTS.md",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "8b67fc76052b5f373145916887f298d456ee06cd",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 7735
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885"
+          }
+        },
+        {
+          "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636"
+          }
+        },
+        {
+          "tree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+          "component": "AGENTS.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b67fc76052b5f373145916887f298d456ee06cd",
+            "size": 7735
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "native/omni/scripts/skill-check/check.mjs",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 13205
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885"
+          }
+        },
+        {
+          "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636"
+          }
+        },
+        {
+          "tree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+          "component": "scripts",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4"
+          }
+        },
+        {
+          "tree": "b4038ed8155d0f0e191a418e09d4a86f2465dfa4",
+          "component": "skill-check",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2ca766338859a1ed4620361e9b04462ea243657c"
+          }
+        },
+        {
+          "tree": "2ca766338859a1ed4620361e9b04462ea243657c",
+          "component": "check.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4102a3963994e3d2b418792f269c79ae3f3a16b3",
+            "size": 13205
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "bun.lock",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 498182
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "bun.lock",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+            "size": 498182
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 4925
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb2473bf3b96b80b194900e6146c060ce273020f"
+          }
+        },
+        {
+          "tree": "fb2473bf3b96b80b194900e6146c060ce273020f",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecf7381bdf254568679bc43cb5a012e46b304f23"
+          }
+        },
+        {
+          "tree": "ecf7381bdf254568679bc43cb5a012e46b304f23",
+          "component": "evidence",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1853c98bd013cab832cf9e6cd6a06696dcdbc9cd"
+          }
+        },
+        {
+          "tree": "1853c98bd013cab832cf9e6cd6a06696dcdbc9cd",
+          "component": "modularity",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e18d60aa8fb300ffc6bbda568cfba231cd5cfea0"
+          }
+        },
+        {
+          "tree": "e18d60aa8fb300ffc6bbda568cfba231cd5cfea0",
+          "component": "recovery-2026-12-07",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9a7e74cb37f1c6c07c0aff402dfe2c162c015e5d"
+          }
+        },
+        {
+          "tree": "9a7e74cb37f1c6c07c0aff402dfe2c162c015e5d",
+          "component": "freeze-omni-current-locators.json",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3e8c97dc7428bcaafc0ed6fea8651415f6d02791",
+            "size": 4925
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "docs/architecture/modularity-contracts.md",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "a24b67997220af5f73d0562f29a7af2ba3c8d128",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 452424
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb2473bf3b96b80b194900e6146c060ce273020f"
+          }
+        },
+        {
+          "tree": "fb2473bf3b96b80b194900e6146c060ce273020f",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecf7381bdf254568679bc43cb5a012e46b304f23"
+          }
+        },
+        {
+          "tree": "ecf7381bdf254568679bc43cb5a012e46b304f23",
+          "component": "modularity-contracts.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a24b67997220af5f73d0562f29a7af2ba3c8d128",
+            "size": 452424
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "native/omni",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": {
+        "blob": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+        "mode": "040000",
+        "type": "tree"
+      },
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "native",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885"
+          }
+        },
+        {
+          "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+          "component": "omni",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636"
+          }
+        }
+      ]
+    },
+    {
+      "role": "source",
+      "path": "packages/omni",
+      "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+      "entry": null,
+      "treeChain": [
+        {
+          "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "omni",
+          "entry": null
+        }
+      ]
+    }
+  ],
+  "historicalMirror": {
+    "path": "native/omni/skills/omni-release/references/mirror.md",
+    "blob": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+    "bytes": 6218,
+    "sha256": "20ad6bd2f11f65d2b3adab9add759984e796a30b17ba13e14b0057c9dee629b1",
+    "historicalMentionLines": [
+      5,
+      14
+    ],
+    "actualBindings": [
+      {
+        "kind": "freeze",
+        "path": "native/omni/skills/omni-release/references/mirror.md",
+        "root": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+        "blob": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+        "proof": [
+          {
+            "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
+            "component": "native",
+            "entry": {
+              "sha": "9878779ca20480365d49b841fdd102ba98572f9d",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "9878779ca20480365d49b841fdd102ba98572f9d",
+            "component": "omni",
+            "entry": {
+              "sha": "b688dd34b310e22810b7e24729397f283fca7bfd",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "b688dd34b310e22810b7e24729397f283fca7bfd",
+            "component": "skills",
+            "entry": {
+              "sha": "6ce993ca6827c9fdc880952442bd53400f272130",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "6ce993ca6827c9fdc880952442bd53400f272130",
+            "component": "omni-release",
+            "entry": {
+              "sha": "e69799c84560619f2d10fb827de9ff40e543a2fb",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "e69799c84560619f2d10fb827de9ff40e543a2fb",
+            "component": "references",
+            "entry": {
+              "sha": "b512e0d1d28d2f771fd8cfb543dc3dad587d3379",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "b512e0d1d28d2f771fd8cfb543dc3dad587d3379",
+            "component": "mirror.md",
+            "entry": {
+              "sha": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+              "mode": "100644",
+              "type": "blob",
+              "size": 6218
+            }
+          }
+        ],
+        "unchanged": true
+      },
+      {
+        "kind": "source",
+        "path": "native/omni/skills/omni-release/references/mirror.md",
+        "root": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+        "blob": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+        "proof": [
+          {
+            "tree": "1c38200fb5ad3ed040b32f744b00c7ae3ccb6746",
+            "component": "native",
+            "entry": {
+              "sha": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "2fc9ecbddeb6874a39c5076b8dd0d483ade0e885",
+            "component": "omni",
+            "entry": {
+              "sha": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "d493b52d164353a0a0ac017e9e853271b6dd6636",
+            "component": "skills",
+            "entry": {
+              "sha": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "71a5c24cede4b5620156d46e4eaf282fd13ee889",
+            "component": "omni-release",
+            "entry": {
+              "sha": "e69799c84560619f2d10fb827de9ff40e543a2fb",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "e69799c84560619f2d10fb827de9ff40e543a2fb",
+            "component": "references",
+            "entry": {
+              "sha": "b512e0d1d28d2f771fd8cfb543dc3dad587d3379",
+              "mode": "040000",
+              "type": "tree"
+            }
+          },
+          {
+            "tree": "b512e0d1d28d2f771fd8cfb543dc3dad587d3379",
+            "component": "mirror.md",
+            "entry": {
+              "sha": "c392d4a3a55065550c8e7149b01609c7cf174fce",
+              "mode": "100644",
+              "type": "blob",
+              "size": 6218
+            }
+          }
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  "instructions": [
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583,
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "readComplete": true
+    },
+    {
+      "path": "native/omni/AGENTS.md",
+      "blob": "8b67fc76052b5f373145916887f298d456ee06cd",
+      "bytes": 7735,
+      "sha256": "e96c59fd59627a931eb05d49a1ee0239de197099a997480c70db6e375150d66a",
+      "readComplete": true
+    }
+  ],
+  "limits": [
+    "Only current-root locators are approved. Other historical/instructional statements in these sources are preserved, not newly revalidated.",
+    "Single-literal full-file and whole-tree equality establish the absence of any other change; no tests, product helpers, canonical validators or builds were executed.",
+    "Repository source and metadata were accessed only through GitHub MCP. V8 ran only reviewer-authored metadata, hash and byte comparison helpers.",
+    "No private control data, raw runtime logs or additional per-control digest is part of this receipt.",
+    "No source ref movement, Actions dispatch, merge, release or global completion is authorized by this independent receipt."
+  ],
+  "sourceAuthoredByReviewer": false,
+  "sourceExecuted": false,
+  "refCreated": false,
+  "runCreated": false,
+  "personalSkillInstalled": false,
+  "globalQualification": false
+}

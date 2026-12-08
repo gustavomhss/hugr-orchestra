@@ -1,0 +1,1967 @@
+{
+  "schemaVersion": 1,
+  "kind": "JOINT_OPERATIONAL_PREDECESSOR_DIAGNOSTIC_SOURCE_MANIFEST",
+  "status": "AUTHOR_SOURCE_COMPLETE_PENDING_INDEPENDENT_AND_ROOT_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "authority": {
+    "freeze": "b1a8861c2222492248b2af79b82911daac9939be",
+    "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "parentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+      "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159",
+      "bytes": 448292,
+      "mode": "100644"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+      "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+      "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33",
+      "bytes": 64893,
+      "mode": "100644"
+    },
+    "agents": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583,
+      "mode": "100644"
+    },
+    "proposalReview": {
+      "blob": "1ba7124255e8dc1b9a372c2bc0fc5a11c1a1d097",
+      "checks": 48
+    },
+    "concreteFreezeReview": {
+      "blob": "e7c6ed76177fbb225174867bbf1c169705f828e9",
+      "checks": 17
+    }
+  },
+  "qualification": {
+    "commit": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+    "tree": "dad64f11d5345f894e3ff287492085748836877f",
+    "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "soleWriter": {
+      "path": ".github/workflows/modular-predecessor-triage.yml",
+      "mode": "100644",
+      "operation": "add",
+      "blob": "ac43a2157cdef155b101c1e5f834212c4d2f0bda",
+      "sha256": "bc6224c581d83b29fca3099a2d2f8e94620f0851f847ba08c7e88ffb59c5c7ce",
+      "bytes": 306667
+    },
+    "branch": "modular-predecessor-triage",
+    "message": "test(modularity): diagnose frozen predecessor failures",
+    "createdBare": true,
+    "refCreated": false,
+    "runCreated": false,
+    "metadataAdmission": {
+      "creationResponsesReturned": true,
+      "currentReadback": "PASS_AFTER_PROXY_RECOVERY",
+      "bodyReadback": "PASS_BY_BLOB_AFTER_RESET",
+      "treeInverse": "EXACT_FROZEN_PARENT_RECONSTRUCTED"
+    }
+  },
+  "payloads": [
+    {
+      "file": "controller.py",
+      "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+      "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+      "bytes": 89540,
+      "kind": "EXECUTABLE_SOURCE",
+      "temporaryMode": "0600",
+      "placement": "AUTHENTICATED_RUNNER_TEMP_ONLY",
+      "standaloneGitBlobHasNoTreeMode": true
+    },
+    {
+      "file": "reader.mjs",
+      "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8",
+      "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+      "bytes": 17854,
+      "kind": "EXECUTABLE_SOURCE",
+      "temporaryMode": "0600",
+      "placement": "AUTHENTICATED_RUNNER_TEMP_ONLY",
+      "standaloneGitBlobHasNoTreeMode": true
+    },
+    {
+      "file": "runtime.json",
+      "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+      "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+      "bytes": 20408,
+      "kind": "JSON_CONFIGURATION",
+      "temporaryMode": "0600",
+      "placement": "AUTHENTICATED_RUNNER_TEMP_ONLY",
+      "standaloneGitBlobHasNoTreeMode": true
+    }
+  ],
+  "plan": {
+    "blob": "fe8c88a7da87f6ab8449a75a147543647348b9c6",
+    "sha256": "024230c2b07f4d2a837bdc8e16b03f0681afa6e454ad5b7b3016b31b93025b66",
+    "bytes": 3237,
+    "parts": [
+      {
+        "name": "0001.b64",
+        "payload": "controller.py",
+        "offset": 0,
+        "bytes": 11520,
+        "sha256": "abc9426614141e03a5d4e807e7ca33d05752143433ecf94aecfe1c1a036f1a8c"
+      },
+      {
+        "name": "0002.b64",
+        "payload": "controller.py",
+        "offset": 1,
+        "bytes": 11520,
+        "sha256": "18893e52c9653144e1b2f41731b491cf5bc3c4a7ace3ffc6b3129e3bc7fe5ba9"
+      },
+      {
+        "name": "0003.b64",
+        "payload": "controller.py",
+        "offset": 2,
+        "bytes": 11520,
+        "sha256": "5889b7747fa62f65b5923b117e993169c1b015e86776f61029a9c7d857e4b763"
+      },
+      {
+        "name": "0004.b64",
+        "payload": "controller.py",
+        "offset": 3,
+        "bytes": 11520,
+        "sha256": "b135a18abf0f72077ea38f8aef0ebd6004df8e85574297d2517d95b23e191b01"
+      },
+      {
+        "name": "0005.b64",
+        "payload": "controller.py",
+        "offset": 4,
+        "bytes": 11520,
+        "sha256": "f53e98ee6b37f7b36441c614ba8acb0f83b15437a78aa1d12854b1eb10496af6"
+      },
+      {
+        "name": "0006.b64",
+        "payload": "controller.py",
+        "offset": 5,
+        "bytes": 11520,
+        "sha256": "177b96e336c2f27ca5d26f2896d4156eecce763982c96411b4744ca69733f94f"
+      },
+      {
+        "name": "0007.b64",
+        "payload": "controller.py",
+        "offset": 6,
+        "bytes": 11520,
+        "sha256": "77c76737019631ee786c02b0d5d7c28f77266f1d2ff5acb390cd893281220db3"
+      },
+      {
+        "name": "0008.b64",
+        "payload": "controller.py",
+        "offset": 7,
+        "bytes": 11520,
+        "sha256": "6b7363376d1f1116e54d67483ea188591afea4649899e25ef41a65998515577a"
+      },
+      {
+        "name": "0009.b64",
+        "payload": "controller.py",
+        "offset": 8,
+        "bytes": 11520,
+        "sha256": "e39f5420dff9bf11a2a5a84ec7da19c046e37112d51ca30b6ff1571c0a1e1cdb"
+      },
+      {
+        "name": "0010.b64",
+        "payload": "controller.py",
+        "offset": 9,
+        "bytes": 11520,
+        "sha256": "ccc9fc0f8875a128f467ab699913f52a6d76caada8417441613dd51bfecc5c54"
+      },
+      {
+        "name": "0011.b64",
+        "payload": "controller.py",
+        "offset": 10,
+        "bytes": 4188,
+        "sha256": "0e1ece45efb4f603f8f2b48a020302f6b302f22f5c4f24b2d0032b3c905c3ab6"
+      },
+      {
+        "name": "0012.b64",
+        "payload": "reader.mjs",
+        "offset": 0,
+        "bytes": 11520,
+        "sha256": "c2334ee99b2ac773f5813b220100f788732d1695a430ebdc6a01937838eeddf0"
+      },
+      {
+        "name": "0013.b64",
+        "payload": "reader.mjs",
+        "offset": 1,
+        "bytes": 11520,
+        "sha256": "8ac3594b88853d8cf8c49056e8e33b16ca9cae35260049fd07cd175fe12e3600"
+      },
+      {
+        "name": "0014.b64",
+        "payload": "reader.mjs",
+        "offset": 2,
+        "bytes": 768,
+        "sha256": "1c2cadfe91ade2e1fe594223346832e0b7ff50248e07e6586e40acbc794254aa"
+      },
+      {
+        "name": "0015.b64",
+        "payload": "runtime.json",
+        "offset": 0,
+        "bytes": 11520,
+        "sha256": "7cf52671820b2143057592fa8f0fedc677a05d669c619e5f1db717648798b58a"
+      },
+      {
+        "name": "0016.b64",
+        "payload": "runtime.json",
+        "offset": 1,
+        "bytes": 11520,
+        "sha256": "e24ff20b5c33e301e88daeaec11c542c2425474a35d677e8a22810dbe35c805c"
+      },
+      {
+        "name": "0017.b64",
+        "payload": "runtime.json",
+        "offset": 2,
+        "bytes": 4172,
+        "sha256": "fc3f80e59f20b6f9c8020d9d1e2f28ea4aca1f774f74da7fb0270ffc866a2e99"
+      }
+    ],
+    "payloadIdentities": {
+      "controller.py": {
+        "bytes": 89540,
+        "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+        "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+        "sourceMode": "100644",
+        "temporaryMode": "0600"
+      },
+      "reader.mjs": {
+        "bytes": 17854,
+        "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+        "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8",
+        "sourceMode": "100644",
+        "temporaryMode": "0600"
+      },
+      "runtime.json": {
+        "bytes": 20408,
+        "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+        "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+        "sourceMode": "100644",
+        "temporaryMode": "0600"
+      }
+    },
+    "sourceModeMeaning": "The plan sourceMode value is a text-review convention. Standalone blob objects have no tree mode; TEMP mode0600 and Q writer100644 are independently checked."
+  },
+  "finalizer": {
+    "blob": "7b9c1ac8ddda41cc63c679c1a40597b769d777c1",
+    "sha256": "e73bc72d94d9f2a62ba216c9d8e51ce24f846dae92fc120afa0fca7550741199",
+    "bytes": 16861,
+    "implementation": "INLINE_IN_Q",
+    "clockStartsBeforeOwnershipReads": true,
+    "verificationDeadline": "min(original global deadline, inline origin +55s) -15s",
+    "cleanupDeadline": "effective deadline -5s",
+    "publicationDeadline": "effective deadline",
+    "freshCredentialFreeProcess": true,
+    "partialOwnershipNeverImpliesSuccessfulCleanup": true
+  },
+  "materialization": {
+    "runs": [
+      {
+        "index": 0,
+        "name": "Initialize authenticated ownership and clock",
+        "blob": "3e1f046b6591285dc734bce68cdbcbd458693c36",
+        "sha256": "c592cb4649ab9b21dd9b7f939acd205a20f063e5273617d936271d57260e638f",
+        "bytes": 9586,
+        "characters": 9586
+      },
+      {
+        "index": 1,
+        "name": "Materialize reviewed payload part 01",
+        "blob": "8d11607526373aa6f9f5c68b74ea5884324299a5",
+        "sha256": "156429fd40c114c87290004ab12162c80fe131b00493ce51488d62c2902933ad",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 2,
+        "name": "Materialize reviewed payload part 02",
+        "blob": "4681d5929ece1150e6f8e04a752bae7567e42bab",
+        "sha256": "9396e49b4a8bee7ddab5a66746b56da682cdba925142352352e5f91d746430fb",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 3,
+        "name": "Materialize reviewed payload part 03",
+        "blob": "b5cb522471155f59cd3b026ad76fa5c60ec450b8",
+        "sha256": "d7a239f0eac5a4e72de948392dbc09fd94503fb569625947bd42e91a277b0a4b",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 4,
+        "name": "Materialize reviewed payload part 04",
+        "blob": "f15d8a54e9a19b4a7fe4038edee637d96a12cf14",
+        "sha256": "ff7d27081aec463313b2d9a3d4598b33c2111cc2b9ea14db901d5c9178c26fbb",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 5,
+        "name": "Materialize reviewed payload part 05",
+        "blob": "8e14a4a8af156781b8668622ff153b9c0e68f92c",
+        "sha256": "b545d3e1c5629a808c4f1837a927f6c7f7d2804369ca2dcd53dfeb36009c1a21",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 6,
+        "name": "Materialize reviewed payload part 06",
+        "blob": "d955ba22aa2a5cfe6e9ea7a07dd9f70880749b39",
+        "sha256": "6a37134a21938618b9c8a5c0f7a5f12cc71bad153f939dd507dc133bc8eb3f06",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 7,
+        "name": "Materialize reviewed payload part 07",
+        "blob": "c37379c0eaeccfaadcde6c83d6f3237840be830c",
+        "sha256": "df750e00789723d29f91f8bfa916b531be2bf968852188cb814f9d4f76227196",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 8,
+        "name": "Materialize reviewed payload part 08",
+        "blob": "e8a48a5ad45fe9ffd27abecfee47346989ce5de0",
+        "sha256": "ee01eddb9a69028cb9323a3895cf5f33f01acfc23c056ccbf5d0c2fa9d6c22d6",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 9,
+        "name": "Materialize reviewed payload part 09",
+        "blob": "087fab68431ced1fd3180a627ab1bac90a958e54",
+        "sha256": "0b5a122d051e4b432ae04255a7ff9be16ffaed8c9be0cc57816e7846b9efd6eb",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 10,
+        "name": "Materialize reviewed payload part 10",
+        "blob": "d66cfef10c9e696f6d880e912475ded1a5358ae0",
+        "sha256": "0aa3dee60a9804d365f332877a0a19785a76e4e19172f16e74fc1ab104dd1877",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 11,
+        "name": "Materialize reviewed payload part 11",
+        "blob": "4eb9741c19d76f84a7cef27fd4d4e65828e6ebb8",
+        "sha256": "ed0f349fd57c502369e3caab56ff427b9426c7a8f822acb6d99da3a2b39e7be4",
+        "bytes": 8621,
+        "characters": 8621
+      },
+      {
+        "index": 12,
+        "name": "Materialize reviewed payload part 12",
+        "blob": "ff20574cab92be17cc9fd721689923caf75f692b",
+        "sha256": "44861a1227f1098f24a7971c40cb1be709edb6f626c4875aa1177f3365702262",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 13,
+        "name": "Materialize reviewed payload part 13",
+        "blob": "7756f7f0615cfa3b25bfd089cedd8481a268fb24",
+        "sha256": "35d98d0ff093e0c6bdd4ab1ef431534fb41ee6f694ef2d9406e08c442456f8f3",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 14,
+        "name": "Materialize reviewed payload part 14",
+        "blob": "be033a06f66153b5e078b77c149828f98c1a923c",
+        "sha256": "f51ff7b3bc01d2f865da5ebff68705319bcdd7dbe0dc38dba16bdc293894bc1e",
+        "bytes": 5201,
+        "characters": 5201
+      },
+      {
+        "index": 15,
+        "name": "Materialize reviewed payload part 15",
+        "blob": "f03151d92fe8dcc6b5cdb41f213ab6cb7e6cc375",
+        "sha256": "3b4e421c9ca21456fb02eef2817404b8aedf9b7754ff660d75f6e30982e338c8",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 16,
+        "name": "Materialize reviewed payload part 16",
+        "blob": "fe998bfb08137a79a6398a2eca5c2b43290a27eb",
+        "sha256": "4e750a271a1a743de60f9753416dc312d2df9580b13476a1645a6a582d467ca2",
+        "bytes": 15953,
+        "characters": 15953
+      },
+      {
+        "index": 17,
+        "name": "Materialize reviewed payload part 17",
+        "blob": "c382380ac0366da346d8391a5db8de2d2533f42b",
+        "sha256": "681e0d0098a146eaef3e94e65c0ad3e46f161f651c50eeeaaf641c3be36494aa",
+        "bytes": 8605,
+        "characters": 8605
+      },
+      {
+        "index": 18,
+        "name": "Verify complete source and payload identities",
+        "blob": "e1051162c74da895367b2bf036ce02df1905a519",
+        "sha256": "ef5d07257ee867ee1772ababcbc1ad3eec782b8383d6ae4fe6be1da52cf25175",
+        "bytes": 9475,
+        "characters": 9475
+      },
+      {
+        "index": 19,
+        "name": "Observe the three frozen questions",
+        "blob": "521846575ae24d72f2facd780ed3bb99d2eb0bfc",
+        "sha256": "ae239c9962eb2f00db66c30a463c0d44e4e9f9942d12ed34973cfc25c167540c",
+        "bytes": 701,
+        "characters": 701
+      },
+      {
+        "index": 20,
+        "name": "Finalize with independent cleanup and clock",
+        "blob": "86fef6c57b4c9da18dc9271b14db6dc0f315fc3f",
+        "sha256": "3d6d94877e841232e047bd3603c236daa1a84bf8423bc5ba9034bdb4afb9cda9",
+        "bytes": 16885,
+        "characters": 16885
+      }
+    ],
+    "runCount": 21,
+    "maximumRunCharacters": 16885,
+    "strictRunLimit": 17000,
+    "parts": 17,
+    "beforeReady": [
+      "All17part identities and order",
+      "Three complete payload identities and lossless UTF8",
+      "ActualQ/parent/freeze/product trees",
+      "One workflow ADD100644",
+      "Actual workflow plan and exact part literals",
+      "Authority/AGENTS/runtime source byte identities",
+      "Exact push/ref/after/repository identity"
+    ],
+    "noCanonicalImportBeforeCompleteIdentity": true
+  },
+  "setup": {
+    "maximumSeconds": 420,
+    "checkoutAction": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+    "bunInstallerAction": "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+    "bunDownloadUrl": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip",
+    "basis": "Same exact Bun installer action and baseline URL construction as pinned setup-bun source; packageManager fixes1.3.14. The composite itself always installs workspaces and is not invoked.",
+    "noWorkspaceInstall": true,
+    "noPip": true,
+    "noPackageScripts": true,
+    "noProductImports": true,
+    "canonicalRulesImport": "Import the exact tracked pure TS module with Bun --no-install only after identity checks; it has no import statements.",
+    "mustFinishBeforeDiagnosticClock": true,
+    "setupTimeoutIsFailure": true,
+    "combinedCheckoutAndInstallerMaximumSeconds": 420,
+    "checkoutStepMaximumSeconds": 60,
+    "bunInstallerStepMaximumSeconds": 360,
+    "allSetupStepBudgetsIncluded": true,
+    "repositoryCompositeInvoked": false,
+    "workspaceInstall": false,
+    "pythonPackagesInstalled": false
+  },
+  "budgets": {
+    "jobMinutes": 30,
+    "setupMaximumSeconds": 420,
+    "diagnosticAbsoluteSeconds": 1080,
+    "stages": [
+      {
+        "name": "SHARED_ADMISSION_AND_MATERIALIZATION",
+        "seconds": 60,
+        "includes": [
+          "Ownership clock and plan before any payload materialization",
+          "All payload/authority hashes, modes and actual Q single-writer admission",
+          "Exact original operational and preflight run identities; historical reader sources remain separate"
+        ]
+      },
+      {
+        "name": "CANONICAL_READER_DIAGNOSTIC",
+        "seconds": 600,
+        "includes": [
+          "All exact run/source/job API admission",
+          "At most one gh log command for each reached historical request",
+          "Unchanged canonical functions and assertions",
+          "Private cache/process cleanup and closed projection"
+        ],
+        "newTotalLimit": true
+      },
+      {
+        "name": "B9_EXISTING_ARTIFACT_DIAGNOSTIC",
+        "seconds": 180,
+        "includes": [
+          "Exact artifact metadata",
+          "One authenticated14346918-byte ZIP acquisition",
+          "Central/local-header validation",
+          "One152-byte member decompression/CRC/strict JSON/classification",
+          "Owned-memory/file cleanup and closed projection"
+        ]
+      },
+      {
+        "name": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+        "seconds": 180,
+        "includes": [
+          "Exact release/tag/asset metadata",
+          "One294917192-byte asset acquisition and full authentication",
+          "At most16 raw/native outer-header observations",
+          "Native/file-handle cleanup and closed projection"
+        ]
+      },
+      {
+        "name": "INDEPENDENT_FINALIZATION",
+        "seconds": 60,
+        "includes": [
+          "Independent source/payload ownership revalidation",
+          "Authenticated private namespace/process/cache cleanup",
+          "Closed public schemas, hashes, manifest/chunks/footer",
+          "Final deadline and no-qualification assertions"
+        ]
+      }
+    ],
+    "sumSeconds": 1080,
+    "workDeadlineSecondsFromStart": 1020,
+    "independentFinalizerReserveSeconds": 60,
+    "clockStarts": "Capture a monotonic origin before allocating/materializing the first owned payload or making diagnostic network requests. Setup/checkout have their separate420-second ceiling and precede that origin.",
+    "phaseSemantics": "Every phase and blocking I/O/subprocess/native call is bounded by an effective absolute deadline clipped by the remaining phase and global work clock. No per-read, per-header or per-command timeout resets a phase. Mandatory local cleanup fits each phase; independent finalization uses the reserved final60 seconds.",
+    "childEnforcement": "A parent process enforces absolute wall time and owns a process group. Termination, escalation, wait and cleanup must fit the phase/global reserve. A command cannot outlive the phase simply by producing continuous bytes. Native calls are isolated in a bounded child.",
+    "noLateSuccess": "No success/completion acceptance after a phase/global deadline, including schema validation, hashes, cleanup and final footer. Deadline failure remains failure.",
+    "retries": 0,
+    "failureContinuation": "Phases are independent diagnostic questions. A later phase may proceed after a preceding observed phase failure only when that phase's child termination and private-state cleanup have been affirmatively verified and the global reserve remains intact. Admission/ownership/cleanup failure blocks further network work.",
+    "setupNotProductExecution": true,
+    "finalizerLocalDeadline": {
+      "stepMaximumSeconds": 60,
+      "localBootstrapMaximumSeconds": 55,
+      "stepMarginSeconds": 5,
+      "clockOrigin": "Capture monotonic time at the start of the inline finalizer bootstrap, before reading ownership or payloads.",
+      "effectiveDeadline": "min(original ownership deadline, finalizer bootstrap origin plus55 seconds)",
+      "verificationDeadline": "effectiveDeadline minus15 seconds",
+      "cleanupDeadline": "effectiveDeadline minus5 seconds",
+      "publicationDeadline": "effectiveDeadline",
+      "cleanupReserveSeconds": 10,
+      "publicationReserveSeconds": 5,
+      "entireBootstrapIncluded": true,
+      "deadlinePassedToVerifiedControllerWithoutReset": true,
+      "activation": "always after owner success, failure or cancelled; absent or incomplete authenticated ownership remains a failed explicit result with no unsafe deletion."
+    }
+  },
+  "stageSemantics": [
+    {
+      "stage": "SHARED_ADMISSION_AND_MATERIALIZATION",
+      "maximumSeconds": 60,
+      "meaning": "Only an admitted immutable Q can begin historical network reads."
+    },
+    {
+      "stage": "CANONICAL_READER_DIAGNOSTIC",
+      "maximumSeconds": 600,
+      "meaning": "Existing original assertions and four exact canonical exports; any new assertion rejection remains failed. No test rerun."
+    },
+    {
+      "stage": "B9_EXISTING_ARTIFACT_DIAGNOSTIC",
+      "maximumSeconds": 180,
+      "meaning": "One authenticated existing ZIP, one152-byte member, exactly-one finite assertion class or explicit unclassified result. Original B9 failure is unchanged."
+    },
+    {
+      "stage": "DEBIAN_OUTER_HEADER_DIAGNOSTIC",
+      "maximumSeconds": 180,
+      "meaning": "One authenticated exact Debian, raw AR framing and at most16 native getter rows; no extraction/execution/type normalization."
+    },
+    {
+      "stage": "INDEPENDENT_FINALIZATION",
+      "maximumSeconds": 60,
+      "meaning": "Absolute bootstrap-local55s clipped to original1080s; source verification precedes cleanup and closed transport. Completion never qualifies the product."
+    }
+  ],
+  "reader": {
+    "original": {
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+      "bytes": 14327,
+      "mode": "100644"
+    },
+    "unchangedConfiguration": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "canonical": {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+      },
+      "workflow": {
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558"
+      },
+      "runs": [
+        {
+          "request": "B5-B7",
+          "runId": 47956746694,
+          "attempt": 1,
+          "jobId": 147108513916,
+          "conclusion": "success"
+        },
+        {
+          "request": "B8",
+          "runId": 47959171794,
+          "attempt": 1,
+          "jobId": 147116766965,
+          "conclusion": "success"
+        }
+      ],
+      "requests": [
+        {
+          "id": "B5-B7",
+          "package": "core",
+          "directory": "packages/core",
+          "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+          "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+          "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+          "tree": "f63051b9f485cea5176724b6911142c3c0515118",
+          "branch": "ci-run-linux-mxdyxa7b-50fe143",
+          "requestArtifact": {
+            "blob": "dfb5796703839ff1209e8cd526baa633c86936d5",
+            "sha256": "5a273bcb72449acd520d44b6dff0bfd58aac8a1153efd16f234af365b10dbbe7",
+            "bytes": 187
+          },
+          "request": {
+            "package": "core",
+            "directory": "packages/core",
+            "packageSelector": "packages/core",
+            "runner": "bun",
+            "args": [
+              "./test/toolkit-product-b5-b7-qualification.test.ts",
+              "--timeout",
+              "120000"
+            ],
+            "env": {}
+          },
+          "wrapper": {
+            "path": "packages/core/test/toolkit-product-b5-b7-qualification.test.ts",
+            "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+            "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+            "bytes": 86482
+          },
+          "bunfigBlob": "73901b177ab7f2ddb0ed6ab75802cf6904698649",
+          "expectsOmni": true,
+          "expectedCaseCount": 10
+        },
+        {
+          "id": "B8",
+          "package": "maestro",
+          "directory": "modules/maestro/coordination",
+          "product": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "productTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+          "qualification": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+          "tree": "522b0dc79d5775f6a6bfafd1ff8402198a489d77",
+          "branch": "ci-run-linux-mxdzr6lw-df77293",
+          "requestArtifact": {
+            "blob": "d25a1a37088de3cbe3e281d42a888f406012eeca",
+            "sha256": "d022c6d0e37490fddf4ad456f5dbf5ee9569d362917b8bb6c7579bbafbef4bf2",
+            "bytes": 205
+          },
+          "request": {
+            "package": "maestro",
+            "directory": "modules/maestro/coordination",
+            "packageSelector": "packages/maestro",
+            "runner": "bun",
+            "args": [
+              "./test/toolkit-product-b8-qualification.test.ts",
+              "--timeout",
+              "120000"
+            ],
+            "env": {}
+          },
+          "wrapper": {
+            "path": "modules/maestro/coordination/test/toolkit-product-b8-qualification.test.ts",
+            "blob": "cadd63b60099e88e1326d4ac8b44d1ab759faf02",
+            "sha256": "ea0ae4e0ee419ea3f72f84e2f8aa193e0220167e2c2e2410f0277f3ada47a110",
+            "bytes": 89689
+          },
+          "bunfigBlob": "d79dc6e54b6d043bd05b0064f921062696bd6b80",
+          "expectsOmni": true,
+          "expectedCaseCount": 8
+        }
+      ]
+    },
+    "canonical": {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084,
+      "mode": "100644",
+      "exports": [
+        "requireTestJobs",
+        "reportLines",
+        "preloadsControl",
+        "controlVerdict"
+      ],
+      "copyPrivateControlNamesIntoDiagnosticDocuments": false
+    },
+    "assertionMap": [
+      {
+        "assertion": "Runtime and owned TEMP admission",
+        "anchor": "run",
+        "lines": [
+          9,
+          11,
+          22,
+          74,
+          153,
+          154,
+          155,
+          159,
+          204,
+          207,
+          208,
+          211,
+          212,
+          213,
+          214,
+          217,
+          226,
+          227,
+          238,
+          242,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          266,
+          269,
+          283,
+          292,
+          312,
+          366
+        ],
+        "tokens": [
+          "process.platform",
+          "Bun.version",
+          "runnerTemp"
+        ]
+      },
+      {
+        "assertion": "Exact original attempt set",
+        "anchor": "run",
+        "lines": [
+          9,
+          11,
+          22,
+          74,
+          153,
+          154,
+          155,
+          159,
+          204,
+          207,
+          208,
+          211,
+          212,
+          213,
+          214,
+          217,
+          226,
+          227,
+          238,
+          242,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          266,
+          269,
+          283,
+          292,
+          312,
+          366
+        ],
+        "tokens": [
+          "runs.length",
+          "new Set"
+        ]
+      },
+      {
+        "assertion": "Canonical module realpath and source pins",
+        "anchor": "run",
+        "lines": [
+          9,
+          11,
+          22,
+          74,
+          153,
+          154,
+          155,
+          159,
+          204,
+          207,
+          208,
+          211,
+          212,
+          213,
+          214,
+          217,
+          226,
+          227,
+          238,
+          242,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          266,
+          269,
+          283,
+          292,
+          312,
+          366
+        ],
+        "tokens": [
+          "canonicalFile",
+          "CONFIG.canonical.blob",
+          "CONFIG.canonical.sha256"
+        ]
+      },
+      {
+        "assertion": "Historical run identity and conclusion",
+        "anchor": "RUN_ASSERTIONS",
+        "lines": [
+          243
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "P/Q trees and sole parent",
+        "anchor": "ANCESTRY_AND_TREE_ASSERTIONS",
+        "lines": [
+          256,
+          258
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "One commit, two added request/wrapper paths",
+        "anchor": "EXACT_DELTA_ASSERTIONS",
+        "lines": [
+          263
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Request and wrapper bytes/UTF8 JSON/environment contract",
+        "anchor": "REQUEST_BYTES_ASSERTIONS",
+        "lines": [
+          270,
+          273
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Wrapper byte/SHA/Git identity",
+        "anchor": "WRAPPER_BYTES_ASSERTIONS",
+        "lines": [
+          272
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Canonical workflow and rules unchanged",
+        "anchor": "CANONICAL_WORKFLOW_API",
+        "lines": [
+          277
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Exact attempt jobs and complete pagination",
+        "anchor": "JOB_ATTEMPT_API",
+        "lines": [
+          282
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Unchanged requireTestJobs export",
+        "anchor": "CANONICAL_JOB_SELECTION",
+        "lines": [
+          284
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Exact job and Run tests step",
+        "anchor": "EXACT_JOB_ASSERTIONS",
+        "lines": [
+          288
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Fresh private cache, exact job-only attempt-specific command",
+        "anchor": "JOB_LOG_COMMAND",
+        "lines": [
+          311
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Unchanged reportLines export and nonempty output",
+        "anchor": "CANONICAL_REPORT_LINES",
+        "lines": [
+          321
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Current config realpath, content, Git identity",
+        "anchor": "CURRENT_CONFIG_BLOB_ASSERTION",
+        "lines": [
+          326
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Historical config identity",
+        "anchor": "HISTORICAL_CONFIG_ASSERTION",
+        "lines": [
+          330
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "TOML parse and unchanged preloadsControl export",
+        "anchor": "CANONICAL_PRELOAD_APPLICABILITY",
+        "lines": [
+          333
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Expected applicability remains asserted",
+        "anchor": "EXPECTED_APPLICABILITY_ASSERTION",
+        "lines": [
+          335
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Unchanged controlVerdict export",
+        "anchor": "CANONICAL_VERDICT",
+        "lines": [
+          336,
+          347
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Original acceptance normalization remains asserted",
+        "anchor": "CANONICAL_ACCEPTANCE_ASSERTION",
+        "lines": [
+          337,
+          347
+        ],
+        "tokens": []
+      },
+      {
+        "assertion": "Cache cleanup on failure; stop after first failed request",
+        "anchor": "PRIVATE_CACHE_CLEANUP",
+        "lines": [
+          177
+        ],
+        "tokens": []
+      }
+    ],
+    "closedSubsteps": [
+      "RUN_API",
+      "RUN_ASSERTIONS",
+      "PRODUCT_COMMIT_API",
+      "QUALIFICATION_COMMIT_API",
+      "ANCESTRY_AND_TREE_ASSERTIONS",
+      "EXACT_DELTA_API",
+      "EXACT_DELTA_ASSERTIONS",
+      "REQUEST_SOURCE_API",
+      "REQUEST_BYTES_ASSERTIONS",
+      "WRAPPER_SOURCE_API",
+      "WRAPPER_BYTES_ASSERTIONS",
+      "CANONICAL_WORKFLOW_API",
+      "CANONICAL_RULES_API",
+      "JOB_ATTEMPT_API",
+      "CANONICAL_JOB_SELECTION",
+      "EXACT_JOB_ASSERTIONS",
+      "PRIVATE_CACHE_CREATE",
+      "JOB_LOG_COMMAND",
+      "CANONICAL_REPORT_LINES",
+      "NONEMPTY_REPORT_ASSERTION",
+      "CURRENT_CONFIG_REALPATH",
+      "CURRENT_CONFIG_READ",
+      "CURRENT_CONFIG_BLOB_ASSERTION",
+      "HISTORICAL_CONFIG_API",
+      "HISTORICAL_CONFIG_ASSERTION",
+      "CONFIG_PARSE",
+      "CANONICAL_PRELOAD_APPLICABILITY",
+      "EXPECTED_APPLICABILITY_ASSERTION",
+      "CANONICAL_VERDICT",
+      "CANONICAL_ACCEPTANCE_ASSERTION",
+      "PRIVATE_CACHE_CLEANUP",
+      "REPORT_FINALIZATION"
+    ],
+    "closedEnums": {
+      "status": [
+        "PASS",
+        "ASSERTION_REJECTED",
+        "COMMAND_FAILED",
+        "DEADLINE_EXCEEDED",
+        "CLEANUP_FAILED",
+        "NOT_REACHED"
+      ],
+      "errorKind": [
+        "ASSERTION",
+        "JSON_PARSE",
+        "TYPE_ERROR",
+        "ETIMEDOUT",
+        "ENOBUFS",
+        "ENOENT",
+        "EACCES",
+        "EPIPE",
+        "OTHER"
+      ],
+      "signal": [
+        "SIGTERM",
+        "SIGKILL",
+        "OTHER",
+        null
+      ],
+      "canonicalVerdict": [
+        "pass",
+        "not applicable",
+        "REJECTED",
+        "NOT_REACHED"
+      ]
+    },
+    "sameCliArgumentForm": true,
+    "newNarrower600SecondTotal": true,
+    "originalStepMaximumSeconds": 900,
+    "perCommandMaximumSeconds": 90,
+    "logBufferMaximumBytes": 67108864,
+    "metadataBodyMaximumBytes": 4194304,
+    "privateCacheSeparateAndRemoved": true,
+    "rawPrivateDataAndHashesPublished": false,
+    "canonicalSourceCopied": false
+  },
+  "b9": {
+    "input": {
+      "run": 47976737119,
+      "attempt": 1,
+      "job": 147175840812,
+      "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+      "branch": "modular-toolkit-controls",
+      "workflowPath": ".github/workflows/modular-toolkit-controls.yml",
+      "product": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "workflowBlob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+      "artifact": {
+        "id": 16131555975,
+        "name": "toolkit-product-controls-47976737119-1",
+        "bytes": 14346918,
+        "sha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765"
+      },
+      "internalExpectedHashes": "No new SHA256 or Git blob hash is calculated or published for any raw operational member or excluded free field. Authenticate the complete ZIP by its exact pre-existing API SHA256/byte identity; bind each selected member by its fixed path, central/local header coherence, exact observed size and CRC32 validation. Hash only the newly constructed closed public projection. The preflight receipt's already-public hashes and both existing ZIP hashes remain preserved."
+    },
+    "member": {
+      "path": "b9/first-failure.json",
+      "expectedExpandedBytes": 152,
+      "expectedCompressedBytes": 123,
+      "method": 8,
+      "expectedPhase": "candidate-physical-and-projected-graph",
+      "schemaKeys": [
+        "phase",
+        "message",
+        "time"
+      ]
+    },
+    "source": {
+      "blob": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+      "sha256": "5e2b89fda251d7bebe004105da4381dd5b33c01d49df2cc0ee5eca630ae7334f",
+      "bytes": 67596,
+      "mode": "100644"
+    },
+    "classificationRules": [
+      {
+        "code": "RENAME_MAP_NOT_BIJECTIVE",
+        "match": "exact",
+        "sourcePattern": "Rename normalization is not bijective",
+        "sourceLines": "308"
+      },
+      {
+        "code": "CORE_REACHES_TOOLKIT",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "Candidate Core reaches Toolkit in <primary|conservative> graph: ",
+        "sourceLines": "335"
+      },
+      {
+        "code": "GENERATED_PHYSICAL_SELF_EDGE",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "Physical generated-source self-edge: <primary|conservative>.<fileGraph>: ",
+        "sourceLines": "342"
+      },
+      {
+        "code": "GENERATED_PHYSICAL_CYCLE",
+        "match": "source-enumerated-exact",
+        "sourcePattern": "Physical generated-source cycle: <fileGraph>",
+        "sourceLines": "344"
+      },
+      {
+        "code": "NON_BIJECTIVE_PHYSICAL_SCC",
+        "match": "exact",
+        "sourcePattern": "Non-bijective physical SCC projection",
+        "sourceLines": "345"
+      },
+      {
+        "code": "NEW_OR_ENLARGED_SCC",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "New or enlarged SCC in <graphName>: ",
+        "sourceLines": "318"
+      },
+      {
+        "code": "GENERATED_ENTERED_PHYSICAL_CYCLE",
+        "match": "source-enumerated-exact",
+        "sourcePattern": "Generated source entered a physical cycle in <graphName>",
+        "sourceLines": "322"
+      },
+      {
+        "code": "PHYSICAL_CYCLE_COLLAPSED",
+        "match": "source-enumerated-exact",
+        "sourcePattern": "Physical cycle collapsed under source projection in <graphName>",
+        "sourceLines": "323"
+      },
+      {
+        "code": "NEW_SELF_EDGE",
+        "match": "source-enumerated-prefix",
+        "sourcePattern": "New self-edge in <graphName>: ",
+        "sourceLines": "328"
+      },
+      {
+        "code": "GENERATED_INDETERMINATE_LOADER",
+        "match": "exact",
+        "sourcePattern": "Generated source has an indeterminate loader",
+        "sourceLines": "366"
+      },
+      {
+        "code": "NEW_CORE_INDETERMINATE_LOADER",
+        "match": "prefix",
+        "sourcePattern": "New Core indeterminate loader: ",
+        "sourceLines": "367"
+      },
+      {
+        "code": "CHANGED_CORE_UNPROVED_LOADER",
+        "match": "prefix",
+        "sourcePattern": "Changed Core source retains an unproved computed loader: ",
+        "sourceLines": "368"
+      },
+      {
+        "code": "CANDIDATE_SCAN_INCOMPLETE",
+        "match": "exact",
+        "sourcePattern": "Candidate graph scan incomplete",
+        "sourceLines": "674"
+      },
+      {
+        "code": "WORKER_OUTPUT_SIZE_REJECTED",
+        "match": "exact",
+        "sourcePattern": "Unexpected worker result size",
+        "sourceLines": "464"
+      },
+      {
+        "code": "CANDIDATE_WORKER_REJECTED",
+        "match": "exact",
+        "sourcePattern": "B9 worker failed: candidate-graph",
+        "sourceLines": "463"
+      }
+    ],
+    "originalAssertionExecutionRepeated": false,
+    "rawMemberOrMessageHashesComputed": false,
+    "rawMessagePublished": false,
+    "crcValuePublished": false
+  },
+  "debian": {
+    "input": {
+      "configIdentity": {
+        "bytes": 10848,
+        "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+        "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+      },
+      "asset": {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151442,
+        "name": "orchestra-desktop-linux-amd64.deb",
+        "bytes": 294917192,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+        "role": "desktop-deb"
+      },
+      "release": {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+        "publishedAt": "2026-11-30T19:41:12Z",
+        "draft": false,
+        "prerelease": false,
+        "appId": "ai.hugr.orchestra",
+        "kind": "desktop",
+        "assetCount": 17
+      },
+      "predecessor": {
+        "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+        "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+        "version": "0.3.9",
+        "appId": "ai.hugr.orchestra"
+      },
+      "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+      "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "allowedAssetCount": 1,
+      "otherOriginalAssetsToDownload": 0
+    },
+    "maximumHeaders": 16,
+    "expectedLibraryVersion": 3007002,
+    "actualLibraryIdentityObservedAtRuntime": true,
+    "registration": [
+      "AR_ONLY",
+      "NONE_FILTER_ONLY"
+    ],
+    "noMembersExtracted": true,
+    "noAssetExecuted": true,
+    "noTypeNormalization": true,
+    "interpretation": "Mechanism remains a hypothesis until the frozen asset's raw and native observations agree; unsupported or different structure remains explicit and does not authorize a product fix."
+  },
+  "sourceLocators": {
+    "controllerDefinitions": [
+      {
+        "line": 48,
+        "name": "need"
+      },
+      {
+        "line": 52,
+        "name": "now"
+      },
+      {
+        "line": 55,
+        "name": "bounded"
+      },
+      {
+        "line": 59,
+        "name": "absolute"
+      },
+      {
+        "line": 88,
+        "name": "pairs"
+      },
+      {
+        "line": 95,
+        "name": "finite_float"
+      },
+      {
+        "line": 100,
+        "name": "strict"
+      },
+      {
+        "line": 105,
+        "name": "encoded"
+      },
+      {
+        "line": 108,
+        "name": "sha"
+      },
+      {
+        "line": 111,
+        "name": "blob"
+      },
+      {
+        "line": 114,
+        "name": "error_code"
+      },
+      {
+        "line": 131,
+        "name": "regular"
+      },
+      {
+        "line": 139,
+        "name": "read_owned"
+      },
+      {
+        "line": 150,
+        "name": "write_owned"
+      },
+      {
+        "line": 163,
+        "name": "ids"
+      },
+      {
+        "line": 171,
+        "name": "own"
+      },
+      {
+        "line": 200,
+        "name": "git"
+      },
+      {
+        "line": 210,
+        "name": "git_text"
+      },
+      {
+        "line": 213,
+        "name": "tracked"
+      },
+      {
+        "line": 278,
+        "name": "source_pin"
+      },
+      {
+        "line": 289,
+        "name": "usage"
+      },
+      {
+        "line": 295,
+        "name": "progress"
+      },
+      {
+        "line": 305,
+        "name": "allowed_routes"
+      },
+      {
+        "line": 324,
+        "name": "open_http"
+      },
+      {
+        "line": 348,
+        "name": "api"
+      },
+      {
+        "line": 385,
+        "name": "safe_redirect"
+      },
+      {
+        "line": 404,
+        "name": "acquire"
+      },
+      {
+        "line": 459,
+        "name": "zip_end"
+      },
+      {
+        "line": 481,
+        "name": "local_record"
+      },
+      {
+        "line": 532,
+        "name": "zip_index"
+      },
+      {
+        "line": 579,
+        "name": "read_member"
+      },
+      {
+        "line": 592,
+        "name": "historical"
+      },
+      {
+        "line": 614,
+        "name": "admission"
+      },
+      {
+        "line": 703,
+        "name": "classify_b9"
+      },
+      {
+        "line": 741,
+        "name": "b9_phase"
+      },
+      {
+        "line": 790,
+        "name": "ar_role"
+      },
+      {
+        "line": 799,
+        "name": "raw_ar"
+      },
+      {
+        "line": 843,
+        "name": "native_library"
+      },
+      {
+        "line": 880,
+        "name": "native_ar"
+      },
+      {
+        "line": 956,
+        "name": "debian_phase"
+      },
+      {
+        "line": 1022,
+        "name": "process_row"
+      },
+      {
+        "line": 1028,
+        "name": "group_alive"
+      },
+      {
+        "line": 1035,
+        "name": "stop_group"
+      },
+      {
+        "line": 1066,
+        "name": "remove_tree"
+      },
+      {
+        "line": 1084,
+        "name": "settle_usage"
+      },
+      {
+        "line": 1096,
+        "name": "closed_failure"
+      },
+      {
+        "line": 1100,
+        "name": "worker_gate"
+      },
+      {
+        "line": 1121,
+        "name": "worker"
+      },
+      {
+        "line": 1146,
+        "name": "watch"
+      },
+      {
+        "line": 1274,
+        "name": "exact"
+      },
+      {
+        "line": 1278,
+        "name": "boolean"
+      },
+      {
+        "line": 1282,
+        "name": "integer"
+      },
+      {
+        "line": 1286,
+        "name": "enum"
+      },
+      {
+        "line": 1290,
+        "name": "check_failure"
+      },
+      {
+        "line": 1297,
+        "name": "check_reader_failure"
+      },
+      {
+        "line": 1310,
+        "name": "check_command"
+      },
+      {
+        "line": 1320,
+        "name": "reader_default"
+      },
+      {
+        "line": 1326,
+        "name": "project_reader"
+      },
+      {
+        "line": 1400,
+        "name": "check_b9"
+      },
+      {
+        "line": 1422,
+        "name": "check_debian"
+      },
+      {
+        "line": 1479,
+        "name": "public_observation"
+      },
+      {
+        "line": 1486,
+        "name": "run_main"
+      },
+      {
+        "line": 1532,
+        "name": "prepare_finalization"
+      },
+      {
+        "line": 1603,
+        "name": "entry"
+      }
+    ],
+    "readerOperations": [
+      30,
+      38,
+      42,
+      49,
+      57,
+      61,
+      73,
+      99,
+      150,
+      166,
+      176,
+      204
+    ],
+    "finalizerPreparationStart": [
+      2,
+      16,
+      25,
+      137,
+      138,
+      171
+    ],
+    "finalizerCleanupAndPublication": [
+      185,
+      188,
+      200,
+      215,
+      293,
+      302
+    ]
+  },
+  "publicTransport": {
+    "fixedFiles": [
+      "diagnostic-summary.json",
+      "canonical-reader-substeps.json",
+      "b9-failure-classification.json",
+      "debian-entry-observation.json",
+      "cleanup.json"
+    ],
+    "perFileLimits": {
+      "diagnostic-summary.json": 32768,
+      "canonical-reader-substeps.json": 65536,
+      "b9-failure-classification.json": 8192,
+      "debian-entry-observation.json": 16384,
+      "cleanup.json": 16384
+    },
+    "totalPublicBytes": 139264,
+    "maximumWireBytes": 393216,
+    "framePayloadBytes": 6144,
+    "rawFramesNotPermitted": true,
+    "hashing": "Only closed public projections, reviewed tracked source/helper/workflow, the existing authenticated ZIP/asset identities, and the explicitly authorized system library identity may be hashed publicly. No new hash of raw operational members, raw runtime log streams or excluded fields.",
+    "protocol": "One fixed manifest then ordered base64 chunks and a completed footer with exact length/SHA256/Git blob per closed projection. Root requires API identity/conclusion and independent cleanup before accepting completion. Partial/no footer is incomplete.",
+    "artifact": "Upload only the five verified closed files using the pinned action, with the real artifact ID/digest recorded outside untrusted data. No wildcard includes private state.",
+    "executionFailure": "Always preserve bounded public failure observations where ownership/schema/deadlines allow; failed phase/cleanup remains failure and no B11 closure is inferred.",
+    "statusSeparation": "The reader's existing assertion rejection remains a failed phase; no complete-observation label may turn it into PASS. Debian hypothesis match/nonmatch and B9 old-message classification are observations, not assertions of product qualification. Root reviews actual API conclusion independently of transport completeness."
+  },
+  "privacy": {
+    "newRawRuntimeLogHashes": false,
+    "newRawOperationalMemberHashes": false,
+    "rawErrorMessages": false,
+    "privateControlNamesInThisManifest": false,
+    "fixedOutputFilesOnly": true,
+    "unknownStatesNeverInferredAsHistoricalNonexecution": true
+  },
+  "inverse": {
+    "blob": "1d31ba3885d6240bc53667069e20faa0e3623447",
+    "sha256": "676b83023aa15ae2f9ec3dd3e8040805e2f26ac99c32d62cb6be1bf64a0e1277",
+    "bytes": 14145,
+    "controllerHunks": 7,
+    "finalizerHunks": 9,
+    "forwardAndReverseVerified": true
+  },
+  "primarySupport": [
+    {
+      "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.7.2/libarchive/archive.h",
+      "blob": "a18b81fc21a8c86a6e84215e005fb576088b8a8a",
+      "sha256": "f454bbb6b3c707d617f428ca1927afac8f2c082d846bbf4d21d37467c31ba914",
+      "bytes": 53759,
+      "read": "PRIOR_TO_RESET",
+      "purpose": "Exact AR format constants and native ABI signatures."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.7.2/libarchive/archive_read.c",
+      "blob": "45a38aed02b670d45afb2cba9c98c2e27083b600",
+      "sha256": "439d5f5054069053ddf3d70520a805d96c251da3d8875e7e9a69eb70dd257952",
+      "bytes": 49571,
+      "read": "PRIOR_TO_RESET",
+      "purpose": "archive_read_data_skip normalizes EOF to OK; no invented getter interpretation."
+    }
+  ],
+  "staticChecks": [
+    {
+      "check": "MCP_BYTE_REHASH",
+      "key": "workflow",
+      "blob": "ac43a2157cdef155b101c1e5f834212c4d2f0bda",
+      "sha256": "bc6224c581d83b29fca3099a2d2f8e94620f0851f847ba08c7e88ffb59c5c7ce",
+      "bytes": 306667,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_BYTE_REHASH",
+      "key": "controller",
+      "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+      "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+      "bytes": 89540,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_BYTE_REHASH",
+      "key": "reader",
+      "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8",
+      "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+      "bytes": 17854,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_BYTE_REHASH",
+      "key": "config",
+      "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+      "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+      "bytes": 20408,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 0,
+      "path": "0001.b64",
+      "bytes": 11520,
+      "sha256": "abc9426614141e03a5d4e807e7ca33d05752143433ecf94aecfe1c1a036f1a8c",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 1,
+      "path": "0002.b64",
+      "bytes": 11520,
+      "sha256": "18893e52c9653144e1b2f41731b491cf5bc3c4a7ace3ffc6b3129e3bc7fe5ba9",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 2,
+      "path": "0003.b64",
+      "bytes": 11520,
+      "sha256": "5889b7747fa62f65b5923b117e993169c1b015e86776f61029a9c7d857e4b763",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 3,
+      "path": "0004.b64",
+      "bytes": 11520,
+      "sha256": "b135a18abf0f72077ea38f8aef0ebd6004df8e85574297d2517d95b23e191b01",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 4,
+      "path": "0005.b64",
+      "bytes": 11520,
+      "sha256": "f53e98ee6b37f7b36441c614ba8acb0f83b15437a78aa1d12854b1eb10496af6",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 5,
+      "path": "0006.b64",
+      "bytes": 11520,
+      "sha256": "177b96e336c2f27ca5d26f2896d4156eecce763982c96411b4744ca69733f94f",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 6,
+      "path": "0007.b64",
+      "bytes": 11520,
+      "sha256": "77c76737019631ee786c02b0d5d7c28f77266f1d2ff5acb390cd893281220db3",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 7,
+      "path": "0008.b64",
+      "bytes": 11520,
+      "sha256": "6b7363376d1f1116e54d67483ea188591afea4649899e25ef41a65998515577a",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 8,
+      "path": "0009.b64",
+      "bytes": 11520,
+      "sha256": "e39f5420dff9bf11a2a5a84ec7da19c046e37112d51ca30b6ff1571c0a1e1cdb",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 9,
+      "path": "0010.b64",
+      "bytes": 11520,
+      "sha256": "ccc9fc0f8875a128f467ab699913f52a6d76caada8417441613dd51bfecc5c54",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 10,
+      "path": "0011.b64",
+      "bytes": 4188,
+      "sha256": "0e1ece45efb4f603f8f2b48a020302f6b302f22f5c4f24b2d0032b3c905c3ab6",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 11,
+      "path": "0012.b64",
+      "bytes": 11520,
+      "sha256": "c2334ee99b2ac773f5813b220100f788732d1695a430ebdc6a01937838eeddf0",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 12,
+      "path": "0013.b64",
+      "bytes": 11520,
+      "sha256": "8ac3594b88853d8cf8c49056e8e33b16ca9cae35260049fd07cd175fe12e3600",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 13,
+      "path": "0014.b64",
+      "bytes": 768,
+      "sha256": "1c2cadfe91ade2e1fe594223346832e0b7ff50248e07e6586e40acbc794254aa",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 14,
+      "path": "0015.b64",
+      "bytes": 11520,
+      "sha256": "7cf52671820b2143057592fa8f0fedc677a05d669c619e5f1db717648798b58a",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 15,
+      "path": "0016.b64",
+      "bytes": 11520,
+      "sha256": "e24ff20b5c33e301e88daeaec11c542c2425474a35d677e8a22810dbe35c805c",
+      "status": "PASS"
+    },
+    {
+      "check": "PART_FROM_ACTUAL_WORKFLOW",
+      "index": 16,
+      "path": "0017.b64",
+      "bytes": 4172,
+      "sha256": "fc3f80e59f20b6f9c8020d9d1e2f28ea4aca1f774f74da7fb0270ffc866a2e99",
+      "status": "PASS"
+    },
+    {
+      "check": "PAYLOAD_RECONSTRUCTION",
+      "name": "controller.py",
+      "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+      "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+      "bytes": 89540,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "PAYLOAD_RECONSTRUCTION",
+      "name": "reader.mjs",
+      "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8",
+      "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+      "bytes": 17854,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "PAYLOAD_RECONSTRUCTION",
+      "name": "runtime.json",
+      "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+      "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+      "bytes": 20408,
+      "mode": "100644",
+      "status": "PASS"
+    },
+    {
+      "check": "ALL_20_PLAN_LITERALS_IDENTICAL",
+      "status": "PASS",
+      "sha256": "024230c2b07f4d2a837bdc8e16b03f0681afa6e454ad5b7b3016b31b93025b66"
+    },
+    {
+      "check": "17_TRANSFER_TEMPLATES_DIFFER_ONLY_IN_NAME_AND_DATA",
+      "status": "PASS",
+      "normalized": {
+        "blob": "76c04c44b06ee1efcfb7753bc4bb97d2edb28ddf",
+        "sha256": "9c06d4aaba0b1324b9ee30b889125e11515b2f3eaceec5d61d44d4953c8e9e4e",
+        "bytes": 4437,
+        "mode": "100644"
+      }
+    },
+    {
+      "check": "RUN_SCALAR_LIMIT",
+      "status": "PASS",
+      "count": 21,
+      "maximumCharacters": 16885,
+      "strictLimit": 17000
+    },
+    {
+      "check": "FORWARD_AND_INVERSE_TEXT",
+      "name": "controller.py",
+      "status": "PASS",
+      "hunks": 7,
+      "before": {
+        "blob": "2b12c396d3e0dcdc3cb7c5484bd27696c38cbe90",
+        "sha256": "7233530ad2b235b7a102c3b2d59d9c61bb6dc0597255f068a0bd0b5d9267f3fd",
+        "bytes": 86273
+      },
+      "after": {
+        "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+        "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+        "bytes": 89540
+      }
+    },
+    {
+      "check": "FORWARD_AND_INVERSE_TEXT",
+      "name": "inline-finalizer.py",
+      "status": "PASS",
+      "hunks": 9,
+      "before": {
+        "blob": "8269441e768b08e90a6c79308a1c3b02fba6337d",
+        "sha256": "38b81c366e17cd43f26eb75c4cef539f41fd03237cdb001157243c82165279a1",
+        "bytes": 16466
+      },
+      "after": {
+        "blob": "7b9c1ac8ddda41cc63c679c1a40597b769d777c1",
+        "sha256": "e73bc72d94d9f2a62ba216c9d8e51ce24f846dae92fc120afa0fca7550741199",
+        "bytes": 16861
+      }
+    },
+    {
+      "check": "MCP_GIT_TREE_REHASH",
+      "scope": "tree",
+      "stage": "before",
+      "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+      "entries": 45,
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_GIT_TREE_REHASH",
+      "scope": "tree",
+      "stage": "after",
+      "sha": "dad64f11d5345f894e3ff287492085748836877f",
+      "entries": 45,
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_GIT_TREE_REHASH",
+      "scope": "github",
+      "stage": "before",
+      "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+      "entries": 6,
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_GIT_TREE_REHASH",
+      "scope": "github",
+      "stage": "after",
+      "sha": "800828691104243f2c21b743020fc4e61ac5d9e2",
+      "entries": 6,
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_GIT_TREE_REHASH",
+      "scope": "workflows",
+      "stage": "before",
+      "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "entries": 48,
+      "status": "PASS"
+    },
+    {
+      "check": "MCP_GIT_TREE_REHASH",
+      "scope": "workflows",
+      "stage": "after",
+      "sha": "c8d07ec3f72bc5bff67ef604ff0a4fe583558383",
+      "entries": 49,
+      "status": "PASS"
+    },
+    {
+      "check": "Q_WORKFLOW_INVERSE_RECONSTRUCTS_FREEZE",
+      "scope": "workflows",
+      "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "status": "PASS"
+    },
+    {
+      "check": "Q_WORKFLOW_INVERSE_RECONSTRUCTS_FREEZE",
+      "scope": ".github",
+      "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+      "status": "PASS"
+    },
+    {
+      "check": "Q_WORKFLOW_INVERSE_RECONSTRUCTS_FREEZE",
+      "scope": "root",
+      "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+      "status": "PASS"
+    },
+    {
+      "check": "CURRENT_Q_SINGLE_PARENT_TREE_AND_CONVENTIONAL_MESSAGE",
+      "status": "PASS",
+      "commit": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+      "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+      "tree": "dad64f11d5345f894e3ff287492085748836877f",
+      "message": "test(modularity): diagnose frozen predecessor failures"
+    },
+    {
+      "check": "CURRENT_COMPARE_EXACT_ONE_ADD",
+      "status": "PASS",
+      "path": ".github/workflows/modular-predecessor-triage.yml",
+      "blob": "ac43a2157cdef155b101c1e5f834212c4d2f0bda"
+    },
+    {
+      "check": "CURRENT_WRITER_MODE_TYPE_SIZE",
+      "status": "PASS",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 306667
+    }
+  ],
+  "staticCheckCount": 41,
+  "limitations": [
+    "No product, tests, helpers, assets, Python compilation or Actions workflow was executed locally; runtime is NOT_RUN.",
+    "All code/config/workflow source blobs were freshly read back and rehashed after the orchestration reset. Actual Q, sole parent, one added writer, mode and six Git trees were independently recovered through metadata APIs; deleting the sole workflow reconstructs the frozen tree exactly.",
+    "Missing/incomplete ownership produces explicit unauthenticated failure without unsafe deletion; this is not universal positive cleanup coverage.",
+    "An authenticated but invalid/missing process journal prevents a positive cleanup claim.",
+    "If a recorded group still exists after its leader disappears and identity cannot be confirmed, the finalizer fails closed rather than signaling an unverified group; no cleanup or qualification success is claimed.",
+    "The existing failed operational run and preflight remain failed. New closed substeps do not retroactively recover the erased historical substep.",
+    "B10 operand observation is excluded and remains a separate unfrozen proposal.",
+    "A complete public footer alone is insufficient: root must verify real API conclusion, actual Q identity, source and cleanup."
+  ],
+  "execution": {
+    "runtime": "NOT_RUN",
+    "rootDispatchRequired": true,
+    "independentSourceReviewPending": true,
+    "refMoved": false,
+    "productSourceChanges": 0
+  },
+  "persistence": {
+    "codeBackedByExistingGithubRepository": true,
+    "hostUsed": false,
+    "storeResetRecoveredFromImmutableBlobs": true
+  }
+}

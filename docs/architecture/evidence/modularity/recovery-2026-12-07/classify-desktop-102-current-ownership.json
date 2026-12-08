@@ -1,0 +1,3362 @@
+{
+  "format": 1,
+  "status": "CLASSIFIED_102_ORIGINAL_DESKTOP_PATHS_RETAIN_UNCHANGED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "originalInventory": {
+    "blob": "1e9211053eb1f16ee42409ad06191d65269d2f35",
+    "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b",
+    "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "nominalUnscopedCandidates": 3440
+  },
+  "selection": {
+    "remainderReceipt": {
+      "bytes": 285015,
+      "sha256": "6b4df38eaf82b6e13dcc13fbdd61e42506f05dce58c43eae8fbbecdfd222a948",
+      "blob": "9f178f80805ab807bd993f523d029ad9fab2b0f7"
+    },
+    "rule": "Exactly the original nominal remainder rows whose path starts with apps/desktop/.",
+    "selected": 102,
+    "newNonOriginalPathsCounted": 0,
+    "countOnlyAfterParentRetentionAndPathDeduplication": true
+  },
+  "frozenSource": {
+    "source": "35797b320201efbb64230f08e948b61a736e0a21",
+    "rootTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "appsTree": "d453ac989122da396991940e0a48833cc1bcdbb5",
+    "desktopTree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+    "recursiveTruncated": false
+  },
+  "sourceCommitReadback": {
+    "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+    "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "method": {
+    "hostUsed": false,
+    "gitHubReadOnlySourceInspection": true,
+    "wholeUtf8BodiesFetchedAndRehashed": 73,
+    "utf8Bytes": 466392,
+    "textMethod": "Complete UTF-8 bodies were fetched and byte-hashed. Content roles were assessed from document headings, links and relevant sections, complete small documents, the two complete nominal TypeScript helpers and current reader/build references. This is ownership/retention classification, not an exhaustive verification of every behavioral statement.",
+    "gitMetadataTreesRehashed": 37,
+    "recursiveDesktopTreeUntruncated": true,
+    "binaryMethod": "All 29 media paths bind to the same original Git blob, mode and byte size in the fully rehashed frozen Desktop tree. Binary Git API requests did not provide usable UTF-8 JSON bodies through the connector; no new binary-body digest or visual inspection is claimed. Original SHA-256 values remain labelled as inherited for those identical Git objects.",
+    "generatorsExecuted": false,
+    "readmesRendered": false,
+    "sourceCodeExecuted": false,
+    "testsOrBuildsRun": false,
+    "guiOrContainersStarted": false,
+    "historicalInstructions": "Commands, old worktree/session states and dated permissions in documentation are inspected as source data; they are not renewed execution authority."
+  },
+  "totals": {
+    "paths": 102,
+    "unchanged": 102,
+    "text": 73,
+    "markdown": 71,
+    "typescriptHelpers": 2,
+    "media": 29,
+    "png": 27,
+    "jpg": 1,
+    "mp4": 1,
+    "totalBytes": 2387657,
+    "utf8Bytes": 466392,
+    "mediaBytes": 1921265,
+    "uniqueMediaBlobs": 10,
+    "deleted": 0,
+    "moved": 0,
+    "rewritten": 0
+  },
+  "classifications": {
+    "active-installation-verifier": 1,
+    "active-test-evidence-helper": 1,
+    "channel-product-icon": 27,
+    "contributor-instructions": 1,
+    "dated-accessibility-record": 13,
+    "dated-workspace-record": 5,
+    "desktop-navigation": 2,
+    "development-performance-probe-guide": 1,
+    "generated-corpus-register": 1,
+    "generated-golden-traceability": 1,
+    "generated-requirements": 1,
+    "generated-work-package-cards": 1,
+    "icon-reproduction-guide": 1,
+    "invariant-reference": 39,
+    "linux-runtime-guide": 1,
+    "linux-workspace-guide": 1,
+    "runtime-image-guide": 1,
+    "splash-reduced-motion-still": 1,
+    "splash-video": 1,
+    "validation-image-guide": 2
+  },
+  "findings": [
+    "All 102 selected original paths have an identified documentation, instruction, test-infrastructure or product-media role and remain in their existing ownership boundary.",
+    "Both nominal TypeScript evidence/receipt names are active source helpers with current imports and calls. Their names are not a reason to treat them as disposable evidence output.",
+    "The 27 PNG paths represent three separately staged channel populations. Equal image blobs across channels, and the shared 512x512/icon bytes, do not remove packaging and runtime path obligations.",
+    "The video and reduced-motion still have direct imports in the production splash component and a renderer boot path.",
+    "The corpus has 39 invariant pages, 124 clauses and 97 unwanted cases, with exact documentary identifier coverage of 221 requirements, 221 goldens and 221 work cards. Named witnesses and ready labels are not fresh execution receipts.",
+    "Dated accessibility/workspace planning, progress, handoffs, recovery and measured observations retain their historical scope. Existing source-path notes remain intact.",
+    "No deletion, asset regeneration, producer execution, state restore, dependency change, source ref mutation or runtime qualification is proposed by this receipt."
+  ],
+  "readerBindings": {
+    "icons": {
+      "lifecycle": [
+        "apps/desktop/package.json",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/scripts/prebuild.ts"
+      ],
+      "staging": "apps/desktop/scripts/copy-icons.ts",
+      "path": "icons/<selected-channel> -> resources/icons",
+      "packageReader": "apps/desktop/electron-builder.config.ts",
+      "packagedLocation": "process.resourcesPath/icons",
+      "windowAndDockReader": "apps/desktop/src/main/windows.ts",
+      "trayReader": "apps/desktop/src/main/live-tray.ts",
+      "highDensityHandling": "The tray reader explicitly documents Electron loading the adjacent @2x template.",
+      "perFilenameAcrossChannels": [
+        {
+          "name": "128x128.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+          "bytes": 11968,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/128x128.png",
+            "apps/desktop/icons/dev/128x128.png",
+            "apps/desktop/icons/prod/128x128.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "256x256.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+          "bytes": 34961,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/256x256.png",
+            "apps/desktop/icons/dev/256x256.png",
+            "apps/desktop/icons/prod/256x256.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "32x32.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+          "bytes": 1766,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/32x32.png",
+            "apps/desktop/icons/dev/32x32.png",
+            "apps/desktop/icons/prod/32x32.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "512x512.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+          "bytes": 105764,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/512x512.png",
+            "apps/desktop/icons/dev/512x512.png",
+            "apps/desktop/icons/prod/512x512.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "64x64.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+          "bytes": 4425,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/64x64.png",
+            "apps/desktop/icons/dev/64x64.png",
+            "apps/desktop/icons/prod/64x64.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "dock.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+          "bytes": 23958,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/dock.png",
+            "apps/desktop/icons/dev/dock.png",
+            "apps/desktop/icons/prod/dock.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "icon.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+          "bytes": 105764,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/icon.png",
+            "apps/desktop/icons/dev/icon.png",
+            "apps/desktop/icons/prod/icon.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "trayTemplate.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+          "bytes": 334,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/trayTemplate.png",
+            "apps/desktop/icons/dev/trayTemplate.png",
+            "apps/desktop/icons/prod/trayTemplate.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        },
+        {
+          "name": "trayTemplate@2x.png",
+          "channels": [
+            "beta",
+            "dev",
+            "prod"
+          ],
+          "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+          "bytes": 656,
+          "distinctPaths": [
+            "apps/desktop/icons/beta/trayTemplate@2x.png",
+            "apps/desktop/icons/dev/trayTemplate@2x.png",
+            "apps/desktop/icons/prod/trayTemplate@2x.png"
+          ],
+          "decision": "Retain all three independently staged channel paths."
+        }
+      ]
+    },
+    "splash": {
+      "htmlEntry": "apps/desktop/src/renderer/index.html",
+      "bootEntry": "apps/desktop/src/renderer/boot.tsx",
+      "component": "apps/desktop/src/renderer/splash/comet-splash.tsx",
+      "imports": [
+        "./comet.mp4",
+        "./comet-still.jpg"
+      ],
+      "scope": "Conditional production opening splash; still is selected for reduced motion. No actual rendering/performance or visual-identity validation performed."
+    },
+    "evidenceHelper": {
+      "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+      "symbol": "createEvidence",
+      "consumers": [
+        "apps/desktop/test/atlas-delivery/run.ts",
+        "apps/desktop/test/atlas-delivery/journey.ts"
+      ],
+      "sourceRole": "Exclusive artifact writer and runtime observation collector, retained as TypeScript source."
+    },
+    "installationHelper": {
+      "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "symbols": [
+        "InstalledReceipt",
+        "readInstalledReceipt",
+        "verifyInstalled",
+        "verifyPayload"
+      ],
+      "consumers": [
+        "apps/desktop/test/atlas-platform-delivery/install.ts",
+        "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+        "apps/desktop/test/atlas-delivery/run.ts"
+      ],
+      "sourceRole": "Installed candidate and payload identity reader/verifier, retained as TypeScript source."
+    },
+    "corpus": {
+      "generator": {
+        "path": "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs",
+        "bytes": 26011,
+        "sha256": "48c7c08012d6295992660b381665b49daa0eba9f6d6b2298ceccd912832b2241",
+        "blob": "4b9fc9841ff91f95437548022eb589af4b3bcfc0"
+      },
+      "invariants": 39,
+      "clauses": 124,
+      "unwanted": 97,
+      "requirements": 221,
+      "goldens": 221,
+      "cards": 221,
+      "identifierCoverageExact": true,
+      "generatorExecuted": false,
+      "testWitnessesExecuted": false
+    }
+  },
+  "currentSourceSupportingBodies": [
+    {
+      "path": "apps/desktop/scripts/copy-icons.ts",
+      "bytes": 367,
+      "sha256": "b77470e9c591fc60210aa4092a474c7f0025fb61c95bd4765e7a00e10a1ba4e8",
+      "blob": "400f42757101a0c1ab5a00570f1d7a61cb8a58c3"
+    },
+    {
+      "path": "apps/desktop/electron-builder.config.ts",
+      "bytes": 13713,
+      "sha256": "ddcd9ad81ebe672d0518484e202a38aabf9257cb8d25167d27997cfec393cd7f",
+      "blob": "e53047fd25f6bd515d6a75daa0f29e30352848a2"
+    },
+    {
+      "path": "apps/desktop/electron.vite.config.ts",
+      "bytes": 3651,
+      "sha256": "15447264b384a6bea7521e381437ba9f9f784154095d1f94db37750338ae72ce",
+      "blob": "b2657119bc53cd19dbcb1dea139045d37adc433d"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "bytes": 3724,
+      "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+      "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20"
+    },
+    {
+      "path": "apps/desktop/src/main/windows.ts",
+      "bytes": 22634,
+      "sha256": "72701067702e94510d093262e588d5739c911c44f700a49b52dba43d259f80d7",
+      "blob": "d18cea7eabfd14cb4d3c8087b2523767c7efe276"
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "bytes": 31006,
+      "sha256": "03e3b641a57b3d6d7e41502bd54f2ea72fbd5446a4ccf14240332ee4b4ba0d12",
+      "blob": "85901db2847da47c3b517b4f30682e3d3eab7ff2"
+    },
+    {
+      "path": "apps/desktop/src/main/live-tray.ts",
+      "bytes": 2345,
+      "sha256": "958197a2adaf5cf2ce60daa5fc078e4609bb4930c2abae875fd00472d067278a",
+      "blob": "2bbe5c6ec4d2158d9ce439be73da6697012cc8ca"
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash/comet-splash.tsx",
+      "bytes": 2796,
+      "sha256": "2b096ed4f35374ded5e4196c0304e9d92c8593f5f48634d60ea63eb608d60a34",
+      "blob": "49a9a89d6d3f6c5599c5f4c1748fb0317a0f953b"
+    },
+    {
+      "path": "apps/desktop/src/renderer/index.tsx",
+      "bytes": 20211,
+      "sha256": "0f4889adbd9d206c70c6213546c9a4a711b1a2891e38b5fdb01d19f2814f5080",
+      "blob": "e92fd56ffced7b835103c425ae9be1e2f298b003"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "bytes": 14791,
+      "sha256": "7e7ec9af0217c7f686e1dc83851f1971748b077d373f73a816dcda325227a236",
+      "blob": "d07f591506708036ac795f29c646854b29448d3d"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "bytes": 25341,
+      "sha256": "1b74c00b83682470bcaaa9e984f44361291ec8b46addaf4782116054408084f7",
+      "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/install.ts",
+      "bytes": 5097,
+      "sha256": "a13904f1e5961dbc7016d629ad4016aed97e0bcf6edfaea088b25e5a32564926",
+      "blob": "4424943aa278e05be4a886552c1eb5f653b9ff62"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+      "bytes": 3336,
+      "sha256": "b47fcb07397963bd13720f64398143894b9ea2655f8fa3f4eddf92a82820236c",
+      "blob": "df1e7cfcce374848fe656ab953291140bf7876c8"
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs",
+      "bytes": 26011,
+      "sha256": "48c7c08012d6295992660b381665b49daa0eba9f6d6b2298ceccd912832b2241",
+      "blob": "4b9fc9841ff91f95437548022eb589af4b3bcfc0"
+    },
+    {
+      "path": "apps/desktop/scripts/prebuild.ts",
+      "bytes": 760,
+      "sha256": "269f8554c7b5ff1cd4e4f0eb3e952bff6ae4f1c584488b27246fb94716133378",
+      "blob": "0943d4b9ca6a76d98de6570b4b270656a2149e17"
+    },
+    {
+      "path": "apps/desktop/scripts/predev.ts",
+      "bytes": 2514,
+      "sha256": "444d7cbe0c28c42cd76858e9ff502c2f8d6ec1c2d91605b571b0f03f55703810",
+      "blob": "f26316806f30975c1ec4652d7372d5768569973f"
+    },
+    {
+      "path": "apps/desktop/src/renderer/index.html",
+      "bytes": 758,
+      "sha256": "21b7a0576c7f45a33818be6686b4abaf10ebe7dc73b8075a357abfd0af5918e5",
+      "blob": "bfebf3f9fef64e3c803f89bcf1f5d96f90347f4f"
+    },
+    {
+      "path": "apps/desktop/src/renderer/boot.tsx",
+      "bytes": 808,
+      "sha256": "7fd7b5279732bb9546f46ccfc84d1e4ea671cc8f5d39aa5b20615bc6c835d757",
+      "blob": "ee46e0c38ee27af0f4985f07782de4634e7be557"
+    }
+  ],
+  "gitTreeRehashes": [
+    {
+      "path": "root",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entries": 45
+    },
+    {
+      "path": "apps",
+      "tree": "d453ac989122da396991940e0a48833cc1bcdbb5",
+      "entries": 4
+    },
+    {
+      "path": "apps/desktop",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "entries": 17
+    },
+    {
+      "path": "apps/desktop/docs",
+      "tree": "3948bbeff158a44c0ce34d6b68152e27e894c4b2",
+      "entries": 4
+    },
+    {
+      "path": "apps/desktop/docs/corpus",
+      "tree": "5c4800ff9257ddbac7655c0e39da6007c6762de4",
+      "entries": 1
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock",
+      "tree": "b3aca29d3a570dfd6eae22a0dcf9e5eab8dc9ba7",
+      "entries": 6
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants",
+      "tree": "e94e356cc0b15607f3025b3f3c42fe57326a2ed7",
+      "entries": 39
+    },
+    {
+      "path": "apps/desktop/docs/plans",
+      "tree": "6ac3179a5bba6ebe302488719c9db0885b5227e8",
+      "entries": 2
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility",
+      "tree": "92f5af64a18e0ccbf961fd36779ab974ae9ed661",
+      "entries": 13
+    },
+    {
+      "path": "apps/desktop/docs/plans/linux-workspace",
+      "tree": "9dce8be96e3dbc8678bb8e12bc9a3b30009d6953",
+      "entries": 5
+    },
+    {
+      "path": "apps/desktop/icons",
+      "tree": "4e7a5e2d3e0058644b0579f55c43981386925334",
+      "entries": 4
+    },
+    {
+      "path": "apps/desktop/icons/beta",
+      "tree": "39850ee7fcb776c304a969311598680755aa92a8",
+      "entries": 11
+    },
+    {
+      "path": "apps/desktop/icons/dev",
+      "tree": "39850ee7fcb776c304a969311598680755aa92a8",
+      "entries": 11
+    },
+    {
+      "path": "apps/desktop/icons/prod",
+      "tree": "39850ee7fcb776c304a969311598680755aa92a8",
+      "entries": 11
+    },
+    {
+      "path": "apps/desktop/resources",
+      "tree": "0ae3f3b36c90ef4a0f04f8acf02a8d74e0c44e28",
+      "entries": 4
+    },
+    {
+      "path": "apps/desktop/resources/linux-runtime",
+      "tree": "c8d1f9e657bbaa5dbc68cb93725045a78ef9c530",
+      "entries": 9
+    },
+    {
+      "path": "apps/desktop/resources/linux",
+      "tree": "4f85861f072933c58d4c812770365e5043dfc382",
+      "entries": 2
+    },
+    {
+      "path": "apps/desktop/resources/linux/app-dock-accessibility",
+      "tree": "9fbf517bf7d2e725822b75b6a507a6484ccda705",
+      "entries": 8
+    },
+    {
+      "path": "apps/desktop/scripts",
+      "tree": "ee4a359e0a75e024d15b806f50be5327b8ceb7b8",
+      "entries": 32
+    },
+    {
+      "path": "apps/desktop/scripts/linux-runtime",
+      "tree": "a89e43a4fce86c33f05f91ab31a92b41482fbcc6",
+      "entries": 7
+    },
+    {
+      "path": "apps/desktop/src",
+      "tree": "733ef9645840c3011912dd3f3de744b5936a604a",
+      "entries": 3
+    },
+    {
+      "path": "apps/desktop/src/main",
+      "tree": "0f8755edfb22e5fed82b8d2fa060bed5d617f00b",
+      "entries": 284
+    },
+    {
+      "path": "apps/desktop/src/main/wsl",
+      "tree": "3f62d8d6894e320ff1b73330e9feae627b9f96f8",
+      "entries": 10
+    },
+    {
+      "path": "apps/desktop/src/preload",
+      "tree": "480dc3a9676af7434f6c65231039de8b8326343d",
+      "entries": 5
+    },
+    {
+      "path": "apps/desktop/src/renderer",
+      "tree": "0bb9f33d9f687e027f33d3eb41407482371a01e5",
+      "entries": 27
+    },
+    {
+      "path": "apps/desktop/src/renderer/i18n",
+      "tree": "43aa24239b4dee0c533871f7963f3b8d756ac8f8",
+      "entries": 63
+    },
+    {
+      "path": "apps/desktop/src/renderer/live",
+      "tree": "49432cb36d3c510cfc0be52cabf2b54ee5161c7b",
+      "entries": 4
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash",
+      "tree": "b2cb8e83239e083803947d075f0ff05014332efc",
+      "entries": 4
+    },
+    {
+      "path": "apps/desktop/src/renderer/wsl",
+      "tree": "73d121d52c8e139178298ae99a3358a8ff04ee25",
+      "entries": 2
+    },
+    {
+      "path": "apps/desktop/test-browser",
+      "tree": "af0ac3f525616975f0449b5525965dd57ef1ccae",
+      "entries": 1
+    },
+    {
+      "path": "apps/desktop/test",
+      "tree": "ae9b9bd547defd04d5ebb9c2f546d63814d35c67",
+      "entries": 16
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery",
+      "tree": "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      "entries": 24
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery",
+      "tree": "84770711283889145fd3d046feaa871780badb14",
+      "entries": 23
+    },
+    {
+      "path": "apps/desktop/test/native",
+      "tree": "94276f0f94d44a5cb4e8ff391aaa922a9043261c",
+      "entries": 41
+    },
+    {
+      "path": "apps/desktop/test/native/apps",
+      "tree": "0d5c9d29852f9c4ae333276a1b8d962b92207db8",
+      "entries": 3
+    },
+    {
+      "path": "apps/desktop/test/native/contract",
+      "tree": "b8044fa733c9a248ae8b6f7c36b950b7bebf809f",
+      "entries": 2
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke",
+      "tree": "7466390241fe824b947a4dd75b35b40379498617",
+      "entries": 16
+    }
+  ],
+  "paths": [
+    {
+      "path": "apps/desktop/AGENTS.md",
+      "original": {
+        "blob": "5040a3d090c75ff05ab0aab956b7efbbe0c1f6df",
+        "sha256": "854f55f901c5bbf938c65d674de5dc3182feb1593f38009318bd029a3717ca81",
+        "bytes": 2801,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5040a3d090c75ff05ab0aab956b7efbbe0c1f6df",
+        "bytes": 2801,
+        "mode": "100644",
+        "sha256": "854f55f901c5bbf938c65d674de5dc3182feb1593f38009318bd029a3717ca81",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "contributor-instructions",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Desktop contributor rules for renderer/main boundaries and localization; preserve as instructions scoped to this package.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Desktop package notes",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/README.md",
+      "original": {
+        "blob": "f28019b11069b92f09fcad094d15a2ec9584e8e7",
+        "sha256": "834b58e544f3aefade9e5d987d9bb0a42b477b3964a799a03f36baafe269569e",
+        "bytes": 6785,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f28019b11069b92f09fcad094d15a2ec9584e8e7",
+        "bytes": 6785,
+        "mode": "100644",
+        "sha256": "834b58e544f3aefade9e5d987d9bb0a42b477b3964a799a03f36baafe269569e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "desktop-navigation",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Package entry and user/developer navigation, staged server lifecycle, persistent-state boundaries and generated module contract; preserve the existing generated section without rendering it.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Orchestra Desktop",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/00-invariant-register.md",
+      "original": {
+        "blob": "ba4e0948e3ea44b5285be61ffcea18f03656eb44",
+        "sha256": "c4fdc3bb090cf59750aed7b64e45719eee893185a47b90bf37a65215f638777b",
+        "bytes": 29768,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "ba4e0948e3ea44b5285be61ffcea18f03656eb44",
+        "bytes": 29768,
+        "mode": "100644",
+        "sha256": "c4fdc3bb090cf59750aed7b64e45719eee893185a47b90bf37a65215f638777b",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "generated-corpus-register",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Register of 39 invariants and their clauses/witnesses, emitted by the retained corpus generator.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "MCP Dock Subsystem Invariant Register",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/01-requirements.md",
+      "original": {
+        "blob": "ab90a3ef9c72316f1077b9d9bc044e9b1ce6e8ef",
+        "sha256": "ed46739263d3a849795b9f393870d8a552da5026f7c370c8f9ee6eac538c6db5",
+        "bytes": 34592,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "ab90a3ef9c72316f1077b9d9bc044e9b1ce6e8ef",
+        "bytes": 34592,
+        "mode": "100644",
+        "sha256": "ed46739263d3a849795b9f393870d8a552da5026f7c370c8f9ee6eac538c6db5",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "generated-requirements",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "221 numbered requirements/refusals traced to corpus clauses; retain the existing generated document without running its generator.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "MCP Dock Requirements",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/02-goldens.md",
+      "original": {
+        "blob": "cb8aacc552afab141d85b359d31fd6bcaa79b0cb",
+        "sha256": "dc0d37606156544a7d751840906a1871b77b4f057a280b4a63e9048d29294da1",
+        "bytes": 42568,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "cb8aacc552afab141d85b359d31fd6bcaa79b0cb",
+        "bytes": 42568,
+        "mode": "100644",
+        "sha256": "dc0d37606156544a7d751840906a1871b77b4f057a280b4a63e9048d29294da1",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "generated-golden-traceability",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "221 named goldens mapped to requirements and historical witness tests; this file is documentary traceability, not new runtime evidence.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "MCP Dock Goldens",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/03-cards.md",
+      "original": {
+        "blob": "532dbc1580bd58e2cd3740c7b8b07a3521c41917",
+        "sha256": "3ddbdde655493dd0462324e72c69d19d9aa19bb88df77f075b0a3f67dcd7b783",
+        "bytes": 52975,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "532dbc1580bd58e2cd3740c7b8b07a3521c41917",
+        "bytes": 52975,
+        "mode": "100644",
+        "sha256": "3ddbdde655493dd0462324e72c69d19d9aa19bb88df77f075b0a3f67dcd7b783",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "generated-work-package-cards",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "221 work-package cards mapped to the same requirement/golden identifiers; ready/test-exists labels are source claims, not current qualification.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "MCP Dock Work-Package Cards",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/bounds-conversion.md",
+      "original": {
+        "blob": "181cb928416567561c3d7f7179155b2bfc183c03",
+        "sha256": "c5b38a8ea17136f92165601243f7112704c3cc97c0b673e20a3161d038c2f86f",
+        "bytes": 1082,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "181cb928416567561c3d7f7179155b2bfc183c03",
+        "bytes": 1082,
+        "mode": "100644",
+        "sha256": "c5b38a8ea17136f92165601243f7112704c3cc97c0b673e20a3161d038c2f86f",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `bounds-conversion` - Bounds Conversion",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/browser-click.md",
+      "original": {
+        "blob": "8d5339d1e71804d0eeba94b94ffa172b3344d2cc",
+        "sha256": "daade7d819c598df9093264968446516447b01cddff05c5b172e98eb3a725086",
+        "bytes": 627,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "8d5339d1e71804d0eeba94b94ffa172b3344d2cc",
+        "bytes": 627,
+        "mode": "100644",
+        "sha256": "daade7d819c598df9093264968446516447b01cddff05c5b172e98eb3a725086",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `browser-click` - Browser Click Script",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/browser-snapshot.md",
+      "original": {
+        "blob": "90ec3c7f605c1e2a7bb50c132aea59733f08c60a",
+        "sha256": "a756ca13fe32843aec4003a93912ce1f4e5bf4daef95e5c16b8fb2392993ed96",
+        "bytes": 1142,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "90ec3c7f605c1e2a7bb50c132aea59733f08c60a",
+        "bytes": 1142,
+        "mode": "100644",
+        "sha256": "a756ca13fe32843aec4003a93912ce1f4e5bf4daef95e5c16b8fb2392993ed96",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `browser-snapshot` - Browser Snapshot Script",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/browser-type.md",
+      "original": {
+        "blob": "fbbaee643a637c11fec95b82615beca389fbe530",
+        "sha256": "32a9d352fd8acca00efa54ca5dedea5682add14f8d40cd72451e835a9db324c3",
+        "bytes": 784,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "fbbaee643a637c11fec95b82615beca389fbe530",
+        "bytes": 784,
+        "mode": "100644",
+        "sha256": "32a9d352fd8acca00efa54ca5dedea5682add14f8d40cd72451e835a9db324c3",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `browser-type` - Browser Type Script",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/capacity-lru.md",
+      "original": {
+        "blob": "afe1b9460c61a4228323f27f2bf6e4b059358864",
+        "sha256": "d48e3d5b92a9ab9002fad69bbb22e1c74f32a40e58f65f539d89a13b92d12035",
+        "bytes": 859,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "afe1b9460c61a4228323f27f2bf6e4b059358864",
+        "bytes": 859,
+        "mode": "100644",
+        "sha256": "d48e3d5b92a9ab9002fad69bbb22e1c74f32a40e58f65f539d89a13b92d12035",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `capacity-lru` - Capacity LRU Eviction",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/close-tabs-validation.md",
+      "original": {
+        "blob": "1b608d3c7f6cdbeabd8135da32430b182789a541",
+        "sha256": "fead40656467a0c5e1f809e5420c88e7e3e94d5d5673a03c4eb5e6cd145e2b4c",
+        "bytes": 1241,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "1b608d3c7f6cdbeabd8135da32430b182789a541",
+        "bytes": 1241,
+        "mode": "100644",
+        "sha256": "fead40656467a0c5e1f809e5420c88e7e3e94d5d5673a03c4eb5e6cd145e2b4c",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `close-tabs-validation` - Close-tabs Validation",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/contract-field.md",
+      "original": {
+        "blob": "8a77030090bcdc13e43aa112c5d0777c8dda9344",
+        "sha256": "681daca1e4c202e2ce62d2b48b8e10f5559c39e5274e5705023d23d4382e64a0",
+        "bytes": 725,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "8a77030090bcdc13e43aa112c5d0777c8dda9344",
+        "bytes": 725,
+        "mode": "100644",
+        "sha256": "681daca1e4c202e2ce62d2b48b8e10f5559c39e5274e5705023d23d4382e64a0",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `contract-field` - Contract Field Minimality",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/corrupt-registry.md",
+      "original": {
+        "blob": "cdf650b54b681141b61d26331b8d11cdb7c66916",
+        "sha256": "6fbdc5c0ae9e1c3ab923c1fa25c68faafca776c091483b97b2f50a1989f1d832",
+        "bytes": 375,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "cdf650b54b681141b61d26331b8d11cdb7c66916",
+        "bytes": 375,
+        "mode": "100644",
+        "sha256": "6fbdc5c0ae9e1c3ab923c1fa25c68faafca776c091483b97b2f50a1989f1d832",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `corrupt-registry` - Corrupt Registry Fails Closed",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/cross-window-profile-sharing.md",
+      "original": {
+        "blob": "f64c62ea2d2d834ce10ccaeafe662e5a32dacacf",
+        "sha256": "f40ef12eaba7db20f71248e753aa9a6dedfe30be169b1b8b4801ea32796ff9d2",
+        "bytes": 793,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f64c62ea2d2d834ce10ccaeafe662e5a32dacacf",
+        "bytes": 793,
+        "mode": "100644",
+        "sha256": "f40ef12eaba7db20f71248e753aa9a6dedfe30be169b1b8b4801ea32796ff9d2",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `cross-window-profile-sharing` - Cross-Window Profile Sharing",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/devtools-gate.md",
+      "original": {
+        "blob": "1141f17f0d06faa7d00174bf371f5f36a5d79d8d",
+        "sha256": "6bf50b5db1b647a05c77e7fa93e2beaaf63d05e072ae7a98a5dbe5123f1d164e",
+        "bytes": 743,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "1141f17f0d06faa7d00174bf371f5f36a5d79d8d",
+        "bytes": 743,
+        "mode": "100644",
+        "sha256": "6bf50b5db1b647a05c77e7fa93e2beaaf63d05e072ae7a98a5dbe5123f1d164e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `devtools-gate` - DevTools Gate",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/dock-click-at.md",
+      "original": {
+        "blob": "de77ff876b7d7a4c79b6331a3a3938445a98f54a",
+        "sha256": "fe5e0ec2368c4bf9d25157b7089d8d313dc2cd3e0c143481feae373168b7e1fe",
+        "bytes": 319,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "de77ff876b7d7a4c79b6331a3a3938445a98f54a",
+        "bytes": 319,
+        "mode": "100644",
+        "sha256": "fe5e0ec2368c4bf9d25157b7089d8d313dc2cd3e0c143481feae373168b7e1fe",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `dock-click-at` - Dock Click At Coordinates",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/dock-drag.md",
+      "original": {
+        "blob": "ae5d6ca4e679227df9c7b123d3c23dd307eec86e",
+        "sha256": "47810ba9f7804dba7fb3f72a6b7c9a12bb54ab8ce6102df670de5e3b9b829273",
+        "bytes": 307,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "ae5d6ca4e679227df9c7b123d3c23dd307eec86e",
+        "bytes": 307,
+        "mode": "100644",
+        "sha256": "47810ba9f7804dba7fb3f72a6b7c9a12bb54ab8ce6102df670de5e3b9b829273",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `dock-drag` - Dock Drag",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/dock-hover.md",
+      "original": {
+        "blob": "5ab867e3887270dc770b9c3d00f82aca6a194834",
+        "sha256": "ff346b1b605618c1f485546ae5ebdec626d2bfe39874aadf44308fe2eaefb1ca",
+        "bytes": 302,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5ab867e3887270dc770b9c3d00f82aca6a194834",
+        "bytes": 302,
+        "mode": "100644",
+        "sha256": "ff346b1b605618c1f485546ae5ebdec626d2bfe39874aadf44308fe2eaefb1ca",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `dock-hover` - Dock Hover",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/dock-scroll-to.md",
+      "original": {
+        "blob": "4b936ed6722d12e488871ecdadd4ed26ce9f1605",
+        "sha256": "d6d3127866a14d73c69cdf9f141f095ce9eb1786d79ab0c2615c75d5547a3f92",
+        "bytes": 292,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "4b936ed6722d12e488871ecdadd4ed26ce9f1605",
+        "bytes": 292,
+        "mode": "100644",
+        "sha256": "d6d3127866a14d73c69cdf9f141f095ce9eb1786d79ab0c2615c75d5547a3f92",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `dock-scroll-to` - Dock Scroll To",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/dock-scroll.md",
+      "original": {
+        "blob": "f07212eef62bf88a688621c597fe4d43458a55d3",
+        "sha256": "2a6515757382559ed284a905eca46669b3c90ab0efb2cfbcd7a16e852afe5aa7",
+        "bytes": 422,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f07212eef62bf88a688621c597fe4d43458a55d3",
+        "bytes": 422,
+        "mode": "100644",
+        "sha256": "2a6515757382559ed284a905eca46669b3c90ab0efb2cfbcd7a16e852afe5aa7",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `dock-scroll` - Dock Scroll",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/dock-youtube-llm.md",
+      "original": {
+        "blob": "e48f3f79527206f0b47724e5309f80919ffe5e4c",
+        "sha256": "f6ccd2d70617673183e5c32ad7780a910f96ce99a119cf490d47bb71d1f689a8",
+        "bytes": 1618,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "e48f3f79527206f0b47724e5309f80919ffe5e4c",
+        "bytes": 1618,
+        "mode": "100644",
+        "sha256": "f6ccd2d70617673183e5c32ad7780a910f96ce99a119cf490d47bb71d1f689a8",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `dock-youtube-llm` - Dock YouTube LLM Drive",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/download-limit.md",
+      "original": {
+        "blob": "16613f694bf8bfe690a40d7ecb8e643839bd8bea",
+        "sha256": "ab4c9e71d14b6c38de7439c25f88dc431ecf349677d116a903715f505604f55e",
+        "bytes": 738,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "16613f694bf8bfe690a40d7ecb8e643839bd8bea",
+        "bytes": 738,
+        "mode": "100644",
+        "sha256": "ab4c9e71d14b6c38de7439c25f88dc431ecf349677d116a903715f505604f55e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `download-limit` - Download Limit",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/event-envelope-sanitization.md",
+      "original": {
+        "blob": "386e98ba3f734322a339f6c0214297c1e503f66e",
+        "sha256": "17b4c0f89d02b47f9186c80213d24ad7e211c87ca13053add4f654e861480611",
+        "bytes": 740,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "386e98ba3f734322a339f6c0214297c1e503f66e",
+        "bytes": 740,
+        "mode": "100644",
+        "sha256": "17b4c0f89d02b47f9186c80213d24ad7e211c87ca13053add4f654e861480611",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `event-envelope-sanitization` - Event Envelope Sanitization",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/fullscreen-command-validation.md",
+      "original": {
+        "blob": "a651d32cb1129891acb4a50627eb527e6cb3cea5",
+        "sha256": "84f646c6676485dc9f9bae6b7fa45f64e68b9046be0a96873500da5b0d4ac683",
+        "bytes": 599,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "a651d32cb1129891acb4a50627eb527e6cb3cea5",
+        "bytes": 599,
+        "mode": "100644",
+        "sha256": "84f646c6676485dc9f9bae6b7fa45f64e68b9046be0a96873500da5b0d4ac683",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `fullscreen-command-validation` - Fullscreen and Command Validation",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/https-only.md",
+      "original": {
+        "blob": "d9a2462bc5cce35fb67fc6c865a2a75d38bbe7a7",
+        "sha256": "f74c92e3ecb2bdb46c289805beadc199569bece39548bc642b646dacdbbb5f7d",
+        "bytes": 566,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "d9a2462bc5cce35fb67fc6c865a2a75d38bbe7a7",
+        "bytes": 566,
+        "mode": "100644",
+        "sha256": "f74c92e3ecb2bdb46c289805beadc199569bece39548bc642b646dacdbbb5f7d",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `https-only` - HTTPS-Only Enforcement",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/https-popup.md",
+      "original": {
+        "blob": "ab38e9d67d0df6df677867801ba60181768bf064",
+        "sha256": "c2c41948fdcc82f697cec4bc266b57eba1d06ce6da8b0e9280330bdbff1140fc",
+        "bytes": 933,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "ab38e9d67d0df6df677867801ba60181768bf064",
+        "bytes": 933,
+        "mode": "100644",
+        "sha256": "c2c41948fdcc82f697cec4bc266b57eba1d06ce6da8b0e9280330bdbff1140fc",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `https-popup` - HTTPS Popup Handling",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/ipc-sender-validation.md",
+      "original": {
+        "blob": "9880bd8c34e88150bb16ed012a05263565b7d588",
+        "sha256": "56138c7aeb52356d7afa36f8952eb3cf70ad18a30d8715315e9e9cfcd2d08ed3",
+        "bytes": 544,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "9880bd8c34e88150bb16ed012a05263565b7d588",
+        "bytes": 544,
+        "mode": "100644",
+        "sha256": "56138c7aeb52356d7afa36f8952eb3cf70ad18a30d8715315e9e9cfcd2d08ed3",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `ipc-sender-validation` - IPC Sender Validation",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/navigation-error-envelope.md",
+      "original": {
+        "blob": "caafaef063919dc39b1461bf5f50e0853e2157c3",
+        "sha256": "44c1b7a65c2e01a097e2378181101e5a39689f19c8849fadb085dc88c9b6102b",
+        "bytes": 717,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "caafaef063919dc39b1461bf5f50e0853e2157c3",
+        "bytes": 717,
+        "mode": "100644",
+        "sha256": "44c1b7a65c2e01a097e2378181101e5a39689f19c8849fadb085dc88c9b6102b",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `navigation-error-envelope` - Navigation Error Envelope",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/navigation-policy.md",
+      "original": {
+        "blob": "7176efa1e66eae71100e8be182a6136e04882e21",
+        "sha256": "3a9fca73524dc74ea5dae8bba8f1411afba494b39a5eb282814c7e7409013ae1",
+        "bytes": 753,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "7176efa1e66eae71100e8be182a6136e04882e21",
+        "bytes": 753,
+        "mode": "100644",
+        "sha256": "3a9fca73524dc74ea5dae8bba8f1411afba494b39a5eb282814c7e7409013ae1",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `navigation-policy` - Navigation Policy",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/open-response-contract.md",
+      "original": {
+        "blob": "0efa35d0cbc358f85ca7d79dea6079853e2c8316",
+        "sha256": "52028c9f9e212806c0b168036d074e71b4fac0d9dd4500d3ad2bf4ee8b4decd2",
+        "bytes": 360,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "0efa35d0cbc358f85ca7d79dea6079853e2c8316",
+        "bytes": 360,
+        "mode": "100644",
+        "sha256": "52028c9f9e212806c0b168036d074e71b4fac0d9dd4500d3ad2bf4ee8b4decd2",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `open-response-contract` - Open Response Contract",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/permission-denial.md",
+      "original": {
+        "blob": "6c96d21c21da8118cd30952eee52b72d8684e6bb",
+        "sha256": "f1fa304c684d55b857ad04eb47e08e44baf28e851a504075e14cc85e34a2c490",
+        "bytes": 827,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "6c96d21c21da8118cd30952eee52b72d8684e6bb",
+        "bytes": 827,
+        "mode": "100644",
+        "sha256": "f1fa304c684d55b857ad04eb47e08e44baf28e851a504075e14cc85e34a2c490",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `permission-denial` - Permission Denial",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/profile-isolation.md",
+      "original": {
+        "blob": "edfa522aef1af4f9b8d43c21adb782a8146dd269",
+        "sha256": "a69d8b10935967a40eb2eaaf13a2b35d04d076893ce6e416afb5d35a3a2427e3",
+        "bytes": 861,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "edfa522aef1af4f9b8d43c21adb782a8146dd269",
+        "bytes": 861,
+        "mode": "100644",
+        "sha256": "a69d8b10935967a40eb2eaaf13a2b35d04d076893ce6e416afb5d35a3a2427e3",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `profile-isolation` - Profile Isolation and Deletion",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/profile-registry.md",
+      "original": {
+        "blob": "a538ead0e777c18e32b842db542144ebe6344cf8",
+        "sha256": "9ba0a642bf12592172bf06deacac3c8a2d4e976319889088ae568b9d2ce5e6d9",
+        "bytes": 1594,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "a538ead0e777c18e32b842db542144ebe6344cf8",
+        "bytes": 1594,
+        "mode": "100644",
+        "sha256": "9ba0a642bf12592172bf06deacac3c8a2d4e976319889088ae568b9d2ce5e6d9",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `profile-registry` - Profile Registry",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/renderer-crash-recovery.md",
+      "original": {
+        "blob": "64ce99112b856bf590349ec439871c91b7dec8e4",
+        "sha256": "aaed706bc5199d0026acadd1f9a70f1ea8c23d8d4234d65be310f5471132f01f",
+        "bytes": 1022,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "64ce99112b856bf590349ec439871c91b7dec8e4",
+        "bytes": 1022,
+        "mode": "100644",
+        "sha256": "aaed706bc5199d0026acadd1f9a70f1ea8c23d8d4234d65be310f5471132f01f",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `renderer-crash-recovery` - Renderer Crash Recovery",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/restart-persistence.md",
+      "original": {
+        "blob": "91f5b31484605583477d89388d91821e8b330be7",
+        "sha256": "16589e368ef44c39aabe440f6aa77a54b635afae0e0d00d40dd66a61d947c4bc",
+        "bytes": 830,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "91f5b31484605583477d89388d91821e8b330be7",
+        "bytes": 830,
+        "mode": "100644",
+        "sha256": "16589e368ef44c39aabe440f6aa77a54b635afae0e0d00d40dd66a61d947c4bc",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `restart-persistence` - Restart Persistence",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/rpc-bridge-dispatch.md",
+      "original": {
+        "blob": "4c744041ce5e8bec6e04250116a9a998d6bbf21e",
+        "sha256": "ac01a4c7bc9a44c6cdedfacc5a3ce9b8cc5381c303e0a3e3071c6a21a83daca2",
+        "bytes": 1922,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "4c744041ce5e8bec6e04250116a9a998d6bbf21e",
+        "bytes": 1922,
+        "mode": "100644",
+        "sha256": "ac01a4c7bc9a44c6cdedfacc5a3ce9b8cc5381c303e0a3e3071c6a21a83daca2",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `rpc-bridge-dispatch` - RPC Bridge Dispatch",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/snapshot-shadow-dom.md",
+      "original": {
+        "blob": "78e8178faaeac37a7f2a7e2c180972991594febe",
+        "sha256": "958a180dfdca482e23d8184723ef6409c145805c373c5acdf8570f5ac8ae6cfb",
+        "bytes": 338,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "78e8178faaeac37a7f2a7e2c180972991594febe",
+        "bytes": 338,
+        "mode": "100644",
+        "sha256": "958a180dfdca482e23d8184723ef6409c145805c373c5acdf8570f5ac8ae6cfb",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `snapshot-shadow-dom` - Snapshot Shadow DOM Piercing",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/stale-ref-handling.md",
+      "original": {
+        "blob": "e7f61968e2f90d9c6660b2f63736e79ed345c764",
+        "sha256": "112f34b345244c16e8f6c60e8ba9981141bafed2f72548be6878e0903ecb7a6e",
+        "bytes": 354,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "e7f61968e2f90d9c6660b2f63736e79ed345c764",
+        "bytes": 354,
+        "mode": "100644",
+        "sha256": "112f34b345244c16e8f6c60e8ba9981141bafed2f72548be6878e0903ecb7a6e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `stale-ref-handling` - Stale Ref Handling",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/state-event-identity.md",
+      "original": {
+        "blob": "5383fa4b24e799c253dccee4e6bc1959732f55b3",
+        "sha256": "e719a8736f48c7c564be435867448bb946563a172b9c1194b93ae72f7896f589",
+        "bytes": 362,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "5383fa4b24e799c253dccee4e6bc1959732f55b3",
+        "bytes": 362,
+        "mode": "100644",
+        "sha256": "e719a8736f48c7c564be435867448bb946563a172b9c1194b93ae72f7896f589",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `state-event-identity` - State Event Identity",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/throttling.md",
+      "original": {
+        "blob": "d55c4e6430cc9c1d178f119287867e3f76b826af",
+        "sha256": "c8553448e1413da202bb79a1090eff1644b9cf38b6095480b4ff02077b65e0db",
+        "bytes": 526,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "d55c4e6430cc9c1d178f119287867e3f76b826af",
+        "bytes": 526,
+        "mode": "100644",
+        "sha256": "c8553448e1413da202bb79a1090eff1644b9cf38b6095480b4ff02077b65e0db",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `throttling` - Hide/Select Throttling",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/url-validation.md",
+      "original": {
+        "blob": "34e003092a9799033d3373b35d72d9fd1778ecec",
+        "sha256": "8b2c04a3021303f24bc05eefb586acd2468236823afd0411650ab27333d60fc5",
+        "bytes": 1008,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34e003092a9799033d3373b35d72d9fd1778ecec",
+        "bytes": 1008,
+        "mode": "100644",
+        "sha256": "8b2c04a3021303f24bc05eefb586acd2468236823afd0411650ab27333d60fc5",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `url-validation` - URL Validation and Normalization",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/view-lifecycle.md",
+      "original": {
+        "blob": "e7299cda395e2a947c9f7323440130b754898c7d",
+        "sha256": "5b2da220b4c44cd75e870b5da7f371bf810032ac18b3d50f7c57ceb359a42834",
+        "bytes": 559,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "e7299cda395e2a947c9f7323440130b754898c7d",
+        "bytes": 559,
+        "mode": "100644",
+        "sha256": "5b2da220b4c44cd75e870b5da7f371bf810032ac18b3d50f7c57ceb359a42834",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `view-lifecycle` - View Lifecycle",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/webcontents-view-security.md",
+      "original": {
+        "blob": "d78cb126b8ab4a6432d0c3abec7cd1f587dccc80",
+        "sha256": "34c80871088c17a1d084c5dcd2776bc11dd735f21b7f711e2daab6568c656f1c",
+        "bytes": 774,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "d78cb126b8ab4a6432d0c3abec7cd1f587dccc80",
+        "bytes": 774,
+        "mode": "100644",
+        "sha256": "34c80871088c17a1d084c5dcd2776bc11dd735f21b7f711e2daab6568c656f1c",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `webcontents-view-security` - WebContentsView Security Policy",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/invariants/zoom-clamping.md",
+      "original": {
+        "blob": "24cabf88ebf6de761a193852ea01d71a937bcadd",
+        "sha256": "3ceb3126bd02d5024903f475a9b87173b58f713ce691def3af71dc04a209adbb",
+        "bytes": 606,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "24cabf88ebf6de761a193852ea01d71a937bcadd",
+        "bytes": 606,
+        "mode": "100644",
+        "sha256": "3ceb3126bd02d5024903f475a9b87173b58f713ce691def3af71dc04a209adbb",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "invariant-reference",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Per-invariant clauses, unwanted behavior and named test witnesses within the current 39-file corpus; retain as documentary traceability without asserting a new test result.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Invariant: `zoom-clamping` - Zoom Clamping",
+      "supportingPaths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ]
+    },
+    {
+      "path": "apps/desktop/docs/linux-runtime.md",
+      "original": {
+        "blob": "952ab6fdba8820292a5a26c55702911c969bec16",
+        "sha256": "8cb078e772c8feb3d2804064140386a3342b79278a59074351bbd04675475227",
+        "bytes": 19344,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "952ab6fdba8820292a5a26c55702911c969bec16",
+        "bytes": 19344,
+        "mode": "100644",
+        "sha256": "8cb078e772c8feb3d2804064140386a3342b79278a59074351bbd04675475227",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "linux-runtime-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Current-use and integration/process/display boundary guide plus explicitly local historical runtime and performance observations.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Linux apps in MCP Dock",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/linux-workspace-access.md",
+      "original": {
+        "blob": "77ed105539b86b62b11eb49bdf6b113bc12312e4",
+        "sha256": "9aee94459f5b4ccd3406d00e6910c62600b8b848a252add3395d864a861761b3",
+        "bytes": 7219,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "77ed105539b86b62b11eb49bdf6b113bc12312e4",
+        "bytes": 7219,
+        "mode": "100644",
+        "sha256": "9aee94459f5b4ccd3406d00e6910c62600b8b848a252add3395d864a861761b3",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "linux-workspace-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "CLI, file, terminal and agent access guide for the existing owned Linux workspace, including identity/lifecycle and verification scope.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Linux workspace: CLI, files and terminals",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/brief.md",
+      "original": {
+        "blob": "dc68678c2f8491ce28a192249c813ea7236ec971",
+        "sha256": "3bef0bb67acb20601a52cbe5cdc52b0a09a1e08e579c24e2f91a7d3ef351a641",
+        "bytes": 4708,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "dc68678c2f8491ce28a192249c813ea7236ec971",
+        "bytes": 4708,
+        "mode": "100644",
+        "sha256": "3bef0bb67acb20601a52cbe5cdc52b0a09a1e08e579c24e2f91a7d3ef351a641",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "App Dock Linux accessibility — planning brief",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/closeout.md",
+      "original": {
+        "blob": "3eb0ca0e76103c1ce9a8b299b2e33b39e6823455",
+        "sha256": "d435f8beb45eb69a0a925e4e925b8c62b303f3824e8e49da104d379f9273569d",
+        "bytes": 24632,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "3eb0ca0e76103c1ce9a8b299b2e33b39e6823455",
+        "bytes": 24632,
+        "mode": "100644",
+        "sha256": "d435f8beb45eb69a0a925e4e925b8c62b303f3824e8e49da104d379f9273569d",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Native bridge closeout workflow",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/contract.md",
+      "original": {
+        "blob": "e393bf50d0f10bac7071236c0a55485abff6fb2d",
+        "sha256": "4ec6fc3e38194ce747be6fdd7f782d14d9d7e61bd2959dc7d329dfefc2c91f09",
+        "bytes": 16797,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "e393bf50d0f10bac7071236c0a55485abff6fb2d",
+        "bytes": 16797,
+        "mode": "100644",
+        "sha256": "4ec6fc3e38194ce747be6fdd7f782d14d9d7e61bd2959dc7d329dfefc2c91f09",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Native Dock contract v1 — design specification",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/handoff-claude.md",
+      "original": {
+        "blob": "e60d21965e468ef2e0cecdf1b23f719ff53799a6",
+        "sha256": "8fdd97bd6aae768e0a3c27d88f997c11ff441167ef02b9b96e75c0707edd3a32",
+        "bytes": 27795,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "e60d21965e468ef2e0cecdf1b23f719ff53799a6",
+        "bytes": 27795,
+        "mode": "100644",
+        "sha256": "8fdd97bd6aae768e0a3c27d88f997c11ff441167ef02b9b96e75c0707edd3a32",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Handoff — dock-accessibility → Claude",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/handoff.md",
+      "original": {
+        "blob": "2435daa57510b73ae0fba0e827ddef46771c1e46",
+        "sha256": "894d9aa4783db613b3049b93df1be9bc2b2dda9bfe30ddaea2fc357dce6fd47e",
+        "bytes": 11845,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "2435daa57510b73ae0fba0e827ddef46771c1e46",
+        "bytes": 11845,
+        "mode": "100644",
+        "sha256": "894d9aa4783db613b3049b93df1be9bc2b2dda9bfe30ddaea2fc357dce6fd47e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Runtime-team handoff — Linux semantic accessibility",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/implementation.md",
+      "original": {
+        "blob": "025f35758169e8136803754b3d67dc657a445d80",
+        "sha256": "00e6e68ab1138f362db8ee2612a8578efcaf76ce9172fb7f5138c63b4345593f",
+        "bytes": 11231,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "025f35758169e8136803754b3d67dc657a445d80",
+        "bytes": 11231,
+        "mode": "100644",
+        "sha256": "00e6e68ab1138f362db8ee2612a8578efcaf76ce9172fb7f5138c63b4345593f",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "W1 executable anchors — 2026-10-01",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/integration-review.md",
+      "original": {
+        "blob": "430f084976f1386e3cb38625b9183063fd3c2a39",
+        "sha256": "4944c69020fe6930ba1f61dd287637079a8130c74f7d89a83bddfdd5494a77fc",
+        "bytes": 5302,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "430f084976f1386e3cb38625b9183063fd3c2a39",
+        "bytes": 5302,
+        "mode": "100644",
+        "sha256": "4944c69020fe6930ba1f61dd287637079a8130c74f7d89a83bddfdd5494a77fc",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "I0 / independent integration review wave",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/plan.md",
+      "original": {
+        "blob": "bf9d797b758e46ac6317b01638f1ae23f7f010a4",
+        "sha256": "d9f841cd318521e0aaf19ebb3bf26a4e84c4d2bb8c9eb1935f3bf8ed0cf975a9",
+        "bytes": 19604,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "bf9d797b758e46ac6317b01638f1ae23f7f010a4",
+        "bytes": 19604,
+        "mode": "100644",
+        "sha256": "d9f841cd318521e0aaf19ebb3bf26a4e84c4d2bb8c9eb1935f3bf8ed0cf975a9",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "App Dock Linux semantic bridge — implementation plan",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/progress.md",
+      "original": {
+        "blob": "074252c863e3a759afa1553794d6213351fdcc27",
+        "sha256": "9da010210948bb85bb2ba76a42a22769142856a2177ba3664e2df3f2c33ab043",
+        "bytes": 8078,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "074252c863e3a759afa1553794d6213351fdcc27",
+        "bytes": 8078,
+        "mode": "100644",
+        "sha256": "9da010210948bb85bb2ba76a42a22769142856a2177ba3664e2df3f2c33ab043",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Native bridge implementation progress",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/recovery-20261002.md",
+      "original": {
+        "blob": "dd8f7ee5eee46f844f02d5c5eb3207a0252a42bc",
+        "sha256": "6dba5d6677262fb995936e30b220ec86d51b0a27878a1ec353544d328ae80a39",
+        "bytes": 15080,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "dd8f7ee5eee46f844f02d5c5eb3207a0252a42bc",
+        "bytes": 15080,
+        "mode": "100644",
+        "sha256": "6dba5d6677262fb995936e30b220ec86d51b0a27878a1ec353544d328ae80a39",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Recovery checkpoint — 2026-10-02",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/review.md",
+      "original": {
+        "blob": "361d8a8275ab211b918ce4908f152319f5dddbdf",
+        "sha256": "2761a6ff28760bd731c4b5df3970942982151b03852e3cf49836d7ee59625dd8",
+        "bytes": 3693,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "361d8a8275ab211b918ce4908f152319f5dddbdf",
+        "bytes": 3693,
+        "mode": "100644",
+        "sha256": "2761a6ff28760bd731c4b5df3970942982151b03852e3cf49836d7ee59625dd8",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Planning review record",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/runtime-execution.md",
+      "original": {
+        "blob": "4042031f32b89b626a8037e98cb275b2e2a9d21c",
+        "sha256": "630fcd8c2f20aba3e1ae672e427a95e24c3446e8a955d876e928967dfd5446e0",
+        "bytes": 10722,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "4042031f32b89b626a8037e98cb275b2e2a9d21c",
+        "bytes": 10722,
+        "mode": "100644",
+        "sha256": "630fcd8c2f20aba3e1ae672e427a95e24c3446e8a955d876e928967dfd5446e0",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Runtime integration execution plan",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/dock-accessibility/validation.md",
+      "original": {
+        "blob": "3824deebea78a4b79ce32a5fd378bff09983a2a6",
+        "sha256": "09a2e0035f255928870f02588f4cfa407da7e8fc6145a84a10b2e5b0b5c4c537",
+        "bytes": 14470,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "3824deebea78a4b79ce32a5fd378bff09983a2a6",
+        "bytes": 14470,
+        "mode": "100644",
+        "sha256": "09a2e0035f255928870f02588f4cfa407da7e8fc6145a84a10b2e5b0b5c4c537",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-accessibility-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Dated design, research, planning, implementation, recovery, review or handoff material for the native accessibility effort; retain provenance and pending-proof distinctions without activating old commands or permissions.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Native Dock verification and performance protocol",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/linux-workspace/CAMPAIGN.md",
+      "original": {
+        "blob": "7a7319a3e5d024b828450e20fdeaad9e072d2f97",
+        "sha256": "be0a573bb521c7994df08fa538e49b360302798ad05864d49ff84f7fd9a37e54",
+        "bytes": 16835,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "7a7319a3e5d024b828450e20fdeaad9e072d2f97",
+        "bytes": 16835,
+        "mode": "100644",
+        "sha256": "be0a573bb521c7994df08fa538e49b360302798ad05864d49ff84f7fd9a37e54",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-workspace-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Linux workspace campaign, scoped-agent design, runtime-adapter plan, app-validation procedure or interface handoff; retain dated context without claiming present runtime success.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Campanha única — Linux workspace para o agente (CLI + interface)",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/linux-workspace/LAYERS.md",
+      "original": {
+        "blob": "d9813fa9ea6731d1f8ba17eea196adce25270838",
+        "sha256": "70e5b7d2a3e7743beace1fe22d608d2770f4eca75fa7d0ae5e7acac3cc7fef9e",
+        "bytes": 3097,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "d9813fa9ea6731d1f8ba17eea196adce25270838",
+        "bytes": 3097,
+        "mode": "100644",
+        "sha256": "70e5b7d2a3e7743beace1fe22d608d2770f4eca75fa7d0ae5e7acac3cc7fef9e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-workspace-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Linux workspace campaign, scoped-agent design, runtime-adapter plan, app-validation procedure or interface handoff; retain dated context without claiming present runtime success.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Layered, scoped agents for the Linux workspace",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/linux-workspace/RUNTIME-ADAPTER.md",
+      "original": {
+        "blob": "cb3a952b12e7511ee78bd2150b9e79088006ef0c",
+        "sha256": "70b9900d62e52aa37eabcc0617782687d683f6b17fcc0e5a73a9609ae0f75599",
+        "bytes": 6614,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "cb3a952b12e7511ee78bd2150b9e79088006ef0c",
+        "bytes": 6614,
+        "mode": "100644",
+        "sha256": "70b9900d62e52aa37eabcc0617782687d683f6b17fcc0e5a73a9609ae0f75599",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-workspace-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Linux workspace campaign, scoped-agent design, runtime-adapter plan, app-validation procedure or interface handoff; retain dated context without claiming present runtime success.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Linux workspace runtime adapter",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/linux-workspace/VALIDATION-APPS.md",
+      "original": {
+        "blob": "a0eeff4fff256310bd2f47525fd472a080d10c96",
+        "sha256": "38536d572341b63abe473caf859913a7cf38ada1d5986ed308e0dbccb307c2b5",
+        "bytes": 11440,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "a0eeff4fff256310bd2f47525fd472a080d10c96",
+        "bytes": 11440,
+        "mode": "100644",
+        "sha256": "38536d572341b63abe473caf859913a7cf38ada1d5986ed308e0dbccb307c2b5",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-workspace-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Linux workspace campaign, scoped-agent design, runtime-adapter plan, app-validation procedure or interface handoff; retain dated context without claiming present runtime success.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Unscripted validation with apps beyond VS Code",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/docs/plans/linux-workspace/skeleton-handoff.md",
+      "original": {
+        "blob": "039d78a7b3fadfa24b8633390c2e2a56ba57435d",
+        "sha256": "5c9e8d707471e4fb2639b9660b9d765c57ce70b59d8af80833acd4fd7a0bd9ca",
+        "bytes": 2510,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "039d78a7b3fadfa24b8633390c2e2a56ba57435d",
+        "bytes": 2510,
+        "mode": "100644",
+        "sha256": "5c9e8d707471e4fb2639b9660b9d765c57ce70b59d8af80833acd4fd7a0bd9ca",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "dated-workspace-record",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Linux workspace campaign, scoped-agent design, runtime-adapter plan, app-validation procedure or interface handoff; retain dated context without claiming present runtime success.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Dock Skeleton Mode: user feedback handoff",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/icons/README.md",
+      "original": {
+        "blob": "18b857381d278d91642dbf0d16176f477a607f22",
+        "sha256": "f83f7d402b086a7dc4e783013b0d3ef59031e97e38beee743fdbd1c272360446",
+        "bytes": 1574,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "18b857381d278d91642dbf0d16176f477a607f22",
+        "bytes": 1574,
+        "mode": "100644",
+        "sha256": "f83f7d402b086a7dc4e783013b0d3ef59031e97e38beee743fdbd1c272360446",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "icon-reproduction-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Explains channel staging, separate packaging/runtime icon names and reproduction provenance; identical image bytes do not erase these path roles.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Desktop icons",
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/128x128.png",
+      "original": {
+        "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+        "sha256": "b573928216791edec2240b4263a308bd68ea8cd6f06b9bc2fc3c960076b2847d",
+        "bytes": 11968,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+        "bytes": 11968,
+        "mode": "100644",
+        "sha256": "b573928216791edec2240b4263a308bd68ea8cd6f06b9bc2fc3c960076b2847d",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/256x256.png",
+      "original": {
+        "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+        "sha256": "8eee1f02a4a7aa0b5ab239ae6b4f3c55399f2f495f7b94ecf745e6041adae0da",
+        "bytes": 34961,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+        "bytes": 34961,
+        "mode": "100644",
+        "sha256": "8eee1f02a4a7aa0b5ab239ae6b4f3c55399f2f495f7b94ecf745e6041adae0da",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/32x32.png",
+      "original": {
+        "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+        "sha256": "d628a81c230b50424d2033927ec61dac98b5d98d10cae6dcef97f98faf8715d4",
+        "bytes": 1766,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+        "bytes": 1766,
+        "mode": "100644",
+        "sha256": "d628a81c230b50424d2033927ec61dac98b5d98d10cae6dcef97f98faf8715d4",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/512x512.png",
+      "original": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "bytes": 105764,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "bytes": 105764,
+        "mode": "100644",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/64x64.png",
+      "original": {
+        "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+        "sha256": "665b0124965d7d0044b04ec9a8abced8e1c6dd92bbd1e6b168bc6d98310ebe89",
+        "bytes": 4425,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+        "bytes": 4425,
+        "mode": "100644",
+        "sha256": "665b0124965d7d0044b04ec9a8abced8e1c6dd92bbd1e6b168bc6d98310ebe89",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/dock.png",
+      "original": {
+        "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+        "sha256": "c7a38d3117b9fd1de939bd24d7db76fecc6aaa17889631aafc8f566a63e10613",
+        "bytes": 23958,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+        "bytes": 23958,
+        "mode": "100644",
+        "sha256": "c7a38d3117b9fd1de939bd24d7db76fecc6aaa17889631aafc8f566a63e10613",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "macOS Dock runtime image in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/icon.png",
+      "original": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "bytes": 105764,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "bytes": 105764,
+        "mode": "100644",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Unpackaged Linux/window runtime image in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/trayTemplate.png",
+      "original": {
+        "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+        "sha256": "d545522aedc52eae406ae48fbfbe75a75579b304e9bfd52bec251d2b3254c411",
+        "bytes": 334,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+        "bytes": 334,
+        "mode": "100644",
+        "sha256": "d545522aedc52eae406ae48fbfbe75a75579b304e9bfd52bec251d2b3254c411",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "macOS tray template in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/trayTemplate@2x.png",
+      "original": {
+        "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+        "sha256": "d5d85bda1a1ec7b7704aa2462fd04522947c45200f90cc40c49832e58967bb1a",
+        "bytes": 656,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+        "bytes": 656,
+        "mode": "100644",
+        "sha256": "d5d85bda1a1ec7b7704aa2462fd04522947c45200f90cc40c49832e58967bb1a",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "High-density companion of the macOS tray template in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/128x128.png",
+      "original": {
+        "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+        "sha256": "b573928216791edec2240b4263a308bd68ea8cd6f06b9bc2fc3c960076b2847d",
+        "bytes": 11968,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+        "bytes": 11968,
+        "mode": "100644",
+        "sha256": "b573928216791edec2240b4263a308bd68ea8cd6f06b9bc2fc3c960076b2847d",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/256x256.png",
+      "original": {
+        "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+        "sha256": "8eee1f02a4a7aa0b5ab239ae6b4f3c55399f2f495f7b94ecf745e6041adae0da",
+        "bytes": 34961,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+        "bytes": 34961,
+        "mode": "100644",
+        "sha256": "8eee1f02a4a7aa0b5ab239ae6b4f3c55399f2f495f7b94ecf745e6041adae0da",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/32x32.png",
+      "original": {
+        "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+        "sha256": "d628a81c230b50424d2033927ec61dac98b5d98d10cae6dcef97f98faf8715d4",
+        "bytes": 1766,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+        "bytes": 1766,
+        "mode": "100644",
+        "sha256": "d628a81c230b50424d2033927ec61dac98b5d98d10cae6dcef97f98faf8715d4",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/512x512.png",
+      "original": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "bytes": 105764,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "bytes": 105764,
+        "mode": "100644",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/64x64.png",
+      "original": {
+        "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+        "sha256": "665b0124965d7d0044b04ec9a8abced8e1c6dd92bbd1e6b168bc6d98310ebe89",
+        "bytes": 4425,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+        "bytes": 4425,
+        "mode": "100644",
+        "sha256": "665b0124965d7d0044b04ec9a8abced8e1c6dd92bbd1e6b168bc6d98310ebe89",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/dock.png",
+      "original": {
+        "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+        "sha256": "c7a38d3117b9fd1de939bd24d7db76fecc6aaa17889631aafc8f566a63e10613",
+        "bytes": 23958,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+        "bytes": 23958,
+        "mode": "100644",
+        "sha256": "c7a38d3117b9fd1de939bd24d7db76fecc6aaa17889631aafc8f566a63e10613",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "macOS Dock runtime image in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/icon.png",
+      "original": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "bytes": 105764,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "bytes": 105764,
+        "mode": "100644",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Unpackaged Linux/window runtime image in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/trayTemplate.png",
+      "original": {
+        "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+        "sha256": "d545522aedc52eae406ae48fbfbe75a75579b304e9bfd52bec251d2b3254c411",
+        "bytes": 334,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+        "bytes": 334,
+        "mode": "100644",
+        "sha256": "d545522aedc52eae406ae48fbfbe75a75579b304e9bfd52bec251d2b3254c411",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "macOS tray template in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/trayTemplate@2x.png",
+      "original": {
+        "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+        "sha256": "d5d85bda1a1ec7b7704aa2462fd04522947c45200f90cc40c49832e58967bb1a",
+        "bytes": 656,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+        "bytes": 656,
+        "mode": "100644",
+        "sha256": "d5d85bda1a1ec7b7704aa2462fd04522947c45200f90cc40c49832e58967bb1a",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "High-density companion of the macOS tray template in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/128x128.png",
+      "original": {
+        "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+        "sha256": "b573928216791edec2240b4263a308bd68ea8cd6f06b9bc2fc3c960076b2847d",
+        "bytes": 11968,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+        "bytes": 11968,
+        "mode": "100644",
+        "sha256": "b573928216791edec2240b4263a308bd68ea8cd6f06b9bc2fc3c960076b2847d",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/256x256.png",
+      "original": {
+        "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+        "sha256": "8eee1f02a4a7aa0b5ab239ae6b4f3c55399f2f495f7b94ecf745e6041adae0da",
+        "bytes": 34961,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+        "bytes": 34961,
+        "mode": "100644",
+        "sha256": "8eee1f02a4a7aa0b5ab239ae6b4f3c55399f2f495f7b94ecf745e6041adae0da",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/32x32.png",
+      "original": {
+        "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+        "sha256": "d628a81c230b50424d2033927ec61dac98b5d98d10cae6dcef97f98faf8715d4",
+        "bytes": 1766,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+        "bytes": 1766,
+        "mode": "100644",
+        "sha256": "d628a81c230b50424d2033927ec61dac98b5d98d10cae6dcef97f98faf8715d4",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/512x512.png",
+      "original": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "bytes": 105764,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "bytes": 105764,
+        "mode": "100644",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/64x64.png",
+      "original": {
+        "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+        "sha256": "665b0124965d7d0044b04ec9a8abced8e1c6dd92bbd1e6b168bc6d98310ebe89",
+        "bytes": 4425,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+        "bytes": 4425,
+        "mode": "100644",
+        "sha256": "665b0124965d7d0044b04ec9a8abced8e1c6dd92bbd1e6b168bc6d98310ebe89",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Named Linux packaging size in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/dock.png",
+      "original": {
+        "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+        "sha256": "c7a38d3117b9fd1de939bd24d7db76fecc6aaa17889631aafc8f566a63e10613",
+        "bytes": 23958,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+        "bytes": 23958,
+        "mode": "100644",
+        "sha256": "c7a38d3117b9fd1de939bd24d7db76fecc6aaa17889631aafc8f566a63e10613",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "macOS Dock runtime image in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/icon.png",
+      "original": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "bytes": 105764,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+        "bytes": 105764,
+        "mode": "100644",
+        "sha256": "88385501c6fe89a1c695b0343d0ab7fe787874e126571d06084289fa5e03b5d6",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Unpackaged Linux/window runtime image in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/trayTemplate.png",
+      "original": {
+        "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+        "sha256": "d545522aedc52eae406ae48fbfbe75a75579b304e9bfd52bec251d2b3254c411",
+        "bytes": 334,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+        "bytes": 334,
+        "mode": "100644",
+        "sha256": "d545522aedc52eae406ae48fbfbe75a75579b304e9bfd52bec251d2b3254c411",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "macOS tray template in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/trayTemplate@2x.png",
+      "original": {
+        "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+        "sha256": "d5d85bda1a1ec7b7704aa2462fd04522947c45200f90cc40c49832e58967bb1a",
+        "bytes": 656,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+        "bytes": 656,
+        "mode": "100644",
+        "sha256": "d5d85bda1a1ec7b7704aa2462fd04522947c45200f90cc40c49832e58967bb1a",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "channel-product-icon",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "High-density companion of the macOS tray template in an independently selected dev/beta/prod staging folder; preserve the current path and bytes.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/resources/linux-runtime/README.md",
+      "original": {
+        "blob": "3ba5a5b21e8bbaa780c6c85f19c6058ed6acb137",
+        "sha256": "7ddcacaa3ffce68a7f348446b33ad05ec9b5d8a58840a88ad3eb313c40d24577",
+        "bytes": 3178,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "3ba5a5b21e8bbaa780c6c85f19c6058ed6acb137",
+        "bytes": 3178,
+        "mode": "100644",
+        "sha256": "7ddcacaa3ffce68a7f348446b33ad05ec9b5d8a58840a88ad3eb313c40d24577",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "runtime-image-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Documents the shipped Linux workspace build context, persistence, launch and security boundaries and explicitly limited integration-test claims.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Shared Linux workspace",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/scripts/linux-runtime/README.md",
+      "original": {
+        "blob": "9d982d13878b521ab956aff4778c2116cf737f51",
+        "sha256": "1d9afc87400ea3d4ee3a44d6c8b1e69ef58391ab19a877d23258282cec308c1e",
+        "bytes": 3487,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "9d982d13878b521ab956aff4778c2116cf737f51",
+        "bytes": 3487,
+        "mode": "100644",
+        "sha256": "1d9afc87400ea3d4ee3a44d6c8b1e69ef58391ab19a877d23258282cec308c1e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "development-performance-probe-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Development-only real-app/Xpra performance probe with ownership, measurement controls, local observations and unresolved coverage; retain outside product-installation authority.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Linux MCP Dock performance proof",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/src/main/README.md",
+      "original": {
+        "blob": "c8bec1560f6a6b3ea35ce85beadbcdad101ebffa",
+        "sha256": "f8f294268cc8a0ca93c6c38eb902dd244e425e4bf2dfb222536fadeaddce2b24",
+        "bytes": 1784,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "c8bec1560f6a6b3ea35ce85beadbcdad101ebffa",
+        "bytes": 1784,
+        "mode": "100644",
+        "sha256": "f8f294268cc8a0ca93c6c38eb902dd244e425e4bf2dfb222536fadeaddce2b24",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "desktop-navigation",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Main-process domain map and ownership boundaries for Dock, Linux workspace, stores, windows, resources and test infrastructure.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Desktop main process domain map",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash/comet-still.jpg",
+      "original": {
+        "blob": "fd84bd7369cee01ee01e17d8ca7bf2385337e398",
+        "sha256": "c1f8607650409d1474455c95f7698eb0defa454bae659e49bb319ff569de6574",
+        "bytes": 41918,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "fd84bd7369cee01ee01e17d8ca7bf2385337e398",
+        "bytes": 41918,
+        "mode": "100644",
+        "sha256": "c1f8607650409d1474455c95f7698eb0defa454bae659e49bb319ff569de6574",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "splash-reduced-motion-still",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Directly imported by CometSplash for the reduced-motion fallback; boot.tsx conditionally mounts that production component from renderer index.html.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/src/renderer/splash/comet-splash.tsx",
+        "apps/desktop/src/renderer/boot.tsx",
+        "apps/desktop/src/renderer/index.html"
+      ]
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash/comet.mp4",
+      "original": {
+        "blob": "d45661fe5d5488fd937b6faf0be4d38e90a7a8e1",
+        "sha256": "a702c11e19517ece5748d5ff708eb742b328be2f3d34cf90a1edc86522f37647",
+        "bytes": 1010559,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "d45661fe5d5488fd937b6faf0be4d38e90a7a8e1",
+        "bytes": 1010559,
+        "mode": "100644",
+        "sha256": "a702c11e19517ece5748d5ff708eb742b328be2f3d34cf90a1edc86522f37647",
+        "sha256Basis": "Carried from the original inventory for the identical Git blob; no new binary-body SHA-256 calculation claimed."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "splash-video",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Directly imported by CometSplash as its pre-rendered opening animation; boot.tsx conditionally mounts that production component from renderer index.html.",
+      "textBodyFetchedAndRehashed": false,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/src/renderer/splash/comet-splash.tsx",
+        "apps/desktop/src/renderer/boot.tsx",
+        "apps/desktop/src/renderer/index.html"
+      ]
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+      "original": {
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "sha256": "7d8b98dd1e42631039d891a0b7edafda92493b14860f8b324dd5d5540f50f280",
+        "bytes": 2944,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "bytes": 2944,
+        "mode": "100644",
+        "sha256": "7d8b98dd1e42631039d891a0b7edafda92493b14860f8b324dd5d5540f50f280",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "active-test-evidence-helper",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Executable TypeScript helper createEvidence writes exclusive artifacts, records requests/actions/errors and captures real page responses/screenshots; imported and used by the retained delivery run/journey.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/test/atlas-delivery/run.ts",
+        "apps/desktop/test/atlas-delivery/journey.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "original": {
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "sha256": "4953baee2936e8de586e22013fcf053302b922ed86bf27894fa79f254889ea9e",
+        "bytes": 4797,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "bytes": 4797,
+        "mode": "100644",
+        "sha256": "4953baee2936e8de586e22013fcf053302b922ed86bf27894fa79f254889ea9e",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "active-installation-verifier",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Executable receipt types/readers/verifiers bind installed candidate, package, inventory and launch payload; consumed by install, package consumer and delivery run.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": null,
+      "supportingPaths": [
+        "apps/desktop/test/atlas-platform-delivery/install.ts",
+        "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+        "apps/desktop/test/atlas-delivery/run.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/test/native/README.md",
+      "original": {
+        "blob": "af310c247f23b1c53ee81c8ab107d35e6d9a36fb",
+        "sha256": "32d28e19a87ddad44e00c28b34ce6522c5093e0463d60b46cfd177746303afe0",
+        "bytes": 5625,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "af310c247f23b1c53ee81c8ab107d35e6d9a36fb",
+        "bytes": 5625,
+        "mode": "100644",
+        "sha256": "32d28e19a87ddad44e00c28b34ce6522c5093e0463d60b46cfd177746303afe0",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "validation-image-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Isolated native-app validation image and session/probe instructions with explicit launch-versus-semantic-proof limits; preserve as test infrastructure documentation.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "W0 isolated Linux development session",
+      "supportingPaths": []
+    },
+    {
+      "path": "apps/desktop/test/native/apps/README.md",
+      "original": {
+        "blob": "38b7c9540137be3eb8a377f6becb50e8abad9acb",
+        "sha256": "e60b610aeefebb4bab597134fa767f9a1c4b260e5899b800a6a75fcacbf1387f",
+        "bytes": 3334,
+        "mode": "100644"
+      },
+      "current": {
+        "blob": "38b7c9540137be3eb8a377f6becb50e8abad9acb",
+        "bytes": 3334,
+        "mode": "100644",
+        "sha256": "e60b610aeefebb4bab597134fa767f9a1c4b260e5899b800a6a75fcacbf1387f",
+        "sha256Basis": "Recomputed from the complete fetched UTF-8 body; matches original inventory."
+      },
+      "comparison": "IDENTICAL_BLOB_MODE_AND_SIZE_TO_ORIGINAL",
+      "classification": "validation-image-guide",
+      "decision": "RETAIN_AT_CURRENT_PATH",
+      "reason": "Isolated native-app validation image and session/probe instructions with explicit launch-versus-semantic-proof limits; preserve as test infrastructure documentation.",
+      "textBodyFetchedAndRehashed": true,
+      "mediaVisuallyInspected": false,
+      "title": "Workspace apps image (dev/validation only)",
+      "supportingPaths": []
+    }
+  ],
+  "productWrite": false,
+  "deletion": false,
+  "refMutation": false,
+  "runtimeExecution": false,
+  "currentQualificationClaim": false,
+  "compositionBoundary": "This receipt is pinned to P357 and the stated Desktop tree. Parent owns reconciliation against later source candidates and original-path deduplication before adding 102 to the campaign census."
+}

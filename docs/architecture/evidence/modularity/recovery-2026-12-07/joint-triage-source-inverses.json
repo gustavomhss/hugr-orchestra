@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "kind": "JOINT_DIAGNOSTIC_SOURCE_INVERSES",
+  "status": "STATIC_TEXT_VERIFIED_RUNTIME_NOT_RUN",
+  "qualification": {
+    "commit": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+    "tree": "dad64f11d5345f894e3ff287492085748836877f",
+    "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "parentTree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd"
+  },
+  "sourceDeltas": [
+    {
+      "name": "controller.py",
+      "before": {
+        "blob": "2b12c396d3e0dcdc3cb7c5484bd27696c38cbe90",
+        "sha256": "7233530ad2b235b7a102c3b2d59d9c61bb6dc0597255f068a0bd0b5d9267f3fd",
+        "bytes": 86273
+      },
+      "after": {
+        "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+        "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+        "bytes": 89540
+      },
+      "hunks": [
+        {
+          "beforeOffset": 3873,
+          "afterOffset": 3873,
+          "before": "",
+          "after": "        if \"DEADLINE\" in value:\n            return \"DEADLINE_EXCEEDED\"\n"
+        },
+        {
+          "beforeOffset": 20853,
+          "afterOffset": 20924,
+          "before": "",
+          "after": "def zip_end(data):\n    position = data.rfind(b\"PK\\x05\\x06\", max(0, len(data) - 65557))\n    need(position >= 0 and position + 22 <= len(data), \"ZIP_END\")\n    signature, disk, central_disk, local_count, total_count, size, offset, comment = struct.unpack_from(\"<4s4H2IH\", data, position)\n    need(signature == b\"PK\\x05\\x06\" and position + 22 + comment == len(data)\n         and disk == 0 and central_disk == 0 and local_count == total_count, \"ZIP_SINGLE_DISK\")\n    central_end = position\n    if position >= 20 and data[position - 20:position - 16] == b\"PK\\x06\\x07\":\n        _signature, locator_disk, start, disks = struct.unpack_from(\"<4sIQI\", data, position - 20)\n        need(locator_disk == 0 and disks == 1 and 0 <= start <= position - 20 - 56, \"ZIP64_LOCATOR\")\n        fields = struct.unpack_from(\"<4sQ2H2I4Q\", data, start)\n        sig, record_size, _made, _version, z_disk, z_central_disk, z_local_count, z_total_count, z_size, z_offset = fields\n        need(sig == b\"PK\\x06\\x06\" and record_size >= 44 and start + 12 + record_size == position - 20\n             and z_disk == 0 and z_central_disk == 0 and z_local_count == z_total_count, \"ZIP64_END\")\n        need(total_count in (65535, z_total_count) and size in (0xffffffff, z_size)\n             and offset in (0xffffffff, z_offset), \"ZIP64_CONCORDANCE\")\n        total_count, size, offset, central_end = z_total_count, z_size, z_offset, start\n    else:\n        need(total_count != 65535 and size != 0xffffffff and offset != 0xffffffff, \"ZIP64_MISSING\")\n    need(0 < total_count <= 2048 and offset >= 0 and size >= 0 and offset + size == central_end, \"ZIP_CENTRAL_BOUND\")\n    return total_count, offset\n\n"
+        },
+        {
+          "beforeOffset": 23449,
+          "afterOffset": 25177,
+          "before": "",
+          "after": "    expected_count, expected_offset = zip_end(data)\n"
+        },
+        {
+          "beforeOffset": 23546,
+          "afterOffset": 25326,
+          "before": "",
+          "after": "        need(len(infos) == expected_count and archive.start_dir == expected_offset, \"ZIP_CENTRAL_CONCORDANCE\")\n"
+        },
+        {
+          "beforeOffset": 28195,
+          "afterOffset": 30086,
+          "before": "",
+          "after": "    version = subprocess.run([\"bun\", \"--version\"], cwd=HERE, stdin=subprocess.DEVNULL,\n                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                             timeout=max(0.001, min(5, deadline - now())), check=False)\n    need(version.returncode == 0 and version.stdout.strip() == b\"1.3.14\" and not version.stderr, \"ADMISSION_REJECTED\")\n"
+        },
+        {
+          "beforeOffset": 57975,
+          "afterOffset": 60237,
+          "before": "",
+          "after": "                os.chdir(HERE / \"private\" / \"reader\")\n"
+        },
+        {
+          "beforeOffset": 83478,
+          "afterOffset": 85794,
+          "before": "",
+          "after": "        exact(admitted, (\"format\", \"status\", \"identity\", \"authorityFreeze\", \"authorityTree\",\n                         \"historicalProduct\", \"historicalProductTree\", \"sourceValidated\",\n                         \"historicalFailuresUnchanged\", \"newQualificationDeclared\"))\n        exact(admitted[\"identity\"], (\"run\", \"attempt\", \"qualification\", \"job\", \"tree\"))\n        integer(admitted[\"identity\"][\"job\"], 9007199254740991)\n        need(admitted[\"identity\"][\"run\"] == ids()[\"run\"] and admitted[\"identity\"][\"attempt\"] == ids()[\"attempt\"]\n             and admitted[\"format\"] == 1 and admitted[\"authorityFreeze\"] == R[\"freeze\"]\n             and admitted[\"authorityTree\"] == R[\"freezeTree\"] and admitted[\"historicalProduct\"] == R[\"product\"]\n             and admitted[\"historicalProductTree\"] == R[\"productTree\"]\n             and admitted[\"historicalFailuresUnchanged\"] is True and admitted[\"newQualificationDeclared\"] is False,\n             \"SCHEMA_REJECTED\")\n"
+        }
+      ],
+      "forwardByteExact": true,
+      "inverseByteExact": true,
+      "reason": [
+        "Close finite deadline categories",
+        "Validate EOCD/single-disk/ZIP64 central bounds before the preserved local-header checks",
+        "Check the pinned Bun version during admission",
+        "Run the pure canonical reader from owned TEMP without repository cwd discovery",
+        "Validate the entire public admission identity schema before publication"
+      ]
+    },
+    {
+      "name": "inline-finalizer.py",
+      "before": {
+        "blob": "8269441e768b08e90a6c79308a1c3b02fba6337d",
+        "sha256": "38b81c366e17cd43f26eb75c4cef539f41fd03237cdb001157243c82165279a1",
+        "bytes": 16466
+      },
+      "after": {
+        "blob": "7b9c1ac8ddda41cc63c679c1a40597b769d777c1",
+        "sha256": "e73bc72d94d9f2a62ba216c9d8e51ce24f846dae92fc120afa0fca7550741199",
+        "bytes": 16861
+      },
+      "hunks": [
+        {
+          "beforeOffset": 36,
+          "afterOffset": 36,
+          "before": "",
+          "after": "PLAN_SHA256 = \"024230c2b07f4d2a837bdc8e16b03f0681afa6e454ad5b7b3016b31b93025b66\"\n"
+        },
+        {
+          "beforeOffset": 6750,
+          "afterOffset": 6831,
+          "before": "    PROCESSES = parse(read(\"processes.json\", 16384))\n    require(type(PROCESSES) is list and len(PROCESSES) <= 1)\n    for entry in PROCESSES:\n",
+          "after": "    journal = parse(read(\"processes.json\", 16384))\n    require(type(journal) is list and len(journal) <= 1)\n    for entry in journal:\n"
+        },
+        {
+          "beforeOffset": 7186,
+          "afterOffset": 7259,
+          "before": "",
+          "after": "    PROCESSES = journal\n"
+        },
+        {
+          "beforeOffset": 8890,
+          "afterOffset": 8987,
+          "before": "    code = \"DEADLINE_EXCEEDED\" if isinstance(error, TimeoutError) or getattr(error, \"code\", None) == \"DEADLINE_EXCEEDED\" else \"STATE_REJECTED\"\n",
+          "after": "    code = \"DEADLINE_EXCEEDED\" if isinstance(error, TimeoutError) else getattr(error, \"code\", \"STATE_REJECTED\")\n    if not UTILS or code not in ERRORS:\n        code = \"STATE_REJECTED\"\n"
+        },
+        {
+          "beforeOffset": 11570,
+          "afterOffset": 11708,
+          "before": "                        \"status\": \"NOT_REACHED\", \"observation\": None, \"stateUnavailable\": True,\n",
+          "after": "                        \"status\": \"ASSERTION_REJECTED\", \"observation\": None, \"stateUnavailable\": True,\n"
+        },
+        {
+          "beforeOffset": 11988,
+          "afterOffset": 12133,
+          "before": "                        \"status\": \"NOT_REACHED\", \"observation\": None, \"stateUnavailable\": True,\n",
+          "after": "                        \"status\": \"FAIL\", \"observation\": None, \"stateUnavailable\": True,\n"
+        },
+        {
+          "beforeOffset": 12287,
+          "afterOffset": 12425,
+          "before": "                        \"status\": \"NOT_REACHED\", \"observation\": None, \"stateUnavailable\": True,\n",
+          "after": "                        \"status\": \"FAIL\", \"observation\": None, \"stateUnavailable\": True,\n"
+        },
+        {
+          "beforeOffset": 16077,
+          "afterOffset": 16208,
+          "before": "            signal.setitimer(signal.ITIMER_REAL, 0)\n            print('MODULAR_JOINT_TRIAGE_V1 {\"type\":\"incomplete\",\"code\":\"FINALIZATION_FAILED\",\"newQualificationDeclared\":false}', flush=True)\n",
+          "after": "            try:\n                arm(D)\n                code = \"FINALIZATION_FAILED\" if AUTH else \"OWNERSHIP_UNAUTHENTICATED\"\n                print(\"MODULAR_JOINT_TRIAGE_V1 \" + json.dumps({\"type\": \"incomplete\", \"code\": code,\n                      \"newQualificationDeclared\": False}, separators=(\",\", \":\")), flush=True)\n            except BaseException:\n                pass\n"
+        },
+        {
+          "beforeOffset": 16304,
+          "afterOffset": 16616,
+          "before": "        print('MODULAR_JOINT_TRIAGE_V1 {\"type\":\"incomplete\",\"code\":\"BOOTSTRAP_FAILED\",\"newQualificationDeclared\":false}', flush=True)\n",
+          "after": "        try:\n            arm(D)\n            print('MODULAR_JOINT_TRIAGE_V1 {\"type\":\"incomplete\",\"code\":\"BOOTSTRAP_FAILED\",\"newQualificationDeclared\":false}', flush=True)\n        except BaseException:\n            pass\n"
+        }
+      ],
+      "forwardByteExact": true,
+      "inverseByteExact": true,
+      "reason": [
+        "Bind exact plan SHA",
+        "Assign process journal only after complete validation",
+        "Keep first known closed failure and map only approved codes",
+        "Distinguish unavailable state from a claim that a phase never ran",
+        "Keep failure reporting within the same final deadline"
+      ]
+    }
+  ],
+  "workflowInverse": {
+    "operation": "delete",
+    "path": ".github/workflows/modular-predecessor-triage.yml",
+    "mode": "100644",
+    "after": {
+      "blob": "ac43a2157cdef155b101c1e5f834212c4d2f0bda",
+      "sha256": "bc6224c581d83b29fca3099a2d2f8e94620f0851f847ba08c7e88ffb59c5c7ce",
+      "bytes": 306667
+    },
+    "before": "ABSENT_IN_FROZEN_PARENT",
+    "expectedTreeAfterInverse": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "treeApiReadback": "PASS_AFTER_PROXY_RECOVERY",
+    "notApplied": true,
+    "reconstructedTrees": {
+      "workflows": "28e791c10f69e2be0302ad0347019d108138cc07",
+      "github": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+      "root": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd"
+    },
+    "gitTreeProof": [
+      {
+        "check": "MCP_GIT_TREE_REHASH",
+        "scope": "tree",
+        "stage": "before",
+        "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+        "entries": 45,
+        "status": "PASS"
+      },
+      {
+        "check": "MCP_GIT_TREE_REHASH",
+        "scope": "tree",
+        "stage": "after",
+        "sha": "dad64f11d5345f894e3ff287492085748836877f",
+        "entries": 45,
+        "status": "PASS"
+      },
+      {
+        "check": "MCP_GIT_TREE_REHASH",
+        "scope": "github",
+        "stage": "before",
+        "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+        "entries": 6,
+        "status": "PASS"
+      },
+      {
+        "check": "MCP_GIT_TREE_REHASH",
+        "scope": "github",
+        "stage": "after",
+        "sha": "800828691104243f2c21b743020fc4e61ac5d9e2",
+        "entries": 6,
+        "status": "PASS"
+      },
+      {
+        "check": "MCP_GIT_TREE_REHASH",
+        "scope": "workflows",
+        "stage": "before",
+        "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "entries": 48,
+        "status": "PASS"
+      },
+      {
+        "check": "MCP_GIT_TREE_REHASH",
+        "scope": "workflows",
+        "stage": "after",
+        "sha": "c8d07ec3f72bc5bff67ef604ff0a4fe583558383",
+        "entries": 49,
+        "status": "PASS"
+      },
+      {
+        "check": "Q_WORKFLOW_INVERSE_RECONSTRUCTS_FREEZE",
+        "scope": "workflows",
+        "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "status": "PASS"
+      },
+      {
+        "check": "Q_WORKFLOW_INVERSE_RECONSTRUCTS_FREEZE",
+        "scope": ".github",
+        "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+        "status": "PASS"
+      },
+      {
+        "check": "Q_WORKFLOW_INVERSE_RECONSTRUCTS_FREEZE",
+        "scope": "root",
+        "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+        "status": "PASS"
+      },
+      {
+        "check": "CURRENT_Q_SINGLE_PARENT_TREE_AND_CONVENTIONAL_MESSAGE",
+        "status": "PASS",
+        "commit": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+        "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+        "tree": "dad64f11d5345f894e3ff287492085748836877f",
+        "message": "test(modularity): diagnose frozen predecessor failures"
+      },
+      {
+        "check": "CURRENT_COMPARE_EXACT_ONE_ADD",
+        "status": "PASS",
+        "path": ".github/workflows/modular-predecessor-triage.yml",
+        "blob": "ac43a2157cdef155b101c1e5f834212c4d2f0bda"
+      },
+      {
+        "check": "CURRENT_WRITER_MODE_TYPE_SIZE",
+        "status": "PASS",
+        "mode": "100644",
+        "type": "blob",
+        "bytes": 306667
+      }
+    ]
+  },
+  "originalReader": {
+    "before": {
+      "blob": "f74f6c828c2eceedd4debe19e0c4e094694f94e0",
+      "sha256": "9cd1863dd521f795da3f08b49554ec0bbce517c439ca843381997a0e2ed6e8b8",
+      "bytes": 14327
+    },
+    "after": {
+      "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8",
+      "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+      "bytes": 17854
+    },
+    "reversal": "Replace the diagnostic reader body with the immutable original blob; no source is overwritten by this receipt.",
+    "privateOriginalDiagnosticStringsCopied": false
+  },
+  "productDelta": [],
+  "refMoved": false,
+  "runCreated": false,
+  "localProductExecution": false
+}

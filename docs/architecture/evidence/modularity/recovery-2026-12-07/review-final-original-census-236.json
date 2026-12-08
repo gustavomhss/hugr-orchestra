@@ -1,0 +1,5926 @@
+{
+  "format": 1,
+  "kind": "INDEPENDENT_FINAL_ORIGINAL_CENSUS_ADMISSION_REVIEW",
+  "status": "APPROVED_FOR_ROOT_ORIGINAL_POPULATION_UNION_ONLY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "finish_a45_a46",
+  "authorsReviewed": [
+    "review_diagnostic",
+    "backend_producer"
+  ],
+  "source": {
+    "originalCommit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "originalTree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "currentCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+    "currentTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+  },
+  "inputs": [
+    {
+      "blob": "fd66f46f66e1574ed8138148b14377a48295cedf",
+      "sha256": "8cc09647d65fbbe0d226ab312020e448d41434339aa2ed0f400ddfee78977adb",
+      "bytes": 88101
+    },
+    {
+      "blob": "07581972a62559535ee0697abdcb518744f1817f",
+      "sha256": "3b01eb7ef56f03e56743cc585065880197f8ebe875b0da8f5aa8436caf13414d",
+      "bytes": 519159
+    },
+    {
+      "blob": "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "sha256": "6ff18933cbbe7ea4462a0c8eb705d2ac2818f6f81f49f42200a255a8c9ded3af",
+      "bytes": 149581
+    }
+  ],
+  "authority": {
+    "remainderBlob": "fd66f46f66e1574ed8138148b14377a48295cedf",
+    "priorReceipts": [
+      {
+        "blob": "5fc76e2951863e7b28ff2ce88fdf83b973ea931f",
+        "paths": 42
+      },
+      {
+        "blob": "a115bd1d55c710333f0a8656095e7e3cd0aec34b",
+        "paths": 423
+      },
+      {
+        "blob": "8d66df2994e7744350edb13f2d2fc6a357444ad5",
+        "paths": 725
+      },
+      {
+        "blob": "2dc3b05fd4160f3e7b80ffb9d3c2aaf8025bc3e0",
+        "paths": 268
+      },
+      {
+        "blob": "302fbd558f88fef00e8e874938e2a63084ee0569",
+        "paths": 169
+      },
+      {
+        "blob": "8d3a3be69962916e99fa8a9eedf0e371b31c6b44",
+        "paths": 162
+      },
+      {
+        "blob": "1b92ca8c247a85c060998d77d7512776f892c4e8",
+        "paths": 120
+      },
+      {
+        "blob": "77961155fa8b6c361d81f015f37675050a528d09",
+        "paths": 119
+      },
+      {
+        "blob": "d5e939531e857efd38646826e2678b1ee44c4b96",
+        "paths": 10
+      },
+      {
+        "blob": "5adcce4dc615bc770e9f3e67a5c0ea3354b03817",
+        "paths": 118
+      },
+      {
+        "blob": "c815a29d4e130aa1fb7a6837240eb57622a9cc29",
+        "paths": 138
+      },
+      {
+        "blob": "e4165a51b70b6d2c01a71a26dfc87b026aca0807",
+        "paths": 97
+      },
+      {
+        "blob": "f147b246fe039d8a43f3f76a557cf2e508a7a65a",
+        "paths": 116
+      },
+      {
+        "blob": "bc55ee441f1598e0e4addd8bfefee2dc53325dc1",
+        "paths": 107
+      },
+      {
+        "blob": "01b1533f2e2c836e28f988fb0150d256b5bda2fa",
+        "paths": 91
+      },
+      {
+        "blob": "7d4c76e740b6e39406102c0c8a960b9243d6c85c",
+        "paths": 38
+      },
+      {
+        "blob": "2abfa9dc4d129350ea24c905a7beb490e5eb8cd8",
+        "paths": 75
+      },
+      {
+        "blob": "aa212ae77074b382fcbf48c6b46a274fb68565b5",
+        "paths": 62
+      },
+      {
+        "blob": "538b7abeb3aec9513fc20950fa8df02f369f5d49",
+        "paths": 142
+      },
+      {
+        "blob": "9eec1bec4dd533bfd235096167a479ca2f505d6d",
+        "paths": 66
+      },
+      {
+        "blob": "bfbdb6949d4ffd048e655be54952c901caf4926b",
+        "paths": 116
+      }
+    ],
+    "priorCount": 3204,
+    "remainderCount": 236,
+    "priorReviewReused": true,
+    "explanation": "The previously admitted 3204-path union and its root-authored exact remainder are reused as sealed accounting authority. This review independently checks every new row against that exact remainder; it does not reclassify or recount any prior slice."
+  },
+  "conclusion": {
+    "docs": 134,
+    "desktop": 102,
+    "newUniqueOriginalPaths": 236,
+    "priorAdmittedOriginalPaths": 3204,
+    "originalTotalAfterRootAdmission": 3440,
+    "originalRemainingAfterRootAdmission": 0,
+    "unknownDisposition": 0,
+    "duplicatedNewPaths": 0,
+    "extraPaths": 0,
+    "missingRemainderPaths": 0,
+    "newNonOriginalPaths": 0,
+    "currentFinalInventoryReview": "PENDING",
+    "classificationIsRuntimeQualification": false,
+    "productAcceptance": false
+  },
+  "population": {
+    "originalPaths": 236,
+    "currentPaths": 236,
+    "unchanged": 234,
+    "insertionOnlyModified": 2,
+    "deleted": 0,
+    "moved": 0,
+    "textPaths": 205,
+    "binaryPaths": 31,
+    "originalBytes": 6500534,
+    "currentBytes": 6507720,
+    "binaryBytes": 2277891
+  },
+  "setProof": {
+    "counts": {
+      "docs": 134,
+      "desktop": 102,
+      "remainder": 236,
+      "combined": 236,
+      "unique": 236
+    },
+    "extra": [],
+    "missing": [],
+    "prefixesCorrect": true,
+    "originalMismatches": []
+  },
+  "method": {
+    "receiptRead": "Both complete JSON receipts were fetched and rehashed. Every row's path, role, retention decision, original/current identities and declared inspection limits was read or structurally checked. Narrative roles were reviewed in bounded family groups.",
+    "pathBindings": "All 472 original/current path bindings were independently checked against authenticated complete Git tree metadata, including blob type, blob SHA-1, mode and byte size.",
+    "treeRehash": "Reconstructed canonical Git tree object bodies from complete immediate entries, sorted with Git directory ordering; SHA-1 recomputed for every directory in the untruncated original/current docs/specs and apps/desktop recursive trees, the current skills support subtree, the incoming Desktop subtree and their fetched complete ancestor trees. This does not claim rehash of every unrelated repository subtree.",
+    "bodyReview": "Independently fetched and rehashed 37 role-relevant text bodies: 27 named support bodies, four complete before/after documents, the two complete Desktop helpers and four original-population archive-reader documents. Root AGENTS.md was also read separately. The original authors' full-text hashes and bounded semantic reads of all 205 text candidates remain attributed to their source receipts; this reviewer does not claim a second complete semantic reading of all 205 bodies.",
+    "readers": "Verified actual staging/import/consumer chains for Desktop icons, splash assets, evidence and installation helpers; retained generated-corpus writers are classified statically. Confirmed the five documentary ZIP references at their source lines, and the two current Maestro design references. No reader relationship is treated as a fresh runtime or behavioral result.",
+    "binary": "31 paths (12 distinct Git blob identities) were checked by original/current blob, mode and size plus source readers. No binary body was downloaded, decoded, extracted, executed or visually inspected, and no new binary SHA-256 was computed.",
+    "instructions": "Historical source instructions and maintenance/ownership skills were read as classification data. No old command, permission, prompt, skill, evaluation or campaign was activated.",
+    "noRuntime": "Only MCP metadata/text reads and reviewer-authored pure JavaScript JSON, hashing and byte comparisons ran. No repository helper, test, build, archive, app or asset ran."
+  },
+  "verification": {
+    "sourceReceiptRehashes": 3,
+    "pathMetadataBindings": 472,
+    "supportBodyBindings": 27,
+    "independentRoleBodyRehashes": 37,
+    "completeTreeAssociations": 526,
+    "uniqueTreeObjects": 302,
+    "additionalAdmissionAndContinuityAssertions": 32,
+    "wholeDocumentForwardInverses": 2,
+    "wholeDocumentReverseInverses": 2,
+    "openFindings": []
+  },
+  "treeScopes": {
+    "original-root": 1,
+    "current-root": 1,
+    "original-docs": 1,
+    "current-docs": 1,
+    "original-apps": 1,
+    "current-apps": 1,
+    "incoming-root": 1,
+    "reconciled-root": 1,
+    "incoming-apps": 1,
+    "current-orchestra": 1,
+    "current-architecture": 1,
+    "original-specs": 168,
+    "current-specs": 168,
+    "original-desktop": 35,
+    "current-desktop": 35,
+    "current-skills": 75,
+    "incoming-desktop": 34
+  },
+  "treeColumns": [
+    "gitTreeSha1",
+    "immediateEntries"
+  ],
+  "treeObjects": [
+    [
+      "00911d9e774f61cda2dfdc0de51012e080f40482",
+      12
+    ],
+    [
+      "00abfffa66afebff5dd214105028bc6d539440cb",
+      9
+    ],
+    [
+      "03063c21a0532928c3f762c9cdbfd6914b97838c",
+      1
+    ],
+    [
+      "033e90036ef267ac9cb65b1462eda69fc9468b74",
+      7
+    ],
+    [
+      "03ac65f26f7df3113f837e9a735bbcd36ec62ff5",
+      12
+    ],
+    [
+      "07f9985d70611220843bdfede0f32452df05ee00",
+      1
+    ],
+    [
+      "085c66acffb783bff132df244b27d8502c8be047",
+      2
+    ],
+    [
+      "08fe70512d59454342a1d63ece8f30a38200839e",
+      7
+    ],
+    [
+      "096bcb47a054c9eedf398c5c4f1f37689e8f5f42",
+      1
+    ],
+    [
+      "09decd45cd8c0a548de6f1422c3c763fd79eb321",
+      29
+    ],
+    [
+      "0a0d3db522b0bd1eccff1b27fe4e74c0ecdde3d7",
+      1
+    ],
+    [
+      "0ae3f3b36c90ef4a0f04f8acf02a8d74e0c44e28",
+      4
+    ],
+    [
+      "0bb9f33d9f687e027f33d3eb41407482371a01e5",
+      27
+    ],
+    [
+      "0c27392ebae6d50d0ab1e0c9acc8661cead35002",
+      2
+    ],
+    [
+      "0ccc0936bdac4a8defd0a8e2e06495fe38b29952",
+      34
+    ],
+    [
+      "0cd29e28db9060e331906239c221071c81e65d23",
+      2
+    ],
+    [
+      "0cff23c204eff8385d79eb54da9300602458c9aa",
+      18
+    ],
+    [
+      "0d3005ac4051ff787b6458db0452ff217fe2d80e",
+      1
+    ],
+    [
+      "0d5c9d29852f9c4ae333276a1b8d962b92207db8",
+      3
+    ],
+    [
+      "0d92e58ea482384e1790f3a5ede99b6da21e2d6a",
+      1
+    ],
+    [
+      "0e570bf434f46fd0026003401a6f6951c97d0609",
+      1
+    ],
+    [
+      "0e9cabe04f848096f6000a2c7f9cf59c93707c47",
+      1
+    ],
+    [
+      "0f8755edfb22e5fed82b8d2fa060bed5d617f00b",
+      284
+    ],
+    [
+      "1004e6340e4bed0adc7e182419d8a5ab799dda5e",
+      12
+    ],
+    [
+      "102805f8d82c4f7c4e8697618b2000e6cd57d770",
+      5
+    ],
+    [
+      "12ff42b24d2d5a2871dd446073537171da98e1a8",
+      1
+    ],
+    [
+      "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      45
+    ],
+    [
+      "15c5805ccf33375fdb8179579e0593bba854e594",
+      1
+    ],
+    [
+      "163c1fa2ce96ea7c005314eecf24ff9ed06690f3",
+      10
+    ],
+    [
+      "170f7c81e2338f7298325af69bbaa67b9b3a3372",
+      2
+    ],
+    [
+      "18971b414328792ea10eda2326362b334056ff4d",
+      16
+    ],
+    [
+      "18d00ee24fdf4d811f2b763f11ac138ee9bd2378",
+      15
+    ],
+    [
+      "192f66e874a5cea44a13a17d63bb04bdfa32aa77",
+      16
+    ],
+    [
+      "1950f30167ce330a46df32b522da7b2cdd682f8c",
+      1
+    ],
+    [
+      "19f12e326358d22dc0eca413fecd2a4f414e0e03",
+      14
+    ],
+    [
+      "1a0d349115994a6147110f99cdf056254fba67ec",
+      1
+    ],
+    [
+      "1d73463348312f7974922ca2c19a63f3df1caea8",
+      16
+    ],
+    [
+      "1dbbf7302f79f7d3423ccd593312e7c66b567040",
+      7
+    ],
+    [
+      "1e9fe688fe0c68eaf0f52a8bc585cc19fe13bbe5",
+      1
+    ],
+    [
+      "1f6a7dfe1cec88727137dbc6d69a0afbd672643c",
+      3
+    ],
+    [
+      "205ce6a48721010a7e65f6346634bd0b39daf1fb",
+      6
+    ],
+    [
+      "20f38a96f1d7edb875c30d4a39bb8f34eb91fb3a",
+      1
+    ],
+    [
+      "21c27d9bdfa0d0fd6f99d7193c8c72095040d01a",
+      35
+    ],
+    [
+      "228261fdffe42a0f6a4460a770891d6860558298",
+      8
+    ],
+    [
+      "22a3025016b3341012beb20ee763603be41bf136",
+      9
+    ],
+    [
+      "22ad5c7a41cb5a901a440c1b8a858ec9704adf37",
+      2
+    ],
+    [
+      "2345b6b31710332d75a290702b63d197cb8d35ab",
+      1
+    ],
+    [
+      "24ba3546deff09e67a7bb5eb704f197b4b7a1c04",
+      2
+    ],
+    [
+      "251a39699438c412fb2a7a07389a13b3d3304cb6",
+      17
+    ],
+    [
+      "25f924cb679b4dafc32cefdb64b2ee13b453245b",
+      2
+    ],
+    [
+      "276a7db95b37f660c7b74f7b5f1d8dd49404578e",
+      2
+    ],
+    [
+      "28a28e54c73775bb7916c3855591b6efd205bbd7",
+      6
+    ],
+    [
+      "298d9e8eb7e759f54a1fee024574a1d1353c6145",
+      3
+    ],
+    [
+      "2a1692fb563afa484d1b704ad77178df93ab662c",
+      10
+    ],
+    [
+      "2aa11a18ee7721af5c3937248c1da5fc074bcfb8",
+      4
+    ],
+    [
+      "2bf73c2d81ea62fc17dfd99bb466e6cb5ea9e3e5",
+      20
+    ],
+    [
+      "2c9f1c9139e92307c45cd071784c487881933129",
+      3
+    ],
+    [
+      "2d5d5b7de9eae62e99d90830268dea54b01e1f82",
+      1
+    ],
+    [
+      "2db58e83e5e1742839a28957f279ad35b851b9ef",
+      14
+    ],
+    [
+      "2ed377035e12846c33e8e969b90f89b3665848d2",
+      14
+    ],
+    [
+      "34a966af877de9a230924e4dd8ed8a0b8ae39692",
+      9
+    ],
+    [
+      "35cdbb608078cdf9901565b3dcc0408b78953e57",
+      1
+    ],
+    [
+      "36f270b7fb89b0def7fee6d4bca09ee37dd6c275",
+      14
+    ],
+    [
+      "3717f442c3089ce4a029b122c502994395a9b03a",
+      6
+    ],
+    [
+      "38400d571719bad9c3878e2a476409a52ba26f01",
+      1
+    ],
+    [
+      "38ef4ba947b2ae3837f678760e7408722964f3e8",
+      1
+    ],
+    [
+      "392331e1b6a30ed03d2896f58f4e45d1135d5aa6",
+      1
+    ],
+    [
+      "3948bbeff158a44c0ce34d6b68152e27e894c4b2",
+      4
+    ],
+    [
+      "397f6a6f37da23171f71640013aa51ad2ba72907",
+      8
+    ],
+    [
+      "39850ee7fcb776c304a969311598680755aa92a8",
+      11
+    ],
+    [
+      "39d2b4e218d99c5e724d58d6c0d90c8c08171087",
+      1
+    ],
+    [
+      "3a73199285a8ed597347fbb7d2c6dea701598676",
+      1
+    ],
+    [
+      "3ae1eeeaab8c320e8351796e4bf628830d188096",
+      1
+    ],
+    [
+      "3b5c93acda847d15c35727df279c6fe93a0561d1",
+      1
+    ],
+    [
+      "3bfa718a201bc2fc967af0a7795686af59c0851b",
+      5
+    ],
+    [
+      "3cf46ea27266acfca034d456a219886d2022d029",
+      1
+    ],
+    [
+      "3db03ebe9db13322deda4d818a38b790ade21556",
+      1
+    ],
+    [
+      "3dca5515a4282a9f539f92930043bbcce6650378",
+      1
+    ],
+    [
+      "3e8c6f46e5ee2a0afab20bac74f9f304eaffbe0c",
+      1
+    ],
+    [
+      "3eb7fca432607365bc4fd618b530cad80d1c4e21",
+      25
+    ],
+    [
+      "3f62d8d6894e320ff1b73330e9feae627b9f96f8",
+      10
+    ],
+    [
+      "43658baac1d81fd07156e526ecd75b5667272b04",
+      1
+    ],
+    [
+      "4388c69704feb69e2a4fc719fb80f3d188301086",
+      1
+    ],
+    [
+      "438c0867479b81725d7e596551ad289eb9347253",
+      6
+    ],
+    [
+      "43aa24239b4dee0c533871f7963f3b8d756ac8f8",
+      63
+    ],
+    [
+      "45111e0510ea575a4f63d73b8a78be531665c5e1",
+      11
+    ],
+    [
+      "45507ba75bbbcfb202db7ed6e5d85de1c79feac3",
+      15
+    ],
+    [
+      "45b2907b747a383750c9f859f5399946251485e5",
+      1
+    ],
+    [
+      "472773b4dd7c37f3db1ff03dd5aab0f995da3f1c",
+      7
+    ],
+    [
+      "476f32afa23506f8164ab5b10c8f544fdd56ad09",
+      2
+    ],
+    [
+      "480dc3a9676af7434f6c65231039de8b8326343d",
+      5
+    ],
+    [
+      "485d0693a4568a8970be240fcba35f111007efee",
+      1
+    ],
+    [
+      "49432cb36d3c510cfc0be52cabf2b54ee5161c7b",
+      4
+    ],
+    [
+      "4ab9d7ffc5347f09174752caa825e03fe581b976",
+      7
+    ],
+    [
+      "4ac121e5707a18d11fcdcc98b834dce34b82eb3b",
+      51
+    ],
+    [
+      "4b8807e2c90f41e7c7f22fc1c8141f2b3f337051",
+      6
+    ],
+    [
+      "4c19132178628d2b409ee956f5713900859f3280",
+      42
+    ],
+    [
+      "4e7a5e2d3e0058644b0579f55c43981386925334",
+      4
+    ],
+    [
+      "4f85861f072933c58d4c812770365e5043dfc382",
+      2
+    ],
+    [
+      "5252b1691aa307826a9be4b51210c63ede44519a",
+      8
+    ],
+    [
+      "53bcdee36d0fcec332001748d3ba4a5cb227e45e",
+      1
+    ],
+    [
+      "541f8156b47bd845bdefb23c650cc6d59a7142a8",
+      52
+    ],
+    [
+      "5427b9c963b1cadfeabdb83906033ceb11b4a6a7",
+      4
+    ],
+    [
+      "5560e5460f7de752366302e29f3f7b22888bf502",
+      4
+    ],
+    [
+      "5746a4098a9eefd63ef3d205a61b9e428d687c9e",
+      8
+    ],
+    [
+      "58e7921f52b5898e419064e554772185e7679d22",
+      1
+    ],
+    [
+      "5938b259abefab9e874759e21ed29912c0f79215",
+      10
+    ],
+    [
+      "598b276bfcbc0dc92cb1d2aaff7c3cafd1ba1c0f",
+      1
+    ],
+    [
+      "599422c219d3565061be433f657ecb20104d0e67",
+      17
+    ],
+    [
+      "59ea361a280cfb7bf4dd3de312ca38816def240c",
+      1
+    ],
+    [
+      "5ab6c933ac96c7729975fbe116767703db5c9c07",
+      1
+    ],
+    [
+      "5c4800ff9257ddbac7655c0e39da6007c6762de4",
+      1
+    ],
+    [
+      "5c9f28b97a246eb59d564038093d3f498e3a90bd",
+      5
+    ],
+    [
+      "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+      12
+    ],
+    [
+      "5ce1dbe12822a652cd5d80f38ded80188c8d2761",
+      3
+    ],
+    [
+      "5d0d44b558fc621a08969d15d36160519fd60d6c",
+      1
+    ],
+    [
+      "5d8af68f8535031ea33db95528afd4f834053ed2",
+      16
+    ],
+    [
+      "5e3209c4eb4d242a4f2deb7da3ce945a08488cbc",
+      4
+    ],
+    [
+      "5e6b3fad42db00d5ed8333267d2a863e45efe24b",
+      2
+    ],
+    [
+      "5f4b9a68db805f423e8ed9590762d7e2f5d6cf9f",
+      2
+    ],
+    [
+      "5f69bb9e0be5a03b35f07b7263127e83e37195e2",
+      1
+    ],
+    [
+      "60436d020cc4a52936b6f28958f50e37d944f35c",
+      2
+    ],
+    [
+      "60e6f76ecdc8b6fe692d55f1ad70749311627d89",
+      1
+    ],
+    [
+      "610525fe525a21095a8b8094e9bfc1d89030d1b6",
+      24
+    ],
+    [
+      "614e6366fe9cda90bfd45d85f1723cd3cf2fcca5",
+      6
+    ],
+    [
+      "616538897e4136b3b22750f32ac3eb287d756185",
+      34
+    ],
+    [
+      "6403c881d3c66146487b1ba30b5d9aee57cf3db7",
+      2
+    ],
+    [
+      "641baaacd6ae3557d530d396775c50f0daeee9cc",
+      11
+    ],
+    [
+      "6466fa15796a2e5c06b2a2143609aa7ffefc74de",
+      1
+    ],
+    [
+      "64f01ca6b1616c6f043d3d834309ce24e08d558d",
+      8
+    ],
+    [
+      "665d9124999e5a93311b421919b074ecc06f41fc",
+      9
+    ],
+    [
+      "669eeb4fd05b4e280615707c166824cc0afcfb9a",
+      8
+    ],
+    [
+      "670705213d5bb5bf3e57b036e427be84306de6c7",
+      1
+    ],
+    [
+      "6752365fa4e697e0a370209263e9d0a6fc0a1a6b",
+      1
+    ],
+    [
+      "676a6e05024111e29b6a5e4c1c6e98d2e9fc0973",
+      1
+    ],
+    [
+      "678edb32d559dd9de0da43edf426fe7efdb9c2c2",
+      1
+    ],
+    [
+      "67e9df0cb99407238fb3b5a40c7b74d984c9703a",
+      5
+    ],
+    [
+      "68b1bdc0b704124a07d8554eb8f84680e691081d",
+      11
+    ],
+    [
+      "692a73c5fbdf4cc1c97dd3fe0000e440947219c4",
+      2
+    ],
+    [
+      "6989f98e030c5ff90b348e04d7533af92def48b4",
+      6
+    ],
+    [
+      "69f3e3dfbe1ca4effe18351c63f6b7ca8ff40077",
+      78
+    ],
+    [
+      "6ac3179a5bba6ebe302488719c9db0885b5227e8",
+      2
+    ],
+    [
+      "6b834ae997d4a30233f9a198f742a13512e3c264",
+      2
+    ],
+    [
+      "6c823ade5d5a4e29f12e597f4291f18c717a13cc",
+      2
+    ],
+    [
+      "6d754c241afac298b3c71851afcd29ebb982018e",
+      1
+    ],
+    [
+      "6ecbf095a7bb01721756ecd0c88adaa0c195a26a",
+      8
+    ],
+    [
+      "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      17
+    ],
+    [
+      "728d091e9077d0be038e65d7fbc6e29fc2f73c19",
+      1
+    ],
+    [
+      "733ef9645840c3011912dd3f3de744b5936a604a",
+      3
+    ],
+    [
+      "73be6ec87fa05a3a9cacc6d40b0a8756b5637481",
+      1
+    ],
+    [
+      "73d121d52c8e139178298ae99a3358a8ff04ee25",
+      2
+    ],
+    [
+      "7466390241fe824b947a4dd75b35b40379498617",
+      16
+    ],
+    [
+      "74cc54de918f1fd3affd18c6805d97e693afea17",
+      18
+    ],
+    [
+      "7509e4af5b221d287175e606ecddb52535811b21",
+      5
+    ],
+    [
+      "777d4844888b123722fd3d3c0ac044011b8cb140",
+      13
+    ],
+    [
+      "77e38b14da8d38f5e67af808a2682994fb2ee434",
+      8
+    ],
+    [
+      "7994fc670ea72ee4bf773889fc8006736b016ffd",
+      7
+    ],
+    [
+      "79d451e7e7480dff96c9c53ada6b73c8ee5ebf5c",
+      25
+    ],
+    [
+      "7a98b31e32ffde0afd39754bc2c096109443e601",
+      3
+    ],
+    [
+      "7be40356b65aeacabe2e0f6ac3ffe8d09c824268",
+      5
+    ],
+    [
+      "7c81f25c1ede0212c05992a7c852d56949c97211",
+      1
+    ],
+    [
+      "7dc13994686c5fd7ecc3ee8dd24b1084d99d9f27",
+      1
+    ],
+    [
+      "7dd09c81fbfb502622e20d19183f4fc4551838e7",
+      1
+    ],
+    [
+      "82de72ee79bf9fa45a1b0e1c214b12d8f25eb222",
+      2
+    ],
+    [
+      "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      73
+    ],
+    [
+      "84770711283889145fd3d046feaa871780badb14",
+      23
+    ],
+    [
+      "8615bb1ccee0d028a58300575b69377e0b506279",
+      12
+    ],
+    [
+      "864829157211875fd3d8a0deebdd6b1d8cbcb8ee",
+      9
+    ],
+    [
+      "8744fcc91096066362a50bc6206c4d35949fd250",
+      6
+    ],
+    [
+      "891f1fb70210fa571e5fb0a8046d37d5dee09be6",
+      10
+    ],
+    [
+      "89c41caef424294a34eed0056803fa85938c397f",
+      1
+    ],
+    [
+      "8a2db79313c3addf1a5716bdc95bb2aa6728e479",
+      9
+    ],
+    [
+      "8a38c04aa96028037f91241d75bd460f906f9a44",
+      8
+    ],
+    [
+      "8e5fe53169db6de54a38b98b61c3b169b2511017",
+      2
+    ],
+    [
+      "8e8d9bce65f7c979b954364b14f99127b2a81d60",
+      40
+    ],
+    [
+      "8edad437293d649f970e98a504d1e419e341b601",
+      3
+    ],
+    [
+      "8fa7debd78693ff16db6fe82920f1e394d43600a",
+      4
+    ],
+    [
+      "8fbae5ef08408435dc118cca344ed0d3883fb463",
+      4
+    ],
+    [
+      "90b7192e189d8a0171aff48da1dd03112d3f1d6a",
+      12
+    ],
+    [
+      "90dbde8cae696c9e4d49021ebaa16a95d85c6167",
+      18
+    ],
+    [
+      "915624368f5182b80b0efcfc90fd6e3e1a4fe1fc",
+      29
+    ],
+    [
+      "92f5af64a18e0ccbf961fd36779ab974ae9ed661",
+      13
+    ],
+    [
+      "94276f0f94d44a5cb4e8ff391aaa922a9043261c",
+      41
+    ],
+    [
+      "94369d56b3648f3e4be57e310b8ba2383915b717",
+      2
+    ],
+    [
+      "9447b4aa7acfaef137fda1632524e614f4757192",
+      1
+    ],
+    [
+      "95aa6514b7cc82a53d41c952812e93037e4478bb",
+      9
+    ],
+    [
+      "95fd4d83a32f8bf1f7c28f9424896c1c8dd2d42c",
+      1
+    ],
+    [
+      "96379d33a9e932f991a5775ddf740a2f05d608ea",
+      42
+    ],
+    [
+      "984467ae3b01f02f2926bf198f3d727555bf0806",
+      1
+    ],
+    [
+      "9971f480b5d9370bc71350ac2cf4d71306fa1bdf",
+      7
+    ],
+    [
+      "9a6dfcd94b8424e5e7b0cd07e07df9bfb1b07f4d",
+      4
+    ],
+    [
+      "9cca39a40e184708508d68174699adf29e6173cb",
+      1
+    ],
+    [
+      "9d334894531b8ac472963d4e048a46177069d955",
+      1
+    ],
+    [
+      "9d7bcfb308a2c39f78f647f93b9c70335808a999",
+      1
+    ],
+    [
+      "9dce8be96e3dbc8678bb8e12bc9a3b30009d6953",
+      5
+    ],
+    [
+      "9fbf517bf7d2e725822b75b6a507a6484ccda705",
+      8
+    ],
+    [
+      "a0d9e63522e5242a4fce5f775eddcb1a103d4268",
+      20
+    ],
+    [
+      "a13aa9c9f43a38279a46c53cedba9732b9edc0a7",
+      7
+    ],
+    [
+      "a28dffab8f5cd847835dc87a7c0652356fae4fc6",
+      8
+    ],
+    [
+      "a5738e73e63f03a669f4f223f5800641e081626c",
+      1
+    ],
+    [
+      "a628cf2a5e22901d04361dd10e833e439712ec1b",
+      15
+    ],
+    [
+      "a64a9ffd75dd33d54bd069d59d2e6b0619400b7f",
+      4
+    ],
+    [
+      "a6a85b97d9106bb2ff902964b601c3128e36d138",
+      1
+    ],
+    [
+      "a6af3b595ed0a5b4193b0c06c7a5d52875449888",
+      10
+    ],
+    [
+      "a6cfb390cb7c4ff3ae368c9461343c1521831f88",
+      1
+    ],
+    [
+      "a7f5a887a59ff5ba8aef5dee06fb3ae58b298991",
+      1
+    ],
+    [
+      "a88d1e6f53e1a997e9c7617866abe855ee87de6c",
+      10
+    ],
+    [
+      "a89e43a4fce86c33f05f91ab31a92b41482fbcc6",
+      7
+    ],
+    [
+      "a9042b44acfdcccb2e5f4d41fdc39b6257cbf262",
+      1
+    ],
+    [
+      "a91c5bc077b83af22fc37594009fb330cd612a76",
+      5
+    ],
+    [
+      "a91e97b769d508306b866c00cc0a9c227678839e",
+      2
+    ],
+    [
+      "a990ebe95b7fadb14ea818e2c2b1e4591ce4ffbd",
+      1
+    ],
+    [
+      "a99f2d55254e6564e508f81c2156b114b34a7d96",
+      9
+    ],
+    [
+      "a9c372ffe90e289a42f1873e987cfd8a6d010016",
+      2
+    ],
+    [
+      "a9c7b89823603f0ed1cbd6fd7013046e6c212155",
+      1
+    ],
+    [
+      "acd72e839898389bef03e557970e03915d6f0892",
+      31
+    ],
+    [
+      "ad68639487c7979ec923966f1d907a09a56ab78d",
+      7
+    ],
+    [
+      "ada71a5d08a17bf4292b2486c3be6d2f44c6b38a",
+      1
+    ],
+    [
+      "ae9b9bd547defd04d5ebb9c2f546d63814d35c67",
+      16
+    ],
+    [
+      "af0ac3f525616975f0449b5525965dd57ef1ccae",
+      1
+    ],
+    [
+      "afa95d99c8b70a616b1813a5d76797355edb534b",
+      1
+    ],
+    [
+      "b0d6b269a2286052eeee2a63d986360733964d00",
+      6
+    ],
+    [
+      "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+      45
+    ],
+    [
+      "b1be5582235b7834911aea18b9c4f5689c6c80ff",
+      16
+    ],
+    [
+      "b217893098aa6d44a9153b101904377bd7747b76",
+      29
+    ],
+    [
+      "b2cb8e83239e083803947d075f0ff05014332efc",
+      4
+    ],
+    [
+      "b3aca29d3a570dfd6eae22a0dcf9e5eab8dc9ba7",
+      6
+    ],
+    [
+      "b4410637248dbafaf7d670f48011effb56302fa1",
+      45
+    ],
+    [
+      "b577aa3077d128e13f678e36e7b6c5bb1b8dec4c",
+      19
+    ],
+    [
+      "b61e5712a37341c644661fb845241583351f0277",
+      1
+    ],
+    [
+      "b6b9b00fb91f7c515f0f14412a6d9f2e569b2b1b",
+      12
+    ],
+    [
+      "b8044fa733c9a248ae8b6f7c36b950b7bebf809f",
+      2
+    ],
+    [
+      "b9e56ef3f58789e4925241fe15a6ede6c4bc68b0",
+      12
+    ],
+    [
+      "b9f0e6efacdcf057c7b40c27fc69fff90d163b04",
+      4
+    ],
+    [
+      "ba89236a224e7b138eb65cad3b0c011fa294580d",
+      1
+    ],
+    [
+      "be786fde2d8f79412da54a4a6b84bbd4a4837411",
+      3
+    ],
+    [
+      "bf278ab58154f5bee2d1015d40efbecdc691a201",
+      1
+    ],
+    [
+      "bf5688601b1a537038929125be06792821567608",
+      1
+    ],
+    [
+      "bf6aa2301728925c3473a7afca32009af6309066",
+      1
+    ],
+    [
+      "c066274d845523992d6bee96bc1b15705c8ccb27",
+      1
+    ],
+    [
+      "c2cc5ee3a1b1e91aeab56a078215e2026fa7e2e0",
+      1
+    ],
+    [
+      "c37b1953703d9098304a0a62aadba6ec1d46b707",
+      1
+    ],
+    [
+      "c459c56bd57a7b40e24b62528f442e9e11406775",
+      1
+    ],
+    [
+      "c47d161dc354e6221a90bcb42782f52b739b0d43",
+      1
+    ],
+    [
+      "c50da2dae8bcc1a09634440ce8c581ddc502b97a",
+      1
+    ],
+    [
+      "c6d8763cfc60d9dcd07443f31d1ab1c996f40b9d",
+      9
+    ],
+    [
+      "c8d1f9e657bbaa5dbc68cb93725045a78ef9c530",
+      9
+    ],
+    [
+      "cbd7f6fd14c75e1aad3eb302d9ad2ad0cad61455",
+      13
+    ],
+    [
+      "cc2e75333b4309d7a213e32d58894781227fd8ca",
+      1
+    ],
+    [
+      "cd93bd04543602fa3b3d8d5ebf02ed22aa587c1b",
+      7
+    ],
+    [
+      "cdc18691a2c5ba3fea9a18ae07e59bd06b8819d3",
+      9
+    ],
+    [
+      "ce3806bf4ac93c7f35416b77cc482993733a1567",
+      6
+    ],
+    [
+      "cf230dde1ee6bea0f9ed05fb7e6ed2773f49df35",
+      1
+    ],
+    [
+      "cf5b1608290fda63ce4c94b65e034740b35ba07b",
+      4
+    ],
+    [
+      "cfb3db72173f5890c49aea686d43dbd2642c13f0",
+      16
+    ],
+    [
+      "d0c5610233b85899ddb239bba58a6a7249b27eb7",
+      1
+    ],
+    [
+      "d235e82550100fd421f798e8fc9b81996aaee510",
+      11
+    ],
+    [
+      "d2b359c00aa4556aa492095ab8a65ee3abfbdb69",
+      3
+    ],
+    [
+      "d453ac989122da396991940e0a48833cc1bcdbb5",
+      4
+    ],
+    [
+      "d45e457c62f138efebe1b77ec0b4d5923e40032b",
+      6
+    ],
+    [
+      "d4b4d387b4b144c8932d2feaf3db0e280e21321c",
+      13
+    ],
+    [
+      "d519228dba779ccb5d6cda4674acb72a861fd16b",
+      1
+    ],
+    [
+      "d6fcf6160ef034f6ba081652d2bf86de40e9ad2d",
+      9
+    ],
+    [
+      "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+      45
+    ],
+    [
+      "d7faadb0b4086c049f62beca5e3b89dbc69fafbf",
+      27
+    ],
+    [
+      "d8209bad74410e4616ed8c8e272852a63ef37daa",
+      284
+    ],
+    [
+      "d8cf7f374b5f23c582e3974f40153564c9728d9d",
+      1
+    ],
+    [
+      "d95412187e57067c8020dde9e769f5a784bbcf89",
+      78
+    ],
+    [
+      "daa1a163bc79b8f0914e1849b0e9e952a40c57a8",
+      499
+    ],
+    [
+      "db1a9d1374215f2f24310440190d9b336d44e202",
+      23
+    ],
+    [
+      "dbd561bab902bff2a659d0d99b187ef5f16186e1",
+      6
+    ],
+    [
+      "dd37a1fb04d49813a3a4aa9e55b34b7668a195a9",
+      19
+    ],
+    [
+      "dddfb8fb4c7dfd617c2d5a4bc85f85c06b9a2b88",
+      1
+    ],
+    [
+      "df6f5b01f9e82293915bae5574eeff0fb604a524",
+      2
+    ],
+    [
+      "e020748482334f6f639a2e430407d4209bd54a16",
+      8
+    ],
+    [
+      "e273d667df9547061730e3d561343497e8581c70",
+      2
+    ],
+    [
+      "e351e1bad8670f53be40ef0051a7f7d9dbf0d413",
+      1
+    ],
+    [
+      "e612d211a74e3c1dc3ecb7823d2561d4bad0d1d3",
+      1
+    ],
+    [
+      "e635eb666c5366f1aead1a92c79537d6aeaa5dfb",
+      1
+    ],
+    [
+      "e82692fc8e345f35d7a2f25c6e13cfe986a8ea1f",
+      1
+    ],
+    [
+      "e94e356cc0b15607f3025b3f3c42fe57326a2ed7",
+      39
+    ],
+    [
+      "eb2d3282564fe683d3378a577514c665812ef423",
+      37
+    ],
+    [
+      "eb6cb24851ed51011bc7c23b8d36f4f0700d9636",
+      22
+    ],
+    [
+      "ed09698b2fd2d7cc923dc3a753c79a110b42d314",
+      16
+    ],
+    [
+      "ed11699502fc6d529b80c5ca43c2d7dcf9032447",
+      1
+    ],
+    [
+      "ed2657d791dade6866b5197a7532015b870b07a1",
+      8
+    ],
+    [
+      "ee4a359e0a75e024d15b806f50be5327b8ceb7b8",
+      32
+    ],
+    [
+      "f03afad77cc2b706eb9eb31e8de291afce9d0c3d",
+      4
+    ],
+    [
+      "f05c60bfc89fa8b1a106ac1fa399a5e386bfc7de",
+      1
+    ],
+    [
+      "f092c7193ed94e6586a60117511248373f05bde0",
+      1
+    ],
+    [
+      "f0accb7878abe58d32c1a39ac79475cf410c7fbe",
+      8
+    ],
+    [
+      "f0f175481032d6ec9251d78a54e0de6e2484ccc9",
+      1
+    ],
+    [
+      "f0f91dda71c8d07083fb76a42d691fa9dd64d3c2",
+      8
+    ],
+    [
+      "f36273864e7ad697553769cc0747fd813339523e",
+      1
+    ],
+    [
+      "f53fbc3c238a787be0dc04e9cd548b6f5463e67c",
+      5
+    ],
+    [
+      "f6509dd6c12b1add20169df8ad14cdc5f1f80d58",
+      4
+    ],
+    [
+      "f682d387e1eafb475019b7fb287aa95fbc616140",
+      1
+    ],
+    [
+      "f8bf5869f6c9e621f88b855d1d2066a061afcfe3",
+      1
+    ],
+    [
+      "fb07b4e2c85c29cd09037f78eff72c4e878ceb37",
+      22
+    ],
+    [
+      "fd23fbbc519ce8d2db247aa1e265b10e30163eae",
+      2
+    ],
+    [
+      "fe5c9aacee0e4ec612f414c0e6a66f81eab1ad86",
+      9
+    ],
+    [
+      "ffb8008a196605cf067a3fa81617288940a9aafa",
+      15
+    ]
+  ],
+  "pathColumns": [
+    "path",
+    "originalBlob",
+    "currentBlob",
+    "originalMode",
+    "currentMode",
+    "originalBytes",
+    "currentBytes",
+    "role",
+    "sourceReceipt",
+    "retention"
+  ],
+  "paths": [
+    [
+      "docs/specs/atlas-2/CONTRACTS.md",
+      "677ec94e97c5fb922f71b0eb5e88f39adc555e48",
+      "677ec94e97c5fb922f71b0eb5e88f39adc555e48",
+      "100644",
+      "100644",
+      16623,
+      16623,
+      "historical Atlas execution contract",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/PLAN.md",
+      "f7f01d912504f380520641d5c959d360f3d4c30a",
+      "f7f01d912504f380520641d5c959d360f3d4c30a",
+      "100644",
+      "100644",
+      72430,
+      72430,
+      "Atlas product and execution design",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/README.md",
+      "a8424036d91f45faa8468ea481264420bc69403a",
+      "a8424036d91f45faa8468ea481264420bc69403a",
+      "100644",
+      "100644",
+      2085,
+      2085,
+      "Atlas specification index",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/REVIEW.md",
+      "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+      "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+      "100644",
+      "100644",
+      23900,
+      23900,
+      "adversarial planning review",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/acceptance.json",
+      "41dad1a5545d5fe685d2d580e56efbc89756801e",
+      "41dad1a5545d5fe685d2d580e56efbc89756801e",
+      "100644",
+      "100644",
+      63331,
+      63331,
+      "structured Atlas acceptance registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/ASTRA-DESKTOP-CONTINUATION.md",
+      "a0fe11314b6255799d3d5e6e8bddb50ec6a9998e",
+      "a0fe11314b6255799d3d5e6e8bddb50ec6a9998e",
+      "100644",
+      "100644",
+      13802,
+      13802,
+      "historical desktop continuation handoff",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/BASE.md",
+      "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+      "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+      "100644",
+      "100644",
+      51144,
+      51144,
+      "source-bound BASE acceptance record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/CURRENT.md",
+      "185412d2125c05c242540b2f7cb483296e76ec1f",
+      "b38ba51fc1e000556a690da9096d90bffdf68254",
+      "100644",
+      "100644",
+      32724,
+      34584,
+      "current-at-P357 Atlas history navigation",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/DELIVERY-CANDIDATE.md",
+      "21e08e8513b7aadbaa646d56366ff1caf0503ecb",
+      "21e08e8513b7aadbaa646d56366ff1caf0503ecb",
+      "100644",
+      "100644",
+      4143,
+      4143,
+      "historical evaluation delivery freeze",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/HANDOFF-ASTRA-DESKTOP.md",
+      "45976072d054353943d4759409dd60d7135e9585",
+      "45976072d054353943d4759409dd60d7135e9585",
+      "100644",
+      "100644",
+      9238,
+      9238,
+      "superseded desktop handoff",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/MAP-CANVAS.md",
+      "d9ee08db49f055c188d51d2fa5faa4cd751cb977",
+      "d9ee08db49f055c188d51d2fa5faa4cd751cb977",
+      "100644",
+      "100644",
+      12947,
+      12947,
+      "scoped map canvas qualification history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/MAP-COLD-REVIEW-1923.md",
+      "5e3c47e600920cbb83166a43e63ff37f6f2ee76c",
+      "5e3c47e600920cbb83166a43e63ff37f6f2ee76c",
+      "100644",
+      "100644",
+      1803,
+      1803,
+      "post-merge map review",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/MAP-REFINEMENT.md",
+      "ab7a3988d6cc89c50066b81fcbdae792bf92f029",
+      "ab7a3988d6cc89c50066b81fcbdae792bf92f029",
+      "100644",
+      "100644",
+      11474,
+      11474,
+      "superseded map refinement record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/MIGRATION.md",
+      "04bc697f019a86798d666c382916a73aec7701fe",
+      "04bc697f019a86798d666c382916a73aec7701fe",
+      "100644",
+      "100644",
+      19032,
+      19032,
+      "migration and consumer inventory",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+      "014f9d2bea81d6e1f475a6e2d9ff6a4088ca5e0f",
+      "944c02a6be4fcf1a94ffe2a40dc6314269181fbc",
+      "100644",
+      "100644",
+      16449,
+      21775,
+      "native evaluation campaign history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/OWNER-VISUAL-ACCEPTANCE-2026-12-05.md",
+      "34ef47fccef33e86818f5ac565451e2c2282c6a5",
+      "34ef47fccef33e86818f5ac565451e2c2282c6a5",
+      "100644",
+      "100644",
+      3196,
+      3196,
+      "dated visual acceptance record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/RECUPERACAO-K11K11-2026-12-05.md",
+      "551bec027003a0fcc488a4a83fd65e8ff818ca0b",
+      "551bec027003a0fcc488a4a83fd65e8ff818ca0b",
+      "100644",
+      "100644",
+      13646,
+      13646,
+      "recovered session continuity record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/RESUME.md",
+      "951671f052a1b251ef0c59b36faa2fdcee77e27c",
+      "951671f052a1b251ef0c59b36faa2fdcee77e27c",
+      "100644",
+      "100644",
+      117787,
+      117787,
+      "historical technical campaign continuation",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-AGENT-FIXES.md",
+      "49fd2e374e9dae277f8289aa492bae2ac8ec5ff8",
+      "49fd2e374e9dae277f8289aa492bae2ac8ec5ff8",
+      "100644",
+      "100644",
+      17295,
+      17295,
+      "scoped UX finding remediation history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-AGENT-REVIEW.md",
+      "800bbe882d410bcfaf3828930925f47895dc3c17",
+      "800bbe882d410bcfaf3828930925f47895dc3c17",
+      "100644",
+      "100644",
+      10915,
+      10915,
+      "dated static agent review",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-ASSISTIVE-LIVE.md",
+      "4727cb714bdc186be0a5907201674fe57128ccd5",
+      "4727cb714bdc186be0a5907201674fe57128ccd5",
+      "100644",
+      "100644",
+      75815,
+      75815,
+      "historical assistive runtime evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-CLOSEOUT.md",
+      "f31dbf81fa302af62781c447ab99e6f5077542b1",
+      "f31dbf81fa302af62781c447ab99e6f5077542b1",
+      "100644",
+      "100644",
+      12707,
+      12707,
+      "scoped UX technical closeout",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-COHERENCE-CONTINUATION.md",
+      "8dddcf7be568618e5bb9ce413ae7a0273c0863cb",
+      "8dddcf7be568618e5bb9ce413ae7a0273c0863cb",
+      "100644",
+      "100644",
+      23859,
+      23859,
+      "UX coherence continuation and regression history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-DESIGN-DEPTH.md",
+      "6413386935acfb2c0a562ec4c25b0c2e12473267",
+      "6413386935acfb2c0a562ec4c25b0c2e12473267",
+      "100644",
+      "100644",
+      24536,
+      24536,
+      "design proposal with later implementation pointer",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-DESIGN-DIRECTION.md",
+      "d91d069e179461db5a08aa84e22ad9c857f16848",
+      "d91d069e179461db5a08aa84e22ad9c857f16848",
+      "100644",
+      "100644",
+      12485,
+      12485,
+      "historical redesign proposal",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-EVIDENCE-ACTION.md",
+      "31e9cc6fa23c22a6d4f7a55f830e255f31900fe3",
+      "31e9cc6fa23c22a6d4f7a55f830e255f31900fe3",
+      "100644",
+      "100644",
+      17725,
+      17725,
+      "evidence-to-action increment record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-EXECUTION-CONTINUITY.md",
+      "ccd0a052ef908c75b1a2b2937ba2ba7ad4ffcb3b",
+      "ccd0a052ef908c75b1a2b2937ba2ba7ad4ffcb3b",
+      "100644",
+      "100644",
+      25534,
+      25534,
+      "functional UX continuation evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-EXPERIENCE-IMPLEMENTATION.md",
+      "2a1b5a72caec81bcada3ea5d752db009d1dfccb7",
+      "2a1b5a72caec81bcada3ea5d752db009d1dfccb7",
+      "100644",
+      "100644",
+      20390,
+      20390,
+      "scoped experience implementation receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-FIND.md",
+      "ece2bbebdcb73d07f4f6d71f62e954ba45190ff9",
+      "ece2bbebdcb73d07f4f6d71f62e954ba45190ff9",
+      "100644",
+      "100644",
+      43158,
+      43158,
+      "dated findability exercise history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-FIND.preparation-r31.md",
+      "223aa12b92cf4868b187d416d5f1a766f488f66f",
+      "223aa12b92cf4868b187d416d5f1a766f488f66f",
+      "100644",
+      "100644",
+      11038,
+      11038,
+      "technical findability preparation receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-FIND.sessions.template.json",
+      "5b67c356a44f9af5de9b57cf7a963bfbbfd5a2c0",
+      "5b67c356a44f9af5de9b57cf7a963bfbbfd5a2c0",
+      "100644",
+      "100644",
+      23077,
+      23077,
+      "unstarted findability session template",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-FIRST-USE.md",
+      "a9cff87088e1339c00ee716207ff3434d6119a3c",
+      "a9cff87088e1339c00ee716207ff3434d6119a3c",
+      "100644",
+      "100644",
+      84213,
+      84213,
+      "static first-use review and proposed journeys",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-IMPLEMENTATION.md",
+      "d8b492f32fc6e46263995846ea3633ffbfd2959b",
+      "d8b492f32fc6e46263995846ea3633ffbfd2959b",
+      "100644",
+      "100644",
+      12937,
+      12937,
+      "historical UX technical checkpoint",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-KNOWLEDGE-LIVE.md",
+      "dc822ce911949ffc3426d18bee6c169ab8bb274b",
+      "dc822ce911949ffc3426d18bee6c169ab8bb274b",
+      "100644",
+      "100644",
+      86796,
+      86796,
+      "historical knowledge exercise coordination and receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-NAVIGATION-PLAN.md",
+      "6625a434cac0394a1113ff51f603309e0c9077d6",
+      "6625a434cac0394a1113ff51f603309e0c9077d6",
+      "100644",
+      "100644",
+      13770,
+      13770,
+      "navigation plan with implementation update",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-NAVIGATION-STUDY.md",
+      "b16485c66ad700a04179c7a6fca4a875c24fe471",
+      "b16485c66ad700a04179c7a6fca4a875c24fe471",
+      "100644",
+      "100644",
+      37103,
+      37103,
+      "source and capture navigation study",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-OWNERSHIP-FILES.md",
+      "a849a40058dde879dbe7074aeeaee1fb52a856a1",
+      "a849a40058dde879dbe7074aeeaee1fb52a856a1",
+      "100644",
+      "100644",
+      19212,
+      19212,
+      "native file/result journey history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-USABILITY-FOLLOWUP.md",
+      "65cb008ea50c5af2a9668b0a2604f84f6e2ca75f",
+      "65cb008ea50c5af2a9668b0a2604f84f6e2ca75f",
+      "100644",
+      "100644",
+      11448,
+      11448,
+      "scoped usability refinement record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-USABILITY-LIVE.md",
+      "fd4d40ab0c31e4c281a250398337a23e9a3f4f91",
+      "fd4d40ab0c31e4c281a250398337a23e9a3f4f91",
+      "100644",
+      "100644",
+      21045,
+      21045,
+      "dated agent usability exercise",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/UX-VISUAL-SPEC.md",
+      "f74d89c4bccd1701036e3bd143f27f15b83bf4a9",
+      "f74d89c4bccd1701036e3bd143f27f15b83bf4a9",
+      "100644",
+      "100644",
+      19642,
+      19642,
+      "visual specification with later source update",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/base-status.json",
+      "cbb2a3dd7c6ed2acb68500ac132efc6828170d72",
+      "cbb2a3dd7c6ed2acb68500ac132efc6828170d72",
+      "100644",
+      "100644",
+      66758,
+      66758,
+      "structured historical BASE receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/campaign-status.json",
+      "4bf07eb5b6eab17c65584e868c28188538441490",
+      "4bf07eb5b6eab17c65584e868c28188538441490",
+      "100644",
+      "100644",
+      98749,
+      98749,
+      "historical campaign progress registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/change-intent.json",
+      "9345a04fb36497667f081ca659755dea043907ac",
+      "9345a04fb36497667f081ca659755dea043907ac",
+      "100644",
+      "100644",
+      10187,
+      10187,
+      "structured campaign intent",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "507a9687d700fe9dc7bf332ea556113011c6afa7",
+      "507a9687d700fe9dc7bf332ea556113011c6afa7",
+      "100644",
+      "100644",
+      40371,
+      40371,
+      "change-intent work-package registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "b53ba4c5d2992fd54735ed04488fae6ab0932f4d",
+      "b53ba4c5d2992fd54735ed04488fae6ab0932f4d",
+      "100644",
+      "100644",
+      69540,
+      69540,
+      "exploration work-package and proof registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "05dbd5c93dc2c3809f6c2edc7c41346172928d20",
+      "05dbd5c93dc2c3809f6c2edc7c41346172928d20",
+      "100644",
+      "100644",
+      45386,
+      45386,
+      "impact work-package and proof registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "96b0ead19058c7cc4c2cf9b7ede75766840f93ff",
+      "96b0ead19058c7cc4c2cf9b7ede75766840f93ff",
+      "100644",
+      "100644",
+      262782,
+      262782,
+      "integration work-package and migration registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "7d174fe3bf6b4b4b27babdb948f1d06d973f88e1",
+      "7d174fe3bf6b4b4b27babdb948f1d06d973f88e1",
+      "100644",
+      "100644",
+      162362,
+      162362,
+      "knowledge work-package and consumer-proof registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/atlas-2/execution/work-packages/product.json",
+      "185cddab533a2ce4f7b71d34fb0b0efc99281179",
+      "185cddab533a2ce4f7b71d34fb0b0efc99281179",
+      "100644",
+      "100644",
+      295961,
+      295961,
+      "product work-package and continuation registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/README.md",
+      "671805a5610561123a0348ae9740ae490ae36ef3",
+      "671805a5610561123a0348ae9740ae490ae36ef3",
+      "100644",
+      "100644",
+      30131,
+      30131,
+      "Backend specialist architecture proposal",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/acceptance.md",
+      "e6be7b62cd05072c68ac19a33c68fe30ebe8db1e",
+      "e6be7b62cd05072c68ac19a33c68fe30ebe8db1e",
+      "100644",
+      "100644",
+      37514,
+      37514,
+      "dated Backend acceptance record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/atlas-memory-contract.md",
+      "fe5887a00017adbf3a13403cfb54be76a0e1ac6c",
+      "fe5887a00017adbf3a13403cfb54be76a0e1ac6c",
+      "100644",
+      "100644",
+      13138,
+      13138,
+      "Atlas memory consumer contract reference",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/atlas.md",
+      "535dff82481fe4ff8e8e8e299488c17ed745f315",
+      "535dff82481fe4ff8e8e8e299488c17ed745f315",
+      "100644",
+      "100644",
+      30092,
+      30092,
+      "proposed shared Atlas foundation contract",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/backend-toolbox.md",
+      "3c36d74b871551425836ca8730c3924f17b53c27",
+      "3c36d74b871551425836ca8730c3924f17b53c27",
+      "100644",
+      "100644",
+      13855,
+      13855,
+      "researched candidate toolbox",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/capabilities.md",
+      "617094b9827717012e7f917ca3c3537fe8d66259",
+      "617094b9827717012e7f917ca3c3537fe8d66259",
+      "100644",
+      "100644",
+      42071,
+      42071,
+      "specialist capability construction plan",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/cassandra-build.md",
+      "5cbdd9c0bea06faaef884184f14cf089fa91445f",
+      "5cbdd9c0bea06faaef884184f14cf089fa91445f",
+      "100644",
+      "100644",
+      29188,
+      29188,
+      "source-bound specialist build history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/charter-draft.md",
+      "4e8508976c78654e78e51bb43446108493acbd1a",
+      "4e8508976c78654e78e51bb43446108493acbd1a",
+      "100644",
+      "100644",
+      17716,
+      17716,
+      "unadopted specialist prompt draft",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/contracts/README.md",
+      "34b1445ce4847932fb1080fe3d87e045df121a64",
+      "34b1445ce4847932fb1080fe3d87e045df121a64",
+      "100644",
+      "100644",
+      24132,
+      24132,
+      "historical frozen Phase-1 contract index",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/contracts/f1-f2-host.md",
+      "2bc165329c9b3cef8a7500a72376b401b1c412bb",
+      "2bc165329c9b3cef8a7500a72376b401b1c412bb",
+      "100644",
+      "100644",
+      31603,
+      31603,
+      "draft host interface contract",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/contracts/f3-atlas.md",
+      "70e01da71bd329573adba05fce3188e29c04e802",
+      "70e01da71bd329573adba05fce3188e29c04e802",
+      "100644",
+      "100644",
+      30239,
+      30239,
+      "draft Atlas host/provider contract",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/contracts/f4-work-result.md",
+      "914c23b19198a2883b53305ebaaee708f3283dda",
+      "914c23b19198a2883b53305ebaaee708f3283dda",
+      "100644",
+      "100644",
+      31065,
+      31065,
+      "draft work-result and tool-envelope contract",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/contracts/f5-f6-toolkit-skills.md",
+      "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+      "91eb7c52b655e55aaa40f3ee4236830f72927a3a",
+      "100644",
+      "100644",
+      67665,
+      67665,
+      "toolkit and skills target contract history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/delivery-plan.md",
+      "dbaf928efe77e757d112ac21aa5d0500df576a34",
+      "dbaf928efe77e757d112ac21aa5d0500df576a34",
+      "100644",
+      "100644",
+      8288,
+      8288,
+      "historical milestone delivery plan",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/execution-plan.md",
+      "ce5cf964b4592d8efbd70cd9084de92afe6f0a55",
+      "ce5cf964b4592d8efbd70cd9084de92afe6f0a55",
+      "100644",
+      "100644",
+      18895,
+      18895,
+      "historical frozen execution plan",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/integration-flow.md",
+      "eea511a5eaf3cd62a0a3dff8db2b7951cc3be8cb",
+      "eea511a5eaf3cd62a0a3dff8db2b7951cc3be8cb",
+      "100644",
+      "100644",
+      7268,
+      7268,
+      "proposed specialist integration flow",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/owned-tools.md",
+      "98687548f554ae54c8366eac41d897cf63294558",
+      "98687548f554ae54c8366eac41d897cf63294558",
+      "100644",
+      "100644",
+      19697,
+      19697,
+      "proposed owned-tool contracts",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/session-handoff.md",
+      "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+      "1c46a3493de2762c4fdb37fb2d05cfcc60f55670",
+      "100644",
+      "100644",
+      10950,
+      10950,
+      "historical Backend handoff with latest pointer",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/session-resume-2026-10-08.md",
+      "d9922d8a6af0ebcd2b330f4f97af180172b83bde",
+      "d9922d8a6af0ebcd2b330f4f97af180172b83bde",
+      "100644",
+      "100644",
+      17834,
+      17834,
+      "resumption snapshot with later landing update",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/session-state-2026-10-08.md",
+      "e3eb799c9cc4d1d74bdd59ebb233e7573c966ede",
+      "e3eb799c9cc4d1d74bdd59ebb233e7573c966ede",
+      "100644",
+      "100644",
+      16524,
+      16524,
+      "explicitly superseded session state",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/skill-catalog.md",
+      "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+      "1cf2c45efc0c1b9632fbea01b93084bf119b2233",
+      "100644",
+      "100644",
+      16299,
+      16299,
+      "proposed specialist skill catalog",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/skill-matrix.md",
+      "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+      "e633c3d174bbd969b7c8ea076a5025fca7f8e560",
+      "100644",
+      "100644",
+      18902,
+      18902,
+      "proposed skill/profile matrix",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/technical-depth.md",
+      "95c14d4c35b79f9c46d63ea848866fda0e900910",
+      "95c14d4c35b79f9c46d63ea848866fda0e900910",
+      "100644",
+      "100644",
+      28037,
+      28037,
+      "source-backed technical design reference",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/tool-distribution.md",
+      "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+      "2ad7a204e74d660fdc6ea727d1a51d54e79ad1ef",
+      "100644",
+      "100644",
+      9792,
+      9792,
+      "dated tool selection policy",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/backend-specialist/toolkit-floors.md",
+      "5159aba1bf0035727fe1ba673070db2bd6fc41a4",
+      "5159aba1bf0035727fe1ba673070db2bd6fc41a4",
+      "100644",
+      "100644",
+      7632,
+      7632,
+      "static artifact compatibility-floor receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/README.md",
+      "d445b7a2e68b656ae8569f153f6b7eede4e97cde",
+      "d445b7a2e68b656ae8569f153f6b7eede4e97cde",
+      "100644",
+      "100644",
+      18049,
+      18049,
+      "lead research/proposal index with partial build update",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/integrations.md",
+      "3609c14c412efcec1c67fceea4768571615db633",
+      "3609c14c412efcec1c67fceea4768571615db633",
+      "100644",
+      "100644",
+      6846,
+      6846,
+      "proposed orchestration integration map",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/merge-queue-spike.md",
+      "40c4dbc74cce356de9b51c0ff3ec85190556ae6d",
+      "40c4dbc74cce356de9b51c0ff3ec85190556ae6d",
+      "100644",
+      "100644",
+      6183,
+      6183,
+      "historical isolated merge-queue spike receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/merge-queue.md",
+      "e7ab73aded7b35f457f4cf853bf9729ed7e232ef",
+      "e7ab73aded7b35f457f4cf853bf9729ed7e232ef",
+      "100644",
+      "100644",
+      69067,
+      69067,
+      "merge-queue design and decision record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/owner-evidence.md",
+      "5b9cbf7360a2cda2ec5222c84a39f9725bee60db",
+      "5b9cbf7360a2cda2ec5222c84a39f9725bee60db",
+      "100644",
+      "100644",
+      6824,
+      6824,
+      "curated owner-feedback source record",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/owner-voice.md",
+      "539c8572a8c4ecb57eea780ec9000a608001c311",
+      "539c8572a8c4ecb57eea780ec9000a608001c311",
+      "100644",
+      "100644",
+      8247,
+      8247,
+      "proposed owner-facing communication policy",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/SKILL.md",
+      "92677c8dabec44dc5319d97d4a398e4db288a08e",
+      "92677c8dabec44dc5319d97d4a398e4db288a08e",
+      "100644",
+      "100644",
+      2039,
+      2039,
+      "draft lead playbook entry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/dispatch/SKILL.md",
+      "dfc1b07964548b7502929b23592b8931a775284a",
+      "dfc1b07964548b7502929b23592b8931a775284a",
+      "100644",
+      "100644",
+      4634,
+      4634,
+      "draft dispatch playbook",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/intake/SKILL.md",
+      "194aeb2c91bfa7991825e4c7851e825ffe5cd8f0",
+      "194aeb2c91bfa7991825e4c7851e825ffe5cd8f0",
+      "100644",
+      "100644",
+      2467,
+      2467,
+      "draft intake playbook",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/land/SKILL.md",
+      "9bed074fb38a94d89b122b4861446551f5838178",
+      "9bed074fb38a94d89b122b4861446551f5838178",
+      "100644",
+      "100644",
+      4405,
+      4405,
+      "draft landing playbook",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/report/SKILL.md",
+      "8e9e8d036f3c8c4bd66a60967367dfa8159e1358",
+      "8e9e8d036f3c8c4bd66a60967367dfa8159e1358",
+      "100644",
+      "100644",
+      3441,
+      3441,
+      "draft reporting playbook",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/report/goldens.md",
+      "27f7f8133412e1c6ad58c9f97a2f5c0c1c1e2c57",
+      "27f7f8133412e1c6ad58c9f97a2f5c0c1c1e2c57",
+      "100644",
+      "100644",
+      5792,
+      5792,
+      "reporting playbook golden examples",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/playbooks/maestro-lead/track/SKILL.md",
+      "b012ee9113feb7fad843b72373ab7d7697e694c8",
+      "b012ee9113feb7fad843b72373ab7d7697e694c8",
+      "100644",
+      "100644",
+      5857,
+      5857,
+      "draft tracking playbook",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/01-prompt-anatomy.md",
+      "7a10c881459d420eea11fc1b7ad064b3d02b81cc",
+      "7a10c881459d420eea11fc1b7ad064b3d02b81cc",
+      "100644",
+      "100644",
+      33782,
+      33782,
+      "dated internal prompt anatomy research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/02-playbooks-arsenal.md",
+      "93501b7e1abf008aa91ed89e23cbdfe85d131ccc",
+      "93501b7e1abf008aa91ed89e23cbdfe85d131ccc",
+      "100644",
+      "100644",
+      33854,
+      33854,
+      "dated playbook and arsenal inventory",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/03-board-dispatch.md",
+      "fe22538e4ec71cea100823a88804dbc6195b8971",
+      "fe22538e4ec71cea100823a88804dbc6195b8971",
+      "100644",
+      "100644",
+      23918,
+      23918,
+      "dated board/dispatch source study",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/04-owner-techlead-prior-art.md",
+      "ee0fa3d0daed6485e68a5cf9ec1b0adad73ca3db",
+      "ee0fa3d0daed6485e68a5cf9ec1b0adad73ca3db",
+      "100644",
+      "100644",
+      43376,
+      43376,
+      "dated owner/technical-lead prior-art study",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/05-production-orchestrators.md",
+      "b02737ba4d8ebc7741b43aba625d53f4bcd7fc89",
+      "b02737ba4d8ebc7741b43aba625d53f4bcd7fc89",
+      "100644",
+      "100644",
+      37602,
+      37602,
+      "dated external orchestrator research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/06-multi-agent-frameworks.md",
+      "1bae4ad6f89cd809a41d8f6992f0b8cdf4fc2751",
+      "1bae4ad6f89cd809a41d8f6992f0b8cdf4fc2751",
+      "100644",
+      "100644",
+      21565,
+      21565,
+      "dated framework and paper comparison",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/07-agents-on-pm-tools.md",
+      "795594467ad7a5760631722a2458addacb4b21b8",
+      "795594467ad7a5760631722a2458addacb4b21b8",
+      "100644",
+      "100644",
+      24159,
+      24159,
+      "dated project-management agent research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/08-lead-craft.md",
+      "68ef4307f4f6b0fe67ccc91c12aee2ee1c175300",
+      "68ef4307f4f6b0fe67ccc91c12aee2ee1c175300",
+      "100644",
+      "100644",
+      38752,
+      38752,
+      "lead craft design research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/09-orchestration-skills.md",
+      "b2be47a93bfd94705b869d71ba29f530a420e775",
+      "b2be47a93bfd94705b869d71ba29f530a420e775",
+      "100644",
+      "100644",
+      22591,
+      22591,
+      "dated published skill research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/10-frameworks-build-vs-adopt.md",
+      "5302165f38112fcd33d936bc4916f3ef26056a30",
+      "5302165f38112fcd33d936bc4916f3ef26056a30",
+      "100644",
+      "100644",
+      26044,
+      26044,
+      "framework build/adopt decision research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/11-owner-communication.md",
+      "57445d8703e31e99acf11a5afdd39fb172c34adf",
+      "57445d8703e31e99acf11a5afdd39fb172c34adf",
+      "100644",
+      "100644",
+      18488,
+      18488,
+      "dated owner communication source research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/12-proof-and-evals.md",
+      "592013e820d58d2b8f57e42d26336eb463341935",
+      "592013e820d58d2b8f57e42d26336eb463341935",
+      "100644",
+      "100644",
+      23728,
+      23728,
+      "unexecuted proof and evaluation design research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/13-oss-orchestrator-code.md",
+      "ae0eeff04404f9103b0c18a95cdccd3224afb1f2",
+      "ae0eeff04404f9103b0c18a95cdccd3224afb1f2",
+      "100644",
+      "100644",
+      41343,
+      41343,
+      "historical upstream code inspection",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/14-products-primary.md",
+      "5a437ef637bac75bed10ccc597b5e09f99a46bab",
+      "5a437ef637bac75bed10ccc597b5e09f99a46bab",
+      "100644",
+      "100644",
+      34877,
+      34877,
+      "dated primary-product source research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/15-papers-fulltext.md",
+      "e214b1bf567f70e592b2b1c8cdff6cd9668a3fbd",
+      "e214b1bf567f70e592b2b1c8cdff6cd9668a3fbd",
+      "100644",
+      "100644",
+      57153,
+      57153,
+      "historical full-text paper research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/research/16-comms-primary.md",
+      "709c7b806b5b9e8ef163d6c90f72b7588858db4d",
+      "709c7b806b5b9e8ef163d6c90f72b7588858db4d",
+      "100644",
+      "100644",
+      36273,
+      36273,
+      "dated primary communication research",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/skills.md",
+      "fbcae918470232523f63e33750abcd647fa55849",
+      "fbcae918470232523f63e33750abcd647fa55849",
+      "100644",
+      "100644",
+      7836,
+      7836,
+      "proposed shipped playbook decomposition",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/maestro-lead/strategy.md",
+      "4d40acc826d4309655c4bd544bdffecb456a072a",
+      "4d40acc826d4309655c4bd544bdffecb456a072a",
+      "100644",
+      "100644",
+      6796,
+      6796,
+      "lead strategy and proof proposal",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/HANDOFF-20261203.md",
+      "4c5f7a4cf9a2ad7ef681efd171187bd56a26d615",
+      "4c5f7a4cf9a2ad7ef681efd171187bd56a26d615",
+      "100644",
+      "100644",
+      19773,
+      19773,
+      "historical Read handoff",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/README.md",
+      "a5b3a58bf2140403c8060b6cfd48646569d92c00",
+      "a5b3a58bf2140403c8060b6cfd48646569d92c00",
+      "100644",
+      "100644",
+      5201,
+      5201,
+      "Read source and evidence index",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/design.md",
+      "6968be8da5d5102eba5657ffb0352ec8f69619a3",
+      "6968be8da5d5102eba5657ffb0352ec8f69619a3",
+      "100644",
+      "100644",
+      21442,
+      21442,
+      "versioned Read interface design",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/README.md",
+      "a55cceb0a8438d369787abb70f923fb654ec6f0b",
+      "a55cceb0a8438d369787abb70f923fb654ec6f0b",
+      "100644",
+      "100644",
+      8740,
+      8740,
+      "finite evaluation protocol and accounting design",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/evidence.md",
+      "3ebe8cc2c3e9bb6328405c7496f840f87305aae3",
+      "3ebe8cc2c3e9bb6328405c7496f840f87305aae3",
+      "100644",
+      "100644",
+      9408,
+      9408,
+      "failed-authentication campaign evidence index",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/read-terra-evidence.zip",
+      "73e48a922825feb25cc0ceedc2ff75c6e655298c",
+      "73e48a922825feb25cc0ceedc2ff75c6e655298c",
+      "100644",
+      "100644",
+      278393,
+      278393,
+      "retained local comparison evidence archive",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/resumption-plan.md",
+      "ef9bbbd30a8b813ab31c34b2b01ea5bd4c8638c8",
+      "ef9bbbd30a8b813ab31c34b2b01ea5bd4c8638c8",
+      "100644",
+      "100644",
+      6209,
+      6209,
+      "qualified but unexecuted credential-resumption plan",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/adapter-validation.json",
+      "1a3b638be333175bb257b204347cc0534725fccc",
+      "1a3b638be333175bb257b204347cc0534725fccc",
+      "100644",
+      "100644",
+      1401,
+      1401,
+      "historical adapter validation receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/artifact-index.json",
+      "77ca9d0655d97a06f5c69025d0b9ec41990531ef",
+      "77ca9d0655d97a06f5c69025d0b9ec41990531ef",
+      "100644",
+      "100644",
+      4613,
+      4613,
+      "historical artifact metadata index",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/complete.zip",
+      "645ee34db44f62505ec9e9c42a632da8dfc63de1",
+      "645ee34db44f62505ec9e9c42a632da8dfc63de1",
+      "100644",
+      "100644",
+      78233,
+      78233,
+      "retained failed-campaign evidence archive",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/ledgers/gpt55-0.json",
+      "f23600e8b7d79e2675368960443a51e1570035d9",
+      "f23600e8b7d79e2675368960443a51e1570035d9",
+      "100644",
+      "100644",
+      259,
+      259,
+      "historical conservative accounting ledger",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/ledgers/haiku45-0.json",
+      "d0cb7d49846912e157ff5301e40581918d789f4a",
+      "d0cb7d49846912e157ff5301e40581918d789f4a",
+      "100644",
+      "100644",
+      276,
+      276,
+      "historical conservative accounting ledger",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/manifest-index.json",
+      "344e3d36611cfe157462c65b06085b06ba3340de",
+      "344e3d36611cfe157462c65b06085b06ba3340de",
+      "100644",
+      "100644",
+      6751,
+      6751,
+      "historical frozen evaluation manifest index",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/parser-timing.json",
+      "8f6bf74ef46340d0fb203f23b29c09e0086bcb50",
+      "8f6bf74ef46340d0fb203f23b29c09e0086bcb50",
+      "100644",
+      "100644",
+      9843,
+      9843,
+      "historical parser timing receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/probes/gpt55-probe-common.json",
+      "304d165b165a51c013ed47fe8a1787ee95f0df8f",
+      "304d165b165a51c013ed47fe8a1787ee95f0df8f",
+      "100644",
+      "100644",
+      6327,
+      6327,
+      "failed authentication prerequisite receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/probes/haiku45-probe-common.json",
+      "d5ed26ba0aff2e9181a687e4dce98933ca2454ed",
+      "d5ed26ba0aff2e9181a687e4dce98933ca2454ed",
+      "100644",
+      "100644",
+      6312,
+      6312,
+      "failed authentication prerequisite receipt",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run-47159375070/summary.json",
+      "022088a4c4fa48b127f250ff43a5ec53d97c1005",
+      "022088a4c4fa48b127f250ff43a5ec53d97c1005",
+      "100644",
+      "100644",
+      37059,
+      37059,
+      "incomplete campaign summary",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/evaluation/run.json",
+      "e5b7b1810227b31a5db4f60554e153f87b974554",
+      "e5b7b1810227b31a5db4f60554e153f87b974554",
+      "100644",
+      "100644",
+      1233,
+      1233,
+      "historical evaluation/resumption configuration",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/integration-audit.md",
+      "0578e21607fbe1465e6e870c8dc151d43bb657ec",
+      "0578e21607fbe1465e6e870c8dc151d43bb657ec",
+      "100644",
+      "100644",
+      45707,
+      45707,
+      "failed epic and scoped follow-up audit",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/model-evaluation.md",
+      "79e72f3a43b7c1d40906544bfffaa96f5782f49b",
+      "79e72f3a43b7c1d40906544bfffaa96f5782f49b",
+      "100644",
+      "100644",
+      25079,
+      25079,
+      "scoped local model comparison and decision",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/review.md",
+      "a5255c8531c768312aaffbeccdf27e3655988df5",
+      "a5255c8531c768312aaffbeccdf27e3655988df5",
+      "100644",
+      "100644",
+      15065,
+      15065,
+      "adversarial Read design review history",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/work-packages.md",
+      "16f0f804bff6830349f0f4ec1d8ce56f765c5023",
+      "16f0f804bff6830349f0f4ec1d8ce56f765c5023",
+      "100644",
+      "100644",
+      15555,
+      15555,
+      "Read work-package and delivery registry",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp01-evidence.md",
+      "bea570bb49a4a74b882c4d7ad0b8f2105203369d",
+      "bea570bb49a4a74b882c4d7ad0b8f2105203369d",
+      "100644",
+      "100644",
+      13065,
+      13065,
+      "source-bound corrective acquisition evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp02-evidence.md",
+      "ccc2bc058e4ac22f1fcb4720bccaa89c20f903b4",
+      "ccc2bc058e4ac22f1fcb4720bccaa89c20f903b4",
+      "100644",
+      "100644",
+      15502,
+      15502,
+      "source-bound text/directory reference evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp03-evidence.md",
+      "53a0b1e19d80b5a3d6409bc7c02a1c9f91a8162d",
+      "53a0b1e19d80b5a3d6409bc7c02a1c9f91a8162d",
+      "100644",
+      "100644",
+      15063,
+      15063,
+      "source-bound structural selection evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp04-evidence.md",
+      "fedab836716c3f2f0834767681da4c26546b5c65",
+      "fedab836716c3f2f0834767681da4c26546b5c65",
+      "100644",
+      "100644",
+      4997,
+      4997,
+      "source-bound comparison evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp05-evidence.md",
+      "02af83892623ca05057d796b24b7319fd12e7b47",
+      "02af83892623ca05057d796b24b7319fd12e7b47",
+      "100644",
+      "100644",
+      7864,
+      7864,
+      "source-bound five-adapter evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp06-evidence.md",
+      "b6ca64e45e85c71a85fcb6a62ab0dabbb661d567",
+      "b6ca64e45e85c71a85fcb6a62ab0dabbb661d567",
+      "100644",
+      "100644",
+      23959,
+      23959,
+      "source-bound sharing and inspection evidence",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "docs/specs/read/wp07-evidence.md",
+      "2e148ec9b3678720e2d00f897feb7c7d477f5c85",
+      "2e148ec9b3678720e2d00f897feb7c7d477f5c85",
+      "100644",
+      "100644",
+      12483,
+      12483,
+      "scoped integration and delivery state",
+      "07581972a62559535ee0697abdcb518744f1817f",
+      "retain"
+    ],
+    [
+      "apps/desktop/AGENTS.md",
+      "5040a3d090c75ff05ab0aab956b7efbbe0c1f6df",
+      "5040a3d090c75ff05ab0aab956b7efbbe0c1f6df",
+      "100644",
+      "100644",
+      2801,
+      2801,
+      "contributor-instructions",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/README.md",
+      "f28019b11069b92f09fcad094d15a2ec9584e8e7",
+      "f28019b11069b92f09fcad094d15a2ec9584e8e7",
+      "100644",
+      "100644",
+      6785,
+      6785,
+      "desktop-navigation",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/00-invariant-register.md",
+      "ba4e0948e3ea44b5285be61ffcea18f03656eb44",
+      "ba4e0948e3ea44b5285be61ffcea18f03656eb44",
+      "100644",
+      "100644",
+      29768,
+      29768,
+      "generated-corpus-register",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/01-requirements.md",
+      "ab90a3ef9c72316f1077b9d9bc044e9b1ce6e8ef",
+      "ab90a3ef9c72316f1077b9d9bc044e9b1ce6e8ef",
+      "100644",
+      "100644",
+      34592,
+      34592,
+      "generated-requirements",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/02-goldens.md",
+      "cb8aacc552afab141d85b359d31fd6bcaa79b0cb",
+      "cb8aacc552afab141d85b359d31fd6bcaa79b0cb",
+      "100644",
+      "100644",
+      42568,
+      42568,
+      "generated-golden-traceability",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/03-cards.md",
+      "532dbc1580bd58e2cd3740c7b8b07a3521c41917",
+      "532dbc1580bd58e2cd3740c7b8b07a3521c41917",
+      "100644",
+      "100644",
+      52975,
+      52975,
+      "generated-work-package-cards",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/bounds-conversion.md",
+      "181cb928416567561c3d7f7179155b2bfc183c03",
+      "181cb928416567561c3d7f7179155b2bfc183c03",
+      "100644",
+      "100644",
+      1082,
+      1082,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/browser-click.md",
+      "8d5339d1e71804d0eeba94b94ffa172b3344d2cc",
+      "8d5339d1e71804d0eeba94b94ffa172b3344d2cc",
+      "100644",
+      "100644",
+      627,
+      627,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/browser-snapshot.md",
+      "90ec3c7f605c1e2a7bb50c132aea59733f08c60a",
+      "90ec3c7f605c1e2a7bb50c132aea59733f08c60a",
+      "100644",
+      "100644",
+      1142,
+      1142,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/browser-type.md",
+      "fbbaee643a637c11fec95b82615beca389fbe530",
+      "fbbaee643a637c11fec95b82615beca389fbe530",
+      "100644",
+      "100644",
+      784,
+      784,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/capacity-lru.md",
+      "afe1b9460c61a4228323f27f2bf6e4b059358864",
+      "afe1b9460c61a4228323f27f2bf6e4b059358864",
+      "100644",
+      "100644",
+      859,
+      859,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/close-tabs-validation.md",
+      "1b608d3c7f6cdbeabd8135da32430b182789a541",
+      "1b608d3c7f6cdbeabd8135da32430b182789a541",
+      "100644",
+      "100644",
+      1241,
+      1241,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/contract-field.md",
+      "8a77030090bcdc13e43aa112c5d0777c8dda9344",
+      "8a77030090bcdc13e43aa112c5d0777c8dda9344",
+      "100644",
+      "100644",
+      725,
+      725,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/corrupt-registry.md",
+      "cdf650b54b681141b61d26331b8d11cdb7c66916",
+      "cdf650b54b681141b61d26331b8d11cdb7c66916",
+      "100644",
+      "100644",
+      375,
+      375,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/cross-window-profile-sharing.md",
+      "f64c62ea2d2d834ce10ccaeafe662e5a32dacacf",
+      "f64c62ea2d2d834ce10ccaeafe662e5a32dacacf",
+      "100644",
+      "100644",
+      793,
+      793,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/devtools-gate.md",
+      "1141f17f0d06faa7d00174bf371f5f36a5d79d8d",
+      "1141f17f0d06faa7d00174bf371f5f36a5d79d8d",
+      "100644",
+      "100644",
+      743,
+      743,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/dock-click-at.md",
+      "de77ff876b7d7a4c79b6331a3a3938445a98f54a",
+      "de77ff876b7d7a4c79b6331a3a3938445a98f54a",
+      "100644",
+      "100644",
+      319,
+      319,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/dock-drag.md",
+      "ae5d6ca4e679227df9c7b123d3c23dd307eec86e",
+      "ae5d6ca4e679227df9c7b123d3c23dd307eec86e",
+      "100644",
+      "100644",
+      307,
+      307,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/dock-hover.md",
+      "5ab867e3887270dc770b9c3d00f82aca6a194834",
+      "5ab867e3887270dc770b9c3d00f82aca6a194834",
+      "100644",
+      "100644",
+      302,
+      302,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/dock-scroll-to.md",
+      "4b936ed6722d12e488871ecdadd4ed26ce9f1605",
+      "4b936ed6722d12e488871ecdadd4ed26ce9f1605",
+      "100644",
+      "100644",
+      292,
+      292,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/dock-scroll.md",
+      "f07212eef62bf88a688621c597fe4d43458a55d3",
+      "f07212eef62bf88a688621c597fe4d43458a55d3",
+      "100644",
+      "100644",
+      422,
+      422,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/dock-youtube-llm.md",
+      "e48f3f79527206f0b47724e5309f80919ffe5e4c",
+      "e48f3f79527206f0b47724e5309f80919ffe5e4c",
+      "100644",
+      "100644",
+      1618,
+      1618,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/download-limit.md",
+      "16613f694bf8bfe690a40d7ecb8e643839bd8bea",
+      "16613f694bf8bfe690a40d7ecb8e643839bd8bea",
+      "100644",
+      "100644",
+      738,
+      738,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/event-envelope-sanitization.md",
+      "386e98ba3f734322a339f6c0214297c1e503f66e",
+      "386e98ba3f734322a339f6c0214297c1e503f66e",
+      "100644",
+      "100644",
+      740,
+      740,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/fullscreen-command-validation.md",
+      "a651d32cb1129891acb4a50627eb527e6cb3cea5",
+      "a651d32cb1129891acb4a50627eb527e6cb3cea5",
+      "100644",
+      "100644",
+      599,
+      599,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/https-only.md",
+      "d9a2462bc5cce35fb67fc6c865a2a75d38bbe7a7",
+      "d9a2462bc5cce35fb67fc6c865a2a75d38bbe7a7",
+      "100644",
+      "100644",
+      566,
+      566,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/https-popup.md",
+      "ab38e9d67d0df6df677867801ba60181768bf064",
+      "ab38e9d67d0df6df677867801ba60181768bf064",
+      "100644",
+      "100644",
+      933,
+      933,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/ipc-sender-validation.md",
+      "9880bd8c34e88150bb16ed012a05263565b7d588",
+      "9880bd8c34e88150bb16ed012a05263565b7d588",
+      "100644",
+      "100644",
+      544,
+      544,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/navigation-error-envelope.md",
+      "caafaef063919dc39b1461bf5f50e0853e2157c3",
+      "caafaef063919dc39b1461bf5f50e0853e2157c3",
+      "100644",
+      "100644",
+      717,
+      717,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/navigation-policy.md",
+      "7176efa1e66eae71100e8be182a6136e04882e21",
+      "7176efa1e66eae71100e8be182a6136e04882e21",
+      "100644",
+      "100644",
+      753,
+      753,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/open-response-contract.md",
+      "0efa35d0cbc358f85ca7d79dea6079853e2c8316",
+      "0efa35d0cbc358f85ca7d79dea6079853e2c8316",
+      "100644",
+      "100644",
+      360,
+      360,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/permission-denial.md",
+      "6c96d21c21da8118cd30952eee52b72d8684e6bb",
+      "6c96d21c21da8118cd30952eee52b72d8684e6bb",
+      "100644",
+      "100644",
+      827,
+      827,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/profile-isolation.md",
+      "edfa522aef1af4f9b8d43c21adb782a8146dd269",
+      "edfa522aef1af4f9b8d43c21adb782a8146dd269",
+      "100644",
+      "100644",
+      861,
+      861,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/profile-registry.md",
+      "a538ead0e777c18e32b842db542144ebe6344cf8",
+      "a538ead0e777c18e32b842db542144ebe6344cf8",
+      "100644",
+      "100644",
+      1594,
+      1594,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/renderer-crash-recovery.md",
+      "64ce99112b856bf590349ec439871c91b7dec8e4",
+      "64ce99112b856bf590349ec439871c91b7dec8e4",
+      "100644",
+      "100644",
+      1022,
+      1022,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/restart-persistence.md",
+      "91f5b31484605583477d89388d91821e8b330be7",
+      "91f5b31484605583477d89388d91821e8b330be7",
+      "100644",
+      "100644",
+      830,
+      830,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/rpc-bridge-dispatch.md",
+      "4c744041ce5e8bec6e04250116a9a998d6bbf21e",
+      "4c744041ce5e8bec6e04250116a9a998d6bbf21e",
+      "100644",
+      "100644",
+      1922,
+      1922,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/snapshot-shadow-dom.md",
+      "78e8178faaeac37a7f2a7e2c180972991594febe",
+      "78e8178faaeac37a7f2a7e2c180972991594febe",
+      "100644",
+      "100644",
+      338,
+      338,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/stale-ref-handling.md",
+      "e7f61968e2f90d9c6660b2f63736e79ed345c764",
+      "e7f61968e2f90d9c6660b2f63736e79ed345c764",
+      "100644",
+      "100644",
+      354,
+      354,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/state-event-identity.md",
+      "5383fa4b24e799c253dccee4e6bc1959732f55b3",
+      "5383fa4b24e799c253dccee4e6bc1959732f55b3",
+      "100644",
+      "100644",
+      362,
+      362,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/throttling.md",
+      "d55c4e6430cc9c1d178f119287867e3f76b826af",
+      "d55c4e6430cc9c1d178f119287867e3f76b826af",
+      "100644",
+      "100644",
+      526,
+      526,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/url-validation.md",
+      "34e003092a9799033d3373b35d72d9fd1778ecec",
+      "34e003092a9799033d3373b35d72d9fd1778ecec",
+      "100644",
+      "100644",
+      1008,
+      1008,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/view-lifecycle.md",
+      "e7299cda395e2a947c9f7323440130b754898c7d",
+      "e7299cda395e2a947c9f7323440130b754898c7d",
+      "100644",
+      "100644",
+      559,
+      559,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/webcontents-view-security.md",
+      "d78cb126b8ab4a6432d0c3abec7cd1f587dccc80",
+      "d78cb126b8ab4a6432d0c3abec7cd1f587dccc80",
+      "100644",
+      "100644",
+      774,
+      774,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/corpus/app-dock/invariants/zoom-clamping.md",
+      "24cabf88ebf6de761a193852ea01d71a937bcadd",
+      "24cabf88ebf6de761a193852ea01d71a937bcadd",
+      "100644",
+      "100644",
+      606,
+      606,
+      "invariant-reference",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/linux-runtime.md",
+      "952ab6fdba8820292a5a26c55702911c969bec16",
+      "952ab6fdba8820292a5a26c55702911c969bec16",
+      "100644",
+      "100644",
+      19344,
+      19344,
+      "linux-runtime-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/linux-workspace-access.md",
+      "77ed105539b86b62b11eb49bdf6b113bc12312e4",
+      "77ed105539b86b62b11eb49bdf6b113bc12312e4",
+      "100644",
+      "100644",
+      7219,
+      7219,
+      "linux-workspace-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/brief.md",
+      "dc68678c2f8491ce28a192249c813ea7236ec971",
+      "dc68678c2f8491ce28a192249c813ea7236ec971",
+      "100644",
+      "100644",
+      4708,
+      4708,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/closeout.md",
+      "3eb0ca0e76103c1ce9a8b299b2e33b39e6823455",
+      "3eb0ca0e76103c1ce9a8b299b2e33b39e6823455",
+      "100644",
+      "100644",
+      24632,
+      24632,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/contract.md",
+      "e393bf50d0f10bac7071236c0a55485abff6fb2d",
+      "e393bf50d0f10bac7071236c0a55485abff6fb2d",
+      "100644",
+      "100644",
+      16797,
+      16797,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/handoff-claude.md",
+      "e60d21965e468ef2e0cecdf1b23f719ff53799a6",
+      "e60d21965e468ef2e0cecdf1b23f719ff53799a6",
+      "100644",
+      "100644",
+      27795,
+      27795,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/handoff.md",
+      "2435daa57510b73ae0fba0e827ddef46771c1e46",
+      "2435daa57510b73ae0fba0e827ddef46771c1e46",
+      "100644",
+      "100644",
+      11845,
+      11845,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/implementation.md",
+      "025f35758169e8136803754b3d67dc657a445d80",
+      "025f35758169e8136803754b3d67dc657a445d80",
+      "100644",
+      "100644",
+      11231,
+      11231,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/integration-review.md",
+      "430f084976f1386e3cb38625b9183063fd3c2a39",
+      "430f084976f1386e3cb38625b9183063fd3c2a39",
+      "100644",
+      "100644",
+      5302,
+      5302,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/plan.md",
+      "bf9d797b758e46ac6317b01638f1ae23f7f010a4",
+      "bf9d797b758e46ac6317b01638f1ae23f7f010a4",
+      "100644",
+      "100644",
+      19604,
+      19604,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/progress.md",
+      "074252c863e3a759afa1553794d6213351fdcc27",
+      "074252c863e3a759afa1553794d6213351fdcc27",
+      "100644",
+      "100644",
+      8078,
+      8078,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/recovery-20261002.md",
+      "dd8f7ee5eee46f844f02d5c5eb3207a0252a42bc",
+      "dd8f7ee5eee46f844f02d5c5eb3207a0252a42bc",
+      "100644",
+      "100644",
+      15080,
+      15080,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/review.md",
+      "361d8a8275ab211b918ce4908f152319f5dddbdf",
+      "361d8a8275ab211b918ce4908f152319f5dddbdf",
+      "100644",
+      "100644",
+      3693,
+      3693,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/runtime-execution.md",
+      "4042031f32b89b626a8037e98cb275b2e2a9d21c",
+      "4042031f32b89b626a8037e98cb275b2e2a9d21c",
+      "100644",
+      "100644",
+      10722,
+      10722,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/dock-accessibility/validation.md",
+      "3824deebea78a4b79ce32a5fd378bff09983a2a6",
+      "3824deebea78a4b79ce32a5fd378bff09983a2a6",
+      "100644",
+      "100644",
+      14470,
+      14470,
+      "dated-accessibility-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/linux-workspace/CAMPAIGN.md",
+      "7a7319a3e5d024b828450e20fdeaad9e072d2f97",
+      "7a7319a3e5d024b828450e20fdeaad9e072d2f97",
+      "100644",
+      "100644",
+      16835,
+      16835,
+      "dated-workspace-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/linux-workspace/LAYERS.md",
+      "d9813fa9ea6731d1f8ba17eea196adce25270838",
+      "d9813fa9ea6731d1f8ba17eea196adce25270838",
+      "100644",
+      "100644",
+      3097,
+      3097,
+      "dated-workspace-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/linux-workspace/RUNTIME-ADAPTER.md",
+      "cb3a952b12e7511ee78bd2150b9e79088006ef0c",
+      "cb3a952b12e7511ee78bd2150b9e79088006ef0c",
+      "100644",
+      "100644",
+      6614,
+      6614,
+      "dated-workspace-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/linux-workspace/VALIDATION-APPS.md",
+      "a0eeff4fff256310bd2f47525fd472a080d10c96",
+      "a0eeff4fff256310bd2f47525fd472a080d10c96",
+      "100644",
+      "100644",
+      11440,
+      11440,
+      "dated-workspace-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/docs/plans/linux-workspace/skeleton-handoff.md",
+      "039d78a7b3fadfa24b8633390c2e2a56ba57435d",
+      "039d78a7b3fadfa24b8633390c2e2a56ba57435d",
+      "100644",
+      "100644",
+      2510,
+      2510,
+      "dated-workspace-record",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/README.md",
+      "18b857381d278d91642dbf0d16176f477a607f22",
+      "18b857381d278d91642dbf0d16176f477a607f22",
+      "100644",
+      "100644",
+      1574,
+      1574,
+      "icon-reproduction-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/128x128.png",
+      "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "100644",
+      "100644",
+      11968,
+      11968,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/256x256.png",
+      "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "100644",
+      "100644",
+      34961,
+      34961,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/32x32.png",
+      "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "100644",
+      "100644",
+      1766,
+      1766,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/512x512.png",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "100644",
+      "100644",
+      105764,
+      105764,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/64x64.png",
+      "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "100644",
+      "100644",
+      4425,
+      4425,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/dock.png",
+      "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "100644",
+      "100644",
+      23958,
+      23958,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/icon.png",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "100644",
+      "100644",
+      105764,
+      105764,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/trayTemplate.png",
+      "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "100644",
+      "100644",
+      334,
+      334,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/beta/trayTemplate@2x.png",
+      "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "100644",
+      "100644",
+      656,
+      656,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/128x128.png",
+      "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "100644",
+      "100644",
+      11968,
+      11968,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/256x256.png",
+      "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "100644",
+      "100644",
+      34961,
+      34961,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/32x32.png",
+      "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "100644",
+      "100644",
+      1766,
+      1766,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/512x512.png",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "100644",
+      "100644",
+      105764,
+      105764,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/64x64.png",
+      "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "100644",
+      "100644",
+      4425,
+      4425,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/dock.png",
+      "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "100644",
+      "100644",
+      23958,
+      23958,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/icon.png",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "100644",
+      "100644",
+      105764,
+      105764,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/trayTemplate.png",
+      "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "100644",
+      "100644",
+      334,
+      334,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/dev/trayTemplate@2x.png",
+      "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "100644",
+      "100644",
+      656,
+      656,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/128x128.png",
+      "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "100644",
+      "100644",
+      11968,
+      11968,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/256x256.png",
+      "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "100644",
+      "100644",
+      34961,
+      34961,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/32x32.png",
+      "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "100644",
+      "100644",
+      1766,
+      1766,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/512x512.png",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "100644",
+      "100644",
+      105764,
+      105764,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/64x64.png",
+      "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "100644",
+      "100644",
+      4425,
+      4425,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/dock.png",
+      "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "100644",
+      "100644",
+      23958,
+      23958,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/icon.png",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "100644",
+      "100644",
+      105764,
+      105764,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/trayTemplate.png",
+      "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "100644",
+      "100644",
+      334,
+      334,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/icons/prod/trayTemplate@2x.png",
+      "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "100644",
+      "100644",
+      656,
+      656,
+      "channel-product-icon",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/resources/linux-runtime/README.md",
+      "3ba5a5b21e8bbaa780c6c85f19c6058ed6acb137",
+      "3ba5a5b21e8bbaa780c6c85f19c6058ed6acb137",
+      "100644",
+      "100644",
+      3178,
+      3178,
+      "runtime-image-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/scripts/linux-runtime/README.md",
+      "9d982d13878b521ab956aff4778c2116cf737f51",
+      "9d982d13878b521ab956aff4778c2116cf737f51",
+      "100644",
+      "100644",
+      3487,
+      3487,
+      "development-performance-probe-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/src/main/README.md",
+      "c8bec1560f6a6b3ea35ce85beadbcdad101ebffa",
+      "c8bec1560f6a6b3ea35ce85beadbcdad101ebffa",
+      "100644",
+      "100644",
+      1784,
+      1784,
+      "desktop-navigation",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/src/renderer/splash/comet-still.jpg",
+      "fd84bd7369cee01ee01e17d8ca7bf2385337e398",
+      "fd84bd7369cee01ee01e17d8ca7bf2385337e398",
+      "100644",
+      "100644",
+      41918,
+      41918,
+      "splash-reduced-motion-still",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/src/renderer/splash/comet.mp4",
+      "d45661fe5d5488fd937b6faf0be4d38e90a7a8e1",
+      "d45661fe5d5488fd937b6faf0be4d38e90a7a8e1",
+      "100644",
+      "100644",
+      1010559,
+      1010559,
+      "splash-video",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/test/atlas-delivery/evidence.ts",
+      "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+      "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+      "100644",
+      "100644",
+      2944,
+      2944,
+      "active-test-evidence-helper",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+      "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+      "100644",
+      "100644",
+      4797,
+      4797,
+      "active-installation-verifier",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/test/native/README.md",
+      "af310c247f23b1c53ee81c8ab107d35e6d9a36fb",
+      "af310c247f23b1c53ee81c8ab107d35e6d9a36fb",
+      "100644",
+      "100644",
+      5625,
+      5625,
+      "validation-image-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ],
+    [
+      "apps/desktop/test/native/apps/README.md",
+      "38b7c9540137be3eb8a377f6becb50e8abad9acb",
+      "38b7c9540137be3eb8a377f6becb50e8abad9acb",
+      "100644",
+      "100644",
+      3334,
+      3334,
+      "validation-image-guide",
+      "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+      "retain"
+    ]
+  ],
+  "supportingSources": [
+    {
+      "path": "docs/architecture/source-paths.md",
+      "blob": "905df1a935c9f4a4743a582ce61b81d608d140b8",
+      "mode": "100644",
+      "bytes": 6702,
+      "sha256": "4d5058d32b03596a72f26b4b8935abec96e34cec32c1a01a533e667ec84205de",
+      "tree": "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+      "blob": "f46d45d97655a3f548cf66522cceb117e2acf6f7",
+      "mode": "100644",
+      "bytes": 8172,
+      "sha256": "f25e0f2c38ed10d4d950652a3766b60e3102aba4a102b6eb6f2fb1a07307a11c",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/live-seat-ownership/SKILL.md",
+      "blob": "332d85dc007c933eab8b2df2387d6d88e908e86d",
+      "mode": "100644",
+      "bytes": 4061,
+      "sha256": "dbb8a98796f015bb2d6a2a88caeb1c76776c7f6f470889fa9e0f1352ca48708d",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/session-core-maintenance/SKILL.md",
+      "blob": "d98739120d9c8a9b53de1f5e4c6f20428190ba08",
+      "mode": "100644",
+      "bytes": 4486,
+      "sha256": "ff89790a105155abea12af3ad7126635e378aa8956bef7627412f72ef0d66fe4",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/terminal-maintenance/SKILL.md",
+      "blob": "7865573537c1948b9bb33a4577ae4a79d16af3cc",
+      "mode": "100644",
+      "bytes": 7140,
+      "sha256": "48ef8152e956282469632d76ff06ee27cf0c5b01e35f0fc1c672d495e092062c",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/rag-studio-qa/SKILL.md",
+      "blob": "7cf413f8ce3b092f5218d5d40cde15c527141f99",
+      "mode": "100644",
+      "bytes": 3229,
+      "sha256": "a21778b7cc5f918f116a910e2b6e9b600ff8b9edd6d990a4a7f868b08b4e979a",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/atlas-maintenance/SKILL.md",
+      "blob": "cf5eca4b32fc7c6a82fc5f38a2054eff85cd90a4",
+      "mode": "100644",
+      "bytes": 26162,
+      "sha256": "2ddf8422f91fef5f9f6d65ea144794949f9f938d6dba5ccf84593110caf839bb",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/atlas-ownership/SKILL.md",
+      "blob": "6296b5cd2fe4af9a3b36cb9b057d1a5abdba0f69",
+      "mode": "100644",
+      "bytes": 8837,
+      "sha256": "d4ac9888fc70a701d982dbd285cd36fc04f9b7555498b3e4345812fdcd9e5a0f",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".orchestra/skills/atlas-usage/SKILL.md",
+      "blob": "2b14ae2e4d74dd0f3f7785dd9c86f27905d3c0e3",
+      "mode": "100644",
+      "bytes": 4986,
+      "sha256": "5d010ffd2fb910dddfd7685820963ca310bd72d603d718c16f28ed1a090556d0",
+      "tree": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/scripts/copy-icons.ts",
+      "blob": "400f42757101a0c1ab5a00570f1d7a61cb8a58c3",
+      "mode": "100644",
+      "bytes": 367,
+      "sha256": "b77470e9c591fc60210aa4092a474c7f0025fb61c95bd4765e7a00e10a1ba4e8",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/electron-builder.config.ts",
+      "blob": "e53047fd25f6bd515d6a75daa0f29e30352848a2",
+      "mode": "100644",
+      "bytes": 13713,
+      "sha256": "ddcd9ad81ebe672d0518484e202a38aabf9257cb8d25167d27997cfec393cd7f",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/electron.vite.config.ts",
+      "blob": "b2657119bc53cd19dbcb1dea139045d37adc433d",
+      "mode": "100644",
+      "bytes": 3651,
+      "sha256": "15447264b384a6bea7521e381437ba9f9f784154095d1f94db37750338ae72ce",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+      "mode": "100644",
+      "bytes": 3724,
+      "sha256": "847817ce3e34fdc091b5fbf20f332bff8e4e16f5fff41af4267868e795bc65fd",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/main/windows.ts",
+      "blob": "d18cea7eabfd14cb4d3c8087b2523767c7efe276",
+      "mode": "100644",
+      "bytes": 22634,
+      "sha256": "72701067702e94510d093262e588d5739c911c44f700a49b52dba43d259f80d7",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "blob": "85901db2847da47c3b517b4f30682e3d3eab7ff2",
+      "mode": "100644",
+      "bytes": 31006,
+      "sha256": "03e3b641a57b3d6d7e41502bd54f2ea72fbd5446a4ccf14240332ee4b4ba0d12",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/main/live-tray.ts",
+      "blob": "2bbe5c6ec4d2158d9ce439be73da6697012cc8ca",
+      "mode": "100644",
+      "bytes": 2345,
+      "sha256": "958197a2adaf5cf2ce60daa5fc078e4609bb4930c2abae875fd00472d067278a",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash/comet-splash.tsx",
+      "blob": "49a9a89d6d3f6c5599c5f4c1748fb0317a0f953b",
+      "mode": "100644",
+      "bytes": 2796,
+      "sha256": "2b096ed4f35374ded5e4196c0304e9d92c8593f5f48634d60ea63eb608d60a34",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/renderer/index.tsx",
+      "blob": "e92fd56ffced7b835103c425ae9be1e2f298b003",
+      "mode": "100644",
+      "bytes": 20211,
+      "sha256": "0f4889adbd9d206c70c6213546c9a4a711b1a2891e38b5fdb01d19f2814f5080",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/run.ts",
+      "blob": "d07f591506708036ac795f29c646854b29448d3d",
+      "mode": "100644",
+      "bytes": 14791,
+      "sha256": "7e7ec9af0217c7f686e1dc83851f1971748b077d373f73a816dcda325227a236",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "blob": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "mode": "100644",
+      "bytes": 25341,
+      "sha256": "1b74c00b83682470bcaaa9e984f44361291ec8b46addaf4782116054408084f7",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/install.ts",
+      "blob": "4424943aa278e05be4a886552c1eb5f653b9ff62",
+      "mode": "100644",
+      "bytes": 5097,
+      "sha256": "a13904f1e5961dbc7016d629ad4016aed97e0bcf6edfaea088b25e5a32564926",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+      "blob": "df1e7cfcce374848fe656ab953291140bf7876c8",
+      "mode": "100644",
+      "bytes": 3336,
+      "sha256": "b47fcb07397963bd13720f64398143894b9ea2655f8fa3f4eddf92a82820236c",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs",
+      "blob": "4b9fc9841ff91f95437548022eb589af4b3bcfc0",
+      "mode": "100644",
+      "bytes": 26011,
+      "sha256": "48c7c08012d6295992660b381665b49daa0eba9f6d6b2298ceccd912832b2241",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/scripts/prebuild.ts",
+      "blob": "0943d4b9ca6a76d98de6570b4b270656a2149e17",
+      "mode": "100644",
+      "bytes": 760,
+      "sha256": "269f8554c7b5ff1cd4e4f0eb3e952bff6ae4f1c584488b27246fb94716133378",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/scripts/predev.ts",
+      "blob": "f26316806f30975c1ec4652d7372d5768569973f",
+      "mode": "100644",
+      "bytes": 2514,
+      "sha256": "444d7cbe0c28c42cd76858e9ff502c2f8d6ec1c2d91605b571b0f03f55703810",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/renderer/index.html",
+      "blob": "bfebf3f9fef64e3c803f89bcf1f5d96f90347f4f",
+      "mode": "100644",
+      "bytes": 758,
+      "sha256": "21b7a0576c7f45a33818be6686b4abaf10ebe7dc73b8075a357abfd0af5918e5",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/renderer/boot.tsx",
+      "blob": "ee46e0c38ee27af0f4985f07782de4634e7be557",
+      "mode": "100644",
+      "bytes": 808,
+      "sha256": "7fd7b5279732bb9546f46ccfc84d1e4ea671cc8f5d39aa5b20615bc6c835d757",
+      "tree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+      "fullBodyRehashed": true
+    }
+  ],
+  "additionalBodies": [
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md:before",
+      "blob": "185412d2125c05c242540b2f7cb483296e76ec1f",
+      "sha256": "a5b7b56f3578649ac3a840cea6d17324d88b4e40b986445df2a2b37eb296eff5",
+      "bytes": 32724,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md:after",
+      "blob": "b38ba51fc1e000556a690da9096d90bffdf68254",
+      "sha256": "2aa4def3198461076b6d141734cb5c3c1ded62d5633bee81741613f69d75149e",
+      "bytes": 34584,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md:before",
+      "blob": "014f9d2bea81d6e1f475a6e2d9ff6a4088ca5e0f",
+      "sha256": "d15b5e6869e50b242dabe6b64c46740149a607892347cda8267b86aa01d3dd0c",
+      "bytes": 16449,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md:after",
+      "blob": "944c02a6be4fcf1a94ffe2a40dc6314269181fbc",
+      "sha256": "6bd0fd14f8e9cdeb60567e1edabbf90eb960a0b4288db23d63b59f578bc3f279",
+      "bytes": 21775,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+      "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+      "sha256": "7d8b98dd1e42631039d891a0b7edafda92493b14860f8b324dd5d5540f50f280",
+      "bytes": 2944,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+      "sha256": "4953baee2936e8de586e22013fcf053302b922ed86bf27894fa79f254889ea9e",
+      "bytes": 4797,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/read/evaluation/evidence.md",
+      "blob": "3ebe8cc2c3e9bb6328405c7496f840f87305aae3",
+      "sha256": "5e335a3295cce29fdfbe12c7597e282ccca2712f0f1252828b087184b9ffb21d",
+      "bytes": 9408,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/read/evaluation/run-47159375070/artifact-index.json",
+      "blob": "77ca9d0655d97a06f5c69025d0b9ec41990531ef",
+      "sha256": "282f521b33cbae5c8de38def8bca03df4597b3cc9461caeba603f3e233d2212b",
+      "bytes": 4613,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/read/evaluation/run-47159375070/manifest-index.json",
+      "blob": "344e3d36611cfe157462c65b06085b06ba3340de",
+      "sha256": "53e778b1e72f7674f25e273b0225e59b73e9755cbb32b5795001f21680a7764f",
+      "bytes": 6751,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    },
+    {
+      "path": "docs/specs/read/model-evaluation.md",
+      "blob": "79e72f3a43b7c1d40906544bfffaa96f5782f49b",
+      "sha256": "8665b8dec2f5c3b1f463d78c334d603fd1e366296ef8783b91c07a9eab821b39",
+      "bytes": 25079,
+      "read": "Complete bytes authenticated; only role-relevant source passages and whole-inverse bytes used."
+    }
+  ],
+  "documentInverses": [
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md",
+      "original": {
+        "blob": "185412d2125c05c242540b2f7cb483296e76ec1f",
+        "sha256": "a5b7b56f3578649ac3a840cea6d17324d88b4e40b986445df2a2b37eb296eff5",
+        "bytes": 32724,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 34584,
+        "sha256": "2aa4def3198461076b6d141734cb5c3c1ded62d5633bee81741613f69d75149e",
+        "blob": "b38ba51fc1e000556a690da9096d90bffdf68254",
+        "mode": "100644"
+      },
+      "hunks": [
+        {
+          "oldStartByte": 54,
+          "newStartByte": 54,
+          "oldBytes": 0,
+          "newBytes": 1860,
+          "insertSha256": "c4d8ac491bcbb8a5d0e2ad06c5b47dfc8c5f0c17dbaeb2859abeac964fbc3b8c"
+        }
+      ],
+      "fullForwardExact": true,
+      "fullInverseExact": true,
+      "allOriginalBytesPreserved": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+      "original": {
+        "blob": "014f9d2bea81d6e1f475a6e2d9ff6a4088ca5e0f",
+        "sha256": "d15b5e6869e50b242dabe6b64c46740149a607892347cda8267b86aa01d3dd0c",
+        "bytes": 16449,
+        "mode": "100644"
+      },
+      "current": {
+        "bytes": 21775,
+        "sha256": "6bd0fd14f8e9cdeb60567e1edabbf90eb960a0b4288db23d63b59f578bc3f279",
+        "blob": "944c02a6be4fcf1a94ffe2a40dc6314269181fbc",
+        "mode": "100644"
+      },
+      "hunks": [
+        {
+          "oldStartByte": 15365,
+          "newStartByte": 15365,
+          "oldBytes": 0,
+          "newBytes": 5326,
+          "insertSha256": "017fd4b9df6e57219dd35b24151ad45f738c6ab3a1e6c76e72ce1e7565ccb6c9"
+        }
+      ],
+      "fullForwardExact": true,
+      "fullInverseExact": true,
+      "allOriginalBytesPreserved": true
+    }
+  ],
+  "sourceReaderProof": [
+    {
+      "kind": "icon-staging",
+      "paths": [
+        "apps/desktop/package.json",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/copy-icons.ts"
+      ],
+      "lines": [
+        [
+          23,
+          26
+        ],
+        [
+          21
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          5,
+          7,
+          8,
+          10,
+          11
+        ]
+      ],
+      "result": "Selected dev/beta/prod icon directory is copied as a complete tree into resources/icons; identical image blobs do not remove channel-specific paths."
+    },
+    {
+      "kind": "icon-packaging-and-runtime",
+      "paths": [
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts",
+        "apps/desktop/src/main/index.ts"
+      ],
+      "lines": [
+        [
+          180,
+          185
+        ],
+        [
+          94,
+          100,
+          189,
+          190,
+          210
+        ],
+        [
+          6,
+          13,
+          14
+        ],
+        [
+          473,
+          490,
+          547
+        ]
+      ],
+      "result": "Staged icons are packaged outside app.asar and consumed by window, Dock and tray paths; the adjacent high-density tray image is explicitly documented."
+    },
+    {
+      "kind": "splash-media",
+      "paths": [
+        "apps/desktop/src/renderer/index.html",
+        "apps/desktop/src/renderer/boot.tsx",
+        "apps/desktop/src/renderer/splash/comet-splash.tsx"
+      ],
+      "lines": [
+        [
+          14,
+          15
+        ],
+        [
+          5,
+          6,
+          7,
+          14
+        ],
+        [
+          2,
+          3,
+          13,
+          55,
+          56,
+          57
+        ]
+      ],
+      "result": "Renderer boot imports the real splash conditionally; the component imports the video and reduced-motion still directly."
+    },
+    {
+      "kind": "evidence-helper",
+      "paths": [
+        "apps/desktop/test/atlas-delivery/evidence.ts",
+        "apps/desktop/test/atlas-delivery/run.ts",
+        "apps/desktop/test/atlas-delivery/journey.ts"
+      ],
+      "lines": [
+        [
+          7,
+          14,
+          15,
+          22,
+          34,
+          42
+        ],
+        [
+          6,
+          17,
+          75,
+          76
+        ],
+        [
+          8,
+          14,
+          29
+        ]
+      ],
+      "result": "Retained helper is active source: createEvidence writes exclusive artifacts and is constructed and passed into the delivery journey; this is not a disposable output file."
+    },
+    {
+      "kind": "installation-helper",
+      "paths": [
+        "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "apps/desktop/test/atlas-platform-delivery/install.ts",
+        "apps/desktop/test/atlas-platform-delivery/package.consumer.ts",
+        "apps/desktop/test/atlas-delivery/run.ts"
+      ],
+      "lines": [
+        [
+          25,
+          42,
+          71
+        ],
+        [
+          6,
+          7,
+          54,
+          62
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          10,
+          105
+        ]
+      ],
+      "result": "Installed receipt parser and identity verifiers have concrete current consumers; classified as test source, not generated evidence."
+    },
+    {
+      "kind": "generated-corpus",
+      "paths": [
+        "apps/desktop/docs/corpus/app-dock/generate-corpus.mjs"
+      ],
+      "lines": [
+        [
+          706,
+          707,
+          708,
+          709,
+          712,
+          714,
+          726
+        ]
+      ],
+      "result": "The retained generator explicitly writes the four corpus registers and per-invariant pages. It was not executed; authored census counts and historical witness labels are not new qualification."
+    },
+    {
+      "kind": "archival-zip-readers",
+      "references": [
+        {
+          "source": "docs/specs/read/model-evaluation.md",
+          "line": 213,
+          "target": "docs/specs/read/evaluation/read-terra-evidence.zip",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/read/evaluation/evidence.md",
+          "line": 24,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/read/evaluation/evidence.md",
+          "line": 87,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/read/evaluation/run-47159375070/artifact-index.json",
+          "line": 103,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "json-path-reference"
+        },
+        {
+          "source": "docs/specs/read/evaluation/run-47159375070/manifest-index.json",
+          "line": 125,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "json-path-reference"
+        }
+      ],
+      "result": "All five cited line positions independently confirmed in the four fetched source documents; archive contents remain uninspected."
+    },
+    {
+      "kind": "current-maestro-design-context",
+      "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+      "lines": [
+        32,
+        76,
+        88,
+        89
+      ],
+      "result": "The current ownership source references the retained merge-queue design and distinguishes designed-only playbooks from shipped behavior."
+    }
+  ],
+  "binaryRecords": [
+    {
+      "path": "docs/specs/read/evaluation/read-terra-evidence.zip",
+      "blob": "73e48a922825feb25cc0ceedc2ff75c6e655298c",
+      "mode": "100644",
+      "bytes": 278393,
+      "role": "retained local comparison evidence archive",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        {
+          "source": "docs/specs/read/model-evaluation.md",
+          "line": 213,
+          "target": "docs/specs/read/evaluation/read-terra-evidence.zip",
+          "kind": "markdown-link"
+        }
+      ]
+    },
+    {
+      "path": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+      "blob": "645ee34db44f62505ec9e9c42a632da8dfc63de1",
+      "mode": "100644",
+      "bytes": 78233,
+      "role": "retained failed-campaign evidence archive",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        {
+          "source": "docs/specs/read/evaluation/evidence.md",
+          "line": 24,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/read/evaluation/evidence.md",
+          "line": 87,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "markdown-link"
+        },
+        {
+          "source": "docs/specs/read/evaluation/run-47159375070/artifact-index.json",
+          "line": 103,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "json-path-reference"
+        },
+        {
+          "source": "docs/specs/read/evaluation/run-47159375070/manifest-index.json",
+          "line": 125,
+          "target": "docs/specs/read/evaluation/run-47159375070/complete.zip",
+          "kind": "json-path-reference"
+        }
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/128x128.png",
+      "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "mode": "100644",
+      "bytes": 11968,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/256x256.png",
+      "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "mode": "100644",
+      "bytes": 34961,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/32x32.png",
+      "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "mode": "100644",
+      "bytes": 1766,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/512x512.png",
+      "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "mode": "100644",
+      "bytes": 105764,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/64x64.png",
+      "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "mode": "100644",
+      "bytes": 4425,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/dock.png",
+      "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "mode": "100644",
+      "bytes": 23958,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/icon.png",
+      "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "mode": "100644",
+      "bytes": 105764,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/trayTemplate.png",
+      "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "mode": "100644",
+      "bytes": 334,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/beta/trayTemplate@2x.png",
+      "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "mode": "100644",
+      "bytes": 656,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/128x128.png",
+      "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "mode": "100644",
+      "bytes": 11968,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/256x256.png",
+      "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "mode": "100644",
+      "bytes": 34961,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/32x32.png",
+      "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "mode": "100644",
+      "bytes": 1766,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/512x512.png",
+      "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "mode": "100644",
+      "bytes": 105764,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/64x64.png",
+      "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "mode": "100644",
+      "bytes": 4425,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/dock.png",
+      "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "mode": "100644",
+      "bytes": 23958,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/icon.png",
+      "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "mode": "100644",
+      "bytes": 105764,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/trayTemplate.png",
+      "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "mode": "100644",
+      "bytes": 334,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/dev/trayTemplate@2x.png",
+      "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "mode": "100644",
+      "bytes": 656,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/128x128.png",
+      "blob": "b37165e2bf010ad92510d65e897ff9a0c15d7388",
+      "mode": "100644",
+      "bytes": 11968,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/256x256.png",
+      "blob": "f58f61ce1a206977e37e03d4e6571a291a866e1b",
+      "mode": "100644",
+      "bytes": 34961,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/32x32.png",
+      "blob": "6baa0f4d0808e8cc5b0d476c051ba917a0452046",
+      "mode": "100644",
+      "bytes": 1766,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/512x512.png",
+      "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "mode": "100644",
+      "bytes": 105764,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/64x64.png",
+      "blob": "dc18d3c010b6b00987dd39d7e61ff9e53f8c1628",
+      "mode": "100644",
+      "bytes": 4425,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/dock.png",
+      "blob": "4efe686681649723f9fde8924d9ee8afc6aefbf3",
+      "mode": "100644",
+      "bytes": 23958,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/icon.png",
+      "blob": "34daff355d784b27bf2b9a0d715ef8e092540497",
+      "mode": "100644",
+      "bytes": 105764,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/trayTemplate.png",
+      "blob": "8054b6ff453f7ff055c47251215dd7bf90bd6b03",
+      "mode": "100644",
+      "bytes": 334,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/icons/prod/trayTemplate@2x.png",
+      "blob": "de4e33a09e5e7a4830a897076ee9c389f5e4e2d5",
+      "mode": "100644",
+      "bytes": 656,
+      "role": "channel-product-icon",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/scripts/copy-icons.ts",
+        "apps/desktop/scripts/prebuild.ts",
+        "apps/desktop/scripts/predev.ts",
+        "apps/desktop/electron-builder.config.ts",
+        "apps/desktop/src/main/windows.ts",
+        "apps/desktop/src/main/live-tray.ts"
+      ]
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash/comet-still.jpg",
+      "blob": "fd84bd7369cee01ee01e17d8ca7bf2385337e398",
+      "mode": "100644",
+      "bytes": 41918,
+      "role": "splash-reduced-motion-still",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/src/renderer/splash/comet-splash.tsx",
+        "apps/desktop/src/renderer/boot.tsx",
+        "apps/desktop/src/renderer/index.html"
+      ]
+    },
+    {
+      "path": "apps/desktop/src/renderer/splash/comet.mp4",
+      "blob": "d45661fe5d5488fd937b6faf0be4d38e90a7a8e1",
+      "mode": "100644",
+      "bytes": 1010559,
+      "role": "splash-video",
+      "identityOnly": true,
+      "binaryBodyFetched": false,
+      "binaryVisualInspected": false,
+      "readers": [
+        "apps/desktop/src/renderer/splash/comet-splash.tsx",
+        "apps/desktop/src/renderer/boot.tsx",
+        "apps/desktop/src/renderer/index.html"
+      ]
+    }
+  ],
+  "continuity": {
+    "incoming": {
+      "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "parents": [
+        "01aa6d107a590a2e5deef1e7e1c81b6f824448da"
+      ],
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "comparisonStatus": "ahead",
+      "paths": 18,
+      "desktopPaths": 0
+    },
+    "authority": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "reconciled": {
+      "commit": "707e498e46fd05ee446c11a8263e795814fe73b3",
+      "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+      "parents": [
+        "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb"
+      ],
+      "P357AncestorConfirmed": true,
+      "authorityAncestorConfirmed": true,
+      "freezeParent": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+      "sourceWriters": [
+        {
+          "path": ".github/workflows/modular-final-cold-linux.yml",
+          "status": "modified"
+        },
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "status": "modified"
+        },
+        {
+          "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+          "status": "added"
+        },
+        {
+          "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+          "status": "modified"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+          "status": "modified"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+          "status": "modified"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+          "status": "added"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+          "status": "modified"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/DESIGN.md",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+          "status": "modified"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+          "status": "modified"
+        }
+      ],
+      "desktopSourceWriters": 0
+    },
+    "helpers": [
+      {
+        "revision": "original",
+        "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "251a39699438c412fb2a7a07389a13b3d3304cb6"
+      },
+      {
+        "revision": "P357",
+        "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      },
+      {
+        "revision": "incoming-e398",
+        "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "b1be5582235b7834911aea18b9c4f5689c6c80ff"
+      },
+      {
+        "revision": "reconciled-707e",
+        "path": "apps/desktop/test/atlas-delivery/evidence.ts",
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      },
+      {
+        "revision": "original",
+        "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "251a39699438c412fb2a7a07389a13b3d3304cb6"
+      },
+      {
+        "revision": "P357",
+        "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      },
+      {
+        "revision": "incoming-e398",
+        "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "b1be5582235b7834911aea18b9c4f5689c6c80ff"
+      },
+      {
+        "revision": "reconciled-707e",
+        "path": "apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      }
+    ],
+    "workingBranch": {
+      "ref": "refs/heads/modular-toolkit-shared",
+      "observedCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "moved": false
+    },
+    "boundary": "Incoming e398 and reconciled bare 707e are immutable comparison subjects. This review does not claim e398 is the current live dev tip or that 707e was published, nor does it replace P357 as the census target."
+  },
+  "admissionAssertions": [
+    {
+      "name": "original-root/docs",
+      "pass": true,
+      "evidence": {
+        "parent": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+        "child": "34a966af877de9a230924e4dd8ed8a0b8ae39692",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "original-docs/specs",
+      "pass": true,
+      "evidence": {
+        "parent": "34a966af877de9a230924e4dd8ed8a0b8ae39692",
+        "child": "915624368f5182b80b0efcfc90fd6e3e1a4fe1fc",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-root/docs",
+      "pass": true,
+      "evidence": {
+        "parent": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "child": "00abfffa66afebff5dd214105028bc6d539440cb",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-docs/specs",
+      "pass": true,
+      "evidence": {
+        "parent": "00abfffa66afebff5dd214105028bc6d539440cb",
+        "child": "09decd45cd8c0a548de6f1422c3c763fd79eb321",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "original-root/apps",
+      "pass": true,
+      "evidence": {
+        "parent": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+        "child": "5e3209c4eb4d242a4f2deb7da3ce945a08488cbc",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "original-apps/desktop",
+      "pass": true,
+      "evidence": {
+        "parent": "5e3209c4eb4d242a4f2deb7da3ce945a08488cbc",
+        "child": "251a39699438c412fb2a7a07389a13b3d3304cb6",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-root/apps",
+      "pass": true,
+      "evidence": {
+        "parent": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "child": "d453ac989122da396991940e0a48833cc1bcdbb5",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-apps/desktop",
+      "pass": true,
+      "evidence": {
+        "parent": "d453ac989122da396991940e0a48833cc1bcdbb5",
+        "child": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-root/.orchestra",
+      "pass": true,
+      "evidence": {
+        "parent": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "child": "a6af3b595ed0a5b4193b0c06c7a5d52875449888",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-orchestra/skills",
+      "pass": true,
+      "evidence": {
+        "parent": "a6af3b595ed0a5b4193b0c06c7a5d52875449888",
+        "child": "842261dd6c8d7ff56defd5f919584f93018a3fa6",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "current-docs/architecture",
+      "pass": true,
+      "evidence": {
+        "parent": "00abfffa66afebff5dd214105028bc6d539440cb",
+        "child": "5caa6869dfba5c958ca10f2a254cd1275f966dc0",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "incoming-root/apps",
+      "pass": true,
+      "evidence": {
+        "parent": "b4410637248dbafaf7d670f48011effb56302fa1",
+        "child": "cf5b1608290fda63ce4c94b65e034740b35ba07b",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "incoming-apps/desktop",
+      "pass": true,
+      "evidence": {
+        "parent": "cf5b1608290fda63ce4c94b65e034740b35ba07b",
+        "child": "b1be5582235b7834911aea18b9c4f5689c6c80ff",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "reconciled-root/apps",
+      "pass": true,
+      "evidence": {
+        "parent": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "child": "d453ac989122da396991940e0a48833cc1bcdbb5",
+        "mode": "040000"
+      }
+    },
+    {
+      "name": "helper original apps/desktop/test/atlas-delivery/evidence.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "251a39699438c412fb2a7a07389a13b3d3304cb6"
+      }
+    },
+    {
+      "name": "helper P357 apps/desktop/test/atlas-delivery/evidence.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      }
+    },
+    {
+      "name": "helper incoming-e398 apps/desktop/test/atlas-delivery/evidence.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "b1be5582235b7834911aea18b9c4f5689c6c80ff"
+      }
+    },
+    {
+      "name": "helper reconciled-707e apps/desktop/test/atlas-delivery/evidence.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "daaf48b93bf0938486d68ea5b7f82b568b91e070",
+        "mode": "100644",
+        "bytes": 2944,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      }
+    },
+    {
+      "name": "helper original apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "251a39699438c412fb2a7a07389a13b3d3304cb6"
+      }
+    },
+    {
+      "name": "helper P357 apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      }
+    },
+    {
+      "name": "helper incoming-e398 apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "b1be5582235b7834911aea18b9c4f5689c6c80ff"
+      }
+    },
+    {
+      "name": "helper reconciled-707e apps/desktop/test/atlas-platform-delivery/install.receipt.ts",
+      "pass": true,
+      "evidence": {
+        "blob": "e8528aba851c4c5e7dd0838e42d5ff81308da6cd",
+        "mode": "100644",
+        "bytes": 4797,
+        "subtree": "715641edf9e34a99f0ac8ae0fa5c67bd07cde8f4"
+      }
+    },
+    {
+      "name": "twenty writers exclude Desktop",
+      "pass": true,
+      "evidence": {
+        "mergeBase": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+        "paths": [
+          ".github/workflows/modular-final-cold-linux.yml",
+          "docs/guides/atlas-screen.md",
+          "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+          "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+          "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+          "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+          "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+          "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+          "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+          "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+          "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+          "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+          "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+          "packages/app-shell/src/orchestra/DESIGN.md",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css"
+        ]
+      }
+    },
+    {
+      "name": "incoming ancestry and disjoint18",
+      "pass": true,
+      "evidence": {
+        "head": "e398019da44f20c3ddf8c52b1eed4005244013c1"
+      }
+    },
+    {
+      "name": "P357 ancestry",
+      "pass": true,
+      "evidence": {
+        "commits": 9
+      }
+    },
+    {
+      "name": "R ancestry",
+      "pass": true,
+      "evidence": {
+        "commits": 2
+      }
+    },
+    {
+      "name": "working branch unchanged",
+      "pass": true,
+      "evidence": {
+        "ref": "refs/heads/modular-toolkit-shared"
+      }
+    },
+    {
+      "name": "binary31",
+      "pass": true,
+      "evidence": {
+        "uniqueBlobs": 12
+      }
+    },
+    {
+      "name": "binary identical metadata",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "docs retained and bounded",
+      "pass": true,
+      "evidence": 134
+    },
+    {
+      "name": "desktop retained and bounded",
+      "pass": true,
+      "evidence": 102
+    },
+    {
+      "name": "234 unchanged two docs changed",
+      "pass": true,
+      "evidence": 234
+    }
+  ],
+  "limits": [
+    "Approval is limited to retention/role accounting of the exact original 236 paths. Previously retained 4506 recovery entries and earlier classified families are outside this increment.",
+    "The root may add exactly 236 to the already admitted 3204 original paths, yielding 3440/3440 originals. Review of the final current inventory and any new paths remains pending.",
+    "All historical success, failure, incomplete status, provenance, model research, human acceptance and external-product claims stay source-bound; no claim was recertified as current runtime behavior.",
+    "An absence of references in the bounded corpus does not establish obsolescence. No deletion, restoration, move or product source change is proposed.",
+    "Binary identities are metadata-bound; inherited source receipt SHA-256 values are not presented as new binary-body verification.",
+    "No raw execution logs, private control names/values, new private-data digests, raw archive members or private source fields are included."
+  ],
+  "mutations": {
+    "productSource": false,
+    "tests": false,
+    "runtime": false,
+    "refs": false,
+    "deletion": false,
+    "restore": false,
+    "documentaryReceiptOnly": true
+  }
+}

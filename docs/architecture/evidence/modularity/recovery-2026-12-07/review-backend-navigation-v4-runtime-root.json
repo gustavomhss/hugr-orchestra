@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "kind": "backend-navigation-v4-failed-runtime-root-admission",
+  "status": "FAILED_BEFORE_PRODUCER_NO_README_ADMITTED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+  },
+  "freeze": {
+    "commit": "2b1da80085f251ba16620dede884cd039426b825",
+    "companion": {
+      "blob": "04ec2f94f6bf4ee525817a2772eec563b6c13f3a",
+      "bytes": 18482,
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-backend-current-ownership-navigation.json",
+      "sha256": "8b801281e26ae57238921448d39d89a23e69bab7342cd042dfa802845138b35a"
+    },
+    "tree": "f3338b21f828205ee4f8b771421745b2000d97e3"
+  },
+  "run": {
+    "id": 48006937190,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48006937190",
+    "head": "4c551242897d15f924d8e86353b4c72dc614ed54",
+    "branch": "modular-backend-navigation",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "job": {
+    "id": 147275333863,
+    "runId": 48006937190,
+    "name": "Backend navigation producer",
+    "status": "completed",
+    "conclusion": "failure",
+    "metadataSource": "fetch_workflow_run_jobs",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Check out the exact runtime source",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Install the canonical frozen toolchain",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Establish ownership and the absolute deadline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Materialize controller.part-000",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Materialize controller.part-001",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Materialize controller.part-002",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Materialize controller.part-003",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Materialize controller.part-004",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Materialize controller.part-005",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Materialize controller.part-006",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Materialize controller.part-007",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Materialize config.part-000",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Materialize config.part-001",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Verify and assemble the frozen payloads",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Run the admitted canonical README producer",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 17,
+        "name": "Independently restore and publish bounded evidence",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 33,
+        "name": "Post Install the canonical frozen toolchain",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 34,
+        "name": "Post Check out the exact runtime source",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 35,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "publicReceipt": {
+    "bytes": 8313,
+    "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821",
+    "blob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68"
+  },
+  "publicWire": {
+    "bytes": 11814,
+    "sha256": "5c39f1360137e924b556108ffcba9187f80dfaa36726e369fb5743a69c7a7821",
+    "blob": "4daf7c36196f3aa703c0a46b163c70b36fcb041b"
+  },
+  "transport": {
+    "beginEndIdentical": true,
+    "actualRunAttemptHeadMatch": true,
+    "streams": 1,
+    "dataParts": 3,
+    "bytes": 8313,
+    "sha256Verified": true,
+    "strictJsonDuplicateKeysRejected": true,
+    "noRawLogStoredOrHashed": true
+  },
+  "firstFailure": {
+    "code": "TRACKED_FILE_MODE",
+    "stage": "SOURCE_ADMISSION"
+  },
+  "commandsExecuted": 0,
+  "generatedReadmeAvailable": false,
+  "sourceAdmissionPassed": false,
+  "observedToolchain": null,
+  "restoration": {
+    "childGroupsExited": true,
+    "failures": [
+      "PRODUCER_STEP_NOT_SUCCESSFUL",
+      "COMMAND_TIMEOUT"
+    ],
+    "gitMetadataEqualsAdmitted": false,
+    "helperPayloadsRemoved": true,
+    "ownedPopulationRemoved": true,
+    "privateStateRemoved": true,
+    "readmeRestored": true,
+    "trackedCheckoutEqualsAdmitted": false,
+    "trackedCheckoutEqualsQ": false,
+    "unexpectedPopulationCount": 0
+  },
+  "restorationPassed": false,
+  "elapsedMs": 91497,
+  "finalizerElapsedMs": 37026,
+  "causalLimit": {
+    "predicate": "regular file AND nlink == 1 AND exact POSIX permissions selected from Git mode",
+    "conditionsDistinguished": false,
+    "fileIdentified": false,
+    "chmodCauseProven": false,
+    "sourceOrSetupDefectProven": false,
+    "secondaryFailure": "COMMAND_TIMEOUT during final checkout qualification",
+    "noEvidenceOfSuccessfulWholeCheckoutRestoration": true
+  },
+  "disposition": {
+    "retainFailure": true,
+    "doNotComposeReadme": true,
+    "noAutomaticRerun": true,
+    "sourceObservationProposalRequiredBeforeAnotherExecutableRevision": true,
+    "workingProductRefMoved": false,
+    "heavyFinalQualification": false
+  }
+}

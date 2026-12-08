@@ -1,0 +1,811 @@
+{
+  "format": 1,
+  "kind": "INDEPENDENT_INCOMING_ATLAS_SOURCE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "verdict": "APPROVED_BOUNDED_ATLAS_SOURCE_FOR_LATER_COMPOSITION_AND_LINUX_QUALIFICATION",
+  "subject": {
+    "commit": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+    "soleParent": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+    "sourceWriters": 20,
+    "writerIdentities": [
+      {
+        "path": "docs/guides/atlas-screen.md",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+          "bytes": 23193,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+          "bytes": 23352,
+          "sha256": "7a31ad6b0c927c2cbf24ed523228eba649bf76204c69ad8a707d3f0f6caa26d1",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+        "operation": "add",
+        "mode": "100644",
+        "preimage": null,
+        "postimage": {
+          "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+          "bytes": 3538,
+          "sha256": "9e758bbe0bda9163b9d1d2bb98784372ae666e4fdac088604fa3fb07993ad6bc",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+          "bytes": 8045,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+          "bytes": 8911,
+          "sha256": "8f37259a0e1ccac1953226c51f176f6c587d1bcfed6667806adbe70ab9060de8",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+          "bytes": 6450,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+          "bytes": 8701,
+          "sha256": "e4d77d1639f3cab9b507275801861a68838671f322598f165e5beacbee390886",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+          "bytes": 10123,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+          "bytes": 12599,
+          "sha256": "ea602829be8e99c9a4285f30b9482586cf8cbd243e0431d508a4868cfaf25fa7",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+        "operation": "add",
+        "mode": "100644",
+        "preimage": null,
+        "postimage": {
+          "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+          "bytes": 1687,
+          "sha256": "ef18d029ee8b78dd9540ec0868ab3f5b87617337fa4a0d140ee470f266f11559",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+          "bytes": 5515,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+          "bytes": 7609,
+          "sha256": "b4e5c6684c4dbee1e04bc38bdaf2121fbf02b4758e581e7b9e9403b462e1536d",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+          "bytes": 7488,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+          "bytes": 9898,
+          "sha256": "c2d0b6a292bfadb3c45e81eeaf87512c4b8231c8f8c112b8c18d231ac43f8759",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+          "bytes": 9709,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+          "bytes": 10699,
+          "sha256": "fd542eb16443d0ef0df0c701cc99eca6fbb66d364d56ebab2c1dba4dc2fc060e",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+          "bytes": 46218,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+          "bytes": 46624,
+          "sha256": "72d84ca8537eb7ca2ea164497d65057a3ca2e0e268e35f48a17ca201e1370c9d",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/DESIGN.md",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+          "bytes": 53802,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+          "bytes": 54173,
+          "sha256": "a8fc4432db8ef207bec3774a5acb13820bcdd361cec0f56dc38dd6b43702a8d5",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+          "bytes": 1921,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+          "bytes": 2041,
+          "sha256": "6d1d97e94a5d247817a5ff9583d7520312e06648d77cfe18ee0cd684469d581e",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+          "bytes": 13347,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+          "bytes": 13643,
+          "sha256": "e12724c18932bb15b69a275d58ed6e9adebbc00f16c864a827b39fa56f109f47",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+          "bytes": 10503,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+          "bytes": 11599,
+          "sha256": "b767e4912215f39207eff662761161e732f94c385f928c64cf1e95966ccc3ffe",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+          "bytes": 17814,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+          "bytes": 18343,
+          "sha256": "9366b0b3854792a727e3d7c4ab257e63f356e79f222850b4ebd8d091aff321fb",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+          "bytes": 14220,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+          "bytes": 14495,
+          "sha256": "25663551991816533e83a3dc2ff2020e74b702c73a47d681e4bf55eb8ec2f3a3",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+        "operation": "replace-exact-incoming-blob",
+        "mode": "100644",
+        "preimage": {
+          "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+          "bytes": 12407,
+          "mode": "100644",
+          "type": "blob"
+        },
+        "postimage": {
+          "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+          "bytes": 12908,
+          "sha256": "20b65e4f6eff2689af16fd98e2d64593a35e1cedcad2ae07d21d018a88fac69c",
+          "mode": "100644"
+        },
+        "exactIncoming": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+        "mode": "100644",
+        "preimage": {
+          "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+          "bytes": 24556,
+          "sha256": "32e01f85fa437e81f9a7c1ea4882389e46162ada1fdf57141796ee29d5d07c29"
+        },
+        "postimage": {
+          "blob": "3e4d23cca01ba47d5a7036fa60b94ce37cef424d",
+          "bytes": 26084,
+          "sha256": "97d36b75c39230764323f578d836d7184d2d83ac9cba5fb55e39448e90686d44"
+        }
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+        "mode": "100644",
+        "preimage": {
+          "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+          "bytes": 11836,
+          "sha256": "7545594673bad89e9b789d63eeb9dbcf9c4cbdcfd8ae9955470ac669cbb6ad52"
+        },
+        "postimage": {
+          "blob": "88c3899a89eca8664b48f2dce097d8df2c317142",
+          "bytes": 12252,
+          "sha256": "75fcc39937c4b7d3c8a8c44b0e17857f944dda6b17a043a1e7f66ffba123bbd0"
+        }
+      },
+      {
+        "path": ".github/workflows/modular-final-cold-linux.yml",
+        "mode": "100644",
+        "preimage": {
+          "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+          "bytes": 252151,
+          "sha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9"
+        },
+        "postimage": {
+          "blob": "dcc455e06dc66dc51b52532a181e54f984dba167",
+          "bytes": 252317,
+          "sha256": "ccb86052bdf0c1927b60ddea9fcf6bfd88eaf3bd22bbe3c7014284e05b923921"
+        }
+      }
+    ]
+  },
+  "authority": {
+    "freeze": {
+      "commit": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+      "tree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+      "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "central": {
+        "path": "docs/architecture/modularity-contracts.md",
+        "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+        "bytes": 454200,
+        "sha256": "9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff"
+      },
+      "companion": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+        "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+        "bytes": 38610,
+        "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
+      }
+    },
+    "priorIndependentFreezeReview": {
+      "blob": "dff252d0c8919ef247690725e8b17298681f353a",
+      "bytes": 186860,
+      "sha256": "82fd45c53fab94bcf9ee86680e9750a876f6f9e556d56a6125e0ae3d70704657"
+    },
+    "incoming": {
+      "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "commits": [
+        {
+          "commit": "d7efbc41614978d6754c8b394696cb68d0c1fc02",
+          "title": "fix(atlas): refine interaction microstates without layout changes (#1960)"
+        },
+        {
+          "commit": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+          "title": "fix(atlas): preserve authoritative read currentness (#1964)"
+        },
+        {
+          "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+          "title": "fix(atlas): distinguish Genesis reader states (#1967)"
+        }
+      ],
+      "paths": 18
+    },
+    "preparedSource": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "lock": {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "bytes": 498182
+    }
+  },
+  "reconstructionTransparency": {
+    "reason": "The functions store was reset by a session capability interruption after all content, scope and whole-tree checks had passed but before this receipt was assembled or published.",
+    "originalReceiptPreviouslyPublished": false,
+    "basis": "This document is reconstructed from the already completed independent review and exact successful tool outputs preserved in the conversation history. It does not claim those gates were newly rerun after the reset.",
+    "lostIntermediateState": [
+      "Full source bodies in the functions cache",
+      "Authenticated per-node tree entry cache and full 26-node arrays",
+      "Ephemeral metadata/hash helper functions"
+    ],
+    "recoveredAfterReset": [
+      {
+        "role": "Frozen companion",
+        "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+        "bytes": 38610,
+        "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
+      },
+      {
+        "role": "Prior durable independent freeze review",
+        "blob": "dff252d0c8919ef247690725e8b17298681f353a",
+        "bytes": 186860,
+        "sha256": "82fd45c53fab94bcf9ee86680e9750a876f6f9e556d56a6125e0ae3d70704657"
+      }
+    ],
+    "localHashHelpersRecreatedAndCalibrated": true,
+    "gatesInventedOrExpanded": false,
+    "newSourceOrRuntimeExecution": false
+  },
+  "checks": [
+    {
+      "id": "IA01",
+      "status": "PASS",
+      "title": "Actual source authority",
+      "evidence": "Before the reset, GitHub commit metadata confirmed source 707e498e, tree b1b2c807 and the actual documentary freeze dd2e51f3 as sole parent."
+    },
+    {
+      "id": "IA02",
+      "status": "PASS",
+      "title": "Actual twenty-writer delta",
+      "evidence": "The actual one-commit compare contained exactly the twenty frozen paths, with seventeen exact incoming blobs, two bounded test sources and the cold workflow."
+    },
+    {
+      "id": "IA03",
+      "status": "PASS",
+      "title": "Seventeen exact incoming bodies",
+      "evidence": "All seventeen incoming bodies had already been fetched and independently rehashed during the freeze review. The actual source compare and complete tree reconstruction bind those same blobs and modes without rewriting their implementations."
+    },
+    {
+      "id": "IA04",
+      "status": "PASS",
+      "title": "Nine cases preserved",
+      "evidence": "The complete 24556-byte current chapter spec is an identical prefix of the 26084-byte postimage. Removing only the 1528-byte appendix restores the whole original spec identity."
+    },
+    {
+      "id": "IA05",
+      "status": "PASS",
+      "title": "Exact eleven named cases",
+      "evidence": "The final source contains the preserved nine titles followed by exactly the two declared incoming titles, with no duplicate, replacement or omitted case."
+    },
+    {
+      "id": "IA06",
+      "status": "PASS",
+      "title": "Incoming observations unchanged",
+      "evidence": "All eight awaited incoming UI assertions and both navigation sequences match exactly. The exact English messages, closed response fields and statuses remain unchanged."
+    },
+    {
+      "id": "IA07",
+      "status": "PASS",
+      "title": "Only approved test adaptation",
+      "evidence": "The two added tests replace their old inline setup with the existing atlas fixture and setGenesis input; the fixture argument is added. No obsolete inline setup, extra action, retry, skip, sleep or timeout change was introduced."
+    },
+    {
+      "id": "IA08",
+      "status": "PASS",
+      "title": "Five fixture splices only",
+      "evidence": "Independent line/byte comparison found exactly five splices. Their forward application reproduces the complete 12252-byte postimage; reversing them restores every byte and both hashes of the 11836-byte fixture."
+    },
+    {
+      "id": "IA09",
+      "status": "PASS",
+      "title": "Closed failure input shape",
+      "evidence": "The fixture adds only the 404 error-body shape and 503 typed-error-body shape to the existing Genesis input union; existing successful-object and unavailable-string cases retain their behavior."
+    },
+    {
+      "id": "IA10",
+      "status": "PASS",
+      "title": "Request-local body selection",
+      "evidence": "rawBody defaults false in the reply helper and each request. It is selected with captured data/status before any held response wait, so replacing Genesis for a later request does not change the earlier response selection."
+    },
+    {
+      "id": "IA11",
+      "status": "PASS",
+      "title": "Existing race and recovery",
+      "evidence": "Inspected the unchanged knowledge-object/unavailable calls and hold/request/release/settled flow in the nine original cases. Their request ordering, supersession checks and recovery assertions remain intact."
+    },
+    {
+      "id": "IA12",
+      "status": "PASS",
+      "title": "Evidence and teardown preserved",
+      "evidence": "The same route dispatch, request/response records, response digest path, error collection, unexpected-request checks and teardown remain. No separate unobserved route interception is introduced."
+    },
+    {
+      "id": "IA13",
+      "status": "PASS",
+      "title": "Non-Genesis scope preserved",
+      "evidence": "Imports, origins, viewport, locale, baseline data, prerequisite routes and non-Genesis branches are unchanged. The existing shared reply call only gains the branch-local default-false flag."
+    },
+    {
+      "id": "IA14",
+      "status": "PASS",
+      "title": "Cold JSON write set exact",
+      "evidence": "Only /env/QUAL_CONTROL_PINS and /jobs/aggregate/steps/5/run plus /jobs/aggregate/steps/6/run differ in the parsed workflow."
+    },
+    {
+      "id": "IA15",
+      "status": "PASS",
+      "title": "Two source pins exact",
+      "evidence": "The only changed values in the existing pin object are the chapter spec and shared fixture, both rebound to the actual reviewed postimages. No pin is added or removed, and none of the other seventeen incoming paths is a key in that pin object."
+    },
+    {
+      "id": "IA16",
+      "status": "PASS",
+      "title": "Complete helper reconstruction",
+      "evidence": "The two materialization heredocs reconstruct the complete 20275-byte helper with the reported SHA-256. Reversing only the two added titles and two count descriptions restores the complete 20115-byte helper identity."
+    },
+    {
+      "id": "IA17",
+      "status": "PASS",
+      "title": "Exact-set and one-attempt gate preserved",
+      "evidence": "The duplicate rejection, sorted deep-equality title gate, expected outcome check and exactly-one-attempt check are unchanged. The required set is exactly the eleven spec titles."
+    },
+    {
+      "id": "IA18",
+      "status": "PASS",
+      "title": "Other execution literals unchanged",
+      "evidence": "The workflow contains 119 run strings; 117 are byte-identical. Only the two frozen helper materializations differ."
+    },
+    {
+      "id": "IA19",
+      "status": "PASS",
+      "title": "Part boundaries and byte ceilings",
+      "evidence": "Each changed helper part separately restores its old payload and whole materialization wrapper. The part boundaries remain; changed run sizes are 16894 and 4050 bytes, and every run remains below 21000 UTF-8 bytes."
+    },
+    {
+      "id": "IA20",
+      "status": "PASS",
+      "title": "Whole cold inverse",
+      "evidence": "Restoring only the two pin values and two helper materialization literals reconstructs every byte and both identities of the 252151-byte prior workflow."
+    },
+    {
+      "id": "IA21",
+      "status": "PASS",
+      "title": "Independent whole-tree forward proof",
+      "evidence": "Using previously independently authenticated pre-freeze tree metadata and the twenty verified postimage blobs, the reviewer rebuilt 26 changed tree nodes. The computed root exactly equals the actual source root b1b2c807 obtained from GitHub."
+    },
+    {
+      "id": "IA22",
+      "status": "PASS",
+      "title": "Independent whole-tree inverse",
+      "evidence": "Restoring the twenty prior entries, including removing only the two original incoming additions from the reconstructed metadata, independently rebuilds 26 nodes and returns exactly to freeze tree 36cd8c43."
+    },
+    {
+      "id": "IA23",
+      "status": "PASS",
+      "title": "All other paths preserved",
+      "evidence": "The whole-root equality and inverse prove every other entry unchanged, including the lock, central freeze documents, existing work and runtime controls. The proof is over metadata, not a filesystem restore."
+    },
+    {
+      "id": "IA24",
+      "status": "PASS",
+      "title": "Repository and primary E2E guidance",
+      "evidence": "The previously completed freeze review read the applicable three AGENTS files and the six official Playwright guides. The actual additions retain isolated per-test inputs, scoped web assertions and observable readiness."
+    },
+    {
+      "id": "IA25",
+      "status": "PASS",
+      "title": "Runtime evidence still pending",
+      "evidence": "No E2E test, helper, product source, build or compilation ran in the review environment. Actual Linux Actions must still execute all eleven cases once and qualify the incoming adapter changes."
+    },
+    {
+      "id": "IA26",
+      "status": "PASS",
+      "title": "Bounded source approval",
+      "evidence": "Final composition must preserve incoming ancestry and re-admit live dev and dependencies. The independent seven-case production selection and all unresolved Nix, operational, human and full-90-B gates remain separate."
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "passed": 26,
+    "blocked": 0,
+    "exactIncomingPaths": 17,
+    "boundedSourcePaths": 3,
+    "preservedChapterPrefixBytes": 24556,
+    "appendedBytes": 1528,
+    "originalCases": 9,
+    "newCases": 2,
+    "totalRequiredCases": 11,
+    "retainedIncomingAssertions": 8,
+    "fixtureSplices": 5,
+    "unchangedRunStrings": 117,
+    "totalRunStrings": 119,
+    "maximumRunBytes": 16894,
+    "forwardTreeNodes": 26,
+    "inverseTreeNodes": 26
+  },
+  "chapterVerification": {
+    "completePrefixPreserved": true,
+    "prefixBytes": 24556,
+    "appendBytes": 1528,
+    "finalRequiredTitles": [
+      "every Atlas view renders the store",
+      "Atlas looping animations and smooth scrolling stop under reduced motion",
+      "the Atlas review tabs move with the arrow keys",
+      "the command palette input is a combobox and announces its empty state",
+      "Enter in an Atlas sheet field confirms the sheet",
+      "a server without the atlas routes says so",
+      "Genesis Home preserves facts and Explore reads the approved body and review",
+      "Genesis refresh supersedes an in-flight generation and shows verification failure",
+      "a failed reasoning read says so and offers a retry",
+      "Genesis distinguishes an unsupported reader from an unconfigured workspace",
+      "Genesis exposes a safe verification reason without rendering documents"
+    ],
+    "incomingAssertionsIdentical": true,
+    "incomingAssertionCount": 8,
+    "navigationSequenceIdentical": true,
+    "wholeInverse": {
+      "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+      "bytes": 24556,
+      "sha256": "32e01f85fa437e81f9a7c1ea4882389e46162ada1fdf57141796ee29d5d07c29"
+    }
+  },
+  "fixtureVerification": {
+    "onlyFiveSplices": true,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "restored": {
+      "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+      "bytes": 11836,
+      "sha256": "7545594673bad89e9b789d63eeb9dbcf9c4cbdcfd8ae9955470ac669cbb6ad52"
+    },
+    "byteSplices": [
+      {
+        "oldLine": 47,
+        "newLine": 47,
+        "oldStartByte": 1870,
+        "newStartByte": 1870,
+        "oldBytes": 71,
+        "newBytes": 235,
+        "oldText": "type Genesis = typeof AtlasGenesisKnowledgeResult.Type | \"unavailable\"\n",
+        "newText": "type GenesisFailure =\n  | { status: 404; body: { error: string } }\n  | { status: 503; body: { _tag: \"ServiceUnavailableError\"; message: string } }\ntype Genesis = typeof AtlasGenesisKnowledgeResult.Type | \"unavailable\" | GenesisFailure\n"
+      },
+      {
+        "oldLine": 116,
+        "newLine": 119,
+        "oldStartByte": 4465,
+        "newStartByte": 4629,
+        "oldBytes": 139,
+        "newBytes": 173,
+        "oldText": "  async function reply(route: Route, data: unknown, status = 200) {\n    const body = status === 200 ? { location, data } : { error: data }\n",
+        "newText": "  async function reply(route: Route, data: unknown, status = 200, rawBody = false) {\n    const body = rawBody ? data : status === 200 ? { location, data } : { error: data }\n"
+      },
+      {
+        "oldLine": 139,
+        "newLine": 142,
+        "oldStartByte": 5499,
+        "newStartByte": 5697,
+        "oldBytes": 0,
+        "newBytes": 24,
+        "oldText": "",
+        "newText": "    let rawBody = false\n"
+      },
+      {
+        "oldLine": 149,
+        "newLine": 153,
+        "oldStartByte": 6111,
+        "newStartByte": 6333,
+        "oldBytes": 144,
+        "newBytes": 329,
+        "oldText": "      data = genesis === \"unavailable\" ? \"Synthetic Genesis verification failed\" : genesis\n      status = genesis === \"unavailable\" ? 503 : 200\n",
+        "newText": "      const failure = typeof genesis === \"object\" && \"status\" in genesis ? genesis : undefined\n      data = failure ? failure.body : genesis === \"unavailable\" ? \"Synthetic Genesis verification failed\" : genesis\n      status = failure ? failure.status : genesis === \"unavailable\" ? 503 : 200\n      rawBody = failure !== undefined\n"
+      },
+      {
+        "oldLine": 175,
+        "newLine": 181,
+        "oldStartByte": 7376,
+        "newStartByte": 7783,
+        "oldBytes": 39,
+        "newBytes": 48,
+        "oldText": "      await reply(route, data, status)\n",
+        "newText": "      await reply(route, data, status, rawBody)\n"
+      }
+    ]
+  },
+  "coldVerification": {
+    "jsonChangedPaths": [
+      "/env/QUAL_CONTROL_PINS",
+      "/jobs/aggregate/steps/5/run",
+      "/jobs/aggregate/steps/6/run"
+    ],
+    "pinChanges": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+        "before": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "after": "3e4d23cca01ba47d5a7036fa60b94ce37cef424d"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+        "before": "e379d200899e998582fd81f2937216dcae492e7d",
+        "after": "88c3899a89eca8664b48f2dce097d8df2c317142"
+      }
+    ],
+    "currentRunCount": 119,
+    "changedRunCount": 2,
+    "unchangedRunCount": 117,
+    "maximumRunBytes": 16894,
+    "helperPostimage": {
+      "derivedGitBlob": "1a1ff943141ecbe3c7179c055db6ebe2a17c8789",
+      "bytes": 20275,
+      "sha256": "3f920e55429f9bc96d85e1ed3b2c9a1f051ade1fbf94abc81840a46a5caf57cd"
+    },
+    "helperPreimage": {
+      "blob": "6615b23978050c8d1a8bc5cc7d2c32daf1502d56",
+      "bytes": 20115,
+      "sha256": "07c9bc5c28b35bea3b3537d7422ff6390562fca8c62adcb4975b0f1f3f1bdc97"
+    },
+    "helperIdentityBasis": "Reconstructed from authenticated workflow literals; standalone existence of the derived helper Git blob is not asserted.",
+    "helperWholeInverseExact": true,
+    "helperInversions": [
+      {
+        "operation": "Restore only the expectedAtlas array to the nine prior titles; retain every other array/value."
+      },
+      {
+        "from": "All eleven required Atlas behaviors",
+        "to": "All nine required Atlas behaviors",
+        "occurrences": 1
+      },
+      {
+        "from": "all eleven required Atlas cases passed without reuse or retries.",
+        "to": "all nine required Atlas cases passed without reuse or retries.",
+        "occurrences": 1
+      }
+    ],
+    "helperPartBoundariesAndWrappers": [
+      {
+        "job": "aggregate",
+        "step": 5,
+        "currentBytes": 16894,
+        "oldPartPayloadRestored": true,
+        "wholeRunRestored": true
+      },
+      {
+        "job": "aggregate",
+        "step": 6,
+        "currentBytes": 4050,
+        "oldPartPayloadRestored": true,
+        "wholeRunRestored": true
+      }
+    ],
+    "coldWholeInverse": {
+      "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+      "bytes": 252151,
+      "sha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9"
+    },
+    "otherIncomingPathsPresentInControlPins": []
+  },
+  "wholeTreeVerification": {
+    "completedBeforeReset": true,
+    "method": "Rebuilt the postimage solely from the independently authenticated pre-freeze Git-tree metadata and twenty fully pinned writer blobs, then required equality to the actual source root observed through GitHub. Independently reversed all twenty leaves. Only metadata arrays were transformed.",
+    "originalFreezeTree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+    "actualSourceTree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+    "independentlyComputedSourceTree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+    "independentInverseTree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+    "forwardNodeCount": 26,
+    "inverseNodeCount": 26,
+    "exact": true,
+    "knownWriterBindings": 20,
+    "corroboratingComputedNodes": [
+      {
+        "path": "packages/app-shell/e2e",
+        "before": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+        "after": "360358fde91eb28bd0f1ea13cab2f94a7f1b3ab7",
+        "entries": 15
+      },
+      {
+        "path": "packages/app-shell/src",
+        "before": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+        "after": "50b3c317c71ceea55c77ff9ad0ec42fb031bef30",
+        "entries": 37
+      }
+    ],
+    "retrievalLimitation": "Two direct new-tree GETs failed with Transport closed and ConnectTimeout before the reset. This was overcome before the reset by whole-root reconstruction from previously authenticated metadata; no unverified tree content or parent Boolean was substituted.",
+    "fullIntermediateNodeArraysRecoveredAfterReset": false
+  },
+  "reviewLimits": [
+    "All checks above describe the completed pre-reset source review; the reconstruction is explicit rather than a claim of fresh rerun.",
+    "Repository access used GitHub MCP. The review ran only its own metadata, hash, JSON, text and tree calculations, with no product/helper/test/compile execution.",
+    "Existing public source identities and source splices are retained; no raw runtime log, private runtime control value or fresh private-content digest is published.",
+    "The seventeen incoming implementations are authenticated exact copies; this review does not reauthor them or import prior commit-message claims as current runtime evidence.",
+    "No source ref, Actions run, heavy qualification, release, merge, deletion or filesystem restoration was performed or authorized by this reviewer.",
+    "Composition and actual Linux qualification remain separate; no global completion or human approval is claimed."
+  ],
+  "sourceAuthoredByReviewer": false,
+  "sourceExecuted": false,
+  "sourceCompiled": false,
+  "refCreated": false,
+  "runCreated": false,
+  "globalQualification": false
+}

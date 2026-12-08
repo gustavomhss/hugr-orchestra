@@ -1,0 +1,6073 @@
+{
+  "format": 1,
+  "kind": "INDEPENDENT_DOCUMENTARY_FREEZE_REVIEW",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "review_diagnostic",
+  "verdict": "APPROVED_FOR_RESTRICTED_SOURCE_AUTHORING_ONLY",
+  "subject": {
+    "commit": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+    "tree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+    "soleParent": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+      "bytes": 454200,
+      "sha256": "9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+      "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+      "bytes": 38610,
+      "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
+    }
+  },
+  "reviewedAuthority": {
+    "workingProduct": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+    },
+    "preparedSource": {
+      "commit": "a578c8fa11d9d2ad105518c962df1dccfe435f87",
+      "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f"
+    },
+    "commonIncomingBase": {
+      "commit": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "tree": "d97f8b0e69a0749724f723557fcaab312e671929"
+    },
+    "incoming": {
+      "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "commits": [
+        {
+          "commit": "d7efbc41614978d6754c8b394696cb68d0c1fc02",
+          "title": "fix(atlas): refine interaction microstates without layout changes (#1960)"
+        },
+        {
+          "commit": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+          "title": "fix(atlas): preserve authoritative read currentness (#1964)"
+        },
+        {
+          "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+          "title": "fix(atlas): distinguish Genesis reader states (#1967)"
+        }
+      ],
+      "paths": 18
+    },
+    "lock": {
+      "path": "bun.lock",
+      "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "bytes": 498182
+    },
+    "centralPreimage": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+      "bytes": 450640,
+      "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4"
+    }
+  },
+  "scope": "Review of the concrete two-document freeze and the authenticated existing source operands. No new executable postimage has been authored or approved by this receipt.",
+  "checks": [
+    {
+      "id": "IF01",
+      "status": "PASS",
+      "title": "Concrete freeze",
+      "evidence": "Git API reports the exact freeze commit, exact tree and sole prepared-source parent; the compare has one commit and exactly the two declared documentary paths."
+    },
+    {
+      "id": "IF02",
+      "status": "PASS",
+      "title": "Complete companion",
+      "evidence": "Read the complete 38610-byte companion, including all eighteen original incoming bindings and every authoring, preservation, inverse and qualification requirement."
+    },
+    {
+      "id": "IF03",
+      "status": "PASS",
+      "title": "Central postimage",
+      "evidence": "The complete central postimage rehashes to the declared Git blob and SHA-256. All 450640 preimage bytes are an identical prefix, followed by exactly 3560 bytes."
+    },
+    {
+      "id": "IF04",
+      "status": "PASS",
+      "title": "Central inverse",
+      "evidence": "Removing only the appendix reconstructs the entire original central blob, byte count and SHA-256 exactly."
+    },
+    {
+      "id": "IF05",
+      "status": "PASS",
+      "title": "Tree inverse",
+      "evidence": "Independently serialized and hashed all six changed tree nodes. Restoring the central preimage and removing only the companion reconstructs the exact prepared-source tree."
+    },
+    {
+      "id": "IF06",
+      "status": "PASS",
+      "title": "Actual incoming ancestry",
+      "evidence": "Git API comparison confirms the exact three incoming commits and eighteen paths; actual incoming and common-base trees equal the declared trees. These historical identities do not assert that dev remains stationary."
+    },
+    {
+      "id": "IF07",
+      "status": "PASS",
+      "title": "Four-way path bindings",
+      "evidence": "For all eighteen paths, independently walked the common-base, working-product, prepared-source and incoming Git trees. All seventy-two path bindings match their complete declared entry or declared absence."
+    },
+    {
+      "id": "IF08",
+      "status": "PASS",
+      "title": "Seventeen disjoint paths",
+      "evidence": "Exactly seventeen incoming paths still have prepared preimages equal to the common base, including the two absent/addition paths. Their incoming bodies were fetched completely and all seventeen Git, byte and SHA-256 identities match."
+    },
+    {
+      "id": "IF09",
+      "status": "PASS",
+      "title": "Single overlap",
+      "evidence": "The chapter Atlas spec is the sole original incoming overlap. Its common-base, current and incoming complete bodies rehash to the three separate declared identities."
+    },
+    {
+      "id": "IF10",
+      "status": "PASS",
+      "title": "Twenty bounded writers",
+      "evidence": "The seventeen exact incoming paths, chapter spec, shared fixture and cold workflow form exactly twenty unique writers. No lock or extra helper/module path is a writer."
+    },
+    {
+      "id": "IF11",
+      "status": "PASS",
+      "title": "Current nine cases",
+      "evidence": "The current spec contains exactly the nine declared named tests. The frozen operation preserves its complete 24556-byte prefix; it does not authorize rewriting any existing test."
+    },
+    {
+      "id": "IF12",
+      "status": "PASS",
+      "title": "Two incoming cases",
+      "evidence": "Read both complete incoming test bodies. The closed 404 body and typed 503 body, the exact alerts and explanatory messages, the no-documents assertion and navigation sequences match the companion."
+    },
+    {
+      "id": "IF13",
+      "status": "PASS",
+      "title": "Fixture-only adaptation",
+      "evidence": "Only the argument/setup of the two added tests may change to the current atlas fixture. The companion requires every incoming UI assertion and body/status unchanged, with no obsolete inline setup."
+    },
+    {
+      "id": "IF14",
+      "status": "PASS",
+      "title": "Existing fixture read",
+      "evidence": "Read the entire 11836-byte current fixture, including route dispatch, body construction, request/response evidence, holds, supersession, teardown and automatic post-test assertions."
+    },
+    {
+      "id": "IF15",
+      "status": "PASS",
+      "title": "Closed response extension",
+      "evidence": "The allowed response union contains only the two specified Genesis error cases. The raw-body flag is branch-local and defaults false; existing object/string calls keep their previous envelopes and status."
+    },
+    {
+      "id": "IF16",
+      "status": "PASS",
+      "title": "Held-response stability",
+      "evidence": "The extension must capture data/status before the held response waits, preserving race behavior and evidence; caller-global raw-body state or a separate unrecorded interception is prohibited."
+    },
+    {
+      "id": "IF17",
+      "status": "PASS",
+      "title": "Fixture scope",
+      "evidence": "Imports, route/origin, environment, viewport, locale, baseline data, non-Genesis behavior, request/response evidence, supersession and cleanup remain unchanged except the narrowly declared reply parameter."
+    },
+    {
+      "id": "IF18",
+      "status": "PASS",
+      "title": "Cold source body",
+      "evidence": "Fetched and rehashed the complete 252151-byte current cold workflow, parsed it as JSON-compatible YAML data without execution, and confirmed the two existing spec/fixture pins."
+    },
+    {
+      "id": "IF19",
+      "status": "PASS",
+      "title": "Helper reconstruction",
+      "evidence": "Reconstructed the existing helper from the two workflow heredoc bodies as text only. The entire 20115-byte helper matches its declared Git and SHA-256 identities."
+    },
+    {
+      "id": "IF20",
+      "status": "PASS",
+      "title": "Exact identity gate",
+      "evidence": "The helper rejects duplicate titles and uses sorted deep equality, then requires expected outcome and exactly one attempt. The freeze preserves these checks for the eleven-case union."
+    },
+    {
+      "id": "IF21",
+      "status": "PASS",
+      "title": "Exact title union",
+      "evidence": "Current helper titles equal the current nine spec titles. Concatenating the two incoming titles equals the eleven declared final titles with no duplicate or omission."
+    },
+    {
+      "id": "IF22",
+      "status": "PASS",
+      "title": "Run literal boundary",
+      "evidence": "The current workflow contains 119 run strings; exactly two are the existing helper materializations, leaving 117 run strings fixed. Current maximum is 16766 UTF-8 bytes. Final per-literal ceiling remains strictly below 21000 bytes."
+    },
+    {
+      "id": "IF23",
+      "status": "PASS",
+      "title": "Cold delta restriction",
+      "evidence": "Only two title additions, two count descriptions, dependent whole-helper digest and values of the two existing spec/fixture pins may change. Part boundaries, all other jobs/steps/pins/permissions/actions, attempts and clocks stay exact."
+    },
+    {
+      "id": "IF24",
+      "status": "PASS",
+      "title": "Relevant instructions",
+      "evidence": "Read all three declared AGENTS.md bodies and confirmed their actual prepared-source paths. E2E guidance requires observable behavior, scoped locators, isolated fixtures, awaited readiness and no sleep/action retry."
+    },
+    {
+      "id": "IF25",
+      "status": "PASS",
+      "title": "Primary Playwright guidance",
+      "evidence": "Read the six official Playwright guides relevant to the proposed E2E adaptation. The documentary constraints align with isolated contexts, user-visible assertions, locator actionability and recorded network routing."
+    },
+    {
+      "id": "IF26",
+      "status": "PASS",
+      "title": "Full future inverses",
+      "evidence": "The contract requires complete spec, fixture, helper/workflow and source-tree inverses, not merely patch excerpts. Every executable postimage and inverse remains a subsequent independent-review gate."
+    },
+    {
+      "id": "IF27",
+      "status": "PASS",
+      "title": "Qualification scope",
+      "evidence": "The contract requires actual Linux Actions execution of all eleven chapter cases once and preserves the independent seven-case production selection. Existing adapter commit messages are not execution evidence."
+    },
+    {
+      "id": "IF28",
+      "status": "PASS",
+      "title": "Composition and authority",
+      "evidence": "The source child must use this actual freeze as sole parent; final composition must retain incoming ancestry and re-admit live dev/dependencies. The lock, Backend README generation and other branches remain independently bound."
+    },
+    {
+      "id": "IF29",
+      "status": "PASS",
+      "title": "No enlarged authorization",
+      "evidence": "This freeze authorizes only restricted bare source authorship after this review. It creates no source ref/run, heavy qualification, retry, timeout extension, private control, deletion or external restore."
+    },
+    {
+      "id": "IF30",
+      "status": "PASS",
+      "title": "Unresolved gates remain",
+      "evidence": "Operational failures, full 90-B, protected-path human approval, final-source Nix qualification and unfamiliar-human exercise remain separate unresolved gates; no global qualification follows."
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "passed": 30,
+    "blocked": 0,
+    "sourceWriters": 20,
+    "exactIncomingWriters": 17,
+    "currentCasesPreserved": 9,
+    "incomingCasesAdded": 2,
+    "finalRequiredCases": 11,
+    "currentRunStrings": 119,
+    "unchangedOtherRunStrings": 117
+  },
+  "documentaryDelta": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+      "status": "added",
+      "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+      "additions": 1089,
+      "deletions": 0
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "status": "modified",
+      "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+      "additions": 13,
+      "deletions": 0
+    }
+  ],
+  "centralAndTreeInverse": {
+    "treeChecks": [
+      {
+        "sha": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+        "computed": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+        "entries": 45
+      },
+      {
+        "sha": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6",
+        "computed": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6",
+        "entries": 9
+      },
+      {
+        "sha": "a3944244375849771fa6100635b2c6f80ac3105f",
+        "computed": "a3944244375849771fa6100635b2c6f80ac3105f",
+        "entries": 12
+      },
+      {
+        "sha": "fe739a2286d698d496d5fe8b765bda6c42516440",
+        "computed": "fe739a2286d698d496d5fe8b765bda6c42516440",
+        "entries": 1
+      },
+      {
+        "sha": "5752df5a248414359a6089d78a7e42bc45b14661",
+        "computed": "5752df5a248414359a6089d78a7e42bc45b14661",
+        "entries": 37
+      },
+      {
+        "sha": "ea9844aaeb9887b349021872678e3f06285400bb",
+        "computed": "ea9844aaeb9887b349021872678e3f06285400bb",
+        "entries": 7
+      }
+    ],
+    "inverseSteps": [
+      {
+        "old": "ea9844aaeb9887b349021872678e3f06285400bb",
+        "restored": "409add82f67a303dbc24835ac75b35ae0f9d66b7",
+        "entries": 6
+      },
+      {
+        "old": "5752df5a248414359a6089d78a7e42bc45b14661",
+        "restored": "fd25fd4ac6f24f54581819195033bea0c7b0d94f",
+        "entries": 37
+      },
+      {
+        "old": "fe739a2286d698d496d5fe8b765bda6c42516440",
+        "restored": "0bde45215255603ca3ca88a4f192cc1746f35086",
+        "entries": 1
+      },
+      {
+        "old": "a3944244375849771fa6100635b2c6f80ac3105f",
+        "restored": "41a9eb1294461b17f4bf985874bf486b1102ded5",
+        "entries": 12
+      },
+      {
+        "old": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6",
+        "restored": "6565f433f68a99aab57becc83b204edff8378109",
+        "entries": 9
+      },
+      {
+        "old": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+        "restored": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+        "entries": 45
+      }
+    ],
+    "restoredTree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+    "centralInverse": {
+      "prefixEqual": true,
+      "before": {
+        "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+        "bytes": 450640,
+        "sha256": "7e93a73d269f80fa324a0e38d002a721f6f6385aba23ba8706694f3148e6dae4"
+      },
+      "appendBytes": 3560
+    }
+  },
+  "scopeVerification": {
+    "writerCount": 20,
+    "uniqueWriterCount": 20,
+    "incomingPathSetExact": true,
+    "incomingShaStatusExact": true,
+    "exact17Disjoint": true,
+    "overlapCount": 1,
+    "nineCurrentTitlesExact": true,
+    "currentGateTitlesExact": true,
+    "twoIncomingNamesPresent": true,
+    "finalTitlesUnionExact": true,
+    "finalTitlesUnique": true
+  },
+  "completeCurrentSources": [
+    {
+      "role": "chapter-base",
+      "blob": "822182e1eed3640bc0e6b906b6a1cd20196adc02",
+      "bytes": 24213,
+      "sha256": "a7fc572cbbc8e84b58fa4dd459f6a6fc4f837a9ebd7b622fece9dc8017ca20a1"
+    },
+    {
+      "role": "chapter-current",
+      "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+      "bytes": 24556,
+      "sha256": "32e01f85fa437e81f9a7c1ea4882389e46162ada1fdf57141796ee29d5d07c29"
+    },
+    {
+      "role": "chapter-incoming",
+      "blob": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+      "bytes": 25975,
+      "sha256": "9071b36c26f7370b32647580959e2c1b13f94c35b6280ba9064ca2813d7a8fdb"
+    },
+    {
+      "role": "fixture-current",
+      "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+      "bytes": 11836,
+      "sha256": "7545594673bad89e9b789d63eeb9dbcf9c4cbdcfd8ae9955470ac669cbb6ad52"
+    },
+    {
+      "role": "cold-workflow",
+      "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+      "bytes": 252151,
+      "sha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9"
+    },
+    {
+      "role": "cold-helper",
+      "blob": "6615b23978050c8d1a8bc5cc7d2c32daf1502d56",
+      "bytes": 20115,
+      "sha256": "07c9bc5c28b35bea3b3537d7422ff6390562fca8c62adcb4975b0f1f3f1bdc97"
+    }
+  ],
+  "incomingCompleteIdentityChecks": [
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+      "bytes": 23352,
+      "sha256": "7a31ad6b0c927c2cbf24ed523228eba649bf76204c69ad8a707d3f0f6caa26d1",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+      "bytes": 3538,
+      "sha256": "9e758bbe0bda9163b9d1d2bb98784372ae666e4fdac088604fa3fb07993ad6bc",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+      "bytes": 8911,
+      "sha256": "8f37259a0e1ccac1953226c51f176f6c587d1bcfed6667806adbe70ab9060de8",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+      "bytes": 8701,
+      "sha256": "e4d77d1639f3cab9b507275801861a68838671f322598f165e5beacbee390886",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+      "bytes": 12599,
+      "sha256": "ea602829be8e99c9a4285f30b9482586cf8cbd243e0431d508a4868cfaf25fa7",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+      "bytes": 1687,
+      "sha256": "ef18d029ee8b78dd9540ec0868ab3f5b87617337fa4a0d140ee470f266f11559",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+      "bytes": 7609,
+      "sha256": "b4e5c6684c4dbee1e04bc38bdaf2121fbf02b4758e581e7b9e9403b462e1536d",
+      "pass": true
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+      "bytes": 9898,
+      "sha256": "c2d0b6a292bfadb3c45e81eeaf87512c4b8231c8f8c112b8c18d231ac43f8759",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+      "bytes": 10699,
+      "sha256": "fd542eb16443d0ef0df0c701cc99eca6fbb66d364d56ebab2c1dba4dc2fc060e",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+      "bytes": 46624,
+      "sha256": "72d84ca8537eb7ca2ea164497d65057a3ca2e0e268e35f48a17ca201e1370c9d",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+      "bytes": 54173,
+      "sha256": "a8fc4432db8ef207bec3774a5acb13820bcdd361cec0f56dc38dd6b43702a8d5",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+      "bytes": 2041,
+      "sha256": "6d1d97e94a5d247817a5ff9583d7520312e06648d77cfe18ee0cd684469d581e",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+      "bytes": 13643,
+      "sha256": "e12724c18932bb15b69a275d58ed6e9adebbc00f16c864a827b39fa56f109f47",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+      "bytes": 11599,
+      "sha256": "b767e4912215f39207eff662761161e732f94c385f928c64cf1e95966ccc3ffe",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+      "bytes": 18343,
+      "sha256": "9366b0b3854792a727e3d7c4ab257e63f356e79f222850b4ebd8d091aff321fb",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+      "bytes": 14495,
+      "sha256": "25663551991816533e83a3dc2ff2020e74b702c73a47d681e4bf55eb8ec2f3a3",
+      "pass": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+      "bytes": 12908,
+      "sha256": "20b65e4f6eff2689af16fd98e2d64593a35e1cedcad2ae07d21d018a88fac69c",
+      "pass": true
+    }
+  ],
+  "pathBindings": [
+    {
+      "role": "base",
+      "path": "docs/guides/atlas-screen.md",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "bytes": 23193,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f5a01f81c0b33f0467028d956a5de9b9402ab76"
+          }
+        },
+        {
+          "tree": "3f5a01f81c0b33f0467028d956a5de9b9402ab76",
+          "component": "guides",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0"
+          }
+        },
+        {
+          "tree": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0",
+          "component": "atlas-screen.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+            "size": 23193
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "docs/guides/atlas-screen.md",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "bytes": 23193,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "00abfffa66afebff5dd214105028bc6d539440cb"
+          }
+        },
+        {
+          "tree": "00abfffa66afebff5dd214105028bc6d539440cb",
+          "component": "guides",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0"
+          }
+        },
+        {
+          "tree": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0",
+          "component": "atlas-screen.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+            "size": 23193
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "docs/guides/atlas-screen.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+        "bytes": 23193,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6565f433f68a99aab57becc83b204edff8378109"
+          }
+        },
+        {
+          "tree": "6565f433f68a99aab57becc83b204edff8378109",
+          "component": "guides",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0"
+          }
+        },
+        {
+          "tree": "f3a4bc2459026f7b27e3fa9e4c8e689ff05a41e0",
+          "component": "atlas-screen.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "031f8fb169e86a0765a3e34c12716523cf13bdce",
+            "size": 23193
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "docs/guides/atlas-screen.md",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+        "bytes": 23352,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c24ac52e1d960df6e175aeeace25f8aa5a2aac69"
+          }
+        },
+        {
+          "tree": "c24ac52e1d960df6e175aeeace25f8aa5a2aac69",
+          "component": "guides",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7d198e7c4cdcf4640c503fb7243bc66f0153a808"
+          }
+        },
+        {
+          "tree": "7d198e7c4cdcf4640c503fb7243bc66f0153a808",
+          "component": "atlas-screen.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+            "size": 23352
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": null,
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13957ad45a030ce489110696dcdac45f48bc184b"
+          }
+        },
+        {
+          "tree": "13957ad45a030ce489110696dcdac45f48bc184b",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+          }
+        },
+        {
+          "tree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+          "component": "ears-coamend-base-discovery.test.mjs",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": null,
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13957ad45a030ce489110696dcdac45f48bc184b"
+          }
+        },
+        {
+          "tree": "13957ad45a030ce489110696dcdac45f48bc184b",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+          }
+        },
+        {
+          "tree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+          "component": "ears-coamend-base-discovery.test.mjs",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": null,
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13957ad45a030ce489110696dcdac45f48bc184b"
+          }
+        },
+        {
+          "tree": "13957ad45a030ce489110696dcdac45f48bc184b",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+          }
+        },
+        {
+          "tree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+          "component": "ears-coamend-base-discovery.test.mjs",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+        "bytes": 3538,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "798ffb2aab8a34f81cdda7742311a5c296a57691"
+          }
+        },
+        {
+          "tree": "798ffb2aab8a34f81cdda7742311a5c296a57691",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "07e57652a2a2594bebc6b6dbf004838b3c66aaef"
+          }
+        },
+        {
+          "tree": "07e57652a2a2594bebc6b6dbf004838b3c66aaef",
+          "component": "ears-coamend-base-discovery.test.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+            "size": 3538
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "bytes": 8045,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13957ad45a030ce489110696dcdac45f48bc184b"
+          }
+        },
+        {
+          "tree": "13957ad45a030ce489110696dcdac45f48bc184b",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+          }
+        },
+        {
+          "tree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+          "component": "ears-coamend-guard.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+            "size": 8045
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "bytes": 8045,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13957ad45a030ce489110696dcdac45f48bc184b"
+          }
+        },
+        {
+          "tree": "13957ad45a030ce489110696dcdac45f48bc184b",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+          }
+        },
+        {
+          "tree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+          "component": "ears-coamend-guard.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+            "size": 8045
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+        "bytes": 8045,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13957ad45a030ce489110696dcdac45f48bc184b"
+          }
+        },
+        {
+          "tree": "13957ad45a030ce489110696dcdac45f48bc184b",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d06b19b873e75c2299cb0ef490fcdd23168998c"
+          }
+        },
+        {
+          "tree": "0d06b19b873e75c2299cb0ef490fcdd23168998c",
+          "component": "ears-coamend-guard.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2cff0a2757caca3d0aac9e7d7184f19164bc5a9c",
+            "size": 8045
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+        "bytes": 8911,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "harness",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "798ffb2aab8a34f81cdda7742311a5c296a57691"
+          }
+        },
+        {
+          "tree": "798ffb2aab8a34f81cdda7742311a5c296a57691",
+          "component": "gates",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "07e57652a2a2594bebc6b6dbf004838b3c66aaef"
+          }
+        },
+        {
+          "tree": "07e57652a2a2594bebc6b6dbf004838b3c66aaef",
+          "component": "ears-coamend-guard.mjs",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+            "size": 8911
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "bytes": 6450,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+          }
+        },
+        {
+          "tree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ded87bb82044b7a7441d6ca0280d140a55224948"
+          }
+        },
+        {
+          "tree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+          "component": "read-git.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+            "size": 6450
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "bytes": 6450,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+          }
+        },
+        {
+          "tree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ded87bb82044b7a7441d6ca0280d140a55224948"
+          }
+        },
+        {
+          "tree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+          "component": "read-git.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+            "size": 6450
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+        "bytes": 6450,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+          }
+        },
+        {
+          "tree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ded87bb82044b7a7441d6ca0280d140a55224948"
+          }
+        },
+        {
+          "tree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+          "component": "read-git.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36602d3169385bddc0a59c9fa44ddac33eeb6bbc",
+            "size": 6450
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+        "bytes": 8701,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6"
+          }
+        },
+        {
+          "tree": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b"
+          }
+        },
+        {
+          "tree": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22a3c7406414c1e5bb68092f815a93124d7d5a46"
+          }
+        },
+        {
+          "tree": "22a3c7406414c1e5bb68092f815a93124d7d5a46",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3fb42a57077cec6cc9ca01faedfe7e92a7022886"
+          }
+        },
+        {
+          "tree": "3fb42a57077cec6cc9ca01faedfe7e92a7022886",
+          "component": "read-git.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+            "size": 8701
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "bytes": 10123,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+          }
+        },
+        {
+          "tree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ded87bb82044b7a7441d6ca0280d140a55224948"
+          }
+        },
+        {
+          "tree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+          "component": "read-store.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+            "size": 10123
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "bytes": 10123,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+          }
+        },
+        {
+          "tree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ded87bb82044b7a7441d6ca0280d140a55224948"
+          }
+        },
+        {
+          "tree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+          "component": "read-store.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+            "size": 10123
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+        "bytes": 10123,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7c5cff8a3969a997002a261d590c8c22aec099d"
+          }
+        },
+        {
+          "tree": "c7c5cff8a3969a997002a261d590c8c22aec099d",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ded87bb82044b7a7441d6ca0280d140a55224948"
+          }
+        },
+        {
+          "tree": "ded87bb82044b7a7441d6ca0280d140a55224948",
+          "component": "read-store.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a98064d7159a1e3912f71d5f9f4af21293db9b9",
+            "size": 10123
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+        "bytes": 12599,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6"
+          }
+        },
+        {
+          "tree": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b"
+          }
+        },
+        {
+          "tree": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22a3c7406414c1e5bb68092f815a93124d7d5a46"
+          }
+        },
+        {
+          "tree": "22a3c7406414c1e5bb68092f815a93124d7d5a46",
+          "component": "surface",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3fb42a57077cec6cc9ca01faedfe7e92a7022886"
+          }
+        },
+        {
+          "tree": "3fb42a57077cec6cc9ca01faedfe7e92a7022886",
+          "component": "read-store.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+            "size": 12599
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": null,
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-git-unavailable.test.ts",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": null,
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-git-unavailable.test.ts",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": null,
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-git-unavailable.test.ts",
+          "entry": null
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+        "bytes": 1687,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6"
+          }
+        },
+        {
+          "tree": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b"
+          }
+        },
+        {
+          "tree": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b004af8c404b13f1fb8558e026fd7b9cffb5a213"
+          }
+        },
+        {
+          "tree": "b004af8c404b13f1fb8558e026fd7b9cffb5a213",
+          "component": "surface-read-git-unavailable.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+            "size": 1687
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "bytes": 5515,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-git.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+            "size": 5515
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "bytes": 5515,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-git.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+            "size": 5515
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+        "bytes": 5515,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-git.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9af7240c30bedacd6ef19b2e84a56ac2fa328e4c",
+            "size": 5515
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+        "bytes": 7609,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6"
+          }
+        },
+        {
+          "tree": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b"
+          }
+        },
+        {
+          "tree": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b004af8c404b13f1fb8558e026fd7b9cffb5a213"
+          }
+        },
+        {
+          "tree": "b004af8c404b13f1fb8558e026fd7b9cffb5a213",
+          "component": "surface-read-git.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+            "size": 7609
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "bytes": 7488,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fcf181bcdca882f3233ba44c2b576bad97457c0b"
+          }
+        },
+        {
+          "tree": "fcf181bcdca882f3233ba44c2b576bad97457c0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd"
+          }
+        },
+        {
+          "tree": "0613c4ce97c2bec3cb58872b7d4a1c233e3e76cd",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-store.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+            "size": 7488
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "bytes": 7488,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a"
+          }
+        },
+        {
+          "tree": "f69b0cfe2f8978af4b855e14da04e3a9a14d7b5a",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-store.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+            "size": 7488
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+        "bytes": 7488,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b"
+          }
+        },
+        {
+          "tree": "d4fb9c058778ae9074d674cf7b2910e8b45d7b0b",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0"
+          }
+        },
+        {
+          "tree": "fb5d1a5c00eb7e6f1f2154964c5cc5999e6fd6b0",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "22313a499f21d69f0eb779f7a7a6f16970269aa1"
+          }
+        },
+        {
+          "tree": "22313a499f21d69f0eb779f7a7a6f16970269aa1",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01eeec29937ba1c5065a3375caa79cdb03317a37"
+          }
+        },
+        {
+          "tree": "01eeec29937ba1c5065a3375caa79cdb03317a37",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1"
+          }
+        },
+        {
+          "tree": "dbfcae41ece8b54c0b7a3a5ea50d3c48f19f7fd1",
+          "component": "surface-read-store.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25997aa68e8948e70cf41637ab1d866f78eaae49",
+            "size": 7488
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+        "bytes": 9898,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "modules",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f05f725bf50d241facee1010a3930a9a4c066020"
+          }
+        },
+        {
+          "tree": "f05f725bf50d241facee1010a3930a9a4c066020",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7"
+          }
+        },
+        {
+          "tree": "a28d23d1e73dc794dfd29ce4769d0ef8c0e4e7a7",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6"
+          }
+        },
+        {
+          "tree": "d5aa927682f99f32c2a6ee79d7c258f476cf60a6",
+          "component": "adapter-io",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b"
+          }
+        },
+        {
+          "tree": "078107bc6740ccbbbe9785b9bd358efd4f2b7e2b",
+          "component": "test",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b004af8c404b13f1fb8558e026fd7b9cffb5a213"
+          }
+        },
+        {
+          "tree": "b004af8c404b13f1fb8558e026fd7b9cffb5a213",
+          "component": "surface-read-store.test.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+            "size": 9898
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "bytes": 9709,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "40c58655401efd91d18d56776dcb841e12a1006f"
+          }
+        },
+        {
+          "tree": "40c58655401efd91d18d56776dcb841e12a1006f",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3d29b8b885f6609d7c6cc31fba30e03887cb4643"
+          }
+        },
+        {
+          "tree": "3d29b8b885f6609d7c6cc31fba30e03887cb4643",
+          "component": "atlas-v2-visual-craft.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+            "size": 9709
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "bytes": 9709,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+          }
+        },
+        {
+          "tree": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae4f0479658aea97d75a5e06d211d747fba32432"
+          }
+        },
+        {
+          "tree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+          "component": "atlas-v2-visual-craft.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+            "size": 9709
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+        "bytes": 9709,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+          }
+        },
+        {
+          "tree": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae4f0479658aea97d75a5e06d211d747fba32432"
+          }
+        },
+        {
+          "tree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+          "component": "atlas-v2-visual-craft.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0abf8cd893ac1c7b782e55b7f11c432a37ccf5c6",
+            "size": 9709
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+        "bytes": 10699,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3a27d3c62670500aca90029bcc27d8b569ed06e2"
+          }
+        },
+        {
+          "tree": "3a27d3c62670500aca90029bcc27d8b569ed06e2",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "17f33e382b14dc915ed0e672c4c08c2fa2707f32"
+          }
+        },
+        {
+          "tree": "17f33e382b14dc915ed0e672c4c08c2fa2707f32",
+          "component": "atlas-v2-visual-craft.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ebae142841447a46f80db9f176631b0d30a32d8e",
+            "size": 10699
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "822182e1eed3640bc0e6b906b6a1cd20196adc02",
+        "bytes": 24213,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "40c58655401efd91d18d56776dcb841e12a1006f"
+          }
+        },
+        {
+          "tree": "40c58655401efd91d18d56776dcb841e12a1006f",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3d29b8b885f6609d7c6cc31fba30e03887cb4643"
+          }
+        },
+        {
+          "tree": "3d29b8b885f6609d7c6cc31fba30e03887cb4643",
+          "component": "chapter-atlas.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "822182e1eed3640bc0e6b906b6a1cd20196adc02",
+            "size": 24213
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "bytes": 24556,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+          }
+        },
+        {
+          "tree": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae4f0479658aea97d75a5e06d211d747fba32432"
+          }
+        },
+        {
+          "tree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+          "component": "chapter-atlas.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1b5d606716a585cb891cbe60556785a5e758c441",
+            "size": 24556
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "1b5d606716a585cb891cbe60556785a5e758c441",
+        "bytes": 24556,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+          }
+        },
+        {
+          "tree": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae4f0479658aea97d75a5e06d211d747fba32432"
+          }
+        },
+        {
+          "tree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+          "component": "chapter-atlas.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1b5d606716a585cb891cbe60556785a5e758c441",
+            "size": 24556
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+        "bytes": 25975,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3a27d3c62670500aca90029bcc27d8b569ed06e2"
+          }
+        },
+        {
+          "tree": "3a27d3c62670500aca90029bcc27d8b569ed06e2",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "17f33e382b14dc915ed0e672c4c08c2fa2707f32"
+          }
+        },
+        {
+          "tree": "17f33e382b14dc915ed0e672c4c08c2fa2707f32",
+          "component": "chapter-atlas.spec.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18cb3f9d20fc5b5b109bb1f4c760069d6133dfb3",
+            "size": 25975
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "bytes": 46218,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "i18n",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "503c3c4914b6a7606073907b5882da822b763b2c"
+          }
+        },
+        {
+          "tree": "503c3c4914b6a7606073907b5882da822b763b2c",
+          "component": "orchestra-chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eaf9ac29d3bb9803aed3961f477cb247340368ee"
+          }
+        },
+        {
+          "tree": "eaf9ac29d3bb9803aed3961f477cb247340368ee",
+          "component": "atlas-genesis.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+            "size": 46218
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "bytes": 46218,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "i18n",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "503c3c4914b6a7606073907b5882da822b763b2c"
+          }
+        },
+        {
+          "tree": "503c3c4914b6a7606073907b5882da822b763b2c",
+          "component": "orchestra-chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eaf9ac29d3bb9803aed3961f477cb247340368ee"
+          }
+        },
+        {
+          "tree": "eaf9ac29d3bb9803aed3961f477cb247340368ee",
+          "component": "atlas-genesis.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+            "size": 46218
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+        "bytes": 46218,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "i18n",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "503c3c4914b6a7606073907b5882da822b763b2c"
+          }
+        },
+        {
+          "tree": "503c3c4914b6a7606073907b5882da822b763b2c",
+          "component": "orchestra-chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eaf9ac29d3bb9803aed3961f477cb247340368ee"
+          }
+        },
+        {
+          "tree": "eaf9ac29d3bb9803aed3961f477cb247340368ee",
+          "component": "atlas-genesis.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b2b5be348bfc77699eef7485f4e4f2ddee35728e",
+            "size": 46218
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-genesis.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+        "bytes": 46624,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "i18n",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c89c0210365db638263ab4932ce06dac4a5bb856"
+          }
+        },
+        {
+          "tree": "c89c0210365db638263ab4932ce06dac4a5bb856",
+          "component": "orchestra-chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c5ef15a3c6cca435329755de74b52c707bdc0c38"
+          }
+        },
+        {
+          "tree": "c5ef15a3c6cca435329755de74b52c707bdc0c38",
+          "component": "atlas-genesis.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "875c7fbc8ce217e9ea35d88d244d46e37ff53a4a",
+            "size": 46624
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "bytes": 53802,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "DESIGN.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+            "size": 53802
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "bytes": 53802,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "DESIGN.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+            "size": 53802
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+        "bytes": 53802,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "DESIGN.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5991ecee4ca13e52fd982ec0c8c58428d232b0b8",
+            "size": 53802
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/DESIGN.md",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+        "bytes": 54173,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "DESIGN.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+            "size": 54173
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "bytes": 1921,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "atlas-context.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "38aa053d0e7e0d50f393772bc28010152108fd41",
+            "size": 1921
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "bytes": 1921,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "atlas-context.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "38aa053d0e7e0d50f393772bc28010152108fd41",
+            "size": 1921
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "38aa053d0e7e0d50f393772bc28010152108fd41",
+        "bytes": 1921,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "atlas-context.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "38aa053d0e7e0d50f393772bc28010152108fd41",
+            "size": 1921
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+        "bytes": 2041,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee7d88edf914925c224ea8cde66374d0342c9b5"
+          }
+        },
+        {
+          "tree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3"
+          }
+        },
+        {
+          "tree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+          "component": "atlas-context.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6563d5dd835c98dc22733a57d81ecaa28a5de4fe",
+            "size": 2041
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "bytes": 13347,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "atlas.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+            "size": 13347
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "bytes": 13347,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "atlas.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+            "size": 13347
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+        "bytes": 13347,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "atlas.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "20711e4e9f36fea599cd251b4e382cae13dc0584",
+            "size": 13347
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+        "bytes": 13643,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee7d88edf914925c224ea8cde66374d0342c9b5"
+          }
+        },
+        {
+          "tree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3"
+          }
+        },
+        {
+          "tree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+          "component": "atlas.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9197212490eb5ad8a6c3f9d6a307119f7b660594",
+            "size": 13643
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "bytes": 10503,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "reading",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4f773c0f372f8e069177eaa198e363f1e7ff532e"
+          }
+        },
+        {
+          "tree": "4f773c0f372f8e069177eaa198e363f1e7ff532e",
+          "component": "library.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+            "size": 10503
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "bytes": 10503,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "reading",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4f773c0f372f8e069177eaa198e363f1e7ff532e"
+          }
+        },
+        {
+          "tree": "4f773c0f372f8e069177eaa198e363f1e7ff532e",
+          "component": "library.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+            "size": 10503
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+        "bytes": 10503,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "reading",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4f773c0f372f8e069177eaa198e363f1e7ff532e"
+          }
+        },
+        {
+          "tree": "4f773c0f372f8e069177eaa198e363f1e7ff532e",
+          "component": "library.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "476db9db2d44ace2c5119da99bc55a2d006bc9b4",
+            "size": 10503
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+        "bytes": 11599,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee7d88edf914925c224ea8cde66374d0342c9b5"
+          }
+        },
+        {
+          "tree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3"
+          }
+        },
+        {
+          "tree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+          "component": "reading",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b27f409ca9cbc6de511ec813ff3654e186a9ebb6"
+          }
+        },
+        {
+          "tree": "b27f409ca9cbc6de511ec813ff3654e186a9ebb6",
+          "component": "library.tsx",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ea11fd3479f3f3afddd6d36291901617e8620a5a",
+            "size": 11599
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "bytes": 17814,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "knowledge-memory.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b9aa021025818c785ff03b764d49486e9d9945d4",
+            "size": 17814
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "bytes": 17814,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "knowledge-memory.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b9aa021025818c785ff03b764d49486e9d9945d4",
+            "size": 17814
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "b9aa021025818c785ff03b764d49486e9d9945d4",
+        "bytes": 17814,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "knowledge-memory.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b9aa021025818c785ff03b764d49486e9d9945d4",
+            "size": 17814
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+        "bytes": 18343,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee7d88edf914925c224ea8cde66374d0342c9b5"
+          }
+        },
+        {
+          "tree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3"
+          }
+        },
+        {
+          "tree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9ecc93163721aa045253641c030e69e58316f1c1"
+          }
+        },
+        {
+          "tree": "9ecc93163721aa045253641c030e69e58316f1c1",
+          "component": "knowledge-memory.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+            "size": 18343
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "bytes": 14220,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "knowledge.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+            "size": 14220
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "bytes": 14220,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "knowledge.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+            "size": 14220
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+        "bytes": 14220,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "knowledge.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e7e1f3052046ffe1b68fff8658753b2dab2539b6",
+            "size": 14220
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+        "bytes": 14495,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee7d88edf914925c224ea8cde66374d0342c9b5"
+          }
+        },
+        {
+          "tree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3"
+          }
+        },
+        {
+          "tree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9ecc93163721aa045253641c030e69e58316f1c1"
+          }
+        },
+        {
+          "tree": "9ecc93163721aa045253641c030e69e58316f1c1",
+          "component": "knowledge.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+            "size": 14495
+          }
+        }
+      ]
+    },
+    {
+      "role": "base",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "root": "d97f8b0e69a0749724f723557fcaab312e671929",
+      "entry": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "bytes": 12407,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "d97f8b0e69a0749724f723557fcaab312e671929",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "60a3583ba67613850f34678d537bd23adcbbbd87"
+          }
+        },
+        {
+          "tree": "60a3583ba67613850f34678d537bd23adcbbbd87",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b78480c7663ce025ed30ba13060e76ce69ff3226"
+          }
+        },
+        {
+          "tree": "b78480c7663ce025ed30ba13060e76ce69ff3226",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1609686a2357554740ebd6e4b82f4038ac8204f4"
+          }
+        },
+        {
+          "tree": "1609686a2357554740ebd6e4b82f4038ac8204f4",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "screen-workspace.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+            "size": 12407
+          }
+        }
+      ]
+    },
+    {
+      "role": "working",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "root": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "entry": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "bytes": 12407,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "screen-workspace.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+            "size": 12407
+          }
+        }
+      ]
+    },
+    {
+      "role": "prepared",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+        "bytes": 12407,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d"
+          }
+        },
+        {
+          "tree": "9db44b8ba9e02cfb7e935bc96cce6dedbb7d465d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0"
+          }
+        },
+        {
+          "tree": "ae0bd55cb35c71aba99f29599a1bb2db8314dae0",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90204daa334df6a5adbc887b07378173d9ba3949"
+          }
+        },
+        {
+          "tree": "90204daa334df6a5adbc887b07378173d9ba3949",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6185f0632dddf7a50e89f5577f9db090c16c99f7"
+          }
+        },
+        {
+          "tree": "6185f0632dddf7a50e89f5577f9db090c16c99f7",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9b21a7f696336faf828c79040a4b09191263e1b"
+          }
+        },
+        {
+          "tree": "d9b21a7f696336faf828c79040a4b09191263e1b",
+          "component": "screen-workspace.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af31e3a3b898681df6ab9fa04aaf49afcb16ea83",
+            "size": 12407
+          }
+        }
+      ]
+    },
+    {
+      "role": "incoming",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+      "entry": {
+        "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+        "bytes": 12908,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+          }
+        },
+        {
+          "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2d753d7c3337035ab7c811bfabd1f55082e209"
+          }
+        },
+        {
+          "tree": "5b2d753d7c3337035ab7c811bfabd1f55082e209",
+          "component": "src",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "519ad09289dff964fbafb22f53317667eafdf00d"
+          }
+        },
+        {
+          "tree": "519ad09289dff964fbafb22f53317667eafdf00d",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0a03c24bf85a208833b3d807e5321876c5d705d7"
+          }
+        },
+        {
+          "tree": "0a03c24bf85a208833b3d807e5321876c5d705d7",
+          "component": "chapters",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee7d88edf914925c224ea8cde66374d0342c9b5"
+          }
+        },
+        {
+          "tree": "7ee7d88edf914925c224ea8cde66374d0342c9b5",
+          "component": "atlas",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3"
+          }
+        },
+        {
+          "tree": "c1912b8fc6e7eb21ff9de82560eb4513d161d2a3",
+          "component": "v2",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9ecc93163721aa045253641c030e69e58316f1c1"
+          }
+        },
+        {
+          "tree": "9ecc93163721aa045253641c030e69e58316f1c1",
+          "component": "screen-workspace.css",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+            "size": 12908
+          }
+        }
+      ]
+    },
+    {
+      "role": "instruction",
+      "path": "AGENTS.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "bytes": 16583,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "AGENTS.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+            "size": 16583
+          }
+        }
+      ]
+    },
+    {
+      "role": "instruction",
+      "path": "packages/app-shell/AGENTS.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+        "bytes": 5333,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "AGENTS.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+            "size": 5333
+          }
+        }
+      ]
+    },
+    {
+      "role": "instruction",
+      "path": "packages/app-shell/e2e/AGENTS.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+        "bytes": 2379,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+          }
+        },
+        {
+          "tree": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+          "component": "AGENTS.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+            "size": 2379
+          }
+        }
+      ]
+    },
+    {
+      "role": "fixture",
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.fixture.ts",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "e379d200899e998582fd81f2937216dcae492e7d",
+        "bytes": 11836,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "packages",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "efec56730c6a446b7d138b1d0d226ce656ae3a97"
+          }
+        },
+        {
+          "tree": "efec56730c6a446b7d138b1d0d226ce656ae3a97",
+          "component": "app-shell",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6916105236d8e043ac5d56a3cecbf59c8271fd88"
+          }
+        },
+        {
+          "tree": "6916105236d8e043ac5d56a3cecbf59c8271fd88",
+          "component": "e2e",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "695d6df1f085875fd6524064c2646ef8c46d8df7"
+          }
+        },
+        {
+          "tree": "695d6df1f085875fd6524064c2646ef8c46d8df7",
+          "component": "orchestra",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ae4f0479658aea97d75a5e06d211d747fba32432"
+          }
+        },
+        {
+          "tree": "ae4f0479658aea97d75a5e06d211d747fba32432",
+          "component": "chapter-atlas.fixture.ts",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e379d200899e998582fd81f2937216dcae492e7d",
+            "size": 11836
+          }
+        }
+      ]
+    },
+    {
+      "role": "cold",
+      "path": ".github/workflows/modular-final-cold-linux.yml",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+        "bytes": 252151,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": ".github",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd"
+          }
+        },
+        {
+          "tree": "d9873b4766d3c85f91cd9e64f4ba0600318cf1dd",
+          "component": "workflows",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e"
+          }
+        },
+        {
+          "tree": "ecdca85064ad45f9cdfcffd1b03c9b7e97d5e09e",
+          "component": "modular-final-cold-linux.yml",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+            "size": 252151
+          }
+        }
+      ]
+    },
+    {
+      "role": "lock",
+      "path": "bun.lock",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "bytes": 498182,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "bun.lock",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+            "size": 498182
+          }
+        }
+      ]
+    },
+    {
+      "role": "central-before",
+      "path": "docs/architecture/modularity-contracts.md",
+      "root": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+      "entry": {
+        "blob": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+        "bytes": 450640,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "686a33da9ca7c1da252b46db35457b5cb8e53e9f",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6565f433f68a99aab57becc83b204edff8378109"
+          }
+        },
+        {
+          "tree": "6565f433f68a99aab57becc83b204edff8378109",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "41a9eb1294461b17f4bf985874bf486b1102ded5"
+          }
+        },
+        {
+          "tree": "41a9eb1294461b17f4bf985874bf486b1102ded5",
+          "component": "modularity-contracts.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "60562cf8c013e59b8951344cf15a0255d2ab5b5c",
+            "size": 450640
+          }
+        }
+      ]
+    },
+    {
+      "role": "central-after",
+      "path": "docs/architecture/modularity-contracts.md",
+      "root": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+      "entry": {
+        "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+        "bytes": 454200,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6"
+          }
+        },
+        {
+          "tree": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a3944244375849771fa6100635b2c6f80ac3105f"
+          }
+        },
+        {
+          "tree": "a3944244375849771fa6100635b2c6f80ac3105f",
+          "component": "modularity-contracts.md",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+            "size": 454200
+          }
+        }
+      ]
+    },
+    {
+      "role": "companion",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
+      "root": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+      "entry": {
+        "blob": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+        "bytes": 38610,
+        "mode": "100644",
+        "type": "blob"
+      },
+      "matchedDeclared": true,
+      "treeChain": [
+        {
+          "tree": "36cd8c43c53199ca8019ebfda7abb3d4224248d6",
+          "component": "docs",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6"
+          }
+        },
+        {
+          "tree": "58641d3d47a7f98430f33c6c2309a44e57c8ebb6",
+          "component": "architecture",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a3944244375849771fa6100635b2c6f80ac3105f"
+          }
+        },
+        {
+          "tree": "a3944244375849771fa6100635b2c6f80ac3105f",
+          "component": "evidence",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fe739a2286d698d496d5fe8b765bda6c42516440"
+          }
+        },
+        {
+          "tree": "fe739a2286d698d496d5fe8b765bda6c42516440",
+          "component": "modularity",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5752df5a248414359a6089d78a7e42bc45b14661"
+          }
+        },
+        {
+          "tree": "5752df5a248414359a6089d78a7e42bc45b14661",
+          "component": "recovery-2026-12-07",
+          "entry": {
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ea9844aaeb9887b349021872678e3f06285400bb"
+          }
+        },
+        {
+          "tree": "ea9844aaeb9887b349021872678e3f06285400bb",
+          "component": "freeze-incoming-atlas-reconciliation.json",
+          "entry": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "39ba02971f6d2bc6453a400a0cbcf876da0987f1",
+            "size": 38610
+          }
+        }
+      ]
+    }
+  ],
+  "currentHelperReconstruction": {
+    "id": {
+      "blob": "6615b23978050c8d1a8bc5cc7d2c32daf1502d56",
+      "bytes": 20115,
+      "sha256": "07c9bc5c28b35bea3b3537d7422ff6390562fca8c62adcb4975b0f1f3f1bdc97"
+    },
+    "parts": [
+      {
+        "job": "aggregate",
+        "step": 5,
+        "name": "Materialize cold-aggregate.mjs 1/2",
+        "bytes": 16736,
+        "sha256": "bc358759de7df46afd28f5639eac5ef7f6ae41d3e4f8e481afb70000aee3dced"
+      },
+      {
+        "job": "aggregate",
+        "step": 6,
+        "name": "Materialize cold-aggregate.mjs 2/2",
+        "bytes": 4048,
+        "sha256": "1b9be985f59b68377e632a819ee30a26e14af2e94bfc0748c29381fb7cf6f023"
+      }
+    ],
+    "otherRunCount": 117
+  },
+  "instructions": [
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bytes": 16583,
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "readComplete": true
+    },
+    {
+      "path": "packages/app-shell/AGENTS.md",
+      "blob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+      "bytes": 5333,
+      "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9",
+      "readComplete": true
+    },
+    {
+      "path": "packages/app-shell/e2e/AGENTS.md",
+      "blob": "2e24eecc8ccea104922263bf6c7ccc8e93da24ec",
+      "bytes": 2379,
+      "sha256": "87f2775fafa79874744ead17751b8df5c6b74b38ea66e70e02beeeeba1a121f9",
+      "readComplete": true
+    }
+  ],
+  "officialSources": [
+    {
+      "url": "https://playwright.dev/docs/best-practices",
+      "consultedFor": "User-visible behavior and per-test isolation."
+    },
+    {
+      "url": "https://playwright.dev/docs/actionability",
+      "consultedFor": "Locator actions wait for actionability and fail when required conditions do not hold."
+    },
+    {
+      "url": "https://playwright.dev/docs/test-assertions",
+      "consultedFor": "Awaited web assertions retry the observation until the expected state or assertion deadline."
+    },
+    {
+      "url": "https://playwright.dev/docs/locators",
+      "consultedFor": "Prefer user-facing roles and explicit contracts; scope locators to the intended region."
+    },
+    {
+      "url": "https://playwright.dev/docs/network",
+      "consultedFor": "Route and observe network requests within the isolated browser page/context."
+    },
+    {
+      "url": "https://playwright.dev/docs/browser-contexts",
+      "consultedFor": "Each test receives an isolated browser context; shared state must not cross cases."
+    }
+  ],
+  "limits": [
+    "No runtime/product/helper/test/build source was executed in V8 or on the host.",
+    "Repository access used GitHub MCP; official Playwright documentation was consulted through read-only web retrieval.",
+    "No private fixture values, new private control digests or raw runtime logs are published by this receipt.",
+    "Preservation of the future twenty-writer executable postimage is required by the contract and remains to be independently verified after authorship.",
+    "This receipt is neither a runtime success claim nor permission to move a ref, launch Actions, merge or publish."
+  ],
+  "sourceAuthored": false,
+  "sourceExecuted": false,
+  "refCreated": false,
+  "runCreated": false,
+  "globalQualification": false,
+  "fixedRunBoundary": {
+    "currentCount": 119,
+    "mutableLiteralCount": 2,
+    "unchangedOtherLiteralCount": 117,
+    "wholeWorkflowIdentity": {
+      "blob": "30a8ed3d465cebff306bb782e24c459f24618ce0",
+      "bytes": 252151,
+      "sha256": "eb1662c5a5f52d415a0ed9070cbc589ac6555fa8ad605dce4fa44e5739e8c7d9"
+    },
+    "reason": "The entire authenticated workflow is the normative comparison operand. No additional per-control content or digest is published."
+  }
+}

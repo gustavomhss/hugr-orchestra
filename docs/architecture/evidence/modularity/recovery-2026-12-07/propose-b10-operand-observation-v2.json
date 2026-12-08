@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 2,
+  "kind": "Prospective B10 operand observation: concrete documentary proposal",
+  "status": "READY_FOR_ROOT_AND_PEER_REVIEW_NOT_A_FREEZE_OR_EXECUTION_AUTHORIZATION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "Frangonildo",
+  "decisionRequested": "Approve or reject this exact restricted observation design for a separate future scope freeze. Executable authorship, source/Q objects, refs and runs remain outside this document's authorization.",
+  "currentAuthoring": {
+    "documentsOnly": true,
+    "executableAuthored": false,
+    "sourceCommitCreated": false,
+    "freezeCreated": false,
+    "qualificationCommitCreated": false,
+    "refCreated": false,
+    "runCreated": false,
+    "hostUsed": false,
+    "fetchedProductCodeExecuted": false,
+    "permittedCurrentObjects": "Documentary Git blobs only; root may retain them in its documentary evidence lineage.",
+    "proposedDocumentPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v2.json",
+    "proposedInverseDocumentPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-propose-b10-operand-observation-v2.json",
+    "priorProposalRetained": {
+      "bytes": 4994,
+      "sha256": "716e9aa482dad3b326fbc7cfc0d91d43912cca1e2ea612ab82bc064ce50f0a7b",
+      "blob": "e051ddc68c63282357b640635bb37a6468f3c769"
+    },
+    "noImplicitAuthorization": "This document neither amends the read-only joint freeze nor authorizes an operational branch, source repair, replay or workflow dispatch."
+  },
+  "immutableInputs": [
+    {
+      "key": "original",
+      "role": "Original B10 helper",
+      "bytes": 57566,
+      "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+      "blob": "24160551834151616c6079c337218c0da67e0009",
+      "mode": "100644",
+      "readScope": "Complete 662-line source read as data; CONFIG and PROBE preserved."
+    },
+    {
+      "key": "proposal",
+      "role": "Prior observation proposal",
+      "bytes": 4994,
+      "sha256": "716e9aa482dad3b326fbc7cfc0d91d43912cca1e2ea612ab82bc064ce50f0a7b",
+      "blob": "e051ddc68c63282357b640635bb37a6468f3c769",
+      "mode": "100644",
+      "readScope": "Complete documentary draft read; its pre-assert observation ordering is superseded by this proposal."
+    },
+    {
+      "key": "caller",
+      "role": "Original operational caller",
+      "bytes": 34430,
+      "sha256": "291d0f737cc275e1e33bbb1efe58dd48f5a57e5e3a6acd7765c346bf2f150571",
+      "blob": "24132550a8f87e306d139bd1c86f45e364eea1be",
+      "mode": "100644",
+      "readScope": "Complete 606-line source read as data; historical admission, B9 gate, B10 dispatch and broad transport distinguished."
+    },
+    {
+      "key": "workflow",
+      "role": "Original operational workflow",
+      "bytes": 455205,
+      "sha256": "d6a29e32931c39eb7ed938e6942ce4b4b320a8440e519df4c23f4b86499dd0b7",
+      "blob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+      "mode": "100644",
+      "readScope": "All executable scaffolding and embedded transfer source read as data; 28 repeated transport launchers normalized identically. Unused B9/reader payloads were not rerun or freshly reviewed."
+    },
+    {
+      "key": "setup",
+      "role": "Canonical setup action",
+      "bytes": 8850,
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "mode": "100644",
+      "readScope": "Complete 8850-byte action read; frozen Linux install and supported explicit Node input retained."
+    },
+    {
+      "key": "manifest",
+      "role": "Original operational manifest",
+      "bytes": 117116,
+      "sha256": "e8dbb7019cf0e36e1253828801bf52e1fafcfcdbace271ca8e86bcd025b5caf9",
+      "blob": "4b5680693848e22c92c8beefddc428e8e7ddac1f",
+      "mode": "100644",
+      "readScope": "Complete bytes rehashed; source, ancestry, payload identities, sequence, admission and deadline metadata read. No claim of a fresh integral review of its historical static-check log."
+    },
+    {
+      "key": "projection",
+      "role": "Historical bounded operational projection",
+      "bytes": 34674,
+      "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+      "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+      "mode": "100644",
+      "readScope": "Complete bytes rehashed; B10 slots, original run binding and evidence limitations read."
+    },
+    {
+      "key": "triage",
+      "role": "Historical operational triage",
+      "bytes": 24640,
+      "sha256": "11328160fb5c295d7dfb0da378f2c5c5dc9aff5acb44e0660cebf7e7f991d640",
+      "blob": "7730a67f399887e6a690ae1281943f5147d91982",
+      "mode": "100644",
+      "readScope": "Complete bytes rehashed; B10 findings, source mapping, historical identity and limitations read."
+    }
+  ],
+  "historicalBinding": {
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "qualification": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "qualificationTree": "71ecd523f013d9457642f9c70d5de6d895142077",
+    "soleQualificationParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "soleQualificationAddition": ".github/workflows/modular-toolkit-controls.yml",
+    "branch": "modular-toolkit-controls",
+    "run": "47976737119",
+    "job": "147175840812",
+    "attempt": 1,
+    "conclusion": "failure",
+    "historicalFacts": [
+      "The projected first failure reached the stable Git comparison at original B10 line 352; baseline and before-render physical snapshots were retained.",
+      "The independently invoked restore reached the full Git comparison at line 274 after the line-273 assertion comparing all tracked bytes and modes.",
+      "Neither comparison persisted its actual left operand. The old journal contains the prior state and does not reconstruct the discarded actual operand.",
+      "The successful later bounded artifact-reading diagnostic did not change the original operational failure or qualify B9, B10 or B11."
+    ],
+    "cause": "UNKNOWN",
+    "projectionLimits": "The historical projection is a declared subset of a partial artifact. Missing slots establish neither NOT_RUN nor success/failure of cleanup."
+  },
+  "prospectiveSourceAndAncestry": {
+    "proposedProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "proposedProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "proposedBranch": "modular-b10-observe",
+    "proposedWorkflowPath": ".github/workflows/modular-b10-observe.yml",
+    "proposedQRule": "One new Q, sole parent the declared P357 product. Exactly one added regular 100644 workflow at the proposed path; every other path/mode/blob identical to P357. The path must be proved absent in P357 and the new ref name must be admitted by root before any ref creation.",
+    "futureQ": null,
+    "futureQTree": null,
+    "futureWorkflowBlob": null,
+    "futureSourceFreeze": null,
+    "futureBindings": "These null identities are deliberately unassigned. A later approved scope freeze precedes executable authorship; complete authored source/payload/workflow identities and exact Q ancestry then require root and peer review before any ref or run.",
+    "existingConfig": "The original B10 CONFIG expected product/tree/freeze, all 31 source pins, commands, limits and PROBE bytes remain unchanged. New observation bindings are separate reviewed data, never guessed replacements in the original CONFIG.",
+    "newObservationOnly": "A future run is a new observation on a new Q and runner. It cannot recover, reconstruct, relabel or retroactively explain the missing operands of run 47976737119.",
+    "checkoutShapeDifference": "The proposed branch and workflow path differ from the historical Q. Checkout refs and actual workflow bytes may differ; equality is against this new run's untouched baseline. Do not normalize or rewrite refs/index to imitate the old run.",
+    "liveBaseDifference": "The old outer caller asserts origin/dev equals the historical base. That caller is not reusable for a later live checkout with a different origin/dev. The diagnostic wrapper must bind its own source/Q and preserve the new checkout refs as observed; it must not manufacture that historical equality.",
+    "b9GateDifference": "The original outer caller also requires a completed independent B9 restoration before B10. This standalone diagnostic does not execute B9 and must not fabricate its receipt or claim that gate passed. The separately approved diagnostic scope substitutes a fresh clean, admitted checkout; all internal B10 prerequisites remain intact.",
+    "excludedOriginalStages": [
+      "canonical historical-run reader",
+      "B9 qualification",
+      "B11 published checks",
+      "published-ref before/after probes",
+      "original broad finish/transport"
+    ],
+    "noClaims": [
+      "historical replay",
+      "global B10 PASS",
+      "B9 or B11 qualification",
+      "current dev qualification",
+      "source-cause attribution",
+      "source repair"
+    ],
+    "scopeFreezeRelationship": "The future diagnostic scope freeze is a documentary authority binding, separate from the historical CONFIG.freeze ancestry assertion. Do not replace the original helper freeze field or falsely require the future documentary object to be an ancestor of P357."
+  },
+  "exactExperimentalScope": {
+    "selectedControl": "existing-skill-comment",
+    "preserveFourControlDefinitions": true,
+    "controlArray": {
+      "firstLine": 545,
+      "lastLine": 562,
+      "utf8Start": 48703,
+      "utf8Bytes": 1415,
+      "sha256": "7d83bc01e5a355902fcf1846ed1fd67c15094353395d92ac521aac6d74dc4b8a"
+    },
+    "entryGuard": "Add a diagnostic scope guard at the start of the existing control loop, before any mutation: the first existing control may execute once; break before the second original control is entered. Do not filter, replace, reorder or weaken the four-control definition array.",
+    "selectedInput": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+    "selectedMutation": "The original comment append transform, byte-for-byte unchanged.",
+    "generatedOutputs": [
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts"
+    ],
+    "exactExpectedGeneratedDelta": "Retain the existing assertion for this skill-comment case: the declared generated provenance output changes and the unrelated outputs remain as originally required.",
+    "preservePrerequisites": "Run unchanged internal source/ancestry/runtime admission, all tracked baseline and original-index checks, frozen pins, generator baseline check, fingerprint, semantic/navigation/skill metadata and Turbo dry-run comparisons in their original order.",
+    "preserveCaseSequence": "Run the original stale check, before-render snapshot, input metadata/fingerprint/dry run, original render/check/provenance, rendered snapshot and comparisons, ordinary restore, restored generation/metadata/fingerprint/provenance/dry run, and restored snapshot; stop only before control two.",
+    "otherControls": "semantic-pin, catalog-source-comment and new-valid-skill stay in the source but are never entered by this diagnostic.",
+    "tests": "No product tests or full cold/installed gates are added or run under mutation.",
+    "retries": 0,
+    "originalBodyDeadlineSeconds": 900,
+    "originalCommandDeadlineSeconds": 90,
+    "originalRestoreAllowlist": [
+      "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+      "modules/backend-toolkit/src/packs/sqlglot.ts",
+      "modules/backend-toolkit/src/catalog.ts",
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts"
+    ],
+    "originalNewSkillCleanupPath": "modules/backend-toolkit/skills/backend-codegen/code/b10-proof/SKILL.md",
+    "restoreAuthority": "The existing seven-file backup allowlist and original fixed temporary-skill cleanup logic are retained. No new tracked path, index, ref, object replacement, reset, refresh or source repair is authorized."
+  },
+  "assertionsAndLimitedVerdict": {
+    "preserveOriginalAssertions": "Retain all original assertion expressions, labels, order and compared fields, except binding the existing one-time gitState expression at line 274 to a local reused as that same operand. Instrumentation may catch and rethrow; it must not turn an assertion failure into a return value accepted as success.",
+    "stableAnchor": {
+      "firstLine": 352,
+      "lastLine": 352,
+      "utf8Start": 33382,
+      "utf8Bytes": 68,
+      "sha256": "efc9c4d7962ca23e53136311cab31f4df4c67d99945b87c1e03b1324258245a6",
+      "originalText": "    equal(stable, oldStable, \"Git metadata/index changed: \" + name)"
+    },
+    "fullAnchor": {
+      "firstLine": 274,
+      "lastLine": 274,
+      "utf8Start": 27898,
+      "utf8Bytes": 125,
+      "sha256": "17bd3736e42cb23768830c8e4897a3188abfaec89333093653739e6d9355cddf",
+      "originalText": "    equal(gitState(root, journal.before.index.path), journal.before, \"HEAD, refs, index, status or untracked paths changed\")"
+    },
+    "precedingTrackedAssertion": {
+      "firstLine": 273,
+      "lastLine": 273,
+      "utf8Start": 27814,
+      "utf8Bytes": 84,
+      "sha256": "0423fe3063fdec335b484c952013b5ac93b5f1f12b711e0ab21693e1acc135de",
+      "originalText": "    equal(actual, journal.physical, \"All tracked bytes and modes must be restored\")"
+    },
+    "finalFourCaseAssertion": {
+      "firstLine": 659,
+      "lastLine": 659,
+      "utf8Start": 57397,
+      "utf8Bytes": 88,
+      "sha256": "050170f71e684ac615f76e7670b70ac9aa28484f74eb1c9fa218f6e8fd6d71c3",
+      "originalText": "  assert.equal(cases.length, 4); assert.ok(cases.every(item => item.status === \"PASS\"))"
+    },
+    "summaryLogic": {
+      "firstLine": 644,
+      "lastLine": 660,
+      "utf8Start": 56022,
+      "utf8Bytes": 1542,
+      "sha256": "421cfc8ce6d10a7552d264e9f3098a6b55537cc6bcf24a222834cdefa8d6732f"
+    },
+    "expectedLimitedEnd": "If the first control completes normally, the original summary remains INCOMPLETE and the literal final four-case assertion throws. The qualification subprocess and diagnostic job remain nonzero. No continue-on-error, assertion waiver, synthetic three cases or alternate PASS result is allowed.",
+    "scopeIncompleteRecognition": "Only after one exact original case is PASS, the original summary is INCOMPLETE, no earlier real FIRST exists and the frozen terminal assertion is the failing boundary may the closed classification SCOPE_INCOMPLETE be used. It is an expected diagnostic scope boundary, never a replacement for an earlier assertion, observation, timeout, setup or restoration failure.",
+    "noDifferenceMeaning": "NO_DIFFERENCE_OBSERVED is a limited observation verdict only: all seven scheduled comparisons were actually reached and equal, the first case completed its original checks, independent restore returned RESTORED, and the only qualification failure is the retained four-case scope assertion.",
+    "globalB10Verdict": "NOT_QUALIFIED",
+    "earlierFailure": "A real earlier failure remains FIRST and takes precedence over the later expected scope boundary, observation persistence, cleanup or restoration failures."
+  },
+  "operandObservation": {
+    "zeroAdditionalGitInvocations": true,
+    "zeroAdditionalProductReadsAtObservation": true,
+    "zeroOperandDigestsCreated": true,
+    "equalitySemantics": "Use the original canonical equality semantics on the already-created in-memory operands. Comparing existing digest strings is permitted; recomputing or publishing new hashes of operand values is not.",
+    "stable": "Reuse stable and oldStable at original line 352 exactly. They exclude untracked and status; only the first nine mapped fields are covered.",
+    "full": "Evaluate the original gitState(root, journal.before.index.path) exactly once, assign that result locally, and reuse it for the unchanged original full equality assertion against journal.before and the closed classification. No second gitState call, filesystem read or Git query is permitted for the observer.",
+    "captureOrder": [
+      "Attempt the original equality assertion first on its original operands.",
+      "On failure, save the original error object and closed FIRST candidate in memory before formatting, classifying fields, serializing, writing, restoring or exiting a context.",
+      "Validate the closed operand schema and compute only field agreement/difference booleans from those same operands.",
+      "Attempt bounded private persistence of the closed record and previously captured FIRST.",
+      "Rethrow the original assertion failure when present. If it passed and observation itself fails, fail the diagnostic with the observation failure.",
+      "Any restoration or bookkeeping error after a captured original failure is secondary; no finally/deadline handler may replace the primary error."
+    ],
+    "fieldMapping": [
+      {
+        "field": "HEAD",
+        "existingOperandMember": "head",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "TREE",
+        "existingOperandMember": "tree",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "HEAD_REFERENCE",
+        "existingOperandMember": "headFile",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "REFS",
+        "existingOperandMember": "refs",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "INDEX_PATH",
+        "existingOperandMember": "index.path",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "INDEX_CONTENT",
+        "existingOperandMember": "index.sha256",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "INDEX_BYTES",
+        "existingOperandMember": "index.bytes",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "INDEX_MODE",
+        "existingOperandMember": "index.mode",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "INDEX_ENTRIES",
+        "existingOperandMember": "entriesSha256",
+        "inStable": true,
+        "inFull": true
+      },
+      {
+        "field": "UNTRACKED",
+        "existingOperandMember": "untracked",
+        "inStable": false,
+        "inFull": true
+      },
+      {
+        "field": "STATUS",
+        "existingOperandMember": "status",
+        "inStable": false,
+        "inFull": true
+      }
+    ],
+    "shapeValidation": "Reject missing/extra top-level or nested index keys, unexpected primitive/array types, non-finite or unsafe integer byte/mode values, or disagreement between original assertion outcome and field classification. Unknown data produces OBSERVATION_FAILED, not an omitted field or a fabricated allEqual.",
+    "stableComparedFields": [
+      "HEAD",
+      "TREE",
+      "HEAD_REFERENCE",
+      "REFS",
+      "INDEX_PATH",
+      "INDEX_CONTENT",
+      "INDEX_BYTES",
+      "INDEX_MODE",
+      "INDEX_ENTRIES"
+    ],
+    "fullComparedFields": [
+      "HEAD",
+      "TREE",
+      "HEAD_REFERENCE",
+      "REFS",
+      "INDEX_PATH",
+      "INDEX_CONTENT",
+      "INDEX_BYTES",
+      "INDEX_MODE",
+      "INDEX_ENTRIES",
+      "UNTRACKED",
+      "STATUS"
+    ],
+    "unobservedValues": "No operand object, string, path, ref, entry, index byte, status text, environment name/value, error message/stack, command argv/stdout/stderr or derivative hash enters a public record."
+  },
+  "observationSchedule": {
+    "comparisonRecords": [
+      {
+        "slot": 1,
+        "phase": "baseline",
+        "comparison": "STABLE_GIT_STATE",
+        "originalLine": 352,
+        "trackedBytesAndModesPreviouslyVerified": null
+      },
+      {
+        "slot": 2,
+        "phase": "existing-skill-comment-before-render",
+        "comparison": "STABLE_GIT_STATE",
+        "originalLine": 352,
+        "trackedBytesAndModesPreviouslyVerified": null
+      },
+      {
+        "slot": 3,
+        "phase": "existing-skill-comment-rendered",
+        "comparison": "STABLE_GIT_STATE",
+        "originalLine": 352,
+        "trackedBytesAndModesPreviouslyVerified": null
+      },
+      {
+        "slot": 4,
+        "phase": "existing-skill-comment-restore",
+        "comparison": "FULL_GIT_STATE",
+        "originalLine": 274,
+        "trackedBytesAndModesPreviouslyVerified": true
+      },
+      {
+        "slot": 5,
+        "phase": "existing-skill-comment-restored",
+        "comparison": "STABLE_GIT_STATE",
+        "originalLine": 352,
+        "trackedBytesAndModesPreviouslyVerified": null
+      },
+      {
+        "slot": 6,
+        "phase": "final-restoration",
+        "comparison": "FULL_GIT_STATE",
+        "originalLine": 274,
+        "trackedBytesAndModesPreviouslyVerified": true
+      },
+      {
+        "slot": 7,
+        "phase": "independent-restore",
+        "comparison": "FULL_GIT_STATE",
+        "originalLine": 274,
+        "trackedBytesAndModesPreviouslyVerified": true
+      }
+    ],
+    "comparisonMaximum": 7,
+    "terminalMaximum": 1,
+    "overallRecordMaximum": 8,
+    "noPadding": "Emit a comparison record only when the original comparison actually ran. A preceding assertion failure yields no fabricated comparison record. Missing phases are reported only as unreached in the terminal record.",
+    "noDuplicates": "Each scheduled phase/comparison pair is single-use. Re-entry or an eighth comparison is a diagnostic failure; no retry or overwrite is allowed.",
+    "physicalMeaning": "For FULL records, trackedBytesAndModesPreviouslyVerified=true means the immediately preceding original physical comparison at line 273 passed. STABLE records use null; their tracked-footprint check does not by itself assert restoration.",
+    "restorationMeaning": "A passed FULL comparison does not alone mean restore() completed. The terminal record separately reports return/failure/interruption of each of the three restore invocations."
+  },
+  "firstFailureProtocol": {
+    "primaryMemory": "A single monotonic first-error latch stores the original caught exception object before any new observation or existing restore/remember error formatting and IO. It is set at the two instrumented comparison catches, the restore catch entry, the qualification remember/catch boundary, and the outer invocation/watchdog boundary as applicable.",
+    "privateClosedRecord": "A separately named first-observation-failure.json contains only the closed binding, phase, source and kind, with an exclusive first write and bounded readback. It is not copied from the original free-form first-failure.json and contains no message, stack or digest of either.",
+    "preservation": "Once a valid first record exists, later processes must validate and retain it. A secondary failure cannot overwrite it; a failed serialization/save cannot replace the in-memory original error.",
+    "crossProcess": "The fresh Node finalizer validates the closed FIRST binding and completion markers before classifying its own restore/cleanup failures. If the main process failed but no valid first record survived, classify FIRST_UNAVAILABLE and fail closed; do not present a secondary restore failure as the proven first error.",
+    "expectedScope": "SCOPE_INCOMPLETE may be the closed scope boundary only if no real earlier FIRST exists and all restricted-scope prerequisites above hold. It is not a real-primary override.",
+    "limitations": "Persistence cannot be promised after a hard runner kill. In that case the receipt must remain missing/incomplete or explicitly FIRST_UNAVAILABLE; it must not invent the discarded error.",
+    "maxClosedFirstBytes": 2048,
+    "allowedSource": [
+      "ORIGINAL_ASSERTION",
+      "ORIGINAL_OPERATION",
+      "OBSERVER",
+      "SUPERVISOR",
+      "RESTORATION",
+      "SCOPE_BOUNDARY",
+      "UNAVAILABLE"
+    ],
+    "allowedKind": [
+      "ASSERTION_FAILED",
+      "OPERATION_FAILED",
+      "OBSERVATION_FAILED",
+      "DEADLINE",
+      "CANCELLED",
+      "RESTORATION_FAILED",
+      "CLEANUP_FAILED",
+      "PROJECTION_FAILED",
+      "SCOPE_INCOMPLETE",
+      "FIRST_UNAVAILABLE"
+    ],
+    "forbidden": "No raw error text, stack, argv, environment keys/values or private log/value digests.",
+    "allowedPhase": [
+      "bootstrap",
+      "checkout",
+      "setup",
+      "materialization",
+      "source-admission",
+      "admission",
+      "existing-skill-comment",
+      "baseline",
+      "existing-skill-comment-before-render",
+      "existing-skill-comment-rendered",
+      "existing-skill-comment-restore",
+      "existing-skill-comment-restored",
+      "final-restoration",
+      "independent-restore",
+      "body-supervision",
+      "observation",
+      "cleanup",
+      "projection",
+      "scope-boundary",
+      "unknown"
+    ]
+  },
+  "setupAndLifecycle": {
+    "platform": "Linux x64 on ubuntu-24.04",
+    "checkoutAction": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+    "checkout": "Exact future Q; fetch-depth 0; persist-credentials false. No ref edits or borrowed historical checkout.",
+    "setupAction": {
+      "path": ".github/actions/setup-bun/action.yml",
+      "bytes": 8850,
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "nodeVersionInput": "24.15.0",
+      "allowLockfileUpdate": false,
+      "installFlags": ""
+    },
+    "requiredQualificationBun": "1.3.14",
+    "requiredIndependentRestoreNode": "24.15.0",
+    "requiredTurbo": "2.10.2",
+    "requiredPythonMajorMinor": "3.12",
+    "dependencyPolicy": "Use the unchanged canonical Linux action and frozen lock. Its existing cache validation/install and existing fallback behavior remain intact; no added install retry, lock regeneration or dependency upgrade.",
+    "originalNodeCheck": "The helper's original major-24 assertion remains unchanged; the separate diagnostic wrapper strengthens its runtime admission to exact Node 24.15.0.",
+    "beforeSetup": "The first small workflow bootstrap captures the global monotonic origin and creates exclusive TEMP ownership before checkout/setup. It uses runner Node only for clock/event/ownership metadata; it does not import product, helper or probe code.",
+    "afterSetup": "Materialize and authenticate all reviewed payloads, require exact toolchains and source/Q ancestry, then allow the original helper admission to take its baseline. The original tracked/index/status/refs baseline therefore occurs after setup.",
+    "standaloneAdmission": "No original prepare/b9/reader/published/finish stage is invoked. The new wrapper has a separately reviewed source/Q admission and explicitly does not claim the historical outer caller's B9 gate or origin/dev equality.",
+    "noRuntimeToken": "Do not pass a GitHub token to the qualification supervisor, helper, independent restore, fallback or projector. Checkout/action platform permissions remain contents read only; no diagnostic GitHub API call or public-ref probe is added.",
+    "privateHelperLocation": "All helpers, private evidence, backup bytes, indexes and observation slots remain in a fresh run/attempt/Q-bound owned directory under RUNNER_TEMP, outside the checkout.",
+    "mutationArm": "Only after original baseline/journal/backups are complete and authenticated may the first control mutate. The separate closed arm marker binds the same helper identity, source/Q/run/attempt and journal/preimage; absence or invalidity prohibits diagnostic restoration authority beyond safe TEMP cleanup.",
+    "qualification": "One Bun invocation, no retries. Preserve original command order and original helper finally behavior.",
+    "independentRestore": "Run the instrumented helper's original restore() in a fresh exact Node 24.15.0 process after every attempted/armed qualification, including failure or cancellation when the runner schedules the finalizer. Never use Bun for this independent restore. NO_JOURNAL is not a restoration proof.",
+    "finalizerGate": "always() must cover owner/qualification success, failure and cancelled outcomes. An owner written before a cancelled output print must still be considered for authentication; a ready/success output alone must not gate cleanup.",
+    "noDuplicateFinalization": "A validated terminal completion record from the same attempt prevents a second restore/cleanup pass; malformed or partial completion is failure, not success."
+  },
+  "inclusiveBudgets": {
+    "proposedJobTimeoutMinutes": 40,
+    "jobExternalCeilingSeconds": 2400,
+    "nominalControlledSumSeconds": 2370,
+    "nominalRunnerMarginSeconds": 30,
+    "allocations": [
+      {
+        "phase": "checkout",
+        "seconds": 120,
+        "scope": "Pinned checkout action, including its own action work; step timeout 2 min."
+      },
+      {
+        "phase": "canonical setup",
+        "seconds": 1200,
+        "scope": "Canonical frozen setup action, including installation/cache checks; step timeout 20 min."
+      },
+      {
+        "phase": "bootstrap/materialization/admission",
+        "seconds": 60,
+        "scope": "5 s initial metadata owner bootstrap before checkout plus 55 s aggregate payload materialization, toolchain/source admission after setup; all parsing/hash/readback/cleanup bookkeeping in these paths counts."
+      },
+      {
+        "phase": "Bun body",
+        "seconds": 900,
+        "scope": "Supervisor startup/handshake, original admission/baseline/control/ordinary and finally restore, termination and FIRST bookkeeping; no borrowing from final reserve."
+      },
+      {
+        "phase": "independent finalizer reserve",
+        "seconds": 90,
+        "scope": "Dispatch after body plus fresh Node bootstrap/preparation, independent restore, process/TEMP cleanup and closed output; local work cap 85 s leaves nominal 5 s dispatch margin."
+      }
+    ],
+    "globalOrigin": "T is captured by the first workflow bootstrap from a Linux monotonic clock before reading or creating owner state and before checkout/setup. Store and validate the same boot/clock identity for later processes; reject restart/reboot, backward or invalid time. The owner is not first created after setup.",
+    "globalDeadline": "G = T + 2370 seconds. This is an internal monotonic deadline from the first bootstrap, not a claim to know the runner's private job-start timestamp.",
+    "preMutationAdmission": "The complete pre-body work must finish by T+1380. Before arming Bun, require at least 990 s remaining to G (900 body + 90 final reserve); otherwise fail before mutation and finalize known TEMP state.",
+    "bodyDeadline": "For main start M, B = min(M+900, G-90). Stop productive execution by B-10, allow at most 5 s TERM grace, require termination by B-5, and use the final 5 s only for closed FIRST/bookkeeping. Original CONFIG 900 remains unchanged; the outer bound is stricter and includes termination.",
+    "perCommand": "Keep the original 90 s timeout, 5 s TERM-to-KILL grace and 100 s spawnSync parent timeout exactly as source. These are not falsely described as a 90 s inclusive wall cap. The supervisor's earlier absolute body/finalizer deadline caps every command/process; no command may consume the independent reserve.",
+    "finalizerOrigin": "F is sampled immediately on entry to the fresh finalizer bootstrap, before payload, owner, plan, journal or FIRST reads.",
+    "finalizerDeadline": "D = min(G, F+85). Prep/authentication uses at most min(F+10, D-15); the original restore subprocess uses at most 60 s and must stop by D-15. Cleanup has the reserved interval through D-5; closed terminal validation/emission ends by D. Every bootstrap/fallback phase uses these same deadlines from its first instruction.",
+    "finalizerReservations": {
+      "preparationMaximumSeconds": 10,
+      "restoreMaximumSeconds": 60,
+      "cleanupReservedSeconds": 10,
+      "projectionReservedSeconds": 5,
+      "localMaximumSeconds": 85,
+      "stepTimeoutMinutes": 2
+    },
+    "prepFailure": "Preparation after sufficient authentication must reach an independently defined cleanup/failure-projection path by D-15; it may not throw from an unguarded owner/bootstrap read and consume the cleanup reserve. Before sufficient authentication, fail explicitly and retain unverified property.",
+    "scheduling": "Step transitions, setup/checkout overhead after T and finalizer dispatch consume the internal clock. A late finalizer gets less restoration time, never an extended D or borrowed cleanup/flush reserve. An insufficient remaining window is a closed failure.",
+    "externalLimit": "The 30 s difference between 2370 and 2400 is nominal runner overhead margin, not a guarantee about pre-bootstrap startup or runner scheduling. The external 40 min timeout, force cancellation, runner loss or delayed scheduling can interrupt cleanup or output. Never claim restoration/cleanup succeeded unless its own complete receipt exists.",
+    "noArtifactUpload": "The bounded diagnostic protocol is emitted in the finalizer; no separate artifact upload or broad evidence transport is budgeted or authorized.",
+    "retries": 0,
+    "capEnforcement": "Future source review must demonstrate each local cap from its first bootstrap/supervisor instruction, not merely a post-operation elapsed-time check. Pinned checkout/setup retain native step timeouts. Initial Node VM/runner startup before T is external overhead, explicitly covered only by the nominal margin and external-limit caveat; it is not silently counted as a measured monotonic interval."
+  },
+  "independentRestorationAndCleanup": {
+    "authenticationBoundary": "A frozen inline fallback is defined before the boundary. Sufficient authentication requires exact canonical owned-directory dev/inode, regular non-symlink owner/plan identities, run/attempt/Q/source binding and reviewed payload identities. Mutating tracked files additionally requires the closed mutation arm and original authenticated journal/backup/preimage.",
+    "originalRestorePreserved": "Run original allowlist, backup identity, path/mode checks, whole tracked physical equality and the full Git equality unchanged; compare the line-274 operands only after the original physical assertion. A failed equality is not repaired.",
+    "noUnsafeRepair": "No Git reset/update-index/refresh, ref rewrite, checkout repair or new source mutation is permitted in the finalizer. It may execute only the unchanged original restore operations and their existing validation queries.",
+    "processCleanup": "The outer supervisor records a bounded ownership journal for its child session/processes. Before any signal, revalidate PID/start identity/PGID/SID and the owned session. Only validated owned processes may be terminated; an unknown process or mismatched identity is retained and fails cleanup.",
+    "processBounds": {
+      "maximumLiveEntries": 256,
+      "maximumJournalEntries": 4096,
+      "maximumJournalBytes": 1048576,
+      "termGraceSeconds": 5
+    },
+    "restorationReads": {
+      "maximumJournalBytes": 33554432,
+      "closedFirstBytes": 2048,
+      "closedObservationBytes": 16384
+    },
+    "population": "Freeze an exact known TEMP population from the authored two helpers, data plan, transport parts, existing first-control evidence names, original backups/indexes and the new fixed closed observer slots. Bound its walk; revalidate each file/directory identity before removal. Symlinks, unknown entries and replaced identities are retained with failure.",
+    "populationBounds": {
+      "maximumEntries": 1024,
+      "maximumDepth": 8,
+      "maximumPrivateBytes": 536870912
+    },
+    "successCleanup": "After independent restore returns RESTORED and its complete source checks pass, remove only verified owned temporary files/directories, owner last, after copying only closed records to bounded memory.",
+    "failureCleanup": "If restoration is not proved, retain its authenticated journal and backups for the remainder of the runner attempt; remove only separately verified disposable observer/transport/process artifacts when safe. Never report full removal or successful restoration from a partial cleanup.",
+    "fallback": "After sufficient ownership authentication, an early prep/controller failure must still allow bounded owned-process/TEMP cleanup and a FAILED terminal projection. The fallback cannot produce NO_DIFFERENCE_OBSERVED, PASS, a product repair, raw source/evidence output or a guessed FIRST.",
+    "unauthenticated": "Absent, partial, replaced or invalid ownership/payload/arm data causes explicit failure. It never grants filesystem removal or source-restoration authority.",
+    "stdout": "Raw helper/controller stdout/stderr remains private and is not forwarded or hashed into public evidence. Only the closed protocol below may be emitted by custom diagnostic code."
+  },
+  "publicProtocol": {
+    "encoding": "Canonical UTF-8 NDJSON, one compact JSON object per record, fixed prefix B10_OPERAND_OBSERVATION followed by one space.",
+    "maximumRecords": 8,
+    "maximumRecordUtf8Bytes": 2048,
+    "maximumTotalUtf8Bytes": 16384,
+    "countIncludesPrefixAndNewline": true,
+    "emitTime": "Validate all collected closed records in bounded memory and emit once after finalization attempts. No broad transport manifest, base64 chunks, raw evidence member, error text or log digest is emitted.",
+    "comparisonFields": [
+      "kind",
+      "sequence",
+      "phase",
+      "comparison",
+      "allEqual",
+      "differingFields",
+      "comparisonExecuted",
+      "originalAssertionRetained",
+      "trackedBytesAndModesPreviouslyVerified"
+    ],
+    "comparisonConstants": {
+      "kind": "comparison",
+      "comparisonExecuted": true,
+      "originalAssertionRetained": true
+    },
+    "sequence": "Contiguous emitted ordinal 1..8; logical phase slot is fixed by the schedule. Skipped phases are not padded.",
+    "comparisonEnum": [
+      "STABLE_GIT_STATE",
+      "FULL_GIT_STATE"
+    ],
+    "phaseEnum": [
+      "baseline",
+      "existing-skill-comment-before-render",
+      "existing-skill-comment-rendered",
+      "existing-skill-comment-restore",
+      "existing-skill-comment-restored",
+      "final-restoration",
+      "independent-restore"
+    ],
+    "differingFields": "Unique canonical-order subset of the exact comparison's field set. Its complement is agreement only within that comparison scope. allEqual is true exactly when the retained original assertion passed and differingFields is empty.",
+    "terminalFields": [
+      "kind",
+      "sequence",
+      "binding",
+      "scope",
+      "b10Qualification",
+      "observationVerdict",
+      "firstFailure",
+      "reachedPhases",
+      "unreachedPhases",
+      "ordinaryRestore",
+      "finalRestore",
+      "independentRestore",
+      "processCleanup",
+      "temporaryCleanup",
+      "protocolComplete"
+    ],
+    "terminalConstants": {
+      "kind": "terminal",
+      "scope": "FIRST_EXISTING_CONTROL_ONLY",
+      "b10Qualification": "NOT_QUALIFIED"
+    },
+    "bindingFields": [
+      "repository",
+      "declaredProduct",
+      "declaredQ",
+      "scopeFreeze",
+      "run",
+      "attempt"
+    ],
+    "bindingRule": "Only predeclared public repository/source/Q/freeze identities and platform run/attempt identity may be printed. These are protocol bindings, not values copied from compared Git operands. Exact closed key/type/length checks are mandatory.",
+    "verdictEnum": [
+      "DIFFERENCE_OBSERVED",
+      "NO_DIFFERENCE_OBSERVED",
+      "OBSERVATION_FAILED",
+      "NOT_REACHED"
+    ],
+    "firstFailureFields": [
+      "source",
+      "kind",
+      "phase"
+    ],
+    "firstFailureNone": "null only when no failure is known and no required failure record is missing. Otherwise use the closed FIRST fields, including UNAVAILABLE/FIRST_UNAVAILABLE when appropriate.",
+    "restoreEnum": [
+      "NOT_REACHED",
+      "RESTORED",
+      "RESTORATION_FAILED",
+      "INTERRUPTED",
+      "UNVERIFIED"
+    ],
+    "processCleanupEnum": [
+      "NOT_NEEDED",
+      "VERIFIED_STOPPED",
+      "INCOMPLETE",
+      "UNVERIFIED"
+    ],
+    "temporaryCleanupEnum": [
+      "REMOVED_VERIFIED_OWNED",
+      "RETAINED_RESTORATION_MATERIAL",
+      "RETAINED_UNKNOWN_PROPERTY",
+      "INCOMPLETE",
+      "UNVERIFIED"
+    ],
+    "protocolComplete": "true only when all emitted records are structurally valid, bound to the same attempt and the terminal record is last. It does not mean the diagnostic or global B10 passed.",
+    "verdictPrecedence": "OBSERVATION_FAILED covers projection/shape/persistence/unknown-primary failures. DIFFERENCE_OBSERVED requires at least one trustworthy differing-field record and a complete valid protocol; restoration can still fail and remains separately visible. NO_DIFFERENCE_OBSERVED has the strict seven-record/restore/expected-scope conditions above. Otherwise NOT_REACHED or OBSERVATION_FAILED, never PASS.",
+    "overflow": "An extra field, unknown enum, duplicate phase, record larger than 2048 B or total larger than 16384 B is a failure. Do not truncate values/records into apparent success.",
+    "noAdditionalPublicData": [
+      "actual compared values",
+      "raw index bytes",
+      "new operand/private-value hashes",
+      "environment names or values",
+      "command names/argv/output/error text",
+      "private log/value/control digests",
+      "raw journal/backup/physical inventory",
+      "full original helper summary",
+      "raw private control namespace"
+    ],
+    "originalEvidence": "The original helper may retain its original private internal evidence during execution. This proposal authorizes no re-publication of it and does not call the original caller's broad transport().",
+    "firstFailurePhaseEnum": [
+      "bootstrap",
+      "checkout",
+      "setup",
+      "materialization",
+      "source-admission",
+      "admission",
+      "existing-skill-comment",
+      "baseline",
+      "existing-skill-comment-before-render",
+      "existing-skill-comment-rendered",
+      "existing-skill-comment-restore",
+      "existing-skill-comment-restored",
+      "final-restoration",
+      "independent-restore",
+      "body-supervision",
+      "observation",
+      "cleanup",
+      "projection",
+      "scope-boundary",
+      "unknown"
+    ],
+    "typeRules": {
+      "additionalProperties": false,
+      "kind": "Exactly comparison or terminal, with the corresponding exact key set.",
+      "sequence": "Safe integer 1 through 8, strictly increasing and contiguous.",
+      "allEqual": "Boolean; never null or coerced text.",
+      "differingFields": "Array of unique closed field enums in the declared order, maximum 9 for STABLE and 11 for FULL.",
+      "phase": "Exactly one admitted phase enum, never a command name or arbitrary string.",
+      "trackedBytesAndModesPreviouslyVerified": "Exactly null for STABLE and true for FULL; no coercion.",
+      "reachedPhasesAndUnreachedPhases": "Disjoint ordered subsets whose union is the seven scheduled phases; no repeated or invented phase.",
+      "firstFailure": "null or an object with exactly source/kind/phase, each from its closed enum; UNAVAILABLE uses FIRST_UNAVAILABLE.",
+      "binding": {
+        "repository": "Exactly gustavomhss/hugr-orchestra",
+        "declaredProduct": "Exactly 35797b320201efbb64230f08e948b61a736e0a21",
+        "declaredQ": "Exactly the admitted future lowercase 40-hex Q",
+        "scopeFreeze": "Exactly the approved future lowercase 40-hex documentary scope-freeze object",
+        "run": "Nonzero decimal string of at most 20 digits, exactly the platform-bound run",
+        "attempt": "Safe positive integer at most 1000000, exactly the platform-bound attempt"
+      },
+      "terminalBooleans": "protocolComplete is a Boolean; all remaining terminal statuses are exact declared enums/constants."
+    }
+  },
+  "futureAuthorshipScope": {
+    "executableBeforeFreeze": false,
+    "proposedOnlyRepositoryDelta": ".github/workflows/modular-b10-observe.yml",
+    "helperLocations": [
+      "RUNNER_TEMP/<owned>/b10/toolkit-product-b10.mjs",
+      "RUNNER_TEMP/<owned>/b10-observe-controller.mjs",
+      "RUNNER_TEMP/<owned>/b10-observe-plan.json"
+    ],
+    "originalHelper": "Only additive observation/latch/context and first-control guard deltas described here may modify the original B10 helper. No generator, source pin, PROBE, original command, assertion, four-case definition or restoration allowlist edit is allowed.",
+    "allowedAnchorRegions": [
+      {
+        "region": "observer support declarations",
+        "anchor": {
+          "firstLine": 13,
+          "lastLine": 20,
+          "utf8Start": 12005,
+          "utf8Bytes": 686,
+          "sha256": "40c4780a24696c77c96c5e8c6a696bba85e2198dd4864781c53e134f776c9387"
+        },
+        "allowed": "Add bounded closed classification/FIRST support alongside the original canonical helper; original definitions remain byte-identical."
+      },
+      {
+        "region": "full comparison",
+        "anchor": {
+          "firstLine": 272,
+          "lastLine": 274,
+          "utf8Start": 27757,
+          "utf8Bytes": 266,
+          "sha256": "55af80c3504329455f97d91126ffb8876093d458fa351d8821fcf49c6b61e9e5"
+        },
+        "allowed": "One local binding for the existing gitState call; capture/rethrow the original equality and observe only those operands after primary capture."
+      },
+      {
+        "region": "restore catch",
+        "anchor": {
+          "firstLine": 283,
+          "lastLine": 287,
+          "utf8Start": 28642,
+          "utf8Bytes": 295,
+          "sha256": "191f5be1f95c3eecc45107e33fd2e547ab9007d9072b35def9718cdacd0d3d14"
+        },
+        "allowed": "Latch original error before existing formatting/save; preserve all original catch work and throw semantics with original error precedence."
+      },
+      {
+        "region": "remember",
+        "anchor": {
+          "firstLine": 302,
+          "lastLine": 310,
+          "utf8Start": 29721,
+          "utf8Bytes": 410,
+          "sha256": "c437badb9e08e10c4d557eb3ba79c9cb984939ed9927ee0321757a5d7b4c2f42"
+        },
+        "allowed": "Latch original error before formatting/reads/save; preserve original failure evidence and return semantics."
+      },
+      {
+        "region": "stable comparison",
+        "anchor": {
+          "firstLine": 349,
+          "lastLine": 353,
+          "utf8Start": 33181,
+          "utf8Bytes": 397,
+          "sha256": "ea3bbb6d99b29af2e5009ea10b04353fc80525370b5b7dbeccd2da02cf656459"
+        },
+        "allowed": "Capture/rethrow the original line-352 assertion and classify only the existing stable/oldStable operands; surrounding Git call and untracked assertion unchanged."
+      },
+      {
+        "region": "control loop entry",
+        "anchor": {
+          "firstLine": 563,
+          "lastLine": 565,
+          "utf8Start": 50118,
+          "utf8Bytes": 157,
+          "sha256": "5c6dd6ea81a5e894440cbc59aa2c17633bddf903a1b47d62b6db37c6664ade50"
+        },
+        "allowed": "Single first-control scope guard before any second-control mutation; four definitions unchanged."
+      },
+      {
+        "region": "ordinary restore context",
+        "anchor": {
+          "firstLine": 622,
+          "lastLine": 624,
+          "utf8Start": 54858,
+          "utf8Bytes": 136,
+          "sha256": "b4148074266333c9fe138f7aa9c005399643a631cbfaf4255d56ecd698a0f78a"
+        },
+        "allowed": "Set a closed phase tag for the existing restore call; do not add another restore or command."
+      },
+      {
+        "region": "finally restore context",
+        "anchor": {
+          "firstLine": 640,
+          "lastLine": 643,
+          "utf8Start": 55842,
+          "utf8Bytes": 180,
+          "sha256": "c3964f1a065183567e705a6d591f048daef3786bcb4221437917f4158e0a112d"
+        },
+        "allowed": "Set a closed phase tag and preserve FIRST across existing restore/pinCheck/remember; no new restore or Git observation."
+      }
+    ],
+    "wrapperAuthority": "A new standalone diagnostic wrapper supplies exact source/Q/toolchain admission, clocks, owned-process supervision, private closed records, fresh Node restore and closed projection. It does not reuse unrelated original operational stages.",
+    "payloadBounds": {
+      "maximumDecodedBytes": 262144,
+      "maximumPayloadFiles": 3,
+      "maximumTransportParts": 32,
+      "maximumLiteralUtf8BytesExclusive": 17000
+    },
+    "payloadRule": "After freeze-authorized authorship, record every complete helper/config/workflow identity, exact encoded part population and bounded literal size. Authentication cannot be removed to meet size limits.",
+    "reviewBeforeRefOrRun": "Deliver complete authored bodies, delta, original-assertion preservation evidence, all literal/materialization identities and whole inverse to root and peer. Approval of this proposal alone cannot launch anything."
+  },
+  "inverses": {
+    "documentary": "This is a proposed new document path. Retain the original e051 proposal unchanged. If root later adds this new document to a documentary carrier, the inverse removes exactly this path only after verifying its exact mode/blob/bytes; remove the companion inverse document by the same exact identity rule if it was added. No other documentary or operational object is rewritten.",
+    "futureHelperInverse": "For each declared authored insertion/wrapper/binding, retain exact old/new UTF-8 byte spans and their public-source identities. Reverse only those reviewed deltas; the full result must equal original blob 24160551834151616c6079c337218c0da67e0009, 57566 B, SHA-256 9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607.",
+    "futureWorkflowInverse": "Delete only the future diagnostic workflow addition from the prospective Q tree; the complete resulting tree must equal P357 tree 1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3. No parent rewrite, ref reset or historical Q mutation.",
+    "presentVerification": "No new executable or Q exists in this proposal. Therefore a source/Q inverse is a requirement for future admission, not a claim already executed or verified."
+  },
+  "decisionsAndAdmissionGates": [
+    "Root and peer review this exact documentary proposal, including standalone scope and the live-base/B9-gate differences.",
+    "Root approves a separate scope freeze before executable authorship; the read-only joint freeze is unchanged.",
+    "After that freeze only, author the restricted helper/wrapper and exact payload manifests; retain originals and all inverses.",
+    "Root and peer read complete authored sources and verify source/Q ancestry, preservation of all original assertions and exact inverse before any ref or run.",
+    "Only a separately admitted future Linux run may observe new operands. Its result stays diagnostic and cannot close global B10 or historical failures.",
+    "No question or implicit continuation from this document authorizes a ref, run, source repair or broader control set."
+  ],
+  "analysisPerformed": {
+    "immutableBodyHashVerification": true,
+    "originalHelperReadInFull": true,
+    "originalCallerReadInFull": true,
+    "canonicalSetupReadInFull": true,
+    "workflowExecutableScaffoldRead": true,
+    "originalFourCaseAssertionRetainedInDesign": true,
+    "maximumComparisonCountProvedByCallSites": 7,
+    "metadataOperationsOnly": true,
+    "productSourceExecuted": false,
+    "sourceAnchorsAreOriginalData": true,
+    "historicalCauseClaimed": false,
+    "noPrivateControlOrLogDigestCopiedIntoProposal": true,
+    "sourcePinPopulationReadFromOriginal": 31
+  }
+}

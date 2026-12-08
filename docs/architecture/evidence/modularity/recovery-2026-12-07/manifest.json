@@ -256,6 +256,16 @@
       "sha256": "44c735e111b37f4057dbbdf15b5be6592cef722839080f303933936fa6fdb249"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-v4-runtime-receipt.json",
+      "bytes": 8313,
+      "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-v4-runtime-wire.txt",
+      "bytes": 11814,
+      "sha256": "5c39f1360137e924b556108ffcba9187f80dfaa36726e369fb5743a69c7a7821"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/backend-navigation-workflow-v2.yml",
       "bytes": 178866,
       "sha256": "b0e3a49c1951ddd8bab036d72da8400f93a6405370a08765b61cebe318c5c638"
@@ -319,6 +329,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/census-90c-omni.json",
       "bytes": 308229,
       "sha256": "cf17eaa1a9d1f7556824f947153d70e56ed18be1bc726f28f258736f641ae5b2"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/classify-desktop-102-current-ownership.json",
+      "bytes": 149581,
+      "sha256": "6ff18933cbbe7ea4462a0c8eb705d2ac2818f6f81f49f42200a255a8c9ded3af"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/copy-host-identity.json",
@@ -571,6 +586,11 @@
       "sha256": "445b85620805c4c297e580079f3909ee1de41895384b57d72dfbbea189e84eb5"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-atlas-backend-maestro-read-classification.json",
+      "bytes": 519159,
+      "sha256": "3b01eb7ef56f03e56743cc585065880197f8ebe875b0da8f5aa8436caf13414d"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-domain-classification.json",
       "bytes": 253495,
       "sha256": "aba5a9eed58d6a31d22743aa64e68c5a2c329f83394dade081a5b3a6c724adf8"
@@ -596,9 +616,49 @@
       "bytes": 3251
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-propose-b10-operand-observation-v2.json",
+      "bytes": 6816,
+      "sha256": "add37b712daf495ed979a819c10818c983bc35a669b3646f1d5b53213ba98ba7"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-controller-v1.py",
+      "bytes": 89540,
+      "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-finalizer-v1.py",
+      "bytes": 16861,
+      "sha256": "e73bc72d94d9f2a62ba216c9d8e51ce24f846dae92fc120afa0fca7550741199"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-followup-freeze-root.json",
       "bytes": 2231,
       "sha256": "660caac68b218913e50d89cd403e7e5a52df0f3eefda779390a2eb273004ee40"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-reader-v1.mjs",
+      "bytes": 17854,
+      "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-runtime-v1.json",
+      "bytes": 20408,
+      "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-triage-source-inverses.json",
+      "bytes": 14145,
+      "sha256": "676b83023aa15ae2f9ec3dd3e8040805e2f26ac99c32d62cb6be1bf64a0e1277"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-triage-source-manifest.json",
+      "bytes": 61488,
+      "sha256": "1479dfec34369f1191620c640b9ce9c31b339e7f1585942af28974a9eb2dcf4c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-workflow-v1.yml",
+      "bytes": 306667,
+      "sha256": "bc6224c581d83b29fca3099a2d2f8e94620f0851f847ba08c7e88ffb59c5c7ce"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/omni-current-locators-root-review.json",
@@ -846,6 +906,11 @@
       "sha256": "ae38fd68d7604995ba22c7b4759b416009c611555f97b6305cfdff4e7f89617e"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v2.json",
+      "bytes": 52004,
+      "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-architecture.json",
       "bytes": 259856,
       "sha256": "175e962f73f83d1c66894e86595a3b85580ba45f5afee65409bed2d29b6aed3b"
@@ -864,6 +929,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-core-instructions.json",
       "bytes": 354417,
       "sha256": "cb8d2015f74ce05e26d8bec0124b5374f790f46b87b6a3c4161a8b3de6a0649c"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-final-classification.json",
+      "bytes": 1620,
+      "sha256": "903fb168c02eb19e24c9e92b2e9673f1c2ca2e6b9d3c39c954e3f766fb877447"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-maestro.json",
@@ -986,6 +1056,11 @@
       "sha256": "95e34dc96d18a62210f9c8d01dd3ff799bfa6db091658089cbe6e475ecd5e809"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v4-runtime-root.json",
+      "bytes": 6390,
+      "sha256": "92008e8d482c73f91766ad7830405110ade1026b26db6f27dcf8349f2d958cb5"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation-freeze.json",
       "sha256": "e72f6df756ccf3e4bba796853d3fd131d9e2bf2d6e977e83551248f4d187ae42",
       "bytes": 3388
@@ -1036,6 +1111,11 @@
       "sha256": "2220cfc574bceacd6256f26b372411f2a30f1649523e76dcd776ce8dea00df1b"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-original-census-236.json",
+      "bytes": 164824,
+      "sha256": "a53f2e28995269cf1f03cdadc4eb56414e778b800d1fb40d5a98ac190262200f"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-history-omni-domain-root.json",
       "bytes": 3347,
       "sha256": "33c9c766b4172f157cc90cce280b6a92c29467c460e3473d534a50d8d4ed2a4a"
@@ -1049,6 +1129,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-history-ui-capability-root.json",
       "bytes": 1264,
       "sha256": "eb0d6a612cea610d5c37c9b06647c91a68ff9af562cf2c1a9c7e3b53f92bd4ad"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-atlas-reconciliation-freeze-independent.json",
+      "bytes": 186860,
+      "sha256": "82fd45c53fab94bcf9ee86680e9750a876f6f9e556d56a6125e0ae3d70704657"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-atlas-reconciliation-source-independent.json",
+      "bytes": 33350,
+      "sha256": "c767ec77f79af212f2735b0ca8d5a265e29557e8245fde09f6fe7e953a9edb7e"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-atlas-visual-craft-7a75643.json",
@@ -1066,9 +1156,24 @@
       "sha256": "f97975d0a7bceb7f8f18540760743beaf1fd67dd507f94629ed38430fb3cfbe1"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-triage-source-v1-independent.json",
+      "bytes": 74712,
+      "sha256": "178b8938021c4d02fe5a30b42176deb4056c6bed8a540f0a90d267f1cf4e7085"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-current-locators-independent.json",
+      "bytes": 61948,
+      "sha256": "2090f75acb42151296e7f4e11f1f74f65015f201c01d0932a49e7692d79f627f"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-omni-fixture-workflow.json",
       "sha256": "6424f65f3f49f81942660c3e143719c05717da3650ba1755ab1077edcf1ea144",
       "bytes": 1033
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-original-census-completion-root.json",
+      "bytes": 16601,
+      "sha256": "b0497ee38047c09adb5fb8b58594ecdc861cecce5e43265c709b374edbb2e386"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-predecessor-artifact-inspection-proposal.json",
@@ -1277,8 +1382,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 82530,
-      "sha256": "c8ff3800cf5fc5020a8cda77c92b5d81167ec9539846ee2cbdb0b90fe0b3d890"
+      "bytes": 87106,
+      "sha256": "44f8dfcbd32681875ee7bddca594f0b69f213ef97cde8842e49fdc2dc2a81cf4"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

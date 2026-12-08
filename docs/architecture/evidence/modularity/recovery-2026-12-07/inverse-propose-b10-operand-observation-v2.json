@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "kind": "Conditional documentary inverse and prospective source inverse requirements",
+  "status": "DOCUMENTARY_ONLY_NO_SOURCE_OR_Q_AUTHORED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "proposal": {
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/propose-b10-operand-observation-v2.json",
+    "mode": "100644",
+    "bytes": 52004,
+    "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef",
+    "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee"
+  },
+  "priorProposal": {
+    "bytes": 4994,
+    "sha256": "716e9aa482dad3b326fbc7cfc0d91d43912cca1e2ea612ab82bc064ce50f0a7b",
+    "blob": "e051ddc68c63282357b640635bb37a6468f3c769",
+    "mode": "100644",
+    "retainUnchanged": true
+  },
+  "currentOperation": "Only create and read back documentary blobs. No tree, carrier commit, source commit, freeze, Q, ref or run is created by this package.",
+  "conditionalDocumentInverse": {
+    "precondition": "If root later adds the proposal path to a documentary carrier, require that exact path/mode/blob/bytes before deleting it.",
+    "operation": "Delete exactly the proposed new documentary path.",
+    "otherPaths": "Keep every other path/blob/mode unchanged, including the original e051 draft and all historical/runtime receipts.",
+    "companion": "If this inverse itself is later retained as an added documentary path, its removal is likewise conditional on its exact identity from the external delivery receipt; no self-referential digest is fabricated."
+  },
+  "prospectiveHelperInverse": {
+    "status": "NOT_YET_APPLICABLE",
+    "original": {
+      "bytes": 57566,
+      "sha256": "9a52034f05b1bf600864ba818586dcb15c7aabc58600e97bb70d82b38d7a3607",
+      "blob": "24160551834151616c6079c337218c0da67e0009"
+    },
+    "allowedRegions": [
+      {
+        "region": "observer support declarations",
+        "anchor": {
+          "firstLine": 13,
+          "lastLine": 20,
+          "utf8Start": 12005,
+          "utf8Bytes": 686,
+          "sha256": "40c4780a24696c77c96c5e8c6a696bba85e2198dd4864781c53e134f776c9387"
+        },
+        "allowed": "Add bounded closed classification/FIRST support alongside the original canonical helper; original definitions remain byte-identical."
+      },
+      {
+        "region": "full comparison",
+        "anchor": {
+          "firstLine": 272,
+          "lastLine": 274,
+          "utf8Start": 27757,
+          "utf8Bytes": 266,
+          "sha256": "55af80c3504329455f97d91126ffb8876093d458fa351d8821fcf49c6b61e9e5"
+        },
+        "allowed": "One local binding for the existing gitState call; capture/rethrow the original equality and observe only those operands after primary capture."
+      },
+      {
+        "region": "restore catch",
+        "anchor": {
+          "firstLine": 283,
+          "lastLine": 287,
+          "utf8Start": 28642,
+          "utf8Bytes": 295,
+          "sha256": "191f5be1f95c3eecc45107e33fd2e547ab9007d9072b35def9718cdacd0d3d14"
+        },
+        "allowed": "Latch original error before existing formatting/save; preserve all original catch work and throw semantics with original error precedence."
+      },
+      {
+        "region": "remember",
+        "anchor": {
+          "firstLine": 302,
+          "lastLine": 310,
+          "utf8Start": 29721,
+          "utf8Bytes": 410,
+          "sha256": "c437badb9e08e10c4d557eb3ba79c9cb984939ed9927ee0321757a5d7b4c2f42"
+        },
+        "allowed": "Latch original error before formatting/reads/save; preserve original failure evidence and return semantics."
+      },
+      {
+        "region": "stable comparison",
+        "anchor": {
+          "firstLine": 349,
+          "lastLine": 353,
+          "utf8Start": 33181,
+          "utf8Bytes": 397,
+          "sha256": "ea3bbb6d99b29af2e5009ea10b04353fc80525370b5b7dbeccd2da02cf656459"
+        },
+        "allowed": "Capture/rethrow the original line-352 assertion and classify only the existing stable/oldStable operands; surrounding Git call and untracked assertion unchanged."
+      },
+      {
+        "region": "control loop entry",
+        "anchor": {
+          "firstLine": 563,
+          "lastLine": 565,
+          "utf8Start": 50118,
+          "utf8Bytes": 157,
+          "sha256": "5c6dd6ea81a5e894440cbc59aa2c17633bddf903a1b47d62b6db37c6664ade50"
+        },
+        "allowed": "Single first-control scope guard before any second-control mutation; four definitions unchanged."
+      },
+      {
+        "region": "ordinary restore context",
+        "anchor": {
+          "firstLine": 622,
+          "lastLine": 624,
+          "utf8Start": 54858,
+          "utf8Bytes": 136,
+          "sha256": "b4148074266333c9fe138f7aa9c005399643a631cbfaf4255d56ecd698a0f78a"
+        },
+        "allowed": "Set a closed phase tag for the existing restore call; do not add another restore or command."
+      },
+      {
+        "region": "finally restore context",
+        "anchor": {
+          "firstLine": 640,
+          "lastLine": 643,
+          "utf8Start": 55842,
+          "utf8Bytes": 180,
+          "sha256": "c3964f1a065183567e705a6d591f048daef3786bcb4221437917f4158e0a112d"
+        },
+        "allowed": "Set a closed phase tag and preserve FIRST across existing restore/pinCheck/remember; no new restore or Git observation."
+      }
+    ],
+    "requirements": [
+      "Retain complete original and authored helper bytes after a future approved scope freeze.",
+      "Record each exact UTF-8 preimage/postimage span and identity for the declared deltas.",
+      "Reverse only the reviewed observer/latch/context/guard and one-time operand-binding deltas.",
+      "The full restored helper must equal the original Git blob, SHA-256 and 57566 bytes; every original assertion including the four-case assertion remains in the forward source.",
+      "No source inverse is claimed tested before authored source exists."
+    ]
+  },
+  "prospectiveWorkflowInverse": {
+    "status": "NOT_YET_APPLICABLE",
+    "prospectivePath": ".github/workflows/modular-b10-observe.yml",
+    "expectedParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "expectedRestoredTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "requirements": [
+      "Future Q has exactly the declared product as its sole parent.",
+      "Exactly one added 100644 workflow differs from that parent.",
+      "Deleting that exact addition must reconstruct the complete parent tree.",
+      "No historical Q, ref or run is rewritten."
+    ]
+  },
+  "historicalFailurePreserved": {
+    "run": "47976737119",
+    "attempt": 1,
+    "qualification": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+    "conclusion": "failure",
+    "b10Global": "NOT_QUALIFIED"
+  },
+  "sourceExecuted": false,
+  "freezeCreated": false,
+  "refCreated": false,
+  "runCreated": false,
+  "privateControlValuesOrDigestsIncluded": false
+}

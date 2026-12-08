@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "status": "ORIGINAL_NOMINAL_REMAINDER_EMPTY_PENDING_FINAL_CURRENT_INVENTORY",
+  "repository": "gustavomhss/hugr-orchestra",
+  "originalInventory": {
+    "blob": "1e9211053eb1f16ee42409ad06191d65269d2f35",
+    "sha256": "267978eefa84d099a39e58c708eae4be570afdfd24978ef83879ad1e7d3e024b",
+    "commit": "0ca0b86adbeb55a63b2587c80bb5c57752cef8fa",
+    "tree": "d7ef9744f4190011fb3e24df9e16045d71fbbffc",
+    "nominalUnscopedCandidates": 3440
+  },
+  "previousRemainder": {
+    "bytes": 88101,
+    "sha256": "8cc09647d65fbbe0d226ab312020e448d41434339aa2ed0f400ddfee78977adb",
+    "blob": "fd66f46f66e1574ed8138148b14377a48295cedf"
+  },
+  "subtraction": {
+    "previouslyAdmitted": 3204,
+    "docs": 134,
+    "desktop": 102,
+    "totalOriginal": 3440,
+    "uniqueNewPaths": 236,
+    "remaining": 0,
+    "rootReview": {
+      "bytes": 16601,
+      "sha256": "b0497ee38047c09adb5fb8b58594ecdc861cecce5e43265c709b374edbb2e386",
+      "blob": "43fb7449a0aee495036b35cb8fef5c56369c4246"
+    },
+    "independentReview": {
+      "bytes": 164824,
+      "sha256": "a53f2e28995269cf1f03cdadc4eb56414e778b800d1fb40d5a98ac190262200f",
+      "blob": "f24a9bdbc5299a32e9d389b6e995b68026aa75fe"
+    }
+  },
+  "candidateColumns": [
+    "path",
+    "blob",
+    "sha256",
+    "bytes",
+    "mode",
+    "comparison",
+    "kind",
+    "hints",
+    "assetOwnerIds"
+  ],
+  "candidates": [],
+  "currentReadTarget": {
+    "source": "35797b320201efbb64230f08e948b61a736e0a21",
+    "finalCompositionInventory": "PENDING"
+  },
+  "noProductWrite": true,
+  "noDeletion": true,
+  "noExternalRestore": true,
+  "noProductRefMutation": true
+}

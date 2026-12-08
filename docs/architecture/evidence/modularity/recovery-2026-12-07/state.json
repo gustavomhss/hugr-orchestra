@@ -207,8 +207,8 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 3204,
-      "remaining": 236,
+      "classified": 3440,
+      "remaining": 0,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
@@ -225,13 +225,15 @@
       "atlasSourceRemainder": 62,
       "crossPackageAndAuditRemainder": 142,
       "omniSourceRemainder": 66,
-      "domainSpecification": 116
+      "domainSpecification": 116,
+      "atlasBackendMaestroReadSpecification": 134,
+      "desktopDocumentationMediaAndHelpers": 102
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-omni-domain.json",
+    "originalRemainderReceipt": "remaining-nominal-after-final-classification.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -308,8 +310,25 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-domain-classification.json",
         "blob": "bfbdb6949d4ffd048e655be54952c901caf4926b",
         "paths": 116
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-specs-atlas-backend-maestro-read-classification.json",
+        "blob": "07581972a62559535ee0697abdcb518744f1817f",
+        "paths": 134
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/classify-desktop-102-current-ownership.json",
+        "blob": "1c7d8bba240b9b6536b122bc5a8ff09a9bba470a",
+        "paths": 102
       }
-    ]
+    ],
+    "originalNominalPopulationComplete": true,
+    "originalNominalClassificationReview": {
+      "file": "review-original-census-completion-root.json",
+      "bytes": 16601,
+      "sha256": "b0497ee38047c09adb5fb8b58594ecdc861cecce5e43265c709b374edbb2e386",
+      "blob": "43fb7449a0aee495036b35cb8fef5c56369c4246"
+    }
   },
   "finalWorkflowFreeze": {
     "commit": "c1712fc9212ee333c1c6d767b79755419fb2e001",
@@ -1187,6 +1206,16 @@
       "partialArtifactOnly": true,
       "originalLimitBytes": 134217728,
       "limitChanged": false
+    },
+    "b10OperandObservationProposalV2": {
+      "status": "DOCUMENTARY_PROPOSAL_PENDING_INDEPENDENT_REVIEW_AND_FREEZE",
+      "file": "propose-b10-operand-observation-v2.json",
+      "bytes": 52004,
+      "sha256": "36ff0a50fdd4f1aab298b7e6faf5cab7668f91d0a0636b4f9cd3c1dd256f42ef",
+      "blob": "1fec5ca19fea97a689cb70292cac60f2c9efb6ee",
+      "sourceAuthored": false,
+      "refCreated": false,
+      "runtimeExecuted": false
     }
   },
   "specialistNavigation": {
@@ -1470,6 +1499,34 @@
         "treeInverseExact": true,
         "receiptPending": false
       }
+    },
+    "followupSource": {
+      "status": "V1_SOURCE_BLOCKED_THREE_FINDINGS_V2_RESTRICTED_AUTHORSHIP_AUTHORIZED",
+      "qualification": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+      "tree": "dad64f11d5345f894e3ff287492085748836877f",
+      "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+      "manifest": {
+        "bytes": 61488,
+        "sha256": "1479dfec34369f1191620c640b9ce9c31b339e7f1585942af28974a9eb2dcf4c",
+        "blob": "2ebe0cd3375210d9e840992ee621873df4baa36b"
+      },
+      "inverse": {
+        "bytes": 14145,
+        "sha256": "676b83023aa15ae2f9ec3dd3e8040805e2f26ac99c32d62cb6be1bf64a0e1277",
+        "blob": "1d31ba3885d6240bc53667069e20faa0e3623447"
+      },
+      "independentReview": {
+        "bytes": 74712,
+        "sha256": "178b8938021c4d02fe5a30b42176deb4056c6bed8a540f0a90d267f1cf4e7085",
+        "blob": "783433b7a0f9156dbdf72310faf7f74578efc608"
+      },
+      "findingIds": [
+        "JF1",
+        "JF2",
+        "JF3"
+      ],
+      "runtimeExecuted": false,
+      "refCreated": false
     }
   },
   "nixFinalPreparation": {
@@ -1527,7 +1584,7 @@
     "finalWorkflowControlsUnchanged": 66
   },
   "backendNavigation": {
-    "status": "SOURCE_APPROVED_PRODUCER_V4_READY_FOR_LINUX",
+    "status": "SOURCE_APPROVED_LINUX_PRODUCER_BLOCKED_BEFORE_GENERATION",
     "proposal": {
       "bytes": 6890,
       "sha256": "00bdcb908c6d663a19a113097387232c2eee8dd031d6a56ce6e364e807691026",
@@ -1564,7 +1621,7 @@
     },
     "sourceAuthored": true,
     "readmeGenerated": false,
-    "refCreated": false,
+    "refCreated": true,
     "producerRun": false,
     "freezeReview": {
       "bytes": 44858,
@@ -1609,7 +1666,7 @@
       "blob": "3a80d558dcaff3d111b0c2ab856559f3462081b3",
       "status": "FIRST_BACKEND_PRODUCER_CONTROLLER_REVIEW_BLOCKED"
     },
-    "producerStatus": "V4_ROOT_AND_INDEPENDENT_SOURCE_REVIEWS_APPROVED_RUNTIME_NOT_RUN",
+    "producerStatus": "V4_RUNTIME_FAILED_SOURCE_ADMISSION_TRACKED_FILE_MODE",
     "producerSecondControllerReview": {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-navigation-v2-root.json",
       "bytes": 7800,
@@ -1705,6 +1762,30 @@
       "tree": "8bfb16fe46ee9d9ee27f104e955f0f7233b2a9c4",
       "passedChecks": 32,
       "findings": 0
+    },
+    "producerFourthWorkflowRun": {
+      "id": 48006937190,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48006937190",
+      "head": "4c551242897d15f924d8e86353b4c72dc614ed54",
+      "branch": "modular-backend-navigation",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "jobId": 147275333863,
+      "producerCommands": 0,
+      "rootReview": {
+        "file": "review-backend-navigation-v4-runtime-root.json",
+        "bytes": 6390,
+        "sha256": "92008e8d482c73f91766ad7830405110ade1026b26db6f27dcf8349f2d958cb5",
+        "blob": "b5e4d4a1e141974057f0dd6957b26fbe800e8bb3"
+      },
+      "receipt": {
+        "file": "backend-navigation-v4-runtime-receipt.json",
+        "bytes": 8313,
+        "sha256": "b6ea64495004be40274f14a80887212b5c5525477342e39baa4cc057ae2fa821",
+        "blob": "9887fdf3bf72d5331c411ae2c86b9f209695ee68"
+      },
+      "restorationPassed": false
     }
   },
   "incomingDevPending": {
@@ -1808,7 +1889,7 @@
         "status": "modified"
       }
     ],
-    "status": "EIGHTEEN_PATHS_OBSERVED_ONE_REAL_TEST_OVERLAP_SOURCE_RECONCILIATION_PENDING",
+    "status": "SOURCE_RECONCILIATION_APPROVED_WAITING_FOR_PRODUCT_COMPOSITION",
     "workingRefMoved": false,
     "productionSevenSourceNeedsRebind": true,
     "disjointPaths": 17,
@@ -1850,10 +1931,34 @@
       },
       "independentReviewPending": true,
       "sourceAuthored": false
+    },
+    "reconciledSource": {
+      "commit": "707e498e46fd05ee446c11a8263e795814fe73b3",
+      "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+      "soleParent": "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb",
+      "writers": 20,
+      "preservedAtlasCases": 9,
+      "addedAtlasCases": 2,
+      "expectedColdAtlasCases": 11,
+      "independentReview": {
+        "file": "review-incoming-atlas-reconciliation-source-independent.json",
+        "bytes": 33350,
+        "sha256": "c767ec77f79af212f2735b0ca8d5a265e29557e8245fde09f6fe7e953a9edb7e",
+        "blob": "a5d82fd066cb0b9d392fe38cce3367673e249b36"
+      },
+      "runtimeExecuted": false,
+      "workingRefMoved": false
+    },
+    "reconciliationFreezeReview": {
+      "file": "review-incoming-atlas-reconciliation-freeze-independent.json",
+      "bytes": 186860,
+      "sha256": "82fd45c53fab94bcf9ee86680e9750a876f6f9e556d56a6125e0ae3d70704657",
+      "blob": "dff252d0c8919ef247690725e8b17298681f353a",
+      "passedChecks": 30
     }
   },
   "omniNavigation": {
-    "status": "THREE_CURRENT_LOCATORS_CORRECTED_IN_BARE_SOURCE_PENDING_INDEPENDENT_REVIEW",
+    "status": "THREE_CURRENT_LOCATORS_SOURCE_APPROVED_WAITING_FOR_PRODUCT_COMPOSITION",
     "freeze": {
       "commit": "f0482e0c7793dcd687be5905068a7160081bd56e",
       "tree": "3bad03bea0b3b0ff54a68a8f4980b53de2d53719",
@@ -1962,6 +2067,13 @@
     },
     "historicalMirrorPreserved": true,
     "workingRefMoved": false,
-    "runtimeExecuted": false
+    "runtimeExecuted": false,
+    "independentReview": {
+      "file": "review-omni-current-locators-independent.json",
+      "bytes": 61948,
+      "sha256": "2090f75acb42151296e7f4e11f1f74f65015f201c01d0932a49e7692d79f627f",
+      "blob": "8f3f7bf1fbdf12dff20e8ff550223ed91a92cf25",
+      "passedChecks": 17
+    }
   }
 }
