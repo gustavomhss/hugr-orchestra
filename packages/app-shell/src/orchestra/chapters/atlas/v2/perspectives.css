@@ -4,6 +4,7 @@
   padding-inline: var(--atw-gutter);
   border-block-end: 1px solid var(--mx-line);
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
   background: color-mix(in srgb, var(--mx-modal) 55%, transparent);
 }
 .atw-perspectives button {
@@ -21,8 +22,15 @@
   color: var(--mx-strong);
   border-color: var(--mx-blue);
 }
-.atw-perspectives button:hover {
+.atw-perspectives button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-strong);
+}
+.atw-perspectives button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.atw-perspectives button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 @container atlas-frame (max-width: 900px) {
   .atw-perspectives {

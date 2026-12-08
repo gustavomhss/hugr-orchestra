@@ -19,13 +19,14 @@
 .atp-review-source code,
 .atp-review-source small {
   overflow-wrap: anywhere;
-  font-family: var(--mx-mono);
   font-size: var(--atv-meta);
   line-height: 1.7;
 }
 
+.atp-review-source code { font-family: var(--mx-mono); }
 .atp-review-source small {
   color: var(--mx-dim);
+  font-family: var(--mx-sans);
 }
 
 .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria {
@@ -54,6 +55,17 @@
   line-height: 1.6;
 }
 
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria label:has(input:not(:disabled)):hover {
+  border-color: var(--mx-rim);
+}
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria label:has(input:checked) {
+  background: var(--mx-enabled);
+  border-color: var(--mx-blue);
+}
+.atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria label:has(input:focus-visible) {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
 .atlas-workbench[data-atlas-experience="2"] [data-atlas-dialog] .atp-confirm-criteria input {
   inline-size: 16px;
   block-size: 16px;

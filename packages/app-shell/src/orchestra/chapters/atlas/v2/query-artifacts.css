@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 30px 18px;
+  margin: 0 var(--atw-gutter) 18px;
   padding: 14px 16px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-sm);
@@ -50,15 +50,17 @@
   min-inline-size: 0;
 }
 .atq-artifact-controls > .atw-error {
-  margin: 0 30px 18px;
+  margin: 0 var(--atw-gutter) 18px;
 }
 @container atlas-frame (max-width: 700px) {
   .atq-lineage {
-    margin-inline: 18px;
     flex-wrap: wrap;
   }
   .atq-saved-row {
     gap: 8px;
+  }
+  .atq-saved-row > .atq-saved-entry {
+    min-inline-size: 0;
   }
   .atq-saved-row .atq-saved-entry {
     padding: 14px;

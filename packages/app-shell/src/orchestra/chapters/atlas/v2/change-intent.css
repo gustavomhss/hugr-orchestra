@@ -36,11 +36,21 @@
   cursor: pointer;
   font-size: var(--orchestra-font-size-sm);
 }
+.ati-intent-declaration > summary:hover,
+.ati-intent-packages > details > summary:hover {
+  background: var(--mx-soft);
+}
+.ati-intent-declaration > summary:active,
+.ati-intent-packages > details > summary:active {
+  background: var(--orchestra-overlay-pressed);
+}
 .ati-intent-declaration > summary::-webkit-details-marker {
   display: none;
 }
 .ati-intent-declaration > summary > code {
   margin-inline-start: auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
@@ -118,6 +128,7 @@
   min-inline-size: 0;
 }
 .ati-intent-packages > details > summary strong {
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
 }
@@ -127,6 +138,7 @@
   line-height: 1.6;
 }
 .ati-intent-packages > details > summary code {
+  overflow-wrap: anywhere;
   font-family: var(--mx-mono);
 }
 .ati-intent-packages > details > summary > .wf-ic {
