@@ -2447,12 +2447,14 @@ html[data-color-scheme="light"] .wf-editor {
   display: flex;
   gap: 2px;
   opacity: 0;
+  pointer-events: none;
   transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .wf-step:hover .wf-step-tools,
 .wf-step.open .wf-step-tools,
-.wf-step-tools:focus-within {
+.wf-step:focus-within .wf-step-tools {
   opacity: 1;
+  pointer-events: auto;
 }
 /* Row tools are quiet icons: no fill or hairline until the pointer is on one. */
 .wf-step-tools .mx-btn:not(.danger, :hover, :focus-visible) {

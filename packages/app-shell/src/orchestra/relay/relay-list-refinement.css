@@ -594,10 +594,13 @@
 .wf-rule .wf-step-tools {
   gap: 2px;
   opacity: 0;
+  pointer-events: none;
   transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
-.wf-rule .wf-step:is(:hover, :focus-within) .wf-step-tools {
+.wf-rule .wf-step:is(:hover, :focus-within) .wf-step-tools,
+.wf-rule .wf-step.open .wf-step-tools {
   opacity: 1;
+  pointer-events: auto;
 }
 .wf-rule .wf-plan-gap {
   min-block-size: 40px;
@@ -650,6 +653,7 @@
     margin-inline-start: auto;
     padding: 0 10px 8px;
     opacity: 1;
+    pointer-events: auto;
   }
   .wf-plan[data-component="relay-plan"] .wf-goal .wf-step-main {
     flex-wrap: wrap;
@@ -715,13 +719,16 @@
   .wf-rule .wf-step-tools {
     margin-inline-start: auto;
     opacity: 1;
+    pointer-events: auto;
   }
   .wf-rule .wf-step-body {
     padding: 0 14px 16px;
   }
 }
 @media (hover: none) {
-  .wf-plan .wf-step-tools {
+  .wf-plan .wf-step-tools,
+  .wf-rule .wf-step-tools {
     opacity: 1;
+    pointer-events: auto;
   }
 }
