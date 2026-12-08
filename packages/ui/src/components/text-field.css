@@ -4,6 +4,9 @@
 
   [data-slot="input-input"] {
     width: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    caret-color: currentColor;
     color: var(--text-strong);
 
     /* text-14-regular */
@@ -20,6 +23,7 @@
 
     &::placeholder {
       color: var(--text-weak);
+      opacity: 1;
     }
   }
 
@@ -113,14 +117,15 @@
       min-height: 32px;
       padding: 6px 12px;
       resize: none;
+      scrollbar-width: thin;
     }
 
     [data-slot="input-copy-button"] {
       flex-shrink: 0;
-      margin-top: 4px;
+      margin-block-start: 4px;
       color: var(--icon-base);
 
-      &:hover {
+      &:hover:where(:not(:disabled, [aria-disabled="true"])) {
         color: var(--icon-strong-base);
       }
     }
@@ -131,7 +136,7 @@
       color: var(--text-weak);
       font-family: var(--font-family-sans);
       font-size: var(--font-size-small);
-      line-height: var(--line-height-normal);
+      line-height: 1.5;
     }
 
     [data-slot="input-error"] {
