@@ -255,8 +255,8 @@
   font-size: var(--atv-meta);
   font-variant-numeric: tabular-nums;
 }
-.atk-filter-row > button:hover:not(:disabled),
-.atk-tabs > button:hover:not(:disabled) {
+.atk-filter-row > button:hover:where(:not(:disabled)),
+.atk-tabs > button:hover:where(:not(:disabled)) {
   background: var(--mx-soft);
   color: var(--mx-strong);
 }
