@@ -1,0 +1,38 @@
+name: Atlas Genesis review corpus
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - '.github/workflows/atlas-genesis-review-corpus.yml'
+      - 'script/atlas-genesis-review-corpus.py'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch pinned source snapshots
+        run: |
+          git fetch --no-tags --depth 1 origin \
+            40f57470e8e11c831d47afe42ebfbfceb477e501 \
+            6ebae221780d84218c9c3490207b31d4d4d9c745 \
+            d8420d53b4ad568b5e129ef47915fdef433fd3c5 \
+            d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb \
+            1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db \
+            b9a94e462fe89d312be6c0a60cb444e922ae9745 \
+            e672b857497582b1317efa6ee92141144b886ee1 \
+            0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3 \
+            8fecb6f8c7b55bf2da3a85c4c10f8a8de77d9534
+      - name: Collect review material only
+        run: python3 script/atlas-genesis-review-corpus.py "$RUNNER_TEMP/genesis-review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-review-corpus
+          path: ${{ runner.temp }}/genesis-review/
+          if-no-files-found: error
+          retention-days: 30
