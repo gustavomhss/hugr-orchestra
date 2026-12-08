@@ -5,16 +5,16 @@
   "repository": "gustavomhss/hugr-orchestra",
   "date": "2026-12-07",
   "working": {
-    "sha": "6abfe2213ec734f860174075da3e924512a34cce",
-    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
+    "sha": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
     "parents": [
-      "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71"
+      "6abfe2213ec734f860174075da3e924512a34cce"
     ],
     "branch": "modular-toolkit-shared",
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_CORRECTION_PUBLISHED_LINUX_REGEN_AND_TESTS_PENDING"
+    "status": "SCANNER_AND_TS_CONFIG_CORRECTED_LINUX_REGEN_AND_TESTS_PENDING"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -231,7 +231,21 @@
     "linuxCallerSigning": "Functional Linux target through unchanged canonical reusable workflows; original multi-platform planner unchanged",
     "nix": "Canonical source-bound verify evidence required; no extracted substitute",
     "ninetyB": "Cross-version isolated lifecycle design pending",
-    "heavyRunsLaunched": false
+    "heavyRunsLaunched": false,
+    "protectedPaths": {
+      "changedPathsAtCurrentBase": [
+        "script/check-module-admission.ts",
+        "script/check-module-boundaries.ts",
+        "script/check-module-dependencies.ts",
+        "script/godfile.ts",
+        "script/spawn-allowlist.json",
+        "script/guards/rules/local-tests-escape.toml",
+        "script/guards/rules/protected-paths.toml"
+      ],
+      "freshStandaloneGuardDoesNotReadPrApproval": true,
+      "status": "LEGITIMATE_CURRENT_PR_APPROVAL_CONSUMPTION_DESIGN_PENDING",
+      "realHumanApprovalStillRequired": true
+    }
   },
   "consumerRequests": {
     "source": "32df0b78768028b36204048ed806046f14362851",
@@ -417,42 +431,38 @@
   },
   "narrowRecovery": {
     "qualification": {
-      "sha": "f864d3d7847092720d6ac207bc371917057e3a46",
-      "tree": "d911bbcd7e5c36689b46109bbb7cee750d36f878",
-      "parent": "6abfe2213ec734f860174075da3e924512a34cce",
-      "branch": "modular-toolkit-render",
-      "path": ".github/workflows/modular-toolkit-product-render.yml",
-      "blob": "f9577ff27d0d8ce8412764c1a47035fa67ce9d21",
-      "sha256": "b44ada3b57244ec6e24e78f6e968fb6d9319638802bf9c54dbe773b7eb5273a2",
-      "bytes": 54387
+      "commit": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+      "tree": "d7e80baa63820e3d56c067e3b93fd7b13f2ceb6f",
+      "branch": "modular-toolkit-typecheck",
+      "trigger": "push",
+      "branchAbsentAtAuthorReadback": true,
+      "delta": [
+        {
+          "path": ".github/workflows/modular-toolkit-product-render.yml",
+          "action": "add",
+          "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+          "mode": "100644"
+        }
+      ]
     },
     "sourceReviewed": true,
-    "runtime": "FAIL_PRODUCT_TYPECHECK_TS5097",
-    "run": {
-      "id": 47948027536,
-      "job": 147078504954,
-      "attempt": 1,
-      "conclusion": "failure",
-      "artifactId": 16117127217
+    "workflow": {
+      "path": ".github/workflows/modular-toolkit-product-render.yml",
+      "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+      "sha256": "fed7bd19cf7fae26c6536405b7d24b66b9e3e0d232fdf996a2d429f6218a34aa",
+      "bytes": 33262
     },
-    "diagnosticOutputsAdopted": false,
-    "successfulStages": [
-      "frozen install and lock fingerprint",
-      "first real projection render",
-      "second fresh-process real projection render",
-      "projection --check",
-      "skill inventory --check",
-      "Core package typecheck",
-      "original B6 canonical evidence reader"
-    ],
-    "failure": {
-      "stage": "Backend Toolkit package typecheck",
-      "code": "TS5097",
-      "file": "packages/core/src/omni.ts",
-      "line": 1,
-      "message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
-      "repair": "Minimal existing Toolkit tsconfig writer under independent review; then repeat affected narrow qualification on new source."
-    }
+    "helper": {
+      "runtimePath": "RUNNER_TEMP/toolkit-product-render-driver.mjs",
+      "blob": "8ae5c7aa70bf443ee405f8bd1e9802d3033c6e41",
+      "sha256": "b0bae26e2e0cb5913cd78637a0ad18d4fe78ae0328ac3ac2208a7216008c8185",
+      "bytes": 22329,
+      "payloadChunks": 3,
+      "materializedMode": "0600",
+      "canonicalBaseBlob": "452573b766b631cee71ad1e1ed4854af85523cc2"
+    },
+    "runtime": "SOURCE_REVIEWED_LAUNCH_NEXT",
+    "derivedOutputsAdopted": false
   },
   "devReconciliationHistory": [
     {
@@ -486,11 +496,59 @@
       "runtime": "NOT_RUN"
     },
     "cold": {
-      "sourceBlob": "0af73557b4db76ca514245dae892cb80768a569e",
-      "status": "ROOT_SOURCE_REVIEW_PASSED_BASE_REBIND_AWAITING_ROOT_REVIEW",
-      "runtime": "NOT_RUN",
-      "reviewBlob": "b8a901f87eeebc728eac1da7b6033e5ca70ac161",
-      "proposedReboundBlob": "695cfb383d630c29e4ed961785800a4fcd786689"
+      "sourceBlob": "695cfb383d630c29e4ed961785800a4fcd786689",
+      "originalReview": "b8a901f87eeebc728eac1da7b6033e5ca70ac161",
+      "rebindReview": "baa70f6fe5a658bf327de857517671f99c4c5d3c",
+      "status": "ROOT_SOURCE_AND_EXACT_REBIND_REVIEW_PASSED",
+      "runtime": "NOT_RUN"
     }
+  },
+  "narrowRecoveryHistory": [
+    {
+      "qualification": {
+        "sha": "f864d3d7847092720d6ac207bc371917057e3a46",
+        "tree": "d911bbcd7e5c36689b46109bbb7cee750d36f878",
+        "parent": "6abfe2213ec734f860174075da3e924512a34cce",
+        "branch": "modular-toolkit-render",
+        "path": ".github/workflows/modular-toolkit-product-render.yml",
+        "blob": "f9577ff27d0d8ce8412764c1a47035fa67ce9d21",
+        "sha256": "b44ada3b57244ec6e24e78f6e968fb6d9319638802bf9c54dbe773b7eb5273a2",
+        "bytes": 54387
+      },
+      "sourceReviewed": true,
+      "runtime": "FAIL_PRODUCT_TYPECHECK_TS5097",
+      "run": {
+        "id": 47948027536,
+        "job": 147078504954,
+        "attempt": 1,
+        "conclusion": "failure",
+        "artifactId": 16117127217
+      },
+      "diagnosticOutputsAdopted": false,
+      "successfulStages": [
+        "frozen install and lock fingerprint",
+        "first real projection render",
+        "second fresh-process real projection render",
+        "projection --check",
+        "skill inventory --check",
+        "Core package typecheck",
+        "original B6 canonical evidence reader"
+      ],
+      "failure": {
+        "stage": "Backend Toolkit package typecheck",
+        "code": "TS5097",
+        "file": "packages/core/src/omni.ts",
+        "line": 1,
+        "message": "An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.",
+        "repair": "Minimal existing Toolkit tsconfig writer under independent review; then repeat affected narrow qualification on new source."
+      }
+    }
+  ],
+  "typecheckCorrection": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "sourceReviewBlob": "d251126a592f630ac1550eda98b6a4e7929b1d82",
+    "option": "allowImportingTsExtensions:true",
+    "actualRuntime": "PENDING"
   }
 }

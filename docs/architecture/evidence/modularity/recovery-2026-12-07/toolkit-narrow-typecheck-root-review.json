@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "status": "PASS_INDEPENDENT_NARROW_SOURCE_REVIEW_RUNTIME_NOT_RUN",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "qualification": {
+    "commit": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+    "tree": "d7e80baa63820e3d56c067e3b93fd7b13f2ceb6f",
+    "branch": "modular-toolkit-typecheck",
+    "trigger": "push",
+    "branchAbsentAtAuthorReadback": true,
+    "delta": [
+      {
+        "path": ".github/workflows/modular-toolkit-product-render.yml",
+        "action": "add",
+        "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+        "mode": "100644"
+      }
+    ]
+  },
+  "workflow": {
+    "path": ".github/workflows/modular-toolkit-product-render.yml",
+    "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+    "sha256": "fed7bd19cf7fae26c6536405b7d24b66b9e3e0d232fdf996a2d429f6218a34aa",
+    "bytes": 33262
+  },
+  "helper": {
+    "runtimePath": "RUNNER_TEMP/toolkit-product-render-driver.mjs",
+    "blob": "8ae5c7aa70bf443ee405f8bd1e9802d3033c6e41",
+    "sha256": "b0bae26e2e0cb5913cd78637a0ad18d4fe78ae0328ac3ac2208a7216008c8185",
+    "bytes": 22329,
+    "payloadChunks": 3,
+    "materializedMode": "0600",
+    "canonicalBaseBlob": "452573b766b631cee71ad1e1ed4854af85523cc2"
+  },
+  "authorManifestBlob": "9fb22864af1c722a2b59d224f764cb3660abb7a1",
+  "inverseArtifact": {
+    "blob": "28bc7e20425d45d3037b55cb7a65af8a753bfee3",
+    "sha256": "bd4e21c39b0c83be6c3296202aecc57309f49b99de07047d4af68b00d8700f90",
+    "bytes": 89145
+  },
+  "previousIndependentReview": "660eaaf13497c7c2a692e3d8fba6f4c019e83feb",
+  "checks": {
+    "forwardAndInverseExact": true,
+    "helperChanges": 4,
+    "workflowChanges": 9,
+    "payloadChunks": 3,
+    "payloadByteExact": true,
+    "sourcePins": 9,
+    "qualificationTreePin": true,
+    "actualSingleParentAndOnlyAddedWorkflow": true,
+    "oldHelperBlob": "452573b766b631cee71ad1e1ed4854af85523cc2",
+    "oldWorkflowBlob": "f9577ff27d0d8ce8412764c1a47035fa67ce9d21"
+  },
+  "reviewedSemantics": {
+    "exactTwoStaleInputs": [
+      "modules/backend-toolkit/script/generate.ts",
+      "modules/backend-toolkit/tsconfig.json"
+    ],
+    "everyInputBoundToNewP": true,
+    "realGeneratorBothFreshProcessesPreserved": true,
+    "frozenInstallAndLockFingerprintPreserved": true,
+    "allSixOutputComparisonAndFiveUnchangedStreamsPreserved": true,
+    "allChecksAndBothPackageTypechecksPreserved": true,
+    "completedOriginalReaderRemovedWithItsTokenScope": true,
+    "firstFailuresAndFailedDiagnosticStreamsRemainPreserved": true,
+    "noProductAuthorshipOrRuntimeExecutedByReviewer": true,
+    "jobAndCommandDeadlinesUnchanged": true,
+    "onlySuccessfulCompleteRunMayAdmitDerivedTransport": true
+  },
+  "priorRunFailureReceipt": "toolkit-narrow-render-linux-failure.json",
+  "historicalReaderReceipt": "toolkit-b6-original-reader-linux.json",
+  "remaining": [
+    "Canonical product2 recovery request on the actual published complete product",
+    "B5",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "Final cold/fresh gates remain separate"
+  ]
+}

@@ -1,16 +1,16 @@
 {
   "format": 1,
   "workingProduct": {
-    "sha": "6abfe2213ec734f860174075da3e924512a34cce",
-    "tree": "7e47cd326035ec5a0654d4a06560347609cb2d03",
+    "sha": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
     "parents": [
-      "8b81a6704c69b57e63f8b4fd98bd2a4776d9ab71"
+      "6abfe2213ec734f860174075da3e924512a34cce"
     ],
     "branch": "modular-toolkit-shared",
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_CORRECTION_PUBLISHED_LINUX_REGEN_AND_TESTS_PENDING"
+    "status": "SCANNER_AND_TS_CONFIG_CORRECTED_LINUX_REGEN_AND_TESTS_PENDING"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -241,8 +241,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/session-state.json",
-      "sha256": "bbb4e21a3b0704b034728bb8c2b800335848319223e23f5d6665b58f4bf80ea2",
-      "bytes": 20857
+      "sha256": "884ae6864ef7df0e61a8c7783f2c8c5b523faf7787f0e468093f85ca6e77e801",
+      "bytes": 23072
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/settings-r18-linux.json",
@@ -273,6 +273,21 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-render-linux-failure.json",
       "sha256": "d2576522ac1c034f262764a7f8e905cebfdab2dba7cec12a7bea68c1f6118ba0",
       "bytes": 9239
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-author-review.json",
+      "sha256": "fe7279904f709848f0a9b3b85c4dee84ae2fac5a05a85b78ae31410705c2aac0",
+      "bytes": 9202
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-exact-inverse.json",
+      "sha256": "bd4e21c39b0c83be6c3296202aecc57309f49b99de07047d4af68b00d8700f90",
+      "bytes": 89145
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-root-review.json",
+      "sha256": "f8eaa1e6b965323f2d28183329d7719e25759befe4aabde610d34ba7c94001d5",
+      "bytes": 3292
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8-manifest.json",

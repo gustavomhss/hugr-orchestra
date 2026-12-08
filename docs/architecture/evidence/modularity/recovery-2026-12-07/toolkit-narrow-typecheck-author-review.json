@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "kind": "toolkit-product-narrow-typecheck-recovery-author-manifest",
+  "status": "SOURCE_REVIEW_REQUIRED_NOT_LAUNCHED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "parent": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "qualification": {
+    "commit": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+    "tree": "d7e80baa63820e3d56c067e3b93fd7b13f2ceb6f",
+    "branch": "modular-toolkit-typecheck",
+    "trigger": "push",
+    "branchAbsentAtAuthorReadback": true,
+    "delta": [
+      {
+        "path": ".github/workflows/modular-toolkit-product-render.yml",
+        "action": "add",
+        "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+        "mode": "100644"
+      }
+    ]
+  },
+  "workflow": {
+    "path": ".github/workflows/modular-toolkit-product-render.yml",
+    "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e",
+    "sha256": "fed7bd19cf7fae26c6536405b7d24b66b9e3e0d232fdf996a2d429f6218a34aa",
+    "bytes": 33262
+  },
+  "helper": {
+    "runtimePath": "RUNNER_TEMP/toolkit-product-render-driver.mjs",
+    "blob": "8ae5c7aa70bf443ee405f8bd1e9802d3033c6e41",
+    "sha256": "b0bae26e2e0cb5913cd78637a0ad18d4fe78ae0328ac3ac2208a7216008c8185",
+    "bytes": 22329,
+    "payloadChunks": 3,
+    "materializedMode": "0600",
+    "canonicalBaseBlob": "452573b766b631cee71ad1e1ed4854af85523cc2"
+  },
+  "exactChanges": {
+    "helperSubstitutions": 4,
+    "workflowSubstitutions": 9,
+    "artifact": {
+      "blob": "28bc7e20425d45d3037b55cb7a65af8a753bfee3",
+      "sha256": "bd4e21c39b0c83be6c3296202aecc57309f49b99de07047d4af68b00d8700f90",
+      "bytes": 89145
+    },
+    "forwardExact": true,
+    "inverseExact": true,
+    "details": [
+      "Pin P798e/tree5e201 and new three-word branch modular-toolkit-typecheck; add exact reviewed tsconfig pin.",
+      "Require exactly generate.ts and tsconfig.json as the two stale source inputs, both with admitted source blobs.",
+      "Record preserved original product failure, failed narrow run and completed historical B6 reader admission.",
+      "Remove completed B6 reader, its payload and temporary entry, scoped token and actions:read permission; update exact render helper payload/checksum."
+    ]
+  },
+  "sourceFix": {
+    "commit": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "path": "modules/backend-toolkit/tsconfig.json",
+    "before": "b7f9c4742462262ff314dd5d4adb449e6a82871d",
+    "after": "7adff76961e683a3d5ceffa12b2e04c2617c232e",
+    "authorManifest": "d97be007a73895862056a3f63deb36ef035c7410",
+    "delta": "compilerOptions.allowImportingTsExtensions:true; noEmit and all existing checks/includes retained"
+  },
+  "retainedEvidence": {
+    "firstB2B3B4": {
+      "run": 47936074769,
+      "attempt": 1,
+      "job": 147036920248,
+      "qualifiedCompleteProduct": "32df0b78768028b36204048ed806046f14362851",
+      "originalInputDigest": "24b27c964bfec6de25e69ba9522bfa4fc5c254cc489b8ecb8b8fd94b7c1b55d2",
+      "claim": "Previously qualified lock and bootstrap remain prior evidence only; no B2 or bootstrap rerun."
+    },
+    "originalProductFailure": {
+      "run": 47939365100,
+      "attempt": 1,
+      "job": 147048447978,
+      "claim": "Original 12-pass/1-fail run is preserved. A new canonical product2 request remains required on the newly published complete product."
+    },
+    "priorNarrowFailure": {
+      "run": 47948027536,
+      "attempt": 1,
+      "job": 147078504954,
+      "receiptBlob": "56e1b83aa4f2421b21298f39f32b38c6443e03d0",
+      "diagnosticStreamsAdopted": false
+    },
+    "originalB6Admission": {
+      "run": 47948027536,
+      "attempt": 1,
+      "job": 147078504954,
+      "receiptBlob": "710a5db7e6ee1c513c511af8dad99a007663d0ea",
+      "status": "ORIGINAL_B6_PARTIAL_WITH_FAILURE",
+      "b6Accepted": false,
+      "repeated": false,
+      "claim": "Canonical controls admitted the four successful original requests; the original product failure remains rejected. Private caches were removed. This is not B6 completion."
+    }
+  },
+  "admission": {
+    "repository": true,
+    "event": "push",
+    "branch": "modular-toolkit-typecheck",
+    "eventAfterMustEqualActualQ": true,
+    "eventDeletedMustBeFalse": true,
+    "singleParentExactP": true,
+    "pTreeExact": true,
+    "baseAndFreezeAncestry": true,
+    "previousCompleteProductAncestry": true,
+    "liveDevEqualsBase": true,
+    "singleWorkflowOnly": true,
+    "workflowAbsentInP": true,
+    "helperPayloadByteExact": true,
+    "sourcePins": {
+      "AGENTS.md": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "bun.lock": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+      "docs/architecture/evidence/modularity/toolkit-product-contract.json": "f78d6e3ce656789357088a890fba7de1264db660",
+      ".github/actions/setup-bun/action.yml": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "packages/script/src/ci-install-lock.ts": "d271739d54eb95453b384e3b8cd1f6f136261184",
+      "script/skill-inventory.ts": "5b4277945b2cad78d666b59af1bb5fb90e24696c",
+      "packages/script/src/skill-inventory.ts": "09d787c21c7821e73236e8d4989bc351042c8f71",
+      "modules/backend-toolkit/script/generate.ts": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
+      "modules/backend-toolkit/tsconfig.json": "7adff76961e683a3d5ceffa12b2e04c2617c232e"
+    },
+    "lockSha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+    "exactStaleInputs": [
+      "modules/backend-toolkit/script/generate.ts",
+      "modules/backend-toolkit/tsconfig.json"
+    ],
+    "inputCount": 117
+  },
+  "runPlan": [
+    {
+      "stage": "admit",
+      "runtime": "Node",
+      "operation": "Verify exact source identities, clean tree, six original derived preimages, qualified lock and the two reviewed source changes."
+    },
+    {
+      "stage": "setup",
+      "runtime": "canonical setup-bun",
+      "operation": "Frozen dependency installation; node-version24.15, Bun1.3.14; no lock update."
+    },
+    {
+      "stage": "verify-frozen",
+      "runtime": "Node controller/Bun command",
+      "operation": "Actual bun install --frozen-lockfile and canonical ci-install-lock --fingerprint; whole source and six preimages unchanged."
+    },
+    {
+      "stage": "qualify",
+      "runtime": "Node controller/Bun commands",
+      "operation": "Two fresh real generate.ts --write processes; all six streams match between processes; only provenance may differ from P. Actual producer --check, skill-inventory --check, bun typecheck from packages/core and modules/backend-toolkit."
+    },
+    {
+      "stage": "finish",
+      "runtime": "Node",
+      "operation": "Retain first failure and all outcomes. Export six exact bytes as DERIVED only when qualification completed; otherwise DIAGNOSTIC. No GitHub write."
+    }
+  ],
+  "outputAdmission": {
+    "files": [
+      "packages/core/generated/backend-toolkit/defaults.ts",
+      "packages/core/generated/backend-toolkit/compatibility.ts",
+      "packages/core/generated/backend-toolkit/provenance.json",
+      "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+      "docs/architecture/skills.md",
+      "bun.lock"
+    ],
+    "allowedChangedPath": "packages/core/generated/backend-toolkit/provenance.json",
+    "otherFiveByteModeExact": true
+  },
+  "limits": {
+    "runner": "ubuntu-24.04",
+    "jobMinutes": 45,
+    "installMinutes": 20,
+    "eachCommandMilliseconds": 120000,
+    "gitCommandMilliseconds": 30000,
+    "identicalToReviewedPrior": true
+  },
+  "transport": {
+    "base64ChunkCharacters": 4096,
+    "fullBytesForAllSix": true,
+    "perFile": [
+      "path",
+      "mode",
+      "bytes",
+      "sha256",
+      "blob"
+    ],
+    "manifestSha256": true,
+    "artifactUpload": true,
+    "artifactRetentionDays": 7,
+    "rootAcceptanceRequires": [
+      "actual reviewed Q/P/tree/source identity",
+      "job and workflow SUCCESS",
+      "all six recovered blobs and SHA256/bytes/modes",
+      "exact provenance 117 source inputs and two changed sources",
+      "unchanged other five streams",
+      "root review before source publication"
+    ]
+  },
+  "remaining": [
+    "Canonical product2 recovery request on the actual published complete product",
+    "B5",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "Final cold/fresh gates remain separate"
+  ],
+  "staticVerification": {
+    "singleParent": true,
+    "product": "798e6d5d7431b019504424d93a5a2b839907e90d",
+    "tree": "d7e80baa63820e3d56c067e3b93fd7b13f2ceb6f",
+    "singlePath": true,
+    "workflowExact": true,
+    "helperExact": true,
+    "delta": [
+      {
+        "path": ".github/workflows/modular-toolkit-product-render.yml",
+        "status": "added",
+        "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e"
+      }
+    ],
+    "helperSyntaxParsedWithoutExecution": true,
+    "payloadExact": true,
+    "helperInverseExact": true,
+    "workflowInverseExact": true,
+    "noHistoricalB6Step": true,
+    "noTokenScope": true,
+    "noGeneratedAuthorship": true,
+    "noB2LockGeneration": true,
+    "noChangedDeadlines": true,
+    "refsMoved": false,
+    "dispatched": false,
+    "runtime": "NOT_RUN"
+  }
+}
