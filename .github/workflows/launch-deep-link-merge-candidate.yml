@@ -1,0 +1,32 @@
+name: launch deep-link merge candidate
+
+on:
+  push:
+    branches: [ci-launch-deep-link-merge-candidate]
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: ./.github/actions/setup-bun
+      - name: Verify candidate parent
+        run: git merge-base --is-ancestor a13ef6dddcb0cf88b0d4a266e909445a0ef51699 HEAD
+      - name: Focused contracts
+        run: |
+          set -euo pipefail
+          (cd apps/desktop && bun test src/main/deep-links.test.ts)
+          (cd packages/app-shell && GITHUB_ACTIONS=false bun test --isolate --conditions=browser --preload ./happydom.ts ./test-browser/deep-link-ingress.test.ts)
+      - name: Owner typechecks
+        run: |
+          set -euo pipefail
+          bun run --cwd apps/desktop typecheck
+          bun run --cwd packages/app-shell typecheck
