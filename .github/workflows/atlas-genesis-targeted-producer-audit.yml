@@ -1,0 +1,146 @@
+name: Atlas Genesis targeted producer audit
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-targeted-producer-audit.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Trace exact final producers on frozen commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-targeted-producer-audit"
+          mkdir -p "$OUT"
+          export OUT
+          commits=(
+            f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
+            6ebae221780d84218c9c3490207b31d4d4d9c745
+            d8420d53b4ad568b5e129ef47915fdef433fd3c5
+            d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb
+            1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db
+            b9a94e462fe89d312be6c0a60cb444e922ae9745
+            34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+            9b0188b2be5ea69638dff8a44e3e931b4d6d8b10
+          )
+          for commit in "${commits[@]}"; do git cat-file -e "$commit^{commit}" || git fetch --no-tags origin "$commit"; done
+          python3 - <<'PY'
+          from __future__ import annotations
+          import json, os, pathlib, re, subprocess
+
+          out = pathlib.Path(os.environ['OUT'])
+          commits = [
+            'f4ee28a6f9dbcd7e303a02091baa19e18ff78c27',
+            '6ebae221780d84218c9c3490207b31d4d4d9c745',
+            'd8420d53b4ad568b5e129ef47915fdef433fd3c5',
+            'd854b8dbbe0ec90b1a323e8c88bc808fda19cbfb',
+            '1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db',
+            'b9a94e462fe89d312be6c0a60cb444e922ae9745',
+            '34da8aa2aa2685324894aa3f8c52cfcf6d525b12',
+            '9b0188b2be5ea69638dff8a44e3e931b4d6d8b10',
+          ]
+          targets = {
+            'generation': 'efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf',
+            'S1.manifest': '0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e',
+            'S1.candidate': '25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df',
+            'S2.manifest': 'fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c',
+            'S2.candidate': '6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55',
+            'S3.manifest': 'f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4',
+            'S3.candidate': '5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e',
+            'S4.manifest': 'db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b',
+            'S4.candidate': '610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661',
+            'S5.manifest': '41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921',
+            'S5.candidate': 'ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578',
+          }
+          identity_pattern = re.compile('|'.join(re.escape(value) for value in targets.values()))
+          producer_pattern = re.compile(r'(genesis-native|generation-(stage|activate|read|rollback)|root-activation|publishNativePackage|prepareNativePackage|prepare-full|publish-full|maintenance-change|union-binding|apply-member-bindings)', re.I)
+          path_pattern = re.compile(r'(genesis|binding|native|publish|prepare|activation|rebuild|maintenance|root)', re.I)
+          suffixes = {'.json','.jsonl','.md','.txt','.ts','.js','.mjs','.py','.yml','.yaml','.sh'}
+
+          def git(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+              return subprocess.run(['git', *args], check=check, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+          hits = []
+          candidate_files = []
+          for commit in commits:
+              names = git('ls-tree','-r','--name-only',commit).stdout.splitlines()
+              relevant = [path for path in names if pathlib.PurePosixPath(path).suffix.lower() in suffixes and path_pattern.search(path)]
+              candidate_files.append({'commit': commit, 'paths': relevant})
+              grep = git('grep','-n','-I','-E',identity_pattern.pattern,commit,'--',check=False)
+              for line in grep.stdout.splitlines():
+                  prefix = f'{commit}:'
+                  if not line.startswith(prefix): continue
+                  match = re.match(r'(.+?):([0-9]+):(.*)', line[len(prefix):])
+                  if not match: continue
+                  path, line_no, text = match.groups()
+                  labels = [label for label, identity in targets.items() if identity in text]
+                  hits.append({'commit':commit,'path':path,'line':int(line_no),'labels':labels,'text':text[:3000]})
+
+          unique = {}
+          for hit in hits:
+              key=(hit['commit'],hit['path'])
+              unique.setdefault(key, {'commit':hit['commit'],'path':hit['path'],'hits':[]})['hits'].append(hit)
+          files=[]
+          for (commit,path), row in sorted(unique.items()):
+              raw=subprocess.check_output(['git','show',f'{commit}:{path}'])
+              text=raw.decode('utf-8',errors='replace')
+              lines=text.splitlines()
+              contexts=[]
+              for hit in row['hits']:
+                  start=max(1,hit['line']-12); end=min(len(lines),hit['line']+12)
+                  contexts.append({'line':hit['line'],'labels':hit['labels'],'text':'\n'.join(f'{n}: {lines[n-1]}' for n in range(start,end+1))})
+              commands=[{'line':n,'text':line[:3000]} for n,line in enumerate(lines,1) if producer_pattern.search(line)]
+              files.append({'commit':commit,'path':path,'bytes':len(raw),'contexts':contexts,'command_lines':commands[:500]})
+
+          # Search the relevant path inventory itself for likely executable producer files, even when identity-free.
+          producer_files=[]
+          for inventory in candidate_files:
+              commit=inventory['commit']
+              for path in inventory['paths']:
+                  if not (path.startswith(('.github/workflows/','script/','apps/cli/script/','modules/atlas/')) or '/scripts/' in path):
+                      continue
+                  if not path_pattern.search(path): continue
+                  if pathlib.PurePosixPath(path).suffix.lower() not in suffixes: continue
+                  raw=subprocess.check_output(['git','show',f'{commit}:{path}'])
+                  text=raw.decode('utf-8',errors='replace')
+                  commands=[{'line':n,'text':line[:3000]} for n,line in enumerate(text.splitlines(),1) if producer_pattern.search(line)]
+                  if commands:
+                      producer_files.append({'commit':commit,'path':path,'bytes':len(raw),'command_lines':commands[:200]})
+
+          report={'schema':'atlas-genesis-targeted-producer-audit/v1','targets':targets,'commits':commits,'hits':hits,'identity_files':files,'producer_files':producer_files}
+          (out/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+          lines=['# Atlas Genesis targeted producer audit','',f'- Commits: {len(commits)}',f'- Identity hits: {len(hits)}',f'- Identity files: {len(files)}',f'- Producer files: {len(producer_files)}','', '## Identity files']
+          for row in files:
+              lines += ['',f"### `{row['commit']}:{row['path']}`"]
+              for context in row['contexts']:
+                  lines += [f"- Identity context L{context['line']} ({', '.join(context['labels'])}):",'```text',context['text'],'```']
+              if row['command_lines']:
+                  lines.append('- Producer commands:')
+                  lines.extend(f"  - L{x['line']}: `{x['text']}`" for x in row['command_lines'])
+          lines += ['', '## Producer files']
+          for row in producer_files:
+              lines += ['',f"### `{row['commit']}:{row['path']}`"]
+              lines.extend(f"- L{x['line']}: `{x['text']}`" for x in row['command_lines'])
+          (out/'report.md').write_text('\n'.join(lines)+'\n')
+          print(json.dumps({'hits':len(hits),'identity_files':len(files),'producer_files':len(producer_files)},sort_keys=True))
+          PY
+          wc -c "$OUT/report.json" "$OUT/report.md"
+          sed -n '1,280p' "$OUT/report.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-targeted-producer-audit
+          path: ${{ runner.temp }}/atlas-genesis-targeted-producer-audit
+          if-no-files-found: error
+          retention-days: 30
