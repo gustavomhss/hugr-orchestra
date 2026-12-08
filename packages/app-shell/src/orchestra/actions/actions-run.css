@@ -1,16 +1,16 @@
 /* Actions run header, jobs and logs, matched to the approved Actions mock. */
 
 /* Header: back, workflow link and attempt selector above the run card. */
-.actions-page .actions-detail .title-link { max-inline-size: 100%; overflow-wrap: anywhere; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.5; text-align: start; cursor: pointer; }
+.actions-page .actions-detail .title-link { max-inline-size: 100%; overflow-wrap: anywhere; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.5; text-align: start; cursor: pointer; border-radius: var(--orchestra-radius-xs); }
 .actions-page .actions-detail .title-link:hover:not(:disabled):where(:not([aria-disabled="true"])) { color: var(--actions-blue); }
 .actions-page .actions-detail .title-link:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
 .actions-page .actions-detail .title-link:disabled { cursor: default; opacity: .6; }
 .actions-page .actions-detail .title-link:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; border-radius: var(--orchestra-radius-xs); }
 .actions-page .actions-detail .detail-back .actions-icon { transform: scaleX(-1); }
 .actions-page .actions-detail .detail-back:dir(rtl) .actions-icon { transform: none; }
-.actions-page .actions-detail .detail-workflow-link { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); }
-.actions-page .actions-detail .run-attempt select { max-inline-size: 100%; padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); min-block-size: 32px; }
-.actions-page .actions-detail .run-attempt input { font-variant-numeric: tabular-nums; inline-size: min(72px, 100%); padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); min-block-size: 32px; }
+.actions-page .actions-detail .detail-workflow-link { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); line-height: 1.5; }
+.actions-page .actions-detail .run-attempt select { max-inline-size: 100%; padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); min-block-size: 32px; cursor: pointer; line-height: 1.4; }
+.actions-page .actions-detail .run-attempt input { font-variant-numeric: tabular-nums; inline-size: min(72px, 100%); padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-sm); min-block-size: 32px; caret-color: currentColor; line-height: 1.4; }
 .actions-page .actions-detail .run-attempt select:focus-visible,
 .actions-page .actions-detail .run-attempt input:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 1px; }
 .actions-page .run-sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -18,7 +18,7 @@
 .actions-page .actions-detail .detail-heading .mx-eyebrow { margin-block-end: 6px; }
 .actions-page .actions-detail .detail-heading h1 { font-size: var(--orchestra-font-size-3xl); line-height: 1.3; }
 .actions-page .actions-detail .detail-heading .heading-actions { justify-content: flex-end; }
-.actions-page .actions-detail .detail-source-link { display: inline-flex; align-items: center; gap: 7px; min-inline-size: 0; color: var(--actions-blue); overflow-wrap: anywhere; }
+.actions-page .actions-detail .detail-source-link { display: inline-flex; align-items: center; gap: 7px; min-inline-size: 0; color: var(--actions-blue); overflow-wrap: anywhere; line-height: 1.5; border-radius: var(--orchestra-radius-xs); }
 .actions-page .actions-detail .detail-context code { font-size: var(--orchestra-font-size-sm); }
 .actions-page .actions-detail .wf-tabs > .mx-btn .wf-count { margin-inline-start: 6px; }
 
