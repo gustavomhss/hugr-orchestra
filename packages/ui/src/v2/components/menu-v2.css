@@ -181,8 +181,8 @@
   }
 
   &:is([data-disabled], [aria-disabled="true"], :disabled) {
+    pointer-events: none;
     opacity: 0.5;
-    cursor: not-allowed;
   }
 
   /* Model options are positioned by a 28px virtualizer, not by intrinsic content height. */
