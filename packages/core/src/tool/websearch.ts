@@ -2,7 +2,7 @@ export * as WebSearchTool from "./websearch"
 
 import { ToolFailure } from "@orchestra/llm"
 import { Context, Duration, Effect, Layer, Schema } from "effect"
-import { HttpClient, HttpClientRequest } from "effect/unstable/http"
+import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/unstable/http"
 import { makeLocationNode } from "../effect/app-node"
 import { LayerNodePlatform } from "../effect/app-node-platform"
 import { truthy } from "../flag/flag"
@@ -15,12 +15,14 @@ import { collectBoundedResponseBody } from "./http-body"
 import { checksum, hash } from "../util/encode"
 import { ToolRegistry } from "./registry"
 import { ToolText } from "./text"
+import { ToolPermissionFailure } from "./permission-failure"
 
 export const name = "websearch"
 export const NO_RESULTS = "No search results found. Please try a different query."
 export const EXA_URL = "https://mcp.exa.ai/mcp"
 export const PARALLEL_URL = "https://search.parallel.ai/mcp"
 export const MAX_NUM_RESULTS = 20
+export const MAX_QUERY_CHARACTERS = 8 * 1024
 export const MAX_CONTEXT_CHARACTERS = 50_000
 export const MAX_RESPONSE_BYTES = 256 * 1024
 
@@ -33,7 +35,7 @@ export const MAX_RESPONSE_BYTES = 256 * 1024
 export const description = ToolText.websearch(new Date().getFullYear())
 
 export const Input = Schema.Struct({
-  query: Schema.String.annotate({ description: "Websearch query" }),
+  query: Schema.NonEmptyString.check(Schema.isMaxLength(MAX_QUERY_CHARACTERS)).annotate({ description: "Websearch query" }),
   numResults: Schema.optional(PositiveInt.check(Schema.isLessThanOrEqualTo(MAX_NUM_RESULTS))).annotate({
     description: `Number of search results to return (default: 8, maximum: ${MAX_NUM_RESULTS})`,
   }),
@@ -218,7 +220,10 @@ const callMcp = <F extends Schema.Struct.Fields>(
       }),
     )
     return yield* Effect.gen(function* () {
-      const response = yield* HttpClient.filterStatusOk(http).execute(request)
+      // The approved destination is fixed. Never forward credentials or search text through redirects.
+      const response = yield* HttpClient.filterStatusOk(http).execute(request).pipe(
+        Effect.provideService(FetchHttpClient.RequestInit, { redirect: "manual" }),
+      )
       const body = yield* collectBoundedResponseBody(
         response,
         MAX_RESPONSE_BYTES,
@@ -292,11 +297,13 @@ const layer = Layer.effectDiscard(
                         ...(config.parallelApiKey ? { Authorization: `Bearer ${config.parallelApiKey}` } : {}),
                       },
                     )
+              const credential = provider === "exa" ? config.exaApiKey : config.parallelApiKey
+              const safeText = credential && text ? text.replaceAll(credential, "[credential redacted]") : (text ?? NO_RESULTS)
               return {
                 provider,
-                text: domains ? restrict(provider, text ?? NO_RESULTS, domains).text : (text ?? NO_RESULTS),
+                text: domains ? restrict(provider, safeText, domains).text : safeText,
               }
-            }).pipe(Effect.mapError(() => new ToolFailure({ message: "Unable to search the web" })))
+            }).pipe(Effect.mapError((error) => ToolPermissionFailure.of(error) ?? new ToolFailure({ message: "Unable to search the web" })))
           },
         }),
       })
