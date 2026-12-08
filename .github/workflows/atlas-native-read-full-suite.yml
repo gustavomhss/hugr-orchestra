@@ -1,0 +1,50 @@
+name: Atlas native read repair full adapter suite (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths:
+      - .github/workflows/atlas-native-read-full-suite.yml
+permissions:
+  contents: read
+concurrency:
+  group: atlas-native-read-full-suite-isolated
+  cancel-in-progress: false
+jobs:
+  full-suite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+      - name: Install pinned Atlas dependencies
+        working-directory: modules/atlas
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare generated SCIP declarations
+        working-directory: modules/atlas
+        run: node scripts/fix-scip-types.mjs
+      - name: Typecheck adapter and dependencies
+        working-directory: modules/atlas
+        run: ./node_modules/.bin/tsc -b packages/adapter-io
+      - name: Run all adapter tests
+        working-directory: modules/atlas
+        run: ./node_modules/.bin/vitest run packages/adapter-io/test
+      - name: Run architectural guards touched by the repair
+        working-directory: modules/atlas
+        run: |
+          npm run layer-guard
+          npm run reference-model-guard
+          npm run spec-conformance-guard
+          npm run id-integrity
+          npm run wiring-guard
+      - name: Record exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          git diff --exit-code
