@@ -278,6 +278,18 @@
 .atv-read-context > summary::-webkit-details-marker {
   display: none;
 }
+.atv-read-context:not(.is-compact) > summary:hover {
+  background: var(--mx-enabled);
+}
+.atv-read-context:not(.is-compact) > summary:focus-visible {
+  /* A full-width disclosure must paint its keyboard ring inside its rounded clip. */
+  outline: var(--atv-focus, 2px) solid var(--mx-blue);
+  outline-offset: calc(-1 * (var(--atv-focus, 2px) + var(--atv-hairline, 1px)));
+  border-radius: var(--orchestra-radius-md);
+}
+.atv-read-context > summary:is(:hover, :focus-visible) .atv-read-reveal {
+  color: var(--mx-strong);
+}
 .atv-coverage,
 .atv-read-revision,
 .atv-read-reveal {
