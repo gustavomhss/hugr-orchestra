@@ -20,7 +20,7 @@ as an admission error, without sending another request to the provider.
 | OpenAI Responses | Yes |
 | OpenAI-compatible chat | Yes |
 | Bedrock Converse | Not yet (implemented in the model layer) |
-| Gemini | Not yet (implemented in the model layer) |
+| Gemini | Yes (Google AI Studio via `@ai-sdk/google`; Vertex is not routed natively) |
 | OpenAI Chat | Not yet (implemented in the model layer) |
 
 ## Project provider configuration

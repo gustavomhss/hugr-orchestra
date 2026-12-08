@@ -112,9 +112,10 @@ const seed = makeLocationNode({
         draft.update(Integration.ID.make("openai"), () => {})
         draft.update(Integration.ID.make("anthropic"), () => {})
         draft.update(Integration.ID.make("google"), () => {})
+        draft.update(Integration.ID.make("google-vertex"), () => {})
       })
       const credentials = yield* Credential.Service
-      for (const id of ["openai", "google"]) {
+      for (const id of ["openai", "google", "google-vertex"]) {
         const integrationID = Integration.ID.make(id)
         if ((yield* credentials.list(integrationID)).length === 0)
           yield* credentials.create({
@@ -124,7 +125,7 @@ const seed = makeLocationNode({
       }
       const catalog = yield* Catalog.Service
       yield* catalog.transform((draft) => {
-        for (const id of ["openai", "anthropic", "google"]) {
+        for (const id of ["openai", "anthropic", "google", "google-vertex"]) {
           const providerID = ProviderV2.ID.make(id)
           draft.provider.update(providerID, (item) => {
             item.api = {
