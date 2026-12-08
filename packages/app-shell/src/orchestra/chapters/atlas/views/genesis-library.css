@@ -11,6 +11,7 @@
 }
 .atg-library-header h1 {
   margin: 0;
+  overflow-wrap: anywhere;
   font: 600 var(--orchestra-font-size-4xl) / 1.2 var(--mx-emphasis);
 }
 .atg-library-header p {
@@ -102,6 +103,14 @@
 .atg-result:focus-visible {
   background: var(--mx-soft);
 }
+.atg-result:active {
+  background: var(--orchestra-overlay-pressed);
+}
+.atg-result:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-sm);
+}
 .atg-result > .wf-ic {
   flex: none;
   margin-block-start: 3px;
@@ -157,6 +166,7 @@
 }
 .atg-evidence li a {
   display: block;
+  overflow-wrap: anywhere;
   padding: 6px 10px;
   border-radius: var(--orchestra-radius-sm);
   color: var(--mx-blue);
@@ -167,6 +177,13 @@
 .atg-evidence li a:is(:hover, [aria-current="true"]) {
   background: var(--mx-soft);
   text-decoration: underline;
+}
+.atg-evidence li a:active {
+  background: var(--orchestra-overlay-pressed);
+}
+.atg-evidence li a:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
 }
 .atg-quote {
   margin: 0;

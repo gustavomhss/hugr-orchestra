@@ -113,6 +113,11 @@
   line-height: 1.65;
 }
 
+.atv-ownership-scope-details > summary:active,
+.atv-ownership-action-details > summary:active,
+.atv-document-origin > summary:active {
+  background: var(--orchestra-overlay-pressed);
+}
 .atv-ownership-picker {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -330,6 +335,10 @@
 
   .atv-ownership-actions > .mx-btn {
     flex: 1 1 140px;
+  }
+  .atv-ownership-picker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ato-small);
   }
 
   .atv-ownership-overview {

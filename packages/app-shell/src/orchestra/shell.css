@@ -326,6 +326,9 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
 }
 
 /* A rounded pill inside the row, so the marker never meets the corner radius. */
+.orchestra-nav-button[aria-current="page"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed)), var(--orchestra-sidebar-active-background);
+}
 .orchestra-nav-button[aria-current="page"]::before {
   content: "";
   position: absolute;
@@ -589,7 +592,7 @@ body[data-new-layout] [data-slot="dialog-close-button"]:focus-visible {
   cursor: pointer;
 }
 
-.orchestra-profile-item[data-highlighted] {
+.orchestra-profile-item[data-highlighted]:where(:not([data-disabled], [aria-disabled="true"])) {
   background: var(--v2-overlay-simple-overlay-hover);
 }
 

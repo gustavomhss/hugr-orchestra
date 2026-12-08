@@ -72,11 +72,11 @@
 .agents-dialog .mx-btn:not(.primary, :hover) {
   background: transparent;
 }
-.agents-dialog .mx-btn:not(.primary):hover {
+.agents-dialog .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover);
 }
-.orchestra-agents .mx-btn:disabled,
-.agents-dialog .mx-btn:disabled {
+.orchestra-agents .mx-btn:is(:disabled, [aria-disabled="true"]),
+.agents-dialog .mx-btn:is(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
 }
 .agents-ic {
@@ -200,11 +200,11 @@
   background: var(--agent-soft);
 }
 .agent-row:active:where(:not(:disabled, [aria-disabled="true"])) {
-  background: var(--orchestra-overlay-pressed);
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
 .agent-row[aria-current="page"] {
   border-color: var(--mx-line);
-  background: var(--agent-accent);
+  background-color: var(--agent-accent);
   box-shadow: inset 2px 0 var(--mx-blue);
 }
 [dir="rtl"] .agent-row[aria-current="page"] {
@@ -320,7 +320,7 @@
 @container agents-shell (width > 840px) {
   .agent-row[data-preview] {
     border-color: var(--mx-line);
-    background: var(--agent-accent);
+    background-color: var(--agent-accent);
     box-shadow: inset 2px 0 var(--mx-blue);
   }
   [dir="rtl"] .agent-row[data-preview] {
@@ -348,7 +348,7 @@ html[data-color-scheme="light"] .orchestra-agents .agents-heading {
 html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary, :hover) {
   background: transparent;
 }
-html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover {
+html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover);
 }
 html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, textarea) {
@@ -386,7 +386,7 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
   .orchestra-agents .mx-btn:not(.primary, :hover) {
     background: transparent;
   }
-  .orchestra-agents .mx-btn:not(.primary):hover {
+  .orchestra-agents .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
     background: var(--orchestra-surface-hover);
   }
   .agents-roster {

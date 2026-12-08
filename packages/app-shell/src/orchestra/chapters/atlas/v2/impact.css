@@ -236,7 +236,7 @@
   background: transparent;
   cursor: pointer;
 }
-.ati-row:hover {
+.ati-row:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--mx-soft);
 }
 .ati-row[aria-current="true"] {
@@ -244,8 +244,11 @@
   background: var(--atv-selected);
   box-shadow: var(--mx-card-shadow);
 }
-.ati-row:active {
-  background: var(--orchestra-overlay-pressed);
+.ati-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
+.ati-page .ati-row:focus-visible {
+  outline-offset: -2px;
 }
 .ati-row > .wf-ic {
   flex: none;
@@ -329,6 +332,9 @@
   border-color: var(--mx-blue);
   color: var(--mx-strong);
 }
+.ati-detail-tabs button:hover:where(:not(:disabled, [aria-disabled="true"])) { color: var(--mx-strong); }
+.ati-detail-tabs button:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
+.ati-page .ati-detail-tabs button:focus-visible { outline-offset: -2px; }
 .ati-detail-tabs button:disabled {
   opacity: 0.45;
   cursor: default;

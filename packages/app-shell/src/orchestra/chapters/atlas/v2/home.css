@@ -169,6 +169,8 @@ html[data-color-scheme="dark"] .athome-page {
   block-size: 20px;
 }
 .athome-intent > span:nth-child(2) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   display: grid;
   gap: 8px;
   flex: 1;
@@ -182,6 +184,7 @@ html[data-color-scheme="dark"] .athome-page {
 }
 
 .athome-intent > .wf-ic {
+  flex: none;
   color: var(--mx-dim);
 }
 .athome-aside {
@@ -271,7 +274,7 @@ html[data-color-scheme="dark"] .athome-page {
 }
 .athome-read dl {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
   gap: 10px;
   margin-block: 18px 0;
   padding-block: 14px;
@@ -280,6 +283,8 @@ html[data-color-scheme="dark"] .athome-page {
 }
 .athome-read dd {
   margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-family: var(--mx-mono);
 }
@@ -327,12 +332,17 @@ html[data-color-scheme="dark"] .athome-page {
   text-align: start;
   cursor: pointer;
 }
-.athome-recent-list > button:hover,
+.athome-recent-list > button:hover:where(:not(:disabled, [aria-disabled="true"])),
 .athome-recent-list > button:focus-visible {
   background: var(--mx-soft);
 }
-.athome-screen-link:hover,
-.athome-read > button:hover {
+.athome-recent-list > button:active:where(:not(:disabled, [aria-disabled="true"])),
+.athome-screen-link:active:where(:not(:disabled, [aria-disabled="true"])),
+.athome-read > button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.athome-screen-link:hover:where(:not(:disabled, [aria-disabled="true"])),
+.athome-read > button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-blue);
 }
 .athome-recent-list strong {

@@ -255,8 +255,11 @@
 .orchestra-agents .agents-dialog .mx-btn:not(.primary, :hover) {
   background: transparent;
 }
-.orchestra-agents .agents-dialog .mx-btn:not(.primary):hover {
+.orchestra-agents .agents-dialog .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover);
+}
+.orchestra-agents .agents-dialog .mx-btn:not(.primary):active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .agents-avatar-library {
   border: 1px solid var(--mx-line);
