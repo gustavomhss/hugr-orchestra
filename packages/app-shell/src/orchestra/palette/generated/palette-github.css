@@ -3435,8 +3435,9 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   border-color: color-mix(in srgb, var(--mx-bad) 40%, transparent);
 }
 [data-orchestra-palette="github"] .wf-col-empty {
-  border: 1px dashed var(--mx-line);
+  border: 1px solid var(--mx-line);
   color: var(--mx-dim);
+  background: var(--mx-soft);
 }
 [data-orchestra-palette="github"] .wf-field-row {
   color: var(--mx-dim);
@@ -3451,6 +3452,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   background: transparent;
   color: var(--mx-strong);
   outline: 0;
+  caret-color: currentColor;
 }
 [data-orchestra-palette="github"] .wf-ctl input:focus,
 [data-orchestra-palette="github"] .wf-ctl textarea:focus {
@@ -3488,6 +3490,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   background: transparent;
   color: var(--mx-strong);
   outline: 0;
+  caret-color: currentColor;
 }
 [data-orchestra-palette="github"] .wf-proto textarea:focus {
   border-color: var(--mx-blue);
@@ -3584,6 +3587,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   background: var(--wf-well-input);
   color: var(--mx-strong);
   outline: 0;
+  caret-color: currentColor;
 }
 [data-orchestra-palette="github"] .wf-wait-body textarea:focus {
   border-color: var(--mx-blue);
@@ -3831,6 +3835,9 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .wf-ctl-more summary {
   color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .wf-file-row input {
+  caret-color: currentColor;
 }
 [data-orchestra-palette="github"] .wf-context {
   border: 1px solid var(--mx-line);
@@ -4636,6 +4643,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .orchestra-settings .settings-nav button.on {
   background: color-mix(in srgb, var(--orchestra-accent) 16%, transparent);
   color: var(--mx-strong);
+  box-shadow: inset 0 0 0 1px var(--orchestra-border-muted);
 }
 [data-orchestra-palette="github"] .orchestra-settings .settings-nav button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
@@ -4652,6 +4660,8 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .orchestra-settings .perm-table {
   border: 1px solid var(--orchestra-border-muted);
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
 }
 [data-orchestra-palette="github"] .orchestra-settings .perm-tool {
   border-block-start: 1px solid var(--settings-hairline);
@@ -4663,10 +4673,11 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   color: var(--orchestra-body);
 }
 [data-orchestra-palette="github"] .orchestra-settings .perm-tool .tdesc {
-  color: var(--orchestra-faint);
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .orchestra-settings .perm-tool .seg {
   border: 1px solid var(--orchestra-border);
+  background: var(--mx-soft);
 }
 [data-orchestra-palette="github"] .orchestra-settings .perm-tool .seg button {
   border: 0;
@@ -4729,8 +4740,8 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .orchestra-settings .settings-inherited [data-component="settings-v2-list"] {
   border: 1px solid var(--orchestra-border-muted);
-  background: none;
-  box-shadow: none;
+  background: color-mix(in srgb, var(--mx-modal) 65%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
 }
 [data-orchestra-palette="github"] .orchestra-settings .settings-inherited [data-component="settings-v2-row"],
 [data-orchestra-palette="github"] .orchestra-settings .settings-inherited .settings-v2-servers-row {
@@ -4745,7 +4756,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   color: var(--orchestra-body);
 }
 [data-orchestra-palette="github"] .orchestra-settings .settings-inherited [data-slot="settings-v2-row-description"] {
-  color: var(--orchestra-faint);
+  color: var(--mx-dim);
 }
 /* pages/session/apps-panel.css */
 [data-orchestra-palette="github"] .zen-browser-shell,
@@ -4897,6 +4908,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   outline: 0;
   color: var(--zen-field-text);
   background: var(--zen-profile-input, var(--zen-input));
+  caret-color: currentColor;
 }
 [data-orchestra-palette="github"] .zen-profile-form button {
   border: 0;
