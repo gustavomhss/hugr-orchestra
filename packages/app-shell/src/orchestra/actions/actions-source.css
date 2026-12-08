@@ -2,13 +2,13 @@
 .actions-page .detail-source > .source-identity { border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-md); }
 .actions-page .detail-source .source-identity bdi { overflow-wrap: anywhere; }
 .actions-page .detail-source .source-identity code { margin-inline-start: 4px; font-size: var(--orchestra-font-size-xs); }
-.actions-page .detail-source .source-identity .source-access { margin-inline-start: auto; }
+.actions-page .detail-source .source-identity .source-access { min-inline-size: 0; overflow-wrap: anywhere; margin-inline-start: auto; }
 .actions-page .detail-source .source-toolbar { background: var(--actions-raised); font-size: var(--orchestra-font-size-sm); }
 .actions-page .detail-source .source-toolbar > span { overflow-wrap: anywhere; }
 .actions-page .detail-source .source-toolbar form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; min-inline-size: 0; max-inline-size: 100%; }
 .actions-page .detail-source .source-toolbar label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--actions-dim); min-inline-size: 0; max-inline-size: 100%; }
-.actions-page .detail-source .source-toolbar label > span { flex: none; }
-.actions-page .detail-source .source-toolbar input { inline-size: min(160px, 100%); min-inline-size: 0; max-inline-size: 100%; block-size: 30px; color: var(--actions-strong); }
+.actions-page .detail-source .source-toolbar label > span { min-inline-size: 0; overflow-wrap: anywhere; flex: none; }
+.actions-page .detail-source .source-toolbar input { flex: 1 1 160px; inline-size: min(160px, 100%); min-inline-size: 0; max-inline-size: 100%; block-size: 30px; color: var(--actions-strong); }
 .actions-page .detail-source .source-footer { background: var(--actions-raised); overflow-wrap: anywhere; }
 @media (max-width: 850px) {
   .actions-page .detail-source > .source-identity { padding-inline: 16px; }

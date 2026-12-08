@@ -8,9 +8,9 @@
 .actions-page .actions-detail .title-link:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; border-radius: var(--orchestra-radius-xs); }
 .actions-page .actions-detail .detail-back .actions-icon { transform: scaleX(-1); }
 .actions-page .actions-detail .detail-back:dir(rtl) .actions-icon { transform: none; }
-.actions-page .actions-detail .detail-workflow-link { color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); }
-.actions-page .actions-detail .run-attempt select { padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-xs); }
-.actions-page .actions-detail .run-attempt input { inline-size: 72px; padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-detail .detail-workflow-link { min-inline-size: 0; overflow-wrap: anywhere; color: var(--actions-dim); font-size: var(--orchestra-font-size-sm); }
+.actions-page .actions-detail .run-attempt select { max-inline-size: 100%; padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-xs); }
+.actions-page .actions-detail .run-attempt input { font-variant-numeric: tabular-nums; inline-size: min(72px, 100%); padding: 6px 8px; border: 1px solid var(--actions-line); border-radius: var(--orchestra-radius-sm); background: var(--actions-raised); color: var(--actions-strong); font-size: var(--orchestra-font-size-xs); }
 .actions-page .actions-detail .run-attempt select:focus-visible,
 .actions-page .actions-detail .run-attempt input:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 1px; }
 .actions-page .run-sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -34,14 +34,14 @@
 .actions-page .actions-detail .detail-jobs > .mx-btn { margin-block-start: 12px; }
 .actions-page .actions-detail .detail-job-row:first-child { border-block-start: 0; }
 .actions-page .actions-detail .detail-job-row small { font-size: var(--orchestra-font-size-xs); overflow-wrap: anywhere; }
-.actions-page .actions-detail .detail-job-row .actions-status { min-inline-size: 72px; }
+.actions-page .actions-detail .detail-job-row .actions-status { min-inline-size: min(72px, 100%); }
 
 /* Logs: job name above runner · duration, separated from the search. */
 .actions-page .detail-logs .log-title { min-inline-size: 0; margin-inline-end: auto; }
 .actions-page .detail-logs .log-title strong,
 .actions-page .detail-logs .log-title small { display: block; overflow-wrap: anywhere; }
 .actions-page .detail-logs .log-title small { color: var(--actions-dim); }
-.actions-page .detail-logs .log-toolbar input { inline-size: min(220px, 100%); }
+.actions-page .detail-logs .log-toolbar input { flex: 0 1 220px; inline-size: min(220px, 100%); }
 
 /* Artifacts: rows keep the mock's padding inside the run panel and Resources. */
 .actions-page .detail-artifact-row:first-child { border-block-start: 0; }
