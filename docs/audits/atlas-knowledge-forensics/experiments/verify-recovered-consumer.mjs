@@ -64,6 +64,70 @@ const unit=snapshot.units[0]
 const host=prepareWorkspaceOwn({root:dev,projectId:"audit-scratch",scope:"packages/core",mode:"context"})
 assert(host.state==="blocked","own-host-refusal")
 assert(sha(readFileSync(original))===sha(originalBytes),"original-modified")
+
+// Isolated synthetic negative controls, never imported into the recovered or installed store.
+stage="authority-negative-controls"
+const {createDiskStore}=await load("store.js")
+const {createReadSources}=await load("surface/read-source.js")
+const {readReasoning}=await load("surface/read-store.js")
+const {withDrift}=await load("surface/read-git.js")
+const negative=join(work,"authority-controls")
+const atlas=join(negative,".atlas")
+mkdirSync(atlas,{recursive:true})
+const disk=createDiskStore(join(atlas,"cas"))
+const originalFact={kind:"audit-original",payload:"before",freshness:"FRESH"}
+const factHash=disk.put(originalFact)
+assert(typeof factHash==="string"&&factHash.length===64&&disk.get(factHash)?.kind==="audit-original","native-cas-positive")
+const oldAnswer=disk.put({payload:"answer for revision A"})
+const newAnswer=disk.put({payload:"answer for revision B"})
+const newFact=disk.put({kind:"audit-successor",payload:"after",freshness:"FRESH"})
+assert(oldAnswer&&newAnswer&&oldAnswer.slice(0,12)!==newAnswer.slice(0,12)&&newFact!==factHash,"distinct-control-identities")
+const baseRow={contentHash:factHash,claims:["claim A"],primaryAnchor:"src/a.ts",family:"audit",tier:"T1",scope:"src",answerRef:oldAnswer}
+const nextRow={...baseRow,contentHash:newFact,claims:["claim B"],answerRef:newAnswer}
+const wire=(row,gen)=>({gen,current:[["audit-node",row]],cas:[row.contentHash,row.answerRef]})
+writeFileSync(join(atlas,"projection.json"),JSON.stringify(wire(baseRow,1)))
+writeFileSync(join(atlas,"staging.json"),JSON.stringify(wire(nextRow,2)))
+const crossFiles=readStoreFiles(negative)
+const cross=pendingFacts(crossFiles)
+const promoted=cross.facts[0]?.fact
+const crossReason=readReasoning(crossFiles,promoted?.why??"")
+assert(cross.facts.length===1&&cross.candidates.length===0&&promoted?.claim==="claim A"&&promoted.hash===factHash,"same-key-revision-control")
+assert(promoted.why===newAnswer.slice(0,12)&&crossReason.state==="ok"&&JSON.parse(crossReason.text).payload==="answer for revision B","cross-revision-reasoning")
+const casFile=join(atlas,"cas",factHash.slice(0,2),factHash)
+writeFileSync(casFile,JSON.stringify({...originalFact,kind:"audit-mutated",payload:"different identity"}))
+assert(disk.get(factHash)===undefined,"native-cas-negative")
+const captures=createReadSources(negative)
+const corrupt=pendingFacts(readStoreFiles(negative,captures)).facts[0]?.fact
+const rel=".atlas/cas/"+factHash.slice(0,2)+"/"+factHash
+const captured=captures.artifacts().find(x=>x.path===rel)
+assert(corrupt?.kind==="audit-mutated"&&corrupt.hash===factHash&&corrupt.storedFreshness==="FRESH"&&captured?.state==="available","inspection-cas-semantic-mismatch")
+writeFileSync(casFile,JSON.stringify(originalFact))
+assert(disk.get(factHash)?.kind==="audit-original","cas-control-restored")
+const driftRoot=join(work,"drift-control")
+mkdirSync(driftRoot,{recursive:true})
+git(driftRoot,"init","-q")
+git(driftRoot,"config","user.name","Atlas Audit")
+git(driftRoot,"config","user.email","audit@example.invalid")
+const names=["unchanged.ts","dirty.ts","edited.ts","deleted.ts","renamed.ts"]
+for(const name of names)writeFileSync(join(driftRoot,name),"export const x = 1\n")
+git(driftRoot,"add",".")
+git(driftRoot,"commit","-qm","baseline")
+const baseRev=git(driftRoot,"rev-parse","HEAD")
+writeFileSync(join(driftRoot,"edited.ts"),"export const x = 2\n")
+git(driftRoot,"rm","-q","deleted.ts")
+git(driftRoot,"mv","renamed.ts","new-name.ts")
+git(driftRoot,"add","edited.ts")
+git(driftRoot,"commit","-qm","controlled source changes")
+writeFileSync(join(driftRoot,"dirty.ts"),"export const x = 3\n")
+const driftInputs=names.map(file=>({rev:baseRev,fact:{...promoted,file,storedFreshness:"FRESH"}}))
+driftInputs.push({rev:"a".repeat(40),fact:{...promoted,file:"unchanged.ts",storedFreshness:"FRESH"}})
+const driftResults=withDrift(driftRoot,driftInputs).map((fact,i)=>({case:i===5?"unknown-revision":fact.file,driftReported:!!fact.drift,storedFreshness:fact.storedFreshness}))
+assert(driftResults.map(x=>x.driftReported).join(",")==="false,false,true,false,false,false","drift-control")
+const negativeReceipt={status:"PASS_REPRODUCED_SYNTHETIC_AUTHORITY_GAPS",dev:expectedDev,synthetic:true,nativeCas:{positive:true,semanticMutationRejected:true,inspectionReturnedMutatedKind:true,inspectionArtifactState:captured.state,storedFreshness:corrupt.storedFreshness,restored:true},crossRevision:{promotedClaim:"A",promotedContent:"A",reasoningReturned:"B",candidateRows:cross.candidates.length,distinctContentHashes:factHash!==newFact},drift:driftResults,originalUnchanged:sha(readFileSync(original))===sha(originalBytes),modelCalls:0,promoted:false,activated:false}
+assert(negativeReceipt.originalUnchanged,"original-modified-after-negative-controls")
+writeFileSync(join(resolve(receipt,".."),"authority-controls.json"),JSON.stringify(negativeReceipt,null,2)+"\n",{flag:"wx"})
+console.log("ATLAS_AUTHORITY_CONTROLS="+JSON.stringify(negativeReceipt))
+
 const summary={status:"PASS_REPRODUCED_INSPECTION_GAPS_NOT_LIVE_QUALIFICATION",dev:expectedDev,stagingSha256:sha(originalBytes),historicalNodes:raw.current.length,historicalClaimOccurrences:num,inspectionCandidateRows:observed.candidates.length,inspectionPromotedRows:observed.facts.length,exactFirstClaims:exactFirst,secondaryClaimOccurrencesNotIndividuallyReturned:distinctSecondary,actualHistoricalNumberedStagingRows:nativeCount,controlledStaleMirror:{numberedRows:ctrlNative.projection.current.size,mirrorRows:ctrlSurface.staging.current.length,syntheticControl:true},rootOwn:{catalogPresent:rootCatalog,snapshotPresent:rootSnapshot,inspection:rootOwn===null?"ABSENT":"PRESENT",hostState:host.state,hostReason:host.reason},moduleOwn:{catalogPresent:moduleCatalog,snapshot:moduleOwn.snapshot,units:moduleOwn.units.length,skills:moduleOwn.skills.length,sourcePaths:moduleOwn.sourcePaths.length,invariants:unit.pack.invariants.length,gotchas:unit.pack.gotchas.length,advisory:unit.pack.advisory.length,dependencyEdges:unit.pack.edges.dependencies.length,dependentEdges:unit.pack.edges.dependents.length,drill:unit.pack.drill.finer.length},modelCalls:0,promoted:false,activated:false,originalUnchanged:true}
 writeFileSync(receipt,JSON.stringify(summary,null,2)+"\n",{flag:"wx"})
 console.log("ATLAS_RECOVERED_CONSUMER="+JSON.stringify(summary))
