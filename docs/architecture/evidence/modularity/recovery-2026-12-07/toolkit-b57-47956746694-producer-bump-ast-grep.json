@@ -1,0 +1,18 @@
+{
+  "id": "ast-grep",
+  "shared": true,
+  "owner": "packages/core/src/toolkit/packs/ast-grep.ts",
+  "recipe": "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+  "version": "999999.0.0-b7-proof",
+  "actualWriters": [
+    "modules/backend-toolkit/skills/backend-codegen/code/ast-grep/SKILL.md",
+    "packages/core/generated/backend-toolkit/provenance.json",
+    "packages/core/src/toolkit/packs/ast-grep.ts"
+  ],
+  "unrelated21EnginesPreserved": true,
+  "duplicateOwnerAbsent": true,
+  "freshProcessProjectionObservedNewVersion": true,
+  "inputDigest": "af488949343c8478e65f9f18c1289071d2c9679154f24ae48bcf021b820c2502",
+  "fixtureIsIntentionallyUnreleasedAndContainsTodoPins": true,
+  "releaseArtifactQualificationClaim": false
+}

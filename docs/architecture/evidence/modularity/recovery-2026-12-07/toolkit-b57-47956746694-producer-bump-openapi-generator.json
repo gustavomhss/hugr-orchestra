@@ -1,0 +1,19 @@
+{
+  "id": "openapi-generator",
+  "shared": false,
+  "owner": "modules/backend-toolkit/src/packs/openapi-generator.ts",
+  "recipe": "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+  "version": "999999.0.0-b7-exclusive",
+  "actualWriters": [
+    "modules/backend-toolkit/skills/backend-codegen/schema/openapi-generator/SKILL.md",
+    "modules/backend-toolkit/src/packs/openapi-generator.ts",
+    "packages/core/generated/backend-toolkit/defaults.ts",
+    "packages/core/generated/backend-toolkit/provenance.json"
+  ],
+  "unrelated21EnginesPreserved": true,
+  "duplicateOwnerAbsent": true,
+  "freshProcessProjectionObservedNewVersion": true,
+  "inputDigest": "60446f5e86046e39c342c5c63b20dd6523f366cd8029c713ed3ea5e2a4966a1c",
+  "fixtureIsIntentionallyUnreleasedAndContainsTodoPins": true,
+  "releaseArtifactQualificationClaim": false
+}

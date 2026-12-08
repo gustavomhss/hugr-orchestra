@@ -1,0 +1,555 @@
+{
+  "status": "PASS",
+  "identity": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "qualificationTree": "f63051b9f485cea5176724b6911142c3c0515118",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "ref": "refs/heads/ci-run-linux-mxdyxa7b-50fe143",
+    "runId": "47956746694",
+    "attempt": "1",
+    "platform": "linux",
+    "arch": "x64",
+    "bun": "1.3.14",
+    "bunProcessVersion": "v24.3.0",
+    "canonicalBunActionsFlag": "false",
+    "boundedHistoryFetched": true,
+    "helper": {
+      "blob": "1a0e3d08f064218cff6bae60ab31825c39927ab9",
+      "sha256": "6e9935756f17e055df7b4d568b5d33ed7c1973b16be765e4c1f320571e01fc8c",
+      "bytes": 63840,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+      "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+      "bytes": 86482,
+      "mode": "100644"
+    }
+  },
+  "setup": {
+    "status": "PASS",
+    "deadlineMilliseconds": 1200000,
+    "node": "v24.22.3",
+    "independentCheckouts": 3,
+    "ownFrozenInstalls": 3,
+    "ownWorkspaceResolution": true,
+    "behaviorProbesExecuted": 0,
+    "elapsedMilliseconds": 67400
+  },
+  "cases": [
+    {
+      "id": "data",
+      "name": "B5 preserves baseline data, order, catalog digest, probation and the public API",
+      "status": "PASS"
+    },
+    {
+      "id": "identity",
+      "name": "B5 keeps shared objects, namespaces, References and Schema error identities",
+      "status": "PASS"
+    },
+    {
+      "id": "caller",
+      "name": "B5 preserves caller references through standalone, API-layer and background contexts",
+      "status": "PASS"
+    },
+    {
+      "id": "location",
+      "name": "B5 preserves default and caller references across delayed roots and real Locations",
+      "status": "PASS"
+    },
+    {
+      "id": "types",
+      "name": "B5 proves exact closed unions with real negative and positive Core compilation",
+      "status": "PASS"
+    },
+    {
+      "id": "skills",
+      "name": "B7 runs the actual skills producer on the complete published candidate",
+      "status": "PASS"
+    },
+    {
+      "id": "add",
+      "name": "B7 real add creates the owned pack, recipe and 23rd catalog entry",
+      "status": "PASS"
+    },
+    {
+      "id": "exclusive",
+      "name": "B7 real exclusive bump routes to the product owner and a fresh projection",
+      "status": "PASS"
+    },
+    {
+      "id": "shared",
+      "name": "B7 real shared bump routes to Core and its product recipe",
+      "status": "PASS"
+    },
+    {
+      "id": "floors",
+      "name": "B7 real floor command verifies downloaded Linux artifacts with nonempty findings",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    {
+      "label": "bounded-source-history",
+      "binary": "git",
+      "args": [
+        "fetch",
+        "--no-tags",
+        "--depth=128",
+        "origin",
+        "50fe143853facf7c4113b4d37ba8a1d6d5b34f13"
+      ],
+      "directory": "../../hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "node-version",
+      "binary": "node",
+      "args": [
+        "--version"
+      ],
+      "directory": "../../hugr-orchestra/hugr-orchestra",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "clone-baseline",
+      "binary": "git",
+      "args": [
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/baseline"
+      ],
+      "directory": "",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "checkout-baseline",
+      "binary": "git",
+      "args": [
+        "checkout",
+        "--detach",
+        "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+      ],
+      "directory": "baseline",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "install-baseline",
+      "binary": "bun",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "directory": "baseline",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "clone-candidate",
+      "binary": "git",
+      "args": [
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/candidate"
+      ],
+      "directory": "",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "checkout-candidate",
+      "binary": "git",
+      "args": [
+        "checkout",
+        "--detach",
+        "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+      ],
+      "directory": "candidate",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "install-candidate",
+      "binary": "bun",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "directory": "candidate",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "clone-producer",
+      "binary": "git",
+      "args": [
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer"
+      ],
+      "directory": "",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "checkout-producer",
+      "binary": "git",
+      "args": [
+        "checkout",
+        "--detach",
+        "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "install-producer",
+      "binary": "bun",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "baseline-data",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/baseline",
+        "baseline",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/baseline-data.data.json"
+      ],
+      "directory": "baseline",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "candidate-data",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/candidate",
+        "candidate",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/candidate-data.data.json"
+      ],
+      "directory": "candidate",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "types-negative",
+      "binary": "bun",
+      "args": [
+        "typecheck"
+      ],
+      "directory": "candidate/packages/core",
+      "status": 2,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "types-positive",
+      "binary": "bun",
+      "args": [
+        "typecheck"
+      ],
+      "directory": "candidate/packages/core",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "producer-skills",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "skills"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "add-before",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer",
+        "producer",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/add-before.data.json"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "producer-add",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "add",
+        "qualification-probe",
+        "--kind",
+        "jar",
+        "--upstream",
+        "qualification/probe",
+        "--version",
+        "1.0.0-b7",
+        "--group",
+        "schema",
+        "--role",
+        "generator",
+        "--input",
+        "qualification schema",
+        "--skill",
+        "backend-api"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "add-after",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer",
+        "producer",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/add-after.data.json"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "add-generated-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/generate.ts",
+        "--check"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "bump-openapi-generator-before",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer",
+        "producer",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/bump-openapi-generator-before.data.json"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "producer-bump-openapi-generator",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "bump",
+        "openapi-generator",
+        "999999.0.0-b7-exclusive"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "bump-openapi-generator-after",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer",
+        "producer",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/bump-openapi-generator-after.data.json"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "bump-openapi-generator-generated-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/generate.ts",
+        "--check"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "bump-ast-grep-before",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer",
+        "producer",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/bump-ast-grep-before.data.json"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "producer-bump-ast-grep",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/toolkit-pack.ts",
+        "bump",
+        "ast-grep",
+        "999999.0.0-b7-proof"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "bump-ast-grep-after",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/toolkit-product-b5-probe.mjs",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/producer",
+        "producer",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/evidence/bump-ast-grep-after.data.json"
+      ],
+      "directory": "producer",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "bump-ast-grep-generated-check",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/generate.ts",
+        "--check"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "producer-floors",
+      "binary": "bun",
+      "args": [
+        "--no-install",
+        "./script/toolkit-floors.ts",
+        "--engine",
+        "actionlint",
+        "--engine",
+        "buf",
+        "--target",
+        "linux-x64",
+        "--json",
+        "--files",
+        "--check",
+        "--cache",
+        "/home/runner/work/_temp/toolkit-product-b5-b7-n8KvNl/actual-floor-artifacts"
+      ],
+      "directory": "producer/modules/backend-toolkit",
+      "status": 0,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "firstFailure": null,
+  "failures": [],
+  "cleanup": {
+    "status": "PASS",
+    "cloneSourcesRestoredBeforeRemoval": true,
+    "threeClonesRemoved": true,
+    "mainCheckoutSourceUnchanged": true,
+    "mainRefsUnchanged": true,
+    "retainedOnlyRunnerTemporaryEvidence": true
+  },
+  "priorFailures": [
+    {
+      "run": 47939365100,
+      "job": 147048447978,
+      "attempt": 1,
+      "status": "PRESERVED"
+    },
+    {
+      "run": 47948027536,
+      "job": 147078504954,
+      "attempt": 1,
+      "status": "PRESERVED"
+    }
+  ],
+  "coverage": [
+    "B5",
+    "B7"
+  ],
+  "remaining": [
+    "Canonical controlVerdict admission of this run",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "Separate final cold/fresh gates"
+  ]
+}

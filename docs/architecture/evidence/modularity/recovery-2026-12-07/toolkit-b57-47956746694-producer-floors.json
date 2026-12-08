@@ -1,0 +1,49 @@
+{
+  "actualCommand": "toolkit-floors.ts --engine actionlint --engine buf --target linux-x64 --json --files --check",
+  "rows": [
+    {
+      "id": "actionlint",
+      "target": "linux-x64",
+      "floor": {},
+      "setBy": {},
+      "files": 1,
+      "notes": [
+        "static"
+      ],
+      "detail": [
+        {
+          "file": "actionlint",
+          "format": "elf",
+          "needs": {},
+          "notes": [
+            "static"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buf",
+      "target": "linux-x64",
+      "floor": {},
+      "setBy": {},
+      "files": 1,
+      "notes": [
+        "static"
+      ],
+      "detail": [
+        {
+          "file": "buf-Linux-x86_64",
+          "format": "elf",
+          "needs": {},
+          "notes": [
+            "static"
+          ]
+        }
+      ]
+    }
+  ],
+  "realDownloadedArtifacts": true,
+  "parsedNativeExecutableFindings": true,
+  "executedDownloadedBinaries": false,
+  "otherPlatformsQualified": false
+}

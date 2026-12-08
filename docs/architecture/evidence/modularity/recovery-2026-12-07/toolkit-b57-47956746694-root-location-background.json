@@ -1,0 +1,15 @@
+{
+  "defaultsAndCallerOverrides": true,
+  "actualAppNodeBuilder": true,
+  "actualLocationServiceMap": true,
+  "startupForkWaitsForCompletedRoot": true,
+  "globalExportsRetainReferences": true,
+  "locationRetainsReferences": true,
+  "locationServiceReused": true,
+  "customLocationNodeOnlyObservesRealReferences": true,
+  "sameReplacementsAsCanonicalLocationTests": [
+    "SessionExecutionLocal",
+    "Global fixture paths",
+    "Snapshot.noopLayer"
+  ]
+}

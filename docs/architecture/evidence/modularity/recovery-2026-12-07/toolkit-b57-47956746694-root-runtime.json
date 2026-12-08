@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "status": "EXECUTION_AND_PUBLIC_RECEIPTS_VERIFIED_CANONICAL_CONTROL_READER_PENDING",
+  "reviewer": "root",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "product": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "productTree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "qualification": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "qualificationTree": "f63051b9f485cea5176724b6911142c3c0515118",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+    "freezeTree": "400afd228bda3015fe8f54a603682d0ac2f8b3f9",
+    "ref": "refs/heads/ci-run-linux-mxdyxa7b-50fe143",
+    "runId": "47956746694",
+    "attempt": "1",
+    "platform": "linux",
+    "arch": "x64",
+    "bun": "1.3.14",
+    "bunProcessVersion": "v24.3.0",
+    "canonicalBunActionsFlag": "false",
+    "boundedHistoryFetched": true,
+    "helper": {
+      "blob": "1a0e3d08f064218cff6bae60ab31825c39927ab9",
+      "sha256": "6e9935756f17e055df7b4d568b5d33ed7c1973b16be765e4c1f320571e01fc8c",
+      "bytes": 63840,
+      "mode": "100644"
+    },
+    "wrapper": {
+      "blob": "6126e06ef7ec3e3e52cf67e3018bf30cc604ea7a",
+      "sha256": "d15372f2cff575706d565b21366ca86d2538a6f347b028350cacd1787a5f8dec",
+      "bytes": 86482,
+      "mode": "100644"
+    }
+  },
+  "actualRun": {
+    "id": 47956746694,
+    "job": 147108513916,
+    "attempt": 1,
+    "event": "push",
+    "head": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "headBranch": "ci-run-linux-mxdyxa7b-50fe143",
+    "workflow": ".github/workflows/test-ci.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "cleanupJob": 147110308407
+  },
+  "tests": {
+    "pass": 10,
+    "fail": 0,
+    "bunExpectCalls": 10,
+    "files": 1,
+    "durationSeconds": 128.34,
+    "unchangedCanonicalCaseTimeoutMs": 120000,
+    "firstFailure": null
+  },
+  "publicTransport": {
+    "frames": 34,
+    "chunks": 21,
+    "files": 11,
+    "bytes": 40663,
+    "manifestSha256": "0bac97a359489e1f5bdb29a7f95ceaf18809987142e1c3e124b96b5959aca024",
+    "strictFrameOrder": true,
+    "strictBase64AndUtf8Roundtrips": true,
+    "allBytesSha256GitBlobsVerified": true,
+    "filesMetadata": [
+      {
+        "ordinal": 0,
+        "path": "caller-contexts.json",
+        "bytes": 647,
+        "sha256": "21dbd38de9abbb711b934286cdf7174580d782c3342636179c62cb39036e3544",
+        "blob": "45a50d1aecdc6252ffec810f00053d86568f97c6",
+        "chunks": 1
+      },
+      {
+        "ordinal": 1,
+        "path": "data-and-public-api.json",
+        "bytes": 19500,
+        "sha256": "4b1e9234d9e499c8e887cd50cf4de0fd540c8d4cbb2692b2cb3afce8989e3665",
+        "blob": "3ddcb8b7f859d7716334212bd04d4e35b810474e",
+        "chunks": 7
+      },
+      {
+        "ordinal": 2,
+        "path": "producer-add.json",
+        "bytes": 1318,
+        "sha256": "745ca12bca0232cd0f26d3fa13c1b4cce8ecb470266c57a3533c261abadf495a",
+        "blob": "98d02a090385651ed61b8995fffb15d924686e78",
+        "chunks": 1
+      },
+      {
+        "ordinal": 3,
+        "path": "producer-bump-ast-grep.json",
+        "bytes": 753,
+        "sha256": "60df9fe7fc1e63ec18acd08f024308c83a1d5850dc7bd5c765b284a50db240b8",
+        "blob": "548a10765fe4a0c4c1a7870d27b1d173fd4a6cda",
+        "chunks": 1
+      },
+      {
+        "ordinal": 4,
+        "path": "producer-bump-openapi-generator.json",
+        "bytes": 870,
+        "sha256": "561ece7c1b8d6a81dc19a3534f00257565e886dc68ab8fb22658ba6ea4c66e4f",
+        "blob": "737a1a7d304bd104af9bf349322619b9bc725715",
+        "chunks": 1
+      },
+      {
+        "ordinal": 5,
+        "path": "producer-floors.json",
+        "bytes": 983,
+        "sha256": "3b66c703f8e4676c9b3cf7f5cf6012d9011824f9fb1eb11a67b8e9a5ecaaabff",
+        "blob": "080ddc9f8ed0541770070062b14f005556949124",
+        "chunks": 1
+      },
+      {
+        "ordinal": 6,
+        "path": "producer-skills.json",
+        "bytes": 230,
+        "sha256": "d9392e171667fc9c8ef21af1066e803885e45ebb6e43d7fa6f5b346a091228c9",
+        "blob": "6a67d2ba522ea190515e9a255f85b7ab47709726",
+        "chunks": 1
+      },
+      {
+        "ordinal": 7,
+        "path": "root-location-background.json",
+        "bytes": 455,
+        "sha256": "83168ded57a14604b6f3c308a5e91e9855191490fdabafa68b96de3854157aa3",
+        "blob": "2980731428fbb018edb985231253590bf61bd342",
+        "chunks": 1
+      },
+      {
+        "ordinal": 8,
+        "path": "runtime-identities.json",
+        "bytes": 539,
+        "sha256": "b7acc2b25bb3d2d2a4a960062ef45f72fc54b641d863472d56c62c876f01161a",
+        "blob": "4d35d310ff81711526a181786634138f4477e1a9",
+        "chunks": 1
+      },
+      {
+        "ordinal": 9,
+        "path": "summary.json",
+        "bytes": 14643,
+        "sha256": "9d8dc5a9627079d3fcb6800994adb7a47d4456cf8f64022917f81fcedfb53aed",
+        "blob": "85d63bf172df4526172669cf2ae3716919bfdb91",
+        "chunks": 5
+      },
+      {
+        "ordinal": 10,
+        "path": "union-types.json",
+        "bytes": 725,
+        "sha256": "0bb2864923d13fb16ceca5ec9c6e83ffc6c9c481e07babea671835173ba496ea",
+        "blob": "1bd5679883ca90f8f2649a6c8613f021f8030287",
+        "chunks": 1
+      }
+    ]
+  },
+  "setup": {
+    "status": "PASS",
+    "deadlineMilliseconds": 1200000,
+    "node": "v24.22.3",
+    "independentCheckouts": 3,
+    "ownFrozenInstalls": 3,
+    "ownWorkspaceResolution": true,
+    "behaviorProbesExecuted": 0,
+    "elapsedMilliseconds": 67400
+  },
+  "cleanup": {
+    "status": "PASS",
+    "cloneSourcesRestoredBeforeRemoval": true,
+    "threeClonesRemoved": true,
+    "mainCheckoutSourceUnchanged": true,
+    "mainRefsUnchanged": true,
+    "retainedOnlyRunnerTemporaryEvidence": true
+  },
+  "results": {
+    "orderedEngines": 22,
+    "orderedRuntimes": 5,
+    "entrySkills": 7,
+    "oldExports": 545,
+    "newExports": 553,
+    "probationGenerations": 106,
+    "canonicalDataEqual": true,
+    "sharedPackAndRuntimeIdentity": true,
+    "referenceAndErrorIdentity": true,
+    "callerAndDelayedLocationContexts": true,
+    "negativeTypeErrors": 2,
+    "positiveTypeCompilation": true,
+    "realSkillsProducer": true,
+    "realAddCatalogEntries": 23,
+    "realExclusiveAndSharedBumpRouting": true,
+    "realFloorElfFindings": 2
+  },
+  "scopeLimits": [
+    "The API case exercises the Host.merge/Layer.provide seam and does not claim an actual HTTP request.",
+    "The two downloaded Linux floor binaries were inspected and not executed; other platforms and release artifacts are not qualified.",
+    "Public data were compared at runtime; complete snapshots and raw command logs were temporary. Exact compact public receipts are retained.",
+    "The canonical controlVerdict has not yet been executed for this new log; final runtime admission remains pending that Linux reader.",
+    "This run measures P0bf/Q50fe, not the later documentation freeze or any reserved final P."
+  ]
+}

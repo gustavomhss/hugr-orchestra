@@ -1,0 +1,46 @@
+{
+  "id": "qualification-probe",
+  "catalogKeys": [
+    "actionlint",
+    "ast-grep",
+    "sqlc",
+    "buf",
+    "gitleaks",
+    "kiota",
+    "orval",
+    "protoc-gen-es",
+    "openapi-generator",
+    "datamodel-codegen",
+    "ogen",
+    "sqlx",
+    "controller-gen",
+    "kubeconform",
+    "kopium",
+    "squawk",
+    "postgres-language-server",
+    "sqlglot",
+    "kysely-codegen",
+    "datafusion-cli",
+    "gocqlx-schemagen",
+    "modelina",
+    "qualification-probe"
+  ],
+  "unchanged22KeyPrefix": true,
+  "unrelatedEngineBytesAndIdsPreserved": true,
+  "sourceWriters": [
+    "modules/backend-toolkit/src/packs/qualification-probe.ts",
+    "modules/backend-toolkit/skills/backend-codegen/schema/qualification-probe/SKILL.md",
+    "modules/backend-toolkit/src/catalog.ts"
+  ],
+  "actualWriters": [
+    "modules/backend-toolkit/skills/backend-codegen/schema/qualification-probe/SKILL.md",
+    "modules/backend-toolkit/src/catalog.ts",
+    "modules/backend-toolkit/src/packs/qualification-probe.ts",
+    "packages/core/generated/backend-toolkit/defaults.ts",
+    "packages/core/generated/backend-toolkit/provenance.json"
+  ],
+  "inputCount": 119,
+  "inputDigest": "76917f33844f4d950a55a8404e6a8456c30a0b6ed97d49ad5a4a2d33bd4825cc",
+  "scaffoldContainsIntentionalTodoPins": true,
+  "publishableReleaseClaim": false
+}

@@ -1,0 +1,609 @@
+{
+  "equal": true,
+  "engineOrder": [
+    "actionlint",
+    "ast-grep",
+    "sqlc",
+    "buf",
+    "gitleaks",
+    "kiota",
+    "orval",
+    "protoc-gen-es",
+    "openapi-generator",
+    "datamodel-codegen",
+    "ogen",
+    "sqlx",
+    "controller-gen",
+    "kubeconform",
+    "kopium",
+    "squawk",
+    "postgres-language-server",
+    "sqlglot",
+    "kysely-codegen",
+    "datafusion-cli",
+    "gocqlx-schemagen",
+    "modelina"
+  ],
+  "runtimeOrder": [
+    "node",
+    "java",
+    "python",
+    "go",
+    "rust"
+  ],
+  "entrySkills": [
+    "backend-api",
+    "backend-check",
+    "backend-codegen",
+    "backend-concurrency",
+    "backend-data",
+    "backend-implement",
+    "backend-refactor"
+  ],
+  "oldExports": 545,
+  "newExports": 553,
+  "additions": {
+    "./toolkit/manifest": "./src/toolkit/manifest.ts",
+    "./toolkit/packs/actionlint": "./src/toolkit/packs/actionlint.ts",
+    "./toolkit/packs/ast-grep": "./src/toolkit/packs/ast-grep.ts",
+    "./toolkit/packs/gitleaks": "./src/toolkit/packs/gitleaks.ts",
+    "./toolkit/packs/kubeconform": "./src/toolkit/packs/kubeconform.ts",
+    "./toolkit/packs/squawk": "./src/toolkit/packs/squawk.ts",
+    "./toolkit/runtimes/node": "./src/toolkit/runtimes/node.ts",
+    "./toolkit/runtimes/go": "./src/toolkit/runtimes/go.ts"
+  },
+  "baselineSnapshot": {
+    "sha256": "d25e5308386727985f731c4fa21b0061be35661823bf1462c85c31a550cf9ea8",
+    "bytes": 1197877
+  },
+  "candidateSnapshot": {
+    "sha256": "fa3f98b8894048ea1916edb6ecb17ff86fbb464474f027918ba81b3eac79cdbb",
+    "bytes": 1197878
+  },
+  "baselinePublicDataSha256": "21476f4200cec84f084b36ee4375e012ddb5665c96943c5d0482695f6ad9cb95",
+  "candidatePublicDataSha256": "21476f4200cec84f084b36ee4375e012ddb5665c96943c5d0482695f6ad9cb95",
+  "catalogDigest": "sha256:a116a61df99aa77221a545bb62d960cc9e954df9c22fffa70384bbf147702569",
+  "probationGenerations": [
+    {
+      "pack": "gitleaks",
+      "rule": "*",
+      "generation": "b1664e4d0c7231fd3f7ff21a189f3a6eccf733e54e511e91cd7f738775036bc6"
+    },
+    {
+      "pack": "ast-grep",
+      "rule": "lucy-js-eval",
+      "generation": "ef5757081a3bc3ee9178a66aa8bb2666f3ab0d6396b791fac8726ac009367f76"
+    },
+    {
+      "pack": "ast-grep",
+      "rule": "lucy-ts-eval",
+      "generation": "aa36a7a83f03d19d7f9f155cd6772392baf28c8bb943d259aede534af55f910b"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-concurrent-index-creation",
+      "generation": "b785047e06f87d9559e116fe445d55c62ffa44d2665590abb0516c72cb3c845c"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-concurrent-index-deletion",
+      "generation": "71feb27bd31759338aba7d0372c157f030d67fa844101950f798b7d1c8cd18a5"
+    },
+    {
+      "pack": "squawk",
+      "rule": "constraint-missing-not-valid",
+      "generation": "119b94961bc4fdb97d3f48c677e805954ed9bfa66500f52f9120c0c40ba67172"
+    },
+    {
+      "pack": "squawk",
+      "rule": "adding-field-with-default",
+      "generation": "6080bbcc05a3c8d4ef499b0eca3030d7b30ce8f669194023c325f205cd611da2"
+    },
+    {
+      "pack": "squawk",
+      "rule": "adding-foreign-key-constraint",
+      "generation": "319a46e9a973fee5e5fe63c720b128f50a899a297540941974e5cae49380b265"
+    },
+    {
+      "pack": "squawk",
+      "rule": "changing-column-type",
+      "generation": "65204ec7bb67afd1206b987cb80fe32870ee6bc1d722ef447452640c3bac06df"
+    },
+    {
+      "pack": "squawk",
+      "rule": "adding-not-nullable-field",
+      "generation": "1614bd479fe251356172c5e909d30358b233ec8bc8a6673fe9a1d038a93ce1d3"
+    },
+    {
+      "pack": "squawk",
+      "rule": "adding-serial-primary-key-field",
+      "generation": "302f624e7193180f2a4ec9f88420d309fb2852843d002d2ea6fe6bd6aabcdb39"
+    },
+    {
+      "pack": "squawk",
+      "rule": "renaming-column",
+      "generation": "35f757f3e74198e14be161f50eec74e63f093be704da750148a4ef05cd7c3c95"
+    },
+    {
+      "pack": "squawk",
+      "rule": "renaming-table",
+      "generation": "571f1888e9352e28a4e92d98f76042901a181528063b6e307a3389072165a753"
+    },
+    {
+      "pack": "squawk",
+      "rule": "disallowed-unique-constraint",
+      "generation": "674663393e423fdcd79af4f6a2c96dee171dfeb79cb3c50b001bf1b27a09441c"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-database",
+      "generation": "80763a0f8bc14ba796ee1e98c8f4763d7aef57fc18c6c03d942c9d11b9a91b84"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-bigint-over-int",
+      "generation": "1108322071acf5b24e7e64d17c43790983908dd811a924e9488f755d637545c4"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-bigint-over-smallint",
+      "generation": "e04ffd0d0e46c2d79a400535c369afa1e5a690b3bebb93f6675668f5d6b241eb"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-identity",
+      "generation": "c463fc3475db25b295c0c180c70d507a5d2ac843d4b8eaeb94c18a60cd74a2d4"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-repack",
+      "generation": "3aad58636fb68e2ac3f86f504b9098422002b969ab4df2f435392a233f1a3135"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-robust-stmts",
+      "generation": "34fb4e5b34ae38f8de2c689f58867f2dc333ff8a3a416db25a20342072b59695"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-text-field",
+      "generation": "78646ef67d5eb6e0480167a2cd664c55a70b2b39bc26a428478ceb48a3207c4d"
+    },
+    {
+      "pack": "squawk",
+      "rule": "prefer-timestamp-tz",
+      "generation": "69e4606f3846c67396ac74222bd282843e3817c6b01d2245f99cbd1a2b3e427c"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-char-field",
+      "generation": "b8d432d3adda0d080793bc6865e966e0b4f5dc2e9e881486fba01acd77e932c1"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-column",
+      "generation": "274c7ef17c6687149c82b05df3d687705921e97509f88bf2eaeb076af8de1c54"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-table",
+      "generation": "35c75aedd2a905ecb496b2f97413db468e98a1031cd5fe30222d7782f3ced872"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-not-null",
+      "generation": "b375f0f85db5c2c5e330098ca96fcfa88c162b69875cf79a4903c452257354f4"
+    },
+    {
+      "pack": "squawk",
+      "rule": "transaction-nesting",
+      "generation": "c82e9ea375e99422fb32207161faeacf841d3ab053836e3ecbb12c79c98376d6"
+    },
+    {
+      "pack": "squawk",
+      "rule": "adding-required-field",
+      "generation": "9e9d1d412f6556dceecf69dffdd2163ef1be3d15bacd4473f2fa2f2e066c37ef"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-concurrent-index-creation-in-transaction",
+      "generation": "d55d8e971b0d868728ea6e49c2f3fe637482296cf229bf28204c86dad4e44e08"
+    },
+    {
+      "pack": "squawk",
+      "rule": "unused-ignore",
+      "generation": "c090fb11c09a9a1cdea81b68fbbf5b6967b983c0a064b3233678192dd5db29be"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-create-domain-with-constraint",
+      "generation": "45192c229423ce744c721928c149a6355b81e096cf8e4503ac2baff453b1c194"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-alter-domain-with-add-constraint",
+      "generation": "42de29deda1cea62e7c023d03eb90de1d52ac3d5083e17495c2f5531584b3ac9"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-truncate-cascade",
+      "generation": "aec9db0c578ff808a7ad0cd146e4eff1562d2ddd91183f059cd47d278fb5da1a"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-timeout-settings",
+      "generation": "c5a46038388a0fed55d806cef7b53bfe4af6687152b5d7ae901cc22c1ec18624"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-uncommitted-transaction",
+      "generation": "33df89ab84e4c9dd33b58009c210428436bcb10482e9d6428aced0e461d0bb4f"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-enum-value-ordering",
+      "generation": "e596e924d3eddecc9d986da38ba51d40a47057a162eb68d6ccd69ff8ac224b75"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-table-schema",
+      "generation": "c136cb6fef0342f12d0907ff6d12558e1d9074477563aa457aee6b13300b36b3"
+    },
+    {
+      "pack": "squawk",
+      "rule": "identifier-too-long",
+      "generation": "14d9b1e15dbd1df30c30b958ffd8c7cedf1ec8a06d0953420697839bb1a29a33"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-concurrent-partition-detach",
+      "generation": "5b655e3065a63d3a43b6921be8c619dc1ba65fe60aca71a2b1a69e4095881ba9"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-concurrent-reindex",
+      "generation": "9be6d1e31f083da2c4d52cbefb4d3e0b00ef0ca4b6bc636ee79c35c61a6a08b9"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-lock-timeout",
+      "generation": "345bad1e91430a10193939750ce5dfdacbf4357d1f2a4956450ca8e1af6f4668"
+    },
+    {
+      "pack": "squawk",
+      "rule": "require-statement-timeout",
+      "generation": "f7d54e01c63bdb6e053c6dbd927a547b67ea8f1be98f3dda300068edf4f314ba"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-duplicate-column-assignments",
+      "generation": "a5a44b27abcbd03870ac734544bd04fdfd74bcc26e3ac2cc947e2466531106b3"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-view",
+      "generation": "2a69f386d25db9082b29c0ea5f50269fcde61e2705b3407daad2591ffea975d4"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-function",
+      "generation": "d8a35ae09fdb083669d7a561aa1101469df2201a7ad6caf74b03736dff5de35e"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-type",
+      "generation": "0849b79a679450f24fe72500550c77ac5f9ddf67e8ac0cb3f1abbe2a97cdf5f5"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-default",
+      "generation": "fd2ae9a4fab463b5b769bb14091ff3ff7be29b5ed9886c86d8f4e2f9498881a4"
+    },
+    {
+      "pack": "squawk",
+      "rule": "ban-drop-trigger",
+      "generation": "1fd4d99007acf64d28598d4f38f4ae0158709baf2bbf5d2888d54a6f4a33ae7c"
+    },
+    {
+      "pack": "ruff",
+      "rule": "F821",
+      "generation": "5a3922b9a18279462ccbd94f0d40baba6c23652bcaaab7b53d7571eb7a8d87c3"
+    },
+    {
+      "pack": "ruff",
+      "rule": "F823",
+      "generation": "8ae57593783eb93c0ccfc0e9c1a09f760c43026bae1728eeb7f78ee53cb164a5"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "action",
+      "generation": "397f045fe18de75681988835342f8304020bfaee7d163b57c7e361a71dd9f6b4"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "credentials",
+      "generation": "f0cc9b9d3e685fc6edfd15557645cde60e5becfc79047658a41f4ccf444dfc42"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "deprecated-commands",
+      "generation": "1f26e6ccd1ef2e1cf563b9227937f56c21ba610b056ab07a3dee58e1fd6a1793"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "env-var",
+      "generation": "1f0b96ef524ed4324b8cf2d95e0872a901109904f9de58bd83fe676ad3c1f7c8"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "events",
+      "generation": "9a97b2878e307be5b4cb7dcba71b0178f086dc7dfbfb45fe6fbe1cb72f1a4db7"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "expression",
+      "generation": "dee1f609b6fcea896485697f43bc7d80a28b2040adbeeda8742a7800d614e803"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "glob",
+      "generation": "44a1fcdf6a5babb3925f7d18caf18fa5caf60d5b8bb2c8045461087ef8a7e4aa"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "id",
+      "generation": "45a196adfda8c56e258847596d8d17fcd304910a7d5cf06f07d0f07ad65458b4"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "if-cond",
+      "generation": "41b5d67028cfe4c2542561d16dfc54c642aed69bd1fd4372c3c23cc82df5e5e7"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "job-needs",
+      "generation": "ed7ca65ebbc06cf2d9571319e1b8cb0dda49ca28ab5a921f93c9fb20079b7a05"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "matrix",
+      "generation": "89f9471d385d0af24ecde2a3866b5af4e868ad3660a7fa676d3d0c1694629b06"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "permissions",
+      "generation": "7ad42ba187b052a12faa43c815ac4107ab958dbcccbb9cbe5439281c13aefd62"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "runner-label",
+      "generation": "1ae9b2cf09f793357dda4ae57af0ae971fc7a3aff37631c3235d1194bea51739"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "shell-name",
+      "generation": "7e2a1a1dba3de0b11eb1c21a1c9694b6af884fb8465a6492bdb7f0684c610fb6"
+    },
+    {
+      "pack": "actionlint",
+      "rule": "workflow-call",
+      "generation": "2783f1d9ccf6f4351c19fcaae32f88fbc1a5df368c167c35fcf2c05bfb3131fd"
+    },
+    {
+      "pack": "oxlint",
+      "rule": "eslint(no-debugger)",
+      "generation": "784a1c808869851c20dd8d54c56f2b57f8adbc4f83945f4a19e0839b51aa8118"
+    },
+    {
+      "pack": "oxlint",
+      "rule": "typescript(no-explicit-any)",
+      "generation": "31351e74b8be09a37c245c313acecd8d28f896b8754beaf534942f314a7190c7"
+    },
+    {
+      "pack": "oxlint-type-aware",
+      "rule": "typescript(no-floating-promises)",
+      "generation": "25077e92b46616e7989bd1a6ed3f563f005300afec0d3402cfb982266d4bad77"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/artipacked",
+      "generation": "7f32d44d7ac8a02ba143b72ab4519c30224784843928b6c03bb29672224c29e8"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unsound-contains",
+      "generation": "8cbb88c92ea3985df24d4dce6216f46b8aa7275ba4bfec23dfaa8a4dbceb3327"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unsound-ternary",
+      "generation": "0e30cbfeba29dd8b3cc1e7172f70a74f3fbf82460fff6a784789d13660760622"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/excessive-permissions",
+      "generation": "fa5aa4e1b738d298a506ebf1cb605d8e7f5e3f7724ed21659dbf39040c2a3b5a"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/dangerous-triggers",
+      "generation": "ca1b17dd1ff11060187af2de05912043b62765037802322b8e40a3634a3e22c1"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/use-trusted-publishing",
+      "generation": "eaa07c70e54b17ef75518d75ee7e493d1ade52a4cbd5ae013c9690167fe891d8"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/template-injection",
+      "generation": "20b0d2aeb0821729d54f32d9ca26539d7edeea5d9d559aa34feae726a7465f2c"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/hardcoded-container-credentials",
+      "generation": "4521d459f231370683b6ba8c763b3cebdb6c3f866176918fb13b034a37bc90da"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/self-hosted-runner",
+      "generation": "c95f7ec87c7a9c933d5157f4b2723b29b285ad93a57b9b8828f184e438c142f5"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unpinned-uses",
+      "generation": "5c9613943d959018239e81eee121a4ac46b248adaf30f461081827ed3706e9d5"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/undocumented-permissions",
+      "generation": "4a6f377b60630dcc21986c7891f978d6aca495e1f60cc405293b5536d0d3b7cc"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/insecure-commands",
+      "generation": "f81468f61211abb21d34be1889eb4aebeef9cdf88d0ca0874cf0aa87c952fe47"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/github-env",
+      "generation": "37d2951432d42ec53e4232d12742b424908daeef1eb4a87563c72e9c9c5f0257"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/cache-poisoning",
+      "generation": "e2bfbd9754e02149d08295bbc59bc330c000e25040635491a9d9adbb512b2e79"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/secrets-inherit",
+      "generation": "5a62f6046243f7d2ed2aec6319197980e65d4687b51d02b3ef5dbc4cd9918363"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/bot-conditions",
+      "generation": "12c25bf091618489901f15b0df5ae5184d780e17aba6e3280b5b0f218eb3784f"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/overprovisioned-secrets",
+      "generation": "1325f7faedcd013ccb06766ea77b4ed8ff3c483f6a38844b82da814cd1ab7c58"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unredacted-secrets",
+      "generation": "857bc612dce000637042c521e805bb3666f58a628c752b618930c041b8cf5348"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/forbidden-uses",
+      "generation": "aa5dfe07c27cdfed2952c5ee5e954c1bae99e6eac512e7371e4741dd08c1793d"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/obfuscation",
+      "generation": "c22f543bd09b413a380f9167e78e94a0ccb827c9c55f1e1209890101f16d2fbc"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unpinned-images",
+      "generation": "655da373e640fc7540f187f7f0c9493019127fdc575c5c2ffd8cbd9fdf22896c"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/anonymous-definition",
+      "generation": "18cb609c67b78f2b2a02746ffd91dfc7ed8f4365a20aef47eb3115b9d508b24e"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unsound-condition",
+      "generation": "b796b8aa2886febd1e3ef0468199dc18c0417284e4dc13bf272f0bd30dac0420"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/dependabot-execution",
+      "generation": "74d720f0704e176554607a62e655b51231ded925de86d036efade7a40476c598"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/dependabot-cooldown",
+      "generation": "c3b3b4e7250f4f8d7af6062a4cb2215dd8256df4141c8aa155abedd18330b017"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/concurrency-limits",
+      "generation": "6c7969f1c41b23fb7b69288ebf91c3e4cec697d04c18e9d394b69cfb08a9c3fc"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/archived-uses",
+      "generation": "44c0ad080e562f1f541f722fc2bcb6466a8238d8c3990ed87752fadc684f8eb8"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/typosquat-uses",
+      "generation": "dbb767ff2b1f741017178b72086d1fdc9a0264606a0bf26221859aad4cfa3850"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/misfeature",
+      "generation": "6fbcd3bde1e1be992d9dd712883d22ec1274bd5b7e3c9ce3157fd37a9c71b009"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/secrets-outside-env",
+      "generation": "5e06f578f6442cf92b6dff9ccf42689bd3a37428ae758b6c463f6a47d847242b"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/superfluous-actions",
+      "generation": "cd0d7640f55e674b90009601e058aa6a5bf055b44805a19d71d4015fc592bfc4"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/github-app",
+      "generation": "b9b433ef13e0860ee7ba5e31b79f2abb11f45453c99313540251b4e9b389c442"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/unpinned-tools",
+      "generation": "85a0ed348ddb4310def417faad9bffc35ec42c7f55677d9ab1f6b80ea90cb017"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/adhoc-packages",
+      "generation": "eb17fef5027f671d31a241d9e4ef83d9a808800f4afd3c70f4a47327ab1de722"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/insecure-url-scheme",
+      "generation": "0146f54c1884d81a04d3ce769b71219b20284ba0970ca6ed1f8fb61940189944"
+    },
+    {
+      "pack": "zizmor",
+      "rule": "zizmor/self-repository",
+      "generation": "823a6284ac0018b4b3bf1b012f90b7897d1c3e5433150aa85e5c1e9e6ad7465e"
+    },
+    {
+      "pack": "jscpd",
+      "rule": "jscpd/duplicate-code",
+      "generation": "a8e880633efcbd14a63fa728b9fe7f73b6c100046e3059f531ea2444c340becd"
+    },
+    {
+      "pack": "cargo-audit",
+      "rule": "cargo-audit/advisory",
+      "generation": "2683b37e46fd04fa317018d45d264a81362db6e2a3aaf200c264811d99c70183"
+    }
+  ],
+  "compared": [
+    "all engine data",
+    "all runtime data",
+    "all Review catalog data",
+    "own property order and descriptor enumerability",
+    "closed entry-skill tuple order",
+    "catalogDigest",
+    "every probation generation",
+    "all existing public export key/value pairs"
+  ],
+  "fullPublicSnapshotsRetainedInTemporaryEvidence": true
+}

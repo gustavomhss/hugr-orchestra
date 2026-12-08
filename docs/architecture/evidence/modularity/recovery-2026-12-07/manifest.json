@@ -336,8 +336,73 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "sha256": "4c9a0a7697c99615da1da0d8744fbb8357ec7d18f3e510f7c6e343ce26890a3e",
-      "bytes": 30162
+      "sha256": "c8a7e3fffa6b986c0b6ad7873019ade95954a6d6b562ea79937587e2ce2d9210",
+      "bytes": 30378
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",
+      "sha256": "21dbd38de9abbb711b934286cdf7174580d782c3342636179c62cb39036e3544",
+      "bytes": 647
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-data-and-public-api.json",
+      "sha256": "4b1e9234d9e499c8e887cd50cf4de0fd540c8d4cbb2692b2cb3afce8989e3665",
+      "bytes": 19500
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-envelope.json",
+      "sha256": "0bac97a359489e1f5bdb29a7f95ceaf18809987142e1c3e124b96b5959aca024",
+      "bytes": 5175
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-producer-add.json",
+      "sha256": "745ca12bca0232cd0f26d3fa13c1b4cce8ecb470266c57a3533c261abadf495a",
+      "bytes": 1318
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-producer-bump-ast-grep.json",
+      "sha256": "60df9fe7fc1e63ec18acd08f024308c83a1d5850dc7bd5c765b284a50db240b8",
+      "bytes": 753
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-producer-bump-openapi-generator.json",
+      "sha256": "561ece7c1b8d6a81dc19a3534f00257565e886dc68ab8fb22658ba6ea4c66e4f",
+      "bytes": 870
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-producer-floors.json",
+      "sha256": "3b66c703f8e4676c9b3cf7f5cf6012d9011824f9fb1eb11a67b8e9a5ecaaabff",
+      "bytes": 983
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-producer-skills.json",
+      "sha256": "d9392e171667fc9c8ef21af1066e803885e45ebb6e43d7fa6f5b346a091228c9",
+      "bytes": 230
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-root-location-background.json",
+      "sha256": "83168ded57a14604b6f3c308a5e91e9855191490fdabafa68b96de3854157aa3",
+      "bytes": 455
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-root-runtime.json",
+      "sha256": "552d194e3a113009d524ebdc3c584b59236ee5b3f9bf5c7f26b2a818b1c4084f",
+      "bytes": 6911
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-runtime-identities.json",
+      "sha256": "b7acc2b25bb3d2d2a4a960062ef45f72fc54b641d863472d56c62c876f01161a",
+      "bytes": 539
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-summary.json",
+      "sha256": "9d8dc5a9627079d3fcb6800994adb7a47d4456cf8f64022917f81fcedfb53aed",
+      "bytes": 14643
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-union-types.json",
+      "sha256": "0bb2864923d13fb16ceca5ec9c6e83ffc6c9c481e07babea671835173ba496ea",
+      "bytes": 725
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b6-original-reader-linux.json",

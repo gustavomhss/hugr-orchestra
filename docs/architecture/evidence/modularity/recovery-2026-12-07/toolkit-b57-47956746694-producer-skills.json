@@ -1,0 +1,7 @@
+{
+  "actualCommand": "toolkit-pack.ts skills",
+  "cleanPublishedInputs": true,
+  "inputCount": 117,
+  "inputDigest": "6957c60babad8ddecf2365f301ba3fb527d26502fe64f0472e7a6f0a87f24863",
+  "generatedWriter": "generate.ts --write"
+}

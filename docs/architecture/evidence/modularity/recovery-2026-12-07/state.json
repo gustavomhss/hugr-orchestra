@@ -503,10 +503,12 @@
     "independentArchiveRehashThisPass": false
   },
   "b8Witness": {
-    "source": "45dbabe4d847f0fa6b5071dba13f6ca5fff9a48b",
+    "source": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
     "helperBlob": "6fb967b406fdcfdcb605adf42c329cc99ceb715d",
-    "review": "SOURCE_APPROVED_REBIND_AND_WRAPPER_PENDING",
-    "runtime": "NOT_RUN"
+    "review": "a3e11e154b16238a2f4f4ea8d4b2966094a53467",
+    "runtime": "NOT_RUN",
+    "q": "df7729317369344dbcc4bd58c8c5557d6bb511f3",
+    "status": "CANONICAL_REFERENCE_CREATED_RUNTIME_PENDING"
   },
   "activeSourceIssue": {
     "run": 47939365100,
@@ -706,14 +708,13 @@
     "runtime": "NOT_RUN"
   },
   "b9Witness": {
-    "source": "b667af8ab03ae4bd2762f420897be79afd06dc13",
-    "helper": "48ddc0c367ec737c29a8b4ce6a8627fda13d020a",
-    "review": "ROOT_READ_MAIN_WORKER_RESOLVER_BINDINGS_IN_PROGRESS_FIXES_REQUIRED",
-    "findings": [
-      "Canonical full guard fails before graph collection while seven protected-path approvals remain genuinely pending; retain failure and full gate while separating independent diagnostic collection.",
-      "New physical self-cycles are reported but not rejected by the comparator; extend existing no-new-cycle obligation to selfEdges before approval."
-    ],
-    "runtime": "NOT_RUN"
+    "source": "7086dfb8061a19888843e23bc43978221eb587b1",
+    "helper": "49d72641c8a69dcca2a7c8c18bc1c35d05ea3c4b",
+    "review": "f277ff0f679e6641020a5790502c026790d47314",
+    "findings": [],
+    "runtime": "NOT_RUN",
+    "status": "SOURCE_APPROVED_REBIND_AND_WRAPPER_PENDING",
+    "fullProtectedGate": "REMAINS_GENUINELY_PENDING"
   },
   "b10Witness": {
     "source": "bcd455ccef122c9f9bb68a1849d8c5eedd7aac9a",
@@ -721,5 +722,16 @@
     "review": "69486acc24314346dc4451059b839269d6392b9e",
     "status": "SOURCE_AND_INCOMING_BINDING_APPROVED_RUNTIME_WRAPPER_PENDING",
     "runtime": "NOT_RUN"
+  },
+  "b57Witness": {
+    "source": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "q": "50fe143853facf7c4113b4d37ba8a1d6d5b34f13",
+    "run": 47956746694,
+    "job": 147108513916,
+    "attempt": 1,
+    "pass": 10,
+    "fail": 0,
+    "status": "EXECUTION_AND_PUBLIC_RECEIPTS_VERIFIED_CANONICAL_CONTROL_READER_PENDING",
+    "controlReader": "PENDING_IN_ACTUAL_LINUX_WORKFLOW"
   }
 }

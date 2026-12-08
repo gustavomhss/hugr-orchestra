@@ -1,0 +1,22 @@
+{
+  "actualCommand": [
+    "bun",
+    "typecheck"
+  ],
+  "directory": "packages/core",
+  "compilerScript": "tsgo --noEmit",
+  "negativeErrors": 2,
+  "exactDiagnostic": "TS2322",
+  "positiveCompilation": true,
+  "checked": [
+    "EngineId exact 22-key union",
+    "EntrySkill exact 7-key union",
+    "ENTRY_SKILLS readonly 7-literal tuple",
+    "RUNTIMES existing public annotation",
+    "valid Engine/Pack/Runtime assignments"
+  ],
+  "compilerDiscoveryProvedByDeliberateUnmarkedErrors": true,
+  "tsconfigOrAssertionsModified": false,
+  "negativeFixtureSha256": "33655725ea459edbe2f8201282f3ef523f0d91115dd69a7572ffdd6d12d12c8a",
+  "positiveFixtureSha256": "24fc98e799ae484e609daf5595c0e5f246456ca62d854276343183919419612d"
+}

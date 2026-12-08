@@ -1,0 +1,31 @@
+{
+  "namespaces": [
+    "BackendToolkit",
+    "BackendToolkitManifest",
+    "BackendToolkitProject"
+  ],
+  "references": [
+    "Root",
+    "Manifest",
+    "Runtimes",
+    "Target",
+    "Machine"
+  ],
+  "sharedPacks": [
+    "actionlint",
+    "ast-grep",
+    "gitleaks",
+    "kubeconform",
+    "squawk"
+  ],
+  "sharedRuntimes": [
+    "node",
+    "go"
+  ],
+  "allStrictIdentity": true,
+  "privateFacadeImportsUseExactFileURLs": true,
+  "errorClassesAndSchemaDecode": [
+    "BackendToolkit.NotReady",
+    "BackendToolkitProject.Blocked"
+  ]
+}

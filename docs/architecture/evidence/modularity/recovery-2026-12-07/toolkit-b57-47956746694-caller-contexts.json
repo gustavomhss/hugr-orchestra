@@ -1,0 +1,23 @@
+{
+  "defaultsAndCallerOverrides": true,
+  "references": [
+    "Manifest",
+    "Runtimes",
+    "Root",
+    "Target",
+    "Machine"
+  ],
+  "contexts": [
+    "standalone Effect",
+    "Host.merge references supplied to API layer through Layer.provide",
+    "child background fiber"
+  ],
+  "observedOperationsWithCallerOverrides": [
+    "status",
+    "prepare named engine",
+    "prepare unnamed command",
+    "ensure unsupported target"
+  ],
+  "apiScope": "Exercises the actual Host.merge reference layer and the same Layer.provide seam used by Server.routes; does not claim an HTTP request.",
+  "noGlobalRegistrationOrDefaultLayerIntroduced": true
+}
