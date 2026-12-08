@@ -1,0 +1,36 @@
+{
+  "method": "SHA-256 independently computed on UTF-8 connector bytes; three standard vectors passed; pinned manifest size and Git blob checked; custody only.",
+  "sourceInventoryBlob": "c7bf5d1c6edc5e233cfd881adad27d946310349f",
+  "range": [
+    24,
+    26
+  ],
+  "rows": [
+    {
+      "domain": "S4",
+      "key": "S4:L4:maintenance",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l4b/maintenance.md",
+      "expectedSha256": "5d9da13538cfc032b61947395d1aa7aa44dafed50327adaf1deafc64856505be",
+      "observedSha256": "5d9da13538cfc032b61947395d1aa7aa44dafed50327adaf1deafc64856505be",
+      "expectedBytes": 9478,
+      "observedBytes": 9478,
+      "expectedGitBlob": "ee4335c43858909f08ca109a7f77d1a3f300c862",
+      "observedGitBlob": "ee4335c43858909f08ca109a7f77d1a3f300c862",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L4:operational",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l4b/operational.md",
+      "expectedSha256": "d61c8697ecfe193a4caa9334dc80410952805b68140e20d734c34b7576cf6ee7",
+      "observedSha256": "d61c8697ecfe193a4caa9334dc80410952805b68140e20d734c34b7576cf6ee7",
+      "expectedBytes": 9481,
+      "observedBytes": 9481,
+      "expectedGitBlob": "8fa331d005ee9593fed034b94ec1a3c698f308d5",
+      "observedGitBlob": "8fa331d005ee9593fed034b94ec1a3c698f308d5",
+      "status": "EXACT"
+    }
+  ]
+}
