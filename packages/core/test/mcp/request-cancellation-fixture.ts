@@ -2,10 +2,17 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
 import { CallToolRequestSchema, ListToolsRequestSchema, isInitializeRequest } from "@modelcontextprotocol/sdk/types.js"
 
-const bounded = <T>(promise: Promise<T>, label: string) => Promise.race([
-  promise,
-  Bun.sleep(2_000).then(() => { throw new Error(`${label} did not close within 2 seconds`) }),
-])
+const bounded = async <T>(promise: Promise<T>, label: string): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} did not close within 2 seconds`)), 2_000)
+  })
+  try {
+    return await Promise.race([promise, timeout])
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
 
 export function requestCancellationServer() {
   const state = {
@@ -116,15 +123,17 @@ export function requestCancellationServer() {
     state,
     observedAbort: observedAbort.promise,
     async [Symbol.asyncDispose]() {
-      // Stop accepting HTTP before closing the SDK endpoints. Closing Server is authoritative and
-      // closes its attached transport; closing both concurrently can deadlock in the SDK teardown.
-      await bounded(Promise.resolve(server.stop(true)), "HTTP fixture")
+      // Server.close owns its attached transport. Closing the SDK endpoint first terminates the
+      // standalone SSE request; only then can Bun stop the HTTP listener without waiting on it.
       const closed = await Promise.allSettled(Array.from(connections).map((connection, index) =>
-        bounded(Promise.resolve().then(() => connection.server.close()), `MCP connection ${index + 1}`),
+        bounded(connection.server.close(), `MCP connection ${index + 1}`),
       ))
       connections.clear()
       sessions.clear()
-      const failures = closed.filter((result) => result.status === "rejected")
+      const stopped = await Promise.allSettled([
+        bounded(Promise.resolve(server.stop(true)), "HTTP fixture"),
+      ])
+      const failures = [...closed, ...stopped].filter((result) => result.status === "rejected")
       if (failures.length)
         throw new AggregateError(failures.map((result) => result.reason), "MCP cancellation fixture cleanup failed")
     },
