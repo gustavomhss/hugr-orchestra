@@ -3397,3 +3397,53 @@ recovery work, protected-path review and the actual unfamiliar-human 90-E exerci
 remain subject to their existing requirements. Integrate reviewed final workflow
 sources before fixing final P/tree. Neither this amendment nor the inspection
 authorizes launching the reserved full cold and fresh installed runs early.
+
+## Bounded original-artifact diagnostic freeze — 7 December 2026
+
+Before executable authorship, freeze the single writer
+`.github/workflows/modular-predecessor-diagnostic.yml` and exact branch
+`modular-predecessor-diagnostic`. This documentation-only freeze is a child of
+`35797b320201efbb64230f08e948b61a736e0a21`, tree
+`1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3`. The diagnostic Q must have this freeze
+as its sole parent and add only that workflow in mode `100644`. Historical product
+357 remains separate from diagnostic authority. The complete contract is
+[the exact diagnostic v3 companion](evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v3.json),
+blob `86b33aab24b9bbc04b7d8537ff828f18871db543`, SHA-256
+`fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8`.
+
+Read exactly the existing preflight artifact `16130855422` from run
+`47975204553`, attempt 1, and partial operational artifact `16131555975` from run
+`47976737119`, attempt 1. Bind actual API repository/run/job/head/attempt/artifact
+identities, exact ZIP bytes and the already-public ZIP hashes. Do not reacquire
+the twelve predecessor assets or execute product, package, helper, test or
+canonical control-verdict code as part of this diagnostic. The new diagnostic's
+own reviewed standard-library controller may run only in Linux GitHub Actions.
+No installation, ref mutation, retry or fabricated event is permitted.
+
+Use the frozen central/local ZIP validation and fixed member slots, without
+extraction. Parse the exact original preflight receipt only after its existing
+public hashes match; disclose only its allowed Python error and cleanup codes.
+For the operational ZIP, validate every central entry within the frozen limits
+and read only the 21 bounded diagnostic slots. Export only the closed field and
+source-literal projections; distinguish missing, oversized and rejected slots.
+Absence from this partial artifact cannot prove that a stage did not run.
+Do not calculate or publish new hashes of raw operational members or excluded
+free fields. Keep signed URLs, credentials, raw logs/messages/stacks/argv and
+private values or digests transient. Hash only the new closed public projections.
+
+The job limit is seven minutes; the controller limit is 300 seconds including
+cleanup and final projection. Each artifact has a 180-second phase limit;
+metadata is limited to 45 seconds each and 60 seconds combined. Download limits
+are 60/90 seconds and ZIP/JSON limits 15/30 seconds for preflight/operational.
+The original operational 128 MiB publication bound remains unchanged. Preserve
+all frozen byte/member/read/output caps, use absolute monotonic deadlines and
+zero retries, and retain first failure through mandatory cleanup. A separate
+finalizer may remove only verified owned temporary files; confirm tracked bytes
+and HEAD are unchanged. Authorization stays only at fixed GitHub API endpoints
+and is never forwarded to the temporary HTTPS download host.
+
+The original preflight and operational failures remain failures; B11 was skipped.
+This diagnostic supplies neither integral qualification, 90-B ratification,
+protected-path approval nor the real 90-E exercise. Source/helper/wrapper review
+and exact actual-Q admission must precede branch creation. Keep full cold and
+fresh installed runs behind their existing final-source gates.
