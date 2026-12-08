@@ -127,6 +127,39 @@ test("keeps previous file search results visible while the next search loads", a
   await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeHidden()
 })
 
+test("keeps long search-result filenames within a narrow file sidebar", async ({ page }) => {
+  const filename = `${"long-filename-".repeat(15)}.ts`
+  const path = `src/${"nested-directory/".repeat(8)}${filename}`
+  await setup(page, () => [path])
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+  await expectSessionTitle(page, title)
+
+  const panel = page.locator("#review-panel")
+  await panel.getByRole("button", { name: "Open file" }).click()
+  await panel.getByRole("combobox", { name: "Filter files" }).fill("long-filename")
+  const row = panel.getByRole("option")
+  await expect(row).toHaveAttribute("title", path)
+  await expect(row).toHaveCSS("height", "28px")
+  const reading = row.locator('[data-slot="file-tree-v2-search-path"]')
+  const name = row.locator('[data-slot="file-tree-v2-search-filename"]')
+  await expect(name).toHaveText(filename)
+  await expect(name).toHaveCSS("text-overflow", "ellipsis")
+  await expect.poll(() => name.evaluate((element) => {
+    const box = element.getBoundingClientRect()
+    const parent = element.parentElement!.getBoundingClientRect()
+    return box.width > 0 && box.left >= parent.left - 1 && box.right <= parent.right + 1 &&
+      element.scrollWidth > element.clientWidth
+  })).toBe(true)
+
+  await panel.locator('[data-component="session-review-v2-sidebar-root"]').evaluate((element) => {
+    element.setAttribute("dir", "rtl")
+  })
+  await expect(row).toHaveCSS("direction", "rtl")
+  await expect(reading).toHaveCSS("direction", "ltr")
+  await expect(row).toHaveAttribute("title", path)
+  await expect(name).toBeVisible()
+})
+
 type Probed = HTMLElement & { __e2eProbe?: string }
 
 async function writeProbe(page: Page) {
