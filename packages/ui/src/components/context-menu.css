@@ -158,3 +158,14 @@
     transform: scaleY(0.95);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-component="context-menu-content"], [data-component="context-menu-sub-content"]),
+  :is([data-component="context-menu-content"], [data-component="context-menu-sub-content"])[data-expanded] {
+    animation: none;
+  }
+  :is([data-component="context-menu-content"], [data-component="context-menu-sub-content"])
+    :is([data-slot="context-menu-item"], [data-slot="context-menu-checkbox-item"], [data-slot="context-menu-radio-item"], [data-slot="context-menu-sub-trigger"]) {
+    transition: none;
+  }
+}
