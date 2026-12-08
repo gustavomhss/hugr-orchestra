@@ -439,7 +439,7 @@ export function registerRendererProtocol() {
   if (!filter) return
   session.defaultSession.webRequest.onHeadersReceived(filter, (details, callback) => {
     if (!isRendererUrl(details.url, true)) return callback({})
-    callback({ responseHeaders: withRendererDocumentHeaders(details.responseHeaders ?? {}) })
+    callback({ responseHeaders: withRendererDocumentHeaders(details.responseHeaders ?? {}, false) })
   })
 }
 
@@ -588,7 +588,7 @@ function wireWindowRecovery(win: BrowserWindow, name: string) {
 function addDocumentHeaders(response: Response, file: string) {
   if (!file.toLowerCase().endsWith(".html")) return response
   const headers = new Headers(response.headers)
-  Object.entries(rendererDocumentHeaders).forEach(([name, value]) => headers.set(name, value))
+  Object.entries(rendererDocumentHeaders(true)).forEach(([name, value]) => headers.set(name, value))
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
 }
 
