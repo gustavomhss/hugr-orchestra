@@ -77,6 +77,7 @@ for (const scheme of ["dark", "light"] as const) {
     await page.setViewportSize({ width: 390, height: 900 })
     await root.locator(".inbox-back").click()
     await expect(rows.first()).toBeVisible()
+    await expect(rows.filter({ hasText: "Sofia Almeida" })).toBeFocused()
     const views = root.locator(".inbox-views")
     await expect(views.getByRole("button")).toHaveCount(3)
     await expect.poll(() => views.evaluate((element) => {
@@ -86,19 +87,28 @@ for (const scheme of ["dark", "light"] as const) {
         return rect.width > 0 && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1
       })
     })).toBe(true)
+    await expect.poll(() => views.locator(".inbox-view-count").evaluateAll((counts) => {
+      const bottoms = counts.map((count) => count.getBoundingClientRect().bottom)
+      return Math.max(...bottoms) - Math.min(...bottoms)
+    })).toBeLessThanOrEqual(1)
     await capture("compact-list")
-    await rows.filter({ hasText: "Maya Chen" }).click()
+    const maya = rows.filter({ hasText: "Maya Chen" })
+    await maya.focus()
+    await maya.press("Enter")
     await expect(reader).toBeVisible()
+    await expect(root.locator(".inbox-back")).toBeFocused()
     await expect(root.locator(".inbox-toolbar")).toBeHidden()
     const actionGrid = reader.locator(".inbox-next-actions")
     await expect(actionGrid).toHaveCSS("display", "grid")
     await expect.poll(() => actionGrid.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
     await capture("compact-reader")
-    await root.locator(".inbox-back").click()
+    await root.locator(".inbox-back").press("Enter")
     await expect(root.locator(".inbox-toolbar")).toBeVisible()
+    await expect(maya).toBeFocused()
     const search = root.locator(".inbox-search input")
     await search.fill("no synthetic result")
     await expect(rows).toHaveCount(0)
+    await expect(root.locator('.inbox-empty[data-state="filtered"]')).toBeVisible()
     await capture("compact-empty")
     await search.clear()
     await expect(rows).toHaveCount(7)
@@ -126,9 +136,56 @@ test("Inbox preferences and source status remain distinct without provider write
   await accounts.locator("button").filter({ hasText: "Discord" }).click()
   await expect(dialog.locator(".inbox-connect-heading")).toHaveText("Discord")
   await expect(dialog.locator("form.inbox-connect input[type=password]")).toBeVisible()
+  const workbench = dialog.locator(".inbox-source-workbench")
+  await expect.poll(() => workbench.evaluate((element) => {
+    const directory = element.querySelector(".inbox-source-directory")!.getBoundingClientRect()
+    const reader = element.querySelector(".inbox-source-reader")!.getBoundingClientRect()
+    return directory.right <= reader.left + 1 && Math.abs(directory.top - reader.top) <= 1
+  })).toBe(true)
   await accounts.locator("button").filter({ hasText: "Discord" }).scrollIntoViewIfNeeded()
   await page.screenshot({ path: info.outputPath("inbox-sources.png"), animations: "disabled" })
+  await page.setViewportSize({ width: 390, height: 900 })
+  await expect.poll(() => workbench.evaluate((element) => {
+    const directory = element.querySelector(".inbox-source-directory")!.getBoundingClientRect()
+    const reader = element.querySelector(".inbox-source-reader")!.getBoundingClientRect()
+    return directory.bottom <= reader.top + 1 && element.scrollWidth <= element.clientWidth + 1
+  })).toBe(true)
+  await dialog.locator(".inbox-connect-heading").scrollIntoViewIfNeeded()
+  await page.screenshot({ path: info.outputPath("inbox-sources-compact.png"), animations: "disabled" })
   await dialog.locator(".mx-dialog-foot").getByRole("button", { name: "Close", exact: true }).click()
   await expect(dialog).toHaveCount(0)
+  expect(writes).toEqual([])
+})
+
+test("Inbox source read failure remains unknown until an explicit retry succeeds", async ({ page }, info) => {
+  const writes = await openInbox(page, "light")
+  let reads = 0
+  await page.route((url) => url.pathname === "/api/inbox/accounts", (route) => {
+    if (route.request().method() !== "GET") return route.fallback()
+    reads++
+    const headers = { "access-control-allow-origin": "*" }
+    if (reads === 1) return route.fulfill({ status: 503, json: { name: "Unavailable" }, headers })
+    return route.fulfill({
+      json: {
+        location: { directory: "/work/compact-navigation", project: { id: "compact-project", directory: "/work/compact-navigation" } },
+        data: [{ source: "jira", connected: true, state: "failed" }],
+      },
+      headers,
+    })
+  })
+  await page.locator(".inbox-page").getByRole("button", { name: "Sources", exact: true }).click()
+  const dialog = page.getByRole("dialog")
+  const directory = dialog.locator(".inbox-source-directory")
+  const accounts = directory.locator(".inbox-account-list")
+  await expect(directory.getByRole("alert")).toHaveText("Connection status couldn't be loaded.")
+  await expect(accounts).toHaveAttribute("aria-busy", "false")
+  await expect(accounts.locator(".inbox-account-status[data-state='unavailable']")).toHaveCount(11)
+  await expect(accounts.getByText("Not connected", { exact: true })).toHaveCount(0)
+  await page.screenshot({ path: info.outputPath("inbox-sources-unavailable.png"), animations: "disabled" })
+  await directory.getByRole("button", { name: "Try again", exact: true }).click()
+  await expect(directory.locator(".inbox-account-error")).toHaveCount(0)
+  await expect(accounts.locator("[role='alert']")).toHaveText("Saved, but the last refresh failed.")
+  await expect(accounts.locator(".inbox-account-status[data-state='disconnected']")).toHaveCount(10)
+  expect(reads).toBe(2)
   expect(writes).toEqual([])
 })

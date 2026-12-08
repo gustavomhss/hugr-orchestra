@@ -422,7 +422,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   One framed workbench contains the navigation, search/filter row, a 380px attention list and the reader, separated
   by hairlines. At 1000px container width the list is 320px and pane padding 24px; below 740px the three view
   choices all fit, search spans its own row, and the list or selected reader appears. An opened compact reader
-  hides the navigation controls until Back returns to the list. The reader toolbar stays visible while reading.
+  hides the navigation controls until Back returns to the list. Opening moves keyboard focus to Back only when
+  the originating row is hidden; returning restores focus to that row. The reader toolbar stays visible while reading.
   Attention rows are inset, with 12px block padding (8px compact), a 36px leading identity and a quiet selected
   fill/rim. Messages use circular initials and a small provider mark; notifications use a square provider well.
   The detail header uses a 42px identity, the reader is capped at 760px and body copy at 68ch.
@@ -433,7 +434,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   fade so text remains readable in either direction. Metadata uses tabular figures and source labels wrap.
   The sender remains a single ellipsized line with its complete name available on hover. Sender names,
   authored snippets, titles and confirmation values isolate their own direction. Translated view labels may wrap
-  within the view group; the compact layout has three equal columns with wrapping labels and visible counts.
+  within the view group; the compact layout has three equal columns, with wrapping labels above a shared
+  counter baseline. Loading, empty, filtered and error states use one restrained icon well and heading rhythm.
   Confirmation labels occupy at most 35% of the metadata grid. The search field owns the compact filter row.
   The next-move panel is a quiet inset card; the primary action occupies the first full row in compact reading,
   with balanced secondary actions below. Composer and confirmation use separate heading, text and action regions.
@@ -446,7 +448,11 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   restrictions; choosing a preview card filters samples, never connects an account.
   Quick actions, preferred next move, density and previews are local presentation preferences, grouped into
   quiet settings panels. Credentials live behind Sources, not on the inbox canvas. Source rows keep observed
-  connection states separate from identity, and the credential form names its currently selected provider. Reply opens a composer, review freezes text and recipient, and only a
+  connection states separate from identity. The 920px Sources workbench pairs the scrollable provider directory
+  with the selected credential and collection configuration. Below 650px of dialog space the two columns stack
+  and the directory has a shorter scroll window. A failed status read is not evidence of disconnection;
+  an explicit Retry reloads the observed account status without changing credentials. Reply opens a composer,
+  review freezes text and recipient, and only a
   second explicit click sends. No fabricated priorities, timestamps, unread counts or connected-source claims.
   `?preview=inbox` is development-only: fixtures and richer event metadata do not extend the storage/API contract;
   preview sends, drafts and triage never call inbox routes. Newly proposed integrations remain mock-only.
