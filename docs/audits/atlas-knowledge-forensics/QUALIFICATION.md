@@ -6,8 +6,8 @@ Owner direction, 2026-12-07: codebase drift during rapid development was expecte
 
 ## Q0 — Preserve and recover (blocking)
 
-- S1–S4: 108/108 selected body paths exist and match manifest byte sizes; 16/16 independently hashed representative bodies match their historical SHA-256 and Git blob. Remaining 92 exact-byte checks open. S3 L4 entry must resolve relative to the selected manifest: selected 8,318 bytes (sample hash verified), not older 7,764-byte alternate.
-- S5: 112/112 archive parts present, declared decoded lengths total 2,679,664 bytes. Eight selected parts have verified encoded and decoded SHA-256. Full archive reconstruction, hash and 300-member verification remain open. Recover by reading pinned parts in manifest order, verifying encoded digest, strict base64, decoded digest/length, then total archive digest. Reject unsafe/duplicate paths and unexpected members before extraction. Verify 82 selected bodies against original manifest and approvals.
+- S1–S4: **108/108** selected bodies independently verified against historical SHA-256, Git blob and byte size; 1,315,429 bytes total, zero missing/duplicate receipt identities. See [custody verification](CUSTODY-VERIFICATION.md). S3 L4 entry must resolve relative to the selected manifest: selected 8,318 bytes (sample hash verified), not older 7,764-byte alternate.
+- S5: **112/112** archive wrappers and decoded parts independently verified; ordered 2,679,664-byte stream matches historical SHA-256 `6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b`. Parsed central directory contains 300/300 entries, no unsafe/duplicate paths or encrypted/symlink entries detected by the central-directory checks. Remaining: verify local headers, inflate/CRC for every member, exact 82 selected bodies and original approval bindings; no extraction into production. See [final chained receipt](inventory/s5-archive-verified-through-112.json).
 - Locate original native fact exports, logs, archive/artifact IDs and local stores; do not infer a lost population from document counts or a 404. Retain historical refs, review receipts, failed attempts, source revisions, dependency IDs, CAS closure and exact provenance.
 - Request/arrange authorized read-only census from actual installation and project roots, without transmitting private raw stores to unapproved destinations. Record active generation, numbered and mirror state, project and runtime identities, config digest (not secrets), portable event counts, CAS integrity, unique facts/claims/candidates/retired/abstained/quarantined by tier/family/slot, selector rows, native query readback and static Own coverage. Unknown is not zero.
 - Do not overwrite production stores, reuse a foreign legacy projection, regenerate absent artifacts blindly, or replay untrusted bytes into governed state.
@@ -60,7 +60,7 @@ Owner direction is to use merges to update the knowledge and activate CI integri
 
 | Gate | Required evidence | Current state |
 |---|---|---|
-| Q0 custody | exact historical bytes + native population census | PARTIAL |
+| Q0 custody | exact historical bytes + native population census | PARTIAL — S1–S4 exact; S5 whole archive exact; S5 member-level verification and actual native population census open |
 | Q1 sync | all five domains and cross-domain closure requalified | OPEN |
 | Q2 delivery | native negative/positive tests, real corpus through all consumers | NOT RUN |
 | Q3 value | whole-population classification + held-out agent results | NOT RUN |
