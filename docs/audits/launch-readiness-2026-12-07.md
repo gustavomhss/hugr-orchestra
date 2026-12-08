@@ -43,6 +43,8 @@ Owner directive: address every finding without exception; maximal quality, KISS.
 
 Closure for each row requires pinned source and test evidence, positive and negative controls, a scoped fix for each demonstrated gap, independent adversarial review, exact applicable release candidate qualification and green CI/guardrail before integration. No blanket PASS, skipped tests, waiver, unsupported marketing claim or new architecture merely to satisfy a checklist. Native platform validation that cannot be run under the authorized Linux-only CI remains BLOCKED/NOT_RUN. The sandbox campaign is a separate workstream, not an exception to completeness.
 
+LR-15 tranche 1: [draft PR #1934](https://github.com/gustavomhss/hugr-orchestra/pull/1934), isolated branch `launch-websearch`, source `9351f4c332c422bf405955d6ec9469082f0cc0e2`. Exa's documented bearer header replaces the URL credential, Parallel receives a provider-specific SHA-256 alias rather than the raw session ID (pseudonymization only), and tool failures no longer echo query text. Existing request-capture fixture updated, with grouping and failure-output regressions. Scoped Linux CI request `9f50f0516373203d246306a320c4242b4d3193ac` on `ci-run-linux-launch-websearch`; no run or passing result observed yet. Reconcile and integrate this PR only after scoped CI, review and guardrail pass; the remaining LR-15 gates stay open. Do not duplicate the changes in the parent branch. Follow #1933 for sandbox closure.
+
 ## Source and historical receipts
 
 - `modules/maestro/coordination/src/seats/{index,lucy,jimmy,live,patty,billy,rosie,frankie}.ts`; `seat-skills-module.ts` and `seat-skill-content.ts` in the parent directory; `packages/core/src/skill.ts` filters available skills by permission and session scope.
