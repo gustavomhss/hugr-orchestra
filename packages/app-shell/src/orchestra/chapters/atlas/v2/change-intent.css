@@ -14,7 +14,8 @@
 .ati-intent h2 {
   margin-block: 8px;
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .ati-intent p {
   margin: 0;
@@ -28,7 +29,7 @@
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-  flex-shrink: 0;
+  flex-shrink: 1;
 }
 .ati-intent-declaration > summary {
   display: flex;
@@ -41,6 +42,9 @@
   list-style: none;
   cursor: pointer;
   font-size: var(--orchestra-font-size-sm);
+  flex-wrap: wrap;
+  line-height: 1.5;
+  border-radius: var(--orchestra-radius-sm);
 }
 .ati-intent-declaration > summary:hover,
 .ati-intent-packages > details > summary:hover {
@@ -59,6 +63,7 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
 }
 .ati-intent-declaration > summary > .wf-ic {
   color: var(--mx-dim);
@@ -76,6 +81,7 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
+  min-inline-size: 0;
 }
 .ati-intent-source > .wf-ic {
   color: var(--mx-dim);
@@ -94,6 +100,8 @@
   color: var(--mx-strong);
   font-weight: 500;
   font-size: var(--orchestra-font-size-sm);
+  font-family: var(--mx-emphasis);
+  line-height: 1.5;
 }
 .ati-intent-source code {
   font: 400 var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
@@ -103,9 +111,12 @@
 .ati-intent-source details {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .ati-intent-source summary {
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
 }
 .ati-intent-source details code {
   display: block;
@@ -125,6 +136,8 @@
   padding-block: 17px;
   cursor: pointer;
   list-style: none;
+  min-inline-size: 0;
+  border-radius: var(--orchestra-radius-sm);
 }
 .ati-intent-packages > details > summary::-webkit-details-marker {
   display: none;
@@ -138,7 +151,7 @@
 .ati-intent-packages > details > summary strong {
   overflow-wrap: anywhere;
   color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-lg) / 1.5 var(--mx-emphasis);
 }
 .ati-intent-packages > details > summary :is(code, small) {
   min-inline-size: 0;
