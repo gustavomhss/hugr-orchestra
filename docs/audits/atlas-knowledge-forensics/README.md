@@ -2,7 +2,7 @@
 
 Status: **OPEN — production corpus qualification not granted.**  
 Audit baseline: `6fd538bb559c0bbb832065f6e5af94dd8026b09c` (dev, 2026-12-07).  
-Scope: historical Genesis ROOT, the native fact store, Own materialization, Library, agent consumption, freshness, portability and evidence. This is a documentation-only audit branch, not an authorization to alter, replay, regenerate or activate historical knowledge.
+Scope: historical Genesis ROOT, the native fact store, Own materialization, Library, agent consumption, freshness, portability and evidence. This is an audit-only branch, not an authorization to alter, re-mine, publish or activate historical knowledge. Reproducible audit verifiers are permitted; isolated scratch restoration is not production replay.
 
 ## Executive determination
 
@@ -41,7 +41,7 @@ Sources pinned at baseline:
 
 - Preserve exact historical accepted bodies, requests, decisions, failed attempts, CAS roots, input revisions and receipt identities. Never modify an original to make it appear current.
 - Freeze inventories before maintenance; use source diff and dependent closure to decide requalification, not blanket regeneration.
-- No production mutation, no Desktop Commander, no model resubmission, no new approval/ratification, no merge, no local test run. This audit only accesses GitHub.
+- No production mutation, no Desktop Commander, no model resubmission, no new approval/ratification, no merge, no local test run. GitHub-only access, with an isolated Linux read-only verification workflow on a separate audit CI branch.
 - Distinguish static findings, historical executed evidence, and newly executed witnesses. No tests have been run against the current production corpus.
 - The complete file-level semantic review and live census remain OPEN. Inventory alone is not review.
 
@@ -54,6 +54,6 @@ Sources pinned at baseline:
 - S1–S4 full exact-byte verification: **108/108** selected bodies (1,315,429 bytes) match historical SHA-256, byte length and pinned Git blob; zero missing/duplicate receipt identities. See [custody verification](CUSTODY-VERIFICATION.md) and the ten `inventory/verification-*.json` receipts. The earlier sample receipts remain historical.
 - [S5 archive inventory](inventory/s5-archive.json) and [full archive verification](inventory/s5-archive-verified-through-112.json): **112/112** wrappers and decoded parts match, ordered 2,679,664-byte archive SHA-256 matches historical digest, 300 central-directory entries verified for count and basic path safety; all 82 selected member hashes and full inflate/CRC remain independently unverified. Seven chained receipts preserve the rolling digest.
 - [Source drift and same-package build closure](inventory/source-drift-s1-s4.json): 2,582 path references counted by domain, 712 diverged, 71 directly affected and 104 potentially affected artifacts after dependency propagation. 388 excluded reference identities and S5 remain outside this comparison. Drift is a worklist, not a quality verdict.
-- [Additional historical store search](inventory/historical-store-search.json): seven historical branch roots read with matching operational trees, one unavailable at the .atlas path. [Native mining custody](NATIVE-MINING-CUSTODY.md) now locates that branch's separate checkpoint tree, confirms 295/295 sequence names and exact initial/final bytes, independently counts 272 staged node/claim pairs and 365 declared CAS paths, and extends the scoped tracked-store search to 15 additional refs. This does not establish publication.
+- [Additional historical store search](inventory/historical-store-search.json): seven historical branch roots read with matching operational trees, one unavailable at the .atlas path. [Native mining custody](NATIVE-MINING-CUSTODY.md) now locates that branch's separate checkpoint tree, confirms 295/295 sequence names and exact initial/final bytes, independently counts 272 staged node/claim pairs and 365 declared CAS paths, and extends the scoped tracked-store search to 15 additional refs. This does not establish publication. The [full native restore proof](inventory/native-mining-restore-proof.json) now independently verifies the entire 295-envelope chain, 103 completed responses, all 365 CAS identities and historical byte inventory, 272 staged claims and four negative controls. One dispatch remains unresolved.
 
-**Decision:** retain the original corpus. Current production qualification remains HOLD pending live census, independent S5 member verification, synchronization and native end-to-end witnesses. Historical archive custody is substantially established; no production authority or currentness is inferred. No code, workflows, stores or dev ref changed in this branch. No new native tests or independent model reviews executed.
+**Decision:** retain the original corpus. Current production qualification remains HOLD pending live census, independent S5 member verification, synchronization and native end-to-end witnesses. Historical archive custody is substantially established; no production authority or currentness is inferred. No production code, production workflows, stores or dev ref changed by the audit. Native scratch custody tests executed on the separate verification branch; no independent model reviews executed.

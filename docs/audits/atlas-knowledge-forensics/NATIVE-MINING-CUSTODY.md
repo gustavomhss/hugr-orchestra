@@ -31,7 +31,16 @@ All 9 initial pairs remain; 9/9 have identical fact/answer references and matchi
 - [Pinned production tree + endpoint verification](inventory/native-mining-checkpoint-custody.json).
 - [Independent staging and CAS reference census](inventory/native-mining-staging-census.json).
 
-**Not done:** full independent 295-envelope chain restore and hash/semantic address validation; full individual CAS byte verification; evaluation or binding publication. No external model calls, data export, or activation. No native production-store access. Keep this material quarantined as historical candidate evidence and use the original governed recovery path; do not promote blindly.
+## Complete independent scratch restoration (2026-12-07 local)
+
+Native restoration **PASS_HISTORICAL_CUSTODY_ONLY** at [CI run 47960900742](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47960900742), job 147122727170, head `fb638ef88e6e82a1ca8cf87c55df52900559ea6a`. It ran the pinned historical kernel and restoreChain in a disposable Linux directory, with an additional independent chain/payload/blob/inventory check. [Second run 47961130951](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47961130951) reproduced the native step PASS. Both workflow conclusions were failure because the separate S5 body test was red.
+
+- All 295/295 gzip envelopes, 88 snapshots, 452 unique embedded payloads (537 embedded occurrences), and 104 dispatches reconciled. 103/103 recorded responses restored, one dispatch remains unresolved with its original identity.
+- 272 unique staged node/claim pairs at 91 places; all 9 initial claims and 18 initial CAS entries preserved; 365/365 native CAS addresses verified using the historical canonical implementation and full byte inventory SHA-256 `56708a724e2f232d2bd4ede1653180d733d8970bd2d29e55f81df30ea7c10fe8`. Restored staging SHA-256 matches `886718d6d90f5a583dbab10d9785bed0b18b62763596e12810a8715c9bccc314`.
+- All four negative controls refused: missing initial checkpoint, reordered initial checkpoints, corrupt gzip, incorrect run identity. No model calls, governed publication or activation. No original response/CAS bytes were uploaded; sanitized hash/identity receipts only.
+- [Durable native summary](inventory/native-mining-restore-proof.json), [reproducible verifier](tools/verify-native-mining.mjs). Artifact 16123921405 (first run) retains detailed sanitized receipts; its expiry is not a loss of the pinned checkpoint source. The verification-only workflow lives on `atlas-knowledge-forensics-custody-ci`, not dev or the main forensic branch.
+
+**Not done:** candidate semantic evaluation, new review/binding, governed publication, independent census of the current installed project/donor stores. The original failed mining run remains failed, the unresolved dispatch and earlier missing-run gap stay explicit. Keep the recovered 272 staged claims quarantined; do not count them as published facts.
 
 ## Additional tracked-store search
 
@@ -44,6 +53,6 @@ No tracked .atlas knowledge event log, native projection, staging or CAS root wa
 
 ## Next recovery order
 
-1. Verify the entire checkpoint chain in an authorized isolated scratch environment using the pinned recovery contract; account for every original response, staging row and CAS object, preserve unresolved request and prior missing-run gap.
+1. Complete scratch custody proof for the known checkpoint chain: DONE; preserve the unresolved request and earlier missing-run gap. Do not treat the successful recovery check as a successful original production run.
 2. Independently locate/census actual installed project and donor stores and portable export logs, not just the historical mining or documentary generation.
 3. Map documentary, candidate and governed fact identities to explicit consumers/exclusions; requalify against the stable source revision. No blanket regeneration, no production merge/activation or guard enablement before qualification.
