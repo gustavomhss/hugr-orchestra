@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "kind": "Concrete prospective Debian AR format correction and predecessor data inspection scope",
+  "status": "DOCUMENTARY_SCOPE_REQUIRES_ACTUAL_FREEZE_AND_INDEPENDENT_REVIEW_BEFORE_SOURCE",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "Frangonildo",
+  "proposedDocumentPath": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+  "problem": {
+    "originalQualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "originalRun": 47975204553,
+    "originalJob": 147170804787,
+    "originalFailure": "READER_COMMAND_FAILED in independent-data-readers; the Python reader rejected SPECIAL_ARCHIVE_ENTRY during the Debian outer container.",
+    "historicalStatus": "FAILED, unchanged; no original runtime is requalified by this correction.",
+    "newObservation": {
+      "qualification": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+      "run": 48019427405,
+      "job": 147316516333,
+      "projection": {
+        "blob": "32704b28544136da2be0a14c8bb61a096f40ec3e",
+        "bytes": 2536,
+        "sha256": "f7e67c362cab0d91ccf652045437574a15b781c5e356926e3c3ba4f72b2eb90c"
+      },
+      "outcome": "MATCHES_ZERO_TYPE_MECHANISM",
+      "assetAuthenticated": true,
+      "rawAndNativeEntries": 3,
+      "nativeFiletypes": [
+        0,
+        0,
+        0
+      ],
+      "nativeModes": [
+        420,
+        420,
+        420
+      ],
+      "rawModes": [
+        420,
+        420,
+        420
+      ],
+      "linkTargetsAbsent": true,
+      "originalGuardRejectsAllThree": true,
+      "originalBinaryEquivalence": false,
+      "productQualification": false
+    },
+    "correctionBoundary": "Interpret only the validated Debian outer AR container according to its own framing and exact native metadata. Unknown zero types in all other roles and formats continue to fail. Do not change archive bytes, native entry state, permission bits or the generic type assertion."
+  },
+  "sources": {
+    "python": {
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "bytes": 28565,
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+    },
+    "node": {
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "bytes": 90610,
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+    },
+    "configuration": {
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+    },
+    "workflow": {
+      "blob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "bytes": 146075,
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+    },
+    "publicSchema": {
+      "blob": "cf521c16b00d413252434d1a9d88cd450231975c",
+      "bytes": 12110,
+      "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+    },
+    "baseComposition": {
+      "commit": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+      "tree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+      "parents": [
+        "b9ede585364f331a5dad160b5573205d2096d677",
+        "2b277dd6974bb320f4c26d6a34a7a35435ed8950",
+        "41719f974faa72531e08caffb08496f024b1f189"
+      ],
+      "central": {
+        "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+        "bytes": 459324,
+        "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+      },
+      "status": "BARE_PREPARED_NOT_FINAL",
+      "backendReadmeGenerated": false
+    },
+    "priorScope": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "originalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "originalBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "actualDev": "41719f974faa72531e08caffb08496f024b1f189",
+    "upstream": [
+      {
+        "repository": "libarchive/libarchive",
+        "ref": "v3.7.2",
+        "path": "libarchive/archive_read_support_format_ar.c",
+        "blob": "296b7db04114fccd2bd284d27b24c35b10f059cf",
+        "bytes": 17914,
+        "sha256": "8bf43473868cf010e275620511b7c6d999fddeb8d6cdfd0022b3033504f349c4",
+        "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_read_support_format_ar.c",
+        "finding": "ar_parse_common_header sets regular-file type, then assigns raw octal mode; the later assignment can replace type bits."
+      },
+      {
+        "repository": "libarchive/libarchive",
+        "ref": "v3.7.2",
+        "path": "libarchive/archive_entry.c",
+        "blob": "ae6dc333619add944ca1c61788f57e18a53efc5b",
+        "bytes": 55372,
+        "sha256": "772c8702577814fb496fad34292aaeb21910bb677dada4f0688bf81861c2ccaa",
+        "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_entry.c",
+        "finding": "archive_entry_set_mode replaces acl.mode; archive_entry_filetype masks that same mode."
+      },
+      {
+        "url": "https://manpages.debian.org/bookworm/dpkg-dev/deb.5.en.html",
+        "finding": "Debian format uses common AR without long-name extensions, with optional trailing slash and ordered binary/control/data members."
+      }
+    ],
+    "upstreamLimit": "These sources explain the mechanism and constrain the new parser. They do not identify the historical runtime binary or substitute for the actual new run's recorded tool identities."
+  },
+  "topology": {
+    "freezeSymbol": "F_deb",
+    "freezeCommit": null,
+    "freezeTree": null,
+    "freezeParentsOnly": [
+      "da13ac4657e80ca9a08d1175f00ee639486cfca6"
+    ],
+    "qualificationSymbol": "Q_deb",
+    "qualificationCommit": null,
+    "qualificationTree": null,
+    "qualificationParentsOnly": [
+      "F_deb"
+    ],
+    "actualIdentitiesRule": "Nulls are unassigned future objects. Root creates F_deb with exact two-document scope, verifies all identities/inverses and obtains/retains independent approval before source. Only then may real F_deb commit/tree/postimage/companion identities enter CONFIG. Q/workflow identities are bound independently after bare Q creation, not guessed or embedded circularly.",
+    "freezeWriters": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "mode": "100644",
+        "status": "M",
+        "preimage": {
+          "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+          "bytes": 459324,
+          "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+        },
+        "rule": "Preserve every459324 original byte and append only the exact reviewed decision binding this proposal."
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+        "mode": "100644",
+        "status": "A",
+        "rule": "Exact reviewed proposal body; absent in composition."
+      }
+    ],
+    "qualificationWriters": [
+      {
+        "path": ".github/workflows/modular-predecessor-inspect.yml",
+        "mode": "100644",
+        "status": "A",
+        "rule": "Sole added workflow; absent at composition and F_deb. Python/Node/CONFIG remain authenticated inline materialized payloads, not extra tracked writers."
+      }
+    ],
+    "branch": "modular-predecessor-format",
+    "workflowName": "modular-predecessor-inspect",
+    "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+    "jobId": "inspect",
+    "event": "push",
+    "runner": "ubuntu-24.04",
+    "ancestry": "Composition directly includes actual dev417 as a parent. F_deb is its sole-parent documentary child. Q_deb is sole child of F_deb with a single added workflow. The complete actual parent and tree chain must be reviewed; a copied dev blob alone is insufficient.",
+    "noRefOrRun": "No branch, dispatch, ref move or rerun is authorized by documentary or source authorship. Root separately decides one run after complete source and actual Q review."
+  },
+  "configurationChanges": {
+    "original": {
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+    },
+    "serialization": "Preserve existing key order, JSON.stringify(value,null,2) plus one LF.",
+    "allowedChanges": [
+      {
+        "path": "/product",
+        "from": "35797b320201efbb64230f08e948b61a736e0a21",
+        "to": "actual reviewed F_deb commit"
+      },
+      {
+        "path": "/productTree",
+        "from": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "to": "actual reviewed F_deb tree"
+      },
+      {
+        "path": "/base",
+        "from": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+        "to": "41719f974faa72531e08caffb08496f024b1f189"
+      },
+      {
+        "path": "/freeze",
+        "from": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+        "to": "actual reviewed F_deb commit"
+      },
+      {
+        "path": "/branch",
+        "from": "modular-predecessor-recheck",
+        "to": "modular-predecessor-format"
+      },
+      {
+        "path": "/sourcePins/0",
+        "from": {
+          "path": "docs/architecture/modularity-contracts.md",
+          "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+          "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+          "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+          "bytes": 443717
+        },
+        "to": "Same central path, exact F_deb ref and exact frozen central postimage blob/bytes/SHA256."
+      },
+      {
+        "path": "/sourcePins/14",
+        "from": null,
+        "to": "Append exactly one mode-independent content pin for this companion at actual F_deb ref with exact path/blob/bytes/SHA256."
+      }
+    ],
+    "unchanged": "All other original CONFIG keys/values, the thirteen other source pins in their original order/ref/identity, both predecessor releases/source/version/tags, all twelve asset records, schema associations, tool expectations and every limit remain byte-value identical. Workflow path/job are unchanged; total source pin population becomes15.",
+    "baseGuard": "Keep Node helper byte-identical. Its ancestry guard, LIVE_BASE_CHANGED equality, expected base identity and final gate remain intact. Root must recheck actual live dev before creating the ref; if dev changed, stop this admission and review a new composition/rebinding. Do not patch, skip, alias or weaken the guard.",
+    "sourceMeaning": "F_deb is the exact source baseline of this data-only inspection. It contains the approved prepared composition and two new scope docs. It is not a claim that the final product or final source gates are complete."
+  },
+  "pythonAllowedRegions": [
+    {
+      "region": "library() ctypes specs",
+      "change": "Add only the exact archive_format binding returning ctypes.c_int with one ctypes.c_void_p argument; keep existing library path/version/support/tool identity rules unchanged."
+    },
+    {
+      "region": "New bounded raw Debian AR framing function before Archive",
+      "change": "Read only the existing admitted private input file as data. No new assets, output files, temporary files, subprocesses or execution."
+    },
+    {
+      "region": "Archive.__init__",
+      "change": "Accept one explicit optional authenticated raw-header context produced by the new parser. The default remains absent; the context is passed only for role debian-outer by inspect_archive."
+    },
+    {
+      "region": "Archive.headers",
+      "change": "Track at most three raw-context ordinals, compare current native fields against that same context in each pass, enforce exact GNU AR format, and interpret native type0 only after all scoped raw/native checks pass. Preserve the existing generic mapping, hardlink behavior outside this context, SPECIAL_ARCHIVE_ENTRY assertion, safe_name validation, sizes, permission projection and all other entry behavior. The existing native size retrieval may move earlier but must remain one retrieval per entry."
+    },
+    {
+      "region": "inspect_archive",
+      "change": "After original ordinary()/role validation and before any native scan/extraction, prepare the complete raw context only for role debian-outer. Pass the identical validated context to the two existing Archive instances. Preserve both passes, entire inventory validation, same two private tar extractions, content measurements, version/package/schema checks and no-execution policy."
+    }
+  ],
+  "rawContainerProfile": {
+    "scope": "Only role debian-outer in the existing archive operation. All other operations/roles use the previous Archive behavior and never receive a raw-context capability.",
+    "file": "Existing ordinary() admitted private asset; open read-only with no symlink following, require an ordinary file and bounded size, and keep the same opened file identity/type/size before and after framing. Private filesystem identities are neither published nor newly hashed.",
+    "bytesMaximum": 191,
+    "readArithmetic": "8 magic bytes + exactly3 headers of60 bytes + at most3 one-byte padding checks; seeking over data is allowed. No payload read, extraction, whole new hash or decompression is added.",
+    "structure": "Exact !<arch> plus LF magic; exactly three common60-byte headers; each ends with backtick+LF; strict ASCII names/numeric fields; valid in-file ranges and bounded sizes; even member alignment with LF padding when required; exact final offset equals file size after third member. No trailing member/data, long-name extension, GNU name table, symbol table, thin archive or compression wrapper is accepted.",
+    "names": "Allow only common short names with optional single trailing slash and space padding; retain normalized flat name. Required order is debian-binary, one control.tar.(gz|xz|zst|bz2), one data.tar.(gz|xz|zst|bz2), preserving the existing compression-name set without adding formats. No duplicates, path component, slash other than the single suffix, traversal or control character.",
+    "numericFields": "Validate fixed-width date/uid/gid/size decimal and mode octal field grammar before converting. Mode may contain only permission bits with absent type, or explicit regular-file type plus permission bits; other type or unknown bits fail. Size is within the unchanged MAX_FILE and in-file bounds; aggregate constraints remain the original validate_inventory limits.",
+    "rawContext": "A private bounded ordered tuple of three descriptors containing only normalized raw member name, original parsed mode and declared size. Do not add public data or persist another file.",
+    "identity": "The context is used by both original native passes; each native entry must match its raw ordinal, full normalized raw name, full mode and size. Native hardlink and symlink targets must both be absent, and archive_format(handle) must equal AR_GNU (0x70001). Filetype must equal stat.S_IFMT(native mode). EOF is valid only after exactly three matching entries.",
+    "zeroTypeDecision": "Only this validated debian-outer GNU-AR context may classify filetype0 as file, and only when raw/native full modes are equal, have no filetype bits and contain only permission bits. The original generic need(kind is not None, SPECIAL_ARCHIVE_ENTRY) remains. No native setter, byte rewrite, chmod, type-bit insertion, pretend native S_IFREG or generic fallback is allowed.",
+    "explicitRegularDecision": "An explicit regular raw/native type retains the existing generic file classification after the same raw/native concordance. The correction does not accept a mismatch between raw mode and native mode. Different library behavior fails this strict frozen profile instead of being silently normalized.",
+    "firstFailure": "Raw handle close runs in a finally path. A validation/read failure remains the original active exception if close also fails; the close failure is recorded as a separate finite cleanup code using the existing CLEANUP_FAILURES mechanism. A close failure alone must fail. Never replace a primary with later cleanup or continue after rejected framing.",
+    "codes": "New failures use only fixed uppercase ASCII InspectionError codes under a DEBIAN_AR_ prefix. Existing outer normalization and Node failure handling remain unchanged. No source/exception/path/body fragment is emitted as a diagnostic code."
+  },
+  "preservation": {
+    "node": "All90610 bytes of Node helper remain exact; no source change or inverse splice is authorized.",
+    "python": "Every byte outside the five explicit regions remains exact, including caps, safe_name, validate_inventory, Measurement, links, ASAR/ELF/RPM/AppImage handling, self_check and dispatcher except the specified function call signature sites. No new test function or synthetic archive suite is authorized.",
+    "controlledMeaning": "The real successful raw/native header diagnostic is mechanism evidence. Source review must prove negative branches remain rejected. The next real full predecessor inspection is the runtime verification; neither static checks nor a constructed fixture replaces it.",
+    "assetExecution": false,
+    "additionalAssetAcquisition": false,
+    "additionalExtraction": false,
+    "sourceWrite": false,
+    "archiveMutation": false,
+    "full90BRatification": false,
+    "historicalFailures": "Both earlier predecessor failures and the Joint diagnostic failure remain immutable; no receipt is amended into PASS."
+  },
+  "workflowAndTransport": {
+    "original": {
+      "blob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "bytes": 146075,
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+    },
+    "allowed": "Rebind only push branch, three payload contents/chunk distribution as required by changed Python and CONFIG (Node exact), and corresponding verifier hashes. Keep checkout/setup/system reader installation/main/cleanup/artifact/gate scaffolding and all actions/flags/conditions/env/permissions/job limit unchanged. Same workflow name/path/job, temp-prefix, original run/attempt ownership, private-root, primary artifact and closed transport schema/limits.",
+    "literalCaps": "Every payload step run.length must be at most15000 JavaScript characters as required by unchanged bindHelpers; every complete run literal must also be strictly below17000 UTF8 bytes. Total materializer count remains3..32 and at least one ordered contiguous part for each inspect.mjs/archive-data.py/config.json. All delimiters/suffixes/full reassembly identities must be reviewed.",
+    "setup": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 with github.sha, fetch-depth0 and persist-credentials:false; actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 Node24.15.0; unchanged native Linux readers/version checks/install flags.",
+    "publicSchema": "Keep cf521c16... schema body unchanged except implementation.workflowBlob and implementation.qualification rebound to actual new Q/workflow after bare source creation. Keep implementation.nodeBlob and all projection logic/limits/order identical. This schema is evidence metadata, not an extra Q writer. Never combine a new workflow identity with historical Q734.",
+    "rawLogs": "Only authenticated bounded existing public protocol is retained. No entire job log or private stdout/stderr is stored, hashed or printed.",
+    "noSourceAuthorityFromTransport": "A complete footer or uploaded artifact does not substitute for source/run/outcome/cleanup verification."
+  },
+  "budgets": {
+    "originalConfigurationLimits": {
+      "jobMs": 1200000,
+      "metadataMs": 30000,
+      "acquisitionMs": 720000,
+      "readersMs": 300000,
+      "readerMs": 60000,
+      "metadataBytes": 2097152,
+      "assetBytes": 536870912,
+      "readerOutputBytes": 33554432,
+      "readerStderrBytes": 262144,
+      "evidenceBytes": 134217728,
+      "journeyRetries": 0
+    },
+    "jobMinutes": 20,
+    "allUnchanged": true,
+    "rawReaderCharge": "All added file opening, fstat, at-most191 byte reads, parsing, comparison and close are inside the existing reader command, its original60-second limit and aggregate300-second readers budget. No extra command, retry, sleep, timeout reset, setup ceiling or finalizer budget is added.",
+    "collector": "Metadata30s, acquisition720s, readers300s and original job1200s remain exact. The Node command/process/output/deadline and cleanup mechanisms are byte-identical, not replaced by a new timer claim."
+  },
+  "inverses": {
+    "python": "Retain exact old/new spans with complete whole-file forward and reverse proof recovering Python blob00ebff3255ed1926fe0cdaa4b1ab2a020f738990,28565B and originalSHA. No source evaluation outside LinuxActions is permitted for proof.",
+    "node": "Identity inverse to all90610 original bytes.",
+    "config": "Exact seven allowed JSON-pointer changes, preserving all other values and original ordering; inverse removes only appended sourcePins[14] and restores prior six values/records to exact10848-byte original.",
+    "workflow": "Whole-source reversible template/payload/hash/branch edits recover exact146075 original bytes; reassemble all payload parts independently; verify literals and both character/UTF8 caps.",
+    "schema": "Exactly two implementation identity values rebound after Q; inverse recovers complete12110-byte prior schema.",
+    "freeze": "F_deb-to-composition removes exact companion and exact central append, rehashing every affected tree to a8499b6a90a1bb595d5670e29b6906e1c0e90078.",
+    "qualification": "Q_deb-to-F_deb removes only the one workflow, with full tree inverse. Root verifies actual ordered parent vectors and exact objects independently."
+  },
+  "requiredGates": [
+    "Actual prepared composition independently reviewed and retained; all executable source components already frozen/reviewed.",
+    "Actual F_deb two-doc freeze independently reviewed and retained before authoring Python, CONFIG or workflow.",
+    "Complete Python/Node/CONFIG/workflow/schema source identities, all literal caps and whole-file/tree inverses reviewed by root and independent peer.",
+    "Actual bare Q single-parent/single-workflow tree admitted; recheck live dev417 and working source ref; no new human/protected approval inferred.",
+    "Root may then authorize one LinuxActions push run; independently bind actual repository/run/job/attempt/head/workflow and inspect bounded closed protocol.",
+    "A real success requires all original12 asset identities, schema/CLI/Debian/RPM/AppImage sections and original source/cleanup/gate checks. No weakened check or skipped format, package execution, lifecycle ratification or final product qualification follows."
+  ],
+  "performed": {
+    "executableAuthorship": false,
+    "sourceExecution": false,
+    "hostAccess": false,
+    "refCreated": false,
+    "runCreated": false
+  }
+}
