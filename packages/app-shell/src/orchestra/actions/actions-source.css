@@ -21,7 +21,7 @@
 .actions-page .detail-source .source-toolbar label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--actions-dim); min-inline-size: 0; max-inline-size: 100%; flex: 1 1 160px;
   line-height: 1.5;
 }
-.actions-page .detail-source .source-toolbar label > span { min-inline-size: 0; overflow-wrap: anywhere; flex: none;
+.actions-page .detail-source .source-toolbar label > span { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; flex: 0 1 auto;
   font-weight: 500;
 }
 .actions-page .detail-source .source-toolbar input { flex: 1 1 160px; inline-size: min(160px, 100%); min-inline-size: 0; max-inline-size: 100%; block-size: 34px; color: var(--actions-strong); font-family: var(--mx-mono, monospace);
@@ -40,7 +40,7 @@
 .actions-page .detail-source .source-toolbar > span > bdi { min-inline-size: 0; font-family: var(--mx-mono, monospace); overflow-wrap: anywhere;
   line-height: 1.5;
 }
-.actions-page .detail-source .source-toolbar > div { justify-content: flex-end; }
+.actions-page .detail-source .source-toolbar > div { min-inline-size: 0; max-inline-size: 100%; flex-wrap: wrap; justify-content: flex-end; }
 .actions-page .detail-source .source-editor:focus-visible { outline-offset: -2px; }
 .actions-page .detail-source .source-footer .wf-kv { margin-block: 12px; }
 .actions-page .detail-source .source-footer > p + p { margin-block-start: 8px; }
