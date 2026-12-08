@@ -1,0 +1,240 @@
+name: Atlas Genesis package lineage recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-package-lineage.yml
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Trace exact package and candidate lineage
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --prune --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          OUT="$RUNNER_TEMP/atlas-genesis-package-lineage"
+          mkdir -p "$OUT"
+          export OUT
+          python3 - <<'PY'
+          from __future__ import annotations
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          from collections import defaultdict
+
+          out = pathlib.Path(os.environ["OUT"])
+          commits = {
+              "source_pin": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+              "s2_donor": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+              "s4_donor": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+              "s5_donor": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+              "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+              "sealed_final": "b50bc2e9c1874157e7e44d88a72e6c60888bb437",
+              "landed_final": "4e56212ab38f875baa59a628cceccc870bdf85c4",
+              "proof_snapshot": "f4ee28a6f9dbcd7e303a02091baa19e18ff78c27",
+          }
+          targets = {
+              "S2.donor": "e59490a968311b5ec8dbc4236e9b5f54d013b8f738ca9808f8daa667c001ff10",
+              "S2.base": "b04c339213375eca7dc898045bbd7a038b2678a610ddb176ecb9a0bff36d619c",
+              "S2.final": "6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55",
+              "S2.manifest": "fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c",
+              "S4.donor": "b31a6c40e444dff85d15e7b49aabb96107df26ec3ff224ac36756c672cc4da6a",
+              "S4.base": "910f21060910cbc2889eea06fd5191d273eb68e32114fd9c995c5dc36fa0b096",
+              "S4.final": "610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661",
+              "S4.manifest": "db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b",
+              "S5.donor": "42079a1e656b90dc0882f0b603d8dcbb5c4da9ec4bf716ab3c4630eaffcdec9e",
+              "S5.base": "ed5cdd21217c1dc489462efe2a0b265d80edc9c1e290c32986fee7845c8a6353",
+              "S5.final": "ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578",
+              "S5.manifest": "41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921",
+              "generation": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf",
+          }
+          recipe_paths = [
+              "file:script/genesis-root-membership/verified-parity.json",
+              "file:script/genesis-root-membership/s2-verified-parity.json",
+              "file:script/genesis-root-membership/s4-verified-parity.json",
+              "file:script/genesis-root-membership/s5-verified-parity.json",
+          ]
+          scopes = ["orchestra.interfaces", "atlas-continuity-rag-genesis", "s5-isolated-20261129"]
+          roots = [
+              "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh",
+              "modules/atlas/scripts",
+              "modules/atlas/packages/adapter-io",
+              "script/genesis-root-membership",
+              ".github/workflows",
+          ]
+          text_suffixes = {".json", ".jsonl", ".md", ".txt", ".ts", ".js", ".mjs", ".py", ".yml", ".yaml", ".b64"}
+          command_re = re.compile(r"(?:genesis-native|prepareNativePackage|publishNativePackage|root-activation|apply-member-bindings|generation-(?:stage|activate|read)|native-package|verified-parity)", re.I)
+          package_schema_re = re.compile(r"genesis-(?:native-)?(?:package|prepared)|native-package", re.I)
+
+          def run(args: list[str], *, check: bool = True, text: bool = True):
+              return subprocess.run(args, check=check, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=text).stdout
+
+          for commit in commits.values():
+              subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], check=True)
+
+          def list_paths(commit: str) -> list[str]:
+              raw = run(["git", "ls-tree", "-r", "--name-only", commit])
+              return [line for line in raw.splitlines() if line]
+
+          def blob_size(commit: str, path: str) -> int:
+              raw = run(["git", "cat-file", "-s", f"{commit}:{path}"])
+              return int(raw.strip())
+
+          def blob_bytes(commit: str, path: str) -> bytes:
+              return subprocess.run(["git", "show", f"{commit}:{path}"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+
+          records = []
+          package_like = []
+          all_paths = {}
+          for label, commit in commits.items():
+              paths = list_paths(commit)
+              all_paths[label] = paths
+              selected = [p for p in paths if any(p == root or p.startswith(root + "/") for root in roots)]
+              for path in selected:
+                  suffix = pathlib.PurePosixPath(path).suffix.lower()
+                  if suffix not in text_suffixes:
+                      continue
+                  try:
+                      size = blob_size(commit, path)
+                  except Exception:
+                      continue
+                  if size > 8_000_000:
+                      continue
+                  try:
+                      raw = blob_bytes(commit, path)
+                      text = raw.decode("utf-8")
+                  except Exception:
+                      continue
+                  matched_targets = [name for name, value in targets.items() if value in text]
+                  matched_recipes = [value for value in recipe_paths if value in text]
+                  matched_scopes = [value for value in scopes if value in text]
+                  command_lines = []
+                  for number, line in enumerate(text.splitlines(), 1):
+                      if command_re.search(line):
+                          command_lines.append({"line": number, "text": line[:4000]})
+                  parsed = None
+                  if suffix == ".json":
+                      try:
+                          parsed = json.loads(text)
+                      except Exception:
+                          pass
+                  schema = parsed.get("schema") if isinstance(parsed, dict) else None
+                  looks_package = False
+                  reasons = []
+                  if isinstance(schema, str) and package_schema_re.search(schema):
+                      looks_package = True; reasons.append("schema")
+                  if isinstance(parsed, dict) and isinstance(parsed.get("artifacts"), list) and isinstance(parsed.get("scope"), str):
+                      looks_package = True; reasons.append("scope+artifacts")
+                  if isinstance(parsed, dict) and {"source_revision", "scope", "entries"}.issubset(parsed):
+                      looks_package = True; reasons.append("prepared-candidate-shape")
+                  if matched_targets or matched_recipes or command_lines or looks_package:
+                      record = {
+                          "commit_label": label,
+                          "commit": commit,
+                          "path": path,
+                          "bytes": size,
+                          "schema": schema,
+                          "matched_targets": matched_targets,
+                          "matched_recipes": matched_recipes,
+                          "matched_scopes": matched_scopes,
+                          "command_lines": command_lines[:100],
+                          "top_level_keys": sorted(parsed) if isinstance(parsed, dict) else [],
+                          "package_like": looks_package,
+                          "package_reasons": reasons,
+                      }
+                      records.append(record)
+                      if looks_package:
+                          package_like.append(record)
+
+          histories = {}
+          for name, value in targets.items():
+              proc = subprocess.run(
+                  ["git", "log", "--all", "--reverse", "--format=%H%x09%cI%x09%s", "-S" + value, "--"],
+                  check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+              )
+              histories[name] = [line for line in proc.stdout.splitlines() if line]
+
+          path_histories = {}
+          path_patterns = [
+              "*native-package.json", "*prepared*.json", "*approval.json",
+              "*root-activation*.ts", "*apply-member-bindings.py", "*verified-parity.json",
+          ]
+          for pattern in path_patterns:
+              proc = subprocess.run(
+                  ["git", "log", "--all", "--reverse", "--format=COMMIT\t%H\t%cI\t%s", "--name-status", "--", pattern],
+                  check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+              )
+              path_histories[pattern] = proc.stdout.splitlines()
+
+          final_commit = commits["sealed_final"]
+          parent = run(["git", "rev-parse", final_commit + "^"]).strip()
+          final_diff = run(["git", "diff", "--name-status", parent, final_commit]).splitlines()
+          final_stat = run(["git", "diff", "--stat", parent, final_commit]).splitlines()
+
+          report = {
+              "schema": "atlas-genesis-package-lineage/v1",
+              "commits": commits,
+              "targets": targets,
+              "records": records,
+              "package_like": package_like,
+              "identity_histories": histories,
+              "path_histories": path_histories,
+              "sealed_final_parent": parent,
+              "sealed_final_diff": final_diff,
+              "sealed_final_stat": final_stat,
+              "path_counts": {label: len(paths) for label, paths in all_paths.items()},
+          }
+          (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+
+          lines = [
+              "# Atlas Genesis package lineage", "",
+              f"- Matching files: {len(records)}",
+              f"- Package-like JSON files: {len(package_like)}",
+              f"- Final sealing commit: `{final_commit}`",
+              f"- Final sealing parent: `{parent}`", "",
+              "## Package-like files", "",
+          ]
+          for item in package_like:
+              lines.append(f"- `{item['commit_label']}:{item['path']}` — {', '.join(item['package_reasons'])}; schema `{item['schema']}`")
+          lines += ["", "## Files containing final/base/donor identities", ""]
+          for item in records:
+              if item["matched_targets"] or item["matched_recipes"]:
+                  labels = item["matched_targets"] + item["matched_recipes"]
+                  lines.append(f"- `{item['commit_label']}:{item['path']}` — {', '.join(labels)}")
+          lines += ["", "## Candidate introduction histories", ""]
+          for name, rows in histories.items():
+              lines.append(f"### {name}")
+              lines.extend(f"- `{row}`" for row in rows[:30])
+              lines.append("")
+          lines += ["## Final seal diff", ""]
+          lines.extend(f"- `{row}`" for row in final_diff)
+          (out / "report.md").write_text("\n".join(lines) + "\n")
+          print(json.dumps({
+              "matching_files": len(records),
+              "package_like": len(package_like),
+              "sealed_final_parent": parent,
+              "sealed_final_changed_files": len(final_diff),
+          }, sort_keys=True))
+          for item in package_like:
+              print("PACKAGE", item["commit_label"], item["path"], item["schema"], ",".join(item["package_reasons"]))
+          PY
+          cat "$OUT/report.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-genesis-package-lineage
+          path: ${{ runner.temp }}/atlas-genesis-package-lineage
+          if-no-files-found: error
+          retention-days: 30
