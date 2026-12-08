@@ -23,12 +23,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  min-inline-size: 0;
 }
 .skills-source-filters {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
+  min-inline-size: 0;
 }
 .skills-source-filter {
   display: inline-flex;
@@ -56,6 +58,7 @@
   border-color: var(--mx-line);
   background: var(--mx-soft);
   color: var(--mx-strong);
+  font-weight: 600;
 }
 .skills-source-filter:active:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-pressed);
@@ -74,6 +77,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
   font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .skills-source-count {
   flex: none;
@@ -104,6 +109,7 @@
   padding-block-start: 6px;
   overflow-wrap: anywhere;
   line-height: 1.5;
+  font-family: var(--mx-emphasis);
 }
 .orchestra-skills-grid .skills-card > p {
   margin: 0;
@@ -202,6 +208,7 @@
 }
 .orchestra-skills-dialog .mx-field textarea {
   max-block-size: 50dvh;
+  scrollbar-width: thin;
 }
 .orchestra-skills-dialog .mx-field input:read-only,
 .orchestra-skills-dialog .mx-field textarea:read-only {
@@ -217,10 +224,11 @@
 .skills-reader-label {
   overflow-wrap: anywhere;
   color: var(--mx-dim);
-  font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+  font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-emphasis);
 }
 .skills-reader-body {
   min-block-size: 0;
+  min-inline-size: 0;
 }
 .skills-reader-summary {
   margin: 0 0 20px;
@@ -228,6 +236,7 @@
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.65;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 .skills-reader-content {
   min-inline-size: 0;
@@ -246,6 +255,8 @@
   color: var(--mx-strong);
   font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-xl);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .orchestra-skills-dialog .skills-reader-content [data-component="markdown"] :is(h3, h4, h5, h6) {
   font-size: var(--orchestra-font-size-lg);
