@@ -4,8 +4,7 @@ export { ConfigAgentFile } from "./config/agent-file"
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"
 import { createHash } from "node:crypto"
-import { stat } from "node:fs/promises"
-import { type ParseError, applyEdits, modify, parse, printParseErrorCode } from "jsonc-parser"
+import { type ParseError, applyEdits, modify, parse, printParseErrorCode, visit } from "jsonc-parser"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { Permission } from "@orchestra/schema/permission"
 import { FSUtil } from "./fs-util"
@@ -159,16 +158,21 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/Config") {}
 
-export const readDocument = Effect.fn("Config.readDocument")(function* (filepath: string) {
+const readConfigText = Effect.fnUntraced(function* (filepath: string) {
   const fs = yield* FSUtil.Service
+  return yield* fs.readFileStringSafe(filepath)
+    .pipe(Effect.mapError(() => new InvalidError({ path: filepath, message: `Could not read ${filepath}` })))
+})
+
+export const readDocument = Effect.fn("Config.readDocument")(function* (filepath: string) {
+  return yield* decodeDocument(filepath, yield* readConfigText(filepath))
+})
+
+const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: string | undefined) {
+  if (!text) return
   const decodeOptions = { errors: "all", onExcessProperty: "ignore", propertyOrder: "original" } as const
   const decodeInfo = Schema.decodeUnknownEffect(Info, decodeOptions)
   const decodeOldInfo = Schema.decodeUnknownEffect(ConfigUpgradeSource.Info, decodeOptions)
-
-  const text = yield* fs
-    .readFileStringSafe(filepath)
-    .pipe(Effect.mapError(() => new InvalidError({ path: filepath, message: `Could not read ${filepath}` })))
-  if (!text) return
 
   const errors: ParseError[] = []
   const input: unknown = parse(text, errors, { allowTrailingComma: true })
@@ -178,19 +182,48 @@ export const readDocument = Effect.fn("Config.readDocument")(function* (filepath
       message: `${filepath}: ${errors.map((error) => `${printParseErrorCode(error.error)} at offset ${error.offset}`).join(", ")}`,
     })
 
+  const objects: Set<string>[] = []
+  const duplicates: number[] = []
+  visit(text, {
+    onObjectBegin: () => { objects.push(new Set()) },
+    onObjectProperty: (key, offset) => {
+      const keys = objects[objects.length - 1]!
+      if (keys.has(key)) duplicates.push(offset)
+      keys.add(key)
+    },
+    onObjectEnd: () => { objects.pop() },
+  }, { allowTrailingComma: true })
+  if (duplicates.length) return yield* new InvalidError({
+    path: filepath, message: `${filepath}: duplicate configuration properties at offsets ${duplicates.join(", ")}`,
+  })
+
+  // Retired sharing settings are not effective access controls. Preserve compatibility without logging values.
+  const retired = ["share", "enterprise"].filter((key) =>
+    typeof input === "object" && input !== null && Object.hasOwn(input, key))
+  if (retired.length) yield* Effect.logWarning("Retired configuration properties have no effect", { path: filepath, properties: retired })
+  const currentInput = retired.length && typeof input === "object" && input !== null
+    ? Object.fromEntries(Object.entries(input).filter(([key]) => !retired.includes(key)))
+    : input
+  const legacy = ConfigUpgrade.needsUpgrade(input)
+  const strictOptions = { ...decodeOptions, onExcessProperty: "error" } as const
   const info = yield* (
-    ConfigUpgrade.needsUpgrade(input)
+    legacy
       ? decodeOldInfo(input).pipe(
           Effect.map(ConfigUpgrade.migrate),
           // Settings write current `permissions` into a file that may still hold old keys; the old-format decode drops them.
-          Effect.map((info) => {
-            const rules = [...(info.permissions ?? []), ...settings(text).permissions]
-            return { ...info, permissions: rules.length ? rules : undefined }
-          }),
-          Effect.flatMap(decodeInfo),
+          Effect.flatMap((info) => Effect.gen(function* () {
+            const current = typeof input === "object" && input !== null && "permissions" in input
+              ? yield* Schema.decodeUnknownEffect(Permission.Ruleset, strictOptions)(input.permissions) : []
+            const rules = [...(info.permissions ?? []), ...current]
+            return yield* decodeInfo({ ...info, permissions: rules.length ? rules : undefined })
+          })),
         )
-      : decodeInfo(input)
+      : decodeInfo(currentInput)
   ).pipe(Effect.mapError((error) => new InvalidError({ path: filepath, message: `${filepath}: ${error.message}` })))
+  if (!legacy && Option.isNone(yield* Schema.decodeUnknownEffect(Info, strictOptions)(currentInput).pipe(Effect.option)))
+    return yield* new InvalidError({
+      path: filepath, message: `${filepath}: unrecognized configuration property; validate against the current configuration schema`,
+    })
   const remote = info.instructions?.find((entry) => /^[a-z][a-z0-9+.-]*:\/\//i.test(entry))
   if (remote !== undefined)
     return yield* new InvalidError({
@@ -214,16 +247,28 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
     const names = ["orchestra.json", "orchestra.jsonc"]
     const loadFile = (filepath: string) => readDocument(filepath).pipe(Effect.provideService(FSUtil.Service, fs))
 
+    const globalDirectory = AbsolutePath.make(global.config)
     const loadDirectory = Effect.fnUntraced(function* (directory: AbsolutePath) {
-      return [
-        ...(yield* Effect.forEach(names, (file) => loadFile(path.join(directory, file))).pipe(
-          Effect.map((configs) => configs.filter((config): config is Document => config !== undefined)),
-        )),
+      const documents = yield* Effect.forEach(names, (name) => {
+        const file = path.join(directory, name)
+        return readConfigText(file).pipe(Effect.provideService(FSUtil.Service, fs), Effect.map((text) => ({ file, text })))
+      })
+      // Cache the digest of the exact bytes to be decoded, never file metadata.
+      const signature = directory === globalDirectory
+        ? createHash("sha256").update(JSON.stringify(documents)).digest("hex")
+        : undefined
+      const cached = signature === undefined ? undefined : directoryCache.get(directory)
+      if (cached && cached.signature === signature) return cached.value
+      const configs = [
+        ...(yield* Effect.forEach(documents, (document) => decodeDocument(document.file, document.text))).filter(
+          (config): config is Document => config !== undefined,
+        ),
         new Directory({ type: "directory", path: directory }),
       ]
+      if (signature !== undefined) directoryCache.set(directory, { signature, value: configs })
+      return configs
     })
 
-    const globalDirectory = AbsolutePath.make(global.config)
     const locationIsGlobal = path.resolve(location.directory) === path.resolve(global.config)
     // Read configuration once when this location opens. Later calls reuse these
     // values until the location is reopened.
@@ -273,19 +318,7 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
         // Global documents are read again so a settings write (`updateGlobal`) reaches the next agent or catalog
         // reload without reopening the location; project documents keep the snapshot taken at open.
         // Policies reload with them, so a disabled provider leaves the catalog on its next reload.
-        const signature = yield* Effect.promise(() =>
-          Promise.all(
-            names.map((name) =>
-              stat(path.join(globalDirectory, name)).then(
-                (info) => `${name}\0${info.mtimeMs}\0${info.size}`,
-                () => `${name}\0missing`,
-              ),
-            ),
-          ).then((parts) => parts.join("|")),
-        )
-        const cached = directoryCache.get(globalDirectory)
-        const globals = cached?.signature === signature ? cached.value : yield* loadDirectory(globalDirectory).pipe(Effect.orDie)
-        if (cached?.signature !== signature) directoryCache.set(globalDirectory, { signature, value: globals })
+        const globals = yield* loadDirectory(globalDirectory).pipe(Effect.orDie)
         const configs = [...globals, ...direct, ...supplementary.slice(1).flat()]
         yield* loadPolicies(configs)
         return configs
