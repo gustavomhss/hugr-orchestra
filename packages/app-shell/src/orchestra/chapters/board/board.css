@@ -7,6 +7,7 @@
   flex: 1;
   flex-direction: column;
   min-block-size: 0;
+  min-inline-size: 0;
   container-type: inline-size;
   /* Keep the drawer and notices in the chapter frame while the board scrolls underneath. */
   contain: layout;
@@ -116,6 +117,7 @@
 
 .board-eyebrow {
   margin-block-end: 8px;
+  overflow-wrap: anywhere;
   color: var(--orchestra-muted);
   font-family: var(--mx-emphasis);
   font-size: var(--orchestra-font-size-xs);
@@ -138,6 +140,9 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-block-start: 9px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-md);
 }
@@ -145,6 +150,7 @@
 .board-dot {
   inline-size: 3px;
   block-size: 3px;
+  flex: none;
   border-radius: var(--orchestra-radius-full);
   background: var(--orchestra-faint);
 }
@@ -216,6 +222,7 @@
 .board-ask {
   display: grid;
   align-content: start;
+  min-inline-size: 0;
   gap: 12px;
   padding: 18px 20px;
   border-radius: var(--orchestra-radius-lg);
@@ -230,7 +237,8 @@
   margin: 0;
   color: var(--orchestra-body);
   font-size: var(--orchestra-font-size-md);
-  line-height: 1.55;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .board-metric {
@@ -290,6 +298,7 @@
 .board-legend i {
   inline-size: 8px;
   block-size: 8px;
+  flex: none;
   border-radius: var(--orchestra-radius-full);
 }
 
@@ -321,7 +330,10 @@
 
 .board-ask-kicker {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 4px 8px;
   color: var(--orchestra-warm);
   font-size: var(--orchestra-font-size-xs);
   font-weight: 600;
@@ -377,7 +389,7 @@
 /* Projects list */
 .board-projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -431,6 +443,8 @@
   border-radius: var(--orchestra-radius-sm);
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-2xs)/16px var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+  flex: none;
   text-align: center;
 }
 
@@ -535,8 +549,8 @@
 }
 
 /* Hover firms the rim and deepens the drop; nothing moves. */
-.board-card:hover,
-.board-project:hover,
+.board-card:hover:where(:not(:disabled, [aria-disabled="true"])),
+.board-project:hover:where(:not(:disabled, [aria-disabled="true"])),
 .board-open {
   border-color: var(--mx-rim);
   box-shadow: var(--mx-highlight), var(--mx-pop-shadow);
@@ -692,7 +706,7 @@
   padding: 9px 11px;
 }
 
-.board-row:hover,
+.board-row:hover:where(:not(:disabled, [aria-disabled="true"])),
 .board-row.board-open {
   border-color: var(--mx-rim);
   box-shadow: var(--mx-highlight), var(--mx-pop-shadow);
