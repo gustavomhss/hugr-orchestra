@@ -17,7 +17,11 @@ import "../kit.css"
 import "../../relay/relay.css"
 import "./atlas.css"
 import { AtlasAPIError, createAtlasAPI } from "./atlas-api"
-import { AtlasContext, type AtlasContextValue } from "./atlas-context"
+import {
+  AtlasContext,
+  type AtlasContextValue,
+  type AtlasGenesisKnowledgeState,
+} from "./atlas-context"
 import { createAtlasController } from "./atlas-controller"
 import { createAtlasModel } from "./atlas-model"
 import { AtlasKeys, AtlasPalette, AtlasShortcuts } from "./atlas-palette"
@@ -71,17 +75,26 @@ export default function AtlasPage(props: ChapterPageProps) {
   onCleanup(() => genesisRead.current?.abort())
   // Genesis verifies its own corpus. A failed project projection must not prevent that independent read.
   // ChapterRoute remounts this page when server/directory changes; cleanup aborts the preceding owner's read.
-  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(async () => {
+  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource<AtlasGenesisKnowledgeState>(async () => {
     genesisRead.current?.abort()
     const request = new AbortController()
     genesisRead.current = request
     try {
       return await transport.genesisKnowledge(request.signal)
     } catch (error) {
-      if (request.signal.aborted || (error instanceof AtlasAPIError && error.reason === "unsupported"))
-        return { kind: "not-configured" } as const
+      if (request.signal.aborted) return { kind: "not-configured" } as const
+      if (error instanceof AtlasAPIError && error.reason === "unsupported") {
+        return { kind: "unsupported" } as const
+      }
       console.error("Genesis knowledge could not be verified", error)
-      return { kind: "unavailable" } as const
+      return {
+        kind: "unavailable",
+        message: formatServerError(
+          error,
+          language.t,
+          language.t("orchestra.atlas.genesis.knowledge.unavailable"),
+        ),
+      } as const
     }
   })
   onCleanup(() => controller.dispose())

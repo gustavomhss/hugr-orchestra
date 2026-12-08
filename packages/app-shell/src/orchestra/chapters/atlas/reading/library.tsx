@@ -16,6 +16,10 @@ export function AtlasReadingLibrary() {
   const nav = useReadingNavigation()
   const result = () =>
     atlas.genesisKnowledge.loading || atlas.genesisKnowledge.error ? undefined : atlas.genesisKnowledge()
+  const unavailable = () => {
+    const value = result()
+    return value?.kind === "unavailable" ? value : undefined
+  }
   const active = () => {
     const value = result()
     return value?.kind === "knowledge" ? value : undefined
@@ -47,6 +51,24 @@ export function AtlasReadingLibrary() {
                   {language.t("orchestra.atlas.v2.library.openFacts")}
                   <Icon name="arrow" />
                 </AtlasLink>
+              </Match>
+              <Match when={result()?.kind === "unsupported"}>
+                <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unsupported")}</p>
+                <p>{language.t("orchestra.atlas.genesis.knowledge.unsupportedHint")}</p>
+                <AtlasLink href={investigationHref(atlas.route(), "facts")}>
+                  {language.t("orchestra.atlas.v2.library.openFacts")}
+                  <Icon name="arrow" />
+                </AtlasLink>
+              </Match>
+              <Match when={unavailable()}>
+                <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
+                <p>{unavailable()?.message}</p>
+                <p>{language.t("orchestra.atlas.genesis.knowledge.verificationBlocked")}</p>
+                <Btn
+                  label={language.t("orchestra.atlas.v2.retry")}
+                  icon="refresh"
+                  onClick={atlas.refresh}
+                />
               </Match>
             </Switch>
             <LibraryOrientation />
