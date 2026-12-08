@@ -1,0 +1,76 @@
+name: Atlas forensic custody (isolated)
+on:
+  push:
+    branches: [atlas-knowledge-forensics-custody-ci]
+    paths: [.github/workflows/atlas-forensics-custody.yml]
+permissions:
+  contents: read
+concurrency:
+  group: atlas-forensics-custody-isolated
+  cancel-in-progress: false
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+    steps:
+      - name: Checkout audit tools
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/audits/atlas-knowledge-forensics
+      - name: Checkout pinned historical native runtime
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: c9b8e54cbf2c6c2c4bb59bbda2dc878430a54085
+          path: historical-runtime
+          persist-credentials: false
+          sparse-checkout: |
+            modules/atlas
+            script/atlas-genesis
+      - name: Checkout pinned mining checkpoint tree
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: d17066d00961c523e5da4d41327168d275183e2c
+          path: mining-checkpoints
+          persist-credentials: false
+          sparse-checkout: runs/42012088507-1/production
+      - name: Checkout pinned S5 archive parts
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: b9a94e462fe89d312be6c0a60cb444e922ae9745
+          path: s5-source
+          persist-credentials: false
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129
+      - name: Create receipt directory
+        run: install -d -m 700 "$RUNNER_TEMP/atlas-custody-receipts"
+      - name: Verify S5 members and selected bodies
+        run: |
+          python3 docs/audits/atlas-knowledge-forensics/tools/verify-s5-archive.py docs/audits/atlas-knowledge-forensics s5-source "$RUNNER_TEMP/atlas-custody-receipts/s5.json"
+      - name: Setup Node
+        if: success() || failure()
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Compile historical kernel only
+        if: success() || failure()
+        working-directory: historical-runtime/modules/atlas
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/tsc -b packages/kernel
+      - name: Verify and restore original mining checkpoints in scratch directory
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d "$RUNNER_TEMP/atlas-custody.XXXXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          node docs/audits/atlas-knowledge-forensics/tools/verify-native-mining.mjs docs/audits/atlas-knowledge-forensics historical-runtime mining-checkpoints "$scratch/restore" "$RUNNER_TEMP/atlas-custody-receipts/mining.json"
+      - name: Retain sanitized custody receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-forensic-custody-receipts
+          path: ${{ runner.temp }}/atlas-custody-receipts/*.json
+          if-no-files-found: error
+          retention-days: 30
