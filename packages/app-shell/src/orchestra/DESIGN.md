@@ -375,6 +375,10 @@ badges while ordinary authority labels remain text. Activity uses quiet chips on
 Icon wells use the shared soft face and an inset hairline. Search uses one clear focus outline around the
 control; clipped evidence disclosures draw their ring inward. Preserve the existing map geometry, viewport
 breakpoints, semantic identities and action order. No decorative glows, new palette or nested glass.
+The micro-polish pass makes enabled Knowledge, Memory and Screens controls acknowledge a pointer press
+with the existing pressed overlay; persistent selection keeps its depth and remains tied to the selected
+record. Full-width task, dependency and saved-reading rows use an inward keyboard focus ring. None of
+these states changes the box dimensions or the action order.
 
 | Local tokens | Owner and concrete values | Material role |
 | --- | --- | --- |
