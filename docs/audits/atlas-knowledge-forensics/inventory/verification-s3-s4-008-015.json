@@ -1,0 +1,114 @@
+{
+  "method": "SHA-256 independently computed on UTF-8 connector bytes; three standard vectors passed; pinned manifest size and Git blob checked; custody only.",
+  "sourceInventoryBlob": "c7bf5d1c6edc5e233cfd881adad27d946310349f",
+  "range": [
+    8,
+    16
+  ],
+  "rows": [
+    {
+      "domain": "S3",
+      "key": "s3-l4-ownership",
+      "ref": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-ownership.md",
+      "expectedSha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+      "observedSha256": "a09dfcf8b6733c20b36be5228d2bd315533473983c4d20af3a9d2e60e4fc0c4b",
+      "expectedBytes": 6934,
+      "observedBytes": 6934,
+      "expectedGitBlob": "98b635f058224fec5f616d224d2b157ada1c30e7",
+      "observedGitBlob": "98b635f058224fec5f616d224d2b157ada1c30e7",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l4-maintenance",
+      "ref": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-maintenance.md",
+      "expectedSha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+      "observedSha256": "d5d7a91cfd94691f7c3221e65d87f7042f586c40d0aca9bf7868e5e34da8bb91",
+      "expectedBytes": 9724,
+      "observedBytes": 9724,
+      "expectedGitBlob": "7b63b8cda5594c77d9abc114c1d2ea6b9b3be4d5",
+      "observedGitBlob": "7b63b8cda5594c77d9abc114c1d2ea6b9b3be4d5",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S3",
+      "key": "s3-l4-operational",
+      "ref": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/bodies/l4-operational.md",
+      "expectedSha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+      "observedSha256": "704d631906d268e2e326f23d85e9bb6dc80845a8e2191ef970bab1c24a8e34c1",
+      "expectedBytes": 9757,
+      "observedBytes": 9757,
+      "expectedGitBlob": "5f2c2065d8cb652bef4b1e51aa9ca2b923198c47",
+      "observedGitBlob": "5f2c2065d8cb652bef4b1e51aa9ca2b923198c47",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:ownership-boundaries",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1a/body.md",
+      "expectedSha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c",
+      "observedSha256": "242de88e5cbb656b9752e231b2125e41733e449b19e6e887d1889830a1d5764c",
+      "expectedBytes": 17959,
+      "observedBytes": 17959,
+      "expectedGitBlob": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+      "observedGitBlob": "9a1c62e3f709832d7c45357e15e0bd5c4255c613",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:atlas-engine",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-engine.md",
+      "expectedSha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e",
+      "observedSha256": "c0d39faabe422adcfb5a6b4e67b0d105931d90661b695fbcaa7571187b4f103e",
+      "expectedBytes": 17987,
+      "observedBytes": 17987,
+      "expectedGitBlob": "43b593c9806daead7a6ed28d6cefac56d21387b7",
+      "observedGitBlob": "43b593c9806daead7a6ed28d6cefac56d21387b7",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:atlas-host-genesis",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/atlas-host-genesis.md",
+      "expectedSha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d",
+      "observedSha256": "97b3adc25e1a8754ebdbab0b27040403893e90d410df08a5c8f90520e3a0156d",
+      "expectedBytes": 17595,
+      "observedBytes": 17595,
+      "expectedGitBlob": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+      "observedGitBlob": "00d6c33271a0b92bf1fd9de86a3fdfb19fa82311",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:continuity-rag",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/continuity-rag.md",
+      "expectedSha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+      "observedSha256": "2a286b2570b9967c1e78ee14b671f333957a6a54c97427dc24feaec7ccab5b38",
+      "expectedBytes": 17429,
+      "observedBytes": 17429,
+      "expectedGitBlob": "3ad6a26291bcec638cc0ae4458ee467b889243f6",
+      "observedGitBlob": "3ad6a26291bcec638cc0ae4458ee467b889243f6",
+      "status": "EXACT"
+    },
+    {
+      "domain": "S4",
+      "key": "S4:L1:coverage-governance",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/producers/l1b/coverage-governance.md",
+      "expectedSha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381",
+      "observedSha256": "201b5cc97ba7ae5b1148b98377a174ba3d00c8f4d9d521b4fadc6c1d69a03381",
+      "expectedBytes": 17988,
+      "observedBytes": 17988,
+      "expectedGitBlob": "cc92e66bd9036d099e9b227496a0503674fd61d2",
+      "observedGitBlob": "cc92e66bd9036d099e9b227496a0503674fd61d2",
+      "status": "EXACT"
+    }
+  ]
+}
