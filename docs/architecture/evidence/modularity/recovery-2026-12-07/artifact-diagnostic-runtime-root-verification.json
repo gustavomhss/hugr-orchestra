@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "status": "CLOSED_DIAGNOSTIC_PUBLIC_PROTOCOL_AND_API_VERIFIED",
+  "run": {
+    "id": 47989807450,
+    "attempt": 1,
+    "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "branch": "modular-predecessor-diagnostic",
+    "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47989807450",
+    "workflowId": 445052168,
+    "createdAt": "2026-12-08T04:52:05Z"
+  },
+  "job": 147219050000,
+  "main": {
+    "kind": "main",
+    "status": "FINALIZER_REQUIRED",
+    "failed": false
+  },
+  "files": [
+    {
+      "path": "preflight.json",
+      "bytes": 1260,
+      "sha256": "c16d727653b083bb88c6150c3c1d3a0de074475919ebf6a6105e66f0af6d2164",
+      "blob": "97371dc89b620a2d646b7bcb6b3ed637e6f673ac",
+      "chunks": 1
+    },
+    {
+      "path": "operational.json",
+      "bytes": 34674,
+      "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+      "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca",
+      "chunks": 6
+    },
+    {
+      "path": "finalization.json",
+      "bytes": 1712,
+      "sha256": "cd3a8468e07c70a31553077f450e5dfd47723888b91453de368e5cb876318412",
+      "blob": "ade8633c7db615983011fe2c45a6c492db44399f",
+      "chunks": 1
+    }
+  ],
+  "manifest": {
+    "bytes": 1109,
+    "sha256": "364efd26f5cfca8efced2c25928ccdcbc0fdd8d51c92666cc3ce4bb8174575eb",
+    "blob": "0caf60dbd73aa35f12cbb5907813377da49c68bd"
+  },
+  "wire": {
+    "bytes": 53105,
+    "sha256": "e12602f3a1aa220041b77385536a661c66038a07ef4d33054d37de39717d47ad",
+    "blob": "53cb513a8a721c8abad04eeb247c500d7e1fe4b5"
+  },
+  "chunks": 8,
+  "totalPublicBytes": 37646,
+  "allProtocolJsonStrict": true,
+  "cleanupPassed": true,
+  "sourceVerified": true,
+  "durationSeconds": 10.291935652000006,
+  "originalFailuresPreserved": true,
+  "rawJobLogStored": false,
+  "rawJobLogHashed": false,
+  "launchAdmission": {
+    "format": 1,
+    "status": "LIVE_SOURCE_ADMISSION_PASSED_BRANCH_ABSENT",
+    "repository": "gustavomhss/hugr-orchestra",
+    "branch": "modular-predecessor-diagnostic",
+    "qualification": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+    "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "liveWorking": "35797b320201efbb64230f08e948b61a736e0a21",
+    "frozenBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "liveDev": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+    "incomingDev": {
+      "commits": [
+        "d7efbc41614978d6754c8b394696cb68d0c1fc02",
+        "01aa6d107a590a2e5deef1e7e1c81b6f824448da"
+      ],
+      "tree": "b4c9b3e2352495473ad68b42dc99b94fc528619b",
+      "files": 13,
+      "status": "OBSERVED_PENDING_SEPARATE_SOURCE_RECONCILIATION",
+      "diagnosticImpact": "This diagnostic is explicitly pinned to historical product and original artifacts. Incoming dev is preserved and will be reviewed before final source composition; it is neither overwritten nor claimed qualified by this run."
+    },
+    "sourceReviewsEvidence": "70c16fcf6d54a33b4a24530bec238ef2e455a58e",
+    "artifacts": [
+      {
+        "id": 16130855422,
+        "name": "predecessor-inspection-47975204553-1",
+        "bytes": 102619,
+        "digest": "sha256:197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+        "expired": false,
+        "run": 47975204553,
+        "head": "734891a9722d05bc49fd72183342f2cca6695f5e"
+      },
+      {
+        "id": 16131555975,
+        "name": "toolkit-product-controls-47976737119-1",
+        "bytes": 14346918,
+        "digest": "sha256:168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765",
+        "expired": false,
+        "run": 47976737119,
+        "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7"
+      }
+    ],
+    "allowedAction": "CREATE_EXACT_DIAGNOSTIC_BRANCH_ONCE",
+    "noFullProductQualification": true
+  },
+  "publicArtifact": {
+    "id": 16135673329,
+    "name": "artifact-diagnostic-47989807450-1",
+    "bytes": 7548,
+    "digest": "sha256:ee04846bcc360b6c8b7a939cd0e57d327d958a7e020ca8038923f6930e5a9dff",
+    "expired": false,
+    "run": 47989807450,
+    "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "createdAt": "2026-12-08T04:53:22Z",
+    "expiresAt": "2026-12-22T04:53:22Z"
+  },
+  "protocolWireScope": "Only closed diagnostic frames, excluding main line and all original job-log content",
+  "runtimeInterpretation": "Successful fixed-artifact diagnostic only; both original runs and all unexecuted qualification gates preserve their original status."
+}

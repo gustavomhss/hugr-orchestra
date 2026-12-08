@@ -1,0 +1,396 @@
+{
+  "format": 1,
+  "status": "OBSERVED_DIAGNOSTIC_FACTS_SOURCE_TRIAGE_REQUIRED",
+  "run": 47989807450,
+  "job": 147219050000,
+  "attempt": 1,
+  "qualification": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+  "preflight": {
+    "errorCode": "SPECIAL_ARCHIVE_ENTRY",
+    "role": "debian-outer",
+    "command": 32,
+    "originalCleanupComplete": true,
+    "interpretation": "The preserved receipt establishes the exact closed Python error code at the outer Debian reader. It does not yet identify the archive entry or prove which source correction is appropriate."
+  },
+  "operational": {
+    "archiveEntries": 36,
+    "knownPublicEntries": 36,
+    "selectedSlots": 21,
+    "present": 10,
+    "missing": [
+      "operational-summary.json",
+      "first-failure.json",
+      "reader.json",
+      "reader/toolkit-canonical-run-controls.json",
+      "b9.json",
+      "b9/summary.json",
+      "b9/candidate-canonical-gates.json",
+      "restore-b9.json",
+      "b10/cases.json",
+      "b10/restoration.json",
+      "restore-b10.json"
+    ],
+    "schemaRejections": 0,
+    "b9": {
+      "firstFailure": {
+        "messageClassification": {
+          "classification": "UNCLASSIFIED_MESSAGE_OMITTED",
+          "matches": [],
+          "messagePresent": true,
+          "rawMessageOmitted": true,
+          "sourceFrames": []
+        },
+        "phase": "candidate-physical-and-projected-graph",
+        "time": "2026-12-08T03:14:27.244Z"
+      },
+      "cases": [
+        {
+          "durationMs": 612,
+          "name": "source-admission",
+          "status": "PASS"
+        },
+        {
+          "durationMs": 8023,
+          "name": "frozen-preimage-and-composed-baseline",
+          "status": "PASS"
+        },
+        {
+          "durationMs": 38,
+          "name": "generated-source-provenance",
+          "status": "PASS"
+        },
+        {
+          "durationMs": 11135,
+          "name": "composed-baseline-boundary",
+          "status": "PASS"
+        },
+        {
+          "durationMs": 11546,
+          "name": "composed-baseline-graph",
+          "status": "PASS"
+        },
+        {
+          "durationMs": 11738,
+          "name": "real-freeze-graph",
+          "status": "PASS"
+        },
+        {
+          "durationMs": 11849,
+          "messageClassification": {
+            "classification": "UNCLASSIFIED_MESSAGE_OMITTED",
+            "matches": [],
+            "messagePresent": true,
+            "rawMessageOmitted": true,
+            "sourceFrames": []
+          },
+          "name": "candidate-physical-and-projected-graph",
+          "status": "FAIL"
+        }
+      ],
+      "restoration": {
+        "failure": [],
+        "originalCheckoutWritten": false,
+        "result": [
+          {
+            "filesVerified": 22407,
+            "label": "candidate",
+            "originalCheckout": false,
+            "restored": true
+          },
+          {
+            "filesVerified": 22407,
+            "label": "composed-baseline",
+            "originalCheckout": false,
+            "restored": true
+          },
+          {
+            "filesVerified": 22384,
+            "label": "real-freeze",
+            "originalCheckout": false,
+            "restored": true
+          },
+          {
+            "filesVerified": 22407,
+            "label": "controls",
+            "originalCheckout": false,
+            "restored": true
+          },
+          {
+            "filesVerified": 22408,
+            "label": "original checkout",
+            "restored": true,
+            "written": false
+          }
+        ],
+        "status": "RESTORED_AND_VERIFIED"
+      },
+      "interpretation": "The candidate physical/projected graph case fails after six successful cases. Message remains unclassified and no source frame is present; successful command exits alone do not establish the comparison outcome."
+    },
+    "b10": {
+      "firstFailure": {
+        "at": "2026-12-08T03:16:16.577Z",
+        "messageClassification": {
+          "classification": "UNCLASSIFIED_MESSAGE_OMITTED",
+          "matches": [],
+          "messagePresent": true,
+          "rawMessageOmitted": true,
+          "sourceFrames": [
+            {
+              "column": 5,
+              "file": "toolkit-product-b10.mjs",
+              "line": 352
+            }
+          ]
+        },
+        "stage": "existing-skill-comment"
+      },
+      "summary": {
+        "actualHead": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+        "cases": [],
+        "commandCount": 17,
+        "finalRestoration": null,
+        "firstFailure": {
+          "at": "2026-12-08T03:16:16.577Z",
+          "messageClassification": {
+            "classification": "UNCLASSIFIED_MESSAGE_OMITTED",
+            "matches": [],
+            "messagePresent": true,
+            "rawMessageOmitted": true,
+            "sourceFrames": [
+              {
+                "column": 5,
+                "file": "toolkit-product-b10.mjs",
+                "line": 352
+              }
+            ]
+          },
+          "stage": "existing-skill-comment"
+        },
+        "format": 1,
+        "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+        "inheritedEnvironmentUnchanged": true,
+        "noTestsExecutedUnderMutation": true,
+        "referencesAndOriginalIndexVerified": false,
+        "seconds": 19.369,
+        "sourceCommit": "35797b320201efbb64230f08e948b61a736e0a21",
+        "sourceRestorationVerified": false,
+        "sourceTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "status": "FAIL"
+      },
+      "commands": [
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "node-version",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 9
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "python-version",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 14
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "turbo-version",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 7
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "baseline-generation-check",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 121
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "baseline-tree",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 41
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "baseline-dependency-fingerprint",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 2272785
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "baseline-source-metadata",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 47023
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "baseline-turbo",
+          "signal": null,
+          "stderrBytes": 338,
+          "stdoutBytes": 1825411
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 1,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-stale-check",
+          "signal": null,
+          "stderrBytes": 917,
+          "stdoutBytes": 0
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-input-blob-0",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 41
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-input-index-0",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-input-tree",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 41
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-input-dependencies",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 2272785
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-input-metadata",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 47023
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-input-turbo",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 1825411
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-render",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 178
+        },
+        {
+          "deadlineSeconds": 90,
+          "exitCode": 0,
+          "inheritedEnvironmentUnchanged": true,
+          "name": "existing-skill-comment-rendered-check",
+          "signal": null,
+          "stderrBytes": 0,
+          "stdoutBytes": 121
+        }
+      ],
+      "physicalPhases": [
+        {
+          "changedTracked": [],
+          "changedTrackedCount": 0,
+          "name": "baseline",
+          "preservedGitMetadataAndIndex": true,
+          "trackedFiles": 22408
+        },
+        {
+          "changedTracked": [
+            "modules/backend-toolkit/skills/backend-implement/SKILL.md"
+          ],
+          "changedTrackedCount": 1,
+          "name": "existing-skill-comment-before-render",
+          "preservedGitMetadataAndIndex": true,
+          "trackedFiles": 22408
+        }
+      ],
+      "restorationFailure": {
+        "messageClassification": {
+          "classification": "UNCLASSIFIED_MESSAGE_OMITTED",
+          "matches": [],
+          "messagePresent": true,
+          "rawMessageOmitted": true,
+          "sourceFrames": [
+            {
+              "column": 46,
+              "file": "toolkit-product-b10.mjs",
+              "line": 19
+            },
+            {
+              "column": 5,
+              "file": "toolkit-product-b10.mjs",
+              "line": 274
+            },
+            {
+              "column": 18,
+              "file": "toolkit-product-controls.mjs",
+              "line": 412
+            },
+            {
+              "column": 19,
+              "file": "toolkit-product-controls.mjs",
+              "line": 498
+            },
+            {
+              "column": 8,
+              "file": "toolkit-product-controls.mjs",
+              "line": 601
+            }
+          ]
+        },
+        "stage": "independent-restore"
+      },
+      "interpretation": "First failure source frame locates line352 of the reviewed B10 helper after render/check. Independent restore fails at the Git metadata/index invariant at line274. The exact differing field is not established by this subset."
+    },
+    "canonicalReader": "Both fixed reader slots are absent from the partial artifact. This is not evidence that the reader did not run, and it does not reveal the discarded inner failure."
+  },
+  "originalFailuresPreserved": true,
+  "sourceFixAuthorizedByThisReceipt": false,
+  "additionalExecutableAuthorshipRequiresFrozenScope": true
+}

@@ -201,8 +201,8 @@
       "relay": 423,
       "atlasDocs": 725,
       "appShell": 268,
-      "classified": 2614,
-      "remaining": 826,
+      "classified": 2705,
+      "remaining": 735,
       "specialists": 169,
       "atlasUi": 162,
       "relayAdditional": 120,
@@ -212,13 +212,14 @@
       "core": 138,
       "repositoryInstructions": 97,
       "auditDocumentation": 116,
-      "guidesAndPublicationMedia": 107
+      "guidesAndPublicationMedia": 107,
+      "architectureDocumentation": 91
     },
     "backendResearchAlreadyScoped": 78,
     "classificationIsSourceOnly": true,
     "specialistReceipt": "history-specialists-source-classification.json",
     "atlasUiReceipt": "history-atlas-ui-source-classification.json",
-    "originalRemainderReceipt": "remaining-nominal-after-audits-guides.json",
+    "originalRemainderReceipt": "remaining-nominal-after-architecture.json",
     "currentWholeInventoryReplaced": false,
     "latestClassifications": [
       {
@@ -260,6 +261,11 @@
         "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-guides-publication-media-classification.json",
         "blob": "bc55ee441f1598e0e4addd8bfefee2dc53325dc1",
         "paths": 107
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-architecture-documentation-classification.json",
+        "blob": "01b1533f2e2c836e28f988fb0150d256b5bda2fa",
+        "paths": 91
       }
     ]
   },
@@ -1193,7 +1199,7 @@
     "review": "881db3d04c69e02b8348686aa7792bce8c4d176e"
   },
   "existingArtifactDiagnostic": {
-    "status": "SOURCE_AND_WRAPPER_APPROVED_PENDING_LIVE_REF_ADMISSION_AND_EXECUTION",
+    "status": "CLOSED_SUBSET_DIAGNOSTIC_SUCCESS_ORIGINAL_FAILURES_PRESERVED",
     "freeze": {
       "format": 1,
       "status": "FROZEN_FOR_BOUNDED_AUTHORSHIP_PENDING_EXECUTABLE_SOURCE_REVIEW",
@@ -1250,7 +1256,7 @@
       16130855422,
       16131555975
     ],
-    "runLaunched": false,
+    "runLaunched": true,
     "originalPreflightRemainsFailed": true,
     "originalOperationalRemainsFailed": true,
     "rawOperationalMemberHashingForbidden": true,
@@ -1314,7 +1320,50 @@
       "sha256": "a7064454b3d7652cd25d3597155d5ac68cdeac484ec192741c376a412851b565",
       "blob": "8e021c75f47cbee6a44d87058f15d299352e6255",
       "checks": 100
-    }
+    },
+    "runtime": {
+      "id": 47989807450,
+      "attempt": 1,
+      "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+      "branch": "modular-predecessor-diagnostic",
+      "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47989807450",
+      "workflowId": 445052168,
+      "createdAt": "2026-12-08T04:52:05Z",
+      "job": 147219050000,
+      "publicArtifact": {
+        "id": 16135673329,
+        "name": "artifact-diagnostic-47989807450-1",
+        "bytes": 7548,
+        "digest": "sha256:ee04846bcc360b6c8b7a939cd0e57d327d958a7e020ca8038923f6930e5a9dff",
+        "expired": false,
+        "run": 47989807450,
+        "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+        "createdAt": "2026-12-08T04:53:22Z",
+        "expiresAt": "2026-12-22T04:53:22Z"
+      },
+      "receipt": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-runtime-root-verification.json",
+        "bytes": 4678,
+        "sha256": "c410afc6670b8f173726dc990b957b36e7d2697040e1ec5631985fbe3624d197",
+        "blob": "e015cb02705b57243594e564625006bb6ec41ca0"
+      },
+      "findings": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-observed-findings.json",
+        "bytes": 12083,
+        "sha256": "e44ac858c03939f8105e376a6a259abe23392ba5d91c328d675de0d67d5dbe0e",
+        "blob": "148aa6eca9f4fbd04621f86dc32e0f6708829397"
+      },
+      "publicProjectionBytes": 37646,
+      "publicChunks": 8,
+      "durationSeconds": 10.291935652000006,
+      "cleanupAndTrackedSourceVerified": true,
+      "peerRuntimeReviewPending": true
+    },
+    "next": "Independent runtime review and source triage of SPECIAL_ARCHIVE_ENTRY, B9 graph comparison, B10 physical/Git metadata invariants, and unavailable canonical-reader inner failure."
   },
   "nixFinalPreparation": {
     "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",
@@ -1446,5 +1495,84 @@
       "sha256": "1c501632a0b1a7363db5f0d9a5a7691484f48faf895718b6e217f8ab0df0de4d",
       "blob": "ff5ae695f07056b8266550cc396016005c9fcfbe"
     }
+  },
+  "incomingDevPending": {
+    "priorBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "head": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+    "tree": "b4c9b3e2352495473ad68b42dc99b94fc528619b",
+    "commits": [
+      "d7efbc41614978d6754c8b394696cb68d0c1fc02",
+      "01aa6d107a590a2e5deef1e7e1c81b6f824448da"
+    ],
+    "files": [
+      {
+        "path": "docs/guides/atlas-screen.md",
+        "blob": "0089d1b35f68a92cfef3235cde9b7186ae2dbcdd",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/harness/gates/ears-coamend-base-discovery.test.mjs",
+        "blob": "8ba3b2ecf69d546ee105b4aa605de3f434782de1",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/harness/gates/ears-coamend-guard.mjs",
+        "blob": "f1c8c7f33e2ef31af25d16d7f7ffa19b7c091a0e",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+        "blob": "15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+        "blob": "8eb9ffa573aef2dd56df6e255ecdd7a6355d8ca7",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-git-unavailable.test.ts",
+        "blob": "38ce92159b48b69b89b1dce38f2a27de52fdb3ea",
+        "status": "added"
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-git.test.ts",
+        "blob": "fb73c6df1c20acd2cfdf7d21fb2be8b6a12ba91c",
+        "status": "modified"
+      },
+      {
+        "path": "modules/atlas/packages/adapter-io/test/surface-read-store.test.ts",
+        "blob": "abb3bc613848097eb47350a3ffc3ffbaba5f654e",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "blob": "ebae142841447a46f80db9f176631b0d30a32d8e",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/DESIGN.md",
+        "blob": "42661fa03dcd2f0ba72c073d2f3b49300ccf0937",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+        "blob": "e7de8ba246eae751aeeb13608043e3e440d6f3f0",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+        "blob": "7e5a4dbfa7971f866e5a23ca821c93231736cb5b",
+        "status": "modified"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+        "blob": "1dd4cea8e18fd4d4191f32bd0842acfd71c04e2f",
+        "status": "modified"
+      }
+    ],
+    "status": "OBSERVED_PRESERVED_PENDING_INDEPENDENT_SOURCE_RECONCILIATION",
+    "workingRefMoved": false,
+    "productionSevenSourceNeedsRebind": true
   }
 }

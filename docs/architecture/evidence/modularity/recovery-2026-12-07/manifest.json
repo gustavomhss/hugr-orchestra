@@ -91,14 +91,39 @@
       "sha256": "d4ba67a9585b0daa1442fcbc0b9870080881effbeb631801a5bf12cbfb4b1e3a"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-finalization.json",
+      "bytes": 1712,
+      "sha256": "cd3a8468e07c70a31553077f450e5dfd47723888b91453de368e5cb876318412"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-freeze.json",
       "bytes": 1898,
       "sha256": "ff2288aedaa2fa69448727e07dc569aee4b89aca0d8d65e24c649ffe61cf33f7"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-launch-admission.json",
+      "bytes": 1929,
+      "sha256": "2e7b69a3c2be73a79c20ee0e4c7557814f4235c331b7a451dcee09a1039a25e1"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-materialization-plan.json",
       "bytes": 3159,
       "sha256": "51ef569aa8c4606efd000ad698c9b8574f82ed879ed9c5a264b97fef11bcd88e"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-observed-findings.json",
+      "bytes": 12083,
+      "sha256": "e44ac858c03939f8105e376a6a259abe23392ba5d91c328d675de0d67d5dbe0e"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-operational.json",
+      "bytes": 34674,
+      "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-preflight.json",
+      "bytes": 1260,
+      "sha256": "c16d727653b083bb88c6150c3c1d3a0de074475919ebf6a6105e66f0af6d2164"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-proposal-v2.json",
@@ -111,9 +136,24 @@
       "sha256": "fb3f5d286dad77f4dc4c535e684a0477c736b40d085d94e0c36294a1965939e8"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-public-wire.ndjson",
+      "bytes": 53105,
+      "sha256": "e12602f3a1aa220041b77385536a661c66038a07ef4d33054d37de39717d47ad"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-runtime-root-verification.json",
+      "bytes": 4678,
+      "sha256": "c410afc6670b8f173726dc990b957b36e7d2697040e1ec5631985fbe3624d197"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-runtime.json",
       "bytes": 1872,
       "sha256": "63b73b457cc8c19a78be0aecf123e3dff4cf29342ef0732daac60c85bf516753"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-transport-manifest.json",
+      "bytes": 1109,
+      "sha256": "364efd26f5cfca8efced2c25928ccdcbc0fdd8d51c92666cc3ce4bb8174575eb"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/artifact-diagnostic-v3-inverses.json",
@@ -329,6 +369,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/guard-runner.mjs",
       "sha256": "3ed426761180a7eaaafd98fecbe5b944517b58a84e4eac49c1855a73924b060f",
       "bytes": 12124
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-architecture-documentation-classification.json",
+      "bytes": 293092,
+      "sha256": "d80a8a9004151f9e06a2a0a8204e4e906be2c0464f6e6133a2031081f4f19e8a"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/history-atlas-ui-source-classification.json",
@@ -644,6 +689,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
       "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
       "bytes": 14261
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-architecture.json",
+      "bytes": 259856,
+      "sha256": "175e962f73f83d1c66894e86595a3b85580ba45f5afee65409bed2d29b6aed3b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/remaining-nominal-after-atlas-ui.json",
@@ -992,8 +1042,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 60529,
-      "sha256": "6c43e5e9aa62b85617cbe4b429d19ba6b79f5679461f4d6954bea5e6a23e1876"
+      "bytes": 65671,
+      "sha256": "e7206aaac108053b1673d1b515257f16f9a5d545328d7768e08b9292bf370fd2"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

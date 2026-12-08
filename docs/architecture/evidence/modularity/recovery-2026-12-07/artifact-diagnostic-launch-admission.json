@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "status": "LIVE_SOURCE_ADMISSION_PASSED_BRANCH_ABSENT",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "modular-predecessor-diagnostic",
+  "qualification": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+  "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+  "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+  "product": "35797b320201efbb64230f08e948b61a736e0a21",
+  "liveWorking": "35797b320201efbb64230f08e948b61a736e0a21",
+  "frozenBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+  "liveDev": "01aa6d107a590a2e5deef1e7e1c81b6f824448da",
+  "incomingDev": {
+    "commits": [
+      "d7efbc41614978d6754c8b394696cb68d0c1fc02",
+      "01aa6d107a590a2e5deef1e7e1c81b6f824448da"
+    ],
+    "tree": "b4c9b3e2352495473ad68b42dc99b94fc528619b",
+    "files": 13,
+    "status": "OBSERVED_PENDING_SEPARATE_SOURCE_RECONCILIATION",
+    "diagnosticImpact": "This diagnostic is explicitly pinned to historical product and original artifacts. Incoming dev is preserved and will be reviewed before final source composition; it is neither overwritten nor claimed qualified by this run."
+  },
+  "sourceReviewsEvidence": "70c16fcf6d54a33b4a24530bec238ef2e455a58e",
+  "artifacts": [
+    {
+      "id": 16130855422,
+      "name": "predecessor-inspection-47975204553-1",
+      "bytes": 102619,
+      "digest": "sha256:197283b12b21dd2574a97f9f2f7330d126fb12cf29df85dc74a58034a4038dd3",
+      "expired": false,
+      "run": 47975204553,
+      "head": "734891a9722d05bc49fd72183342f2cca6695f5e"
+    },
+    {
+      "id": 16131555975,
+      "name": "toolkit-product-controls-47976737119-1",
+      "bytes": 14346918,
+      "digest": "sha256:168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765",
+      "expired": false,
+      "run": 47976737119,
+      "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7"
+    }
+  ],
+  "allowedAction": "CREATE_EXACT_DIAGNOSTIC_BRANCH_ONCE",
+  "noFullProductQualification": true
+}
