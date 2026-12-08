@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "kind": "preflight-current-base-root-source-review",
+  "reviewer": "/root",
+  "status": "SOURCE_APPROVED_EXACT_LINUX_DATA_INSPECTION_READY",
+  "source": {
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "qualificationTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "branch": "modular-predecessor-recheck",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml"
+  },
+  "changes": {
+    "configFields": [
+      "product",
+      "productTree",
+      "base"
+    ],
+    "configForwardInverseExact": true,
+    "wholeWorkflowForwardInverseExact": true,
+    "schemaOnlyWorkflowAndQualification": true,
+    "allOtherWorkflowAndHelperBytesUnchanged": true
+  },
+  "config": {
+    "bytes": 10848,
+    "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+    "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+  },
+  "workflow": {
+    "bytes": 146075,
+    "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+    "blob": "623cef05caf8d34657c616280e536fa56cdb83b2"
+  },
+  "schema": {
+    "bytes": 12110,
+    "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d",
+    "blob": "cf521c16b00d413252434d1a9d88cd450231975c"
+  },
+  "payloads": [
+    {
+      "name": "inspect.mjs",
+      "chunks": 8,
+      "bytes": 90610,
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+    },
+    {
+      "name": "archive-data.py",
+      "chunks": 3,
+      "bytes": 28565,
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990"
+    },
+    {
+      "name": "config.json",
+      "chunks": 1,
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "size": 16583,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "label": "P"
+    },
+    {
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "size": 146075,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/623cef05caf8d34657c616280e536fa56cdb83b2",
+      "label": "Q"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "size": 443717,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/246132c7d5db8d307e54598241c50885c322a5f0",
+      "label": "P"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "size": 14261,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "label": "P"
+    }
+  ],
+  "wholeOldReviewedSourceLogicRetained": true,
+  "previousSourceReview": "56c76f3316b41d91cc0f661ac224a831deae587b",
+  "previousRootReview": "f6e38b4cf00575db8e03467c90b59f7ce670e4e7",
+  "firstFailedRunPreserved": 47970249292,
+  "maxRunCharacters": 12246,
+  "maxRunBytes": 12246,
+  "steps": 21,
+  "limits": {
+    "jobMs": 1200000,
+    "metadataMs": 30000,
+    "acquisitionMs": 720000,
+    "readersMs": 300000,
+    "readerMs": 60000,
+    "metadataBytes": 2097152,
+    "assetBytes": 536870912,
+    "readerOutputBytes": 33554432,
+    "readerStderrBytes": 262144,
+    "evidenceBytes": 134217728,
+    "journeyRetries": 0
+  },
+  "inspectionOnly": true,
+  "lifecyclePairRatified": false,
+  "assetsExecuted": false,
+  "newRuntime": "NOT_RUN",
+  "refCreated": false,
+  "productOrHelperCodeExecutedDuringReview": false,
+  "authorManifest": {
+    "bytes": 123142,
+    "sha256": "cc0bc8ce062f95f9ca1f26813ebee5834ff0bdc61b260f00b03cfb5a548ce2b0",
+    "blob": "d8e669b5158b19c6e7a11a9e2246504a7534c149"
+  },
+  "authorInverses": {
+    "bytes": 4311,
+    "sha256": "c793f66f63ca64c0ea6eae80b5cec2b62a64abc537caf86432673d0456360c19",
+    "blob": "27cb3bc13050d5f7e9f5eeafedf3910eb0f06888"
+  },
+  "authorChecks": 62,
+  "findings": [],
+  "launchRequirements": {
+    "actualDevEqualsFixedBase": true,
+    "newBranchAbsentBeforeCreation": true,
+    "sameExactQualificationAndWorkflow": true,
+    "workingReconciliationReceiptRetained": true
+  },
+  "scope": "Admission of one corrected Linux Actions data-inspection Q. No final cold/fresh gate, asset execution, lifecycle pair ratification or passing runtime is implied."
+}

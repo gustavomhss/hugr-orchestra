@@ -291,6 +291,36 @@
       "sha256": "bf6eec35c8e52875458223013d45823cda96cba12745f0aa1840950f6cc02c00"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-config.json",
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-public-schema.json",
+      "bytes": 12110,
+      "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-root-admission.json",
+      "bytes": 5195,
+      "sha256": "c1b6a94b4052248caf1476c4463c4695977a1946df16dd144b2acd41bd919958"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-source-inverses.json",
+      "bytes": 4311,
+      "sha256": "c793f66f63ca64c0ea6eae80b5cec2b62a64abc537caf86432673d0456360c19"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-source-manifest.json",
+      "bytes": 123142,
+      "sha256": "cc0bc8ce062f95f9ca1f26813ebee5834ff0bdc61b260f00b03cfb5a548ce2b0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preflight-reconciled-workflow.json",
+      "bytes": 146075,
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/preload-cache-template.workflow.json",
       "sha256": "599a9c95a5358fca865364c0d22a1079e205a0cabe534017091df6f6a3eefc0c",
       "bytes": 47041
@@ -552,8 +582,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 39436,
-      "sha256": "901f9ba10f4f0194c53a1f37b5132e6dd9dfa5a909c96133c05d0b0629f58106"
+      "bytes": 39867,
+      "sha256": "5cdf6e02977e4174d6d6412601d5b731d4b109b929e946b27d773763aa6de06b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+  "authority": "Public evidence transport only. No source inspection, lifecycle, compatibility or root-review pass is created by a transport footer.",
+  "originalArtifact": "The complete artifact uploaded before --gate remains the primary evidence. Its actual action output ID, SHA256 and repository/run URL are included only when all are well formed.",
+  "limits": {
+    "completeFramedWireBytes": 4194304,
+    "rawMemberPayloadBytes": 2097152,
+    "rawFrameBytes": 6144,
+    "lineBytesIncludingLF": 12000,
+    "envelopeBytes": 65536,
+    "perSourceJsonReadBytes": 16777216,
+    "completeLauncherTextBytes": 65536,
+    "totalMaterializedSourceReadBytes": 33554432
+  },
+  "lineForms": [
+    "MODULAR_PREDECESSOR_PUBLIC_V1 BEGIN <one JSON header>",
+    "MODULAR_PREDECESSOR_PUBLIC_V1 DATA <one JSON frame>",
+    "MODULAR_PREDECESSOR_PUBLIC_V1 END <one JSON footer>"
+  ],
+  "canonicalBytes": "Extract exactly one ordered block from the real job log. Remove only the GitHub log-record timestamp/prefix outside the protocol marker, then represent each protocol line with exactly one LF. The Node emitter uses LF. No other normalization is allowed.",
+  "sourceBinding": "Check the real run/job/attempt/head from the GitHub API independently. Header/envelope/footer Q, run and attempt must agree. Expected P/tree/base/freeze are explicitly expected values; observedSource carries only values actually present in the inspection receipt, and sourceAdmissionComplete remains false if admission did not finish.",
+  "header": {
+    "required": [
+      "schemaVersion",
+      "protocol",
+      "encoding",
+      "sourceQ",
+      "run",
+      "attempt",
+      "scope",
+      "envelope",
+      "streamOrder",
+      "totalFrames",
+      "maximumWireBytesIncludingHeaderFramesFooter"
+    ],
+    "encoding": "base64",
+    "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+    "envelope": [
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "parts"
+    ],
+    "streamOrder": "The literal string envelope, followed by the exact ascending included member slot numbers."
+  },
+  "frame": {
+    "required": [
+      "sequence",
+      "totalFrames",
+      "stream",
+      "slot",
+      "part",
+      "parts",
+      "offset",
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "base64"
+    ],
+    "validation": [
+      "sequence is a contiguous global counter starting at zero; totalFrames equals the header/footer value.",
+      "The envelope stream has slot=null and must finish before member streams. No unknown or duplicate stream is allowed.",
+      "Within each stream, part is contiguous from zero; parts is constant; offset=part*6144.",
+      "Base64 must be canonical and decode to bytes exactly. Validate length, SHA256 and Git blob of every chunk.",
+      "Each stream has max(1,ceil(byteLength/6144)) frames, including one empty frame for an explicitly empty complete file.",
+      "After concatenation, validate exact stream byteLength/SHA256/Git blob against the header envelope or the member payload descriptor.",
+      "The included slots must exactly match envelope statuses and header streamOrder; absent or omitted entries have no payload stream."
+    ]
+  },
+  "envelope": {
+    "required": [
+      "schemaVersion",
+      "protocol",
+      "scope",
+      "expectedRepository",
+      "expectedProduct",
+      "observedSource",
+      "sourceAdmissionComplete",
+      "originalInspectionStatus",
+      "originalPhase",
+      "originalFirstFailure",
+      "originalCleanupComplete",
+      "artifact",
+      "orderedMembers",
+      "allowedMemberCount",
+      "includedMemberCount",
+      "payloadBytes",
+      "limits",
+      "launcherReviewFromThisTransport",
+      "binaryOrLargeLauncherPolicy",
+      "full90BStatus",
+      "supportsProposedLifecyclePair",
+      "limitsOfClaim"
+    ],
+    "members": "Exactly the following sixteen slots, in this exact order; no filesystem glob or arbitrary path is supported.",
+    "sourceDescriptor": [
+      "bytes",
+      "sha256",
+      "gitBlob"
+    ],
+    "payloadDescriptor": [
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "parts"
+    ],
+    "statusValues": [
+      "MISSING_SOURCE",
+      "OMITTED_SOURCE_READ_LIMIT",
+      "OMITTED_LARGE_LAUNCHER_ARTIFACT_ONLY",
+      "OMITTED_BINARY_OR_NON_TEXT_LAUNCHER_ARTIFACT_ONLY",
+      "OMITTED_MEMBER_PAYLOAD_LIMIT",
+      "OMITTED_AGGREGATE_PAYLOAD_LIMIT",
+      "INCLUDED_COMPLETE_ORIGINAL",
+      "INCLUDED_COMPLETE_PUBLIC_PROJECTION"
+    ],
+    "includedOriginal": "For exact-json, checksums and eligible launcher-text, the payload is the complete original source file with identical bytes. No truncation is permitted.",
+    "projection": "Projection payloads have schemaVersion=1, scope=PUBLIC_PROJECTION_ONLY, sourcePath, the complete original source descriptor, completeOriginal=false, rawCommandStreamsExported=false, and data. Projection completeness never means original-file completeness.",
+    "failure": "The inspection status, phase, normalized first failure and cleanup/limits remain actual values from the original receipt. A successful transport can carry a failed or incomplete inspection.",
+    "launcher": "Only complete small UTF8 text is transportable. Binary, oversized or otherwise omitted launcher content stays solely in the original artifact, with source hashes and an UNRESOLVED transport-review disposition. No safe classification or complete original reading is claimed.",
+    "pair": "full90BStatus remains NOT_RUN_NOT_RATIFIED; supportsProposedLifecyclePair remains UNRATIFIED.",
+    "exactPublicJsonBoundary": "original-schema-associations.json is the complete public normalized receipt, including its embedded original modelsManifest object. It is intentionally exact-json, not a field projection. Other projection slots are separately and explicitly labelled."
+  },
+  "orderedMembers": [
+    {
+      "slot": 0,
+      "sourcePath": "inspection-receipt.json",
+      "transportPath": "inspection-receipt.public.json",
+      "policy": "inspection",
+      "memberPayloadLimit": 524288
+    },
+    {
+      "slot": 1,
+      "sourcePath": "original-schema-associations.json",
+      "transportPath": "original-schema-associations.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 2,
+      "sourcePath": "cli-delivered-identity.json",
+      "transportPath": "cli-delivered-identity.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 3,
+      "sourcePath": "debian-delivered-identity.json",
+      "transportPath": "debian-delivered-identity.public.json",
+      "policy": "desktop",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 4,
+      "sourcePath": "rpm-delivered-identity.json",
+      "transportPath": "rpm-delivered-identity.public.json",
+      "policy": "desktop",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 5,
+      "sourcePath": "appimage-delivered-identity.json",
+      "transportPath": "appimage-delivered-identity.public.json",
+      "policy": "desktop",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 6,
+      "sourcePath": "appimage-static-launcher-assessment.json",
+      "transportPath": "appimage-static-launcher-assessment.public.json",
+      "policy": "launcher",
+      "memberPayloadLimit": 131072
+    },
+    {
+      "slot": 7,
+      "sourcePath": "twelve-asset-measurements.json",
+      "transportPath": "twelve-asset-measurements.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 8,
+      "sourcePath": "original-public-metadata.json",
+      "transportPath": "original-public-metadata.json",
+      "policy": "exact-json",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 9,
+      "sourcePath": "original-public/cli-validation.original",
+      "transportPath": "cli-validation.public.json",
+      "policy": "validation",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 10,
+      "sourcePath": "original-public/desktop-validation.original",
+      "transportPath": "desktop-validation.public.json",
+      "policy": "validation",
+      "memberPayloadLimit": 262144
+    },
+    {
+      "slot": 11,
+      "sourcePath": "original-public/cli-models-manifest.original",
+      "transportPath": "cli-models-manifest.public.json",
+      "policy": "models",
+      "memberPayloadLimit": 32768
+    },
+    {
+      "slot": 12,
+      "sourcePath": "original-public/desktop-models-manifest.original",
+      "transportPath": "desktop-models-manifest.public.json",
+      "policy": "models",
+      "memberPayloadLimit": 32768
+    },
+    {
+      "slot": 13,
+      "sourcePath": "original-public/cli-checksums.original",
+      "transportPath": "cli-checksums.original",
+      "policy": "checksums",
+      "memberPayloadLimit": 32768
+    },
+    {
+      "slot": 14,
+      "sourcePath": "original-public/desktop-checksums.original",
+      "transportPath": "desktop-checksums.original",
+      "policy": "checksums",
+      "memberPayloadLimit": 32768
+    },
+    {
+      "slot": 15,
+      "sourcePath": "original-public/AppRun.original",
+      "transportPath": "AppRun.original",
+      "policy": "launcher-text",
+      "memberPayloadLimit": 65536
+    }
+  ],
+  "excluded": [
+    "Command argv and stdout/stderr content from inspection-receipt",
+    "Environment dumps, credential values and signed storage URLs",
+    "Unlisted fields of explicitly projected receipts and arbitrary other artifact members; exact-json slots retain their complete original public content",
+    "Binary/large launcher bytes or a truncated prefix presented as the complete original",
+    "Any claim that root reviewed files or streams remaining solely in the original artifact"
+  ],
+  "footer": {
+    "required": [
+      "schemaVersion",
+      "protocol",
+      "transport",
+      "bodyHashScope",
+      "bodyBytes",
+      "bodySha256",
+      "bodyGitBlob",
+      "totalFrames",
+      "allowedMembers",
+      "includedMembers",
+      "payloadBytes",
+      "envelopeSha256",
+      "originalInspectionStatus",
+      "sourceQ",
+      "run",
+      "attempt",
+      "supportsProposedLifecyclePair",
+      "wireBytes"
+    ],
+    "transport": "COMPLETE_FOR_DECLARED_SUBSET",
+    "bodyHashScope": "Exact canonical UTF8 BEGIN and DATA lines including their LF; END is excluded from its own hash.",
+    "validation": [
+      "Verify the byte count, SHA256 and Git blob of the complete BEGIN+DATA body.",
+      "Verify the envelope SHA256 and repeated source/run/attempt/status against the header and decoded envelope.",
+      "Verify allowedMembers=16, all included/omitted member statuses, includedMembers, payloadBytes and totalFrames.",
+      "wireBytes equals the exact canonical byte length of BEGIN+all DATA+END lines, including their LF, and must be<=4194304.",
+      "Reject missing/duplicate/out-of-order frames, a missing footer, noncanonical Base64, truncated content, hash/count disagreement or any extra member.",
+      "Do not infer an inspection pass or a full artifact export merely from a valid transport footer."
+    ],
+    "selfHashBoundary": "The footer cannot contain a digest of itself. It checks content consistency via the explicitly bounded preceding body; real GitHub run/artifact/source identity must be checked separately."
+  },
+  "implementation": {
+    "nodeBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+    "blockBlob": "78503c67e886fc9a5d1f331b4e96ce233221e144",
+    "workflowBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+    "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "runtime": "NOT_RUN",
+    "originalReaderAndMetadataDeadlinesChanged": false,
+    "originalArtifactModifiedByExporter": false,
+    "exporterRunsInGateAfterMandatoryCleanupAndPrimaryArtifactUpload": true
+  },
+  "sourceReadBounds": "The 32MiB aggregate bounds fs.readFile materialization of selected JSON, checksums and launcher text. Independent streamed hashing of selected regular originals remains within the pre-existing 128MiB complete evidence bound; it does not materialize those complete originals in memory."
+}

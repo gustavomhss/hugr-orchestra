@@ -272,6 +272,25 @@
       "status": "BOUNDED_REAL_PR_APPROVAL_CONSUMPTION_SOURCE_APPROVED_SCOPED_RUNTIME_PENDING",
       "realHumanApprovalStillRequired": true,
       "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef"
+    },
+    "productionChannelIncomingCases": {
+      "status": "SOURCE_CONFIRMED_PENDING_FINAL_SOURCE_BOUND_RUNTIME",
+      "caseCount": 7,
+      "specs": [
+        "e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+        "e2e/orchestra/atlas-v2-native-map-entry.spec.ts"
+      ],
+      "coldDefaultExcludesProductionChannel": true,
+      "canonicalPackage": "app",
+      "runner": "playwright",
+      "config": "e2e/playwright.production.config.ts",
+      "publicEnv": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "workers": 1,
+      "retries": 0,
+      "repeatEach": 1,
+      "priorOtherSourceGreensTransferred": false
     }
   },
   "consumerRequests": {
@@ -823,58 +842,54 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "FIRST_RUNTIME_FAILED_COLLECTOR_FIX_REVIEWED_CURRENT_BASE_REBIND_PENDING",
-    "candidate": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
-    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
-    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
-    "fullDataLifecycleRatified": false,
+    "status": "SOURCE_APPROVED_RECONCILED_LINUX_INSPECTION_READY",
+    "candidate": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "branch": "modular-predecessor-recheck",
+    "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+    "workflowBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+    "authorManifest": "d8e669b5158b19c6e7a11a9e2246504a7534c149",
+    "rootAdmissionFile": "preflight-reconciled-root-admission.json",
+    "publicTransportSchema": "cf521c16b00d413252434d1a9d88cd450231975c",
+    "run": null,
+    "job": null,
+    "attempt": null,
+    "runtime": "NOT_RUN",
     "assetsRead": false,
     "assetsExecuted": false,
-    "tree": "760e1587a36263b012a72953918a5d1e75ae4f83",
-    "authorManifest": "8f0115cd714c0585638314b54c98dcfd547cbbb3",
-    "rootAdmissionFile": "predecessor-inspection-root-admission.json",
-    "publicTransportSchema": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8",
-    "run": 47970249292,
-    "job": 147154225617,
-    "attempt": 1,
-    "conclusion": "failure",
-    "firstFailure": {
-      "code": "ACTUAL_Q_HEAD",
-      "phase": "source-admission",
-      "time": "2026-12-08T02:23:14.716Z"
+    "fullDataLifecycleRatified": false,
+    "previousFailure": {
+      "qualification": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+      "run": 47970249292,
+      "job": 147154225617,
+      "attempt": 1,
+      "conclusion": "failure",
+      "firstFailure": {
+        "code": "ACTUAL_Q_HEAD",
+        "phase": "source-admission",
+        "time": "2026-12-08T02:23:14.716Z"
+      },
+      "artifact": {
+        "id": 16128220460,
+        "name": "predecessor-inspection-47970249292-1",
+        "size": 38371,
+        "digest": "sha256:7b2d31c71a160496018ff19af0ac1cf5d6e57401bfbc2ea29af1aee83389e41f",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47970249292/artifacts/16128220460",
+        "identityMatchedActualApi": true,
+        "completeArchiveDownloadedOrParsedByThisReview": false
+      },
+      "assetsAcquired": 0,
+      "cleanupComplete": false,
+      "rootRuntimeFile": "preflight-first-runtime-root-review.json",
+      "diagnosisFile": "preflight-first-runtime-diagnosis.json"
     },
-    "artifact": {
-      "id": 16128220460,
-      "name": "predecessor-inspection-47970249292-1",
-      "size": 38371,
-      "digest": "sha256:7b2d31c71a160496018ff19af0ac1cf5d6e57401bfbc2ea29af1aee83389e41f",
-      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47970249292/artifacts/16128220460",
-      "identityMatchedActualApi": true,
-      "completeArchiveDownloadedOrParsedByThisReview": false
-    },
-    "compatibility": "NOT_EVALUATED",
-    "cleanupComplete": false,
-    "rootRuntimeFile": "preflight-first-runtime-root-review.json",
-    "diagnosisFile": "preflight-first-runtime-diagnosis.json",
-    "sourceCorrection": {
+    "collectorCorrection": {
+      "node": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
       "historicalQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
-      "nodeBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
-      "independentReviewBlob": "56c76f3316b41d91cc0f661ac224a831deae587b",
-      "rootReviewFile": "preflight-collector-root-review.json",
-      "runtime": "NOT_RUN",
-      "needsRebindTo": {
-        "sha": "35797b320201efbb64230f08e948b61a736e0a21",
-        "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
-        "parents": [
-          "93367c324f62d4d503e6e50fd8301ea51db5003a",
-          "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
-        ],
-        "branch": "modular-toolkit-shared",
-        "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
-        "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
-        "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-        "status": "BARE_RECONCILIATION_REVIEWED_PENDING_RECEIPT_AND_REF_UPDATE"
-      }
+      "rootReview": "f6e38b4cf00575db8e03467c90b59f7ce670e4e7",
+      "independentReview": "56c76f3316b41d91cc0f661ac224a831deae587b"
     }
   },
   "finalWorkflowCurrentSources": {
@@ -901,7 +916,8 @@
     },
     "rootColdReviewFile": "final-cold-current-base-root-review.json",
     "bothSourceApproved": true,
-    "finalRunsLaunched": false
+    "finalRunsLaunched": false,
+    "rebindRequiredForIncomingBase": "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
   },
   "incomingReconciliation": {
     "sha": "35797b320201efbb64230f08e948b61a736e0a21",

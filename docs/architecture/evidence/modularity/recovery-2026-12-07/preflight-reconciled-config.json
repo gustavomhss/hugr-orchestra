@@ -1,0 +1,284 @@
+{
+  "format": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "product": "35797b320201efbb64230f08e948b61a736e0a21",
+  "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+  "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+  "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+  "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+  "branch": "modular-predecessor-recheck",
+  "job": "inspect",
+  "predecessor": {
+    "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+    "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+    "version": "0.3.9",
+    "appId": "ai.hugr.orchestra",
+    "validationSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+    "releases": [
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "annotatedTag": "25eb67ac6ee07779fcc3aaa31c114717ce151894",
+        "publishedAt": "2026-11-30T19:39:53Z",
+        "draft": false,
+        "prerelease": false,
+        "kind": "cli",
+        "assetCount": 13
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+        "publishedAt": "2026-11-30T19:41:12Z",
+        "draft": false,
+        "prerelease": false,
+        "appId": "ai.hugr.orchestra",
+        "kind": "desktop",
+        "assetCount": 17
+      }
+    ]
+  },
+  "assets": [
+    {
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "id": 814150447,
+      "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+      "bytes": 127246875,
+      "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/orchestra-0.3.9-linux-x64-baseline.tar.gz",
+      "role": "cli-archive"
+    },
+    {
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "id": 814150827,
+      "name": "SHA256SUMS",
+      "bytes": 852,
+      "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/SHA256SUMS",
+      "role": "cli-checksums"
+    },
+    {
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "id": 814150913,
+      "name": "VALIDATION.json",
+      "bytes": 85725,
+      "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/VALIDATION.json",
+      "role": "cli-validation"
+    },
+    {
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "id": 814150928,
+      "name": "models-api.json",
+      "bytes": 6898484,
+      "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-api.json",
+      "role": "cli-models"
+    },
+    {
+      "releaseId": 463852311,
+      "tag": "v0.3.9",
+      "id": 814150946,
+      "name": "models-inputs.json",
+      "bytes": 314,
+      "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-inputs.json",
+      "role": "cli-models-manifest"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814151442,
+      "name": "orchestra-desktop-linux-amd64.deb",
+      "bytes": 294917192,
+      "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+      "role": "desktop-deb"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814151450,
+      "name": "orchestra-desktop-linux-x86_64.AppImage",
+      "bytes": 381703227,
+      "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.AppImage",
+      "role": "desktop-appimage"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814151446,
+      "name": "orchestra-desktop-linux-x86_64.rpm",
+      "bytes": 258844381,
+      "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.rpm",
+      "role": "desktop-rpm"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814153736,
+      "name": "SHA256SUMS",
+      "bytes": 889,
+      "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/SHA256SUMS",
+      "role": "desktop-checksums"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814153772,
+      "name": "VALIDATION.json",
+      "bytes": 85725,
+      "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/VALIDATION.json",
+      "role": "desktop-validation"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814153824,
+      "name": "models-api.json",
+      "bytes": 6898484,
+      "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-api.json",
+      "role": "desktop-models"
+    },
+    {
+      "releaseId": 463852711,
+      "tag": "desktop-v0.3.9",
+      "id": 814153935,
+      "name": "models-inputs.json",
+      "bytes": 314,
+      "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-inputs.json",
+      "role": "desktop-models-manifest"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+      "bytes": 443717
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
+      "bytes": 14261
+    },
+    {
+      "path": "AGENTS.md",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    },
+    {
+      "path": ".github/workflows/release-promote.yml",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "e43994ff61b174edf217b531ac3fd5eb22e22679",
+      "sha256": "6f50e60a1ef0dfdbfb0d97720caf0c35b63e965067ba646c41168cda4ebb7333",
+      "bytes": 20910
+    },
+    {
+      "path": "packages/script/src/release-artifact-identity.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "3131f5cb0534bf807a3c6f39729c1a2d93408a85",
+      "sha256": "30ee5ce542c18fc9cc01330abfe0ba02bd1266f89807cf66263b4530da4e9eb5",
+      "bytes": 6076
+    },
+    {
+      "path": "packages/script/src/models-snapshot.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "sha256": "1ab4e4a2b7e3a40aa18f9e3d358c77d589a1ac55139ffa6daf73bcf97dcbf299",
+      "bytes": 2844
+    },
+    {
+      "path": "apps/cli/script/distribution-payload.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "05b12a12741bd5c2f8daf08d3dceed6dfb9e4221",
+      "sha256": "8d96a827c8d9da4bba7fdda63019e9e73d57adea105d9238ebc456a49150c5c7",
+      "bytes": 18104
+    },
+    {
+      "path": "apps/desktop/src/main/cli-artifacts.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "998fa6cc4168dbf9dcb3c469bd783b74df4dead5",
+      "sha256": "9e947d01ac45d32b34c485629e4236dc7e0f5410d4e0bda23781eed135968573",
+      "bytes": 8866
+    },
+    {
+      "path": "apps/desktop/electron-builder.config.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "8e6139ac74c05d0e15c215fe883dd341797cb568",
+      "sha256": "fa5c668808f1d178a76da2aeb6c02cd7c3737f2e69a3d9228801730c8ecb5e3d",
+      "bytes": 12903
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "8ec01261f00a6a0057eae02d8e2a11dd9ec0f368",
+      "sha256": "ace7657d443a77c27ddf9da4efe5d72224f9439fbe6252e5ba13a6304654c9c3",
+      "bytes": 3546
+    },
+    {
+      "path": "packages/script/src/tree-sitter-prebuilds.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "2255d11d67fa10d05088ac4061436de6e0b42138",
+      "sha256": "9bdb2d8ef55cff423fe98652daab5765aca09b03681077d9606c40ce4a07feec",
+      "bytes": 21398
+    },
+    {
+      "path": ".github/workflows/release-cli.yml",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+      "sha256": "739cec4e17ad1f7345d2895d436ca065d5eebced3c27e9d293114b9d95e0fff2",
+      "bytes": 16396
+    },
+    {
+      "path": ".github/workflows/release-desktop.yml",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "3e7284d3dab5668379adfe9a9e184f6d7006cb0e",
+      "sha256": "a547c551d7964bb51a63db253223f150f62ae0befd5f9f2acd45802807a05761",
+      "bytes": 28082
+    },
+    {
+      "path": "apps/cli/script/release.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "e65b9456828c49add5c23f365554867564686853",
+      "sha256": "d38fbbf3de3f0b752ea342795979f9045b537eb12ed7c2892c798cdb44a74fa4",
+      "bytes": 4276
+    }
+  ],
+  "limits": {
+    "jobMs": 1200000,
+    "metadataMs": 30000,
+    "acquisitionMs": 720000,
+    "readersMs": 300000,
+    "readerMs": 60000,
+    "metadataBytes": 2097152,
+    "assetBytes": 536870912,
+    "readerOutputBytes": 33554432,
+    "readerStderrBytes": 262144,
+    "evidenceBytes": 134217728,
+    "journeyRetries": 0
+  },
+  "schemaAuthority": "Original predecessor code is read as data only; no original verification function is imported or executed.",
+  "nonClaims": [
+    "No application, installer, archive member or package script execution.",
+    "No cross-version journey or pair ratification.",
+    "No all-platform release requalification.",
+    "No sandbox correction or policy change."
+  ]
+}

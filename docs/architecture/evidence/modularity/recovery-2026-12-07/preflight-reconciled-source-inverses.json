@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "kind": "predecessor-inspection-mechanical-source-rebind",
+  "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+  "source": "35797b320201efbb64230f08e948b61a736e0a21",
+  "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+  "priorQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+  "configEdits": [
+    {
+      "field": "product",
+      "before": "\"product\": \"93367c324f62d4d503e6e50fd8301ea51db5003a\"",
+      "after": "\"product\": \"35797b320201efbb64230f08e948b61a736e0a21\"",
+      "count": 1
+    },
+    {
+      "field": "productTree",
+      "before": "\"productTree\": \"bddc96325e05919fdadf463518b7fb5a0ead0f6f\"",
+      "after": "\"productTree\": \"1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3\"",
+      "count": 1
+    },
+    {
+      "field": "base",
+      "before": "\"base\": \"df35be4d8466db9eca2dec566b91456891145d2f\"",
+      "after": "\"base\": \"7a75643cb3ff364ba846c73a0eff9ffd9237243b\"",
+      "count": 1
+    }
+  ],
+  "schemaEdits": [
+    {
+      "field": "implementation.workflowBlob",
+      "before": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+      "after": "623cef05caf8d34657c616280e536fa56cdb83b2"
+    },
+    {
+      "field": "implementation.qualification",
+      "before": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+      "after": "734891a9722d05bc49fd72183342f2cca6695f5e"
+    }
+  ],
+  "workflowChangedSteps": [
+    {
+      "index": 14,
+      "id": "payload-2-0",
+      "oldRunSha256": "3559a242182e7131f5c285c02c3b21f699d4e617e57006fa13c36ed3f33bc665",
+      "newRunSha256": "ab8072b845a1186781da0d38153aedf81e5c6166003de92671d031c38e136361"
+    },
+    {
+      "index": 15,
+      "id": "verify-helpers",
+      "oldRunSha256": "3cf1f9dafd38cb4ce8b4d6cdc9e9a54dc27f09324318af15cd4d947cca856f77",
+      "newRunSha256": "b9da822651dfc4ecfe61a704613ff112bcdfd65fb1d5ae858c508ec771a42773"
+    }
+  ],
+  "before": {
+    "config": {
+      "gitBlob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+      "sha256": "ec4896327d80f96ec898721d0fcaa48c39da90dc2f62877f62dbf71df434b27d",
+      "bytes": 10848
+    },
+    "workflow": {
+      "gitBlob": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+      "sha256": "3fc9cf59773de3b528c1e220bfe96ad20435544a572d2e4f9d52098f7e6406c2",
+      "bytes": 146075
+    },
+    "schema": {
+      "gitBlob": "980306032590c86589148410bd6fe5f237497859",
+      "sha256": "665ce4f053de0befdef60d9485c77fbc7d2d51425ec118f46057ffacede91e38",
+      "bytes": 12110
+    },
+    "manifest": {
+      "gitBlob": "9ccb4be61992657224a10c3a50a8a34685da06a7",
+      "sha256": "7c96a37abc4643c5d9cfaf7f637e9db8d81f72c29ea04584fc3ad39f13e8ef0a",
+      "bytes": 104293
+    }
+  },
+  "after": {
+    "config": {
+      "gitBlob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+      "bytes": 10848
+    },
+    "workflow": {
+      "gitBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+      "bytes": 146075
+    },
+    "schema": {
+      "gitBlob": "cf521c16b00d413252434d1a9d88cd450231975c",
+      "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d",
+      "bytes": 12110
+    }
+  },
+  "unchanged": {
+    "node": {
+      "gitBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+      "bytes": 90610
+    },
+    "python": {
+      "gitBlob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+      "bytes": 28565
+    },
+    "branch": "modular-predecessor-recheck",
+    "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+    "allTwelveAssets": true,
+    "allFourteenHistoricalSourcePins": true,
+    "allLimits": true,
+    "allCommandsAndAssertions": true,
+    "all21StepMetadata": true,
+    "transportProtocolAndBlock": true
+  },
+  "inverses": {
+    "wholeConfig": true,
+    "wholeWorkflow": true,
+    "wholeSchema": true,
+    "nodeAndPythonUnchanged": true
+  },
+  "manifest": {
+    "gitBlob": "d8e669b5158b19c6e7a11a9e2246504a7534c149",
+    "sha256": "cc0bc8ce062f95f9ca1f26813ebee5834ff0bdc61b260f00b03cfb5a548ce2b0",
+    "bytes": 123142
+  },
+  "runtime": "NOT_RUN",
+  "refChanged": false
+}

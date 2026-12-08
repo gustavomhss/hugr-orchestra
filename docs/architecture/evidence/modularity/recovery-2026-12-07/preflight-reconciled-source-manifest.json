@@ -1,0 +1,2965 @@
+{
+  "schemaVersion": 1,
+  "status": "MECHANICAL_SOURCE_REBIND_READY_FOR_INDEPENDENT_REVIEW_RUNTIME_NOT_RUN",
+  "kind": "predecessor-artifact-data-inspection-author-manifest",
+  "repository": "gustavomhss/hugr-orchestra",
+  "authority": {
+    "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+      "bytes": 443717
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
+      "bytes": 14261
+    },
+    "independentFreezeReview": {
+      "gitBlob": "07574c5bad67f319ec2111388b150fac06a4e423",
+      "sha256": "e3360495ab219045c2563f95babe54867c95020955a2acbe1497855f0f6a4632"
+    },
+    "note": "The root published the freeze before authoring. The later source rebind was expressly authorized after root reconciled incoming dev."
+  },
+  "source": {
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "productTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "freeze": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "qualificationTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+    "parents": [
+      "35797b320201efbb64230f08e948b61a736e0a21"
+    ],
+    "workflow": {
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "mode": "100644",
+      "operation": "add",
+      "gitBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+      "bytes": 146075
+    },
+    "branchProposed": "modular-predecessor-recheck",
+    "branchCreated": false,
+    "workflowDispatched": false,
+    "directCompare": {
+      "files": [
+        {
+          "path": ".github/workflows/modular-predecessor-inspect.yml",
+          "status": "added",
+          "blob": "623cef05caf8d34657c616280e536fa56cdb83b2"
+        }
+      ],
+      "totalCommits": 1,
+      "actualReadback": true
+    },
+    "absentPreimage": {
+      "rootTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "absent": true,
+      "proof": "Direct single-parent GitHub compare P35797 -> Q734891 reports exactly this path as added; actual Q tree reports mode100644."
+    },
+    "workingRefEqualityRequired": false,
+    "identityRequirements": [
+      "Real push repository/id and exact ref; non-deleted event.after = GITHUB_SHA = checked out Q.",
+      "GITHUB_WORKFLOW_SHA = real Q; workflow ref/path and job are fixed.",
+      "Q has exactly one parent P and exactly the single workflow addition, mode100644.",
+      "P/tree, freeze ancestor and fixed base ancestor are verified using Git objects.",
+      "Read-only Actions run/attempt metadata, live operational Q ref and live dev base are independently checked.",
+      "Original source/tag/release identities and all twelve selected asset IDs/names/sizes/digests are checked."
+    ],
+    "actualTreeChain": [
+      {
+        "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "565468820d8fa9e401d7642f481f4f2591eaca7c",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/565468820d8fa9e401d7642f481f4f2591eaca7c"
+        }
+      },
+      {
+        "tree": "565468820d8fa9e401d7642f481f4f2591eaca7c",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f084ea5094decf804906dbee42d24ee03db83dba",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f084ea5094decf804906dbee42d24ee03db83dba"
+        }
+      },
+      {
+        "tree": "f084ea5094decf804906dbee42d24ee03db83dba",
+        "entry": {
+          "path": "modular-predecessor-inspect.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "623cef05caf8d34657c616280e536fa56cdb83b2",
+          "size": 146075,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/623cef05caf8d34657c616280e536fa56cdb83b2"
+        }
+      }
+    ]
+  },
+  "sourceRebind": {
+    "priorProduct": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+    "priorTree": "b03dc9cab4a1ee919f92545fc2fb325b0a3758d3",
+    "priorBase": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "newProduct": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "newTree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+    "newBase": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "beforeConfig": {
+      "blob": "adea81d49105aef53792f04e3a5e87fd05af483e",
+      "gitBlob": "adea81d49105aef53792f04e3a5e87fd05af483e",
+      "sha256": "501a69ed9ef814d34d00b7f493532137335961254636707f40bc12ee28161f24",
+      "bytes": 10848
+    },
+    "afterConfig": {
+      "gitBlob": "6d622f2c8f02f33a8787dee8ecf81bea4b72af73",
+      "sha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb",
+      "bytes": 10848
+    },
+    "beforeWorkflow": {
+      "gitBlob": "67870455cadf24d78a29117ad6a9ec017e66f8d5",
+      "sha256": "83286d60f8f59abb8e8245aa2bcd09c4a48c92e8188c1db4666007eecf709a59",
+      "bytes": 122762
+    },
+    "afterWorkflow": {
+      "gitBlob": "d0f903f30e4034906f8e230f67fce6fdafb1c614",
+      "sha256": "32a6dbe01ac3bdba4be113143cef46a9860115f4454bfc078c4525c5af49daeb",
+      "bytes": 122762
+    },
+    "literalReplacements": [
+      {
+        "before": "\"product\": \"28dd5c6330b53f7310c72318cfd1bd0b635505ef\"",
+        "after": "\"product\": \"93367c324f62d4d503e6e50fd8301ea51db5003a\"",
+        "count": 1
+      },
+      {
+        "before": "\"productTree\": \"b03dc9cab4a1ee919f92545fc2fb325b0a3758d3\"",
+        "after": "\"productTree\": \"bddc96325e05919fdadf463518b7fb5a0ead0f6f\"",
+        "count": 1
+      },
+      {
+        "before": "\"base\": \"6fd538bb559c0bbb832065f6e5af94dd8026b09c\"",
+        "after": "\"base\": \"df35be4d8466db9eca2dec566b91456891145d2f\"",
+        "count": 1
+      }
+    ],
+    "workflowChangedSteps": [
+      {
+        "id": "payload-2-0",
+        "index": 12
+      },
+      {
+        "id": "verify-helpers",
+        "index": 13
+      }
+    ],
+    "workflowPayloadAndDerivedChecksumOnly": true,
+    "fullConfigInverseExact": true,
+    "fullWorkflowInverseExact": true,
+    "nodeAndPythonByteIdentical": true,
+    "freezeAndFourteenSourcePinsUnchanged": true,
+    "twelveAssetsAndSchemasAndBudgetsUnchanged": true,
+    "completedBeforeSourceReviewCorrection": true
+  },
+  "helpers": [
+    {
+      "name": "inspect.mjs",
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+      "bytes": 90610,
+      "chunks": 8,
+      "modeInRunner": "0600",
+      "materialization": "RUNNER_TEMP/modular-predecessor-inspect-<run>-<attempt>/helpers/inspect.mjs",
+      "directMcpReadbackExact": true,
+      "embeddedWorkflowCopyExact": true
+    },
+    {
+      "name": "archive-data.py",
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+      "bytes": 28565,
+      "chunks": 3,
+      "modeInRunner": "0600",
+      "materialization": "RUNNER_TEMP/modular-predecessor-inspect-<run>-<attempt>/helpers/archive-data.py",
+      "directMcpReadbackExact": true,
+      "embeddedWorkflowCopyExact": true
+    },
+    {
+      "name": "config.json",
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+      "bytes": 10848,
+      "chunks": 1,
+      "modeInRunner": "0600",
+      "materialization": "RUNNER_TEMP/modular-predecessor-inspect-<run>-<attempt>/helpers/config.json",
+      "directMcpReadbackExact": true,
+      "embeddedWorkflowCopyExact": true
+    }
+  ],
+  "transport": {
+    "format": "JSON document accepted as a GitHub Actions YAML workflow",
+    "stepCount": 21,
+    "chunkCount": 12,
+    "maximumRunCharacters": 12246,
+    "helperDigestsCheckedByWrapper": true,
+    "helperCopiesCheckedAgainstActualWorkflowAtRuntime": true,
+    "credentials": "Only the original-asset inspection step receives the normal Actions token. The fixed API GET uses authorization; public storage hops do not. Child system readers receive a closed environment without that token.",
+    "artifact": "predecessor-inspection-<run>-<attempt>",
+    "retentionDays": 30,
+    "artifactContents": [
+      "Exact helper sources and config",
+      "Original small checksum/VALIDATION/model-manifest bytes",
+      "Normalized public metadata and actual full asset byte/SHA measurements",
+      "Closed archive inventories and resource identities",
+      "Original selected AppRun/desktop metadata data and static finding",
+      "Source/run/attempt/deadline/first-failure/teardown receipt"
+    ],
+    "excludedFromArtifact": [
+      "Downloaded gigabyte payloads",
+      "Temporary extracted large files",
+      "Tokens or environment dumps",
+      "Signed download URLs"
+    ],
+    "maximumEvidenceBytes": 134217728,
+    "publicLogTransport": {
+      "schema": {
+        "gitBlob": "cf521c16b00d413252434d1a9d88cd450231975c",
+        "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d",
+        "bytes": 12110
+      },
+      "scope": "Fixed partial public subset, not a complete artifact export or a qualification result",
+      "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+      "wireBytesMaximum": 4194304,
+      "rawMemberPayloadBytesMaximum": 2097152,
+      "memberCount": 16,
+      "launcherCompleteSmallTextBytesMaximum": 65536,
+      "afterIndependentCleanupAndCompleteArtifactUpload": true,
+      "doesNotModifyOriginalEvidenceFiles": true,
+      "exactPublicJsonBoundary": "original-schema-associations.json is the complete public normalized receipt, including its embedded original modelsManifest object. It is intentionally exact-json, not a field projection. Other projection slots are separately and explicitly labelled."
+    }
+  },
+  "runtimeInputs": [
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "246132c7d5db8d307e54598241c50885c322a5f0",
+      "sha256": "ff4bb7be6665ae1066ab273c6f9d8ddcf3ef4877e9ae9927e7cc77b999424e2a",
+      "bytes": 443717,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-predecessor-artifact-inspection.json",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "15301f5fa54eb30cd6eed6bd9cbcabead4412e7f",
+      "sha256": "9f420604671f1e5d62f10ecd498a0a777cbce26d46e8261fce45dd4784f6a878",
+      "bytes": 14261,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "AGENTS.md",
+      "ref": "28dd5c6330b53f7310c72318cfd1bd0b635505ef",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".github/workflows/release-promote.yml",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "e43994ff61b174edf217b531ac3fd5eb22e22679",
+      "sha256": "6f50e60a1ef0dfdbfb0d97720caf0c35b63e965067ba646c41168cda4ebb7333",
+      "bytes": 20910,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "packages/script/src/release-artifact-identity.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "3131f5cb0534bf807a3c6f39729c1a2d93408a85",
+      "sha256": "30ee5ce542c18fc9cc01330abfe0ba02bd1266f89807cf66263b4530da4e9eb5",
+      "bytes": 6076,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "packages/script/src/models-snapshot.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "b5dfa6f5320c1db24d07b21273fcb33c677bae3a",
+      "sha256": "1ab4e4a2b7e3a40aa18f9e3d358c77d589a1ac55139ffa6daf73bcf97dcbf299",
+      "bytes": 2844,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/cli/script/distribution-payload.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "05b12a12741bd5c2f8daf08d3dceed6dfb9e4221",
+      "sha256": "8d96a827c8d9da4bba7fdda63019e9e73d57adea105d9238ebc456a49150c5c7",
+      "bytes": 18104,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/src/main/cli-artifacts.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "998fa6cc4168dbf9dcb3c469bd783b74df4dead5",
+      "sha256": "9e947d01ac45d32b34c485629e4236dc7e0f5410d4e0bda23781eed135968573",
+      "bytes": 8866,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/electron-builder.config.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "8e6139ac74c05d0e15c215fe883dd341797cb568",
+      "sha256": "fa5c668808f1d178a76da2aeb6c02cd7c3737f2e69a3d9228801730c8ecb5e3d",
+      "bytes": 12903,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "8ec01261f00a6a0057eae02d8e2a11dd9ec0f368",
+      "sha256": "ace7657d443a77c27ddf9da4efe5d72224f9439fbe6252e5ba13a6304654c9c3",
+      "bytes": 3546,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "packages/script/src/tree-sitter-prebuilds.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "2255d11d67fa10d05088ac4061436de6e0b42138",
+      "sha256": "9bdb2d8ef55cff423fe98652daab5765aca09b03681077d9606c40ce4a07feec",
+      "bytes": 21398,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".github/workflows/release-cli.yml",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+      "sha256": "739cec4e17ad1f7345d2895d436ca065d5eebced3c27e9d293114b9d95e0fff2",
+      "bytes": 16396,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": ".github/workflows/release-desktop.yml",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "3e7284d3dab5668379adfe9a9e184f6d7006cb0e",
+      "sha256": "a547c551d7964bb51a63db253223f150f62ae0befd5f9f2acd45802807a05761",
+      "bytes": 28082,
+      "fullBodyRehashed": true
+    },
+    {
+      "path": "apps/cli/script/release.ts",
+      "ref": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+      "blob": "e65b9456828c49add5c23f365554867564686853",
+      "sha256": "d38fbbf3de3f0b752ea342795979f9045b537eb12ed7c2892c798cdb44a74fa4",
+      "bytes": 4276,
+      "fullBodyRehashed": true
+    }
+  ],
+  "readerFormatPrimaries": [
+    {
+      "repository": "libarchive/libarchive",
+      "ref": "v3.7.2",
+      "path": "libarchive/archive.h",
+      "blob": "a18b81fc21a8c86a6e84215e005fb576088b8a8a",
+      "sha256": "f454bbb6b3c707d617f428ca1927afac8f2c082d846bbf4d21d37467c31ba914",
+      "bytes": 53759,
+      "purpose": "C ABI and native reader/filter declarations",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "libarchive/libarchive",
+      "ref": "v3.7.2",
+      "path": "libarchive/archive_entry.h",
+      "blob": "e4c0ab344ebad7b306f114edc6d0a040e14bf4cd",
+      "sha256": "e0358da9fa8da5a97be41d0105a3ec2d7c39fa5aaaa3e7ab5b85d344ce31c15b",
+      "bytes": 33796,
+      "purpose": "Entry path/link/mode/size declarations",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "libarchive/libarchive",
+      "ref": "v3.7.2",
+      "path": "libarchive/archive_read.3",
+      "blob": "cbedd0a19129509589136bc69a0507497806b6e0",
+      "sha256": "79e3eaffaff80c4542b1c333e55ac944e712169fc4e6c0df4d23a7a4d702c9b8",
+      "bytes": 7351,
+      "purpose": "Read/skip/data/free operations without extraction",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "plougher/squashfs-tools",
+      "ref": "4.6.1",
+      "path": "squashfs-tools/unsquashfs.c",
+      "blob": "0ac6356363f2f28d29e604c4b97263e5bd76c793",
+      "sha256": "54cf5cc672554569455b8811d0f542fe3e688f1faed2de36371e18c2966ee1ca",
+      "bytes": 120121,
+      "purpose": "Exact listing grammar, UTC/numeric flags, literal cat, offset, memory/thread limits; version-only exit1",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "AppImage/type2-runtime",
+      "ref": "immutable blob at retrieval",
+      "path": "src/runtime/runtime.c",
+      "blob": "a073f60d5f3f49cbe2e04635f73335a82d0ab737",
+      "sha256": "e90a7685e1e11cd422bbc9cc0032c975ef9ca998e3c3708050c1c5134286f618",
+      "bytes": 63394,
+      "purpose": "ELF data offset format reference only; not an assertion of the predecessor runtime implementation",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "electron/asar",
+      "ref": "v3.4.1",
+      "path": "src/disk.ts",
+      "blob": "4fb15c3aba089a02723bc42b90ef80898bc6d5f5",
+      "sha256": "5a84481a4b682a7d9c7c50197bc408397ea6e431c95411971651ae97f5e90c2c",
+      "bytes": 7846,
+      "purpose": "Pickle/ASAR header and content-offset format",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "electron/asar",
+      "ref": "v3.4.1",
+      "path": "src/filesystem.ts",
+      "blob": "e33bd4331bdfa924f6fc1d8b86aa7ec03eac2d7a",
+      "sha256": "daa59be9d4be5319053936279da83fbdaab7cc7dcf481aabcdc1c4a3e04f8c09",
+      "bytes": 6563,
+      "purpose": "ASAR logical entry/link metadata interpretation; no filesystem materialization",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "actions/runner-images",
+      "ref": "immutable blob at retrieval",
+      "path": "images/ubuntu/Ubuntu2404-Readme.md",
+      "blob": "d8d8a04be2bed68f5856f7dcf4fe59bdb8a174bb",
+      "sha256": "90f6fdd4d7d3b635dbcbaa692e44ddb08cf07d73f24ba282af9624b5cbc0cd25",
+      "bytes": 16309,
+      "purpose": "Ubuntu24.04 system Python and RPM version baseline",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "rpm.c",
+      "blob": "b752c33e84790172cc943d695e14f301bcb83635",
+      "sha256": "19fc13dfc428ba8830776d2a7e6d1b3aace1281cac983b67d518a4d69bdf3078",
+      "bytes": 10179,
+      "purpose": "Package header/query reading control flow",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "lib/query.c",
+      "blob": "d3aa234e854a2750ecf2cb60d3e3449eeb4a79f2",
+      "sha256": "628b089c9f2532f01f9be36a5faa33db60beb8bb64082d3a336b3e45a42789da",
+      "bytes": 16015,
+      "purpose": "Package header/query reading control flow",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "rpmpopt.in",
+      "blob": "f1fe3f287d3c4f2e0e8eecfb7953b4c9e32b2f8d",
+      "sha256": "7945d7c190b55f4f311146a89450650efae253cea524f46e0c91887af7e80be7",
+      "bytes": 11414,
+      "purpose": "Scripts, trigger scripts, file trigger scripts are query-format aliases",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "lib/poptALL.c",
+      "blob": "b24c13ed788e118b721849f1af01cbaf2176e61a",
+      "sha256": "cd8e6fc45d409c3df8ad3b816451ea9a30fc9dea8e941c1ac509ae772da73641",
+      "bytes": 9484,
+      "purpose": "System plugin-disable flag declaration",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "lib/poptQV.c",
+      "blob": "8bd91c652393b4ff330eb1b73aa7aa9cd46c5e91",
+      "sha256": "c7cc2ef831ed521ca159da640713ca222b20880b8befb125d5e5fb6aa5e28895",
+      "bytes": 10739,
+      "purpose": "Package-file query source and concatenation of query formats",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "lib/rpmts.c",
+      "blob": "7a717b87d8bbedd741c4bec6de1a18e002323bb3",
+      "sha256": "fa723ede6ee35f8c1d2bdc3d08faf4e17bb873293c4d2ba4e8678dca398077c3",
+      "bytes": 31652,
+      "purpose": "Query transaction initializes database mode O_RDONLY; no install/import operation used",
+      "fullBodyRehashed": true
+    },
+    {
+      "repository": "rpm-software-management/rpm",
+      "ref": "rpm-4.18.2-release",
+      "path": "lib/rpmgi.c",
+      "blob": "739b7cd19ce81786f42a5ee3c242d9c4d0730b22",
+      "sha256": "3299a5c1b9c71a117500382b746ab417b18efa4be146329e03e55e91a53909e6",
+      "bytes": 5434,
+      "purpose": "Package header/query reading control flow",
+      "fullBodyRehashed": true
+    }
+  ],
+  "predecessor": {
+    "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+    "tree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+    "version": "0.3.9",
+    "appId": "ai.hugr.orchestra",
+    "validationSha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+    "releases": [
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "annotatedTag": "25eb67ac6ee07779fcc3aaa31c114717ce151894",
+        "publishedAt": "2026-11-30T19:39:53Z",
+        "draft": false,
+        "prerelease": false,
+        "kind": "cli",
+        "assetCount": 13
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "annotatedTag": "e7bb369f1d0f35a85041d4c03de763b3145f0a33",
+        "publishedAt": "2026-11-30T19:41:12Z",
+        "draft": false,
+        "prerelease": false,
+        "appId": "ai.hugr.orchestra",
+        "kind": "desktop",
+        "assetCount": 17
+      }
+    ],
+    "assets": [
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150447,
+        "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+        "bytes": 127246875,
+        "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/orchestra-0.3.9-linux-x64-baseline.tar.gz",
+        "role": "cli-archive"
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150827,
+        "name": "SHA256SUMS",
+        "bytes": 852,
+        "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/SHA256SUMS",
+        "role": "cli-checksums"
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150913,
+        "name": "VALIDATION.json",
+        "bytes": 85725,
+        "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/VALIDATION.json",
+        "role": "cli-validation"
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150928,
+        "name": "models-api.json",
+        "bytes": 6898484,
+        "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-api.json",
+        "role": "cli-models"
+      },
+      {
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "id": 814150946,
+        "name": "models-inputs.json",
+        "bytes": 314,
+        "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/v0.3.9/models-inputs.json",
+        "role": "cli-models-manifest"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151442,
+        "name": "orchestra-desktop-linux-amd64.deb",
+        "bytes": 294917192,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-amd64.deb",
+        "role": "desktop-deb"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151450,
+        "name": "orchestra-desktop-linux-x86_64.AppImage",
+        "bytes": 381703227,
+        "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.AppImage",
+        "role": "desktop-appimage"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814151446,
+        "name": "orchestra-desktop-linux-x86_64.rpm",
+        "bytes": 258844381,
+        "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/orchestra-desktop-linux-x86_64.rpm",
+        "role": "desktop-rpm"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153736,
+        "name": "SHA256SUMS",
+        "bytes": 889,
+        "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/SHA256SUMS",
+        "role": "desktop-checksums"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153772,
+        "name": "VALIDATION.json",
+        "bytes": 85725,
+        "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/VALIDATION.json",
+        "role": "desktop-validation"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153824,
+        "name": "models-api.json",
+        "bytes": 6898484,
+        "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-api.json",
+        "role": "desktop-models"
+      },
+      {
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "id": 814153935,
+        "name": "models-inputs.json",
+        "bytes": 314,
+        "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/releases/download/desktop-v0.3.9/models-inputs.json",
+        "role": "desktop-models-manifest"
+      }
+    ],
+    "totalAssetBytes": 1076682462
+  },
+  "schemaReview": {
+    "originalValidation": "release-artifact-identity.ts@3131f5cb0534bf807a3c6f39729c1a2d93408a85 supplies identity keys, required/allowed artifacts and model link.",
+    "originalModels": "models-snapshot.ts@b5dfa6f5320c1db24d07b21273fcb33c677bae3a supplies snapshot and manifest structure.",
+    "checksumOrigins": "CLI table is emitted by apps/cli/script/release.ts; Desktop table comes from feed/SHA256SUMS in release-desktop.yml and the original promotion mapping.",
+    "selectedAssociations": [
+      "CLI archive -> cli/<original name>",
+      "CLI SHA256SUMS -> cli/SHA256SUMS",
+      "Desktop deb/AppImage/rpm -> desktop/<original names>",
+      "Desktop SHA256SUMS -> feed/SHA256SUMS",
+      "Both original VALIDATION bodies -> annotated tag receipt hash",
+      "Both original model snapshots/manifests -> actual receipt/source/version identity"
+    ],
+    "validationScope": "Full receipt structure and selected associations are inspected. Unselected all-platform payloads are not downloaded or requalified. No product verifier function is imported.",
+    "cliPayload": "Original distribution descriptor and checksums, exact regular file set, package tuple, executable flags declared by producer, Linux x64 ELF headers, Omni pair and the real fifteen-file tree-sitter bundle.",
+    "cliModeBoundary": "The original producer explicitly says Bun.Archive normalizes tar modes. Archived modes are retained and descriptor executable flags are inspected separately; no installer or installed-mode pass is claimed.",
+    "desktopPayload": "Actual deb/rpm package metadata, all package script families as text, full package inventories/hashes, delivered CLI manifest/data, main ELF and ASAR package/main entries.",
+    "sourceVersionBoundary": "Original source Desktop package version1.18.27 differs from release input0.3.9; the actual delivered/receipt/descriptor identities must be0.3.9."
+  },
+  "commands": {
+    "setup": [
+      [
+        "sudo",
+        "apt-get",
+        "update"
+      ],
+      [
+        "sudo",
+        "apt-get",
+        "install",
+        "--yes",
+        "--no-install-recommends",
+        "libarchive-tools",
+        "squashfs-tools",
+        "rpm"
+      ]
+    ],
+    "systemAllowlist": [
+      "/usr/bin/git",
+      "/usr/bin/python3",
+      "/usr/bin/unsquashfs",
+      "/usr/bin/rpm",
+      "/usr/bin/dpkg-query"
+    ],
+    "python": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "<helpers>/archive-data.py",
+      "<private>/reader-N.json"
+    ],
+    "pythonOperations": [
+      "toolchain",
+      "self-check",
+      "archive",
+      "image-header",
+      "squash-inventory",
+      "file"
+    ],
+    "archiveNativeSupport": [
+      "filter_none",
+      "filter_gzip",
+      "filter_bzip2",
+      "filter_xz",
+      "filter_zstd",
+      "filter_rpm",
+      "format_tar",
+      "format_ar",
+      "format_cpio"
+    ],
+    "archiveSupportRequirement": "Native support return0 only; warning/external decoder fallback is rejected.",
+    "appimageOffset": "Read ELF section data and validate the SquashFS superblock independently. No AppImage execution asks for its offset.",
+    "appimageList": [
+      "/usr/bin/unsquashfs",
+      "-lln",
+      "-UTC",
+      "-no-progress",
+      "-strict-errors",
+      "-o",
+      "<independently parsed offset>",
+      "<original asset>"
+    ],
+    "appimageRead": [
+      "/usr/bin/unsquashfs",
+      "-cat",
+      "-no-wildcards",
+      "-no-progress",
+      "-strict-errors",
+      "-p",
+      "1",
+      "-mem",
+      "64M",
+      "-o",
+      "<offset>",
+      "<original asset>",
+      "<single validated regular member>"
+    ],
+    "rpmMetadata": [
+      "/usr/bin/rpm",
+      "--noplugins",
+      "-qp",
+      "--queryformat",
+      "%{NAME}\n%{VERSION}\n%{RELEASE}\n%{ARCH}\n",
+      "<original rpm>"
+    ],
+    "rpmScripts": [
+      "/usr/bin/rpm",
+      "--noplugins",
+      "-qp",
+      "--scripts",
+      "--triggerscripts",
+      "--filetriggerscripts",
+      "<original rpm>"
+    ],
+    "versionQueryException": {
+      "command": [
+        "/usr/bin/unsquashfs",
+        "-version"
+      ],
+      "expectedExit": 1,
+      "reason": "Reviewed4.6.1 parse_options prints the version, then exits1 when no filesystem operand is supplied.",
+      "allDataReadersRequireExit0": true
+    },
+    "runtimeVersions": {
+      "node": "24.15.0",
+      "python": "3.12.x",
+      "libarchive": "3.7.2",
+      "unsquashfs": "4.6.1",
+      "rpm": "4.18.2"
+    },
+    "actualToolBytes": "At runtime, hash and record actual resolved system reader binaries and libarchive library, plus package versions. These are system readers, never inspected release programs."
+  },
+  "boundedData": {
+    "archiveMemberLimit": 65536,
+    "expandedBytesPerArchive": 8589934592,
+    "individualMemberBytes": 4294967296,
+    "selectedTextBytes": 1048576,
+    "asarHeaderBytes": 16777216,
+    "originalLauncherBytes": 8388608,
+    "archiveDataChunkBytes": 1048576,
+    "readerStdoutBytes": 33554432,
+    "inventoryBeforeExtraction": true,
+    "memberPathTraversalRejected": true,
+    "duplicateAndSpecialEntriesRejected": true,
+    "closedArchiveLinkTargets": true,
+    "linksMaterialized": 0,
+    "writes": "Only owned temporary numeric destinations, two closed Debian inner archive names and selected regular SquashFS output files. No member path is used as a destination; no archive link is materialized.",
+    "modes": "Archive modes are recorded. The bounded selected temporary copies retain their declared original modes and are never executed.",
+    "asar": "Bounded Pickle/JSON tree, safe names, offsets/overlap and actual package/main ranges are read as data; no UI/main bundle execution."
+  },
+  "budgets": {
+    "jobMs": 1200000,
+    "metadataMs": 30000,
+    "acquisitionMs": 720000,
+    "readersMs": 300000,
+    "readerMs": 60000,
+    "metadataBytes": 2097152,
+    "assetBytes": 536870912,
+    "readerOutputBytes": 33554432,
+    "readerStderrBytes": 262144,
+    "evidenceBytes": 134217728,
+    "journeyRetries": 0
+  },
+  "failureAndCleanup": {
+    "firstFailureAuthoritative": true,
+    "subsequentCleanupFailuresSeparate": true,
+    "clockBeforeAndAfterCommands": true,
+    "clockBeforeOutcome": true,
+    "wholeAcquisitionClockNotReset": true,
+    "wholeReaderClockNotReset": true,
+    "wholeReaderBudgetIncludesSuccessfulRunCleanup": true,
+    "mandatoryCleanupAfterFailedDeadline": true,
+    "separateAlwaysCleanupStep": true,
+    "ownedProcessGroups": "Recorded Linux PID/start identity; killed only for matching owned process groups. Command timeout is bounded by both the individual and whole reader deadlines.",
+    "helpersMustRemainExact": true,
+    "noRetryOrTimeoutRelaxation": true,
+    "privatePayloadRemovalRequired": true,
+    "trackedCheckoutVerificationBeforeAndAfterRequired": true,
+    "allCleanupPassesIncludedInFinalReaderBudget": true
+  },
+  "outcomes": {
+    "successfulInspectionMayReportCompatibilityBlocker": true,
+    "launcherStatuses": [
+      "BLOCKER",
+      "UNRESOLVED"
+    ],
+    "blocker": "Only a narrow direct, unconditional shell exec with the sandbox-disabling argument is classified as a proven blocker; original bytes and statement are retained.",
+    "unresolved": "Binary or more complex launcher behavior remains unresolved; relevant static argument contexts and original launcher/desktop metadata remain available.",
+    "safeClaim": false,
+    "supportsProposedLifecyclePair": "UNRATIFIED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "noInstallNoLaunchNoUserDataNoProductionBuild": true
+  },
+  "verification": {
+    "staticChecks": [
+      {
+        "name": "config-unique-before-product",
+        "passed": true
+      },
+      {
+        "name": "config-unique-before-productTree",
+        "passed": true
+      },
+      {
+        "name": "config-unique-before-base",
+        "passed": true
+      },
+      {
+        "name": "config-whole-forward",
+        "passed": true
+      },
+      {
+        "name": "config-unique-after-base",
+        "passed": true
+      },
+      {
+        "name": "config-unique-after-productTree",
+        "passed": true
+      },
+      {
+        "name": "config-unique-after-product",
+        "passed": true
+      },
+      {
+        "name": "config-whole-inverse",
+        "passed": true
+      },
+      {
+        "name": "all-other-config-values-byte-identical",
+        "passed": true
+      },
+      {
+        "name": "unchanged-node-reviewed-collector-fix",
+        "passed": true
+      },
+      {
+        "name": "unchanged-python",
+        "passed": true
+      },
+      {
+        "name": "unchanged-branch-and-workflow-path",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-1",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-2",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-3",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-4",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-5",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-6",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-7",
+        "passed": true
+      },
+      {
+        "name": "helper-entire-copy-inspect.mjs",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-1-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-1-1",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-1-2",
+        "passed": true
+      },
+      {
+        "name": "helper-entire-copy-archive-data.py",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-2-0",
+        "passed": true
+      },
+      {
+        "name": "helper-entire-copy-config.json",
+        "passed": true
+      },
+      {
+        "name": "same-step-count",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-0",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-1",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-2",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-3",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-4",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-5",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-6",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-7",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-8",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-9",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-10",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-11",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-12",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-13",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-14",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-15",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-16",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-17",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-18",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-19",
+        "passed": true
+      },
+      {
+        "name": "step-metadata-preserved-20",
+        "passed": true
+      },
+      {
+        "name": "only-config-payload-and-digest-changed",
+        "passed": true
+      },
+      {
+        "name": "whole-workflow-inverse",
+        "passed": true
+      },
+      {
+        "name": "checksum-only-one-derived-replacement",
+        "passed": true
+      },
+      {
+        "name": "schema-only-two-binding-fields-inverse",
+        "passed": true
+      },
+      {
+        "name": "actual-product-merge-parents-and-tree",
+        "passed": true
+      },
+      {
+        "name": "actual-Q-parent-and-tree",
+        "passed": true
+      },
+      {
+        "name": "actual-Q-only-added-workflow",
+        "passed": true
+      },
+      {
+        "name": "incoming16paths-disjoint-from14-source-pins",
+        "passed": true,
+        "details": {
+          "incomingPaths": [
+            "docs/guides/atlas-screen.md",
+            "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+            "packages/app-shell/src/orchestra/DESIGN.md",
+            "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css"
+          ],
+          "sourcePinsRetainHistoricalRefs": true
+        }
+      },
+      {
+        "name": "twelve-assets-frozen",
+        "passed": true
+      },
+      {
+        "name": "all-budgets-frozen",
+        "passed": true
+      },
+      {
+        "name": "run-bodies-under-original-limit",
+        "passed": true,
+        "details": {
+          "max": 12246
+        }
+      },
+      {
+        "name": "same-total-source-byte-counts",
+        "passed": true
+      },
+      {
+        "name": "actual-workflow-mode-and-blob",
+        "passed": true
+      }
+    ],
+    "staticCheckCount": 62,
+    "allPreviousChecksRetainedAsExplicitHistoricalRecords": true,
+    "currentQCommitCompareAndTreeReadbacksExact": true,
+    "allCurrentBodiesRehashedByGitBlobAndSha256": true,
+    "recoveredAfterEnvironmentInterruption": true,
+    "recoveredFromImmutableGitBlobs": true,
+    "sourceReauthoredAfterInterruption": false,
+    "completeConfigWorkflowSchemaInverses": true,
+    "allThreeHelperCopiesReconstructed": true,
+    "currentRuntime": {
+      "status": "NOT_RUN",
+      "run": null,
+      "assetsDownloaded": false,
+      "productExecuted": false,
+      "systemReaderExecuted": false
+    },
+    "method": "Pure GitHub immutable source/API reads and V8 JSON/UTF8/hash comparisons. No helper, product, test, generator or archive reader was executed. The62checks here establish the mechanical rebind; original semantic reviews remain separately cited."
+  },
+  "next": "Root and A45 must admit this exact new P/Q binding before root creates modular-predecessor-recheck. No reference, retry, dispatch or product change is performed by this author; old failed execution and all prior checkpoints remain intact.",
+  "sourceReviewCorrection": {
+    "status": "ROOT_REVIEW_APPROVED_LIMITED_TO_TWO_SOURCE_FIXES",
+    "priorQualification": "ed01941096e41304d6dc4a016e738e5ec23101c1",
+    "priorQualificationTree": "1d5eadc5f5f2865e3e7e080d386b6133975134b4",
+    "priorAuthorManifest": {
+      "blob": "c4e35ddae520e6e9b1b1940b7e32f70104d70a58",
+      "gitBlob": "c4e35ddae520e6e9b1b1940b7e32f70104d70a58",
+      "sha256": "d550d265256b67b36eaae41fafdf450a6db2b3e62a281be20982f72c110d61ac",
+      "bytes": 41534
+    },
+    "findings": [
+      {
+        "id": "PREFLIGHT_CLEANUP_CLOCK",
+        "finding": "The separate always cleanup had not updated the final reader duration or checked the expired whole reader deadline.",
+        "correction": "Every cleanup now records actual elapsed reader time and deadline status before verdict/receipt. An overrun records READERS_DEADLINE through the existing first-failure-preserving function."
+      },
+      {
+        "id": "PREFLIGHT_APPRUN_GRAMMAR",
+        "finding": "The prior launcher regex allowed an optional opening brace and independent optional closing brace.",
+        "correction": "Only $APPDIR or ${APPDIR} balanced forms match the direct-exec grammar; malformed forms remain unresolved."
+      }
+    ],
+    "beforeNode": {
+      "gitBlob": "6e210e61ef604985cfcf80aca0736c857864292f",
+      "sha256": "56fd6b037b2c1b1c4a000f05ff89d5250e3078b82da0cbb4b139bc6be8f37667",
+      "bytes": 69483
+    },
+    "afterNode": {
+      "gitBlob": "af2a51c59f78ba07e568396dfcc98f276fae35e0",
+      "sha256": "e8be2cd21ec7d852e079d2c13affe6be3c3c44f7a405fae79b73c837ede7e1e5",
+      "bytes": 70006
+    },
+    "literalEdits": [
+      {
+        "before": "\\$\\{?APPDIR\\}?",
+        "after": "(?:\\$APPDIR|\\$\\{APPDIR\\})",
+        "count": 1
+      },
+      {
+        "before": "  record.finished = new Date().toISOString();\n  state.cleanupComplete =",
+        "after": "  record.finished = new Date().toISOString();\n  if (Number.isSafeInteger(state.readersStarted) && Number.isSafeInteger(state.readerDeadline)) {\n    const now = Date.now();\n    state.readersIncludingCleanupMs = now - state.readersStarted;\n    record.readerElapsedMs = state.readersIncludingCleanupMs;\n    record.readerDeadlineExceeded = now >= state.readerDeadline;\n    if (record.readerDeadlineExceeded) {\n      const error = new Error(\"READERS_DEADLINE\"); error.inspectionCode = \"READERS_DEADLINE\";\n      remember(error, \"cleanup-reader-budget\");\n    }\n  }\n  state.cleanupComplete =",
+        "count": 1
+      }
+    ],
+    "fullNodeInverseExact": true,
+    "beforeWorkflow": {
+      "gitBlob": "d0f903f30e4034906f8e230f67fce6fdafb1c614",
+      "sha256": "32a6dbe01ac3bdba4be113143cef46a9860115f4454bfc078c4525c5af49daeb",
+      "bytes": 122762
+    },
+    "afterWorkflow": {
+      "gitBlob": "2a8248d322e079d8097bb4a159f17c005fe02997",
+      "sha256": "3d400c0556d604b0fa7c57309835a52938b29b7c96e7430967ca86903c41da0a",
+      "bytes": 123302
+    },
+    "wrapperChangedSteps": [
+      {
+        "id": "payload-0-4",
+        "index": 7
+      },
+      {
+        "id": "payload-0-5",
+        "index": 8
+      },
+      {
+        "id": "verify-helpers",
+        "index": 13
+      }
+    ],
+    "wrapperOnlyNodePayloadAndDerivedChecksum": true,
+    "fullWorkflowInverseExact": true,
+    "pythonAndConfigByteIdentical": true,
+    "sourcePBaseFreezeAssetsSchemasBudgetsPreserved": true,
+    "oldQualificationsAndManifestsPreserved": true,
+    "staticChecks": [
+      {
+        "name": "balanced-launcher-grammar-0",
+        "passed": true,
+        "input": "exec \"$APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": true
+      },
+      {
+        "name": "balanced-launcher-grammar-1",
+        "passed": true,
+        "input": "exec \"${APPDIR}/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": true
+      },
+      {
+        "name": "balanced-launcher-grammar-2",
+        "passed": true,
+        "input": "exec \"${APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": false
+      },
+      {
+        "name": "balanced-launcher-grammar-3",
+        "passed": true,
+        "input": "exec \"$APPDIR}/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": false
+      },
+      {
+        "name": "balanced-launcher-grammar-4",
+        "passed": true,
+        "input": "exec \"$APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\" ; echo ok",
+        "expected": false
+      },
+      {
+        "name": "balanced-launcher-grammar-5",
+        "passed": true,
+        "input": "if true; then exec \"$APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\"; fi",
+        "expected": false
+      },
+      {
+        "name": "every-cleanup-updates-window-before-status",
+        "passed": true
+      },
+      {
+        "name": "deadline-check-does-not-depend-on-inspection-success",
+        "passed": true
+      },
+      {
+        "name": "first-failure-preserved",
+        "passed": true
+      },
+      {
+        "name": "node-syntax-parsed-without-execution",
+        "passed": true
+      },
+      {
+        "name": "two-edit-full-inverse",
+        "passed": true
+      },
+      {
+        "name": "python-config-byte-identical",
+        "passed": true
+      }
+    ],
+    "rootReviewNote": "Root reported independent complete source/inverse review of af2a/d530 and approved both fixes; no runtime or public transport approval is inferred from that limited finding closure."
+  },
+  "priorSourceVerification": {
+    "staticChecks": [
+      {
+        "name": "workflow-json-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "closed-push-only",
+        "passed": true
+      },
+      {
+        "name": "linux-x64-runner",
+        "passed": true
+      },
+      {
+        "name": "original-job-timeout",
+        "passed": true
+      },
+      {
+        "name": "read-only-job-permissions",
+        "passed": true
+      },
+      {
+        "name": "preserve-running-attempt",
+        "passed": true
+      },
+      {
+        "name": "no-matrix-or-soft-failure",
+        "passed": true
+      },
+      {
+        "name": "source-single-workflow-path",
+        "passed": true
+      },
+      {
+        "name": "actual-checkout-sha",
+        "passed": true
+      },
+      {
+        "name": "node-version-exact",
+        "passed": true
+      },
+      {
+        "name": "closed-pinned-actions",
+        "passed": true
+      },
+      {
+        "name": "all-run-steps-below-limit",
+        "passed": true,
+        "details": {
+          "maximum": 12246
+        }
+      },
+      {
+        "name": "chunk-order-0-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-0-1",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-1",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-0-2",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-2",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-0-3",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-3",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-0-4",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-4",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-0-5",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-0-5",
+        "passed": true
+      },
+      {
+        "name": "helper-byte-copy-inspect.mjs",
+        "passed": true,
+        "details": {
+          "bytes": 70006,
+          "sha256": "e8be2cd21ec7d852e079d2c13affe6be3c3c44f7a405fae79b73c837ede7e1e5"
+        }
+      },
+      {
+        "name": "helper-pin-inspect.mjs",
+        "passed": true
+      },
+      {
+        "name": "helper-wrapper-digest-inspect.mjs",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-1-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-1-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-1-1",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-1-1",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-1-2",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-1-2",
+        "passed": true
+      },
+      {
+        "name": "helper-byte-copy-archive-data.py",
+        "passed": true,
+        "details": {
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+        }
+      },
+      {
+        "name": "helper-pin-archive-data.py",
+        "passed": true
+      },
+      {
+        "name": "helper-wrapper-digest-archive-data.py",
+        "passed": true
+      },
+      {
+        "name": "chunk-order-2-0",
+        "passed": true
+      },
+      {
+        "name": "chunk-envelope-2-0",
+        "passed": true
+      },
+      {
+        "name": "helper-byte-copy-config.json",
+        "passed": true,
+        "details": {
+          "bytes": 10848,
+          "sha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb"
+        }
+      },
+      {
+        "name": "helper-pin-config.json",
+        "passed": true
+      },
+      {
+        "name": "helper-wrapper-digest-config.json",
+        "passed": true
+      },
+      {
+        "name": "node-parse-no-execution",
+        "passed": true
+      },
+      {
+        "name": "authored-workflow-parser-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-0",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-1",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-2",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-3",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-0",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-1",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-2",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-3",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-4",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-5",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-6",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-7",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-8",
+        "passed": true
+      },
+      {
+        "name": "same-twelve-frozen-assets",
+        "passed": true
+      },
+      {
+        "name": "twelve-unique-assets",
+        "passed": true
+      },
+      {
+        "name": "same-original-release-source",
+        "passed": true
+      },
+      {
+        "name": "same-original-tag-records",
+        "passed": true
+      },
+      {
+        "name": "freeze-remains-original",
+        "passed": true
+      },
+      {
+        "name": "approved-new-product-base-binding",
+        "passed": true
+      },
+      {
+        "name": "deadlines-not-expanded",
+        "passed": true
+      },
+      {
+        "name": "fixed-node-builtins-only",
+        "passed": true
+      },
+      {
+        "name": "no-product-imports",
+        "passed": true
+      },
+      {
+        "name": "system-libarchive-fixed-path",
+        "passed": true
+      },
+      {
+        "name": "no-native-extraction-api",
+        "passed": true
+      },
+      {
+        "name": "no-asset-execution-command",
+        "passed": true
+      },
+      {
+        "name": "small-archive-limits",
+        "passed": true
+      },
+      {
+        "name": "strict-archive-members-before-reads",
+        "passed": true
+      },
+      {
+        "name": "original-mode-preservation",
+        "passed": true
+      },
+      {
+        "name": "metadata-origin-closed",
+        "passed": true
+      },
+      {
+        "name": "no-storage-authorization",
+        "passed": true
+      },
+      {
+        "name": "actual-workflow-source-binding",
+        "passed": true
+      },
+      {
+        "name": "first-failure-retained",
+        "passed": true
+      },
+      {
+        "name": "teardown-independent-step",
+        "passed": true
+      },
+      {
+        "name": "bounded-evidence-before-write",
+        "passed": true
+      },
+      {
+        "name": "data-success-separate-from-compatibility",
+        "passed": true
+      },
+      {
+        "name": "all-package-script-families-read-only",
+        "passed": true
+      },
+      {
+        "name": "fixed-version-query-exit-only",
+        "passed": true
+      },
+      {
+        "name": "base-rebind-config-only",
+        "passed": true
+      }
+    ],
+    "staticCheckCount": 93,
+    "sourceBodiesRehashed": 14,
+    "readerPrimaryBodiesRehashed": 15,
+    "fullSourcePinBytes": 617962,
+    "readerPrimaryBytes": 404056,
+    "ownJsonParserLiteralChecks": [
+      {
+        "name": "strict-json-positive-0",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-1",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-2",
+        "passed": true
+      },
+      {
+        "name": "strict-json-positive-3",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-0",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-1",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-2",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-3",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-4",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-5",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-6",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-7",
+        "passed": true
+      },
+      {
+        "name": "strict-json-negative-8",
+        "passed": true
+      }
+    ],
+    "syntaxScope": "The Node source was parsed without executing the controller in V8. Thirteen literal-data fixtures exercise only the authored strict JSON parser, and six literal command strings test only the authored launcher regex. Python and system readers have not run; their real validation remains Linux Actions.",
+    "qReadbackExact": true,
+    "allHelperReadbacksExact": true,
+    "oneFileCompareExact": true,
+    "independentSourceReview": "PENDING_ROOT_REVIEW",
+    "runtime": {
+      "status": "NOT_RUN",
+      "actionsRun": null,
+      "assetsDownloaded": false,
+      "productExecuted": false,
+      "systemReaderExecuted": false
+    },
+    "originalStaticCheckNamesPreserved": 81,
+    "correctionStaticChecks": [
+      {
+        "name": "balanced-launcher-grammar-0",
+        "passed": true,
+        "input": "exec \"$APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": true
+      },
+      {
+        "name": "balanced-launcher-grammar-1",
+        "passed": true,
+        "input": "exec \"${APPDIR}/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": true
+      },
+      {
+        "name": "balanced-launcher-grammar-2",
+        "passed": true,
+        "input": "exec \"${APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": false
+      },
+      {
+        "name": "balanced-launcher-grammar-3",
+        "passed": true,
+        "input": "exec \"$APPDIR}/ai.hugr.orchestra\" --no-sandbox \"$@\"",
+        "expected": false
+      },
+      {
+        "name": "balanced-launcher-grammar-4",
+        "passed": true,
+        "input": "exec \"$APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\" ; echo ok",
+        "expected": false
+      },
+      {
+        "name": "balanced-launcher-grammar-5",
+        "passed": true,
+        "input": "if true; then exec \"$APPDIR/ai.hugr.orchestra\" --no-sandbox \"$@\"; fi",
+        "expected": false
+      },
+      {
+        "name": "every-cleanup-updates-window-before-status",
+        "passed": true
+      },
+      {
+        "name": "deadline-check-does-not-depend-on-inspection-success",
+        "passed": true
+      },
+      {
+        "name": "first-failure-preserved",
+        "passed": true
+      },
+      {
+        "name": "node-syntax-parsed-without-execution",
+        "passed": true
+      },
+      {
+        "name": "two-edit-full-inverse",
+        "passed": true
+      },
+      {
+        "name": "python-config-byte-identical",
+        "passed": true
+      }
+    ],
+    "staticCountExplanation": "81 original named static checks remain valid; affected helper byte/digest assertions were revalidated. Twelve additional correction checks cover the two review findings, including six literal launcher grammar cases.",
+    "appliesTo": {
+      "qualification": "b66cabb156ec2d4f4e86aaf4f61493b960b3f705",
+      "nodeBlob": "af2a51c59f78ba07e568396dfcc98f276fae35e0",
+      "workflowBlob": "2a8248d322e079d8097bb4a159f17c005fe02997",
+      "authorManifestBlob": "d53041b410f61b0b4c5285608c76fdccd2e8f43e"
+    }
+  },
+  "publicTransportCorrection": {
+    "status": "HISTORICAL_TRANSPORT_SOURCE_REVIEWED_PUBLIC_BLOCK_UNCHANGED_IN_RECOVERY",
+    "request": "Root requested bounded public transport of fixed inspection/schema/identity/launcher evidence after cleanup, preserving the complete artifact and the inspection failure/UNRESOLVED boundary.",
+    "beforeQualification": "b66cabb156ec2d4f4e86aaf4f61493b960b3f705",
+    "beforeQualificationTree": "ee780075e1a4f4798be1a0b2375d158586ce0916",
+    "beforeAuthorManifest": {
+      "gitBlob": "d53041b410f61b0b4c5285608c76fdccd2e8f43e",
+      "sha256": "c6ca3f5818cb993bc21a05396cb561395c305b627860e32e4caf2f98fbf586d2",
+      "bytes": 48955
+    },
+    "beforeNode": {
+      "gitBlob": "af2a51c59f78ba07e568396dfcc98f276fae35e0",
+      "sha256": "e8be2cd21ec7d852e079d2c13affe6be3c3c44f7a405fae79b73c837ede7e1e5",
+      "bytes": 70006
+    },
+    "afterNode": {
+      "gitBlob": "0135a90892cce9392487fdfb3f17035dae96a595",
+      "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f",
+      "bytes": 90610
+    },
+    "beforeWorkflow": {
+      "gitBlob": "2a8248d322e079d8097bb4a159f17c005fe02997",
+      "sha256": "3d400c0556d604b0fa7c57309835a52938b29b7c96e7430967ca86903c41da0a",
+      "bytes": 123302
+    },
+    "afterWorkflow": {
+      "gitBlob": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+      "sha256": "8e46319934f09e495d7768de79f9b4cfd8c6ec247346ef9bf46b307b2b0a61bf",
+      "bytes": 146075
+    },
+    "block": {
+      "gitBlob": "78503c67e886fc9a5d1f331b4e96ce233221e144",
+      "sha256": "77a83498b9dc7b726698f220bc1301467e04a7b1393a862296fe726867695e05",
+      "bytes": 20466
+    },
+    "schema": {
+      "gitBlob": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8",
+      "sha256": "3bfb28645ccb6cd471447b3c1d64cea6d6848daaee1ee6934ae5b6bcea0cc722",
+      "bytes": 12110
+    },
+    "nodeLiteralEdits": [
+      {
+        "before": "async function gate() {",
+        "after": "\n// Public log transport is a fixed, explicitly partial view of the already-uploaded artifact.\n// It never exports command streams, environment values, signed storage URLs, or arbitrary files.\nconst PUBLIC_TRANSPORT = Object.freeze({\n  prefix: \"MODULAR_PREDECESSOR_PUBLIC_V1\",\n  wireBytes: 4 * 1024 * 1024,\n  payloadBytes: 2 * 1024 * 1024,\n  frameBytes: 6144,\n  lineBytes: 12000,\n  envelopeBytes: 65536,\n  jsonReadBytes: 16 * 1024 * 1024,\n  totalJsonReadBytes: 32 * 1024 * 1024,\n  launcherTextBytes: 65536,\n});\nconst PUBLIC_MEMBERS = Object.freeze([\n  { source: \"inspection-receipt.json\", target: \"inspection-receipt.public.json\", kind: \"inspection\", limit: 524288 },\n  { source: \"original-schema-associations.json\", target: \"original-schema-associations.json\", kind: \"exact-json\", limit: 262144 },\n  { source: \"cli-delivered-identity.json\", target: \"cli-delivered-identity.json\", kind: \"exact-json\", limit: 262144 },\n  { source: \"debian-delivered-identity.json\", target: \"debian-delivered-identity.public.json\", kind: \"desktop\", limit: 262144 },\n  { source: \"rpm-delivered-identity.json\", target: \"rpm-delivered-identity.public.json\", kind: \"desktop\", limit: 262144 },\n  { source: \"appimage-delivered-identity.json\", target: \"appimage-delivered-identity.public.json\", kind: \"desktop\", limit: 262144 },\n  { source: \"appimage-static-launcher-assessment.json\", target: \"appimage-static-launcher-assessment.public.json\", kind: \"launcher\", limit: 131072 },\n  { source: \"twelve-asset-measurements.json\", target: \"twelve-asset-measurements.json\", kind: \"exact-json\", limit: 262144 },\n  { source: \"original-public-metadata.json\", target: \"original-public-metadata.json\", kind: \"exact-json\", limit: 262144 },\n  { source: \"original-public/cli-validation.original\", target: \"cli-validation.public.json\", kind: \"validation\", limit: 262144 },\n  { source: \"original-public/desktop-validation.original\", target: \"desktop-validation.public.json\", kind: \"validation\", limit: 262144 },\n  { source: \"original-public/cli-models-manifest.original\", target: \"cli-models-manifest.public.json\", kind: \"models\", limit: 32768 },\n  { source: \"original-public/desktop-models-manifest.original\", target: \"desktop-models-manifest.public.json\", kind: \"models\", limit: 32768 },\n  { source: \"original-public/cli-checksums.original\", target: \"cli-checksums.original\", kind: \"checksums\", limit: 32768 },\n  { source: \"original-public/desktop-checksums.original\", target: \"desktop-checksums.original\", kind: \"checksums\", limit: 32768 },\n  { source: \"original-public/AppRun.original\", target: \"AppRun.original\", kind: \"launcher-text\", limit: 65536 },\n]);\nfunction publicPick(value, keys) {\n  need(isObject(value), \"PUBLIC_PROJECTION_OBJECT\");\n  return Object.fromEntries(keys.filter(key => Object.hasOwn(value, key)).map(key => [key, value[key]]));\n}\nfunction publicFailure(value) {\n  if (value === undefined || value === null) return null;\n  need(isObject(value) && /^[A-Z][A-Z0-9_]{1,100}$/.test(value.code)\n    && /^[a-z0-9-]{1,80}$/.test(value.phase) && /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(value.time),\n    \"PUBLIC_FAILURE_NORMALIZATION\");\n  return publicPick(value, [\"code\", \"phase\", \"time\"]);\n}\nfunction publicLauncher(value) {\n  const out = publicPick(value, [\"status\", \"reason\", \"originalPath\", \"originalKind\", \"originalLink\",\n    \"inspectedRegularTarget\", \"sha256\", \"bytes\", \"mode\", \"sandboxArgumentContexts\", \"desktopEntryArguments\",\n    \"provenOriginalStatement\", \"executed\", \"safe\"]);\n  if (value.elf) out.elf = publicPick(value.elf, [\"class\", \"data\", \"type\", \"machine\", \"headerHex\"]);\n  return out;\n}\nfunction publicDesktop(value) {\n  const out = publicPick(value, [\"kind\", \"appId\", \"version\", \"appRoot\", \"installedOrLaunched\",\n    \"scriptsReadOnly\", \"scriptsBytes\", \"scriptsSha256\", \"independentFilesystemOffset\", \"inventoryMembers\",\n    \"individuallyReadMembers\", \"membershipValidatedBeforeReads\", \"selectedBytesMeasured\",\n    \"allIndividualMemberBytesClaimed\", \"imageOrExtractedAppExecuted\", \"mounted\"]);\n  if (value.package) out.package = publicPick(value.package, [\"name\", \"version\", \"release\", \"architecture\"]);\n  need(Array.isArray(value.deliveredCli) && Array.isArray(value.desktopEntries), \"PUBLIC_DESKTOP_ARRAYS\");\n  out.deliveredCli = value.deliveredCli.map(x => publicPick(x, [\"target\", \"file\", \"bytes\", \"sha256\", \"mode\"]));\n  out.desktopEntries = value.desktopEntries.map(x => publicPick(x, [\"path\", \"sha256\", \"bytes\", \"exec\", \"startupWMClass\"]));\n  if (value.scripts) {\n    need(Array.isArray(value.scripts), \"PUBLIC_SCRIPT_METADATA\");\n    out.scripts = value.scripts.map(x => publicPick(x, [\"path\", \"mode\", \"bytes\", \"sha256\", \"readAsText\", \"executed\"]));\n  }\n  if (value.asar) {\n    out.asar = publicPick(value.asar, [\"path\", \"sha256\", \"bytes\", \"headerBytes\", \"headerSha256\", \"jsonSha256\",\n      \"entryCount\", \"packageSha256\", \"packageBytes\", \"main\", \"mainBytes\", \"mainExecuted\"]);\n    if (value.asar.package) out.asar.package = publicPick(value.asar.package, [\"name\", \"version\", \"desktopName\", \"main\"]);\n  }\n  if (value.launcher) out.launcher = publicLauncher(value.launcher);\n  return out;\n}\nfunction publicInspection(value) {\n  need(value.schemaVersion === 1 && value.kind === \"predecessor-artifact-data-inspection\"\n    && value.configSha256 === state.configSha256 && value.identity?.q === state.identity.q\n    && value.identity?.run === state.identity.run && value.identity?.attempt === state.identity.attempt, \"PUBLIC_RECEIPT_IDENTITY\");\n  const out = publicPick(value, [\"schemaVersion\", \"kind\", \"status\", \"phase\", \"started\", \"finished\",\n    \"configSha256\", \"sourceProductExecuted\", \"inspectedAssetsExecuted\", \"supportsProposedLifecyclePair\",\n    \"full90BStatus\", \"inspectionComplete\", \"cleanupComplete\", \"metadataStarted\", \"acquisitionStarted\",\n    \"readersStarted\", \"readerDeadline\", \"readersElapsedMs\", \"readersIncludingCleanupMs\", \"specs\", \"imageReads\"]);\n  out.identity = publicPick(value.identity, [\"repository\", \"repositoryId\", \"q\", \"qTree\", \"p\", \"pTree\", \"base\",\n    \"freeze\", \"ref\", \"event\", \"eventAfter\", \"run\", \"attempt\", \"job\", \"workflow\", \"workflowSha\", \"qParents\"]);\n  need(JSON.stringify(value.budgets) === JSON.stringify(C.limits), \"PUBLIC_RECEIPT_LIMITS\");\n  out.budgets = value.budgets;\n  out.failure = publicFailure(value.failure);\n  need(Array.isArray(value.failures) && value.failures.length <= 1024, \"PUBLIC_FAILURE_COUNT\");\n  out.failures = value.failures.map(publicFailure);\n  out.compatibility = value.compatibility ? publicPick(value.compatibility, [\"launcher\", \"reason\",\n    \"supportsProposedLifecyclePair\", \"full90BStatus\", \"fourFutureCellsAssumedSupportable\", \"transportAndDataValidation\"]) : null;\n  if (value.metadata) out.metadata = publicPick(value.metadata, [\"elapsedMs\", \"limitMs\", \"actualRunBound\", \"completePagination\"]);\n  if (value.acquisition) out.acquisition = publicPick(value.acquisition, [\"elapsedMs\", \"limitMs\", \"totalBytes\", \"wholeDeadlineNotReset\"]);\n  out.verifiedAssetCount = Array.isArray(value.acquired) ? value.acquired.length : 0;\n  out.dataSectionsPresent = Object.fromEntries([\"schemas\", \"cli\", \"debian\", \"rpm\", \"appimage\"].map(key => [key, isObject(value[key])]));\n  for (const key of [\"trackedBefore\", \"trackedAfter\"]) {\n    if (value[key]) out[key] = publicPick(value[key], [\"head\", \"trackedEntries\", \"treeListingSha256\", \"unchanged\"]);\n  }\n  if (value.helperBinding) {\n    out.helperBinding = publicPick(value.helperBinding, [\"workflow\", \"workflowBlob\", \"workflowSha256\"]);\n    need(Array.isArray(value.helperBinding.files), \"PUBLIC_HELPER_BINDINGS\");\n    out.helperBinding.files = value.helperBinding.files.map(x => publicPick(x,\n      [\"name\", \"bytes\", \"sha256\", \"gitBlob\", \"chunks\", \"copiedFromActualWorkflow\"]));\n  }\n  out.sourcePins = Array.isArray(value.sourcePins) ? value.sourcePins.map(x =>\n    publicPick(x, [\"path\", \"ref\", \"blob\", \"sha256\", \"bytes\", \"verified\", \"executed\"])) : [];\n  need(Array.isArray(value.commands) && value.commands.length <= 2048, \"PUBLIC_COMMAND_COUNT\");\n  out.commandResults = value.commands.map(x => publicPick(x,\n    [\"number\", \"executable\", \"phase\", \"started\", \"individualLimitMs\", \"exited\", \"exitCode\", \"expectedExitCode\",\n      \"signal\", \"elapsedMs\", \"stdoutBytes\", \"stderrBytes\", \"gone\", \"stderrDiagnosticTruncated\"]));\n  out.cleanupAttempts = Array.isArray(value.cleanupAttempts) ? value.cleanupAttempts.map(x => publicPick(x,\n    [\"started\", \"finished\", \"processesRemoved\", \"privatePayloadsRemoved\", \"trackedCheckoutUnchanged\",\n      \"helpersUnchanged\", \"readerElapsedMs\", \"readerDeadlineExceeded\"])) : [];\n  out.projectionOmissions = [\"Command argv\", \"Command stdout/stderr content\", \"Environment values\",\n    \"Unlisted receipt fields\", \"Duplicated payload/launcher data\"];\n  out.scope = \"Explicit public projection; not the complete original inspection receipt.\";\n  return out;\n}\nfunction publicValidation(value) {\n  const out = publicPick(value, [\"schemaVersion\", \"version\", \"sourceSha\", \"cliRunId\", \"desktopRunId\",\n    \"qualificationRunId\", \"modelsSnapshotSha256\"]);\n  out.validation = publicPick(value.validation, [\"result\", \"appVersion\", \"cliVersion\"]);\n  need(Array.isArray(value.files), \"PUBLIC_VALIDATION_FILES\");\n  out.files = value.files.map(x => publicPick(x, [\"path\", \"size\", \"sha256\"]));\n  return out;\n}\nfunction transportProjection(kind, value) {\n  if (kind === \"inspection\") return publicInspection(value);\n  if (kind === \"desktop\") return publicDesktop(value);\n  if (kind === \"launcher\") return publicLauncher(value);\n  if (kind === \"validation\") return publicValidation(value);\n  if (kind === \"models\") return publicPick(value,\n    [\"schemaVersion\", \"sourceSha\", \"version\", \"lockfileSha256\", \"bunVersion\", \"modelsSnapshotSha256\"]);\n  need(false, \"PUBLIC_PROJECTION_KIND\");\n}\nasync function transportSource(relative) {\n  const file = path.join(EVIDENCE, relative);\n  need(within(file, EVIDENCE), \"PUBLIC_SOURCE_LOCATION\");\n  if (!await exists(file)) return null;\n  const before = await fs.lstat(file, { bigint: true });\n  need(before.isFile() && !before.isSymbolicLink() && before.nlink === 1n\n    && before.size >= 0n && before.size <= BigInt(C.limits.evidenceBytes)\n    && await fs.realpath(file) === file, \"PUBLIC_SOURCE_FILE\");\n  const bytes = Number(before.size), sha256 = createHash(\"sha256\");\n  const git = createHash(\"sha1\").update(\"blob \" + bytes + \"\\0\");\n  let measured = 0;\n  for await (const chunk of createReadStream(file)) {\n    measured += chunk.length; need(measured <= bytes, \"PUBLIC_SOURCE_CHANGED\"); sha256.update(chunk); git.update(chunk);\n  }\n  const after = await fs.lstat(file, { bigint: true });\n  need(measured === bytes && before.dev === after.dev && before.ino === after.ino && before.mode === after.mode\n    && before.nlink === after.nlink && before.size === after.size && before.mtimeNs === after.mtimeNs\n    && before.ctimeNs === after.ctimeNs, \"PUBLIC_SOURCE_CHANGED\");\n  return { file, original: { bytes, sha256: sha256.digest(\"hex\"), gitBlob: git.digest(\"hex\") } };\n}\nfunction originalArtifactOutput() {\n  const rawId = process.env.INSPECTION_PUBLIC_ARTIFACT_ID ?? \"\";\n  const digest = process.env.INSPECTION_PUBLIC_ARTIFACT_DIGEST ?? \"\";\n  const url = process.env.INSPECTION_PUBLIC_ARTIFACT_URL ?? \"\";\n  const validId = /^[1-9][0-9]*$/.test(rawId) && Number.isSafeInteger(Number(rawId));\n  const expectedUrl = \"https://github.com/\" + C.repository + \"/actions/runs/\" + state.identity.run + \"/artifacts/\" + rawId;\n  const available = validId && SHA256.test(digest) && url === expectedUrl;\n  return { available, name: \"predecessor-inspection-\" + state.identity.run + \"-\" + state.identity.attempt,\n    ...(available ? { id: Number(rawId), sha256: digest, url, authority: \"Actual actions/upload-artifact step outputs\" }\n      : { reason: \"UPLOAD_OUTPUTS_UNAVAILABLE_OR_INVALID\" }),\n    primary: true, entireArtifactExportedInLog: false };\n}\nasync function emitPublicTransport() {\n  await evidenceBound();\n  const members = [], payloads = [];\n  let rawBytes = 0, readBytes = 0;\n  let launcherReview = \"UNRESOLVED_ORIGINAL_NOT_TRANSPORTED\";\n  for (let slot = 0; slot < PUBLIC_MEMBERS.length; slot++) {\n    const spec = PUBLIC_MEMBERS[slot], source = await transportSource(spec.source);\n    const member = { slot, sourcePath: spec.source, transportPath: spec.target, policy: spec.kind,\n      memberPayloadLimit: spec.limit, original: source?.original ?? null, status: \"MISSING_SOURCE\",\n      originalTransportedCompletely: false, payload: null };\n    members.push(member);\n    if (!source) continue;\n    member.status = \"OMITTED_SOURCE_READ_LIMIT\";\n    const sourceLimit = spec.kind === \"launcher-text\" ? PUBLIC_TRANSPORT.launcherTextBytes : PUBLIC_TRANSPORT.jsonReadBytes;\n    if (source.original.bytes > sourceLimit || readBytes + source.original.bytes > PUBLIC_TRANSPORT.totalJsonReadBytes) {\n      if (spec.kind === \"launcher-text\") member.status = \"OMITTED_LARGE_LAUNCHER_ARTIFACT_ONLY\";\n      continue;\n    }\n    readBytes += source.original.bytes;\n    const original = await fs.readFile(source.file);\n    need(original.length === source.original.bytes && hash(original) === source.original.sha256\n      && blob(original) === source.original.gitBlob, \"PUBLIC_SOURCE_CHANGED_AFTER_HASH\");\n    let payload = original;\n    if (spec.kind === \"launcher-text\") {\n      let text = null;\n      try { text = new TextDecoder(\"utf-8\", { fatal: true, ignoreBOM: true }).decode(original); } catch {}\n      const eligible = text !== null && Buffer.from(text, \"utf8\").equals(original) && !/[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]/.test(text);\n      if (!eligible) { member.status = \"OMITTED_BINARY_OR_NON_TEXT_LAUNCHER_ARTIFACT_ONLY\"; continue; }\n    } else if (spec.kind === \"checksums\") {\n      checksumTable(original);\n    } else if (spec.kind === \"exact-json\") {\n      strictJson(original);\n    } else {\n      const projected = transportProjection(spec.kind, strictJson(original));\n      payload = Buffer.from(JSON.stringify({\n        schemaVersion: 1, scope: \"PUBLIC_PROJECTION_ONLY\", sourcePath: spec.source, source: source.original,\n        completeOriginal: false, rawCommandStreamsExported: false, data: projected,\n      }, null, 2) + \"\\n\");\n    }\n    if (payload.length > spec.limit) { member.status = \"OMITTED_MEMBER_PAYLOAD_LIMIT\"; continue; }\n    if (rawBytes + payload.length > PUBLIC_TRANSPORT.payloadBytes) { member.status = \"OMITTED_AGGREGATE_PAYLOAD_LIMIT\"; continue; }\n    const exact = [\"exact-json\", \"checksums\", \"launcher-text\"].includes(spec.kind);\n    member.status = exact ? \"INCLUDED_COMPLETE_ORIGINAL\" : \"INCLUDED_COMPLETE_PUBLIC_PROJECTION\";\n    member.originalTransportedCompletely = exact;\n    member.payload = { bytes: payload.length, sha256: hash(payload), gitBlob: blob(payload),\n      parts: Math.max(1, Math.ceil(payload.length / PUBLIC_TRANSPORT.frameBytes)) };\n    payloads.push({ slot, bytes: payload }); rawBytes += payload.length;\n    if (spec.kind === \"launcher-text\") launcherReview = \"COMPLETE_SMALL_TEXT_AVAILABLE_FOR_REVIEW\";\n  }\n  const artifact = originalArtifactOutput();\n  const envelope = {\n    schemaVersion: 1, protocol: PUBLIC_TRANSPORT.prefix, scope: \"FIXED_PARTIAL_PUBLIC_SUBSET\",\n    expectedRepository: C.repository, expectedProduct: { p: C.product, tree: C.productTree, base: C.base, freeze: C.freeze },\n    observedSource: publicPick(state.identity, [\"repository\", \"repositoryId\", \"q\", \"qTree\", \"p\", \"pTree\", \"base\", \"freeze\", \"ref\", \"event\", \"eventAfter\",\n      \"run\", \"attempt\", \"job\", \"workflow\", \"workflowSha\"]),\n    sourceAdmissionComplete: state.metadata?.actualRunBound === true && state.trackedBefore?.unchanged === true,\n    originalInspectionStatus: state.status, originalPhase: state.phase, originalFirstFailure: publicFailure(state.failure),\n    originalCleanupComplete: state.cleanupComplete === true, artifact,\n    orderedMembers: members, allowedMemberCount: PUBLIC_MEMBERS.length, includedMemberCount: payloads.length,\n    payloadBytes: rawBytes, limits: PUBLIC_TRANSPORT,\n    launcherReviewFromThisTransport: launcherReview,\n    binaryOrLargeLauncherPolicy: \"Original artifact and exact source hash remain authoritative; transport review is UNRESOLVED when complete small text is omitted.\",\n    full90BStatus: \"NOT_RUN_NOT_RATIFIED\", supportsProposedLifecyclePair: \"UNRATIFIED\",\n    limitsOfClaim: [\n      \"A complete transport footer describes only this declared subset, never a complete artifact export or an inspection pass.\",\n      \"Source statuses, normalized first failure and cleanup are preserved even when the inspection failed.\",\n      \"Every projection is labelled and bound to the original file bytes, SHA256 and Git blob; omitted fields are not claimed as reviewed.\",\n      \"Missing or oversized members remain explicitly omitted. No file is truncated and called complete.\",\n      \"No root review of streams, original files or other artifact members is asserted by this transport.\",\n      \"Only fixed public evidence paths are readable here; command streams, environment dumps and signed storage URLs are excluded.\",\n    ],\n  };\n  const envelopeBytes = Buffer.from(JSON.stringify(envelope, null, 2) + \"\\n\");\n  need(envelopeBytes.length <= PUBLIC_TRANSPORT.envelopeBytes, \"PUBLIC_ENVELOPE_LIMIT\");\n  const streams = [{ stream: \"envelope\", slot: null, bytes: envelopeBytes },\n    ...payloads.map(x => ({ stream: \"member\", slot: x.slot, bytes: x.bytes }))];\n  const totalFrames = streams.reduce((sum, item) => sum + Math.max(1, Math.ceil(item.bytes.length / PUBLIC_TRANSPORT.frameBytes)), 0);\n  const header = {\n    schemaVersion: 1, protocol: PUBLIC_TRANSPORT.prefix, encoding: \"base64\", sourceQ: state.identity.q,\n    run: state.identity.run, attempt: state.identity.attempt, scope: \"FIXED_PARTIAL_PUBLIC_SUBSET\",\n    envelope: { bytes: envelopeBytes.length, sha256: hash(envelopeBytes), gitBlob: blob(envelopeBytes),\n      parts: Math.max(1, Math.ceil(envelopeBytes.length / PUBLIC_TRANSPORT.frameBytes)) },\n    streamOrder: [\"envelope\", ...payloads.map(x => x.slot)], totalFrames,\n    maximumWireBytesIncludingHeaderFramesFooter: PUBLIC_TRANSPORT.wireBytes,\n  };\n  const lines = [PUBLIC_TRANSPORT.prefix + \" BEGIN \" + JSON.stringify(header) + \"\\n\"];\n  let sequence = 0;\n  for (const item of streams) {\n    const parts = Math.max(1, Math.ceil(item.bytes.length / PUBLIC_TRANSPORT.frameBytes));\n    for (let part = 0; part < parts; part++) {\n      const offset = part * PUBLIC_TRANSPORT.frameBytes;\n      const chunk = item.bytes.subarray(offset, Math.min(item.bytes.length, offset + PUBLIC_TRANSPORT.frameBytes));\n      const frame = { sequence: sequence++, totalFrames, stream: item.stream, slot: item.slot, part, parts, offset,\n        bytes: chunk.length, sha256: hash(chunk), gitBlob: blob(chunk), base64: chunk.toString(\"base64\") };\n      lines.push(PUBLIC_TRANSPORT.prefix + \" DATA \" + JSON.stringify(frame) + \"\\n\");\n    }\n  }\n  need(sequence === totalFrames, \"PUBLIC_FRAME_COUNT\");\n  const body = Buffer.from(lines.join(\"\"));\n  const footer = {\n    schemaVersion: 1, protocol: PUBLIC_TRANSPORT.prefix, transport: \"COMPLETE_FOR_DECLARED_SUBSET\",\n    bodyHashScope: \"Exact UTF8 BEGIN and DATA lines including LF; END is excluded from its own hash.\",\n    bodyBytes: body.length, bodySha256: hash(body), bodyGitBlob: blob(body), totalFrames,\n    allowedMembers: PUBLIC_MEMBERS.length, includedMembers: payloads.length, payloadBytes: rawBytes,\n    envelopeSha256: hash(envelopeBytes), originalInspectionStatus: state.status,\n    sourceQ: state.identity.q, run: state.identity.run, attempt: state.identity.attempt,\n    supportsProposedLifecyclePair: \"UNRATIFIED\", wireBytes: 0,\n  };\n  let footerLine = \"\";\n  for (let i = 0; i < 8; i++) {\n    footerLine = PUBLIC_TRANSPORT.prefix + \" END \" + JSON.stringify(footer) + \"\\n\";\n    const size = body.length + Buffer.byteLength(footerLine);\n    if (size === footer.wireBytes) break;\n    footer.wireBytes = size;\n  }\n  need(body.length + Buffer.byteLength(footerLine) === footer.wireBytes\n    && footer.wireBytes <= PUBLIC_TRANSPORT.wireBytes, \"PUBLIC_WIRE_LIMIT\");\n  need([...lines, footerLine].every(line => Buffer.byteLength(line) <= PUBLIC_TRANSPORT.lineBytes), \"PUBLIC_LINE_LIMIT\");\n  // Nothing is printed until the complete envelope, every frame and the exact whole-wire bound are ready.\n  const wire = Buffer.concat([body, Buffer.from(footerLine)]);\n  await new Promise((resolve, reject) => process.stdout.write(wire, error => error ? reject(error) : resolve()));\n  return { artifactAvailable: artifact.available, wireBytes: wire.length, totalFrames, includedMembers: payloads.length };\n}\n\nasync function gate() {",
+        "count": 1
+      },
+      {
+        "before": "async function gate() {\n  await loadState();",
+        "after": "async function gate() {\n  await loadState();\n  const publicTransport = await emitPublicTransport();",
+        "count": 1
+      },
+      {
+        "before": "  console.log(JSON.stringify({ status: \"INSPECTION_COMPLETE\", actualSource: state.identity.q, product: C.product,",
+        "after": "  need(publicTransport.artifactAvailable, \"PUBLIC_PRIMARY_ARTIFACT_UNAVAILABLE\");\n  console.log(JSON.stringify({ status: \"INSPECTION_COMPLETE\", actualSource: state.identity.q, product: C.product,",
+        "count": 1
+      }
+    ],
+    "nodeWholeForwardAndInverseExact": true,
+    "workflowChangeBoundary": {
+      "payload": "Replace only inspect.mjs heredoc chunks and its derived SHA256; Python/config chunks are byte-exact.",
+      "upload": "Add evidence-upload step id only.",
+      "gate": "Add only three actual upload action output environment bindings; original gate command and if remain exact.",
+      "inverse": "Restore six prior Node payload steps, prior derived Node SHA256, remove new upload id and three output bindings. Full JSON serialization then equals the prior workflow byte-for-byte.",
+      "fullInverseExact": true
+    },
+    "preserves": {
+      "product": true,
+      "base": true,
+      "freeze": true,
+      "twelveAssets": true,
+      "sourcePins": true,
+      "schemas": true,
+      "deadlines": true,
+      "readerCommands": true,
+      "cleanup": true,
+      "firstFailure": true,
+      "python": true,
+      "config": true,
+      "existingGateAssertions": true
+    },
+    "noRuntimeExecution": true,
+    "newPrimarySources": [
+      {
+        "repository": "actions/upload-artifact",
+        "ref": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "path": "action.yml",
+        "gitBlob": "2a0ecf19e8d0087dd2e5d1785dcf764811e79fae",
+        "sha256": "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
+        "bytes": 3159,
+        "readFully": true,
+        "executed": false
+      },
+      {
+        "repository": "actions/upload-artifact",
+        "ref": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "path": "src/shared/upload-artifact.ts",
+        "gitBlob": "379a39ef72275e61c20b42db8ba331d00a09d1c3",
+        "sha256": "bfab1f3c0e5ada3dd46e64addb583730dd84e17a47f06e24f9bda3cd50b9153b",
+        "bytes": 1000,
+        "readFully": true,
+        "executed": false
+      }
+    ],
+    "rootReviewScope": "Root reported complete transport/source/inversion review without findings. This author manifest records source/readback checks only; root separately owns the admission and real execution.",
+    "crossReview": "A45 review07ce53b75dcfa8b18edc7c2f6f38736377f65126 approved exact prior Qdac8 transport/schema/manifest with79checks; it is a prior-source review, not a runtime inspection pass.",
+    "appliesToQualification": "dac8c7da8c31b6d37e2550581a573abe42df2f96"
+  },
+  "priorPublicTransportVerification": {
+    "appliesToQualification": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+    "sourceManifest": {
+      "gitBlob": "8f0115cd714c0585638314b54c98dcfd547cbbb3",
+      "sha256": "f03b1b32533e3be372d4807ecebe008232a4c8f89e86e82ad9af460d1db8b919",
+      "bytes": 85180
+    },
+    "verification": {
+      "staticChecks": [
+        {
+          "name": "final-node-mcp-readback-exact",
+          "passed": true
+        },
+        {
+          "name": "final-workflow-mcp-readback-exact",
+          "passed": true
+        },
+        {
+          "name": "transport-block-mcp-readback-exact",
+          "passed": true
+        },
+        {
+          "name": "schema-mcp-readback-exact",
+          "passed": true
+        },
+        {
+          "name": "node-forward-substitution-0",
+          "passed": true
+        },
+        {
+          "name": "node-forward-substitution-1",
+          "passed": true
+        },
+        {
+          "name": "node-forward-substitution-2",
+          "passed": true
+        },
+        {
+          "name": "node-forward-whole-body-exact",
+          "passed": true
+        },
+        {
+          "name": "node-inverse-substitution-2",
+          "passed": true
+        },
+        {
+          "name": "node-inverse-substitution-1",
+          "passed": true
+        },
+        {
+          "name": "node-inverse-substitution-0",
+          "passed": true
+        },
+        {
+          "name": "node-inverse-whole-body-exact",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-0",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-1",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-2",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-3",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-4",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-5",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-6",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-0-7",
+          "passed": true
+        },
+        {
+          "name": "helper-complete-copy-inspect.mjs",
+          "passed": true,
+          "details": {
+            "chunks": 8,
+            "bytes": 90610,
+            "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f",
+            "blob": "0135a90892cce9392487fdfb3f17035dae96a595"
+          }
+        },
+        {
+          "name": "helper-wrapper-checksum-inspect.mjs",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-1-0",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-1-1",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-1-2",
+          "passed": true
+        },
+        {
+          "name": "helper-complete-copy-archive-data.py",
+          "passed": true,
+          "details": {
+            "chunks": 3,
+            "bytes": 28565,
+            "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+            "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990"
+          }
+        },
+        {
+          "name": "helper-wrapper-checksum-archive-data.py",
+          "passed": true
+        },
+        {
+          "name": "chunk-envelope-2-0",
+          "passed": true
+        },
+        {
+          "name": "helper-complete-copy-config.json",
+          "passed": true,
+          "details": {
+            "chunks": 1,
+            "bytes": 10848,
+            "sha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb",
+            "blob": "6d622f2c8f02f33a8787dee8ecf81bea4b72af73"
+          }
+        },
+        {
+          "name": "helper-wrapper-checksum-config.json",
+          "passed": true
+        },
+        {
+          "name": "workflow-full-inverse-exact",
+          "passed": true
+        },
+        {
+          "name": "workflow-current-roundtrip",
+          "passed": true
+        },
+        {
+          "name": "workflow-unchanged-policy-and-deadlines",
+          "passed": true
+        },
+        {
+          "name": "no-soft-failure",
+          "passed": true
+        },
+        {
+          "name": "all-run-bodies-under-frozen-15000",
+          "passed": true,
+          "details": {
+            "maxCharacters": 12246
+          }
+        },
+        {
+          "name": "schema-sixteen-members-match-source",
+          "passed": true
+        },
+        {
+          "name": "no-arbitrary-public-paths",
+          "passed": true
+        },
+        {
+          "name": "whole-wire-limit-after-footer",
+          "passed": true
+        },
+        {
+          "name": "transport-prepared-before-single-write",
+          "passed": true
+        },
+        {
+          "name": "primary-artifact-gate-added",
+          "passed": true
+        },
+        {
+          "name": "exact-json-versus-projection-explicit",
+          "passed": true
+        },
+        {
+          "name": "whole-source-read-versus-materialization-explicit",
+          "passed": true
+        },
+        {
+          "name": "real-q-single-parent",
+          "passed": true
+        },
+        {
+          "name": "real-compare-single-workflow-add",
+          "passed": true
+        },
+        {
+          "name": "python-config-no-delta",
+          "passed": true
+        },
+        {
+          "name": "pair-not-ratified",
+          "passed": true
+        },
+        {
+          "name": "actual-git-tree-workflow-mode-and-blob",
+          "passed": true,
+          "details": [
+            {
+              "tree": "760e1587a36263b012a72953918a5d1e75ae4f83",
+              "entry": {
+                "path": ".github",
+                "mode": "040000",
+                "type": "tree",
+                "sha": "8340af94334463446c712bb73df3fe4dfb1f4b79",
+                "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/8340af94334463446c712bb73df3fe4dfb1f4b79"
+              }
+            },
+            {
+              "tree": "8340af94334463446c712bb73df3fe4dfb1f4b79",
+              "entry": {
+                "path": "workflows",
+                "mode": "040000",
+                "type": "tree",
+                "sha": "83fbb954ed40d9fa31a56bfc6e8ed12c9002e401",
+                "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/83fbb954ed40d9fa31a56bfc6e8ed12c9002e401"
+              }
+            },
+            {
+              "tree": "83fbb954ed40d9fa31a56bfc6e8ed12c9002e401",
+              "entry": {
+                "path": "modular-predecessor-inspect.yml",
+                "mode": "100644",
+                "type": "blob",
+                "sha": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+                "size": 146075,
+                "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d"
+              }
+            }
+          ]
+        }
+      ],
+      "staticCheckCount": 47,
+      "priorStaticCheckCount": 93,
+      "priorStaticCheckNamesRetained": true,
+      "priorSourceVerificationUnmodifiedExceptExplicitAppliesTo": true,
+      "fullNodeAndWorkflowInverseExact": true,
+      "allThreeHelpersReconstructed": true,
+      "qReadbackExact": true,
+      "allFinalSourceReadbacksExact": true,
+      "oneFileCompareExact": true,
+      "sourceBodiesRehashedPreviously": 14,
+      "readerPrimaryBodiesRehashedPreviously": 15,
+      "newTransportPrimaryBodiesRehashed": 2,
+      "syntaxScope": "Pure JSON/source-byte transformations and hashing only in this final transport pass. No controller, Python helper, package, reader, asset, product function or runtime test was invoked.",
+      "independentSourceReview": "Root source review reported no findings; final admission remains separate. Peer cross-review pending at manifest creation.",
+      "runtime": {
+        "status": "NOT_RUN",
+        "actionsRun": null,
+        "assetsDownloaded": false,
+        "productExecuted": false,
+        "systemReaderExecuted": false
+      },
+      "codeVersionsPreserved": true
+    },
+    "temporalBoundary": "This is the exact source-review record before that qualification's first execution; the subsequently observed failed runtime is recorded separately below."
+  },
+  "observedPriorRuntime": {
+    "qualification": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+    "run": 47970249292,
+    "attempt": 1,
+    "job": 147154225617,
+    "status": "FAILED_HARNESS_SOURCE_ADMISSION",
+    "firstFailure": {
+      "code": "ACTUAL_Q_HEAD",
+      "phase": "source-admission",
+      "time": "2026-12-08T02:23:14.716Z"
+    },
+    "originalArtifact": {
+      "id": 16128220460,
+      "name": "predecessor-inspection-47970249292-1",
+      "size": 38371,
+      "digest": "sha256:7b2d31c71a160496018ff19af0ac1cf5d6e57401bfbc2ea29af1aee83389e41f",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47970249292/artifacts/16128220460",
+      "identityMatchedActualApi": true,
+      "completeArchiveDownloadedOrParsedByThisReview": false
+    },
+    "diagnosis": {
+      "gitBlob": "102f914d9283ea3e906db811b6a1c118d90e9d2e",
+      "sha256": "c15ba72e827ba9871f48c1f57dba6f43449a2d7a23ceff5b3431090354b31dd5",
+      "bytes": 15416,
+      "carrier": "0dd2d4a1a878d2ff125dbd6354030d08d7459ce9"
+    },
+    "exactPublicEnvelope": {
+      "gitBlob": "978e96efcb7210a5d8804754d84d4506e4e20e48",
+      "sha256": "56c74ecac76a70aa589ad9688a4c4ea5af33f6a1b5be7b3c7e92f510e803142d",
+      "bytes": 8528
+    },
+    "exactPublicInspectionProjection": {
+      "gitBlob": "2d83a5e26bb74267d227e1a9466ff2022b9d5868",
+      "sha256": "46b963f6c44a6ef1c09ae3bc72b009fb444268ec67ecca0412eea17cd035fb93",
+      "bytes": 4468
+    },
+    "qualifiedAssets": 0,
+    "compatibility": "NOT_EVALUATED",
+    "full90B": "NOT_RUN_NOT_RATIFIED",
+    "cleanupTrackedCheckoutUnchangedProven": false,
+    "preserveFailedRef": true,
+    "noForceOrDeleteRequested": true,
+    "noRawLogsOrNewPrivateDigestsInThisPacket": true,
+    "evidenceReadBoundary": "Only the declared public envelope/projection and diagnosis were read here; no whole-artifact/omitted-stream review is claimed."
+  },
+  "currentRecovery": {
+    "authority": "Root explicitly authorized the observed collector defect correction and a new three-word branch literal to retain the first failed ref without force/delete.",
+    "parentUnchanged": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "workflowPathUnchanged": ".github/workflows/modular-predecessor-inspect.yml",
+    "branch": {
+      "before": "modular-predecessor-inspect",
+      "after": "modular-predecessor-recheck",
+      "configLiteralChanges": 1,
+      "triggerLiteralChanges": 1
+    },
+    "before": {
+      "node": {
+        "gitBlob": "0135a90892cce9392487fdfb3f17035dae96a595",
+        "sha256": "5f14098ac771aa1c23aaf8ca5c048574c2eacafefe902934b8649d78f06d3a6f",
+        "bytes": 90610
+      },
+      "config": {
+        "gitBlob": "6d622f2c8f02f33a8787dee8ecf81bea4b72af73",
+        "sha256": "7bf46dedd7c836d71eda781bcd295c751aee3b86303c9e11af2f6edce9b5e4cb",
+        "bytes": 10848
+      },
+      "workflow": {
+        "gitBlob": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+        "sha256": "8e46319934f09e495d7768de79f9b4cfd8c6ec247346ef9bf46b307b2b0a61bf",
+        "bytes": 146075
+      },
+      "schema": {
+        "gitBlob": "1f41541e45bc3b9229fb84fa81b2ed7762bb47c8",
+        "sha256": "3bfb28645ccb6cd471447b3c1d64cea6d6848daaee1ee6934ae5b6bcea0cc722",
+        "bytes": 12110
+      },
+      "manifest": {
+        "gitBlob": "8f0115cd714c0585638314b54c98dcfd547cbbb3",
+        "sha256": "f03b1b32533e3be372d4807ecebe008232a4c8f89e86e82ad9af460d1db8b919",
+        "bytes": 85180
+      }
+    },
+    "after": {
+      "node": {
+        "gitBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+        "bytes": 90610
+      },
+      "config": {
+        "gitBlob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+        "sha256": "ec4896327d80f96ec898721d0fcaa48c39da90dc2f62877f62dbf71df434b27d",
+        "bytes": 10848
+      },
+      "workflow": {
+        "gitBlob": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+        "sha256": "3fc9cf59773de3b528c1e220bfe96ad20435544a572d2e4f9d52098f7e6406c2",
+        "bytes": 146075
+      },
+      "schema": {
+        "gitBlob": "980306032590c86589148410bd6fe5f237497859",
+        "sha256": "665ce4f053de0befdef60d9485c77fbc7d2d51425ec118f46057ffacede91e38",
+        "bytes": 12110
+      }
+    },
+    "nodeLiteralEdit": {
+      "before": "  let result, commandError = null;\n  try {\n    if (child.pid) {\n      const identity = await processIdentity(child.pid);\n      if (identity) Object.assign(record, identity);\n      else record.gone = true;\n      await save();\n    }\n    const streams = Promise.all([collect(child.stdout, false), collect(child.stderr, true)]);\n    result = await completion; await streams;",
+      "after": "  let result, commandError = null;\n  try {\n    const streams = Promise.all([collect(child.stdout, false), collect(child.stderr, true)]);\n    if (child.pid) {\n      const identity = await processIdentity(child.pid);\n      if (identity) Object.assign(record, identity);\n      else record.gone = true;\n      await save();\n    }\n    result = await completion; await streams;",
+      "count": 1
+    },
+    "configLiteralEdit": {
+      "before": "\"branch\": \"modular-predecessor-inspect\"",
+      "after": "\"branch\": \"modular-predecessor-recheck\"",
+      "count": 1
+    },
+    "schemaFieldEdits": [
+      {
+        "field": "implementation.nodeBlob",
+        "before": "0135a90892cce9392487fdfb3f17035dae96a595",
+        "after": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+      },
+      {
+        "field": "implementation.workflowBlob",
+        "before": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+        "after": "c6477b283d7449ad428cf03e521fa5d175a6de42"
+      },
+      {
+        "field": "implementation.qualification",
+        "before": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+        "after": "99b0ab0581ce930838896ded4aabd1e9c242fcd0"
+      }
+    ],
+    "workflowChangedSteps": [
+      {
+        "index": 3,
+        "id": "payload-0-0",
+        "oldSha256": "452592fe29d50527951a02f8cb3155bbd3453f894d915c87a77f8614807b0cd1",
+        "newSha256": "3f33c753cfe6377f719018934b6d8a4f9d2be4a3831166e366c1fdf0f694bcd8"
+      },
+      {
+        "index": 14,
+        "id": "payload-2-0",
+        "oldSha256": "1a7163fe4282a7ba6a8d0094e2e91dcec4ae1f6cd664ae3bfca5a5bfb61082fa",
+        "newSha256": "3559a242182e7131f5c285c02c3b21f699d4e617e57006fa13c36ed3f33bc665"
+      },
+      {
+        "index": 15,
+        "id": "verify-helpers",
+        "oldSha256": "b44b7df22458aede64697b14612b62be31e2a1297d6ccfac615d500d17f99361",
+        "newSha256": "3cf1f9dafd38cb4ce8b4d6cdc9e9a54dc27f09324318af15cd4d947cca856f77"
+      }
+    ],
+    "exactForwardAndInverse": {
+      "node": true,
+      "config": true,
+      "workflow": true,
+      "schema": true
+    },
+    "workflowDelta": "Only closed push branch, one Node heredoc, one config heredoc and the two derived helper SHA256 values change; all21 step metadata, commands and other bytes are preserved.",
+    "cause": "Successful very short git children could exit while processIdentity/save awaited before collection. Node24.15 schedules flushStdio/resume for untouched readable pipes on exit.",
+    "primary": {
+      "repository": "nodejs/node",
+      "ref": "v24.15.0",
+      "path": "lib/internal/child_process.js",
+      "gitBlob": "86f051edc8a49939b7af4c1f62770143f398ad82",
+      "sha256": "0c2e2cc568bb1651aec25c8a9c7178380dfde9b4ac772b02c6286536ee4986b1",
+      "bytes": 32304,
+      "directBlobAndRefReadbacksEqual": true,
+      "reviewedSites": "exit's nextTick(flushStdio) and flushStdio's readable stream.resume"
+    },
+    "correction": "Start both collectors as the first statement of the existing try, before any processIdentity/save awaits; preserve the same completion and stream await.",
+    "rejectionHandling": "collect's entire asynchronous iteration, byte checks and fd writes are already inside try/catch. Its catch calls fail(error), which retains firstError using ??= and catches process.kill errors without rethrowing. Therefore these collector promises settle without an unhandled rejection during identity/save; the unchanged post-completion await and if(firstError)throw firstError feed the original command catch/finally.",
+    "preserved": [
+      "All HEAD/source identity checks",
+      "All twelve assets and schema/source pins",
+      "Command allowlist and expected exits",
+      "Every stdout/stderr cap and byte counter",
+      "All timers/deadlines and zero retries",
+      "Ownership and mandatory cleanup",
+      "First failure",
+      "Original helper path and Python",
+      "Complete public transport block and artifact retention",
+      "Inspection versus UNRESOLVED/UNRATIFIED distinction"
+    ],
+    "runtimeExecutedByAuthor": false,
+    "referenceCreatedByAuthor": false,
+    "independentReview": "Approved by A45 in review56c76f3316b41d91cc0f661ac224a831deae587b (54checks) over Q99b0 and by root before the incoming dev rebind. The collector logic is byte-exact in this rebind; runtime remains pending.",
+    "appliesToQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0"
+  },
+  "priorCollectorCorrectionVerification": {
+    "appliesToQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+    "authorManifest": {
+      "gitBlob": "9ccb4be61992657224a10c3a50a8a34685da06a7",
+      "sha256": "7c96a37abc4643c5d9cfaf7f637e9db8d81f72c29ea04584fc3ad39f13e8ef0a",
+      "bytes": 104293
+    },
+    "verification": {
+      "staticChecks": [
+        {
+          "name": "node-single-move-forward",
+          "passed": true
+        },
+        {
+          "name": "node-single-move-inverse",
+          "passed": true
+        },
+        {
+          "name": "node-byte-count-unchanged",
+          "passed": true
+        },
+        {
+          "name": "collect-starts-before-identity-and-save-await",
+          "passed": true
+        },
+        {
+          "name": "collector-all-body-error-handler-preserved",
+          "passed": true
+        },
+        {
+          "name": "first-error-fail-handler-preserved",
+          "passed": true
+        },
+        {
+          "name": "completion-streams-and-error-propagation-preserved",
+          "passed": true
+        },
+        {
+          "name": "config-only-exact-branch-literal",
+          "passed": true
+        },
+        {
+          "name": "all-other-config-values-identical",
+          "passed": true
+        },
+        {
+          "name": "actual-branch-proposed-three-words",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-0",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-1",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-2",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-3",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-4",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-5",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-6",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-0-7",
+          "passed": true
+        },
+        {
+          "name": "whole-helper-copy-inspect.mjs",
+          "passed": true,
+          "details": {
+            "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+            "bytes": 90610,
+            "chunks": 8
+          }
+        },
+        {
+          "name": "chunk-order-and-envelope-1-0",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-1-1",
+          "passed": true
+        },
+        {
+          "name": "chunk-order-and-envelope-1-2",
+          "passed": true
+        },
+        {
+          "name": "whole-helper-copy-archive-data.py",
+          "passed": true,
+          "details": {
+            "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+            "bytes": 28565,
+            "chunks": 3
+          }
+        },
+        {
+          "name": "chunk-order-and-envelope-2-0",
+          "passed": true
+        },
+        {
+          "name": "whole-helper-copy-config.json",
+          "passed": true,
+          "details": {
+            "blob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+            "bytes": 10848,
+            "chunks": 1
+          }
+        },
+        {
+          "name": "step-non-run-metadata-preserved-0",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-1",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-2",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-3",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-4",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-5",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-6",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-7",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-8",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-9",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-10",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-11",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-12",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-13",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-14",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-15",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-16",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-17",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-18",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-19",
+          "passed": true
+        },
+        {
+          "name": "step-non-run-metadata-preserved-20",
+          "passed": true
+        },
+        {
+          "name": "only-node-config-payload-and-digests-changed",
+          "passed": true
+        },
+        {
+          "name": "whole-workflow-inverse-exact",
+          "passed": true
+        },
+        {
+          "name": "unchanged-P-python-assets-source-pins-and-limits",
+          "passed": true
+        },
+        {
+          "name": "same-public-transport-block",
+          "passed": true
+        },
+        {
+          "name": "all21steps-below-original15000limit",
+          "passed": true,
+          "details": {
+            "maximumRun": 12246
+          }
+        },
+        {
+          "name": "new-Q-single-P-parent",
+          "passed": true
+        },
+        {
+          "name": "new-Q-only-original-workflow-path",
+          "passed": true
+        },
+        {
+          "name": "final-MCP-readback-node",
+          "passed": true
+        },
+        {
+          "name": "final-MCP-readback-config",
+          "passed": true
+        },
+        {
+          "name": "final-MCP-readback-workflow",
+          "passed": true
+        },
+        {
+          "name": "final-MCP-readback-schema",
+          "passed": true
+        },
+        {
+          "name": "Node-primary-runtime-tag-source-confirmed",
+          "passed": true
+        },
+        {
+          "name": "failed-first-run-retained",
+          "passed": true
+        },
+        {
+          "name": "actual-workflow-tree-mode-blob-size",
+          "passed": true,
+          "details": [
+            {
+              "tree": "fb585f985bb1855bcc7e5c1f96ebc334838afe40",
+              "entry": {
+                "path": ".github",
+                "mode": "040000",
+                "type": "tree",
+                "sha": "5ac7565564d3a95baf71e9fbd04925610ec7594a",
+                "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/5ac7565564d3a95baf71e9fbd04925610ec7594a"
+              }
+            },
+            {
+              "tree": "5ac7565564d3a95baf71e9fbd04925610ec7594a",
+              "entry": {
+                "path": "workflows",
+                "mode": "040000",
+                "type": "tree",
+                "sha": "751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4",
+                "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4"
+              }
+            },
+            {
+              "tree": "751cb1b90d24ea4cc1c6da11c7e2778ca16db5c4",
+              "entry": {
+                "path": "modular-predecessor-inspect.yml",
+                "mode": "100644",
+                "type": "blob",
+                "sha": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+                "size": 146075,
+                "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c6477b283d7449ad428cf03e521fa5d175a6de42"
+              }
+            }
+          ]
+        },
+        {
+          "name": "schema-only-three-implementation-bindings-inverse",
+          "passed": true,
+          "details": [
+            {
+              "field": "implementation.nodeBlob",
+              "before": "0135a90892cce9392487fdfb3f17035dae96a595",
+              "after": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+            },
+            {
+              "field": "implementation.workflowBlob",
+              "before": "c09c4da1cecf4cca3f09f366cd085f8bb98cdb6d",
+              "after": "c6477b283d7449ad428cf03e521fa5d175a6de42"
+            },
+            {
+              "field": "implementation.qualification",
+              "before": "dac8c7da8c31b6d37e2550581a573abe42df2f96",
+              "after": "99b0ab0581ce930838896ded4aabd1e9c242fcd0"
+            }
+          ]
+        }
+      ],
+      "staticCheckCount": 61,
+      "previousSourceChecksPreservedInExplicitHistoricalRecords": true,
+      "entireSourceDeltaReversible": true,
+      "allThreeHelpersReconstructed": true,
+      "originalTransportBlockUnchanged": true,
+      "qReadbackExact": true,
+      "helperAndConfigReadbacksExact": true,
+      "oneWorkflowAddition": true,
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "actionsRun": null,
+        "assetsDownloaded": false,
+        "productExecuted": false,
+        "systemReaderExecuted": false
+      },
+      "method": "Pure immutable GitHub source/public-evidence reads and V8 byte/JSON/hash transformations; no helper/product/command/System reader execution or local reproduction.",
+      "assertionsDeadlinesRetriesUnchanged": true
+    },
+    "scope": "Preserved historical source verification. Q99b0 was not launched; incoming dev caused a source-identity rebind."
+  },
+  "currentSourceRebind": {
+    "authority": "Root explicitly authorized a mechanical rebind to the reconciled bare P35797/tree1400/base7a. Source/reference publication admission remains owned by root.",
+    "priorQualification": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+    "priorQualificationTree": "fb585f985bb1855bcc7e5c1f96ebc334838afe40",
+    "currentQualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+    "currentQualificationTree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
+    "priorProduct": {
+      "commit": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f"
+    },
+    "currentProduct": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+      "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+      "parents": [
+        "93367c324f62d4d503e6e50fd8301ea51db5003a",
+        "7a75643cb3ff364ba846c73a0eff9ffd9237243b"
+      ]
+    },
+    "incoming": {
+      "files": [
+        {
+          "filename": "docs/guides/atlas-screen.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/e2e/orchestra/atlas-v2-visual-craft.spec.ts",
+          "status": "added",
+          "additions": 178,
+          "deletions": 0,
+          "changes": 178,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/DESIGN.md",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/reading/reading.css",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/discovery.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer-map.css",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 2,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-dialog.css",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 1,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 9,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/narrative.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/proposal.css",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        }
+      ],
+      "sourcePinOverlap": [],
+      "sourcePinRecords": 14,
+      "comparisonReadViaMCP": true,
+      "productMergePublication": "Owned by root; no claim that the working ref was moved by this author."
+    },
+    "configEdits": [
+      {
+        "field": "product",
+        "before": "\"product\": \"93367c324f62d4d503e6e50fd8301ea51db5003a\"",
+        "after": "\"product\": \"35797b320201efbb64230f08e948b61a736e0a21\"",
+        "count": 1
+      },
+      {
+        "field": "productTree",
+        "before": "\"productTree\": \"bddc96325e05919fdadf463518b7fb5a0ead0f6f\"",
+        "after": "\"productTree\": \"1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3\"",
+        "count": 1
+      },
+      {
+        "field": "base",
+        "before": "\"base\": \"df35be4d8466db9eca2dec566b91456891145d2f\"",
+        "after": "\"base\": \"7a75643cb3ff364ba846c73a0eff9ffd9237243b\"",
+        "count": 1
+      }
+    ],
+    "schemaEdits": [
+      {
+        "field": "implementation.workflowBlob",
+        "before": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+        "after": "623cef05caf8d34657c616280e536fa56cdb83b2"
+      },
+      {
+        "field": "implementation.qualification",
+        "before": "99b0ab0581ce930838896ded4aabd1e9c242fcd0",
+        "after": "734891a9722d05bc49fd72183342f2cca6695f5e"
+      }
+    ],
+    "workflowChangedSteps": [
+      {
+        "index": 14,
+        "id": "payload-2-0",
+        "oldRunSha256": "3559a242182e7131f5c285c02c3b21f699d4e617e57006fa13c36ed3f33bc665",
+        "newRunSha256": "ab8072b845a1186781da0d38153aedf81e5c6166003de92671d031c38e136361"
+      },
+      {
+        "index": 15,
+        "id": "verify-helpers",
+        "oldRunSha256": "3cf1f9dafd38cb4ce8b4d6cdc9e9a54dc27f09324318af15cd4d947cca856f77",
+        "newRunSha256": "b9da822651dfc4ecfe61a704613ff112bcdfd65fb1d5ae858c508ec771a42773"
+      }
+    ],
+    "before": {
+      "config": {
+        "gitBlob": "10b0c2e3dc02f37da8b4251837cb6c345808d4bf",
+        "sha256": "ec4896327d80f96ec898721d0fcaa48c39da90dc2f62877f62dbf71df434b27d",
+        "bytes": 10848
+      },
+      "workflow": {
+        "gitBlob": "c6477b283d7449ad428cf03e521fa5d175a6de42",
+        "sha256": "3fc9cf59773de3b528c1e220bfe96ad20435544a572d2e4f9d52098f7e6406c2",
+        "bytes": 146075
+      },
+      "schema": {
+        "gitBlob": "980306032590c86589148410bd6fe5f237497859",
+        "sha256": "665ce4f053de0befdef60d9485c77fbc7d2d51425ec118f46057ffacede91e38",
+        "bytes": 12110
+      },
+      "manifest": {
+        "gitBlob": "9ccb4be61992657224a10c3a50a8a34685da06a7",
+        "sha256": "7c96a37abc4643c5d9cfaf7f637e9db8d81f72c29ea04584fc3ad39f13e8ef0a",
+        "bytes": 104293
+      }
+    },
+    "after": {
+      "config": {
+        "gitBlob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+        "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+        "bytes": 10848
+      },
+      "workflow": {
+        "gitBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+        "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+        "bytes": 146075
+      },
+      "schema": {
+        "gitBlob": "cf521c16b00d413252434d1a9d88cd450231975c",
+        "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d",
+        "bytes": 12110
+      }
+    },
+    "unchanged": {
+      "node": {
+        "gitBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+        "bytes": 90610
+      },
+      "python": {
+        "gitBlob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+        "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689",
+        "bytes": 28565
+      },
+      "branch": "modular-predecessor-recheck",
+      "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+      "allTwelveAssets": true,
+      "allFourteenHistoricalSourcePins": true,
+      "allLimits": true,
+      "allCommandsAndAssertions": true,
+      "all21StepMetadata": true,
+      "transportProtocolAndBlock": true
+    },
+    "inverses": {
+      "wholeConfig": true,
+      "wholeWorkflow": true,
+      "wholeSchema": true,
+      "nodeAndPythonUnchanged": true
+    },
+    "preciseBoundary": "Three config values, that config's one heredoc, its one derived verification SHA256, and two schema implementation identifiers. No trigger, controller, Python, protocol, source-pin, asset, command, deadline or assertion delta.",
+    "oldRefAndFailedRunPreserved": true,
+    "independentLogicReviews": {
+      "collectorA45": "56c76f3316b41d91cc0f661ac224a831deae587b",
+      "publicTransportA45": "07ce53b75dcfa8b18edc7c2f6f38736377f65126"
+    },
+    "rebindIndependentReview": "PENDING_EXACT_BINDING_REVIEW"
+  }
+}
