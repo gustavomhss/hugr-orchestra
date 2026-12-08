@@ -268,6 +268,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Sidebar overflow.** The chapter list scrolls under a fade mask (8px top, 32px bottom) with matching block
   padding, so no entry is clipped flat against the chrome. Composer chips (28px) name a mode in one word; the full
   sentence lives in the picker.
+- **Search and transient surfaces.** The command palette uses a shared 8px search/results inset, 12px group
+  headings, compact metadata, and 36px-minimum result rows. Directory suggestions retain at least 28px per row.
+  Session tab previews distinguish the primary title from 12px project/path/server metadata. The compact
+  navigation drawer has the existing overlay elevation, without adding a new material.
 - **Maestro.** A workspace inside the session frame at `?view=maestro`, with the shell navigation available.
   Its header pairs the 48px official portrait with the conversation title and a single primary Back to chat action.
   Session details stay in a secondary popover. Work, Plan, Reviews and Decisions share one 10px-radius surface;
@@ -279,6 +283,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   kit's 1020px column, eyebrow, 4xl title and description, regular `.mx-btn` controls, `.mx-search` and `.mx-card`.
   Its card footer has no divider or independent fill. Within the session workspace, tabs, list headings and the
   reader share 20px inner gutters; controls use the kit's 30px height and sm radius. Session details use float glass.
+  Reader titles use a 1.3 line height, reasons use a quiet rounded inset with a leading rule, and timestamps use
+  tabular figures. Disclosure summaries keep an inset focus outline and avoid clipping long evidence labels.
 - **Agents.** Preserve the approved dark desktop directory composition. Below its split-layout breakpoint,
   a profile replaces the directory with one Back action and the project context. The 56px portrait, 20px name,
   role and ownership form one identity block. Four configuration facts use two columns where space permits;
@@ -290,7 +296,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   and short purpose lead, and an explicit disclosure reveals the full description. Toolkit separates identity,
   observed installation state and metadata, with filtering by the role returned by the server. Skill trees use
   separate packaged/catalog groups and visible parent/child indentation; descriptions and loading conditions open
-  on demand. Search retains matching ancestors. Content wraps in compact windows, focus stays inside the surface,
+  on demand. Search retains matching ancestors. Active inventory filters carry stronger type, while long error
+  actions and metadata wrap. Content wraps in compact windows, focus stays inside the surface,
   and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
   uses the same card rhythm and source filters, with a reading view before editing and exact source available.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
