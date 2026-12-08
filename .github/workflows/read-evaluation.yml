@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -42,7 +42,7 @@ jobs:
             bun packages/core/script/read-evaluation.ts timing "$sample"
           done
       - name: Retain frozen experiment
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: read-evaluation-frozen
           path: .read-evaluation
@@ -50,7 +50,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Share exact Omni binaries
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: read-evaluation-omni
           path: |
@@ -69,7 +69,7 @@ jobs:
       matrix:
         model: [gpt55, haiku45]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -77,7 +77,7 @@ jobs:
       - uses: ./.github/actions/omni-binaries
         with:
           artifact: read-evaluation-omni
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: read-evaluation-frozen
           path: .read-evaluation
@@ -94,7 +94,7 @@ jobs:
           done
       - name: Retain probes and their original repetition-zero budget
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: read-evaluation-probes-${{ matrix.model }}
           path: |
@@ -117,7 +117,7 @@ jobs:
         model: [gpt55, haiku45]
         repetition: [0, 1, 2]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -125,13 +125,13 @@ jobs:
       - uses: ./.github/actions/omni-binaries
         with:
           artifact: read-evaluation-omni
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: read-evaluation-frozen
           path: .read-evaluation
       - name: Restore this model's already charged probe ledger
         if: matrix.repetition == 0
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: read-evaluation-probes-${{ matrix.model }}
           path: .read-evaluation
@@ -152,7 +152,7 @@ jobs:
           done < .read-evaluation/shard-plan.tsv
       - name: Retain every episode, failure, request, response and budget reservation
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: read-evaluation-shard-${{ matrix.model }}-${{ matrix.repetition }}
           include-hidden-files: true
@@ -169,22 +169,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: read-evaluation-frozen
           path: .read-evaluation
       # Probe-only artifacts restore evidence even when task admission is blocked.
       # Completed shard ledgers overwrite these earlier checkpoints in the next step.
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: read-evaluation-probes-*
           merge-multiple: true
           path: .read-evaluation
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: read-evaluation-shard-*
           merge-multiple: true
@@ -193,7 +193,7 @@ jobs:
         run: bun packages/core/script/read-evaluation.ts report
       - name: Retain full audited experiment
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: read-evaluation-complete
           path: .read-evaluation

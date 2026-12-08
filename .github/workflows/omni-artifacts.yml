@@ -55,11 +55,11 @@ jobs:
             echo '::error::Native qualification needs pack=true and a full lowercase Git SHA in ref.'
             exit 1
           fi
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Pack and identify the shared main tarball
@@ -68,7 +68,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
           node bindings/node/npm/pack.mjs dist/npm-main --main-only
           sha256sum dist/npm-main/tarballs/*.tgz
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/dist/npm-main/tarballs/*.tgz
@@ -109,13 +109,13 @@ jobs:
         working-directory: native/omni
     steps:
       - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || '' }}
           persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           architecture: ${{ inputs.native_qualification && (runner.arch == 'ARM64' && 'arm64' || 'x64') || '' }}
@@ -189,7 +189,7 @@ jobs:
         run: HUGR_PROOF_REAL=true node --test scripts/artifacts.node-smoke.mjs
 
       - name: Upload omni-${{ matrix.id }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: omni-${{ matrix.id }}
           path: native/omni/dist/omni/${{ matrix.id }}/
@@ -208,7 +208,7 @@ jobs:
 
       - name: Download the canonical main tarball from this run
         if: inputs.native_qualification
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/dist/npm/tarballs/
@@ -241,7 +241,7 @@ jobs:
 
       - name: Upload npm-${{ matrix.id }}
         if: inputs.pack
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: npm-${{ matrix.id }}
           path: |
@@ -262,7 +262,7 @@ jobs:
 
       - name: Retain original K4 results before full QA
         if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-native-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/qa/out/k4-ci/
@@ -283,7 +283,7 @@ jobs:
 
       - name: Keep native qualification evidence including failures
         if: always() && inputs.native_qualification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-native-qualification-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: |

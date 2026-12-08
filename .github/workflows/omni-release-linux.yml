@@ -32,11 +32,11 @@ jobs:
       run:
         working-directory: native/omni
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - name: Prepare pinned Bun and Deno runtimes before product proofs
@@ -92,7 +92,7 @@ jobs:
           node scripts/k4-diagnose.mjs
       - name: Keep exact packages and receipts, including failures
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-release-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
           path: |
@@ -121,11 +121,11 @@ jobs:
       run:
         working-directory: native/omni
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - name: Prepare Node 24 and pinned Bun and Deno before product proofs
@@ -224,7 +224,7 @@ jobs:
               printf "%s\n" "::endgroup::"'
       - name: Keep exact packages and receipts, including failures
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-release-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: |
@@ -245,11 +245,11 @@ jobs:
       run:
         working-directory: native/omni
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
@@ -294,7 +294,7 @@ jobs:
         run: timeout --signal=TERM --kill-after=5s 480s python3 scripts/qa-pty-diagnose.py
       - name: Keep full and negative evidence including failed runs
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-full-qa-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
           path: |
@@ -314,18 +314,18 @@ jobs:
       run:
         working-directory: native/omni
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HUGR_PROOF_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - name: Observe nine public npm packuments without credentials
         run: node scripts/registry-preflight.mjs
       - name: Keep observation even when the registry cannot be read
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: omni-release-registry-${{ env.HUGR_PROOF_HEAD }}
           path: native/omni/qa/out/registry/receipt.json
