@@ -6,6 +6,8 @@
 - **A local server that exits or crashes** is `failed` with `Connection closed` (or the connect error), followed by `Last stderr lines:` and the last 20 lines it wrote. Use them to find why it stopped.
 - **`orchestra mcp logout <server>`** removes the stored OAuth credentials, disconnects the server and sets its status to `needs_auth`. Run `orchestra mcp auth <server>` to sign in again. Servers without OAuth are not changed.
 
+A fatal stdio output error, including exceeding the SDK's 10 MiB read-buffer limit, closes the local connection and stops its owned process tree rather than waiting for the server to exit on its own.
+
 ## MCP slash-command preflight
 
 Model execution preflight can inspect slash-command metadata once its MCP server is connected. Before the server connects, `/api/model/execution` returns HTTP 400 for its commands. If a listing fails and preflight cannot confirm the command, the endpoint returns HTTP 503. Cancelling the check cancels the pending MCP prompt-list request.
