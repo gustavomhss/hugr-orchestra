@@ -22,8 +22,9 @@
 
 .money-sheet-head h2 {
   margin: 0;
-  font-size: var(--orchestra-font-size-lg);
-  font-weight: 600;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font: 600 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
 }
 
 .money-body {
@@ -57,6 +58,8 @@
 }
 
 .money-figure strong {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-4xl);
   font-weight: 600;
@@ -100,6 +103,7 @@
 
 .money-forecast {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   color: var(--mx-dim);
@@ -108,12 +112,14 @@
 
 .money-bands {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .money-band {
   display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   gap: 4px;
   padding: 10px 12px;
   border-radius: var(--orchestra-radius-md);
@@ -162,7 +168,7 @@
 /* A card far above its epic's usual spend is noted, not alarmed: muted, no color. */
 .money-card {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 2px 10px;
   inline-size: 100%;
@@ -176,8 +182,21 @@
   cursor: pointer;
 }
 
-.money-card:hover .money-card-title {
+.money-card:hover:where(:not(:disabled, [aria-disabled="true"])) .money-card-title,
+.money-card:focus-visible .money-card-title {
   color: var(--mx-strong);
+}
+.money-card:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-hover);
+}
+.money-card:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.money-card:focus-visible,
+.money-linkbtn:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+  border-radius: var(--orchestra-radius-sm);
 }
 
 .money-card-title {
@@ -188,8 +207,9 @@
   white-space: nowrap;
 }
 
-.money-card[data-flagged="true"] {
-  opacity: 0.7;
+/* The outlier note conveys the status without dimming the actionable row. */
+.money-card[data-flagged="true"] .money-card-note {
+  color: var(--mx-dim);
 }
 
 .money-card-note {
@@ -198,6 +218,7 @@
 
 .money-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -220,8 +241,9 @@
   box-shadow: inset 0 0 0 1px var(--mx-strong);
 }
 
+/* Retain readable decision text even for overturned records; the state is explicit. */
 .money-decision[data-overturned="true"] {
-  opacity: 0.72;
+  background: var(--mx-soft);
 }
 
 .money-decision header {
@@ -251,6 +273,9 @@
 
 .money-options li {
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
@@ -289,6 +314,7 @@
 
 .money-form fieldset {
   display: grid;
+  min-inline-size: 0;
   gap: 6px;
   margin: 0;
   padding: 0;
@@ -368,11 +394,16 @@
   font-size: var(--orchestra-font-size-sm);
 }
 
+.money-checks li > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .money-checks li > span:last-child {
   margin-inline-start: auto;
 }
 
 .money-checks i {
+  flex: none;
   inline-size: 8px;
   block-size: 8px;
   border-radius: var(--orchestra-radius-full);

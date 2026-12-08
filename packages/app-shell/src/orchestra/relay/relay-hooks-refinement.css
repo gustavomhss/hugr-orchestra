@@ -34,6 +34,9 @@
   min-block-size: 100px;
   padding: 18px;
 }
+.wf-lrow.hk:active:where(:not(:has(:is(button, a, input, select):active))) {
+  background: var(--orchestra-overlay-pressed);
+}
 .wf-lrow.hk:focus-visible {
   outline-offset: -3px;
 }
@@ -156,6 +159,9 @@
 }
 .hk-query-status > .mx-btn {
   flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hk-query-status.mx-error {
   border-color: color-mix(in srgb, var(--mx-bad) 26%, transparent);
@@ -255,7 +261,7 @@
   margin-block-end: 18px;
 }
 .hk-activity-hook {
-  min-inline-size: 180px;
+  min-inline-size: min(180px, 100%);
   margin: 0;
 }
 .hk-activity-filters .wf-range {
@@ -333,8 +339,12 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.hk-test-result-head > div {
+  min-inline-size: 0;
+}
 .hk-test-result-head p {
   margin: 4px 0 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;

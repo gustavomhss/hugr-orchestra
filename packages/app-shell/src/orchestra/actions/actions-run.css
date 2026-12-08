@@ -1,8 +1,9 @@
 /* Actions run header, jobs and logs, matched to the approved Actions mock. */
 
 /* Header: back, workflow link and attempt selector above the run card. */
-.actions-page .actions-detail .title-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.5; text-align: start; cursor: pointer; }
-.actions-page .actions-detail .title-link:hover:not(:disabled) { color: var(--actions-blue); }
+.actions-page .actions-detail .title-link { max-inline-size: 100%; overflow-wrap: anywhere; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.5; text-align: start; cursor: pointer; }
+.actions-page .actions-detail .title-link:hover:not(:disabled):where(:not([aria-disabled="true"])) { color: var(--actions-blue); }
+.actions-page .actions-detail .title-link:active:where(:not(:disabled, [aria-disabled="true"])) { background: var(--orchestra-overlay-pressed); }
 .actions-page .actions-detail .title-link:disabled { cursor: default; opacity: .6; }
 .actions-page .actions-detail .title-link:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; border-radius: var(--orchestra-radius-xs); }
 .actions-page .actions-detail .detail-back .actions-icon { transform: scaleX(-1); }
@@ -40,7 +41,7 @@
 .actions-page .detail-logs .log-title strong,
 .actions-page .detail-logs .log-title small { display: block; overflow-wrap: anywhere; }
 .actions-page .detail-logs .log-title small { color: var(--actions-dim); }
-.actions-page .detail-logs .log-toolbar input { inline-size: 220px; }
+.actions-page .detail-logs .log-toolbar input { inline-size: min(220px, 100%); }
 
 /* Artifacts: rows keep the mock's padding inside the run panel and Resources. */
 .actions-page .detail-artifact-row:first-child { border-block-start: 0; }

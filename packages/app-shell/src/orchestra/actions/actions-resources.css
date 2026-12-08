@@ -1,11 +1,11 @@
 /* Actions resources, artifacts and caches, matched to the approved Actions mock (resources.css). */
 /* Resources mount straight in .actions-main: take the same centered, padded column as the library and run views. */
 .actions-page .actions-resources.resources-layout { inline-size: 100%; max-inline-size: 1320px; margin-inline: auto; padding: 28px 24px 42px; }
-.actions-page .actions-resources.resources-layout > .ar-surface { min-inline-size: 0; }
+.actions-page .actions-resources.resources-layout > .ar-surface { min-inline-size: 0; container: actions-resource / inline-size; }
 /* The artifacts section reuses .actions-detail; inside the resources column it must not add a second padding. */
 .actions-page .actions-resources .detail-artifacts { max-inline-size: none; padding: 0; }
 .actions-page .actions-resources .ar-head { box-shadow: var(--mx-highlight, none); }
-.actions-page .actions-resources .ar-head h2 { margin: 0; color: var(--actions-strong); letter-spacing: -.02em; }
+.actions-page .actions-resources .ar-head h2 { margin: 0; color: var(--actions-strong); font: 600 var(--orchestra-font-size-xl)/1.35 var(--mx-emphasis, sans-serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .actions-page .actions-resources .ar-head p { margin: 5px 0 0; line-height: 1.6; }
 .actions-page .actions-resources .ar-head > .mx-btn { min-block-size: 34px; align-self: center; }
 .actions-page .actions-resources .ar-surface .mx-btn .wf-ic { inline-size: 16px; block-size: 16px; }
@@ -24,6 +24,7 @@
 /* Cache keys can be long hashes: one line; hover, focus or tap shows the full key. */
 .actions-page .actions-resources .ar-caches .ar-identity strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }
 .actions-page .actions-resources .ar-caches .ar-identity strong:is(:hover, :focus) { white-space: normal; overflow-wrap: anywhere; }
+.actions-page .actions-resources .ar-caches .ar-identity strong:focus-visible { outline: 2px solid var(--actions-blue); outline-offset: 2px; border-radius: var(--orchestra-radius-xs); }
 
 /* Provider failure keeps the surface header and offers the page refresh. */
 .actions-page .actions-resources .ar-state > p + p { margin-block-start: 6px; }
@@ -31,7 +32,7 @@
 
 /* Variables scope filter sits under the surface header. */
 .actions-page .actions-resources .ad-scope-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-block-end: 16px; }
-.actions-page .actions-resources .ad-scope-field .mx-field { flex-direction: row; align-items: center; gap: 10px; margin: 0; }
+.actions-page .actions-resources .ad-scope-field .mx-field { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; max-inline-size: 100%; }
 .actions-page .actions-resources .ad-scope-field .mx-field > span { flex: none; font-size: var(--orchestra-font-size-xs); }
 .actions-page .actions-resources .ad-scope-field :is(input, select) { inline-size: min(280px, 100%); block-size: 34px; padding: 0 10px; border-radius: var(--orchestra-radius-md); font-size: var(--orchestra-font-size-sm); }
 .actions-page .actions-resources .ad-scope-field small { color: var(--actions-dim); font-size: var(--orchestra-font-size-xs); }
@@ -40,6 +41,14 @@
   .actions-page .actions-resources .ar-table { --ar-actions: 160px; }
   .actions-page .actions-resources .ar-environments .ar-table { --ar-actions: 180px; }
   .actions-page .actions-resources .ar-schedules .ar-table { --ar-actions: 210px; }
+}
+/* The Actions rail consumes width independently of the viewport. Stack resource
+   rows when their own surface cannot accommodate all three tracks. */
+@container actions-resource (max-width: 640px) {
+  .actions-page .actions-resources .ar-table-head { display: none; }
+  .actions-page .actions-resources .ar-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .actions-page .actions-resources .ar-operations { justify-content: flex-start; padding-inline-start: 0; }
+  .actions-page .actions-resources .ar-head { flex-wrap: wrap; }
 }
 @media (max-width: 620px) {
   .actions-page .actions-resources.resources-layout { padding-inline: 12px; }
