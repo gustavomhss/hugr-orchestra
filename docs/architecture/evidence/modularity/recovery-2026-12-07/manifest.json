@@ -285,6 +285,11 @@
       "bytes": 89145
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-linux-root-admission.json",
+      "sha256": "ec1ae4575074dd2f7c82e3ad03e3327e5c12f148ecca3e6dbe11c485a44fef8e",
+      "bytes": 13519
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-root-review.json",
       "sha256": "f8eaa1e6b965323f2d28183329d7719e25759befe4aabde610d34ba7c94001d5",
       "bytes": 3292

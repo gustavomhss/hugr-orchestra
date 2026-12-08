@@ -1,0 +1,392 @@
+{
+  "format": 1,
+  "status": "PASS_NARROW_REGENERATION_TYPES_AND_ROOT_RETURNED_BYTES_ADMISSION",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceReviewBlob": "90c4f9b8dda86cb2bf68adc3770e6b97c5b73c64",
+  "run": {
+    "id": 47950692840,
+    "attempt": 1,
+    "job": 147087683553,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47950692840",
+    "status": "completed",
+    "conclusion": "success",
+    "head": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+    "headBranch": "modular-toolkit-typecheck",
+    "path": ".github/workflows/modular-toolkit-product-render.yml"
+  },
+  "runtimeManifest": {
+    "format": 1,
+    "status": "PASS",
+    "evidence": "toolkit-product-render",
+    "source": {
+      "product": "798e6d5d7431b019504424d93a5a2b839907e90d",
+      "productTree": "5e20167442aa4f08b0d1cbd33c75db45a930ed06",
+      "qualification": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+      "qualificationTree": "d7e80baa63820e3d56c067e3b93fd7b13f2ceb6f",
+      "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+      "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07",
+      "runId": "47950692840",
+      "runAttempt": "1",
+      "jobKey": "render",
+      "ref": "refs/heads/modular-toolkit-typecheck",
+      "event": "push",
+      "eventAfter": "33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+      "eventDeleted": false,
+      "repository": "gustavomhss/hugr-orchestra",
+      "node": "v24.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "harness": [
+        {
+          "path": ".github/workflows/modular-toolkit-product-render.yml",
+          "mode": "100644",
+          "bytes": 33262,
+          "sha256": "fed7bd19cf7fae26c6536405b7d24b66b9e3e0d232fdf996a2d429f6218a34aa",
+          "blob": "ccd72d405bb03bbfbbe77c162960082676dee44e"
+        }
+      ],
+      "driver": {
+        "location": "RUNNER_TEMP/toolkit-product-render-driver.mjs",
+        "bytes": 22329,
+        "sha256": "b0bae26e2e0cb5913cd78637a0ad18d4fe78ae0328ac3ac2208a7216008c8185",
+        "blob": "8ae5c7aa70bf443ee405f8bd1e9802d3033c6e41"
+      },
+      "liveBaseAtAdmission": "84c4482e42757b04b9def1f91a82df098ced8209"
+    },
+    "coverage": [
+      "Narrow B3 projection/provenance recovery",
+      "B4 two fresh-process renders",
+      "Core and Backend Toolkit package typechecks"
+    ],
+    "remaining": [
+      "Canonical producer test recovery on the new complete candidate",
+      "B5",
+      "B7",
+      "B8",
+      "B9",
+      "B10",
+      "B11"
+    ],
+    "derivedLockStage": "previously qualified lock preserved byte-exact; frozen installation only; no lock generation stage",
+    "files": [
+      {
+        "ordinal": 0,
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "mode": "100644",
+        "bytes": 430789,
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "encoding": "base64",
+        "base64Length": 574388,
+        "chunks": 141,
+        "producer": "modules/backend-toolkit/script/generate.ts --write",
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "ordinal": 1,
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "mode": "100644",
+        "bytes": 11748,
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "encoding": "base64",
+        "base64Length": 15664,
+        "chunks": 4,
+        "producer": "modules/backend-toolkit/script/generate.ts --write",
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "ordinal": 2,
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "mode": "100644",
+        "bytes": 46924,
+        "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "encoding": "base64",
+        "base64Length": 62568,
+        "chunks": 16,
+        "producer": "modules/backend-toolkit/script/generate.ts --write",
+        "origin": "regenerated-in-this-Actions-job"
+      },
+      {
+        "ordinal": 3,
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "mode": "100644",
+        "bytes": 145,
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "encoding": "base64",
+        "base64Length": 196,
+        "chunks": 1,
+        "producer": "modules/backend-toolkit/script/generate.ts --write",
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "ordinal": 4,
+        "path": "docs/architecture/skills.md",
+        "mode": "100644",
+        "bytes": 5213,
+        "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "encoding": "base64",
+        "base64Length": 6952,
+        "chunks": 2,
+        "producer": "previous skill inventory; real --check only",
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "ordinal": 5,
+        "path": "bun.lock",
+        "mode": "100644",
+        "bytes": 498182,
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "encoding": "base64",
+        "base64Length": 664244,
+        "chunks": 163,
+        "producer": "previous qualified lock; frozen verification only",
+        "origin": "preserved-reviewed-P-bytes"
+      }
+    ]
+  },
+  "independentReturnedByteAdmission": {
+    "manifestSha256": "8482bef1b83c01147c411ef88cc2959202961706ccc0eaff960cb85dcc21b453",
+    "frames": 335,
+    "chunks": 327,
+    "totalBytes": 993001,
+    "files": [
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "bytes": 430789,
+        "sha256": "fbd20fd84037caf6f77b6fcd152d7f31643f0223272e5ce0bf2be90552f5f90a",
+        "mode": "100644",
+        "chunks": 141,
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "bytes": 11748,
+        "sha256": "108f89bc8f5037fb9de54279c99aab087ffd5f569614b831e7598da2d4ff5bd9",
+        "mode": "100644",
+        "chunks": 4,
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
+        "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+        "bytes": 46924,
+        "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4",
+        "mode": "100644",
+        "chunks": 16,
+        "origin": "regenerated-in-this-Actions-job"
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "bytes": 145,
+        "sha256": "81c5af1ccdf6de67de935e374181d5a33115194f5906c377ef983b34877ecf88",
+        "mode": "100644",
+        "chunks": 1,
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
+        "bytes": 5213,
+        "sha256": "22b253290e7772f9750343af5d67db46c3f5a435c6ab2a8ab8d8dcbc15598696",
+        "mode": "100644",
+        "chunks": 2,
+        "origin": "preserved-reviewed-P-bytes"
+      },
+      {
+        "path": "bun.lock",
+        "blob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+        "bytes": 498182,
+        "sha256": "8ba2afeed0d8d8f2e124cc89ce417e5c0a34cb403d020f5f0e221244a30e232d",
+        "mode": "100644",
+        "chunks": 163,
+        "origin": "preserved-reviewed-P-bytes"
+      }
+    ],
+    "sourceInputs": 117,
+    "actualTreeBindings": 122,
+    "changedInputs": [
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
+        "mode": "100644",
+        "bytes": 22596,
+        "sha256": "80605021dbdccbb2c8bf4c46347191cbe1764127c86e278fe25ae97802c33353",
+        "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d"
+      },
+      {
+        "path": "modules/backend-toolkit/tsconfig.json",
+        "mode": "100644",
+        "bytes": 420,
+        "sha256": "7e72da2ddfafd9ed4843871b5ba9448db19f1da0d8462bcaa5b078ea2f5d0d33",
+        "blob": "7adff76961e683a3d5ceffa12b2e04c2617c232e"
+      }
+    ],
+    "inputDigest": "6957c60babad8ddecf2365f301ba3fb527d26502fe64f0472e7a6f0a87f24863",
+    "previousInputDigest": "24b27c964bfec6de25e69ba9522bfa4fc5c254cc489b8ecb8b8fd94b7c1b55d2",
+    "onlyProvenanceChanged": true
+  },
+  "additionalRootChecks": {
+    "canonicalCompactInputListDigestRecomputed": true,
+    "all117InputsBoundToActualProductTree": true,
+    "remainingFiveOutputsBoundToExactProductEntries": true,
+    "unchangedToolchainProducerOutputBindingsAndValueClosure": true,
+    "onlyTwoInputRecordsAndTheirAggregateDigestChanged": true,
+    "wholeSixUtf8TransportsRoundTripExact": true,
+    "canonicalHistoricalB6NotRerun": true,
+    "originalFailuresRetained": true
+  },
+  "successfulSteps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "name": "Checkout exact qualification source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "name": "Setup admission Node",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "name": "Stage toolkit-product-render-driver payload 1 of 3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "name": "Stage toolkit-product-render-driver payload 2 of 3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Stage toolkit-product-render-driver payload 3 of 3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "name": "Materialize reviewed helpers in runner temp",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Admit exact repaired source and preserved outputs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "name": "Setup pinned Bun with frozen dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "name": "Verify frozen installation without generating a lock",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Render twice and check exact provenance and package types",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "name": "Retain outcome and transport exact output bytes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 13,
+      "name": "Upload scoped recovery evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 24,
+      "name": "Post Setup pinned Bun with frozen dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 25,
+      "name": "Post Setup admission Node",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 26,
+      "name": "Post Checkout exact qualification source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 27,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 16118284769,
+    "name": "toolkit-product-render-47950692840-1-33f5a1ebeca4cd984947e3ffca6dfc79fbd0b8be",
+    "bytes": 331582,
+    "githubReportedArchiveDigest": "sha256:cf247e84c74a876480ee22c799a31fa1c76cb61b92bc7217dce78ef857f0ddf3",
+    "archiveDownloadedByRoot": false,
+    "admissionTransport": "Root verified exact six byte streams framed in the original attempt-1 job log, including manifest hash, per-file SHA256, Git blob IDs, bytes and modes."
+  },
+  "approvedPublicationCandidate": {
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "parents": [
+      "798e6d5d7431b019504424d93a5a2b839907e90d"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+  },
+  "publicationDelta": [
+    {
+      "path": "packages/core/generated/backend-toolkit/provenance.json",
+      "mode": "100644",
+      "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
+      "bytes": 46924,
+      "sha256": "e9f01e31639aae6d6ecf38b56f9e568f313cb29906f6c904d7ea778dee2c57f4"
+    }
+  ],
+  "sourceProgramExecutedByRoot": false,
+  "sourceRefMovedAtReceiptCreation": false,
+  "remaining": [
+    "New unchanged canonical producer test request on the complete published candidate",
+    "B5",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "Final cold and fresh installed Linux on the eventual same final candidate",
+    "Real protected-path review and unfamiliar-human exercise"
+  ]
+}
