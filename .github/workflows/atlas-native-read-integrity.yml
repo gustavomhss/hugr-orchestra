@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          ref: cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -38,9 +38,10 @@ jobs:
           ./node_modules/.bin/vitest run \
             packages/adapter-io/test/surface-read-store.test.ts \
             packages/adapter-io/test/surface-read-git.test.ts \
+            packages/adapter-io/test/surface-read-git-unavailable.test.ts \
             packages/adapter-io/test/surface-read-manifest.test.ts \
             packages/adapter-io/test/surface-index.test.ts
       - name: Record exact candidate
         run: |
-          test "$(git rev-parse HEAD)" = cb3a2399b04254f04c032ddb9b29a8055a2aef70
+          test "$(git rev-parse HEAD)" = cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30
           git diff --exit-code
