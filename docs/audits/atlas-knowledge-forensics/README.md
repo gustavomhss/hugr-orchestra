@@ -1,0 +1,46 @@
+# Atlas / Genesis knowledge forensics
+
+Status: **OPEN — production corpus qualification not granted.**  
+Audit baseline: `6fd538bb559c0bbb832065f6e5af94dd8026b09c` (dev, 2026-12-07).  
+Scope: historical Genesis ROOT, the native fact store, Own materialization, Library, agent consumption, freshness, portability and evidence. This is a documentation-only audit branch, not an authorization to alter, replay, regenerate or activate historical knowledge.
+
+## Executive determination
+
+The evidence supports a separation between **historical approved ownership documents**, **native project facts**, and **static Own skills**. These are not interchangeable counts and do not presently have a demonstrated end-to-end reconciliation contract. The 190-document historical corpus is not established as lost. The complete native fact population, its current state on the owner's machine, and its consumption by shipped agents are NOT VERIFIED. Absence from the Git tree is not proof of deletion from a device. Do not conflate an observation, file, input binding, CAS object, selector row, fact, document or skill.
+
+## Custody register
+
+| Object | Evidence | Disposition |
+| --- | --- | --- |
+| Genesis S1–S5 documents | ROOT isolated successor receipt: 69/13/11/15/82, 190 exact result identities; 8,895 input keys; zero binding conflicts at that generation | HISTORICAL_ACCEPTED; not current-source certification |
+| Native Mac historical carrier + five donors | December 1 inventory: six separate stores, one ownership selector row each | HISTORICAL_LOCATED; do not count six selector rows as individual facts |
+| Derived Genesis document index | December 1 inventory: 190 documents; previous Desktop evidence: 2,178 decoded observations | HISTORICAL_LOCATED; observation count is parser-dependent |
+| Canonical Orchestra native fact projection | December 1 inventory did not locate native projection or knowledge directory | NOT_LOCATED_IN_SCOPED_SEARCH; current device not inspected |
+| Legacy Atlas native projection | 596 rows, another repo, builtAt does not match HEAD | FOREIGN_HISTORICAL; do not import indiscriminately |
+| Root Own files | no OWN-SNAPSHOT.json, TERRITORY-CATALOG.json or .orchestra/skills/own in pinned dev tree; root path history search returned no commits | NOT_VERSIONED_ON_AUDITED_DEV |
+| Atlas-internal Own files | one 1,213-byte SKILL.md and corresponding coverage/snapshot; 1 invariant, 3 source blobs, no relations/advisory/drill | PRESENT_MINIMAL; not global coverage |
+| Historical readback ZIP 13444687733 | artifact download returned HTTP 404 during audit | NOT_RETRIEVABLE_VIA_THIS_ROUTE; not proof of destruction |
+| Claimed tens of thousands of native facts | no enumerated authoritative fact manifest/projection for this volume observed | UNKNOWN; do not manufacture a count |
+
+Sources pinned at baseline:
+- [ROOT isolated readback](../../../modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/delta-results-20261129/isolated-root-readback.json).
+- [Owner acceptance](../../../modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/owner-global-acceptance-20261129.json) (explicitly did not authorize production activation).
+- [Mac inventory](../../specs/atlas-2/execution/evidence/mac-store-source-search.json).
+- [UX-FIND historical findings, sections 10–11](../../specs/atlas-2/execution/UX-FIND.md).
+- [Own snapshot](../../../modules/atlas/OWN-SNAPSHOT.json).
+- [PR 1774](https://github.com/gustavomhss/hugr-orchestra/pull/1774) historical installed readback; [PR 1779](https://github.com/gustavomhss/hugr-orchestra/pull/1779) historical navigation issue (do not infer dev state from the open PR alone).
+
+## Read contracts (not a proposed redesign)
+
+1. Documentary Genesis: isolated native companion with pinned runtime and five donor mounts; active carrier -> manifest -> artifact -> result/body -> receipt/reviews -> dedicated Genesis endpoint -> Library.
+2. Project native Knowledge: project's .atlas store -> authoritative numbered projection and staging -> inspection snapshot reads compatibility mirrors -> Facts/Map/queries.
+3. Own: project store + graph -> bounded live Own pack -> static snapshot, coverage and SKILL.md -> host checks configured project, catalog, bytes, source anchors and completeness -> atlas_context catalog/unit/anchor.
+4. These pathways have independent identities and failure modes. No observed adapter imports all historical documentary observations into the project's governed fact store or materializes them as complete static Own coverage. Separation can be intentional; the missing requirement is a demonstrable cross-surface lineage and explicit mapping, not necessarily one physical database.
+
+## Initial dispositions and safety
+
+- Preserve exact historical accepted bodies, requests, decisions, failed attempts, CAS roots, input revisions and receipt identities. Never modify an original to make it appear current.
+- Freeze inventories before maintenance; use source diff and dependent closure to decide requalification, not blanket regeneration.
+- No production mutation, no Desktop Commander, no model resubmission, no new approval/ratification, no merge, no local test run. This audit only accesses GitHub.
+- Distinguish static findings, historical executed evidence, and newly executed witnesses. No tests have been run against the current production corpus.
+- The complete file-level semantic review and live census remain OPEN. Inventory alone is not review.
