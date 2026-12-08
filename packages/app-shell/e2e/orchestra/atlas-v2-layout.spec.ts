@@ -9,8 +9,8 @@ import {
 } from "./atlas-v2-corpus.fixture"
 import { captureAtlasLayoutExperiment } from "./atlas-v2-layout.fixture"
 
-// Separate B06 experiment so an ELK failure cannot interrupt B08's twelve product captures.
-test("Atlas BASE compares the current spatial layout with ELK @production-channel", async ({
+// Camera comparison v2 is independent of B08 captures and does not replace the historical B06 receipt.
+test("Atlas compares current camera-world layout with ELK @production-channel", async ({
   browser,
   baseURL,
 }, testInfo) => {
@@ -92,16 +92,16 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
       ),
     ).toEqual([])
     expect(errors).toEqual([])
-    const manifest = testInfo.outputPath("atlas-v2-layout-manifest.json")
+    const manifest = testInfo.outputPath("atlas-v2-camera-layout-manifest.json")
     await writeFile(
       manifest,
       JSON.stringify(
         {
-          schemaVersion: 1,
-          contract: "AT2-R1",
-          purpose: "B06 bounded engine comparison, independent of B08 product captures",
+          schemaVersion: 2,
+          contract: "AT2-R1 / camera layout diagnostic v2",
+          purpose: "Bounded camera-world engine comparison, independent of B06 historical acceptance and B08 product captures",
           status: "MEASURED_PENDING_REVIEW",
-          baseGate: "PENDING",
+          baseGate: "NOT_REASSESSED",
           producedAt: new Date().toISOString(),
           runtime: { node: process.version, browser: browser.version(), bundle: testInfo.config.metadata.bundle },
           provenance: corpus.provenance,
@@ -115,7 +115,7 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
         2,
       ) + "\n",
     )
-    await testInfo.attach("Atlas B06 native corpus and bounded layout experiment", {
+    await testInfo.attach("Atlas native corpus and bounded camera layout experiment v2", {
       path: manifest,
       contentType: "application/json",
     })
