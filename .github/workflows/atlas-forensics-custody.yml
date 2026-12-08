@@ -44,12 +44,18 @@ jobs:
           ref: b9a94e462fe89d312be6c0a60cb444e922ae9745
           path: s5-source
           persist-credentials: false
-          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129
+          sparse-checkout: modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128
+      - name: Checkout exact S5 restoration baseline
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 1cde2ff7a71bcf7aecb5d030917b577165135d38
+          path: s5-baseline
+          persist-credentials: false
       - name: Create receipt directory
         run: install -d -m 700 "$RUNNER_TEMP/atlas-custody-receipts"
       - name: Verify S5 members and selected bodies
         run: |
-          python3 docs/audits/atlas-knowledge-forensics/tools/verify-s5-archive.py docs/audits/atlas-knowledge-forensics s5-source "$RUNNER_TEMP/atlas-custody-receipts/s5.json"
+          python3 docs/audits/atlas-knowledge-forensics/tools/verify-s5-archive.py docs/audits/atlas-knowledge-forensics s5-source s5-baseline "$RUNNER_TEMP/atlas-custody-receipts/s5.json"
       - name: Setup Node
         if: success() || failure()
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020

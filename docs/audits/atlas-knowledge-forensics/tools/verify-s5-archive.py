@@ -13,6 +13,7 @@ import zipfile
 from pathlib import Path
 
 PIN = "b9a94e462fe89d312be6c0a60cb444e922ae9745"
+BASELINE = "1cde2ff7a71bcf7aecb5d030917b577165135d38"
 ARCHIVE_HASH = "6a394df46b925197ecc1f48f5da71f313ffd8a90d2f3b1782bb313074984373b"
 stage = "arguments"
 
@@ -45,11 +46,12 @@ def safe(name):
 
 def main():
     global stage
-    need(len(sys.argv) == 4, "argument-count")
-    audit, source, receipt = map(lambda s: Path(s).resolve(), sys.argv[1:])
+    need(len(sys.argv) == 5, "argument-count")
+    audit, source, baseline, receipt = map(lambda s: Path(s).resolve(), sys.argv[1:])
     stage = "pin-check"
     need(not receipt.exists(), "receipt-exists")
     need(subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip() == PIN, "source-pin")
+    need(subprocess.check_output(["git", "-C", str(baseline), "rev-parse", "HEAD"], text=True).strip() == BASELINE, "baseline-pin")
     inv = json.loads(read(audit / "inventory/s5-archive.json"))
     directory = json.loads(read(audit / "inventory/s5-archive-verified-through-112.json"))["centralDirectory"]
     need(inv["ref"] == PIN and inv["summary"]["archiveSha256"] == ARCHIVE_HASH, "inventory-pin")
@@ -134,17 +136,71 @@ def main():
     for f in lock["files"]:
         need(safe(f["path"]) and f["path"] not in lock_files, "lock-path")
         lock_files[f["path"]] = f
+    need(lock["baseline"] == BASELINE, "restoration-baseline")
+
+    # Read exact paths from the frozen overlay and tracked checkout blobs; if only a
+    # content-addressed duplicate is available, identify it separately. A matching digest
+    # proves the exact body bytes, not the historical path or original approval decision.
+    archive_by_sha = {}
+    for name, raw in members.items():
+        archive_by_sha.setdefault(sha(raw), []).append(name)
+
+    def tracked_blobs(root):
+        output = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z", "HEAD"])
+        result = {}
+        for item in output.split(b"\0"):
+            if not item:
+                continue
+            meta, path_bytes = item.split(b"\t", 1)
+            mode, kind, digest = meta.decode("ascii").split(" ")
+            name = path_bytes.decode("utf-8", "strict")
+            if kind == "blob" and mode in ("100644", "100755"):
+                result[name] = digest
+        return result
+
+    tracked = [(baseline, BASELINE, tracked_blobs(baseline)), (source, PIN, tracked_blobs(source))]
+    cache = {}
+
+    def candidate_bytes(path):
+        if path in cache:
+            return cache[path]
+        found = []
+        for name in ("corpus/" + path, path):
+            if name in members:
+                found.append(("ARCHIVE_PATH", name, None, members[name]))
+        for root, revision, blobs in tracked:
+            wanted = blobs.get(path)
+            f = root / path
+            if wanted and f.is_file() and not f.is_symlink():
+                raw = read(f)
+                need(blob(raw) == wanted, "tracked-checkout-blob")
+                found.append(("TRACKED_PATH", path, revision, raw))
+        cache[path] = found
+        return found
+
+    def resolve_exact(path, expected, expected_bytes=None):
+        need(safe(path), "resolve-path")
+        candidates = candidate_bytes(path)
+        exact = [c for c in candidates if sha(c[3]) == expected and (expected_bytes is None or len(c[3]) == expected_bytes)]
+        mismatch = [{"kind": c[0], "location": c[1], "revision": c[2], "sha256": sha(c[3]), "bytes": len(c[3])} for c in candidates if c not in exact]
+        if exact:
+            selected = exact[0]
+            return selected[3], {"state": "EXACT_PATH", "location": selected[1], "kind": selected[0], "revision": selected[2], "otherPathCandidates": mismatch}
+        duplicates = [n for n in archive_by_sha.get(expected, []) if expected_bytes is None or len(members[n]) == expected_bytes]
+        if duplicates:
+            return members[duplicates[0]], {"state": "EXACT_BYTES_OTHER_ARCHIVE_PATH", "locations": duplicates, "otherPathCandidates": mismatch}
+        return None, {"state": "MISSING_OR_DIVERGENT", "otherPathCandidates": mismatch}
+
     for art in artifacts:
         body = art["body"]
         body_path = posixpath.join(posixpath.dirname(path), body["path"])
-        need(safe(body["path"]) and safe(body_path), "body-path")
-        raw = members.get("corpus/" + body_path)
-        need(raw is not None and body["encoding"] == "utf-8", "selected-body-not-in-archive")
-        need(len(raw) == body["byte_length"] and sha(raw) == body["sha256"], "selected-body-digest")
-        raw.decode("utf-8", "strict")
+        need(safe(body["path"]) and safe(body_path) and body["encoding"] == "utf-8", "body-path-or-encoding")
         body_lock = lock_files.get(body_path)
-        need(body_lock and body_lock["sha256"] == sha(raw) and body_lock["bytes"] == len(raw), "selected-body-restoration-lock")
-        bodies.append({"key": art["key"], "path": body_path, "layer": art["layer"], "bytes": len(raw), "sha256": sha(raw), "validity": art["validity"], "buildDependencies": art["build_dependencies"]})
+        locked = bool(body_lock and body_lock["sha256"] == body["sha256"] and body_lock["bytes"] == body["byte_length"])
+        raw, disposition = resolve_exact(body_path, body["sha256"], body["byte_length"])
+        if raw is not None:
+            raw.decode("utf-8", "strict")
+        bodies.append({"key": art["key"], "path": body_path, "layer": art["layer"], "bytes": body["byte_length"], "sha256": body["sha256"], "validity": art["validity"], "buildDependencies": art["build_dependencies"], "restorationLockMatch": locked, **disposition})
         for ref in art["source_refs"]:
             source_refs.append({"artifact": art["key"], "path": ref["path"], "commit": ref["commit"], "gitBlob": ref["git_blob_sha"], "sha256": ref["sha256"]})
         need(len(art["semantic_review_refs"]) >= 2, "missing-semantic-review-refs")
@@ -152,42 +208,45 @@ def main():
             for ref in refs:
                 refpath = ref.get("payload_path", ref.get("path"))
                 need(safe(refpath), "reference-path")
-                matches = ["corpus/" + refpath, refpath]
-                available = [n for n in matches if n in members]
-                for n in available:
-                    need(sha(members[n]) == ref["sha256"], "reference-digest")
+                raw, disposition = resolve_exact(refpath, ref["sha256"])
                 lock_entry = lock_files.get(refpath)
-                if lock_entry:
-                    need(lock_entry["sha256"] == ref["sha256"], "reference-lock-digest")
-                references.append({"artifact": art["key"], "role": role, "path": refpath, "commit": ref.get("commit"), "sha256": ref["sha256"], "archivedAtExactPath": available, "restorationLockMatch": bool(lock_entry), "state": "EXACT_ARCHIVE" if available else "REQUIRES_PINNED_SOURCE_READ"})
+                references.append({"artifact": art["key"], "role": role, "path": refpath, "commit": ref.get("commit"), "sha256": ref["sha256"], "restorationLockMatch": bool(lock_entry and lock_entry["sha256"] == ref["sha256"]), "commitProvenanceVerified": bool(ref.get("commit") and disposition.get("revision") == ref["commit"]), **disposition})
     stage = "restoration-lock-census"
-    lock_exact = 0
+    lock_receipts = []
     for path, f in lock_files.items():
-        if "corpus/" + path in members:
-            raw = members["corpus/" + path]
-            need(len(raw) == f["bytes"] and sha(raw) == f["sha256"], "archive-lock-file-digest")
-            lock_exact += 1
+        raw, disposition = resolve_exact(path, f["sha256"], f["bytes"])
+        lock_receipts.append({"path": path, "sha256": f["sha256"], "bytes": f["bytes"], **disposition})
+    def counts(rows):
+        return {key: sum(r["state"] == key for r in rows) for key in ("EXACT_PATH", "EXACT_BYTES_OTHER_ARCHIVE_PATH", "MISSING_OR_DIVERGENT")}
+    body_counts = counts(bodies)
+    reference_counts = counts(references)
+    lock_counts = counts(lock_receipts)
+    body_complete = body_counts["MISSING_OR_DIVERGENT"] == 0
+    lock_matched = sum(b["restorationLockMatch"] for b in bodies)
     coverage_counts = {k: len(v) for k, v in coverage.items()}
     need(coverage_counts == status["atlas"]["source_paths"], "source-coverage-counts")
     result = {
-        "status": "PASS_HISTORICAL_ARCHIVE_CUSTODY_ONLY", "sourceRef": PIN,
+        "status": "PASS_HISTORICAL_ARCHIVE_AND_BODY_CUSTODY" if body_complete and lock_matched == 82 else "PARTIAL_HISTORICAL_ARCHIVE_CUSTODY", "sourceRef": PIN, "baselineRef": BASELINE,
         "archiveBytes": len(archive), "archiveSha256": sha(archive), "parts": len(chunks),
         "members": len(members), "uncompressedBytes": sum(len(v) for v in members.values()),
-        "selectedBodies": len(bodies), "selectedBodyBytes": sum(x["bytes"] for x in bodies),
+        "selectedBodies": len(bodies), "selectedBodyBytes": sum(x["bytes"] for x in bodies), "selectedBodyCustody": body_counts, "selectedBodyRestorationLockMatches": lock_matched,
         "candidateId": prepared["candidate_id"], "transportSha256": sha(transport_raw),
         "preparedSha256": sha(prepared_raw), "observations": len(candidate["observations"]),
-        "restorationLockEntries": len(lock_files), "restorationLockCorpusMembersExact": lock_exact,
-        "referenceOccurrences": len(references), "referenceOccurrencesExactArchive": sum(x["state"] == "EXACT_ARCHIVE" for x in references),
+        "restorationLockEntries": len(lock_files), "restorationLockCustody": lock_counts,
+        "referenceOccurrences": len(references), "referenceCustody": reference_counts, "referenceCommitProvenanceVerified": sum(x["commitProvenanceVerified"] for x in references),
         "sourceCoverageCounts": coverage_counts, "sourceReferenceOccurrences": len(source_refs),
         "uniqueSourcePaths": len({x["path"] for x in source_refs}), "modelCalls": 0, "activated": False,
         "memberReceipts": metadata, "bodyReceipts": bodies, "referenceReceipts": references,
-        "sourceReferences": source_refs, "sourceCoverage": coverage
+        "sourceReferences": source_refs, "sourceCoverage": coverage, "restorationLockReceipts": lock_receipts
     }
     with receipt.open("x", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    summary = {k: v for k, v in result.items() if k not in ("memberReceipts", "bodyReceipts", "referenceReceipts", "sourceReferences", "sourceCoverage")}
+    summary = {k: v for k, v in result.items() if k not in ("memberReceipts", "bodyReceipts", "referenceReceipts", "sourceReferences", "sourceCoverage", "restorationLockReceipts")}
     print("ATLAS_FORENSICS_S5=" + json.dumps(summary, separators=(",", ":")))
+    if not body_complete or lock_matched != 82:
+        print("ATLAS_FORENSICS_S5_GAPS=" + json.dumps([b for b in bodies if b["state"] == "MISSING_OR_DIVERGENT" or not b["restorationLockMatch"]], separators=(",", ":")))
+        sys.exit(2)
 
 
 if __name__ == "__main__":
