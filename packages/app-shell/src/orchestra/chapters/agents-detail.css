@@ -648,7 +648,10 @@ textarea.agent-prompt:focus-visible {
   }
   .agent-tabs {
     gap: 20px;
-    margin-block-end: 20px;
+    margin-block-end: 16px;
+  }
+  .agent-capability-tabs {
+    margin-block-end: 16px;
   }
   .agent-tabs button {
     min-block-size: 40px;
