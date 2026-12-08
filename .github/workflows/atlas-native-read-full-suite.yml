@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30
+          ref: d060eb56942709d496ba94332728e92dc838dea0
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -46,5 +46,5 @@ jobs:
           npm run wiring-guard
       - name: Record exact candidate
         run: |
-          test "$(git rev-parse HEAD)" = cc72a3dc6096aa8036e8e1d62deae53c5a6b0b30
+          test "$(git rev-parse HEAD)" = d060eb56942709d496ba94332728e92dc838dea0
           git diff --exit-code
