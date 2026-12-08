@@ -1,0 +1,1562 @@
+{
+  "schemaVersion": 2,
+  "kind": "joint-diagnostic-JF1-JF3-source-correction",
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryId": 1405035578,
+  "authority": {
+    "freeze": "b1a8861c2222492248b2af79b82911daac9939be",
+    "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+      "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159",
+      "bytes": 448292,
+      "mode": "100644"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+      "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+      "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33",
+      "bytes": 64893,
+      "mode": "100644"
+    },
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "authorization": "Restricted JF1-JF3 corrections and separately approved reversible local-identifier/layout compaction; no new product writer."
+  },
+  "qualification": {
+    "commit": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+    "tree": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+    "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "writer": ".github/workflows/modular-predecessor-triage.yml",
+    "mode": "100644",
+    "action": "added",
+    "branch": "modular-predecessor-triage",
+    "event": "push",
+    "workflow": {
+      "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+      "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07",
+      "bytes": 335199,
+      "mode": "100644"
+    },
+    "refCreatedByAuthor": false,
+    "run": "NOT_RUN"
+  },
+  "retainedHistory": {
+    "blockedQualification": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+    "blockedReview": "783433b7a0f9156dbdf72310faf7f74578efc608",
+    "historicalRuns": {
+      "operational": {
+        "run": 47976737119,
+        "attempt": 1,
+        "job": 147175840812,
+        "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+        "branch": "modular-toolkit-controls",
+        "workflowPath": ".github/workflows/modular-toolkit-controls.yml",
+        "product": "35797b320201efbb64230f08e948b61a736e0a21",
+        "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+        "workflowBlob": "0625ddddf88a38ebf741a9ea9d87b0109397506b",
+        "artifact": {
+          "id": 16131555975,
+          "name": "toolkit-product-controls-47976737119-1",
+          "bytes": 14346918,
+          "sha256": "168c1c2597e2f317b5ea7b77603653a962444b18d6dabd1fa89196ce5a557765"
+        },
+        "internalExpectedHashes": "No new SHA256 or Git blob hash is calculated or published for any raw operational member or excluded free field. Authenticate the complete ZIP by its exact pre-existing API SHA256/byte identity; bind each selected member by its fixed path, central/local header coherence, exact observed size and CRC32 validation. Hash only the newly constructed closed public projection. The preflight receipt's already-public hashes and both existing ZIP hashes remain preserved.",
+        "qualificationTree": "71ecd523f013d9457642f9c70d5de6d895142077",
+        "conclusion": "failure"
+      },
+      "preflight": {
+        "run": 47975204553,
+        "attempt": 1,
+        "job": 147170804787,
+        "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+        "branch": "modular-predecessor-recheck",
+        "workflowPath": ".github/workflows/modular-predecessor-inspect.yml",
+        "conclusion": "failure"
+      }
+    },
+    "priorVersionsAreNotRewritten": true
+  },
+  "payloads": {
+    "controller.py": {
+      "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2",
+      "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d",
+      "bytes": 100713,
+      "mode": "100644"
+    },
+    "reader.mjs": {
+      "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+      "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5",
+      "bytes": 23257,
+      "mode": "100644"
+    },
+    "runtime.json": {
+      "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+      "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+      "bytes": 20408,
+      "mode": "100644"
+    }
+  },
+  "plan": {
+    "blob": "0b36b10e9cf08ce5e4c1881ee45ceec190360473",
+    "sha256": "0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438",
+    "bytes": 3387,
+    "mode": "100644"
+  },
+  "finalizer": {
+    "readable": {
+      "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f",
+      "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+      "bytes": 26274,
+      "mode": "100644"
+    },
+    "transported": {
+      "blob": "dc5c1b62ab078ec4728164d973b59cc5c18a4780",
+      "sha256": "8e994d5d3a071a1692af5e79b51bd8c6ab7931403ca8e20e2be4527eae4d0fcf",
+      "bytes": 16909,
+      "mode": "100644"
+    },
+    "lexicalProof": {
+      "blob": "bfc437d0eba57f4bd0d1577f7bcdb4d653ac63ea",
+      "sha256": "b419c53497a27d97b96f9db5ae9a3ac43bacb91d0ba4d140478e4cb3af412a27",
+      "bytes": 265309,
+      "mode": "100644"
+    },
+    "aliases": 107,
+    "changedTokens": 852,
+    "noFourthPayload": true,
+    "noDecompressor": true
+  },
+  "inverses": {
+    "source": {
+      "blob": "01ff746685482b8d5f1dd9534a41c2fa757ef3b0",
+      "sha256": "a3a73f5afda7a81b2fe898d07ab763eb3c195dc6cdd2358a03e821dce86da05f",
+      "bytes": 97385,
+      "mode": "100644"
+    },
+    "workflow": {
+      "blob": "5402b3f17ed96f45cf82ee0fcaba6bd051264962",
+      "sha256": "e5df90b3fea137758120223ba3d5b7af388f747c7935fe2388a0468b6e6062bc",
+      "bytes": 655090,
+      "mode": "100644"
+    },
+    "sourceHunks": 80,
+    "forwardAndReverseByteExact": true
+  },
+  "corrections": {
+    "JF1": [
+      "Four exclusive primary records are keyed by phase and actual Q/run/attempt plus authenticated plan. Only closed schemas and exact identities are accepted.",
+      "Reader records a command failure before accounting/snapshot IO; Python resource managers latch before HTTP, ZIP, file and native closes; original exceptions survive close failures.",
+      "Partial primary records remain rejected. A complete, schema-checked and identity-bound control-state may recover the earlier known cause; malformed bytes are never promoted into evidence."
+    ],
+    "JF2": [
+      "PASS requires terminal state PASS, four coherent validated phase rows, no known/rejected FIRST, and actual Actions steps.observe.outcome == success.",
+      "FAIL, INCOMPLETE, cancelled/skipped/failure outcomes cannot become PASS through transport completion or an all-PASS prefix."
+    ],
+    "JF3": [
+      "Snapshot validates the whole fixed namespace, registered flat caches, exact/authorized-partial parts, modes, types, uid, link counts and realpaths before slow read-only preparation.",
+      "The original accounting path still persists; finalizer alone calculates the same inflight total without writing.",
+      "Known groups are stopped before snapshot, and independently attempted again under D−5 even if preparation fails. Snapshot creation must finish by D−15; absence never authorizes deletion.",
+      "Before first unlink the complete population must still equal its snapshot. Each use checks realpath, device, inode, mode and leaf link count. Retained HERE/public identities are included.",
+      "Public is checked immediately before each plan/owner removal, together with exact residual names and an empty public directory. Unknowns, changes or timeout fail and retain ownership rather than widening deletion."
+    ]
+  },
+  "cacheBoundary": {
+    "registry": "At most two exclusive cache directories registered before each log command, bound to actual identity/plan and device/inode.",
+    "allowed": "Registered 0700 root; only gh directory at 0700/0755; at most one regular run-log-<numeric-id>-<numeric-start>.zip leaf with owner read/write and no executable/special bits.",
+    "nominalSources": [
+      {
+        "repository": "cli/cli",
+        "path": "pkg/cmd/run/view/view.go",
+        "ref": "trunk as previously read",
+        "blob": "2a1ae679cd473d8795b6510699fc5c7b9628a54f",
+        "sha256": "7802c35551cee1b69754f1d0f1fd36b1cac6c99db547468ae5f2e60cd901afc8",
+        "bytes": 17712
+      },
+      {
+        "repository": "cli/go-gh",
+        "path": "pkg/config/config.go",
+        "blob": "1cddc1f1b8d08dcf51514d622dff6e7ef8f8f0aa",
+        "sha256": "c390c48132a45375149b1ddd2e41347d0b7e85152446d60b5a36d70f1ad2577e",
+        "bytes": 10234
+      }
+    ],
+    "installedBinaryEquivalenceClaimed": false,
+    "differentActualPopulation": "FAIL and preserve ownership; never silently broaden."
+  },
+  "materialization": {
+    "runs": [
+      {
+        "index": 0,
+        "bytes": 9786,
+        "characters": 9786,
+        "blob": "4f6345fd1858809f021bd7715f1b09af7fd3b61e",
+        "sha256": "edc1645faa147e51e9b5ccde48abec19f6b89e6396537a62b1acce4b3c3bb317"
+      },
+      {
+        "index": 1,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "4a2e1715d51428b120f87d038017ed43905c5b8a",
+        "sha256": "4e9ef767711e84a8e9ed440070441c2e992878573684994b8cb960f7542f21f1"
+      },
+      {
+        "index": 2,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "0ac3abdb48c54e4b37c663816637ab133975790c",
+        "sha256": "129b1f69f954a9811411d2d8a91338a7a53e8f1f96521e9fd052f979406e8ce5"
+      },
+      {
+        "index": 3,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "9fb905922e2567ad724f476959249a79a9c9cf09",
+        "sha256": "6c9397b89fb94e0289398a133426125dbdaf682f7ef3c33803831ebdb88f3bff"
+      },
+      {
+        "index": 4,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "6724c6734839d3f3e52c13cad27dbcff976ea506",
+        "sha256": "31516e260f82eb359e819859d2f366ade5c131f9db3d119598484594858328b0"
+      },
+      {
+        "index": 5,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "dba431a51a21a5f4687292e0c3a5cc626a7e29dc",
+        "sha256": "eb54e6309db0dfac7804429fa164ea58d3f010ac2fe09d470bfecea7677f2b10"
+      },
+      {
+        "index": 6,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "e7ced6e0eb81baca451bb10eaf61786235e52478",
+        "sha256": "1597c73db787bae35dfc839b7d3456134f0d8dd885b1ca7900cfe3583d0da045"
+      },
+      {
+        "index": 7,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "920b573d70cbeafc451161be24f8ee7ad0af44eb",
+        "sha256": "f70411907a970e5af60d79ec722b2cb0278e3e2fe82f0be0d9e65505981f34d0"
+      },
+      {
+        "index": 8,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "602226b5915acf96a5b40f0dfd87f7d5b11f2344",
+        "sha256": "196160495d9b770e19abf4111dd2d7a1b6580e9fe746db744c55642aa023c8df"
+      },
+      {
+        "index": 9,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "45c6359495f465fb1438c6cfc0d9f16b5d210671",
+        "sha256": "96bceafb31fb780c323a26625270a377157267d85df103ac4e03fe07caf780d7"
+      },
+      {
+        "index": 10,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "c59c2c8f88998bbc73fbf22a9bce0788b62a575f",
+        "sha256": "b382303ba224d91e7601d30cbc4461267e9bed5215bcc6485ea4b05a9fa51c27"
+      },
+      {
+        "index": 11,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "c00a81fdef86f3db00cfc31738495f69b1807862",
+        "sha256": "b63666b388d18c48641b9f48778149cabffb27c49cd5d1f571da76ee6f6da072"
+      },
+      {
+        "index": 12,
+        "bytes": 11997,
+        "characters": 11997,
+        "blob": "c81416ef5db5b6666bb955af69037bfcca1820e2",
+        "sha256": "32664dfc2f486e6cd555d1a1ac11805822b0566560648dd09cc89f0db72d35c9"
+      },
+      {
+        "index": 13,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "d8a9e300f7e6421f2955aefe7f6f5ce22e799a3d",
+        "sha256": "2ff541e1f3ab3b61a1a6d16c37781441eb25222bc39652f67b529147dce819cf"
+      },
+      {
+        "index": 14,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "5421add4eeb5f6503cd8cab8791b7f14a6210a8a",
+        "sha256": "0fd101e827c9f3bab2125111f081b6c07a5288c0ae45f179c7c997573694a9a9"
+      },
+      {
+        "index": 15,
+        "bytes": 12405,
+        "characters": 12405,
+        "blob": "a6191e863c5721057c3da812634842cd62a73807",
+        "sha256": "04f5c97fcbdc552ca35c5088cee6d858f92ba468d8b47d8a40a472f03ecc9370"
+      },
+      {
+        "index": 16,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "5dae6be5b06fcb3063cfbde7a78024ce8949d77f",
+        "sha256": "f0f038357be9510748d4f7dfb8359eda43ba4ee4ee15d7e01b87694def9683e4"
+      },
+      {
+        "index": 17,
+        "bytes": 15953,
+        "characters": 15953,
+        "blob": "bb41fb9635f7f98e26b1670ba157ec4ba62b9664",
+        "sha256": "f7bcf5569e280e8324f5e977b7c48fe3eb1f482e6579e2cb27c3734ca756a657"
+      },
+      {
+        "index": 18,
+        "bytes": 8605,
+        "characters": 8605,
+        "blob": "9a70a784b9889031c7f0c247f7263669a8231709",
+        "sha256": "8193fc295cef2613a0214a39bb2d73f25c70c79a071bed2f59cd8a392def52ad"
+      },
+      {
+        "index": 19,
+        "bytes": 9475,
+        "characters": 9475,
+        "blob": "f3a8f793d08484cb65bb6fffa9f72751c23fe9cd",
+        "sha256": "b0fbb3079f795be8f3349d783cf9c707d023d0a2c14758074253a259fbccfede"
+      },
+      {
+        "index": 20,
+        "bytes": 701,
+        "characters": 701,
+        "blob": "fe40dc10b3aa11a256380b3f41d7383e1bc1b6ce",
+        "sha256": "c9480d328b1b4f3bb36070a49b320ec01fef544fb9d2f7516f45378b7be714b9"
+      },
+      {
+        "index": 21,
+        "bytes": 16933,
+        "characters": 16933,
+        "blob": "ccb35e8d248e51ce92d1ff965795d46cb3440bd6",
+        "sha256": "11e50ac61cf004f2f429a84130435d04785b7f6b0ca2ac8ae86bb9be329eceab"
+      }
+    ],
+    "partCount": 18,
+    "parts": [
+      {
+        "name": "0001.b64",
+        "payload": "controller.py",
+        "offset": 0,
+        "bytes": 11520,
+        "sha256": "d5c02ce215637a3a38bd1d7c4cbb6ee8a5614fe5e7b8fcc872d0f55adb1ca2f4"
+      },
+      {
+        "name": "0002.b64",
+        "payload": "controller.py",
+        "offset": 1,
+        "bytes": 11520,
+        "sha256": "87a3835fe6fb08a7d4261a11c0740411fc0a1ddd4892c82e04646e65dc420b88"
+      },
+      {
+        "name": "0003.b64",
+        "payload": "controller.py",
+        "offset": 2,
+        "bytes": 11520,
+        "sha256": "393d1c93b49b7f8893391d24067995725c69146e23e5adb14e15f5df9ae5a137"
+      },
+      {
+        "name": "0004.b64",
+        "payload": "controller.py",
+        "offset": 3,
+        "bytes": 11520,
+        "sha256": "d791d2bc138a87c24532092cdeb217819358e174111e7443668b7958763ff76a"
+      },
+      {
+        "name": "0005.b64",
+        "payload": "controller.py",
+        "offset": 4,
+        "bytes": 11520,
+        "sha256": "61af2312326fe2782cb30c6b6be1ece2144209ec76ba5e1e3fe895fa4e58c81b"
+      },
+      {
+        "name": "0006.b64",
+        "payload": "controller.py",
+        "offset": 5,
+        "bytes": 11520,
+        "sha256": "4b4a1e0670155fa6a8e3ce0e6283b9462baa4a1f61dc3754dfb68accdd35cb4d"
+      },
+      {
+        "name": "0007.b64",
+        "payload": "controller.py",
+        "offset": 6,
+        "bytes": 11520,
+        "sha256": "1f1ff4c9f9fd66899dd83b592581980eeda23e83e682b22e760664b1c020fff7"
+      },
+      {
+        "name": "0008.b64",
+        "payload": "controller.py",
+        "offset": 7,
+        "bytes": 11520,
+        "sha256": "db6a6099a9a5d1932ce9dc5ba28393603c1227d5349618ab891a5cce0665f061"
+      },
+      {
+        "name": "0009.b64",
+        "payload": "controller.py",
+        "offset": 8,
+        "bytes": 11520,
+        "sha256": "a67f9a59cd6f963143ce21bc8e572b481f3b1bd599b01513e1817821231b2c0a"
+      },
+      {
+        "name": "0010.b64",
+        "payload": "controller.py",
+        "offset": 9,
+        "bytes": 11520,
+        "sha256": "b419a6112f71b3a5eb4a24ad2d9b33e74039f76e2392dac105e673e7eabeecb1"
+      },
+      {
+        "name": "0011.b64",
+        "payload": "controller.py",
+        "offset": 10,
+        "bytes": 11520,
+        "sha256": "0fbfb6855495b3718590e221bcb85b1e99d7a1b3ed7b85547b752ce377973a76"
+      },
+      {
+        "name": "0012.b64",
+        "payload": "controller.py",
+        "offset": 11,
+        "bytes": 7564,
+        "sha256": "4d7c4495a3dd07333e7b7510d1689abc0a7bf2cf3eb181fc17b45a0a8e6bc425"
+      },
+      {
+        "name": "0013.b64",
+        "payload": "reader.mjs",
+        "offset": 0,
+        "bytes": 11520,
+        "sha256": "ff1b4ac7e72872cfe7b00011ccdeb031e34f2b357893cc64a84be364fc8af255"
+      },
+      {
+        "name": "0014.b64",
+        "payload": "reader.mjs",
+        "offset": 1,
+        "bytes": 11520,
+        "sha256": "8866215837626868b78c5ae9bf941f3c049c11ded656767056b06e7853d53fc7"
+      },
+      {
+        "name": "0015.b64",
+        "payload": "reader.mjs",
+        "offset": 2,
+        "bytes": 7972,
+        "sha256": "ba93d4845188f35cb7b0f629a80f03b82aaeead96d8a2dd6d28ff386b3c441c0"
+      },
+      {
+        "name": "0016.b64",
+        "payload": "runtime.json",
+        "offset": 0,
+        "bytes": 11520,
+        "sha256": "7cf52671820b2143057592fa8f0fedc677a05d669c619e5f1db717648798b58a"
+      },
+      {
+        "name": "0017.b64",
+        "payload": "runtime.json",
+        "offset": 1,
+        "bytes": 11520,
+        "sha256": "e24ff20b5c33e301e88daeaec11c542c2425474a35d677e8a22810dbe35c805c"
+      },
+      {
+        "name": "0018.b64",
+        "payload": "runtime.json",
+        "offset": 2,
+        "bytes": 4172,
+        "sha256": "fc3f80e59f20b6f9c8020d9d1e2f28ea4aca1f774f74da7fb0270ffc866a2e99"
+      }
+    ],
+    "maximumRunBytes": 16933,
+    "literalCeilingExclusive": 17000,
+    "threePayloads": true,
+    "readyOnlyAfterWholeSourceAndPayloadIdentityChecks": true,
+    "clockStartsBeforeMaterialization": true,
+    "actualOutcomeBinding": "JOINT_OBSERVE_OUTCOME = ${{ steps.observe.outcome }}; no control scope or credential is introduced."
+  },
+  "budgets": {
+    "global": 1080,
+    "work": 1020,
+    "admission": 60,
+    "reader": 600,
+    "b9": 180,
+    "debian": 180,
+    "finalizer": 60,
+    "finalizerLocal": 55,
+    "prepareReserve": 15,
+    "cleanupReserve": 5,
+    "command": 90,
+    "metadataBody": 4194304,
+    "metadataCombined": 16777216,
+    "metadataCalls": 128
+  },
+  "sourcePins": [
+    {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583,
+      "mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+      "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+      "bytes": 6508,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+      "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+      "bytes": 8850,
+      "mode": "100644"
+    },
+    {
+      "path": "packages/script/src/test-ci-request.ts",
+      "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "bytes": 17084,
+      "mode": "100644",
+      "exports": [
+        "requireTestJobs",
+        "reportLines",
+        "preloadsControl",
+        "controlVerdict"
+      ],
+      "copyPrivateControlNamesIntoDiagnosticDocuments": false
+    }
+  ],
+  "publicTransport": {
+    "fixedFiles": [
+      "diagnostic-summary.json",
+      "canonical-reader-substeps.json",
+      "b9-failure-classification.json",
+      "debian-entry-observation.json",
+      "cleanup.json"
+    ],
+    "perFileLimits": {
+      "diagnostic-summary.json": 32768,
+      "canonical-reader-substeps.json": 65536,
+      "b9-failure-classification.json": 8192,
+      "debian-entry-observation.json": 16384,
+      "cleanup.json": 16384
+    },
+    "totalPublicBytes": 139264,
+    "maximumWireBytes": 393216,
+    "framePayloadBytes": 6144,
+    "rawFramesNotPermitted": true,
+    "hashing": "Only closed public projections, reviewed tracked source/helper/workflow, the existing authenticated ZIP/asset identities, and the explicitly authorized system library identity may be hashed publicly. No new hash of raw operational members, raw runtime log streams or excluded fields.",
+    "protocol": "One fixed manifest then ordered base64 chunks and a completed footer with exact length/SHA256/Git blob per closed projection. Root requires API identity/conclusion and independent cleanup before accepting completion. Partial/no footer is incomplete.",
+    "artifact": "Upload only the five verified closed files using the pinned action, with the real artifact ID/digest recorded outside untrusted data. No wildcard includes private state.",
+    "executionFailure": "Always preserve bounded public failure observations where ownership/schema/deadlines allow; failed phase/cleanup remains failure and no B11 closure is inferred.",
+    "statusSeparation": "The reader's existing assertion rejection remains a failed phase; no complete-observation label may turn it into PASS. Debian hypothesis match/nonmatch and B9 old-message classification are observations, not assertions of product qualification. Root reviews actual API conclusion independently of transport completeness."
+  },
+  "semanticInspection": {
+    "canonicalFunctions": [
+      "controlVerdict",
+      "preloadsControl",
+      "reportLines",
+      "requireTestJobs"
+    ],
+    "configAndCanonicalFunctionBodiesChanged": false,
+    "commandsSelectorsAssertionsSourcePinsRetriesAndPublicSchemaChanged": false,
+    "readerCommandLimits": {
+      "seconds": 90,
+      "maximumBytes": 67108864
+    },
+    "execution": "NOT_RUN"
+  },
+  "checks": [
+    {
+      "id": "lexical-token-count",
+      "status": "PASS",
+      "detail": {
+        "count": 4855
+      }
+    },
+    {
+      "id": "lexical-byte-inverse",
+      "status": "PASS",
+      "detail": {
+        "changedTokens": 852
+      }
+    },
+    {
+      "id": "literal-strings",
+      "status": "PASS",
+      "detail": {
+        "count": 505
+      }
+    },
+    {
+      "id": "literal-numbers",
+      "status": "PASS",
+      "detail": {
+        "count": 116
+      }
+    },
+    {
+      "id": "imports",
+      "status": "PASS",
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "id": "attributes",
+      "status": "PASS",
+      "detail": {
+        "count": 209
+      }
+    },
+    {
+      "id": "bijective-no-collision",
+      "status": "PASS",
+      "detail": {
+        "aliases": 107
+      }
+    },
+    {
+      "id": "keyword-arguments",
+      "status": "PASS",
+      "detail": {
+        "changed": 0
+      }
+    },
+    {
+      "id": "controller-forward-0",
+      "status": "PASS",
+      "detail": "JF1 in-memory primary map"
+    },
+    {
+      "id": "controller-forward-1",
+      "status": "PASS",
+      "detail": "JF1 identity-bound immutable phase primary records"
+    },
+    {
+      "id": "controller-forward-2",
+      "status": "PASS",
+      "detail": "JF1 persist B9 cause before close"
+    },
+    {
+      "id": "controller-forward-3",
+      "status": "PASS",
+      "detail": "JF1 persist native cause before close"
+    },
+    {
+      "id": "controller-forward-4",
+      "status": "PASS",
+      "detail": "JF1 persist native close result before descriptor close"
+    },
+    {
+      "id": "controller-forward-5",
+      "status": "PASS",
+      "detail": "JF1 persist both native cleanup exceptions"
+    },
+    {
+      "id": "controller-forward-6",
+      "status": "PASS",
+      "detail": "JF1 preserve child original before result write"
+    },
+    {
+      "id": "controller-forward-7",
+      "status": "PASS",
+      "detail": "JF3 fixed private scopes and registered cache population"
+    },
+    {
+      "id": "controller-forward-8",
+      "status": "PASS",
+      "detail": "JF1 atomic restrictive primary mode"
+    },
+    {
+      "id": "controller-forward-9",
+      "status": "PASS",
+      "detail": "JF1 watch preserves primary across journal stream and private cleanup"
+    },
+    {
+      "id": "controller-forward-10",
+      "status": "PASS",
+      "detail": "JF1 global primary recovered before bootstrap synthesis and JF2 terminal source state"
+    },
+    {
+      "id": "controller-forward-11",
+      "status": "PASS",
+      "detail": "JF1 validated persisted primary precedes state fallback"
+    },
+    {
+      "id": "controller-forward-12",
+      "status": "PASS",
+      "detail": "JF2 row failure phase coherence"
+    },
+    {
+      "id": "controller-forward-13",
+      "status": "PASS",
+      "detail": "JF2 validate every PASS phase observation"
+    },
+    {
+      "id": "controller-forward-14",
+      "status": "PASS",
+      "detail": "JF2 never promote incomplete or failed producer outcomes"
+    },
+    {
+      "id": "controller-forward-15",
+      "status": "PASS",
+      "detail": "JF3 cache gh boundary is directory only"
+    },
+    {
+      "id": "controller-forward-16",
+      "status": "PASS",
+      "detail": "primary reader envelope rejects nonfailure detail"
+    },
+    {
+      "id": "controller-forward-17",
+      "status": "PASS",
+      "detail": "cache cleanup admits only nominal flat gh log population"
+    },
+    {
+      "id": "controller-forward-18",
+      "status": "PASS",
+      "detail": "flat cache traversal call"
+    },
+    {
+      "id": "controller-forward-19",
+      "status": "PASS",
+      "detail": "PASS reader projection requires no global or request FIRST"
+    },
+    {
+      "id": "controller-forward-20",
+      "status": "PASS",
+      "detail": "PASS admission row and validated admission state agree"
+    },
+    {
+      "id": "controller-forward-21",
+      "status": "PASS",
+      "detail": "JF1 explicit phase for resource first-cause records"
+    },
+    {
+      "id": "controller-forward-22",
+      "status": "PASS",
+      "detail": "JF1 resource context latches before implicit close"
+    },
+    {
+      "id": "controller-forward-23",
+      "status": "PASS",
+      "detail": "JF1 HTTP rejection captured before error response close"
+    },
+    {
+      "id": "controller-forward-24",
+      "status": "PASS",
+      "detail": "JF1 response validation failure survives close"
+    },
+    {
+      "id": "controller-forward-25",
+      "status": "PASS",
+      "detail": "JF1 API body failures precede HTTP context close"
+    },
+    {
+      "id": "controller-forward-26",
+      "status": "PASS",
+      "detail": "JF1 acquisition failures precede file and HTTP closes"
+    },
+    {
+      "id": "controller-forward-27",
+      "status": "PASS",
+      "detail": "JF1 acquisition rehash failures precede file close"
+    },
+    {
+      "id": "controller-forward-28",
+      "status": "PASS",
+      "detail": "JF1 ZIP member context close keeps captured error"
+    },
+    {
+      "id": "controller-forward-29",
+      "status": "PASS",
+      "detail": "JF1 ZIP index failure survives archive close"
+    },
+    {
+      "id": "controller-forward-30",
+      "status": "PASS",
+      "detail": "JF1 selected member failure precedes close"
+    },
+    {
+      "id": "controller-forward-31",
+      "status": "PASS",
+      "detail": "JF3 finalization may calculate accounting without persistence"
+    },
+    {
+      "id": "controller-forward-32",
+      "status": "PASS",
+      "detail": "JF3 normal accounting persists exactly as before"
+    },
+    {
+      "id": "controller-forward-33",
+      "status": "PASS",
+      "detail": "JF3 only finalizer accounting is read-only"
+    },
+    {
+      "id": "controller-forward-34",
+      "status": "PASS",
+      "detail": "JF1 optionally reject partial primary without blocking authenticated state fallback"
+    },
+    {
+      "id": "controller-forward-35",
+      "status": "PASS",
+      "detail": "JF1 validate complete state before fallback; JF3 finalization reads only"
+    },
+    {
+      "id": "controller-forward-36",
+      "status": "PASS",
+      "detail": "JF1 tracked hashing keeps read failure before file close"
+    },
+    {
+      "id": "controller-forward-37",
+      "status": "PASS",
+      "detail": "JF1 raw AR parser keeps captured rejection before file close"
+    },
+    {
+      "id": "controller-full-inverse",
+      "status": "PASS",
+      "detail": {
+        "hunks": 38
+      }
+    },
+    {
+      "id": "reader-forward-0",
+      "status": "PASS",
+      "detail": "JF1 reader immutable closed primary before bookkeeping"
+    },
+    {
+      "id": "reader-forward-1",
+      "status": "PASS",
+      "detail": "JF1 persist reader first failure"
+    },
+    {
+      "id": "reader-forward-2",
+      "status": "PASS",
+      "detail": "JF1 persist thrown command error"
+    },
+    {
+      "id": "reader-forward-3",
+      "status": "PASS",
+      "detail": "JF1 command failure captured before usage and snapshot"
+    },
+    {
+      "id": "reader-forward-4",
+      "status": "PASS",
+      "detail": "JF3 registered cache identity and validated descendant types"
+    },
+    {
+      "id": "reader-forward-5",
+      "status": "PASS",
+      "detail": "JF3 remove only enumerated cache entries"
+    },
+    {
+      "id": "reader-forward-6",
+      "status": "PASS",
+      "detail": "JF3 register cache before exact log command"
+    },
+    {
+      "id": "reader-forward-7",
+      "status": "PASS",
+      "detail": "authenticate primary identity before any diagnostic commands"
+    },
+    {
+      "id": "reader-forward-8",
+      "status": "PASS",
+      "detail": "primary write uses preauthenticated identity"
+    },
+    {
+      "id": "reader-forward-9",
+      "status": "PASS",
+      "detail": "flat gh cache leaves no recursive cleanup"
+    },
+    {
+      "id": "reader-full-inverse",
+      "status": "PASS",
+      "detail": {
+        "hunks": 10
+      }
+    },
+    {
+      "id": "finalizer-forward-0",
+      "status": "PASS",
+      "detail": "JF2 finalizer outcome and terminal state"
+    },
+    {
+      "id": "finalizer-forward-1",
+      "status": "PASS",
+      "detail": "JF1 independent schema and identity validation before accepting phase FIRST"
+    },
+    {
+      "id": "finalizer-forward-2",
+      "status": "PASS",
+      "detail": "JF3 authenticate complete fixed population and registered caches before removal"
+    },
+    {
+      "id": "finalizer-forward-3",
+      "status": "PASS",
+      "detail": "JF1 validated immutable phase FIRST and JF2 actual Actions outcome"
+    },
+    {
+      "id": "finalizer-forward-4",
+      "status": "PASS",
+      "detail": "JF1 recover FIRST before journal IO"
+    },
+    {
+      "id": "finalizer-forward-5",
+      "status": "PASS",
+      "detail": "JF1 remove redundant primary scan after journal"
+    },
+    {
+      "id": "finalizer-forward-6",
+      "status": "PASS",
+      "detail": "JF3 only authenticated plan authorizes parts"
+    },
+    {
+      "id": "finalizer-forward-7",
+      "status": "PASS",
+      "detail": "JF2 bind real outcome into verified preparation"
+    },
+    {
+      "id": "finalizer-forward-8",
+      "status": "PASS",
+      "detail": "JF2 retain terminal gate"
+    },
+    {
+      "id": "finalizer-forward-9",
+      "status": "PASS",
+      "detail": "JF3 replace broad recursive namespace deletion"
+    },
+    {
+      "id": "finalizer-forward-10",
+      "status": "PASS",
+      "detail": "JF2 final PASS requires terminal and observe success"
+    },
+    {
+      "id": "finalizer-forward-11",
+      "status": "PASS",
+      "detail": "validate detailed FIRST agrees with closed reader code"
+    },
+    {
+      "id": "finalizer-forward-12",
+      "status": "PASS",
+      "detail": "finalizer admits flat gh cache population"
+    },
+    {
+      "id": "finalizer-forward-13",
+      "status": "PASS",
+      "detail": "flat finalizer cache traversal call"
+    },
+    {
+      "id": "finalizer-forward-14",
+      "status": "PASS",
+      "detail": "preserve exact owner and plan paths until last"
+    },
+    {
+      "id": "finalizer-forward-15",
+      "status": "PASS",
+      "detail": "authenticate population before D-minus15 but preserve independent termination reserve"
+    },
+    {
+      "id": "finalizer-forward-16",
+      "status": "PASS",
+      "detail": "delete only preauthenticated exact population after terminating known groups"
+    },
+    {
+      "id": "finalizer-forward-17",
+      "status": "PASS",
+      "detail": "JF1 rejected partial primary is tracked separately from accepted FIRST"
+    },
+    {
+      "id": "finalizer-forward-18",
+      "status": "PASS",
+      "detail": "JF3 authenticate population and stop known groups before slow preparation"
+    },
+    {
+      "id": "finalizer-forward-19",
+      "status": "PASS",
+      "detail": "JF1 a rejected partial primary cannot block later independent authorities"
+    },
+    {
+      "id": "finalizer-forward-20",
+      "status": "PASS",
+      "detail": "JF3 snapshot is retained across prepare failure or expiration"
+    },
+    {
+      "id": "finalizer-forward-21",
+      "status": "PASS",
+      "detail": "JF1 state fallback receives rejection flag without accepting partial bytes"
+    },
+    {
+      "id": "finalizer-forward-22",
+      "status": "PASS",
+      "detail": "JF1 earliest fully validated cause precedes synthesized failure"
+    },
+    {
+      "id": "finalizer-forward-23",
+      "status": "PASS",
+      "detail": "JF3 partial materialization retains an independent bounded snapshot opportunity"
+    },
+    {
+      "id": "finalizer-forward-24",
+      "status": "PASS",
+      "detail": "JF3 termination is independent and deletion requires prior authenticated snapshot"
+    },
+    {
+      "id": "finalizer-forward-25",
+      "status": "PASS",
+      "detail": "Bind finalizer to exact V2 three-payload plan"
+    },
+    {
+      "id": "finalizer-forward-26",
+      "status": "PASS",
+      "detail": "Bind exact final plan after the two remaining read-close retargets"
+    },
+    {
+      "id": "finalizer-forward-27",
+      "status": "PASS",
+      "detail": "JF3 snapshot includes retained namespace ancestor identity"
+    },
+    {
+      "id": "finalizer-forward-28",
+      "status": "PASS",
+      "detail": "JF3 retained public directory identity belongs to snapshot"
+    },
+    {
+      "id": "finalizer-forward-29",
+      "status": "PASS",
+      "detail": "JF3 revalidate realpath and residual before deleting ownership authority"
+    },
+    {
+      "id": "finalizer-forward-30",
+      "status": "PASS",
+      "detail": "JF3 complete snapshot revalidated while groups remain terminated"
+    },
+    {
+      "id": "finalizer-forward-31",
+      "status": "PASS",
+      "detail": "JF3 retained public identity rechecked immediately before each authority leaf"
+    },
+    {
+      "id": "finalizer-full-inverse",
+      "status": "PASS",
+      "detail": {
+        "hunks": 32
+      }
+    },
+    {
+      "id": "readback-controller",
+      "status": "PASS",
+      "detail": {
+        "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2",
+        "bytes": 100713,
+        "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d"
+      }
+    },
+    {
+      "id": "readback-reader",
+      "status": "PASS",
+      "detail": {
+        "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+        "bytes": 23257,
+        "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5"
+      }
+    },
+    {
+      "id": "readback-config",
+      "status": "PASS",
+      "detail": {
+        "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+        "bytes": 20408,
+        "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39"
+      }
+    },
+    {
+      "id": "readback-finalizer-readable",
+      "status": "PASS",
+      "detail": {
+        "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f",
+        "bytes": 26274,
+        "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353"
+      }
+    },
+    {
+      "id": "readback-finalizer-transport",
+      "status": "PASS",
+      "detail": {
+        "blob": "dc5c1b62ab078ec4728164d973b59cc5c18a4780",
+        "bytes": 16909,
+        "sha256": "8e994d5d3a071a1692af5e79b51bd8c6ab7931403ca8e20e2be4527eae4d0fcf"
+      }
+    },
+    {
+      "id": "readback-plan",
+      "status": "PASS",
+      "detail": {
+        "blob": "0b36b10e9cf08ce5e4c1881ee45ceec190360473",
+        "bytes": 3387,
+        "sha256": "0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438"
+      }
+    },
+    {
+      "id": "readback-workflow",
+      "status": "PASS",
+      "detail": {
+        "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+        "bytes": 335199,
+        "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07"
+      }
+    },
+    {
+      "id": "run-bound-0",
+      "status": "PASS",
+      "detail": {
+        "bytes": 9786,
+        "characters": 9786
+      }
+    },
+    {
+      "id": "run-bound-1",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-2",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-3",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-4",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-5",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-6",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-7",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-8",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-9",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-10",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-11",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-12",
+      "status": "PASS",
+      "detail": {
+        "bytes": 11997,
+        "characters": 11997
+      }
+    },
+    {
+      "id": "run-bound-13",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-14",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-15",
+      "status": "PASS",
+      "detail": {
+        "bytes": 12405,
+        "characters": 12405
+      }
+    },
+    {
+      "id": "run-bound-16",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-17",
+      "status": "PASS",
+      "detail": {
+        "bytes": 15953,
+        "characters": 15953
+      }
+    },
+    {
+      "id": "run-bound-18",
+      "status": "PASS",
+      "detail": {
+        "bytes": 8605,
+        "characters": 8605
+      }
+    },
+    {
+      "id": "run-bound-19",
+      "status": "PASS",
+      "detail": {
+        "bytes": 9475,
+        "characters": 9475
+      }
+    },
+    {
+      "id": "run-bound-20",
+      "status": "PASS",
+      "detail": {
+        "bytes": 701,
+        "characters": 701
+      }
+    },
+    {
+      "id": "run-bound-21",
+      "status": "PASS",
+      "detail": {
+        "bytes": 16933,
+        "characters": 16933
+      }
+    },
+    {
+      "id": "part-0",
+      "status": "PASS",
+      "detail": {
+        "name": "0001.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-1",
+      "status": "PASS",
+      "detail": {
+        "name": "0002.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-2",
+      "status": "PASS",
+      "detail": {
+        "name": "0003.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-3",
+      "status": "PASS",
+      "detail": {
+        "name": "0004.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-4",
+      "status": "PASS",
+      "detail": {
+        "name": "0005.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-5",
+      "status": "PASS",
+      "detail": {
+        "name": "0006.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-6",
+      "status": "PASS",
+      "detail": {
+        "name": "0007.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-7",
+      "status": "PASS",
+      "detail": {
+        "name": "0008.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-8",
+      "status": "PASS",
+      "detail": {
+        "name": "0009.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-9",
+      "status": "PASS",
+      "detail": {
+        "name": "0010.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-10",
+      "status": "PASS",
+      "detail": {
+        "name": "0011.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-11",
+      "status": "PASS",
+      "detail": {
+        "name": "0012.b64",
+        "bytes": 7564
+      }
+    },
+    {
+      "id": "part-12",
+      "status": "PASS",
+      "detail": {
+        "name": "0013.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-13",
+      "status": "PASS",
+      "detail": {
+        "name": "0014.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-14",
+      "status": "PASS",
+      "detail": {
+        "name": "0015.b64",
+        "bytes": 7972
+      }
+    },
+    {
+      "id": "part-15",
+      "status": "PASS",
+      "detail": {
+        "name": "0016.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-16",
+      "status": "PASS",
+      "detail": {
+        "name": "0017.b64",
+        "bytes": 11520
+      }
+    },
+    {
+      "id": "part-17",
+      "status": "PASS",
+      "detail": {
+        "name": "0018.b64",
+        "bytes": 4172
+      }
+    },
+    {
+      "id": "config-preserved",
+      "status": "PASS",
+      "detail": {
+        "byteExact": true
+      }
+    },
+    {
+      "id": "Q-single-parent",
+      "status": "PASS",
+      "detail": {
+        "metadata": true,
+        "compare": true,
+        "treeRehashes": 6,
+        "singleAddedWorkflow": true,
+        "mode": "100644",
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "tree-qualification-.github",
+      "status": "PASS",
+      "detail": {
+        "sha": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "86d10f085bcfb6ddc8fa8c6f9f3705c58f962f45",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/86d10f085bcfb6ddc8fa8c6f9f3705c58f962f45"
+        }
+      }
+    },
+    {
+      "id": "tree-qualification-workflows",
+      "status": "PASS",
+      "detail": {
+        "sha": "86d10f085bcfb6ddc8fa8c6f9f3705c58f962f45",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0f327885986b3970d8545c76df793ea570cb0649",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/0f327885986b3970d8545c76df793ea570cb0649"
+        }
+      }
+    },
+    {
+      "id": "tree-qualification-modular-predecessor-triage.yml",
+      "status": "PASS",
+      "detail": {
+        "sha": "0f327885986b3970d8545c76df793ea570cb0649",
+        "entry": {
+          "path": "modular-predecessor-triage.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9a8e98151758ca79a7af335cf8113eff6802b447",
+          "size": 335199,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/9a8e98151758ca79a7af335cf8113eff6802b447"
+        }
+      }
+    },
+    {
+      "id": "tree-freeze-.github",
+      "status": "PASS",
+      "detail": {
+        "sha": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f5acd5766064fe07899be159dfc8a2e9efced5e5"
+        }
+      }
+    },
+    {
+      "id": "tree-freeze-workflows",
+      "status": "PASS",
+      "detail": {
+        "sha": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/28e791c10f69e2be0302ad0347019d108138cc07"
+        }
+      }
+    },
+    {
+      "id": "tree-freeze-modular-predecessor-triage.yml",
+      "status": "PASS",
+      "detail": {
+        "sha": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "entry": null
+      }
+    },
+    {
+      "id": "logical-newline-indent-dedent",
+      "status": "PASS",
+      "detail": {
+        "statements": 378,
+        "logicalNewlineTokenBoundariesPreserved": true,
+        "indentDedentLevelsPreserved": true
+      }
+    }
+  ],
+  "staticCheckCount": 147,
+  "limitations": [
+    "This is a static source/metadata review package; no new product, asset, checker or helper has run.",
+    "No successful cleanup is claimed for absent/partial owner, unauthenticated plan, unknown population or expired validation. Authenticated groups still receive the separately bounded termination attempt.",
+    "A first cause can only be recovered from a valid record or fully validated state; when both are unavailable the output remains explicit failure, not an invented cause.",
+    "Nominal gh cache sources are not a pin of the runner's installed gh binary.",
+    "The diagnostic does not repair or qualify B9/B10/B11, prior assets or original failing runs. Root still checks actual run/conclusion/artifact/cleanup before accepting future output."
+  ],
+  "execution": {
+    "status": "NOT_RUN",
+    "localProductExecution": false,
+    "assetsExecuted": false,
+    "refsChanged": false,
+    "workflowDispatched": false,
+    "independentReview": "PENDING",
+    "rootAdmission": "PENDING"
+  }
+}

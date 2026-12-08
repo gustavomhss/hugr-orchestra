@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "kind": "Joint diagnostic V2 source admission: root review",
+  "status": "SOURCE_APPROVED_NOT_RUN",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "Frangonildo",
+  "qualification": {
+    "commit": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+    "tree": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+    "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "writer": ".github/workflows/modular-predecessor-triage.yml",
+    "mode": "100644",
+    "action": "added",
+    "branch": "modular-predecessor-triage",
+    "event": "push",
+    "workflow": {
+      "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+      "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07",
+      "bytes": 335199,
+      "mode": "100644"
+    },
+    "refCreatedByAuthor": false,
+    "run": "NOT_RUN"
+  },
+  "authority": {
+    "freeze": "b1a8861c2222492248b2af79b82911daac9939be",
+    "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e0ac83359f74efd0c275f9b0031c1e22b142885f",
+      "sha256": "7f9529842a3915c647a28dbc7792ab02b6fb3833403ee45fb371455e78c0b159",
+      "bytes": 448292,
+      "mode": "100644"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-joint-operational-predecessor-diagnostic-v2.json",
+      "blob": "8cdd9ada84ba0fa421cdf436b209dad8baa68f18",
+      "sha256": "acfe9aa15285084587980914f8bf5406eaf1b903fca9f27c4610c9c56a6dcf33",
+      "bytes": 64893,
+      "mode": "100644"
+    },
+    "historicalProduct": "35797b320201efbb64230f08e948b61a736e0a21",
+    "historicalProductTree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3",
+    "base": "7a75643cb3ff364ba846c73a0eff9ffd9237243b",
+    "authorization": "Restricted JF1-JF3 corrections and separately approved reversible local-identifier/layout compaction; no new product writer."
+  },
+  "actualGitCommitTreeParentAndOneWriterVerified": true,
+  "actualSourcePacket": {
+    "commit": "8f4413fdb7db4c89fa47fb9c6b858ad0ca40dc76",
+    "tree": "7e5079600653be8f123dd360b58e65f5e53a8ede",
+    "soleParent": "b1a8861c2222492248b2af79b82911daac9939be",
+    "documents": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-lexical-proof.json",
+        "blob": "bfc437d0eba57f4bd0d1577f7bcdb4d653ac63ea",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-source-inverses.json",
+        "blob": "01ff746685482b8d5f1dd9534a41c2fa757ef3b0",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-source-manifest.json",
+        "blob": "14b087da44bb2b83319936dca89cd82ee42ad568",
+        "status": "added"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-workflow-inverse.json",
+        "blob": "5402b3f17ed96f45cf82ee0fcaba6bd051264962",
+        "status": "added"
+      }
+    ],
+    "actualReadback": true
+  },
+  "completeSourceBodiesReadAndHashed": {
+    "payloads": {
+      "controller.py": {
+        "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2",
+        "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d",
+        "bytes": 100713,
+        "mode": "100644"
+      },
+      "reader.mjs": {
+        "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+        "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5",
+        "bytes": 23257,
+        "mode": "100644"
+      },
+      "runtime.json": {
+        "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+        "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+        "bytes": 20408,
+        "mode": "100644"
+      }
+    },
+    "plan": {
+      "blob": "0b36b10e9cf08ce5e4c1881ee45ceec190360473",
+      "sha256": "0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438",
+      "bytes": 3387,
+      "mode": "100644"
+    },
+    "finalizers": {
+      "readable": {
+        "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f",
+        "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+        "bytes": 26274,
+        "mode": "100644"
+      },
+      "transported": {
+        "blob": "dc5c1b62ab078ec4728164d973b59cc5c18a4780",
+        "sha256": "8e994d5d3a071a1692af5e79b51bd8c6ab7931403ca8e20e2be4527eae4d0fcf",
+        "bytes": 16909,
+        "mode": "100644"
+      },
+      "lexicalProof": {
+        "blob": "bfc437d0eba57f4bd0d1577f7bcdb4d653ac63ea",
+        "sha256": "b419c53497a27d97b96f9db5ae9a3ac43bacb91d0ba4d140478e4cb3af412a27",
+        "bytes": 265309,
+        "mode": "100644"
+      },
+      "aliases": 107,
+      "changedTokens": 852,
+      "noFourthPayload": true,
+      "noDecompressor": true
+    },
+    "workflow": {
+      "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+      "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07",
+      "bytes": 335199,
+      "mode": "100644"
+    }
+  },
+  "rootSourceInspection": {
+    "completeReaderRead": true,
+    "finalizerAuthorityAndCleanupFlowRead": true,
+    "controllerFunctionsRead": [
+      "open_http",
+      "zip_index",
+      "b9_phase",
+      "native_ar",
+      "settle_usage",
+      "remember",
+      "primary_record",
+      "recover_primary",
+      "watch",
+      "run_main",
+      "prepare_finalization",
+      "private_inventory",
+      "remove_private",
+      "preserving_close"
+    ],
+    "completeBodyCoverageByIndependentReviewer": true,
+    "sourceEvaluated": false
+  },
+  "sourceInverses": {
+    "proofs": [
+      {
+        "source": "controller",
+        "hunks": 38,
+        "before": {
+          "bytes": 89540,
+          "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+          "blob": "6866a563690230b5f99d8075ecf686cff90684a7"
+        },
+        "after": {
+          "bytes": 100713,
+          "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d",
+          "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2"
+        },
+        "forwardExact": true,
+        "reverseExact": true,
+        "allSplicesUnique": true
+      },
+      {
+        "source": "reader",
+        "hunks": 10,
+        "before": {
+          "bytes": 17854,
+          "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+          "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8"
+        },
+        "after": {
+          "bytes": 23257,
+          "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5",
+          "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47"
+        },
+        "forwardExact": true,
+        "reverseExact": true,
+        "allSplicesUnique": true
+      },
+      {
+        "source": "finalizer",
+        "hunks": 32,
+        "before": {
+          "bytes": 16861,
+          "sha256": "e73bc72d94d9f2a62ba216c9d8e51ce24f846dae92fc120afa0fca7550741199",
+          "blob": "7b9c1ac8ddda41cc63c679c1a40597b769d777c1"
+        },
+        "after": {
+          "bytes": 26274,
+          "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+          "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f"
+        },
+        "forwardExact": true,
+        "reverseExact": true,
+        "allSplicesUnique": true
+      }
+    ],
+    "wholeWorkflowInverse": true,
+    "hunks": 80
+  },
+  "materialization": {
+    "literalCount": 22,
+    "maximumRunBytes": 16933,
+    "parts": 18,
+    "wholePayloads": [
+      {
+        "name": "controller.py",
+        "bytes": 100713,
+        "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d",
+        "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2",
+        "parts": 12,
+        "exactSourceBody": true
+      },
+      {
+        "name": "reader.mjs",
+        "bytes": 23257,
+        "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5",
+        "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+        "parts": 3,
+        "exactSourceBody": true
+      },
+      {
+        "name": "runtime.json",
+        "bytes": 20408,
+        "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+        "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+        "parts": 3,
+        "exactSourceBody": true
+      }
+    ],
+    "partTemplateUnchanged": true,
+    "materializerAndLauncherOnlyPlanRebind": true,
+    "inlineFinalizerExact": true,
+    "runIdentities": [
+      {
+        "index": 0,
+        "bytes": 9786,
+        "blob": "4f6345fd1858809f021bd7715f1b09af7fd3b61e",
+        "sha256": "edc1645faa147e51e9b5ccde48abec19f6b89e6396537a62b1acce4b3c3bb317"
+      },
+      {
+        "index": 1,
+        "bytes": 15953,
+        "blob": "4a2e1715d51428b120f87d038017ed43905c5b8a",
+        "sha256": "4e9ef767711e84a8e9ed440070441c2e992878573684994b8cb960f7542f21f1"
+      },
+      {
+        "index": 2,
+        "bytes": 15953,
+        "blob": "0ac3abdb48c54e4b37c663816637ab133975790c",
+        "sha256": "129b1f69f954a9811411d2d8a91338a7a53e8f1f96521e9fd052f979406e8ce5"
+      },
+      {
+        "index": 3,
+        "bytes": 15953,
+        "blob": "9fb905922e2567ad724f476959249a79a9c9cf09",
+        "sha256": "6c9397b89fb94e0289398a133426125dbdaf682f7ef3c33803831ebdb88f3bff"
+      },
+      {
+        "index": 4,
+        "bytes": 15953,
+        "blob": "6724c6734839d3f3e52c13cad27dbcff976ea506",
+        "sha256": "31516e260f82eb359e819859d2f366ade5c131f9db3d119598484594858328b0"
+      },
+      {
+        "index": 5,
+        "bytes": 15953,
+        "blob": "dba431a51a21a5f4687292e0c3a5cc626a7e29dc",
+        "sha256": "eb54e6309db0dfac7804429fa164ea58d3f010ac2fe09d470bfecea7677f2b10"
+      },
+      {
+        "index": 6,
+        "bytes": 15953,
+        "blob": "e7ced6e0eb81baca451bb10eaf61786235e52478",
+        "sha256": "1597c73db787bae35dfc839b7d3456134f0d8dd885b1ca7900cfe3583d0da045"
+      },
+      {
+        "index": 7,
+        "bytes": 15953,
+        "blob": "920b573d70cbeafc451161be24f8ee7ad0af44eb",
+        "sha256": "f70411907a970e5af60d79ec722b2cb0278e3e2fe82f0be0d9e65505981f34d0"
+      },
+      {
+        "index": 8,
+        "bytes": 15953,
+        "blob": "602226b5915acf96a5b40f0dfd87f7d5b11f2344",
+        "sha256": "196160495d9b770e19abf4111dd2d7a1b6580e9fe746db744c55642aa023c8df"
+      },
+      {
+        "index": 9,
+        "bytes": 15953,
+        "blob": "45c6359495f465fb1438c6cfc0d9f16b5d210671",
+        "sha256": "96bceafb31fb780c323a26625270a377157267d85df103ac4e03fe07caf780d7"
+      },
+      {
+        "index": 10,
+        "bytes": 15953,
+        "blob": "c59c2c8f88998bbc73fbf22a9bce0788b62a575f",
+        "sha256": "b382303ba224d91e7601d30cbc4461267e9bed5215bcc6485ea4b05a9fa51c27"
+      },
+      {
+        "index": 11,
+        "bytes": 15953,
+        "blob": "c00a81fdef86f3db00cfc31738495f69b1807862",
+        "sha256": "b63666b388d18c48641b9f48778149cabffb27c49cd5d1f571da76ee6f6da072"
+      },
+      {
+        "index": 12,
+        "bytes": 11997,
+        "blob": "c81416ef5db5b6666bb955af69037bfcca1820e2",
+        "sha256": "32664dfc2f486e6cd555d1a1ac11805822b0566560648dd09cc89f0db72d35c9"
+      },
+      {
+        "index": 13,
+        "bytes": 15953,
+        "blob": "d8a9e300f7e6421f2955aefe7f6f5ce22e799a3d",
+        "sha256": "2ff541e1f3ab3b61a1a6d16c37781441eb25222bc39652f67b529147dce819cf"
+      },
+      {
+        "index": 14,
+        "bytes": 15953,
+        "blob": "5421add4eeb5f6503cd8cab8791b7f14a6210a8a",
+        "sha256": "0fd101e827c9f3bab2125111f081b6c07a5288c0ae45f179c7c997573694a9a9"
+      },
+      {
+        "index": 15,
+        "bytes": 12405,
+        "blob": "a6191e863c5721057c3da812634842cd62a73807",
+        "sha256": "04f5c97fcbdc552ca35c5088cee6d858f92ba468d8b47d8a40a472f03ecc9370"
+      },
+      {
+        "index": 16,
+        "bytes": 15953,
+        "blob": "5dae6be5b06fcb3063cfbde7a78024ce8949d77f",
+        "sha256": "f0f038357be9510748d4f7dfb8359eda43ba4ee4ee15d7e01b87694def9683e4"
+      },
+      {
+        "index": 17,
+        "bytes": 15953,
+        "blob": "bb41fb9635f7f98e26b1670ba157ec4ba62b9664",
+        "sha256": "f7bcf5569e280e8324f5e977b7c48fe3eb1f482e6579e2cb27c3734ca756a657"
+      },
+      {
+        "index": 18,
+        "bytes": 8605,
+        "blob": "9a70a784b9889031c7f0c247f7263669a8231709",
+        "sha256": "8193fc295cef2613a0214a39bb2d73f25c70c79a071bed2f59cd8a392def52ad"
+      },
+      {
+        "index": 19,
+        "bytes": 9475,
+        "blob": "f3a8f793d08484cb65bb6fffa9f72751c23fe9cd",
+        "sha256": "b0fbb3079f795be8f3349d783cf9c707d023d0a2c14758074253a259fbccfede"
+      },
+      {
+        "index": 20,
+        "bytes": 701,
+        "blob": "fe40dc10b3aa11a256380b3f41d7383e1bc1b6ce",
+        "sha256": "c9480d328b1b4f3bb36070a49b320ec01fef544fb9d2f7516f45378b7be714b9"
+      },
+      {
+        "index": 21,
+        "bytes": 16933,
+        "blob": "ccb35e8d248e51ce92d1ff965795d46cb3440bd6",
+        "sha256": "11e50ac61cf004f2f429a84130435d04785b7f6b0ca2ac8ae86bb9be329eceab"
+      }
+    ]
+  },
+  "wrapper": {
+    "initializerOnlyExactPlanRebind": true,
+    "oldPlan": {
+      "bytes": 3237,
+      "sha256": "024230c2b07f4d2a837bdc8e16b03f0681afa6e454ad5b7b3016b31b93025b66",
+      "blob": "fe8c88a7da87f6ab8449a75a147543647348b9c6"
+    },
+    "newPlan": {
+      "bytes": 3387,
+      "sha256": "0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438",
+      "blob": "0b36b10e9cf08ce5e4c1881ee45ceec190360473"
+    },
+    "partStepsBefore": 17,
+    "partStepsAfter": 18,
+    "unchangedPartMetadata": true,
+    "headerUnchanged": true,
+    "outsideRunChanges": [
+      "One additional admitted part step with unchanged wrapper",
+      "One env block binding JOINT_OBSERVE_OUTCOME to steps.observe.outcome"
+    ],
+    "noOtherLogicalWrapperChange": true
+  },
+  "lexicalEquivalence": {
+    "tokens": 4855,
+    "aliases": 107,
+    "changedTokens": 852,
+    "strings": 505,
+    "numbers": 116,
+    "attributes": 209,
+    "imports": 4,
+    "keywordArgumentAndDefaultBindings": 22,
+    "logicalStatements": 378,
+    "logicalNewlineIndentDedentExact": true,
+    "stringsAndNumbersExact": true,
+    "attributesImportsKeywordsExact": true,
+    "bijectiveFreshAliases": true,
+    "fullByteInverse": {
+      "bytes": 26274,
+      "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+      "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f"
+    },
+    "originalReadable": {
+      "bytes": 26274,
+      "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+      "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f"
+    },
+    "transported": {
+      "bytes": 16909,
+      "sha256": "8e994d5d3a071a1692af5e79b51bd8c6ab7931403ca8e20e2be4527eae4d0fcf",
+      "blob": "dc5c1b62ab078ec4728164d973b59cc5c18a4780"
+    },
+    "sourceExecuted": false
+  },
+  "completeQualificationTreeInverse": {
+    "tree": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+    "proof": [
+      {
+        "path": ".github/workflows/",
+        "before": "0f327885986b3970d8545c76df793ea570cb0649",
+        "after": "28e791c10f69e2be0302ad0347019d108138cc07",
+        "oldEntries": 49,
+        "newEntries": 48
+      },
+      {
+        "path": ".github/",
+        "before": "86d10f085bcfb6ddc8fa8c6f9f3705c58f962f45",
+        "after": "f5acd5766064fe07899be159dfc8a2e9efced5e5",
+        "oldEntries": 6,
+        "newEntries": 6
+      },
+      {
+        "path": "/",
+        "before": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+        "after": "1146ad12a9f1f803b1204ad0f018ebc924cb60dd",
+        "oldEntries": 45,
+        "newEntries": 45
+      }
+    ]
+  },
+  "semanticAdmission": [
+    "FIRST is captured before bookkeeping and resource closes, bound to actual Q/run/attempt and exact plan, and preserved through independent finalization.",
+    "A partial primary record remains rejected while a complete, schema-validated state can recover a known earlier cause. Invalid partial bytes never become authority.",
+    "PASS requires terminal PASS, four coherent completed phase observations, no known or rejected primary, and actual Actions observe outcome success.",
+    "Authentication of processes and population precedes slow preparation. Only finalizer accounting uses the same calculation without persistence; normal accounting remains unchanged.",
+    "Population and ancestors are checked again before unlink; realpath/device/inode/mode are checked at use, and public/residual names are checked before plan and owner removal.",
+    "Known authenticated groups still receive the independently bounded termination attempt. Unknown, changed or unauthenticated population and expired validation fail closed and retain property."
+  ],
+  "unchangedScope": {
+    "runtimeConfigBlob": "d683b33450a75e8a641c1a751171b4f213265b19",
+    "canonicalFunctions": [
+      "requireTestJobs",
+      "reportLines",
+      "preloadsControl",
+      "controlVerdict"
+    ],
+    "sourcePins": [
+      {
+        "path": "AGENTS.md",
+        "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+        "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+        "bytes": 16583,
+        "mode": "100644"
+      },
+      {
+        "path": "package.json",
+        "blob": "0434d31706671eb6dad449d1a04c62e902975da6",
+        "sha256": "b8308e3802803f5b7a90d9f91076b0710d13d220e692062e598cd4e47ec8c1fc",
+        "bytes": 6508,
+        "mode": "100644"
+      },
+      {
+        "path": ".github/actions/setup-bun/action.yml",
+        "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "sha256": "ce6b63d6fbaaf174cf52e4ee9460de70431ac9abb9284d6aad01ad898db92b61",
+        "bytes": 8850,
+        "mode": "100644"
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "bytes": 17084,
+        "mode": "100644",
+        "exports": [
+          "requireTestJobs",
+          "reportLines",
+          "preloadsControl",
+          "controlVerdict"
+        ],
+        "copyPrivateControlNamesIntoDiagnosticDocuments": false
+      }
+    ],
+    "commandsAssertionsSelectorsBudgetsRetriesAndPublicSchemaPreserved": true,
+    "onlyThreeFrozenQuestions": true,
+    "b10Excluded": true
+  },
+  "independentReview": {
+    "file": "review-joint-diagnostic-v2-source-independent.json",
+    "blob": "abfea235db70fbcb8c2be7c5247facb50b0dcc9d",
+    "bytes": 71672,
+    "sha256": "e3c4dea1b4d22f6ba7ef292c5bcd645f35aea424c8e40aeb336f95379b4a4d02",
+    "carrier": "2a172dc11ce6d23ce0669cc0c3e7df087738a75d",
+    "tree": "3436664ce4c59e0adae75e2ff60aa58ef16468b1",
+    "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "actualOneDocumentDelta": true,
+    "passedChecks": 60,
+    "openFindings": 0
+  },
+  "retainedV1": {
+    "qualification": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+    "review": "783433b7a0f9156dbdf72310faf7f74578efc608",
+    "status": "BLOCKED",
+    "findings": [
+      "JF1",
+      "JF2",
+      "JF3"
+    ],
+    "neverRun": true
+  },
+  "admissionBoundary": {
+    "refNotYetCreated": true,
+    "runtime": "NOT_RUN",
+    "oneScopedLinuxPushRunPermittedOnlyAfterEvidenceRetentionAndFreshBranchQChecks": true,
+    "noOriginalFailureChanged": true,
+    "noProductQualificationDeclared": true,
+    "noAssetExecution": true,
+    "noProductTestRerun": true,
+    "reservedFinalColdFreshRunsNotAuthorized": true
+  },
+  "acceptedLimits": [
+    "This is a static source/metadata review package; no new product, asset, checker or helper has run.",
+    "No successful cleanup is claimed for absent/partial owner, unauthenticated plan, unknown population or expired validation. Authenticated groups still receive the separately bounded termination attempt.",
+    "A first cause can only be recovered from a valid record or fully validated state; when both are unavailable the output remains explicit failure, not an invented cause.",
+    "Nominal gh cache sources are not a pin of the runner's installed gh binary.",
+    "The diagnostic does not repair or qualify B9/B10/B11, prior assets or original failing runs. Root still checks actual run/conclusion/artifact/cleanup before accepting future output."
+  ]
+}

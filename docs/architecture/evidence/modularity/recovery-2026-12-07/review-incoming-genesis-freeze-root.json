@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "kind": "Incoming Genesis project selection concrete freeze root review",
+  "status": "APPROVED_FOR_EXACT_SOURCE_CARRIER",
+  "repository": "gustavomhss/hugr-orchestra",
+  "freeze": {
+    "sha": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+    "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+    "parent": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+      "bytes": 457540,
+      "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412"
+    },
+    "append": {
+      "blob": "cab11d43f062a2d4106b0f0f40e2846a0756ab6d",
+      "bytes": 3340,
+      "sha256": "812629bd56ba3689ef2705d9392f1bd704fa459c87d965da6a842ae62ebac363"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+      "bytes": 16665,
+      "sha256": "dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2"
+    },
+    "sourceCarried": false,
+    "refCreated": false,
+    "runCreated": false
+  },
+  "parent": {
+    "sha": "707e498e46fd05ee446c11a8263e795814fe73b3",
+    "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18"
+  },
+  "wholeCentralPreimagePreserved": true,
+  "actualCommitAndExactTwoDocumentDelta": true,
+  "wholePostimagesReadBack": true,
+  "sourceNotYetCarried": true,
+  "centralAppend": {
+    "content": "\n## Frangonildo: preserve incoming Genesis project selection\n\nThe actual incoming dev commit is `41719f974faa72531e08caffb08496f024b1f189`,\ntree `877fd0340840bfa0f15a70f69613eebe0a161367`, with sole parent\n`e398019da44f20c3ddf8c52b1eed4005244013c1`. Its complete delta is two\npaths. Preserve this incoming work alongside the already reviewed Atlas\nreconciliation; do not replace its fixture, eleven-case gate or earlier\nsource changes. Final composition must retain the actual incoming commit\nas an ancestor; copying its blobs alone does not establish that ancestry.\n\nThe normative companion is\n`docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json`,\nmode `100644`, blob `5444b0e88af563776489b6853ec875b10a8744ec`, 16665 UTF-8 bytes,\nSHA-256 `dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2`.\nThe companion binds both complete old/new source identities, the four\nfocused incoming tests, actual tree associations and the whole source\ninverse. It authorizes preservation of these exact existing incoming\nbytes, with no additional source edit.\n\nLet F be the actual documentary freeze whose sole parent is prepared\nAtlas source `707e498e46fd05ee446c11a8263e795814fe73b3`, tree\n`b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18`. F changes exactly this\ncentral file by append and adds the exact companion above, both `100644`.\nPreserve all 454,200 bytes of central preimage blob\n`515e9d847f3f1bdb86da1d102be3dda4085aaf78`, SHA-256\n`9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff`.\nProve companion absence and complete F-to-parent tree recovery. Review\nthe actual F/tree independently before making the source carrier.\n\nThe subsequent source carrier has exactly F as its sole parent and\nexactly these two changed paths, both `100644`: replace\n`packages/core/src/atlas-genesis.ts` blob\n`e24f48e0d43011b29f68bde27ed2cbad4cacbc5e` with incoming blob\n`3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29`, and add\n`packages/core/test/atlas-genesis-configuration.test.ts` as incoming blob\n`2a1f4a55d07a857119581fc277aae705903219fc`. The test is absent in F.\nVerify complete postimages, modes, actual ancestry and a full tree\ninverse back to F. Independent source review precedes final composition.\n\nThe incoming resolver keeps legacy single-project configuration and\nadds the versioned registry of at most 64 entries, selects by real\nproject path and rejects duplicate selection. The complete readable\nconfiguration is validated before selection; preserve this exact\nincoming ordering. The governed generation-read command, executable\nchecks, request/knowledge validation, five-minute process limit and\noutput caps stay unchanged. The four incoming test bodies are source\nevidence until their exact composed source is actually qualified.\n\nThis scope adds no workflow, dependency, lock change, new control,\nruntime claim, source repair or protected-path approval. All execution\nremains on Linux GitHub Actions. Recheck dev before integration, retain\nother approved amendments/companions, and recompute the current-source\ninventory, final pins/base, cache/Nix witnesses and protected-path set.\nThe reserved final cold/fresh runs and the actual unfamiliar-human 90-E\nexercise keep their existing prerequisites. Final product identity is\nnot fixed by this documentary or source carrier.\n",
+    "bytes": 3340,
+    "sha256": "812629bd56ba3689ef2705d9392f1bd704fa459c87d965da6a842ae62ebac363",
+    "blob": "cab11d43f062a2d4106b0f0f40e2846a0756ab6d"
+  },
+  "treeBindings": [
+    {
+      "label": "docs/architecture/modularity-contracts.md",
+      "path": "docs/architecture/modularity-contracts.md",
+      "rootTree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+      "entry": {
+        "path": "modularity-contracts.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+        "size": 457540,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e9b81bd45dc6fd587edc41434c29616ead93e872"
+      },
+      "proof": [
+        {
+          "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "path": "docs",
+          "sha": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+          "path": "architecture",
+          "sha": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+          "path": "modularity-contracts.md",
+          "sha": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "label": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "rootTree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+      "entry": {
+        "path": "freeze-incoming-genesis-project-selection.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5444b0e88af563776489b6853ec875b10a8744ec",
+        "size": 16665,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5444b0e88af563776489b6853ec875b10a8744ec"
+      },
+      "proof": [
+        {
+          "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "path": "docs",
+          "sha": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+          "path": "architecture",
+          "sha": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+          "path": "evidence",
+          "sha": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+          "path": "modularity",
+          "sha": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+          "path": "recovery-2026-12-07",
+          "sha": "d384248f0f68307a1de6abf86294237f2957c0f1",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "d384248f0f68307a1de6abf86294237f2957c0f1",
+          "path": "freeze-incoming-genesis-project-selection.json",
+          "sha": "5444b0e88af563776489b6853ec875b10a8744ec",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "label": "packages/core/src/atlas-genesis.ts",
+      "path": "packages/core/src/atlas-genesis.ts",
+      "rootTree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+      "entry": {
+        "path": "atlas-genesis.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+        "size": 5311,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e24f48e0d43011b29f68bde27ed2cbad4cacbc5e"
+      },
+      "proof": [
+        {
+          "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "path": "packages",
+          "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+          "path": "core",
+          "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+          "path": "src",
+          "sha": "962d57e6588fb5271be422caed223d23ca1472cb",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "962d57e6588fb5271be422caed223d23ca1472cb",
+          "path": "atlas-genesis.ts",
+          "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "label": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "rootTree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+      "entry": null,
+      "proof": [
+        {
+          "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "path": "packages",
+          "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+          "path": "core",
+          "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+          "path": "test",
+          "sha": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+          "mode": "040000",
+          "type": "tree"
+        },
+        {
+          "tree": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+          "path": "atlas-genesis-configuration.test.ts",
+          "absent": true
+        }
+      ]
+    }
+  ],
+  "wholeTreeInverse": {
+    "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+    "proof": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/",
+        "before": "d384248f0f68307a1de6abf86294237f2957c0f1",
+        "after": "ea9844aaeb9887b349021872678e3f06285400bb",
+        "oldEntries": 8,
+        "newEntries": 7
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/",
+        "before": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+        "after": "5752df5a248414359a6089d78a7e42bc45b14661",
+        "oldEntries": 37,
+        "newEntries": 37
+      },
+      {
+        "path": "docs/architecture/evidence/",
+        "before": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+        "after": "fe739a2286d698d496d5fe8b765bda6c42516440",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "docs/architecture/",
+        "before": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+        "after": "a3944244375849771fa6100635b2c6f80ac3105f",
+        "oldEntries": 12,
+        "newEntries": 12
+      },
+      {
+        "path": "docs/",
+        "before": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+        "after": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+        "oldEntries": 9,
+        "newEntries": 9
+      },
+      {
+        "path": "/",
+        "before": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "after": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "oldEntries": 45,
+        "newEntries": 45
+      }
+    ]
+  },
+  "incomingSourceInverse": {
+    "hunks": [
+      {
+        "oldStart": 7,
+        "oldCount": 7,
+        "newStart": 7,
+        "newCount": 7,
+        "oldLines": [
+          "  AtlasGenesisKnowledge,",
+          "  AtlasGenesisKnowledgeResult,",
+          "} from \"@orchestra/schema/atlas-screen\"",
+          "import { Effect, Option, Schema } from \"effect\"",
+          "import { ChildProcess } from \"effect/unstable/process\"",
+          "import { Unavailable } from \"./atlas\"",
+          "import { Flag } from \"./flag/flag\""
+        ],
+        "newLines": [
+          "  AtlasGenesisKnowledge,",
+          "  AtlasGenesisKnowledgeResult,",
+          "} from \"@orchestra/schema/atlas-screen\"",
+          "import { Effect, Schema } from \"effect\"",
+          "import { ChildProcess } from \"effect/unstable/process\"",
+          "import { Unavailable } from \"./atlas\"",
+          "import { Flag } from \"./flag/flag\""
+        ]
+      },
+      {
+        "oldStart": 21,
+        "oldCount": 6,
+        "newStart": 21,
+        "newCount": 13,
+        "oldLines": [
+          "  executable: AbsolutePath,",
+          "  request: AbsolutePath,",
+          "})",
+          "",
+          "const Generation = Schema.Struct({",
+          "  kind: Schema.Literal(\"generation\"),"
+        ],
+        "newLines": [
+          "  executable: AbsolutePath,",
+          "  request: AbsolutePath,",
+          "})",
+          "type GenesisConfiguration = typeof Configuration.Type",
+          "",
+          "const ConfigurationRegistry = Schema.Struct({",
+          "  schema: Schema.Literal(\"orchestra-atlas-genesis-registry/v1\"),",
+          "  projects: Schema.Array(Configuration).check(Schema.isMaxLength(64)),",
+          "})",
+          "const ConfigurationFile = Schema.Union([Configuration, ConfigurationRegistry])",
+          "",
+          "const Generation = Schema.Struct({",
+          "  kind: Schema.Literal(\"generation\"),"
+        ]
+      },
+      {
+        "oldStart": 34,
+        "oldCount": 27,
+        "newStart": 41,
+        "newCount": 36,
+        "oldLines": [
+          "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+          "})",
+          "",
+          "const decodeProject = Schema.decodeUnknownOption(Schema.Struct({ project: AbsolutePath }))",
+          "const decodeConfiguration = Schema.decodeUnknownEffect(Configuration)",
+          "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+          "",
+          "const configurationForProject = Effect.fn(\"Atlas.genesisConfiguration\")(function* (project: string) {",
+          "  const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG",
+          "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+          "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+          "  const candidate = Option.getOrUndefined(decodeProject(raw))",
+          "  if (!candidate) return undefined",
+          "  const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))",
+          "  if (!configuredProject) return undefined",
+          "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+          "  if (configuredProject !== requestedProject) return undefined",
+          "  return yield* decodeConfiguration(raw).pipe(",
+          "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+          "  )",
+          "})",
+          "",
+          "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+          "  configuration: typeof Configuration.Type,",
+          "  processes: AppProcess.Interface,",
+          ") {",
+          "  const executable = basename(configuration.executable)"
+        ],
+        "newLines": [
+          "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+          "})",
+          "",
+          "const decodeConfigurationFile = Schema.decodeUnknownEffect(ConfigurationFile)",
+          "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+          "",
+          "export const resolveAtlasGenesisConfiguration = Effect.fn(\"Atlas.genesisConfiguration\")(function* (",
+          "  project: string,",
+          "  configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG,",
+          ") {",
+          "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+          "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+          "  if (raw === undefined) return undefined",
+          "  const decoded = yield* decodeConfigurationFile(raw).pipe(",
+          "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+          "  )",
+          "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+          "  if (!requestedProject) return undefined",
+          "  const configurations: ReadonlyArray<GenesisConfiguration> = \"projects\" in decoded ? decoded.projects : [decoded]",
+          "  const resolved = yield* Effect.forEach(configurations, (configuration: GenesisConfiguration) =>",
+          "    Effect.promise(() => realpath(configuration.project)",
+          "      .then((configuredProject) => ({ configuredProject, configuration }))",
+          "      .catch(() => undefined)),",
+          "  )",
+          "  const matches = resolved.filter((candidate) => candidate?.configuredProject === requestedProject)",
+          "  if (matches.length > 1) {",
+          "    return yield* new Unavailable({ message: \"Genesis reader configuration selects the project more than once\" })",
+          "  }",
+          "  return matches[0]?.configuration",
+          "})",
+          "",
+          "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+          "  configuration: GenesisConfiguration,",
+          "  processes: AppProcess.Interface,",
+          ") {",
+          "  const executable = basename(configuration.executable)"
+        ]
+      },
+      {
+        "oldStart": 98,
+        "oldCount": 7,
+        "newStart": 114,
+        "newCount": 7,
+        "oldLines": [
+          "  project: string,",
+          "  processes: AppProcess.Interface,",
+          "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+          "  const configuration = yield* configurationForProject(project)",
+          "  if (!configuration) return { kind: \"not-configured\" }",
+          "",
+          "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+        ],
+        "newLines": [
+          "  project: string,",
+          "  processes: AppProcess.Interface,",
+          "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+          "  const configuration = yield* resolveAtlasGenesisConfiguration(project)",
+          "  if (!configuration) return { kind: \"not-configured\" }",
+          "",
+          "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+        ]
+      }
+    ],
+    "forwardExact": true,
+    "inverseExact": true,
+    "newTestExactAddition": true,
+    "testCases": 4,
+    "delta": {
+      "added": 30,
+      "removed": 14
+    }
+  },
+  "completeIncomingBodiesReadAsData": true,
+  "repositoryCodeExecuted": false,
+  "refCreated": false,
+  "runCreated": false,
+  "independentReview": {
+    "file": "review-incoming-genesis-project-selection-freeze.json",
+    "blob": "3dc5d12aa5f00e736baf789c39148560b10de71b",
+    "bytes": 69566,
+    "sha256": "f8c88d9a6e8ec201f45d72a495536e5a4ccb72b4894b02c73ebac4e8046c3ba0",
+    "carrier": "9b5e4308d42c064b3f9a2848fe84a6de771bbfea",
+    "tree": "786788455401fd26bd4069ed7d45cedc4ca7d0c0",
+    "soleParent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "actualOneDocumentDelta": true,
+    "passedChecks": 46,
+    "openFindings": 0
+  },
+  "sourceCarrierPermittedAfterThisRetention": true
+}

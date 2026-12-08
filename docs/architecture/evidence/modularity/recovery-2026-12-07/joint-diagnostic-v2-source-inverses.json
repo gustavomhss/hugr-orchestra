@@ -1,0 +1,557 @@
+{
+  "format": 1,
+  "status": "STATIC_BYTE_INVERSES_VERIFIED_NOT_EXECUTED",
+  "priorQualification": "5b2b7a3f2948a41d3f1cbb43b335f5370a23b8b1",
+  "blockedReview": "783433b7a0f9156dbdf72310faf7f74578efc608",
+  "qualification": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+  "sourceChecks": [
+    {
+      "source": "controller",
+      "before": {
+        "blob": "6866a563690230b5f99d8075ecf686cff90684a7",
+        "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2",
+        "bytes": 89540,
+        "mode": "100644"
+      },
+      "after": {
+        "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2",
+        "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d",
+        "bytes": 100713,
+        "mode": "100644"
+      },
+      "hunks": 38,
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "source": "reader",
+      "before": {
+        "blob": "6b3ab6b1bcc2775fb04fedc4aab712ac2492f9f8",
+        "sha256": "8e1449e619dd2da6318df2f09253a06e021a4eee88b3af7299a12badc07233ca",
+        "bytes": 17854,
+        "mode": "100644"
+      },
+      "after": {
+        "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+        "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5",
+        "bytes": 23257,
+        "mode": "100644"
+      },
+      "hunks": 10,
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "source": "finalizer",
+      "before": {
+        "blob": "7b9c1ac8ddda41cc63c679c1a40597b769d777c1",
+        "sha256": "e73bc72d94d9f2a62ba216c9d8e51ce24f846dae92fc120afa0fca7550741199",
+        "bytes": 16861,
+        "mode": "100644"
+      },
+      "after": {
+        "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f",
+        "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+        "bytes": 26274,
+        "mode": "100644"
+      },
+      "hunks": 32,
+      "forwardExact": true,
+      "reverseExact": true
+    }
+  ],
+  "hunks": [
+    {
+      "source": "controller",
+      "label": "JF1 in-memory primary map",
+      "before": "CURRENT = \"BOOTSTRAP\"\n",
+      "after": "CURRENT = \"BOOTSTRAP\"\nPRIMARIES = {}\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 identity-bound immutable phase primary records",
+      "before": "def worker_gate(plan_sha, phase):",
+      "after": "def primary_record(phase):\n    name = \"phase-primary-\" + str(PHASES.index(phase)) + \".json\"\n    try:\n        value = strict(read_owned(name, 16384))\n    except FileNotFoundError:\n        return None\n    exact(value, (\"format\", \"identity\", \"planSha256\", \"phase\", \"firstFailure\", \"readerFailure\"))\n    need(value[\"format\"] == 1 and value[\"identity\"] == ids() and OWNER is not None\n         and value[\"planSha256\"] == OWNER[\"planSha256\"] and value[\"phase\"] == phase, \"STATE_REJECTED\")\n    need(check_failure(value[\"firstFailure\"])[\"phase\"] == phase, \"STATE_REJECTED\")\n    if value[\"readerFailure\"] is not None:\n        need(phase == PHASES[1], \"STATE_REJECTED\")\n        check_reader_failure(value[\"readerFailure\"])\n    return value\n\ndef remember(value):\n    phase = check_failure(value)[\"phase\"]\n    need(phase in PHASES, \"STATE_REJECTED\")\n    PRIMARIES.setdefault(phase, value)\n    try:\n        previous = primary_record(phase)\n        if previous is not None:\n            PRIMARIES[phase] = previous[\"firstFailure\"]\n        else:\n            name = \"phase-primary-\" + str(PHASES.index(phase)) + \".json\"\n            value = {\"format\": 1, \"identity\": ids(), \"planSha256\": OWNER[\"planSha256\"], \"phase\": phase,\n                     \"firstFailure\": PRIMARIES[phase], \"readerFailure\": None}\n            with (HERE / name).open(\"xb\") as stream:\n                os.chmod(HERE / name, 0o600)\n                stream.write(encoded(value))\n                stream.flush()\n    except BaseException:\n        # The captured cause stays in memory; a partial record is never overwritten.\n        pass\n    return PRIMARIES[phase]\n\ndef recover_primary(phase=None):\n    for item in (PHASES if phase is None else (phase,)):\n        record = primary_record(item)\n        if record is not None:\n            PRIMARIES[item] = record[\"firstFailure\"]\n        if item in PRIMARIES:\n            return PRIMARIES[item]\n    return None\n\ndef worker_gate(plan_sha, phase):"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 persist B9 cause before close",
+      "before": "        finally:\n            archive.close()\n        bounded(parse_deadline)\n",
+      "after": "        except BaseException as error:\n            first = error\n            remember(closed_failure(PHASES[2], CURRENT, error_code(error)))\n        else:\n            first = None\n        finally:\n            try:\n                archive.close()\n            except BaseException as error:\n                if first is None:\n                    first = error\n                    remember(closed_failure(PHASES[2], CURRENT, error_code(error)))\n        if first is not None:\n            raise first\n        bounded(parse_deadline)\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 persist native cause before close",
+      "before": "    except BaseException as error:\n        first = error\n    finally:\n        # Capture the primary error before either native close can fail.\n",
+      "after": "    except BaseException as error:\n        first = error\n        remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", error_code(error)))\n    finally:\n        # A parent-readable record precedes either potentially blocking native close.\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 persist native close result before descriptor close",
+      "before": "                if not closed[\"nativeHandleClosed\"] and first is None:\n                    first = Rejected(\"CLEANUP_FAILED\")\n",
+      "after": "                if not closed[\"nativeHandleClosed\"] and first is None:\n                    first = Rejected(\"CLEANUP_FAILED\")\n                    remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", \"CLEANUP_FAILED\"))\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 persist both native cleanup exceptions",
+      "before": "def native_ar(file, identity, raw_rows, names, deadline):\n    library, library_identity = native_library(deadline)\n    handle = None\n    descriptor = None\n    first = None\n    rows = []\n    format_class = None\n    closed = {\"nativeHandleClosed\": False, \"fileDescriptorClosed\": False}\n    try:\n        descriptor = os.open(file, os.O_RDONLY | os.O_NOFOLLOW)\n        item = os.fstat(descriptor)\n        need((item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns) == identity, \"ASSET_REJECTED\")\n        handle = library.archive_read_new()\n        need(bool(handle), \"NATIVE_ALLOCATION\")\n        need(library.archive_read_support_format_ar(handle) == 0\n             and library.archive_read_support_filter_none(handle) == 0, \"NATIVE_REGISTRATION\")\n        need(library.archive_read_open_fd(handle, descriptor, 65536) == 0, \"NATIVE_OPEN\")\n        for index, raw in enumerate(raw_rows):\n            bounded(deadline)\n            pointer = ctypes.c_void_p()\n            status = library.archive_read_next_header(handle, ctypes.byref(pointer))\n            need(status == 0 and bool(pointer.value), \"NATIVE_HEADER\")\n            code = library.archive_format(handle)\n            mapping = {0x70000: \"AR\", 0x70001: \"AR_GNU\", 0x70002: \"AR_BSD\"}\n            need(code in mapping, \"NATIVE_FORMAT\")\n            need(format_class is None or format_class == mapping[code], \"NATIVE_FORMAT\")\n            format_class = mapping[code]\n            name = library.archive_entry_pathname_utf8(pointer)\n            need(name is not None and len(name) <= 16, \"NATIVE_NAME\")\n            role, compression = ar_role(name)\n            mode = int(library.archive_entry_mode(pointer))\n            filetype = int(library.archive_entry_filetype(pointer))\n            size = int(library.archive_entry_size(pointer))\n            hard = library.archive_entry_hardlink_utf8(pointer) is not None\n            symbolic = library.archive_entry_symlink_utf8(pointer) is not None\n            need(0 <= mode <= 0xffffffff and 0 <= filetype <= 0xffffffff and 0 <= size <= identity[2], \"NATIVE_NUMERIC\")\n            accepted = filetype in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK) or hard\n            rows.append({\"ordinal\": index + 1, \"role\": role, \"compression\": compression, \"mode\": mode,\n                         \"filetype\": filetype, \"size\": size, \"hardlinkPresent\": hard, \"symlinkPresent\": symbolic,\n                         \"nameConcordant\": name == names[index], \"sizeConcordant\": size == raw[\"size\"],\n                         \"modeConcordant\": mode == raw[\"rawMode\"], \"filetypeEqualsMaskedMode\": filetype == stat.S_IFMT(mode),\n                         \"originalKindGuardResult\": \"ACCEPTS_KIND_ONLY\" if accepted else \"REJECTS_SPECIAL_ARCHIVE_ENTRY\"})\n            need(library.archive_read_data_skip(handle) == 0, \"NATIVE_SKIP\")\n        pointer = ctypes.c_void_p()\n        need(library.archive_read_next_header(handle, ctypes.byref(pointer)) == 1, \"NATIVE_COUNT\")\n        item = os.fstat(descriptor)\n        need((item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns) == identity, \"ASSET_REJECTED\")\n        bounded(deadline)\n    except BaseException as error:\n        first = error\n        remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", error_code(error)))\n    finally:\n        # A parent-readable record precedes either potentially blocking native close.\n        if handle:\n            try:\n                closed[\"nativeHandleClosed\"] = library.archive_read_free(handle) == 0\n                if not closed[\"nativeHandleClosed\"] and first is None:\n                    first = Rejected(\"CLEANUP_FAILED\")\n                    remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", \"CLEANUP_FAILED\"))\n            except BaseException as error:\n                if first is None:\n                    first = error\n        else:\n            closed[\"nativeHandleClosed\"] = True\n        if descriptor is not None:\n            try:\n                os.close(descriptor)\n                closed[\"fileDescriptorClosed\"] = True\n            except BaseException as error:\n                if first is None:\n                    first = error\n        else:\n            closed[\"fileDescriptorClosed\"] = True\n    if first is not None:\n        raise first\n    bounded(deadline)\n    return rows, library_identity, format_class, closed\n",
+      "after": "def native_ar(file, identity, raw_rows, names, deadline):\n    library, library_identity = native_library(deadline)\n    handle = None\n    descriptor = None\n    first = None\n    rows = []\n    format_class = None\n    closed = {\"nativeHandleClosed\": False, \"fileDescriptorClosed\": False}\n    try:\n        descriptor = os.open(file, os.O_RDONLY | os.O_NOFOLLOW)\n        item = os.fstat(descriptor)\n        need((item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns) == identity, \"ASSET_REJECTED\")\n        handle = library.archive_read_new()\n        need(bool(handle), \"NATIVE_ALLOCATION\")\n        need(library.archive_read_support_format_ar(handle) == 0\n             and library.archive_read_support_filter_none(handle) == 0, \"NATIVE_REGISTRATION\")\n        need(library.archive_read_open_fd(handle, descriptor, 65536) == 0, \"NATIVE_OPEN\")\n        for index, raw in enumerate(raw_rows):\n            bounded(deadline)\n            pointer = ctypes.c_void_p()\n            status = library.archive_read_next_header(handle, ctypes.byref(pointer))\n            need(status == 0 and bool(pointer.value), \"NATIVE_HEADER\")\n            code = library.archive_format(handle)\n            mapping = {0x70000: \"AR\", 0x70001: \"AR_GNU\", 0x70002: \"AR_BSD\"}\n            need(code in mapping, \"NATIVE_FORMAT\")\n            need(format_class is None or format_class == mapping[code], \"NATIVE_FORMAT\")\n            format_class = mapping[code]\n            name = library.archive_entry_pathname_utf8(pointer)\n            need(name is not None and len(name) <= 16, \"NATIVE_NAME\")\n            role, compression = ar_role(name)\n            mode = int(library.archive_entry_mode(pointer))\n            filetype = int(library.archive_entry_filetype(pointer))\n            size = int(library.archive_entry_size(pointer))\n            hard = library.archive_entry_hardlink_utf8(pointer) is not None\n            symbolic = library.archive_entry_symlink_utf8(pointer) is not None\n            need(0 <= mode <= 0xffffffff and 0 <= filetype <= 0xffffffff and 0 <= size <= identity[2], \"NATIVE_NUMERIC\")\n            accepted = filetype in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK) or hard\n            rows.append({\"ordinal\": index + 1, \"role\": role, \"compression\": compression, \"mode\": mode,\n                         \"filetype\": filetype, \"size\": size, \"hardlinkPresent\": hard, \"symlinkPresent\": symbolic,\n                         \"nameConcordant\": name == names[index], \"sizeConcordant\": size == raw[\"size\"],\n                         \"modeConcordant\": mode == raw[\"rawMode\"], \"filetypeEqualsMaskedMode\": filetype == stat.S_IFMT(mode),\n                         \"originalKindGuardResult\": \"ACCEPTS_KIND_ONLY\" if accepted else \"REJECTS_SPECIAL_ARCHIVE_ENTRY\"})\n            need(library.archive_read_data_skip(handle) == 0, \"NATIVE_SKIP\")\n        pointer = ctypes.c_void_p()\n        need(library.archive_read_next_header(handle, ctypes.byref(pointer)) == 1, \"NATIVE_COUNT\")\n        item = os.fstat(descriptor)\n        need((item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns) == identity, \"ASSET_REJECTED\")\n        bounded(deadline)\n    except BaseException as error:\n        first = error\n        remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", error_code(error)))\n    finally:\n        # A parent-readable record precedes either potentially blocking native close.\n        if handle:\n            try:\n                closed[\"nativeHandleClosed\"] = library.archive_read_free(handle) == 0\n                if not closed[\"nativeHandleClosed\"] and first is None:\n                    first = Rejected(\"CLEANUP_FAILED\")\n                    remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", \"CLEANUP_FAILED\"))\n            except BaseException as error:\n                if first is None:\n                    first = error\n                    remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", error_code(error)))\n        else:\n            closed[\"nativeHandleClosed\"] = True\n        if descriptor is not None:\n            try:\n                os.close(descriptor)\n                closed[\"fileDescriptorClosed\"] = True\n            except BaseException as error:\n                if first is None:\n                    first = error\n                    remember(closed_failure(PHASES[3], \"NATIVE_HEADERS\", error_code(error)))\n        else:\n            closed[\"fileDescriptorClosed\"] = True\n    if first is not None:\n        raise first\n    bounded(deadline)\n    return rows, library_identity, format_class, closed\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 preserve child original before result write",
+      "before": "        first = closed_failure(phase, CURRENT if CURRENT in OPERATIONS else \"BOOTSTRAP\", error_code(error))",
+      "after": "        first = remember(closed_failure(phase, CURRENT if CURRENT in OPERATIONS else \"BOOTSTRAP\", error_code(error)))"
+    },
+    {
+      "source": "reader",
+      "label": "JF1 reader immutable closed primary before bookkeeping",
+      "before": "function fail(error, row) {",
+      "after": "function boundIdentity() {\n  const identity = { attempt: Number(process.env.GITHUB_RUN_ATTEMPT), qualification: process.env.GITHUB_SHA,\n    run: Number(process.env.GITHUB_RUN_ID) }\n  assert(Number.isSafeInteger(identity.run) && identity.run > 0 && identity.attempt === 1 &&\n    /^[0-9a-f]{40}$/.test(identity.qualification))\n  const ownerFile = path.join(here, \"owner.json\")\n  const item = fs.lstatSync(ownerFile)\n  assert(item.isFile() && !item.isSymbolicLink() && (item.mode & 0o7777) === 0o600 && item.nlink === 1)\n  const owner = JSON.parse(fs.readFileSync(ownerFile, \"utf8\"))\n  assert.deepEqual(owner.identity, identity)\n  assert(/^[0-9a-f]{64}$/.test(owner.planSha256))\n  return { identity, planSha256: owner.planSha256 }\n}\nfunction canonical(value) {\n  if (Array.isArray(value)) return value.map(canonical)\n  if (value && typeof value === \"object\") return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]))\n  return value\n}\nfunction remember(item) {\n  try {\n    const bound = boundIdentity()\n    const file = path.join(here, \"phase-primary-1.json\")\n    const record = { format: 1, ...bound, phase: report.phase,\n      firstFailure: { phase: report.phase, operation: \"READER\", code:\n        item.status === \"DEADLINE_EXCEEDED\" ? \"DEADLINE_EXCEEDED\" :\n        item.status === \"CLEANUP_FAILED\" ? \"CLEANUP_FAILED\" : \"COMMAND_FAILED\" },\n      readerFailure: item }\n    let fd\n    try {\n      fd = fs.openSync(file, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL, 0o600)\n      fs.writeFileSync(fd, JSON.stringify(canonical(record)) + \"\\n\")\n    } finally { if (fd !== undefined) fs.closeSync(fd) }\n  } catch {\n    // Never replace a previous or partial record; the report still retains the cause.\n  }\n}\nfunction fail(error, row) {"
+    },
+    {
+      "source": "reader",
+      "label": "JF1 persist reader first failure",
+      "before": "  report.firstFailure ??= item\n  if (current) {",
+      "after": "  report.firstFailure ??= item\n  remember(report.firstFailure)\n  if (current) {"
+    },
+    {
+      "source": "reader",
+      "label": "JF1 persist thrown command error",
+      "before": "    error.diagnosticStatus = \"COMMAND_FAILED\"\n    throw error\n  } finally {",
+      "after": "    error.diagnosticStatus = \"COMMAND_FAILED\"\n    fail(error)\n    throw error\n  } finally {"
+    },
+    {
+      "source": "reader",
+      "label": "JF1 command failure captured before usage and snapshot",
+      "before": "  if (usage) {\n    usage.bytes += stdoutBytes\n    usage.inflight = null\n    write(usageFile, usage)\n    assert(usage.bytes <= 16777216 && stdoutBytes <= cap)\n  }\n  snapshot()\n  if (result.error || result.status !== 0) {\n    const error = result.error ?? new Error()\n    error.diagnosticStatus = result.error?.code === \"ETIMEDOUT\" ? \"DEADLINE_EXCEEDED\" : \"COMMAND_FAILED\"\n    fail(error, row)\n    throw error\n  }\n  assert(stdoutBytes <= cap && stderrBytes <= cap)\n",
+      "after": "  let first = null\n  if (result.error || result.status !== 0) {\n    first = result.error ?? new Error()\n    first.diagnosticStatus = result.error?.code === \"ETIMEDOUT\" ? \"DEADLINE_EXCEEDED\" : \"COMMAND_FAILED\"\n    fail(first, row)\n  }\n  try {\n    if (usage) {\n      usage.bytes += stdoutBytes\n      usage.inflight = null\n      write(usageFile, usage)\n      assert(usage.bytes <= 16777216 && stdoutBytes <= cap)\n    }\n    snapshot()\n    assert(stdoutBytes <= cap && stderrBytes <= cap)\n  } catch (error) {\n    if (!first) { first = error; fail(error, row) }\n  }\n  if (first) throw first\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF3 fixed private scopes and registered cache population",
+      "before": "def remove_tree(file, deadline, counter=None):\n    bounded(deadline)\n    if counter is None:\n        counter = [0]\n    item = file.lstat()\n    counter[0] += 1\n    need(counter[0] <= 32768, \"CLEANUP_FAILED\")\n    if stat.S_ISDIR(item.st_mode) and not stat.S_ISLNK(item.st_mode):\n        with os.scandir(file) as entries:\n            names = [entry.name for entry in entries]\n        for name in names:\n            bounded(deadline)\n            need(name not in (\".\", \"..\") and \"/\" not in name, \"CLEANUP_FAILED\")\n            remove_tree(file / name, deadline, counter)\n        file.rmdir()\n    else:\n        file.unlink()\n\n",
+      "after": "def cache_registry():\n    try:\n        value = strict(read_owned(\"reader-caches.json\", 16384))\n    except FileNotFoundError:\n        return {}\n    exact(value, (\"format\", \"identity\", \"planSha256\", \"entries\"))\n    need(value[\"format\"] == 1 and value[\"identity\"] == ids() and value[\"planSha256\"] == OWNER[\"planSha256\"]\n         and type(value[\"entries\"]) is list and len(value[\"entries\"]) <= 2, \"CLEANUP_FAILED\")\n    result = {}\n    for entry in value[\"entries\"]:\n        exact(entry, (\"name\", \"device\", \"inode\"))\n        name = entry[\"name\"]\n        need(type(name) is str and re.fullmatch(r\"cache-[A-Za-z0-9]{6}\", name) and name not in result\n             and type(entry[\"device\"]) is int and entry[\"device\"] >= 0\n             and type(entry[\"inode\"]) is int and entry[\"inode\"] > 0, \"CLEANUP_FAILED\")\n        result[name] = entry\n    return result\n\ndef private_inventory(file, deadline):\n    need(file.parent == HERE / \"private\" and file.name in (\"admission\", \"reader\", \"b9\", \"debian\"), \"CLEANUP_FAILED\")\n    rows = []\n    def add(path, directory, mode=None, maximum=None, cache=False):\n        bounded(deadline)\n        item = path.lstat()\n        need(path.resolve(strict=True) == path and item.st_uid == os.geteuid() and not stat.S_ISLNK(item.st_mode),\n             \"CLEANUP_FAILED\")\n        permission = stat.S_IMODE(item.st_mode)\n        if directory:\n            need(stat.S_ISDIR(item.st_mode) and permission in ((0o700, 0o755) if cache else (0o700,)), \"CLEANUP_FAILED\")\n        else:\n            need(stat.S_ISREG(item.st_mode) and item.st_nlink == 1\n                 and (permission & ~0o666 == 0 and permission & 0o600 == 0o600 if cache else permission == mode)\n                 and (maximum is None or item.st_size <= maximum), \"CLEANUP_FAILED\")\n        need(len(rows) < 32768, \"CLEANUP_FAILED\")\n        rows.append((path, directory, item.st_dev, item.st_ino, item.st_mode))\n        return item\n    def dynamic(path):\n        item = path.lstat()\n        directory = stat.S_ISDIR(item.st_mode) and not stat.S_ISLNK(item.st_mode)\n        add(path, directory, cache=True)\n        if directory:\n            for child in path.iterdir():\n                need(re.fullmatch(r\"[A-Za-z0-9._-]{1,255}\", child.name) is not None\n                     and child.name not in (\".\", \"..\"), \"CLEANUP_FAILED\")\n                dynamic(child)\n    add(file, True)\n    names = {item.name for item in file.iterdir()}\n    if file.name == \"reader\":\n        registry = cache_registry()\n        need(names <= set(registry), \"CLEANUP_FAILED\")\n        for name in names:\n            path = file / name\n            item = add(path, True)\n            need(item.st_dev == registry[name][\"device\"] and item.st_ino == registry[name][\"inode\"], \"CLEANUP_FAILED\")\n            children = {item.name for item in path.iterdir()}\n            need(children <= {\"gh\"}, \"CLEANUP_FAILED\")\n            if \"gh\" in children:\n                dynamic(path / \"gh\")\n    else:\n        fixed = {\"admission\": {}, \"b9\": {\"input.zip\": 14346918}, \"debian\": {\"input.deb\": 294917192}}[file.name]\n        need(names <= set(fixed), \"CLEANUP_FAILED\")\n        for name in names:\n            add(file / name, False, mode=0o600, maximum=fixed[name])\n    return list(reversed(rows))\n\ndef remove_private(file, deadline):\n    rows = private_inventory(file, deadline)\n    for path, directory, device, inode, mode in rows:\n        bounded(deadline)\n        item = path.lstat()\n        need((item.st_dev, item.st_ino, item.st_mode) == (device, inode, mode), \"CLEANUP_FAILED\")\n        if directory:\n            path.rmdir()\n        else:\n            need(item.st_nlink == 1, \"CLEANUP_FAILED\")\n            path.unlink()\n\n"
+    },
+    {
+      "source": "reader",
+      "label": "JF3 registered cache identity and validated descendant types",
+      "before": "function cleanupCache(directory) {",
+      "after": "function cacheRegistry() {\n  const file = path.join(here, \"reader-caches.json\")\n  if (!fs.existsSync(file)) return { format: 1, ...boundIdentity(), entries: [] }\n  const item = fs.lstatSync(file)\n  assert(item.isFile() && !item.isSymbolicLink() && (item.mode & 0o7777) === 0o600 && item.nlink === 1 &&\n    item.size <= 16384)\n  const value = JSON.parse(fs.readFileSync(file, \"utf8\"))\n  assert.deepEqual(Object.keys(value).sort(), [\"entries\", \"format\", \"identity\", \"planSha256\"])\n  assert.equal(value.format, 1)\n  const bound = boundIdentity()\n  assert.deepEqual(value.identity, bound.identity)\n  assert.equal(value.planSha256, bound.planSha256)\n  assert(Array.isArray(value.entries) && value.entries.length <= 2 &&\n    new Set(value.entries.map(item => item.name)).size === value.entries.length)\n  for (const item of value.entries) {\n    assert.deepEqual(Object.keys(item).sort(), [\"device\", \"inode\", \"name\"])\n    assert(/^cache-[A-Za-z0-9]{6}$/.test(item.name) && Number.isSafeInteger(item.device) && item.device >= 0 &&\n      Number.isSafeInteger(item.inode) && item.inode > 0)\n  }\n  return value\n}\nfunction registerCache(directory) {\n  assert.equal(path.dirname(directory), evidence)\n  const item = fs.lstatSync(directory)\n  assert(item.isDirectory() && !item.isSymbolicLink() && (item.mode & 0o7777) === 0o700)\n  const registry = cacheRegistry()\n  assert(registry.entries.length < 2 && !registry.entries.some(item => item.name === path.basename(directory)))\n  registry.entries.push({ name: path.basename(directory), device: item.dev, inode: item.ino })\n  write(path.join(here, \"reader-caches.json\"), registry)\n}\nfunction removeCache(directory) {\n  const entry = cacheRegistry().entries.find(item => item.name === path.basename(directory))\n  assert(entry && path.dirname(directory) === evidence && fs.realpathSync(directory) === directory)\n  const rootStat = fs.lstatSync(directory)\n  assert(rootStat.isDirectory() && !rootStat.isSymbolicLink() && (rootStat.mode & 0o7777) === 0o700 &&\n    rootStat.dev === entry.device && rootStat.ino === entry.inode)\n  const rows = []\n  function visit(file, root = false) {\n    const item = fs.lstatSync(file)\n    assert(fs.realpathSync(file) === file && item.uid === process.getuid() && !item.isSymbolicLink())\n    const mode = item.mode & 0o7777\n    if (item.isDirectory()) assert(root ? mode === 0o700 : [0o700, 0o755].includes(mode))\n    else assert(item.isFile() && item.nlink === 1 && !(mode & ~0o666) && (mode & 0o600) === 0o600)\n    assert(rows.length < 32768)\n    rows.push({ file, directory: item.isDirectory(), dev: item.dev, ino: item.ino, mode: item.mode })\n    if (item.isDirectory()) {\n      const names = fs.readdirSync(file)\n      assert(names.every(name => root ? name === \"gh\" : /^[A-Za-z0-9._-]{1,255}$/.test(name) && ![\".\", \"..\"].includes(name)))\n      for (const name of names) visit(path.join(file, name))\n    }\n  }\n  visit(directory, true)\n  for (const row of rows.reverse()) {\n    assert(elapsed() < context.maximumWorkSeconds)\n    const item = fs.lstatSync(row.file)\n    assert(item.dev === row.dev && item.ino === row.ino && item.mode === row.mode)\n    if (row.directory) fs.rmdirSync(row.file)\n    else { assert.equal(item.nlink, 1); fs.unlinkSync(row.file) }\n  }\n}\nfunction cleanupCache(directory) {"
+    },
+    {
+      "source": "reader",
+      "label": "JF3 remove only enumerated cache entries",
+      "before": "      fs.rmSync(directory, { recursive: true, force: false, maxRetries: 0 })",
+      "after": "      removeCache(directory)"
+    },
+    {
+      "source": "reader",
+      "label": "JF3 register cache before exact log command",
+      "before": "        assert.equal(fs.statSync(directory).mode & 0o777, 0o700)\n        assert(path.relative(path.join(here, \"public\"), directory).split(path.sep)[0] === \"..\")\n        return directory",
+      "after": "        assert.equal(fs.statSync(directory).mode & 0o777, 0o700)\n        assert(path.relative(path.join(here, \"public\"), directory).split(path.sep)[0] === \"..\")\n        registerCache(directory)\n        return directory"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 atomic restrictive primary mode",
+      "before": "            with (HERE / name).open(\"xb\") as stream:\n                os.chmod(HERE / name, 0o600)\n                stream.write(encoded(value))\n                stream.flush()",
+      "after": "            descriptor = os.open(HERE / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(descriptor, \"wb\") as stream:\n                stream.write(encoded(value))\n                stream.flush()"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 watch preserves primary across journal stream and private cleanup",
+      "before": "    finally:\n        # Save the original failure before termination or cache cleanup can fail.\n        try:\n            write_owned(\"phase-primary.json\", {\"phase\": phase, \"firstFailure\": primary})\n        except BaseException:\n            if primary is None:\n                primary = closed_failure(phase, \"PROCESS_CLEANUP\", \"STATE_REJECTED\")\n        try:\n            if process is not None and entry is not None:\n                stop_group(entry, min(deadline - 0.5, now() + 2), process)\n            elif process is not None:\n                # No child passed its gate before the missing registration.\n                process.kill()\n                process.wait(timeout=max(0.001, min(1, deadline - now())))\n            clean = True\n        except BaseException:\n            clean = False\n            if primary is None:\n                primary = closed_failure(phase, \"PROCESS_CLEANUP\", \"CLEANUP_FAILED\")\n        for stream in (getattr(process, \"stdout\", None), getattr(process, \"stderr\", None)):\n            if stream is not None:\n                stream.close()\n        if clean:\n            write_owned(\"processes.json\", [])\n            try:\n                with absolute(deadline):\n                    private = HERE / \"private\" / (\"reader\" if phase == PHASES[1] else \"b9\" if phase == PHASES[2]\n                                                 else \"debian\" if phase == PHASES[3] else \"admission\")\n                    if private.exists():\n                        remove_tree(private, deadline)\n                    settle_usage()\n                    bounded(deadline)\n            except BaseException as error:\n                clean = False\n                if primary is None:\n                    primary = closed_failure(phase, \"PROCESS_CLEANUP\", error_code(error))\n        if now() >= deadline and primary is None:\n            primary = closed_failure(phase, \"PROCESS_CLEANUP\", \"DEADLINE_EXCEEDED\")\n            clean = False\n",
+      "after": "    finally:\n        try:\n            primary = recover_primary(phase) or primary\n        except BaseException as error:\n            primary = primary or closed_failure(phase, \"PROCESS_CLEANUP\", error_code(error))\n        if primary is not None:\n            primary = remember(primary)\n        try:\n            if process is not None and entry is not None:\n                stop_group(entry, min(deadline - 0.5, now() + 2), process)\n            elif process is not None:\n                process.kill()\n                process.wait(timeout=max(0.001, min(1, deadline - now())))\n            clean = True\n        except BaseException as error:\n            clean = False\n            primary = primary or closed_failure(phase, \"PROCESS_CLEANUP\", error_code(error))\n            primary = remember(primary)\n        for stream in (getattr(process, \"stdout\", None), getattr(process, \"stderr\", None)):\n            if stream is not None:\n                try:\n                    stream.close()\n                except BaseException as error:\n                    clean = False\n                    primary = remember(primary or closed_failure(phase, \"PROCESS_CLEANUP\", error_code(error)))\n        if clean:\n            try:\n                write_owned(\"processes.json\", [])\n                with absolute(deadline):\n                    private = HERE / \"private\" / (\"reader\" if phase == PHASES[1] else \"b9\" if phase == PHASES[2]\n                                                 else \"debian\" if phase == PHASES[3] else \"admission\")\n                    if private.exists() or private.is_symlink():\n                        remove_private(private, deadline)\n                    settle_usage()\n                    bounded(deadline)\n            except BaseException as error:\n                clean = False\n                primary = remember(primary or closed_failure(phase, \"PROCESS_CLEANUP\", error_code(error)))\n        if now() >= deadline:\n            clean = False\n            primary = remember(primary or closed_failure(phase, \"PROCESS_CLEANUP\", \"DEADLINE_EXCEEDED\"))\n        if phase == PHASES[1]:\n            try:\n                record = primary_record(phase)\n                if record is not None and record[\"readerFailure\"] is not None:\n                    if reader_observation is None:\n                        reader_observation = {\"report\": reader_default()}\n                    reader_observation[\"report\"][\"firstFailure\"] = record[\"readerFailure\"]\n                    reader_observation[\"report\"][\"status\"] = record[\"readerFailure\"][\"status\"]\n            except BaseException as error:\n                primary = remember(primary or closed_failure(phase, \"READER\", error_code(error)))\n                clean = False\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 global primary recovered before bootstrap synthesis and JF2 terminal source state",
+      "before": "def run_main(plan_sha):\n    first = None\n    state = None\n    try:\n        owner = own(plan_sha)\n        with absolute(owner[\"workDeadline\"]):\n            state = {\"format\": 1, \"identity\": ids(), \"firstFailure\": None, \"phases\": [], \"admission\": None,\n                     \"status\": \"INCOMPLETE\", \"sourceBeforeSaved\": False}\n            write_owned(\"control-state.json\", state)\n            for index, phase in enumerate(PHASES):\n                started = owner[\"origin\"] if index == 0 else now()\n                allowance = (60, 600, 180, 180)[index]\n                deadline = min(started + allowance, owner[\"workDeadline\"])\n                work_deadline = deadline - (3 if index == 0 else 5 if index == 3 else 15)\n                if now() >= work_deadline:\n                    first = first or closed_failure(phase, \"BOOTSTRAP\", \"DEADLINE_EXCEEDED\")\n                    state[\"firstFailure\"] = first\n                    break\n                row = watch(plan_sha, phase, started, deadline, work_deadline)\n                state[\"phases\"].append(row)\n                first = first or row[\"firstFailure\"]\n                state[\"firstFailure\"] = first\n                if index == 0 and row[\"status\"] == \"PASS\":\n                    state[\"admission\"] = row[\"result\"]\n                    state[\"sourceBeforeSaved\"] = True\n                write_owned(\"control-state.json\", state)\n                if (index == 0 and row[\"status\"] != \"PASS\") or not row[\"privateCleanupVerified\"]:\n                    break\n            state[\"status\"] = \"PASS\" if len(state[\"phases\"]) == 4 and all(row[\"status\"] == \"PASS\"\n                               and row[\"privateCleanupVerified\"] for row in state[\"phases\"]) else \"FAIL\"\n            bounded(owner[\"workDeadline\"])\n            write_owned(\"control-state.json\", state)\n    except BaseException as error:\n        first = first or closed_failure(PHASES[0] if state is None else\n                                        state[\"phases\"][-1][\"phase\"] if state[\"phases\"] else PHASES[0],\n                                        \"BOOTSTRAP\", error_code(error))\n        if state is not None:\n            state[\"firstFailure\"] = first\n            state[\"status\"] = \"FAIL\"\n            try:\n                write_owned(\"control-state.json\", state)\n            except BaseException:\n                pass\n        return 1\n    return 0 if state and state[\"status\"] == \"PASS\" else 1\n\n",
+      "after": "def run_main(plan_sha):\n    first = None\n    state = None\n    phase = PHASES[0]\n    try:\n        owner = own(plan_sha)\n        with absolute(owner[\"workDeadline\"]):\n            state = {\"format\": 1, \"identity\": ids(), \"firstFailure\": None, \"phases\": [], \"admission\": None,\n                     \"status\": \"INCOMPLETE\", \"sourceBeforeSaved\": False}\n            write_owned(\"control-state.json\", state)\n            for index, phase in enumerate(PHASES):\n                started = owner[\"origin\"] if index == 0 else now()\n                allowance = (60, 600, 180, 180)[index]\n                deadline = min(started + allowance, owner[\"workDeadline\"])\n                work_deadline = deadline - (3 if index == 0 else 5 if index == 3 else 15)\n                if now() >= work_deadline:\n                    remember(closed_failure(phase, \"BOOTSTRAP\", \"DEADLINE_EXCEEDED\"))\n                    first = recover_primary() or first\n                    state[\"firstFailure\"] = first\n                    break\n                row = watch(plan_sha, phase, started, deadline, work_deadline)\n                state[\"phases\"].append(row)\n                first = recover_primary() or first or row[\"firstFailure\"]\n                state[\"firstFailure\"] = first\n                if index == 0 and row[\"status\"] == \"PASS\":\n                    state[\"admission\"] = row[\"result\"]\n                    state[\"sourceBeforeSaved\"] = True\n                write_owned(\"control-state.json\", state)\n                if (index == 0 and row[\"status\"] != \"PASS\") or not row[\"privateCleanupVerified\"]:\n                    break\n            state[\"status\"] = \"PASS\" if first is None and len(state[\"phases\"]) == 4 and all(\n                row[\"status\"] == \"PASS\" and row[\"firstFailure\"] is None and row[\"privateCleanupVerified\"]\n                and row[\"childTerminationVerified\"] for row in state[\"phases\"]) else \"FAIL\"\n            bounded(owner[\"workDeadline\"])\n            write_owned(\"control-state.json\", state)\n    except BaseException as error:\n        try:\n            first = recover_primary() or first\n        except BaseException:\n            pass\n        first = first or remember(closed_failure(phase, \"BOOTSTRAP\", error_code(error)))\n        if state is not None:\n            state[\"firstFailure\"] = first\n            state[\"status\"] = \"FAIL\"\n            try:\n                write_owned(\"control-state.json\", state)\n            except BaseException:\n                pass\n        return 1\n    return 0 if state and state[\"status\"] == \"PASS\" else 1\n\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 validated persisted primary precedes state fallback",
+      "before": "        if state[\"firstFailure\"] is not None:\n            context[\"firstFailure\"] = check_failure(state[\"firstFailure\"])\n",
+      "after": "        boolean(state[\"sourceBeforeSaved\"])\n        primary = recover_primary()\n        if primary is not None:\n            context[\"firstFailure\"] = primary\n        if state[\"firstFailure\"] is not None:\n            saved = check_failure(state[\"firstFailure\"])\n            context[\"firstFailure\"] = context[\"firstFailure\"] or saved\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF2 row failure phase coherence",
+      "before": "            if row[\"firstFailure\"] is not None:\n                check_failure(row[\"firstFailure\"])\n",
+      "after": "            if row[\"firstFailure\"] is not None:\n                need(check_failure(row[\"firstFailure\"])[\"phase\"] == row[\"phase\"], \"STATE_REJECTED\")\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF2 validate every PASS phase observation",
+      "before": "            integer(row[\"durationMs\"])\n            rows[row[\"phase\"]] = row\n",
+      "after": "            integer(row[\"durationMs\"])\n            if row[\"status\"] == \"PASS\":\n                need(row[\"firstFailure\"] is None and row[\"privateCleanupVerified\"]\n                     and row[\"childTerminationVerified\"], \"STATE_REJECTED\")\n                if index == 1:\n                    need(project_reader(row)[\"status\"] == \"PASS\", \"STATE_REJECTED\")\n                elif index == 2:\n                    check_b9(row[\"result\"])\n                elif index == 3:\n                    check_debian(row[\"result\"])\n            rows[row[\"phase\"]] = row\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF2 never promote incomplete or failed producer outcomes",
+      "before": "        all_passed = len(rows) == 4 and all(row[\"status\"] == \"PASS\" and row[\"privateCleanupVerified\"] for row in rows.values())\n",
+      "after": "        terminal = state[\"status\"] == \"PASS\" and state[\"sourceBeforeSaved\"] is True and state[\"firstFailure\"] is None\n        valid_rows = len(rows) == 4 and all(row[\"status\"] == \"PASS\" and row[\"firstFailure\"] is None\n                         and row[\"privateCleanupVerified\"] and row[\"childTerminationVerified\"] for row in rows.values())\n        need(state[\"status\"] != \"PASS\" or terminal and valid_rows, \"STATE_REJECTED\")\n        need(context[\"producerOutcome\"] in (\"success\", \"failure\", \"cancelled\", \"skipped\"), \"STATE_REJECTED\")\n        all_passed = terminal and valid_rows and context[\"firstFailure\"] is None and context[\"producerOutcome\"] == \"success\"\n        context[\"terminalPass\"] = all_passed\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF3 cache gh boundary is directory only",
+      "before": "            if \"gh\" in children:\n                dynamic(path / \"gh\")\n",
+      "after": "            if \"gh\" in children:\n                need(stat.S_ISDIR((path / \"gh\").lstat().st_mode), \"CLEANUP_FAILED\")\n                dynamic(path / \"gh\")\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF2 finalizer outcome and terminal state",
+      "before": "PREPARED = False\nSECONDARY = []",
+      "after": "PREPARED = False\nPLAN = None\nOUTCOME = None\nTERMINAL = False\nSECONDARY = []"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 independent schema and identity validation before accepting phase FIRST",
+      "before": "    def primary(code):",
+      "after": "    READER_STEPS = [\"RUN_API\",\"RUN_ASSERTIONS\",\"PRODUCT_COMMIT_API\",\"QUALIFICATION_COMMIT_API\",\"ANCESTRY_AND_TREE_ASSERTIONS\",\"EXACT_DELTA_API\",\"EXACT_DELTA_ASSERTIONS\",\"REQUEST_SOURCE_API\",\"REQUEST_BYTES_ASSERTIONS\",\"WRAPPER_SOURCE_API\",\"WRAPPER_BYTES_ASSERTIONS\",\"CANONICAL_WORKFLOW_API\",\"CANONICAL_RULES_API\",\"JOB_ATTEMPT_API\",\"CANONICAL_JOB_SELECTION\",\"EXACT_JOB_ASSERTIONS\",\"PRIVATE_CACHE_CREATE\",\"JOB_LOG_COMMAND\",\"CANONICAL_REPORT_LINES\",\"NONEMPTY_REPORT_ASSERTION\",\"CURRENT_CONFIG_REALPATH\",\"CURRENT_CONFIG_READ\",\"CURRENT_CONFIG_BLOB_ASSERTION\",\"HISTORICAL_CONFIG_API\",\"HISTORICAL_CONFIG_ASSERTION\",\"CONFIG_PARSE\",\"CANONICAL_PRELOAD_APPLICABILITY\",\"EXPECTED_APPLICABILITY_ASSERTION\",\"CANONICAL_VERDICT\",\"CANONICAL_ACCEPTANCE_ASSERTION\",\"PRIVATE_CACHE_CLEANUP\",\"REPORT_FINALIZATION\"]\n    def phase_primary(phase):\n        name = \"phase-primary-\" + str(PHASES.index(phase)) + \".json\"\n        try:\n            value = parse(read(name, 16384))\n        except FileNotFoundError:\n            return None\n        require(type(value) is dict and set(value) ==\n                {\"format\", \"identity\", \"planSha256\", \"phase\", \"firstFailure\", \"readerFailure\"}\n                and value[\"format\"] == 1 and value[\"identity\"] == IDENTITY\n                and value[\"planSha256\"] == PLAN_SHA256 and value[\"phase\"] == phase)\n        candidate = failure(value[\"firstFailure\"])\n        require(candidate[\"phase\"] == phase)\n        detail = value[\"readerFailure\"]\n        if detail is not None:\n            require(phase == PHASES[1] and type(detail) is dict and set(detail) ==\n                    {\"request\", \"substep\", \"status\", \"errorKind\", \"exitCode\", \"signal\"}\n                    and detail[\"request\"] in (None, \"B5-B7\", \"B8\") and detail[\"substep\"] in READER_STEPS\n                    and detail[\"status\"] in (\"ASSERTION_REJECTED\", \"COMMAND_FAILED\", \"DEADLINE_EXCEEDED\", \"CLEANUP_FAILED\")\n                    and detail[\"errorKind\"] in (\"ASSERTION\", \"JSON_PARSE\", \"TYPE_ERROR\", \"ETIMEDOUT\", \"ENOBUFS\",\n                                               \"ENOENT\", \"EACCES\", \"EPIPE\", \"OTHER\")\n                    and (detail[\"exitCode\"] is None or type(detail[\"exitCode\"]) is int and 0 <= detail[\"exitCode\"] <= 255)\n                    and detail[\"signal\"] in (None, \"SIGTERM\", \"SIGKILL\", \"OTHER\"))\n        return candidate\n    def primary(code):"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 authenticate complete fixed population and registered caches before removal",
+      "before": "    def remove(file, deadline, count):\n        require(time.monotonic() < deadline)\n        item = file.lstat()\n        count[0] += 1\n        require(count[0] <= 32768)\n        if stat.S_ISDIR(item.st_mode) and not stat.S_ISLNK(item.st_mode):\n            with os.scandir(file) as entries:\n                names = [entry.name for entry in entries]\n            for name in names:\n                require(name not in (\".\", \"..\") and \"/\" not in name)\n                remove(file / name, deadline, count)\n            file.rmdir()\n        else:\n            file.unlink()\n",
+      "after": "    def inventory(deadline):\n        require(PLAN is not None)\n        rows = []\n        def add(file, directory, cap=None, cache=False):\n            require(time.monotonic() < deadline)\n            item = file.lstat()\n            mode = stat.S_IMODE(item.st_mode)\n            require(file.resolve(strict=True) == file and item.st_uid == os.geteuid() and not stat.S_ISLNK(item.st_mode))\n            if directory:\n                require(stat.S_ISDIR(item.st_mode) and mode in ((0o700, 0o755) if cache else (0o700,)))\n            else:\n                require(stat.S_ISREG(item.st_mode) and item.st_nlink == 1 and\n                        (mode & ~0o666 == 0 and mode & 0o600 == 0o600 if cache else mode == 0o600)\n                        and (cap is None or item.st_size <= cap))\n            require(len(rows) < 32768)\n            rows.append((file, directory, item.st_dev, item.st_ino, item.st_mode))\n            return item\n        def dynamic(file):\n            directory = stat.S_ISDIR(file.lstat().st_mode)\n            add(file, directory, cache=True)\n            if directory:\n                for child in file.iterdir():\n                    require(re.fullmatch(r\"[A-Za-z0-9._-]{1,255}\", child.name) is not None and child.name not in (\".\", \"..\"))\n                    dynamic(child)\n        fixed = {\"owner.json\": 16384, \"plan.json\": 65536, \"usage.json\": 16384, \"processes.json\": 16384,\n                 \"ready.json\": 16384, \"tracked-before.json\": 16384, \"control-state.json\": 1048576,\n                 \"phase-context.json\": 16384, \"phase-result.json\": 262144, \"phase-progress.json\": 16384,\n                 \"reader-context.json\": 16384, \"reader-progress.json\": 65536, \"reader-result.json\": 65536,\n                 \"reader-caches.json\": 16384}\n        for name in (\"owner.json\", \"usage.json\", \"processes.json\", \"tracked-before.json\", \"control-state.json\",\n                     \"phase-context.json\", \"phase-result.json\", \"phase-progress.json\", \"reader-context.json\",\n                     \"reader-progress.json\", \"reader-result.json\", \"reader-caches.json\"):\n            fixed[name + \".next\"] = fixed[name]\n        fixed.update({name: pin[\"bytes\"] for name, pin in PLAN[\"payloads\"].items()})\n        fixed.update({\"phase-primary-\" + str(index) + \".json\": 16384 for index in range(4)})\n        require({item.name for item in HERE.iterdir()} <= set(fixed) | {\"parts\", \"private\", \"public\"})\n        for file in HERE.iterdir():\n            if file.name in fixed:\n                add(file, False, fixed[file.name])\n        parts = HERE / \"parts\"\n        add(parts, True)\n        allowed = {entry[\"name\"]: entry for entry in PLAN[\"parts\"]}\n        require(len(allowed) == len(PLAN[\"parts\"]) and\n                all(re.fullmatch(r\"[0-9]{4}\\.b64\", name) and entry[\"bytes\"] <= 16384 for name, entry in allowed.items()))\n        names = {file.name for file in parts.iterdir()}\n        require(names <= set(allowed))\n        ready = (HERE / \"ready.json\").exists()\n        if ready:\n            value = parse(read(\"ready.json\", 16384))\n            require(set(value) == {\"format\", \"identity\", \"planSha256\", \"qualificationTree\"} and value[\"format\"] == 1\n                    and value[\"identity\"] == IDENTITY and value[\"planSha256\"] == PLAN_SHA256\n                    and re.fullmatch(r\"[0-9a-f]{40}\", value[\"qualificationTree\"]) and names == set(allowed))\n        else:\n            require(OUTCOME != \"success\")\n        for name in names:\n            file = parts / name\n            add(file, False, allowed[name][\"bytes\"])\n            if ready:\n                data = file.read_bytes()\n                require(len(data) == allowed[name][\"bytes\"] and sha(data) == allowed[name][\"sha256\"])\n        private = HERE / \"private\"\n        add(private, True)\n        names = {file.name for file in private.iterdir()}\n        require(names <= {\"admission\", \"reader\", \"b9\", \"debian\"})\n        registry = {}\n        if (HERE / \"reader-caches.json\").exists():\n            value = parse(read(\"reader-caches.json\", 16384))\n            require(set(value) == {\"format\", \"identity\", \"planSha256\", \"entries\"} and value[\"format\"] == 1\n                    and value[\"identity\"] == IDENTITY and value[\"planSha256\"] == PLAN_SHA256\n                    and type(value[\"entries\"]) is list and len(value[\"entries\"]) <= 2)\n            for entry in value[\"entries\"]:\n                require(type(entry) is dict and set(entry) == {\"name\", \"device\", \"inode\"}\n                        and type(entry[\"name\"]) is str and re.fullmatch(r\"cache-[A-Za-z0-9]{6}\", entry[\"name\"])\n                        and entry[\"name\"] not in registry and type(entry[\"device\"]) is int and entry[\"device\"] >= 0\n                        and type(entry[\"inode\"]) is int and entry[\"inode\"] > 0)\n                registry[entry[\"name\"]] = entry\n        for name in names:\n            directory = private / name\n            add(directory, True)\n            children = {file.name for file in directory.iterdir()}\n            if name == \"reader\":\n                require(children <= set(registry))\n                for child in children:\n                    cache = directory / child\n                    item = add(cache, True)\n                    require(item.st_dev == registry[child][\"device\"] and item.st_ino == registry[child][\"inode\"])\n                    require({file.name for file in cache.iterdir()} <= {\"gh\"})\n                    if (cache / \"gh\").exists() or (cache / \"gh\").is_symlink():\n                        require(stat.S_ISDIR((cache / \"gh\").lstat().st_mode))\n                        dynamic(cache / \"gh\")\n            else:\n                leaves = {\"admission\": {}, \"b9\": {\"input.zip\": 14346918}, \"debian\": {\"input.deb\": 294917192}}[name]\n                require(children <= set(leaves))\n                for child in children:\n                    add(directory / child, False, leaves[child])\n        public = HERE / \"public\"\n        item = public.lstat()\n        require(public.resolve(strict=True) == public and stat.S_ISDIR(item.st_mode)\n                and stat.S_IMODE(item.st_mode) == 0o700 and not list(public.iterdir()))\n        return [row for row in reversed(rows) if row[0].name not in (\"owner.json\", \"plan.json\")] + [\n            row for name in (\"plan.json\", \"owner.json\") for row in rows if row[0] == HERE / name]\n    def remove_known(rows, deadline):\n        for file, directory, device, inode, mode in rows:\n            require(time.monotonic() < deadline)\n            item = file.lstat()\n            require((item.st_dev, item.st_ino, item.st_mode) == (device, inode, mode))\n            if directory:\n                file.rmdir()\n            else:\n                require(item.st_nlink == 1)\n                file.unlink()\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 validated immutable phase FIRST and JF2 actual Actions outcome",
+      "before": "    for name in (\"control-state.json\", \"phase-primary.json\"):\n        if (HERE / name).exists():\n            value = parse(read(name, 1048576))\n            candidate = value.get(\"firstFailure\") if type(value) is dict else None\n            if candidate is not None and FIRST is None:\n                FIRST = failure(candidate)\n",
+      "after": "    for phase in PHASES[:4]:\n        candidate = phase_primary(phase)\n        if FIRST is None and candidate is not None:\n            FIRST = candidate\n    OUTCOME = os.environ.get(\"JOINT_OBSERVE_OUTCOME\")\n    require(OUTCOME in (\"success\", \"failure\", \"cancelled\", \"skipped\"))\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 recover FIRST before journal IO",
+      "before": "    AUTH = True\n    arm(D - 15)\n    # The initial owner is committed only after the empty process journal exists.\n    # Read it before optional controller state or any large payload verification.\n    journal = parse(read(\"processes.json\", 16384))\n",
+      "after": "    AUTH = True\n    arm(D - 15)\n    for phase in PHASES[:4]:\n        candidate = phase_primary(phase)\n        if FIRST is None and candidate is not None:\n            FIRST = candidate\n    journal = parse(read(\"processes.json\", 16384))\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 remove redundant primary scan after journal",
+      "before": "    for phase in PHASES[:4]:\n        candidate = phase_primary(phase)\n        if FIRST is None and candidate is not None:\n            FIRST = candidate\n    OUTCOME = os.environ.get(\"JOINT_OBSERVE_OUTCOME\")",
+      "after": "    OUTCOME = os.environ.get(\"JOINT_OBSERVE_OUTCOME\")"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 only authenticated plan authorizes parts",
+      "before": "    plan = parse(plan_data)\n    require(plan[\"format\"] == 1 and plan[\"freeze\"] == \"b1a8861c2222492248b2af79b82911daac9939be\"\n            and set(plan[\"payloads\"]) == {\"controller.py\", \"reader.mjs\", \"runtime.json\"})\n    for name, pin in plan[\"payloads\"].items():",
+      "after": "    plan = parse(plan_data)\n    require(plan[\"format\"] == 1 and plan[\"freeze\"] == \"b1a8861c2222492248b2af79b82911daac9939be\"\n            and set(plan[\"payloads\"]) == {\"controller.py\", \"reader.mjs\", \"runtime.json\"})\n    PLAN = plan\n    for name, pin in plan[\"payloads\"].items():"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF2 bind real outcome into verified preparation",
+      "before": "               \"firstFailure\": FIRST, \"sourceVerified\": False}",
+      "after": "               \"firstFailure\": FIRST, \"sourceVerified\": False, \"producerOutcome\": OUTCOME, \"terminalPass\": False}"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF2 retain terminal gate",
+      "before": "        SOURCE = context.get(\"sourceVerified\") is True",
+      "after": "        SOURCE = context.get(\"sourceVerified\") is True\n        TERMINAL = context.get(\"terminalPass\") is True"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 replace broad recursive namespace deletion",
+      "before": "            allowed = {\"owner.json\", \"plan.json\", \"usage.json\", \"processes.json\", \"ready.json\",\n                       \"controller.py\", \"reader.mjs\", \"runtime.json\", \"tracked-before.json\",\n                       \"control-state.json\", \"phase-context.json\", \"phase-result.json\", \"phase-progress.json\",\n                       \"phase-primary.json\", \"reader-context.json\", \"reader-progress.json\", \"reader-result.json\",\n                       \"parts\", \"private\", \"public\"}\n            allowed |= {name + \".next\" for name in allowed if name not in (\"parts\", \"private\", \"public\")}\n            require(all(item.name in allowed for item in HERE.iterdir()))\n            count = [0]\n            for item in list(HERE.iterdir()):\n                if item.name != \"public\":\n                    remove(item, D - 5, count)\n",
+      "after": "            remove_known(inventory(D - 5), D - 5)\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF2 final PASS requires terminal and observe success",
+      "before": "            if not CLEAN or not SOURCE or not PREPARED or FIRST is not None:",
+      "after": "            if not CLEAN or not SOURCE or not PREPARED or not TERMINAL or OUTCOME != \"success\" or FIRST is not None:"
+    },
+    {
+      "source": "controller",
+      "label": "primary reader envelope rejects nonfailure detail",
+      "before": "        check_reader_failure(value[\"readerFailure\"])\n    return value\n",
+      "after": "        detail = check_reader_failure(value[\"readerFailure\"])\n        need(detail[\"status\"] in (\"ASSERTION_REJECTED\", \"COMMAND_FAILED\", \"DEADLINE_EXCEEDED\", \"CLEANUP_FAILED\"),\n             \"STATE_REJECTED\")\n        code = detail[\"status\"] if detail[\"status\"] in (\"DEADLINE_EXCEEDED\", \"CLEANUP_FAILED\") else \"COMMAND_FAILED\"\n        need(value[\"firstFailure\"] == closed_failure(phase, \"READER\", code), \"STATE_REJECTED\")\n    return value\n"
+    },
+    {
+      "source": "controller",
+      "label": "cache cleanup admits only nominal flat gh log population",
+      "before": "    def dynamic(path):\n        item = path.lstat()\n        directory = stat.S_ISDIR(item.st_mode) and not stat.S_ISLNK(item.st_mode)\n        add(path, directory, cache=True)\n        if directory:\n            for child in path.iterdir():\n                need(re.fullmatch(r\"[A-Za-z0-9._-]{1,255}\", child.name) is not None\n                     and child.name not in (\".\", \"..\"), \"CLEANUP_FAILED\")\n                dynamic(child)\n",
+      "after": "    def logs(path):\n        add(path, True, cache=True)\n        children = list(path.iterdir())\n        need(len(children) <= 1, \"CLEANUP_FAILED\")\n        for child in children:\n            need(re.fullmatch(r\"run-log-[1-9][0-9]{0,19}-[0-9]{1,20}\\.zip\", child.name) is not None, \"CLEANUP_FAILED\")\n            add(child, False, cache=True)\n"
+    },
+    {
+      "source": "controller",
+      "label": "flat cache traversal call",
+      "before": "                dynamic(path / \"gh\")",
+      "after": "                logs(path / \"gh\")"
+    },
+    {
+      "source": "reader",
+      "label": "authenticate primary identity before any diagnostic commands",
+      "before": "function canonical(value) {",
+      "after": "const primaryIdentity = boundIdentity()\nfunction canonical(value) {"
+    },
+    {
+      "source": "reader",
+      "label": "primary write uses preauthenticated identity",
+      "before": "    const bound = boundIdentity()\n    const file = path.join(here, \"phase-primary-1.json\")",
+      "after": "    const bound = primaryIdentity\n    const file = path.join(here, \"phase-primary-1.json\")"
+    },
+    {
+      "source": "reader",
+      "label": "flat gh cache leaves no recursive cleanup",
+      "before": "    if (item.isDirectory()) {\n      const names = fs.readdirSync(file)\n      assert(names.every(name => root ? name === \"gh\" : /^[A-Za-z0-9._-]{1,255}$/.test(name) && ![\".\", \"..\"].includes(name)))\n      for (const name of names) visit(path.join(file, name))\n    }\n",
+      "after": "    if (item.isDirectory()) {\n      assert(root || file === path.join(directory, \"gh\"))\n      const names = fs.readdirSync(file)\n      assert(names.length <= 1 && names.every(name => root ? name === \"gh\" : /^run-log-[1-9][0-9]{0,19}-[0-9]{1,20}\\.zip$/.test(name)))\n      for (const name of names) {\n        const child = path.join(file, name)\n        const state = fs.lstatSync(child)\n        assert(root ? state.isDirectory() : state.isFile())\n        visit(child)\n      }\n    }\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "validate detailed FIRST agrees with closed reader code",
+      "before": "                    and detail[\"signal\"] in (None, \"SIGTERM\", \"SIGKILL\", \"OTHER\"))\n        return candidate\n",
+      "after": "                    and detail[\"signal\"] in (None, \"SIGTERM\", \"SIGKILL\", \"OTHER\"))\n            code = detail[\"status\"] if detail[\"status\"] in (\"DEADLINE_EXCEEDED\", \"CLEANUP_FAILED\") else \"COMMAND_FAILED\"\n            require(candidate == {\"phase\": phase, \"operation\": \"READER\", \"code\": code})\n        return candidate\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "finalizer admits flat gh cache population",
+      "before": "        def dynamic(file):\n            directory = stat.S_ISDIR(file.lstat().st_mode)\n            add(file, directory, cache=True)\n            if directory:\n                for child in file.iterdir():\n                    require(re.fullmatch(r\"[A-Za-z0-9._-]{1,255}\", child.name) is not None and child.name not in (\".\", \"..\"))\n                    dynamic(child)\n",
+      "after": "        def logs(file):\n            add(file, True, cache=True)\n            children = list(file.iterdir())\n            require(len(children) <= 1)\n            for child in children:\n                require(re.fullmatch(r\"run-log-[1-9][0-9]{0,19}-[0-9]{1,20}\\.zip\", child.name) is not None)\n                add(child, False, cache=True)\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "flat finalizer cache traversal call",
+      "before": "                        dynamic(cache / \"gh\")",
+      "after": "                        logs(cache / \"gh\")"
+    },
+    {
+      "source": "finalizer",
+      "label": "preserve exact owner and plan paths until last",
+      "before": "if row[0].name not in (\"owner.json\", \"plan.json\")",
+      "after": "if row[0] not in (HERE / \"owner.json\", HERE / \"plan.json\")"
+    },
+    {
+      "source": "finalizer",
+      "label": "authenticate population before D-minus15 but preserve independent termination reserve",
+      "before": "    if UTILS:\n        try:\n            arm(D - 5)\n            require(AUTH and PROCESSES is not None)\n",
+      "after": "    if UTILS:\n        population = None\n        try:\n            arm(D - 15)\n            require(AUTH)\n            population = inventory(D - 15)\n        except BaseException as error:\n            code = \"DEADLINE_EXCEEDED\" if isinstance(error, TimeoutError) else \"CLEANUP_FAILED\"\n            FIRST = FIRST or primary(code)\n            SECONDARY.append(code)\n        try:\n            arm(D - 5)\n            require(AUTH and PROCESSES is not None)\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "delete only preauthenticated exact population after terminating known groups",
+      "before": "            remove_known(inventory(D - 5), D - 5)\n",
+      "after": "            require(population is not None)\n            remove_known(population, D - 5)\n"
+    },
+    {
+      "source": "controller",
+      "label": "PASS reader projection requires no global or request FIRST",
+      "before": "                if index == 1:\n                    need(project_reader(row)[\"status\"] == \"PASS\", \"STATE_REJECTED\")\n",
+      "after": "                if index == 1:\n                    projected = project_reader(row)\n                    need(projected[\"status\"] == \"PASS\" and projected[\"firstFailure\"] is None\n                         and all(request[\"firstFailure\"] is None for request in projected[\"requests\"]), \"STATE_REJECTED\")\n"
+    },
+    {
+      "source": "controller",
+      "label": "PASS admission row and validated admission state agree",
+      "before": "        need(admitted is not None and admitted.get(\"status\") == \"PASS\" and admitted.get(\"sourceValidated\") is True\n",
+      "after": "        need(rows.get(PHASES[0], {}).get(\"result\") == admitted, \"STATE_REJECTED\")\n        need(admitted is not None and admitted.get(\"status\") == \"PASS\" and admitted.get(\"sourceValidated\") is True\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 explicit phase for resource first-cause records",
+      "before": "CURRENT = \"BOOTSTRAP\"\nPRIMARIES = {}",
+      "after": "CURRENT = \"BOOTSTRAP\"\nCURRENT_PHASE = None\nPRIMARIES = {}"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 resource context latches before implicit close",
+      "before": "def progress(phase, operation):\n    global CURRENT\n    need(phase in PHASES and operation in OPERATIONS, \"STATE_REJECTED\")\n    CURRENT = operation\n    write_owned(\"phase-progress.json\", {\"phase\": phase, \"operation\": operation})\n",
+      "after": "def progress(phase, operation):\n    global CURRENT, CURRENT_PHASE\n    need(phase in PHASES and operation in OPERATIONS, \"STATE_REJECTED\")\n    CURRENT, CURRENT_PHASE = operation, phase\n    write_owned(\"phase-progress.json\", {\"phase\": phase, \"operation\": operation})\n\ndef capture_resource_failure(error):\n    if CURRENT_PHASE in PHASES:\n        remember(closed_failure(CURRENT_PHASE, CURRENT, error_code(error)))\n\n@contextmanager\ndef preserving_close(resource):\n    first = None\n    try:\n        yield resource\n    except BaseException as error:\n        first = error\n        capture_resource_failure(error)\n    finally:\n        try:\n            resource.close()\n        except BaseException as error:\n            if first is None:\n                first = error\n                capture_resource_failure(error)\n    if first is not None:\n        raise first\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 HTTP rejection captured before error response close",
+      "before": "    except urllib.error.HTTPError as error:\n        if error.code == 302:\n            locations = error.headers.get_all(\"Location\", [])\n            error.close()\n            need(len(locations) == 1, \"HTTP_REDIRECT\")\n            return locations[0]\n        error.close()\n        raise Rejected(\"NETWORK_REJECTED\")\n",
+      "after": "    except urllib.error.HTTPError as error:\n        with preserving_close(error):\n            if error.code == 302:\n                locations = error.headers.get_all(\"Location\", [])\n                need(len(locations) == 1, \"HTTP_REDIRECT\")\n                return locations[0]\n            raise Rejected(\"NETWORK_REJECTED\")\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 response validation failure survives close",
+      "before": "    except BaseException:\n        response.close()\n        raise\n",
+      "after": "    except BaseException as error:\n        capture_resource_failure(error)\n        try:\n            response.close()\n        except BaseException:\n            pass\n        raise error\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 API body failures precede HTTP context close",
+      "before": "        with response:\n",
+      "after": "        with preserving_close(response):\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 acquisition failures precede file and HTTP closes",
+      "before": "        with response, file.open(\"xb\") as stream:\n",
+      "after": "        with preserving_close(response), preserving_close(file.open(\"xb\")) as stream:\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 acquisition rehash failures precede file close",
+      "before": "        second = hashlib.sha256()\n        total = 0\n        with file.open(\"rb\") as stream:\n",
+      "after": "        second = hashlib.sha256()\n        total = 0\n        with preserving_close(file.open(\"rb\")) as stream:\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 ZIP member context close keeps captured error",
+      "before": "            with archive.open(info, \"r\"):\n",
+      "after": "            with preserving_close(archive.open(info, \"r\")):\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 ZIP index failure survives archive close",
+      "before": "    except BaseException:\n        archive.close()\n        raise\n",
+      "after": "    except BaseException as error:\n        capture_resource_failure(error)\n        try:\n            archive.close()\n        except BaseException:\n            pass\n        raise error\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 selected member failure precedes close",
+      "before": "    with archive.open(info, \"r\") as stream:\n",
+      "after": "    with preserving_close(archive.open(info, \"r\")) as stream:\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF3 finalization may calculate accounting without persistence",
+      "before": "def settle_usage():\n",
+      "after": "def settle_usage(persist=True):\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF3 normal accounting persists exactly as before",
+      "before": "        need(value[\"bytes\"] <= 16777216, \"STATE_REJECTED\")\n        write_owned(\"usage.json\", value)\n    return value\n",
+      "after": "        need(value[\"bytes\"] <= 16777216, \"STATE_REJECTED\")\n        if persist:\n            write_owned(\"usage.json\", value)\n    return value\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF3 only finalizer accounting is read-only",
+      "before": "        metadata = settle_usage()\n",
+      "after": "        metadata = settle_usage(persist=False)\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 optionally reject partial primary without blocking authenticated state fallback",
+      "before": "def recover_primary(phase=None):\n    for item in (PHASES if phase is None else (phase,)):\n        record = primary_record(item)\n        if record is not None:\n            PRIMARIES[item] = record[\"firstFailure\"]\n        if item in PRIMARIES:\n            return PRIMARIES[item]\n    return None\n",
+      "after": "def recover_primary(phase=None, rejected=None):\n    first = None\n    for item in (PHASES if phase is None else (phase,)):\n        try:\n            record = primary_record(item)\n        except BaseException:\n            if rejected is None:\n                raise\n            rejected.append(item)\n            continue\n        if record is not None:\n            PRIMARIES[item] = record[\"firstFailure\"]\n        if first is None and item in PRIMARIES:\n            first = PRIMARIES[item]\n    return first\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 validate complete state before fallback; JF3 finalization reads only",
+      "before": "def prepare_finalization(context):\n    \"\"\"Called only by the independently clocked inline finalizer, before D-15.\"\"\"\n    deadline = context[\"verificationDeadline\"]\n    with absolute(deadline):\n        own(context[\"planSha256\"])\n        state = strict(read_owned(\"control-state.json\", 1048576))\n        exact(state, (\"format\", \"identity\", \"firstFailure\", \"phases\", \"admission\", \"status\", \"sourceBeforeSaved\"))\n        need(state[\"format\"] == 1 and state[\"identity\"] == ids() and state[\"status\"] in (\"PASS\", \"FAIL\", \"INCOMPLETE\")\n             and type(state[\"phases\"]) is list and len(state[\"phases\"]) <= 4, \"STATE_REJECTED\")\n        boolean(state[\"sourceBeforeSaved\"])\n        primary = recover_primary()\n        if primary is not None:\n            context[\"firstFailure\"] = primary\n        if state[\"firstFailure\"] is not None:\n            saved = check_failure(state[\"firstFailure\"])\n            context[\"firstFailure\"] = context[\"firstFailure\"] or saved\n        rows = {}\n        for index, row in enumerate(state[\"phases\"]):\n            exact(row, (\"phase\", \"status\", \"firstFailure\", \"privateCleanupVerified\", \"childTerminationVerified\",\n                        \"durationMs\", \"result\", \"reader\"))\n            need(row[\"phase\"] == PHASES[index] and row[\"status\"] in (\"PASS\", \"FAIL\"), \"STATE_REJECTED\")\n            if row[\"firstFailure\"] is not None:\n                need(check_failure(row[\"firstFailure\"])[\"phase\"] == row[\"phase\"], \"STATE_REJECTED\")\n            boolean(row[\"privateCleanupVerified\"])\n            boolean(row[\"childTerminationVerified\"])\n            integer(row[\"durationMs\"])\n            if row[\"status\"] == \"PASS\":\n                need(row[\"firstFailure\"] is None and row[\"privateCleanupVerified\"]\n                     and row[\"childTerminationVerified\"], \"STATE_REJECTED\")\n                if index == 1:\n                    projected = project_reader(row)\n                    need(projected[\"status\"] == \"PASS\" and projected[\"firstFailure\"] is None\n                         and all(request[\"firstFailure\"] is None for request in projected[\"requests\"]), \"STATE_REJECTED\")\n                elif index == 2:\n                    check_b9(row[\"result\"])\n                elif index == 3:\n                    check_debian(row[\"result\"])\n            rows[row[\"phase\"]] = row\n        before = strict(read_owned(\"tracked-before.json\", 16384))\n        after = tracked(deadline)\n        need(after == before, \"TRACKED_REJECTED\")\n        context[\"sourceVerified\"] = True\n        for pin in [R[\"central\"], R[\"companion\"], R[\"agents\"], *R[\"sourcePins\"]]:\n            source_pin(pin, deadline)\n        admitted = state[\"admission\"]\n        exact(admitted, (\"format\", \"status\", \"identity\", \"authorityFreeze\", \"authorityTree\",\n                         \"historicalProduct\", \"historicalProductTree\", \"sourceValidated\",\n                         \"historicalFailuresUnchanged\", \"newQualificationDeclared\"))\n        exact(admitted[\"identity\"], (\"run\", \"attempt\", \"qualification\", \"job\", \"tree\"))\n        integer(admitted[\"identity\"][\"job\"], 9007199254740991)\n        need(admitted[\"identity\"][\"run\"] == ids()[\"run\"] and admitted[\"identity\"][\"attempt\"] == ids()[\"attempt\"]\n             and admitted[\"format\"] == 1 and admitted[\"authorityFreeze\"] == R[\"freeze\"]\n             and admitted[\"authorityTree\"] == R[\"freezeTree\"] and admitted[\"historicalProduct\"] == R[\"product\"]\n             and admitted[\"historicalProductTree\"] == R[\"productTree\"]\n             and admitted[\"historicalFailuresUnchanged\"] is True and admitted[\"newQualificationDeclared\"] is False,\n             \"SCHEMA_REJECTED\")\n        need(rows.get(PHASES[0], {}).get(\"result\") == admitted, \"STATE_REJECTED\")\n        need(admitted is not None and admitted.get(\"status\") == \"PASS\" and admitted.get(\"sourceValidated\") is True\n             and admitted.get(\"identity\", {}).get(\"qualification\") == ids()[\"qualification\"]\n             and admitted[\"identity\"].get(\"tree\") == after[\"tree\"], \"ADMISSION_REJECTED\")\n        metadata = settle_usage(persist=False)\n        summaries = []\n        for phase in PHASES:\n            row = rows.get(phase)\n            summaries.append({\"phase\": phase, \"status\": row[\"status\"] if row else \"NOT_REACHED\",\n                              \"firstFailure\": row[\"firstFailure\"] if row else None,\n                              \"privateCleanupVerified\": row[\"privateCleanupVerified\"] if row else None,\n                              \"childTerminationVerified\": row[\"childTerminationVerified\"] if row else None,\n                              \"durationMs\": row[\"durationMs\"] if row else 0})\n        terminal = state[\"status\"] == \"PASS\" and state[\"sourceBeforeSaved\"] is True and state[\"firstFailure\"] is None\n        valid_rows = len(rows) == 4 and all(row[\"status\"] == \"PASS\" and row[\"firstFailure\"] is None\n                         and row[\"privateCleanupVerified\"] and row[\"childTerminationVerified\"] for row in rows.values())\n        need(state[\"status\"] != \"PASS\" or terminal and valid_rows, \"STATE_REJECTED\")\n        need(context[\"producerOutcome\"] in (\"success\", \"failure\", \"cancelled\", \"skipped\"), \"STATE_REJECTED\")\n        all_passed = terminal and valid_rows and context[\"firstFailure\"] is None and context[\"producerOutcome\"] == \"success\"\n        context[\"terminalPass\"] = all_passed\n        files = {\n            \"diagnostic-summary.json\": {\"format\": 1, \"status\": \"PASS\" if all_passed else \"FAIL\",\n                \"identity\": admitted[\"identity\"], \"authorityFreeze\": R[\"freeze\"], \"authorityTree\": R[\"freezeTree\"],\n                \"historicalProduct\": R[\"product\"], \"historicalProductTree\": R[\"productTree\"],\n                \"phases\": summaries, \"firstFailure\": context[\"firstFailure\"], \"sourceVerified\": True,\n                \"cleanupVerified\": False, \"deadlineVerified\": False,\n                \"metadataCalls\": metadata[\"calls\"], \"metadataBytes\": metadata[\"bytes\"],\n                \"testsRerun\": False, \"assetsExecuted\": False, \"productChanges\": False, \"originalFailuresChanged\": False,\n                \"newQualificationDeclared\": False},\n            \"canonical-reader-substeps.json\": project_reader(rows.get(PHASES[1])),\n            \"b9-failure-classification.json\": public_observation(PHASES[2], rows.get(PHASES[2]), check_b9),\n            \"debian-entry-observation.json\": public_observation(PHASES[3], rows.get(PHASES[3]), check_debian),\n        }\n        for name, value in files.items():\n            need(len(encoded(value)) <= R[\"public\"][\"perFileLimits\"][name], \"SCHEMA_REJECTED\")\n        bounded(deadline)\n        return files\n\ndef entry():\n    try:\n        need(len(sys.argv) in (3, 4), \"STATE_REJECTED\")\n        if sys.argv[1] == \"run\" and len(sys.argv) == 3:\n            return run_main(sys.argv[2])\n        if sys.argv[1] == \"child\" and len(sys.argv) == 4 and sys.argv[2] in PHASES:\n            return worker(sys.argv[3], sys.argv[2])\n        raise Rejected(\"STATE_REJECTED\")\n    except BaseException:\n        # No raw traceback, message, command stream or environment is exposed.\n        return 1\n",
+      "after": "def prepare_finalization(context):\n    \"\"\"Called only by the independently clocked inline finalizer, before D-15.\"\"\"\n    deadline = context[\"verificationDeadline\"]\n    with absolute(deadline):\n        own(context[\"planSha256\"])\n        state = strict(read_owned(\"control-state.json\", 1048576))\n        exact(state, (\"format\", \"identity\", \"firstFailure\", \"phases\", \"admission\", \"status\", \"sourceBeforeSaved\"))\n        need(state[\"format\"] == 1 and state[\"identity\"] == ids() and state[\"status\"] in (\"PASS\", \"FAIL\", \"INCOMPLETE\")\n             and type(state[\"phases\"]) is list and len(state[\"phases\"]) <= 4, \"STATE_REJECTED\")\n        boolean(state[\"sourceBeforeSaved\"])\n        saved = check_failure(state[\"firstFailure\"]) if state[\"firstFailure\"] is not None else None\n        if saved is not None:\n            need(saved[\"phase\"] in PHASES and PHASES.index(saved[\"phase\"]) <= len(state[\"phases\"]), \"STATE_REJECTED\")\n        rows = {}\n        for index, row in enumerate(state[\"phases\"]):\n            exact(row, (\"phase\", \"status\", \"firstFailure\", \"privateCleanupVerified\", \"childTerminationVerified\",\n                        \"durationMs\", \"result\", \"reader\"))\n            need(row[\"phase\"] == PHASES[index] and row[\"status\"] in (\"PASS\", \"FAIL\"), \"STATE_REJECTED\")\n            if row[\"firstFailure\"] is not None:\n                need(check_failure(row[\"firstFailure\"])[\"phase\"] == row[\"phase\"], \"STATE_REJECTED\")\n            boolean(row[\"privateCleanupVerified\"])\n            boolean(row[\"childTerminationVerified\"])\n            integer(row[\"durationMs\"])\n            if index == 1:\n                need(row[\"result\"] is None, \"STATE_REJECTED\")\n                if row[\"reader\"] is not None:\n                    project_reader(row)\n            else:\n                need(row[\"reader\"] is None, \"STATE_REJECTED\")\n                if row[\"result\"] is not None:\n                    if index == 2:\n                        check_b9(row[\"result\"])\n                    elif index == 3:\n                        check_debian(row[\"result\"])\n            if row[\"status\"] == \"PASS\":\n                need(row[\"firstFailure\"] is None and row[\"privateCleanupVerified\"]\n                     and row[\"childTerminationVerified\"], \"STATE_REJECTED\")\n                if index == 1:\n                    projected = project_reader(row)\n                    need(projected[\"status\"] == \"PASS\" and projected[\"firstFailure\"] is None\n                         and all(request[\"firstFailure\"] is None for request in projected[\"requests\"]), \"STATE_REJECTED\")\n                elif index in (2, 3):\n                    need(row[\"result\"] is not None, \"STATE_REJECTED\")\n            rows[row[\"phase\"]] = row\n        admitted = state[\"admission\"]\n        if admitted is not None:\n            exact(admitted, (\"format\", \"status\", \"identity\", \"authorityFreeze\", \"authorityTree\",\n                             \"historicalProduct\", \"historicalProductTree\", \"sourceValidated\",\n                             \"historicalFailuresUnchanged\", \"newQualificationDeclared\"))\n            exact(admitted[\"identity\"], (\"run\", \"attempt\", \"qualification\", \"job\", \"tree\"))\n            integer(admitted[\"identity\"][\"job\"], 9007199254740991)\n            need(admitted[\"identity\"][\"run\"] == ids()[\"run\"] and admitted[\"identity\"][\"attempt\"] == ids()[\"attempt\"]\n                 and admitted[\"identity\"][\"qualification\"] == ids()[\"qualification\"]\n                 and re.fullmatch(r\"[0-9a-f]{40}\", admitted[\"identity\"][\"tree\"])\n                 and admitted[\"format\"] == 1 and admitted[\"status\"] == \"PASS\" and admitted[\"sourceValidated\"] is True\n                 and admitted[\"authorityFreeze\"] == R[\"freeze\"] and admitted[\"authorityTree\"] == R[\"freezeTree\"]\n                 and admitted[\"historicalProduct\"] == R[\"product\"] and admitted[\"historicalProductTree\"] == R[\"productTree\"]\n                 and admitted[\"historicalFailuresUnchanged\"] is True and admitted[\"newQualificationDeclared\"] is False,\n                 \"SCHEMA_REJECTED\")\n            need(state[\"sourceBeforeSaved\"] and rows.get(PHASES[0], {}).get(\"result\") == admitted, \"STATE_REJECTED\")\n        else:\n            need(not state[\"sourceBeforeSaved\"] and rows.get(PHASES[0], {}).get(\"result\") is None\n                 and rows.get(PHASES[0], {}).get(\"status\") != \"PASS\", \"STATE_REJECTED\")\n        rejected = []\n        immutable = recover_primary(rejected=rejected)\n        candidates = [item for item in (immutable, context[\"firstFailure\"], saved) if item is not None]\n        if candidates:\n            context[\"firstFailure\"] = min(candidates, key=lambda item: PHASES.index(check_failure(item)[\"phase\"]))\n        context[\"primaryRejected\"] = context[\"primaryRejected\"] or bool(rejected)\n        before = strict(read_owned(\"tracked-before.json\", 16384))\n        after = tracked(deadline)\n        need(after == before, \"TRACKED_REJECTED\")\n        context[\"sourceVerified\"] = True\n        for pin in [R[\"central\"], R[\"companion\"], R[\"agents\"], *R[\"sourcePins\"]]:\n            source_pin(pin, deadline)\n        need(admitted is not None and admitted[\"identity\"][\"tree\"] == after[\"tree\"], \"ADMISSION_REJECTED\")\n        metadata = settle_usage(persist=False)\n        summaries = []\n        for phase in PHASES:\n            row = rows.get(phase)\n            summaries.append({\"phase\": phase, \"status\": row[\"status\"] if row else \"NOT_REACHED\",\n                              \"firstFailure\": row[\"firstFailure\"] if row else None,\n                              \"privateCleanupVerified\": row[\"privateCleanupVerified\"] if row else None,\n                              \"childTerminationVerified\": row[\"childTerminationVerified\"] if row else None,\n                              \"durationMs\": row[\"durationMs\"] if row else 0})\n        terminal = state[\"status\"] == \"PASS\" and state[\"sourceBeforeSaved\"] is True and state[\"firstFailure\"] is None\n        valid_rows = len(rows) == 4 and all(row[\"status\"] == \"PASS\" and row[\"firstFailure\"] is None\n                         and row[\"privateCleanupVerified\"] and row[\"childTerminationVerified\"] for row in rows.values())\n        need(state[\"status\"] != \"PASS\" or terminal and valid_rows, \"STATE_REJECTED\")\n        need(context[\"producerOutcome\"] in (\"success\", \"failure\", \"cancelled\", \"skipped\"), \"STATE_REJECTED\")\n        all_passed = (terminal and valid_rows and context[\"firstFailure\"] is None and not context[\"primaryRejected\"]\n                      and context[\"producerOutcome\"] == \"success\")\n        context[\"terminalPass\"] = all_passed\n        files = {\n            \"diagnostic-summary.json\": {\"format\": 1, \"status\": \"PASS\" if all_passed else \"FAIL\",\n                \"identity\": admitted[\"identity\"], \"authorityFreeze\": R[\"freeze\"], \"authorityTree\": R[\"freezeTree\"],\n                \"historicalProduct\": R[\"product\"], \"historicalProductTree\": R[\"productTree\"],\n                \"phases\": summaries, \"firstFailure\": context[\"firstFailure\"], \"sourceVerified\": True,\n                \"cleanupVerified\": False, \"deadlineVerified\": False,\n                \"metadataCalls\": metadata[\"calls\"], \"metadataBytes\": metadata[\"bytes\"],\n                \"testsRerun\": False, \"assetsExecuted\": False, \"productChanges\": False, \"originalFailuresChanged\": False,\n                \"newQualificationDeclared\": False},\n            \"canonical-reader-substeps.json\": project_reader(rows.get(PHASES[1])),\n            \"b9-failure-classification.json\": public_observation(PHASES[2], rows.get(PHASES[2]), check_b9),\n            \"debian-entry-observation.json\": public_observation(PHASES[3], rows.get(PHASES[3]), check_debian),\n        }\n        for name, value in files.items():\n            need(len(encoded(value)) <= R[\"public\"][\"perFileLimits\"][name], \"SCHEMA_REJECTED\")\n        bounded(deadline)\n        return files\n\ndef entry():\n    try:\n        need(len(sys.argv) in (3, 4), \"STATE_REJECTED\")\n        if sys.argv[1] == \"run\" and len(sys.argv) == 3:\n            return run_main(sys.argv[2])\n        if sys.argv[1] == \"child\" and len(sys.argv) == 4 and sys.argv[2] in PHASES:\n            return worker(sys.argv[3], sys.argv[2])\n        raise Rejected(\"STATE_REJECTED\")\n    except BaseException:\n        # No raw traceback, message, command stream or environment is exposed.\n        return 1\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 rejected partial primary is tracked separately from accepted FIRST",
+      "before": "TERMINAL = False\nSECONDARY = []",
+      "after": "TERMINAL = False\nPRIMARY_REJECTED = False\nPOPULATION = None\nPOPULATION_ATTEMPTED = False\nSECONDARY = []"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 authenticate population and stop known groups before slow preparation",
+      "before": "    def remove_known(rows, deadline):\n",
+      "after": "    def snapshot_population():\n        global POPULATION_ATTEMPTED\n        POPULATION_ATTEMPTED = True\n        arm(D - 15)\n        require(AUTH and PROCESSES is not None)\n        for entry in PROCESSES:\n            stop(entry, min(D - 15, time.monotonic() + 2))\n        return inventory(D - 15)\n    def remove_known(rows, deadline):\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 a rejected partial primary cannot block later independent authorities",
+      "before": "    for phase in PHASES[:4]:\n        candidate = phase_primary(phase)\n        if FIRST is None and candidate is not None:\n            FIRST = candidate\n",
+      "after": "    for phase in PHASES[:4]:\n        try:\n            candidate = phase_primary(phase)\n            if FIRST is None and candidate is not None:\n                FIRST = candidate\n        except BaseException as error:\n            PRIMARY_REJECTED = True\n            SECONDARY.append(\"STATE_REJECTED\")\n            if isinstance(error, TimeoutError):\n                raise\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 snapshot is retained across prepare failure or expiration",
+      "before": "    require(time.monotonic() < D - 15)\n    specification = importlib.util.spec_from_file_location(\"frozen_joint_controller\", HERE / \"controller.py\")\n",
+      "after": "    POPULATION = snapshot_population()\n    require(time.monotonic() < D - 15)\n    specification = importlib.util.spec_from_file_location(\"frozen_joint_controller\", HERE / \"controller.py\")\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 state fallback receives rejection flag without accepting partial bytes",
+      "before": "               \"firstFailure\": FIRST, \"sourceVerified\": False, \"producerOutcome\": OUTCOME, \"terminalPass\": False}\n",
+      "after": "               \"firstFailure\": FIRST, \"sourceVerified\": False, \"producerOutcome\": OUTCOME, \"terminalPass\": False,\n               \"primaryRejected\": PRIMARY_REJECTED}\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF1 earliest fully validated cause precedes synthesized failure",
+      "before": "        if FIRST is None and context.get(\"firstFailure\") is not None:\n            FIRST = failure(context[\"firstFailure\"])\n        SOURCE = context.get(\"sourceVerified\") is True\n        TERMINAL = context.get(\"terminalPass\") is True\n",
+      "after": "        if context.get(\"firstFailure\") is not None:\n            FIRST = failure(context[\"firstFailure\"])\n        PRIMARY_REJECTED = context.get(\"primaryRejected\") is True\n        if PRIMARY_REJECTED and FIRST is None:\n            FIRST = primary(\"STATE_REJECTED\")\n        SOURCE = context.get(\"sourceVerified\") is True\n        TERMINAL = context.get(\"terminalPass\") is True\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 partial materialization retains an independent bounded snapshot opportunity",
+      "before": "    if UTILS:\n        population = None\n        try:\n            arm(D - 15)\n            require(AUTH)\n            population = inventory(D - 15)\n        except BaseException as error:\n            code = \"DEADLINE_EXCEEDED\" if isinstance(error, TimeoutError) else \"CLEANUP_FAILED\"\n            FIRST = FIRST or primary(code)\n            SECONDARY.append(code)\n",
+      "after": "    if UTILS:\n        if not POPULATION_ATTEMPTED:\n            try:\n                POPULATION = snapshot_population()\n            except BaseException as error:\n                code = \"DEADLINE_EXCEEDED\" if isinstance(error, TimeoutError) else \"CLEANUP_FAILED\"\n                FIRST = FIRST or primary(code)\n                SECONDARY.append(code)\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 termination is independent and deletion requires prior authenticated snapshot",
+      "before": "            require(population is not None)\n            remove_known(population, D - 5)\n",
+      "after": "            require(POPULATION is not None)\n            remove_known(POPULATION, D - 5)\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "Bind finalizer to exact V2 three-payload plan",
+      "before": "PLAN_SHA256 = \"024230c2b07f4d2a837bdc8e16b03f0681afa6e454ad5b7b3016b31b93025b66\"",
+      "after": "PLAN_SHA256 = \"4d8fc741a2594c634a23305c512f4ad2726d9e4a3af8f1810c4f8214c05fb0b8\""
+    },
+    {
+      "source": "controller",
+      "label": "JF1 tracked hashing keeps read failure before file close",
+      "before": "            count = 0\n            with file.open(\"rb\") as stream:\n",
+      "after": "            count = 0\n            with preserving_close(file.open(\"rb\")) as stream:\n"
+    },
+    {
+      "source": "controller",
+      "label": "JF1 raw AR parser keeps captured rejection before file close",
+      "before": "    unsupported = False\n    with file.open(\"rb\") as stream:\n",
+      "after": "    unsupported = False\n    with preserving_close(file.open(\"rb\")) as stream:\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "Bind exact final plan after the two remaining read-close retargets",
+      "before": "PLAN_SHA256 = \"4d8fc741a2594c634a23305c512f4ad2726d9e4a3af8f1810c4f8214c05fb0b8\"",
+      "after": "PLAN_SHA256 = \"0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438\""
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 snapshot includes retained namespace ancestor identity",
+      "before": "        fixed = {\"owner.json\": 16384, \"plan.json\": 65536,",
+      "after": "        add(HERE, True)\n        fixed = {\"owner.json\": 16384, \"plan.json\": 65536,"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 retained public directory identity belongs to snapshot",
+      "before": "        public = HERE / \"public\"\n        item = public.lstat()\n        require(public.resolve(strict=True) == public and stat.S_ISDIR(item.st_mode)\n                and stat.S_IMODE(item.st_mode) == 0o700 and not list(public.iterdir()))\n",
+      "after": "        public = HERE / \"public\"\n        add(public, True)\n        require(not list(public.iterdir()))\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 revalidate realpath and residual before deleting ownership authority",
+      "before": "            require((item.st_dev, item.st_ino, item.st_mode) == (device, inode, mode))\n            if directory:\n",
+      "after": "            require(file.resolve(strict=True) == file and (item.st_dev, item.st_ino, item.st_mode) == (device, inode, mode))\n            if file in (HERE, HERE / \"public\"):\n                continue\n            if file in (HERE / \"plan.json\", HERE / \"owner.json\"):\n                require({entry.name for entry in HERE.iterdir()} == ({\"public\", \"owner.json\", \"plan.json\"}\n                        if file.name == \"plan.json\" else {\"public\", \"owner.json\"}) and not list((HERE / \"public\").iterdir()))\n            if directory:\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 complete snapshot revalidated while groups remain terminated",
+      "before": "            require(POPULATION is not None)\n            remove_known(POPULATION, D - 5)\n",
+      "after": "            require(POPULATION is not None and inventory(D - 5) == POPULATION)\n            remove_known(POPULATION, D - 5)\n"
+    },
+    {
+      "source": "finalizer",
+      "label": "JF3 retained public identity rechecked immediately before each authority leaf",
+      "before": "        return [row for row in reversed(rows) if row[0] not in (HERE / \"owner.json\", HERE / \"plan.json\")] + [\n            row for name in (\"plan.json\", \"owner.json\") for row in rows if row[0] == HERE / name]\n",
+      "after": "        return [row for row in reversed(rows) if row[0] not in (HERE / \"owner.json\", HERE / \"plan.json\", HERE / \"public\")] + [\n            row for name in (\"public\", \"plan.json\", \"public\", \"owner.json\") for row in rows if row[0] == HERE / name]\n"
+    }
+  ],
+  "configPreserved": {
+    "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+    "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+    "bytes": 20408,
+    "mode": "100644"
+  },
+  "lexicalProof": {
+    "blob": "bfc437d0eba57f4bd0d1577f7bcdb4d653ac63ea",
+    "sha256": "b419c53497a27d97b96f9db5ae9a3ac43bacb91d0ba4d140478e4cb3af412a27",
+    "bytes": 265309,
+    "mode": "100644"
+  }
+}

@@ -476,6 +476,11 @@
       "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "bytes": 16665,
+      "sha256": "dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-omni-current-locators.json",
       "bytes": 4925,
       "sha256": "bfdc8303132e0808e718b1589f1becca304325a567d28fa1333d8a1f04d6fda4"
@@ -626,9 +631,69 @@
       "sha256": "e7de4bd23ba939bafd79033546a40fad56bb820d546324a59639c425056b49f5"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/inverse-triage-backend-v4-tracked-file-mode-v2.json",
+      "bytes": 121715,
+      "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-controller-v1.py",
       "bytes": 89540,
       "sha256": "607bd06fb7c1a1aa2a9da8ff7bf75501bb1c2527943161e3c7508297f8d2d4f2"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-controller-v2.py",
+      "bytes": 100713,
+      "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-finalizer-v2-readable.py",
+      "bytes": 26274,
+      "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-finalizer-v2-transported.py",
+      "bytes": 16909,
+      "sha256": "8e994d5d3a071a1692af5e79b51bd8c6ab7931403ca8e20e2be4527eae4d0fcf"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-plan-v2.json",
+      "bytes": 3387,
+      "sha256": "0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-reader-v2.mjs",
+      "bytes": 23257,
+      "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-runtime-v2.json",
+      "bytes": 20408,
+      "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-lexical-proof.json",
+      "bytes": 265309,
+      "sha256": "b419c53497a27d97b96f9db5ae9a3ac43bacb91d0ba4d140478e4cb3af412a27"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-source-inverses.json",
+      "bytes": 97385,
+      "sha256": "a3a73f5afda7a81b2fe898d07ab763eb3c195dc6cdd2358a03e821dce86da05f"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-source-manifest.json",
+      "bytes": 46754,
+      "sha256": "95907e0dad807726470c64fe395703a8b1dae15a1bc55df47e3c02a273dd2d45"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-v2-workflow-inverse.json",
+      "bytes": 655090,
+      "sha256": "e5df90b3fea137758120223ba3d5b7af388f747c7935fe2388a0468b6e6062bc"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-diagnostic-workflow-v2.yml",
+      "bytes": 335199,
+      "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/joint-finalizer-v1.py",
@@ -1181,6 +1246,26 @@
       "sha256": "6d7c7be68262e16fb6e509f729d133ab21093fc89c78e50828ea68a0a489f694"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-genesis-freeze-root.json",
+      "bytes": 20696,
+      "sha256": "e190857578f6353f7bd9cdd440c9d5c536a8cd28a2954c407215b09deb70c305"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-incoming-genesis-project-selection-freeze.json",
+      "bytes": 69566,
+      "sha256": "f8c88d9a6e8ec201f45d72a495536e5a4ccb72b4894b02c73ebac4e8046c3ba0"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-diagnostic-v2-source-independent.json",
+      "bytes": 71672,
+      "sha256": "e3c4dea1b4d22f6ba7ef292c5bcd645f35aea424c8e40aeb336f95379b4a4d02"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-diagnostic-v2-source-root.json",
+      "bytes": 20318,
+      "sha256": "b53d9616b7b6d9f6b9831393b8a8fc0674005da08a1d0a1eb07ae46f8ed18a65"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-joint-operational-predecessor-diagnostic-freeze-independent.json",
       "bytes": 15836,
       "sha256": "4f8803fe37330bff29819a8bb4004413d4da7fb608e6644a47ae78d3d300c076"
@@ -1417,8 +1502,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 92090,
-      "sha256": "aa37d09ecd547c0f634ac647436b029caa53077f946941e81a4787f2fdecb632"
+      "bytes": 98916,
+      "sha256": "13250f5c700f86c3852d76701732f1dc794bfbafd968bdfed8446e44dc91d903"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",
@@ -1824,6 +1909,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-ts5097-source-root-review.json",
       "sha256": "da6fb72693459ad881dcac3bccc4881a608a1df0c7cdcd5024892bbfb47d7ec3",
       "bytes": 2432
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/triage-backend-v4-tracked-file-mode-v2.json",
+      "bytes": 107412,
+      "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/triage-backend-v4-tracked-file-mode.json",

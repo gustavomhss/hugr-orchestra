@@ -1273,7 +1273,7 @@
         "bytes": 21217,
         "sha256": "32a320fd01bf7b5db0462ee45a0176880813b32cda6083470e6e232f02e21174"
       },
-      "sourceAuthored": false,
+      "sourceAuthored": true,
       "refCreated": false,
       "runCreated": false,
       "workflowPath": ".github/workflows/modular-b10-observe.yml",
@@ -1284,7 +1284,9 @@
       "fullB10Qualification": "NOT_QUALIFIED",
       "historicalRunStillFailed": true,
       "historicalOperandsRecovered": false,
-      "sourceCauseEstablished": false
+      "sourceCauseEstablished": false,
+      "authorshipStatus": "RESTRICTED_DRAFT_REPORTED_COMPLETE_SOURCE_PACKET_NOT_YET_SUBMITTED",
+      "completeSourceReviewed": false
     }
   },
   "specialistNavigation": {
@@ -1596,6 +1598,117 @@
       ],
       "runtimeExecuted": false,
       "refCreated": false
+    },
+    "followupSourceV2": {
+      "status": "SOURCE_APPROVED_NOT_RUN",
+      "qualification": "7c560cc8519c2029c4b5810b9966bd40400a9e25",
+      "tree": "7864f7943702aeeadda8ba15cf88c2cf106573ab",
+      "parent": "b1a8861c2222492248b2af79b82911daac9939be",
+      "workflow": {
+        "blob": "9a8e98151758ca79a7af335cf8113eff6802b447",
+        "sha256": "b972cdc2dbdd4f75e64de41b8d053984145316e6386991fbff6ac8239fa97b07",
+        "bytes": 335199,
+        "mode": "100644"
+      },
+      "manifest": {
+        "file": "joint-diagnostic-v2-source-manifest.json",
+        "blob": "14b087da44bb2b83319936dca89cd82ee42ad568",
+        "bytes": 46754,
+        "sha256": "95907e0dad807726470c64fe395703a8b1dae15a1bc55df47e3c02a273dd2d45"
+      },
+      "inverse": {
+        "file": "joint-diagnostic-v2-source-inverses.json",
+        "blob": "01ff746685482b8d5f1dd9534a41c2fa757ef3b0",
+        "bytes": 97385,
+        "sha256": "a3a73f5afda7a81b2fe898d07ab763eb3c195dc6cdd2358a03e821dce86da05f"
+      },
+      "workflowInverse": {
+        "file": "joint-diagnostic-v2-workflow-inverse.json",
+        "blob": "5402b3f17ed96f45cf82ee0fcaba6bd051264962",
+        "bytes": 655090,
+        "sha256": "e5df90b3fea137758120223ba3d5b7af388f747c7935fe2388a0468b6e6062bc"
+      },
+      "lexicalProof": {
+        "file": "joint-diagnostic-v2-lexical-proof.json",
+        "blob": "bfc437d0eba57f4bd0d1577f7bcdb4d653ac63ea",
+        "bytes": 265309,
+        "sha256": "b419c53497a27d97b96f9db5ae9a3ac43bacb91d0ba4d140478e4cb3af412a27"
+      },
+      "rootReview": {
+        "file": "review-joint-diagnostic-v2-source-root.json",
+        "blob": "be9e03f9a6ea9f6088691d3cc3af2fc5b6d16a73",
+        "bytes": 20318,
+        "sha256": "b53d9616b7b6d9f6b9831393b8a8fc0674005da08a1d0a1eb07ae46f8ed18a65"
+      },
+      "independentReview": {
+        "file": "review-joint-diagnostic-v2-source-independent.json",
+        "blob": "abfea235db70fbcb8c2be7c5247facb50b0dcc9d",
+        "bytes": 71672,
+        "sha256": "e3c4dea1b4d22f6ba7ef292c5bcd645f35aea424c8e40aeb336f95379b4a4d02",
+        "passedChecks": 60,
+        "openFindings": 0
+      },
+      "originalFindingsClosed": [
+        "JF1",
+        "JF2",
+        "JF3"
+      ],
+      "payloads": {
+        "controller.py": {
+          "blob": "53fb881ee8fb5fc3eb55886441dad8c383bf36c2",
+          "sha256": "b3a77f1fd0849d4af919a7757bf9677e689b09ff7d56c915005a2b5f888f9c1d",
+          "bytes": 100713,
+          "mode": "100644"
+        },
+        "reader.mjs": {
+          "blob": "6c7d6f72b5c72230fae4087b2789ed5f272f4f47",
+          "sha256": "e0439c9f375e635c15de9af849af6dc68b4ce16a6324fed8b2929bee8e5a48a5",
+          "bytes": 23257,
+          "mode": "100644"
+        },
+        "runtime.json": {
+          "blob": "d683b33450a75e8a641c1a751171b4f213265b19",
+          "sha256": "4e1678ef369684a2fa6b0e083894322a55f0754c009bfa667165b508adbb7a39",
+          "bytes": 20408,
+          "mode": "100644"
+        }
+      },
+      "plan": {
+        "blob": "0b36b10e9cf08ce5e4c1881ee45ceec190360473",
+        "sha256": "0a0f635a3a3431bcf537c5c9f8d98fc4882fad40af842538a0926c9aeeabf438",
+        "bytes": 3387,
+        "mode": "100644"
+      },
+      "finalizer": {
+        "readable": {
+          "blob": "b2e46d4198b727688f9cc523470a84e4894cca0f",
+          "sha256": "8dd30f40e985188ec3c1a5573cddc758e6e6e3a8c1cedd8084b634e09e196353",
+          "bytes": 26274,
+          "mode": "100644"
+        },
+        "transported": {
+          "blob": "dc5c1b62ab078ec4728164d973b59cc5c18a4780",
+          "sha256": "8e994d5d3a071a1692af5e79b51bd8c6ab7931403ca8e20e2be4527eae4d0fcf",
+          "bytes": 16909,
+          "mode": "100644"
+        },
+        "lexicalProof": {
+          "blob": "bfc437d0eba57f4bd0d1577f7bcdb4d653ac63ea",
+          "sha256": "b419c53497a27d97b96f9db5ae9a3ac43bacb91d0ba4d140478e4cb3af412a27",
+          "bytes": 265309,
+          "mode": "100644"
+        },
+        "aliases": 107,
+        "changedTokens": 852,
+        "noFourthPayload": true,
+        "noDecompressor": true
+      },
+      "literalRuns": 22,
+      "parts": 18,
+      "maximumRunBytes": 16933,
+      "sourceInverseHunks": 80,
+      "refCreated": false,
+      "runtimeExecuted": false
     }
   },
   "nixFinalPreparation": {
@@ -1881,6 +1994,27 @@
       "qualificationCreated": false,
       "refCreated": false,
       "runCreated": false
+    },
+    "observationProposalV2": {
+      "status": "DOCUMENTARY_REVIEW_FOUND_CLEANUP_ORDER_AMBIGUITY_RESTRICTED_AMENDMENT_PENDING",
+      "proposal": {
+        "file": "triage-backend-v4-tracked-file-mode-v2.json",
+        "blob": "c9eb70a254903a1ab659042c3da8dd8d489de853",
+        "bytes": 107412,
+        "sha256": "5b890042d45b4628b988a1666e348860bae79fccedff653d97e537c421e60214"
+      },
+      "inverse": {
+        "file": "inverse-triage-backend-v4-tracked-file-mode-v2.json",
+        "blob": "c9f43ed9ee427505fd0d9201c715952e261e77fb",
+        "bytes": 121715,
+        "sha256": "6bd6458ea80140af336ff73369ce6b5ebc61fa96c1b92402a5503d810dd0fc67"
+      },
+      "sourceAuthored": false,
+      "freezeCreated": false,
+      "refCreated": false,
+      "runCreated": false,
+      "originalFailureCause": "UNKNOWN",
+      "pendingCondition": "Authenticate and terminate known groups in an independent guard through D-minus5; an invalid population must not suppress that attempt. Inventory/unlink remains separately authenticated."
     }
   },
   "incomingDevPending": {
@@ -2070,12 +2204,43 @@
           "blob": "2a1f4a55d07a857119581fc277aae705903219fc"
         }
       ],
-      "status": "NEW_TWO_PATH_DEV_DELTA_UNDER_SOURCE_REVIEW_NOT_COMPOSED",
+      "status": "CONCRETE_FREEZE_AND_INCOMING_BODIES_APPROVED_SOURCE_CARRIER_PENDING",
       "sourceBodiesReadAndHashed": true,
-      "independentReview": false,
-      "freezeCreated": false,
+      "independentReview": {
+        "file": "review-incoming-genesis-project-selection-freeze.json",
+        "blob": "3dc5d12aa5f00e736baf789c39148560b10de71b",
+        "bytes": 69566,
+        "sha256": "f8c88d9a6e8ec201f45d72a495536e5a4ccb72b4894b02c73ebac4e8046c3ba0",
+        "passedChecks": 46,
+        "openFindings": 0
+      },
+      "freezeCreated": true,
       "sourceCarried": false,
-      "workingBranchUnchanged": true
+      "workingBranchUnchanged": true,
+      "freeze": {
+        "commit": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+        "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "soleParent": "707e498e46fd05ee446c11a8263e795814fe73b3",
+        "central": {
+          "path": "docs/architecture/modularity-contracts.md",
+          "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+          "bytes": 457540,
+          "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412"
+        },
+        "companion": {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+          "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+          "bytes": 16665,
+          "sha256": "dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2"
+        },
+        "rootReview": {
+          "file": "review-incoming-genesis-freeze-root.json",
+          "blob": "3025c9fe65e94cb72a072b31013dc626c5c7fdfa",
+          "bytes": 20696,
+          "sha256": "e190857578f6353f7bd9cdd440c9d5c536a8cd28a2954c407215b09deb70c305"
+        },
+        "wholePrefixAndTreeInverse": true
+      }
     }
   },
   "omniNavigation": {

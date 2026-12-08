@@ -1,0 +1,1916 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-source-and-concrete-freeze-review",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "frangonildo",
+  "reviewer": "/root/finish_a45_a46",
+  "scope": "Incoming Genesis project selection and its actual documentary freeze",
+  "status": "APPROVED_FOR_EXACT_SOURCE_CARRIER",
+  "runtimeStatus": "NOT_RUN",
+  "openFindings": [],
+  "independence": {
+    "incomingAuthor": "existing incoming repository commit",
+    "freezeAuthor": "/root",
+    "reviewerDidNotAuthorIncomingOrFreeze": true
+  },
+  "authorities": {
+    "instructions": {
+      "path": "AGENTS.md",
+      "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583,
+      "mode": "100644",
+      "read": "entire text"
+    },
+    "nestedInstructionFilesAbsent": [
+      "packages/AGENTS.md",
+      "packages/core/AGENTS.md",
+      "packages/core/src/AGENTS.md",
+      "packages/core/test/AGENTS.md"
+    ],
+    "freeze": {
+      "commit": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+      "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+      "orderedParents": [
+        "707e498e46fd05ee446c11a8263e795814fe73b3"
+      ],
+      "message": "docs(modularity): freeze incoming Genesis selection"
+    },
+    "preparedAtlas": {
+      "commit": "707e498e46fd05ee446c11a8263e795814fe73b3",
+      "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+      "orderedParents": [
+        "dd2e51f3c8cc9e265db0bd43d91cef1db48260fb"
+      ],
+      "message": "fix(atlas): preserve incoming reader coverage"
+    },
+    "incoming": {
+      "commit": "41719f974faa72531e08caffb08496f024b1f189",
+      "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+      "orderedParents": [
+        "e398019da44f20c3ddf8c52b1eed4005244013c1"
+      ],
+      "message": "fix(atlas): select Genesis corpus per project (#1971)\n\nAdd a bounded project registry with exact realpath selection while preserving the legacy single-project configuration and fail-closed behavior."
+    },
+    "previousIncoming": {
+      "commit": "e398019da44f20c3ddf8c52b1eed4005244013c1",
+      "tree": "b4410637248dbafaf7d670f48011effb56302fa1"
+    },
+    "documentaryCarrierParent": {
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "tree": "1400fb724b1fe0917e9b8cfa3058a1f9273cd6c3"
+    },
+    "workingBranchObservation": {
+      "ref": "refs/heads/modular-toolkit-shared",
+      "commit": "35797b320201efbb64230f08e948b61a736e0a21",
+      "refModified": false,
+      "liveDevFreshnessClaim": false
+    }
+  },
+  "sourceBodies": [
+    {
+      "path": "packages/core/src/atlas-genesis.ts",
+      "version": "preimage",
+      "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+      "sha256": "0084e46e32f0424d9753e277647947b83b107a6c89dc70dab92b12c21998c96b",
+      "bytes": 5311,
+      "mode": "100644",
+      "read": "entire text"
+    },
+    {
+      "path": "packages/core/src/atlas-genesis.ts",
+      "version": "incoming",
+      "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+      "sha256": "4891e152598a88cd6a3bb3c86dbf9a8983d6128ffceb9fab916fac88701c91ce",
+      "bytes": 6007,
+      "mode": "100644",
+      "read": "entire text"
+    },
+    {
+      "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+      "version": "incoming addition",
+      "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+      "sha256": "f677412dc761d4c5f3cfb651d75914674c1c1de822199b5d074cd599db6374bf",
+      "bytes": 3280,
+      "mode": "100644",
+      "read": "entire text"
+    }
+  ],
+  "documentaryBodies": {
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+      "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+      "sha256": "dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2",
+      "bytes": 16665,
+      "mode": "100644",
+      "read": "entire text"
+    },
+    "centralBefore": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+      "sha256": "9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff",
+      "bytes": 454200,
+      "mode": "100644",
+      "read": "full bytes rehashed; historical prefix preserved without claiming a new semantic reread of every old section"
+    },
+    "centralAfter": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+      "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412",
+      "bytes": 457540,
+      "mode": "100644",
+      "read": "full bytes rehashed; complete appended section read"
+    },
+    "append": {
+      "blob": "cab11d43f062a2d4106b0f0f40e2846a0756ab6d",
+      "sha256": "812629bd56ba3689ef2705d9392f1bd704fa459c87d965da6a842ae62ebac363",
+      "bytes": 3340,
+      "mode": "100644",
+      "entireTextRead": true,
+      "content": "\n## Frangonildo: preserve incoming Genesis project selection\n\nThe actual incoming dev commit is `41719f974faa72531e08caffb08496f024b1f189`,\ntree `877fd0340840bfa0f15a70f69613eebe0a161367`, with sole parent\n`e398019da44f20c3ddf8c52b1eed4005244013c1`. Its complete delta is two\npaths. Preserve this incoming work alongside the already reviewed Atlas\nreconciliation; do not replace its fixture, eleven-case gate or earlier\nsource changes. Final composition must retain the actual incoming commit\nas an ancestor; copying its blobs alone does not establish that ancestry.\n\nThe normative companion is\n`docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json`,\nmode `100644`, blob `5444b0e88af563776489b6853ec875b10a8744ec`, 16665 UTF-8 bytes,\nSHA-256 `dfc543201f3c1cfc76430d99b31c9446a32adf8254abdb1c540eddf0ee6e91f2`.\nThe companion binds both complete old/new source identities, the four\nfocused incoming tests, actual tree associations and the whole source\ninverse. It authorizes preservation of these exact existing incoming\nbytes, with no additional source edit.\n\nLet F be the actual documentary freeze whose sole parent is prepared\nAtlas source `707e498e46fd05ee446c11a8263e795814fe73b3`, tree\n`b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18`. F changes exactly this\ncentral file by append and adds the exact companion above, both `100644`.\nPreserve all 454,200 bytes of central preimage blob\n`515e9d847f3f1bdb86da1d102be3dda4085aaf78`, SHA-256\n`9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff`.\nProve companion absence and complete F-to-parent tree recovery. Review\nthe actual F/tree independently before making the source carrier.\n\nThe subsequent source carrier has exactly F as its sole parent and\nexactly these two changed paths, both `100644`: replace\n`packages/core/src/atlas-genesis.ts` blob\n`e24f48e0d43011b29f68bde27ed2cbad4cacbc5e` with incoming blob\n`3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29`, and add\n`packages/core/test/atlas-genesis-configuration.test.ts` as incoming blob\n`2a1f4a55d07a857119581fc277aae705903219fc`. The test is absent in F.\nVerify complete postimages, modes, actual ancestry and a full tree\ninverse back to F. Independent source review precedes final composition.\n\nThe incoming resolver keeps legacy single-project configuration and\nadds the versioned registry of at most 64 entries, selects by real\nproject path and rejects duplicate selection. The complete readable\nconfiguration is validated before selection; preserve this exact\nincoming ordering. The governed generation-read command, executable\nchecks, request/knowledge validation, five-minute process limit and\noutput caps stay unchanged. The four incoming test bodies are source\nevidence until their exact composed source is actually qualified.\n\nThis scope adds no workflow, dependency, lock change, new control,\nruntime claim, source repair or protected-path approval. All execution\nremains on Linux GitHub Actions. Recheck dev before integration, retain\nother approved amendments/companions, and recompute the current-source\ninventory, final pins/base, cache/Nix witnesses and protected-path set.\nThe reserved final cold/fresh runs and the actual unfamiliar-human 90-E\nexercise keep their existing prerequisites. Final product identity is\nnot fixed by this documentary or source carrier.\n"
+    },
+    "exactPrefixPreserved": true,
+    "completePrefixInverse": true
+  },
+  "actualFreeze": {
+    "soleParentIsPreparedAtlas": true,
+    "actualChangedPaths": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+        "status": "added",
+        "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "status": "modified",
+        "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+        "mode": "100644"
+      }
+    ],
+    "companionAbsentInParent": true,
+    "oldProductSourceStillPresent": true,
+    "newTestStillAbsent": true,
+    "completeTreeInverse": {
+      "status": "PASS",
+      "recoveredRoot": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+      "affectedTrees": [
+        {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+          "from": "d384248f0f68307a1de6abf86294237f2957c0f1",
+          "recovered": "ea9844aaeb9887b349021872678e3f06285400bb",
+          "expected": "ea9844aaeb9887b349021872678e3f06285400bb",
+          "entryCount": 8,
+          "allEntriesRehashed": true
+        },
+        {
+          "path": "docs/architecture/evidence/modularity",
+          "from": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+          "recovered": "5752df5a248414359a6089d78a7e42bc45b14661",
+          "expected": "5752df5a248414359a6089d78a7e42bc45b14661",
+          "entryCount": 37,
+          "allEntriesRehashed": true
+        },
+        {
+          "path": "docs/architecture/evidence",
+          "from": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+          "recovered": "fe739a2286d698d496d5fe8b765bda6c42516440",
+          "expected": "fe739a2286d698d496d5fe8b765bda6c42516440",
+          "entryCount": 1,
+          "allEntriesRehashed": true
+        },
+        {
+          "path": "docs/architecture",
+          "from": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+          "recovered": "a3944244375849771fa6100635b2c6f80ac3105f",
+          "expected": "a3944244375849771fa6100635b2c6f80ac3105f",
+          "entryCount": 12,
+          "allEntriesRehashed": true
+        },
+        {
+          "path": "docs",
+          "from": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+          "recovered": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+          "expected": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+          "entryCount": 9,
+          "allEntriesRehashed": true
+        },
+        {
+          "path": ".",
+          "from": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "recovered": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+          "expected": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+          "entryCount": 45,
+          "allEntriesRehashed": true
+        }
+      ]
+    }
+  },
+  "actualIncoming": {
+    "soleParentExact": true,
+    "compareAhead": 1,
+    "compareBehind": 0,
+    "entireChangedPaths": [
+      {
+        "path": "packages/core/src/atlas-genesis.ts",
+        "status": "modified",
+        "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "status": "added",
+        "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "mode": "100644"
+      }
+    ],
+    "sourceInverse": {
+      "hunks": [
+        {
+          "oldStart": 7,
+          "oldCount": 7,
+          "newStart": 7,
+          "newCount": 7,
+          "oldLines": [
+            "  AtlasGenesisKnowledge,",
+            "  AtlasGenesisKnowledgeResult,",
+            "} from \"@orchestra/schema/atlas-screen\"",
+            "import { Effect, Option, Schema } from \"effect\"",
+            "import { ChildProcess } from \"effect/unstable/process\"",
+            "import { Unavailable } from \"./atlas\"",
+            "import { Flag } from \"./flag/flag\""
+          ],
+          "newLines": [
+            "  AtlasGenesisKnowledge,",
+            "  AtlasGenesisKnowledgeResult,",
+            "} from \"@orchestra/schema/atlas-screen\"",
+            "import { Effect, Schema } from \"effect\"",
+            "import { ChildProcess } from \"effect/unstable/process\"",
+            "import { Unavailable } from \"./atlas\"",
+            "import { Flag } from \"./flag/flag\""
+          ]
+        },
+        {
+          "oldStart": 21,
+          "oldCount": 6,
+          "newStart": 21,
+          "newCount": 13,
+          "oldLines": [
+            "  executable: AbsolutePath,",
+            "  request: AbsolutePath,",
+            "})",
+            "",
+            "const Generation = Schema.Struct({",
+            "  kind: Schema.Literal(\"generation\"),"
+          ],
+          "newLines": [
+            "  executable: AbsolutePath,",
+            "  request: AbsolutePath,",
+            "})",
+            "type GenesisConfiguration = typeof Configuration.Type",
+            "",
+            "const ConfigurationRegistry = Schema.Struct({",
+            "  schema: Schema.Literal(\"orchestra-atlas-genesis-registry/v1\"),",
+            "  projects: Schema.Array(Configuration).check(Schema.isMaxLength(64)),",
+            "})",
+            "const ConfigurationFile = Schema.Union([Configuration, ConfigurationRegistry])",
+            "",
+            "const Generation = Schema.Struct({",
+            "  kind: Schema.Literal(\"generation\"),"
+          ]
+        },
+        {
+          "oldStart": 34,
+          "oldCount": 27,
+          "newStart": 41,
+          "newCount": 36,
+          "oldLines": [
+            "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+            "})",
+            "",
+            "const decodeProject = Schema.decodeUnknownOption(Schema.Struct({ project: AbsolutePath }))",
+            "const decodeConfiguration = Schema.decodeUnknownEffect(Configuration)",
+            "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+            "",
+            "const configurationForProject = Effect.fn(\"Atlas.genesisConfiguration\")(function* (project: string) {",
+            "  const configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG",
+            "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+            "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+            "  const candidate = Option.getOrUndefined(decodeProject(raw))",
+            "  if (!candidate) return undefined",
+            "  const configuredProject = yield* Effect.promise(() => realpath(candidate.project).catch(() => undefined))",
+            "  if (!configuredProject) return undefined",
+            "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+            "  if (configuredProject !== requestedProject) return undefined",
+            "  return yield* decodeConfiguration(raw).pipe(",
+            "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+            "  )",
+            "})",
+            "",
+            "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+            "  configuration: typeof Configuration.Type,",
+            "  processes: AppProcess.Interface,",
+            ") {",
+            "  const executable = basename(configuration.executable)"
+          ],
+          "newLines": [
+            "  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),",
+            "})",
+            "",
+            "const decodeConfigurationFile = Schema.decodeUnknownEffect(ConfigurationFile)",
+            "const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))",
+            "",
+            "export const resolveAtlasGenesisConfiguration = Effect.fn(\"Atlas.genesisConfiguration\")(function* (",
+            "  project: string,",
+            "  configurationFile = Flag.ORCHESTRA_ATLAS_GENESIS_CONFIG,",
+            ") {",
+            "  if (!configurationFile || !isAbsolute(configurationFile)) return undefined",
+            "  const raw = yield* Effect.promise(() => readGenesisJSON(configurationFile, 64 * 1024).catch(() => undefined))",
+            "  if (raw === undefined) return undefined",
+            "  const decoded = yield* decodeConfigurationFile(raw).pipe(",
+            "    Effect.mapError(() => new Unavailable({ message: \"Invalid Genesis reader configuration\" })),",
+            "  )",
+            "  const requestedProject = yield* Effect.promise(() => realpath(project).catch(() => undefined))",
+            "  if (!requestedProject) return undefined",
+            "  const configurations: ReadonlyArray<GenesisConfiguration> = \"projects\" in decoded ? decoded.projects : [decoded]",
+            "  const resolved = yield* Effect.forEach(configurations, (configuration: GenesisConfiguration) =>",
+            "    Effect.promise(() => realpath(configuration.project)",
+            "      .then((configuredProject) => ({ configuredProject, configuration }))",
+            "      .catch(() => undefined)),",
+            "  )",
+            "  const matches = resolved.filter((candidate) => candidate?.configuredProject === requestedProject)",
+            "  if (matches.length > 1) {",
+            "    return yield* new Unavailable({ message: \"Genesis reader configuration selects the project more than once\" })",
+            "  }",
+            "  return matches[0]?.configuration",
+            "})",
+            "",
+            "const readGeneration = Effect.fn(\"Atlas.readGenesisGeneration\")(function* (",
+            "  configuration: GenesisConfiguration,",
+            "  processes: AppProcess.Interface,",
+            ") {",
+            "  const executable = basename(configuration.executable)"
+          ]
+        },
+        {
+          "oldStart": 98,
+          "oldCount": 7,
+          "newStart": 114,
+          "newCount": 7,
+          "oldLines": [
+            "  project: string,",
+            "  processes: AppProcess.Interface,",
+            "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+            "  const configuration = yield* configurationForProject(project)",
+            "  if (!configuration) return { kind: \"not-configured\" }",
+            "",
+            "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+          ],
+          "newLines": [
+            "  project: string,",
+            "  processes: AppProcess.Interface,",
+            "): Effect.fn.Return<typeof AtlasGenesisKnowledgeResult.Type, Unavailable> {",
+            "  const configuration = yield* resolveAtlasGenesisConfiguration(project)",
+            "  if (!configuration) return { kind: \"not-configured\" }",
+            "",
+            "  const request = yield* Effect.tryPromise(() => readGenesisJSON(configuration.request, 8 * 1024 * 1024)).pipe("
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    "addedTestInverse": "Remove only the pinned incoming test addition; its absence in the prepared source and actual freeze was proven through complete trees."
+  },
+  "semanticReview": {
+    "conclusion": "The frozen scope preserves the exact existing incoming bytes. No additional repair or new source edit is authorized by this review.",
+    "selection": [
+      "The legacy single-project shape remains accepted.",
+      "The versioned registry admits at most 64 Configuration entries.",
+      "The complete readable configuration is decoded before requested-project realpath resolution and selection. A malformed readable entry can therefore fail before an unrelated project would otherwise return no configuration; this ordering is an explicit incoming behavior, not a claim of unchanged prior error timing.",
+      "Selection compares canonical real paths; unresolvable configured paths do not match, zero matches return undefined, and multiple matches fail with the incoming duplicate-selection error.",
+      "The resolver is exported from the same file for the incoming focused tests, and the existing public knowledge reader calls it."
+    ],
+    "bytePreservation": [
+      "The readGeneration body is byte-identical after accounting for the equivalent GenesisConfiguration type alias in its parameter.",
+      "Executable basename checks, generation-read arguments, working directory, inherited environment choice, ignored stdin, five-minute process timeout, stdout/stderr caps and complete-output requirement remain unchanged.",
+      "Generation decoding, generation digest and mount/scope checks remain unchanged.",
+      "The request/knowledge tail is byte-identical except the single resolver callee; the existing 8 MiB request cap and knowledge verification remain unchanged."
+    ],
+    "tests": {
+      "count": 4,
+      "titles": [
+        "legacy Genesis configuration still selects its exact project",
+        "Genesis registry selects only the requested real project",
+        "Genesis registry refuses duplicate project selection",
+        "Genesis registry rejects malformed project entries"
+      ],
+      "usesRealFilesystemFixtures": true,
+      "assertionsRead": true,
+      "executed": false,
+      "scopeLimit": "These four incoming source cases do not by themselves establish runtime success, symlink behavior, every registry bound boundary or full integration coverage."
+    },
+    "scopePreservation": "No dependency, lock, workflow, test deadline, canonical reader or previous Atlas fixture/eleven-case gate is edited by this two-file incoming delta."
+  },
+  "verification": {
+    "checks": [
+      {
+        "id": "forward-hunk-0",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 7,
+          "newStart": 7
+        }
+      },
+      {
+        "id": "forward-hunk-1",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 21,
+          "newStart": 21
+        }
+      },
+      {
+        "id": "forward-hunk-2",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 34,
+          "newStart": 41
+        }
+      },
+      {
+        "id": "forward-hunk-3",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 98,
+          "newStart": 114
+        }
+      },
+      {
+        "id": "forward-entire-source",
+        "status": "PASS",
+        "detail": {
+          "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+          "sha256": "4891e152598a88cd6a3bb3c86dbf9a8983d6128ffceb9fab916fac88701c91ce",
+          "bytes": 6007,
+          "mode": "100644"
+        }
+      },
+      {
+        "id": "reverse-hunk-0",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 98,
+          "newStart": 114
+        }
+      },
+      {
+        "id": "reverse-hunk-1",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 34,
+          "newStart": 41
+        }
+      },
+      {
+        "id": "reverse-hunk-2",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 21,
+          "newStart": 21
+        }
+      },
+      {
+        "id": "reverse-hunk-3",
+        "status": "PASS",
+        "detail": {
+          "oldStart": 7,
+          "newStart": 7
+        }
+      },
+      {
+        "id": "reverse-entire-source",
+        "status": "PASS",
+        "detail": {
+          "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "sha256": "0084e46e32f0424d9753e277647947b83b107a6c89dc70dab92b12c21998c96b",
+          "bytes": 5311,
+          "mode": "100644"
+        }
+      },
+      {
+        "id": "generation-reader-exact",
+        "status": "PASS",
+        "detail": {
+          "scope": "basename, argv, cwd, env, 5 minutes, output caps, decode, generation and duplicate-scope checks"
+        }
+      },
+      {
+        "id": "request-knowledge-tail-exact",
+        "status": "PASS",
+        "detail": {
+          "onlyAllowedChange": "resolver callee"
+        }
+      },
+      {
+        "id": "schema-before-selection",
+        "status": "PASS",
+        "detail": {
+          "errorTiming": "Whole readable configuration is decoded before realpath selection."
+        }
+      },
+      {
+        "id": "bound64",
+        "status": "PASS",
+        "detail": {
+          "maximumEntries": 64
+        }
+      },
+      {
+        "id": "four-real-source-cases",
+        "status": "PASS",
+        "detail": {
+          "titles": [
+            "legacy Genesis configuration still selects its exact project",
+            "Genesis registry selects only the requested real project",
+            "Genesis registry refuses duplicate project selection",
+            "Genesis registry rejects malformed project entries"
+          ],
+          "executed": false
+        }
+      },
+      {
+        "id": "complete-central-prefix",
+        "status": "PASS",
+        "detail": {
+          "before": {
+            "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+            "sha256": "9059f166fa0c3250fad781e0f847ade2d267d2d4f4277b36745492bf0e288eff",
+            "bytes": 454200,
+            "mode": "100644"
+          },
+          "appendBytes": 3340
+        }
+      },
+      {
+        "id": "central-prefix-inverse",
+        "status": "PASS",
+        "detail": {
+          "after": {
+            "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+            "sha256": "b685d44eb3ce30651698215191b15d103af1d42545d319e880b65400ea369412",
+            "bytes": 457540,
+            "mode": "100644"
+          }
+        }
+      },
+      {
+        "id": "tree-inverse-docs/architecture/evidence/modularity/recovery-2026-12-07",
+        "status": "PASS",
+        "detail": {
+          "from": "d384248f0f68307a1de6abf86294237f2957c0f1",
+          "recovered": "ea9844aaeb9887b349021872678e3f06285400bb",
+          "entries": 8,
+          "recoveredEntries": 7
+        }
+      },
+      {
+        "id": "tree-inverse-docs/architecture/evidence/modularity",
+        "status": "PASS",
+        "detail": {
+          "from": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+          "recovered": "5752df5a248414359a6089d78a7e42bc45b14661",
+          "entries": 37,
+          "recoveredEntries": 37
+        }
+      },
+      {
+        "id": "tree-inverse-docs/architecture/evidence",
+        "status": "PASS",
+        "detail": {
+          "from": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+          "recovered": "fe739a2286d698d496d5fe8b765bda6c42516440",
+          "entries": 1,
+          "recoveredEntries": 1
+        }
+      },
+      {
+        "id": "tree-inverse-docs/architecture",
+        "status": "PASS",
+        "detail": {
+          "from": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+          "recovered": "a3944244375849771fa6100635b2c6f80ac3105f",
+          "entries": 12,
+          "recoveredEntries": 12
+        }
+      },
+      {
+        "id": "tree-inverse-docs",
+        "status": "PASS",
+        "detail": {
+          "from": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+          "recovered": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+          "entries": 9,
+          "recoveredEntries": 9
+        }
+      },
+      {
+        "id": "tree-inverse-root",
+        "status": "PASS",
+        "detail": {
+          "from": "7dc4afcea05e1acd670cd71caf565b792653b975",
+          "recovered": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+          "entries": 45,
+          "recoveredEntries": 45
+        }
+      },
+      {
+        "id": "complete-freeze-tree-inverse",
+        "status": "PASS",
+        "detail": {
+          "recovered": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+          "affectedTrees": 6
+        }
+      },
+      {
+        "id": "binding-prepared-packages/core/src/atlas-genesis.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "actual": {
+            "path": "atlas-genesis.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+            "size": 5311,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e24f48e0d43011b29f68bde27ed2cbad4cacbc5e"
+          }
+        }
+      },
+      {
+        "id": "binding-prepared-packages/core/test/atlas-genesis-configuration.test.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-freeze-packages/core/src/atlas-genesis.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "actual": {
+            "path": "atlas-genesis.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+            "size": 5311,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e24f48e0d43011b29f68bde27ed2cbad4cacbc5e"
+          }
+        }
+      },
+      {
+        "id": "binding-freeze-packages/core/test/atlas-genesis-configuration.test.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-incoming-packages/core/src/atlas-genesis.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+          "actual": {
+            "path": "atlas-genesis.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+            "size": 6007,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29"
+          }
+        }
+      },
+      {
+        "id": "binding-incoming-packages/core/test/atlas-genesis-configuration.test.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": "2a1f4a55d07a857119581fc277aae705903219fc",
+          "actual": {
+            "path": "atlas-genesis-configuration.test.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2a1f4a55d07a857119581fc277aae705903219fc",
+            "size": 3280,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/2a1f4a55d07a857119581fc277aae705903219fc"
+          }
+        }
+      },
+      {
+        "id": "binding-previousIncoming-packages/core/src/atlas-genesis.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "actual": {
+            "path": "atlas-genesis.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+            "size": 5311,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e24f48e0d43011b29f68bde27ed2cbad4cacbc5e"
+          }
+        }
+      },
+      {
+        "id": "binding-previousIncoming-packages/core/test/atlas-genesis-configuration.test.ts",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-prepared-docs/architecture/modularity-contracts.md",
+        "status": "PASS",
+        "detail": {
+          "expected": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+          "actual": {
+            "path": "modularity-contracts.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+            "size": 454200,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/515e9d847f3f1bdb86da1d102be3dda4085aaf78"
+          }
+        }
+      },
+      {
+        "id": "binding-prepared-docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-freeze-docs/architecture/modularity-contracts.md",
+        "status": "PASS",
+        "detail": {
+          "expected": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+          "actual": {
+            "path": "modularity-contracts.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+            "size": 457540,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e9b81bd45dc6fd587edc41434c29616ead93e872"
+          }
+        }
+      },
+      {
+        "id": "binding-freeze-docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+        "status": "PASS",
+        "detail": {
+          "expected": "5444b0e88af563776489b6853ec875b10a8744ec",
+          "actual": {
+            "path": "freeze-incoming-genesis-project-selection.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5444b0e88af563776489b6853ec875b10a8744ec",
+            "size": 16665,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/5444b0e88af563776489b6853ec875b10a8744ec"
+          }
+        }
+      },
+      {
+        "id": "binding-instructions-AGENTS.md",
+        "status": "PASS",
+        "detail": {
+          "expected": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "actual": {
+            "path": "AGENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+            "size": 16583,
+            "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+          }
+        }
+      },
+      {
+        "id": "binding-instructions-packages/AGENTS.md",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-instructions-packages/core/AGENTS.md",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-instructions-packages/core/src/AGENTS.md",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "binding-instructions-packages/core/test/AGENTS.md",
+        "status": "PASS",
+        "detail": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      {
+        "id": "incoming-metadata",
+        "status": "PASS",
+        "detail": {
+          "commit": "41719f974faa72531e08caffb08496f024b1f189"
+        }
+      },
+      {
+        "id": "freeze-metadata",
+        "status": "PASS",
+        "detail": {
+          "commit": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829"
+        }
+      },
+      {
+        "id": "incoming-exact-two",
+        "status": "PASS",
+        "detail": [
+          {
+            "path": "packages/core/src/atlas-genesis.ts",
+            "status": "modified",
+            "sha": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29"
+          },
+          {
+            "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+            "status": "added",
+            "sha": "2a1f4a55d07a857119581fc277aae705903219fc"
+          }
+        ]
+      },
+      {
+        "id": "freeze-exact-two-documents",
+        "status": "PASS",
+        "detail": [
+          {
+            "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+            "status": "added",
+            "sha": "5444b0e88af563776489b6853ec875b10a8744ec"
+          },
+          {
+            "path": "docs/architecture/modularity-contracts.md",
+            "status": "modified",
+            "sha": "e9b81bd45dc6fd587edc41434c29616ead93e872"
+          }
+        ]
+      },
+      {
+        "id": "working-branch-preserved",
+        "status": "PASS",
+        "detail": {
+          "ref": "refs/heads/modular-toolkit-shared",
+          "sha": "35797b320201efbb64230f08e948b61a736e0a21",
+          "claim": "Observed pinned working ref only; no claim that the live dev ref remains unchanged."
+        }
+      }
+    ],
+    "checkCount": 46,
+    "passed": 46,
+    "pathBindings": [
+      {
+        "label": "prepared",
+        "root": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "path": "packages/core/src/atlas-genesis.ts",
+        "chain": [
+          {
+            "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "src",
+            "entry": {
+              "path": "src",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "962d57e6588fb5271be422caed223d23ca1472cb"
+            }
+          },
+          {
+            "tree": "962d57e6588fb5271be422caed223d23ca1472cb",
+            "component": "atlas-genesis.ts",
+            "entry": {
+              "path": "atlas-genesis.ts",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+              "bytes": 5311
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "bytes": 5311
+        }
+      },
+      {
+        "label": "prepared",
+        "root": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "chain": [
+          {
+            "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "test",
+            "entry": {
+              "path": "test",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+            }
+          },
+          {
+            "tree": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+            "component": "atlas-genesis-configuration.test.ts",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "freeze",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "packages/core/src/atlas-genesis.ts",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "src",
+            "entry": {
+              "path": "src",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "962d57e6588fb5271be422caed223d23ca1472cb"
+            }
+          },
+          {
+            "tree": "962d57e6588fb5271be422caed223d23ca1472cb",
+            "component": "atlas-genesis.ts",
+            "entry": {
+              "path": "atlas-genesis.ts",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+              "bytes": 5311
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "bytes": 5311
+        }
+      },
+      {
+        "label": "freeze",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "test",
+            "entry": {
+              "path": "test",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+            }
+          },
+          {
+            "tree": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+            "component": "atlas-genesis-configuration.test.ts",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "incoming",
+        "root": "877fd0340840bfa0f15a70f69613eebe0a161367",
+        "path": "packages/core/src/atlas-genesis.ts",
+        "chain": [
+          {
+            "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "cd756a3a883a7ea014a79b7cfcaa9cc61e1ee0a5"
+            }
+          },
+          {
+            "tree": "cd756a3a883a7ea014a79b7cfcaa9cc61e1ee0a5",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "9c551d36b5e94d4509283b05d9f4cdba4759ad4e"
+            }
+          },
+          {
+            "tree": "9c551d36b5e94d4509283b05d9f4cdba4759ad4e",
+            "component": "src",
+            "entry": {
+              "path": "src",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "512edd8137ce4a7de02baa93d31ee5bff56bfeca"
+            }
+          },
+          {
+            "tree": "512edd8137ce4a7de02baa93d31ee5bff56bfeca",
+            "component": "atlas-genesis.ts",
+            "entry": {
+              "path": "atlas-genesis.ts",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+              "bytes": 6007
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+          "bytes": 6007
+        }
+      },
+      {
+        "label": "incoming",
+        "root": "877fd0340840bfa0f15a70f69613eebe0a161367",
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "chain": [
+          {
+            "tree": "877fd0340840bfa0f15a70f69613eebe0a161367",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "cd756a3a883a7ea014a79b7cfcaa9cc61e1ee0a5"
+            }
+          },
+          {
+            "tree": "cd756a3a883a7ea014a79b7cfcaa9cc61e1ee0a5",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "9c551d36b5e94d4509283b05d9f4cdba4759ad4e"
+            }
+          },
+          {
+            "tree": "9c551d36b5e94d4509283b05d9f4cdba4759ad4e",
+            "component": "test",
+            "entry": {
+              "path": "test",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "288a61da7c910eeabea249b37ba0ae7e8a6000e9"
+            }
+          },
+          {
+            "tree": "288a61da7c910eeabea249b37ba0ae7e8a6000e9",
+            "component": "atlas-genesis-configuration.test.ts",
+            "entry": {
+              "path": "atlas-genesis-configuration.test.ts",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "2a1f4a55d07a857119581fc277aae705903219fc",
+              "bytes": 3280
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "2a1f4a55d07a857119581fc277aae705903219fc",
+          "bytes": 3280
+        }
+      },
+      {
+        "label": "previousIncoming",
+        "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+        "path": "packages/core/src/atlas-genesis.ts",
+        "chain": [
+          {
+            "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+            }
+          },
+          {
+            "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "34264dd26ed24095fdaf99fcedadc352c6af86aa"
+            }
+          },
+          {
+            "tree": "34264dd26ed24095fdaf99fcedadc352c6af86aa",
+            "component": "src",
+            "entry": {
+              "path": "src",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "631ab64bdf14e10858e9df2170fa7f1523ec87ab"
+            }
+          },
+          {
+            "tree": "631ab64bdf14e10858e9df2170fa7f1523ec87ab",
+            "component": "atlas-genesis.ts",
+            "entry": {
+              "path": "atlas-genesis.ts",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+              "bytes": 5311
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+          "bytes": 5311
+        }
+      },
+      {
+        "label": "previousIncoming",
+        "root": "b4410637248dbafaf7d670f48011effb56302fa1",
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "chain": [
+          {
+            "tree": "b4410637248dbafaf7d670f48011effb56302fa1",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+            }
+          },
+          {
+            "tree": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "34264dd26ed24095fdaf99fcedadc352c6af86aa"
+            }
+          },
+          {
+            "tree": "34264dd26ed24095fdaf99fcedadc352c6af86aa",
+            "component": "test",
+            "entry": {
+              "path": "test",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "5e2d711d4c91878806ab0be23cb80b629660a238"
+            }
+          },
+          {
+            "tree": "5e2d711d4c91878806ab0be23cb80b629660a238",
+            "component": "atlas-genesis-configuration.test.ts",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "prepared",
+        "root": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "path": "docs/architecture/modularity-contracts.md",
+        "chain": [
+          {
+            "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+            "component": "docs",
+            "entry": {
+              "path": "docs",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8b5c0e3f750257bcc96495cce409452e13bb7a22"
+            }
+          },
+          {
+            "tree": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+            "component": "architecture",
+            "entry": {
+              "path": "architecture",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "a3944244375849771fa6100635b2c6f80ac3105f"
+            }
+          },
+          {
+            "tree": "a3944244375849771fa6100635b2c6f80ac3105f",
+            "component": "modularity-contracts.md",
+            "entry": {
+              "path": "modularity-contracts.md",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+              "bytes": 454200
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "515e9d847f3f1bdb86da1d102be3dda4085aaf78",
+          "bytes": 454200
+        }
+      },
+      {
+        "label": "prepared",
+        "root": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+        "chain": [
+          {
+            "tree": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+            "component": "docs",
+            "entry": {
+              "path": "docs",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8b5c0e3f750257bcc96495cce409452e13bb7a22"
+            }
+          },
+          {
+            "tree": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+            "component": "architecture",
+            "entry": {
+              "path": "architecture",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "a3944244375849771fa6100635b2c6f80ac3105f"
+            }
+          },
+          {
+            "tree": "a3944244375849771fa6100635b2c6f80ac3105f",
+            "component": "evidence",
+            "entry": {
+              "path": "evidence",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "fe739a2286d698d496d5fe8b765bda6c42516440"
+            }
+          },
+          {
+            "tree": "fe739a2286d698d496d5fe8b765bda6c42516440",
+            "component": "modularity",
+            "entry": {
+              "path": "modularity",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "5752df5a248414359a6089d78a7e42bc45b14661"
+            }
+          },
+          {
+            "tree": "5752df5a248414359a6089d78a7e42bc45b14661",
+            "component": "recovery-2026-12-07",
+            "entry": {
+              "path": "recovery-2026-12-07",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "ea9844aaeb9887b349021872678e3f06285400bb"
+            }
+          },
+          {
+            "tree": "ea9844aaeb9887b349021872678e3f06285400bb",
+            "component": "freeze-incoming-genesis-project-selection.json",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "freeze",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "docs/architecture/modularity-contracts.md",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "docs",
+            "entry": {
+              "path": "docs",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890"
+            }
+          },
+          {
+            "tree": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+            "component": "architecture",
+            "entry": {
+              "path": "architecture",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3"
+            }
+          },
+          {
+            "tree": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+            "component": "modularity-contracts.md",
+            "entry": {
+              "path": "modularity-contracts.md",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+              "bytes": 457540
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "e9b81bd45dc6fd587edc41434c29616ead93e872",
+          "bytes": 457540
+        }
+      },
+      {
+        "label": "freeze",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-genesis-project-selection.json",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "docs",
+            "entry": {
+              "path": "docs",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890"
+            }
+          },
+          {
+            "tree": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+            "component": "architecture",
+            "entry": {
+              "path": "architecture",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3"
+            }
+          },
+          {
+            "tree": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+            "component": "evidence",
+            "entry": {
+              "path": "evidence",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "ba6696cb52bb483ec1dae1931f58648302a6447a"
+            }
+          },
+          {
+            "tree": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+            "component": "modularity",
+            "entry": {
+              "path": "modularity",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "a6b2f9799e80649eeff729a6716cd497c3bee384"
+            }
+          },
+          {
+            "tree": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+            "component": "recovery-2026-12-07",
+            "entry": {
+              "path": "recovery-2026-12-07",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "d384248f0f68307a1de6abf86294237f2957c0f1"
+            }
+          },
+          {
+            "tree": "d384248f0f68307a1de6abf86294237f2957c0f1",
+            "component": "freeze-incoming-genesis-project-selection.json",
+            "entry": {
+              "path": "freeze-incoming-genesis-project-selection.json",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "5444b0e88af563776489b6853ec875b10a8744ec",
+              "bytes": 16665
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "5444b0e88af563776489b6853ec875b10a8744ec",
+          "bytes": 16665
+        }
+      },
+      {
+        "label": "instructions",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "AGENTS.md",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "AGENTS.md",
+            "entry": {
+              "path": "AGENTS.md",
+              "type": "blob",
+              "mode": "100644",
+              "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+              "bytes": 16583
+            }
+          }
+        ],
+        "entry": {
+          "type": "blob",
+          "mode": "100644",
+          "blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "bytes": 16583
+        }
+      },
+      {
+        "label": "instructions",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "packages/AGENTS.md",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "AGENTS.md",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "instructions",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "packages/core/AGENTS.md",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "AGENTS.md",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "instructions",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "packages/core/src/AGENTS.md",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "src",
+            "entry": {
+              "path": "src",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "962d57e6588fb5271be422caed223d23ca1472cb"
+            }
+          },
+          {
+            "tree": "962d57e6588fb5271be422caed223d23ca1472cb",
+            "component": "AGENTS.md",
+            "entry": null
+          }
+        ],
+        "entry": null
+      },
+      {
+        "label": "instructions",
+        "root": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "path": "packages/core/test/AGENTS.md",
+        "chain": [
+          {
+            "tree": "7dc4afcea05e1acd670cd71caf565b792653b975",
+            "component": "packages",
+            "entry": {
+              "path": "packages",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+            }
+          },
+          {
+            "tree": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+            "component": "core",
+            "entry": {
+              "path": "core",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+            }
+          },
+          {
+            "tree": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+            "component": "test",
+            "entry": {
+              "path": "test",
+              "type": "tree",
+              "mode": "040000",
+              "sha": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+            }
+          },
+          {
+            "tree": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+            "component": "AGENTS.md",
+            "entry": null
+          }
+        ],
+        "entry": null
+      }
+    ],
+    "pathBindingCount": 17,
+    "completeTreeHashChecks": [
+      {
+        "sha": "7dc4afcea05e1acd670cd71caf565b792653b975",
+        "entryCount": 45,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "7dc4afcea05e1acd670cd71caf565b792653b975"
+      },
+      {
+        "sha": "877fd0340840bfa0f15a70f69613eebe0a161367",
+        "entryCount": 45,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "877fd0340840bfa0f15a70f69613eebe0a161367"
+      },
+      {
+        "sha": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18",
+        "entryCount": 45,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "b1b2c8070cf7b39a28a32172ec2a1ea9e4d48c18"
+      },
+      {
+        "sha": "b4410637248dbafaf7d670f48011effb56302fa1",
+        "entryCount": 45,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "b4410637248dbafaf7d670f48011effb56302fa1"
+      },
+      {
+        "sha": "cd756a3a883a7ea014a79b7cfcaa9cc61e1ee0a5",
+        "entryCount": 16,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "cd756a3a883a7ea014a79b7cfcaa9cc61e1ee0a5"
+      },
+      {
+        "sha": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890",
+        "entryCount": 9,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "a15db5e68dcfe55b5b03ba5c6c41a2d70c8dc890"
+      },
+      {
+        "sha": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765",
+        "entryCount": 15,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "273d5aa8d5d72127cdfa7327c0a536eaf1cf1765"
+      },
+      {
+        "sha": "25609d9b93d4f06c0ee9de64dbc745bc351338ae",
+        "entryCount": 16,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "25609d9b93d4f06c0ee9de64dbc745bc351338ae"
+      },
+      {
+        "sha": "8b5c0e3f750257bcc96495cce409452e13bb7a22",
+        "entryCount": 9,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "8b5c0e3f750257bcc96495cce409452e13bb7a22"
+      },
+      {
+        "sha": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3",
+        "entryCount": 12,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "312c65179329fe02c9ae3fa1dcf7aef33c394fe3"
+      },
+      {
+        "sha": "8be1e1cd67ea3b6b225d76f066413405c974ccb8",
+        "entryCount": 11,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "8be1e1cd67ea3b6b225d76f066413405c974ccb8"
+      },
+      {
+        "sha": "34264dd26ed24095fdaf99fcedadc352c6af86aa",
+        "entryCount": 10,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "34264dd26ed24095fdaf99fcedadc352c6af86aa"
+      },
+      {
+        "sha": "a3944244375849771fa6100635b2c6f80ac3105f",
+        "entryCount": 12,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "a3944244375849771fa6100635b2c6f80ac3105f"
+      },
+      {
+        "sha": "9c551d36b5e94d4509283b05d9f4cdba4759ad4e",
+        "entryCount": 10,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "9c551d36b5e94d4509283b05d9f4cdba4759ad4e"
+      },
+      {
+        "sha": "962d57e6588fb5271be422caed223d23ca1472cb",
+        "entryCount": 235,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "962d57e6588fb5271be422caed223d23ca1472cb"
+      },
+      {
+        "sha": "ba6696cb52bb483ec1dae1931f58648302a6447a",
+        "entryCount": 1,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "ba6696cb52bb483ec1dae1931f58648302a6447a"
+      },
+      {
+        "sha": "fe739a2286d698d496d5fe8b765bda6c42516440",
+        "entryCount": 1,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "fe739a2286d698d496d5fe8b765bda6c42516440"
+      },
+      {
+        "sha": "473cea030575342abf6a1fdd31dd01d72eda9db8",
+        "entryCount": 543,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "473cea030575342abf6a1fdd31dd01d72eda9db8"
+      },
+      {
+        "sha": "5e2d711d4c91878806ab0be23cb80b629660a238",
+        "entryCount": 542,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "5e2d711d4c91878806ab0be23cb80b629660a238"
+      },
+      {
+        "sha": "288a61da7c910eeabea249b37ba0ae7e8a6000e9",
+        "entryCount": 543,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "288a61da7c910eeabea249b37ba0ae7e8a6000e9"
+      },
+      {
+        "sha": "631ab64bdf14e10858e9df2170fa7f1523ec87ab",
+        "entryCount": 233,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "631ab64bdf14e10858e9df2170fa7f1523ec87ab"
+      },
+      {
+        "sha": "512edd8137ce4a7de02baa93d31ee5bff56bfeca",
+        "entryCount": 233,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "512edd8137ce4a7de02baa93d31ee5bff56bfeca"
+      },
+      {
+        "sha": "5752df5a248414359a6089d78a7e42bc45b14661",
+        "entryCount": 37,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "5752df5a248414359a6089d78a7e42bc45b14661"
+      },
+      {
+        "sha": "a6b2f9799e80649eeff729a6716cd497c3bee384",
+        "entryCount": 37,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "a6b2f9799e80649eeff729a6716cd497c3bee384"
+      },
+      {
+        "sha": "ea9844aaeb9887b349021872678e3f06285400bb",
+        "entryCount": 7,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "ea9844aaeb9887b349021872678e3f06285400bb"
+      },
+      {
+        "sha": "d384248f0f68307a1de6abf86294237f2957c0f1",
+        "entryCount": 8,
+        "truncated": false,
+        "entireBinaryTreeRehashed": true,
+        "calculated": "d384248f0f68307a1de6abf86294237f2957c0f1"
+      }
+    ],
+    "completeTreeCount": 26,
+    "methods": [
+      "GitHub MCP text and Git object reads",
+      "pure JavaScript UTF-8 SHA-256/Git object hashing",
+      "byte-exact forward/reverse source transformations",
+      "complete Git tree serialization and inverse",
+      "static source reading"
+    ],
+    "productOrHelperExecution": false,
+    "hostProbe": false
+  },
+  "authorizationBoundary": {
+    "mayPrepareExactSourceCarrier": true,
+    "futureSourceCarrierSoleParent": "13df55dbaeb8f86b95438d7a9ef8840b5dfff829",
+    "futureSourceCarrierWriters": [
+      {
+        "path": "packages/core/src/atlas-genesis.ts",
+        "action": "modify",
+        "before": "e24f48e0d43011b29f68bde27ed2cbad4cacbc5e",
+        "after": "3db5ffa1b52aecf1f3f3cd53efe1a9acb077cc29",
+        "mode": "100644"
+      },
+      {
+        "path": "packages/core/test/atlas-genesis-configuration.test.ts",
+        "action": "add",
+        "before": null,
+        "after": "2a1f4a55d07a857119581fc277aae705903219fc",
+        "mode": "100644"
+      }
+    ],
+    "actualFutureSourceCarrierReviewPending": true,
+    "exactCarrierMustReverseToFreeze": true,
+    "finalIncomingCommitAncestryRequired": "41719f974faa72531e08caffb08496f024b1f189",
+    "copyingBlobsDoesNotProveIncomingAncestry": true,
+    "noReferenceCreationOrMovement": true,
+    "noDispatch": true,
+    "noRuntimeQualification": true,
+    "noProtectedPathApproval": true,
+    "beforeFinalIntegration": [
+      "Recheck dev",
+      "Preserve other approved amendments and incoming ancestry",
+      "Recompute current source inventory and final pins/base",
+      "Complete required cache/Nix witnesses and protected-path approval",
+      "Satisfy the reserved final cold/fresh prerequisites and actual unfamiliar-human 90-E exercise"
+    ],
+    "finalProductIdentityFixed": false
+  }
+}
