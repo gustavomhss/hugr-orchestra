@@ -128,7 +128,7 @@ test("Inbox preferences and source status remain distinct without provider write
   await expect(dialog.locator("form.inbox-connect input[type=password]")).toBeVisible()
   await accounts.locator("button").filter({ hasText: "Discord" }).scrollIntoViewIfNeeded()
   await page.screenshot({ path: info.outputPath("inbox-sources.png"), animations: "disabled" })
-  await dialog.getByRole("button", { name: "Close", exact: true }).click()
+  await dialog.locator(".mx-dialog-foot").getByRole("button", { name: "Close", exact: true }).click()
   await expect(dialog).toHaveCount(0)
   expect(writes).toEqual([])
 })

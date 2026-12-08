@@ -418,19 +418,25 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   wrap inside the reading plane. Quick actions and error controls wrap without squeezing their icons. The disconnected
   server screen uses shared buttons, a bounded recovery form, direction-isolated server names and visible keyboard focus.
 - **Inbox.** A standalone primary destination at `/orchestra/inbox`, not a meeting tab. The chapter column is
-  at most 1240px, with 40px top / 28px bottom padding. One split surface: a 380px attention list, a single hairline,
-  and an item/action pane with 32px padding. At 1000px container width the list is 320px and pane padding 24px;
-  below 740px show either list or selected item with a back action. Rows use 18px padding (12px compact), source
-  marks 22px and person initials 42px. The item pane shows only the ingested snippet, never conversation history.
+  at most 1240px, with 28px top / 24px bottom padding. Labeled Customize and Sources actions belong to the page header.
+  One framed workbench contains the navigation, search/filter row, a 380px attention list and the reader, separated
+  by hairlines. At 1000px container width the list is 320px and pane padding 24px; below 740px the three view
+  choices all fit, search spans its own row, and the list or selected reader appears. An opened compact reader
+  hides the navigation controls until Back returns to the list. The reader toolbar stays visible while reading.
+  Attention rows are inset, with 12px block padding (8px compact), a 36px leading identity and a quiet selected
+  fill/rim. Messages use circular initials and a small provider mark; notifications use a square provider well.
+  The detail header uses a 42px identity, the reader is capped at 760px and body copy at 68ch.
+  The item pane shows only the ingested snippet, never conversation history.
   Everything / Messages / Notifications are event-kind filters; Needs you / All items is an independent attention
   filter. A provider can contribute both kinds. Contacts are neither messages nor notifications. Tab counts follow
   source and search filters. Active filters use stronger type; previews use line clamping rather than a horizontal
   fade so text remains readable in either direction. Metadata uses tabular figures and source labels wrap.
   The sender remains a single ellipsized line with its complete name available on hover. Sender names,
   authored snippets, titles and confirmation values isolate their own direction. Translated view labels may wrap
-  within the scrollable bar; confirmation labels occupy at most 35% of the available grid.
-  At compact widths the search field keeps at least 160px of frame width where space permits;
-  subsequent filters wrap instead of squeezing the editable text to an icon.
+  within the view group; the compact layout has three equal columns with wrapping labels and visible counts.
+  Confirmation labels occupy at most 35% of the metadata grid. The search field owns the compact filter row.
+  The next-move panel is a quiet inset card; the primary action occupies the first full row in compact reading,
+  with balanced secondary actions below. Composer and confirmation use separate heading, text and action regions.
   Messages foreground the person, circular initials and the reply. Notifications foreground
   the event title (24px), affected work, a square 42px event mark, and one contextual primary action: review PR/MR,
   inspect checks/pipeline, open issue/card/decision/deliverable, view release, or watch video. The source-aware primary
@@ -438,8 +444,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   never offer a handoff. The source catalog is at most 780px, in three columns (two below 640px, one below 420px),
   grouped into conversations, work, updates and external contacts. Each card describes provider capabilities and
   restrictions; choosing a preview card filters samples, never connects an account.
-  Quick actions, preferred next move, density and previews are local presentation preferences; credentials live
-  behind Sources, not on the inbox canvas. Reply opens a composer, review freezes text and recipient, and only a
+  Quick actions, preferred next move, density and previews are local presentation preferences, grouped into
+  quiet settings panels. Credentials live behind Sources, not on the inbox canvas. Source rows keep observed
+  connection states separate from identity, and the credential form names its currently selected provider. Reply opens a composer, review freezes text and recipient, and only a
   second explicit click sends. No fabricated priorities, timestamps, unread counts or connected-source claims.
   `?preview=inbox` is development-only: fixtures and richer event metadata do not extend the storage/API contract;
   preview sends, drafts and triage never call inbox routes. Newly proposed integrations remain mock-only.
