@@ -600,7 +600,7 @@
         "backend-toolkit": {
           "kind": "platform",
           "entry": "src/backend-toolkit/index.ts",
-          "target": "packs move to modules/backend-toolkit after the 70-C' cut",
+          "target": "Core engine and compatibility facade; Backend product source at modules/backend-toolkit",
           "patterns": ["src/backend-toolkit/", "src/pinned-artifact.ts"]
         },
         "control-plane": { "kind": "platform", "patterns": ["src/control-plane/"] },
