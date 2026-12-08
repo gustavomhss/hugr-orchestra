@@ -13,7 +13,8 @@
 
 .fe-live-chip {
   display: inline-flex;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   align-items: center;
   gap: 6px;
   margin-inline-start: auto;
@@ -44,6 +45,7 @@
 }
 .fe-home-eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   color: var(--mx-dim);
@@ -57,8 +59,9 @@
   overflow-wrap: anywhere;
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-xl);
+  font-family: var(--mx-emphasis);
   font-weight: 600;
-  line-height: 22px;
+  line-height: 1.4;
 }
 .fe-home p {
   margin: 0;
@@ -74,7 +77,12 @@
   min-inline-size: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+.fe-home-actions > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Keys are shared with the chapter: the caps sit in the same soft pill the overlay uses. */
@@ -93,6 +101,7 @@
   background: var(--mx-soft);
   color: var(--mx-dim);
   font: 600 var(--orchestra-font-size-2xs) / 16px var(--mx-sans);
+  box-shadow: inset 0 -1px 0 var(--mx-line);
   text-align: center;
 }
 
@@ -121,6 +130,7 @@
 .fe-modal-lead {
   margin: 0;
   overflow-wrap: anywhere;
+  line-height: 1.65;
   color: var(--mx-dim);
 }
 .fe-modal fieldset {
@@ -136,7 +146,9 @@
   padding: 0;
   margin-block-end: 8px;
   color: var(--mx-strong);
-  font-weight: 500;
+  font-family: var(--mx-emphasis);
+  font-weight: 600;
+  line-height: 1.5;
 }
 .fe-choice {
   display: flex;
@@ -150,6 +162,10 @@
 }
 .fe-choice:hover:where(:not(:has(input:disabled))) {
   border-color: var(--mx-rim);
+}
+.fe-choice:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .fe-choice:has(input:checked) {
   border-color: var(--mx-blue);
@@ -183,7 +199,9 @@
 .fe-choice strong {
   display: block;
   color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
   font-weight: 500;
+  line-height: 1.45;
 }
 .fe-choice small {
   display: block;
@@ -231,6 +249,7 @@
   display: block;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
 }
 .fe-waiting {
   margin: 14px 0 0;
