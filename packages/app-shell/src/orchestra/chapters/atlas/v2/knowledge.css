@@ -87,6 +87,9 @@
   inline-size: fit-content;
   cursor: pointer;
   list-style: none;
+  border-radius: var(--orchestra-radius-sm);
+  padding-inline: 4px;
+  line-height: 1.5;
 }
 .atk-source-language > summary::-webkit-details-marker { display: none; }
 .atk-source-language > p {
@@ -140,8 +143,9 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-lg);
-  line-height: 1.75;
+  line-height: 1.7;
   padding-block: var(--atw-control-gap, 12px);
+  max-inline-size: var(--atk-reading-width, 76ch);
 }
 .atk-translation-identity dl { display: grid; gap: 4px; min-inline-size: 0; margin-block: 12px; }
 .atk-translation-identity dt { color: var(--mx-dim); margin-block-start: 8px; }
@@ -168,6 +172,7 @@
   overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--atv-meta);
+  line-height: 1.5;
 }
 .atk-stats dd {
   overflow-wrap: anywhere;
@@ -175,6 +180,8 @@
   font-size: var(--orchestra-font-size-2xl);
   font-weight: 550;
   font-variant-numeric: tabular-nums;
+  font-family: var(--mx-emphasis);
+  line-height: 1.3;
 }
 .atk-toolbar {
   display: flex;
@@ -214,6 +221,7 @@
   color: var(--mx-strong);
   font: inherit;
   font-size: var(--atv-control);
+  caret-color: currentColor;
 }
 .atk-search input::placeholder {
   color: var(--mx-dim);
@@ -240,6 +248,8 @@
   color: var(--mx-strong);
   background: var(--mx-modal);
   font-size: var(--atv-control);
+  cursor: pointer;
+  line-height: 1.4;
 }
 .atk-filter-row,
 .atk-tabs {
@@ -266,6 +276,10 @@
     background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .atk-filter-row > button > span,
 .atk-tabs > button > span {
@@ -284,7 +298,7 @@
   border-color: var(--mx-line);
   background: var(--mx-modal);
   box-shadow: var(--mx-card-shadow);
-  font-weight: 550;
+  font-weight: 600;
 }
 .atk-filter-row > button:active:not(:disabled),
 .atk-tabs > button:active:not(:disabled) {
@@ -324,6 +338,7 @@
   text-align: start;
   font: inherit;
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  box-sizing: border-box;
 }
 .atlas-v2 .atk-fact-open:focus-visible,
 .atlas-v2 .atk-collection > .atk-task-row:focus-visible {
@@ -372,20 +387,25 @@
 .atk-fact-copy > strong {
   font-size: var(--atv-body);
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.5;
   overflow-wrap: anywhere;
+  font-family: var(--mx-emphasis);
 }
 .atk-fact-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
+  min-inline-size: 0;
+  line-height: 1.45;
 }
 .atk-tier {
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   font-weight: 600;
   letter-spacing: 0.025em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 .atk-state {
   display: inline-flex;
@@ -394,6 +414,8 @@
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   line-height: 1.45;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atk-state .wf-ic {
   inline-size: 13px;
@@ -422,6 +444,7 @@
 .atk-fact-path code {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .atk-fact-extra {
   padding: 0 24px 18px 72px;
@@ -511,6 +534,9 @@
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .atk-section-intro {
   align-items: flex-start;
