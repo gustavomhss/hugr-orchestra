@@ -176,3 +176,8 @@ Codebase churn before stabilization was expected. The source-drift count is an u
 ## Additional historical custody cross-check (not a new code finding)
 
 F03/F20: the separate, unmerged [November mining campaign](NATIVE-MINING-CUSTODY.md) has recoverable checkpoint material. Exact staging endpoints independently count 9 -> 272 unique node/claim pairs and 18 -> 365 declared CAS paths. The original production run failed and the PR is OPEN; exact historical offline replay is not governed publication. Do not treat candidates as facts or infer the current population. The 295-envelope tree is located; the full independent chain restore and actual installed-store census remain open.
+
+
+## Subsequent native witness — 47966237548
+
+See [RECOVERED-CONSUMER-WITNESS.md](RECOVERED-CONSUMER-WITNESS.md). F10: 272 historical claim occurrences -> 91 inspection candidate rows; 181 secondary occurrences not individually returned. F06: controlled stale mirror divergence 91 vs 1, not an observed live incident. F02: pinned dev root context blocked, module-only minimal snapshot. F20 remains open. No product repair, production activation or live qualification claimed.
