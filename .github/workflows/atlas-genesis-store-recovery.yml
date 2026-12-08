@@ -1,0 +1,312 @@
+name: Atlas Genesis store recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths: [.github/workflows/atlas-genesis-store-recovery.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspect every versioned Genesis recovery archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/atlas-genesis-store-recovery"
+          mkdir -p "$OUT/recovered"
+          export OUT
+          python3 - <<'PY'
+          from __future__ import annotations
+
+          import hashlib
+          import io
+          import json
+          import os
+          import pathlib
+          import re
+          import stat
+          import subprocess
+          import zipfile
+          from typing import Any
+
+          out = pathlib.Path(os.environ["OUT"])
+          repo = pathlib.Path.cwd()
+          branches = [
+              "dev",
+              "genesis-core-resume",
+              "genesis-interfaces-resume",
+              "genesis-s3-resume",
+              "genesis-runtime-resume",
+              "genesis-knowledge-resume",
+          ]
+          targets = {
+              "orchestra.s1": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+              "orchestra.interfaces": "96f735525c18d4d77f43af003cd9f9bbbc2766f3ee78b147bf2fecd422e9cdd2",
+              "orchestra.s3.agents": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+              "atlas-continuity-rag-genesis": "1e3bfc98a0b0bb0ea03b8482d4285396491a85329b28f6e1f3970912325cb2c3",
+              "s5-isolated-20261129": "31dfbda4adf70be676c6274e02bc61134f6375361f12e3d8b46dc8a5d9dcee99",
+          }
+          accepted_generation = "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf"
+          prior_generations = {
+              "27361565ef2f541783b8ce16e2de73ca6464a88e9688e929588f2235aac11001",
+              "4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc",
+          }
+          hex64 = re.compile(r"^[0-9a-f]{64}$")
+          cas_path = re.compile(r"(?:^|/)(?:\.atlas/)?cas/[0-9a-f]{2}/([0-9a-f]{64})$")
+          interesting_name = re.compile(r"(?:cas|prepared|publish|readback|manifest|generation|carrier|mount|selection|store)", re.I)
+          max_json = 64 * 1024 * 1024
+          max_nested_zip = 256 * 1024 * 1024
+          max_extract = 1024 * 1024 * 1024
+
+          def run(*args: str, check: bool = True) -> subprocess.CompletedProcess[bytes]:
+              return subprocess.run(args, cwd=repo, check=check, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+          def git_text(*args: str) -> str:
+              return run("git", *args).stdout.decode("utf-8", errors="strict")
+
+          def safe_name(name: str) -> bool:
+              path = pathlib.PurePosixPath(name)
+              return bool(name) and not path.is_absolute() and ".." not in path.parts and "" not in path.parts
+
+          def json_hash_keys(value: Any, found: set[str]) -> None:
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      if isinstance(key, str) and hex64.fullmatch(key):
+                          found.add(key)
+                      json_hash_keys(child, found)
+              elif isinstance(value, list):
+                  for child in value:
+                      json_hash_keys(child, found)
+
+          def direct_object_map(value: Any) -> dict[str, Any]:
+              result: dict[str, Any] = {}
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      if isinstance(key, str) and hex64.fullmatch(key) and isinstance(child, (dict, list)):
+                          result[key] = child
+                  objects = value.get("objects")
+                  if isinstance(objects, list):
+                      for item in objects:
+                          if not isinstance(item, dict):
+                              continue
+                          identity = item.get("id") or item.get("hash")
+                          candidate = item.get("value") or item.get("object")
+                          if isinstance(identity, str) and hex64.fullmatch(identity) and isinstance(candidate, (dict, list)):
+                              result[identity] = candidate
+              return result
+
+          def write_embedded_store(label: str, objects: dict[str, Any]) -> int:
+              if not any(identity in targets.values() for identity in objects):
+                  return 0
+              root = out / "recovered" / label / ".atlas" / "cas"
+              written = 0
+              for identity, value in sorted(objects.items()):
+                  target = root / identity[:2] / identity
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
+                  written += 1
+              return written
+
+          def inspect_zip(raw: bytes, label: str, depth: int = 0) -> dict[str, Any]:
+              result: dict[str, Any] = {
+                  "label": label,
+                  "bytes": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "depth": depth,
+                  "members": 0,
+                  "cas_members": 0,
+                  "cas_bytes": 0,
+                  "target_manifest_files": [],
+                  "target_mentions": [],
+                  "generation_mentions": [],
+                  "interesting_members": [],
+                  "embedded_hash_keys": 0,
+                  "embedded_target_keys": [],
+                  "embedded_store_objects_written": 0,
+                  "nested": [],
+              }
+              embedded: dict[str, Any] = {}
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  infos = archive.infolist()
+                  result["members"] = len(infos)
+                  total_uncompressed = sum(info.file_size for info in infos)
+                  result["uncompressed_bytes"] = total_uncompressed
+                  if total_uncompressed > 4 * max_extract:
+                      result["warning"] = "archive-uncompressed-size-over-inspection-budget"
+                  for info in infos:
+                      name = info.filename
+                      if not safe_name(name):
+                          raise RuntimeError(f"unsafe archive member: {label}:{name}")
+                      mode = info.external_attr >> 16
+                      if stat.S_ISLNK(mode):
+                          raise RuntimeError(f"symlink archive member: {label}:{name}")
+                      match = cas_path.search(name.rstrip("/"))
+                      if match:
+                          result["cas_members"] += 1
+                          result["cas_bytes"] += info.file_size
+                          if match.group(1) in targets.values():
+                              result["target_manifest_files"].append({"member": name, "manifest": match.group(1)})
+                      if interesting_name.search(name) and len(result["interesting_members"]) < 400:
+                          result["interesting_members"].append({"name": name, "bytes": info.file_size})
+                      if info.is_dir() or info.file_size > max_json:
+                          continue
+                      lower = name.lower()
+                      if lower.endswith(".zip") and depth < 1 and info.file_size <= max_nested_zip:
+                          nested_raw = archive.read(info)
+                          result["nested"].append(inspect_zip(nested_raw, f"{label}!{name}", depth + 1))
+                          continue
+                      if not lower.endswith((".json", ".jsonl", ".txt", ".md", ".stdout", ".stderr")):
+                          continue
+                      body = archive.read(info)
+                      text = body.decode("utf-8", errors="ignore")
+                      for scope, identity in targets.items():
+                          if identity in text and len(result["target_mentions"]) < 400:
+                              result["target_mentions"].append({"member": name, "scope": scope, "manifest": identity})
+                      for generation in [accepted_generation, *sorted(prior_generations)]:
+                          if generation in text and len(result["generation_mentions"]) < 200:
+                              result["generation_mentions"].append({"member": name, "generation": generation})
+                      if "cas" not in lower and "store" not in lower:
+                          continue
+                      try:
+                          value = json.loads(text)
+                      except Exception:
+                          continue
+                      keys: set[str] = set()
+                      json_hash_keys(value, keys)
+                      result["embedded_hash_keys"] += len(keys)
+                      result["embedded_target_keys"].extend(sorted(set(targets.values()) & keys))
+                      embedded.update(direct_object_map(value))
+              result["target_manifest_files"].sort(key=lambda row: (row["manifest"], row["member"]))
+              result["target_mentions"] = sorted(
+                  {json.dumps(row, sort_keys=True): row for row in result["target_mentions"]}.values(),
+                  key=lambda row: (row["manifest"], row["member"]),
+              )
+              result["generation_mentions"] = sorted(
+                  {json.dumps(row, sort_keys=True): row for row in result["generation_mentions"]}.values(),
+                  key=lambda row: (row["generation"], row["member"]),
+              )
+              result["embedded_target_keys"] = sorted(set(result["embedded_target_keys"]))
+              label_key = hashlib.sha256(label.encode()).hexdigest()[:16]
+              result["embedded_store_objects_written"] = write_embedded_store(label_key, embedded)
+              return result
+
+          report: dict[str, Any] = {
+              "schema": "atlas-genesis-store-recovery/v1",
+              "workflow_revision": os.environ.get("GITHUB_SHA"),
+              "targets": targets,
+              "accepted_generation": accepted_generation,
+              "branches": {},
+              "archives": [],
+              "tracked_cas": [],
+          }
+
+          for branch in branches:
+              if branch == "dev":
+                  ref = "origin/dev"
+              else:
+                  subprocess.run(
+                      ["git", "fetch", "--no-tags", "origin", f"refs/heads/{branch}:refs/remotes/origin/{branch}"],
+                      cwd=repo,
+                      check=True,
+                  )
+                  ref = f"refs/remotes/origin/{branch}"
+              head = git_text("rev-parse", ref).strip()
+              report["branches"][branch] = head
+              paths = git_text("ls-tree", "-r", "--name-only", ref).splitlines()
+              zip_paths = sorted(
+                  path for path in paths
+                  if path.lower().endswith(".zip") and "genesis" in path.lower()
+              )
+              tracked = sorted(
+                  path for path in paths
+                  if "/.atlas/cas/" in f"/{path}" or path.startswith(".atlas/cas/")
+              )
+              for path in tracked:
+                  identity = pathlib.PurePosixPath(path).name
+                  report["tracked_cas"].append({
+                      "branch": branch,
+                      "path": path,
+                      "identity": identity,
+                      "target": identity in targets.values(),
+                  })
+              for index, path in enumerate(zip_paths):
+                  size = int(git_text("cat-file", "-s", f"{ref}:{path}").strip())
+                  if size > max_extract:
+                      report["archives"].append({
+                          "branch": branch,
+                          "path": path,
+                          "bytes": size,
+                          "skipped": "archive-over-1GiB",
+                      })
+                      continue
+                  temporary = out / f"archive-{branch.replace('/', '-')}-{index}.zip"
+                  with temporary.open("wb") as stream:
+                      completed = subprocess.run(
+                          ["git", "show", f"{ref}:{path}"],
+                          cwd=repo,
+                          check=True,
+                          stdout=stream,
+                          stderr=subprocess.PIPE,
+                      )
+                  raw = temporary.read_bytes()
+                  item = inspect_zip(raw, f"{branch}:{path}")
+                  item.update({"branch": branch, "path": path, "blob_bytes": size})
+                  report["archives"].append(item)
+                  temporary.unlink()
+
+          report["tracked_cas_target_count"] = sum(1 for row in report["tracked_cas"] if row["target"])
+          report["archive_target_file_count"] = sum(
+              len(row.get("target_manifest_files", []))
+              + sum(len(nested.get("target_manifest_files", [])) for nested in row.get("nested", []))
+              for row in report["archives"]
+          )
+          report["archives_with_cas"] = sum(
+              1 for row in report["archives"]
+              if row.get("cas_members", 0) > 0 or any(nested.get("cas_members", 0) > 0 for nested in row.get("nested", []))
+          )
+          (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+
+          lines = [
+              "# Atlas Genesis store recovery",
+              "",
+              f"- Archives inspected: {len(report['archives'])}",
+              f"- Archives with CAS-shaped members: {report['archives_with_cas']}",
+              f"- Exact accepted manifest files found: {report['archive_target_file_count']}",
+              f"- Exact accepted manifests tracked directly: {report['tracked_cas_target_count']}",
+              "",
+              "| Branch | Archive | Bytes | CAS members | Exact manifests | Embedded exact keys |",
+              "| --- | --- | ---: | ---: | --- | --- |",
+          ]
+          for row in report["archives"]:
+              manifests = sorted({item["manifest"][:12] for item in row.get("target_manifest_files", [])})
+              embedded = [item[:12] for item in row.get("embedded_target_keys", [])]
+              lines.append(
+                  f"| {row['branch']} | `{row['path']}` | {row.get('bytes', 0)} | "
+                  f"{row.get('cas_members', 0)} | {', '.join(manifests) or '—'} | {', '.join(embedded) or '—'} |"
+              )
+          (out / "report.md").write_text("\n".join(lines) + "\n")
+          print("ATLAS_GENESIS_STORE_RECOVERY=" + json.dumps({
+              "archives": len(report["archives"]),
+              "archives_with_cas": report["archives_with_cas"],
+              "exact_manifest_files": report["archive_target_file_count"],
+              "tracked_exact_manifests": report["tracked_cas_target_count"],
+          }, sort_keys=True))
+          PY
+          find "$OUT" -maxdepth 5 -type f -printf '%s %p\n' | sort -n
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-genesis-store-recovery
+          path: ${{ runner.temp }}/atlas-genesis-store-recovery
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
