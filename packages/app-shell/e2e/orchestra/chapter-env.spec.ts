@@ -161,8 +161,11 @@ for (const scheme of ["dark", "light"]) {
     await expect(preserved).toHaveText("1 unsupported line is preserved as-is in the download (read-only).")
     await expect(preserved.getByRole("button")).toHaveCount(0)
     const token = page.locator('[data-env-key="TOKEN"]')
+    await expect(token.locator("strong code")).toHaveAttribute("title", "TOKEN")
+    await expect(token.locator("small code")).not.toHaveAttribute("title", /.+/)
     await token.getByRole("button", { name: "Show", exact: true }).click()
     await expect(token).toContainText(`${secret}#hash`)
+    await expect(token.locator("small code")).not.toHaveAttribute("title", /.+/)
     // Mock row geometry: the key stacks over its value at the same inline start, both clipped to one line.
     const layout = await token.evaluate((row) => {
       const key = row.querySelector("strong")!.getBoundingClientRect()

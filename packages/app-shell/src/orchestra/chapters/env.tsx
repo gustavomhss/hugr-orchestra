@@ -260,7 +260,7 @@ export default function EnvPage(props: ChapterPageProps) {
                 <div class="mx-row env-row" data-env-key={row.assignment.key}>
                   <div class="mx-grow">
                     <strong>
-                      <code dir="ltr">{row.assignment.key}</code>
+                      <code dir="ltr" title={row.assignment.key}>{row.assignment.key}</code>
                     </strong>
                     <small>
                       <code dir="ltr">
