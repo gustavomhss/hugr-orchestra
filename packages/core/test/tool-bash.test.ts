@@ -408,7 +408,7 @@ describe("BashTool", () => {
         const launches: SessionProcess.LaunchInput[] = []
         const previous = process.env.GH_TOKEN
         process.env.GH_TOKEN = "ghp_background_test_token"
-        return withTool(tmp.path, (registry) => settleTool(registry, call({ command: "env", background: true }))).pipe(
+        return withTool(tmp.path, (registry) => settleTool(registry, call({ command: "env", background: true, timeout: 1500 }))).pipe(
           Effect.provideService(SessionProcess.Service, backgroundProcesses(launches)),
           Effect.andThen((settled) =>
             Effect.gen(function* () {
@@ -416,6 +416,7 @@ describe("BashTool", () => {
               expect(launches).toHaveLength(1)
               const launched = launches[0]!
               expect(launched.prepare).toBeDefined()
+              expect(launched.timeoutMs).toBe(1500)
               if (typeof launched.command === "string") throw new Error("expected a built command")
               const spawned = yield* Effect.scoped(launched.prepare!(launched.command))
               if (spawned._tag !== "StandardCommand") throw new Error("expected standard command")
@@ -676,7 +677,7 @@ describe("BashTool", () => {
               expect(body).toContain("FIRST-LINE")
               expect(body).toContain("waiting on LAST-LINE")
               expect(body).toContain("Command timed out")
-              expect(settled.output?.structured).toMatchObject({ timeout: true })
+              expect(settled.output?.structured).toMatchObject({ timeout: true, truncated: true })
             }),
           ),
         )
