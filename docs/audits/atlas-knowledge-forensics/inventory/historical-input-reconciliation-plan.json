@@ -1,0 +1,56 @@
+{
+  "schema": "atlas-forensics-historical-reconciliation/v1",
+  "sourceBaseline": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "target": "df35be4d8466db9eca2dec566b91456891145d2f",
+  "integration": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+  "s5": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
+  "domains": [
+    {
+      "domain": "S1",
+      "ref": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+      "manifest": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/native-package-final-o7.json",
+      "manifestGitBlob": "fc633d72050be6a6868efe83670409a4eb5ecb3e"
+    },
+    {
+      "domain": "S2",
+      "ref": "d8420d53b4ad568b5e129ef47915fdef433fd3c5",
+      "manifest": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s2/native-package.json",
+      "manifestGitBlob": "b869729c4a4e8bd817e8f987264ae2c579c9e992"
+    },
+    {
+      "domain": "S3",
+      "ref": "d854b8dbbe0ec90b1a323e8c88bc808fda19cbfb",
+      "manifest": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s3/resume-20261128/selected-v5r2-proposal/native-package.v5r2-reviewed.json",
+      "manifestGitBlob": "511d1c9bbe02556af1771a6a898ce8447b90b766"
+    },
+    {
+      "domain": "S4",
+      "ref": "1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db",
+      "manifest": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json",
+      "manifestGitBlob": "2eea97b78066ff4f535e588cb9248286bb38fe38"
+    }
+  ],
+  "historicalRefs": [
+    "191a3b3a12c60a2df70c1dbf36510303c025c5ea",
+    "1b5a4801acfae03969f78ee766ca6f0b7d0f9013",
+    "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "2e5b1ff067c85c66647492a9d27af5d535d4cd7e",
+    "47eaa5322102910289cb56e2e07e9d3536ba1926",
+    "4fd2b5e7690a486e87fba0abe2daedcdbfd26c88",
+    "70234d541a9a3539935ef16f19e33c8f2d5f30ec",
+    "8a041ca66982dcc2b89aaed46ebe347cb3de57db",
+    "9a2be7fa2d0d54b0000657a0060cb0a200e04bb0",
+    "9fd024a34e76d2e9328e1f793ef1f69fbf606e51",
+    "a3f224843321f2c18fb9532ef275411c6a0f617e",
+    "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+    "c4a2992369f2309cbb5ffb8f166abbd7c3b81a4c",
+    "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "dea8dd6842260e9d6dd79f7203d5aceda5deafa6",
+    "e3a8ab8cf56dbff1ee91272df51ffa398d882aa1",
+    "e97ad705820b8a2d5e2ded43425078bd022785c7",
+    "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "f314e0db7a6eff590e267e6ec72dbbf1027ae17a"
+  ],
+  "limits": "Pinned object reads only; no historical code execution, model calls, import or publication. Historical manifest inputs are not necessarily final root donor input identities."
+}
