@@ -329,7 +329,18 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   bounded scrolling and readable secondary descriptions. Legacy button icons retain their intrinsic size,
   secondary presses use inset depth, and progress labels and numerical values have separate emphasis.
   Dialogs, popovers and notifications keep long copy and close controls inside their available width.
-  No new material or palette.
+  No new global palette or shell material.
+- **Operational reading planes.** CI/CD, MCP, Schedule, Workspaces, Skills and Providers cards use a local
+  mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
+  existing card shadow. This keeps details legible over wallpaper, without changing Atlas or Relay canvas
+  geometry or adding another blur. The embedded CI/CD page has a smaller local heading, a 24px gap before
+  its repository workflow section, a separate source table and monospace commands. MCP action footers
+  have a hairline; Workspace selection uses an accent rim in addition to the actual Active badge.
+  Schedule groups the next run and timezone/history in one recessed reading region. Skill source filters
+  share one frame, and selected source remains the only pressed filter.
+- **Reading direction and focus.** Agent descriptions resolve their direction from their own text, matching
+  profile content; the directory retains the surrounding navigation direction. Home and Agent scroll
+  fades are disabled while a keyboard-focused descendant is present, so the decoration cannot hide focus.
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
   hover. A state chip never repeats the value a segmented control on the same row already shows.
