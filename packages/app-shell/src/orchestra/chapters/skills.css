@@ -31,6 +31,10 @@
   flex-wrap: wrap;
   gap: 4px;
   min-inline-size: 0;
+  padding: 3px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
 }
 .skills-source-filter {
   display: inline-flex;
@@ -56,7 +60,8 @@
 }
 .skills-source-filter[aria-pressed="true"] {
   border-color: var(--mx-line);
-  background: var(--mx-soft);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-card-shadow);
   color: var(--mx-strong);
   font-weight: 600;
 }
