@@ -3,7 +3,6 @@ export * as Config from "./config"
 import { makeLocationNode } from "./effect/app-node"
 import path from "path"
 import { createHash } from "node:crypto"
-import { stat } from "node:fs/promises"
 import { type ParseError, applyEdits, modify, parse, printParseErrorCode } from "jsonc-parser"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { Permission } from "@orchestra/schema/permission"
@@ -158,16 +157,21 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/Config") {}
 
-export const readDocument = Effect.fn("Config.readDocument")(function* (filepath: string) {
+const readConfigText = Effect.fnUntraced(function* (filepath: string) {
   const fs = yield* FSUtil.Service
+  return yield* fs.readFileStringSafe(filepath)
+    .pipe(Effect.mapError(() => new InvalidError({ path: filepath, message: `Could not read ${filepath}` })))
+})
+
+export const readDocument = Effect.fn("Config.readDocument")(function* (filepath: string) {
+  return yield* decodeDocument(filepath, yield* readConfigText(filepath))
+})
+
+const decodeDocument = Effect.fnUntraced(function* (filepath: string, text: string | undefined) {
+  if (!text) return
   const decodeOptions = { errors: "all", onExcessProperty: "ignore", propertyOrder: "original" } as const
   const decodeInfo = Schema.decodeUnknownEffect(Info, decodeOptions)
   const decodeOldInfo = Schema.decodeUnknownEffect(ConfigUpgradeSource.Info, decodeOptions)
-
-  const text = yield* fs
-    .readFileStringSafe(filepath)
-    .pipe(Effect.mapError(() => new InvalidError({ path: filepath, message: `Could not read ${filepath}` })))
-  if (!text) return
 
   const errors: ParseError[] = []
   const input: unknown = parse(text, errors, { allowTrailingComma: true })
@@ -213,16 +217,28 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
     const names = ["orchestra.json", "orchestra.jsonc"]
     const loadFile = (filepath: string) => readDocument(filepath).pipe(Effect.provideService(FSUtil.Service, fs))
 
+    const globalDirectory = AbsolutePath.make(global.config)
     const loadDirectory = Effect.fnUntraced(function* (directory: AbsolutePath) {
-      return [
-        ...(yield* Effect.forEach(names, (file) => loadFile(path.join(directory, file))).pipe(
-          Effect.map((configs) => configs.filter((config): config is Document => config !== undefined)),
-        )),
+      const documents = yield* Effect.forEach(names, (name) => {
+        const file = path.join(directory, name)
+        return readConfigText(file).pipe(Effect.provideService(FSUtil.Service, fs), Effect.map((text) => ({ file, text })))
+      })
+      // Cache the digest of the exact bytes to be decoded, never file metadata.
+      const signature = directory === globalDirectory
+        ? createHash("sha256").update(JSON.stringify(documents)).digest("hex")
+        : undefined
+      const cached = signature === undefined ? undefined : directoryCache.get(directory)
+      if (cached && cached.signature === signature) return cached.value
+      const configs = [
+        ...(yield* Effect.forEach(documents, (document) => decodeDocument(document.file, document.text))).filter(
+          (config): config is Document => config !== undefined,
+        ),
         new Directory({ type: "directory", path: directory }),
       ]
+      if (signature !== undefined) directoryCache.set(directory, { signature, value: configs })
+      return configs
     })
 
-    const globalDirectory = AbsolutePath.make(global.config)
     const locationIsGlobal = path.resolve(location.directory) === path.resolve(global.config)
     // Read configuration once when this location opens. Later calls reuse these
     // values until the location is reopened.
@@ -272,19 +288,7 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
         // Global documents are read again so a settings write (`updateGlobal`) reaches the next agent or catalog
         // reload without reopening the location; project documents keep the snapshot taken at open.
         // Policies reload with them, so a disabled provider leaves the catalog on its next reload.
-        const signature = yield* Effect.promise(() =>
-          Promise.all(
-            names.map((name) =>
-              stat(path.join(globalDirectory, name)).then(
-                (info) => `${name}\0${info.mtimeMs}\0${info.size}`,
-                () => `${name}\0missing`,
-              ),
-            ),
-          ).then((parts) => parts.join("|")),
-        )
-        const cached = directoryCache.get(globalDirectory)
-        const globals = cached?.signature === signature ? cached.value : yield* loadDirectory(globalDirectory).pipe(Effect.orDie)
-        if (cached?.signature !== signature) directoryCache.set(globalDirectory, { signature, value: globals })
+        const globals = yield* loadDirectory(globalDirectory).pipe(Effect.orDie)
         const configs = [...globals, ...direct, ...supplementary.slice(1).flat()]
         yield* loadPolicies(configs)
         return configs
