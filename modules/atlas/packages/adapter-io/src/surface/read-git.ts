@@ -4,10 +4,10 @@
 // files git tracks, the tracked files per extension, and the children of every tracked directory. Every call goes
 // through the one no-shell git seam (`../run-git.ts`).
 //
-// TOTAL: outside git, observations remain unavailable and no false repository assertion is made. Inside git, a fact is
-// current only when its recorded commit and file resolve, the HEAD file resolves to the same blob, and the working tree
-// has no change for that path. Missing/deleted/renamed/dirty/unknown sources receive an explicit `drift` result rather
-// than inheriting a stored FRESH label. Revisions reach git only after lowercase-hex validation.
+// TOTAL: a source is current only when its recorded commit and file resolve, the HEAD file resolves to the same blob,
+// and the working tree has no change for that path. Missing/deleted/renamed/dirty/unknown sources — including a missing
+// repository HEAD — receive an explicit `drift` result rather than inheriting a stored FRESH label. Revisions reach git
+// only after lowercase-hex validation.
 
 import { extname, posix } from "node:path"
 import { runGit } from "../run-git.js"
@@ -70,9 +70,9 @@ export function childrenOf(tracked: readonly string[]): Readonly<Record<string, 
 
 /** Each pending fact as served by the snapshot, with explicit drift whenever current source proof is unavailable. */
 export function withDrift(repoPath: string, pending: readonly PendingFact[]): readonly AtlasFact[] {
-  // Outside a repository there is no HEAD against which to make a currentness claim. The read manifest separately
-  // reports repository/index availability; preserve the prior total empty behavior here.
-  if (objectId(gitOut(repoPath, ["rev-parse", "HEAD"])) === "") return pending.map((row) => row.fact)
+  if (objectId(gitOut(repoPath, ["rev-parse", "HEAD"])) === "") {
+    return pending.map((row) => ({ ...row.fact, drift: unavailableDrift("repository HEAD unavailable") }))
+  }
 
   const dirty = new Set(nulSplit(gitOut(repoPath, ["diff", "--name-only", "-z", "--no-renames", "HEAD", "--"])))
   const safe = pending.filter((row) => safePath(row.fact.file) && REV.test(row.rev))
