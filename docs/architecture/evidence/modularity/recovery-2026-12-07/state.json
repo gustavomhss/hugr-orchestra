@@ -1005,7 +1005,7 @@
     "oldOperationalAdmissionWithdrawn": true
   },
   "predecessorInspection": {
-    "status": "SECOND_RUNTIME_FAILED_READER_DIAGNOSTIC_PENDING",
+    "status": "SECOND_RUNTIME_FAILED_FORMAT_CORRECTION_FREEZE_APPROVED",
     "candidate": "734891a9722d05bc49fd72183342f2cca6695f5e",
     "tree": "c1a67032761750a5db4833e8d3087eaf1d1249ea",
     "parent": "35797b320201efbb64230f08e948b61a736e0a21",
@@ -1109,6 +1109,58 @@
         "bytes": 51925,
         "sha256": "28ad4de417aecf2822ea6b190108e94a8945debdc4eb2bb6acad10d1b0282089"
       }
+    },
+    "debianFormatCorrection": {
+      "status": "CONCRETE_FREEZE_APPROVED_RESTRICTED_AUTHORSHIP_AFTER_THIS_RETENTION",
+      "freeze": {
+        "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+        "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "parent": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+        "parentTree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+        "central": {
+          "path": "docs/architecture/modularity-contracts.md",
+          "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+          "bytes": 466394,
+          "sha256": "5586afac171fd3873ec9a5cf5b668164737f474a1cb2fb28ce3f264ab9ea7d4a"
+        },
+        "append": {
+          "blob": "5f7803f020f00e34b461ebf2358997a6a00610ba",
+          "bytes": 7070,
+          "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b"
+        },
+        "companion": {
+          "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+          "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+          "bytes": 22739,
+          "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+        },
+        "sourceAuthored": false,
+        "refCreated": false,
+        "run": false
+      },
+      "proposal": {
+        "file": "proposal-debian-ar-format-correction.json",
+        "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+        "bytes": 22739,
+        "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+      },
+      "rootReview": {
+        "file": "review-debian-ar-correction-freeze-root.json",
+        "blob": "8376bc576c366b650425c0f553d6b3a64b64e21f",
+        "bytes": 9900,
+        "sha256": "d8984d3b8a1b5dda64128ab5a484d55e4e42549002b7697910ea88ea943793fd"
+      },
+      "independentReview": {
+        "file": "review-debian-ar-format-freeze-independent.json",
+        "blob": "dabbcd6027dea9ff20c53500ed18183bf343f5e2",
+        "bytes": 39425,
+        "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994"
+      },
+      "sourceAuthored": false,
+      "refCreated": false,
+      "runCreated": false,
+      "oldFailuresUnchanged": true,
+      "full90BQualified": false
     }
   },
   "finalWorkflowCurrentSources": {

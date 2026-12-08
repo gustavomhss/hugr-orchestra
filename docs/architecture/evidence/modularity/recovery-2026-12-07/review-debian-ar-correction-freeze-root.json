@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root review of concrete Debian AR correction freeze",
+  "repository": "gustavomhss/hugr-orchestra",
+  "verdict": "CONCRETE_FREEZE_APPROVED_FOR_RESTRICTED_AUTHORSHIP_AFTER_RETENTION",
+  "freeze": {
+    "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "parent": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "parentTree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+    "central": {
+      "path": "docs/architecture/modularity-contracts.md",
+      "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+      "bytes": 466394,
+      "sha256": "5586afac171fd3873ec9a5cf5b668164737f474a1cb2fb28ce3f264ab9ea7d4a"
+    },
+    "append": {
+      "blob": "5f7803f020f00e34b461ebf2358997a6a00610ba",
+      "bytes": 7070,
+      "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+      "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+      "bytes": 22739,
+      "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+    },
+    "sourceAuthored": false,
+    "refCreated": false,
+    "run": false
+  },
+  "compositionReview": {
+    "root": "924da943dc23e4c4e4411607536515af78b257b1",
+    "peer": "bdb1e66eb038f522a2c6c12b20c63752bdb753ac",
+    "evidence": "b43c29a47d906a987bf96e246f1204b7815570ad",
+    "passedPeerChecks": 28
+  },
+  "preimage": {
+    "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+    "bytes": 459324,
+    "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+  },
+  "append": {
+    "blob": "5f7803f020f00e34b461ebf2358997a6a00610ba",
+    "bytes": 7070,
+    "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b"
+  },
+  "actualDelta": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+      "status": "added",
+      "blob": "4041c9e403deb4d909f42a8464b83055ccc71413"
+    },
+    {
+      "path": "docs/architecture/modularity-contracts.md",
+      "status": "modified",
+      "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6"
+    }
+  ],
+  "treeInverse": {
+    "tree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+    "proof": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/",
+        "before": "dcc9213b5f6d3b7e0947e7d43587ec54111ff48d",
+        "after": "a59c66e3ce13ae63bd06263e2a6824772e210a48",
+        "oldEntries": 10,
+        "newEntries": 9
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/",
+        "before": "1434df9b5bef65a7efca2119b9c2685ec0e17374",
+        "after": "150a82437a0ea7c915911ce18d3f9666160be408",
+        "oldEntries": 37,
+        "newEntries": 37
+      },
+      {
+        "path": "docs/architecture/evidence/",
+        "before": "b4a503661d62481d5480cd96f57f284849334669",
+        "after": "0a7e0e47b9d915ac021b92308911a9bc839daf34",
+        "oldEntries": 1,
+        "newEntries": 1
+      },
+      {
+        "path": "docs/architecture/",
+        "before": "b90a044015f0c4b0ca2799dfc3440511078479bc",
+        "after": "3c694fe5120e8af4b72f7edb9a0414b308d74469",
+        "oldEntries": 12,
+        "newEntries": 12
+      },
+      {
+        "path": "docs/",
+        "before": "29e4dc57f3a5ce253b585e5d753489c3b297115c",
+        "after": "ed819d35492a27225986d5eeb01095503d29bccc",
+        "oldEntries": 9,
+        "newEntries": 9
+      },
+      {
+        "path": "/",
+        "before": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "after": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+        "oldEntries": 45,
+        "newEntries": 45
+      }
+    ]
+  },
+  "originalSourceIdentities": {
+    "python": {
+      "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+      "bytes": 28565,
+      "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+    },
+    "node": {
+      "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "bytes": 90610,
+      "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+    },
+    "configuration": {
+      "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+      "bytes": 10848,
+      "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+    },
+    "workflow": {
+      "blob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "bytes": 146075,
+      "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+    },
+    "publicSchema": {
+      "blob": "cf521c16b00d413252434d1a9d88cd450231975c",
+      "bytes": 12110,
+      "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+    }
+  },
+  "allowedConfigurationChanges": [
+    "/product",
+    "/productTree",
+    "/base",
+    "/freeze",
+    "/branch",
+    "/sourcePins/0",
+    "/sourcePins/14"
+  ],
+  "actualLiveBaseAtFreeze": "41719f974faa72531e08caffb08496f024b1f189",
+  "scopeConstraints": {
+    "nodeUnchanged": true,
+    "pythonRegions": 5,
+    "rawBytesMaximum": 191,
+    "rawMembers": 3,
+    "nativePasses": 2,
+    "configurationOriginalPins": 14,
+    "configurationNewPins": 15,
+    "assetsUnchanged": 12,
+    "payloadCharacterLimitInclusive": 15000,
+    "literalUtf8LimitExclusive": 17000,
+    "originalWholeJobSeconds": 1200,
+    "readerSeconds": 60,
+    "aggregateReadersSeconds": 300,
+    "assetExecution": false
+  },
+  "checks": [
+    {
+      "id": "ACTUAL_F_PARENT_TREE",
+      "status": "PASS",
+      "detail": "Sole reviewed composition parent and actual F tree verified."
+    },
+    {
+      "id": "EXACT_TWO_DOC_DELTA",
+      "status": "PASS",
+      "detail": "Only central and companion, modes100644, full actual compare."
+    },
+    {
+      "id": "FULL_PREFIX_AND_APPEND",
+      "status": "PASS",
+      "detail": "All459324 parent bytes preserved and exact7070-byte appendix."
+    },
+    {
+      "id": "COMPANION_BINDING",
+      "status": "PASS",
+      "detail": "Complete22739-byte body exact; actual observation projection identity present."
+    },
+    {
+      "id": "WHOLE_TREE_INVERSE",
+      "status": "PASS",
+      "detail": "All affected trees reconstruct complete reviewed composition."
+    },
+    {
+      "id": "FUTURE_WORKFLOW_AND_BRANCH_ABSENT",
+      "status": "PASS",
+      "detail": "Actual F has no workflow and matching-ref lookup returned empty."
+    },
+    {
+      "id": "REAL_DEV_ANCESTRY",
+      "status": "PASS",
+      "detail": "Reviewed composition contains dev417 as actual direct parent; F is sole child."
+    },
+    {
+      "id": "OLD_NODE_EXACT",
+      "status": "PASS",
+      "detail": "All90610 oldNode bytes bound; no modification authorized."
+    },
+    {
+      "id": "CONFIG_EXACT_SEVEN_CHANGES",
+      "status": "PASS",
+      "detail": "Only product/tree/base/freeze/branch/centralpin/newcompanionpin;13otherpins and12assets preserved."
+    },
+    {
+      "id": "LIVE_BASE_GUARD_RETAINED",
+      "status": "PASS",
+      "detail": "C.base ancestry/live ref/gate roles preserved; live dev417 read beforeF, mandatory readmission beforelaunch."
+    },
+    {
+      "id": "SOURCE_REGIONS_CLOSED",
+      "status": "PASS",
+      "detail": "Five Python regions only; full outside-byte preservation and wholeinverse required."
+    },
+    {
+      "id": "RAW_AR_BOUND",
+      "status": "PASS",
+      "detail": "At most191 bytes, exact3headers/magic/EOF/order/padding/strictfields/noextensions."
+    },
+    {
+      "id": "TWO_PASS_CONCORDANCE",
+      "status": "PASS",
+      "detail": "Same raw context each native pass; ordinal/name/fullmode/size/GNUformat/linkabsence/count."
+    },
+    {
+      "id": "ZERO_TYPE_NARROW",
+      "status": "PASS",
+      "detail": "Only permission-only, raw/native equal, eligible outer role; generic assertion preserved and no native type normalization."
+    },
+    {
+      "id": "PRIMARY_CLOSE_PRESERVED",
+      "status": "PASS",
+      "detail": "Newhandle readonly; original active failure retained onsecondaryclosefault."
+    },
+    {
+      "id": "NO_EXTRA_EXECUTION_OR_WRITERS",
+      "status": "PASS",
+      "detail": "Original inner extraction only; noassetcode,extrafile,process,synthetictests orsourcewrites."
+    },
+    {
+      "id": "UNCHANGED_LIMITS",
+      "status": "PASS",
+      "detail": "Originaljob/metadata/acquisition/readers/reader/retry/output/cleanup controls; addedI/O charged insideexistingreader."
+    },
+    {
+      "id": "WORKFLOW_LITERAL_CAPS",
+      "status": "PASS",
+      "detail": "Original≤15000-character payloadcap retained plus<17000UTF8,3..32materializers."
+    },
+    {
+      "id": "SCHEMA_IDENTITIES_CLOSED",
+      "status": "PASS",
+      "detail": "Only actual newworkflowBlob andqualification maychange afterQ; allother12110-byte schema values preserved."
+    },
+    {
+      "id": "HISTORICAL_AND_FINAL_BOUNDARIES",
+      "status": "PASS",
+      "detail": "Originalfailedruns unchanged; nofull90B/finalqualification,humanapproval orreservedgate claim."
+    }
+  ],
+  "counts": {
+    "pass": 20,
+    "openFindings": 0
+  },
+  "performed": {
+    "createdOnlyTwoDocumentBareFreeze": true,
+    "executableAuthorship": false,
+    "repositoryCodeExecuted": false,
+    "hostAccess": false,
+    "refCreated": false,
+    "run": false
+  },
+  "next": "After this actual freeze and both reviews are retained, root may author the restricted source; complete actual Q/source/inverses and independent/root review remain mandatory before any ref/run.",
+  "independentReview": {
+    "file": "review-debian-ar-format-freeze-independent.json",
+    "blob": "dabbcd6027dea9ff20c53500ed18183bf343f5e2",
+    "bytes": 39425,
+    "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994",
+    "carrier": "90964fca98b99f5c54e586bd3372b7368f4c5a4e",
+    "tree": "f07f4dc63dd1b6d20cb389165e164425bfa3faea",
+    "passedChecks": 35,
+    "openFindings": 0,
+    "actualCarrierVerified": true
+  }
+}

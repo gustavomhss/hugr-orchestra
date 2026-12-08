@@ -1,0 +1,943 @@
+{
+  "format": 1,
+  "kind": "independent-concrete-debian-ar-format-freeze-review",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/review_diagnostic",
+  "verdict": "CONCRETE_FREEZE_APPROVED_FOR_RESTRICTED_AUTHORSHIP_AFTER_RETENTION",
+  "subject": {
+    "commit": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "soleParent": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "parentTree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+    "central": {
+      "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+      "bytes": 466394,
+      "sha256": "5586afac171fd3873ec9a5cf5b668164737f474a1cb2fb28ce3f264ab9ea7d4a"
+    },
+    "prefix": {
+      "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+      "bytes": 459324,
+      "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+    },
+    "append": {
+      "bytes": 7070,
+      "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b",
+      "blob": "5f7803f020f00e34b461ebf2358997a6a00610ba"
+    },
+    "companion": {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+      "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+      "bytes": 22739,
+      "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+    }
+  },
+  "priorCompositionReview": {
+    "evidence": "b43c29a47d906a987bf96e246f1204b7815570ad",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-genesis-omni-composition-independent.json",
+    "blob": "bdb1e66eb038f522a2c6c12b20c63752bdb753ac",
+    "bytes": 82705,
+    "sha256": "d6303b59ff04e95a043975aa62adea987f40e8eba0f9a837b2a54aebcef0a72d",
+    "wholeContentExact": true,
+    "actualFileRead": true
+  },
+  "checks": [
+    {
+      "id": "actual-freeze-commit-and-tree",
+      "status": "PASS",
+      "detail": {
+        "commit": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+        "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c"
+      }
+    },
+    {
+      "id": "sole-reviewed-composition-parent",
+      "status": "PASS",
+      "detail": {
+        "parent": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+        "tree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078"
+      }
+    },
+    {
+      "id": "exact-two-document-delta",
+      "status": "PASS",
+      "detail": {
+        "files": [
+          [
+            "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+            "added",
+            "4041c9e403deb4d909f42a8464b83055ccc71413"
+          ],
+          [
+            "docs/architecture/modularity-contracts.md",
+            "modified",
+            "4816152dc1c171e649a67c3f2b76b5b5690124f6"
+          ]
+        ],
+        "mode": "100644",
+        "ahead": 1,
+        "behind": 0,
+        "totalCommits": 1
+      }
+    },
+    {
+      "id": "complete-parent-central-prefix",
+      "status": "PASS",
+      "detail": {
+        "prefix": {
+          "blob": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+          "bytes": 459324,
+          "sha256": "5b820ba07f80ad70a165bf8f5d4130b877b52f97de6cb9f669f45a7f5e4d0c46"
+        },
+        "postimage": {
+          "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+          "bytes": 466394,
+          "sha256": "5586afac171fd3873ec9a5cf5b668164737f474a1cb2fb28ce3f264ab9ea7d4a"
+        },
+        "completePrefixExact": true
+      }
+    },
+    {
+      "id": "complete-append-identity-and-reading",
+      "status": "PASS",
+      "detail": {
+        "bytes": 7070,
+        "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b",
+        "blob": "5f7803f020f00e34b461ebf2358997a6a00610ba",
+        "readInFull": true
+      }
+    },
+    {
+      "id": "exact-companion-and-absence",
+      "status": "PASS",
+      "detail": {
+        "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+        "bytes": 22739,
+        "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28",
+        "readInFull": true,
+        "canonicalJSON": true,
+        "previouslyAbsent": true
+      }
+    },
+    {
+      "id": "whole-six-tree-inverse",
+      "status": "PASS",
+      "detail": {
+        "affectedTrees": 6,
+        "recovered": "a8499b6a90a1bb595d5670e29b6906e1c0e90078"
+      }
+    },
+    {
+      "id": "whole-six-tree-forward",
+      "status": "PASS",
+      "detail": {
+        "affectedTrees": 6,
+        "reconstructed": "0c99ea74447e219d2e3f32783773abd0e3f5876c"
+      }
+    },
+    {
+      "id": "forty-four-other-root-entries-preserved",
+      "status": "PASS",
+      "detail": {
+        "preservedRootEntries": 44,
+        "onlyChangedTopLevelTree": "docs",
+        "executableSourceChanged": false
+      }
+    },
+    {
+      "id": "future-workflow-still-absent",
+      "status": "PASS",
+      "detail": {
+        "path": ".github/workflows/modular-predecessor-inspect.yml",
+        "githubTree": "8ab3574df28537ca75d81721b0e12e917049f45a",
+        "absent": true
+      }
+    },
+    {
+      "id": "composition-approval-actually-retained",
+      "status": "PASS",
+      "detail": {
+        "evidence": "b43c29a47d906a987bf96e246f1204b7815570ad",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-atlas-genesis-omni-composition-independent.json",
+        "blob": "bdb1e66eb038f522a2c6c12b20c63752bdb753ac",
+        "bytes": 82705,
+        "sha256": "d6303b59ff04e95a043975aa62adea987f40e8eba0f9a837b2a54aebcef0a72d",
+        "wholeContentExact": true,
+        "actualFileRead": true
+      }
+    },
+    {
+      "id": "five-original-source-identities-bound",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "python",
+          "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+        },
+        {
+          "name": "node",
+          "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+          "bytes": 90610,
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+        },
+        {
+          "name": "configuration",
+          "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+          "bytes": 10848,
+          "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+        },
+        {
+          "name": "workflow",
+          "blob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+          "bytes": 146075,
+          "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+        },
+        {
+          "name": "publicSchema",
+          "blob": "cf521c16b00d413252434d1a9d88cd450231975c",
+          "bytes": 12110,
+          "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+        }
+      ]
+    },
+    {
+      "id": "upstream-v3-7-2-tag-bodies-bound",
+      "status": "PASS",
+      "detail": {
+        "sources": [
+          {
+            "repository": "libarchive/libarchive",
+            "ref": "v3.7.2",
+            "path": "libarchive/archive_read_support_format_ar.c",
+            "blob": "296b7db04114fccd2bd284d27b24c35b10f059cf",
+            "bytes": 17914,
+            "sha256": "8bf43473868cf010e275620511b7c6d999fddeb8d6cdfd0022b3033504f349c4",
+            "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_read_support_format_ar.c",
+            "finding": "ar_parse_common_header sets regular-file type, then assigns raw octal mode; the later assignment can replace type bits."
+          },
+          {
+            "repository": "libarchive/libarchive",
+            "ref": "v3.7.2",
+            "path": "libarchive/archive_entry.c",
+            "blob": "ae6dc333619add944ca1c61788f57e18a53efc5b",
+            "bytes": 55372,
+            "sha256": "772c8702577814fb496fad34292aaeb21910bb677dada4f0688bf81861c2ccaa",
+            "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_entry.c",
+            "finding": "archive_entry_set_mode replaces acl.mode; archive_entry_filetype masks that same mode."
+          }
+        ],
+        "mechanism": "AR common-header assigns REG type before assigning raw mode; set_mode replaces the same field masked by filetype.",
+        "originalBinaryEquivalenceProved": false
+      }
+    },
+    {
+      "id": "archive-format-signature-and-constant",
+      "status": "PASS",
+      "detail": {
+        "source": {
+          "blob": "a18b81fc21a8c86a6e84215e005fb576088b8a8a",
+          "bytes": 53759,
+          "sha256": "f454bbb6b3c707d617f428ca1927afac8f2c082d846bbf4d21d37467c31ba914"
+        },
+        "path": "libarchive/archive.h",
+        "ref": "v3.7.2",
+        "arBaseHex": "0x70000",
+        "arGnuHex": "0x70001",
+        "returnType": "int",
+        "arguments": [
+          "struct archive *"
+        ],
+        "requiredCtypes": {
+          "result": "ctypes.c_int",
+          "args": [
+            "ctypes.c_void_p"
+          ]
+        }
+      }
+    },
+    {
+      "id": "primary-debian-format-concordance",
+      "status": "PASS",
+      "detail": {
+        "url": "https://manpages.debian.org/bookworm/dpkg-dev/deb.5.en.html",
+        "sourceVersion": "dpkg-dev 1.21.22",
+        "finding": "The primary manual specifies common AR, no long filename extensions, optional trailing slash and binary/control/data ordering.",
+        "scopeQualification": "This frozen asset-specific reader deliberately retains stricter count, compression and EOF rules than the general Debian format; it is not a general-format compatibility expansion.",
+        "reviewedDirectly": true
+      }
+    },
+    {
+      "id": "observed-mechanism-kept-with-historical-limits",
+      "status": "PASS",
+      "detail": {
+        "projection": {
+          "blob": "32704b28544136da2be0a14c8bb61a096f40ec3e",
+          "bytes": 2536,
+          "sha256": "f7e67c362cab0d91ccf652045437574a15b781c5e356926e3c3ba4f72b2eb90c"
+        },
+        "actualJointRun": 48019427405,
+        "rawAndNativeEntries": 3,
+        "filetypes": [
+          0,
+          0,
+          0
+        ],
+        "fullModes": [
+          420,
+          420,
+          420
+        ],
+        "linkTargetsAbsent": true,
+        "oldFailuresRemainFailed": true,
+        "binaryEquivalenceUnproven": true,
+        "qualificationCreated": false
+      }
+    },
+    {
+      "id": "entire-node-source-held",
+      "status": "PASS",
+      "detail": {
+        "original": {
+          "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+          "bytes": 90610,
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+        },
+        "allowedNodeChanges": 0,
+        "preserved": "ancestry, LIVE_BASE_CHANGED, source admission, process/deadline/cleanup, public transport and gate"
+      }
+    },
+    {
+      "id": "seven-config-pointer-operations",
+      "status": "PASS",
+      "detail": {
+        "pointers": [
+          "/product",
+          "/productTree",
+          "/base",
+          "/freeze",
+          "/branch",
+          "/sourcePins/0",
+          "/sourcePins/14"
+        ],
+        "originalFromValuesIndependentlyMatched": true,
+        "serialization": "Original key order; JSON.stringify(value,null,2) plus LF",
+        "inverse": "Remove only appended pin14 and restore the other six values/records."
+      }
+    },
+    {
+      "id": "old-pins-assets-releases-and-limits-held",
+      "status": "PASS",
+      "detail": {
+        "sourcePins": {
+          "before": 14,
+          "after": 15,
+          "unchangedOriginal": 13,
+          "replacedCentral": 1,
+          "appendedCompanion": 1
+        },
+        "assetCount": 12,
+        "originalReleaseCount": 2,
+        "allOtherValuesUnchangedRequired": true
+      }
+    },
+    {
+      "id": "base-guard-and-actual-ancestry-compatible",
+      "status": "PASS",
+      "detail": {
+        "actualDevAncestor": "41719f974faa72531e08caffb08496f024b1f189",
+        "baseUses": [
+          {
+            "line": 305,
+            "text": "  await git([\"merge-base\", \"--is-ancestor\", C.base, C.product]);"
+          },
+          {
+            "line": 314,
+            "text": "    p: C.product, pTree: C.productTree, base: C.base, freeze: C.freeze, ref: process.env.GITHUB_REF,"
+          },
+          {
+            "line": 409,
+            "text": "  need(devRef.ref === \"refs/heads/dev\" && devRef.object?.type === \"commit\" && devRef.object.sha === C.base, \"LIVE_BASE_CHANGED\");"
+          },
+          {
+            "line": 1298,
+            "text": "    expectedRepository: C.repository, expectedProduct: { p: C.product, tree: C.productTree, base: C.base, freeze: C.freeze },"
+          },
+          {
+            "line": 1375,
+            "text": "  need(state.identity.p === C.product && state.identity.pTree === C.productTree && state.identity.base === C.base"
+          }
+        ],
+        "oldBaseMismatchResolvedByReviewedTopology": true,
+        "liveEqualityStillMandatoryBeforeLaunch": true,
+        "nodeBypassAllowed": false
+      }
+    },
+    {
+      "id": "future-q-topology-closed",
+      "status": "PASS",
+      "detail": {
+        "parent": "actual F_deb",
+        "soleWriter": {
+          "path": ".github/workflows/modular-predecessor-inspect.yml",
+          "mode": "100644",
+          "status": "A",
+          "rule": "Sole added workflow; absent at composition and F_deb. Python/Node/CONFIG remain authenticated inline materialized payloads, not extra tracked writers."
+        },
+        "branch": "modular-predecessor-format",
+        "event": "push",
+        "job": "inspect",
+        "runner": "ubuntu-24.04",
+        "noCircularQBinding": true
+      }
+    },
+    {
+      "id": "five-python-regions-only",
+      "status": "PASS",
+      "detail": {
+        "regions": [
+          {
+            "region": "library() ctypes specs",
+            "change": "Add only the exact archive_format binding returning ctypes.c_int with one ctypes.c_void_p argument; keep existing library path/version/support/tool identity rules unchanged."
+          },
+          {
+            "region": "New bounded raw Debian AR framing function before Archive",
+            "change": "Read only the existing admitted private input file as data. No new assets, output files, temporary files, subprocesses or execution."
+          },
+          {
+            "region": "Archive.__init__",
+            "change": "Accept one explicit optional authenticated raw-header context produced by the new parser. The default remains absent; the context is passed only for role debian-outer by inspect_archive."
+          },
+          {
+            "region": "Archive.headers",
+            "change": "Track at most three raw-context ordinals, compare current native fields against that same context in each pass, enforce exact GNU AR format, and interpret native type0 only after all scoped raw/native checks pass. Preserve the existing generic mapping, hardlink behavior outside this context, SPECIAL_ARCHIVE_ENTRY assertion, safe_name validation, sizes, permission projection and all other entry behavior. The existing native size retrieval may move earlier but must remain one retrieval per entry."
+          },
+          {
+            "region": "inspect_archive",
+            "change": "After original ordinary()/role validation and before any native scan/extraction, prepare the complete raw context only for role debian-outer. Pass the identical validated context to the two existing Archive instances. Preserve both passes, entire inventory validation, same two private tar extractions, content measurements, version/package/schema checks and no-execution policy."
+          }
+        ],
+        "allOtherBytesRecoverOriginal": {
+          "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+        }
+      }
+    },
+    {
+      "id": "read-only-raw-profile-and-191-byte-cap",
+      "status": "PASS",
+      "detail": {
+        "magicBytes": 8,
+        "headers": 3,
+        "bytesPerHeader": 60,
+        "maxPaddingReads": 3,
+        "totalMaximum": 191,
+        "newWholeAssetHash": false,
+        "newPayloadRead": false,
+        "newFiles": false,
+        "newProcesses": false
+      }
+    },
+    {
+      "id": "complete-raw-framing-before-native-use",
+      "status": "PASS",
+      "detail": {
+        "required": "Exact !<arch> plus LF magic; exactly three common60-byte headers; each ends with backtick+LF; strict ASCII names/numeric fields; valid in-file ranges and bounded sizes; even member alignment with LF padding when required; exact final offset equals file size after third member. No trailing member/data, long-name extension, GNU name table, symbol table, thin archive or compression wrapper is accepted.",
+        "names": "Allow only common short names with optional single trailing slash and space padding; retain normalized flat name. Required order is debian-binary, one control.tar.(gz|xz|zst|bz2), one data.tar.(gz|xz|zst|bz2), preserving the existing compression-name set without adding formats. No duplicates, path component, slash other than the single suffix, traversal or control character.",
+        "numericFields": "Validate fixed-width date/uid/gid/size decimal and mode octal field grammar before converting. Mode may contain only permission bits with absent type, or explicit regular-file type plus permission bits; other type or unknown bits fail. Size is within the unchanged MAX_FILE and in-file bounds; aggregate constraints remain the original validate_inventory limits.",
+        "precedesNativeClassificationAndExtraction": true
+      }
+    },
+    {
+      "id": "same-three-descriptor-context-both-passes",
+      "status": "PASS",
+      "detail": {
+        "descriptorFields": [
+          "normalizedRawName",
+          "fullMode",
+          "declaredSize"
+        ],
+        "sameOrderedContextBothPasses": true,
+        "checks": [
+          "ordinal/count",
+          "native pathname against normalized raw flat name",
+          "full raw/native mode equality",
+          "declared size equality",
+          "AR_GNU0x70001",
+          "native filetype equals masked native mode",
+          "no hardlink target",
+          "no symlink target",
+          "exact three at EOF"
+        ],
+        "actualImplementationReviewed": false
+      }
+    },
+    {
+      "id": "zero-type-exception-is-conjunctive-and-local",
+      "status": "PASS",
+      "detail": {
+        "required": "Only this validated debian-outer GNU-AR context may classify filetype0 as file, and only when raw/native full modes are equal, have no filetype bits and contain only permission bits. The original generic need(kind is not None, SPECIAL_ARCHIVE_ENTRY) remains. No native setter, byte rewrite, chmod, type-bit insertion, pretend native S_IFREG or generic fallback is allowed.",
+        "acceptanceRequiresAllConcordances": true,
+        "nativeMutation": false,
+        "permissionMutation": false,
+        "archiveMutation": false,
+        "genericFallback": false
+      }
+    },
+    {
+      "id": "explicit-regular-and-negative-branches-retained",
+      "status": "PASS",
+      "detail": {
+        "explicitRegularRequiresSameProfile": true,
+        "negativeBranchesRequired": [
+          "unknown type or mode bits",
+          "nonregular raw type",
+          "raw/native mode mismatch",
+          "filetype/mode inconsistency",
+          "format mismatch",
+          "name/size/ordinal/count mismatch",
+          "any link target",
+          "invalid framing, trailing data, extensions or symbol tables"
+        ],
+        "noLibraryBehaviorNormalization": true
+      }
+    },
+    {
+      "id": "first-failure-survives-raw-handle-close",
+      "status": "PASS",
+      "detail": {
+        "contract": "Raw handle close runs in a finally path. A validation/read failure remains the original active exception if close also fails; the close failure is recorded as a separate finite cleanup code using the existing CLEANUP_FAILURES mechanism. A close failure alone must fail. Never replace a primary with later cleanup or continue after rejected framing.",
+        "cleanupMechanism": "existing CLEANUP_FAILURES",
+        "newCodes": "fixed uppercase ASCII DEBIAN_AR_ prefix",
+        "rawExceptionOrPathPublication": false
+      }
+    },
+    {
+      "id": "two-passes-measurements-and-extractions-preserved",
+      "status": "PASS",
+      "detail": {
+        "unchanged": [
+          "safe_name",
+          "validate_inventory",
+          "Measurement",
+          "link handling outside scoped profile",
+          "content hashes and size checks",
+          "package/version/schema checks",
+          "ASAR/ELF/RPM/AppImage behavior",
+          "self_check",
+          "dispatcher outside allowed call sites"
+        ],
+        "privateInnerTarExtractions": 2,
+        "assetExecution": false,
+        "newSyntheticSuite": false
+      }
+    },
+    {
+      "id": "original-budgets-byte-value-identical",
+      "status": "PASS",
+      "detail": {
+        "limits": {
+          "jobMs": 1200000,
+          "metadataMs": 30000,
+          "acquisitionMs": 720000,
+          "readersMs": 300000,
+          "readerMs": 60000,
+          "metadataBytes": 2097152,
+          "assetBytes": 536870912,
+          "readerOutputBytes": 33554432,
+          "readerStderrBytes": 262144,
+          "evidenceBytes": 134217728,
+          "journeyRetries": 0
+        },
+        "rawWorkIncludedInOriginalReaderMs": 60000,
+        "aggregateReaderMs": 300000,
+        "wholeJobMs": 1200000,
+        "noNewDeadlineOrReset": true,
+        "sourceImplementationNotYetReviewed": true
+      }
+    },
+    {
+      "id": "workflow-scaffold-and-actions-held",
+      "status": "PASS",
+      "detail": {
+        "allowed": "branch, changed Python/CONFIG materialization and verifier hashes; exact Node",
+        "allOtherScaffoldIdentical": true,
+        "setup": "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 with github.sha, fetch-depth0 and persist-credentials:false; actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 Node24.15.0; unchanged native Linux readers/version checks/install flags."
+      }
+    },
+    {
+      "id": "literal-character-and-utf8-caps-both-required",
+      "status": "PASS",
+      "detail": {
+        "payloadRunJavaScriptLengthAtMost": 15000,
+        "everyRunUtf8BytesStrictlyBelow": 17000,
+        "materializersMin": 3,
+        "materializersMax": 32,
+        "contiguousParts": true,
+        "completeReassembly": true
+      }
+    },
+    {
+      "id": "public-schema-two-identities-only",
+      "status": "PASS",
+      "detail": {
+        "original": {
+          "blob": "cf521c16b00d413252434d1a9d88cd450231975c",
+          "bytes": 12110,
+          "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+        },
+        "allowedPaths": [
+          "/implementation/workflowBlob",
+          "/implementation/qualification"
+        ],
+        "bindingTime": "After actual bare Q creation",
+        "nodeBlobUnchanged": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "notAnotherQWriter": true,
+        "allOtherFieldsPreserved": true
+      }
+    },
+    {
+      "id": "source-tree-inverse-and-admission-gates-required",
+      "status": "PASS",
+      "detail": {
+        "required": [
+          "Actual prepared composition independently reviewed and retained; all executable source components already frozen/reviewed.",
+          "Actual F_deb two-doc freeze independently reviewed and retained before authoring Python, CONFIG or workflow.",
+          "Complete Python/Node/CONFIG/workflow/schema source identities, all literal caps and whole-file/tree inverses reviewed by root and independent peer.",
+          "Actual bare Q single-parent/single-workflow tree admitted; recheck live dev417 and working source ref; no new human/protected approval inferred.",
+          "Root may then authorize one LinuxActions push run; independently bind actual repository/run/job/attempt/head/workflow and inspect bounded closed protocol.",
+          "A real success requires all original12 asset identities, schema/CLI/Debian/RPM/AppImage sections and original source/cleanup/gate checks. No weakened check or skipped format, package execution, lifecycle ratification or final product qualification follows."
+        ],
+        "inverses": {
+          "python": "Retain exact old/new spans with complete whole-file forward and reverse proof recovering Python blob00ebff3255ed1926fe0cdaa4b1ab2a020f738990,28565B and originalSHA. No source evaluation outside LinuxActions is permitted for proof.",
+          "node": "Identity inverse to all90610 original bytes.",
+          "config": "Exact seven allowed JSON-pointer changes, preserving all other values and original ordering; inverse removes only appended sourcePins[14] and restores prior six values/records to exact10848-byte original.",
+          "workflow": "Whole-source reversible template/payload/hash/branch edits recover exact146075 original bytes; reassemble all payload parts independently; verify literals and both character/UTF8 caps.",
+          "schema": "Exactly two implementation identity values rebound after Q; inverse recovers complete12110-byte prior schema.",
+          "freeze": "F_deb-to-composition removes exact companion and exact central append, rehashing every affected tree to a8499b6a90a1bb595d5670e29b6906e1c0e90078.",
+          "qualification": "Q_deb-to-F_deb removes only the one workflow, with full tree inverse. Root verifies actual ordered parent vectors and exact objects independently."
+        },
+        "sourceAuthorshipRequiresFreezeReviewRetention": true,
+        "refRunRequiresSeparateRootDecision": true
+      }
+    },
+    {
+      "id": "no-false-global-or-historical-promotion",
+      "status": "PASS",
+      "detail": {
+        "originalPredecessorRun": 47975204553,
+        "originalJointRun": 48019427405,
+        "oldStatuses": "FAILED, unchanged",
+        "publicProtocolOnly": true,
+        "productOrAssetExecution": false,
+        "noRawLogs": true,
+        "protectedHumanColdInstalledGatesRemainSeparate": true
+      }
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "passed": 35,
+    "openFindings": 0,
+    "actualDocumentWriters": 2,
+    "completeTreePairs": 6,
+    "configAllowedPointerOperations": 7,
+    "pythonAllowedRegions": 5,
+    "additionalRawInputBytesMaximum": 191,
+    "originalNodeBytesHeld": 90610,
+    "sourceAuthorshipReviewed": false,
+    "runtimeReviewed": false
+  },
+  "originalSourceAndContractBindings": {
+    "originalSources": [
+      {
+        "name": "python",
+        "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+        "bytes": 28565,
+        "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+      },
+      {
+        "name": "node",
+        "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "bytes": 90610,
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+      },
+      {
+        "name": "configuration",
+        "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+        "bytes": 10848,
+        "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+      },
+      {
+        "name": "workflow",
+        "blob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+        "bytes": 146075,
+        "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+      },
+      {
+        "name": "publicSchema",
+        "blob": "cf521c16b00d413252434d1a9d88cd450231975c",
+        "bytes": 12110,
+        "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+      }
+    ],
+    "upstream": [
+      {
+        "repository": "libarchive/libarchive",
+        "ref": "v3.7.2",
+        "path": "libarchive/archive_read_support_format_ar.c",
+        "blob": "296b7db04114fccd2bd284d27b24c35b10f059cf",
+        "bytes": 17914,
+        "sha256": "8bf43473868cf010e275620511b7c6d999fddeb8d6cdfd0022b3033504f349c4",
+        "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_read_support_format_ar.c",
+        "finding": "ar_parse_common_header sets regular-file type, then assigns raw octal mode; the later assignment can replace type bits."
+      },
+      {
+        "repository": "libarchive/libarchive",
+        "ref": "v3.7.2",
+        "path": "libarchive/archive_entry.c",
+        "blob": "ae6dc333619add944ca1c61788f57e18a53efc5b",
+        "bytes": 55372,
+        "sha256": "772c8702577814fb496fad34292aaeb21910bb677dada4f0688bf81861c2ccaa",
+        "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_entry.c",
+        "finding": "archive_entry_set_mode replaces acl.mode; archive_entry_filetype masks that same mode."
+      }
+    ],
+    "archiveHeader": {
+      "blob": "a18b81fc21a8c86a6e84215e005fb576088b8a8a",
+      "bytes": 53759,
+      "sha256": "f454bbb6b3c707d617f428ca1927afac8f2c082d846bbf4d21d37467c31ba914"
+    },
+    "canonicalCompanion": true,
+    "configurationPointers": [
+      "/product",
+      "/productTree",
+      "/base",
+      "/freeze",
+      "/branch",
+      "/sourcePins/0",
+      "/sourcePins/14"
+    ],
+    "sourcePins": {
+      "before": 14,
+      "after": 15,
+      "unchangedOriginal": 13,
+      "replacedCentral": 1,
+      "appendedCompanion": 1
+    },
+    "limitsExact": true,
+    "pythonRegions": 5,
+    "maxRawReadBytes": 191,
+    "schemaOriginalBindings": {
+      "nodeBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+      "blockBlob": "78503c67e886fc9a5d1f331b4e96ce233221e144",
+      "workflowBlob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+      "qualification": "734891a9722d05bc49fd72183342f2cca6695f5e",
+      "runtime": "NOT_RUN",
+      "originalReaderAndMetadataDeadlinesChanged": false,
+      "originalArtifactModifiedByExporter": false,
+      "exporterRunsInGateAfterMandatoryCleanupAndPrimaryArtifactUpload": true
+    },
+    "observedMechanismMatched": true,
+    "profileUsesFullMode": true,
+    "binaryEquivalenceUnproven": true
+  },
+  "completeTreeInverseAndForward": {
+    "changedPaths": [
+      {
+        "path": "docs/architecture/modularity-contracts.md",
+        "before": {
+          "path": "modularity-contracts.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "800e1e1a62a9fba42a7b028f3cb9481ea1c04597",
+          "size": 459324,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/800e1e1a62a9fba42a7b028f3cb9481ea1c04597"
+        },
+        "after": {
+          "path": "modularity-contracts.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+          "size": 466394,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4816152dc1c171e649a67c3f2b76b5b5690124f6"
+        }
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+        "before": {
+          "absent": true
+        },
+        "after": {
+          "path": "proposal-debian-ar-format-correction.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4041c9e403deb4d909f42a8464b83055ccc71413",
+          "size": 22739,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4041c9e403deb4d909f42a8464b83055ccc71413"
+        }
+      }
+    ],
+    "completeTreePairs": 6,
+    "inverse": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+        "from": "dcc9213b5f6d3b7e0947e7d43587ec54111ff48d",
+        "expected": "a59c66e3ce13ae63bd06263e2a6824772e210a48",
+        "computed": "a59c66e3ce13ae63bd06263e2a6824772e210a48",
+        "entries": 9
+      },
+      {
+        "path": "docs/architecture/evidence/modularity",
+        "from": "1434df9b5bef65a7efca2119b9c2685ec0e17374",
+        "expected": "150a82437a0ea7c915911ce18d3f9666160be408",
+        "computed": "150a82437a0ea7c915911ce18d3f9666160be408",
+        "entries": 37
+      },
+      {
+        "path": "docs/architecture/evidence",
+        "from": "b4a503661d62481d5480cd96f57f284849334669",
+        "expected": "0a7e0e47b9d915ac021b92308911a9bc839daf34",
+        "computed": "0a7e0e47b9d915ac021b92308911a9bc839daf34",
+        "entries": 1
+      },
+      {
+        "path": "docs/architecture",
+        "from": "b90a044015f0c4b0ca2799dfc3440511078479bc",
+        "expected": "3c694fe5120e8af4b72f7edb9a0414b308d74469",
+        "computed": "3c694fe5120e8af4b72f7edb9a0414b308d74469",
+        "entries": 12
+      },
+      {
+        "path": "docs",
+        "from": "29e4dc57f3a5ce253b585e5d753489c3b297115c",
+        "expected": "ed819d35492a27225986d5eeb01095503d29bccc",
+        "computed": "ed819d35492a27225986d5eeb01095503d29bccc",
+        "entries": 9
+      },
+      {
+        "path": "/",
+        "from": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "expected": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+        "computed": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+        "entries": 45
+      }
+    ],
+    "forward": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07",
+        "from": "a59c66e3ce13ae63bd06263e2a6824772e210a48",
+        "expected": "dcc9213b5f6d3b7e0947e7d43587ec54111ff48d",
+        "computed": "dcc9213b5f6d3b7e0947e7d43587ec54111ff48d",
+        "entries": 10
+      },
+      {
+        "path": "docs/architecture/evidence/modularity",
+        "from": "150a82437a0ea7c915911ce18d3f9666160be408",
+        "expected": "1434df9b5bef65a7efca2119b9c2685ec0e17374",
+        "computed": "1434df9b5bef65a7efca2119b9c2685ec0e17374",
+        "entries": 37
+      },
+      {
+        "path": "docs/architecture/evidence",
+        "from": "0a7e0e47b9d915ac021b92308911a9bc839daf34",
+        "expected": "b4a503661d62481d5480cd96f57f284849334669",
+        "computed": "b4a503661d62481d5480cd96f57f284849334669",
+        "entries": 1
+      },
+      {
+        "path": "docs/architecture",
+        "from": "3c694fe5120e8af4b72f7edb9a0414b308d74469",
+        "expected": "b90a044015f0c4b0ca2799dfc3440511078479bc",
+        "computed": "b90a044015f0c4b0ca2799dfc3440511078479bc",
+        "entries": 12
+      },
+      {
+        "path": "docs",
+        "from": "ed819d35492a27225986d5eeb01095503d29bccc",
+        "expected": "29e4dc57f3a5ce253b585e5d753489c3b297115c",
+        "computed": "29e4dc57f3a5ce253b585e5d753489c3b297115c",
+        "entries": 9
+      },
+      {
+        "path": "/",
+        "from": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+        "expected": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "computed": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "entries": 45
+      }
+    ],
+    "wholeInverseExact": true,
+    "wholeForwardExact": true
+  },
+  "primarySources": {
+    "libarchiveAr": {
+      "repository": "libarchive/libarchive",
+      "ref": "v3.7.2",
+      "path": "libarchive/archive_read_support_format_ar.c",
+      "blob": "296b7db04114fccd2bd284d27b24c35b10f059cf",
+      "bytes": 17914,
+      "sha256": "8bf43473868cf010e275620511b7c6d999fddeb8d6cdfd0022b3033504f349c4",
+      "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_read_support_format_ar.c",
+      "finding": "ar_parse_common_header sets regular-file type, then assigns raw octal mode; the later assignment can replace type bits."
+    },
+    "libarchiveEntry": {
+      "repository": "libarchive/libarchive",
+      "ref": "v3.7.2",
+      "path": "libarchive/archive_entry.c",
+      "blob": "ae6dc333619add944ca1c61788f57e18a53efc5b",
+      "bytes": 55372,
+      "sha256": "772c8702577814fb496fad34292aaeb21910bb677dada4f0688bf81861c2ccaa",
+      "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive_entry.c",
+      "finding": "archive_entry_set_mode replaces acl.mode; archive_entry_filetype masks that same mode."
+    },
+    "libarchiveHeader": {
+      "repository": "libarchive/libarchive",
+      "ref": "v3.7.2",
+      "path": "libarchive/archive.h",
+      "blob": "a18b81fc21a8c86a6e84215e005fb576088b8a8a",
+      "bytes": 53759,
+      "sha256": "f454bbb6b3c707d617f428ca1927afac8f2c082d846bbf4d21d37467c31ba914",
+      "url": "https://github.com/libarchive/libarchive/blob/v3.7.2/libarchive/archive.h",
+      "relevantLines": [
+        337,
+        338,
+        339,
+        1087
+      ]
+    },
+    "debianManual": {
+      "url": "https://manpages.debian.org/bookworm/dpkg-dev/deb.5.en.html",
+      "version": "dpkg-dev 1.21.22",
+      "role": "Common-AR structure and required member order; the frozen profile remains intentionally narrower."
+    }
+  },
+  "semanticDecision": {
+    "mechanismSupportedForObservedAsset": true,
+    "originalBinaryEquivalenceEstablished": false,
+    "baseGuardResolution": "The reviewed composition retains dev417 as a real parent. Actual F is its sole child, so explicit CONFIG.base=dev417 can satisfy the unchanged historical-ancestry and mutable-live equality guards together. Live equality still must be rechecked before launch.",
+    "nativeTypeInterpretation": "The contract authorizes only local content-kind interpretation after complete scoped raw/native proof. It forbids native setters, mode rewriting and a generic zero-type fallback.",
+    "wholeModeComparison": "Full raw/native modes are compared before permission projection; comparing only S_IMODE would not satisfy the freeze.",
+    "rawNames": "The expected name is the strictly parsed flat raw name with only its permitted AR suffix/padding removed; a weaker native-path equivalence must not substitute for the required exact concordance.",
+    "twoPasses": "The same ordered private tuple constrains both existing native scans. Every entry and each EOF is subject to the profile.",
+    "cleanup": "New raw-handle finally must preserve primary failure and retain close failure only as secondary; a standalone close failure is fatal.",
+    "stricterProfile": "The three-member and existing compression-name set are intentional constraints of this exact admitted asset inspection, not a claim of full Debian-format support.",
+    "implementationStillRequired": "This is a concrete documentary approval. Actual Python regions, CONFIG postimage, payload assembly, schema bindings, inverse proofs and Q remain to be authored and independently reviewed."
+  },
+  "limits": [
+    "No executable implementation has been reviewed or approved by this freeze receipt.",
+    "No source, helper, product, test, asset or package script was executed or compiled by this reviewer.",
+    "No asset was downloaded and no raw job log or private control value/digest was read or retained.",
+    "The existing Node behavior and limits remain frozen; this receipt does not invent stronger runtime cleanup or timeout guarantees than that source.",
+    "Source review must prove the actual negative branches and byte preservation; no additional synthetic suite is authorized by this freeze.",
+    "Any runtime success still requires every original acquisition, schema, format, content, source, cleanup and gate check.",
+    "No ref, dispatch, rerun, protected-path approval, lifecycle pair ratification or final product qualification follows from this receipt."
+  ],
+  "sourceAuthoredByReviewer": false,
+  "sourceExecuted": false,
+  "sourceCompiled": false,
+  "refCreated": false,
+  "runCreated": false,
+  "globalQualification": false
+}

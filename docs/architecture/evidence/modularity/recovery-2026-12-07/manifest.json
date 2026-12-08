@@ -476,6 +476,11 @@
       "sha256": "36c5d9bfb88bc33c73bf42c5970c2a60ce3261b65f9da9508e9357454eef3a64"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-debian-ar-correction-central-append.md",
+      "bytes": 7070,
+      "sha256": "c768a18ceb77eb389b30b2a605125dfad0e0c10dc480555aa9ec04603364892b"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/freeze-incoming-atlas-reconciliation.json",
       "bytes": 38610,
       "sha256": "664156060633a62dd912c0af80e596188e28bf546bf31317384041b7342945cf"
@@ -991,6 +996,11 @@
       "bytes": 82224
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-debian-ar-format-correction.json",
+      "bytes": 22739,
+      "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/proposal-final-guard-approvals.json",
       "sha256": "87d337734c01bf3a9522570891693b0320538ceb08562243bdd4f15ed632dd62",
       "bytes": 13928
@@ -1234,6 +1244,16 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-backend-research-navigation.json",
       "sha256": "9abfb7f74399a20b3a4d23700ea943dcf34ee4d842372a351886af62e89b4d12",
       "bytes": 1434
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-debian-ar-correction-freeze-root.json",
+      "bytes": 9900,
+      "sha256": "d8984d3b8a1b5dda64128ab5a484d55e4e42549002b7697910ea88ea943793fd"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-debian-ar-format-freeze-independent.json",
+      "bytes": 39425,
+      "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-approval-controls-source.json",
@@ -1592,8 +1612,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 110038,
-      "sha256": "2eba686ad3ec674d1352c2e6b1c335677a5f1f7b0728ab865d5f5db1b604b4ef"
+      "bytes": 112284,
+      "sha256": "da8b5cb7c57a98e702a696da1ebefc81a79bae577542ce862177b0cbc9b74d8e"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",
