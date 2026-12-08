@@ -1,6 +1,7 @@
 [data-component="assistant-message"] {
   content-visibility: auto;
   width: 100%;
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -48,12 +49,17 @@
       border-color 0.15s ease,
       opacity 0.3s ease;
 
-    &:hover {
+    &[data-clickable]:hover {
       border-color: var(--v2-border-border-strong);
     }
 
     &[data-clickable] {
       cursor: pointer;
+    }
+
+    &[data-clickable]:focus-visible {
+      outline: 2px solid var(--v2-border-border-focus);
+      outline-offset: -2px;
     }
 
     &[data-type="image"] {
@@ -126,6 +132,7 @@
 
   [data-slot="user-message-body"] {
     width: fit-content;
+    min-inline-size: 0;
     max-width: min(82%, 64ch);
     margin-inline-start: auto;
     display: flex;
@@ -161,7 +168,7 @@
 
   [data-slot="user-message-copy-wrapper"] {
     min-height: 24px;
-    margin-top: 4px;
+    margin-block-start: 4px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -199,6 +206,7 @@
   }
 
   [data-slot="user-message-meta-tail"] {
+    font-variant-numeric: tabular-nums;
     user-select: none;
     flex: 0 0 auto;
     white-space: nowrap;
@@ -222,7 +230,8 @@
 
 [data-component="text-part"] {
   width: 100%;
-  margin-top: 24px;
+  min-inline-size: 0;
+  margin-block-start: 24px;
 
   [data-slot="text-part-body"] {
     margin-top: 0;
@@ -247,6 +256,9 @@
   }
 
   [data-slot="text-part-meta"] {
+    font-variant-numeric: tabular-nums;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     user-select: none;
   }
 
@@ -284,8 +296,11 @@
   }
 
   [data-slot="compaction-part-label"] {
-    flex: 0 0 auto;
-    white-space: nowrap;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 80%;
+    overflow-wrap: anywhere;
+    white-space: normal;
     text-align: center;
   }
 }
@@ -380,8 +395,8 @@
 
   [data-slot="bash-copy"] {
     position: absolute;
-    top: 4px;
-    right: 4px;
+    inset-block-start: 4px;
+    inset-inline-end: 4px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s ease;
@@ -398,11 +413,8 @@
     overflow-y: auto;
     overflow-x: hidden;
     max-height: 240px;
-
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
 
   [data-slot="bash-pre"] {
@@ -621,6 +633,8 @@
   }
 
   [data-slot="message-part-todo-content"] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     line-height: var(--line-height-normal);
 
     &[data-completed="completed"] {
@@ -651,10 +665,8 @@
 }
 
 [data-component="context-tool-group-list"] {
-  padding-top: 0;
-  padding-right: 0;
-  padding-bottom: 0;
-  padding-left: 12px;
+  padding-block: 0;
+  padding-inline: 12px 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -675,8 +687,10 @@
 
   [data-slot="diagnostic"] {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px;
+    gap: 2px 6px;
+    min-inline-size: 0;
     font-family: var(--font-family-mono);
     font-size: var(--font-size-small);
     line-height: var(--line-height-large);
@@ -692,10 +706,15 @@
 
   [data-slot="diagnostic-location"] {
     color: var(--v2-state-fg-danger);
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
   }
 
   [data-slot="diagnostic-message"] {
+    flex: 1 1 160px;
+    min-inline-size: 0;
     color: var(--v2-state-fg-danger);
     word-break: break-word;
     display: -webkit-box;
@@ -1346,7 +1365,7 @@ body[data-new-layout] [data-component="user-message"] {
     align-items: flex-start;
     gap: 8px;
     width: min(320px, 82%);
-    margin-left: auto;
+    margin-inline-start: auto;
 
     &[data-bounded] {
       width: 318px;
@@ -1394,7 +1413,7 @@ body:not([data-new-layout]) {
       background: var(--surface-weak);
       border: 1px solid var(--border-weak-base);
 
-      &:hover {
+      &[data-clickable]:hover {
         border-color: var(--border-strong-base);
       }
 
@@ -1578,5 +1597,23 @@ body:not([data-new-layout]) {
 
   [data-component="tool-loaded-file"] {
     color: var(--text-weak);
+  }
+}
+
+/* Touch has no persistent hover. Keep the same allocated action row, but expose its controls. */
+@media (hover: none) {
+  [data-component="user-message"] [data-slot="user-message-copy-wrapper"],
+  [data-component="text-part"] [data-slot="text-part-copy-wrapper"],
+  [data-component="bash-output"] [data-slot="bash-copy"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="user-message"] :is([data-slot="user-message-copy-wrapper"], [data-slot="user-message-attachment"]),
+  [data-component="text-part"] [data-slot="text-part-copy-wrapper"],
+  [data-component="bash-output"] [data-slot="bash-copy"] {
+    transition: none;
   }
 }
