@@ -10,9 +10,10 @@
   max-inline-size: 640px;
 }
 .atlas-v2 .atd-introduction h2 {
-  font: 500 var(--orchestra-font-size-3xl) / 1.35 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-3xl) / 1.35 var(--mx-emphasis);
   letter-spacing: -0.02em;
   margin-block: var(--atv-small) var(--atv-gap);
+  overflow-wrap: anywhere;
 }
 .atlas-v2 .atd-introduction p,
 .atlas-v2 .atd-review-entry p,
@@ -20,6 +21,8 @@
   color: var(--mx-dim);
   font-size: var(--atv-body);
   line-height: 1.7;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 .atd-introduction-actions {
   display: flex;
@@ -37,6 +40,8 @@
   padding: 14px 16px;
   cursor: pointer;
   overflow-wrap: anywhere;
+  border-radius: var(--orchestra-radius-sm);
+  line-height: 1.5;
 }
 .atd-genesis .at-reasoning {
   margin: 0 14px 14px;
@@ -51,6 +56,7 @@
   margin: 0;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 @container atlas-v2 (max-width: 600px) {
   .atd-genesis dl {
@@ -79,7 +85,10 @@
   min-inline-size: 0;
 }
 .atd-review-entry strong {
-  font-weight: 500;
+  font-weight: 600;
+  font-family: var(--mx-emphasis);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .atlas-v2 .atd-review-entry p {
   font-size: var(--atv-control);
@@ -90,14 +99,16 @@
   justify-content: space-between;
   gap: 20px;
   align-items: flex-start;
+  min-inline-size: 0;
 }
 .atd-questions > header > div {
   min-inline-size: 0;
   max-inline-size: 74ch;
 }
 .atlas-v2 .atd-questions h2 {
-  font: 500 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
   margin-block: var(--atv-small);
+  overflow-wrap: anywhere;
 }
 .atd-questions > header p {
   font-size: var(--atv-control);
@@ -117,6 +128,9 @@
   align-items: center;
   font-size: var(--atv-control);
   color: var(--mx-dim);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .atd-question-list {
   padding: 0 !important;
@@ -144,6 +158,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  min-inline-size: 0;
+  line-height: 1.5;
 }
 .atd-question-content code {
   color: var(--mx-dim);
@@ -153,8 +169,10 @@
 .atlas-v2 .atd-question-content h3 {
   font-size: var(--atv-body);
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.5;
   margin-block: 13px 18px;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .atd-options {
   display: flex;
@@ -174,6 +192,7 @@
   overflow-wrap: anywhere;
   transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
     border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  line-height: 1.5;
 }
 .atd-options > button:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
   background: var(--mx-soft);
@@ -207,6 +226,9 @@
   color: var(--mx-dim);
   font-size: var(--atv-control);
   cursor: pointer;
+  border-radius: var(--orchestra-radius-sm);
+  min-block-size: var(--atv-control-height, 36px);
+  overflow-wrap: anywhere;
 }
 .atd-suggestion summary:active { background: var(--orchestra-overlay-pressed); }
 .atd-suggestion p {
