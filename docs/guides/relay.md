@@ -13,7 +13,7 @@ A procedure you write once and Maestro follows step by step: what to do, in whic
 
 ### Building
 
-One editor, two views of the same document: List and Canvas. The picture shows the "Launch a feature end to end" template.
+One editor, two views of the same document: List and Canvas. The picture shows the "Launch a feature end to end" template. In List and receipt views, step titles, checks, timing and findings retain distinct reading levels; long technical values wrap without changing the workflow's topology.
 
 | Part | What it holds |
 | --- | --- |

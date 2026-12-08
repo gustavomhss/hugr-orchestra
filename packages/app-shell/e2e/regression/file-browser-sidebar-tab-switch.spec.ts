@@ -42,6 +42,15 @@ test("keeps the file-browser sidebar mounted when switching file tabs", async ({
     .toBeLessThanOrEqual(1)
   const scrolled = await viewport.evaluate((element) => element.scrollTop)
   expect(scrolled).toBeGreaterThan(0)
+  const lastFile = panel.getByRole("button", { name: "file-79.ts" })
+  await page.keyboard.press("Tab")
+  await lastFile.focus()
+  await expect(lastFile).toBeFocused()
+  const tree = panel.locator('[data-slot="session-review-v2-sidebar-tree"]')
+  await expect.poll(() => tree.evaluate((element) => ({
+    before: getComputedStyle(element, "::before").visibility,
+    after: getComputedStyle(element, "::after").visibility,
+  }))).toEqual({ before: "hidden", after: "hidden" })
   await writeProbe(page)
 
   await panel.getByRole("button", { name: "file-79.ts" }).click()

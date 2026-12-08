@@ -343,7 +343,11 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   affordances respect reduced motion. Tab close actions share hover, pressed, disabled and keyboard
   feedback; the tab strip's decorative rule never intercepts a pointer. Line-comment editors use a
   direction-isolated path in mention suggestions, bounded scroll, and a visible input caret.
-  No new global palette or shell material.
+  Settings uses the same solid reading plane as operational tables: permission descriptions remain readable,
+  the selected section has an inset rim, and long server descriptions and model search statuses wrap.
+  Review's sidebar scroll fades yield to keyboard focus; its empty views use viewport-bounded bottom
+  spacing. V2 tool errors retain a leading rule in either reading direction, and long error details wrap.
+  Titlebar fades never obscure keyboard focus. No new global palette or shell material.
 - **Operational reading planes.** CI/CD, MCP, Schedule, Workspaces, Skills and Providers cards use a local
   mix of 65% modal and 35% raised fill; CI/CD, ENV, Shortcuts and Providers tables use the same fill and
   existing card shadow. This keeps details legible over wallpaper, without changing Atlas or Relay canvas
@@ -352,6 +356,14 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   have a hairline; Workspace selection uses an accent rim in addition to the actual Active badge.
   Schedule groups the next run and timezone/history in one recessed reading region. Skill source filters
   share one frame, and selected source remains the only pressed filter.
+- **Knowledge and workflow reading.** Atlas source identity, fact and relationship readers retain the
+  existing map geometry; labels, long source paths, evidence and saved-query controls use bounded reading
+  columns and the shared emphasis face. Genesis and reading-library lists keep their source identity and
+  selected filter distinguishable. Actions source tools and resource metadata use the same reading scale.
+  Relay receipts, findings, authoring disclosures and key/value tables keep readable titles, wrapped
+  evidence and tabular numbers. Empty editor columns use a quiet solid border instead of a dashed frame.
+  Dock's native view geometry remains unchanged; menu text, error copy and field carets follow the
+  same reading and feedback rules.
 - **Reading direction and focus.** Agent descriptions resolve their direction from their own text, matching
   profile content; the directory retains the surrounding navigation direction. Home and Agent scroll
   fades are disabled while a keyboard-focused descendant is present, so the decoration cannot hide focus.
