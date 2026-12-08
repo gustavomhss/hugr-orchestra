@@ -320,7 +320,7 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   observed installation state and metadata, with filtering by the role returned by the server. Skill trees use
   separate packaged/catalog groups and visible parent/child indentation; descriptions and loading conditions open
   on demand. Search retains matching ancestors. Active inventory filters carry stronger type, while long error
-  actions and metadata wrap. Content wraps in compact windows, focus stays inside the surface,
+  actions, translated filters and result counts wrap. Nested skill indentation becomes tighter in the compact profile. Content wraps in compact windows, focus stays inside the surface,
   and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
   uses the same card rhythm and source filters, with a reading view before editing and exact source available.
   Directory identities and skill headings use the emphasis face, with wrapped metadata and consistent counts.
@@ -401,7 +401,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   fades are disabled while a keyboard-focused descendant is present, so the decoration cannot hide focus.
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
-  hover. A state chip never repeats the value a segmented control on the same row already shows.
+  hover. Relay's concealed step actions also stay keyboard reachable but do not intercept pointer input until revealed.
+  A state chip never repeats the value a segmented control on the same row already shows.
 - **Board reading.** Lane counts and receipts use tabular figures. Project tiles may shrink below 280px in narrow
   containers, while issue headers and actions retain wrapping labels. The issue action menu uses the shared
   popover elevation and a bounded scroll region. Execution totals use xl emphasis; discussion dates, excerpts
@@ -425,6 +426,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   filter. A provider can contribute both kinds. Contacts are neither messages nor notifications. Tab counts follow
   source and search filters. Active filters use stronger type; previews use line clamping rather than a horizontal
   fade so text remains readable in either direction. Metadata uses tabular figures and source labels wrap.
+  The sender remains a single ellipsized line with its complete name available on hover. Sender names,
+  authored snippets, titles and confirmation values isolate their own direction. Translated view labels may wrap
+  within the scrollable bar; confirmation labels occupy at most 35% of the available grid.
   Messages foreground the person, circular initials and the reply. Notifications foreground
   the event title (24px), affected work, a square 42px event mark, and one contextual primary action: review PR/MR,
   inspect checks/pipeline, open issue/card/decision/deliverable, view release, or watch video. The source-aware primary

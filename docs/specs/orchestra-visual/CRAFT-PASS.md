@@ -54,6 +54,39 @@ The single-run comparison is mixed on latency; it does not establish a statistic
 
 ## Remaining qualification
 
-- Historical ELK lane-layout comparison remains unresolved on the current camera-based map. The original fixture expects lane/scope wrappers and projection semantics absent from the current renderer. A separately versioned camera-layout comparison is needed; do not rewrite the historical bounded B06 acceptance or weaken the original assertions to manufacture a pass.
+- Historical ELK lane-layout mismatch is resolved for the bounded camera-world diagnostic v2 (see continuation below). The historical B06 decision remains unchanged, and the new diagnostic does not certify the entire map.
 - Focused green jobs are not a full branch-wide test matrix or merge authorization.
 - The subsequent visual craft block remains open; no claim of 500 new independently audited improvements.
+
+## Camera layout v2 and continued craft — 2026-12-08
+
+The previous experiment assumed scrolling lane wrappers, a scope boundary and visible endpoints. The current renderer has unique objects, world coordinates, a camera and a connector budget. Commit `b0739ad9` versions the diagnostic to the current contract; `f2d856a6` corrects its inferred lane type after the first run failed typecheck. Neither changes the product layout engine. V1 evidence and the historical B06 decision are preserved.
+
+[Linux qualification 48176214748](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48176214748), pinned to `f2d856a63a3c4b35b44155171a2185148fabc708`: all three jobs passed, 28 browser tests. Candidate cleanup `06f8a9db` has identical tree content.
+
+| Scope | Result |
+| --- | --- |
+| 147866804947 | Canonical palette freshness and E2E typecheck passed; 2 native production Atlas tests passed (camera comparison and pointer activation) |
+| 147866804347 | Relay refinement: 10 passed |
+| 147866805010 | Agent tools and skill tree: 16 passed |
+
+Artifact 16223993281 was downloaded and the actual comparison PNG and receipt inspected. Manifest `23ac55c8bc111bbeac27b044f561b5488fbaa0811866f09528e2a32f264eb9f9`, native corpus revision `14c59de5c0ee61ba6ea8c163d1028e39a3624e8a`, viewport 1440×900, light. Both motors retain the same eight unique objects and ten renderable dependency relations. Seven containment relations are recorded as membership, not incorrectly drawn as dependencies; there are no duplicate occurrences or other omissions.
+
+| Full-world measurement | Current | ELK |
+| --- | ---: | ---: |
+| Width × height (px) | 1776 × 991.427 | 1464 × 506.0033 |
+| Extent area (px²) | 1760774.352 | 740788.88 |
+| Overlapping pairs | 0 | 0 |
+| Objects outside extent | 0 | 0 |
+| Identical geometry across three samples | yes | yes |
+
+ELK uses 57.93% less full-world bounding area in this one graph. The diagram shows its tighter orthogonal routing versus the current curved paths. Current camera intersection includes seven objects, three partially visible; this is geometric intersection, not unobstructed visibility. Area and repeatability do not establish a product-wide engine winner, or comparable execution time. Receipt decision is PENDING_REVIEW; keep the existing engine and do not change production layout as part of craft.
+
+Artifact file hashes (SHA-256):
+
+- input: `ee9d213663772318d41ad5ccff8279c410b9e78f45f2121093bde43339378887`
+- receipt: `a677ffa19d85c81a5c15293764b2ab5f8f3348aa7fec916fb540706276ba9626`
+- manifest: `1af7f32483b0a9a74cf398fe08937fa49494d4ee167373fb0298498a4e1f9e01`
+- comparison PNG: `1ba7b9eaf826c1e64cd70d12db11ebb032582d19d193be6ed25110edd277f1aa`
+
+The same qualified candidate contains Relay pointer transparency for concealed row actions, agent resource label containment and compact nested skill spacing. Subsequent Inbox changes retain the full sender identity on hover, isolate authored direction without changing surrounding layout, and bound view labels and recipient/thread confirmation fields; the new synthetic browser cases stop at confirmation, with no provider writes. Those later changes require their own qualification.
