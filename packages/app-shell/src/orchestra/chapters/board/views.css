@@ -100,6 +100,8 @@
   flex-wrap: wrap;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 
 .board-overview-rows {
@@ -141,6 +143,8 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
   line-height: 1.5;
+  font-family: var(--mx-emphasis);
+  border-radius: var(--orchestra-radius-xs);
 }
 
 .board-overview-goal {
@@ -180,6 +184,8 @@
   font-size: var(--orchestra-font-size-md);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  font-family: var(--mx-emphasis);
+  line-height: 1.35;
 }
 
 .board-overview-cell > .board-overview-figure:first-child {
@@ -287,6 +293,7 @@
   line-height: 1.4;
   white-space: normal;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .board-filter:hover:where(:not(:disabled, [aria-disabled="true"])) {
@@ -298,6 +305,7 @@
   border-color: color-mix(in srgb, var(--mx-blue) 45%, transparent);
   background: color-mix(in srgb, var(--mx-blue) 14%, transparent);
   color: var(--orchestra-text);
+  font-weight: 500;
 }
 
 .board-filter[data-tone="warm"] .board-filter-count {
@@ -314,6 +322,7 @@
   color: var(--orchestra-faint);
   font-variant-numeric: tabular-nums;
   flex: none;
+  line-height: 1.4;
 }
 
 .board-table {
@@ -334,11 +343,13 @@
   align-items: center;
   gap: 12px;
   padding: 0 16px;
+  min-inline-size: 0;
+  box-sizing: border-box;
 }
 
 .board-table-head {
   block-size: auto;
-  color: var(--orchestra-faint);
+  color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-2xs);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -363,6 +374,7 @@
   background: color-mix(in srgb, var(--orchestra-surface) 60%, transparent);
   flex-wrap: wrap;
   min-inline-size: 0;
+  line-height: 1.5;
 }
 
 .board-table-group-name {
@@ -376,6 +388,8 @@
 .board-table-group-head .board-id {
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 
 .board-table-epic {
@@ -463,6 +477,7 @@
   align-items: baseline;
   gap: 6px 10px;
   min-inline-size: 0;
+  line-height: 1.45;
 }
 
 .board-table-name {
@@ -488,6 +503,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   min-inline-size: 0;
+  line-height: 1.5;
 }
 
 .board-table-asked {
@@ -677,7 +693,8 @@
   font-variant-numeric: tabular-nums;
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
-  line-height: 1.4;
+  line-height: 1.3;
+  font-family: var(--mx-emphasis);
 }
 
 .board-epic-figure small {
@@ -685,6 +702,7 @@
   font-size: var(--orchestra-font-size-xs);
   font-weight: 400;
   line-height: 1.5;
+  font-family: var(--mx-sans);
 }
 
 .board-epic-figure[data-late="true"] small {
