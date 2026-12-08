@@ -1,0 +1,220 @@
+name: Atlas Genesis transport recovery
+
+on:
+  push:
+    branches: [recovery/atlas-genesis-stores-r1]
+    paths:
+      - .github/workflows/atlas-genesis-transport-recovery.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Recover frozen inputs and scan every reachable Git blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --prune --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          OUT="$RUNNER_TEMP/atlas-genesis-transport-recovery"
+          mkdir -p "$OUT/frozen" "$OUT/packages" "$OUT/matches" "$OUT/archives"
+          export OUT
+          PROOF=f4ee28a6f9dbcd7e303a02091baa19e18ff78c27
+          ROOT=modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh
+          for path in \
+            integration/delta-20261129/oracle-frozen.json \
+            integration/delta-20261129/native-binding-vectors.json \
+            integration/delta-20261129/review-packet.json \
+            integration/delta-20261129/membership-staged.json \
+            integration/delta-results-20261129/union-rebind-proposal.json \
+            integration/delta-results-20261129/isolated-root-readback.json \
+            integration/review-20261129/packet-index.json; do
+            mkdir -p "$OUT/frozen/$(dirname "$path")"
+            git show "$PROOF:$ROOT/$path" > "$OUT/frozen/$path"
+          done
+          git show d8420d53b4ad568b5e129ef47915fdef433fd3c5:"$ROOT/s2/native-package.json" > "$OUT/packages/S2-native-package.json"
+          git show 1ac89da7b1c30ca4c36f803c0ea8bc65011aa9db:"$ROOT/s4/native-package.json" > "$OUT/packages/S4-native-package.json"
+          git show b9a94e462fe89d312be6c0a60cb444e922ae9745:"$ROOT/s5/native-package.json" > "$OUT/packages/S5-initial-native-package.json"
+          git show b9a94e462fe89d312be6c0a60cb444e922ae9745:"$ROOT/s5/runtime/s5-prepared-v1.json" > "$OUT/packages/S5-initial-prepared.json"
+
+          python3 - <<'PY'
+          from __future__ import annotations
+          import base64
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import tarfile
+
+          out = pathlib.Path(os.environ['OUT'])
+          frozen = out / 'frozen'
+          oracle = json.loads((frozen / 'integration/delta-20261129/oracle-frozen.json').read_text())
+          vectors = json.loads((frozen / 'integration/delta-20261129/native-binding-vectors.json').read_text())
+          proposal = json.loads((frozen / 'integration/delta-results-20261129/union-rebind-proposal.json').read_text())
+
+          targets: dict[str, list[str]] = {}
+          def add(label: str, digest: str):
+              if re.fullmatch(r'[0-9a-f]{64}', digest):
+                  targets.setdefault(digest, []).append(label)
+
+          for lane, spec in oracle['lanes'].items():
+              for phase, transport in spec['transports'].items():
+                  add(f'{lane}.transport.{phase}', transport['sha256'])
+          for row in vectors['candidates']:
+              add(f"{row['id']}.prepared", row['prepared_sha256'])
+          for lane, spec in proposal['proposals'].items():
+              add(f'{lane}.final-prepared', spec['candidate_prepared_sha256'])
+              add(f'{lane}.recipe-bytes', spec['recipe_bytes_sha256'])
+          add('S5.donor-prepared', 'e2075a6af05e687f9a48f1567cb107ed938d52f34038ebae96c763be391824ca')
+          add('S5.donor-transport', 'e6b61647d132cdcb7be484ded870a4723c4ed21d7db86b15a86923417781bb0c')
+
+          raw_objects = subprocess.check_output(['git', 'rev-list', '--objects', '--all'], text=True)
+          paths_by_oid: dict[str, set[str]] = {}
+          for line in raw_objects.splitlines():
+              oid, _, path = line.partition(' ')
+              if path:
+                  paths_by_oid.setdefault(oid, set()).add(path)
+          oids = list(paths_by_oid)
+
+          check = subprocess.Popen(
+              ['git', 'cat-file', '--batch-check=%(objectname) %(objecttype) %(objectsize)'],
+              stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+          )
+          assert check.stdin and check.stdout
+          check.stdin.write('\n'.join(oids) + '\n'); check.stdin.close()
+          candidates = []
+          suffixes = ('.json', '.jsonl', '.b64', '.txt', '.md', '.ts', '.js', '.mjs', '.py', '.yml', '.yaml')
+          for line in check.stdout:
+              parts = line.rstrip().split(' ')
+              if len(parts) != 3 or parts[1] != 'blob':
+                  continue
+              oid, _, size_raw = parts
+              size = int(size_raw)
+              paths = paths_by_oid.get(oid, set())
+              if not (0 < size <= 8_000_000):
+                  continue
+              if not any(path.lower().endswith(suffixes) for path in paths):
+                  continue
+              candidates.append((oid, size, sorted(paths)))
+          if check.wait() != 0:
+              raise RuntimeError('git cat-file --batch-check failed')
+
+          batch = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+          assert batch.stdin and batch.stdout
+          matches = []
+          scanned_bytes = 0
+          for oid, expected_size, paths in candidates:
+              batch.stdin.write((oid + '\n').encode()); batch.stdin.flush()
+              header = batch.stdout.readline().decode().rstrip().split(' ')
+              if len(header) != 3 or header[1] != 'blob':
+                  raise RuntimeError(f'bad cat-file header for {oid}: {header}')
+              size = int(header[2])
+              raw = batch.stdout.read(size)
+              newline = batch.stdout.read(1)
+              if size != expected_size or newline != b'\n':
+                  raise RuntimeError(f'bad cat-file payload for {oid}')
+              scanned_bytes += size
+              digest = hashlib.sha256(raw).hexdigest()
+              if digest not in targets:
+                  continue
+              labels = targets[digest]
+              safe = re.sub(r'[^A-Za-z0-9_.-]+', '_', labels[0])
+              target = out / 'matches' / f'{safe}--{digest}.bin'
+              target.write_bytes(raw)
+              matches.append({
+                  'sha256': digest,
+                  'labels': labels,
+                  'git_blob': oid,
+                  'bytes': size,
+                  'paths': paths,
+                  'saved_as': target.relative_to(out).as_posix(),
+              })
+          batch.stdin.close(); batch.wait()
+
+          index = json.loads((frozen / 'integration/review-20261129/packet-index.json').read_text())
+          root = 'modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/integration/review-20261129'
+          archive = bytearray()
+          for part in index['parts']:
+              raw_b64 = subprocess.check_output(['git', 'show', f"f4ee28a6f9dbcd7e303a02091baa19e18ff78c27:{root}/{part['file']}"])
+              raw = base64.b64decode(raw_b64.strip(), validate=True)
+              if len(raw) != part['raw_bytes'] or hashlib.sha256(raw).hexdigest() != part['raw_sha256']:
+                  raise RuntimeError(f"review packet part mismatch: {part['file']}")
+              archive.extend(raw)
+          archive = bytes(archive)
+          if len(archive) != index['exact_archive_bytes'] or hashlib.sha256(archive).hexdigest() != index['exact_archive_sha256']:
+              raise RuntimeError('review packet archive mismatch')
+          archive_path = out / 'archives' / 'root-review-packet.tar.gz'
+          archive_path.write_bytes(archive)
+          extract = out / 'archives' / 'root-review-packet'
+          extract.mkdir()
+          with tarfile.open(archive_path, 'r:gz') as tf:
+              for member in tf.getmembers():
+                  path = pathlib.PurePosixPath(member.name)
+                  if path.is_absolute() or '..' in path.parts or member.issym() or member.islnk():
+                      raise RuntimeError(f'unsafe archive member {member.name}')
+              tf.extractall(extract)
+          for declared in index['members']:
+              raw = (extract / declared['path']).read_bytes()
+              if len(raw) != declared['bytes'] or hashlib.sha256(raw).hexdigest() != declared['sha256']:
+                  raise RuntimeError(f"review packet member mismatch: {declared['path']}")
+
+          found = {row['sha256'] for row in matches}
+          report = {
+              'schema': 'atlas-genesis-transport-recovery/v1',
+              'reachable_named_objects': len(oids),
+              'candidate_blobs_scanned': len(candidates),
+              'candidate_blob_bytes_scanned': scanned_bytes,
+              'target_count': len(targets),
+              'matches': matches,
+              'missing': [
+                  {'sha256': digest, 'labels': labels}
+                  for digest, labels in targets.items() if digest not in found
+              ],
+              'review_packet_archive': {
+                  'bytes': len(archive),
+                  'sha256': hashlib.sha256(archive).hexdigest(),
+                  'members': len(index['members']),
+              },
+          }
+          (out / 'report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          lines = [
+              '# Atlas Genesis transport recovery', '',
+              f"- Reachable named objects: {len(oids)}",
+              f"- Candidate blobs scanned: {len(candidates)}",
+              f"- Candidate bytes scanned: {scanned_bytes}",
+              f"- Target digests: {len(targets)}",
+              f"- Exact matches: {len(matches)}",
+              f"- Missing targets: {len(report['missing'])}",
+              f"- Review packet: {len(archive)} bytes / `{hashlib.sha256(archive).hexdigest()}`", '',
+              '## Matches', '',
+          ]
+          for row in matches:
+              lines.append(f"- `{row['sha256']}` — {', '.join(row['labels'])}; blob `{row['git_blob']}`; {row['bytes']} bytes; {', '.join(row['paths'])}")
+          lines += ['', '## Missing', '']
+          for row in report['missing']:
+              lines.append(f"- `{row['sha256']}` — {', '.join(row['labels'])}")
+          (out / 'report.md').write_text('\n'.join(lines) + '\n')
+          print(json.dumps({
+              'targets': len(targets), 'matches': len(matches), 'missing': len(report['missing']),
+              'scanned_blobs': len(candidates), 'scanned_bytes': scanned_bytes,
+          }, sort_keys=True))
+          PY
+          cat "$OUT/report.md"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-genesis-transport-recovery
+          path: ${{ runner.temp }}/atlas-genesis-transport-recovery
+          if-no-files-found: error
+          retention-days: 30
