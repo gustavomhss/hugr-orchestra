@@ -211,7 +211,7 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 | Nav icon | 16×16px |
 | Sidebar active item | gradient fill, 1px inset rim, 3×(row−16px) rounded accent pill inset 3px from the start edge (logical, so RTL follows) |
 | Sidebar list | scrolls between the fixed brand and profile card; 8px fade at the top edge, 16px at the bottom, never a hard cut. Padding moved from 16px bottom only to 8px top and 16px bottom, and the 2px top margin on the nav list is gone |
-| Home scroll area | 16px fade at the bottom edge, so cards under the fold at 1280×800 never end in a hard cut |
+| Home scroll area | 16px fade at the bottom edge when Home owns the scroll; no mask when the compact shell owns it |
 | No-repository empty state | a chapter that needs git (Workspaces) shows a `.mx-empty` with a 32px `.mx-mark` branch icon in place of the generic dot, a title, one hint line and an "Open project" button; no action initializes a repository |
 | WIP chip and page seal | shown only in dev builds, through `showWip` (`import.meta.env.DEV`); production hides both while the `wip: true` flags stay. The isolated dev app shows them |
 | WIP chip (light) | `rgba(28,46,65,.05)` fill, ink `#4f3a14` |
@@ -236,10 +236,17 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   never Unicode arrows or box glyphs. Star toggles and the A-/A+ zoom stay text. Browser fields use the shared
   sans face, with monospace reserved for counters and exact technical values. Active browser tabs retain their
   full bounds with an inset rim; popovers and the find field fit the local panel without changing native view offsets.
+- **Home metrics.** Keep chart baselines aligned within each grid row, even when a note wraps. Give dashboard
+  header and footer actions a 28px minimum height. Only actionable session rows receive hover/pressed feedback;
+  passive model rows do not, and the last row has no redundant bottom divider. Running status must not force
+  its session title outside the available width.
 - **Lean summary.** Four equal tiles (`repeat(4, minmax(0, 1fr))`, gap 24px, top aligned), each value 3xl in
   `--mx-strong` with -0.04em tracking; no divider between tiles. Narrow metrics containers use two columns,
   then one, instead of compressing values. Its empty state is `.mx-empty` stripped of its
-  well (no border, fill or shadow) because it already sits in a card.
+  well (no border, fill or shadow) because it already sits in a card. Execution savings keep readable xs labels
+  and emphasized tabular values; the command remains monospace. Table highlights follow the actual row action.
+- **Activity monitor.** Keep the sticky filter and tab strip in a single rounded frame, align numerical readings
+  with tabular figures and keep worktree identity, paths and metadata on a consistent reading rhythm.
 - **Cards.** No footer divider. Empty states never sit in a hero-number slot. `.mx-card` is a flat
   `--mx-raised` fill with `--mx-card-shadow` (a 1px contact shadow plus a soft 22px drop). Hover
   or focus inside firms the border to `--mx-rim` and swaps the drop for `--mx-pop-shadow`; cards never move.
@@ -298,7 +305,9 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Control feedback.** Enabled secondary controls use the shared pressed overlay or inset depth rather than
   translating their box. Selected colors and status markers remain distinguishable; disabled actions do not
   gain an interactive hover. Use the shared accent focus ring, drawn inward on clipped collection rows and
-  compact menus. Preserve primary fills and readable labels while pressing. No new material or palette.
+  compact menus. Preserve primary fills and readable labels while pressing. Shared toolbar and empty-state
+  actions wrap long labels without squeezing their icons; disabled toggles and menu items share the same
+  feedback for native and ARIA-disabled states. No new material or palette.
 - **Row actions.** In a dense list (Flight Engineer meeting detail) a row's text actions fade in on hover or
   focus-within through opacity. They stay in the DOM and keyboard reachable, and stay visible on devices without
   hover. A state chip never repeats the value a segmented control on the same row already shows.
