@@ -126,7 +126,10 @@ test("expands a folder whose path has a trailing Windows separator", async ({ pa
 
   const appRow = panel.locator('[data-slot="file-tree-v2-row"][data-path="frontend/app.ts"]')
   await expect(appRow).toBeVisible()
+  await expect(appRow).toHaveCSS("height", "28px")
   await appRow.click()
   await expect(panel.getByRole("tab", { name: "app.ts" })).toHaveAttribute("data-selected", "")
+  await expect(appRow).toHaveAttribute("data-selected", "")
+  await expect(appRow).not.toHaveCSS("box-shadow", "none")
   await expect(panel.getByText("contents:frontend/app.ts", { exact: true })).toBeVisible()
 })
