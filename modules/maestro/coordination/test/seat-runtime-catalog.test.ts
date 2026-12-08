@@ -59,7 +59,7 @@ test("every packaged seat skill settles through the actual skill tool and effect
     yield* skills.transform(MaestroSkillSourcesV2.seats({
       ...SeatSkillRoot.roots, ...(SeatSkillRoot.shared ? { team: SeatSkillRoot.shared } : {}),
     }))
-    const trees = yield* Effect.promise(() => Promise.all([
+    const trees = yield* Effect.promise(async () => Promise.all([
       ...Object.values(Seats.all).filter((seat) => seat.skills.length > 0).map(async (seat) => ({
         root: SeatSkillRoot.roots[seat.id],
         files: await SeatSkillContent.read(seat.id, SeatSkillRoot.roots[seat.id], seat.skills),
