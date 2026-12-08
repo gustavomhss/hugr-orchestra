@@ -1,0 +1,66 @@
+{
+  "run_id": 47967635012,
+  "commit": "305fff7d0ca5dd65373b5186c08a034bb118b2f6",
+  "conclusion": "success",
+  "production_changed": false,
+  "job_id": 147145336626,
+  "artifact_id": 16127065289,
+  "artifact_digest": "sha256:6e179ad23d093d689bf15309914e6055bae4ca603208083225b41cebcba4ec10",
+  "source": "GitHub Actions job log ATLAS_AUTHORITY_CONTROLS",
+  "summary": {
+    "status": "PASS_REPRODUCED_SYNTHETIC_AUTHORITY_GAPS",
+    "dev": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "synthetic": true,
+    "nativeCas": {
+      "positive": true,
+      "semanticMutationRejected": true,
+      "inspectionReturnedMutatedKind": true,
+      "inspectionArtifactState": "available",
+      "storedFreshness": "FRESH",
+      "restored": true
+    },
+    "crossRevision": {
+      "promotedClaim": "A",
+      "promotedContent": "A",
+      "reasoningReturned": "B",
+      "candidateRows": 0,
+      "distinctContentHashes": true
+    },
+    "drift": [
+      {
+        "case": "unchanged.ts",
+        "driftReported": false,
+        "storedFreshness": "FRESH"
+      },
+      {
+        "case": "dirty.ts",
+        "driftReported": false,
+        "storedFreshness": "FRESH"
+      },
+      {
+        "case": "edited.ts",
+        "driftReported": true,
+        "storedFreshness": "FRESH"
+      },
+      {
+        "case": "deleted.ts",
+        "driftReported": false,
+        "storedFreshness": "FRESH"
+      },
+      {
+        "case": "renamed.ts",
+        "driftReported": false,
+        "storedFreshness": "FRESH"
+      },
+      {
+        "case": "unknown-revision",
+        "driftReported": false,
+        "storedFreshness": "FRESH"
+      }
+    ],
+    "originalUnchanged": true,
+    "modelCalls": 0,
+    "promoted": false,
+    "activated": false
+  }
+}
