@@ -305,11 +305,11 @@
   "actualTreeBindings": {
     "tree": "bddc96325e05919fdadf463518b7fb5a0ead0f6f",
     "count": 110,
-    "uniquePaths": 43,
+    "uniquePaths": 83,
     "allExact": true,
     "entries": [
       {
-        "path": "action.yml",
+        "path": ".github/actions/setup-bun/action.yml",
         "blob": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
         "mode": "100644",
         "bytes": 8850,
@@ -319,10 +319,47 @@
         ]
       },
       {
-        "path": "boundary-ledger.json",
-        "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
         "mode": "100644",
-        "bytes": 20,
+        "bytes": 22356,
+        "consumers": [
+          "caller"
+        ]
+      },
+      {
+        "path": "apps/cli/package.json",
+        "blob": "2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+        "mode": "100644",
+        "bytes": 1322,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "apps/desktop/package.json",
+        "blob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+        "mode": "100644",
+        "bytes": 3724,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "apps/storybook/package.json",
+        "blob": "b3642921b65a2abd5e0420aa57e86b9de9996f09",
+        "mode": "100644",
+        "bytes": 955,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "apps/web/package.json",
+        "blob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+        "mode": "100644",
+        "bytes": 575,
         "consumers": [
           "b9"
         ]
@@ -339,127 +376,21 @@
         ]
       },
       {
-        "path": "bunfig.toml",
-        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "path": "docs/architecture/evidence/modularity/toolkit-product-contract.json",
+        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
         "mode": "100644",
-        "bytes": 106,
-        "consumers": [
-          "b9"
-        ]
-      },
-      {
-        "path": "cassandra.ts",
-        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
-        "mode": "100644",
-        "bytes": 11247,
-        "consumers": [
-          "b9"
-        ]
-      },
-      {
-        "path": "catalog.ts",
-        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
-        "mode": "100644",
-        "bytes": 1990,
+        "bytes": 362235,
         "consumers": [
           "b9",
           "b10"
         ]
       },
       {
-        "path": "check-module-admission.ts",
-        "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "path": "docs/architecture/skills.md",
+        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
         "mode": "100644",
-        "bytes": 4492,
+        "bytes": 5213,
         "consumers": [
-          "b9"
-        ]
-      },
-      {
-        "path": "check-module-boundaries.ts",
-        "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
-        "mode": "100644",
-        "bytes": 442,
-        "consumers": [
-          "b9",
-          "b9"
-        ]
-      },
-      {
-        "path": "check-module-dependencies.ts",
-        "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
-        "mode": "100644",
-        "bytes": 68,
-        "consumers": [
-          "b9",
-          "b9"
-        ]
-      },
-      {
-        "path": "compatibility.ts",
-        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
-        "mode": "100644",
-        "bytes": 11748,
-        "consumers": [
-          "b9",
-          "b10",
-          "caller"
-        ]
-      },
-      {
-        "path": "defaults.ts",
-        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
-        "mode": "100644",
-        "bytes": 430789,
-        "consumers": [
-          "b9",
-          "b10",
-          "caller"
-        ]
-      },
-      {
-        "path": "dependency_measurement.py",
-        "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
-        "mode": "100644",
-        "bytes": 16826,
-        "consumers": [
-          "b10"
-        ]
-      },
-      {
-        "path": "dependency-inputs.test.ts",
-        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
-        "mode": "100644",
-        "bytes": 6628,
-        "consumers": [
-          "b10"
-        ]
-      },
-      {
-        "path": "diff.ts",
-        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
-        "mode": "100644",
-        "bytes": 7910,
-        "consumers": [
-          "b9"
-        ]
-      },
-      {
-        "path": "engine.ts",
-        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
-        "mode": "100644",
-        "bytes": 5573,
-        "consumers": [
-          "b9"
-        ]
-      },
-      {
-        "path": "entry-skills.gen.ts",
-        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
-        "mode": "100644",
-        "bytes": 145,
-        "consumers": [
-          "b9",
           "b10",
           "caller"
         ]
@@ -474,7 +405,44 @@
         ]
       },
       {
-        "path": "generate.ts",
+        "path": "modules/app-dock/package.json",
+        "blob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+        "mode": "100644",
+        "bytes": 928,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/atlas/boundary/package.json",
+        "blob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "mode": "100644",
+        "bytes": 1952,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/bunfig.toml",
+        "blob": "996470e6c0e12a3f75af78bca32abcff5e69fe8a",
+        "mode": "100644",
+        "bytes": 106,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/package.json",
+        "blob": "e75194b1b85b540970cef67dc25be7909938e870",
+        "mode": "100644",
+        "bytes": 630,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/script/generate.ts",
         "blob": "515a2b7f423b48d64d0635a309ed3f723fa7507d",
         "mode": "100644",
         "bytes": 22596,
@@ -485,57 +453,171 @@
         ]
       },
       {
-        "path": "index.ts",
-        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
+        "path": "modules/backend-toolkit/script/projection.ts",
+        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
         "mode": "100644",
-        "bytes": 342,
+        "bytes": 7508,
         "consumers": [
-          "b9",
           "b9",
           "b10"
         ]
       },
       {
-        "path": "manifest.ts",
+        "path": "modules/backend-toolkit/skills/backend-implement/SKILL.md",
+        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
+        "mode": "100644",
+        "bytes": 6807,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/src/catalog.ts",
+        "blob": "726b0a868d040a62ca9e26605ecb344421e8aa40",
+        "mode": "100644",
+        "bytes": 1990,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/src/compatibility/cassandra.ts",
+        "blob": "7c7bb7211177efb8b7b5a5e0166419b382d23602",
+        "mode": "100644",
+        "bytes": 11247,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/src/manifest.ts",
         "blob": "b466d405904512c788f0cde9040922220718902f",
         "mode": "100644",
         "bytes": 355,
         "consumers": [
-          "b9",
-          "b9",
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/backend-toolkit/src/packs/sqlglot.ts",
+        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
+        "mode": "100644",
+        "bytes": 998,
+        "consumers": [
           "b10"
         ]
       },
       {
-        "path": "module-architecture.json",
-        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
+        "path": "modules/backend-toolkit/src/runtimes/index.ts",
+        "blob": "2224e1f29510e00270521872ee969817d6ec1115",
         "mode": "100644",
-        "bytes": 34483,
+        "bytes": 342,
         "consumers": [
           "b9"
         ]
       },
       {
-        "path": "module-architecture.ts",
-        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "path": "modules/capability-assets/package.json",
+        "blob": "af6ad590fbda4072e1ec499bd763f47773c20321",
         "mode": "100644",
-        "bytes": 24696,
+        "bytes": 467,
         "consumers": [
           "b9"
         ]
       },
       {
-        "path": "module-registry.json",
-        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "path": "modules/continuity/package.json",
+        "blob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
         "mode": "100644",
-        "bytes": 4129,
+        "bytes": 800,
         "consumers": [
-          "b9",
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/engine-adapters/claude-code/package.json",
+        "blob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+        "mode": "100644",
+        "bytes": 1032,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/janitor/package.json",
+        "blob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+        "mode": "100644",
+        "bytes": 598,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/maestro/arsenal/package.json",
+        "blob": "a50f9b80bcd1b29248857274d2a277141404156c",
+        "mode": "100644",
+        "bytes": 681,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/maestro/coordination/package.json",
+        "blob": "32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+        "mode": "100644",
+        "bytes": 1965,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "mode": "100644",
+        "bytes": 8797,
+        "consumers": [
           "b10"
         ]
       },
       {
-        "path": "node_modules.nix",
+        "path": "modules/rag-studio/package.json",
+        "blob": "420603033b4159579b36d926e72d5d61d10328fc",
+        "mode": "100644",
+        "bytes": 565,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "modules/relay/package.json",
+        "blob": "6365d9a29d5d708a8286b63afed8971674277d90",
+        "mode": "100644",
+        "bytes": 1586,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "native/omni/bindings/node/package.json",
+        "blob": "2846b6b42ef9fe14c5f0218d479c86f5f057c7cc",
+        "mode": "100644",
+        "bytes": 977,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "native/omni/campaign/package.json",
+        "blob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+        "mode": "100644",
+        "bytes": 358,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "nix/node_modules.nix",
         "blob": "8e8d8020881ccfa918663c48fca4d2a0b5d1e888",
         "mode": "100644",
         "bytes": 5179,
@@ -544,10 +626,19 @@
         ]
       },
       {
-        "path": "orchestra.nix",
+        "path": "nix/orchestra.nix",
         "blob": "a22aa792549f963dcecbcc5746d701c8e771dc5b",
         "mode": "100644",
         "bytes": 10663,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "nix/scripts/dependency_measurement.py",
+        "blob": "e5b59122e48b47d3876dde0386224a7259eb0fbb",
+        "mode": "100644",
+        "bytes": 16826,
         "consumers": [
           "b10"
         ]
@@ -560,68 +651,60 @@
         "consumers": [
           "b9",
           "b10",
-          "caller",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b10",
-          "b10",
-          "b10",
-          "b10",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9",
-          "b9"
+          "caller"
         ]
       },
       {
-        "path": "project-version.ts",
-        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "path": "packages/app-shell/package.json",
+        "blob": "9887de101e55c95bee392ea98e6776a3b3bcfc0f",
         "mode": "100644",
-        "bytes": 11946,
+        "bytes": 4720,
         "consumers": [
           "b9"
         ]
       },
       {
-        "path": "projection.ts",
-        "blob": "f842ac8e9f3eb0c94f866d8a83e58aba1e3945a4",
+        "path": "packages/client/package.json",
+        "blob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
         "mode": "100644",
-        "bytes": 7508,
+        "bytes": 1006,
         "consumers": [
-          "b9",
-          "b10"
+          "b9"
         ]
       },
       {
-        "path": "provenance.json",
+        "path": "packages/codemode/package.json",
+        "blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+        "mode": "100644",
+        "bytes": 686,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/compatibility.ts",
+        "blob": "41c11087c517d85e92e2467b458fca9874fca50e",
+        "mode": "100644",
+        "bytes": 11748,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/defaults.ts",
+        "blob": "5e4a8a76f16046b92235772832d01173179b8c57",
+        "mode": "100644",
+        "bytes": 430789,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "packages/core/generated/backend-toolkit/provenance.json",
         "blob": "c419a0ddcb699c70884f3635d6f638a6c1493991",
         "mode": "100644",
         "bytes": 46924,
@@ -632,7 +715,283 @@
         ]
       },
       {
-        "path": "rule.ts",
+        "path": "packages/core/package.json",
+        "blob": "e98f5794fc6fa5fce1f98d187fb25cdd08f6f5e5",
+        "mode": "100644",
+        "bytes": 39810,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/entry-skills.gen.ts",
+        "blob": "da6ec4aaa81ba9797e5fb9e6c933ee2d0b160ca7",
+        "mode": "100644",
+        "bytes": 145,
+        "consumers": [
+          "b9",
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/index.ts",
+        "blob": "d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+        "mode": "100644",
+        "bytes": 17225,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/manifest.ts",
+        "blob": "e81e7c14d415ad5efad1c6f5428c04cde57c8ebd",
+        "mode": "100644",
+        "bytes": 733,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/packs/index.ts",
+        "blob": "12690c5890a850e349cf8e26fae1729f77407d5d",
+        "mode": "100644",
+        "bytes": 70,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "packages/core/src/backend-toolkit/project-version.ts",
+        "blob": "cebe155ccf9a9567192bcfaa194ecc1e9bf410ee",
+        "mode": "100644",
+        "bytes": 11946,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/effect-drizzle-sqlite/package.json",
+        "blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+        "mode": "100644",
+        "bytes": 791,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/llm/package.json",
+        "blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "mode": "100644",
+        "bytes": 2171,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/plugin/package.json",
+        "blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+        "mode": "100644",
+        "bytes": 1521,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/protocol/package.json",
+        "blob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+        "mode": "100644",
+        "bytes": 3951,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/schema/package.json",
+        "blob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+        "mode": "100644",
+        "bytes": 6860,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/script/package.json",
+        "blob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+        "mode": "100644",
+        "bytes": 2010,
+        "consumers": [
+          "b9",
+          "b10"
+        ]
+      },
+      {
+        "path": "packages/script/src/check-module-admission.ts",
+        "blob": "35e95143ade227643cb4eaed1ba3b29e7ac953e3",
+        "mode": "100644",
+        "bytes": 4492,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/script/src/check-module-boundaries.ts",
+        "blob": "5857e899631867ca58dbc97f288fa5982208eb92",
+        "mode": "100644",
+        "bytes": 37501,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/script/src/check-module-dependencies.ts",
+        "blob": "02fb1af6ca0ef46e25fda00dfe001d295ffe73b0",
+        "mode": "100644",
+        "bytes": 6500,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/script/src/module-architecture.ts",
+        "blob": "72d8e88eb49b29b0dbfd578e5f7f329cfc07b4d0",
+        "mode": "100644",
+        "bytes": 24696,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/script/src/skill-inventory.ts",
+        "blob": "09d787c21c7821e73236e8d4989bc351042c8f71",
+        "mode": "100644",
+        "bytes": 8836,
+        "consumers": [
+          "b10",
+          "caller"
+        ]
+      },
+      {
+        "path": "packages/script/src/test-ci-request.ts",
+        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+        "mode": "100644",
+        "bytes": 17084,
+        "consumers": [
+          "caller"
+        ]
+      },
+      {
+        "path": "packages/script/src/test-guard.ts",
+        "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
+        "mode": "100644",
+        "bytes": 1018,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/script/test/dependency-inputs.test.ts",
+        "blob": "0bd9d1cbfe56b7d3d3893d5bfcd0a03716ce06e1",
+        "mode": "100644",
+        "bytes": 6628,
+        "consumers": [
+          "b10"
+        ]
+      },
+      {
+        "path": "packages/sdk-next/package.json",
+        "blob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+        "mode": "100644",
+        "bytes": 677,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/server/package.json",
+        "blob": "6a34ab9023cf324bb12f84a6f44067169850b213",
+        "mode": "100644",
+        "bytes": 2550,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/session-ui/package.json",
+        "blob": "98202e33cd32e7468b1da60dfb7085c696f49cb3",
+        "mode": "100644",
+        "bytes": 3867,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/tui/package.json",
+        "blob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+        "mode": "100644",
+        "bytes": 2766,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "packages/ui/package.json",
+        "blob": "fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+        "mode": "100644",
+        "bytes": 10370,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/boundary-ledger.json",
+        "blob": "046955d4b9cdd4a5e628876ee021d8cfc5cef348",
+        "mode": "100644",
+        "bytes": 20,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/check-module-boundaries.ts",
+        "blob": "ae32818ca2917a7cee35e1cc20f60be57acb1ff1",
+        "mode": "100644",
+        "bytes": 442,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/check-module-dependencies.ts",
+        "blob": "acfff55b4d86408e98cf6ecee147a66a1b43cb18",
+        "mode": "100644",
+        "bytes": 68,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/guards/diff.ts",
+        "blob": "e0336749f5b9f6dc471dedff2bfa0674ab18ebd7",
+        "mode": "100644",
+        "bytes": 7910,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/guards/engine.ts",
+        "blob": "7ff689772ac0460e7aa9b3ad93ca3b003b992c0f",
+        "mode": "100644",
+        "bytes": 5573,
+        "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/guards/rule.ts",
         "blob": "e831bd89a05d4bbea86cbabf0a461b9b124cb185",
         "mode": "100644",
         "bytes": 10290,
@@ -641,7 +1000,7 @@
         ]
       },
       {
-        "path": "run.ts",
+        "path": "script/guards/run.ts",
         "blob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
         "mode": "100644",
         "bytes": 11882,
@@ -650,27 +1009,35 @@
         ]
       },
       {
-        "path": "seat-skill-content.ts",
-        "blob": "ee9de21c4aeceb1c9b014cdae2b710efb9d0360a",
+        "path": "script/module-architecture.json",
+        "blob": "a707e592acb1f951d54e8379c05bfecd874d1c6a",
         "mode": "100644",
-        "bytes": 8797,
+        "bytes": 34483,
         "consumers": [
+          "b9"
+        ]
+      },
+      {
+        "path": "script/module-registry.json",
+        "blob": "80264d4e727e6a4af8b6b64bee61dd58ccac39b9",
+        "mode": "100644",
+        "bytes": 4129,
+        "consumers": [
+          "b9",
           "b10"
         ]
       },
       {
-        "path": "skill-inventory.ts",
+        "path": "script/skill-inventory.ts",
         "blob": "5b4277945b2cad78d666b59af1bb5fb90e24696c",
         "mode": "100644",
         "bytes": 857,
         "consumers": [
-          "caller",
-          "b10",
           "caller"
         ]
       },
       {
-        "path": "skill-source-registry.json",
+        "path": "script/skill-source-registry.json",
         "blob": "dde3da78f2050e8272d74438cbf7243f71cfbeea",
         "mode": "100644",
         "bytes": 4623,
@@ -680,62 +1047,7 @@
         ]
       },
       {
-        "path": "SKILL.md",
-        "blob": "06074a613a2b778265c44d2e889752dc7d2c73ac",
-        "mode": "100644",
-        "bytes": 6807,
-        "consumers": [
-          "b10"
-        ]
-      },
-      {
-        "path": "skills.md",
-        "blob": "26a301dd034667ddefa479b2a929ae6c60d697f0",
-        "mode": "100644",
-        "bytes": 5213,
-        "consumers": [
-          "b10",
-          "caller"
-        ]
-      },
-      {
-        "path": "sqlglot.ts",
-        "blob": "9649773f069a32df82c9793475cfecf3e6f963fa",
-        "mode": "100644",
-        "bytes": 998,
-        "consumers": [
-          "b10"
-        ]
-      },
-      {
-        "path": "test-ci-request.ts",
-        "blob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
-        "mode": "100644",
-        "bytes": 17084,
-        "consumers": [
-          "caller"
-        ]
-      },
-      {
-        "path": "test-ci.yml",
-        "blob": "a245135c6e892559c17ab3dd0b01c6445b9eb558",
-        "mode": "100644",
-        "bytes": 22356,
-        "consumers": [
-          "caller"
-        ]
-      },
-      {
-        "path": "test-guard.ts",
-        "blob": "f2f55d97fd05a5136e17eac7043bbf315de88bb6",
-        "mode": "100644",
-        "bytes": 1018,
-        "consumers": [
-          "b9"
-        ]
-      },
-      {
-        "path": "toolchain-registry.json",
+        "path": "script/toolchain-registry.json",
         "blob": "85c90a5e13266e21e0eb9516769234ddbc237aa1",
         "mode": "100644",
         "bytes": 170,
@@ -744,13 +1056,21 @@
         ]
       },
       {
-        "path": "toolkit-product-contract.json",
-        "blob": "f78d6e3ce656789357088a890fba7de1264db660",
+        "path": "tooling/http-recorder/package.json",
+        "blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
         "mode": "100644",
-        "bytes": 362235,
+        "bytes": 1536,
         "consumers": [
-          "b9",
-          "b10"
+          "b9"
+        ]
+      },
+      {
+        "path": "tooling/httpapi-codegen/package.json",
+        "blob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+        "mode": "100644",
+        "bytes": 545,
+        "consumers": [
+          "b9"
         ]
       },
       {
@@ -790,5 +1110,10 @@
     "The complete protected-path guard remains genuinely pending"
   ],
   "referenceCreated": false,
-  "runtime": "NOT_RUN"
+  "runtime": "NOT_RUN",
+  "recordCorrection": {
+    "previousBlob": "cb13bd5650ecab3f42450334e29fb141818bd5f7",
+    "sourceChecksChanged": false,
+    "explanation": "The initial serialized inventory allowed a Git-tree leaf name to overwrite its requested repository path. The actual path traversal and blob/mode/size checks were correct. This revision preserves the complete requested path and groups only identical repository paths."
+  }
 }

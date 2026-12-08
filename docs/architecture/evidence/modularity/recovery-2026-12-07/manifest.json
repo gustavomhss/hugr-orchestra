@@ -11,10 +11,15 @@
     "base": "df35be4d8466db9eca2dec566b91456891145d2f",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "INCOMING_ATLAS_NATIVE_DOCUMENTATION_PRESERVED_SCOPED_WRAPPERS_AND_FINAL_BASE_BINDINGS_PENDING_REVIEW"
+    "status": "SCOPED_QUALIFICATION_PREPARED_WORKING_PRODUCT_HELD_FOR_PUBLICATION_CHECKS"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-chunked-root-admission.json",
+      "bytes": 2974,
+      "sha256": "93f9a36801012516643f9cc178ac612fff55e7223569ecc8169f23f6120fb7c5"
+    },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-config.json",
       "sha256": "3623493d2e0bade9c400b6bb7d3159ba24fd096c79d4f62396b7e1abf9114781",
@@ -131,6 +136,16 @@
       "sha256": "2bab91d85edc7017de7c9db45830d6bd0286eba0df9f1cf22f517da61db8c5c8"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-cold-current-base-manifest.json",
+      "bytes": 39247,
+      "sha256": "a34a1cd7a3c71e08e73e338ae18f0151e7765329b94adc13fbe231b3771e4dcb"
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-cold-current-base-root-review.json",
+      "bytes": 27273,
+      "sha256": "a63e55da51a2ebcae1119bd4ce46157d7b54aacf9dfe9862575f94a8dff94274"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/final-cold-workflow-rebind-root-review.json",
       "sha256": "5da95764f5142d307781c81dda85be95b4f8b70bc3a7e7b4e7b2c6f04a4ea193",
       "bytes": 1611
@@ -241,6 +256,11 @@
       "sha256": "cb2af8546b573c6d2a52456391fdcf9240a0022a1c15e8cdbc7f82fa631f7621"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-approval-materialization.json",
+      "bytes": 49863,
+      "sha256": "a5a817d4aa9cf73bfe23526986a2595dba6ab5b1c0df168aeb0fd56502dfe186"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-cold-workflow-root.json",
       "sha256": "1ecb8788a38f971a54b7fd16f6cd543bf044b350f5c7373604c5ff31fd8c5174",
       "bytes": 15029
@@ -292,8 +312,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b9-b10-documentation-rebind-root.json",
-      "bytes": 19863,
-      "sha256": "eec6ed258b5e8d30da55b849cd16efd36e16fe72639137a86e5521f332474733"
+      "bytes": 29560,
+      "sha256": "36b90d7a827534fae61ea91b606798a860dd3cf01bf35cacb11cee8c426e81fe"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-incoming-binding.json",
@@ -437,8 +457,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 35196,
-      "sha256": "d14ded77c21fbf870ce6080e08787360aadb9b36dfa04e68eda14c04d07c259a"
+      "bytes": 36329,
+      "sha256": "bc17ebb26ede324e6b3cab548092d9e53b7e48bbf1ca301de4c7d2e85c59e71b"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

@@ -15,7 +15,7 @@
     "base": "df35be4d8466db9eca2dec566b91456891145d2f",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "246132c7d5db8d307e54598241c50885c322a5f0",
-    "status": "INCOMING_ATLAS_NATIVE_DOCUMENTATION_PRESERVED_SCOPED_WRAPPERS_AND_FINAL_BASE_BINDINGS_PENDING_REVIEW"
+    "status": "SCOPED_QUALIFICATION_PREPARED_WORKING_PRODUCT_HELD_FOR_PUBLICATION_CHECKS"
   },
   "originalIntegration": {
     "branch": "modular-closure",
@@ -52,7 +52,7 @@
     "Fresh installed workflow source independently reviewed; exact3literal base rebind verified; runtime not launched."
   ],
   "pending": [
-    "Complete independently reviewed B5/B7-B11 scoped witnesses; original B6 scanner failure is corrected, current provenance and both affected typechecks passed, and the new canonical generator request passed all13 unchanged tests.",
+    "Finish canonical-control reader for successful B57(10 tests) and B8(8 tests), then execute reviewed B9/B10/B11 scoped evidence while preserving the actual pending protected gate.",
     "Preload-cache runtime hash witness after final source inputs settle",
     "90-C complete current file and recovery classification",
     "90-E real unfamiliar human exercise",
@@ -775,7 +775,7 @@
     "controlReader": "PENDING_IN_ACTUAL_LINUX_WORKFLOW"
   },
   "finalGuardApprovalSource": {
-    "status": "MATERIALIZATION_LIMIT_FINDING_CORRECTED_PENDING_INDEPENDENT_REVIEW",
+    "status": "CORRECTED_SOURCE_AND_SCOPED_WRAPPER_APPROVED_WAITING_OPERATIONAL_PUBLICATION_CHECK",
     "historicalReview": "77ae975979c045bb70795662a5ce37c18d430e22",
     "bareProduct": {
       "sha": "4b0a40c7e749ab70630d68990f94123ca9880813",
@@ -809,8 +809,8 @@
     },
     "realProtectedApproval": false,
     "controlsExecuted": false,
-    "independentReview": "2f32f78dc842429ad284dad537fb98926115fd57",
-    "rootAdmissionFile": "approval-check-root-admission.json",
+    "independentReview": "196eff7734ea06b74b26a0ce71dd57fbf86db331",
+    "rootAdmissionFile": "approval-check-chunked-root-admission.json",
     "sourceProduct": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
     "qualification": "cee0d2e7e74fcc00882bb4c68f61c256109d1717",
     "runtime": "NOT_RUN",
@@ -828,5 +828,31 @@
     "fullDataLifecycleRatified": false,
     "assetsRead": false,
     "assetsExecuted": false
+  },
+  "finalWorkflowCurrentSources": {
+    "fresh": {
+      "sha": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+      "tree": "1dc5c900434ac323953ee962bd647aa8ba6ce779",
+      "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+      "workflowBlob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
+      "workflowSha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+      "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+      "status": "SOURCE_PENDING_INDEPENDENT_MATERIALIZATION_REVIEW",
+      "refCreated": false,
+      "workflowBytes": 123818
+    },
+    "cold": {
+      "sha": "e98e115202c52ab71321c3c6bb842063a4ff8592",
+      "tree": "f107f54a599ec3a6e224d753546e3a0a3eb0eba1",
+      "parent": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+      "workflowBlob": "a00ed1c710b0ef2a813d8b739ef887d669d59d83",
+      "workflowSha256": "fefe805e015d3547bf0024401e7a27930087600987242a675f3bf1b0805750f3",
+      "workflowBytes": 252151,
+      "refCreated": false,
+      "status": "SOURCE_PENDING_ROOT_REVIEW_NEW_PARENT_ONLY"
+    },
+    "rootColdReviewFile": "final-cold-current-base-root-review.json",
+    "bothSourceApproved": true,
+    "finalRunsLaunched": false
   }
 }

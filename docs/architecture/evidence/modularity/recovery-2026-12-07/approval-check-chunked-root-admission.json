@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "kind": "corrected-final-approval-root-admission",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "status": "APPROVED_PENDING_OPERATIONAL_PUBLICATION_CHECK",
+  "product": {
+    "sha": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+    "tree": "1dc5c900434ac323953ee962bd647aa8ba6ce779",
+    "parent": "93367c324f62d4d503e6e50fd8301ea51db5003a",
+    "workflowBlob": "c6ff356664607e0db3f1eee35ebe74d55b555bf7",
+    "workflowSha256": "5ebab3353cf210eaec6843027ce1312661ef7ae1953526d6acf75128db01e46e",
+    "base": "df35be4d8466db9eca2dec566b91456891145d2f",
+    "status": "SOURCE_PENDING_INDEPENDENT_MATERIALIZATION_REVIEW",
+    "refCreated": false,
+    "workflowBytes": 123818
+  },
+  "qualification": {
+    "sha": "cee0d2e7e74fcc00882bb4c68f61c256109d1717",
+    "tree": "8327bef7c5ef7d816ad880e2560fcc50ded52e89",
+    "parent": "eca1bba46b40bc604d8fe72b945ed6786e9ef19c",
+    "branch": "modular-approval-check",
+    "workflow": ".github/workflows/modular-final-approval-check.yml",
+    "workflowBlob": "b12f4cacdb1cb4b2cdac590c230b3bf9684d9fe5",
+    "status": "SOURCE_PENDING_INDEPENDENT_REVIEW",
+    "refCreated": false
+  },
+  "independentReview": {
+    "blob": "196eff7734ea06b74b26a0ce71dd57fbf86db331",
+    "sha256": "a5a817d4aa9cf73bfe23526986a2595dba6ab5b1c0df168aeb0fd56502dfe186",
+    "bytes": 49863,
+    "reviewer": "finish_a36",
+    "rootReadAll27ConclusionsAndExactSubject": true,
+    "rootRehashedCompleteReceipt": true,
+    "staticChecks": 27,
+    "treeBindings": 73,
+    "openFindings": 0
+  },
+  "supersession": {
+    "oldAdmission": "0f3dc72a5bb4859458f2db05a8b7ce90bedd8bae",
+    "oldProduct": "4b0a40c7e749ab70630d68990f94123ca9880813",
+    "oldQualification": "e142faeef9a15e7ba1d970fb455df90449bb789c",
+    "oldLayoutsMustNotRun": true,
+    "reason": "Three materialization run values exceeded the documented21000-character platform cap; all were corrected and independently reviewed before publication."
+  },
+  "sourceChecks": {
+    "helperBodiesUnchanged": true,
+    "freshWholeInverseExact": true,
+    "controllerWholeInverseExact": true,
+    "scopedWorkflowWholeInverseExact": true,
+    "freshMaximumRunCharacters": 16303,
+    "scopedMaximumRunCharacters": 17400,
+    "sourceAndPublicationIdentitiesExplicit": true,
+    "original44ControlsAndCompleteBaseEngine": true,
+    "firstFailureAndOwnedCleanupPreserved": true
+  },
+  "sequence": [
+    "Finish B11 publication-before/after on published933 before advancing the working branch",
+    "Recheck working/dev and preserve any incoming changes",
+    "Integrate exact reviewed productP by nonforce expected-head update",
+    "Create exact scoped Q branch and read its actual Linux run/attempt/job receipts",
+    "Keep actual protected approval and full final gates separate"
+  ],
+  "runtime": "NOT_RUN",
+  "realProtectedApprovalGranted": false,
+  "fullGuardPassed": false,
+  "finalColdQualified": false,
+  "finalInstalledQualified": false,
+  "refCreated": false
+}
