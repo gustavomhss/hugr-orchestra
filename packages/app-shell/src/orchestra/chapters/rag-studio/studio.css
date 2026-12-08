@@ -266,13 +266,19 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 
 .rag-trace-revision {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
   gap: 8px 12px;
   margin: 0;
   padding-block-start: 10px;
   border-block-start: 1px solid var(--mx-line);
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+}
+
+.rag-trace-revision dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 
 .rag-trace-revision dd {
@@ -350,6 +356,8 @@ button.rag-pick:active:where(:not(:disabled, [aria-disabled="true"])) {
 
 .rag-lights li {
   display: flex;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   gap: 10px;
   margin: 0;
@@ -533,7 +541,7 @@ button.rag-pick:focus-visible {
   }
 
   .rag-lights {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -553,5 +561,21 @@ button.rag-pick:focus-visible {
 
   .rag-form .mx-field {
     flex-basis: 100%;
+  }
+
+  .rag-form > .mx-btn {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .rag-trace-revision {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .rag-trace-revision dd + dt {
+    margin-block-start: 4px;
   }
 }
