@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent full source review of restricted Debian AR interpretation",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewer": "/root/review_diagnostic",
+  "status": "APPROVED_COMPLETE_SOURCE_ONLY_NOT_RUN",
+  "qualification": {
+    "commit": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "tree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+    "soleParent": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "writer": ".github/workflows/modular-predecessor-inspect.yml",
+    "mode": "100644",
+    "branch": "modular-predecessor-format"
+  },
+  "scope": {
+    "freeze": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "composition": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+    "compositionTree": "a8499b6a90a1bb595d5670e29b6906e1c0e90078",
+    "priorIndependentFreezeReview": {
+      "blob": "dabbcd6027dea9ff20c53500ed18183bf343f5e2",
+      "bytes": 39425,
+      "sha256": "0431e9a1c33cfe0a49f0088c34e41aa1abcf0bcfb71b4c04d6d423906df4b994"
+    },
+    "priorIndependentCompositionReview": {
+      "blob": "bdb1e66eb038f522a2c6c12b20c63752bdb753ac",
+      "bytes": 82705,
+      "sha256": "d6303b59ff04e95a043975aa62adea987f40e8eba0f9a837b2a54aebcef0a72d"
+    },
+    "central": {
+      "blob": "4816152dc1c171e649a67c3f2b76b5b5690124f6",
+      "bytes": 466394,
+      "sha256": "5586afac171fd3873ec9a5cf5b668164737f474a1cb2fb28ce3f264ab9ea7d4a"
+    },
+    "companion": {
+      "blob": "4041c9e403deb4d909f42a8464b83055ccc71413",
+      "bytes": 22739,
+      "sha256": "b14b3f9a62cfd9f93f96ca2c7852796461be03370b576f1fadf78233e5f9cd28"
+    }
+  },
+  "sourceIdentities": {
+    "python": {
+      "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+      "bytes": 32827,
+      "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+    },
+    "config": {
+      "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+      "bytes": 11197,
+      "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+    },
+    "workflow": {
+      "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+      "bytes": 150883,
+      "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+    },
+    "schema": {
+      "blob": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a",
+      "bytes": 12110,
+      "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15"
+    },
+    "inverse": {
+      "blob": "4e1c4aec9113e9467ae1fa46a07991e905410309",
+      "bytes": 87212,
+      "sha256": "66f6eb2ff5a184f081d4dc585985c7aa906e693d72d758325a73a97acdba5cdf"
+    }
+  },
+  "originalManifest": {
+    "blob": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d",
+    "bytes": 22572,
+    "sha256": "c685f30955925c9b7a96531485685790e4fa92f25f8aaf1697136bdbe87ea2d3"
+  },
+  "finalManifest": {
+    "blob": "52a036e285c2adb5728347c30bfa12f2c858d6ff",
+    "bytes": 22571,
+    "sha256": "40e19e6e3450f24b292fad51873d7804af352826cadd15e74fb7368802fa27f8"
+  },
+  "documentaryCorrection": {
+    "carrier": "8120a06c457a98e5d01966d6177d186388b5baac",
+    "tree": "8ea67acc37e4ad284157ba391cec77cf8c3d596e",
+    "soleParent": "ba92f9cb7156caaa3acf6b83ff7e0e4b970c346a",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-manifest.json",
+    "onlyChange": "/materialization/parts/8/unchanged: false -> true",
+    "oldBytes": 22572,
+    "newBytes": 22571,
+    "forwardAndInverseExact": true,
+    "allTwelvePartFlagsIndependentlyCompared": true,
+    "wholePathReadback": true
+  },
+  "originalCarrier": {
+    "commit": "ba92f9cb7156caaa3acf6b83ff7e0e4b970c346a",
+    "tree": "80af368e8c9c6903dd0f1d177d48cccbd1339ad4",
+    "soleParent": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "actualCompare": [
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-config.json",
+        "status": "added",
+        "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-public-schema.json",
+        "status": "added",
+        "blob": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-reader.py",
+        "status": "added",
+        "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-corrected-workflow.json",
+        "status": "added",
+        "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-inverses.json",
+        "status": "added",
+        "blob": "4e1c4aec9113e9467ae1fa46a07991e905410309"
+      },
+      {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-manifest.json",
+        "status": "added",
+        "blob": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d"
+      }
+    ]
+  },
+  "method": {
+    "completePythonRead": true,
+    "codeExecuted": false,
+    "metadataAndHashHelpersOnly": true,
+    "compiledOrImportedFetchedCode": false,
+    "rawLogsReadStoredOrHashed": false,
+    "assetAcquisition": false,
+    "sourceAuthorship": false,
+    "refsCreated": false,
+    "runsCreated": false,
+    "inputs": "Full immutable bodies retrieved through GitHub MCP; trusted previous frozen-source bodies and tree cache reused without repeating completed checks. All new body hashes and inverse computations were independently derived from text/JSON/Git metadata."
+  },
+  "conclusions": {
+    "source": "The code implements the narrow frozen interpretation. The raw scan validates only three common-AR headers; the same private descriptor tuple is compared with every native entry in both existing passes. Native type0 becomes a file only under role debian-outer, GNU AR, exact full mode/name/size agreement, permission-only mode and no links. Explicit regular type remains on the original mapping, and inconsistent modes or different native behavior fail.",
+    "unchanged": "The Node collector,13 historical noncentral pins,12assets, metadata/acquisition/reader/job deadlines, generic entry guard, original measurements/extractions, closed public projection and cleanup mechanisms are unchanged. No additional synthetic tests, process, output path or asset execution is introduced.",
+    "concreteScope": "The source qualification adds only the workflow above reviewed F. C.base is the actual dev417 ancestor of the already reviewed composition; LIVE_BASE_CHANGED remains mandatory and must be readmitted before a separately authorized run.",
+    "limitation": "Static source approval does not assert syntax/runtime success or that the full predecessor inspection will finish. The unchanged syntax/runtime gates execute only in the separately admitted Linux Actions run. Neither this correction nor a future transport-complete receipt ratifies the lifecycle pair, full90B or final product.",
+    "sourceStatus": "Approved for source retention and separate live admission; no runtime result is claimed."
+  },
+  "checks": [
+    {
+      "id": "AUTHORITIES",
+      "result": "PASS",
+      "basis": "Actual source packet targets reviewed F d422a00d, its exact central/companion and retained independent freeze review dabbcd60."
+    },
+    {
+      "id": "ACTUAL_Q_PARENT",
+      "result": "PASS",
+      "basis": "Git commit API returns Q c1b6ee67 with exactly one parent F and tree e70b90bc."
+    },
+    {
+      "id": "SOLE_Q_WRITER",
+      "result": "PASS",
+      "basis": "Actual compare and full tree entries show one added 100644 modular-predecessor-inspect.yml; no other product or documentation writer in Q."
+    },
+    {
+      "id": "FULL_TREE_INVERSE",
+      "result": "PASS",
+      "basis": "Independent binary Git tree hashes for workflows/.github/root recover F tree 0c99ea74 byte-exact; previous six-tree F-to-composition proof remains applicable."
+    },
+    {
+      "id": "COMPLETE_SOURCE_IDENTITIES",
+      "result": "PASS",
+      "basis": "Recomputed byte counts, Git blob SHA1 and SHA256 for every complete new source/document body from MCP."
+    },
+    {
+      "id": "PYTHON_WHOLE_REVIEW",
+      "result": "PASS",
+      "basis": "Read all 628 source lines, including every unchanged surrounding resource/dispatch path."
+    },
+    {
+      "id": "SEVEN_SPLICES_FIVE_REGIONS",
+      "result": "PASS",
+      "basis": "Seven unique ordered Python text splices, matching declared UTF8 offsets and both substring identities, occupy only the five authorized regions."
+    },
+    {
+      "id": "PYTHON_FULL_INVERSE",
+      "result": "PASS",
+      "basis": "Applied all splices to original full28565-byte body and reversed full32827-byte body to recover both exact identities."
+    },
+    {
+      "id": "NODE_UNCHANGED",
+      "result": "PASS",
+      "basis": "All90610 Node bytes and eight embedded Node chunks remain exact; no collector patch or weakened live-dev guard."
+    },
+    {
+      "id": "CONFIG_SEVEN_OPERATIONS",
+      "result": "PASS",
+      "basis": "Only product/productTree/base/freeze/branch/sourcePins0/sourcePins14 changed; full old10848-byte and new11197-byte serialization recovered both ways."
+    },
+    {
+      "id": "ASSETS_LIMITS_PINS_RETAINED",
+      "result": "PASS",
+      "basis": "All12 assets, release/predecessor identities, caps and13 other source pins are JSON-identical; new total15 source pins bind only updated central and added companion."
+    },
+    {
+      "id": "CONFIG_ANCESTRY",
+      "result": "PASS",
+      "basis": "product and freeze bind F, base binds41719 actual ancestor through reviewed composition; unchanged Node single-parent, workflow-delta, product-tree and live-dev equality remain satisfiable and mandatory."
+    },
+    {
+      "id": "LIBARCHIVE_BINDING",
+      "result": "PASS",
+      "basis": "Only archive_format returning c_int with one c_void_p argument is added; lib path/version/native support checks remain exact and agree with reviewed official API/header."
+    },
+    {
+      "id": "RAW_READONLY_OPEN",
+      "result": "PASS",
+      "basis": "New parser opens the admitted file read-only, unbuffered, with O_NOFOLLOW; fstat requires regular bounded input and checks dev/inode/mode/nlink/size/mtime/ctime unchanged after framing."
+    },
+    {
+      "id": "RAW_191_BYTE_CAP",
+      "result": "PASS",
+      "basis": "One8-byte magic read plus exactly three60-byte headers and at most three1-byte padding reads; only seek skips payloads; no new payload read/hash/extract/output/process."
+    },
+    {
+      "id": "RAW_COMMON_AR_STRUCTURE",
+      "result": "PASS",
+      "basis": "Exact magic/header trailer, in-file ranges, even alignment/LF padding and exact final EOF reject extras, truncation, tables, thin/archive wrappers and long-name extensions."
+    },
+    {
+      "id": "RAW_NAMES_ORDER",
+      "result": "PASS",
+      "basis": "Strict ordinal byte regex allows only debian-binary, control.tar and data.tar with the inherited compression suffix set and one optional trailing slash."
+    },
+    {
+      "id": "RAW_NUMERIC_GRAMMAR",
+      "result": "PASS",
+      "basis": "Fixed-width unsigned decimal date/uid/gid/size and octal mode grammar precede integer conversion; sizes retain MAX_FILE and actual-file bounds."
+    },
+    {
+      "id": "RAW_MODE_DOMAIN",
+      "result": "PASS",
+      "basis": "Mode mask admits only permission bits with type0 or explicit regular type; special types/unknown bits remain rejected."
+    },
+    {
+      "id": "ROLE_SCOPED_CONTEXT",
+      "result": "PASS",
+      "basis": "Only validated role debian-outer creates the raw tuple; other roles get None and cannot supply a context via spec fields."
+    },
+    {
+      "id": "TWO_ORIGINAL_PASSES",
+      "result": "PASS",
+      "basis": "The same raw tuple reaches both original Archive instances; no third native scan or reparsing is introduced."
+    },
+    {
+      "id": "NATIVE_FORMAT_AND_COUNT",
+      "result": "PASS",
+      "basis": "Each context entry requires AR_GNU0x70001; ordinal bound and exact3-entry EOF apply independently in both passes."
+    },
+    {
+      "id": "NATIVE_FULL_CONCORDANCE",
+      "result": "PASS",
+      "basis": "Raw path, full integer mode and size agree before S_IMODE projection; native filetype must equal S_IFMT(mode)."
+    },
+    {
+      "id": "NO_NATIVE_LINKS",
+      "result": "PASS",
+      "basis": "Both native link getters must be absent inside the Debian profile, even if native filetype or raw mode otherwise appears regular."
+    },
+    {
+      "id": "ZERO_TYPE_NARROW_BRANCH",
+      "result": "PASS",
+      "basis": "Only already authenticated context with equal permission-only modes and native filetype0 assigns kind=file; no setter/type-bit rewrite/generic fallback exists."
+    },
+    {
+      "id": "EXPLICIT_REGULAR_AND_GENERIC",
+      "result": "PASS",
+      "basis": "Explicit raw/native S_IFREG uses the old map after exact concordance. The original generic SPECIAL_ARCHIVE_ENTRY guard and out-of-profile hardlink behavior remain."
+    },
+    {
+      "id": "FIRST_ON_RAW_CLOSE",
+      "result": "PASS",
+      "basis": "Raw finally retains the original active validation/read error when close also fails; only a fixed cleanup code is appended. Close-only failure raises a fixed InspectionError."
+    },
+    {
+      "id": "EXTRACTIONS_MEASUREMENTS_UNCHANGED",
+      "result": "PASS",
+      "basis": "Inventory, original two private inner-tar outputs, content measurements, links, other archive formats, ASAR/ELF, self_check and dispatcher remain exact outside declared splices."
+    },
+    {
+      "id": "FINITE_ERROR_PROJECTION",
+      "result": "PASS",
+      "basis": "Nineteen new DEBIAN_AR literals are fixed ASCII codes; no path, metadata value, exception text or private new hash is emitted. Existing outer/Node projection remains exact."
+    },
+    {
+      "id": "EXISTING_CLOCKS",
+      "result": "PASS",
+      "basis": "Raw parse/comparisons/close execute inside the same python command; unchanged Node60s command and300s readers/cleanup aggregate apply. Metadata30s/acquisition720s/native job1200s remain unchanged."
+    },
+    {
+      "id": "MATERIALIZERS_REASSEMBLED",
+      "result": "PASS",
+      "basis": "Independently parsed all12 literal heredocs, validated delimiters/prefixes/order, and reconstructed all three whole payloads exactly."
+    },
+    {
+      "id": "VERIFIER_HASHES",
+      "result": "PASS",
+      "basis": "Actual verify-helpers SHA256 lines match reconstructed Node/Python/CONFIG and retain original syntax gates for Linux Actions only."
+    },
+    {
+      "id": "WORKFLOW_SCAFFOLD_INVERSE",
+      "result": "PASS",
+      "basis": "Exactly branch plus steps12/13/14/15 run values change; full old146075-byte/new150883-byte workflow inverse, all21steps and18run population verified."
+    },
+    {
+      "id": "LITERAL_CAPS",
+      "result": "PASS",
+      "basis": "Maximum of all18 complete run literals is12246 UTF8 bytes; all12 materializers also at most12246 JS characters, below both frozen caps."
+    },
+    {
+      "id": "PUBLIC_SCHEMA_IDENTITIES",
+      "result": "PASS",
+      "basis": "Only workflowBlob and qualification rebind to actual Q/workflow; full12110-byte schema inverse and unchanged Node/block identities verified."
+    },
+    {
+      "id": "NO_EXECUTION_OR_PROMOTION",
+      "result": "PASS",
+      "basis": "Review used data/metadata/hash operations only. No product/helper syntax execution, asset download/execution, ref or run; no runtime success, historical-binary equivalence or final-product qualification inferred."
+    },
+    {
+      "id": "DOCUMENTARY_FINDING_RESOLVED",
+      "result": "PASS",
+      "basis": "Old/new complete manifest conversion has exactly one boolean splice both ways. All twelve current unchanged flags match actual whole corresponding run equality. Actual new carrier single M and full path readback bind corrected blob."
+    }
+  ],
+  "counts": {
+    "passed": 37,
+    "failed": 0,
+    "executableFindings": 0,
+    "resolvedDocumentaryFindings": 1,
+    "openFindings": 0
+  },
+  "findings": [
+    {
+      "id": "DEB-DOC-1",
+      "severity": "DOCUMENTATION",
+      "status": "RESOLVED_IN_CORRECTED_MANIFEST",
+      "subject": "materialization.parts[8].unchanged",
+      "observed": false,
+      "actualPartUnchanged": true,
+      "basis": "Whole workflow inverse and direct payload-1-0 equality prove that the first Python chunk/run is unchanged. The complete Python payload is changed. Author accepted a boolean-only manifesto correction; Q/source/schema/inverses must remain exact.",
+      "resolution": {
+        "blob": "52a036e285c2adb5728347c30bfa12f2c858d6ff",
+        "bytes": 22571,
+        "sha256": "40e19e6e3450f24b292fad51873d7804af352826cadd15e74fb7368802fa27f8"
+      }
+    }
+  ],
+  "proofs": {
+    "sourceInverses": {
+      "python": {
+        "operations": [
+          {
+            "index": 0,
+            "region": "library ctypes specs",
+            "utf8Start": 13523
+          },
+          {
+            "index": 1,
+            "region": "bounded raw Debian framing function",
+            "utf8Start": 14513
+          },
+          {
+            "index": 2,
+            "region": "Archive constructor optional context",
+            "utf8Start": 17437
+          },
+          {
+            "index": 3,
+            "region": "Archive headers ordinal and exact EOF",
+            "utf8Start": 18819
+          },
+          {
+            "index": 4,
+            "region": "Archive headers native concordance and scoped kind",
+            "utf8Start": 19464
+          },
+          {
+            "index": 5,
+            "region": "inspect_archive prepare and pass context to first reader",
+            "utf8Start": 21707
+          },
+          {
+            "index": 6,
+            "region": "inspect_archive same context for second reader",
+            "utf8Start": 23175
+          }
+        ],
+        "old": {
+          "blob": "00ebff3255ed1926fe0cdaa4b1ab2a020f738990",
+          "bytes": 28565,
+          "sha256": "a1abc81681c56065a7cfb122cbe882b862ac7cfffe8b80d5099956097a27f689"
+        },
+        "post": {
+          "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+          "bytes": 32827,
+          "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+        },
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      "config": {
+        "paths": [
+          "/product",
+          "/productTree",
+          "/base",
+          "/freeze",
+          "/branch",
+          "/sourcePins/0",
+          "/sourcePins/14"
+        ],
+        "old": {
+          "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d",
+          "bytes": 10848,
+          "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f"
+        },
+        "post": {
+          "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+          "bytes": 11197,
+          "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+        },
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      "workflow": {
+        "paths": [
+          "/on/push/branches/0",
+          "/jobs/inspect/steps/12/run",
+          "/jobs/inspect/steps/13/run",
+          "/jobs/inspect/steps/14/run",
+          "/jobs/inspect/steps/15/run"
+        ],
+        "old": {
+          "blob": "623cef05caf8d34657c616280e536fa56cdb83b2",
+          "bytes": 146075,
+          "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb"
+        },
+        "post": {
+          "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+          "bytes": 150883,
+          "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+        },
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      "schema": {
+        "paths": [
+          "/implementation/workflowBlob",
+          "/implementation/qualification"
+        ],
+        "old": {
+          "blob": "cf521c16b00d413252434d1a9d88cd450231975c",
+          "bytes": 12110,
+          "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d"
+        },
+        "post": {
+          "blob": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a",
+          "bytes": 12110,
+          "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15"
+        },
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      "node": {
+        "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "bytes": 90610,
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+      }
+    },
+    "payloads": {
+      "parts": [
+        {
+          "index": 3,
+          "id": "payload-0-0",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 0,
+          "sourceIdentity": {
+            "bytes": 11997,
+            "sha256": "69e26ae0d808a0dbe2997c4a31c34f5847e8f3d1175f3bdcdc170a160297c49b",
+            "blob": "c21d076f3d2a3177c01c81aa96edbc3d48d087ed"
+          },
+          "runIdentity": {
+            "bytes": 12246,
+            "sha256": "3f33c753cfe6377f719018934b6d8a4f9d2be4a3831166e366c1fdf0f694bcd8",
+            "blob": "168d94ac18103e05ee9697ada8c462fafc62abae"
+          },
+          "characters": 12246
+        },
+        {
+          "index": 4,
+          "id": "payload-0-1",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 1,
+          "sourceIdentity": {
+            "bytes": 11989,
+            "sha256": "9439b01da262a429c52a0cc4dd662ac34a66227b181be4c63ca1c2aa1b7c7ca8",
+            "blob": "7f78f3fa27fb10dffbc8d4fd3d9226b5dbfdcec7"
+          },
+          "runIdentity": {
+            "bytes": 12238,
+            "sha256": "7e027d149ee86dc27fb2235ab2fcd1c8fdf22ac78c50c52efeb7ff30466d8c0b",
+            "blob": "fda8f6e3cf1396cc421d80f2bb45daa2de754e7f"
+          },
+          "characters": 12238
+        },
+        {
+          "index": 5,
+          "id": "payload-0-2",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 2,
+          "sourceIdentity": {
+            "bytes": 11991,
+            "sha256": "f20f027a2209ad8c8f1b68c99b260bf884b0f0cb4d0f934526570a0603795742",
+            "blob": "edfb18a59089c3befd2c9274b2061b77d9f14551"
+          },
+          "runIdentity": {
+            "bytes": 12240,
+            "sha256": "3dad6548d679d07ab4828d9e9641e5926fcd67961d734d1502ea8bb63b8140c9",
+            "blob": "d82b8e0e9b7bf60e4995cf1635974ec18b23ed9f"
+          },
+          "characters": 12240
+        },
+        {
+          "index": 6,
+          "id": "payload-0-3",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 3,
+          "sourceIdentity": {
+            "bytes": 11908,
+            "sha256": "16ab078c8231d5608ff91be9f9938b279c9252145b36465e6bd1f49c55faaba1",
+            "blob": "088fa577d1fb113c32607041879efdaaff8b4cb7"
+          },
+          "runIdentity": {
+            "bytes": 12157,
+            "sha256": "757f49c463113861f2b574b4adf1a5a4cba01ec3a8ab8377ba02901f3eae9ead",
+            "blob": "5b026b84ceed49c9768b80414aab533f0f7fdbc5"
+          },
+          "characters": 12157
+        },
+        {
+          "index": 7,
+          "id": "payload-0-4",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 4,
+          "sourceIdentity": {
+            "bytes": 11965,
+            "sha256": "cfbef3413da6ee09144ea9ff4dbc6596d3187d3b630e01f282c9822bb9db8ab7",
+            "blob": "f2af11607950445e8b00504fa8e6e9f241251a91"
+          },
+          "runIdentity": {
+            "bytes": 12214,
+            "sha256": "6fea883da80e04e44c22cba0a9362e837635abff2c8cb0e8409e0efd4593b89b",
+            "blob": "36fef702794f4d4561ce1a4a0c9ad773826784de"
+          },
+          "characters": 12214
+        },
+        {
+          "index": 8,
+          "id": "payload-0-5",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 5,
+          "sourceIdentity": {
+            "bytes": 11935,
+            "sha256": "da9236b67bac7dccfcebacd57055272acaae56937812c3e5398ad536bb9fa8b6",
+            "blob": "07ff07d5022a146785763354d10589432f47dc5d"
+          },
+          "runIdentity": {
+            "bytes": 12184,
+            "sha256": "6895ac6b410d6a228d0d96c89a41076b1973caf893def407001fa11b484c8452",
+            "blob": "a81d0296045539c5587d93d32c4fda0749bf3f03"
+          },
+          "characters": 12184
+        },
+        {
+          "index": 9,
+          "id": "payload-0-6",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 6,
+          "sourceIdentity": {
+            "bytes": 11942,
+            "sha256": "2c195bd04a6bccd4b7e530feec83c28321cf6c3043572f17023a630f31fd8ede",
+            "blob": "e029a379d18b052d761367aa5434c11cb944afa1"
+          },
+          "runIdentity": {
+            "bytes": 12191,
+            "sha256": "d23e9fb997bb72202799bc9b381245b3ff7cec173eee97582a310f10ee12b025",
+            "blob": "9d271ed3c36bd36169fac94f0e46d748737b7f33"
+          },
+          "characters": 12191
+        },
+        {
+          "index": 10,
+          "id": "payload-0-7",
+          "name": "inspect.mjs",
+          "payload": 0,
+          "part": 7,
+          "sourceIdentity": {
+            "bytes": 6883,
+            "sha256": "5490abf0b76baa998e332aefd7c31fa3f0e48651b17c4b4ce089499d55161d7d",
+            "blob": "ee5c36b8eca4de796019bfcada58f217fbd895d2"
+          },
+          "runIdentity": {
+            "bytes": 7132,
+            "sha256": "3ca735503c312e0d55438c718753d0b16a18c9cb8853b00681e08c76d9955d26",
+            "blob": "948bb0670affa513913972b1d13767c10ddbea20"
+          },
+          "characters": 7132
+        },
+        {
+          "index": 11,
+          "id": "payload-1-0",
+          "name": "archive-data.py",
+          "payload": 1,
+          "part": 0,
+          "sourceIdentity": {
+            "bytes": 11929,
+            "sha256": "b7b4eeeb30ab80cf53923a0fd0bb401fa029a24bdeb1a0ec9286bd3eea4a3c66",
+            "blob": "fd02f686d0ae0cc56e2c1eee2cf6b5bd4e4cde10"
+          },
+          "runIdentity": {
+            "bytes": 12182,
+            "sha256": "fd9437d0f8be098b12c142f95559dafdc473a9cf7645db8314fea21b1467a87b",
+            "blob": "2270557fb22b03b2a0729bb69864954f5914663d"
+          },
+          "characters": 12182
+        },
+        {
+          "index": 12,
+          "id": "payload-1-1",
+          "name": "archive-data.py",
+          "payload": 1,
+          "part": 1,
+          "sourceIdentity": {
+            "bytes": 11979,
+            "sha256": "8c0fe5003098169a3fb8bda691b1f660b3f197d53f7f49945f6c02a6db9819e3",
+            "blob": "c3aa7116d546c34deeb1a523e4b6c97b4194d645"
+          },
+          "runIdentity": {
+            "bytes": 12232,
+            "sha256": "821d97eaaee2f154244e5b2dbd512ef5c427b13f0a7b8f4725347e2b33ad7d39",
+            "blob": "4bdac7a3d5ac5370bb601957e65844d654f3d9b2"
+          },
+          "characters": 12232
+        },
+        {
+          "index": 13,
+          "id": "payload-1-2",
+          "name": "archive-data.py",
+          "payload": 1,
+          "part": 2,
+          "sourceIdentity": {
+            "bytes": 8919,
+            "sha256": "06a37ffafe97855dbe4dfa9cc3e133adf8d355000863ac0723417e850f080646",
+            "blob": "fa4268cd58ba21b13de2880b470f88861e160894"
+          },
+          "runIdentity": {
+            "bytes": 9172,
+            "sha256": "6145ae13479a0327162e6ed7e9e0540f7a22b25a96adeda76f6351dd5aa97ffe",
+            "blob": "dc7f07f0cb313919102cc4926601f1b32b8ba1ed"
+          },
+          "characters": 9172
+        },
+        {
+          "index": 14,
+          "id": "payload-2-0",
+          "name": "config.json",
+          "payload": 2,
+          "part": 0,
+          "sourceIdentity": {
+            "bytes": 11197,
+            "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796",
+            "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830"
+          },
+          "runIdentity": {
+            "bytes": 11446,
+            "sha256": "7cedcbd5aa592d754888dd3e99957e194fe3e024980a4fb10053386058fc07d1",
+            "blob": "e9965a63f16e563c10665d644d37d29e63d22dd5"
+          },
+          "characters": 11446
+        }
+      ],
+      "whole": {
+        "inspect.mjs": {
+          "bytes": 90610,
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+          "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94"
+        },
+        "archive-data.py": {
+          "bytes": 32827,
+          "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76",
+          "blob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c"
+        },
+        "config.json": {
+          "bytes": 11197,
+          "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796",
+          "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830"
+        }
+      },
+      "sha256Gate": [
+        {
+          "name": "inspect.mjs",
+          "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+        },
+        {
+          "name": "archive-data.py",
+          "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76"
+        },
+        {
+          "name": "config.json",
+          "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796"
+        }
+      ],
+      "steps": 21,
+      "runs": 18,
+      "maxBytes": 12246,
+      "maxChars": 12246
+    },
+    "qualificationTreeInverse": [
+      {
+        "path": ".github/workflows/",
+        "before": "147e174962422f6e1487917ba53d60e7c014a730",
+        "after": "dab716c7510ad618e20df2abcc2c8e99e8048998",
+        "oldEntries": 51,
+        "newEntries": 50,
+        "computed": "dab716c7510ad618e20df2abcc2c8e99e8048998",
+        "wholeEntriesExact": true
+      },
+      {
+        "path": ".github/",
+        "before": "978297ec0a4791f5385016f6683def6593668abb",
+        "after": "8ab3574df28537ca75d81721b0e12e917049f45a",
+        "oldEntries": 6,
+        "newEntries": 6,
+        "computed": "8ab3574df28537ca75d81721b0e12e917049f45a",
+        "wholeEntriesExact": true
+      },
+      {
+        "path": "/",
+        "before": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+        "after": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "oldEntries": 45,
+        "newEntries": 45,
+        "computed": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+        "wholeEntriesExact": true
+      }
+    ],
+    "scopeAndLimits": {
+      "nodeWholeIdentity": {
+        "blob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "bytes": 90610,
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64"
+      },
+      "unchangedConfigSections": [
+        "predecessor",
+        "assets",
+        "limits",
+        "schemaAuthority",
+        "nonClaims"
+      ],
+      "historicalPinsRetained": 13,
+      "totalPins": 15,
+      "totalAssets": 12,
+      "limits": {
+        "jobMs": 1200000,
+        "metadataMs": 30000,
+        "acquisitionMs": 720000,
+        "readersMs": 300000,
+        "readerMs": 60000,
+        "metadataBytes": 2097152,
+        "assetBytes": 536870912,
+        "readerOutputBytes": 33554432,
+        "readerStderrBytes": 262144,
+        "evidenceBytes": 134217728,
+        "journeyRetries": 0
+      },
+      "newFiniteCodes": [
+        "DEBIAN_AR_INPUT",
+        "DEBIAN_AR_MAGIC",
+        "DEBIAN_AR_HEADER_BOUND",
+        "DEBIAN_AR_HEADER",
+        "DEBIAN_AR_MEMBER_NAME",
+        "DEBIAN_AR_NUMERIC_FIELD",
+        "DEBIAN_AR_MODE",
+        "DEBIAN_AR_MEMBER_BOUND",
+        "DEBIAN_AR_PADDING_BOUND",
+        "DEBIAN_AR_PADDING",
+        "DEBIAN_AR_EOF",
+        "DEBIAN_AR_INPUT_CHANGED",
+        "DEBIAN_AR_INPUT_CLOSE",
+        "DEBIAN_AR_NATIVE_COUNT",
+        "DEBIAN_AR_NATIVE_FORMAT",
+        "DEBIAN_AR_NATIVE_CONCORDANCE",
+        "DEBIAN_AR_NATIVE_LINK",
+        "DEBIAN_AR_NATIVE_TYPE",
+        "DEBIAN_AR_PERMISSION_ONLY"
+      ],
+      "rawReadArithmetic": {
+        "magic": 8,
+        "headerCount": 3,
+        "headerBytes": 60,
+        "maximumPaddingReads": 3,
+        "paddingBytes": 1,
+        "totalMaximum": 191
+      },
+      "sourceScopeRegions": 5,
+      "sourceSplices": 7,
+      "publicSchemaKeysChanged": [
+        "implementation.workflowBlob",
+        "implementation.qualification"
+      ],
+      "sourceReviewExecution": {
+        "product": false,
+        "helpers": false,
+        "syntaxCompilation": false,
+        "assets": false,
+        "host": false,
+        "ref": false,
+        "run": false
+      }
+    }
+  },
+  "requiredNext": "Admit the completed independent receipt and corrected documentary manifest in E; root must freshly verify actual dev417, the absent launch branch, exact Q/F/source identities and single-attempt launch requirements. No launch authorization is created by this review."
+}

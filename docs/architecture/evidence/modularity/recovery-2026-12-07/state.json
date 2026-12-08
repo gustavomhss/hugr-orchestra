@@ -1111,7 +1111,7 @@
       }
     },
     "debianFormatCorrection": {
-      "status": "SOURCE_AUTHORED_PENDING_INDEPENDENT_REVIEW_NOT_RUN",
+      "status": "SOURCE_REVIEWED_NOT_RUN",
       "freeze": {
         "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
         "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
@@ -1234,9 +1234,9 @@
       },
       "manifest": {
         "file": "debian-ar-correction-source-manifest.json",
-        "blob": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d",
-        "bytes": 22572,
-        "sha256": "c685f30955925c9b7a96531485685790e4fa92f25f8aaf1697136bdbe87ea2d3"
+        "blob": "52a036e285c2adb5728347c30bfa12f2c858d6ff",
+        "bytes": 22571,
+        "sha256": "40e19e6e3450f24b292fad51873d7804af352826cadd15e74fb7368802fa27f8"
       },
       "inverses": {
         "file": "debian-ar-correction-source-inverses.json",
@@ -1263,7 +1263,49 @@
         "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15"
       },
       "nodeUnchanged": true,
-      "sourcePeerReviewPending": true
+      "sourcePeerReviewPending": false,
+      "sourceManifestRevision": {
+        "sha": "8120a06c457a98e5d01966d6177d186388b5baac",
+        "tree": "8ea67acc37e4ad284157ba391cec77cf8c3d596e",
+        "parent": "ba92f9cb7156caaa3acf6b83ff7e0e4b970c346a",
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-manifest.json",
+        "initialManifest": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d",
+        "manifest": {
+          "bytes": 22571,
+          "sha256": "40e19e6e3450f24b292fad51873d7804af352826cadd15e74fb7368802fa27f8",
+          "blob": "52a036e285c2adb5728347c30bfa12f2c858d6ff"
+        },
+        "operation": {
+          "pointer": "/materialization/parts/8/unchanged",
+          "before": false,
+          "after": true
+        },
+        "stepIndex": 11,
+        "runIdentity": {
+          "bytes": 12182,
+          "sha256": "fd9437d0f8be098b12c142f95559dafdc473a9cf7645db8314fea21b1467a87b",
+          "blob": "2270557fb22b03b2a0729bb69864954f5914663d"
+        },
+        "wholeInverse": true
+      },
+      "sourceRootReview": {
+        "file": "review-debian-ar-source-root.json",
+        "blob": "a78118dcff19dedb49c06abc95a54c0c754f4747",
+        "bytes": 7865,
+        "sha256": "cb8131a310e4e009b9c0015f03c50749ebe436f0c07931dc209ccc29ddbdbc45"
+      },
+      "sourceIndependentReview": {
+        "file": "review-debian-ar-correction-source-independent.json",
+        "blob": "2183f23b737fc2994921314565e315e5938ec83c",
+        "bytes": 32846,
+        "sha256": "69abe76168275776855e1f32bcc073f2c12e9175e6e1b72aee00388a3a8ee89e",
+        "carrier": {
+          "sha": "b113e16fe42f5ef974376e12fef0813f7178c384",
+          "tree": "1a02fb2cea262ceaa7dc10e22b43ad612289757b",
+          "parent": "35797b320201efbb64230f08e948b61a736e0a21"
+        }
+      },
+      "sourceReviewsClosed": true
     }
   },
   "finalWorkflowCurrentSources": {

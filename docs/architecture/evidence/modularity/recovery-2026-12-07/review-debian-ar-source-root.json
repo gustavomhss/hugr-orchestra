@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root review of concrete Debian archive correction source and workflow",
+  "scope": "Static source admission; execution status NOT_RUN at review",
+  "qualification": {
+    "sha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "tree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+    "parent": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+    "parentTree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+    "workflow": {
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "blob": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+      "bytes": 150883,
+      "sha256": "830fa1f3383d839e9b7df5ff36d6e12a3fadd8fa9270290e4d18c522b46197ac"
+    },
+    "branch": "modular-predecessor-format",
+    "sourceReviewPending": true,
+    "refCreated": false,
+    "run": false
+  },
+  "freeze": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+  "composition": "da13ac4657e80ca9a08d1175f00ee639486cfca6",
+  "sourcePacketInitial": "ba92f9cb7156caaa3acf6b83ff7e0e4b970c346a",
+  "sourcePacketCurrent": "8120a06c457a98e5d01966d6177d186388b5baac",
+  "manifest": "52a036e285c2adb5728347c30bfa12f2c858d6ff",
+  "sourceInverses": "4e1c4aec9113e9467ae1fa46a07991e905410309",
+  "documentaryCorrection": {
+    "sha": "8120a06c457a98e5d01966d6177d186388b5baac",
+    "tree": "8ea67acc37e4ad284157ba391cec77cf8c3d596e",
+    "parent": "ba92f9cb7156caaa3acf6b83ff7e0e4b970c346a",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/debian-ar-correction-source-manifest.json",
+    "initialManifest": "4ca7baa0d03ec9c090326363cf6b4a482e46c40d",
+    "manifest": {
+      "bytes": 22571,
+      "sha256": "40e19e6e3450f24b292fad51873d7804af352826cadd15e74fb7368802fa27f8",
+      "blob": "52a036e285c2adb5728347c30bfa12f2c858d6ff"
+    },
+    "operation": {
+      "pointer": "/materialization/parts/8/unchanged",
+      "before": false,
+      "after": true
+    },
+    "stepIndex": 11,
+    "runIdentity": {
+      "bytes": 12182,
+      "sha256": "fd9437d0f8be098b12c142f95559dafdc473a9cf7645db8314fea21b1467a87b",
+      "blob": "2270557fb22b03b2a0729bb69864954f5914663d"
+    },
+    "wholeInverse": true
+  },
+  "checks": [
+    {
+      "id": "TWELVE_LITERALS",
+      "result": "PASS",
+      "details": "Extracted only literal heredoc text; no evaluation. Reassembled all three files exactly, including Node 90610 bytes."
+    },
+    {
+      "id": "SHA_VERIFIER",
+      "result": "PASS",
+      "details": "The verification step contains exactly the expected digest lines for each payload."
+    },
+    {
+      "id": "LITERAL_AND_RUN_POPULATION",
+      "result": "PASS",
+      "details": "21 steps,18 runs,12 materializers, maximum12246 bytes."
+    },
+    {
+      "id": "FULL_PYTHON_INVERSE",
+      "result": "PASS",
+      "details": "Seven nonoverlapping whole-string inverses recover the historical28565-byte reader."
+    },
+    {
+      "id": "FULL_CONFIG_INVERSE",
+      "result": "PASS",
+      "details": {
+        "operations": [
+          "/product",
+          "/productTree",
+          "/base",
+          "/freeze",
+          "/branch",
+          "/sourcePins/0",
+          "/sourcePins/14"
+        ],
+        "wholeRecovered": {
+          "bytes": 10848,
+          "sha256": "fdd723a716617e974bdce2b78e9fed5eb128e02496258d54f7697b5733ef6f2f",
+          "blob": "5f7b723936416f2a0ec83eff97dc0729a63ac40d"
+        }
+      }
+    },
+    {
+      "id": "FULL_WORKFLOW_INVERSE",
+      "result": "PASS",
+      "details": {
+        "operations": [
+          "/on/push/branches/0",
+          "/jobs/inspect/steps/12/run",
+          "/jobs/inspect/steps/13/run",
+          "/jobs/inspect/steps/14/run",
+          "/jobs/inspect/steps/15/run"
+        ],
+        "wholeRecovered": {
+          "bytes": 146075,
+          "sha256": "b826b362dff7ef8ee3d29ab045a6fc883ff6644c0120b03dc924dd106d9084cb",
+          "blob": "623cef05caf8d34657c616280e536fa56cdb83b2"
+        }
+      }
+    },
+    {
+      "id": "FULL_SCHEMA_INVERSE",
+      "result": "PASS",
+      "details": {
+        "operations": [
+          "/implementation/workflowBlob",
+          "/implementation/qualification"
+        ],
+        "wholeRecovered": {
+          "bytes": 12110,
+          "sha256": "f03a1709db2435ebbfddd692f4828231de25d8d33878c50ef91793d649e84f3d",
+          "blob": "cf521c16b00d413252434d1a9d88cd450231975c"
+        }
+      }
+    },
+    {
+      "id": "TWO_LEVEL_TREE_INVERSE",
+      "result": "PASS",
+      "details": "Three tree levels recover F, six more recover prepared composition; actual single workflow Q checked."
+    },
+    {
+      "id": "CLOSED_SCOPE_INPUTS",
+      "result": "PASS",
+      "details": "12 assets,15 pins, actual dev direct parent of prepared composition; untouched collector checks immutable and live base."
+    },
+    {
+      "id": "MANIFEST_CORRECTION",
+      "result": "PASS",
+      "details": "One metadata Boolean changed with complete inverse. Same run and source part bytes; complete Python payload remains changed."
+    },
+    {
+      "id": "RAW_INPUT_READ_ONLY",
+      "result": "PASS",
+      "details": "One unbuffered read-only open uses O_NOFOLLOW. fstat ordinary/bounded admission, then private dev/ino/mode/nlink/size/mtime/ctime equality after framing. No metadata value is published or newly hashed."
+    },
+    {
+      "id": "RAW_BYTES_191",
+      "result": "PASS",
+      "details": "One8-byte read, fixed range(3) each with one60-byte read, and at most one1-byte padding read per iteration. Seek skips all payload content; total8+180+3=191."
+    },
+    {
+      "id": "COMPLETE_COMMON_AR_PROFILE",
+      "result": "PASS",
+      "details": "Magic, exact60-byte trailer, ordinal-specific byte regex for names, fixed-width decimal/octal grammar, mode mask, size/file bounds, padding LF and exact EOF all precede return of the3-descriptor tuple."
+    },
+    {
+      "id": "PRIMARY_BEFORE_CLOSE",
+      "result": "PASS",
+      "details": "Finally obtains active exception; a close failure appends fixed DEBIAN_AR_INPUT_CLOSE when primary exists and leaves it active; close-alone raises InspectionError. No success after close failure."
+    },
+    {
+      "id": "ROLE_CAPABILITY",
+      "result": "PASS",
+      "details": "Only inspect_archive role==debian-outer calls the raw parser. Every other role passes None, retaining prior generic behavior."
+    },
+    {
+      "id": "TWO_PASS_CONTEXT",
+      "result": "PASS",
+      "details": "The same local debian_headers tuple is passed to both original Archive instances; no reparse/substitution or additional native pass."
+    },
+    {
+      "id": "NATIVE_FULL_CONCORDANCE",
+      "result": "PASS",
+      "details": "Before native S_IMODE projection, compare exact raw_path, full mode and size; require format0x70001, both link targets absent, filetype==S_IFMT(mode), ordinal<3 and exact3 at EOF."
+    },
+    {
+      "id": "SCOPED_ZERO_TYPE",
+      "result": "PASS",
+      "details": "Only in a non-None validated context, filetype0 and mode==S_IMODE(mode) select kind=file. Generic SPECIAL_ARCHIVE_ENTRY remains once. Existing hardlink classification outside the context remains unchanged."
+    },
+    {
+      "id": "EXPLICIT_REGULAR_PROFILE",
+      "result": "PASS",
+      "details": "Raw mode admits only absent/regular type plus permission bits; nonzero native type must be S_IFREG after full-mode equality. Type mismatches or differing library normalization fail."
+    },
+    {
+      "id": "EXTRACTION_AND_OPERATIONS_UNCHANGED",
+      "result": "PASS",
+      "details": "Existing inventory, two private inner archive writes, measurements, all other classes/functions/self-check/dispatcher and no-execution controls are preserved by exact whole inverse."
+    }
+  ],
+  "counts": {
+    "pass": 20,
+    "openFindings": 0
+  },
+  "remaining": "Independent review retention, current source/ref/branch admission, and one Linux Actions run. Runtime success and full lifecycle are not asserted."
+}
