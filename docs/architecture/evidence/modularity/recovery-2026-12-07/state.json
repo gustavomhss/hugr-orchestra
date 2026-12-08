@@ -1373,9 +1373,22 @@
       "publicChunks": 8,
       "durationSeconds": 10.291935652000006,
       "cleanupAndTrackedSourceVerified": true,
-      "peerRuntimeReviewPending": true
+      "peerRuntimeReviewPending": false,
+      "independentReview": {
+        "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-runtime-independent.json",
+        "blob": "efb5db4343b0b87902a15ee8ec30119007c6d6e7",
+        "bytes": 17422,
+        "sha256": "ff39cf180a0122c13665e0bfed90ef920b134f792b507d85baff7bdbc3a9cf0d",
+        "checks": 23,
+        "findings": 0,
+        "carrier": "01288b34c7ad725f2a1bf9f7b36b36f7d83f9b66",
+        "actualLogClosedProjectionVerified": true,
+        "rawLogStored": false,
+        "rawLogHashed": false,
+        "artifactZipIndependentlyDownloaded": false
+      }
     },
-    "next": "Independent runtime review and source triage of SPECIAL_ARCHIVE_ENTRY, B9 graph comparison, B10 physical/Git metadata invariants, and unavailable canonical-reader inner failure."
+    "next": "Observe the exact Debian entry metadata, classify the B9 first failure, and recover canonical-reader substep evidence under a separate documentary freeze. B10 missing comparison operands require a distinct observation proposal. Original failures remain preserved."
   },
   "nixFinalPreparation": {
     "status": "SOURCE_REVIEWED_FINAL_BINDING_AND_EXECUTION_SCOPE_PENDING",

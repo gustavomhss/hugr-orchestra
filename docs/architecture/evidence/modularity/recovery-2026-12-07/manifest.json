@@ -771,6 +771,11 @@
       "sha256": "c0db340f5ae5a64f8441f013f42cc2ff3f865ca8aed6a80ba35afd7ee1d9ab51"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-runtime-independent.json",
+      "bytes": 17422,
+      "sha256": "ff39cf180a0122c13665e0bfed90ef920b134f792b507d85baff7bdbc3a9cf0d"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-v2-source-wrapper-independent.json",
       "bytes": 88048,
       "sha256": "a7064454b3d7652cd25d3597155d5ac68cdeac484ec192741c376a412851b565"
@@ -1077,8 +1082,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 66631,
-      "sha256": "86a502ab17108df4dfb341244e2e4fcbd5e0e53a88400c656a409d762ba2da62"
+      "bytes": 67328,
+      "sha256": "c7b16437c9da8cecb9e04742b74e7522ccd35c0a7670ae1571ec69f687655fbc"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b57-47956746694-caller-contexts.json",

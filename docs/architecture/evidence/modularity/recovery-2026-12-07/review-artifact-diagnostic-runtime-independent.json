@@ -1,0 +1,463 @@
+{
+  "format": 1,
+  "kind": "independent-runtime-review",
+  "status": "DIAGNOSTIC_SUBSET_RUNTIME_CONFIRMED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "scope": "Independent read-only verification of actual run API, exact-attempt job API, artifact metadata, and closed public protocol from actual job output. This is not a new product qualification.",
+  "reviewedSource": {
+    "commit": "c833e2489e402390cf6aeb73b2ce409b2256e3c1",
+    "tree": "d82968a5710e661c14008841d8ad6a3f5e03199a",
+    "parent": "35797b320201efbb64230f08e948b61a736e0a21",
+    "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-artifact-diagnostic-v2-source-wrapper-independent.json",
+    "bytes": 88048,
+    "sha256": "a7064454b3d7652cd25d3597155d5ac68cdeac484ec192741c376a412851b565",
+    "blob": "8e021c75f47cbee6a44d87058f15d299352e6255",
+    "readback": true,
+    "checks": 100,
+    "literalAssociations": 295,
+    "openFindings": 0
+  },
+  "subject": {
+    "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+    "product": "35797b320201efbb64230f08e948b61a736e0a21",
+    "qualification": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+    "workflow": ".github/workflows/modular-predecessor-diagnostic.yml",
+    "workflowBlob": "9fa158d9cbf0ceeaa78a188330d2ff38bb309267",
+    "run": 47989807450,
+    "job": 147219050000,
+    "attempt": 1,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47989807450",
+    "runStartedAt": "2026-12-08T04:52:05Z",
+    "jobStartedAt": "2026-12-08T04:52:58Z",
+    "jobCompletedAt": "2026-12-08T04:53:24Z",
+    "apiConclusion": "success"
+  },
+  "retainedRootEvidence": {
+    "commit": "321b60fb9cce03d3a372e3efec7b718326f8ac4a",
+    "runtimeReceipt": "e015cb02705b57243594e564625006bb6ec41ca0",
+    "files": [
+      {
+        "path": "preflight.json",
+        "bytes": 1260,
+        "sha256": "c16d727653b083bb88c6150c3c1d3a0de074475919ebf6a6105e66f0af6d2164",
+        "blob": "97371dc89b620a2d646b7bcb6b3ed637e6f673ac"
+      },
+      {
+        "path": "operational.json",
+        "bytes": 34674,
+        "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+        "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca"
+      },
+      {
+        "path": "finalization.json",
+        "bytes": 1712,
+        "sha256": "cd3a8468e07c70a31553077f450e5dfd47723888b91453de368e5cb876318412",
+        "blob": "ade8633c7db615983011fe2c45a6c492db44399f"
+      }
+    ],
+    "manifest": {
+      "bytes": 1109,
+      "sha256": "364efd26f5cfca8efced2c25928ccdcbc0fdd8d51c92666cc3ce4bb8174575eb",
+      "blob": "0caf60dbd73aa35f12cbb5907813377da49c68bd"
+    },
+    "publicWire": {
+      "bytes": 53105,
+      "sha256": "e12602f3a1aa220041b77385536a661c66038a07ef4d33054d37de39717d47ad",
+      "blob": "53cb513a8a721c8abad04eeb247c500d7e1fe4b5"
+    }
+  },
+  "protocol": {
+    "frames": 14,
+    "publicFrames": 13,
+    "files": 3,
+    "chunks": 8,
+    "totalPublicBytes": 37646,
+    "manifest": {
+      "bytes": 1109,
+      "sha256": "364efd26f5cfca8efced2c25928ccdcbc0fdd8d51c92666cc3ce4bb8174575eb",
+      "blob": "0caf60dbd73aa35f12cbb5907813377da49c68bd"
+    },
+    "wire": {
+      "bytes": 53105,
+      "sha256": "e12602f3a1aa220041b77385536a661c66038a07ef4d33054d37de39717d47ad",
+      "blob": "53cb513a8a721c8abad04eeb247c500d7e1fe4b5"
+    },
+    "run": 47989807450,
+    "job": 147219050000,
+    "attempt": 1,
+    "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+    "conclusion": "success",
+    "artifact": {
+      "id": 16135673329,
+      "name": "artifact-diagnostic-47989807450-1",
+      "bytes": 7548,
+      "digest": "sha256:ee04846bcc360b6c8b7a939cd0e57d327d958a7e020ca8038923f6930e5a9dff",
+      "expired": false
+    },
+    "rawLogStored": false,
+    "rawLogHashed": false,
+    "mainRecord": {
+      "kind": "main",
+      "status": "FINALIZER_REQUIRED",
+      "failed": false
+    },
+    "completeRecord": {
+      "chunks": 8,
+      "diagnosticOnly": true,
+      "files": 3,
+      "kind": "complete",
+      "manifestBlob": "0caf60dbd73aa35f12cbb5907813377da49c68bd",
+      "manifestSha256": "364efd26f5cfca8efced2c25928ccdcbc0fdd8d51c92666cc3ce4bb8174575eb",
+      "publicBytes": 37646,
+      "requiresActualApiConclusion": true
+    }
+  },
+  "checks": [
+    {
+      "id": "API_RUN",
+      "status": "PASS",
+      "meaning": "Actual run and attempt are completed with success, at the reviewed Q and expected workflow, branch and push event.",
+      "evidence": {
+        "run": 47989807450,
+        "attempt": 1,
+        "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+        "path": ".github/workflows/modular-predecessor-diagnostic.yml",
+        "branch": "modular-predecessor-diagnostic",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    {
+      "id": "API_ATTEMPT_JOB",
+      "status": "PASS",
+      "meaning": "Exact attempt jobs collection binds the sole job to this run, attempt and Q; wrapper fields alone were not used to infer omitted metadata.",
+      "evidence": {
+        "totalJobs": 1,
+        "job": 147219050000,
+        "run": 47989807450,
+        "attempt": 1,
+        "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    {
+      "id": "API_PUBLIC_ARTIFACT",
+      "status": "PASS",
+      "meaning": "Actual run artifact metadata identifies exactly the admitted public output artifact, with size, digest, non-expiry and matching run/head.",
+      "evidence": {
+        "id": 16135673329,
+        "name": "artifact-diagnostic-47989807450-1",
+        "bytes": 7548,
+        "digest": "sha256:ee04846bcc360b6c8b7a939cd0e57d327d958a7e020ca8038923f6930e5a9dff",
+        "expired": false
+      }
+    },
+    {
+      "id": "ACTUAL_LOG_FRAMES",
+      "status": "PASS",
+      "meaning": "Read actual job output transiently and selected only exact timestamp-prefixed MODULAR_ARTIFACT_DIAGNOSTIC_V1 records.",
+      "evidence": {
+        "frames": 14,
+        "publicFrames": 13,
+        "rawLogStored": false,
+        "rawLogHashed": false
+      }
+    },
+    {
+      "id": "FRAME_ORDER",
+      "status": "PASS",
+      "meaning": "Main, manifest, ordered chunks and per-file completions precede the unique complete footer.",
+      "evidence": {
+        "main": 1,
+        "manifest": 1,
+        "chunks": 8,
+        "fileCompletions": 3,
+        "complete": 1
+      }
+    },
+    {
+      "id": "CANONICAL_JSON",
+      "status": "PASS",
+      "meaning": "Public frame strings and decoded public JSON bodies passed parse and exact sorted-key canonical serialization equality; the main insertion-order record was checked separately.",
+      "evidence": {
+        "publicFrames": 13,
+        "publicFiles": 3
+      }
+    },
+    {
+      "id": "CANONICAL_BASE64",
+      "status": "PASS",
+      "meaning": "Every chunk passed strict canonical Base64 decoding and re-encoding checks.",
+      "evidence": {
+        "chunks": 8
+      }
+    },
+    {
+      "id": "CHUNK_BOUNDS",
+      "status": "PASS",
+      "meaning": "Each expected file had consecutive chunk indexes, admitted path and bounded chunks; no extra or missing chunk was accepted.",
+      "evidence": {
+        "maximumDecodedChunkBytes": 6144,
+        "chunksByFile": {
+          "preflight.json": 1,
+          "operational.json": 6,
+          "finalization.json": 1
+        }
+      }
+    },
+    {
+      "id": "DECODED_FILE_IDENTITIES",
+      "status": "PASS",
+      "meaning": "Reconstructed all three files and independently computed exact UTF-8 byte lengths, SHA-256 and Git blob identifiers.",
+      "evidence": [
+        {
+          "path": "preflight.json",
+          "bytes": 1260,
+          "sha256": "c16d727653b083bb88c6150c3c1d3a0de074475919ebf6a6105e66f0af6d2164",
+          "blob": "97371dc89b620a2d646b7bcb6b3ed637e6f673ac"
+        },
+        {
+          "path": "operational.json",
+          "bytes": 34674,
+          "sha256": "258d82ef4fee88153762ff2cadaa6d27016de3cf28b4eeb7373a21551cd6e5f4",
+          "blob": "707a8fd6ba83fa9413f6f44b0fa665eb0328acca"
+        },
+        {
+          "path": "finalization.json",
+          "bytes": 1712,
+          "sha256": "cd3a8468e07c70a31553077f450e5dfd47723888b91453de368e5cb876318412",
+          "blob": "ade8633c7db615983011fe2c45a6c492db44399f"
+        }
+      ]
+    },
+    {
+      "id": "MANIFEST_IDENTITY",
+      "status": "PASS",
+      "meaning": "Canonical manifest bytes, SHA-256 and Git blob agree with the footer and retained root evidence.",
+      "evidence": {
+        "bytes": 1109,
+        "sha256": "364efd26f5cfca8efced2c25928ccdcbc0fdd8d51c92666cc3ce4bb8174575eb",
+        "blob": "0caf60dbd73aa35f12cbb5907813377da49c68bd"
+      }
+    },
+    {
+      "id": "COMPLETE_FOOTER",
+      "status": "PASS",
+      "meaning": "Footer totals and manifest identities agree with reconstructed files; footer explicitly requires actual API conclusion.",
+      "evidence": {
+        "files": 3,
+        "chunks": 8,
+        "publicBytes": 37646,
+        "requiresActualApiConclusion": true,
+        "diagnosticOnly": true
+      }
+    },
+    {
+      "id": "PUBLIC_WIRE_CONCORDANCE",
+      "status": "PASS",
+      "meaning": "Exact selected public wire reconstructed from actual job output agrees with root's retained public wire.",
+      "evidence": {
+        "bytes": 53105,
+        "sha256": "e12602f3a1aa220041b77385536a661c66038a07ef4d33054d37de39717d47ad",
+        "blob": "53cb513a8a721c8abad04eeb247c500d7e1fe4b5"
+      }
+    },
+    {
+      "id": "AUTHORITY_BINDING",
+      "status": "PASS",
+      "meaning": "Manifest and finalization retain the reviewed freeze, historical product and actual Q/run/attempt.",
+      "evidence": {
+        "freeze": "b2745326292d45cf580437a5ea0cbd964cc7d7d7",
+        "product": "35797b320201efbb64230f08e948b61a736e0a21",
+        "qualification": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+        "run": 47989807450,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "INDEPENDENT_FINALIZER",
+      "status": "PASS",
+      "meaning": "Validated finalization says a fresh process finalized source verification, cleanup and publication after the main phase.",
+      "evidence": {
+        "independentFreshProcessFinalizer": true,
+        "mainCompleted": true,
+        "stateReadable": true
+      }
+    },
+    {
+      "id": "SHARED_DEADLINE_OBSERVED",
+      "status": "PASS",
+      "meaning": "Validated finalization reports ownership clock beginning at materialization, 300 seconds absolute limit, 30 seconds reserve, and no deadline overrun.",
+      "evidence": {
+        "durationSeconds": 10.291935652000006,
+        "absoluteControllerSeconds": 300,
+        "reservedFinalizerSeconds": 30,
+        "deadlineExceeded": false
+      }
+    },
+    {
+      "id": "SOURCE_AT_FINISH",
+      "status": "PASS",
+      "meaning": "Reviewed finalizer's closed report binds unchanged tracked bytes/modes, index, HEAD and tree to Q and absence of untracked files.",
+      "evidence": {
+        "allTrackedBytesAndModesVerified": true,
+        "head": "c3a710eb8f9a723d66b24314b15f24670656cbf7",
+        "indexEntriesEqualHead": true,
+        "trackedFiles": 22409,
+        "tree": "ff2ada51c09b80070bf27d2e3ffece64a21999f5",
+        "untrackedFilesAbsent": true
+      }
+    },
+    {
+      "id": "CLEANUP_OBSERVED",
+      "status": "PASS",
+      "meaning": "Validated finalization reports removal of owned helper and part files, complete main state and no finalization failure.",
+      "evidence": {
+        "ownedHelperAndPartFilesRemoved": true,
+        "failures": [],
+        "firstFailure": null,
+        "stateFailure": null
+      }
+    },
+    {
+      "id": "PREFLIGHT_EXACT_PROJECTION",
+      "status": "PASS",
+      "meaning": "Closed preflight file identifies the original failed run, exact existing artifact and receipt; admits only the fixed error-code projection.",
+      "evidence": {
+        "original": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "head": "734891a9722d05bc49fd72183342f2cca6695f5e",
+          "job": 147170804787,
+          "run": 47975204553
+        },
+        "projection": {
+          "command": 32,
+          "expectedExitCode": 0,
+          "helperBindingsVerified": true,
+          "observedExitCode": 1,
+          "originalCleanupComplete": true,
+          "originalFailureChanged": false,
+          "originalStatus": "FAILED",
+          "originalTrackedConcordanceVerified": true,
+          "phase": "independent-data-readers",
+          "pythonCleanupCodes": [],
+          "pythonErrorCode": "SPECIAL_ARCHIVE_ENTRY",
+          "rawStderrOrArgumentsExported": false,
+          "scope": "EXACT_EXISTING_RECEIPT_ERROR_CODE_ONLY",
+          "sourceReceiptIdentityVerified": true,
+          "sourceRole": "debian-outer",
+          "status": "CLOSED_DIAGNOSTIC_READ"
+        },
+        "zip": {
+          "allCentralAndLocalHeadersValidated": true,
+          "declaredExpandedBytes": 457388,
+          "entryCount": 17,
+          "selectedMemberCrcValidated": true
+        }
+      }
+    },
+    {
+      "id": "PREFLIGHT_FAILURE_PRESERVED",
+      "status": "PASS",
+      "meaning": "The diagnostic did not change the original FAILED preflight or turn this projection into qualification.",
+      "evidence": {
+        "originalConclusionChanged": false,
+        "originalFailureChanged": false,
+        "originalStatus": "FAILED"
+      }
+    },
+    {
+      "id": "OPERATIONAL_SUBSET_PRESERVED",
+      "status": "PASS",
+      "meaning": "The public operational file remains a declared subset from the original failed operational run, without claiming complete original evidence.",
+      "evidence": {
+        "status": "DECLARED_SUBSET_READ",
+        "original": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "head": "61d60361e31f7a7ec63a5bf0060ba16a02cd65b7",
+          "job": 147175840812,
+          "run": 47976737119
+        },
+        "completeOriginalEvidenceClaimed": false,
+        "originalConclusionChanged": false
+      }
+    },
+    {
+      "id": "CLOSED_PUBLICATION",
+      "status": "PASS",
+      "meaning": "Public projection and finalization prohibit new raw operational member hashes, raw stderr/arguments and private values.",
+      "evidence": {
+        "rawStderrOrArgumentsExported": false,
+        "newRawMemberHashesCalculated": false,
+        "newRawMemberHashesPublished": false,
+        "onlyClosedPublicEvidenceRetained": true
+      }
+    },
+    {
+      "id": "NO_NEW_PRODUCT_EXECUTION",
+      "status": "PASS",
+      "meaning": "Validated finalization states no product/canonical checkers, tests, repeated asset downloads or asset execution.",
+      "evidence": {
+        "productOrCanonicalCheckersExecuted": false,
+        "testsRerun": false,
+        "assetsDownloadedAgain": false,
+        "assetsExecuted": false
+      }
+    },
+    {
+      "id": "QUALIFICATION_NONCLAIMS",
+      "status": "PASS",
+      "meaning": "Full 90B and integral B11 remain unratified/unqualified; original failures and absence of global qualification are preserved.",
+      "evidence": {
+        "full90B": "NOT_RUN_NOT_RATIFIED",
+        "integralB11": "NOT_QUALIFIED",
+        "originalOperational": "FAILURE",
+        "originalPreflight": "FAILED",
+        "globalQualificationDeclared": false
+      }
+    }
+  ],
+  "checkCount": 23,
+  "observedResult": {
+    "status": "DIAGNOSTIC_SUBSET_COMPLETE",
+    "seconds": 10.291935652000006,
+    "sourceAndCleanup": "PASS_AS_REPORTED_BY_REVIEWED_FINALIZER",
+    "originalPreflight": "FAILED",
+    "originalOperational": "FAILURE",
+    "actionableError": {
+      "sourceRole": "debian-outer",
+      "errorCode": "SPECIAL_ARCHIVE_ENTRY",
+      "command": 32,
+      "phase": "independent-data-readers",
+      "expectedExit": 0,
+      "observedExit": 1
+    }
+  },
+  "findings": [],
+  "limits": [
+    "The original job's private filesystem was not inspected outside the run. Source and cleanup facts are authenticated closed observations from the reviewed finalizer, not independent live filesystem measurements.",
+    "The public artifact ZIP was not downloaded or independently rehashed by this reviewer. Its reported API digest and byte size were checked as metadata; file bytes were independently reconstructed and hashed from the closed actual job protocol.",
+    "Success belongs only to the frozen existing-artifact diagnostic subset. It does not convert either original failed run to success, ratify 90B, qualify integral B11, or establish a package-reader correction.",
+    "The observed successful cleanup does not prove cleanup for every failure before a complete authentic owner record exists. Missing or partial ownership remains a fail-closed limit from the source review.",
+    "The SPECIAL_ARCHIVE_ENTRY projection identifies an error branch and source role, not the actual archive member ordinal, raw mode, native type or a proved cause.",
+    "No raw job log was retained or hashed. No new private operational member content, control names, values, nonces or digests are included."
+  ],
+  "reviewerOperations": {
+    "hostUsed": false,
+    "repositorySourceExecuted": false,
+    "productCodeChanged": false,
+    "workflowCreated": false,
+    "refCreated": false,
+    "runCreated": false,
+    "bareEvidenceOnly": true
+  },
+  "censusAccounting": {
+    "increment": 0,
+    "scope": "Runtime evidence only; no history classification admission."
+  }
+}
