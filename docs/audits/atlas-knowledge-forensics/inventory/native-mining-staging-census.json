@@ -1,0 +1,32 @@
+{
+  "method": "Re-read exact independently SHA-256-verified endpoint Git blobs; gzip inflate/CRC repeated with stored/fixed/dynamic test vectors. Count unique (nodeKey,claim) pairs; compare initial/final fact and answer references plus declared carrier digests. Reference inventory, not a full 295-envelope payload restore or judgment.",
+  "ref": "d17066d00961c523e5da4d41327168d275183e2c",
+  "summaries": [
+    {
+      "sequence": 1,
+      "stagingPlaces": 7,
+      "uniqueNodeClaimPairs": 9,
+      "multiClaimPlaces": 2,
+      "maximumClaimsPerPlace": 2,
+      "casFiles": 18,
+      "casPayloadsEmbeddedInEndpoint": 18,
+      "malformedRowsOrDuplicates": 0,
+      "missingDeclaredCASReferences": 0
+    },
+    {
+      "sequence": 295,
+      "stagingPlaces": 91,
+      "uniqueNodeClaimPairs": 272,
+      "multiClaimPlaces": 77,
+      "maximumClaimsPerPlace": 4,
+      "casFiles": 365,
+      "casPayloadsEmbeddedInEndpoint": 3,
+      "malformedRowsOrDuplicates": 0,
+      "missingDeclaredCASReferences": 0
+    }
+  ],
+  "initialPairsPreserved": 9,
+  "initialPairsWithIdenticalFactAndAnswerRefs": 9,
+  "initialPairsWithMatchingDeclaredCASDigests": 9,
+  "newUniqueNodeClaimPairs": 263
+}
