@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "status": "PASS_EXACT_CONFIG_REBIND_REQUIRES_WRAPPER_AND_NEW_BASE_IDENTITY_REVIEW",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "independentSourceReviewBlob": "166ffdd8596e66f72448111eee35a04fe3905957",
+  "authorRebindBlob": "e2d0d057663ffbd36e73c201c5c6ec75d3dd4981",
+  "reviewedAuthorCommit": "dc8cf70a7674ea7e83200e5a1cfc7f0884d0de9b",
+  "source": {
+    "commit": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "freeze": "bee0f6fa6c50f75b9fa2f576d60d1de93d79ae07"
+  },
+  "helper": {
+    "blob": "ce7534f124bed8830b64e430ec754d5aad0e370c",
+    "sha256": "a65ddfd7b0ff63134587d66f007a183df1e7d9b325e397c2f8d3269bab361ebc",
+    "bytes": 57566
+  },
+  "checks": {
+    "singleConfigDeclarationForwardAndInverseByteExact": true,
+    "onlyThreeBindingFieldsAndTwoPinnedInputRecordsChanged": true,
+    "all31ActualProductTreeBlobModeLengthBindingsVerified": true,
+    "allOtherConfigFieldsUnchanged": true,
+    "priorConfigReadFromActualIndependentlyReviewedHelper": true,
+    "completeRemainingHelperAndProbeBytesUnchanged": true,
+    "deadlineFixPreserved": true,
+    "authorCommitAndFourArtifactDeltaVerified": true
+  },
+  "runtime": "NOT_RUN",
+  "remaining": [
+    "Repeat only the exact source identity rebind after incorporating the disjoint new dev tip; the incoming four files intersect none of these 31 pins.",
+    "The complete operational Q wrapper needs source/restore/timeout review before launch.",
+    "The runtime must enforce the original 90/900-second limits and a separate unconditional restoration step."
+  ]
+}

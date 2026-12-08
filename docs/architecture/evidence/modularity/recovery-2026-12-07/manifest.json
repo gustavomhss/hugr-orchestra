@@ -10,7 +10,7 @@
     "base": "84c4482e42757b04b9def1f91a82df098ced8209",
     "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
     "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
-    "status": "SCANNER_TS_CONFIG_AND_REAL_PROVENANCE_QUALIFIED_CANONICAL_PRODUCER_TEST_PENDING"
+    "status": "SCANNER_TS_CONFIG_PROVENANCE_AND_CANONICAL_PRODUCER_TESTS_QUALIFIED"
   },
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
@@ -63,6 +63,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/current-relay-history-classification.json",
       "sha256": "54f28ec37078a2fbaf68f410a488f0f46773590da309e7aa4cb5cc0d101afa44",
       "bytes": 423608
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/dev-reconciliation-native-map.json",
+      "sha256": "8e6eac4a3650c8ad183b4169ebcabf10fd2c1a33723317aeea15aab1e08d194a",
+      "bytes": 5329
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/distribution-fixtures.json",
@@ -173,6 +178,11 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-b6-reader-cd8bac62.json",
       "sha256": "a3609547ab6deadff6e36b951fef4ccf1d536742568c157fb3a9f69ba7bd6d8a",
       "bytes": 16388
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-rebind-root.json",
+      "sha256": "22b46f72f8963f47e6049916d8455a55f5a08e4620418b21ada5d64637c48b75",
+      "bytes": 1629
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-toolkit-product-b10-source.json",
@@ -328,6 +338,26 @@
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-narrow-typecheck-root-review.json",
       "sha256": "f8eaa1e6b965323f2d28183329d7719e25759befe4aabde610d34ba7c94001d5",
       "bytes": 3292
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-config.json",
+      "sha256": "a331291d820c2b0fc45cb19934dacca0b452cd2b8513123f5405593cd157fab0",
+      "bytes": 10035
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-manifest.json",
+      "sha256": "358f939f8ae75f059f75e89b71ac66e700e3ec1c82d96b14d84b077f5b61375c",
+      "bytes": 14606
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10-rebind.json",
+      "sha256": "0ca4fb4d7c8264239356413f185cbf7703e5c968381ae686d256350aa6f9a2ad",
+      "bytes": 24132
+    },
+    {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b10.mjs",
+      "sha256": "a65ddfd7b0ff63134587d66f007a183df1e7d9b325e397c2f8d3269bab361ebc",
+      "bytes": 57566
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-product-b8-manifest.json",

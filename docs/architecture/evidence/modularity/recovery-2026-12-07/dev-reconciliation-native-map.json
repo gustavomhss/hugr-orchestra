@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "status": "PASS_DISJOINT_DEV_COMPOSITION_REVIEW",
+  "date": "2026-12-07",
+  "repository": "gustavomhss/hugr-orchestra",
+  "oldProduct": {
+    "sha": "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+    "tree": "5ad1a12c9f4fe88f100374cd45ab66d8b3cf0f31",
+    "parents": [
+      "798e6d5d7431b019504424d93a5a2b839907e90d"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "SCANNER_TS_CONFIG_PROVENANCE_AND_CANONICAL_PRODUCER_TESTS_QUALIFIED"
+  },
+  "newBase": {
+    "sha": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "tree": "5396ad2ff353af1451ad6f1098348f252cb79a61",
+    "oldBase": "84c4482e42757b04b9def1f91a82df098ced8209",
+    "commits": 4
+  },
+  "mergedPr": {
+    "number": 1930,
+    "merged": true,
+    "head": "48ac1915014cc1bbe7752ffe29609f70618df1d8",
+    "merge": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1930"
+  },
+  "approvedMerge": {
+    "sha": "0bf8900e2026612cf42c2427d9c3b7b6c0af74a9",
+    "tree": "bcfd22e50597f5a45b85e79867c0a4812cfa08c1",
+    "parents": [
+      "525cedb80826767d6c2b0740dfb6a806df4b5e38",
+      "6fd538bb559c0bbb832065f6e5af94dd8026b09c"
+    ],
+    "branch": "modular-toolkit-shared",
+    "base": "6fd538bb559c0bbb832065f6e5af94dd8026b09c",
+    "lockBlob": "b334a7d94326f1b4308fd42d1ddf7f80b1a75aa9",
+    "contractBlob": "d7ca74ded5bdce7e0ddf738151e13bdea8cc3556",
+    "status": "INCOMING_NATIVE_MAP_FIXES_PRESERVED_TOOLKIT_SCOPED_EVIDENCE_RETAINS_ORIGINAL_SOURCE"
+  },
+  "actualChanges": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "status": "modified",
+      "before": "77cef4e1f294d7297967c84cad1ecc8ce57a4c55",
+      "after": "ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "bytes": 25341,
+      "mode": "100644",
+      "currentEqualsOldBase": true
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/map-reading.ts",
+      "status": "added",
+      "before": null,
+      "after": "162ea20dc17bf70fb0f3dce1a7b76acc35083e3e",
+      "bytes": 6516,
+      "mode": "100644",
+      "absentInBothParents": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "status": "added",
+      "before": null,
+      "after": "436efcd15d12c81b53bb2cccbbad20d70e9127d6",
+      "bytes": 6838,
+      "mode": "100644",
+      "absentInBothParents": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "status": "modified",
+      "before": "e47c9ecdf446526bf49802f19734bd4efba88f85",
+      "after": "aaa5c042e3af7a6b2a28842e69b030d0e8e1bb06",
+      "bytes": 40013,
+      "mode": "100644",
+      "currentEqualsOldBase": true
+    }
+  ],
+  "absenceProofs": [
+    {
+      "label": "current-dir:packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "parentTree": "2e739343551a7a357d147b59996741e5dc92a824",
+      "entries": 158,
+      "absent": "atlas-v2-native-map-entry.spec.ts"
+    },
+    {
+      "label": "base-dir:packages/app-shell/e2e/orchestra/atlas-v2-native-map-entry.spec.ts",
+      "parentTree": "a9b8490cfb667817b686363544eeaa7cb6292ffa",
+      "entries": 157,
+      "absent": "atlas-v2-native-map-entry.spec.ts"
+    },
+    {
+      "label": "current-dir:apps/desktop/test/atlas-delivery/map-reading.ts",
+      "parentTree": "db1a9d1374215f2f24310440190d9b336d44e202",
+      "entries": 23,
+      "absent": "map-reading.ts"
+    },
+    {
+      "label": "base-dir:apps/desktop/test/atlas-delivery/map-reading.ts",
+      "parentTree": "db1a9d1374215f2f24310440190d9b336d44e202",
+      "entries": 23,
+      "absent": "map-reading.ts"
+    }
+  ],
+  "checks": {
+    "modifiedPathsEqualOldBaseInProduct": true,
+    "newPathsAbsentInBothOldBaseAndProduct": true,
+    "allIncomingEntriesCopiedByExactBlobMode": true,
+    "mergeHasExactlyTwoExpectedParents": true,
+    "deltaFromProductExactlyFourIncomingPaths": true,
+    "toolkitProvenanceInputsIntersection": 0,
+    "b10PinsIntersection": 0,
+    "toolkitSourceLockAndAllDerivedOutputsPreserved": true,
+    "centralContractPreserved": true
+  },
+  "sourceInspection": "Read the complete incoming patches: real map framing, native pointer/visibility evidence and two browser viewport cases. No Frangonildo-authored path overlaps; no conflict resolution or functional rewrite was required.",
+  "validation": "This is a metadata/source composition review. No claim that incoming native UI changes were executed by Frangonildo; their original merged PR evidence remains its own. Refresh final workflow base/control pins and scoped Q identities before new launches.",
+  "existingEvidence": "Toolkit narrow typechecks and the 13-case canonical generator recovery remain bound to P798e/P525 respectively. The four incoming paths do not belong to the 117 Toolkit generation inputs or 31 B10 source pins.",
+  "next": [
+    "Advance product branch non-force after this review is durable.",
+    "Rebind proposed freezes and qualification identities to the incorporated dev source.",
+    "Inspect final workflow control-pin/read-set impact of the new native map-reading helper."
+  ],
+  "sourceRefMovedAtReceiptCreation": false
+}
