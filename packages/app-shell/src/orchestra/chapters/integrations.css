@@ -27,6 +27,13 @@
 .integrations-list .mx-card ul {
   margin: 0;
   padding-inline-start: 18px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.integrations-list .mx-card li + li {
+  margin-block-start: 4px;
 }
 .integrations-controls {
   display: flex;
@@ -62,13 +69,17 @@
   justify-content: flex-start;
   gap: 6px 10px;
   text-align: start;
+  line-height: 1.5;
+  min-inline-size: 0;
   max-inline-size: 100%;
   padding-block: 8px;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 .integrations-select > bdi {
+  flex: 0 1 auto;
   min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .integrations-select[aria-pressed="true"] {
   background: var(--mx-enabled);
@@ -105,6 +116,15 @@
   min-block-size: 100px;
   resize: vertical;
 }
+.integrations-fields > legend {
+  margin-block-end: 8px;
+  padding: 0;
+  color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
+  font-size: var(--orchestra-font-size-sm);
+  font-weight: 600;
+  line-height: 1.5;
+}
 .integrations-backdrop {
   position: fixed;
   inset: 0;
@@ -123,6 +143,7 @@
 }
 .integrations-dialog {
   inline-size: min(100%, 480px);
+  max-inline-size: 100%;
   max-block-size: calc(100dvh - 32px);
   min-inline-size: 0;
   box-sizing: border-box;
