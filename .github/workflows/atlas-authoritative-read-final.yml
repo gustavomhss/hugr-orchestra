@@ -1,0 +1,55 @@
+name: Atlas authoritative read repair final qualification (isolated)
+on:
+  push:
+    branches: [atlas-authoritative-read-ci-r2]
+    paths:
+      - .github/workflows/atlas-authoritative-read-final.yml
+permissions:
+  contents: read
+concurrency:
+  group: atlas-authoritative-read-final-isolated
+  cancel-in-progress: false
+jobs:
+  atlas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: modules/atlas
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: dbfde33156f71ffa68488dfa06c1756e8fe908cb
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+      - name: Install exact Atlas dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck complete Atlas workspace
+        run: npm run typecheck
+      - name: Run complete Atlas guard contract
+        run: |
+          npm run godfile-guard
+          npm run layer-guard
+          npm run reference-model-guard
+          npm run spec-conformance-guard
+          npm run id-integrity
+          npm run command-doc-guard
+          npm run wiring-guard
+          npm run adr-citation-guard
+          npm run req-clause-guard
+          npm run ears-coamend-guard
+          npm run doc-transcript-guard
+          npm run service-gate-guard
+          npm run own-snapshot-guard
+      - name: Run complete Atlas test suite
+        run: npm test
+      - name: Record exact candidate
+        working-directory: .
+        run: |
+          test "$(git rev-parse HEAD)" = dbfde33156f71ffa68488dfa06c1756e8fe908cb
+          git diff --exit-code
