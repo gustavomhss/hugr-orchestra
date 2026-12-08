@@ -16,6 +16,11 @@
   "qualificationBinding": "Each receipt identifies its own measured product and source tree. This checkpoint does not claim aggregate final-head qualification.",
   "files": [
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/appimage-selected-read-option-investigation.json",
+      "bytes": 4269,
+      "sha256": "5528a719f1b5c791aca77f676724da25ef11bfbcbe1c3e92236a4d7eccb1e7ac"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/approval-check-chunked-root-admission.json",
       "bytes": 2974,
       "sha256": "93f9a36801012516643f9cc178ac612fff55e7223569ecc8169f23f6120fb7c5"
@@ -1386,6 +1391,11 @@
       "sha256": "cb8131a310e4e009b9c0015f03c50749ebe436f0c07931dc209ccc29ddbdbc45"
     },
     {
+      "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-debian-predecessor-runtime-independent.json",
+      "bytes": 40378,
+      "sha256": "378dac045fa6e40de91ac9dcc3515ca5b98c122e873d7084de95f15fcc179f3a"
+    },
+    {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/review-final-approval-controls-source.json",
       "bytes": 38461,
       "sha256": "cb2af8546b573c6d2a52456391fdcf9240a0022a1c15e8cdbc7f82fa631f7621"
@@ -1742,8 +1752,8 @@
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/state.json",
-      "bytes": 123772,
-      "sha256": "f7d0824e4d7a3a83868547c65fb505d5eb5775fb0777ab030df75dd94be8471c"
+      "bytes": 124680,
+      "sha256": "527fe6ba489adb4d04d0d476faf3b8ae62b40c4ad99958fc9ce8fca190ac7a34"
     },
     {
       "path": "docs/architecture/evidence/modularity/recovery-2026-12-07/toolkit-b10-operand-observation-proposal.json",

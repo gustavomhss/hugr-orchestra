@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "Static investigation of first AppImage selected-member read",
+  "status": "FROZEN_COMMAND_INCOMPATIBLE_WITH_PINNED_UPSTREAM_PARSER",
+  "runtime": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "q": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+    "run": 48033393997,
+    "job": 147363898388,
+    "review": "003af6b7bf2c9e5e5ecceaeb49edd4e5bc9b32f2",
+    "firstFailure": {
+      "code": "READER_COMMAND_FAILED",
+      "phase": "independent-data-readers",
+      "time": "2026-12-08T09:51:59.044Z"
+    },
+    "command": 42,
+    "executable": "/usr/bin/unsquashfs",
+    "expectedExit": 0,
+    "actualExit": 1,
+    "elapsedMs": 5,
+    "stdoutBytes": 0,
+    "stderrBytes": 5544,
+    "stderrContentRead": false,
+    "imageReads": 1,
+    "listingAndInventorySucceeded": true
+  },
+  "collector": {
+    "node": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+    "selectedFileFunction": "imageFile",
+    "lines": [
+      820,
+      827
+    ],
+    "optionSequence": [
+      "-cat",
+      "-no-wildcards",
+      "-no-progress",
+      "-strict-errors",
+      "-p",
+      "1",
+      "-mem",
+      "64M",
+      "-o",
+      "<offset>",
+      "<image>",
+      "<single validated regular member>"
+    ],
+    "originalSourceManifest": "8f0115cd714c0585638314b54c98dcfd547cbbb3",
+    "originalDeclaredPurpose": "Exact listing grammar, UTC/numeric flags, literal cat, offset, memory/thread limits; version-only exit1"
+  },
+  "primary": {
+    "repository": "plougher/squashfs-tools",
+    "tag": "4.6.1",
+    "tagObject": "269e3c4a53f837b5d97d9677c672b90b27e88692",
+    "commit": "d8cb82d9840330f9344ec37b992595b5d7b44184",
+    "path": "squashfs-tools/unsquashfs.c",
+    "blob": "0ac6356363f2f28d29e604c4b97263e5bd76c793",
+    "bytes": 120121,
+    "sha256": "54cf5cc672554569455b8811d0f542fe3e688f1faed2de36371e18c2966ee1ca",
+    "url": "https://github.com/plougher/squashfs-tools/blob/d8cb82d9840330f9344ec37b992595b5d7b44184/squashfs-tools/unsquashfs.c",
+    "fullFileRehashedAtTagAndCommit": true,
+    "originalManifestContainsSameBlob": true
+  },
+  "mechanism": [
+    {
+      "lines": [
+        4501,
+        4512
+      ],
+      "conclusion": "Invoking as unsquashfs selects parse_options, then opens the image only after option parsing."
+    },
+    {
+      "lines": [
+        4177,
+        4431
+      ],
+      "conclusion": "The parser accepts the earlier selected-read flags, including one processor. Its exact strcmp option branches do not accept -mem. Unrecognized options write usage to stderr and return exit1."
+    },
+    {
+      "lines": [
+        4331,
+        4358
+      ],
+      "conclusion": "Data and fragment queue sizes have separate integer MiB options with a minimum of one. These are not a process-wide memory limit."
+    },
+    {
+      "lines": [
+        4566,
+        4577
+      ],
+      "conclusion": "Sizes convert to filesystem block counts before initializing threads/caches. Other allocations are outside both budgets."
+    }
+  ],
+  "evidenceLimit": "This proves the frozen argv is incompatible with the pledged upstream release. The runner's error text was not read and equivalence of its complete installed binary to upstream was not established; this is not a proof of the private error message, nor an archive-corruption diagnosis.",
+  "nextScope": {
+    "proposalOnly": true,
+    "requirements": [
+      "Retain one processor, strict errors, no wildcard matching, exact allowed member/offset, output-size verification, fixed timeouts, original ledger and no asset execution.",
+      "Do not simply remove the invalid option or substitute cache sizes while claiming a 64 MiB total process bound. Establish which resource is bounded and demonstrate a supported enforcement mechanism for the selected reader.",
+      "Prefer an isolated compatibility check on a deterministic ordinary fixture in Linux Actions, with independent source review and a separate scope before any release-asset reread. Keep fixture result distinct from AppImage evidence."
+    ],
+    "retries": 0,
+    "newRefCreated": false,
+    "newRunCreated": false
+  },
+  "unchanged": [
+    "Debian and RPM evidence from the real run",
+    "failed AppImage section and unresolved launcher",
+    "unratified lifecycle pair",
+    "prior failure receipts"
+  ]
+}

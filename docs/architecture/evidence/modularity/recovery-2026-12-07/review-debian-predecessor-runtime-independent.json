@@ -1,0 +1,1060 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentPublicPredecessorRuntimeReview",
+  "status": "PUBLIC_SUBSET_VERIFIED_INSPECTION_FAILED_APPIMAGE_IDENTITY_UNRESOLVED_90B_NOT_RATIFIED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "Frangonildo",
+  "decision": "Accept the bounded public transport and the static sections for schemas, CLI, DEB and RPM as partial evidence. Preserve the original failed inspection and the absent AppImage identity/launcher. Do not approve a Debian normalizer, a lifecycle pair, a 90B qualification or a repeat run from this receipt.",
+  "method": {
+    "reviewer": "Independent source author for a different B10 package; did not author or execute the reviewed Debian workflow.",
+    "sources": [
+      "Real GitHub run, attempt, job and ordered steps; primary artifact metadata only.",
+      "Exact public protocol schema, frozen config and real Q/P Git metadata.",
+      "Exactly one complete MODULAR_PREDECESSOR_PUBLIC_V1 BEGIN/DATA/END block and its 13 declared streams; no other log content inspected, stored, returned, counted or hashed."
+    ],
+    "noRawJobLogRetained": true,
+    "noRawJobLogHashed": true,
+    "noArtifactDownloadOrInspection": true,
+    "noProjectOrPackageExecutedByReviewer": true,
+    "noRetryOrReferenceMutation": true,
+    "sourceReaderExecutedAssets": false,
+    "independentReviewLimit": "Hashes and byte counts of selected release assets were measured by the actual reader and crosschecked here against the two released metadata sets, frozen source config and public checksum/validation associations. This review did not independently redownload release binaries or inspect content outside the exported public subset."
+  },
+  "immutableInputs": {
+    "publicSchema": {
+      "bytes": 12110,
+      "sha256": "55cb088b58bf074edac67940c00532eb22f674425174ee8b41690532032bfd15",
+      "blob": "0fcdb864e5b3810a1fc9e0f9f339cc95077f424a"
+    },
+    "readerConfig": {
+      "bytes": 11197,
+      "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796",
+      "blob": "9165cf2424e36d7f9a36d940042f3f4199a20830"
+    },
+    "expectedProduct": {
+      "p": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+      "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+      "base": "41719f974faa72531e08caffb08496f024b1f189",
+      "freeze": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb"
+    },
+    "actualQ": {
+      "sha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "parents": [
+        "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb"
+      ],
+      "tree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5"
+    },
+    "actualP": {
+      "sha": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+      "tree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+      "parents": [
+        "da13ac4657e80ca9a08d1175f00ee639486cfca6"
+      ]
+    },
+    "workflowTreeProof": [
+      {
+        "tree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+        "entry": {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "978297ec0a4791f5385016f6683def6593668abb"
+        }
+      },
+      {
+        "tree": "978297ec0a4791f5385016f6683def6593668abb",
+        "entry": {
+          "path": "workflows",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "147e174962422f6e1487917ba53d60e7c014a730"
+        }
+      },
+      {
+        "tree": "147e174962422f6e1487917ba53d60e7c014a730",
+        "entry": {
+          "path": "modular-predecessor-inspect.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0693239a0d61d5cc4d4e3fbf25973b71d44f475e",
+          "size": 150883
+        }
+      }
+    ]
+  },
+  "actualPlatform": {
+    "run": {
+      "id": 48033393997,
+      "head_sha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "head_branch": "modular-predecessor-format",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "path": ".github/workflows/modular-predecessor-inspect.yml",
+      "name": "modular-predecessor-inspect",
+      "workflow_id": 444944921,
+      "created_at": "2026-12-08T09:49:46Z",
+      "updated_at": "2026-12-08T09:52:10Z"
+    },
+    "job": {
+      "id": 147363898388,
+      "attempt": 1,
+      "runId": 48033393997,
+      "head": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "name": "inspect",
+      "status": "completed",
+      "conclusion": "failure",
+      "started": "2026-12-08T09:49:49Z",
+      "completed": "2026-12-08T09:52:10Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Create owned temporary reader directories",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 1",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 2",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 3",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 4",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 5",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 6",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 7",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize inspect.mjs part 8",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize archive-data.py part 1",
+          "number": 13,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize archive-data.py part 2",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize archive-data.py part 3",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize config.json part 1",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify helper bytes and parse their syntax",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install independent system data readers",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Inspect original predecessor assets as data",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Require independent teardown and original source preservation",
+          "number": 20,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Retain original small evidence and inspection failures",
+          "number": 21,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require complete inspection without ratifying the lifecycle pair",
+          "number": 22,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 43,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "number": 44,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "number": 45,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "originalInspectionStatus": "FAILED",
+    "originalPhase": "mandatory-cleanup",
+    "originalFirstFailure": {
+      "code": "READER_COMMAND_FAILED",
+      "phase": "independent-data-readers",
+      "time": "2026-12-08T09:51:59.044Z"
+    },
+    "actualInspectionFailureCount": 1,
+    "changedExpectation": {
+      "sequence": 42,
+      "reader": "unsquashfs",
+      "phase": "independent-data-readers",
+      "actualExit": 1,
+      "expectedExit": 0,
+      "elapsedMs": 5,
+      "signal": null,
+      "gone": true,
+      "boundedReason": "The fixed public subset publishes the unexpected exit metadata, not the argv/diagnostic contents. The cause of exit1 remains unproved. Earlier unsquashfs command28 produced its explicitly expected1 and was not this failure."
+    }
+  },
+  "transport": {
+    "protocol": "MODULAR_PREDECESSOR_PUBLIC_V1",
+    "scope": "FIXED_PARTIAL_PUBLIC_SUBSET",
+    "valid": true,
+    "wire": {
+      "bytes": 114388,
+      "sha256": "9a18ebe8478cfa9ac5030443813b1cff0546a84f6c8b8d69aef43365a6de1eba",
+      "blob": "cef8e750e81b3200fd4ff1e6c5ba4bd54cce6688"
+    },
+    "body": {
+      "bytes": 113647,
+      "sha256": "bca652ed140d38c336deec946513a4a0ad703ac2988a40cf4fd988e00c78a37c",
+      "blob": "378ae273d50d8f9e81c9a91f553d4450a3cae7df"
+    },
+    "envelope": {
+      "bytes": 13844,
+      "sha256": "0f2fa1f704fb6ad327720bbddf63ce36ed0f7c7fa74900c2673ef79b116b6e56",
+      "blob": "f0c11b5dd53810475f245d822931c9b9deaf596c"
+    },
+    "frameCount": 22,
+    "lineCountIncludingHeaderFooter": 24,
+    "allowedMembers": 16,
+    "includedMembers": 13,
+    "rawIncludedMemberBytes": 66344,
+    "sourceDescriptorByteSumForIncludedMembers": 265295,
+    "largestIncludedOriginalDescriptorBytes": 85725,
+    "largestActualFrameBytes": 6144,
+    "largestActualWireLineBytes": 8478,
+    "footerTransport": "COMPLETE_FOR_DECLARED_SUBSET",
+    "footerClaimsInspectionPass": false,
+    "limits": {
+      "completeFramedWireBytes": 4194304,
+      "rawMemberPayloadBytes": 2097152,
+      "rawFrameBytes": 6144,
+      "lineBytesIncludingLF": 12000,
+      "envelopeBytes": 65536,
+      "perSourceJsonReadBytes": 16777216,
+      "completeLauncherTextBytes": 65536,
+      "totalMaterializedSourceReadBytes": 33554432
+    },
+    "members": [
+      {
+        "slot": 0,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "inspection-receipt.public.json",
+        "payloadBytes": 29276,
+        "sha256": "ebeb833f59605a8766bb1d3c8e45949843ea853bedb7c84db6cdfe17a77b1cbb",
+        "gitBlob": "28225e906bfc1db1896d98c11cd460acb14ab03c"
+      },
+      {
+        "slot": 1,
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "path": "original-schema-associations.json",
+        "payloadBytes": 1607,
+        "sha256": "7749e639b56ab321e8002c8fb9f6f820c04e8589c37efa6d3d579ce83cafa4c0",
+        "gitBlob": "a3a2f665bd31755aebd163a22f250994b1df42d7"
+      },
+      {
+        "slot": 2,
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "path": "cli-delivered-identity.json",
+        "payloadBytes": 511,
+        "sha256": "62834706e9fe4cbd39d5edc6a54ac808516943666e09d5ebd66ee702a498500d",
+        "gitBlob": "3711e285c6318392e8baece146c65cadd0e86b53"
+      },
+      {
+        "slot": 3,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "debian-delivered-identity.public.json",
+        "payloadBytes": 3277,
+        "sha256": "a74d8fea059d0a5dc8206bca3d8d97a64f9c9e6a90779e936561b1176edd6b2d",
+        "gitBlob": "cbdcc5ce34222d009ad49905a8033f503bed7f01"
+      },
+      {
+        "slot": 4,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "rpm-delivered-identity.public.json",
+        "payloadBytes": 2501,
+        "sha256": "fb76aac872f1971937374bd052282fd3cd32afbbfe49caf6036a945ccdb88641",
+        "gitBlob": "f97de0bd15cc84452e11e87d65dd429fb113f7bf"
+      },
+      {
+        "slot": 5,
+        "status": "MISSING_SOURCE",
+        "path": "appimage-delivered-identity.public.json"
+      },
+      {
+        "slot": 6,
+        "status": "MISSING_SOURCE",
+        "path": "appimage-static-launcher-assessment.public.json"
+      },
+      {
+        "slot": 7,
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "path": "twelve-asset-measurements.json",
+        "payloadBytes": 4724,
+        "sha256": "60b6b10166637e3e90108381af6e53650718f33bcbe63c619c4e4a00237607d7",
+        "gitBlob": "2bb2738bc8a964fabf59d79e1468a078fb600a8b"
+      },
+      {
+        "slot": 8,
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "path": "original-public-metadata.json",
+        "payloadBytes": 6015,
+        "sha256": "d824d654a5d2ea555783a3d7d5344606ef8b5f88a3fcbd7b32a74890dfbed7b0",
+        "gitBlob": "531216db8c7c08de5d2cc8b506e78affd77b7942"
+      },
+      {
+        "slot": 9,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "cli-validation.public.json",
+        "payloadBytes": 7633,
+        "sha256": "1772bf5262fc2a0406423e99ae025b4858d6f4818ed8f8bcdaaf4ff84cd41833",
+        "gitBlob": "965946b842afd0977908ac69922471c65ca04070"
+      },
+      {
+        "slot": 10,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "desktop-validation.public.json",
+        "payloadBytes": 7637,
+        "sha256": "554e5ecdb33054fd6313c64733e8aada0de0777cd1b63b9bf3f881649a5866c0",
+        "gitBlob": "b44d697ba4723bdcebb49787fcc7bcf0beda06d0"
+      },
+      {
+        "slot": 11,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "cli-models-manifest.public.json",
+        "payloadBytes": 709,
+        "sha256": "547e1f534fc63c31645cd8bffa5c4752e3efb6f65d51541f431d7d4bd872694a",
+        "gitBlob": "4526e3e453c767af27ea9aba28769bb397862dd3"
+      },
+      {
+        "slot": 12,
+        "status": "INCLUDED_COMPLETE_PUBLIC_PROJECTION",
+        "path": "desktop-models-manifest.public.json",
+        "payloadBytes": 713,
+        "sha256": "fc055d28eb339a134ad54e69b449395763f4687ea5077d9deab62252a4fc2a16",
+        "gitBlob": "cdabd87d5c0f892184cccc2adbf13d3852e50d99"
+      },
+      {
+        "slot": 13,
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "path": "cli-checksums.original",
+        "payloadBytes": 852,
+        "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+        "gitBlob": "53aa2fa4b4ca23e1373677f0ec79738bd4202963"
+      },
+      {
+        "slot": 14,
+        "status": "INCLUDED_COMPLETE_ORIGINAL",
+        "path": "desktop-checksums.original",
+        "payloadBytes": 889,
+        "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+        "gitBlob": "36183ce6fd87109c93845fb3de8550d6d6a0d6af"
+      },
+      {
+        "slot": 15,
+        "status": "MISSING_SOURCE",
+        "path": "AppRun.original"
+      }
+    ],
+    "checks": "All 22 canonical base64 frames verified against length/SHA-256/Git blob; slots/sequences/part counts and offsets contiguous; reconstructed exact envelope plus each included stream. Header/BEGIN+DATA body/END wire sizes and checks repeated; no missing source slot treated as an acquired content proof."
+  },
+  "sourceAdmission": {
+    "complete": true,
+    "observedSource": {
+      "repository": "gustavomhss/hugr-orchestra",
+      "repositoryId": 1405035578,
+      "q": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "qTree": "e70b90bc8ddb40a62cf36274fcaea5fcaadba5e5",
+      "p": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+      "pTree": "0c99ea74447e219d2e3f32783773abd0e3f5876c",
+      "base": "41719f974faa72531e08caffb08496f024b1f189",
+      "freeze": "d422a00d8c8b1ca8aef3d5cc5a287edb0943abfb",
+      "ref": "refs/heads/modular-predecessor-format",
+      "event": "push",
+      "eventAfter": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868",
+      "run": 48033393997,
+      "attempt": 1,
+      "job": "inspect",
+      "workflow": ".github/workflows/modular-predecessor-inspect.yml",
+      "workflowSha": "c1b6ee6712d4f52938eb0f2b05161a6f4a996868"
+    },
+    "trackedEntriesBeforeAfter": 22421,
+    "trackedCheckoutUnchanged": true,
+    "identicalBeforeAfterTrackedListing": true,
+    "verifiedSourcePins": 15,
+    "allSourcePinsReadAsData": true,
+    "threeHelpersMatchWorkflow": [
+      {
+        "name": "inspect.mjs",
+        "bytes": 90610,
+        "gitBlob": "9f0e0d1bd52e591e3844d5d579786d01299bac94",
+        "sha256": "b4f936f435f5a885849a09d35892363070ef67cec573b0b89f0d3d9c6299ef64",
+        "chunks": 8
+      },
+      {
+        "name": "archive-data.py",
+        "bytes": 32827,
+        "gitBlob": "4ac18ef94367ef0602173527d7930c7d3ac76c3c",
+        "sha256": "fb610b235acae0ef4a0d06cf622166f15cdbb8577769f271426bd56e48aade76",
+        "chunks": 3
+      },
+      {
+        "name": "config.json",
+        "bytes": 11197,
+        "gitBlob": "9165cf2424e36d7f9a36d940042f3f4199a20830",
+        "sha256": "8cde218d4002ae904366d13a8bde02dbd48245441edf3ed95ded56dcc9c57796",
+        "chunks": 1
+      }
+    ],
+    "noInspectedAssetExecuted": true,
+    "noSourceProductExecuted": true
+  },
+  "releases": {
+    "source": "d56b6c5bb401785814fb3a07ee9cb9687afe0263",
+    "sourceTree": "66f83ba25502a2e4599942848d097ecdc7fc49dc",
+    "version": "0.3.9",
+    "releaseMetadataElapsedMs": 587,
+    "metadataBudgetMs": 30000,
+    "allPagesCompleted": true,
+    "releaseCounts": [
+      {
+        "tag": "v0.3.9",
+        "releaseId": 463852311,
+        "catalogCount": 13,
+        "selected": 5
+      },
+      {
+        "tag": "desktop-v0.3.9",
+        "releaseId": 463852711,
+        "catalogCount": 17,
+        "selected": 7
+      }
+    ],
+    "acquiredCount": 12,
+    "totalMeasuredBytes": 1076682462,
+    "acquisitionElapsedMs": 8359,
+    "acquisitionBudgetMs": 720000,
+    "aggregateDeadlineNotReset": true,
+    "assets": [
+      {
+        "role": "cli-archive",
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "assetId": 814150447,
+        "name": "orchestra-0.3.9-linux-x64-baseline.tar.gz",
+        "bytes": 127246875,
+        "sha256": "25e38bcdeb14a75100f1fc18f45f6780ba7bfe176557989b9fa77584c2ce08b5",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "cli-checksums",
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "assetId": 814150827,
+        "name": "SHA256SUMS",
+        "bytes": 852,
+        "sha256": "571966d20ae5f4e7e3cfd9cecacf4836ed8e8b3a3321dbfd575e74c87a764b3c",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "cli-validation",
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "assetId": 814150913,
+        "name": "VALIDATION.json",
+        "bytes": 85725,
+        "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "cli-models",
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "assetId": 814150928,
+        "name": "models-api.json",
+        "bytes": 6898484,
+        "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "cli-models-manifest",
+        "releaseId": 463852311,
+        "tag": "v0.3.9",
+        "assetId": 814150946,
+        "name": "models-inputs.json",
+        "bytes": 314,
+        "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-deb",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814151442,
+        "name": "orchestra-desktop-linux-amd64.deb",
+        "bytes": 294917192,
+        "sha256": "badc61087d4df3d63ee6e36909331a3a0876425e7afb0eb70e575685830ae206",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-appimage",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814151450,
+        "name": "orchestra-desktop-linux-x86_64.AppImage",
+        "bytes": 381703227,
+        "sha256": "c20c43f018146bc975f2a03afc01f857ce507967d128dc02a0a12dd3bc6d284a",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-rpm",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814151446,
+        "name": "orchestra-desktop-linux-x86_64.rpm",
+        "bytes": 258844381,
+        "sha256": "5c57ba5aa62033fe12b9caf05f1a8a50f3333feac2a329f073fdf566b0f8b8a8",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-checksums",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814153736,
+        "name": "SHA256SUMS",
+        "bytes": 889,
+        "sha256": "1868392834d03f52898092a88b8d3e2613d7f1e41fc342574611e3af2034a207",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-validation",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814153772,
+        "name": "VALIDATION.json",
+        "bytes": 85725,
+        "sha256": "53381093e34cf81db6bf6cb4a9ef66304e0d346975e2ddbecaa7703e53cf9414",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-models",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814153824,
+        "name": "models-api.json",
+        "bytes": 6898484,
+        "sha256": "5b36e79960b2a38e1787a42ccb949e64e4bc2b973843962676771d410aa93766",
+        "frozenConfigAndReleaseMetadataExact": true
+      },
+      {
+        "role": "desktop-models-manifest",
+        "releaseId": 463852711,
+        "tag": "desktop-v0.3.9",
+        "assetId": 814153935,
+        "name": "models-inputs.json",
+        "bytes": 314,
+        "sha256": "8547db0a209db26ff0d4d2d80094cb619a79aaed7455ed83340871f62213af7c",
+        "frozenConfigAndReleaseMetadataExact": true
+      }
+    ],
+    "checksums": "All four selected binary archives/packages match their respective complete checksum originals. Both versioned validation projections match each other and all six declared selected payload-to-receipt associations by bytes/SHA-256; both models manifest projections match the normalized original-schema member."
+  },
+  "formatEvidence": {
+    "schemas": {
+      "status": "PRESENT_COMPLETE_PUBLIC_NORMALIZED_ASSOCIATIONS_NOT_ALL_PLATFORM_REQUALIFICATION",
+      "fullReceiptStructureValidated": true,
+      "selectedAssociations": 6,
+      "cliChecksumRows": 8,
+      "desktopChecksumRows": 9,
+      "productVerificationFunctionCalled": false,
+      "allPlatformPayloadsRequalified": false
+    },
+    "cli": {
+      "status": "STATIC_DELIVERED_IDENTITY_PRESENT_COMPLETE_ORIGINAL",
+      "identity": {
+        "target": "linux-x64-baseline",
+        "version": "0.3.9",
+        "packageName": "@humanguardrail/cli-linux-x64-baseline",
+        "regularFiles": 81,
+        "descriptorFiles": 79,
+        "treeSitterFiles": 15,
+        "executableDescriptors": [
+          "bin/orchestra",
+          "bin/hugr-omni-supervisor",
+          "bin/orchestra-genesis"
+        ],
+        "archivedModesPreserved": true,
+        "archiveModeSemantics": "Original Bun.Archive normalizes tar modes; descriptor flags are inspected separately.",
+        "payloadInstalled": false,
+        "payloadExecuted": false
+      }
+    },
+    "debian": {
+      "status": "STATIC_DELIVERED_IDENTITY_PRESENT_PUBLIC_PROJECTION",
+      "package": {
+        "name": "hugr-orchestra",
+        "version": "0.3.9",
+        "architecture": "amd64"
+      },
+      "appId": "ai.hugr.orchestra",
+      "appRoot": "opt/HuGR Orchestra/",
+      "desktopEntryCount": 2,
+      "metadataFilesReadOnly": [
+        "postinst",
+        "md5sums",
+        "control",
+        "postrm"
+      ],
+      "maintainerScriptsExecuted": false,
+      "installedOrLaunched": false,
+      "asar": {
+        "bytes": 296535339,
+        "sha256": "133f9e74c06bb1a17199d1dbfd8fee10978d2b7416c5fe9e8ecd2606ab434c53",
+        "entries": 34542,
+        "main": "out/main/index.js",
+        "mainExecuted": false
+      },
+      "deliveredCli": [
+        {
+          "target": "linux-x64-baseline",
+          "file": "orchestra-linux-x64-baseline",
+          "bytes": 156936320,
+          "sha256": "351390b40b91173a020ece182a9edcda6415488b6d6633ed111f750665309537",
+          "mode": 493
+        }
+      ]
+    },
+    "rpm": {
+      "status": "STATIC_DELIVERED_IDENTITY_PRESENT_PUBLIC_PROJECTION",
+      "package": {
+        "name": "orchestra",
+        "version": "0.3.9",
+        "release": "1",
+        "architecture": "x86_64"
+      },
+      "appId": "ai.hugr.orchestra",
+      "appRoot": "opt/HuGR Orchestra/",
+      "desktopEntryCount": 2,
+      "scriptsReadOnly": true,
+      "installedOrLaunched": false,
+      "sameDeliveredCliAndAsarAsDebian": true
+    },
+    "appimage": {
+      "status": "ASSET_ACQUIRED_AND_CHECKSUM_ASSOCIATED_STATIC_IDENTITY_MISSING",
+      "assetRole": "desktop-appimage",
+      "assetId": 814151450,
+      "measuredBytes": 381703227,
+      "missingSlots": [
+        5,
+        6,
+        15
+      ],
+      "deliveredIdentity": false,
+      "launcherAssessment": false,
+      "originalAppRunPresentInPublicSubset": false,
+      "launcherReview": "UNRESOLVED_ORIGINAL_NOT_TRANSPORTED",
+      "installedOrExecuted": false,
+      "limitation": "Do not infer an AppImage identity, launcher safety/contents or successful extraction from acquisition or a checksum. No full artifact was read."
+    }
+  },
+  "cleanup": {
+    "completeAccordingToOriginalInspection": true,
+    "attempts": [
+      {
+        "started": "2026-12-08T09:51:59.046Z",
+        "finished": "2026-12-08T09:52:03.613Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 66228,
+        "readerDeadlineExceeded": false
+      },
+      {
+        "started": "2026-12-08T09:52:03.673Z",
+        "finished": "2026-12-08T09:52:06.278Z",
+        "processesRemoved": true,
+        "privatePayloadsRemoved": true,
+        "trackedCheckoutUnchanged": true,
+        "helpersUnchanged": true,
+        "readerElapsedMs": 68893,
+        "readerDeadlineExceeded": false
+      }
+    ],
+    "readersIncludingFinalCleanupMs": 68893,
+    "readerBudgetMs": 300000,
+    "allProjectedChildProcessesGone": true,
+    "commandCount": 46,
+    "maximumProjectedCommandMs": 30747,
+    "perCommandCeilingMs": 60000,
+    "sourceTrackingBeforeAfterEqual": true,
+    "helpersUnchangedBothTimes": true,
+    "workflowOutcomeSeparation": "Steps 19,20 and22 were failure; step21 upload succeeded. Both projected teardown attempts independently record process/TEMP removal, tracked checkout unchanged and helpers unchanged. The successful cleanup fact does not reverse the original reader failure or the failing action conclusions."
+  },
+  "artifact": {
+    "id": 16154479255,
+    "name": "predecessor-inspection-48033393997-1",
+    "compressedBytes": 226921,
+    "sha256": "e9a53aafd007a1324e4c4d2c98d4f53d3999857a11a6024b22a90901e32859cd",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/48033393997/artifacts/16154479255",
+    "primary": true,
+    "expiredWhenChecked": false,
+    "expirationUtc": "2027-01-07T09:52:06Z",
+    "actionIdentityAgreedWithGitHubApi": true,
+    "contentsDownloaded": false,
+    "originalArtifactEntirelyTransported": false,
+    "note": "Artifact size is GitHub's compressed artifact size. It must not be substituted for uncompressed evidence totals."
+  },
+  "actualBudgetAndLimits": {
+    "sourceBudget": {
+      "jobMs": 1200000,
+      "metadataMs": 30000,
+      "acquisitionMs": 720000,
+      "readersMs": 300000,
+      "readerMs": 60000,
+      "metadataBytes": 2097152,
+      "assetBytes": 536870912,
+      "readerOutputBytes": 33554432,
+      "readerStderrBytes": 262144,
+      "evidenceBytes": 134217728,
+      "journeyRetries": 0
+    },
+    "sourceElapsedMs": {
+      "metadata": 587,
+      "acquisition": 8359,
+      "readersIncludingMandatoryCleanup": 68893,
+      "jobWallClockFromPlatform": 141000
+    },
+    "noJourneyRetries": true,
+    "allObservedCommandBudgetsRespected": true,
+    "observedLargestAssetBytes": 381703227,
+    "protocolLimitsVerified": true
+  },
+  "conclusion": {
+    "inspection": "FAILED",
+    "firstFailure": "READER_COMMAND_FAILED",
+    "underlyingReaderErrorCause": "UNRESOLVED_NOT_TRANSPORTED",
+    "runningOrInstallingAssets": false,
+    "appimageStaticIdentity": "MISSING_SOURCE",
+    "appRunAssessment": "UNRESOLVED",
+    "full90BStatus": "NOT_RUN_NOT_RATIFIED",
+    "supportsProposedLifecyclePair": "UNRATIFIED",
+    "historicalValidationDisposition": "The published validation documents' own pass values concern their producer runs. They do not qualify this later inspection or the reserved lifecycle pair."
+  },
+  "independentChecks": {
+    "transport": 110,
+    "membersAndSemantics": 114,
+    "total": 224,
+    "checkNames": [
+      "header/footer exact field populations",
+      "protocol identity and encoding",
+      "independent run job Q/attempt",
+      "frame count",
+      "frame 0 schema and global order",
+      "frame 0 stream/slot",
+      "frame 0 stream partition",
+      "frame 0 complete canonical base64 SHA256 Git blob",
+      "frame 1 schema and global order",
+      "frame 1 stream/slot",
+      "frame 1 stream partition",
+      "frame 1 complete canonical base64 SHA256 Git blob",
+      "frame 2 schema and global order",
+      "frame 2 stream/slot",
+      "frame 2 stream partition",
+      "frame 2 complete canonical base64 SHA256 Git blob",
+      "frame 3 schema and global order",
+      "frame 3 stream/slot",
+      "frame 3 stream partition",
+      "frame 3 complete canonical base64 SHA256 Git blob",
+      "frame 4 schema and global order",
+      "frame 4 stream/slot",
+      "frame 4 stream partition",
+      "frame 4 complete canonical base64 SHA256 Git blob",
+      "frame 5 schema and global order",
+      "frame 5 stream/slot",
+      "frame 5 stream partition",
+      "frame 5 complete canonical base64 SHA256 Git blob",
+      "frame 6 schema and global order",
+      "frame 6 stream/slot",
+      "frame 6 stream partition",
+      "frame 6 complete canonical base64 SHA256 Git blob",
+      "frame 7 schema and global order",
+      "frame 7 stream/slot",
+      "frame 7 stream partition",
+      "frame 7 complete canonical base64 SHA256 Git blob",
+      "frame 8 schema and global order",
+      "frame 8 stream/slot",
+      "frame 8 stream partition",
+      "frame 8 complete canonical base64 SHA256 Git blob",
+      "frame 9 schema and global order",
+      "frame 9 stream/slot",
+      "frame 9 stream partition",
+      "frame 9 complete canonical base64 SHA256 Git blob",
+      "frame 10 schema and global order",
+      "frame 10 stream/slot",
+      "frame 10 stream partition",
+      "frame 10 complete canonical base64 SHA256 Git blob",
+      "frame 11 schema and global order",
+      "frame 11 stream/slot",
+      "frame 11 stream partition",
+      "frame 11 complete canonical base64 SHA256 Git blob",
+      "frame 12 schema and global order",
+      "frame 12 stream/slot",
+      "frame 12 stream partition",
+      "frame 12 complete canonical base64 SHA256 Git blob",
+      "frame 13 schema and global order",
+      "frame 13 stream/slot",
+      "frame 13 stream partition",
+      "frame 13 complete canonical base64 SHA256 Git blob",
+      "frame 14 schema and global order",
+      "frame 14 stream/slot",
+      "frame 14 stream partition",
+      "frame 14 complete canonical base64 SHA256 Git blob",
+      "frame 15 schema and global order",
+      "frame 15 stream/slot",
+      "frame 15 stream partition",
+      "frame 15 complete canonical base64 SHA256 Git blob",
+      "frame 16 schema and global order",
+      "frame 16 stream/slot",
+      "frame 16 stream partition",
+      "frame 16 complete canonical base64 SHA256 Git blob",
+      "frame 17 schema and global order",
+      "frame 17 stream/slot",
+      "frame 17 stream partition",
+      "frame 17 complete canonical base64 SHA256 Git blob",
+      "frame 18 schema and global order",
+      "frame 18 stream/slot",
+      "frame 18 stream partition",
+      "frame 18 complete canonical base64 SHA256 Git blob",
+      "frame 19 schema and global order",
+      "frame 19 stream/slot",
+      "frame 19 stream partition",
+      "frame 19 complete canonical base64 SHA256 Git blob",
+      "frame 20 schema and global order",
+      "frame 20 stream/slot",
+      "frame 20 stream partition",
+      "frame 20 complete canonical base64 SHA256 Git blob",
+      "frame 21 schema and global order",
+      "frame 21 stream/slot",
+      "frame 21 stream partition",
+      "frame 21 complete canonical base64 SHA256 Git blob",
+      "header stream order exact ascending",
+      "closed stream 0",
+      "closed stream 1",
+      "closed stream 2",
+      "closed stream 3",
+      "closed stream 4",
+      "closed stream 7",
+      "closed stream 8",
+      "closed stream 9",
+      "closed stream 10",
+      "closed stream 11",
+      "closed stream 12",
+      "closed stream 13",
+      "closed stream 14",
+      "closed stream envelope",
+      "complete envelope descriptor",
+      "complete public body and wire identities",
+      "envelope exact fields",
+      "normative schema identity",
+      "footer scope/status cross bindings",
+      "member 0 exact policy/slot/status",
+      "member 0 allowed included status",
+      "member 0 source and payload descriptor schema",
+      "member 0 complete reassembled original/projection bounds and hashes",
+      "member 0 labelled public projection",
+      "member 1 exact policy/slot/status",
+      "member 1 allowed included status",
+      "member 1 source and payload descriptor schema",
+      "member 1 complete reassembled original/projection bounds and hashes",
+      "member 1 original complete",
+      "member 2 exact policy/slot/status",
+      "member 2 allowed included status",
+      "member 2 source and payload descriptor schema",
+      "member 2 complete reassembled original/projection bounds and hashes",
+      "member 2 original complete",
+      "member 3 exact policy/slot/status",
+      "member 3 allowed included status",
+      "member 3 source and payload descriptor schema",
+      "member 3 complete reassembled original/projection bounds and hashes",
+      "member 3 labelled public projection",
+      "member 4 exact policy/slot/status",
+      "member 4 allowed included status",
+      "member 4 source and payload descriptor schema",
+      "member 4 complete reassembled original/projection bounds and hashes",
+      "member 4 labelled public projection",
+      "member 5 exact policy/slot/status",
+      "member 5 explicitly absent",
+      "member 6 exact policy/slot/status",
+      "member 6 explicitly absent",
+      "member 7 exact policy/slot/status",
+      "member 7 allowed included status",
+      "member 7 source and payload descriptor schema",
+      "member 7 complete reassembled original/projection bounds and hashes",
+      "member 7 original complete",
+      "member 8 exact policy/slot/status",
+      "member 8 allowed included status",
+      "member 8 source and payload descriptor schema",
+      "member 8 complete reassembled original/projection bounds and hashes",
+      "member 8 original complete",
+      "member 9 exact policy/slot/status",
+      "member 9 allowed included status",
+      "member 9 source and payload descriptor schema",
+      "member 9 complete reassembled original/projection bounds and hashes",
+      "member 9 labelled public projection",
+      "member 10 exact policy/slot/status",
+      "member 10 allowed included status",
+      "member 10 source and payload descriptor schema",
+      "member 10 complete reassembled original/projection bounds and hashes",
+      "member 10 labelled public projection",
+      "member 11 exact policy/slot/status",
+      "member 11 allowed included status",
+      "member 11 source and payload descriptor schema",
+      "member 11 complete reassembled original/projection bounds and hashes",
+      "member 11 labelled public projection",
+      "member 12 exact policy/slot/status",
+      "member 12 allowed included status",
+      "member 12 source and payload descriptor schema",
+      "member 12 complete reassembled original/projection bounds and hashes",
+      "member 12 labelled public projection",
+      "member 13 exact policy/slot/status",
+      "member 13 allowed included status",
+      "member 13 source and payload descriptor schema",
+      "member 13 complete reassembled original/projection bounds and hashes",
+      "member 13 original complete",
+      "member 14 exact policy/slot/status",
+      "member 14 allowed included status",
+      "member 14 source and payload descriptor schema",
+      "member 14 complete reassembled original/projection bounds and hashes",
+      "member 14 original complete",
+      "member 15 exact policy/slot/status",
+      "member 15 explicitly absent",
+      "16 allowed / 13 included and 66344 total bytes",
+      "public read/aggregate limits",
+      "real run and job terminal failure",
+      "expected source and actual Q/P Git objects",
+      "observed admitted source exactly bound",
+      "workflow tree/actual materialization",
+      "all 15 source pin receipts match historical source config and stayed unexecuted",
+      "three source materializations / config hash",
+      "predecessor releases source and metadata bound",
+      "exact 12 distinct asset roles and ids",
+      "asset cli-archive config/metadata/actual streamed bytes identity",
+      "asset cli-checksums config/metadata/actual streamed bytes identity",
+      "asset cli-validation config/metadata/actual streamed bytes identity",
+      "asset cli-models config/metadata/actual streamed bytes identity",
+      "asset cli-models-manifest config/metadata/actual streamed bytes identity",
+      "asset desktop-deb config/metadata/actual streamed bytes identity",
+      "asset desktop-appimage config/metadata/actual streamed bytes identity",
+      "asset desktop-rpm config/metadata/actual streamed bytes identity",
+      "asset desktop-checksums config/metadata/actual streamed bytes identity",
+      "asset desktop-validation config/metadata/actual streamed bytes identity",
+      "asset desktop-models config/metadata/actual streamed bytes identity",
+      "asset desktop-models-manifest config/metadata/actual streamed bytes identity",
+      "12-asset arithmetic and aggregate deadline",
+      "original validation and models associations across releases",
+      "six published receipt associations match measured assets",
+      "checksum slot 13 exact unique row set",
+      "checksum slot 14 exact unique row set",
+      "selected binary cli-archive checksum exact",
+      "selected binary desktop-deb checksum exact",
+      "selected binary desktop-appimage checksum exact",
+      "selected binary desktop-rpm checksum exact",
+      "format/launcher states faithful",
+      "CLI complete static delivered identity",
+      "DEB/RPM public static identity without installation/launch",
+      "actual original FIRST",
+      "one closed unexpected reader exit; underlying reason is not present",
+      "46 command exit metadata records; no command streams used",
+      "two cleanup attempts verified and 22421 tracked entries unchanged",
+      "budgets including cleanup and zero journey retries",
+      "actual primary upload identity crosschecked via GitHub artifact metadata",
+      "no lifecycle/90B/product execution or all-platform qualification claim"
+    ]
+  }
+}

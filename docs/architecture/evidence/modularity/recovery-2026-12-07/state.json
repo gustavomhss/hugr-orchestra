@@ -1415,7 +1415,26 @@
         "blob": "cef8e750e81b3200fd4ff1e6c5ba4bd54cce6688"
       },
       "sourcePreviouslyReviewed": true,
-      "runtimeIndependentReviewPending": true
+      "runtimeIndependentReviewPending": false,
+      "runtimeIndependentReview": {
+        "file": "review-debian-predecessor-runtime-independent.json",
+        "blob": "434d45f9db3f5790c8e6b9c4367bcf0881d1cf15",
+        "bytes": 40378,
+        "sha256": "378dac045fa6e40de91ac9dcc3515ca5b98c122e873d7084de95f15fcc179f3a",
+        "checks": 224,
+        "carrier": "731b91495a055cfe78015ee22e8dc28753d8e339",
+        "tree": "0cc1bbe76b6afba833d8aa67796ddb3193f3bd2f"
+      },
+      "runtimeRetention": "d3cef04215830989c2661a4acb72e183c4c5d0aa",
+      "appimageInvestigation": {
+        "file": "appimage-selected-read-option-investigation.json",
+        "blob": "bb7364d99d540394f1648fead59865b86589fcf0",
+        "bytes": 4269,
+        "sha256": "5528a719f1b5c791aca77f676724da25ef11bfbcbe1c3e92236a4d7eccb1e7ac"
+      },
+      "appimageIdentityEstablished": false,
+      "appimageLauncherEstablished": false,
+      "appimageFollowupRefOrRun": false
     }
   },
   "finalWorkflowCurrentSources": {
