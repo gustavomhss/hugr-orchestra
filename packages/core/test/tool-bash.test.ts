@@ -676,7 +676,7 @@ describe("BashTool", () => {
               expect(body).toContain("FIRST-LINE")
               expect(body).toContain("waiting on LAST-LINE")
               expect(body).toContain("Command timed out")
-              expect(settled.output?.structured).toMatchObject({ timeout: true })
+              expect(settled.output?.structured).toMatchObject({ timeout: true, truncated: true })
             }),
           ),
         )

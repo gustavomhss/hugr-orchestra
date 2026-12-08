@@ -84,7 +84,7 @@ const modelOutput = (output: Output) => {
   return `${warnings.trimStart()}${warnings ? "\n\n" : ""}Command exited with code ${output.exit}.`
 }
 
-type TimedOut = { readonly timedOut: true; readonly output: string }
+type TimedOut = { readonly timedOut: true; readonly output: string; readonly truncated: boolean }
 
 const isTimeout = (error: AppProcess.AppProcessError) =>
   error.cause instanceof Error && error.cause.message === "Timed out"
@@ -280,8 +280,8 @@ const layer = Layer.effectDiscard(
               // Kept outside the scope so a timeout can still hand back what the command printed.
               const window = OutputWindow.make(MAX_CAPTURE_BYTES)
               const decoder = new TextDecoder()
+              const inspector = OutputInspector.make()
               const result = yield* Effect.scoped(Effect.gen(function* () {
-                const inspector = OutputInspector.make()
                 const wrapped = yield* ToolSafetySandbox.wrap(command, { prepareParents: true, commandEnvironment: toolkit?.env }).pipe(
                   Effect.provideService(FSUtil.Service, fs),
                   Effect.provideService(ToolSafety.RuntimeProfile, profile),
@@ -294,7 +294,7 @@ const layer = Layer.effectDiscard(
                     timeout,
                     maxChars: MAX_CAPTURE_BYTES,
                   })
-                  if ("timedOut" in ran) return { timedOut: true as const, output: ran.output }
+                  if ("timedOut" in ran) return ran
                   const output = Buffer.from(ran.output)
                   return {
                     command: input.command,
@@ -323,15 +323,21 @@ const layer = Layer.effectDiscard(
                 return captured
               })).pipe(
                   Effect.catchTag("AppProcessError", (error): Effect.Effect<AppProcess.RunResult | TimedOut, AppProcess.AppProcessError | ToolSafety.Denied> =>
-                    error.cause instanceof ToolSafety.Denied ? Effect.fail(error.cause)
-                      : isTimeout(error) ? Effect.succeed({ timedOut: true, output: window.text() }) : Effect.fail(error),
+                    Effect.suspend(() => {
+                      if (error.cause instanceof ToolSafety.Denied) return Effect.fail(error.cause)
+                      if (!isTimeout(error)) return Effect.fail(error)
+                      const reason = inspector.finish()
+                      if (reason) return Effect.fail(new ToolSafety.Denied({ reason }))
+                      window.push(decoder.decode())
+                      return Effect.succeed({ timedOut: true, output: window.text(), truncated: window.dropped > 0 })
+                    }),
                   ),
                 )
               if ("timedOut" in result) {
                 const notice = `Command exceeded timeout of ${timeout} ms. Retry with a larger timeout if the command is expected to take longer.`
                 return {
                   output: result.output ? `${result.output}\n\n${notice}` : notice,
-                  truncated: false,
+                  truncated: result.truncated,
                   timeout: true,
                   ...(warnings.length ? { warnings } : {}),
                 }
