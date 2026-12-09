@@ -294,6 +294,8 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   headings, compact metadata, and 36px-minimum result rows. Inline descriptions use at most 42% of their text
   group, and file directories at most 38% of the path group, preserving space for the actual command or filename.
   Complete labels and file paths remain available on hover; stacked compact descriptions may use the full width.
+  At viewport widths up to 640px, compact command/session titles may occupy two 16px lines before clipping;
+  secondary descriptions remain one line, and the complete result identity remains available on hover.
   Directory suggestions retain at least 28px per row. Clipped suggestions retain the complete absolute path on
   hover, authored path direction stays isolated, and the current selection wraps within its own scroll region.
   Compact navigation controls wrap without forcing the directory picker wider; loading and failure states use
