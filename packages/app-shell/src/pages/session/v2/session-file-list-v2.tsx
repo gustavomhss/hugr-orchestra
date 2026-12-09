@@ -15,7 +15,7 @@ export function applyFileListKeyDown(
   highlighted: string | undefined,
   options: { onHighlight: (path: string) => void; onSelect: (path: string) => void },
 ) {
-  if (files.length === 0) return
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || files.length === 0) return
 
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     const currentIndex = highlighted ? files.indexOf(highlighted) : -1
@@ -143,10 +143,10 @@ export function SessionFileListV2(props: {
                     <span data-slot="file-tree-v2-search-path" dir="ltr" class="flex min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap">
                       <Show when={directory()}>
                         {(value) => (
-                          <span class="text-12-medium text-text-muted truncate min-w-0 shrink"><bdi dir="auto">{value()}</bdi></span>
+                          <span class="text-12-medium text-text-muted truncate min-w-0 shrink"><bdi dir="ltr">{value()}</bdi></span>
                         )}
                       </Show>
-                      <span data-slot="file-tree-v2-search-filename" class="text-12-medium text-text-base truncate min-w-0 max-w-full shrink-0"><bdi dir="auto">{filename()}</bdi></span>
+                      <span data-slot="file-tree-v2-search-filename" class="text-12-medium text-text-base truncate min-w-0 max-w-full shrink-0"><bdi dir="ltr">{filename()}</bdi></span>
                     </span>
                     <Show when={kind()}>
                       {(value) => (

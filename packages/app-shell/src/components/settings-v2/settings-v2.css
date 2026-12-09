@@ -691,3 +691,28 @@
     overflow-wrap: anywhere;
   }
 }
+
+[data-action="settings-live-key"] > [data-component="button-v2"] {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-action="settings-pinch-zoom"] > [role="alert"] {
+  margin-block-start: 6px;
+  max-inline-size: 100%;
+  color: var(--v2-state-fg-danger);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@container settings-panel (max-width: 460px) {
+  [data-action="settings-live-key"] > div {
+    flex-basis: 100%;
+  }
+  [data-action="settings-live-key"] > [data-component="button-v2"],
+  [data-action="settings-shell-error"] > [data-component="button-v2"] {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
