@@ -44,14 +44,14 @@ export function AtlasScreenDetail(props: {
       <header class="ats-detail-head">
         <span class="atv-eyebrow">{language.t("orchestra.atlas.screens.screen")}</span>
         <h2>{screenLabel(props.screen.key, language.t)}</h2>
-        <code>{props.screen.key}</code>
+        <code dir="ltr">{props.screen.key}</code>
         <p>{language.t("orchestra.atlas.screens.associationNote")}</p>
       </header>
       <section class="ats-binding">
         <div class="ats-binding-label">
           <Icon name="dock" />
           <span>{language.t("orchestra.atlas.screens.registeredScreen")}</span>
-          <strong>{props.screen.key}</strong>
+          <strong dir="ltr">{props.screen.key}</strong>
         </div>
         <div class="ats-binding-connector">
           <Icon name="down" />
@@ -61,7 +61,7 @@ export function AtlasScreenDetail(props: {
           <Icon name="code" />
           <div>
             <span>{language.t("orchestra.atlas.screens.implementation")}</span>
-            <code>{props.screen.componentId ?? props.screen.importPath}</code>
+            <code dir="ltr">{props.screen.componentId ?? props.screen.importPath}</code>
             <Show when={!props.screen.componentId}>
               <p>{language.t("orchestra.atlas.screens.unresolvedComponent")}</p>
             </Show>
@@ -77,7 +77,7 @@ export function AtlasScreenDetail(props: {
               {(screen) => (
                 <button type="button" onClick={() => props.onSelectScreen(screen.id)}>
                   {screenLabel(screen.key, language.t)}
-                  <code>{screen.key}</code>
+                  <code dir="ltr">{screen.key}</code>
                   <Icon name="arrow" />
                 </button>
               )}
@@ -105,7 +105,7 @@ export function AtlasScreenDetail(props: {
             {language.t("orchestra.atlas.screens.capturedSource")}
             <Icon name="chev" />
           </summary>
-          <pre dir="ltr" tabindex="0">{props.map.source.content}</pre>
+          <pre dir="ltr" tabindex="0" role="region" aria-label={language.t("orchestra.atlas.screens.capturedSource")}>{props.map.source.content}</pre>
         </details>
       </section>
       <section class="ats-investigate">
@@ -118,7 +118,7 @@ export function AtlasScreenDetail(props: {
         <p>{language.t("orchestra.atlas.screens.catalogNote")}</p>
         <Show
           when={component()}
-          fallback={<p class="atk-notice">{language.t("orchestra.atlas.screens.currentComponentMissing")}</p>}
+          fallback={<p class="atk-notice" role="status">{language.t("orchestra.atlas.screens.currentComponentMissing")}</p>}
         >
           {(node) => (
             <div class="atk-actions">
@@ -156,13 +156,13 @@ export function AtlasScreenDetail(props: {
             <h4>{language.t("orchestra.atlas.screens.dependencies")}</h4>
             <For
               each={dependencies().slice(0, 8)}
-              fallback={<p class="atv-note">{language.t("orchestra.atlas.screens.noDependencies")}</p>}
+              fallback={<p class="atv-note" role="status">{language.t("orchestra.atlas.screens.noDependencies")}</p>}
             >
               {(node) => (
                 <button type="button" onClick={() => props.onSelect(node.id)}>
                   <Icon name="code" />
                   <span>
-                    {node.title}
+                    <bdi>{node.title}</bdi>
                     <code dir="ltr" title={node.path}>{node.path}</code>
                   </span>
                   <Icon name="arrow" />

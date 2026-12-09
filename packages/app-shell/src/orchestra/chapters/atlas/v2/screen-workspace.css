@@ -673,3 +673,55 @@
     margin-block-start: 8px;
   }
 }
+
+.ats-binding-label {
+  flex-wrap: wrap;
+}
+.ats-binding-label > .wf-ic,
+.ats-shared button > .wf-ic,
+.ats-dependencies > button > .wf-ic {
+  flex: none;
+}
+.ats-shared button:dir(rtl) > .wf-ic,
+.ats-dependencies > button:dir(rtl) > .wf-ic:last-child {
+  transform: scaleX(-1);
+}
+.ats-section-chain ol {
+  padding-inline-start: 24px;
+}
+.ats-section-chain li {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--mx-line);
+}
+.ats-section-capture pre {
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+}
+.ats-section-gaps > p {
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+@container atlas-frame (max-width: 420px) {
+  .ats-section-code {
+    padding: 14px;
+  }
+  .ats-section-renderer,
+  .ats-section-adapter {
+    padding: 12px;
+  }
+  .ats-section-code .mx-btn,
+  .ats-evidence > .mx-btn {
+    inline-size: 100%;
+    justify-content: center;
+    min-block-size: 36px;
+    white-space: normal;
+  }
+  .ats-investigate .atk-actions > .mx-btn {
+    flex: 1 1 112px;
+    justify-content: center;
+    min-block-size: 36px;
+    white-space: normal;
+  }
+}

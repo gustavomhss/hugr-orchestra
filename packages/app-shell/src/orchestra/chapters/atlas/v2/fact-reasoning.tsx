@@ -23,7 +23,7 @@ export function AtlasFactReasoning(props: { id: string }) {
     return result?.state === "ok" ? result.text : undefined
   }
   return (
-    <section class="atk-fact-reasoning">
+    <section class="atk-fact-reasoning" aria-busy={reasoning.loading}>
       <h3>{language.t("orchestra.atlas.knowledge.reasoning")}</h3>
       <p class="atv-note">{language.t("orchestra.atlas.knowledge.reasoningNote")}</p>
       <Show when={reasoning.loading}>
@@ -41,9 +41,9 @@ export function AtlasFactReasoning(props: { id: string }) {
         <Show when={!reasoning.loading}>
           <Show
             when={text() !== undefined}
-            fallback={<p class="atv-muted">{language.t("orchestra.atlas.knowledge.reasoningMissing")}</p>}
+            fallback={<p class="atv-muted" role="status">{language.t("orchestra.atlas.knowledge.reasoningMissing")}</p>}
           >
-            <p class="atk-reasoning-text">{text()}</p>
+            <p class="atk-reasoning-text" dir="auto">{text()}</p>
           </Show>
         </Show>
       </Show>

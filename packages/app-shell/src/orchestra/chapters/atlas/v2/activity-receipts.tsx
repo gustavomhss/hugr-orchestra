@@ -18,14 +18,14 @@ export function AtlasOperationReceipts(props: {
 }) {
   const language = useLanguage()
   return (
-    <section class="atk-operation-receipts" aria-label={language.t("orchestra.atlas.knowledge.operationReceipts")}>
+    <section class="atk-operation-receipts" aria-busy={!!props.loading} aria-label={language.t("orchestra.atlas.knowledge.operationReceipts")}>
       <div class="atk-section-title">
         <h2>{language.t("orchestra.atlas.knowledge.operationReceipts")}</h2>
       </div>
       <Show
         when={props.available}
         fallback={
-          <div class="atk-notice">
+          <div class="atk-notice" role="status">
             <Icon name="info" />
             <span>{language.t("orchestra.atlas.knowledge.receiptsUnavailable")}</span>
           </div>
@@ -78,7 +78,7 @@ export function AtlasOperationReceipts(props: {
                       )}
                     </span>
                     <Show when={receipt.reason}>
-                      <p class="atk-event-reason">{receipt.reason}</p>
+                      <p class="atk-event-reason" dir="auto">{receipt.reason}</p>
                     </Show>
                   </div>
                   <Show when={receipt.state === "materialized" && !receipt.paths.length}>

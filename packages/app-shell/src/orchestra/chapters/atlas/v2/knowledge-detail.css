@@ -325,3 +325,46 @@
     flex-basis: 100%;
   }
 }
+
+.atk-change-refs > div {
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+  border-radius: var(--orchestra-radius-sm);
+  flex-wrap: wrap;
+}
+.atk-change-refs > div > code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.atk-change-refs > div > span {
+  flex: 1 1 160px;
+}
+.atk-diff pre:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.atk-fact-help[open] {
+  padding: 0 12px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.atk-provenance-list > div > .atk-state {
+  justify-self: start;
+}
+.atk-provenance-list > div > code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.atlas-v2 .atk-reasoning-text {
+  max-inline-size: 78ch;
+}
+@container atlas-v2 (max-width: 420px) {
+  .atk-related-facts > div > .mx-btn,
+  .atk-fact-reasoning .atk-error > .mx-btn {
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+  }
+}

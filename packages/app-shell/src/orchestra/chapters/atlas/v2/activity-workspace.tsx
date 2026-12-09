@@ -163,6 +163,8 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
               <input
                 type="search"
                 dir="ltr"
+                spellcheck={false}
+                autocomplete="off"
                 value={task() ?? ""}
                 placeholder={language.t("orchestra.atlas.knowledge.filterTask")}
                 aria-label={language.t("orchestra.atlas.knowledge.filterTask")}
@@ -176,6 +178,8 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
               <input
                 type="search"
                 dir="ltr"
+                spellcheck={false}
+                autocomplete="off"
                 value={session()}
                 placeholder={language.t("orchestra.atlas.knowledge.filterSession")}
                 aria-label={language.t("orchestra.atlas.knowledge.filterSession")}
@@ -206,7 +210,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
       </div>
       <Show when={props.error}>
         <div class="atk-error" role="alert">
-          <span>{props.error}</span>
+          <span dir="auto">{props.error}</span>
           <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={refresh} />
         </div>
       </Show>
@@ -243,7 +247,7 @@ export function AtlasActivityWorkspace(props: AtlasActivityWorkspaceProps) {
         <Show
           when={props.receiptsAvailable}
           fallback={
-            <div class="atk-notice">
+            <div class="atk-notice" role="status">
               <Icon name="info" />
               <span>{language.t("orchestra.atlas.knowledge.receiptsUnavailable")}</span>
             </div>

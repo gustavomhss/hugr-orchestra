@@ -529,3 +529,72 @@
     gap: 10px;
   }
 }
+
+/* Separate retained evidence from actions without changing recorded values. */
+.atk-event-copy .atk-event-evidence > summary:focus-visible,
+.atk-receipt-path summary:focus-visible,
+.atk-history-task:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.atk-event-copy summary > .wf-ic,
+.atk-history-task > .wf-ic,
+.atk-notice > .wf-ic {
+  flex: none;
+}
+.atk-history-task > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.atk-history-task:dir(rtl) > .wf-ic {
+  transform: scaleX(-1);
+}
+.atk-receipt-paths > .atk-receipt-path + .atk-receipt-path {
+  padding-block-start: var(--atk-inline-gap);
+  border-block-start: 1px solid var(--mx-line);
+}
+.atk-event-context > div + div {
+  padding-block-start: var(--atk-inline-gap);
+  border-block-start: 1px solid var(--mx-line);
+}
+.atk-event-evidence > .atw-source-data dd > code + code {
+  margin-block-start: 6px;
+}
+.atk-operation-values dd > code {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.atk-indexers > div > :last-child {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+@container atlas-v2 (max-width: 420px) {
+  .atk-activity-filter-fields > .atk-filter-row > button {
+    flex: 1 1 112px;
+    min-block-size: 36px;
+  }
+  .atk-event-actions > .atk-actions > .mx-btn,
+  .atk-collection-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+  }
+  .atk-operation-panel {
+    padding: 14px;
+  }
+  .atk-operation-actions > div > .mx-btn {
+    max-inline-size: 100%;
+    min-block-size: 36px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .atk-error > .mx-btn {
+    min-block-size: 36px;
+    max-inline-size: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atk-event { transition: none; }
+}

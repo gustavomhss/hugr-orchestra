@@ -58,7 +58,7 @@ export function AtlasNativeHistory(props: {
       <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.nativeHistoryNote")}</p>
       <Show when={history().memory.length}><RecordedContentNote /></Show>
       <Show when={!history().available || history().rejected}>
-        <p class="atk-notice">
+        <p class="atk-notice" role="status">
           <Icon name="warning" />
           <span>
             {language.t(
@@ -85,7 +85,7 @@ export function AtlasNativeHistory(props: {
           {(stream) => (
             <section class="atk-history-stream" data-memory-member={stream.member}>
               <div class="atk-section-title">
-                <h3>
+                <h3 dir="auto">
                   {stream.member === "orch"
                     ? language.t("orchestra.atlas.memory.projectLogbook")
                     : memberName(stream.member)}
@@ -117,7 +117,7 @@ export function AtlasNativeHistory(props: {
                           </div>
                           <Show
                             when={delivery}
-                            fallback={<p class="atk-event-summary">{record.text || language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
+                            fallback={<p class="atk-event-summary" dir="auto">{record.text || language.t("orchestra.atlas.knowledge.recordNoText")}</p>}
                           >
                             <dl class="atk-delivery-summary">
                               <For
@@ -136,7 +136,7 @@ export function AtlasNativeHistory(props: {
                                 }
                               >
                                 {([label, value]) => (
-                                  <div><dt>{language.t(label)}</dt><dd>{value}</dd></div>
+                                  <div><dt>{language.t(label)}</dt><dd dir="auto">{value}</dd></div>
                                 )}
                               </For>
                             </dl>
@@ -152,7 +152,7 @@ export function AtlasNativeHistory(props: {
                               <Show when={record.scope}>
                                 <div>
                                   <dt>{language.t("orchestra.atlas.activity.recordedScope")}</dt>
-                                  <dd><code>{record.scope}</code></dd>
+                                  <dd><code dir="ltr">{record.scope}</code></dd>
                                 </div>
                               </Show>
                               <Show when={memoryTaskId(record.entry)}>
@@ -165,7 +165,7 @@ export function AtlasNativeHistory(props: {
                                         class="atk-history-task"
                                         onClick={() => props.onOpenTask(stream.member, task(), record.eventId)}
                                       >
-                                        {task()}
+                                        <bdi dir="ltr">{task()}</bdi>
                                         <Icon name="arrow" />
                                       </button>
                                     </dd>
@@ -184,7 +184,7 @@ export function AtlasNativeHistory(props: {
                               <dd><code dir="ltr">{record.eventId}</code></dd>
                               <Show when={(delivery?.links ?? record.refs)?.length}>
                                 <dt>{language.t("orchestra.atlas.activity.recordReferences")}</dt>
-                                <dd><For each={delivery?.links ?? record.refs}>{(ref) => <code>{ref}</code>}</For></dd>
+                                <dd><For each={delivery?.links ?? record.refs}>{(ref) => <code dir="ltr">{ref}</code>}</For></dd>
                               </Show>
                             </dl>
                           </details>

@@ -407,3 +407,46 @@
   .atn-reading dd { margin-block-end: 8px; }
   .atn-step-controls { gap: 8px; }
 }
+
+.atn-guide > .wf-ic,
+.atn-step-nav > button > span {
+  flex: none;
+}
+.atn-guide:dir(rtl) > .wf-ic:last-child {
+  transform: scaleX(-1);
+}
+.atn-step-nav {
+  scroll-padding-inline: 8px;
+}
+.atn-step-nav > button {
+  scroll-margin-inline: 4px;
+}
+.atn-step-explanation {
+  white-space: pre-wrap;
+}
+.atn-reading[open] {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--mx-line);
+}
+@container atlas-narrative (max-width: 440px) {
+  .atn-guide {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .atn-guide > .atn-count {
+    flex-basis: 100%;
+  }
+  .atn-flow-header .atn-actions,
+  .atn-object-source .atn-actions {
+    inline-size: 100%;
+  }
+  .atn-flow-header .atn-actions > .mx-btn,
+  .atn-object-source .atn-actions > .mx-btn,
+  .atn-step-controls > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

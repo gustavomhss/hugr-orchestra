@@ -62,7 +62,7 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
         </button>
       </nav>
       <AtlasDiscoveryWorkspace {...props} active={props.active !== false && discovery()} />
-      <div hidden={discovery()}>
+      <div hidden={discovery()} aria-busy={health.loading}>
         <Show when={health.loading}>
           <p class="atk-notice" role="status">
             <Icon name="clock" />
@@ -101,19 +101,19 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
                 <dl class="atk-operation-values">
                   <div>
                     <dt>{language.t("orchestra.atlas.knowledge.actor")}</dt>
-                    <dd>{reading().actor || language.t("orchestra.atlas.workspace.unknown")}</dd>
+                    <dd dir="auto">{reading().actor || language.t("orchestra.atlas.workspace.unknown")}</dd>
                   </div>
                   <div>
                     <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
                     <dd>
-                      <code>{props.model.R.head || "—"}</code>
+                      <code dir="ltr">{props.model.R.head || "—"}</code>
                     </dd>
                   </div>
                 </dl>
                 <Show when={reading().readRefusal || reading().readAdvisory}>
                   <p class="atk-notice">
                     <Icon name="info" />
-                    {reading().readRefusal || reading().readAdvisory}
+                    <bdi>{reading().readRefusal || reading().readAdvisory}</bdi>
                   </p>
                 </Show>
               </section>
@@ -152,7 +152,7 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
                         <Icon name="chev" />
                       </summary>
                       <For each={[...reading().cas.missing, ...reading().cas.unreadable, ...reading().cas.corrupt]}>
-                        {(path) => <code>{path}</code>}
+                        {(path) => <code dir="ltr">{path}</code>}
                       </For>
                     </details>
                   </Show>
@@ -196,19 +196,19 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
                   </span>
                 </div>
                 <Show when={reading().index.scip.kind === "unreadable"}>
-                  <p class="atk-notice">{language.t("orchestra.atlas.knowledge.indexUnreadable")}</p>
+                  <p class="atk-notice" role="status">{language.t("orchestra.atlas.knowledge.indexUnreadable")}</p>
                 </Show>
                 <div class="atk-indexers">
                   <For
                     each={reading().index.configured}
-                    fallback={<p class="atk-inline-empty">{language.t("orchestra.atlas.knowledge.noIndexer")}</p>}
+                    fallback={<p class="atk-inline-empty" role="status">{language.t("orchestra.atlas.knowledge.noIndexer")}</p>}
                   >
                     {(entry) => (
                       <div>
                         <Icon name="code" />
-                        <strong>{entry.plan.lang}</strong>
+                        <strong dir="ltr">{entry.plan.lang}</strong>
                         <span>
-                          {entry.plan.tool} {entry.plan.version}
+                          <bdi dir="ltr">{entry.plan.tool} {entry.plan.version}</bdi>
                         </span>
                         <span>{language.t("orchestra.atlas.knowledge.fileCount", { count: entry.files })}</span>
                       </div>
@@ -218,7 +218,7 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
                     {(entry) => (
                       <div class="atk-index-hole">
                         <Icon name="warning" />
-                        <strong>{entry.plan.lang}</strong>
+                        <strong dir="ltr">{entry.plan.lang}</strong>
                         <span>{language.t("orchestra.atlas.overview.health.index.noIndexer")}</span>
                         <span>{language.t("orchestra.atlas.knowledge.fileCount", { count: entry.files })}</span>
                       </div>
