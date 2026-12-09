@@ -1,0 +1,631 @@
+{
+  "schema": "genesis-platform200-impact-worklist/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "source_artifact_id": 16217123512,
+  "source_manifest_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+  "method": "Join original review-inventory source_refs by exact path to reconciled Platform200 IDs. Includes only references in the archived inventory, not transitive dependencies.",
+  "affected_documents": 22,
+  "affected_document_source_edges": 150,
+  "successors": [
+    {
+      "id": "P150",
+      "historical_path": "packages/script/test/resource-paths.test.ts",
+      "proposed_path": "apps/desktop/scripts/resource-paths.test.ts",
+      "git_blob": "ff823ff548259531c708a2c3737eec4890b88023",
+      "evidence": "Complete old/new connector text equality after replacing the relative import; not new test execution or fresh runtime binding."
+    }
+  ],
+  "documents": [
+    {
+      "key": "s2.l1.app-session",
+      "historical_body_sha256": "67a2787d0813738c8930a23253c9d185933cc228e997d530056cd4fa98b0b16e",
+      "affected_source_ids": [
+        "P177",
+        "P187"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P177",
+        "P187"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "historical_body_sha256": "fefce66dcc6d6df262369be203b0b3d780a47c7f299a3a83100c16afe168b7da",
+      "affected_source_ids": [
+        "P197"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P197"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:manifest",
+      "historical_body_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+      "affected_source_ids": [
+        "P013",
+        "P016",
+        "P017",
+        "P018",
+        "P019",
+        "P022",
+        "P023",
+        "P025",
+        "P028",
+        "P030",
+        "P031",
+        "P033",
+        "P034",
+        "P035",
+        "P036",
+        "P037",
+        "P038",
+        "P039",
+        "P041",
+        "P042",
+        "P046",
+        "P058",
+        "P065",
+        "P067",
+        "P070",
+        "P072",
+        "P092",
+        "P093",
+        "P098",
+        "P099",
+        "P100",
+        "P101",
+        "P102",
+        "P103",
+        "P105",
+        "P107",
+        "P110",
+        "P112",
+        "P116",
+        "P127",
+        "P137",
+        "P138",
+        "P142",
+        "P144",
+        "P149",
+        "P150",
+        "P151",
+        "P168",
+        "P173",
+        "P174",
+        "P175",
+        "P177",
+        "P178",
+        "P179",
+        "P182",
+        "P183",
+        "P186",
+        "P187",
+        "P188",
+        "P190",
+        "P193",
+        "P194",
+        "P195",
+        "P197",
+        "P200"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P013",
+        "P016",
+        "P017",
+        "P018",
+        "P019",
+        "P022",
+        "P023",
+        "P025",
+        "P028",
+        "P030",
+        "P031",
+        "P033",
+        "P034",
+        "P035",
+        "P036",
+        "P037",
+        "P038",
+        "P039",
+        "P041",
+        "P042",
+        "P046",
+        "P058",
+        "P065",
+        "P067",
+        "P070",
+        "P072",
+        "P092",
+        "P093",
+        "P098",
+        "P099",
+        "P100",
+        "P101",
+        "P102",
+        "P103",
+        "P105",
+        "P107",
+        "P110",
+        "P112",
+        "P116",
+        "P127",
+        "P137",
+        "P138",
+        "P142",
+        "P144",
+        "P149",
+        "P150",
+        "P151",
+        "P168",
+        "P173",
+        "P174",
+        "P175",
+        "P177",
+        "P178",
+        "P179",
+        "P182",
+        "P183",
+        "P186",
+        "P187",
+        "P188",
+        "P190",
+        "P193",
+        "P194",
+        "P195",
+        "P197",
+        "P200"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:a-01",
+      "historical_body_sha256": "9ba73c99cdc6c0c05e5cac895320a463d9468b7e4d778ef81486dfd8b83f656e",
+      "affected_source_ids": [
+        "P016",
+        "P017",
+        "P018",
+        "P019",
+        "P023",
+        "P042"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P016",
+        "P017",
+        "P018",
+        "P019",
+        "P023",
+        "P042"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:a-02",
+      "historical_body_sha256": "49417c5c197630418170ec3bf46d3e39aac2d6104ba1b9f5a756c7038cab179b",
+      "affected_source_ids": [
+        "P019",
+        "P022",
+        "P030",
+        "P031",
+        "P033",
+        "P034",
+        "P035",
+        "P038",
+        "P041"
+      ],
+      "focused_correction_source_ids": [
+        "P033"
+      ],
+      "remaining_source_ids": [
+        "P019",
+        "P022",
+        "P030",
+        "P031",
+        "P034",
+        "P035",
+        "P038",
+        "P041"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:a-03",
+      "historical_body_sha256": "690a9b65eae04a4cba640384e5c699c0654472c057f854622feb7148168d42aa",
+      "affected_source_ids": [
+        "P019",
+        "P025",
+        "P028",
+        "P036",
+        "P037",
+        "P039"
+      ],
+      "focused_correction_source_ids": [
+        "P037"
+      ],
+      "remaining_source_ids": [
+        "P019",
+        "P025",
+        "P028",
+        "P036",
+        "P039"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:a-04",
+      "historical_body_sha256": "ce0b80571ed5985df188996f604dfb5fe8cea91e128fe1c6fa9257fc0f8c271d",
+      "affected_source_ids": [
+        "P025",
+        "P028",
+        "P036",
+        "P105",
+        "P110",
+        "P112",
+        "P127"
+      ],
+      "focused_correction_source_ids": [
+        "P110",
+        "P112",
+        "P127"
+      ],
+      "remaining_source_ids": [
+        "P025",
+        "P028",
+        "P036",
+        "P105"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:a-05",
+      "historical_body_sha256": "09a1ad18a45f4c4d23f7c03d05839cd48860f98370af6e6624fd2ec0df771993",
+      "affected_source_ids": [
+        "P110",
+        "P112",
+        "P127"
+      ],
+      "focused_correction_source_ids": [
+        "P110",
+        "P112",
+        "P127"
+      ],
+      "remaining_source_ids": [],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:a-06",
+      "historical_body_sha256": "da137d618577bc50764ce6a168bf9c05ae03f5bfbcd3836b90acaa3d3db1f079",
+      "affected_source_ids": [
+        "P116"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P116"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-01",
+      "historical_body_sha256": "5764f08a06d60c22db605de956a09afab1786af86e126d81be4fc81496d7f1a5",
+      "affected_source_ids": [
+        "P072",
+        "P137"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P072",
+        "P137"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-02",
+      "historical_body_sha256": "f37a19f2ad44d31ac325a9d61cb0b383564bf743f3d530b5b30661dc5d2f076f",
+      "affected_source_ids": [
+        "P144",
+        "P177",
+        "P178",
+        "P183",
+        "P187",
+        "P188"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P144",
+        "P177",
+        "P178",
+        "P183",
+        "P187",
+        "P188"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-03",
+      "historical_body_sha256": "da129131222a1f111877c1c9eedc8ce130c9373d4f5251b4075f8d35281005d4",
+      "affected_source_ids": [
+        "P138",
+        "P174",
+        "P175",
+        "P183",
+        "P186",
+        "P188",
+        "P190",
+        "P193",
+        "P195"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P138",
+        "P174",
+        "P175",
+        "P183",
+        "P186",
+        "P188",
+        "P190",
+        "P193",
+        "P195"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-04",
+      "historical_body_sha256": "3ff6b3065e3e73a7500ecd60781ac8bee401dcd898c106183d7a596f6faf1429",
+      "affected_source_ids": [
+        "P149",
+        "P174",
+        "P182",
+        "P193",
+        "P194"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P149",
+        "P174",
+        "P182",
+        "P193",
+        "P194"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-05",
+      "historical_body_sha256": "b64091ecd3f1a90507a46ebb3d6597d6a7f88695ca42ea8b69b3f171cc9b1246",
+      "affected_source_ids": [
+        "P142",
+        "P150",
+        "P151",
+        "P179",
+        "P197"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P142",
+        "P150",
+        "P151",
+        "P179",
+        "P197"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-06",
+      "historical_body_sha256": "08b1000e5f8222e36200858ebc42d7217c07f0e0c38423af4ff4c96ede0a2311",
+      "affected_source_ids": [
+        "P072"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P072"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:b-07",
+      "historical_body_sha256": "5737f501719e35a5cf4149c5fbdd41cd9e547fd3c7a6feaaedb678960d0392da",
+      "affected_source_ids": [
+        "P072",
+        "P137",
+        "P168"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P072",
+        "P137",
+        "P168"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:c-02",
+      "historical_body_sha256": "655e1baa50f43e5ede9a134f4107f39eab8e72fadacee30e2aa3ad1037513bc7",
+      "affected_source_ids": [
+        "P013",
+        "P046",
+        "P058",
+        "P200"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P013",
+        "P046",
+        "P058",
+        "P200"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:c-03",
+      "historical_body_sha256": "ba2d13b34111d4b32922c3177e80032c9d39e274d19634015a7e4455b1cfdd30",
+      "affected_source_ids": [
+        "P065",
+        "P067",
+        "P070",
+        "P107",
+        "P173"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P065",
+        "P067",
+        "P070",
+        "P107",
+        "P173"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:c-04",
+      "historical_body_sha256": "87458bdd131efcec6e3f0fdc2d7bc7fdeafb00aa9222abd305f5f5049efbebc8",
+      "affected_source_ids": [
+        "P093",
+        "P098",
+        "P099",
+        "P100",
+        "P101",
+        "P102",
+        "P103"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P093",
+        "P098",
+        "P099",
+        "P100",
+        "P101",
+        "P102",
+        "P103"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "platform200:c-05",
+      "historical_body_sha256": "3595ff75ad69dc68897e40852d68b7eee70422f847818f32235a1042bbe2ecf2",
+      "affected_source_ids": [
+        "P092"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P092"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "s5.operational.l3-cli-omni-impact",
+      "historical_body_sha256": "1d8bb51f188ddac0fdd30d7d49a0b7bcbaff928bb25465fb68b36d57779c0b99",
+      "affected_source_ids": [
+        "P197"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P197"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    },
+    {
+      "key": "s5.operational.l4-cli-omni-maintenance",
+      "historical_body_sha256": "5071db87df2074526d774edbb47442c32d83e6437beb0defc3f46326f3020e5e",
+      "affected_source_ids": [
+        "P197"
+      ],
+      "focused_correction_source_ids": [],
+      "remaining_source_ids": [
+        "P197"
+      ],
+      "review_state": "PENDING_FRESH_REVIEW",
+      "J1": "PENDING",
+      "J2": "PENDING",
+      "binding": "PENDING",
+      "publication": "NOT_AUTHORIZED"
+    }
+  ]
+}
