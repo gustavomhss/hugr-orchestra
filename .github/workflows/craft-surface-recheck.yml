@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  directory:
+  palette:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -16,43 +16,22 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 44a8b9242167374e96d43b79dbdd5d57d35accf0
+          ref: 7142c77b73e1a22cad5f2350c998a4fe3d2e6a41
           fetch-depth: 0
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 44a8b9242167374e96d43b79dbdd5d57d35accf0
+      - run: test "$(git rev-parse HEAD)" = 7142c77b73e1a22cad5f2350c998a4fe3d2e6a41
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/ripgrep
       - name: Install Chromium and dependencies
         working-directory: packages/app-shell
         run: bunx playwright install --with-deps chromium
-      - name: Desktop directory picker regression
+      - name: Recheck palette journeys
         working-directory: packages/app-shell
-        run: bunx playwright test --config e2e/regression/directory-recovery.config.ts --retries 0
+        run: bun run test:e2e:local e2e/orchestra/command-palette-craft.spec.ts --retries 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: directory-recheck
-          path: packages/app-shell/e2e/test-results/directory-recovery
+          name: palette-recheck
+          path: packages/app-shell/e2e/test-results
           if-no-files-found: warn
           retention-days: 3
-  contracts:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          ref: 44a8b9242167374e96d43b79dbdd5d57d35accf0
-          fetch-depth: 0
-          persist-credentials: false
-      - run: test "$(git rev-parse HEAD)" = 44a8b9242167374e96d43b79dbdd5d57d35accf0
-      - uses: ./.github/actions/setup-bun
-      - run: bun run check:guards --base origin/dev
-      - name: App and E2E typecheck
-        working-directory: packages/app-shell
-        run: bun run typecheck
-      - name: Canonical palettes
-        working-directory: packages/app-shell
-        run: |
-          bun run script/orchestra-palettes.ts
-          git diff --exit-code -- src/orchestra/palette/generated
-          bun test src/orchestra/palette/palette.test.ts
