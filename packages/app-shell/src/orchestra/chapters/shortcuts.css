@@ -110,3 +110,28 @@ body:has(.shortcuts-dialog) [data-component="dialog-overlay"] {
   background: var(--mx-backdrop);
   backdrop-filter: var(--orchestra-scrim-filter);
 }
+
+.shortcuts-dialog input[name="binding"] {
+  font-family: var(--mx-mono);
+  font-variant-numeric: tabular-nums;
+}
+.shortcuts-dialog input[name="binding"]:focus-visible {
+  outline-offset: 2px;
+}
+@container shortcut-inventory (max-width: 260px) {
+  .shortcuts-table [data-shortcut-id].mx-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shortcuts-table [data-shortcut-id].mx-row > .mx-btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .shortcuts-dialog .mx-dialog-foot > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+}
