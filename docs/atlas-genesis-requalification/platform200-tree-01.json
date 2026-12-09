@@ -1,0 +1,570 @@
+{
+  "schema": "genesis-platform200-current-tree-shard/v1",
+  "baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_manifest_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+  "scope": "Assigned paths only; Git metadata, not byte recapture or semantic approval",
+  "entries": [
+    {
+      "path": ".claude/skills/orchestra-design-system/SKILL.md",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "ee1c5f77b226bf9af98322a112975267a758e201",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3411
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/SKILL.md",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "ccbed690b5a7177d6b548b13c709e6d3a4c9e6c5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8015
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/aa.ts",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "3580e97e8cd6ad528482b7ccfa053f2f221f0cd5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 749
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/bands.js",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "ca8b60241eccde95d375c0fd7f09c00bc78bda74",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1258
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/cdp.ts",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "fecb87bff555d4f460cba6c946e4dd721cb15c87",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1404
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/fix-aa.ts",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "4fea7a4093f3594f1aaf0349771a857ae36d58db",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1365
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/inject.ts",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "4703c5690d7b065ec7286866ee0560e73ac017b7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 466
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/lits.py",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "f6f3a0ca102f59b22fc069eed7ce084ee0327b9c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 557
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/motion.py",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "da0d669965aef4b6a5c04dd7a609f805bb536b65",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1373
+      }
+    },
+    {
+      "path": ".claude/skills/orchestra-visual-qa/scripts/sheet.py",
+      "tree": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "current": {
+        "sha": "8f94370e554d70236c4bdd40ffe947f746c480d2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 262
+      }
+    },
+    {
+      "path": ".github/TEAM_MEMBERS",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "5268ff59ddc8b11a0c61f9041ebbec959298c7d4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 211
+      }
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "27e4fba42bf1864ece8b13de0156cfcbbfd94697",
+        "mode": "100644",
+        "type": "blob",
+        "size": 508
+      }
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "393bf90518e9c82e8ffccededc3b823b7a90500f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 846
+      }
+    },
+    {
+      "path": ".github/actions/apple-signing/action.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "7578e1f849972d689229c1563d4a5402494e24a6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2948
+      }
+    },
+    {
+      "path": ".github/actions/omni-binaries/action.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "40bf3cbeb3db9b08d42eb5c0d7a209539ee5c234",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4849
+      }
+    },
+    {
+      "path": ".github/actions/previous-pass/action.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "4c452af68251be4322ec9012fa9132af7fe27930",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3073
+      }
+    },
+    {
+      "path": ".github/actions/ripgrep/action.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "4f175d6f305a699fe3ad43382e31f88f328d1643",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5600
+      }
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "d836dfa353bd1155667d18a4cf7fe60b2f19e675",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8850
+      }
+    },
+    {
+      "path": ".github/workflows/artifact-native.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "52a992f10d41f6255669e74d72ce2f85dbbab268",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5499
+      }
+    },
+    {
+      "path": ".github/workflows/cache-warm.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "1a6d74d4405bf1c975c69f73303ece60a6d7e268",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4454
+      }
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "d8c1a08d61ccaea0c46416cea1e2acf6018c7fa3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 823
+      }
+    },
+    {
+      "path": ".github/workflows/distribution-bundle.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "36ef61283126b3365122466b16f3e53be634cfa5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 15540
+      }
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "32f6a5a5e1707b670ed599f5d6ef383685ea4bf6",
+        "mode": "100644",
+        "type": "blob",
+        "size": 9409
+      }
+    },
+    {
+      "path": ".github/workflows/nix-distribution.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "f46f9c6db20067a495eff609e2c544ceb5efe401",
+        "mode": "100644",
+        "type": "blob",
+        "size": 11138
+      }
+    },
+    {
+      "path": ".github/workflows/nix-eval.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "6217a77cf7df8151e7a58ce0793352bffb030d92",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2581
+      }
+    },
+    {
+      "path": ".github/workflows/omni-artifacts-proof.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "2d6a1d943df3537fc76597338b16e812ac7ba89f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 384
+      }
+    },
+    {
+      "path": ".github/workflows/omni-artifacts.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "18a8ca1985d402490fdb1e0f0a09589dffc13e9b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 13676
+      }
+    },
+    {
+      "path": ".github/workflows/omni-cli-smoke.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "221380026c308013d0100007b330af7d6f52fd95",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8268
+      }
+    },
+    {
+      "path": ".github/workflows/omni-delivery-campaign.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3557
+      }
+    },
+    {
+      "path": ".github/workflows/omni-desktop-smoke.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "fb6dbbca68f52b918cb70b51397e021ee650aa8d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 26444
+      }
+    },
+    {
+      "path": ".github/workflows/omni-mirror.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "a5f49902f668f8722b56b695687bfcc6eba34e78",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3242
+      }
+    },
+    {
+      "path": ".github/workflows/omni.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "ff7eff3b088b8f3b2f962ad312744484e6600fba",
+        "mode": "100644",
+        "type": "blob",
+        "size": 14307
+      }
+    },
+    {
+      "path": ".github/workflows/release-cli.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+        "mode": "100644",
+        "type": "blob",
+        "size": 16396
+      }
+    },
+    {
+      "path": ".github/workflows/release-desktop.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "2e3e57e55b48ec8d876f548384d8854f3e45336a",
+        "mode": "100644",
+        "type": "blob",
+        "size": 28426
+      }
+    },
+    {
+      "path": ".github/workflows/runtime-products.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "addecfa96a6fea01ed9cf85cab4007ca546e66d2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 12950
+      }
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "ee11c5cada267630482741772f89f3dde8be85de",
+        "mode": "100644",
+        "type": "blob",
+        "size": 49593
+      }
+    },
+    {
+      "path": ".github/workflows/toolkit-arm.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "4d77478cdf64a738d302ff53fc77d3223dcad1b5",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8778
+      }
+    },
+    {
+      "path": ".github/workflows/tree-sitter-artifacts.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "3740eb2ac709c4905fc76b1063907a05ac33e389",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3340
+      }
+    },
+    {
+      "path": ".github/workflows/typecheck.yml",
+      "tree": "b104925b6ae31fa3def57819c77e0ccb7af2b122",
+      "current": {
+        "sha": "3659bb5cffb928341ad392359202440746643bbf",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2542
+      }
+    },
+    {
+      "path": ".orchestra/.gitignore",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "c072cfe070993e55dccceb038cae99aabe8cbf3b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 82
+      }
+    },
+    {
+      "path": ".orchestra/ci.json",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "4f2906d2c07bc45d83e24a35674ffdab7f3fb0f2",
+        "mode": "100644",
+        "type": "blob",
+        "size": 759
+      }
+    },
+    {
+      "path": ".orchestra/command/ai-deps.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "5a50c22749c387a3d2d43e4d7134b15cdbe3cc98",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1029
+      }
+    },
+    {
+      "path": ".orchestra/command/commit.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "5fb08dfbe6f34a7c43db5c6d241f018644a967be",
+        "mode": "100644",
+        "type": "blob",
+        "size": 547
+      }
+    },
+    {
+      "path": ".orchestra/command/learn.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "fe4965a5887e0e1c175f0b3d5961f343353eb9e4",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1628
+      }
+    },
+    {
+      "path": ".orchestra/command/rmslop.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "02c9fc0844a7010572352e6f29efa97a965c6ee0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 576
+      }
+    },
+    {
+      "path": ".orchestra/command/spellcheck.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "0abf23c4fd090d5350a65b2ffe406b3e5e4b3a80",
+        "mode": "100644",
+        "type": "blob",
+        "size": 204
+      }
+    },
+    {
+      "path": ".orchestra/command/translate.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "64df08d6c1049ae6eb255a9935f333ef5a8ce71b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 773
+      }
+    },
+    {
+      "path": ".orchestra/env.d.ts",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "f2b13a934c43620d93061017edf65f12122dc0a0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 76
+      }
+    },
+    {
+      "path": ".orchestra/orchestra.jsonc",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "9421004e51e5b007a7d291fa24ed94c14e1f156d",
+        "mode": "100644",
+        "type": "blob",
+        "size": 469
+      }
+    },
+    {
+      "path": ".orchestra/plugins/smoke-theme.json",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "dfe73305d2d8cfaaec14691c5fc0471d0a3a67ec",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4278
+      }
+    },
+    {
+      "path": ".orchestra/plugins/tui-smoke.tsx",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "d45fc50b3db8dc8e67218c269eb6c44f16c6a429",
+        "mode": "100644",
+        "type": "blob",
+        "size": 31255
+      }
+    },
+    {
+      "path": ".orchestra/skills/vcs-maintenance/SKILL.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "1031f1840484ee904c286b426050aee67bb57350",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2267
+      }
+    },
+    {
+      "path": ".orchestra/skills/windows-test-portability/SKILL.md",
+      "tree": "47a91fcb89908d10472cef7859e0420822228c1e",
+      "current": {
+        "sha": "292932ef192404c5125af8fc5e260bb68e710465",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8441
+      }
+    },
+    {
+      "path": ".vscode/launch.example.json",
+      "tree": "a23e0817e01d9c3d8f54220e41685bd81ce20367",
+      "current": {
+        "sha": "744ce92aabfdafa29799f26f0a247b754cad1ad8",
+        "mode": "100644",
+        "type": "blob",
+        "size": 184
+      }
+    },
+    {
+      "path": ".vscode/settings.example.json",
+      "tree": "a23e0817e01d9c3d8f54220e41685bd81ce20367",
+      "current": {
+        "sha": "05bbf7fe11c12f09097dd23a4cafbf70ff56c183",
+        "mode": "100644",
+        "type": "blob",
+        "size": 53
+      }
+    },
+    {
+      "path": ".zed/settings.json",
+      "tree": "4e70a233bdfd8abac9d81d421ccdce58e409c882",
+      "current": {
+        "sha": "a3a5e1e2b219b4e8389b1d0f43ba3d3aba55c6e3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 169
+      }
+    }
+  ],
+  "J1": "PENDING",
+  "J2": "PENDING"
+}
