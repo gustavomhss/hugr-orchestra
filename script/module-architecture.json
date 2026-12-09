@@ -180,6 +180,14 @@
       "exportsPolicy": "demanded",
       "sourceWildcards": {"./*": "./src/*.ts"}
     },
+    "engine-gemini": {
+      "layer": "product",
+      "status": "canonical",
+      "owner": "Gemini engine maintainer",
+      "summary": "Gemini external harness adapter: ACP session transport and qualification; not registered for production.",
+      "exportsPolicy": "demanded",
+      "sourceWildcards": { "./*": "./src/*.ts" }
+    },
     "engine-claude-code": {
       "layer": "product",
       "status": "canonical",

@@ -239,6 +239,19 @@
         "typescript": "catalog:",
       },
     },
+    "modules/engine-adapters/gemini": {
+      "name": "@orchestra/engine-gemini",
+      "version": "0.0.0",
+      "dependencies": {
+        "@agentclientprotocol/sdk": "0.21.0",
+      },
+      "devDependencies": {
+        "@tsconfig/bun": "catalog:",
+        "@types/bun": "catalog:",
+        "@typescript/native-preview": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "modules/janitor": {
       "name": "@orchestra/janitor",
       "version": "0.0.0",
@@ -1573,6 +1586,8 @@
     "@orchestra/effect-sqlite-node": ["@orchestra/effect-sqlite-node@workspace:packages/effect-sqlite-node"],
 
     "@orchestra/engine-claude-code": ["@orchestra/engine-claude-code@workspace:modules/engine-adapters/claude-code"],
+
+    "@orchestra/engine-gemini": ["@orchestra/engine-gemini@workspace:modules/engine-adapters/gemini"],
 
     "@orchestra/http-recorder": ["@orchestra/http-recorder@workspace:tooling/http-recorder"],
 

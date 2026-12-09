@@ -42,6 +42,13 @@ The existing Claude design is preserved in [the Claude meta-harness specificatio
 
 ## Gemini candidate (not enabled)
 
+Prefer the official standalone CLI's ACP endpoint (`agy acp`) over plain print-mode streaming for session control, typed permission requests and explicit resume. This is a subprocess protocol, not an IDE integration. The `engine-gemini` module owns the first transport qualification with the existing ACP SDK. Its client refuses all permission requests, advertises no filesystem or terminal capabilities and is not registered in the product.
+
+Vendor documentation states that command-hook execution failures may be ignored. A hook alone is therefore not an enforcement boundary. Before production use, demonstrate fail-closed tool admission independently of hook health and verify that project/global permissions cannot open a path around Orchestra. Do not expose an enabled engine merely because the protocol supports permission prompts.
+
+Additional official references: https://antigravity.google/docs/cli/acp/ ; https://antigravity.google/docs/ide/extensions/acp/ ; https://antigravity.google/docs/build-plugins/ .
+
+
 Google's consumer Gemini CLI sign-in access was discontinued on 2026-06-18. Google's current standalone Antigravity CLI (`agy`) is a terminal runtime, not an IDE dependency. Its official headless protocol documents cached login, NDJSON events and explicit conversation resume. Its documented streaming stdin accepts user text but not control requests; the separate SDK documents API/enterprise/offline authentication, not consumer subscription access. Do not claim full parity until the CLI's hook/permission integration and account mode are qualified.
 
 Sources (checked 2026-12-09):
