@@ -275,7 +275,7 @@ export function ProviderList(props: {
                       <ProviderBrand id={card.base} />
                     </span>
                     <h3>
-                      <bdi>{card.name}</bdi>
+                      <bdi title={card.name}>{card.name}</bdi>
                     </h3>
                   </div>
                   <p>{note(card)}</p>
@@ -320,7 +320,7 @@ export function ProviderList(props: {
               each={popular()}
               fallback={
                 <div class="mx-row">
-                  <small>{language.t("orchestra.providers.popular.empty")}</small>
+                  <small role="status">{language.t("orchestra.providers.popular.empty")}</small>
                 </div>
               }
             >
@@ -328,8 +328,8 @@ export function ProviderList(props: {
                 <div class="mx-row" data-provider-id={entry.id}>
                   <ProviderBrand id={entry.id} />
                   <div class="mx-grow">
-                    <strong><bdi>{entry.name}</bdi></strong>
-                    <Show when={noteText(entry.id)}>{(text) => <small>{text()}</small>}</Show>
+                    <strong><bdi title={entry.name}>{entry.name}</bdi></strong>
+                    <Show when={noteText(entry.id)}>{(text) => <small dir="auto">{text()}</small>}</Show>
                   </div>
                   <button type="button" class="mx-btn" onClick={() => connect(entry.id)}>
                     {language.t("common.connect")}
