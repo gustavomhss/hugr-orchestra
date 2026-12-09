@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: WP00 baseline and code-first inventory complete; WP01 contract design and adversarial review next. Approved direction: one universal plugin implementation, thin provider adapters, no provider IDE. This plan supersedes the earlier adapter-first sequence, not the existing runtime invariants.
+Status: WP00 complete; WP01 v1 contract candidate and adversarial design review drafted, tracked-consumer CI inventory pending. Approved direction: one universal plugin implementation, thin provider adapters, no provider IDE. This plan supersedes the earlier adapter-first sequence, not the existing runtime invariants.
 
 ## 1. Frozen baseline
 
@@ -25,7 +25,7 @@ Counts are separate runs at their recorded revisions, not an additive count of u
 
 ## 2. Ownership inventory
 
-The baseline source directories contain 14 Claude implementation files, two Gemini implementation files, and 17 V2 runner implementation files. The Claude host alone is 727 lines (44,044 bytes). The following inventory covers the adapter source tree and the directly identified integration seams. Complete repository-wide call-site discovery is still a required WP01 check; code-search results alone are not evidence of absence.
+The baseline source directories contain 14 Claude implementation files, two Gemini implementation files, and 17 V2 runner implementation files. The Claude host alone is 727 lines (44,044 bytes). The following inventory covers the adapter source tree and the directly identified integration seams. Repository-wide call-site discovery is running in a temporary Linux CI snapshot; see [WP01 review](review-wp01.md). Code-search results alone are not evidence of absence.
 
 ### Core services: keep authoritative
 
