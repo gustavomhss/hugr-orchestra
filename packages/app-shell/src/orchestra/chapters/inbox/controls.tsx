@@ -313,6 +313,7 @@ export function InboxConnections(props: {
                     <span>{t("orchestra.inbox.email")}</span>
                     <input
                       type="email"
+                      dir="ltr"
                       required
                       disabled={store.busy}
                       value={store.email}
@@ -332,6 +333,7 @@ export function InboxConnections(props: {
                   </span>
                   <input
                     type="password"
+                    dir="ltr"
                     required
                     disabled={store.busy}
                     value={store.token}
@@ -343,6 +345,7 @@ export function InboxConnections(props: {
                     <span>{t(store.source === "gitlab" ? "orchestra.inbox.gitlabSite" : "orchestra.inbox.site")}</span>
                     <input
                       type="url"
+                      dir="ltr"
                       required={store.source === "jira"}
                       disabled={store.busy}
                       value={store.site}
