@@ -361,3 +361,31 @@
     min-inline-size: min(150px, 100%);
   }
 }
+
+.atn-import textarea[spellcheck="false"] {
+  font-family: var(--mx-mono);
+  font-size: var(--atv-control);
+  line-height: 1.65;
+  max-block-size: min(52dvh, 480px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.atp-elements > button:dir(rtl) > .wf-ic {
+  transform: rotate(90deg);
+}
+.atp-mapping-origin[open] {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--mx-line);
+}
+@container atlas-frame (max-width: 420px) {
+  .atp-associate > .mx-btn,
+  .atp-mapping .atk-actions > .mx-btn {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .atp-elements > button {
+    flex-basis: min(220px, 85%);
+  }
+}
