@@ -16,7 +16,7 @@ You describe the task to Maestro. Maestro plans it, hands each piece to a specia
   <img src="docs/images/readme/flow-light.png" alt="You talk to Maestro, which sends questions to the research seat, plans to the product and architecture seat, briefs to the backend seat and cold reviews to the code review seat; the backend seat's pull request and evidence go to the project board and merge queue, which moves cards from Intake through Building, Review, Queued and Bundle to Shipped.">
 </picture>
 
-Early release, builds not code signed yet. [Maturity and limits](docs/guides/limits.md) says what is not built.
+Early release. Desktop macOS 0.3.9 builds are signed and notarized; Windows installers are unsigned. [Maturity and limits](docs/guides/limits.md) says what is not built.
 
 ## Why Orchestra
 
@@ -58,7 +58,7 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 
 | Part | What it does | Read more |
 | --- | --- | --- |
-| Agents | Maestro plus product and architecture, backend, research and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
+| Agents | Maestro plus product and architecture, backend, research, code review and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
 | Workflows and Relay | Procedures you write once; each step opens only after its checks pass, and every outcome is ledgered | [Workflows and Relay](docs/guides/relay.md), [running workflows](docs/guides/workflows.md) |
 | Coordination | Project board, checks and merge queue, Guardrails | [Coordination](docs/guides/coordination.md), [merge queue](docs/guides/merge-queue.md) |
 | Context | Continuity (early summaries, masking, recall) and Lean (shorter tool output) | [Context](docs/guides/context.md) |
@@ -72,8 +72,8 @@ When something fails: [desktop startup](docs/guides/desktop-startup.md), [app er
 
 ## Limits today
 
-- Five seats (frontend, code review, security review, documentation, process audit) have a prompt but no skill tree yet.
-- Builds are unsigned: the system asks before the first launch, and unsigned macOS builds do not update in place.
+- Four specialist seats (frontend, security review, documentation and process audit) have definitions and prompts but are not staffed. The code review seat (`lucy`) is staffed and has a packaged skill tree.
+- Windows installers are unsigned. Desktop macOS 0.3.9 is signed and notarized on both architectures; upgrading from an older unsigned macOS build requires a manual installation of the first signed release.
 - Workflows are linear, and steps that wait for a human cannot run yet.
 
 The full list is in [Maturity and limits](docs/guides/limits.md).
@@ -89,15 +89,15 @@ npm install -g @humanguardrail/cli
 Upgrade the command line with `orchestra upgrade`. The desktop app updates in place on Windows, AppImage and signed macOS builds; elsewhere it links to the new release.
 
 <details>
-<summary>Desktop files and the first launch of an unsigned build</summary>
+<summary>Desktop files, signing and first launch</summary>
 
 | System | File | First launch |
 | --- | --- | --- |
-| macOS | `orchestra-desktop-mac-arm64.dmg` (Apple silicon), `orchestra-desktop-mac-x64.dmg` (Intel) | System Settings › Privacy & Security › Open Anyway. It can take up to a minute while the system checks the app. |
-| Windows | `orchestra-desktop-win-x64.exe` (Intel/AMD), `orchestra-desktop-win-arm64.exe` (Windows on ARM) | More info › Run anyway on the SmartScreen prompt. |
+| macOS | `orchestra-desktop-mac-arm64.dmg` (Apple silicon), `orchestra-desktop-mac-x64.dmg` (Intel) | Desktop 0.3.9 is signed and notarized. Verify the release and its checksum before installation; an unexpected signature or Gatekeeper failure warrants investigation. |
+| Windows | `orchestra-desktop-win-x64.exe` (Intel/AMD), `orchestra-desktop-win-arm64.exe` (Windows on ARM) | The unsigned installer may trigger SmartScreen. Verify the release and its checksum before deciding whether to proceed. |
 | Linux | `orchestra-desktop-linux-x86_64.AppImage`, plus `.deb` (`amd64`) and `.rpm` (`x86_64`) | No signature check. |
 
-Each release attaches `SHA256SUMS`. Unsigned macOS, `.deb` and `.rpm` installs upgrade by installing the new release over the old one.
+Each release attaches `SHA256SUMS`. Older unsigned macOS builds must be upgraded manually to the first signed release. `.deb` and `.rpm` installs upgrade by installing the new release over the old one.
 
 </details>
 

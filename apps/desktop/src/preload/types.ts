@@ -15,6 +15,7 @@ import type { WslServersPlatform } from "@orchestra/app/wsl/types"
 import type { UpdaterState } from "@orchestra/app/updater"
 import type { DesktopNativeBundle } from "@orchestra/app/i18n/desktop-native"
 import type { NativeTitlebarFrame } from "@orchestra/app/native-titlebar"
+import type { DeepLinkDelivery } from "@orchestra/app/deep-link-admission"
 import type { ResponseDownloadAPI } from "./response-download"
 import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import type { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
@@ -194,7 +195,8 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   awaitInitialization: () => Promise<ServerReadyData>
   wslServers: WslServersAPI
   updater: UpdaterAPI
-  consumeInitialDeepLinks: () => Promise<string[]>
+  consumeInitialDeepLinks: () => Promise<DeepLinkDelivery | undefined>
+  acknowledgeDeepLinks: (id: string) => Promise<boolean>
   getDefaultServerUrl: () => Promise<string | null>
   setDefaultServerUrl: (url: string | null) => Promise<void>
   isFirstLaunchOnboardingPending: () => Promise<boolean>
@@ -220,7 +222,7 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   getWindowID: () => Promise<string>
   onBeforeUnload: (handler: () => Promise<void>) => () => void
   onMenuCommand: (cb: (id: string) => void) => () => void
-  onDeepLink: (cb: (urls: string[]) => void) => () => void
+  onDeepLink: (cb: (delivery: DeepLinkDelivery) => void) => () => void
 
   openDirectoryPicker: (opts?: {
     multiple?: boolean

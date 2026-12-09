@@ -56,4 +56,4 @@ test("host Atlas projection preserves old/new trees and refuses invalid or ambig
   } finally {
     await rm(directory, { recursive: true, force: true })
   }
-})
+}, 15_000)

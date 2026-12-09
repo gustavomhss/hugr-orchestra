@@ -2,7 +2,7 @@ export * as SessionRunnerModel from "./model"
 
 import { makeLocationNode } from "../../effect/app-node"
 import { GenerationOptions, ProviderOptions, type Model } from "@orchestra/llm"
-import { AnthropicMessages, OpenAICompatibleChat, OpenAIResponses } from "@orchestra/llm/protocols"
+import { AnthropicMessages, Gemini, OpenAICompatibleChat, OpenAIResponses } from "@orchestra/llm/protocols"
 import { Auth, type AnyRoute } from "@orchestra/llm/route"
 import { Context, Effect, Layer, Schema } from "effect"
 import { produce } from "immer"
@@ -178,6 +178,13 @@ export const fromCatalogModel = (
       return yield* Effect.succeed(
         withDefaults(resolved, AnthropicMessages.route, options.generation, options.providerOptions)
           .with({ auth: key === undefined ? Auth.none : Auth.header("x-api-key", key) })
+          .model({ id: resolved.api.id }),
+      ).pipe(Effect.map((value) => withPrices(withReference(value, model), model)))
+    }
+    if (resolved.api.type === "aisdk" && resolved.api.package === "@ai-sdk/google") {
+      return yield* Effect.succeed(
+        withDefaults(resolved, Gemini.route, options.generation, options.providerOptions)
+          .with({ auth: key === undefined ? Auth.none : credential?.type === "oauth" ? Auth.bearer(key) : Auth.header("x-goog-api-key", key) })
           .model({ id: resolved.api.id }),
       ).pipe(Effect.map((value) => withPrices(withReference(value, model), model)))
     }

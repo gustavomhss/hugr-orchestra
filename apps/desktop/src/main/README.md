@@ -12,6 +12,7 @@
 ## Dependencies and boundaries
 
 - The main process may import core (a Node app); the renderer uses `@orchestra/app`.
+- `deep-links.ts` queues links until a registered renderer is ready. An unavailable or untrusted target leaves its batch pending, and renderer death or cross-document navigation clears readiness. Successful IPC submission is not a durable acknowledgement from the renderer. Log arrival counts, not URL payloads.
 
 ## Assets, schemas and generated files
 

@@ -190,18 +190,24 @@ export const catalog = Effect.fn("RelayWorkflowBinding.catalog")(function* (port
   }))
 })
 
-/**
- * The sprint with each required acceptance control appended to its last work package. A control is left out when that
- * step already runs its host check or the sprint already uses its id, so a plan that carries them stays byte-identical.
+/** Required acceptance runs on the last work package. An authored ID is not a host check; preserve authored controls
+ * and use a deterministic unused ID when their names collide. A plan already carrying the checks stays byte-identical.
  */
 export function attach(sprint: RelaySprint.Sprint, acceptance: readonly RelaySprint.Control[] = []): RelaySprint.Sprint {
   const last = sprint.work_packages.at(-1)
+  if (!last || !acceptance.length) return sprint
   const ids = new Set(sprint.work_packages.flatMap((wp) => wp.checklist ?? []).map((control) => control.id))
-  const missing = acceptance.filter((control) => !ids.has(control.id) &&
-    !last?.checklist?.some((existing) => existing.host_check === control.host_check))
-  if (!last || !missing.length) return sprint
-  return { ...sprint, work_packages: [...sprint.work_packages.slice(0, -1),
-    { ...last, checklist: [...(last.checklist ?? []), ...missing] }] }
+  const checklist = [...(last.checklist ?? [])]
+  for (const control of acceptance) {
+    if (checklist.some((existing) => control.host_check !== undefined
+      ? existing.host_check === control.host_check : isDeepStrictEqual(existing, control))) continue
+    let id = control.id
+    for (let suffix = 1; ids.has(id); suffix++) id = `${control.id}-host-${suffix}`
+    ids.add(id)
+    checklist.push(id === control.id ? control : { ...control, id })
+  }
+  if (checklist.length === (last.checklist?.length ?? 0)) return sprint
+  return { ...sprint, work_packages: [...sprint.work_packages.slice(0, -1), { ...last, checklist }] }
 }
 
 export function knowledgeReferences(sprint: RelaySprint.Sprint) {

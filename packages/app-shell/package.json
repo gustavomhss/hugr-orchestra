@@ -21,6 +21,7 @@
     "./i18n/en": "./src/i18n/en.ts",
     "./server-health": "./src/utils/server-health.ts",
     "./janitor": "./src/janitor.ts",
+    "./deep-link-admission": "./src/utils/deep-link-admission.ts",
     "./deep-link-ingress": "./src/utils/deep-link-ingress.ts"
   },
   "scripts": {

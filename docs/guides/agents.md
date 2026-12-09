@@ -1,6 +1,6 @@
 # The agents
 
-Agents are called seats. Each seat has a role, a prompt, a tool set and its own skill tree. The main conversation is with Maestro, the coordinator; it dispatches specialists. The meeting copilot has its own direct entry point. Read this to know which seat does what and how each one is held to its evidence.
+Agents are called seats. Each seat has a role, a prompt and a tool set; some also have packaged skill trees. Staffed seats can take work according to their role, while unstaffed seat definitions are not dispatchable. The main conversation is with Maestro, the coordinator; it dispatches specialists. The meeting copilot has its own direct entry point. Read this to know which seat does what and how each one is held to its evidence.
 
 | Role | What it does | State |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ How the code review seat (`lucy`) reviews, and how to read its card: [Code revie
 
 The app and other sessions address each agent by a stable ID. Display labels do not change that identity. The Agents screen ([guide](agent-screen.md)) shows the current role and capabilities and edits supported project defaults, including instructions, model and picture. Orchestra manages native seats' access mode, lifecycle and role permissions; their packaged skill trees are read-only.
 
-Each seat works by a method written in its prompt and in a skill tree it loads on demand. Most of the method is guidance the model follows. A smaller set of rules is **enforced by the host**, so it holds even when a model ignores its prompt. Each seat below lists both.
+Each staffed seat works by a method written in its prompt and, where declared, in packaged skills it loads on demand. Most of the method is guidance the model follows. A smaller set of rules is **enforced by the host**, so it holds even when a model ignores its prompt. Each seat below lists both.
 
 The running example: customers are sometimes charged twice when they double-click "Pay".
 

@@ -1,7 +1,9 @@
 // Real, unsigned Linux packaged Desktop proof. No production corpus or approvals are installed.
+import { createHash } from "node:crypto"
 import { mkdir, mkdtemp, readFile, rm, writeFile, lstat } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import { ROOT } from "@orchestra/omni-campaign/lib"
 import { installCliArtifact } from "../../src/main/cli-install"
 import { nativeCliTarget, readCliManifest } from "../../src/main/cli-artifacts"
 import { verifyGenesisArtifact } from "../../src/main/genesis-artifact"
@@ -11,6 +13,14 @@ import { proveGovernedFixture } from "./genesis-fixture"
 
 if (!process.env.CI || process.platform !== "linux") throw new Error("Genesis package smoke requires Linux CI")
 const built = provenance()
+// Read the producer-owned metadata as a pinned build input, not a cross-module source import.
+const runtimeMetadataPath = "apps/cli/script/genesis/runtime.json"
+const runtimeMetadata = await readFile(path.join(ROOT, runtimeMetadataPath))
+if (createHash("sha256").update(runtimeMetadata).digest("hex") !== built.sourceHashes[runtimeMetadataPath])
+  throw new Error("Genesis runtime metadata differs from the packaged build input")
+const { revision: runtimeRevision } = JSON.parse(runtimeMetadata.toString("utf8")) as { revision: unknown }
+if (typeof runtimeRevision !== "string" || !/^[a-f0-9]{40}$/.test(runtimeRevision))
+  throw new Error("Invalid Genesis runtime revision in packaged build input")
 const resources = path.join(built.resources, "cli")
 const target = nativeCliTarget(process.platform, process.arch)
 const { version } = await readCliManifest(resources)
@@ -67,7 +77,7 @@ try {
   const after = await healthy()
   if (repaired.sha256 !== packaged.sha256 || reader.sha256 !== packaged.sha256)
     throw new Error("Repaired reader differs from packaged reader")
-  const governed = await proveGovernedFixture({ home, userData, project, binary: installed.path, cacheReader: repaired.path, packagedDigest: packaged.sha256, env, run })
+  const governed = await proveGovernedFixture({ home, userData, project, binary: installed.path, cacheReader: repaired.path, packagedDigest: packaged.sha256, runtimeRevision, env, run })
   const receipt = { sourceSHA: built.sourceSHA, target, version, packagedSha256: packaged.sha256, governed,
     statusBefore: before, statusAfterRepair: after, invalidBundleExit: refusal.exit, tamperedReaderExit: tampered.exit,
     scope: "actual unsigned packaged Desktop CLI; empty carrier controls and synthetic five-scope fixture; no production documents activated" }
