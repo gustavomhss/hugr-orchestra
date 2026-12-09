@@ -6,6 +6,8 @@ import type { AccountInfo, query } from "@anthropic-ai/claude-agent-sdk"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
+import { ExecutionHost } from "@orchestra/core/session/runner"
+import { ClaudeCodeHost } from "../src/v2/host"
 import { AppProcess } from "@orchestra/core/process"
 import { Cause, Duration, Effect, Exit, Fiber, Layer, Scope } from "effect"
 import { TestClock } from "effect/testing"
@@ -331,4 +333,54 @@ test("an interrupted status probe closes before a live caller retries and caches
     expect(events).toEqual(["open", "close", "open", "close"])
     expect(yield* Effect.promise(() => Promise.all(prompts))).toEqual([[], []])
   }), status)
+})
+
+
+test("the real Claude adapter reports fresh account observations through the shared registry", async () => {
+  const state = { reads: 0, fail: true, value: {} as AccountInfo }
+  const observedSDK = Layer.succeed(ClaudeCodeSDK.Service, ClaudeCodeSDK.Service.of({
+    query: (() => ({
+      accountInfo: async () => {
+        state.reads++
+        if (state.fail) throw new Error("Synthetic unavailable status")
+        return state.value
+      },
+      close: () => {},
+    })) as unknown as typeof query,
+  }))
+  await withAccount({}, (account) => Effect.gen(function* () {
+    const host = yield* ClaudeCodeHost.make.pipe(
+      Effect.provide(observedSDK),
+      Effect.provideService(ClaudeCodeAccount.Service, account),
+      Effect.provideService(ClaudeCodeSDK.Environment, {}),
+    )
+    const status = ExecutionHost.status(ExecutionHost.of([host]), host.id)
+    const expectObservation = (installation: ExecutionHost.AccountObservation["installation"],
+      authentication: ExecutionHost.AccountObservation["authentication"]) =>
+      status.pipe(Effect.tap((value) => Effect.sync(() => expect(value).toEqual({
+        id: "claude-code", registration: "registered", providerID: host.providerID,
+        qualification: "qualified", account: { installation, authentication }, login: "supported",
+      }))))
+    yield* expectObservation("unknown", "unknown")
+    expect(yield* account.account).toEqual({ signedIn: false })
+    expect(state.reads).toBe(1)
+    state.fail = false
+    state.value = {}
+    yield* TestClock.adjust(Duration.seconds(31))
+    yield* expectObservation("installed", "unknown")
+    state.value = { subscriptionType: "max", email: "owner@example.com", apiProvider: "firstParty" }
+    yield* TestClock.adjust(Duration.seconds(31))
+    yield* expectObservation("installed", "signed-in")
+    expect((yield* account.account).signedIn).toBe(true)
+    state.fail = true
+    yield* TestClock.adjust(Duration.minutes(11))
+    yield* expectObservation("unknown", "unknown")
+    expect((yield* account.account).signedIn).toBe(true)
+    state.fail = false
+    state.value = { tokenSource: "none", apiKeySource: "none" }
+    yield* TestClock.adjust(Duration.seconds(31))
+    yield* expectObservation("installed", "signed-out")
+    expect((yield* account.account).signedIn).toBe(false)
+    expect(state.reads).toBe(5)
+  }).pipe(Effect.provide(TestClock.layer())), observedSDK)
 })

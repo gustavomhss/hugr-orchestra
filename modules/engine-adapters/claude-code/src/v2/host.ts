@@ -116,6 +116,10 @@ export const make = Effect.gen(function* () {
     id: ID,
     stateKey: STATE_KEY,
     providerID: ProviderV2.ID.anthropic,
+    account: {
+      observe: account.observation ?? Effect.succeed(ExecutionHost.UNKNOWN_ACCOUNT),
+      login: account.observation ? "supported" : "unknown",
+    } satisfies ExecutionHost.AccountPort,
     describeModel: Effect.fn("ClaudeCodeHost.describeModel")(function* (
       input: Parameters<ExecutionHost.Interface["describeModel"]>[0],
     ) {

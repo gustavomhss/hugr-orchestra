@@ -2,6 +2,7 @@ export * as ClaudeCodeAccount from "./claude-code-account"
 
 import { Context, Effect, Layer, Schema } from "effect"
 import { makeGlobalNode } from "./effect/app-node"
+import type { ExecutionHost } from "./session/runner/execution-host"
 
 /** What a client may know about the Claude Code binary's sign-in: no token, key or credential source. */
 export type Account = { readonly signedIn: boolean; readonly email?: string; readonly subscription?: string }
@@ -14,6 +15,8 @@ export class LoginError extends Schema.TaggedErrorClass<LoginError>()("ClaudeCod
 export interface Interface {
   /** Whether the Claude Code binary Claude mode runs is signed in. Sends no model prompt. */
   readonly account: Effect.Effect<Account>
+  /** Current probe observation; the legacy boolean may retain a previously observed sign-in. */
+  readonly observation?: Effect.Effect<ExecutionHost.AccountObservation>
   /**
    * Starts `claude auth login --claudeai` and returns its manual fallback URL; the CLI opens the browser itself. One
    * sign-in runs per process, and a new one replaces an unfinished one. The result shows in `account` once it ends.

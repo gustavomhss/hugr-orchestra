@@ -3,7 +3,7 @@ export * as ExecutionHost from "./execution-host"
 import type { LLMError, LLMEvent, ToolDefinition } from "@orchestra/llm"
 import { Agent } from "@orchestra/schema/agent"
 import { eq, sql } from "drizzle-orm"
-import { Context, Effect, Layer, Schema, Semaphore, type Stream } from "effect"
+import { Cause, Context, Effect, Layer, Schema, Semaphore, type Stream } from "effect"
 import type { AgentV2 } from "../../agent"
 import type { Database } from "../../database/database"
 import { makeLocationNode } from "../../effect/app-node"
@@ -224,6 +224,32 @@ export function qualified(host: Interface): boolean {
   return mandatoryCapabilities.every((capability) => supports(host, capability))
 }
 
+/** Installation and authentication are independent observations, not model admission or billing proof. */
+export interface AccountObservation {
+  readonly installation: "installed" | "uninstalled" | "unknown"
+  readonly authentication: "signed-in" | "signed-out" | "unknown" | "not-applicable"
+}
+
+export const UNKNOWN_ACCOUNT: AccountObservation = { installation: "unknown", authentication: "unknown" }
+
+export interface AccountPort {
+  /** Provider-owned, credential-free observation. Do not submit a model prompt. */
+  readonly observe: Effect.Effect<AccountObservation>
+  /** Whether the registered adapter implements an official sign-in action; not an entitlement claim. */
+  readonly login: "supported" | "unsupported" | "unknown"
+}
+
+export type Status =
+  | { readonly id: string; readonly registration: "unregistered" }
+  | {
+      readonly id: string
+      readonly registration: "registered"
+      readonly providerID?: ProviderV2.ID
+      readonly qualification: "qualified" | "unqualified"
+      readonly account: AccountObservation
+      readonly login: AccountPort["login"]
+    }
+
 export interface Interface {
   readonly id: string
   readonly stateKey: string
@@ -231,6 +257,8 @@ export interface Interface {
   readonly providerID?: ProviderV2.ID
   /** Missing qualification is unavailable, except for the existing Claude compatibility profile. */
   readonly capabilities?: QualificationProfile
+  /** Optional for existing embeddings. Absence means unknown, not signed out. */
+  readonly account?: AccountPort
   readonly describeModel: (input: {
     readonly ref?: ModelV2.Ref
     readonly model?: ModelV2.Info
@@ -247,12 +275,40 @@ export type Decision =
 
 export interface Registry {
   readonly get: (engine: string) => Interface | undefined
+  /** Legacy embedding registries may only implement lookup. */
+  readonly all?: () => ReadonlyArray<Interface>
+}
+
+/** The status view uses the execution registry itself; it never owns a second host or credential registry. */
+export const status = Effect.fn("ExecutionHost.status")(function* (registry: Registry, engine: string): Effect.fn.Return<Status> {
+  const host = registry.get(engine)
+  if (!host || host.id !== engine) return { id: engine, registration: "unregistered" }
+  const observed = yield* (host.account?.observe ?? Effect.succeed(UNKNOWN_ACCOUNT)).pipe(
+    Effect.catchCause((cause) => Cause.hasInterrupts(cause) ? Effect.failCause(cause) : Effect.succeed(UNKNOWN_ACCOUNT)),
+  )
+  const providerID = declaredProvider(host)
+  // Deliberately project only the public enum fields, never arbitrary adapter account metadata.
+  return {
+    id: engine,
+    registration: "registered",
+    ...(providerID ? { providerID } : {}),
+    qualification: qualified(host) ? "qualified" : "unqualified",
+    account: { installation: observed.installation, authentication: observed.authentication },
+    login: host.account?.login ?? "unknown",
+  }
+})
+
+/** Undefined means enumeration is not supported by this legacy embedding, not an empty product registry. */
+export function statuses(registry: Registry) {
+  return registry.all
+    ? Effect.forEach(registry.all(), (host) => status(registry, host.id))
+    : Effect.succeed(undefined)
 }
 
 export class Service extends Context.Service<Service, Registry>()("@orchestra/v2/ExecutionHost") {}
 
 /** Default: no host. A product registers its hosts by replacing this node (Host.Contribution.replacements). */
-export const layer = Layer.succeed(Service, Service.of({ get: () => undefined }))
+export const layer = Layer.succeed(Service, Service.of({ get: () => undefined, all: () => [] }))
 
 /** Existing embeddings may supply the legacy Claude identity without a provider descriptor. */
 function declaredProvider(host: Interface): ProviderV2.ID | undefined {
@@ -279,7 +335,7 @@ export function of(hosts: ReadonlyArray<Interface>) {
     byID.set(host.id, host)
     states.add(host.stateKey)
   }
-  return Service.of({ get: (engine) => byID.get(engine) })
+  return Service.of({ get: (engine) => byID.get(engine), all: () => [...byID.values()] })
 }
 
 export const node = makeLocationNode({ service: Service, layer, deps: [] })

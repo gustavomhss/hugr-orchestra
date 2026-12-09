@@ -63,3 +63,37 @@ describe("Plugin Mode v1 target acceptance — pre-extraction", () => {
       expect(() => decode({ engine })).toThrow()
   })
 })
+
+
+describe("Plugin Mode account observations", () => {
+  const mandatory: ExecutionHost.QualificationProfile = {
+    documented: ["stream", "cancel", "session-identity", "context-delivery"],
+    qualified: ["stream", "cancel", "session-identity", "context-delivery"],
+  }
+  test("registration, installation, sign-in and qualification are independent and isolated per engine", async () => {
+    const observed = { installation: "installed" as const, authentication: "signed-in" as const, privateMetadata: "not public" }
+    const first: ExecutionHost.Interface = { ...host("fixture-a", "stateA"), capabilities: mandatory,
+      account: { observe: Effect.succeed(observed), login: "supported" } }
+    const second: ExecutionHost.Interface = { ...host("fixture-b", "stateB"),
+      account: { observe: Effect.succeed({ installation: "uninstalled", authentication: "unknown" }), login: "unsupported" } }
+    const registry = ExecutionHost.of([first, second, host("fixture-c", "stateC")])
+    expect(await Effect.runPromise(ExecutionHost.statuses(registry))).toEqual([
+      { id: first.id, registration: "registered", providerID: first.providerID, qualification: "qualified",
+        account: { installation: "installed", authentication: "signed-in" }, login: "supported" },
+      { id: second.id, registration: "registered", providerID: second.providerID, qualification: "unqualified",
+        account: { installation: "uninstalled", authentication: "unknown" }, login: "unsupported" },
+      { id: "fixture-c", registration: "registered", providerID: first.providerID, qualification: "unqualified",
+        account: { installation: "unknown", authentication: "unknown" }, login: "unknown" },
+    ])
+    expect(await Effect.runPromise(ExecutionHost.status(registry, "missing"))).toEqual({ id: "missing", registration: "unregistered" })
+  })
+  test("a failed observation is unknown, not signed out, and is not a qualification decision", async () => {
+    const first: ExecutionHost.Interface = { ...host("fixture-a", "stateA"), capabilities: mandatory,
+      account: { observe: Effect.die("synthetic probe failure"), login: "supported" } }
+    expect(await Effect.runPromise(ExecutionHost.status(ExecutionHost.of([first]), first.id))).toEqual({
+      id: first.id, registration: "registered", providerID: first.providerID, qualification: "qualified",
+      account: { installation: "unknown", authentication: "unknown" }, login: "supported",
+    })
+    expect(await Effect.runPromise(ExecutionHost.statuses({ get: () => undefined }))).toBeUndefined()
+  })
+})

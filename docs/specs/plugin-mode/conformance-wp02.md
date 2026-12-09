@@ -89,3 +89,19 @@ The runner-owned validator applies only to the external host stream, not events 
 The fixture correction moves simulated receipts inside the declared step without changing the calls, permission decisions, after-hook assertions or expected effects. No compatibility exemption was added to the production validator.
 
 All twenty originally red target assertions now have passing receipts on their respective implementation revisions. This is not final combined-head qualification. The focused port rerun passed. The full typecheck, combined-head regression and remaining WP03–WP08 obligations are still release gates.
+
+
+## WP03 — registry composition and hosted catalog
+
+| Revision / run | Scope | Result |
+| --- | --- | --- |
+| `9321ef9` / [48398065915](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48398065915) | Core registry, conformance and execution ports | Success. |
+| `9321ef9` / [48398071414](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48398071414) | CLI product composition and parity | Success. |
+| `29dc7f2` / [48398989728](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48398989728) | Claude catalog and model eligibility, including same-provider distinct engine fixture | Success. |
+| `29dc7f2` / [48398995034](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48398995034) | Core hosted catalog and conformance regression | Success. |
+| `29dc7f2` / [48399000884](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48399000884) | CLI product composition and parity | Success. |
+| `29dc7f2` / [48399007702](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48399007702) | Server model execution HTTP/exerciser regression | Success. |
+
+Both product revisions passed Guards and Atlas Guard. Nix, full typechecks, generic account HTTP/UI bindings and actual subscription qualification are not closed by these receipts. Product composition owns one registry and the common catalog hooks; the legacy Claude embedding entrypoint remains. No new provider is enabled.
+
+The next account cut adds an engine-keyed safe observation to the actual registry, separating registration, installation, sign-in and qualification. It preserves the legacy boolean account route's last known status on transient probe failure; fresh observations report unknown instead. Contextual eligibility remains the responsibility of the existing `describeModel` port. Generic login routing and UI are later gates, not implied by account observation or login-support metadata.
