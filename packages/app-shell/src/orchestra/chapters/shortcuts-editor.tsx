@@ -87,6 +87,11 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
   const settings = useSettings()
   const dialog = useDialog()
   const [query, setQuery] = createSignal("")
+  let searchInput: HTMLInputElement | undefined
+  const clearSearch = () => {
+    setQuery("")
+    searchInput?.focus()
+  }
   const [rows, setRows] = createStore<ShortcutRow[]>([])
   // Reconcile by id so a saved binding updates its row in place: rows stay mounted and focus can
   // return to the Edit button that opened the dialog.
@@ -136,8 +141,9 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
 
   return (
     <>
-      <div class="mx-toolbar">
+      <div class="mx-toolbar shortcuts-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
           role="searchbox"
           value={query()}
@@ -147,6 +153,11 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
           autocomplete="off"
           onInput={(event) => setQuery(event.currentTarget.value)}
         />
+        <Show when={query()}>
+          <button type="button" class="mx-btn shortcuts-clear-search" onClick={clearSearch}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
         {props.badge}
       </div>
       <Show
@@ -157,7 +168,7 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
           </div>
         }
       >
-        <div class="mx-table" role="list" aria-label={language.t("orchestra.shortcuts.title")}>
+        <div class="mx-table shortcuts-table" role="list" aria-label={language.t("orchestra.shortcuts.title")}>
           <For each={visible()}>
             {(row) => (
               <div class="mx-row" role="listitem" data-shortcut-id={row.id}>
