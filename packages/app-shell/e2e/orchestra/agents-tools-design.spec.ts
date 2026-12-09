@@ -54,6 +54,36 @@ test("tool search includes the full description and disclosure preserves keyboar
   expect(mock.writes).toEqual([])
 })
 
+test("RTL tool disclosure mirrors the closed chevron and points down when expanded", async ({ page }, info) => {
+  await setupCapabilities(page)
+  await page.addInitScript(() => {
+    localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "ar" }))
+  })
+  // Use stable chapter routes and capability positions, not English labels in an Arabic UI.
+  await page.goto("/orchestra/agents/backend")
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  const profile = screen(page)
+  const capabilityTab = profile.locator('[role="tab"]').filter({ hasText: /./ }).nth(2)
+  await expect(capabilityTab).toBeVisible()
+  await capabilityTab.click()
+  const opener = tools(page).locator('[data-tool-name="read"] summary')
+  await expect(opener).toBeVisible()
+  const chevron = opener.locator(".agent-resource-disclosure")
+  const direction = () => chevron.evaluate((element) => {
+    const matrix = (element as SVGGraphicsElement).getScreenCTM()
+    return { a: matrix?.a ?? 0, b: matrix?.b ?? 0 }
+  })
+  await expect.poll(async () => (await direction()).a).toBeLessThan(0)
+  await opener.focus()
+  await opener.press("Enter")
+  await expect(opener).toBeFocused()
+  await expect(opener.locator("..")).toHaveAttribute("open", "")
+  await expect.poll(async () => (await direction()).b).toBeGreaterThan(0)
+  await page.screenshot({ path: info.outputPath("rtl-tool-open.png") })
+  await opener.press("Enter")
+  await expect.poll(async () => (await direction()).a).toBeLessThan(0)
+})
+
 test("Toolkit keeps observed installation states and composes role and metadata filters", async ({ page }) => {
   const mock = await setupCapabilities(page)
   await openCapabilities(page)
