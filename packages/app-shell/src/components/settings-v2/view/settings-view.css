@@ -373,3 +373,95 @@ html[data-color-scheme="light"] body[data-new-layout] .orchestra-settings {
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+.orchestra-settings .settings-sec {
+  min-inline-size: 0;
+}
+.orchestra-settings .saved-permission-resource {
+  display: inline-block;
+  max-inline-size: 100%;
+  font-family: var(--mx-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.orchestra-settings [data-saved-permission] .tdesc {
+  margin-block-start: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+}
+.orchestra-settings [data-trust] .mx-grow strong {
+  font-family: var(--mx-mono);
+  line-height: 1.6;
+}
+.orchestra-settings .agent-top b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.orchestra-settings .agent .mx-meta,
+.orchestra-settings .settings-mcp-card .mx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.orchestra-settings .settings-mcp-card .mx-card-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.orchestra-settings .settings-mcp-card .mx-card-foot .mx-btn,
+.orchestra-settings .agent .mx-card-foot .mx-btn,
+.orchestra-settings .settings-model-row .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.orchestra-settings .settings-model-row .mx-grow {
+  flex: 1 1 160px;
+  overflow-wrap: anywhere;
+}
+@container orchestra-settings-inner (max-width: 440px) {
+  .orchestra-settings .settings-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .orchestra-settings .settings-nav button {
+    min-block-size: 36px;
+  }
+  .orchestra-settings .perm-tool > div:first-child:not(.seg) {
+    flex-basis: 100%;
+  }
+  .orchestra-settings .perm-tool > .seg {
+    inline-size: 100%;
+  }
+  .orchestra-settings .perm-tool > .seg > button {
+    flex: 1;
+    min-block-size: 36px;
+  }
+  .orchestra-settings :is([data-saved-permission], [data-trust]) > .mx-btn {
+    min-block-size: 36px;
+    inline-size: 100%;
+    justify-content: center;
+  }
+  .orchestra-settings .agent .mx-card-foot > .mx-btn,
+  .orchestra-settings .settings-mcp-card .mx-card-foot > div > .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@container orchestra-settings-inner (max-width: 260px) {
+  .orchestra-settings .settings-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 440px) {
+  .orchestra-settings .settings-nav {
+    position: static;
+  }
+}
