@@ -90,3 +90,55 @@ body:has(.plugins-dialog) [data-component="dialog-overlay"] {
   background: var(--mx-backdrop);
   backdrop-filter: var(--orchestra-scrim-filter);
 }
+
+/* Keep search, profile identity and application receipts inside this chapter. */
+[data-mx-page="orchestra-plugins"] .mx-toolbar .mx-search {
+  flex: 1 1 160px;
+}
+[data-mx-page="orchestra-plugins"] .plugins-clear-search {
+  flex: none;
+}
+[data-mx-page="orchestra-plugins"] .mx-toolbar > .mx-badge {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-mx-page="orchestra-plugins"] .mx-card-top h3,
+[data-mx-page="orchestra-plugins"] .mx-card > p {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-plugins"] .mx-card-foot [role="switch"] {
+  flex: none;
+}
+[data-mx-page="orchestra-plugins"] [data-slot="plugins-application"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-inline-size: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+[data-mx-page="orchestra-plugins"] [data-slot="plugins-application"] > span {
+  flex: 1 1 180px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-mx-page="orchestra-plugins"] [data-slot="plugins-sync-retry"] {
+  flex: none;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  [data-mx-page="orchestra-plugins"] .mx-toolbar .mx-search {
+    max-inline-size: 100%;
+  }
+  .plugins-dialog .mx-dialog-body {
+    padding: 16px;
+  }
+  .plugins-dialog .mx-dialog-foot {
+    padding: 12px 16px;
+  }
+}
