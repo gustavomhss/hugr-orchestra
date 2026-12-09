@@ -1,6 +1,6 @@
-# Universal Plugin Mode — contract v1 candidate
+# Universal Plugin Mode — contract v1
 
-Status: WP01 design candidate; pending repository-wide consumer inventory receipt and final review before freeze. No runtime changes are authorized by this document alone. [Execution plan](execution-plan.md) · [WP01 review](review-wp01.md). Frozen pre-refactor baseline: `718c8c971e25d254f6f04ebe783048750b8ff6ba`.
+Status: WP01 semantic contract frozen; implementation and runtime extraction gated by WP02 conformance. [Execution plan](execution-plan.md) · [WP01 review](review-wp01.md) · [Tracked consumer inventory](inventory-wp01.md). Frozen pre-refactor baseline: `718c8c971e25d254f6f04ebe783048750b8ff6ba`.
 
 ## 1. Axioms and ownership
 
@@ -31,7 +31,7 @@ Use a single product-common library under `modules/engine-adapters/common` if th
 ### 3.1 Identity
 
 - `orchestra` is the existing reserved native engine sentinel; omitted engine means inheritance/ordinary native default, not an external host. Keep `claude-code` and the `claudeCode` state key byte-for-byte.
-- Replace the three current engine enums with one reused, bounded, validated ID schema as a compatibility change; accept the old literals. Proposed syntax for new IDs: lowercase ASCII alphanumeric segments separated by single hyphens, 1–64 characters. No whitespace, path separators, URLs or executable arguments. A valid ID is not proof of registration. Do not derive an executable or endpoint from it.
+- Replace the current hard-coded engine enums and validators with one reused, bounded, validated ID schema as a compatibility change; accept the old literals. Cover Agent/Config/legacy upgrade, global config patch/read, protocol config DTOs, plugin wire, generated clients and app wire/consumer filtering rather than changing only the agent schemas. Proposed syntax for new IDs: lowercase ASCII alphanumeric segments separated by single hyphens, 1–64 characters. No whitespace, path separators, URLs or executable arguments. A valid ID is not proof of registration. Do not derive an executable or endpoint from it.
 - Decode existing saved IDs even if a host is currently unavailable. Resolve registration separately at execution and configuration boundaries. Preserve trusted project/config authority; an untrusted project cannot select a host or grant new capabilities.
 - Host identity and state namespaces are distinct. Reject duplicate registered IDs, duplicate metadata namespaces, reserved native ID collisions, empty provider identities, or conflicting legacy aliases at composition. Metadata namespaces must be safe for the existing state-update path, and must not alias another Session metadata field.
 
@@ -108,16 +108,22 @@ The bridge consumes `Turn.tools`, `Turn.execute`, `Turn.authorize`, `Turn.questi
 - Seat delegation is Orchestra's real durable child Session, never a replacement vendor agent. No automatic new vendor-side subagents, external session access or parallel orchestration.
 - Existing `LLMEvent` and Session event schemas are the public normalized event contract. One valid step start and step finish per successful hosted turn; tool calls are provider-executed observations with corresponding results or errors, unless the runner itself records the Orchestra execution. Explicit provider errors and interrupted partial streams stay partial. Report missing usage as missing; preserve raw vendor error semantics. No second event bus.
 
-## 7. Transport and lifecycle policy
+## 7. Metering and historical attribution
+
+Persist execution attribution and usage scope with the actual turn or existing settlement record. Keep the canonical model provider/model/variant separate from host engine identity and distinguish reported provider charges, subscription execution and unavailable/estimated amounts. Read evidence from the recorded turn, not from current account or agent configuration. A numeric zero does not prove an API charge or unlimited usage. Do not classify billing solely by a hard-coded engine name; never price subscription tokens using native API catalog prices.
+
+The existing board spend/execution readers and session metrics UI must consume the same canonical attribution and usage semantics. Keep the historic `claudeCode` metadata and older `claude-code` attribution readable via compatibility projections, not by rewriting old turns. Do not create a second telemetry store. Preserve historical `claude-code-agent` upstream provenance decoding, but new hosted seats use the existing Orchestra task dispatch; do not manufacture legacy native-subagent evidence for Gemini/GLM. The existing TUI editor integration is unrelated and out of scope.
+
+## 8. Transport and lifecycle policy
 
 - Share ACP connection, framing, config-option resolution, explicit resume and cancellation where a harness implements ACP. Do not force Claude's SDK through ACP or assume every CLI supports ACP.
 - Share the scoped subprocess byte-stream bridge through existing AppProcess/Omni. The concrete adapter supplies trusted resolved executable, fixed documented arguments and caller-owned environment. Never build command arguments from project prompts. Keep stdout protocol separate from stderr, preserve backpressure, bounds and cleanup; never store arbitrary provider diagnostics in shared public status.
 - The existing Claude SDK's deployed executable, preset, environment semantics and process lifecycle are compatibility obligations. Do not change them just to unify implementation. New process seams require actual Linux lifecycle evidence with the existing Omni positive control.
 - Opening/cancel/failure/cleanup are independently tested. A successful handshake or simulated peer cannot qualify a real vendor tool boundary or subscription route.
 
-## 8. Compatibility, UI and acceptance
+## 9. Compatibility, UI and acceptance
 
-- Keep old Claude config, session metadata, packaged resources, account endpoints, existing labels/internal translation keys where compatibility requires, and Native Mode behavior. The UI can derive selectable registered host options and contextual availability from safe descriptors, without a new provider-specific page per harness.
+- Keep old Claude config, session metadata, packaged resources, account endpoints, existing labels/internal translation keys where compatibility requires, and Native Mode behavior. Cover both CLI/server and embedded SDK composition roots. Use common model/context metrics and engine identity projections in the app, including agent profiles and native model pickers. The UI can derive selectable registered host options and contextual availability from safe descriptors, without a new provider-specific page per harness.
 - Schemas and public routes follow the existing schema → protocol → generated client/server dependency direction. Extend and regenerate through canonical tooling; never hand-edit generated output or change a protected path without required approval. The generic config ID is data; product composition controls the installed adapter set.
 - Current Claude tests and existing Gemini fixtures become regression evidence, not a substitute for vendor-neutral conformance. WP02 establishes negative controls and checks for one runner, isolation, correlation, failure, context, account/model selection and unsupported capabilities before extraction.
 - A fourth scripted adapter must work by adding adapter registration/fixture code only, without modifying Core/common policy, schemas, model routing or vendor-neutral UI. Editing the single product composition list is expected. This is an extensibility proof, not a claim of support for an arbitrary real vendor.

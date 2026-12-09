@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: WP00 complete; WP01 v1 contract candidate and adversarial design review drafted, tracked-consumer CI inventory pending. Approved direction: one universal plugin implementation, thin provider adapters, no provider IDE. This plan supersedes the earlier adapter-first sequence, not the existing runtime invariants.
+Status: WP00 and WP01 complete at the documentation/design gate; universal v1 semantic contract frozen. WP02 conformance is next. Product/runtime qualification remains pending. Approved direction: one universal plugin implementation, thin provider adapters, no provider IDE. This plan supersedes the earlier adapter-first sequence, not the existing runtime invariants.
 
 ## 1. Frozen baseline
 
@@ -25,7 +25,7 @@ Counts are separate runs at their recorded revisions, not an additive count of u
 
 ## 2. Ownership inventory
 
-The baseline source directories contain 14 Claude implementation files, two Gemini implementation files, and 17 V2 runner implementation files. The Claude host alone is 727 lines (44,044 bytes). The following inventory covers the adapter source tree and the directly identified integration seams. Repository-wide call-site discovery is running in a temporary Linux CI snapshot; see [WP01 review](review-wp01.md). Code-search results alone are not evidence of absence.
+The baseline source directories contain 14 Claude implementation files, two Gemini implementation files, and 17 V2 runner implementation files. The Claude host alone is 727 lines (44,044 bytes). The following inventory covers the adapter source tree and the directly identified integration seams. Pinned tracked-symbol discovery passed in a temporary Linux CI snapshot, yielding 277 unique candidate paths. See [WP01 inventory](inventory-wp01.md) and [review](review-wp01.md). Textual matches are not a guarantee of absence of computed or external consumers.
 
 ### Core services: keep authoritative
 
@@ -96,9 +96,9 @@ Orchestra Core (existing SessionRunner, tools, policies, events)
 
 A universal plugin is one implementation of Orchestra behavior and its integration contract, not a promise that vendors implement one common plugin manifest. The runner remains authoritative. Use a single common module only if ownership and dependency analysis justify it. It may depend on Core's exported port; Core must not depend on a product adapter. The composition root supplies the concrete hosts. Keep protocol types out of the universal policy. No new generic framework, tool executor, persistence store, credentials broker, scheduler, state machine, second registry, or vendor IDE.
 
-## 4. WP01 design requirements (not yet frozen)
+## 4. WP01 design requirements (frozen in v1 contract)
 
-The following are requirements to review, not a finalized interface definition.
+The following summarizes the original design requirements; [contract v1](contract.md) is the frozen semantic authority. Implementation signatures and evidence are refined in WP02/WP03 without silently changing that contract.
 
 | Contract surface | Required invariant / qualification |
 | --- | --- |
@@ -162,4 +162,4 @@ Three simulated review lenses, not independent external reviewers. WP01 must res
 
 ## 8. Stop conditions and next action
 
-WP00 closes the baseline and responsibility inventory; it is not product qualification. WP01 starts with contract drafting and completes the call-site inventory against the frozen baseline. Resolve review findings and acceptance tests before moving runtime code. Do not continue adapter-first Gemini development, change its public availability, or begin GLM until the shared core and Claude migration are qualified.
+WP00 closes the baseline and responsibility inventory; it is not product qualification. WP01 completed the pinned tracked-symbol inventory, simulated review and semantic contract. WP02 creates the shared conformance suite and negative controls before runtime extraction. See [review](review-wp01.md) for remaining evidence obligations. Do not continue adapter-first Gemini development, change its public availability, or begin GLM until the shared core and Claude migration are qualified.
