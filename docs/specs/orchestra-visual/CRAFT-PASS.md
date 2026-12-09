@@ -365,3 +365,23 @@ Owner checkpoints: 250, 500, 750 and 1,000. No CI dispatch before the consolidat
 Follow-up containment, native disclosure marker and filter de-duplication corrections in `8bb599c5`, `124b835d` and `8aec1fd8` also complete C0061/C0065/C0071/C0080/C0083/C0089/C0099; these corrections are not additional entries. Regression assertions extended in `145a605b` (Atlas fact filter recovery at desktop/390px, Board exact list/timeline identity and Actions path identity). Static source/context checks and atomic branch updates completed; no CI or local tests were run. Rendered dark/light, compact/RTL, keyboard and interaction acceptance, app typecheck, guardrails, canonical palette generation/parity, and the consolidated regression gate remain pending. Preserve the branch and verify the integrated candidate at the owner cadence.
 
 **New cadence progress: 113 / 1,000 implemented, 0 / 1,000 qualified; block 1: 113 / 250.** 137 refinements remain before the first owner checkpoint.
+
+### Block 1 — continuation: command palette and workspace dialogs
+
+| ID | Product refinement | Evidence commit |
+| --- | --- | --- |
+| C0114 | Palette search respects the direction of the authored query | `21290083` |
+| C0115 | File result paths retain the technical left-to-right order in mixed-direction interfaces | `21290083` |
+| C0116 | Palette command and session title/description preserve authored direction | `21290083` |
+| C0117 | Palette search displays a visible inset focus ring instead of suppressing all focus indication | `0db1657c` |
+| C0118 | Compact session result metadata wraps within its reading budget instead of being clipped | `0db1657c` |
+| C0119 | Workspace dialog error text preserves authored direction | `427deff5` |
+| C0120 | Workspace name input follows authored direction | `427deff5` |
+| C0121 | Workspace dialog heading wraps and reserves room for its close action | `710adb81` |
+| C0122 | Workspace dialog form controls remain bounded within narrow readers | `710adb81` |
+| C0123 | Workspace dialog long confirmation and error text wrap without horizontal overflow | `710adb81` |
+| C0124 | Workspace dialog footer wraps with balanced reachable compact action targets | `710adb81` |
+
+Source-level changes committed to the existing branch; no CI dispatched, no tests executed, no rendered acceptance asserted. Pending typecheck, palette parity, compact/RTL and keyboard regression coverage at the consolidated gate. Existing commands, workspace operations, confirmation semantics, and data flows were not changed.
+
+**New cadence progress: 124 / 1,000 implemented, 0 / 1,000 qualified; block 1: 124 / 250.** 126 refinements remain before the first owner checkpoint.
