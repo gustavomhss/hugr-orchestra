@@ -333,7 +333,10 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   actions, translated filters and result counts wrap. Nested skill indentation becomes tighter in the compact profile.
   At profile widths up to 440px, child counts remain visible below branch labels rather than competing for title
   width. Tools disclosure chevrons mirror closed in RTL and point down when expanded in either direction;
-  Toolkit identity, status and link icons retain their own alignment. Content wraps in compact windows, focus stays inside the surface,
+  Toolkit identity, status and link icons retain their own alignment.
+  At resource widths up to 620px, tool summaries use a 78px minimum and 14px vertical padding, with full
+  expansion still available; Toolkit cards use 16px padding. The compact capability panel uses a single
+  16px gap after its tab strip, not a second redundant bottom margin. Content wraps in compact windows, focus stays inside the surface,
   and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
   uses the same card rhythm and source filters, with a reading view before editing and exact source available.
   Directory identities and skill headings use the emphasis face, with wrapped metadata and consistent counts.
